@@ -1,0 +1,1254 @@
+{
+ "scenes": [
+  {
+   "id": 1,
+   "start": 0.0,
+   "end": 4.0
+  },
+  {
+   "id": 2,
+   "start": 4.0,
+   "end": 12.0
+  },
+  {
+   "id": 3,
+   "start": 12.0,
+   "end": 19.5
+  },
+  {
+   "id": 4,
+   "start": 19.5,
+   "end": 26.5
+  },
+  {
+   "id": 5,
+   "start": 26.5,
+   "end": 36.5
+  },
+  {
+   "id": 6,
+   "start": 36.5,
+   "end": 42.5
+  },
+  {
+   "id": 7,
+   "start": 42.5,
+   "end": 52.0
+  },
+  {
+   "id": 8,
+   "start": 52.0,
+   "end": 57.5
+  },
+  {
+   "id": 9,
+   "start": 57.5,
+   "end": 69.5
+  },
+  {
+   "id": 10,
+   "start": 69.5,
+   "end": 79.5
+  },
+  {
+   "id": 11,
+   "start": 79.5,
+   "end": 85.0
+  }
+ ],
+ "captions": [
+  {
+   "text": "In",
+   "start": 0.15,
+   "end": 0.294,
+   "spk": "N"
+  },
+  {
+   "text": "this",
+   "start": 0.294,
+   "end": 0.51,
+   "spk": "N"
+  },
+  {
+   "text": "town,",
+   "start": 0.51,
+   "end": 0.762,
+   "spk": "N"
+  },
+  {
+   "text": "you",
+   "start": 0.762,
+   "end": 0.942,
+   "spk": "N"
+  },
+  {
+   "text": "can",
+   "start": 0.942,
+   "end": 1.122,
+   "spk": "N"
+  },
+  {
+   "text": "only",
+   "start": 1.122,
+   "end": 1.338,
+   "spk": "N"
+  },
+  {
+   "text": "say",
+   "start": 1.338,
+   "end": 1.517,
+   "spk": "N"
+  },
+  {
+   "text": "one",
+   "start": 1.517,
+   "end": 1.697,
+   "spk": "N"
+  },
+  {
+   "text": "hundred",
+   "start": 1.697,
+   "end": 2.021,
+   "spk": "N"
+  },
+  {
+   "text": "words",
+   "start": 2.021,
+   "end": 2.273,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 2.273,
+   "end": 2.381,
+   "spk": "N"
+  },
+  {
+   "text": "day.",
+   "start": 2.381,
+   "end": 2.597,
+   "spk": "N"
+  },
+  {
+   "text": "So",
+   "start": 4.2,
+   "end": 4.364,
+   "spk": "N"
+  },
+  {
+   "text": "in",
+   "start": 4.364,
+   "end": 4.528,
+   "spk": "N"
+  },
+  {
+   "text": "Quietmoor,",
+   "start": 4.528,
+   "end": 5.021,
+   "spk": "N"
+  },
+  {
+   "text": "people",
+   "start": 5.021,
+   "end": 5.349,
+   "spk": "N"
+  },
+  {
+   "text": "talk",
+   "start": 5.349,
+   "end": 5.595,
+   "spk": "N"
+  },
+  {
+   "text": "with",
+   "start": 5.595,
+   "end": 5.842,
+   "spk": "N"
+  },
+  {
+   "text": "their",
+   "start": 5.842,
+   "end": 6.129,
+   "spk": "N"
+  },
+  {
+   "text": "hands\u2026",
+   "start": 6.129,
+   "end": 6.457,
+   "spk": "N"
+  },
+  {
+   "text": "with",
+   "start": 6.457,
+   "end": 6.703,
+   "spk": "N"
+  },
+  {
+   "text": "notes\u2026",
+   "start": 6.703,
+   "end": 7.032,
+   "spk": "N"
+  },
+  {
+   "text": "with",
+   "start": 7.032,
+   "end": 7.278,
+   "spk": "N"
+  },
+  {
+   "text": "looks.",
+   "start": 7.278,
+   "end": 7.606,
+   "spk": "N"
+  },
+  {
+   "text": "Only",
+   "start": 7.906,
+   "end": 8.148,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 8.148,
+   "end": 8.349,
+   "spk": "N"
+  },
+  {
+   "text": "dogs",
+   "start": 8.349,
+   "end": 8.59,
+   "spk": "N"
+  },
+  {
+   "text": "are",
+   "start": 8.59,
+   "end": 8.791,
+   "spk": "N"
+  },
+  {
+   "text": "loud.",
+   "start": 8.791,
+   "end": 9.073,
+   "spk": "N"
+  },
+  {
+   "text": "But",
+   "start": 12.2,
+   "end": 12.41,
+   "spk": "N"
+  },
+  {
+   "text": "Theo",
+   "start": 12.41,
+   "end": 12.661,
+   "spk": "N"
+  },
+  {
+   "text": "never",
+   "start": 12.661,
+   "end": 12.955,
+   "spk": "N"
+  },
+  {
+   "text": "used",
+   "start": 12.955,
+   "end": 13.207,
+   "spk": "N"
+  },
+  {
+   "text": "his",
+   "start": 13.207,
+   "end": 13.416,
+   "spk": "N"
+  },
+  {
+   "text": "words.",
+   "start": 13.416,
+   "end": 13.752,
+   "spk": "N"
+  },
+  {
+   "text": "Not",
+   "start": 13.952,
+   "end": 14.13,
+   "spk": "N"
+  },
+  {
+   "text": "at",
+   "start": 14.13,
+   "end": 14.273,
+   "spk": "N"
+  },
+  {
+   "text": "school.",
+   "start": 14.273,
+   "end": 14.594,
+   "spk": "N"
+  },
+  {
+   "text": "Not",
+   "start": 14.594,
+   "end": 14.772,
+   "spk": "N"
+  },
+  {
+   "text": "at",
+   "start": 14.772,
+   "end": 14.915,
+   "spk": "N"
+  },
+  {
+   "text": "home.",
+   "start": 14.915,
+   "end": 15.164,
+   "spk": "N"
+  },
+  {
+   "text": "Not",
+   "start": 15.164,
+   "end": 15.342,
+   "spk": "N"
+  },
+  {
+   "text": "once,",
+   "start": 15.342,
+   "end": 15.592,
+   "spk": "N"
+  },
+  {
+   "text": "in",
+   "start": 15.592,
+   "end": 15.734,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 15.734,
+   "end": 15.841,
+   "spk": "N"
+  },
+  {
+   "text": "whole",
+   "start": 15.841,
+   "end": 16.091,
+   "spk": "N"
+  },
+  {
+   "text": "year.",
+   "start": 16.091,
+   "end": 16.34,
+   "spk": "N"
+  },
+  {
+   "text": "Hey,",
+   "start": 19.7,
+   "end": 19.958,
+   "spk": "R"
+  },
+  {
+   "text": "Silent",
+   "start": 19.958,
+   "end": 20.302,
+   "spk": "R"
+  },
+  {
+   "text": "Theo!",
+   "start": 20.302,
+   "end": 20.604,
+   "spk": "R"
+  },
+  {
+   "text": "Cat",
+   "start": 20.604,
+   "end": 20.819,
+   "spk": "R"
+  },
+  {
+   "text": "got",
+   "start": 20.819,
+   "end": 21.034,
+   "spk": "R"
+  },
+  {
+   "text": "your",
+   "start": 21.034,
+   "end": 21.292,
+   "spk": "R"
+  },
+  {
+   "text": "tongue?",
+   "start": 21.292,
+   "end": 21.679,
+   "spk": "R"
+  },
+  {
+   "text": "Theo",
+   "start": 21.98,
+   "end": 22.281,
+   "spk": "N"
+  },
+  {
+   "text": "just",
+   "start": 22.281,
+   "end": 22.582,
+   "spk": "N"
+  },
+  {
+   "text": "smiled.",
+   "start": 22.582,
+   "end": 23.034,
+   "spk": "N"
+  },
+  {
+   "text": "Every",
+   "start": 26.7,
+   "end": 26.979,
+   "spk": "N"
+  },
+  {
+   "text": "afternoon,",
+   "start": 26.979,
+   "end": 27.458,
+   "spk": "N"
+  },
+  {
+   "text": "he",
+   "start": 27.458,
+   "end": 27.618,
+   "spk": "N"
+  },
+  {
+   "text": "visited",
+   "start": 27.618,
+   "end": 27.977,
+   "spk": "N"
+  },
+  {
+   "text": "his",
+   "start": 27.977,
+   "end": 28.177,
+   "spk": "N"
+  },
+  {
+   "text": "grandpa.",
+   "start": 28.177,
+   "end": 28.576,
+   "spk": "N"
+  },
+  {
+   "text": "They",
+   "start": 28.826,
+   "end": 29.073,
+   "spk": "N"
+  },
+  {
+   "text": "talked",
+   "start": 29.073,
+   "end": 29.402,
+   "spk": "N"
+  },
+  {
+   "text": "by",
+   "start": 29.402,
+   "end": 29.567,
+   "spk": "N"
+  },
+  {
+   "text": "tapping.",
+   "start": 29.567,
+   "end": 29.978,
+   "spk": "N"
+  },
+  {
+   "text": "One",
+   "start": 29.978,
+   "end": 30.184,
+   "spk": "N"
+  },
+  {
+   "text": "tap",
+   "start": 30.184,
+   "end": 30.389,
+   "spk": "N"
+  },
+  {
+   "text": "for",
+   "start": 30.389,
+   "end": 30.595,
+   "spk": "N"
+  },
+  {
+   "text": "yes.",
+   "start": 30.595,
+   "end": 30.842,
+   "spk": "N"
+  },
+  {
+   "text": "Two",
+   "start": 30.842,
+   "end": 31.048,
+   "spk": "N"
+  },
+  {
+   "text": "for",
+   "start": 31.048,
+   "end": 31.253,
+   "spk": "N"
+  },
+  {
+   "text": "no.",
+   "start": 31.253,
+   "end": 31.459,
+   "spk": "N"
+  },
+  {
+   "text": "Three,",
+   "start": 31.709,
+   "end": 32.0,
+   "spk": "N"
+  },
+  {
+   "text": "for",
+   "start": 32.0,
+   "end": 32.183,
+   "spk": "N"
+  },
+  {
+   "text": "I",
+   "start": 32.183,
+   "end": 32.292,
+   "spk": "N"
+  },
+  {
+   "text": "love",
+   "start": 32.292,
+   "end": 32.511,
+   "spk": "N"
+  },
+  {
+   "text": "you.",
+   "start": 32.511,
+   "end": 32.729,
+   "spk": "N"
+  },
+  {
+   "text": "Then",
+   "start": 36.7,
+   "end": 36.923,
+   "spk": "N"
+  },
+  {
+   "text": "one",
+   "start": 36.923,
+   "end": 37.108,
+   "spk": "N"
+  },
+  {
+   "text": "rainy",
+   "start": 37.108,
+   "end": 37.368,
+   "spk": "N"
+  },
+  {
+   "text": "night,",
+   "start": 37.368,
+   "end": 37.664,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 37.664,
+   "end": 37.85,
+   "spk": "N"
+  },
+  {
+   "text": "doctor",
+   "start": 37.85,
+   "end": 38.147,
+   "spk": "N"
+  },
+  {
+   "text": "said",
+   "start": 38.147,
+   "end": 38.369,
+   "spk": "N"
+  },
+  {
+   "text": "Grandpa",
+   "start": 38.369,
+   "end": 38.703,
+   "spk": "N"
+  },
+  {
+   "text": "didn't",
+   "start": 38.703,
+   "end": 39.0,
+   "spk": "N"
+  },
+  {
+   "text": "have",
+   "start": 39.0,
+   "end": 39.222,
+   "spk": "N"
+  },
+  {
+   "text": "much",
+   "start": 39.222,
+   "end": 39.445,
+   "spk": "N"
+  },
+  {
+   "text": "time",
+   "start": 39.445,
+   "end": 39.668,
+   "spk": "N"
+  },
+  {
+   "text": "left.",
+   "start": 39.668,
+   "end": 39.927,
+   "spk": "N"
+  },
+  {
+   "text": "But",
+   "start": 42.7,
+   "end": 42.913,
+   "spk": "N"
+  },
+  {
+   "text": "Theo",
+   "start": 42.913,
+   "end": 43.169,
+   "spk": "N"
+  },
+  {
+   "text": "had",
+   "start": 43.169,
+   "end": 43.382,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 43.382,
+   "end": 43.51,
+   "spk": "N"
+  },
+  {
+   "text": "secret.",
+   "start": 43.51,
+   "end": 43.894,
+   "spk": "N"
+  },
+  {
+   "text": "In",
+   "start": 44.144,
+   "end": 44.299,
+   "spk": "N"
+  },
+  {
+   "text": "Quietmoor,",
+   "start": 44.299,
+   "end": 44.766,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 44.766,
+   "end": 44.96,
+   "spk": "N"
+  },
+  {
+   "text": "words",
+   "start": 44.96,
+   "end": 45.232,
+   "spk": "N"
+  },
+  {
+   "text": "you",
+   "start": 45.232,
+   "end": 45.426,
+   "spk": "N"
+  },
+  {
+   "text": "don't",
+   "start": 45.426,
+   "end": 45.698,
+   "spk": "N"
+  },
+  {
+   "text": "use\u2026",
+   "start": 45.698,
+   "end": 45.932,
+   "spk": "N"
+  },
+  {
+   "text": "don't",
+   "start": 45.932,
+   "end": 46.204,
+   "spk": "N"
+  },
+  {
+   "text": "disappear.",
+   "start": 46.204,
+   "end": 46.67,
+   "spk": "N"
+  },
+  {
+   "text": "They",
+   "start": 46.97,
+   "end": 47.245,
+   "spk": "N"
+  },
+  {
+   "text": "add",
+   "start": 47.245,
+   "end": 47.475,
+   "spk": "N"
+  },
+  {
+   "text": "up.",
+   "start": 47.475,
+   "end": 47.704,
+   "spk": "N"
+  },
+  {
+   "text": "Theo",
+   "start": 52.2,
+   "end": 52.427,
+   "spk": "N"
+  },
+  {
+   "text": "ran",
+   "start": 52.427,
+   "end": 52.617,
+   "spk": "N"
+  },
+  {
+   "text": "through",
+   "start": 52.617,
+   "end": 52.958,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 52.958,
+   "end": 53.147,
+   "spk": "N"
+  },
+  {
+   "text": "rain.",
+   "start": 53.147,
+   "end": 53.412,
+   "spk": "N"
+  },
+  {
+   "text": "Grandpa,",
+   "start": 57.8,
+   "end": 58.178,
+   "spk": "T"
+  },
+  {
+   "text": "it's",
+   "start": 58.178,
+   "end": 58.404,
+   "spk": "T"
+  },
+  {
+   "text": "me.",
+   "start": 58.404,
+   "end": 58.593,
+   "spk": "T"
+  },
+  {
+   "text": "I",
+   "start": 58.593,
+   "end": 58.706,
+   "spk": "T"
+  },
+  {
+   "text": "saved",
+   "start": 58.706,
+   "end": 58.97,
+   "spk": "T"
+  },
+  {
+   "text": "all",
+   "start": 58.97,
+   "end": 59.159,
+   "spk": "T"
+  },
+  {
+   "text": "my",
+   "start": 59.159,
+   "end": 59.31,
+   "spk": "T"
+  },
+  {
+   "text": "words",
+   "start": 59.31,
+   "end": 59.574,
+   "spk": "T"
+  },
+  {
+   "text": "for",
+   "start": 59.574,
+   "end": 59.763,
+   "spk": "T"
+  },
+  {
+   "text": "you.",
+   "start": 59.763,
+   "end": 59.99,
+   "spk": "T"
+  },
+  {
+   "text": "And",
+   "start": 60.29,
+   "end": 60.491,
+   "spk": "N"
+  },
+  {
+   "text": "Theo",
+   "start": 60.491,
+   "end": 60.733,
+   "spk": "N"
+  },
+  {
+   "text": "talked",
+   "start": 60.733,
+   "end": 61.056,
+   "spk": "N"
+  },
+  {
+   "text": "all",
+   "start": 61.056,
+   "end": 61.258,
+   "spk": "N"
+  },
+  {
+   "text": "night.",
+   "start": 61.258,
+   "end": 61.58,
+   "spk": "N"
+  },
+  {
+   "text": "About",
+   "start": 61.78,
+   "end": 62.052,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 62.052,
+   "end": 62.245,
+   "spk": "N"
+  },
+  {
+   "text": "kite.",
+   "start": 62.245,
+   "end": 62.516,
+   "spk": "N"
+  },
+  {
+   "text": "The",
+   "start": 62.516,
+   "end": 62.71,
+   "spk": "N"
+  },
+  {
+   "text": "stars.",
+   "start": 62.71,
+   "end": 63.02,
+   "spk": "N"
+  },
+  {
+   "text": "Every",
+   "start": 63.02,
+   "end": 63.291,
+   "spk": "N"
+  },
+  {
+   "text": "single",
+   "start": 63.291,
+   "end": 63.601,
+   "spk": "N"
+  },
+  {
+   "text": "thing",
+   "start": 63.601,
+   "end": 63.872,
+   "spk": "N"
+  },
+  {
+   "text": "he",
+   "start": 63.872,
+   "end": 64.027,
+   "spk": "N"
+  },
+  {
+   "text": "never",
+   "start": 64.027,
+   "end": 64.298,
+   "spk": "N"
+  },
+  {
+   "text": "said.",
+   "start": 64.298,
+   "end": 64.569,
+   "spk": "N"
+  },
+  {
+   "text": "At",
+   "start": 69.7,
+   "end": 69.85,
+   "spk": "N"
+  },
+  {
+   "text": "sunrise,",
+   "start": 69.85,
+   "end": 70.225,
+   "spk": "N"
+  },
+  {
+   "text": "Grandpa",
+   "start": 70.225,
+   "end": 70.563,
+   "spk": "N"
+  },
+  {
+   "text": "had",
+   "start": 70.563,
+   "end": 70.75,
+   "spk": "N"
+  },
+  {
+   "text": "just",
+   "start": 70.75,
+   "end": 70.975,
+   "spk": "N"
+  },
+  {
+   "text": "three",
+   "start": 70.975,
+   "end": 71.238,
+   "spk": "N"
+  },
+  {
+   "text": "words",
+   "start": 71.238,
+   "end": 71.5,
+   "spk": "N"
+  },
+  {
+   "text": "left.",
+   "start": 71.5,
+   "end": 71.763,
+   "spk": "N"
+  },
+  {
+   "text": "Proud",
+   "start": 72.263,
+   "end": 72.902,
+   "spk": "G"
+  },
+  {
+   "text": "of",
+   "start": 72.902,
+   "end": 73.268,
+   "spk": "G"
+  },
+  {
+   "text": "you.",
+   "start": 73.268,
+   "end": 73.816,
+   "spk": "G"
+  },
+  {
+   "text": "Theo",
+   "start": 74.216,
+   "end": 74.451,
+   "spk": "N"
+  },
+  {
+   "text": "still",
+   "start": 74.451,
+   "end": 74.726,
+   "spk": "N"
+  },
+  {
+   "text": "had",
+   "start": 74.726,
+   "end": 74.923,
+   "spk": "N"
+  },
+  {
+   "text": "twelve",
+   "start": 74.923,
+   "end": 75.237,
+   "spk": "N"
+  },
+  {
+   "text": "words.",
+   "start": 75.237,
+   "end": 75.551,
+   "spk": "N"
+  },
+  {
+   "text": "But",
+   "start": 75.551,
+   "end": 75.748,
+   "spk": "N"
+  },
+  {
+   "text": "he",
+   "start": 75.748,
+   "end": 75.905,
+   "spk": "N"
+  },
+  {
+   "text": "answered",
+   "start": 75.905,
+   "end": 76.297,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 76.297,
+   "end": 76.494,
+   "spk": "N"
+  },
+  {
+   "text": "old",
+   "start": 76.494,
+   "end": 76.69,
+   "spk": "N"
+  },
+  {
+   "text": "way.",
+   "start": 76.69,
+   "end": 76.926,
+   "spk": "N"
+  },
+  {
+   "text": "Who",
+   "start": 79.8,
+   "end": 79.945,
+   "spk": "N"
+  },
+  {
+   "text": "would",
+   "start": 79.945,
+   "end": 80.148,
+   "spk": "N"
+  },
+  {
+   "text": "you",
+   "start": 80.148,
+   "end": 80.293,
+   "spk": "N"
+  },
+  {
+   "text": "save",
+   "start": 80.293,
+   "end": 80.467,
+   "spk": "N"
+  },
+  {
+   "text": "your",
+   "start": 80.467,
+   "end": 80.641,
+   "spk": "N"
+  },
+  {
+   "text": "words",
+   "start": 80.641,
+   "end": 80.844,
+   "spk": "N"
+  },
+  {
+   "text": "for?",
+   "start": 80.844,
+   "end": 81.019,
+   "spk": "N"
+  }
+ ],
+ "vo": {
+  "hook": {
+   "file": "audio/hook.wav",
+   "start": 0.15,
+   "dur": 2.447,
+   "spk": "N",
+   "scene": 1,
+   "text": "In this town, you can only say one hundred words a day."
+  },
+  "hands": {
+   "file": "audio/hands.wav",
+   "start": 4.2,
+   "dur": 3.406,
+   "spk": "N",
+   "scene": 2,
+   "text": "So in Quietmoor, people talk with their hands... with notes... with looks."
+  },
+  "dogs": {
+   "file": "audio/dogs.wav",
+   "start": 7.906,
+   "dur": 1.166,
+   "spk": "N",
+   "scene": 2,
+   "text": "Only the dogs are loud."
+  },
+  "theo": {
+   "file": "audio/theo.wav",
+   "start": 12.2,
+   "dur": 1.552,
+   "spk": "N",
+   "scene": 3,
+   "text": "But Theo never used his words."
+  },
+  "notonce": {
+   "file": "audio/notonce.wav",
+   "start": 13.952,
+   "dur": 2.388,
+   "spk": "N",
+   "scene": 3,
+   "text": "Not at school. Not at home. Not once, in a whole year."
+  },
+  "rex": {
+   "file": "audio/rex.wav",
+   "start": 19.7,
+   "dur": 1.98,
+   "spk": "R",
+   "scene": 4,
+   "text": "Hey, Silent Theo! Cat got your tongue?"
+  },
+  "smiled": {
+   "file": "audio/smiled.wav",
+   "start": 21.98,
+   "dur": 1.055,
+   "spk": "N",
+   "scene": 4,
+   "text": "Theo just smiled."
+  },
+  "visit": {
+   "file": "audio/visit.wav",
+   "start": 26.7,
+   "dur": 1.876,
+   "spk": "N",
+   "scene": 5,
+   "text": "Every afternoon, he visited his grandpa."
+  },
+  "tap": {
+   "file": "audio/tap.wav",
+   "start": 28.826,
+   "dur": 2.633,
+   "spk": "N",
+   "scene": 5,
+   "text": "They talked by tapping. One tap for yes. Two for no."
+  },
+  "three": {
+   "file": "audio/three.wav",
+   "start": 31.709,
+   "dur": 1.021,
+   "spk": "N",
+   "scene": 5,
+   "text": "Three, for I love you."
+  },
+  "doctor": {
+   "file": "audio/doctor.wav",
+   "start": 36.7,
+   "dur": 3.227,
+   "spk": "N",
+   "scene": 6,
+   "text": "Then one rainy night, the doctor said Grandpa didn't have much time left."
+  },
+  "secret": {
+   "file": "audio/secret.wav",
+   "start": 42.7,
+   "dur": 1.194,
+   "spk": "N",
+   "scene": 7,
+   "text": "But Theo had a secret."
+  },
+  "dont": {
+   "file": "audio/dont.wav",
+   "start": 44.144,
+   "dur": 2.526,
+   "spk": "N",
+   "scene": 7,
+   "text": "In Quietmoor, the words you don't use... don't disappear."
+  },
+  "addup": {
+   "file": "audio/addup.wav",
+   "start": 46.97,
+   "dur": 0.734,
+   "spk": "N",
+   "scene": 7,
+   "text": "They add up."
+  },
+  "ran": {
+   "file": "audio/ran.wav",
+   "start": 52.2,
+   "dur": 1.212,
+   "spk": "N",
+   "scene": 8,
+   "text": "Theo ran through the rain."
+  },
+  "itsme": {
+   "file": "audio/itsme.wav",
+   "start": 57.8,
+   "dur": 2.19,
+   "spk": "T",
+   "scene": 9,
+   "text": "Grandpa, it's me. I saved all my words for you."
+  },
+  "allnight": {
+   "file": "audio/allnight.wav",
+   "start": 60.29,
+   "dur": 1.291,
+   "spk": "N",
+   "scene": 9,
+   "text": "And Theo talked all night."
+  },
+  "everything": {
+   "file": "audio/everything.wav",
+   "start": 61.78,
+   "dur": 2.789,
+   "spk": "N",
+   "scene": 9,
+   "text": "About the kite. The stars. Every single thing he never said."
+  },
+  "sunrise": {
+   "file": "audio/sunrise.wav",
+   "start": 69.7,
+   "dur": 2.063,
+   "spk": "N",
+   "scene": 10,
+   "text": "At sunrise, Grandpa had just three words left."
+  },
+  "proud": {
+   "file": "audio/proud.wav",
+   "start": 72.263,
+   "dur": 1.553,
+   "spk": "G",
+   "scene": 10,
+   "text": "Proud of you."
+  },
+  "oldway": {
+   "file": "audio/oldway.wav",
+   "start": 74.216,
+   "dur": 2.71,
+   "spk": "N",
+   "scene": 10,
+   "text": "Theo still had twelve words. But he answered the old way."
+  },
+  "question": {
+   "file": "audio/question.wav",
+   "start": 79.8,
+   "dur": 1.219,
+   "spk": "N",
+   "scene": 11,
+   "text": "Who would you save your words for?"
+  }
+ },
+ "duration": 85.0
+}

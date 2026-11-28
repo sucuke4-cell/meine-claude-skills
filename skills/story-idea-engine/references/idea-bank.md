@@ -32,3 +32,4 @@ Format: title · symbol · twist · last line. Mark `[USED]` when made.
 29. **In This Town, Rain Only Falls on Sad People…** · personal cloud · the class clown has the biggest cloud; his friends hold umbrellas for him · "Who would you hold an umbrella for?"
 30. **In This Town, The Oldest Person Is a 9-Year-Old…** · age meter backwards · people age backwards; the girl must say goodbye to her baby great-grandma · "Would you want to live backwards?"
 [USED] In This Town, Every Smile Costs $1 (smile1, 2026-11-28)
+[USED] #2 In This Town, You Can Only Say 100 Words a Day (words1, 2026-11-28)
