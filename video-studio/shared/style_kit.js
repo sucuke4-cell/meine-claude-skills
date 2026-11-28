@@ -111,3 +111,13 @@ export function gradientMesh(id, t, colors = ['#ff7ab6', '#7a5cff', '#3fd0ff', '
   const p = (i, a) => `${50 + 35 * Math.sin(t * 0.4 + i * 1.7 + a)}% ${50 + 35 * Math.cos(t * 0.33 + i * 2.3)}%`;
   d.style.background = colors.map((c, i) => `radial-gradient(circle at ${p(i, 0)}, ${c} 0%, transparent 55%)`).join(',') + ', #1a1030';
 }
+
+// SPLIT-FLAP board above a character's head (x,y = screen px of the head top). On flipT the digits
+// rattle through random numbers for 0.45 s before landing. glow = CSS colour for a celebratory glow.
+export function flapAt(id, text, x, y, t, flipT = -99, { scale = 0.42, color = '#fff4d0', glow = null, show = 1 } = {}) {
+  const d = el(id, 'flap'); const f = t - flipT; const rattling = f >= 0 && f < 0.45;
+  const chars = [...String(text)];
+  Object.assign(d.style, { left: '0', right: 'auto', top: '0', width: 'auto', opacity: show, transformOrigin: '50% 100%',
+    transform: `translate(${x}px, ${y}px) translate(-50%, -100%) scale(${scale * (rattling ? 1.06 : 1)})`, filter: glow ? `drop-shadow(0 0 24px ${glow})` : 'none' });
+  d.innerHTML = chars.map((ch, i) => { const r = rattling ? String(Math.floor(Math.abs(Math.sin((t * 40 + i * 7) * 1.7)) * 10)) : ch; const sq = rattling ? 0.6 + 0.4 * Math.abs(Math.sin(t * 60 + i)) : 1; return `<b style="color:${color};transform:scaleY(${sq})">${/[0-9]/.test(ch) ? r : ch}</b>`; }).join('');
+}

@@ -1,0 +1,1075 @@
+{
+ "scenes": [
+  {
+   "id": 1,
+   "start": 0.0,
+   "end": 5.0
+  },
+  {
+   "id": 2,
+   "start": 5.0,
+   "end": 14.0
+  },
+  {
+   "id": 3,
+   "start": 14.0,
+   "end": 23.0
+  },
+  {
+   "id": 4,
+   "start": 23.0,
+   "end": 31.0
+  },
+  {
+   "id": 5,
+   "start": 31.0,
+   "end": 39.5
+  },
+  {
+   "id": 6,
+   "start": 39.5,
+   "end": 49.5
+  },
+  {
+   "id": 7,
+   "start": 49.5,
+   "end": 57.0
+  },
+  {
+   "id": 8,
+   "start": 57.0,
+   "end": 66.0
+  },
+  {
+   "id": 9,
+   "start": 66.0,
+   "end": 72.0
+  },
+  {
+   "id": 10,
+   "start": 72.0,
+   "end": 77.0
+  }
+ ],
+ "captions": [
+  {
+   "text": "In",
+   "start": 0.15,
+   "end": 0.294,
+   "spk": "N"
+  },
+  {
+   "text": "this",
+   "start": 0.294,
+   "end": 0.51,
+   "spk": "N"
+  },
+  {
+   "text": "town,",
+   "start": 0.51,
+   "end": 0.761,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 0.761,
+   "end": 0.869,
+   "spk": "N"
+  },
+  {
+   "text": "counter",
+   "start": 0.869,
+   "end": 1.193,
+   "spk": "N"
+  },
+  {
+   "text": "shows",
+   "start": 1.193,
+   "end": 1.444,
+   "spk": "N"
+  },
+  {
+   "text": "how",
+   "start": 1.444,
+   "end": 1.624,
+   "spk": "N"
+  },
+  {
+   "text": "many",
+   "start": 1.624,
+   "end": 1.84,
+   "spk": "N"
+  },
+  {
+   "text": "days",
+   "start": 1.84,
+   "end": 2.056,
+   "spk": "N"
+  },
+  {
+   "text": "until",
+   "start": 2.056,
+   "end": 2.307,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 2.307,
+   "end": 2.487,
+   "spk": "N"
+  },
+  {
+   "text": "best",
+   "start": 2.487,
+   "end": 2.703,
+   "spk": "N"
+  },
+  {
+   "text": "day",
+   "start": 2.703,
+   "end": 2.883,
+   "spk": "N"
+  },
+  {
+   "text": "of",
+   "start": 2.883,
+   "end": 3.027,
+   "spk": "N"
+  },
+  {
+   "text": "your",
+   "start": 3.027,
+   "end": 3.242,
+   "spk": "N"
+  },
+  {
+   "text": "life.",
+   "start": 3.242,
+   "end": 3.494,
+   "spk": "N"
+  },
+  {
+   "text": "People",
+   "start": 5.2,
+   "end": 5.518,
+   "spk": "N"
+  },
+  {
+   "text": "plan",
+   "start": 5.518,
+   "end": 5.757,
+   "spk": "N"
+  },
+  {
+   "text": "everything",
+   "start": 5.757,
+   "end": 6.235,
+   "spk": "N"
+  },
+  {
+   "text": "around",
+   "start": 6.235,
+   "end": 6.553,
+   "spk": "N"
+  },
+  {
+   "text": "it.",
+   "start": 6.553,
+   "end": 6.752,
+   "spk": "N"
+  },
+  {
+   "text": "And",
+   "start": 7.002,
+   "end": 7.187,
+   "spk": "N"
+  },
+  {
+   "text": "when",
+   "start": 7.187,
+   "end": 7.409,
+   "spk": "N"
+  },
+  {
+   "text": "someone's",
+   "start": 7.409,
+   "end": 7.816,
+   "spk": "N"
+  },
+  {
+   "text": "counter",
+   "start": 7.816,
+   "end": 8.149,
+   "spk": "N"
+  },
+  {
+   "text": "hits",
+   "start": 8.149,
+   "end": 8.371,
+   "spk": "N"
+  },
+  {
+   "text": "zero\u2026",
+   "start": 8.371,
+   "end": 8.63,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 8.63,
+   "end": 8.815,
+   "spk": "N"
+  },
+  {
+   "text": "whole",
+   "start": 8.815,
+   "end": 9.073,
+   "spk": "N"
+  },
+  {
+   "text": "street",
+   "start": 9.073,
+   "end": 9.369,
+   "spk": "N"
+  },
+  {
+   "text": "celebrates.",
+   "start": 9.369,
+   "end": 9.85,
+   "spk": "N"
+  },
+  {
+   "text": "Nico's",
+   "start": 14.2,
+   "end": 14.534,
+   "spk": "N"
+  },
+  {
+   "text": "counter",
+   "start": 14.534,
+   "end": 14.909,
+   "spk": "N"
+  },
+  {
+   "text": "had",
+   "start": 14.909,
+   "end": 15.117,
+   "spk": "N"
+  },
+  {
+   "text": "always",
+   "start": 15.117,
+   "end": 15.451,
+   "spk": "N"
+  },
+  {
+   "text": "said",
+   "start": 15.451,
+   "end": 15.701,
+   "spk": "N"
+  },
+  {
+   "text": "zero.",
+   "start": 15.701,
+   "end": 15.993,
+   "spk": "N"
+  },
+  {
+   "text": "Zero?",
+   "start": 16.243,
+   "end": 16.538,
+   "spk": "W"
+  },
+  {
+   "text": "So",
+   "start": 16.538,
+   "end": 16.707,
+   "spk": "W"
+  },
+  {
+   "text": "your",
+   "start": 16.707,
+   "end": 16.96,
+   "spk": "W"
+  },
+  {
+   "text": "best",
+   "start": 16.96,
+   "end": 17.213,
+   "spk": "W"
+  },
+  {
+   "text": "day\u2026",
+   "start": 17.213,
+   "end": 17.465,
+   "spk": "W"
+  },
+  {
+   "text": "already",
+   "start": 17.465,
+   "end": 17.845,
+   "spk": "W"
+  },
+  {
+   "text": "happened?",
+   "start": 17.845,
+   "end": 18.309,
+   "spk": "W"
+  },
+  {
+   "text": "Nico",
+   "start": 18.559,
+   "end": 18.783,
+   "spk": "N"
+  },
+  {
+   "text": "was",
+   "start": 18.783,
+   "end": 18.969,
+   "spk": "N"
+  },
+  {
+   "text": "scared",
+   "start": 18.969,
+   "end": 19.268,
+   "spk": "N"
+  },
+  {
+   "text": "it",
+   "start": 19.268,
+   "end": 19.417,
+   "spk": "N"
+  },
+  {
+   "text": "was",
+   "start": 19.417,
+   "end": 19.603,
+   "spk": "N"
+  },
+  {
+   "text": "true.",
+   "start": 19.603,
+   "end": 19.865,
+   "spk": "N"
+  },
+  {
+   "text": "He",
+   "start": 23.2,
+   "end": 23.367,
+   "spk": "N"
+  },
+  {
+   "text": "won",
+   "start": 23.367,
+   "end": 23.575,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 23.575,
+   "end": 23.783,
+   "spk": "N"
+  },
+  {
+   "text": "race.",
+   "start": 23.783,
+   "end": 24.074,
+   "spk": "N"
+  },
+  {
+   "text": "Still",
+   "start": 24.074,
+   "end": 24.366,
+   "spk": "N"
+  },
+  {
+   "text": "zero.",
+   "start": 24.366,
+   "end": 24.657,
+   "spk": "N"
+  },
+  {
+   "text": "He",
+   "start": 24.957,
+   "end": 25.125,
+   "spk": "N"
+  },
+  {
+   "text": "got",
+   "start": 25.125,
+   "end": 25.335,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 25.335,
+   "end": 25.461,
+   "spk": "N"
+  },
+  {
+   "text": "puppy.",
+   "start": 25.461,
+   "end": 25.797,
+   "spk": "N"
+  },
+  {
+   "text": "Still",
+   "start": 25.797,
+   "end": 26.091,
+   "spk": "N"
+  },
+  {
+   "text": "zero.",
+   "start": 26.091,
+   "end": 26.385,
+   "spk": "N"
+  },
+  {
+   "text": "Dad\u2026",
+   "start": 31.3,
+   "end": 31.525,
+   "spk": "K"
+  },
+  {
+   "text": "what",
+   "start": 31.525,
+   "end": 31.751,
+   "spk": "K"
+  },
+  {
+   "text": "if",
+   "start": 31.751,
+   "end": 31.901,
+   "spk": "K"
+  },
+  {
+   "text": "my",
+   "start": 31.901,
+   "end": 32.052,
+   "spk": "K"
+  },
+  {
+   "text": "best",
+   "start": 32.052,
+   "end": 32.277,
+   "spk": "K"
+  },
+  {
+   "text": "day",
+   "start": 32.277,
+   "end": 32.465,
+   "spk": "K"
+  },
+  {
+   "text": "is",
+   "start": 32.465,
+   "end": 32.615,
+   "spk": "K"
+  },
+  {
+   "text": "already",
+   "start": 32.615,
+   "end": 32.954,
+   "spk": "K"
+  },
+  {
+   "text": "over?",
+   "start": 32.954,
+   "end": 33.217,
+   "spk": "K"
+  },
+  {
+   "text": "His",
+   "start": 33.617,
+   "end": 33.82,
+   "spk": "N"
+  },
+  {
+   "text": "dad",
+   "start": 33.82,
+   "end": 34.023,
+   "spk": "N"
+  },
+  {
+   "text": "didn't",
+   "start": 34.023,
+   "end": 34.347,
+   "spk": "N"
+  },
+  {
+   "text": "answer.",
+   "start": 34.347,
+   "end": 34.713,
+   "spk": "N"
+  },
+  {
+   "text": "He",
+   "start": 34.713,
+   "end": 34.875,
+   "spk": "N"
+  },
+  {
+   "text": "found",
+   "start": 34.875,
+   "end": 35.159,
+   "spk": "N"
+  },
+  {
+   "text": "an",
+   "start": 35.159,
+   "end": 35.322,
+   "spk": "N"
+  },
+  {
+   "text": "old",
+   "start": 35.322,
+   "end": 35.525,
+   "spk": "N"
+  },
+  {
+   "text": "tape",
+   "start": 35.525,
+   "end": 35.768,
+   "spk": "N"
+  },
+  {
+   "text": "instead.",
+   "start": 35.768,
+   "end": 36.174,
+   "spk": "N"
+  },
+  {
+   "text": "Ten",
+   "start": 39.8,
+   "end": 39.988,
+   "spk": "N"
+  },
+  {
+   "text": "years",
+   "start": 39.988,
+   "end": 40.252,
+   "spk": "N"
+  },
+  {
+   "text": "ago,",
+   "start": 40.252,
+   "end": 40.478,
+   "spk": "N"
+  },
+  {
+   "text": "Sam",
+   "start": 40.478,
+   "end": 40.667,
+   "spk": "N"
+  },
+  {
+   "text": "walked",
+   "start": 40.667,
+   "end": 40.968,
+   "spk": "N"
+  },
+  {
+   "text": "into",
+   "start": 40.968,
+   "end": 41.194,
+   "spk": "N"
+  },
+  {
+   "text": "an",
+   "start": 41.194,
+   "end": 41.345,
+   "spk": "N"
+  },
+  {
+   "text": "office\u2026",
+   "start": 41.345,
+   "end": 41.684,
+   "spk": "N"
+  },
+  {
+   "text": "and",
+   "start": 41.984,
+   "end": 42.177,
+   "spk": "N"
+  },
+  {
+   "text": "came",
+   "start": 42.177,
+   "end": 42.41,
+   "spk": "N"
+  },
+  {
+   "text": "out",
+   "start": 42.41,
+   "end": 42.603,
+   "spk": "N"
+  },
+  {
+   "text": "holding",
+   "start": 42.603,
+   "end": 42.952,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 42.952,
+   "end": 43.068,
+   "spk": "N"
+  },
+  {
+   "text": "baby",
+   "start": 43.068,
+   "end": 43.3,
+   "spk": "N"
+  },
+  {
+   "text": "boy.",
+   "start": 43.3,
+   "end": 43.532,
+   "spk": "N"
+  },
+  {
+   "text": "Hi,",
+   "start": 43.932,
+   "end": 44.223,
+   "spk": "S"
+  },
+  {
+   "text": "buddy.",
+   "start": 44.223,
+   "end": 44.689,
+   "spk": "S"
+  },
+  {
+   "text": "I'm",
+   "start": 44.689,
+   "end": 44.981,
+   "spk": "S"
+  },
+  {
+   "text": "your",
+   "start": 44.981,
+   "end": 45.33,
+   "spk": "S"
+  },
+  {
+   "text": "dad.",
+   "start": 45.33,
+   "end": 45.68,
+   "spk": "S"
+  },
+  {
+   "text": "That",
+   "start": 49.7,
+   "end": 49.918,
+   "spk": "N"
+  },
+  {
+   "text": "was",
+   "start": 49.918,
+   "end": 50.099,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 50.099,
+   "end": 50.28,
+   "spk": "N"
+  },
+  {
+   "text": "day",
+   "start": 50.28,
+   "end": 50.462,
+   "spk": "N"
+  },
+  {
+   "text": "Sam's",
+   "start": 50.462,
+   "end": 50.715,
+   "spk": "N"
+  },
+  {
+   "text": "counter",
+   "start": 50.715,
+   "end": 51.042,
+   "spk": "N"
+  },
+  {
+   "text": "hit",
+   "start": 51.042,
+   "end": 51.223,
+   "spk": "N"
+  },
+  {
+   "text": "zero.",
+   "start": 51.223,
+   "end": 51.477,
+   "spk": "N"
+  },
+  {
+   "text": "And",
+   "start": 51.777,
+   "end": 51.983,
+   "spk": "N"
+  },
+  {
+   "text": "it",
+   "start": 51.983,
+   "end": 52.148,
+   "spk": "N"
+  },
+  {
+   "text": "never",
+   "start": 52.148,
+   "end": 52.436,
+   "spk": "N"
+  },
+  {
+   "text": "moved",
+   "start": 52.436,
+   "end": 52.724,
+   "spk": "N"
+  },
+  {
+   "text": "again.",
+   "start": 52.724,
+   "end": 53.054,
+   "spk": "N"
+  },
+  {
+   "text": "Your",
+   "start": 57.3,
+   "end": 57.634,
+   "spk": "S"
+  },
+  {
+   "text": "counter",
+   "start": 57.634,
+   "end": 58.135,
+   "spk": "S"
+  },
+  {
+   "text": "isn't",
+   "start": 58.135,
+   "end": 58.525,
+   "spk": "S"
+  },
+  {
+   "text": "broken,",
+   "start": 58.525,
+   "end": 59.026,
+   "spk": "S"
+  },
+  {
+   "text": "Nico.",
+   "start": 59.026,
+   "end": 59.416,
+   "spk": "S"
+  },
+  {
+   "text": "It's",
+   "start": 59.716,
+   "end": 60.045,
+   "spk": "S"
+  },
+  {
+   "text": "zero",
+   "start": 60.045,
+   "end": 60.375,
+   "spk": "S"
+  },
+  {
+   "text": "because",
+   "start": 60.375,
+   "end": 60.868,
+   "spk": "S"
+  },
+  {
+   "text": "every",
+   "start": 60.868,
+   "end": 61.253,
+   "spk": "S"
+  },
+  {
+   "text": "day",
+   "start": 61.253,
+   "end": 61.527,
+   "spk": "S"
+  },
+  {
+   "text": "since\u2026",
+   "start": 61.527,
+   "end": 61.966,
+   "spk": "S"
+  },
+  {
+   "text": "has",
+   "start": 61.966,
+   "end": 62.24,
+   "spk": "S"
+  },
+  {
+   "text": "been",
+   "start": 62.24,
+   "end": 62.57,
+   "spk": "S"
+  },
+  {
+   "text": "the",
+   "start": 62.57,
+   "end": 62.844,
+   "spk": "S"
+  },
+  {
+   "text": "best",
+   "start": 62.844,
+   "end": 63.173,
+   "spk": "S"
+  },
+  {
+   "text": "one.",
+   "start": 63.173,
+   "end": 63.503,
+   "spk": "S"
+  },
+  {
+   "text": "Nico's",
+   "start": 66.3,
+   "end": 66.642,
+   "spk": "N"
+  },
+  {
+   "text": "counter",
+   "start": 66.642,
+   "end": 67.027,
+   "spk": "N"
+  },
+  {
+   "text": "still",
+   "start": 67.027,
+   "end": 67.327,
+   "spk": "N"
+  },
+  {
+   "text": "says",
+   "start": 67.327,
+   "end": 67.583,
+   "spk": "N"
+  },
+  {
+   "text": "zero.",
+   "start": 67.583,
+   "end": 67.883,
+   "spk": "N"
+  },
+  {
+   "text": "He",
+   "start": 67.883,
+   "end": 68.054,
+   "spk": "N"
+  },
+  {
+   "text": "doesn't",
+   "start": 68.054,
+   "end": 68.439,
+   "spk": "N"
+  },
+  {
+   "text": "mind",
+   "start": 68.439,
+   "end": 68.695,
+   "spk": "N"
+  },
+  {
+   "text": "anymore.",
+   "start": 68.695,
+   "end": 69.123,
+   "spk": "N"
+  },
+  {
+   "text": "What",
+   "start": 72.3,
+   "end": 72.497,
+   "spk": "N"
+  },
+  {
+   "text": "would",
+   "start": 72.497,
+   "end": 72.726,
+   "spk": "N"
+  },
+  {
+   "text": "your",
+   "start": 72.726,
+   "end": 72.923,
+   "spk": "N"
+  },
+  {
+   "text": "counter",
+   "start": 72.923,
+   "end": 73.218,
+   "spk": "N"
+  },
+  {
+   "text": "say?",
+   "start": 73.218,
+   "end": 73.415,
+   "spk": "N"
+  }
+ ],
+ "vo": {
+  "hook": {
+   "file": "audio/hook.wav",
+   "start": 0.15,
+   "dur": 3.344,
+   "spk": "N",
+   "scene": 1,
+   "text": "In this town, a counter shows how many days until the best day of your life."
+  },
+  "plan": {
+   "file": "audio/plan.wav",
+   "start": 5.2,
+   "dur": 1.552,
+   "spk": "N",
+   "scene": 2,
+   "text": "People plan everything around it."
+  },
+  "zero": {
+   "file": "audio/zero.wav",
+   "start": 7.002,
+   "dur": 2.848,
+   "spk": "N",
+   "scene": 2,
+   "text": "And when someone's counter hits zero... the whole street celebrates."
+  },
+  "always": {
+   "file": "audio/always.wav",
+   "start": 14.2,
+   "dur": 1.793,
+   "spk": "N",
+   "scene": 3,
+   "text": "Nico's counter had always said zero."
+  },
+  "already": {
+   "file": "audio/already.wav",
+   "start": 16.243,
+   "dur": 2.066,
+   "spk": "W",
+   "scene": 3,
+   "text": "Zero? So your best day... already happened?"
+  },
+  "scared": {
+   "file": "audio/scared.wav",
+   "start": 18.559,
+   "dur": 1.306,
+   "spk": "N",
+   "scene": 3,
+   "text": "Nico was scared it was true."
+  },
+  "race": {
+   "file": "audio/race.wav",
+   "start": 23.2,
+   "dur": 1.457,
+   "spk": "N",
+   "scene": 4,
+   "text": "He won the race. Still zero."
+  },
+  "puppy": {
+   "file": "audio/puppy.wav",
+   "start": 24.957,
+   "dur": 1.428,
+   "spk": "N",
+   "scene": 4,
+   "text": "He got a puppy. Still zero."
+  },
+  "over": {
+   "file": "audio/over.wav",
+   "start": 31.3,
+   "dur": 1.917,
+   "spk": "K",
+   "scene": 5,
+   "text": "Dad... what if my best day is already over?"
+  },
+  "tape": {
+   "file": "audio/tape.wav",
+   "start": 33.617,
+   "dur": 2.558,
+   "spk": "N",
+   "scene": 5,
+   "text": "His dad didn't answer. He found an old tape instead."
+  },
+  "office": {
+   "file": "audio/office.wav",
+   "start": 39.8,
+   "dur": 1.884,
+   "spk": "N",
+   "scene": 6,
+   "text": "Ten years ago, Sam walked into an office..."
+  },
+  "baby": {
+   "file": "audio/baby.wav",
+   "start": 41.984,
+   "dur": 1.548,
+   "spk": "N",
+   "scene": 6,
+   "text": "and came out holding a baby boy."
+  },
+  "buddy": {
+   "file": "audio/buddy.wav",
+   "start": 43.932,
+   "dur": 1.748,
+   "spk": "S",
+   "scene": 6,
+   "text": "Hi, buddy. I'm your dad."
+  },
+  "hitzero": {
+   "file": "audio/hitzero.wav",
+   "start": 49.7,
+   "dur": 1.777,
+   "spk": "N",
+   "scene": 7,
+   "text": "That was the day Sam's counter hit zero."
+  },
+  "never": {
+   "file": "audio/never.wav",
+   "start": 51.777,
+   "dur": 1.277,
+   "spk": "N",
+   "scene": 7,
+   "text": "And it never moved again."
+  },
+  "broken": {
+   "file": "audio/broken.wav",
+   "start": 57.3,
+   "dur": 2.116,
+   "spk": "S",
+   "scene": 8,
+   "text": "Your counter isn't broken, Nico."
+  },
+  "since": {
+   "file": "audio/since.wav",
+   "start": 59.716,
+   "dur": 3.787,
+   "spk": "S",
+   "scene": 8,
+   "text": "It's zero because every day since... has been the best one."
+  },
+  "mind": {
+   "file": "audio/mind.wav",
+   "start": 66.3,
+   "dur": 2.823,
+   "spk": "N",
+   "scene": 9,
+   "text": "Nico's counter still says zero. He doesn't mind anymore."
+  },
+  "question": {
+   "file": "audio/question.wav",
+   "start": 72.3,
+   "dur": 1.115,
+   "spk": "N",
+   "scene": 10,
+   "text": "What would your counter say?"
+  }
+ },
+ "duration": 77.0
+}

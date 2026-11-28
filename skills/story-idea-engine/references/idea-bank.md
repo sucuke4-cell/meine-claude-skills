@@ -33,3 +33,4 @@ Format: title · symbol · twist · last line. Mark `[USED]` when made.
 30. **In This Town, The Oldest Person Is a 9-Year-Old…** · age meter backwards · people age backwards; the girl must say goodbye to her baby great-grandma · "Would you want to live backwards?"
 [USED] In This Town, Every Smile Costs $1 (smile1, 2026-11-28)
 [USED] #2 In This Town, You Can Only Say 100 Words a Day (words1, 2026-11-28)
+[USED] #18 Countdown to Your Best Day (bestday1, 2026-11-28)
