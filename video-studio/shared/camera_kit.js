@@ -32,3 +32,43 @@ export const MOOD_COLOR = {
 
 // dip-to-black / crossfade amount around a cut at time tc (use for time jumps and chapter changes)
 export function dip(t, tc, half = 0.18) { const d = Math.abs(t - tc); return d > half ? 0 : 1 - d / half; }
+
+// ===== From the measured "In this town" playbooks (Heyo-freach / claude-animated-shorts, MIT) =====
+// SAFE CAMERA: keep the camera out of walls, trees, props and people. Ray from the subject's head to the camera;
+// if something solid is in between, try other angles around the subject (35°, 70°, 110°, opposite side), else pull in.
+// Mark meshes that must NOT block with obj.userData.noBlock = true (sky, ground, particles, the subject itself).
+const _ray = new THREE.Raycaster();
+export function safeCam(scene, head, cam, o = {}) {
+  const tries = [0, 35, -35, 70, -70, 110, -110, 180].map(d => d * Math.PI / 180);
+  const blockers = o.blockers || collectBlockers(scene);
+  const off = cam.clone().sub(head); const dist = off.length();
+  for (const a of tries) {
+    const p = off.clone().applyAxisAngle(new THREE.Vector3(0, 1, 0), a); const c = head.clone().add(p);
+    _ray.set(head, p.clone().normalize()); _ray.far = dist; const hit = _ray.intersectObjects(blockers, false)[0];
+    if (!hit) return { cam: c, angle: a, pulled: false };
+  }
+  _ray.set(head, off.clone().normalize()); _ray.far = dist; const hit = _ray.intersectObjects(blockers, false)[0];
+  const d = hit ? Math.max(o.minDist ?? 1.2, hit.distance - 0.35) : dist; return { cam: head.clone().addScaledVector(off.normalize(), d), angle: 0, pulled: true };
+}
+let _blockCache = null;
+export function collectBlockers(scene, refresh = false) {
+  if (_blockCache && !refresh) return _blockCache; const list = [];
+  scene.traverse(o => { if (!o.isMesh || !o.visible) return; let n = o; while (n) { if (n.userData && n.userData.noBlock) return; n = n.parent; }
+    if (o.geometry && o.geometry.type === 'PlaneGeometry') return; if (o.material && o.material.transparent && o.material.opacity < 0.6) return; list.push(o); });
+  return (_blockCache = list);
+}
+// IMPACT KICK: camera shake that flips sign every frame and decays over ~7 frames (30 fps) — punches, slams, falls
+export function kick(t, t0, amt = 0.08) { const d = t - t0; if (d < 0 || d > 0.25) return new THREE.Vector3(); const f = Math.floor(d * 30); const k = amt * (1 - f / 7.5); return new THREE.Vector3((f % 2 ? -1 : 1) * k, (f % 2 ? 1 : -1) * k * 0.6, 0); }
+// CREEP: a hold never sits still — push in 0.15–0.35 % per frame (multiply the camera→subject distance)
+export const creep = (t, t0, perFrame = 0.0025) => Math.max(0.6, 1 - Math.max(0, t - t0) * 30 * perFrame);
+// STATIONS: one framing per sentence, glide between them (Catmull-Rom position, look-AT point blended, never the direction)
+// stations: [{ t, cam: Vector3, look: Vector3, fov }]; glide = seconds of travel before each station's time
+export function stations(t, list, glide = 0.8) {
+  let i = list.findIndex(s => s.t > t); if (i === -1) i = list.length; const cur = list[Math.max(0, i - 1)], nxt = list[i];
+  if (!nxt || t < nxt.t - glide) return { cam: cur.cam.clone(), look: cur.look.clone(), fov: cur.fov ?? 55 };
+  const u = ease((t - (nxt.t - glide)) / glide); const p0 = list[Math.max(0, i - 2)].cam, p3 = (list[i + 1] || nxt).cam;
+  const cr = (a, b, c, d, u) => { const u2 = u * u, u3 = u2 * u; return new THREE.Vector3().addScaledVector(b, 2).addScaledVector(c.clone().sub(a), u).addScaledVector(a.clone().multiplyScalar(2).sub(b.clone().multiplyScalar(5)).add(c.clone().multiplyScalar(4)).sub(d), u2).addScaledVector(a.clone().negate().add(b.clone().multiplyScalar(3)).sub(c.clone().multiplyScalar(3)).add(d), u3).multiplyScalar(0.5); };
+  return { cam: cr(p0, cur.cam, nxt.cam, p3, u), look: cur.look.clone().lerp(nxt.look, u), fov: (cur.fov ?? 55) + ((nxt.fov ?? 55) - (cur.fov ?? 55)) * u };
+}
+// PLAYER CAMERA (the measured default of viral town shorts): wide lens, above head height, looking down, place + people in frame
+export function playerCam(subject, yaw, o = {}) { const d = o.dist ?? 12, h = o.height ?? 9; const c = subject.clone().add(new THREE.Vector3(Math.sin(yaw) * d, h, Math.cos(yaw) * d)); return { cam: c, look: subject.clone().add(new THREE.Vector3(0, o.lookY ?? 1.5, 0)), fov: o.fov ?? 60 }; }

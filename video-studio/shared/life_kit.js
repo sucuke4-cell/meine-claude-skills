@@ -121,3 +121,38 @@ export function butterflies(count = 4, center = v3(0, 1.5, 0), r = 2, color = 0x
 }
 // one call to update everything in a list
 export function updateAll(list, t) { for (const o of list) o.userData.update && o.userData.update(t); }
+
+// AURORA curtains in the night sky (wonder, magic, the "impossible" rule at night). Big curved ribbons with an additive shader.
+export function aurora(center = v3(0, 0, -200), o = {}) {
+  const g = new THREE.Group(); const mat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
+    uniforms: { time: { value: 0 }, c1: { value: new THREE.Color(o.c1 ?? 0x3affb0) }, c2: { value: new THREE.Color(o.c2 ?? 0x8a5aff) } },
+    vertexShader: `varying vec2 vUv; uniform float time; void main(){ vUv = uv; vec3 p = position; p.z += sin(p.x * 0.02 + time * 0.4) * 30.0; gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0); }`,
+    fragmentShader: `varying vec2 vUv; uniform float time; uniform vec3 c1; uniform vec3 c2;
+      void main(){ float rays = 0.5 + 0.5 * sin(vUv.x * 90.0 + sin(vUv.x * 7.0 + time) * 4.0); float fall = smoothstep(0.0, 0.25, vUv.y) * (1.0 - smoothstep(0.35, 1.0, vUv.y));
+        vec3 col = mix(c1, c2, vUv.y); gl_FragColor = vec4(col * rays * fall * 0.55, 1.0); }` });
+  for (let i = 0; i < 3; i++) { const m = new THREE.Mesh(new THREE.PlaneGeometry(o.width ?? 700, o.height ?? 160, 80, 1), mat); m.position.set(center.x + (i - 1) * 60, center.y + (o.y ?? 120) + i * 20, center.z - i * 40); m.rotation.y = (i - 1) * 0.25; m.userData.noBlock = true; g.add(m); }
+  g.userData.update = t => { mat.uniforms.time.value = t; }; return g;
+}
+// RIBBON TRAIL: a glowing ribbon following a moving point (magic, a thrown object, a flying light). pathFn(t) → Vector3
+export function ribbon(pathFn, o = {}) {
+  const N = o.segments ?? 40, len = o.length ?? 0.8, w = o.width ?? 0.15; const geo = new THREE.BufferGeometry(); const pos = new Float32Array(N * 2 * 3); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  const alpha = new Float32Array(N * 2); for (let i = 0; i < N; i++) alpha[i * 2] = alpha[i * 2 + 1] = 1 - i / N; geo.setAttribute('alpha', new THREE.BufferAttribute(alpha, 1));
+  const idx = []; for (let i = 0; i < N - 1; i++) { const a = i * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); } geo.setIndex(idx);
+  const mat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, uniforms: { col: { value: new THREE.Color(o.color ?? 0xffd24a) } },
+    vertexShader: `attribute float alpha; varying float vA; void main(){ vA = alpha; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+    fragmentShader: `uniform vec3 col; varying float vA; void main(){ gl_FragColor = vec4(col * 1.6 * vA, 1.0); }` });
+  const mesh = new THREE.Mesh(geo, mat); mesh.frustumCulled = false; mesh.userData.noBlock = true;
+  mesh.userData.update = t => { for (let i = 0; i < N; i++) { const p = pathFn(t - (i / N) * len), q = pathFn(t - (i / N) * len - 0.01); const d = p.clone().sub(q).normalize(); const side = new THREE.Vector3(-d.z, 0.4, d.x).normalize().multiplyScalar(w * (1 - i / N));
+    pos.set([p.x + side.x, p.y + side.y, p.z + side.z], i * 6); pos.set([p.x - side.x, p.y - side.y, p.z - side.z], i * 6 + 3); } geo.attributes.position.needsUpdate = true; };
+  return mesh;
+}
+// FLOW FIELD / MAGNETIC DOTS: many glowing points streaming along a smooth noise field toward an optional attractor (energy, wishes, a rule "flowing")
+export function flowDots(count = 300, area, o = {}) {
+  const geo = new THREE.BufferGeometry(); const pos = new Float32Array(count * 3); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  const pts = new THREE.Points(geo, new THREE.PointsMaterial({ color: o.color ?? 0x8ae0ff, size: o.size ?? 0.08, transparent: true, opacity: 0.85, depthWrite: false, blending: THREE.AdditiveBlending }));
+  pts.frustumCulled = false; pts.userData.noBlock = true; const A = o.attract;
+  pts.userData.update = t => { for (let i = 0; i < count; i++) { const life = ((t * 0.25 + hash(i)) % 1); let x = area.x0 + hash(i * 3) * (area.x1 - area.x0), y = area.y0 + hash(i * 5) * (area.y1 - area.y0), z = area.z0 + hash(i * 7) * (area.z1 - area.z0);
+    for (let s = 0; s < 6; s++) { const a = noise1(x * 0.3 + t * 0.2, z * 0.3) * 3; x += Math.cos(a) * life * 0.6; z += Math.sin(a) * life * 0.6; y += noise1(x, i) * life * 0.15; }
+    if (A) { const k = life * life * (o.pull ?? 0.8); x += (A.x - x) * k; y += (A.y - y) * k; z += (A.z - z) * k; } pos.set([x, y, z], i * 3); } geo.attributes.position.needsUpdate = true; };
+  return pts;
+}

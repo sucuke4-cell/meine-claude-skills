@@ -1,0 +1,40 @@
+// Demo: big procedural world (city_kit) + style passes and overlays (style_kit) + motion/life kits.
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { makeBlockAvatar, setBlockFace } from '../../shared/avatars_block.js';
+import { v3, setupRenderer, setupComposer, makeSky, cloudField, contactShadow } from '../../shared/world_kit.js';
+import { makeWorld } from '../../shared/city_kit.js';
+import { addStylePass, splitFlap, kineticTitle, card, hideOverlays, wireReveal, cardFlip } from '../../shared/style_kit.js';
+import { idle, walk, applyBlock, faceFrame, E, camBreath, take, addPose } from '../../shared/motion_kit.js';
+import { birds, updateAll, aurora, ribbon, flowDots } from '../../shared/life_kit.js';
+import { initHUD, popWord, sticker } from '../../shared/hud_kit.js';
+import { safeCam } from '../../shared/camera_kit.js';
+const W = 1080, H = 1920; const renderer = setupRenderer(W, H); const scene = new THREE.Scene();
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.3;
+const camera = new THREE.PerspectiveCamera(50, W / H, 0.1, 1500); const { composer, bloom } = setupComposer(renderer, scene, camera, W, H); const style = addStylePass(composer, W, H);
+const hemi = new THREE.HemisphereLight(0xe0f0ff, 0x4a5a3a, 1.25); scene.add(hemi); const sun = new THREE.DirectionalLight(0xfff0d8, 2.5); sun.position.set(60, 90, 50); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -40, right: 40, top: 40, bottom: -40, far: 300 }); scene.add(sun, sun.target);
+const sky = makeSky(0x5ab0f0, 0xe8f4ff, 1200); scene.add(sky); const clouds = cloudField(16, 600, 90, 3); scene.add(clouds);
+scene.fog = new THREE.Fog(0xd8e8f4, 120, 900);
+const world = makeWorld({ center: v3(0, 0, 0), radius: 190, style: 'town', seed: 7, clear: [] }); scene.add(world.group);
+const fl = birds(9, v3(0, 40, -40), 30, 2); scene.add(fl);
+initHUD();
+const kid = makeBlockAvatar({ seed: 1, scale: 0.46, skin: 0xc68642, shirt: 'tee', color: 0xff7a3a, stripe: 0xffffff, pants: 0x3a4a6a, shoes: 0xf0f0f0, hair: { style: 'curly', color: 0x2a1a10 } }); kid.add(contactShadow(1.7 / 0.46)); scene.add(kid);
+const SEG = [[0, 1.4, 'ink', 'INK OUTLINES'], [1.4, 2.8, 'cel', 'CEL-SHADED'], [2.8, 4.2, 'chalk', 'CHALKBOARD'], [4.2, 5.6, 'sumie', 'SUMI-E BRUSH'], [5.6, 7.0, 'stained', 'STAINED GLASS'], [7.0, 8.4, 'topo', 'TOPOGRAPHIC'], [8.4, 9.8, 'kaleido', 'KALEIDOSCOPE'], [9.8, 11.2, 'matrix', 'MATRIX RAIN'], [11.2, 12.4, 'warp', 'WARP ZOOM'], [12.4, 14.0, 'rays', 'GOD RAYS'], [14.0, 16.0, 'none', 'AURORA + TRAILS'], [16.0, 17.6, 'none', 'COMIC STICKERS']];
+const aur = aurora(v3(0, 0, -260), {}); aur.visible = false; scene.add(aur);
+const rib = ribbon(t => v3(Math.sin(t * 2.2) * 2.2 + 0.8, 2.2 + Math.sin(t * 3.1) * 0.6, -4 + Math.cos(t * 2.2) * 1.5 - (t - 14) * 1.3), { color: 0xffd24a, length: 0.9, width: 0.12 }); scene.add(rib);
+const dots = flowDots(260, { x0: -4, x1: 5, y0: 0.5, y1: 4, z0: -20, z1: -6 }, { attract: v3(0.8, 2.2, -14), color: 0x8ae0ff }); scene.add(dots);
+window.renderAt = t => {
+  const [a, b, sty, label] = SEG.find(s => t >= s[0] && t < s[1]) || SEG[SEG.length - 1]; const u = (t - a) / (b - a);
+  const night = label === 'AURORA + TRAILS'; updateAll([fl, aur, rib, dots], t); aur.visible = night; rib.visible = dots.visible = night; clouds.position.x = t * 2; hideOverlays(); world.setNight(night ? 1 : 0);
+  hemi.intensity = night ? 0.35 : 1.25; sun.intensity = night ? 0.15 : 2.5; sky.userData.setColors(night ? 0x050a20 : 0x5ab0f0, night ? 0x10204a : 0xe8f4ff); scene.fog.color.setHex(night ? 0x0a1028 : 0xd8e8f4);
+  const d = t * 1.3; kid.position.set(0.8, 0, 8 - d); kid.rotation.y = Math.PI; let p = addPose(idle(t, 1), walk(d, 2.4 * 0.46));
+  if (label === 'COMIC STICKERS') { kid.rotation.y = Math.PI + 0.3; p = addPose(idle(t, 1), take(t, 16.2)); } applyBlock(kid, p); setBlockFace(kid, faceFrame(label === 'COMIC STICKERS' ? 'surprise' : 'smile', t, false, 1));
+  const k = kid.position; const head = k.clone().add(v3(0, 2.1, 0));
+  let want = k.clone().add(v3(-1.4, 2.3, label === 'COMIC STICKERS' ? -5.2 : 5.0)); let look = k.clone().add(v3(0, 1.5, label === 'COMIC STICKERS' ? 0 : -12));
+  const safe = safeCam(scene, head, want); camera.fov = night ? 58 : 52; camera.updateProjectionMatrix(); camera.position.copy(safe.cam).add(camBreath(t, 0.02)); camera.lookAt(night ? k.clone().add(v3(0, 6, -40)) : look); camera.updateMatrixWorld();
+  style.set(sty, sty === 'warp' ? Math.sin(u * Math.PI) : Math.min(1, (t - a) / 0.15), t); style.light(0.5, 0.9); bloom.strength = night ? 0.9 : 0.3;
+  composer.render();
+  card('lab', 'brutal', label, t, a, { x: 90, y: 140 });
+  if (label === 'COMIC STICKERS') { sticker('q', '???', { x: 760, y: 560 }, t, 16.25, { dur: 1.3, size: 120, color: '#ffe14d' }); }
+};
+window.DURATION = 17.6; window.READY = true;

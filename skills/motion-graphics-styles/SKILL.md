@@ -39,4 +39,26 @@ Source: a viral list "20 Claude animation styles" (Particles … Neo-brutalism).
 4. Readability first: captions stay normal (outside the pass) and inside the safe zone.
 5. Test the style on a 1-fps sheet: faces must stay readable (no pixel/ASCII on emotional close-ups).
 
-Demo: `video-studio/episodes/_styletest/scene.js` (big world + 8 screen styles + overlays).
+## Part 2 — 20 more styles (2026-11-28) and where they fit
+| Style | Use it for | How |
+|---|---|---|
+| Raymarch 3D | — (too heavy for our renderer) | skip |
+| Infinite zoom / Starfield warp | time jumps, "years later", entering a dream or a screen | `style.set('warp', sin(u·π))` over 0.6–1 s, cut in the middle |
+| Fluid sim / Ink in water | soft transitions, memories dissolving | `inkWipe(id, t, t0)` |
+| Kaleidoscope | dreams, magic, confusion, hypnosis | `style.set('kaleido')` (short) |
+| Aurora | magical nights, wonder | life_kit `aurora()` in the night sky |
+| Volumetric light | church/forest/attic light shafts, revelations | `style.set('rays')` + `style.light(x, y)` at the sun/window |
+| Origami fold / 3D card flips | page-turn chapter changes, "meanwhile" | `cardFlip(renderer.domElement, t, t0)` — swap the scene at the midpoint |
+| Ribbon trails | magic, a thrown object, a flying light | life_kit `ribbon(pathFn)` |
+| Magnetic dots / Flow field / Particles | energy, wishes, words or money flowing toward someone | life_kit `flowDots(n, area, { attract })` |
+| Voxel | our block characters already are this look | — |
+| Matrix rain | simulation, hacker, "the town's system" | `style.set('matrix')` |
+| Topographic | maps, plans, "the whole valley" | `style.set('topo')` |
+| Stained glass | church, legends, a hero remembered, a memorial | `style.set('stained')` |
+| Cel-shaded | comic-book/anime episode look | `style.set('cel')` |
+| Ink outlines | the "painted toon world with black ink" look of top cartoon channels | `style.set('ink', 0.8)` for a whole episode |
+| Sumi-e brush | old legends, ancient times, calm sad moments | `style.set('sumie')` |
+| Chalkboard | explaining a rule or plan, school | `style.set('chalk')` |
+Comic stickers ('???', 'ZZZ', '!', '1 HOUR LATER') come from hud_kit `sticker()`.
+
+Demos: `video-studio/episodes/_styletest/scene.js` (big world + 8 styles) and `_styletest2/scene.js` (Part 2 styles, aurora, trails, flow dots, stickers, safeCam).

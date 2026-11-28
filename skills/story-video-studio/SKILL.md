@@ -147,3 +147,6 @@ Measured from titles, view counts and full-size thumbnails (the videos themselve
 ## Big worlds + styles (since 2026-11-28 — use for ALL new videos)
 - Every outdoor location sits inside a full procedural world: follow `big-worlds` (city_kit.js `makeWorld`, keep-clear circles for hero sets, skyline + hills, fog, camera far plane).
 - Special looks (flashback, dream, system, plan, joke, counters, titles): follow `motion-graphics-styles` (style_kit.js passes + overlays). Max 3 special styles per video, each with a story reason.
+
+## Playbook v5 (from two measured MIT skills, 2026-11-28 — use for ALL new videos)
+- Follow `story-shorts-playbook`: story structure with planted details and 3 failing tries; character big by 1.5 s; few places revisited; **player camera as default** (FOV 55–70, above head, 2+ people in frame 40–60 %, close-ups only 10–15 %); stations per sentence; creeping holds; `safeCam()` on every camera; activity loops for every extra; shock face max twice; comic stickers; QA with `shared/qa.py` after every encode.

@@ -85,3 +85,16 @@ export function speedLines(cx, cy, amt, t, color = 'rgba(255,255,255,0.85)') {
 
 // project a 3D point to frame pixels (for meters over heads)
 export function toScreen(v, camera) { const p = v.clone().project(camera); return { x: (p.x + 1) / 2 * 1080, y: (1 - p.y) / 2 * 1920, behind: p.z > 1 }; }
+
+// COMIC STICKERS on the words (measured in viral town shorts): '???', 'ZZZ', '!', '♥', '💢', '1 HOUR LATER' …
+// pos = screen px near (not over!) a face; pops in with overshoot, wiggles, leaves after dur. Never two at once.
+const stickers = {};
+export function sticker(id, text, pos, t, t0, { dur = 1.2, size = 96, color = '#ffffff', stroke = '#111', rot = -8, banner = false } = {}) {
+  let s = stickers[id]; if (!s) { s = document.createElement('div'); s.className = 'hud'; s.style.whiteSpace = 'nowrap'; document.body.appendChild(s); stickers[id] = s; }
+  const u = t - t0; const on = u >= 0 && u < dur; if (!on) { s.style.opacity = 0; return; }
+  const k = Math.min(1, u / 0.18); const ob = 1 + 2.6 * Math.pow(k - 1, 3) + 1.6 * Math.pow(k - 1, 2); const out = Math.min(1, (dur - u) / 0.15);
+  const zzz = text === 'ZZZ';
+  s.innerHTML = zzz ? [0, 1, 2].map(i => `<span style="display:inline-block;transform:translateY(${-((u * 60 + i * 30) % 90)}px);opacity:${1 - ((u * 0.7 + i * 0.33) % 1)}">Z</span>`).join('') : text;
+  Object.assign(s.style, { left: pos.x + 'px', top: pos.y + 'px', fontSize: size + 'px', color, opacity: out, transformOrigin: '50% 50%', WebkitTextStroke: `${Math.round(size / 7)}px ${stroke}`, paintOrder: 'stroke fill',
+    transform: `translate(-50%,-50%) scale(${ob}) rotate(${rot + Math.sin(u * 14) * 4}deg)`, background: banner ? '#ffe14d' : 'none', padding: banner ? '10px 26px' : '0', border: banner ? '7px solid #111' : 'none', boxShadow: banner ? '10px 10px 0 #111' : 'none' });
+}
