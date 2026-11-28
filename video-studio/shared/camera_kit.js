@@ -38,22 +38,25 @@ export function dip(t, tc, half = 0.18) { const d = Math.abs(t - tc); return d >
 // if something solid is in between, try other angles around the subject (35°, 70°, 110°, opposite side), else pull in.
 // Mark meshes that must NOT block with obj.userData.noBlock = true (sky, ground, particles, the subject itself).
 const _ray = new THREE.Raycaster();
+const _shown = o => { while (o) { if (!o.visible) return false; o = o.parent; } return true; };
+const _firstHit = (bl) => _ray.intersectObjects(bl, false).find(h => _shown(h.object));
 export function safeCam(scene, head, cam, o = {}) {
   const tries = [0, 35, -35, 70, -70, 110, -110, 180].map(d => d * Math.PI / 180);
+  scene.updateMatrixWorld(); // positions must be current (on the first frame nothing has been rendered yet)
   const blockers = o.blockers || collectBlockers(scene);
   const off = cam.clone().sub(head); const dist = off.length();
   for (const a of tries) {
     const p = off.clone().applyAxisAngle(new THREE.Vector3(0, 1, 0), a); const c = head.clone().add(p);
-    _ray.set(head, p.clone().normalize()); _ray.far = dist; const hit = _ray.intersectObjects(blockers, false)[0];
+    _ray.set(head, p.clone().normalize()); _ray.far = dist; const hit = _firstHit(blockers);
     if (!hit) return { cam: c, angle: a, pulled: false };
   }
-  _ray.set(head, off.clone().normalize()); _ray.far = dist; const hit = _ray.intersectObjects(blockers, false)[0];
+  _ray.set(head, off.clone().normalize()); _ray.far = dist; const hit = _firstHit(blockers);
   const d = hit ? Math.max(o.minDist ?? 1.2, hit.distance - 0.35) : dist; return { cam: head.clone().addScaledVector(off.normalize(), d), angle: 0, pulled: true };
 }
 let _blockCache = null;
 export function collectBlockers(scene, refresh = false) {
   if (_blockCache && !refresh) return _blockCache; const list = [];
-  scene.traverse(o => { if (!o.isMesh || !o.visible) return; let n = o; while (n) { if (n.userData && n.userData.noBlock) return; n = n.parent; }
+  scene.traverse(o => { if (!o.isMesh) return; let n = o; while (n) { if (n.userData && n.userData.noBlock) return; n = n.parent; }
     if (o.geometry && o.geometry.type === 'PlaneGeometry') return; if (o.material && o.material.transparent && o.material.opacity < 0.6) return; list.push(o); });
   return (_blockCache = list);
 }

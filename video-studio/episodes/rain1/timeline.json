@@ -1,0 +1,1565 @@
+{
+ "scenes": [
+  {
+   "id": 1,
+   "start": 0.0,
+   "end": 4.6
+  },
+  {
+   "id": 2,
+   "start": 4.6,
+   "end": 11.6
+  },
+  {
+   "id": 3,
+   "start": 11.6,
+   "end": 20.6
+  },
+  {
+   "id": 4,
+   "start": 20.6,
+   "end": 30.6
+  },
+  {
+   "id": 5,
+   "start": 30.6,
+   "end": 37.6
+  },
+  {
+   "id": 6,
+   "start": 37.6,
+   "end": 48.6
+  },
+  {
+   "id": 7,
+   "start": 48.6,
+   "end": 55.1
+  },
+  {
+   "id": 8,
+   "start": 55.1,
+   "end": 63.1
+  },
+  {
+   "id": 9,
+   "start": 63.1,
+   "end": 76.1
+  },
+  {
+   "id": 10,
+   "start": 76.1,
+   "end": 86.1
+  },
+  {
+   "id": 11,
+   "start": 86.1,
+   "end": 95.1
+  },
+  {
+   "id": 12,
+   "start": 95.1,
+   "end": 100.1
+  }
+ ],
+ "captions": [
+  {
+   "text": "In",
+   "start": 0.12,
+   "end": 0.272,
+   "spk": "N"
+  },
+  {
+   "text": "this",
+   "start": 0.272,
+   "end": 0.5,
+   "spk": "N"
+  },
+  {
+   "text": "town,",
+   "start": 0.5,
+   "end": 0.766,
+   "spk": "N"
+  },
+  {
+   "text": "it",
+   "start": 0.766,
+   "end": 0.918,
+   "spk": "N"
+  },
+  {
+   "text": "only",
+   "start": 0.918,
+   "end": 1.146,
+   "spk": "N"
+  },
+  {
+   "text": "rains",
+   "start": 1.146,
+   "end": 1.413,
+   "spk": "N"
+  },
+  {
+   "text": "on",
+   "start": 1.413,
+   "end": 1.565,
+   "spk": "N"
+  },
+  {
+   "text": "people",
+   "start": 1.565,
+   "end": 1.869,
+   "spk": "N"
+  },
+  {
+   "text": "who",
+   "start": 1.869,
+   "end": 2.059,
+   "spk": "N"
+  },
+  {
+   "text": "are",
+   "start": 2.059,
+   "end": 2.249,
+   "spk": "N"
+  },
+  {
+   "text": "sad.",
+   "start": 2.249,
+   "end": 2.477,
+   "spk": "N"
+  },
+  {
+   "text": "Drop",
+   "start": 4.8,
+   "end": 5.046,
+   "spk": "N"
+  },
+  {
+   "text": "your",
+   "start": 5.046,
+   "end": 5.292,
+   "spk": "N"
+  },
+  {
+   "text": "ice",
+   "start": 5.292,
+   "end": 5.498,
+   "spk": "N"
+  },
+  {
+   "text": "cream?",
+   "start": 5.498,
+   "end": 5.826,
+   "spk": "N"
+  },
+  {
+   "text": "Five",
+   "start": 5.826,
+   "end": 6.072,
+   "spk": "N"
+  },
+  {
+   "text": "seconds",
+   "start": 6.072,
+   "end": 6.441,
+   "spk": "N"
+  },
+  {
+   "text": "of",
+   "start": 6.441,
+   "end": 6.605,
+   "spk": "N"
+  },
+  {
+   "text": "drizzle.",
+   "start": 6.605,
+   "end": 7.016,
+   "spk": "N"
+  },
+  {
+   "text": "Lose",
+   "start": 7.316,
+   "end": 7.546,
+   "spk": "N"
+  },
+  {
+   "text": "your",
+   "start": 7.546,
+   "end": 7.777,
+   "spk": "N"
+  },
+  {
+   "text": "job?",
+   "start": 7.777,
+   "end": 8.008,
+   "spk": "N"
+  },
+  {
+   "text": "Three",
+   "start": 8.008,
+   "end": 8.277,
+   "spk": "N"
+  },
+  {
+   "text": "days",
+   "start": 8.277,
+   "end": 8.507,
+   "spk": "N"
+  },
+  {
+   "text": "of",
+   "start": 8.507,
+   "end": 8.661,
+   "spk": "N"
+  },
+  {
+   "text": "storm.",
+   "start": 8.661,
+   "end": 8.969,
+   "spk": "N"
+  },
+  {
+   "text": "So",
+   "start": 11.8,
+   "end": 11.951,
+   "spk": "N"
+  },
+  {
+   "text": "everyone",
+   "start": 11.951,
+   "end": 12.33,
+   "spk": "N"
+  },
+  {
+   "text": "in",
+   "start": 12.33,
+   "end": 12.481,
+   "spk": "N"
+  },
+  {
+   "text": "Sunnybrook",
+   "start": 12.481,
+   "end": 12.935,
+   "spk": "N"
+  },
+  {
+   "text": "carries",
+   "start": 12.935,
+   "end": 13.276,
+   "spk": "N"
+  },
+  {
+   "text": "an",
+   "start": 13.276,
+   "end": 13.427,
+   "spk": "N"
+  },
+  {
+   "text": "umbrella.",
+   "start": 13.427,
+   "end": 13.844,
+   "spk": "N"
+  },
+  {
+   "text": "And",
+   "start": 14.143,
+   "end": 14.334,
+   "spk": "N"
+  },
+  {
+   "text": "nobody",
+   "start": 14.334,
+   "end": 14.639,
+   "spk": "N"
+  },
+  {
+   "text": "goes",
+   "start": 14.639,
+   "end": 14.867,
+   "spk": "N"
+  },
+  {
+   "text": "near",
+   "start": 14.867,
+   "end": 15.096,
+   "spk": "N"
+  },
+  {
+   "text": "old",
+   "start": 15.096,
+   "end": 15.287,
+   "spk": "N"
+  },
+  {
+   "text": "Mister",
+   "start": 15.287,
+   "end": 15.591,
+   "spk": "N"
+  },
+  {
+   "text": "Hale's",
+   "start": 15.591,
+   "end": 15.896,
+   "spk": "N"
+  },
+  {
+   "text": "house.",
+   "start": 15.896,
+   "end": 16.201,
+   "spk": "N"
+  },
+  {
+   "text": "It's",
+   "start": 16.201,
+   "end": 16.43,
+   "spk": "N"
+  },
+  {
+   "text": "been",
+   "start": 16.43,
+   "end": 16.658,
+   "spk": "N"
+  },
+  {
+   "text": "raining",
+   "start": 16.658,
+   "end": 17.001,
+   "spk": "N"
+  },
+  {
+   "text": "on",
+   "start": 17.001,
+   "end": 17.154,
+   "spk": "N"
+  },
+  {
+   "text": "him",
+   "start": 17.154,
+   "end": 17.344,
+   "spk": "N"
+  },
+  {
+   "text": "for",
+   "start": 17.344,
+   "end": 17.535,
+   "spk": "N"
+  },
+  {
+   "text": "eleven",
+   "start": 17.535,
+   "end": 17.839,
+   "spk": "N"
+  },
+  {
+   "text": "years.",
+   "start": 17.839,
+   "end": 18.144,
+   "spk": "N"
+  },
+  {
+   "text": "The",
+   "start": 20.8,
+   "end": 21.01,
+   "spk": "N"
+  },
+  {
+   "text": "only",
+   "start": 21.01,
+   "end": 21.263,
+   "spk": "N"
+  },
+  {
+   "text": "kid",
+   "start": 21.263,
+   "end": 21.473,
+   "spk": "N"
+  },
+  {
+   "text": "who's",
+   "start": 21.473,
+   "end": 21.767,
+   "spk": "N"
+  },
+  {
+   "text": "never",
+   "start": 21.767,
+   "end": 22.062,
+   "spk": "N"
+  },
+  {
+   "text": "been",
+   "start": 22.062,
+   "end": 22.314,
+   "spk": "N"
+  },
+  {
+   "text": "wet\u2026",
+   "start": 22.314,
+   "end": 22.566,
+   "spk": "N"
+  },
+  {
+   "text": "is",
+   "start": 22.566,
+   "end": 22.735,
+   "spk": "N"
+  },
+  {
+   "text": "Benji.",
+   "start": 22.735,
+   "end": 23.071,
+   "spk": "N"
+  },
+  {
+   "text": "Funniest",
+   "start": 23.321,
+   "end": 23.722,
+   "spk": "N"
+  },
+  {
+   "text": "kid",
+   "start": 23.722,
+   "end": 23.922,
+   "spk": "N"
+  },
+  {
+   "text": "in",
+   "start": 23.922,
+   "end": 24.083,
+   "spk": "N"
+  },
+  {
+   "text": "school.",
+   "start": 24.083,
+   "end": 24.444,
+   "spk": "N"
+  },
+  {
+   "text": "Never",
+   "start": 24.444,
+   "end": 24.724,
+   "spk": "N"
+  },
+  {
+   "text": "alone.",
+   "start": 24.724,
+   "end": 25.045,
+   "spk": "N"
+  },
+  {
+   "text": "Not",
+   "start": 25.045,
+   "end": 25.245,
+   "spk": "N"
+  },
+  {
+   "text": "for",
+   "start": 25.245,
+   "end": 25.446,
+   "spk": "N"
+  },
+  {
+   "text": "one",
+   "start": 25.446,
+   "end": 25.646,
+   "spk": "N"
+  },
+  {
+   "text": "second.",
+   "start": 25.646,
+   "end": 26.007,
+   "spk": "N"
+  },
+  {
+   "text": "Sunny",
+   "start": 26.307,
+   "end": 26.633,
+   "spk": "B"
+  },
+  {
+   "text": "side",
+   "start": 26.633,
+   "end": 26.912,
+   "spk": "B"
+  },
+  {
+   "text": "up,",
+   "start": 26.912,
+   "end": 27.145,
+   "spk": "B"
+  },
+  {
+   "text": "everybody!",
+   "start": 27.145,
+   "end": 27.703,
+   "spk": "B"
+  },
+  {
+   "text": "Then",
+   "start": 30.8,
+   "end": 31.043,
+   "spk": "N"
+  },
+  {
+   "text": "Ruby's",
+   "start": 31.043,
+   "end": 31.366,
+   "spk": "N"
+  },
+  {
+   "text": "best",
+   "start": 31.366,
+   "end": 31.609,
+   "spk": "N"
+  },
+  {
+   "text": "friend",
+   "start": 31.609,
+   "end": 31.933,
+   "spk": "N"
+  },
+  {
+   "text": "moved",
+   "start": 31.933,
+   "end": 32.216,
+   "spk": "N"
+  },
+  {
+   "text": "away.",
+   "start": 32.216,
+   "end": 32.499,
+   "spk": "N"
+  },
+  {
+   "text": "And",
+   "start": 32.799,
+   "end": 33.005,
+   "spk": "N"
+  },
+  {
+   "text": "Ruby's",
+   "start": 33.005,
+   "end": 33.333,
+   "spk": "N"
+  },
+  {
+   "text": "rain",
+   "start": 33.333,
+   "end": 33.58,
+   "spk": "N"
+  },
+  {
+   "text": "started.",
+   "start": 33.58,
+   "end": 33.99,
+   "spk": "N"
+  },
+  {
+   "text": "She",
+   "start": 37.8,
+   "end": 38.02,
+   "spk": "N"
+  },
+  {
+   "text": "tried",
+   "start": 38.02,
+   "end": 38.327,
+   "spk": "N"
+  },
+  {
+   "text": "smiling.",
+   "start": 38.327,
+   "end": 38.767,
+   "spk": "N"
+  },
+  {
+   "text": "Fake",
+   "start": 38.767,
+   "end": 39.03,
+   "spk": "N"
+  },
+  {
+   "text": "smiles",
+   "start": 39.03,
+   "end": 39.382,
+   "spk": "N"
+  },
+  {
+   "text": "make",
+   "start": 39.382,
+   "end": 39.646,
+   "spk": "N"
+  },
+  {
+   "text": "thunder.",
+   "start": 39.646,
+   "end": 40.085,
+   "spk": "N"
+  },
+  {
+   "text": "She",
+   "start": 40.385,
+   "end": 40.604,
+   "spk": "N"
+  },
+  {
+   "text": "tried",
+   "start": 40.604,
+   "end": 40.911,
+   "spk": "N"
+  },
+  {
+   "text": "running.",
+   "start": 40.911,
+   "end": 41.349,
+   "spk": "N"
+  },
+  {
+   "text": "The",
+   "start": 41.349,
+   "end": 41.568,
+   "spk": "N"
+  },
+  {
+   "text": "rain",
+   "start": 41.568,
+   "end": 41.831,
+   "spk": "N"
+  },
+  {
+   "text": "ran",
+   "start": 41.831,
+   "end": 42.051,
+   "spk": "N"
+  },
+  {
+   "text": "faster.",
+   "start": 42.051,
+   "end": 42.445,
+   "spk": "N"
+  },
+  {
+   "text": "She",
+   "start": 42.745,
+   "end": 42.941,
+   "spk": "N"
+  },
+  {
+   "text": "tried",
+   "start": 42.941,
+   "end": 43.216,
+   "spk": "N"
+  },
+  {
+   "text": "hiding",
+   "start": 43.216,
+   "end": 43.531,
+   "spk": "N"
+  },
+  {
+   "text": "at",
+   "start": 43.531,
+   "end": 43.688,
+   "spk": "N"
+  },
+  {
+   "text": "home.",
+   "start": 43.688,
+   "end": 43.963,
+   "spk": "N"
+  },
+  {
+   "text": "It",
+   "start": 43.963,
+   "end": 44.12,
+   "spk": "N"
+  },
+  {
+   "text": "rained",
+   "start": 44.12,
+   "end": 44.434,
+   "spk": "N"
+  },
+  {
+   "text": "on",
+   "start": 44.434,
+   "end": 44.591,
+   "spk": "N"
+  },
+  {
+   "text": "her",
+   "start": 44.591,
+   "end": 44.787,
+   "spk": "N"
+  },
+  {
+   "text": "bed.",
+   "start": 44.787,
+   "end": 45.023,
+   "spk": "N"
+  },
+  {
+   "text": "At",
+   "start": 48.8,
+   "end": 48.953,
+   "spk": "N"
+  },
+  {
+   "text": "school,",
+   "start": 48.953,
+   "end": 49.297,
+   "spk": "N"
+  },
+  {
+   "text": "everyone",
+   "start": 49.297,
+   "end": 49.68,
+   "spk": "N"
+  },
+  {
+   "text": "stepped",
+   "start": 49.68,
+   "end": 50.024,
+   "spk": "N"
+  },
+  {
+   "text": "away.",
+   "start": 50.024,
+   "end": 50.292,
+   "spk": "N"
+  },
+  {
+   "text": "Nobody",
+   "start": 50.292,
+   "end": 50.598,
+   "spk": "N"
+  },
+  {
+   "text": "wanted",
+   "start": 50.598,
+   "end": 50.904,
+   "spk": "N"
+  },
+  {
+   "text": "to",
+   "start": 50.904,
+   "end": 51.057,
+   "spk": "N"
+  },
+  {
+   "text": "get",
+   "start": 51.057,
+   "end": 51.249,
+   "spk": "N"
+  },
+  {
+   "text": "wet.",
+   "start": 51.249,
+   "end": 51.478,
+   "spk": "N"
+  },
+  {
+   "text": "Everyone\u2026",
+   "start": 55.3,
+   "end": 55.844,
+   "spk": "N"
+  },
+  {
+   "text": "except",
+   "start": 55.844,
+   "end": 56.239,
+   "spk": "N"
+  },
+  {
+   "text": "Benji.",
+   "start": 56.239,
+   "end": 56.635,
+   "spk": "N"
+  },
+  {
+   "text": "Mind",
+   "start": 56.985,
+   "end": 57.232,
+   "spk": "B"
+  },
+  {
+   "text": "if",
+   "start": 57.232,
+   "end": 57.397,
+   "spk": "B"
+  },
+  {
+   "text": "I",
+   "start": 57.397,
+   "end": 57.52,
+   "spk": "B"
+  },
+  {
+   "text": "sit",
+   "start": 57.52,
+   "end": 57.726,
+   "spk": "B"
+  },
+  {
+   "text": "here?",
+   "start": 57.726,
+   "end": 58.014,
+   "spk": "B"
+  },
+  {
+   "text": "And",
+   "start": 58.364,
+   "end": 58.574,
+   "spk": "N"
+  },
+  {
+   "text": "Ruby's",
+   "start": 58.574,
+   "end": 58.909,
+   "spk": "N"
+  },
+  {
+   "text": "rain",
+   "start": 58.909,
+   "end": 59.161,
+   "spk": "N"
+  },
+  {
+   "text": "stopped.",
+   "start": 59.161,
+   "end": 59.58,
+   "spk": "N"
+  },
+  {
+   "text": "That",
+   "start": 63.4,
+   "end": 63.666,
+   "spk": "N"
+  },
+  {
+   "text": "afternoon,",
+   "start": 63.666,
+   "end": 64.199,
+   "spk": "N"
+  },
+  {
+   "text": "Ruby",
+   "start": 64.199,
+   "end": 64.465,
+   "spk": "N"
+  },
+  {
+   "text": "saw",
+   "start": 64.465,
+   "end": 64.687,
+   "spk": "N"
+  },
+  {
+   "text": "Benji",
+   "start": 64.687,
+   "end": 64.997,
+   "spk": "N"
+  },
+  {
+   "text": "walking",
+   "start": 64.997,
+   "end": 65.397,
+   "spk": "N"
+  },
+  {
+   "text": "home.",
+   "start": 65.397,
+   "end": 65.707,
+   "spk": "N"
+  },
+  {
+   "text": "Alone.",
+   "start": 65.707,
+   "end": 66.062,
+   "spk": "N"
+  },
+  {
+   "text": "And",
+   "start": 66.362,
+   "end": 66.525,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 66.525,
+   "end": 66.688,
+   "spk": "N"
+  },
+  {
+   "text": "biggest",
+   "start": 66.688,
+   "end": 66.981,
+   "spk": "N"
+  },
+  {
+   "text": "storm",
+   "start": 66.981,
+   "end": 67.209,
+   "spk": "N"
+  },
+  {
+   "text": "she",
+   "start": 67.209,
+   "end": 67.371,
+   "spk": "N"
+  },
+  {
+   "text": "had",
+   "start": 67.371,
+   "end": 67.534,
+   "spk": "N"
+  },
+  {
+   "text": "ever",
+   "start": 67.534,
+   "end": 67.73,
+   "spk": "N"
+  },
+  {
+   "text": "seen",
+   "start": 67.73,
+   "end": 67.925,
+   "spk": "N"
+  },
+  {
+   "text": "was",
+   "start": 67.925,
+   "end": 68.088,
+   "spk": "N"
+  },
+  {
+   "text": "pouring",
+   "start": 68.088,
+   "end": 68.381,
+   "spk": "N"
+  },
+  {
+   "text": "down",
+   "start": 68.381,
+   "end": 68.576,
+   "spk": "N"
+  },
+  {
+   "text": "on",
+   "start": 68.576,
+   "end": 68.706,
+   "spk": "N"
+  },
+  {
+   "text": "him.",
+   "start": 68.706,
+   "end": 68.902,
+   "spk": "N"
+  },
+  {
+   "text": "Benji\u2026",
+   "start": 69.302,
+   "end": 69.789,
+   "spk": "R"
+  },
+  {
+   "text": "how",
+   "start": 69.789,
+   "end": 70.094,
+   "spk": "R"
+  },
+  {
+   "text": "long?",
+   "start": 70.094,
+   "end": 70.52,
+   "spk": "R"
+  },
+  {
+   "text": "Since",
+   "start": 70.92,
+   "end": 71.166,
+   "spk": "B"
+  },
+  {
+   "text": "my",
+   "start": 71.166,
+   "end": 71.306,
+   "spk": "B"
+  },
+  {
+   "text": "dad",
+   "start": 71.306,
+   "end": 71.482,
+   "spk": "B"
+  },
+  {
+   "text": "left.",
+   "start": 71.482,
+   "end": 71.727,
+   "spk": "B"
+  },
+  {
+   "text": "That's",
+   "start": 71.727,
+   "end": 72.008,
+   "spk": "B"
+  },
+  {
+   "text": "why",
+   "start": 72.008,
+   "end": 72.183,
+   "spk": "B"
+  },
+  {
+   "text": "I'm",
+   "start": 72.183,
+   "end": 72.359,
+   "spk": "B"
+  },
+  {
+   "text": "never",
+   "start": 72.359,
+   "end": 72.604,
+   "spk": "B"
+  },
+  {
+   "text": "alone.",
+   "start": 72.604,
+   "end": 72.885,
+   "spk": "B"
+  },
+  {
+   "text": "So",
+   "start": 76.4,
+   "end": 76.566,
+   "spk": "N"
+  },
+  {
+   "text": "Ruby",
+   "start": 76.566,
+   "end": 76.814,
+   "spk": "N"
+  },
+  {
+   "text": "walked",
+   "start": 76.814,
+   "end": 77.145,
+   "spk": "N"
+  },
+  {
+   "text": "him",
+   "start": 77.145,
+   "end": 77.352,
+   "spk": "N"
+  },
+  {
+   "text": "home.",
+   "start": 77.352,
+   "end": 77.642,
+   "spk": "N"
+  },
+  {
+   "text": "Because",
+   "start": 77.892,
+   "end": 78.224,
+   "spk": "N"
+  },
+  {
+   "text": "in",
+   "start": 78.224,
+   "end": 78.371,
+   "spk": "N"
+  },
+  {
+   "text": "Sunnybrook,",
+   "start": 78.371,
+   "end": 78.851,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 78.851,
+   "end": 79.036,
+   "spk": "N"
+  },
+  {
+   "text": "rain",
+   "start": 79.036,
+   "end": 79.257,
+   "spk": "N"
+  },
+  {
+   "text": "stops",
+   "start": 79.257,
+   "end": 79.515,
+   "spk": "N"
+  },
+  {
+   "text": "when",
+   "start": 79.515,
+   "end": 79.737,
+   "spk": "N"
+  },
+  {
+   "text": "someone",
+   "start": 79.737,
+   "end": 80.069,
+   "spk": "N"
+  },
+  {
+   "text": "stays.",
+   "start": 80.069,
+   "end": 80.364,
+   "spk": "N"
+  },
+  {
+   "text": "Sunny",
+   "start": 80.714,
+   "end": 81.134,
+   "spk": "R"
+  },
+  {
+   "text": "side",
+   "start": 81.134,
+   "end": 81.494,
+   "spk": "R"
+  },
+  {
+   "text": "up?",
+   "start": 81.494,
+   "end": 81.793,
+   "spk": "R"
+  },
+  {
+   "text": "Sunny",
+   "start": 82.093,
+   "end": 82.439,
+   "spk": "B"
+  },
+  {
+   "text": "side",
+   "start": 82.439,
+   "end": 82.735,
+   "spk": "B"
+  },
+  {
+   "text": "up.",
+   "start": 82.735,
+   "end": 82.982,
+   "spk": "B"
+  },
+  {
+   "text": "The",
+   "start": 86.4,
+   "end": 86.557,
+   "spk": "N"
+  },
+  {
+   "text": "next",
+   "start": 86.557,
+   "end": 86.745,
+   "spk": "N"
+  },
+  {
+   "text": "day,",
+   "start": 86.745,
+   "end": 86.933,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 86.933,
+   "end": 87.09,
+   "spk": "N"
+  },
+  {
+   "text": "whole",
+   "start": 87.09,
+   "end": 87.309,
+   "spk": "N"
+  },
+  {
+   "text": "school",
+   "start": 87.309,
+   "end": 87.56,
+   "spk": "N"
+  },
+  {
+   "text": "walked",
+   "start": 87.56,
+   "end": 87.811,
+   "spk": "N"
+  },
+  {
+   "text": "to",
+   "start": 87.811,
+   "end": 87.937,
+   "spk": "N"
+  },
+  {
+   "text": "Mister",
+   "start": 87.937,
+   "end": 88.187,
+   "spk": "N"
+  },
+  {
+   "text": "Hale's",
+   "start": 88.187,
+   "end": 88.438,
+   "spk": "N"
+  },
+  {
+   "text": "house.",
+   "start": 88.438,
+   "end": 88.689,
+   "spk": "N"
+  },
+  {
+   "text": "And",
+   "start": 89.039,
+   "end": 89.223,
+   "spk": "N"
+  },
+  {
+   "text": "for",
+   "start": 89.223,
+   "end": 89.407,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 89.407,
+   "end": 89.592,
+   "spk": "N"
+  },
+  {
+   "text": "first",
+   "start": 89.592,
+   "end": 89.849,
+   "spk": "N"
+  },
+  {
+   "text": "time",
+   "start": 89.849,
+   "end": 90.07,
+   "spk": "N"
+  },
+  {
+   "text": "in",
+   "start": 90.07,
+   "end": 90.218,
+   "spk": "N"
+  },
+  {
+   "text": "eleven",
+   "start": 90.218,
+   "end": 90.512,
+   "spk": "N"
+  },
+  {
+   "text": "years\u2026",
+   "start": 90.512,
+   "end": 90.807,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 90.807,
+   "end": 90.991,
+   "spk": "N"
+  },
+  {
+   "text": "sun",
+   "start": 90.991,
+   "end": 91.175,
+   "spk": "N"
+  },
+  {
+   "text": "came",
+   "start": 91.175,
+   "end": 91.396,
+   "spk": "N"
+  },
+  {
+   "text": "out",
+   "start": 91.396,
+   "end": 91.58,
+   "spk": "N"
+  },
+  {
+   "text": "on",
+   "start": 91.58,
+   "end": 91.727,
+   "spk": "N"
+  },
+  {
+   "text": "his",
+   "start": 91.727,
+   "end": 91.911,
+   "spk": "N"
+  },
+  {
+   "text": "porch.",
+   "start": 91.911,
+   "end": 92.206,
+   "spk": "N"
+  },
+  {
+   "text": "Who",
+   "start": 95.4,
+   "end": 95.566,
+   "spk": "N"
+  },
+  {
+   "text": "would",
+   "start": 95.566,
+   "end": 95.798,
+   "spk": "N"
+  },
+  {
+   "text": "you",
+   "start": 95.798,
+   "end": 95.964,
+   "spk": "N"
+  },
+  {
+   "text": "stay",
+   "start": 95.964,
+   "end": 96.163,
+   "spk": "N"
+  },
+  {
+   "text": "with?",
+   "start": 96.163,
+   "end": 96.395,
+   "spk": "N"
+  }
+ ],
+ "vo": {
+  "hook": {
+   "file": "audio/hook.wav",
+   "start": 0.12,
+   "dur": 2.357,
+   "spk": "N",
+   "scene": 1,
+   "text": "In this town, it only rains on people who are sad."
+  },
+  "drizzle": {
+   "file": "audio/drizzle.wav",
+   "start": 4.8,
+   "dur": 2.216,
+   "spk": "N",
+   "scene": 2,
+   "text": "Drop your ice cream? Five seconds of drizzle."
+  },
+  "storm": {
+   "file": "audio/storm.wav",
+   "start": 7.316,
+   "dur": 1.653,
+   "spk": "N",
+   "scene": 2,
+   "text": "Lose your job? Three days of storm."
+  },
+  "umbrella": {
+   "file": "audio/umbrella.wav",
+   "start": 11.8,
+   "dur": 2.043,
+   "spk": "N",
+   "scene": 3,
+   "text": "So everyone in Sunnybrook carries an umbrella."
+  },
+  "hale": {
+   "file": "audio/hale.wav",
+   "start": 14.143,
+   "dur": 4.001,
+   "spk": "N",
+   "scene": 3,
+   "text": "And nobody goes near old Mister Hale's house. It's been raining on him for eleven years."
+  },
+  "benji": {
+   "file": "audio/benji.wav",
+   "start": 20.8,
+   "dur": 2.271,
+   "spk": "N",
+   "scene": 4,
+   "text": "The only kid who's never been wet... is Benji."
+  },
+  "never": {
+   "file": "audio/never.wav",
+   "start": 23.321,
+   "dur": 2.686,
+   "spk": "N",
+   "scene": 4,
+   "text": "Funniest kid in school. Never alone. Not for one second."
+  },
+  "sunny": {
+   "file": "audio/sunny.wav",
+   "start": 26.307,
+   "dur": 1.396,
+   "spk": "B",
+   "scene": 4,
+   "text": "Sunny side up, everybody!"
+  },
+  "moved": {
+   "file": "audio/moved.wav",
+   "start": 30.8,
+   "dur": 1.699,
+   "spk": "N",
+   "scene": 5,
+   "text": "Then Ruby's best friend moved away."
+  },
+  "started": {
+   "file": "audio/started.wav",
+   "start": 32.799,
+   "dur": 1.191,
+   "spk": "N",
+   "scene": 5,
+   "text": "And Ruby's rain started."
+  },
+  "smile": {
+   "file": "audio/smile.wav",
+   "start": 37.8,
+   "dur": 2.285,
+   "spk": "N",
+   "scene": 6,
+   "text": "She tried smiling. Fake smiles make thunder."
+  },
+  "run": {
+   "file": "audio/run.wav",
+   "start": 40.385,
+   "dur": 2.06,
+   "spk": "N",
+   "scene": 6,
+   "text": "She tried running. The rain ran faster."
+  },
+  "bed": {
+   "file": "audio/bed.wav",
+   "start": 42.745,
+   "dur": 2.278,
+   "spk": "N",
+   "scene": 6,
+   "text": "She tried hiding at home. It rained on her bed."
+  },
+  "away": {
+   "file": "audio/away.wav",
+   "start": 48.8,
+   "dur": 2.678,
+   "spk": "N",
+   "scene": 7,
+   "text": "At school, everyone stepped away. Nobody wanted to get wet."
+  },
+  "except": {
+   "file": "audio/except.wav",
+   "start": 55.3,
+   "dur": 1.335,
+   "spk": "N",
+   "scene": 8,
+   "text": "Everyone... except Benji."
+  },
+  "sit": {
+   "file": "audio/sit.wav",
+   "start": 56.985,
+   "dur": 1.029,
+   "spk": "B",
+   "scene": 8,
+   "text": "Mind if I sit here?"
+  },
+  "stopped": {
+   "file": "audio/stopped.wav",
+   "start": 58.364,
+   "dur": 1.215,
+   "spk": "N",
+   "scene": 8,
+   "text": "And Ruby's rain stopped."
+  },
+  "alone": {
+   "file": "audio/alone.wav",
+   "start": 63.4,
+   "dur": 2.662,
+   "spk": "N",
+   "scene": 9,
+   "text": "That afternoon, Ruby saw Benji walking home. Alone."
+  },
+  "biggest": {
+   "file": "audio/biggest.wav",
+   "start": 66.362,
+   "dur": 2.54,
+   "spk": "N",
+   "scene": 9,
+   "text": "And the biggest storm she had ever seen was pouring down on him."
+  },
+  "howlong": {
+   "file": "audio/howlong.wav",
+   "start": 69.302,
+   "dur": 1.219,
+   "spk": "R",
+   "scene": 9,
+   "text": "Benji... how long?"
+  },
+  "dad": {
+   "file": "audio/dad.wav",
+   "start": 70.92,
+   "dur": 1.965,
+   "spk": "B",
+   "scene": 9,
+   "text": "Since my dad left. That's why I'm never alone."
+  },
+  "walked": {
+   "file": "audio/walked.wav",
+   "start": 76.4,
+   "dur": 1.242,
+   "spk": "N",
+   "scene": 10,
+   "text": "So Ruby walked him home."
+  },
+  "stays": {
+   "file": "audio/stays.wav",
+   "start": 77.892,
+   "dur": 2.473,
+   "spk": "N",
+   "scene": 10,
+   "text": "Because in Sunnybrook, the rain stops when someone stays."
+  },
+  "sideup": {
+   "file": "audio/sideup.wav",
+   "start": 80.714,
+   "dur": 1.079,
+   "spk": "R",
+   "scene": 10,
+   "text": "Sunny side up?"
+  },
+  "sideup2": {
+   "file": "audio/sideup2.wav",
+   "start": 82.093,
+   "dur": 0.889,
+   "spk": "B",
+   "scene": 10,
+   "text": "Sunny side up."
+  },
+  "nextday": {
+   "file": "audio/nextday.wav",
+   "start": 86.4,
+   "dur": 2.289,
+   "spk": "N",
+   "scene": 11,
+   "text": "The next day, the whole school walked to Mister Hale's house."
+  },
+  "sun": {
+   "file": "audio/sun.wav",
+   "start": 89.039,
+   "dur": 3.167,
+   "spk": "N",
+   "scene": 11,
+   "text": "And for the first time in eleven years... the sun came out on his porch."
+  },
+  "question": {
+   "file": "audio/question.wav",
+   "start": 95.4,
+   "dur": 0.995,
+   "spk": "N",
+   "scene": 12,
+   "text": "Who would you stay with?"
+  }
+ },
+ "duration": 100.1
+}

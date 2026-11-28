@@ -160,3 +160,31 @@ export function flowDots(count = 300, area, o = {}) {
     if (A) { const k = life * life * (o.pull ?? 0.8); x += (A.x - x) * k; y += (A.y - y) * k; z += (A.z - z) * k; } pos.set([x, y, z], i * 3); } geo.attributes.position.needsUpdate = true; };
   return pts;
 }
+
+// PERSONAL RAIN: a little cloud over ONE person with falling drops, splash rings and a growing puddle.
+// update(t, pos, k = 0..1 drizzle→rain, storm = 0..1 extra size/darkness). Pure function of t.
+export function personalRain(o = {}) {
+  const N = o.drops ?? 220, g = new THREE.Group(); g.userData.noBlock = true;
+  const dropGeo = new THREE.BoxGeometry(0.018, 0.34, 0.018); const drops = new THREE.InstancedMesh(dropGeo, new THREE.MeshBasicMaterial({ color: 0xc8dcf0, transparent: true, opacity: 0.75, depthWrite: false }), N); drops.frustumCulled = false; g.add(drops);
+  const cloud = new THREE.Group(); const cm = new THREE.MeshStandardMaterial({ color: 0x8a93a3, roughness: 1, flatShading: true }); const puffs = [];
+  for (let i = 0; i < 9; i++) { const p = new THREE.Mesh(new THREE.IcosahedronGeometry(0.42 + hash(i + 3) * 0.25, 1), cm); p.position.set((i - 4) * 0.28, Math.sin(i * 1.7) * 0.12, (hash(i) - 0.5) * 0.5); cloud.add(p); puffs.push(p); }
+  g.add(cloud);
+  const ringGeo = new THREE.RingGeometry(0.05, 0.075, 16); ringGeo.rotateX(-Math.PI / 2); const rings = new THREE.InstancedMesh(ringGeo, new THREE.MeshBasicMaterial({ color: 0xe8f2ff, transparent: true, opacity: 0.6, depthWrite: false }), 30); rings.frustumCulled = false; g.add(rings);
+  const puddle = new THREE.Mesh(new THREE.CircleGeometry(1, 32), new THREE.MeshStandardMaterial({ color: 0x3a4a5a, roughness: 0.05, metalness: 0.6, transparent: true, opacity: 0.55 })); puddle.rotation.x = -Math.PI / 2; g.add(puddle);
+  const d = new THREE.Object3D();
+  g.userData.update = (t, pos, k = 1, storm = 0, wetFor = 3) => {
+    g.visible = k > 0.01; if (!g.visible) return; const top = (o.height ?? 4.6) + storm * 1.2, R = (o.radius ?? 0.75) * (1 + storm * 0.9);
+    cloud.position.set(pos.x, pos.y + top + 0.2 + Math.sin(t * 1.3) * 0.06, pos.z); const cs = (0.45 + 0.55 * k) * (1 + storm * 0.9); cloud.scale.set(cs * 1.1, cs * 0.75, cs);
+    cm.color.setHex(storm > 0.5 ? 0x4a505c : 0x8a93a3); puffs.forEach((p, i) => p.position.y = Math.sin(i * 1.7 + t * 0.8) * 0.1);
+    const n = Math.floor(N * Math.min(1, 0.15 + k * 0.85) * (storm > 0 ? 1 : 0.7)); const sp = 11 + storm * 6;
+    for (let i = 0; i < N; i++) { if (i >= n) { d.position.set(0, -99, 0); d.scale.setScalar(0); d.updateMatrix(); drops.setMatrixAt(i, d.matrix); continue; }
+      const a = hash(i * 3) * Math.PI * 2, r = Math.sqrt(hash(i * 7)) * R; const ph = (t * sp / top + hash(i * 11)) % 1;
+      d.position.set(pos.x + Math.cos(a) * r + storm * 0.15 * (1 - ph), pos.y + top * (1 - ph), pos.z + Math.sin(a) * r); d.rotation.set(0, 0, storm * 0.15); d.scale.set(1, 1 + storm * 0.6, 1); d.updateMatrix(); drops.setMatrixAt(i, d.matrix); }
+    drops.instanceMatrix.needsUpdate = true;
+    for (let i = 0; i < 30; i++) { const ph = (t * 2.2 + hash(i * 5)) % 1; const a = hash(i * 13) * Math.PI * 2, r = Math.sqrt(hash(i * 17)) * R * 1.1; const on = i < 30 * k;
+      d.position.set(pos.x + Math.cos(a) * r, 0.03, pos.z + Math.sin(a) * r); d.rotation.set(0, 0, 0); d.scale.setScalar(on ? 0.5 + ph * 3.5 : 0); d.updateMatrix(); rings.setMatrixAt(i, d.matrix); }
+    rings.instanceMatrix.needsUpdate = true; rings.material.opacity = 0.6 * k;
+    puddle.position.set(pos.x, 0.025, pos.z); puddle.scale.setScalar(R * (0.6 + 0.7 * Math.min(1, wetFor / 3)) * (0.5 + 0.5 * k)); puddle.material.opacity = 0.5 * k;
+  };
+  return g;
+}
