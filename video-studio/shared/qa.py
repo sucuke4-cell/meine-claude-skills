@@ -14,6 +14,12 @@ if not any(s['codec_type'] == 'audio' for s in probe['streams']): problems.appen
 out = subprocess.run(['ffmpeg', '-v', 'error', '-i', f, '-vf', 'scale=270:480,signalstats,metadata=print:file=-', '-an', '-f', 'null', '-'], capture_output=True, text=True).stdout
 yavg = [float(x) for x in re.findall(r'lavfi\.signalstats\.YAVG=([\d.]+)', out)]; ydif = [float(x) for x in re.findall(r'lavfi\.signalstats\.YDIF=([\d.]+)', out)]
 fps = len(yavg) / dur if dur else 30
+sat = [float(x) for x in re.findall(r'lavfi\.signalstats\.SATAVG=([\d.]+)', out)]; ylo = [float(x) for x in re.findall(r'lavfi\.signalstats\.YLOW=([\d.]+)', out)]; yhi = [float(x) for x in re.findall(r'lavfi\.signalstats\.YHIGH=([\d.]+)', out)]
+if sat:
+    ms = sorted(sat)[len(sat) // 2]; spread = sorted(h - l for h, l in zip(yhi, ylo))[len(ylo) // 2]
+    notes.append(f'colour: median saturation {ms:.0f}, median contrast spread {spread:.0f}')
+    if ms < 22: problems.append(f'colours look dull (median saturation {ms:.0f} < 22) — raise vibrance / use stronger hero colours')
+    if spread < 110: problems.append(f'flat contrast (median 10–90 % luma spread {spread:.0f} < 110) — raise contrast / add darker shadows')
 black = [i for i, y in enumerate(yavg) if y < 18]; white = [i for i, y in enumerate(yavg) if y > 238]
 if black: problems.append(f'{len(black)} near-black frames, first at {black[0] / fps:.2f} s')
 if white: notes.append(f'{len(white)} near-white frames (ok only for intended flashes), first at {white[0] / fps:.2f} s')

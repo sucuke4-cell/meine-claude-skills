@@ -7,6 +7,7 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
+import { TEX as DT } from './detail_kit.js';
 
 export function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 export const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -37,14 +38,24 @@ export function setupComposer(renderer, scene, camera, W, H, opt = {}) {
   if (opt.dof) { bokeh = new BokehPass(scene, camera, { focus: 6, aperture: 0.002, maxblur: 0.006 }); composer.addPass(bokeh); }
   const bloom = new UnrealBloomPass(new THREE.Vector2(W, H), 0.3, 0.6, 0.92);
   composer.addPass(bloom);
-  // subtle vignette + grade
+  // vignette + LIVELY GRADE (fine-details skill): S-curve contrast, vibrance (boosts dull colours more than strong ones),
+  // split toning (warm highlights / cool shadows), light sharpening. Tune per video via vignette.uniforms.
   const vignette = new ShaderPass({
-    uniforms: { tDiffuse: { value: null }, amt: { value: 0.32 }, warm: { value: 0.0 } },
+    uniforms: { tDiffuse: { value: null }, amt: { value: 0.32 }, warm: { value: 0.0 }, contrast: { value: opt.contrast ?? 0.16 }, vibrance: { value: opt.vibrance ?? 0.38 },
+      split: { value: opt.split ?? 0.5 }, sharpen: { value: opt.sharpen ?? 0.35 }, texel: { value: new THREE.Vector2(1 / W, 1 / H) } },
     vertexShader: `varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
-    fragmentShader: `uniform sampler2D tDiffuse; uniform float amt; uniform float warm; varying vec2 vUv;
-      void main(){ vec4 c = texture2D(tDiffuse, vUv); vec2 d = vUv - 0.5; float vig = 1.0 - amt * dot(d,d) * 1.6;
-        c.rgb *= vig; c.rgb = mix(c.rgb, c.rgb * vec3(1.06,1.0,0.94) + vec3(warm*0.03,warm*0.015,0.0), 1.0);
-        gl_FragColor = c; }`
+    fragmentShader: `uniform sampler2D tDiffuse; uniform float amt, warm, contrast, vibrance, split, sharpen; uniform vec2 texel; varying vec2 vUv;
+      void main(){ vec4 src = texture2D(tDiffuse, vUv); vec3 c = src.rgb;
+        vec3 blur = (texture2D(tDiffuse, vUv + vec2(texel.x, 0.0)).rgb + texture2D(tDiffuse, vUv - vec2(texel.x, 0.0)).rgb + texture2D(tDiffuse, vUv + vec2(0.0, texel.y)).rgb + texture2D(tDiffuse, vUv - vec2(0.0, texel.y)).rgb) * 0.25;
+        c += (c - blur) * sharpen;
+        float l = dot(c, vec3(0.299, 0.587, 0.114));
+        float mx = max(c.r, max(c.g, c.b)), mn = min(c.r, min(c.g, c.b)); float sat = mx - mn;
+        c = mix(vec3(l), c, 1.0 + vibrance * (1.0 - sat));
+        c = clamp(c, 0.0, 1.0); c = mix(c, c * c * (3.0 - 2.0 * c), contrast * 2.0);
+        float l2 = dot(c, vec3(0.299, 0.587, 0.114));
+        c *= mix(vec3(0.95, 0.99, 1.07), vec3(1.05, 1.0, 0.93), smoothstep(0.15, 0.85, l2)) * split + (1.0 - split);
+        vec2 d = vUv - 0.5; c *= 1.0 - amt * dot(d, d) * 1.6; c += vec3(warm * 0.03, warm * 0.015, 0.0);
+        gl_FragColor = vec4(c, src.a); }`
   });
   composer.addPass(vignette);
   return { composer, bloom, vignette, gtao, bokeh };
@@ -97,8 +108,8 @@ export function groundTexture(kind, baseA, baseB, seed = 1) {
   });
 }
 export function ground(w, d, kind = 'grass', colA = 0x3a6a34, colB = 0x2a5424, repeat = 14) {
-  const tex = groundTexture(kind, colA, colB, (colA + colB) % 9999);
-  tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.repeat.set(repeat * w / 40, repeat * d / 40);
+  const tex = kind === 'grass' ? DT.grass(colA, (colA + colB) % 9999) : groundTexture(kind, colA, colB, (colA + colB) % 9999);
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping; const rp = kind === 'grass' ? repeat * 0.35 : repeat; tex.repeat.set(rp * w / 40, rp * d / 40);
   const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d, 1, 1), mat(0xffffff, { map: tex, roughness: kind === 'sand' ? 0.95 : 0.9 }));
   m.rotation.x = -Math.PI / 2; m.receiveShadow = true; return m;
 }
@@ -149,11 +160,7 @@ export function treePine(seed = 1, scale = 1) {
 export function building(opt) {
   const { w = 5, h = 4, d = 5, wallColor = 0xb08a6a, roofColor = 0x5a3a2a, roofKind = 'hip', windowRows = 2, windowCols = 2, lit = 0.4, doorSide = 1, trimColor = 0xffffff, chimney = false, seed = 1 } = opt;
   const r = rng(seed); const g = new THREE.Group();
-  const wallTex = canvasTex(256, 256, (c) => {
-    c.fillStyle = `#${wallColor.toString(16).padStart(6, '0')}`; c.fillRect(0, 0, 256, 256);
-    c.strokeStyle = 'rgba(0,0,0,0.08)'; c.lineWidth = 2;
-    for (let i = 0; i < 8; i++) { c.beginPath(); c.moveTo(0, i * 32); c.lineTo(256, i * 32); c.stroke(); }
-  });
+  const wallTex = (opt.wall === 'brick' ? DT.brick : opt.wall === 'plaster' ? DT.plaster : DT.siding)(wallColor, seed + 3); wallTex.wrapS = wallTex.wrapT = THREE.RepeatWrapping; wallTex.repeat.set(w / 4, h / 4);
   const wallM = mat(0xffffff, { map: wallTex, roughness: 0.85 });
   const body = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), wallM); body.position.y = h / 2; body.castShadow = true; body.receiveShadow = true; g.add(body);
   // base trim
@@ -187,8 +194,9 @@ export function building(opt) {
   const porch = new THREE.Mesh(new THREE.BoxGeometry(doorW + 0.6, 0.12, 0.6), mat(roofColor));
   porch.position.set(w * 0.22 * doorSide, doorH + 0.2, d / 2 + 0.35); porch.castShadow = true; g.add(porch);
   // roof
-  if (roofKind === 'hip') { const roof = new THREE.Mesh(new THREE.ConeGeometry(Math.max(w, d) * 0.78, h * 0.48, 4), mat(roofColor, { roughness: 0.75, flatShading: true })); roof.position.y = h + h * 0.24; roof.rotation.y = Math.PI / 4; roof.castShadow = true; g.add(roof); }
-  else { const roofH = h * 0.42; const shape = new THREE.Group(); const half = new THREE.Mesh(new THREE.BoxGeometry(Math.max(w, d) * 0.82, 0.12, Math.max(w, d) * 0.62), mat(roofColor, { roughness: 0.8 })); for (const s of [-1, 1]) { const p = half.clone(); p.rotation.z = s * 0.5; p.position.set(0, h + roofH * 0.5, s * Math.max(w, d) * 0.16); p.castShadow = true; shape.add(p); } shape.position.y = roofH * 0.2; g.add(shape); }
+  const roofT = DT.roofTiles(roofColor, seed + 5); roofT.wrapS = roofT.wrapT = THREE.RepeatWrapping; roofT.repeat.set(3, 3); const roofM = mat(0xffffff, { map: roofT, roughness: 0.8 });
+  if (roofKind === 'hip') { const roof = new THREE.Mesh(new THREE.ConeGeometry(Math.max(w, d) * 0.78, h * 0.48, 4), roofM); roof.position.y = h + h * 0.24; roof.rotation.y = Math.PI / 4; roof.castShadow = true; g.add(roof); }
+  else { const roofH = h * 0.42; const shape = new THREE.Group(); const half = new THREE.Mesh(new THREE.BoxGeometry(Math.max(w, d) * 0.82, 0.12, Math.max(w, d) * 0.62), roofM); for (const s of [-1, 1]) { const p = half.clone(); p.rotation.z = s * 0.5; p.position.set(0, h + roofH * 0.5, s * Math.max(w, d) * 0.16); p.castShadow = true; shape.add(p); } shape.position.y = roofH * 0.2; g.add(shape); }
   if (chimney) { const ch = new THREE.Mesh(new THREE.BoxGeometry(0.4, 1.3, 0.4), mat(0x6a4a3a)); ch.position.set(w * 0.25, h + 1.0, -d * 0.2); ch.castShadow = true; g.add(ch); }
   g.userData.windowMats = winMats;
   return g;

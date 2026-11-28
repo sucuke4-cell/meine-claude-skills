@@ -1,6 +1,7 @@
 // ===== Detailed blocky avatars ("block style"): rounded-edge boxes with painted clothing on every face,
 // expressive face decals, and lots of 3D accessories (hats, crowns, chains, glasses, hair, backpacks...). =====
 import * as THREE from 'three';
+import { buildHair } from './detail_kit.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
 export const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -140,12 +141,14 @@ export function makeBlockAvatar(o) {
   if (o.fur != null) { const fm = M(o.fur, { roughness: 1 }); for (let i = 0; i < 16; i++) { const a = i / 16 * Math.PI * 2; const puff = new THREE.Mesh(new THREE.IcosahedronGeometry(0.24, 1), fm); puff.position.set(Math.cos(a) * 0.82, 2.0 + Math.sin(i * 1.7) * 0.05, Math.sin(a) * 0.46); body.add(puff); } }
   if (o.satchel != null) { const sm = M(o.satchel, { roughness: 0.8 }); const strap = new THREE.Mesh(new THREE.BoxGeometry(0.16, 2.9, 0.06), sm); strap.position.set(0, 1.05, 0.53); strap.rotation.z = 0.72; body.add(strap); const bag = new THREE.Mesh(rbox(0.8, 0.62, 0.3, 0.08), sm); bag.position.set(-1.05, 0.2, 0.35); body.add(bag); const flap = new THREE.Mesh(rbox(0.82, 0.3, 0.06, 0.04), M(shade(o.satchel, 0.8))); flap.position.set(-1.05, 0.38, 0.52); body.add(flap); }
   if (o.prop) addProp(P.armR, o.prop);
+  addEarsAndSoles(P, o);
   g.traverse(m => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
   return g;
 }
 function sleeveTexSide(o) { return tex(128, 256, (g, w, h) => fabric(g, w, h, o.color)); }
 
-function addHair(head, o) {
+function addHair(head, o) { if (!o.hair) return; if (o.hair.blocky) return addHairBlocky(head, o); buildHair(head, o.hair, o.seed ?? 1); }
+function addHairBlocky(head, o) {
   const hcfg = o.hair; if (!hcfg) return; const m = M(hcfg.color, { roughness: 0.8 });
   const add = (geo, x, y, z, rx = 0, ry = 0, rz = 0) => { const k = new THREE.Mesh(geo, m); k.position.set(x, y, z); k.rotation.set(rx, ry, rz); k.castShadow = true; head.add(k); return k; };
   if (hcfg.style === 'curly') { for (let i = 0; i < 26; i++) { const a = (i / 26) * Math.PI * 2, rr = 0.48 + (i % 3) * 0.06; add(new THREE.IcosahedronGeometry(0.2 + (i % 4) * 0.03, 1), Math.cos(a) * rr * 0.95, 0.56 + Math.sin(i * 2.3) * 0.08, Math.sin(a) * rr * 0.9 - 0.08); } for (let i = 0; i < 9; i++) add(new THREE.IcosahedronGeometry(0.2, 1), -0.4 + i * 0.1, 0.48 + (i % 2) * 0.06, 0.46); }
@@ -156,6 +159,15 @@ function addHair(head, o) {
   else if (hcfg.style === 'ponytail') { add(rbox(1.32, 0.34, 1.28, 0.16), 0, 0.6, -0.02); add(rbox(1.3, 0.6, 0.3, 0.12), 0, 0.3, -0.5); const tie = add(new THREE.SphereGeometry(0.14, 10, 8), 0, 0.5, -0.7); const tail = add(rbox(0.36, 1.1, 0.36, 0.16), 0, -0.05, -0.82, 0.25); }
   else if (hcfg.style === 'pixie') { add(rbox(1.3, 0.3, 1.26, 0.14), 0, 0.6, -0.02); for (let i = 0; i < 6; i++) add(new THREE.ConeGeometry(0.16, 0.36, 4), -0.45 + i * 0.18, 0.82, 0.25 - (i % 2) * 0.2, 0.4, 0, -0.3 + i * 0.12); add(rbox(1.3, 0.5, 0.3, 0.12), 0, 0.35, -0.5); }
   else if (hcfg.style === 'long') { add(rbox(1.32, 0.36, 1.28, 0.16), 0, 0.6, -0.02); add(rbox(1.34, 1.6, 0.36, 0.14), 0, -0.1, -0.5); for (const s of [-1, 1]) add(rbox(0.26, 1.4, 0.7, 0.1), 0.64 * s, -0.05, -0.05); }
+}
+// ears (skin) + inner shade; shoe soles with a light rim and toe cap (fine details)
+function addEarsAndSoles(P, o) {
+  const skin = M(o.skin, { roughness: 0.55 }), inner = M(shade(o.skin, 0.78), { roughness: 0.6 });
+  if (!(o.hair && ['long', 'bob'].includes(o.hair.style))) for (const s of [-1, 1]) { const e = new THREE.Mesh(rbox(0.12, 0.32, 0.24, 0.05), skin); e.position.set(0.66 * s, -0.04, 0.02); e.castShadow = true; P.head.add(e); const ie = new THREE.Mesh(rbox(0.04, 0.18, 0.12, 0.02), inner); ie.position.set(0.72 * s, -0.04, 0.03); P.head.add(ie); }
+  const soleC = o.sole ?? (o.boots ? 0x2a1a10 : 0xf2f0ea), shoeC = o.shoes ?? 0x2a2a2a;
+  for (const L of [P.legL, P.legR]) { const sole = new THREE.Mesh(rbox(1.04, 0.14, 1.12, 0.05), M(soleC, { roughness: 0.7 })); sole.position.set(0, -1.95, 0.04); L.add(sole);
+    const toe = new THREE.Mesh(rbox(0.9, 0.22, 0.2, 0.06), M(shade(shoeC, 1.25), { roughness: 0.5 })); toe.position.set(0, -1.8, 0.52); L.add(toe);
+    for (let k = 0; k < 3; k++) { const lace = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.035, 0.02), M(0xf4f4f4)); lace.position.set(0, -1.52 - k * 0.09, 0.505); L.add(lace); } }
 }
 function addHat(head, o) {
   const k = o.hat; if (!k) return; const c = o.hatColor ?? 0x222222;

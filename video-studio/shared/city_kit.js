@@ -23,7 +23,9 @@ function facade(floors, cols, seed, lit = false) {
       if (lit) { if (r() < 0.45) { g.fillStyle = r() < 0.2 ? '#9ad0ff' : '#ffd890'; g.fillRect(x, y, ww, 34); } }
       else { g.fillStyle = '#3a4656'; g.fillRect(x, y, ww, 34); g.fillStyle = 'rgba(255,255,255,0.35)'; g.fillRect(x + 2, y + 2, ww * 0.4, 10); g.fillStyle = 'rgba(0,0,0,0.25)'; g.fillRect(x - 2, y + 34, ww + 4, 4); }
     }
-    if (!lit) { g.fillStyle = 'rgba(0,0,0,0.08)'; g.fillRect(0, h - 6, w, 6); }
+    if (!lit) { for (let f = 0; f < floors; f++) for (let c = 0; c < cols; c++) { const x = 10 + c * (108 / cols), ww = 108 / cols - 12; g.fillStyle = 'rgba(255,255,255,0.55)'; g.fillRect(x - 3, f * 64 + 48, ww + 6, 4); } // sills
+      for (let i = 0; i < 500; i++) { g.fillStyle = `rgba(0,0,0,${r() * 0.05})`; g.fillRect(r() * w, r() * h, 2, 2); }
+      const grd = g.createLinearGradient(0, h - 40, 0, h); grd.addColorStop(0, 'rgba(40,32,24,0)'); grd.addColorStop(1, 'rgba(40,32,24,0.35)'); g.fillStyle = grd; g.fillRect(0, h - 40, w, 40); } // street grime at the base
   });
 }
 // one block cell seen from above: road ring, kerb, sidewalk, inner ground

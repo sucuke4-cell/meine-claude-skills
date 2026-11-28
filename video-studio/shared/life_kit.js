@@ -4,6 +4,7 @@
 // cars, pets), NEAR (leaves, dust, insects, steam). See skills/living-worlds.
 import * as THREE from 'three';
 import { noise1, hash, walk, wind, clamp } from './motion_kit.js';
+import { TEX as DTX } from './detail_kit.js';
 const v3 = (x, y, z) => new THREE.Vector3(x, y, z);
 const M = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.7, ...o });
 
@@ -72,12 +73,15 @@ export function car(color = 0x3a7ad0, seed = 0) {
   return g;
 }
 // block dog (body, head, 4 legs, wagging tail, ear flop). update(t, pos, yaw, dist, mode) — mode 'trot' | 'sit'
-export function dog(color = 0xc88a4a, seed = 0) {
-  const g = new THREE.Group(); const m = M(color), dark = M(0x2a1a10);
+export function dog(color = 0xc88a4a, seed = 0, o = {}) {
+  const g = new THREE.Group(); const furT = DTX.fur(color, o.belly ?? 0xf4e8d8, seed + 1); const m = new THREE.MeshStandardMaterial({ map: furT, roughness: 0.85 }), dark = M(0x2a1a10);
   const body = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.45, 1.0), m); body.position.y = 0.62; g.add(body);
   const head = new THREE.Group(); head.position.set(0, 0.95, 0.55); g.add(head); const hm = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.42, 0.45), m); head.add(hm);
   const snout = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.2, 0.25), m); snout.position.set(0, -0.08, 0.3); head.add(snout); const nose = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.08, 0.06), dark); nose.position.set(0, -0.03, 0.44); head.add(nose);
-  for (const s of [-1, 1]) { const e = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.07, 0.03), dark); e.position.set(0.11 * s, 0.07, 0.23); head.add(e); }
+  for (const s of [-1, 1]) { const e = new THREE.Mesh(new THREE.BoxGeometry(0.075, 0.085, 0.03), dark); e.position.set(0.11 * s, 0.07, 0.23); head.add(e); const sh = new THREE.Mesh(new THREE.BoxGeometry(0.025, 0.025, 0.01), new THREE.MeshBasicMaterial({ color: 0xffffff })); sh.position.set(0.12 * s + 0.015, 0.09, 0.248); head.add(sh); }
+  nose.material = new THREE.MeshStandardMaterial({ color: 0x1a1010, roughness: 0.2 }); const muzzle = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.08, 0.2), M(o.belly ?? 0xf4e8d8)); muzzle.position.set(0, -0.15, 0.3); head.add(muzzle);
+  const collar = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.035, 8, 20), M(o.collar ?? 0xd8304a, { roughness: 0.5 })); collar.rotation.x = Math.PI / 2 - 0.3; collar.position.set(0, 0.82, 0.42); g.add(collar);
+  const tag = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.015, 12), M(0xf2c230, { metalness: 0.9, roughness: 0.25 })); tag.rotation.x = Math.PI / 2; tag.position.set(0, 0.7, 0.6); g.add(tag);
   const ears = [-1, 1].map(s => { const p = new THREE.Group(); p.position.set(0.2 * s, 0.2, -0.05); const e = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.28, 0.16), dark); e.position.y = -0.12; p.add(e); head.add(p); return p; });
   const legs = []; for (const [x, z] of [[-0.17, 0.36], [0.17, 0.36], [-0.17, -0.36], [0.17, -0.36]]) { const p = new THREE.Group(); p.position.set(x, 0.42, z); const l = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.42, 0.15), m); l.position.y = -0.21; p.add(l); g.add(p); legs.push(p); }
   const tail = new THREE.Group(); tail.position.set(0, 0.78, -0.5); const tm = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.08, 0.4), m); tm.position.z = -0.18; tail.add(tm); tail.rotation.x = 0.6; g.add(tail);

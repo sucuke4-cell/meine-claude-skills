@@ -150,3 +150,6 @@ Measured from titles, view counts and full-size thumbnails (the videos themselve
 
 ## Playbook v5 (from two measured MIT skills, 2026-11-28 — use for ALL new videos)
 - Follow `story-shorts-playbook`: story structure with planted details and 3 failing tries; character big by 1.5 s; few places revisited; **player camera as default** (FOV 55–70, above head, 2+ people in frame 40–60 %, close-ups only 10–15 %); stations per sentence; creeping holds; `safeCam()` on every camera; activity loops for every extra; shock face max twice; comic stickers; QA with `shared/qa.py` after every encode.
+
+## Fine details (since 2026-11-28 — use for ALL new videos)
+- Follow `fine-details`: strand hair (automatic), ears + shoe soles (automatic), detailed dogs, 3-scale textures for ground and walls (detail_kit TEX + grassTufts + scatter), lively grade (on by default), and the colour check in qa.py.
