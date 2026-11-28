@@ -26,6 +26,18 @@ export function lockGeo(pts, r0, r1, seg = 12, rad = 7, flat = 0.65) {
     for (let j = 0; j <= rad; j++) { const k = i * (rad + 1) + j; const v = v3(p.getX(k), p.getY(k), p.getZ(k)).sub(c); const along = v.dot(B); v.addScaledVector(B, -along * (1 - flat)); v.multiplyScalar(r); p.setXYZ(k, c.x + v.x, c.y + v.y, c.z + v.z); } }
   geo.computeVertexNormals(); return geo;
 }
+
+// soft hair shell: a superellipsoid (between sphere and cube) slightly bigger than the block head, cut along an organic hairline
+// hl = { front, side, back } hairline heights (head-local y); bangs = number of points on the front hairline
+export function helmetGeo(hl, o = {}) {
+  const n = o.round ?? 2.6, S = o.size ?? [0.74, 0.6, 0.73], cy = o.cy ?? 0.22; const g = new THREE.SphereGeometry(1, 48, 32); const p = g.attributes.position; const keep = [];
+  const line = (x, z) => { const a = Math.atan2(x, z); const f = Math.cos(a), side = Math.abs(Math.sin(a)); let y = f > 0 ? hl.side + (hl.front - hl.side) * Math.pow(f, 1.5) : hl.side + (hl.back - hl.side) * Math.pow(-f, 1.2);
+    if (f > 0.5 && o.bangs) y -= Math.max(0, Math.sin(a * o.bangs * 2 + 1.3)) * (o.bangDepth ?? 0.12) * f; return y + Math.sin(a * 9) * 0.02; };
+  for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i); const f = (v) => Math.sign(v) * Math.pow(Math.abs(v), 2 / n);
+    const nx = f(x) * S[0], ny = f(y) * S[1] + cy, nz = f(z) * S[2] - 0.02; p.setXYZ(i, nx, ny, nz); keep[i] = ny > line(nx, nz); }
+  const idx = g.index.array, out = []; for (let i = 0; i < idx.length; i += 3) if (keep[idx[i]] && keep[idx[i + 1]] && keep[idx[i + 2]]) out.push(idx[i], idx[i + 1], idx[i + 2]);
+  g.setIndex(out); g.computeVertexNormals(); return g;
+}
 function rboxGeo(w, h, d, r) { const s = new THREE.Shape(); const x = -w / 2, y = -h / 2; s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r); s.lineTo(x + w, y + h - r); s.quadraticCurveTo(x + w, y + h, x + w - r, y + h); s.lineTo(x + r, y + h); s.quadraticCurveTo(x, y + h, x, y + h - r); s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y);
   const g = new THREE.ExtrudeGeometry(s, { depth: d - 2 * r, bevelEnabled: true, bevelThickness: r, bevelSize: r * 0.9, bevelSegments: 3, curveSegments: 6 }); g.translate(0, 0, -(d - 2 * r) / 2); return g; }
 /** buildHair(head, { style, color }, seed) — head-local units (block head 1.22 wide, top y≈0.61, face at z≈+0.59). */
@@ -33,7 +45,10 @@ export function buildHair(head, cfg, seed = 1) {
   if (!cfg) return; const m = hairMaterial(cfg.color); const capM = hairMaterial(shade(cfg.color, 0.72) || 0x0a0808).clone(); capM.map = capM.map.clone(); capM.map.center.set(0.5, 0.5); capM.map.rotation = Math.PI / 2; capM.map.repeat.set(1, 3); capM.map.wrapS = capM.map.wrapT = THREE.RepeatWrapping; capM.map.needsUpdate = true; const r = rng(seed * 7 + 3); const J = (a) => (r() - 0.5) * a; const TH = cfg.thick ?? 1.5;
   const add = (geo, x = 0, y = 0, z = 0, mm = m) => { const k = new THREE.Mesh(geo, mm); k.position.set(x, y, z); k.castShadow = true; head.add(k); return k; };
   const lock = (pts, r0, r1, flat) => add(lockGeo(pts.map(p => p.clone().add(v3(0, 0.03, 0))), r0 * TH, r1 * TH, 14, 8, flat));
-  const cap = (h = 0.42, back = 0.75, front = 0) => { add(rboxGeo(1.34, h, 1.32, 0.2), 0, 0.62 - h / 2 + 0.05, -0.02, capM); const dome = add(new THREE.SphereGeometry(1, 28, 14, 0, Math.PI * 2, 0, Math.PI / 2), 0, 0.6, -0.03, capM); dome.scale.set(0.69, 0.26, 0.68); if (back) add(rboxGeo(1.28, back, 0.28, 0.12), 0, 0.62 - back / 2, -0.5, capM); if (front) add(rboxGeo(1.26, front, 0.12, 0.05), 0, 0.62 - front / 2, 0.58, capM); };
+  // shell instead of a box: rounder silhouette, organic hairline; the old box args map to hairline heights
+  const cap = (h = 0.42, back = 0.75, front = 0, hl = null) => { const H = hl || { front: 0.46, side: 0.62 - h - 0.05, back: 0.62 - Math.max(back, h) - 0.05 }; add(helmetGeo(H, { bangs: cfg.bangs ?? 3, bangDepth: 0.1, ...(cfg.shell || {}) }), 0, 0, 0, capM);
+    for (let k = 0; k < 16; k++) { const a = (k / 16) * Math.PI * 2 + J(0.2); if (Math.cos(a) > 0.55) continue; const sx = Math.sin(a), sz = Math.cos(a); const y0 = 0.5 + J(0.1); // silhouette tufts breaking the outline
+      lock([v3(sx * 0.62, y0 + 0.2, sz * 0.6), v3(sx * 0.78, y0, sz * 0.76), v3(sx * (0.8 + J(0.06)), y0 - 0.2 - r() * 0.12, sz * (0.8 + J(0.06)))], 0.13, 0.02, 0.55); } };
   const st = cfg.style;
   if (st === 'swoop') { cap(0.4, 0.7);
     for (let i = 0; i < 28; i++) { const x = -0.58 + (i % 7) * 0.19 + J(0.08), z = -0.5 + Math.floor(i / 7) * 0.24 + J(0.06); lock([v3(x, 0.66, z), v3(x + 0.12, 0.84 + J(0.05), z + 0.32), v3(x + 0.3 + J(0.1), 0.78, 0.58), v3(x + 0.42 + J(0.08), 0.86 + J(0.06), 0.7)], 0.15, 0.02, 0.6); }

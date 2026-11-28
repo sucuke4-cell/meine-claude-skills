@@ -28,10 +28,10 @@ window.renderAt = t => {
   AV.forEach(a => a.visible = false); old.visible = false; pup.visible = false;
   const put = (a, x, z, ry, face = 'smile') => { a.visible = true; a.position.set(x, 0.16, z); a.rotation.y = ry; applyBlock(a, idle(1.3, a.userData.P.o.seed)); setBlockFace(a, face); };
   if (t < 1) { // BEFORE / AFTER hair close-up
-    put(old, -0.75, 0.2, 0.25); put(AV[0], 0.75, 0.2, -0.25, 'beam'); camera.position.set(0, 2.5, 5.6); camera.lookAt(0, 2.2, 0); }
+    put(old, -0.75, 0.2, 0.25); put(AV[0], 0.75, 0.2, -0.25, 'beam'); camera.position.set(0, 2.5, 5.6); camera.lookAt(0, 2.2, 0); camera.fov = 40; camera.updateProjectionMatrix(); }
   else if (t < 2) { // hair lineup
-    [0, 1, 2, 3, 4, 5, 6, 7].forEach(i => put(AV[i], -1.65 + (i % 4) * 1.1, i < 4 ? 1.4 : -0.4, (i % 2 ? -1 : 1) * 0.35 + (i < 4 ? 0 : 3.14), ['smile', 'grin', 'beam', 'smug', 'stern', 'laugh', 'worried', 'love'][i]));
-    camera.position.set(0, 3.6, 8.6); camera.lookAt(0, 2.0, 0.4); }
+    [0, 1, 2, 3, 4, 5, 6, 7].forEach(i => put(AV[i], -1.65 + (i % 4) * 1.1, i < 4 ? 1.4 : -0.9, (i % 2 ? -1 : 1) * 0.35 + (i < 4 ? 0 : 0.0), ['smile', 'grin', 'beam', 'smug', 'stern', 'laugh', 'worried', 'love'][i]));
+    camera.position.set(0, 3.4, 7.6); camera.lookAt(0, 2.15, 0.4); camera.fov = 52; camera.updateProjectionMatrix(); }
   else { put(AV[1], -1.6, 1.2, 0.5, 'beam'); put(AV[2], 0.2, 1.6, -0.2, 'smile'); pup.visible = true; pup.position.set(1.6, 0.0, 2.6); pup.rotation.y = -0.6; pup.userData.update(1, null, null, 0, 'sit');
     camera.position.set(1.2, 2.4, 9.5); camera.lookAt(0, 1.6, -3); }
   camera.updateMatrixWorld(); composer.render();

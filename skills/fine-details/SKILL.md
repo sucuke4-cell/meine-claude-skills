@@ -8,7 +8,7 @@ description: "Adds the small details that make the user's three.js story videos 
 Tools: `video-studio/shared/detail_kit.js` (hair, textures, grass, clutter), the grade inside `world_kit.setupComposer`, and `shared/qa.py` (colour check).
 
 ## 1. Characters
-- **Hair** is built from many tapered, curved locks (`buildHair`, used automatically by `makeBlockAvatar`): darker root cap with vertical strands + 14–80 locks on top, physical material with sheen. Styles: swoop, slick, curly, bob, long, ponytail, bun, pixie. Options: `hair: { style, color, thick: 1.5, tie: 0xe8405a }`; `blocky: true` = old look.
+- **Hair** is built from many tapered, curved locks (`buildHair`, used automatically by `makeBlockAvatar`): a soft superellipsoid shell (rounder and slightly bigger than the block head, never a box) cut along an organic hairline with pointed bangs, silhouette tufts that break the outline, 14–80 locks on top, physical material with sheen. Options: `bangs: 3` (points on the fringe), `shell: { round, size, cy }`. A straight hairline or a box-shaped silhouette = still blocky → add bangs/tufts. Styles: swoop, slick, curly, bob, long, ponytail, bun, pixie. Options: `hair: { style, color, thick: 1.5, tie: 0xe8405a }`; `blocky: true` = old look.
 - Rules: hair colour never pure black (use 0x1a1010 / 0x2a1a10 so the sheen shows); give each main character a hair colour that differs from the others; long hair hides ears automatically.
 - Every avatar now has **ears** (with inner shade) and **shoes with a sole, a toe cap and laces** (`sole:` colour option).
 - Faces: 20+ expressions (see story-shorts-playbook). Freckles/lashes/beard/mustache options add identity.
