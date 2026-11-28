@@ -20,6 +20,16 @@ export function hairMaterial(color) {
   const m = new THREE.MeshPhysicalMaterial({ map, bumpMap: bump, bumpScale: 1.2, roughness: 0.42, metalness: 0, sheen: 1, sheenColor: new THREE.Color(shade(color, 2.2)).lerp(new THREE.Color(0xffffff), 0.18), sheenRoughness: 0.32, clearcoat: 0.15, clearcoatRoughness: 0.5 });
   hairMats.set(color, m); return m;
 }
+
+const shellMats = new Map();
+export function hairShellMaterial(color) {
+  if (shellMats.has(color)) return shellMats.get(color); const base = hairMaterial(color);
+  const map = canvasTex(256, 256, (g, w, h) => { const grd = g.createLinearGradient(0, 0, 0, h); grd.addColorStop(0, hex(shade(color, 0.9))); grd.addColorStop(0.5, hex(color)); grd.addColorStop(1, hex(shade(color, 1.1))); g.fillStyle = grd; g.fillRect(0, 0, w, h);
+    const r = rng((color & 9999) + 1); for (let i = 0; i < 46; i++) { const x = r() * w; g.strokeStyle = r() < 0.5 ? `rgba(0,0,0,${0.06 + r() * 0.1})` : `rgba(255,255,255,${0.05 + r() * 0.09})`; g.lineWidth = 2 + r() * 3; g.beginPath(); g.moveTo(x, 0); g.bezierCurveTo(x + (r() - 0.5) * 6, h * 0.3, x + (r() - 0.5) * 6, h * 0.7, x + (r() - 0.5) * 4, h); g.stroke(); } });
+  const bump = canvasTex(256, 256, (g, w, h) => { const r = rng(7); g.fillStyle = '#808080'; g.fillRect(0, 0, w, h); for (let i = 0; i < 22; i++) { const x = r() * w; const gr = g.createLinearGradient(x - 4, 0, x + 4, 0); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(0.5, 'rgba(0,0,0,0.5)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(x - 4, 0, 8, h); } }); bump.colorSpace = THREE.NoColorSpace;
+  for (const t of [map, bump]) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(6, 1); }
+  const m = base.clone(); m.map = map; m.bumpMap = bump; shellMats.set(color, m); return m;
+}
 // a tapered tube along a smooth curve (root radius r0 → tip r1), optionally flattened like a real lock
 export function lockGeo(pts, r0, r1, seg = 16, rad = 10, flat = 0.65, center = new THREE.Vector3(0, 0.15, 0)) {
   // round tube along a smooth curve, tapered root→tip; flattened ONLY along the direction away from the head centre,
@@ -44,7 +54,7 @@ function rboxGeo(w, h, d, r) { const s = new THREE.Shape(); const x = -w / 2, y 
   const g = new THREE.ExtrudeGeometry(s, { depth: d - 2 * r, bevelEnabled: true, bevelThickness: r, bevelSize: r * 0.9, bevelSegments: 3, curveSegments: 6 }); g.translate(0, 0, -(d - 2 * r) / 2); return g; }
 /** buildHair(head, { style, color }, seed) — head-local units (block head 1.22 wide, top y≈0.61, face at z≈+0.59). */
 export function buildHair(head, cfg, seed = 1) {
-  if (!cfg) return; const m = hairMaterial(cfg.color); const capM = hairMaterial(shade(cfg.color, 0.72) || 0x0a0808).clone(); capM.map = capM.map.clone(); capM.map.center.set(0.5, 0.5); capM.map.rotation = Math.PI / 2; capM.map.repeat.set(1, 3); capM.map.wrapS = capM.map.wrapT = THREE.RepeatWrapping; capM.map.needsUpdate = true; const r = rng(seed * 7 + 3); const J = (a) => (r() - 0.5) * a; const TH = cfg.thick ?? 1.5;
+  if (!cfg) return; const m = hairMaterial(cfg.color); const capM = hairShellMaterial(cfg.color); const r = rng(seed * 7 + 3); const J = (a) => (r() - 0.5) * a; const TH = cfg.thick ?? 1.5;
   const add = (geo, x = 0, y = 0, z = 0, mm = m) => { const k = new THREE.Mesh(geo, mm); k.position.set(x, y, z); k.castShadow = true; head.add(k); return k; };
   const lock = (pts, r0, r1, flat) => add(lockGeo(pts.map(p => p.clone().add(v3(0, 0.03, 0))), r0 * TH, r1 * TH, 16, 10, Math.min(0.75, (flat ?? 0.6) + 0.1)));
   // shell instead of a box: rounder silhouette, organic hairline; the old box args map to hairline heights
