@@ -10,6 +10,6 @@ ffmpeg -loglevel error -y -i "$EP/audio/mix.wav" -af loudnorm=I=-14:TP=-1.5:LRA=
 if [ "${2:-}" != "--skip-frames" ]; then rm -rf "$EP/frames"; WORKERS=${WORKERS:-4} node shared/render.mjs "$EP" 30; fi
 mkdir -p out
 ffmpeg -loglevel error -y -framerate 30 -i "$EP/frames/f%05d.jpg" -i "$EP/audio/final.wav" \
-  -c:v libx264 -preset slow -crf 19 -pix_fmt yuv420p -profile:v high -movflags +faststart \
+  -c:v libx264 -preset slow -crf 22 -maxrate 8M -bufsize 16M -pix_fmt yuv420p -profile:v high -movflags +faststart \
   -c:a aac -b:a 192k -shortest "out/$NAME.mp4"
 echo "Done: out/$NAME.mp4"

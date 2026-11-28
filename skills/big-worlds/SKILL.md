@@ -26,3 +26,4 @@ Problem it fixes: a hand-built set covers ~40 m; anything further away was empty
 Instanced meshes: 1 draw call per floor type, so 500+ houses are cheap. Keep radius ≤ 250 with style 'town'; with 'city' ≤ 200 (tall buildings cast big shadows — the sun shadow box only covers the hero area anyway).
 
 Demo: `video-studio/episodes/_styletest/scene.js` (first 5 s: aerial + street view).
+- Encoding: always cap the bitrate (`-crf 22 -maxrate 8M -bufsize 16M`). Big detailed worlds otherwise produce 150 MB+ files that GitHub rejects (100 MB limit); 8 Mbit/s is plenty for TikTok/Shorts.
