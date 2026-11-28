@@ -128,3 +128,13 @@ Measured from titles, view counts and full-size thumbnails (the videos themselve
 - **Game HUD overlays** sell the rule visually: stat bubble over a head (`meter()`: "♥ 100%" → "2%"), red title stamp for twists (`stamp()`: "THE FIRST INFECTED"), game-show target card (`targetCard()`), anime speed lines for shock/anger (`speedLines()`), sparkles/particles for magic. Project heads with `toScreen()`.
 - **Look:** bright, saturated, toy-like toon worlds (cyan sky, green grass, pastel houses), flat soft light; horror scenes switch hard to dark blue/red with glowing monster eyes. Thumbnails/first frame = a big expressive face close-up or a monster, with the caption word visible.
 - **Shot mix:** very close face shots (often low angle, face fills 40 % of the frame), extreme aerial views of the whole town for scale, monster hero shots from below.
+
+## Blender props (since 2026-11-28, free) — three.js still does all animation
+- Install once per cloud session: `apt-get install -y --no-install-recommends blender python3-numpy` (Blender 4.0; the glTF exporter needs numpy).
+- Each episode can have `blender/make_props.py`: headless Blender script that builds hero props with bevels, smooth shading, PBR/metal/glass materials and REAL 3D TEXT (labels, plaques, numbers), then exports each prop as GLB into `models/`. Run: `blender -b -P blender/make_props.py -- models`.
+- Load in scene.js with `GLTFLoader` (`three/addons/loaders/GLTFLoader.js`); `render.mjs` serves `.glb`. Transparent (glass) meshes: `depthWrite=false`, `renderOrder=2`, no cast shadow. Metal needs the PMREM env map (`scene.environmentIntensity` ~0.35).
+- Blender is Z-up, -Y front; the exporter converts so the Blender -Y face points to three.js +Z (toward the default camera).
+- Use Blender for things primitives look cheap as: jars/glass, cakes, statues, signs with text, coins, vehicles, buildings with columns/domes. Keep characters in `avatars_block.js` (faces animate there).
+- Example: `episodes/smile1/blender/make_props.py` (jar with coins + label, birthday cake with candles, Smile-Tax statue, hill mansion, coin).
+- Block faces now also have `flat` (expressionless) and `beam` (big open happy smile).
+- CU framing for block avatars: distance ≈ 8.4 × scale, look 0.35 × scale below head centre, so the face sits at y≈700–830 with room for a meter above and the one-word caption on the chest.

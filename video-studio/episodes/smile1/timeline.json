@@ -1,0 +1,1347 @@
+{
+ "scenes": [
+  {
+   "id": 1,
+   "start": 0.0,
+   "end": 4.2
+  },
+  {
+   "id": 2,
+   "start": 4.2,
+   "end": 12.2
+  },
+  {
+   "id": 3,
+   "start": 12.2,
+   "end": 19.7
+  },
+  {
+   "id": 4,
+   "start": 19.7,
+   "end": 26.7
+  },
+  {
+   "id": 5,
+   "start": 26.7,
+   "end": 32.2
+  },
+  {
+   "id": 6,
+   "start": 32.2,
+   "end": 41.2
+  },
+  {
+   "id": 7,
+   "start": 41.2,
+   "end": 48.2
+  },
+  {
+   "id": 8,
+   "start": 48.2,
+   "end": 55.2
+  },
+  {
+   "id": 9,
+   "start": 55.2,
+   "end": 64.2
+  },
+  {
+   "id": 10,
+   "start": 64.2,
+   "end": 72.2
+  },
+  {
+   "id": 11,
+   "start": 72.2,
+   "end": 79.7
+  },
+  {
+   "id": 12,
+   "start": 79.7,
+   "end": 84.3
+  }
+ ],
+ "captions": [
+  {
+   "text": "In",
+   "start": 0.15,
+   "end": 0.306,
+   "spk": "N"
+  },
+  {
+   "text": "this",
+   "start": 0.306,
+   "end": 0.539,
+   "spk": "N"
+  },
+  {
+   "text": "town,",
+   "start": 0.539,
+   "end": 0.812,
+   "spk": "N"
+  },
+  {
+   "text": "every",
+   "start": 0.812,
+   "end": 1.084,
+   "spk": "N"
+  },
+  {
+   "text": "smile",
+   "start": 1.084,
+   "end": 1.357,
+   "spk": "N"
+  },
+  {
+   "text": "costs",
+   "start": 1.357,
+   "end": 1.63,
+   "spk": "N"
+  },
+  {
+   "text": "one",
+   "start": 1.63,
+   "end": 1.824,
+   "spk": "N"
+  },
+  {
+   "text": "dollar.",
+   "start": 1.824,
+   "end": 2.175,
+   "spk": "N"
+  },
+  {
+   "text": "The",
+   "start": 4.4,
+   "end": 4.605,
+   "spk": "N"
+  },
+  {
+   "text": "rich,",
+   "start": 4.605,
+   "end": 4.893,
+   "spk": "N"
+  },
+  {
+   "text": "up",
+   "start": 4.893,
+   "end": 5.057,
+   "spk": "N"
+  },
+  {
+   "text": "on",
+   "start": 5.057,
+   "end": 5.221,
+   "spk": "N"
+  },
+  {
+   "text": "Goldcrest",
+   "start": 5.221,
+   "end": 5.673,
+   "spk": "N"
+  },
+  {
+   "text": "Hill,",
+   "start": 5.673,
+   "end": 5.96,
+   "spk": "N"
+  },
+  {
+   "text": "smile",
+   "start": 5.96,
+   "end": 6.248,
+   "spk": "N"
+  },
+  {
+   "text": "all",
+   "start": 6.248,
+   "end": 6.453,
+   "spk": "N"
+  },
+  {
+   "text": "day",
+   "start": 6.453,
+   "end": 6.659,
+   "spk": "N"
+  },
+  {
+   "text": "long.",
+   "start": 6.659,
+   "end": 6.946,
+   "spk": "N"
+  },
+  {
+   "text": "Down",
+   "start": 7.146,
+   "end": 7.408,
+   "spk": "N"
+  },
+  {
+   "text": "on",
+   "start": 7.408,
+   "end": 7.583,
+   "spk": "N"
+  },
+  {
+   "text": "Tin",
+   "start": 7.583,
+   "end": 7.801,
+   "spk": "N"
+  },
+  {
+   "text": "Street\u2026",
+   "start": 7.801,
+   "end": 8.194,
+   "spk": "N"
+  },
+  {
+   "text": "nobody",
+   "start": 8.194,
+   "end": 8.543,
+   "spk": "N"
+  },
+  {
+   "text": "can",
+   "start": 8.543,
+   "end": 8.762,
+   "spk": "N"
+  },
+  {
+   "text": "afford",
+   "start": 8.762,
+   "end": 9.111,
+   "spk": "N"
+  },
+  {
+   "text": "to.",
+   "start": 9.111,
+   "end": 9.329,
+   "spk": "N"
+  },
+  {
+   "text": "Pip",
+   "start": 12.4,
+   "end": 12.585,
+   "spk": "N"
+  },
+  {
+   "text": "had",
+   "start": 12.585,
+   "end": 12.771,
+   "spk": "N"
+  },
+  {
+   "text": "three",
+   "start": 12.771,
+   "end": 13.03,
+   "spk": "N"
+  },
+  {
+   "text": "dollars",
+   "start": 13.03,
+   "end": 13.364,
+   "spk": "N"
+  },
+  {
+   "text": "to",
+   "start": 13.364,
+   "end": 13.512,
+   "spk": "N"
+  },
+  {
+   "text": "his",
+   "start": 13.512,
+   "end": 13.697,
+   "spk": "N"
+  },
+  {
+   "text": "name.",
+   "start": 13.697,
+   "end": 13.956,
+   "spk": "N"
+  },
+  {
+   "text": "And",
+   "start": 14.206,
+   "end": 14.413,
+   "spk": "N"
+  },
+  {
+   "text": "his",
+   "start": 14.413,
+   "end": 14.619,
+   "spk": "N"
+  },
+  {
+   "text": "mom",
+   "start": 14.619,
+   "end": 14.825,
+   "spk": "N"
+  },
+  {
+   "text": "had",
+   "start": 14.825,
+   "end": 15.031,
+   "spk": "N"
+  },
+  {
+   "text": "never",
+   "start": 15.031,
+   "end": 15.32,
+   "spk": "N"
+  },
+  {
+   "text": "smiled",
+   "start": 15.32,
+   "end": 15.65,
+   "spk": "N"
+  },
+  {
+   "text": "at",
+   "start": 15.65,
+   "end": 15.815,
+   "spk": "N"
+  },
+  {
+   "text": "him.",
+   "start": 15.815,
+   "end": 16.063,
+   "spk": "N"
+  },
+  {
+   "text": "Not",
+   "start": 16.063,
+   "end": 16.269,
+   "spk": "N"
+  },
+  {
+   "text": "once.",
+   "start": 16.269,
+   "end": 16.557,
+   "spk": "N"
+  },
+  {
+   "text": "Hey,",
+   "start": 19.9,
+   "end": 20.16,
+   "spk": "S"
+  },
+  {
+   "text": "Tin",
+   "start": 20.16,
+   "end": 20.376,
+   "spk": "S"
+  },
+  {
+   "text": "boy!",
+   "start": 20.376,
+   "end": 20.636,
+   "spk": "S"
+  },
+  {
+   "text": "Smile!",
+   "start": 20.636,
+   "end": 20.983,
+   "spk": "S"
+  },
+  {
+   "text": "Oh",
+   "start": 20.983,
+   "end": 21.156,
+   "spk": "S"
+  },
+  {
+   "text": "wait\u2026",
+   "start": 21.156,
+   "end": 21.459,
+   "spk": "S"
+  },
+  {
+   "text": "you",
+   "start": 21.459,
+   "end": 21.675,
+   "spk": "S"
+  },
+  {
+   "text": "can't",
+   "start": 21.675,
+   "end": 21.979,
+   "spk": "S"
+  },
+  {
+   "text": "afford",
+   "start": 21.979,
+   "end": 22.325,
+   "spk": "S"
+  },
+  {
+   "text": "it!",
+   "start": 22.325,
+   "end": 22.542,
+   "spk": "S"
+  },
+  {
+   "text": "Pip",
+   "start": 22.792,
+   "end": 22.974,
+   "spk": "N"
+  },
+  {
+   "text": "told",
+   "start": 22.974,
+   "end": 23.194,
+   "spk": "N"
+  },
+  {
+   "text": "himself",
+   "start": 23.194,
+   "end": 23.523,
+   "spk": "N"
+  },
+  {
+   "text": "he",
+   "start": 23.523,
+   "end": 23.669,
+   "spk": "N"
+  },
+  {
+   "text": "didn't",
+   "start": 23.669,
+   "end": 23.961,
+   "spk": "N"
+  },
+  {
+   "text": "care.",
+   "start": 23.961,
+   "end": 24.217,
+   "spk": "N"
+  },
+  {
+   "text": "On",
+   "start": 26.9,
+   "end": 27.044,
+   "spk": "N"
+  },
+  {
+   "text": "his",
+   "start": 27.044,
+   "end": 27.224,
+   "spk": "N"
+  },
+  {
+   "text": "tenth",
+   "start": 27.224,
+   "end": 27.477,
+   "spk": "N"
+  },
+  {
+   "text": "birthday,",
+   "start": 27.477,
+   "end": 27.873,
+   "spk": "N"
+  },
+  {
+   "text": "Pip",
+   "start": 27.873,
+   "end": 28.053,
+   "spk": "N"
+  },
+  {
+   "text": "woke",
+   "start": 28.053,
+   "end": 28.269,
+   "spk": "N"
+  },
+  {
+   "text": "up\u2026",
+   "start": 28.269,
+   "end": 28.449,
+   "spk": "N"
+  },
+  {
+   "text": "and",
+   "start": 28.649,
+   "end": 28.842,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 28.842,
+   "end": 29.034,
+   "spk": "N"
+  },
+  {
+   "text": "house",
+   "start": 29.034,
+   "end": 29.304,
+   "spk": "N"
+  },
+  {
+   "text": "was",
+   "start": 29.304,
+   "end": 29.496,
+   "spk": "N"
+  },
+  {
+   "text": "empty.",
+   "start": 29.496,
+   "end": 29.804,
+   "spk": "N"
+  },
+  {
+   "text": "Under",
+   "start": 32.4,
+   "end": 32.661,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 32.661,
+   "end": 32.848,
+   "spk": "N"
+  },
+  {
+   "text": "sink,",
+   "start": 32.848,
+   "end": 33.11,
+   "spk": "N"
+  },
+  {
+   "text": "he",
+   "start": 33.11,
+   "end": 33.259,
+   "spk": "N"
+  },
+  {
+   "text": "found",
+   "start": 33.259,
+   "end": 33.52,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 33.52,
+   "end": 33.632,
+   "spk": "N"
+  },
+  {
+   "text": "jar.",
+   "start": 33.632,
+   "end": 33.857,
+   "spk": "N"
+  },
+  {
+   "text": "With",
+   "start": 34.057,
+   "end": 34.283,
+   "spk": "N"
+  },
+  {
+   "text": "his",
+   "start": 34.283,
+   "end": 34.471,
+   "spk": "N"
+  },
+  {
+   "text": "name",
+   "start": 34.471,
+   "end": 34.697,
+   "spk": "N"
+  },
+  {
+   "text": "on",
+   "start": 34.697,
+   "end": 34.848,
+   "spk": "N"
+  },
+  {
+   "text": "it.",
+   "start": 34.848,
+   "end": 35.036,
+   "spk": "N"
+  },
+  {
+   "text": "Inside\u2026",
+   "start": 35.336,
+   "end": 35.713,
+   "spk": "N"
+  },
+  {
+   "text": "three",
+   "start": 35.713,
+   "end": 36.006,
+   "spk": "N"
+  },
+  {
+   "text": "hundred",
+   "start": 36.006,
+   "end": 36.383,
+   "spk": "N"
+  },
+  {
+   "text": "and",
+   "start": 36.383,
+   "end": 36.593,
+   "spk": "N"
+  },
+  {
+   "text": "sixty-five",
+   "start": 36.593,
+   "end": 37.096,
+   "spk": "N"
+  },
+  {
+   "text": "dollars.",
+   "start": 37.096,
+   "end": 37.515,
+   "spk": "N"
+  },
+  {
+   "text": "One",
+   "start": 41.4,
+   "end": 41.588,
+   "spk": "N"
+  },
+  {
+   "text": "dollar",
+   "start": 41.588,
+   "end": 41.89,
+   "spk": "N"
+  },
+  {
+   "text": "for",
+   "start": 41.89,
+   "end": 42.079,
+   "spk": "N"
+  },
+  {
+   "text": "every",
+   "start": 42.079,
+   "end": 42.342,
+   "spk": "N"
+  },
+  {
+   "text": "day",
+   "start": 42.342,
+   "end": 42.531,
+   "spk": "N"
+  },
+  {
+   "text": "she",
+   "start": 42.531,
+   "end": 42.719,
+   "spk": "N"
+  },
+  {
+   "text": "didn't",
+   "start": 42.719,
+   "end": 43.021,
+   "spk": "N"
+  },
+  {
+   "text": "smile.",
+   "start": 43.021,
+   "end": 43.322,
+   "spk": "N"
+  },
+  {
+   "text": "She",
+   "start": 43.572,
+   "end": 43.768,
+   "spk": "N"
+  },
+  {
+   "text": "had",
+   "start": 43.768,
+   "end": 43.963,
+   "spk": "N"
+  },
+  {
+   "text": "saved",
+   "start": 43.963,
+   "end": 44.237,
+   "spk": "N"
+  },
+  {
+   "text": "them",
+   "start": 44.237,
+   "end": 44.472,
+   "spk": "N"
+  },
+  {
+   "text": "all\u2026",
+   "start": 44.472,
+   "end": 44.706,
+   "spk": "N"
+  },
+  {
+   "text": "for",
+   "start": 44.706,
+   "end": 44.902,
+   "spk": "N"
+  },
+  {
+   "text": "today.",
+   "start": 44.902,
+   "end": 45.215,
+   "spk": "N"
+  },
+  {
+   "text": "Happy",
+   "start": 48.5,
+   "end": 48.895,
+   "spk": "M"
+  },
+  {
+   "text": "birthday,",
+   "start": 48.895,
+   "end": 49.516,
+   "spk": "M"
+  },
+  {
+   "text": "baby.",
+   "start": 49.516,
+   "end": 49.912,
+   "spk": "M"
+  },
+  {
+   "text": "And",
+   "start": 50.162,
+   "end": 50.376,
+   "spk": "N"
+  },
+  {
+   "text": "she",
+   "start": 50.376,
+   "end": 50.591,
+   "spk": "N"
+  },
+  {
+   "text": "smiled.",
+   "start": 50.591,
+   "end": 50.977,
+   "spk": "N"
+  },
+  {
+   "text": "And",
+   "start": 50.977,
+   "end": 51.192,
+   "spk": "N"
+  },
+  {
+   "text": "smiled.",
+   "start": 51.192,
+   "end": 51.579,
+   "spk": "N"
+  },
+  {
+   "text": "And",
+   "start": 51.579,
+   "end": 51.793,
+   "spk": "N"
+  },
+  {
+   "text": "smiled.",
+   "start": 51.793,
+   "end": 52.18,
+   "spk": "N"
+  },
+  {
+   "text": "Mom,",
+   "start": 55.4,
+   "end": 55.578,
+   "spk": "P"
+  },
+  {
+   "text": "wait.",
+   "start": 55.578,
+   "end": 55.785,
+   "spk": "P"
+  },
+  {
+   "text": "You",
+   "start": 55.785,
+   "end": 55.934,
+   "spk": "P"
+  },
+  {
+   "text": "don't",
+   "start": 55.934,
+   "end": 56.141,
+   "spk": "P"
+  },
+  {
+   "text": "have",
+   "start": 56.141,
+   "end": 56.319,
+   "spk": "P"
+  },
+  {
+   "text": "to",
+   "start": 56.319,
+   "end": 56.438,
+   "spk": "P"
+  },
+  {
+   "text": "pay",
+   "start": 56.438,
+   "end": 56.586,
+   "spk": "P"
+  },
+  {
+   "text": "for",
+   "start": 56.586,
+   "end": 56.734,
+   "spk": "P"
+  },
+  {
+   "text": "this",
+   "start": 56.734,
+   "end": 56.912,
+   "spk": "P"
+  },
+  {
+   "text": "one.",
+   "start": 56.912,
+   "end": 57.09,
+   "spk": "P"
+  },
+  {
+   "text": "Pip",
+   "start": 57.34,
+   "end": 57.534,
+   "spk": "N"
+  },
+  {
+   "text": "smiled",
+   "start": 57.534,
+   "end": 57.846,
+   "spk": "N"
+  },
+  {
+   "text": "back",
+   "start": 57.846,
+   "end": 58.079,
+   "spk": "N"
+  },
+  {
+   "text": "at",
+   "start": 58.079,
+   "end": 58.235,
+   "spk": "N"
+  },
+  {
+   "text": "her\u2026",
+   "start": 58.235,
+   "end": 58.469,
+   "spk": "N"
+  },
+  {
+   "text": "and",
+   "start": 58.669,
+   "end": 58.851,
+   "spk": "N"
+  },
+  {
+   "text": "his",
+   "start": 58.851,
+   "end": 59.033,
+   "spk": "N"
+  },
+  {
+   "text": "meter",
+   "start": 59.033,
+   "end": 59.289,
+   "spk": "N"
+  },
+  {
+   "text": "went",
+   "start": 59.289,
+   "end": 59.507,
+   "spk": "N"
+  },
+  {
+   "text": "up.",
+   "start": 59.507,
+   "end": 59.69,
+   "spk": "N"
+  },
+  {
+   "text": "Because",
+   "start": 64.4,
+   "end": 64.709,
+   "spk": "N"
+  },
+  {
+   "text": "in",
+   "start": 64.709,
+   "end": 64.846,
+   "spk": "N"
+  },
+  {
+   "text": "this",
+   "start": 64.846,
+   "end": 65.052,
+   "spk": "N"
+  },
+  {
+   "text": "town,",
+   "start": 65.052,
+   "end": 65.293,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 65.293,
+   "end": 65.396,
+   "spk": "N"
+  },
+  {
+   "text": "smile",
+   "start": 65.396,
+   "end": 65.636,
+   "spk": "N"
+  },
+  {
+   "text": "you",
+   "start": 65.636,
+   "end": 65.808,
+   "spk": "N"
+  },
+  {
+   "text": "keep",
+   "start": 65.808,
+   "end": 66.014,
+   "spk": "N"
+  },
+  {
+   "text": "costs",
+   "start": 66.014,
+   "end": 66.254,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 66.254,
+   "end": 66.357,
+   "spk": "N"
+  },
+  {
+   "text": "dollar.",
+   "start": 66.357,
+   "end": 66.666,
+   "spk": "N"
+  },
+  {
+   "text": "But",
+   "start": 66.966,
+   "end": 67.171,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 67.171,
+   "end": 67.295,
+   "spk": "N"
+  },
+  {
+   "text": "smile",
+   "start": 67.295,
+   "end": 67.582,
+   "spk": "N"
+  },
+  {
+   "text": "you",
+   "start": 67.582,
+   "end": 67.788,
+   "spk": "N"
+  },
+  {
+   "text": "give",
+   "start": 67.788,
+   "end": 68.034,
+   "spk": "N"
+  },
+  {
+   "text": "away\u2026",
+   "start": 68.034,
+   "end": 68.322,
+   "spk": "N"
+  },
+  {
+   "text": "is",
+   "start": 68.322,
+   "end": 68.486,
+   "spk": "N"
+  },
+  {
+   "text": "free.",
+   "start": 68.486,
+   "end": 68.773,
+   "spk": "N"
+  },
+  {
+   "text": "By",
+   "start": 72.4,
+   "end": 72.543,
+   "spk": "N"
+  },
+  {
+   "text": "sunset,",
+   "start": 72.543,
+   "end": 72.864,
+   "spk": "N"
+  },
+  {
+   "text": "all",
+   "start": 72.864,
+   "end": 73.042,
+   "spk": "N"
+  },
+  {
+   "text": "of",
+   "start": 73.042,
+   "end": 73.185,
+   "spk": "N"
+  },
+  {
+   "text": "Tin",
+   "start": 73.185,
+   "end": 73.363,
+   "spk": "N"
+  },
+  {
+   "text": "Street",
+   "start": 73.363,
+   "end": 73.649,
+   "spk": "N"
+  },
+  {
+   "text": "was",
+   "start": 73.649,
+   "end": 73.827,
+   "spk": "N"
+  },
+  {
+   "text": "smiling",
+   "start": 73.827,
+   "end": 74.148,
+   "spk": "N"
+  },
+  {
+   "text": "at",
+   "start": 74.148,
+   "end": 74.291,
+   "spk": "N"
+  },
+  {
+   "text": "each",
+   "start": 74.291,
+   "end": 74.505,
+   "spk": "N"
+  },
+  {
+   "text": "other.",
+   "start": 74.505,
+   "end": 74.79,
+   "spk": "N"
+  },
+  {
+   "text": "And",
+   "start": 75.04,
+   "end": 75.214,
+   "spk": "N"
+  },
+  {
+   "text": "up",
+   "start": 75.214,
+   "end": 75.353,
+   "spk": "N"
+  },
+  {
+   "text": "on",
+   "start": 75.353,
+   "end": 75.492,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 75.492,
+   "end": 75.666,
+   "spk": "N"
+  },
+  {
+   "text": "hill\u2026",
+   "start": 75.666,
+   "end": 75.909,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 75.909,
+   "end": 76.083,
+   "spk": "N"
+  },
+  {
+   "text": "rich",
+   "start": 76.083,
+   "end": 76.291,
+   "spk": "N"
+  },
+  {
+   "text": "were",
+   "start": 76.291,
+   "end": 76.499,
+   "spk": "N"
+  },
+  {
+   "text": "still",
+   "start": 76.499,
+   "end": 76.743,
+   "spk": "N"
+  },
+  {
+   "text": "paying.",
+   "start": 76.743,
+   "end": 77.055,
+   "spk": "N"
+  },
+  {
+   "text": "Who",
+   "start": 80.0,
+   "end": 80.158,
+   "spk": "N"
+  },
+  {
+   "text": "would",
+   "start": 80.158,
+   "end": 80.378,
+   "spk": "N"
+  },
+  {
+   "text": "you",
+   "start": 80.378,
+   "end": 80.536,
+   "spk": "N"
+  },
+  {
+   "text": "give",
+   "start": 80.536,
+   "end": 80.725,
+   "spk": "N"
+  },
+  {
+   "text": "your",
+   "start": 80.725,
+   "end": 80.914,
+   "spk": "N"
+  },
+  {
+   "text": "smile",
+   "start": 80.914,
+   "end": 81.134,
+   "spk": "N"
+  },
+  {
+   "text": "to?",
+   "start": 81.134,
+   "end": 81.292,
+   "spk": "N"
+  }
+ ],
+ "vo": {
+  "hook": {
+   "file": "audio/hook.wav",
+   "start": 0.15,
+   "dur": 2.025,
+   "spk": "N",
+   "scene": 1,
+   "text": "In this town, every smile costs one dollar."
+  },
+  "rich": {
+   "file": "audio/rich.wav",
+   "start": 4.4,
+   "dur": 2.546,
+   "spk": "N",
+   "scene": 2,
+   "text": "The rich, up on Goldcrest Hill, smile all day long."
+  },
+  "tin": {
+   "file": "audio/tin.wav",
+   "start": 7.146,
+   "dur": 2.183,
+   "spk": "N",
+   "scene": 2,
+   "text": "Down on Tin Street... nobody can afford to."
+  },
+  "three": {
+   "file": "audio/three.wav",
+   "start": 12.4,
+   "dur": 1.556,
+   "spk": "N",
+   "scene": 3,
+   "text": "Pip had three dollars to his name."
+  },
+  "never": {
+   "file": "audio/never.wav",
+   "start": 14.206,
+   "dur": 2.351,
+   "spk": "N",
+   "scene": 3,
+   "text": "And his mom had never smiled at him. Not once."
+  },
+  "tinboy": {
+   "file": "audio/tinboy.wav",
+   "start": 19.9,
+   "dur": 2.642,
+   "spk": "S",
+   "scene": 4,
+   "text": "Hey, Tin boy! Smile! Oh wait... you can't afford it!"
+  },
+  "care": {
+   "file": "audio/care.wav",
+   "start": 22.792,
+   "dur": 1.426,
+   "spk": "N",
+   "scene": 4,
+   "text": "Pip told himself he didn't care."
+  },
+  "birthday": {
+   "file": "audio/birthday.wav",
+   "start": 26.9,
+   "dur": 1.549,
+   "spk": "N",
+   "scene": 5,
+   "text": "On his tenth birthday, Pip woke up..."
+  },
+  "empty": {
+   "file": "audio/empty.wav",
+   "start": 28.649,
+   "dur": 1.154,
+   "spk": "N",
+   "scene": 5,
+   "text": "and the house was empty."
+  },
+  "sink": {
+   "file": "audio/sink.wav",
+   "start": 32.4,
+   "dur": 1.457,
+   "spk": "N",
+   "scene": 6,
+   "text": "Under the sink, he found a jar."
+  },
+  "name": {
+   "file": "audio/name.wav",
+   "start": 34.057,
+   "dur": 0.979,
+   "spk": "N",
+   "scene": 6,
+   "text": "With his name on it."
+  },
+  "inside": {
+   "file": "audio/inside.wav",
+   "start": 35.336,
+   "dur": 2.179,
+   "spk": "N",
+   "scene": 6,
+   "text": "Inside... three hundred and sixty-five dollars."
+  },
+  "oneday": {
+   "file": "audio/oneday.wav",
+   "start": 41.4,
+   "dur": 1.922,
+   "spk": "N",
+   "scene": 7,
+   "text": "One dollar for every day she didn't smile."
+  },
+  "saved": {
+   "file": "audio/saved.wav",
+   "start": 43.572,
+   "dur": 1.642,
+   "spk": "N",
+   "scene": 7,
+   "text": "She had saved them all... for today."
+  },
+  "happy": {
+   "file": "audio/happy.wav",
+   "start": 48.5,
+   "dur": 1.412,
+   "spk": "M",
+   "scene": 8,
+   "text": "Happy birthday, baby."
+  },
+  "again": {
+   "file": "audio/again.wav",
+   "start": 50.162,
+   "dur": 2.018,
+   "spk": "N",
+   "scene": 8,
+   "text": "And she smiled. And smiled. And smiled."
+  },
+  "wait": {
+   "file": "audio/wait.wav",
+   "start": 55.4,
+   "dur": 1.69,
+   "spk": "P",
+   "scene": 9,
+   "text": "Mom, wait. You don't have to pay for this one."
+  },
+  "back": {
+   "file": "audio/back.wav",
+   "start": 57.34,
+   "dur": 1.129,
+   "spk": "N",
+   "scene": 9,
+   "text": "Pip smiled back at her..."
+  },
+  "up": {
+   "file": "audio/up.wav",
+   "start": 58.669,
+   "dur": 1.021,
+   "spk": "N",
+   "scene": 9,
+   "text": "and his meter went up."
+  },
+  "keep": {
+   "file": "audio/keep.wav",
+   "start": 64.4,
+   "dur": 2.266,
+   "spk": "N",
+   "scene": 10,
+   "text": "Because in this town, a smile you keep costs a dollar."
+  },
+  "free": {
+   "file": "audio/free.wav",
+   "start": 66.966,
+   "dur": 1.807,
+   "spk": "N",
+   "scene": 10,
+   "text": "But a smile you give away... is free."
+  },
+  "sunset": {
+   "file": "audio/sunset.wav",
+   "start": 72.4,
+   "dur": 2.39,
+   "spk": "N",
+   "scene": 11,
+   "text": "By sunset, all of Tin Street was smiling at each other."
+  },
+  "paying": {
+   "file": "audio/paying.wav",
+   "start": 75.04,
+   "dur": 2.015,
+   "spk": "N",
+   "scene": 11,
+   "text": "And up on the hill... the rich were still paying."
+  },
+  "question": {
+   "file": "audio/question.wav",
+   "start": 80.0,
+   "dur": 1.292,
+   "spk": "N",
+   "scene": 12,
+   "text": "Who would you give your smile to?"
+  }
+ },
+ "duration": 84.3
+}

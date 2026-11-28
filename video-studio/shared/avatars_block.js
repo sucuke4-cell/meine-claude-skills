@@ -81,6 +81,8 @@ function faceTex(skin, exprIn, o) {
       case 'sad': eye(L); eye(R); brow(82, 92); g.lineWidth = 7; g.beginPath(); g.arc(128, 196, 22, Math.PI * 1.2, Math.PI * 1.8); g.stroke(); break;
       case 'grin': eye(L, 0.2); eye(R, 0.2); brow(84, 84); g.beginPath(); g.moveTo(96, 166); g.quadraticCurveTo(128, 214, 160, 166); g.closePath(); g.fill(); g.fillStyle = '#fff'; g.fillRect(104, 168, 48, 8); break;
       case 'stern': eye(L, 0.8); eye(R, 0.8); brow(90, 86); g.lineWidth = 7; g.beginPath(); g.moveTo(108, 180); g.lineTo(148, 180); g.stroke(); break;
+      case 'flat': eye(L, 0.85); eye(R, 0.85); brow(88, 88); g.lineWidth = 7; g.beginPath(); g.moveTo(112, 182); g.lineTo(144, 182); g.stroke(); break;
+      case 'beam': eye(L, 1.05); eye(R, 1.05); brow(80, 84); g.beginPath(); g.moveTo(90, 160); g.quadraticCurveTo(128, 226, 166, 160); g.closePath(); g.fill(); g.fillStyle = '#fff'; g.fillRect(98, 162, 60, 10); g.fillStyle = '#e0605a'; g.beginPath(); g.ellipse(128, 194, 16, 8, 0, 0, 7); g.fill(); break;
       default: eye(L); eye(R); if (o.brows !== false) brow(86, 86); g.lineWidth = 7; g.beginPath(); g.arc(128, 160, 24, Math.PI * 0.2, Math.PI * 0.8); g.stroke();
     }
     if (talk) { g.fillStyle = hex(skin); g.fillRect(88, 150, 80, 70); g.fillStyle = ink; g.beginPath(); if (talk === 'o') g.ellipse(128, 184, 14, 18, 0, 0, 7); else if (talk === 'e') g.ellipse(128, 178, 24, 9, 0, 0, 7); else { g.moveTo(102, 166); g.quadraticCurveTo(128, 210, 154, 166); g.closePath(); } g.fill(); g.fillStyle = '#c8504a'; g.beginPath(); g.ellipse(128, talk === 'e' ? 182 : 192, 10, 5, 0, 0, 7); g.fill(); g.fillStyle = ink; }
