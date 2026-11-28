@@ -202,7 +202,7 @@ window.renderAt = function (t) {
   cityLife.forEach(o => o.visible = life === cityLife); suburbLife.forEach(o => o.visible = life === suburbLife); lMotes.visible = life.includes?.(lMotes) ?? false;
   clouds.position.x = (t * 1.5) % 60; frontFill.intensity = ['evening', 'office'].includes(mood) ? 0.8 : 1.0; frontFill.position.copy(C.cam).add(v3(0, 3, 0)); frontFill.target.position.copy(C.look);
   if (camera.fov !== C.fov) { camera.fov = C.fov; camera.updateProjectionMatrix(); }
-  camera.position.copy(C.cam); camera.lookAt(C.look); camera.updateMatrixWorld(); bloom.strength = bloomS;
+  camera.position.copy(C.cam); camera.lookAt(C.look); camera.updateMatrixWorld(); sky.position.copy(camera.position); bloom.strength = bloomS;
   style.set(sty, styAmt, t); composer.render();
   drawFlaps(t);
   rec.style.opacity = vhs ? 1 : 0; if (vhs) rec.innerHTML = `▶ PLAY<br><span style="font-size:40px">MAY 14 2016&nbsp;&nbsp;${String(Math.floor(t * 30) % 60).padStart(2, '0')}:${String(Math.floor(t * 7) % 60).padStart(2, '0')}</span>`;
