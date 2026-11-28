@@ -66,13 +66,13 @@ function legTex(o) { return tex(128, 256, (g, w, h) => { fabric(g, w, h, o.pants
 // ---------------- faces ----------------
 const faceCache = new Map();
 function faceTex(skin, exprIn, o) {
-  const [expr, talk] = exprIn.split('~');
+  const [expr, talk] = exprIn.split('~'); const blink = talk === 'b';
   const key = [skin, exprIn, o.beard, o.mustache, o.brows, o.lashes, o.freckles, o.blush].join('|'); if (faceCache.has(key)) return faceCache.get(key);
   const t = tex(256, 256, (g, w, h) => {
     g.fillStyle = hex(skin); g.fillRect(0, 0, w, h); g.fillStyle = 'rgba(0,0,0,0.05)'; g.fillRect(0, h * 0.86, w, h * 0.14);
     const ink = '#1a1414'; g.fillStyle = ink; g.strokeStyle = ink; g.lineCap = 'round';
     const eyeY = 110, L = 86, R = 170;
-    const eye = (x, open = 1) => { if (open < 0.3) { g.lineWidth = 7; g.beginPath(); g.arc(x, eyeY + 4, 14, Math.PI * 1.1, Math.PI * 1.9); g.stroke(); return; } g.beginPath(); g.ellipse(x, eyeY, 11, 15 * open, 0, 0, 7); g.fill(); g.fillStyle = '#fff'; g.beginPath(); g.arc(x + 4, eyeY - 6, 4, 0, 7); g.fill(); g.fillStyle = ink; if (o.lashes) { g.lineWidth = 3; g.beginPath(); g.moveTo(x - 12, eyeY - 10); g.lineTo(x - 18, eyeY - 16); g.stroke(); } };
+    const eye = (x, open = 1) => { if (blink) open = 0.1; if (open < 0.3) { g.lineWidth = 7; g.beginPath(); g.arc(x, eyeY + 4, 14, Math.PI * 1.1, Math.PI * 1.9); g.stroke(); return; } g.beginPath(); g.ellipse(x, eyeY, 11, 15 * open, 0, 0, 7); g.fill(); g.fillStyle = '#fff'; g.beginPath(); g.arc(x + 4, eyeY - 6, 4, 0, 7); g.fill(); g.fillStyle = ink; if (o.lashes) { g.lineWidth = 3; g.beginPath(); g.moveTo(x - 12, eyeY - 10); g.lineTo(x - 18, eyeY - 16); g.stroke(); } };
     const brow = (inner, outer) => { g.lineWidth = 8; g.beginPath(); g.moveTo(L - 22, outer); g.lineTo(L + 14, inner); g.moveTo(R + 22, outer); g.lineTo(R - 14, inner); g.stroke(); };
     switch (expr) {
       case 'angry': eye(L, 0.75); eye(R, 0.75); brow(92, 80); g.lineWidth = 7; g.beginPath(); g.moveTo(104, 182); g.quadraticCurveTo(128, 172, 152, 182); g.stroke(); break;
@@ -85,7 +85,7 @@ function faceTex(skin, exprIn, o) {
       case 'beam': eye(L, 1.05); eye(R, 1.05); brow(80, 84); g.beginPath(); g.moveTo(90, 160); g.quadraticCurveTo(128, 226, 166, 160); g.closePath(); g.fill(); g.fillStyle = '#fff'; g.fillRect(98, 162, 60, 10); g.fillStyle = '#e0605a'; g.beginPath(); g.ellipse(128, 194, 16, 8, 0, 0, 7); g.fill(); break;
       default: eye(L); eye(R); if (o.brows !== false) brow(86, 86); g.lineWidth = 7; g.beginPath(); g.arc(128, 160, 24, Math.PI * 0.2, Math.PI * 0.8); g.stroke();
     }
-    if (talk) { g.fillStyle = hex(skin); g.fillRect(88, 150, 80, 70); g.fillStyle = ink; g.beginPath(); if (talk === 'o') g.ellipse(128, 184, 14, 18, 0, 0, 7); else if (talk === 'e') g.ellipse(128, 178, 24, 9, 0, 0, 7); else { g.moveTo(102, 166); g.quadraticCurveTo(128, 210, 154, 166); g.closePath(); } g.fill(); g.fillStyle = '#c8504a'; g.beginPath(); g.ellipse(128, talk === 'e' ? 182 : 192, 10, 5, 0, 0, 7); g.fill(); g.fillStyle = ink; }
+    if (talk && !blink) { g.fillStyle = hex(skin); g.fillRect(88, 150, 80, 70); g.fillStyle = ink; g.beginPath(); if (talk === 'o') g.ellipse(128, 184, 14, 18, 0, 0, 7); else if (talk === 'e') g.ellipse(128, 178, 24, 9, 0, 0, 7); else { g.moveTo(102, 166); g.quadraticCurveTo(128, 210, 154, 166); g.closePath(); } g.fill(); g.fillStyle = '#c8504a'; g.beginPath(); g.ellipse(128, talk === 'e' ? 182 : 192, 10, 5, 0, 0, 7); g.fill(); g.fillStyle = ink; }
     if (o.freckles) { g.fillStyle = 'rgba(140,70,40,0.5)'; for (const [x, y] of [[70, 140], [80, 146], [62, 148], [186, 140], [176, 146], [194, 148]]) { g.beginPath(); g.arc(x, y, 3, 0, 7); g.fill(); } }
     if (o.blush) { g.fillStyle = 'rgba(255,110,110,0.3)'; g.beginPath(); g.ellipse(64, 150, 18, 10, 0, 0, 7); g.fill(); g.beginPath(); g.ellipse(192, 150, 18, 10, 0, 0, 7); g.fill(); }
     if (o.mustache) { g.fillStyle = hex(o.mustache); g.beginPath(); g.moveTo(128, 154); g.bezierCurveTo(100, 142, 80, 160, 92, 168); g.bezierCurveTo(104, 164, 118, 160, 128, 162); g.bezierCurveTo(138, 160, 152, 164, 164, 168); g.bezierCurveTo(176, 160, 156, 142, 128, 154); g.fill(); }

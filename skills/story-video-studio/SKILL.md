@@ -138,3 +138,8 @@ Measured from titles, view counts and full-size thumbnails (the videos themselve
 - Example: `episodes/smile1/blender/make_props.py` (jar with coins + label, birthday cake with candles, Smile-Tax statue, hill mansion, coin).
 - Block faces now also have `flat` (expressionless) and `beam` (big open happy smile).
 - CU framing for block avatars: distance ≈ 8.4 × scale, look 0.35 × scale below head centre, so the face sits at y≈700–830 with room for a meter above and the one-word caption on the chest.
+
+## Movement, life and ideas (since 2026-11-28 — use for ALL new videos)
+- Movement: follow `motion-director` (motion_kit.js: idle/blink/breath on everyone, eased pose tracks, anticipation + overshoot, distance-synced walks, takes, object physics, camera breathing). Use `applyBlock` instead of `poseBlock` and `faceFrame` instead of `talkBlock`.
+- Environments: follow `living-worlds` (life_kit.js: SKY / MID / NEAR layer in every shot — birds, wind, flags, smoke, walkers, cars, pets, leaves, motes).
+- Ideas: start every new story with `story-idea-engine` (freshness check + score ≥ 8/10, idea bank).

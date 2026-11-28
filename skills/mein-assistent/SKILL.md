@@ -29,6 +29,9 @@ Der Nutzer ist **Anfänger** (Ausbildung zur MFA), arbeitet **meist am Handy**, 
 | Fertiges animiertes Video / neue Folge von „Never Open the Red Door“ | `story-video-studio` (braucht Claude Code mit dem Repo) |
 | Ein (virales) Video ansehen/analysieren, „mach so eins wie das“ | `watch` → `video-reference-analyst` (Analyse + 2–3 eigene Konzepte) → `social-video` / `story-video-studio` |
 | Video-Regeln für TikTok/Reels/Shorts (Safe Zones, Länge, Tempo) | `short-form` |
+| Neue, originelle Story-Ideen („auf die keiner kommt“) | `story-idea-engine` (Generatoren, Frische-Check, Punkte, Ideen-Bank) |
+| Bewegungen sollen flüssiger/natürlicher wirken (Figuren + Gegenstände) | `motion-director` (motion_kit.js) |
+| Umgebung wirkt leer/leblos | `living-worlds` (life_kit.js) |
 | Erzählerstimme planen, Musik/Geräusche abmischen | `voice-performance-director`, `sound-design` |
 | 3D-Grafik der Story-Videos verbessern (Licht, Schatten, Materialien, Effekte) | `threejs-lighting`, `threejs-materials`, `threejs-textures`, `threejs-postprocessing` |
 | Präsentation | `slides` |
