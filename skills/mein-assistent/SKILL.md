@@ -32,6 +32,8 @@ Der Nutzer ist **Anfänger** (Ausbildung zur MFA), arbeitet **meist am Handy**, 
 | Neue, originelle Story-Ideen („auf die keiner kommt“) | `story-idea-engine` (Generatoren, Frische-Check, Punkte, Ideen-Bank) |
 | Bewegungen sollen flüssiger/natürlicher wirken (Figuren + Gegenstände) | `motion-director` (motion_kit.js) |
 | Umgebung wirkt leer/leblos | `living-worlds` (life_kit.js) |
+| Karte/Welt zu klein, Hintergrund leer | `big-worlds` (city_kit.js: ganze Stadt, Skyline, Hügel) |
+| Besondere Optik/Stile (VHS-Rückblende, Comic, Hologramm, Blueprint, Pixel, Neon, Split-Flap-Zähler, Kinetic Type) | `motion-graphics-styles` (style_kit.js) |
 | Erzählerstimme planen, Musik/Geräusche abmischen | `voice-performance-director`, `sound-design` |
 | 3D-Grafik der Story-Videos verbessern (Licht, Schatten, Materialien, Effekte) | `threejs-lighting`, `threejs-materials`, `threejs-textures`, `threejs-postprocessing` |
 | Präsentation | `slides` |

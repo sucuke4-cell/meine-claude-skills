@@ -143,3 +143,7 @@ Measured from titles, view counts and full-size thumbnails (the videos themselve
 - Movement: follow `motion-director` (motion_kit.js: idle/blink/breath on everyone, eased pose tracks, anticipation + overshoot, distance-synced walks, takes, object physics, camera breathing). Use `applyBlock` instead of `poseBlock` and `faceFrame` instead of `talkBlock`.
 - Environments: follow `living-worlds` (life_kit.js: SKY / MID / NEAR layer in every shot — birds, wind, flags, smoke, walkers, cars, pets, leaves, motes).
 - Ideas: start every new story with `story-idea-engine` (freshness check + score ≥ 8/10, idea bank).
+
+## Big worlds + styles (since 2026-11-28 — use for ALL new videos)
+- Every outdoor location sits inside a full procedural world: follow `big-worlds` (city_kit.js `makeWorld`, keep-clear circles for hero sets, skyline + hills, fog, camera far plane).
+- Special looks (flashback, dream, system, plan, joke, counters, titles): follow `motion-graphics-styles` (style_kit.js passes + overlays). Max 3 special styles per video, each with a story reason.
