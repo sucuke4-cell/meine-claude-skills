@@ -152,12 +152,12 @@ window.renderAt = function (t) {
       folk.forEach((f, i) => { if (i < 4) { const pr = i >> 1, s = i % 2 ? 1 : -1; put(f, -4 + pr * 7 + s * 0.85, -3 - pr * 5, (s > 0 ? -Math.PI / 2 : Math.PI / 2) + (s > 0 ? 0.6 : -0.6)); act(f, i % 2 ? 'smile' : 'grin', handTalk(t + i * 0.7, i)); } });
       put(folk[4], 3, 2, 0.3); act(folk[4], 'smile', { armRx: -1.4, armRz: -0.1 }); notePaper.visible = true; notePaper.position.copy(folk[4].position).add(v3(0.25, 2.1, 0.55)); notePaper.rotation.y = 0.3;
       folk[5].visible = true;
-      { const wd = (t * 1.2) % 40; const along = wd < 20 ? wd : 40 - wd; folk[5].position.set(-10 + along, 0, 6.5); folk[5].rotation.y = wd < 20 ? Math.PI / 2 : -Math.PI / 2; applyBlock(folk[5], walk(wd, 2.4 * 0.57)); setBlockFace(folk[5], faceFrame('smile', t, false, 25)); }
+      { const wd = (t * 1.2) % 40; const along = wd < 20 ? wd : 40 - wd; folk[5].position.set(-10 + along, 0, 2.4); folk[5].rotation.y = wd < 20 ? Math.PI / 2 : -Math.PI / 2; applyBlock(folk[5], walk(wd, 2.4 * 0.57)); setBlockFace(folk[5], faceFrame('smile', t, false, 25)); }
       const tDog = vs('dogs'); pup.visible = true; const barkK = t > tDog + 0.3 ? 1 : 0; pup.userData.update(t, v3(1.2, 0, 4.5), -0.3 + noise1(t, 2) * 0.2, 0, 'sit'); if (barkK) { const b = Math.max(0, Math.sin((t - tDog) * 9)); pup.children[1].rotation.x = -b * 0.4; pup.position.y = b * 0.06; }
       if (t > tDog + 0.4 && t < tDog + 1.6) { lines = 0.8; linesAt = [540, 1100]; }
       C = seq(t, [[vs('hands') + 2.0, u => SHOT.aerial(v3(0, 2, -10), u, { radius: 30, height: 24, angle: -0.6, sweep: 0.5, descend: 6, fov: 52 })], [tDog - 0.05, lin(v3(-1.0, 3.2, 6.5), v3(0.2, 3.0, 5.0), v3(-1.0, 2.2, -3), v3(0, 2.0, -4), 46)], [99, lin(v3(2.0, 1.5, 9.8), v3(1.8, 1.4, 9.2), v3(1.2, 1.0, 4.5), null, 40)]]); break; }
     case 3: { mood = 'day'; fx = 0; fz = 8;
-      if (t < vs('notonce') - 0.05) { const d = travel(t, sc.start, 4.2, 6.5); put(theo, 1.0, 16 - d, Math.PI); const spd = clamp(Math.min(t - sc.start, sc.start + 4.2 - t) / 0.5); act(theo, 'smile', mixPose({}, walk(d, 2.4 * 0.46), spd));
+      if (t < vs('notonce') - 0.05) { const d = travel(t, sc.start, 4.2, 6.5); put(theo, -1.2, 16 - d, Math.PI); const spd = clamp(Math.min(t - sc.start, sc.start + 4.2 - t) / 0.5); act(theo, 'smile', mixPose({}, walk(d, 2.4 * 0.46), spd));
         put(folk[3], -1.6, 6, 0.6); act(folk[3], 'smile', handTalk(t, 3)); M('theo', theo, '100', GREEN);
         C = seq(t, [[99, () => ({ cam: theo.position.clone().add(v3(1.6, 1.7, -5.4)).add(camBreath(T, 0.02)), look: theo.position.clone().add(v3(0, 1.7, 0)), fov: 46 })]]); }
       else { put(theo, -1.2, 1.5, 0.3); put(mom, -2.8, 1.0, 0.7); act(mom, 'smile', handTalk(t, 2)); act(theo, 'smile', { headX: Math.max(0, Math.sin((t - vs('notonce')) * 3)) * 0.15 }); M('theo', theo, '100', GREEN); M('mom', mom, '91', GREEN);
@@ -181,7 +181,7 @@ window.renderAt = function (t) {
     case 6: { mood = 'theoNight'; fx = TX; fz = 0; life = 'theo'; tRain.visible = true; tRain.userData.update(t, TX - 5.0, 0); flash = Math.max(0, 1 - Math.abs(t - (vs('doctor') + 2.2)) / 0.12) * 0.7;
       put(theo, TX - 1.3, -0.2, -Math.PI / 2 + 0.7); act(theo, 'sad', { headX: 0.2, armLx: -0.3 }, 0.6);
       put(mom, TX + 2.4, -2.6, -0.9); act(mom, 'sad', { armRx: -1.3, armRz: 0.5, headX: 0.25 }, 0.6);
-      C = seq(t, [[99, still(v3(TX + 0.5, 2.8, 7.4), v3(TX + 0.2, 1.8, -1.0), 48)]]); break; }
+      C = seq(t, [[vs('doctor') + 2.4, still(v3(TX + 0.5, 2.6, 5.2), v3(TX - 0.3, 1.8, -1.0), 44)], [99, cu(theo, { ang: 0.9, d: 7.0, zoom: 0.2 })]]); break; }
     case 7: { mood = 'theoNight'; fx = TX; fz = 0; life = 'theo'; tRain.visible = true; tRain.userData.update(t, TX - 5.0, 0); bloomS = 0.4;
       const pull = clamp((t - vs('secret') - 0.4) / 1.0); put(theo, TX + 1.0, 0.9, Math.PI + 0.5); act(theo, t > vs('addup') ? 'surprise' : 'stern', addPose({ bodyX: 0.4, armLx: -1.2, armRx: -1.2, legL: -0.8, legR: -0.8, hipY: -0.25 }, t > vs('addup') + 0.2 ? take(t, vs('addup') + 0.2, 0.6) : {}));
       book.visible = true; book.position.set(TX + 0.72, lerp(0.3, 1.25, E.out(pull)), lerp(-1.2, -0.2, E.out(pull))); book.rotation.set(Math.PI / 2 * 0 - 0.05, 0.2, 0);
@@ -197,7 +197,7 @@ window.renderAt = function (t) {
       put(gpa, GX + 0.6, -2.3, 0, sitY(gpa, 1.12)); gpa.userData.P.legL.visible = gpa.userData.P.legR.visible = false;
       const burst = clamp((t - sc.start) / 0.8); const seated = t > vs('allnight') - 0.1;
       if (!seated) { put(theo, lerp(GX - 3.2, GX - 1.6, E.out(burst)), lerp(-3.2, -0.6, E.out(burst)), 0.9); act(theo, 'beam', mixPose({}, { armLx: -1.0, armRx: -1.0, armLz: -0.4, armRz: 0.4 }, gestureW(t, vs('itsme') + 0.6, 1.2))); }
-      else { put(theo, GX - 1.4, -0.9, Math.PI / 2 + 0.25, sitY(theo, 1.02)); const g = Math.floor((t - vs('allnight')) / 1.6) % 3; const big = [{ armLz: 1.4, armRz: -1.4, armLx: -0.4, armRx: -0.4 }, { armRx: -2.6, armRz: -0.2, headX: -0.3 }, { armLx: -1.2, armRx: -1.2, armLz: -0.6, armRz: 0.6 }][g];
+      else { put(theo, GX - 1.4, -0.9, Math.PI / 2 + 0.25, sitY(theo, 1.02)); const g = ((Math.floor((t - vs('allnight')) / 1.6) % 3) + 3) % 3; const big = [{ armLz: 1.4, armRz: -1.4, armLx: -0.4, armRx: -0.4 }, { armRx: -2.6, armRz: -0.2, headX: -0.3 }, { armLx: -1.2, armRx: -1.2, armLz: -0.6, armRz: 0.6 }][g];
         act(theo, g === 1 ? 'grin' : 'beam', addPose(SIT, mixPose({}, big, gestureW(t, vs('allnight') + Math.floor((t - vs('allnight')) / 1.6) * 1.6, 0.9, 0.3, 0.35))), 1.2); }
       const laugh = t > vs('allnight') ? Math.max(0, Math.sin(t * 9)) * 0.05 : 0;
       act(gpa, t < vs('itsme') + 1.0 ? 'sad' : t < vs('itsme') + 1.5 ? 'surprise' : 'beam', addPose({ bodyX: -0.3, armLx: -0.5, armRx: -0.6, headY: -0.35, hipY: laugh }, take(t, vs('itsme') + 1.0, 0.6)), 0.7);
