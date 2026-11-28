@@ -150,7 +150,7 @@ window.renderAt = function (t) {
         C = seq(t, [[99, u => SHOT.wide(v3(0, 0, 0), u, { dist: 20, height: 10, angle: 0.25, drift: 0.12, lookUp: 1.5, fov: 48 })]]);
         tin.forEach((p, i) => M('t' + i, p, '$', ['1', '0', '2', '0', '1', '0'][i], GREY)); }
       break; }
-    case 3: { if (t < vs('never') - 0.05) { mood = 'tin'; fx = -6; fz = 4; put(pip, -5.0, 5.0, 0.4); act(pip, 'flat', { armRx: -0.9, armLx: -0.9, armLz: -0.25, armRz: 0.25, headX: 0.35 }); M('pip', pip, '$', '3', GREEN);
+    case 3: { if (t < vs('never') - 0.05) { mood = 'tin'; fx = -6; fz = 4; put(pip, -5.0, 3.2, 0.4); act(pip, 'flat', { armRx: -0.9, armLx: -0.9, armLz: -0.25, armRz: 0.25, headX: 0.35 }); M('pip', pip, '$', '3', GREEN);
         [5, 6, 7].forEach((ci, i) => { const c = coins[ci]; c.visible = true; c.scale.setScalar(0.16); c.position.copy(pip.position).add(v3(Math.sin(0.4) * 0.62 + (i - 1) * 0.12, 1.32 + i * 0.03, Math.cos(0.4) * 0.62)); c.rotation.set(Math.PI / 2 - 0.3, 0, 0); });
         C = seq(t, [[99, cu(pip, { ang: -0.15, d: 6.6, zoom: 0.15, ly: -0.6 })]]); }
       else { mood = 'kitchen'; fx = KX; fz = 0; put(mom, KX - 1.6, -1.1, 0.25); act(mom, 'flat', { armLx: -0.9, armRx: -0.9, armLz: 0.15, armRz: -0.15 }); put(pip, KX - 0.1, 0.9, faceTo(KX - 0.1, 0.9, KX - 1.6, -1.1) + 0.5); act(pip, 'sad', { headX: -0.15 });
@@ -167,7 +167,7 @@ window.renderAt = function (t) {
       C = seq(t, [[99, steady(v3(KX + 3.8, 3.2, 5.2), v3(KX - 0.8, 1.4, -1.2), 50)]]); break; }
     case 6: { mood = 'kitchen'; fx = KX; fz = 0; const pull = clamp((t - vs('sink') - 0.5) / 1.0);
       put(pip, KX + 0.55, -2.0, faceTo(KX + 0.55, -2.0, KX + 1.6, -2.6) + 0.5); act(pip, t > vs('inside') + 1.6 ? 'surprise' : 'stern', { bodyX: 0.45, armLx: -1.3, armRx: -1.3, legL: -0.9, legR: -0.9 }); pip.position.y = -0.25;
-      jar.visible = true; jar.position.set(KX + 1.6, 0, -3.3 + 0.75 * ease(pull)); jar.rotation.set(0, 0.15, 0);
+      jar.visible = true; jar.position.set(KX + 1.6, 0, -3.3 + 0.75 * ease(pull)); jar.rotation.set(0, 0.15, 0); if (t > vs('name') - 0.05) pip.visible = false;
       if (t > vs('inside')) { jarGlow.intensity = 1.2 * clamp((t - vs('inside')) / 1.5); jarGlow.position.copy(jar.position).add(v3(0, 0.6, 0.8)); bloomS = 0.35; }
       if (t > vs('inside') + 2.0) st = ['$365', 'SAVED', vs('inside') + 2.0];
       C = seq(t, [[vs('name') - 0.05, steady(v3(KX + 3.6, 2.4, 2.2), v3(KX + 1.0, 0.7, -2.4), 48)], [vs('inside') - 0.05, steady(v3(KX + 1.8, 0.6, -1.15), v3(KX + 1.6, 0.42, -2.55), 34)], [99, lin(v3(KX + 2.0, 1.15, -0.4), v3(KX + 1.85, 0.8, -1.15), v3(KX + 1.6, 0.4, -2.55), null, 38)]]); break; }
@@ -175,7 +175,7 @@ window.renderAt = function (t) {
         const u = (lt % 1.6) / 1.6; put(mom, KX + 0.7, -2.5, faceTo(KX + 0.7, -2.5, KX + 1.9, -3.45) - 1.0); act(mom, 'flat', { armRx: -1.4, armRz: 0.25 });
         jar.visible = true; jar.position.set(KX + 1.9, 1.32, -3.45); jar.rotation.set(0, 0.6, 0);
         const c = coins[1]; c.visible = u > 0.2 && u < 0.72; c.scale.setScalar(0.2); c.position.set(KX + 1.9, 2.5 - ease(clamp((u - 0.25) / 0.45)) * 1.1, -3.45); c.rotation.set(0, t * 6, 0);
-        C = seq(t, [[sc.start + 2.2, steady(v3(KX + 3.2, 2.6, 0.2), v3(KX + 1.0, 2.0, -2.9), 46)], [99, steady(v3(KX + 2.5, 2.3, -1.6), v3(KX + 1.85, 1.9, -3.45), 38)]]); }
+        C = seq(t, [[sc.start + 1.3, steady(v3(KX + 3.2, 2.6, 0.2), v3(KX + 1.0, 2.0, -2.9), 46)], [99, steady(v3(KX + 3.3, 2.1, -2.2), v3(KX + 1.85, 1.8, -3.45), 40)]]); }
       else { mood = 'kitchen'; fx = KX; fz = 0; put(pip, KX + 1.2, -1.2, 0.5); act(pip, 'sad', { armLx: -1.2, armRx: -1.2, armLz: -0.25, armRz: 0.25, headX: 0.35 });
         jar.visible = true; jar.position.set(KX + 1.2 + 0.55, 0.85, -1.2 + 0.75); jar.rotation.set(0, 0.5, 0); jarGlow.intensity = 3; jarGlow.position.copy(jar.position).add(v3(0, 0.5, 0.8));
         C = seq(t, [[99, cu(pip, { ang: 0.35, d: 7.2, zoom: 0.18, ly: -0.9 })]]); }
