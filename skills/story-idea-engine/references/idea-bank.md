@@ -75,7 +75,7 @@ F5. **In this world, your reflection shows who you'll become.** · a boy only se
 F6. **In this world, every lie turns into a real animal.** · nobody believes him when he finally tells the truth · twist: the
     animals he invented are the only ones who believe him · *spark: The Boy Who Cried Wolf*
 --- more suspenseful ones ---
-F7. **In this town, a music man takes one child every hundred years…** · the town forgets to pay him, the anniversary comes ·
+F7. ⭐ CHOSEN BY THE USER **In this town, a music man takes one child every hundred years…** · the town forgets to pay him, the anniversary comes ·
     kids follow a tune nobody else can hear · the girl who can't hear (hearing aid off) stays behind and follows him alone ·
     twist: he isn't stealing them — he takes them where the town sent its "unwanted" kids 100 years ago, and she brings them all
     home · *spark: The Pied Piper of Hamelin*
@@ -96,10 +96,43 @@ F12. **In this world, the brooms do your chores… until you forget the stop wor
     stop it together with the OLDEST broom · *spark: The Sorcerer's Apprentice (Goethe, 1797)*
 F13. **In this world, a shard of a cursed mirror makes your heart cold…** · the best friend gets a splinter in his eye and turns
     mean overnight · she travels north to the ice palace · twist: her tears melt it — not a kiss, a friendship · *spark: The Snow Queen (Andersen)*
-F14. **In this world, the witch in the forest will grant any wish… if you do her chores for three nights.** · a girl sent by her
+F14. ⭐ CHOSEN BY THE USER **In this world, the witch in the forest will grant any wish… if you do her chores for three nights.** · a girl sent by her
     stepmother for "fire" · impossible tasks, a talking doll helps · twist: the witch was testing who would be KIND to the doll,
     not who finished the chores · *spark: Vasilisa the Beautiful / Baba Yaga (Russian folk tale)*
 F15. **In this world, whoever finds the goose with golden feathers must take everyone who touches it…** · a chain of stuck people
     runs through town · comedy chase · twist: the princess who never laughed laughs — at the boy, not the goose, and the chain
     breaks · *spark: The Golden Goose (Grimm)*
 Note: Bluebeard (forbidden room) is too close to the user's own "Never Open the Red Door" series — skip it.
+--- batch 3 (more suspense) ---
+F16. **In this town, a headless rider passes through every Halloween… and takes one thing back.** · everyone locks their doors ·
+     a new kid stays outside · twist: he isn't looking for a head — he collects the things people LOST that year and returns them ·
+     *spark: The Legend of Sleepy Hollow (Washington Irving, 1820)*
+F17. **In this world, the magic words open any door… but you must remember them to get out.** · a boy follows thieves, hears
+     "open sesame", finds the cave of stolen things · his greedy cousin goes in and forgets the word · twist: the stolen things are
+     the town's, he gives everything back · *spark: Ali Baba and the Forty Thieves (1001 Nights)*
+F18. **In this world, a wooden puppet becomes real the day it stops lying.** · its nose grows with every lie (big visual meter) ·
+     twist: it becomes real the day it tells the hardest truth — "I'm scared you won't love me if I'm not perfect" ·
+     *spark: Pinocchio (Collodi, 1883 — never the film look)*
+F19. **In this world, the giant in the clouds steals one thing from the town every night…** · a boy climbs a beanstalk ·
+     twist: the giant is a lonely kid giant who only wanted toys to play with; they trade · *spark: Jack and the Beanstalk*
+F20. **In this world, a magic fish grants wishes… but each one costs the sea.** · a fisherman's wife keeps wanting more (bigger
+     house → palace → to control the sun) · escalating storm meter · twist: the last wish brings back the tiny hut, and they're happy ·
+     *spark: The Fisherman and His Wife (Grimm)*
+F21. **In this world, whoever falls down the well lands in a land where the seasons are made.** · a lazy and a kind stepsister ·
+     shaking feather pillows makes it snow on earth · twist: the gold/tar reward is decided by how you treat the old woman's tired
+     helpers, not the work · *spark: Mother Hulda / Frau Holle (Grimm)*
+F22. **In this world, a monkey's paw grants three wishes… and every wish comes true the worst way.** · first wish: money (comes
+     from a sad accident payout) · tension builds · twist: the third wish is "undo everything" and the kid uses it to keep the
+     paw from the next family · *spark: The Monkey's Paw (W. W. Jacobs, 1902, public domain)* — keep it child-safe, no gore
+F23. **In this world, a tower has no door, and the girl inside has never seen the ground.** · the only way in is her 30-metre braid ·
+     twist: the "witch" was protecting her from a flood that comes every 18 years — the girl decides to go out anyway, prepared ·
+     *spark: Rapunzel (Grimm)*
+F24. **In this world, the emperor's new clothes are invisible to "stupid people"…** · whole town pretends · twist: the kid who says
+     "he's naked!" is punished — until the tailors try the same trick on the kid's own mom · *spark: The Emperor's New Clothes (Andersen)*
+F25. **In this world, if you sleep for 20 years, the world moves on without you…** · a dad naps in the mountains, wakes up old,
+     his daughter is grown · twist: she kept his chair and his coffee cup ready every single morning · *spark: Rip Van Winkle (Irving, 1819)*
+F26. **In this world, the shoemaker's shoes are made by tiny elves at night… and nobody ever thanked them.** · business booms ·
+     the family hides and watches · twist: they make the elves clothes and the elves leave — the family must now learn to make shoes
+     themselves, the elves secretly help once more at the end · *spark: The Elves and the Shoemaker (Grimm)*
+F27. **In this world, the giant's garden stays in winter as long as he keeps the kids out.** · eternal snow in one garden ·
+     twist: one tiny kid he lifts into a tree brings spring back · *spark: The Selfish Giant (Oscar Wilde, 1888)*
