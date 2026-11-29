@@ -148,12 +148,22 @@ export function treeRound(seed = 1, scale = 1) {
   }
   return g;
 }
+// pine with JAGGED needle tiers (object-craft/mood-skies lesson: smooth flat cones read as a green wall in close shots)
+const _needleTex = {}; function needleTex(hex) { if (_needleTex[hex]) return _needleTex[hex]; const c0 = new THREE.Color(hex); const t = canvasTex(128, 128, (c, w, h) => { const R = _srng(hex & 0xffff);
+  c.fillStyle = '#' + c0.getHexString(); c.fillRect(0, 0, w, h); for (let i = 0; i < 420; i++) { const k = 0.7 + R() * 0.6, cc = c0.clone().multiplyScalar(k); c.strokeStyle = '#' + cc.getHexString(); c.lineWidth = 1 + R();
+    const x = R() * w, y = R() * h; c.beginPath(); c.moveTo(x, y); c.lineTo(x + (R() - 0.5) * 6, y + 6 + R() * 8); c.stroke(); } }); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(3, 2); return (_needleTex[hex] = t); }
+function jaggedCone(rad, h, seed) { const R = _srng(seed); const geo = new THREE.ConeGeometry(rad, h, 16, 3, true); const p = geo.attributes.position;
+  for (let i = 0; i < p.count; i++) { const y = p.getY(i); const u = (h / 2 - y) / h; if (u < 0.02) continue; const x = p.getX(i), z = p.getZ(i), a = Math.atan2(z, x);
+    const spike = (Math.round(a / (Math.PI * 2) * 16) % 2 === 0 ? 1.12 : 0.82) + (R() - 0.5) * 0.12; const k = u > 0.98 ? spike : 1 + (spike - 1) * u * 0.6; p.setX(i, x * k); p.setZ(i, z * k); if (u > 0.98) p.setY(i, y - (spike > 1 ? 0.12 : 0) * h); }
+  geo.computeVertexNormals(); return geo; }
 export function treePine(seed = 1, scale = 1) {
   const r = rng(seed); const g = new THREE.Group();
-  const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.1 * scale, 0.16 * scale, 0.8 * scale, 7), mat(0x3a2a1a));
-  trunk.position.y = 0.4 * scale; trunk.castShadow = true; g.add(trunk);
-  const greens = [0x1f4d2e, 0x255a34, 0x1a3f26];
-  for (let i = 0; i < 4; i++) { const s = (1.3 - i * 0.26) * scale; const cone = new THREE.Mesh(new THREE.ConeGeometry(s, s * 1.3, 9), mat(greens[i % 3], { flatShading: true, roughness: 0.9 })); cone.position.y = 0.8 * scale + i * 0.62 * scale; cone.castShadow = true; cone.receiveShadow = true; g.add(cone); }
+  const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.1 * scale, 0.16 * scale, 0.9 * scale, 7), mat(0x3a2a1a)); trunk.position.y = 0.45 * scale; trunk.castShadow = true; g.add(trunk);
+  const greens = [0x1f4d2e, 0x255a34, 0x1a3f26, 0x2a5a30];
+  for (let i = 0; i < 5; i++) { const s = (1.35 - i * 0.24) * scale * (0.94 + r() * 0.12); const col = greens[(i + Math.floor(r() * 4)) % 4];
+    const cone = new THREE.Mesh(jaggedCone(s, s * 1.05, seed * 7 + i), mat(0xffffff, { map: needleTex(col), roughness: 0.92, side: THREE.DoubleSide }));
+    cone.position.y = 0.85 * scale + i * 0.5 * scale; cone.rotation.y = r() * 3; cone.castShadow = true; cone.receiveShadow = true; g.add(cone); }
+  const tip = new THREE.Mesh(new THREE.ConeGeometry(0.12 * scale, 0.5 * scale, 6), mat(greens[0])); tip.position.y = 0.85 * scale + 5 * 0.5 * scale; g.add(tip);
   return g;
 }
 

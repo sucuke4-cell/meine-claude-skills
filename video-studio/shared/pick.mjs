@@ -8,7 +8,7 @@ p.on('pageerror', e => console.log('ERR', e.message));
 await p.goto(`http://127.0.0.1:${server.address().port}/episodes/${ep}/index.html`); await p.waitForFunction(() => window.READY === true, null, { timeout: 60000 });
 const out = await p.evaluate(async ([t, pts]) => { await window.renderAt(t); const THREE = window.__THREE; const sc = window.__scene; let cam = null; sc.traverse(o => { if (o.isCamera && !cam) cam = o; });
   const rc = new THREE.Raycaster(); const res = [];
-  for (const [x, y] of pts) { rc.setFromCamera(new THREE.Vector2(x * 2 - 1, 1 - y * 2), cam); const h = rc.intersectObjects(sc.children, true).filter(h => { let n = h.object; while (n) { if (!n.visible) return false; n = n.parent; } return true; })[0];
+  for (const [x, y] of pts) { rc.setFromCamera(new THREE.Vector2(x * 2 - 1, 1 - y * 2), cam); const h = rc.intersectObjects(sc.children, true).filter(h => { if (h.object.isPoints || h.object.isSprite) return false; let n = h.object; while (n) { if (!n.visible) return false; n = n.parent; } return true; })[0];
     if (!h) { res.push('none'); continue; } const chain = []; let n = h.object; while (n && n !== sc) { chain.push((n.name || n.type) + (n.geometry ? ':' + n.geometry.type : '')); n = n.parent; } res.push(h.distance.toFixed(2) + ' ' + chain.join(' < ')); }
   return res; }, [t, pts]);
 console.log(out); await b.close(); server.close();

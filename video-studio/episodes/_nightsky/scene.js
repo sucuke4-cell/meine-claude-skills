@@ -1,0 +1,22 @@
+// mood-skies showcase: moon, stars, milky way, moonlit clouds, tree wall + horizon silhouettes
+const TL = await (await fetch('./timeline.json')).json();
+import * as THREE from 'three';
+import { v3, makeSky } from '../../shared/world_kit.js';
+import { nightSky, horizonRing, treeWall } from '../../shared/sky_kit.js';
+import { makeForest, fireflies } from '../../shared/forest_kit.js';
+import { timberHouse, lantern } from '../../shared/prop_kit.js';
+import { updateAll } from '../../shared/life_kit.js';
+import { setupStage, storyTools } from '../../shared/story_kit.js';
+const stage = await setupStage(TL); const { scene, camera } = stage;
+const sky = makeSky(0x0a1030, 0x2a3a6a, 2600); scene.add(sky); stage.sky = sky; scene.fog = new THREE.Fog(0x1a2440, 40, 260);
+const forest = makeForest({ center: v3(0, 0, -10), radius: 120, seed: 3, clear: [{ x: 0, z: 0, r: 14 }] }); scene.add(forest.group); forest.setNight(0.5);
+scene.add(treeWall({ center: v3(0, 0, 0), radius: 15, rows: 3, seed: 4, night: 0.4, gaps: [{ a: Math.PI / 2, w: 1.2 }] }));
+scene.add(horizonRing({ center: v3(0, 0, 0), radius: 140, kind: 'forest', fogColor: 0x1a2440 }));
+const ns = nightSky({ seed: 3, moonAz: 0.12, moonEl: 0.3, moonSize: 1.4, shooting: 1.0 }); scene.add(ns);
+const h = timberHouse({ w: 5, d: 4, floors: 2, seed: 9, lit: 1 }); h.position.set(0, 0, -6); scene.add(h); const l = lantern(); l.position.set(2.8, 0, -2); scene.add(l);
+const ff = fireflies(60, { x0: -10, x1: 10, y0: 0.5, y1: 4, z0: -10, z1: 8 }); scene.add(ff);
+const T = storyTools(stage, TL, {}); const { glide, objCam } = T;
+window.renderAt = function (t) { T.begin(t); updateAll([ff], t);
+  const C = t < 3 ? { ...glide(v3(1, 1.6, 10), v3(1, 1.8, 9), v3(4, 12, -40), v3(4, 14, -40), 52)(t / 3), raw: true } : objCam(v3(0, 2.6, -6), 0.3, 11, 0.2, 52, 0.05)((t - 3) / 3);
+  ns.userData.update(t, camera); return T.finish(t, C, { mood: 'night' }); };
+window.__THREE = THREE; window.__scene = scene; window.DURATION = TL.duration; window.READY = true;

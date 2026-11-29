@@ -7,6 +7,8 @@ import { v3, mat, makeSky, contactShadow, treePine, building, canvasTex } from '
 import { room, rug } from '../../shared/interior_kit.js';
 import { makeWorld } from '../../shared/city_kit.js';
 import { makeForest, fireflies } from '../../shared/forest_kit.js';
+import { nightSky, horizonRing, treeWall } from '../../shared/sky_kit.js';
+import { TEX } from '../../shared/prop_kit.js';
 import { E, clamp, lerp, walk, travel, gestureW, take, mixPose, addPose, camBreath, hash, popScale } from '../../shared/motion_kit.js';
 import { windSway, smoke, motes, updateAll } from '../../shared/life_kit.js';
 import { rimShade } from '../../shared/light_kit.js';
@@ -21,9 +23,14 @@ const snow = motes(400, { x0: -30, x1: 30, y0: 0.2, y1: 14, z0: -30, z1: 20 }, 0
 
 // ================= FOREST + THE HUT ON CHICKEN LEGS =================
 const forest = makeForest({ center: v3(0, 0, -10), radius: 130, seed: 31, clear: [{ x: 0, z: -2, r: 13 }], mix: 0.8 }); scene.add(forest.group); forest.setNight(0.6);
+const nsky = nightSky({ seed: 14, moonAz: -0.35, moonEl: 0.38, moonSize: 1.2, shooting: 2.2 }); scene.add(nsky);
+scene.add(horizonRing({ center: v3(0, 0, -10), radius: 150, kind: 'forest', fogColor: 0x2a3040 }));
+scene.add(treeWall({ center: v3(0, 0, -2), radius: 15, rows: 3, seed: 8, night: 0.5, gaps: [{ a: Math.PI / 2, w: 0.9 }] }));
 const HUT = v3(0, 0, -5);
 const hutRig = new THREE.Group(); scene.add(hutRig); hutRig.position.copy(HUT); hutRig.userData.noBlock = true;
 const house = hutM; house.scale.setScalar(1.35); hutRig.add(house);
+// roof: was a flat green pyramid that filled every low shot like a green wall → mossy wooden shingles, smaller overhang
+house.traverse(m => { if (m.isMesh && m.name.startsWith('Cone')) { const t = TEX.roofTiles(0x5a4a32, 21); t.repeat.set(5, 3); m.material = new THREE.MeshStandardMaterial({ map: t, roughness: 0.9, color: 0x9aa088 }); m.scale.x *= 0.82; m.scale.y *= 0.82; } });
 const legM = mat(0xd8a040, { roughness: 0.6 }), thighM = mat(0x8a6a4a, { roughness: 0.9 });
 const legs = [-1, 1].map(s => { const hip = new THREE.Group(); hip.position.set(s * 1.3, 0, 0.2); hutRig.add(hip);
   const thigh = new THREE.Mesh(new THREE.CapsuleGeometry(0.55, 1.2, 6, 12), thighM); thigh.position.y = -0.9; hip.add(thigh);
@@ -41,7 +48,7 @@ const chimSmoke = smoke(v3(0, 0, 0), { height: 4 }); scene.add(chimSmoke);
 const ff = fireflies(60, { x0: -12, x1: 12, y0: 0.5, y1: 4, z0: -12, z1: 8 }); scene.add(ff);
 
 // ================= VERA'S VILLAGE (x 300) =================
-const VX = 300; const village = makeWorld({ center: v3(VX, 0, 0), radius: 110, style: 'town', seed: 99, clear: [{ x: VX, z: -6, r: 18 }] }); scene.add(village.group);
+const VX = 300; const village = makeWorld({ center: v3(VX, 0, 0), radius: 110, style: 'town', seed: 99, hills: false, clear: [{ x: VX, z: -6, r: 18 }] }); scene.add(horizonRing({ center: v3(VX, 0, 0), radius: 170, kind: 'hills', fogColor: 0x3a4050, seed: 5 })); scene.add(village.group);
 const cottages = [[-10, -16, 0], [0, -17, 0], [10, -16, 0], [-6, 6, Math.PI], [7, 6, Math.PI]].map(([x, z, r], i) => { const b = building({ w: 5, h: 4.2, d: 5, wallColor: [0xc8b8a0, 0xb8a890, 0xd8c8b0, 0xa89880, 0xc8c0b0][i], roofColor: 0x6a4a3a, roofKind: 'gable', wall: 'siding', windowRows: 1, windowCols: 2, lit: 1.0, chimney: true, seed: 170 + i }); b.scale.setScalar(1.4); b.position.set(VX + x, 0, z); b.rotation.y = r; scene.add(b); return b; });
 
 // ================= INSIDE THE HUT (x 2400) =================
@@ -116,6 +123,7 @@ window.renderAt = function (t) {
   hutRig.updateMatrixWorld(true); const hw = house.localToWorld(v3(-0.8, -1.6, 1.9)); hutGlow.position.copy(hw); hutGlow.intensity = inside ? 0 : 4; chimSmoke.visible = false; /* the smoke puffs read as a big grey ball next to the hut */ chimSmoke.position.copy(house.localToWorld(v3(1.0, 0.6, 3.4))).sub(v3(0, 0, 0));
   sky.visible = !inside; if (!inside) sky.userData.setColors(sky2[0], sky2[1]); scene.fog.color.setHex(inside ? 0x2a1a10 : fogC); scene.fog.far = fogFar;
   updateAll(life, t); if (sparkle.visible) updateAll([sparkle], t); snow.visible = !inside; ff.visible = !inside && t < TL.scenes[2].start + 1.8; hutMotes.visible = inside;
+  nsky.visible = !inside; nsky.userData.update(t, camera);
   return T.finish(t, C, { mood, inside, night, sty, styAmt, kin, kinT0: vs('question') - 0.1, HL, kinColors: ['#fff', '#fff', '#ffd24a', '#fff', '#fff', '#7dffa8', '#fff'] });
 };
-window.__scene = scene; window.DURATION = TL.duration; window.READY = true;
+window.__THREE = THREE; window.__scene = scene; window.DURATION = TL.duration; window.READY = true;
