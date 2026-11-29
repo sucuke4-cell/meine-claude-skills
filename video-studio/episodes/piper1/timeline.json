@@ -1,0 +1,1101 @@
+{
+ "scenes": [
+  {
+   "id": 1,
+   "start": 0.0,
+   "end": 2.798
+  },
+  {
+   "id": 2,
+   "start": 2.798,
+   "end": 6.897
+  },
+  {
+   "id": 3,
+   "start": 6.897,
+   "end": 11.087
+  },
+  {
+   "id": 4,
+   "start": 11.087,
+   "end": 14.545
+  },
+  {
+   "id": 5,
+   "start": 14.545,
+   "end": 22.113
+  },
+  {
+   "id": 6,
+   "start": 22.113,
+   "end": 25.025
+  },
+  {
+   "id": 7,
+   "start": 25.025,
+   "end": 27.618
+  },
+  {
+   "id": 8,
+   "start": 27.618,
+   "end": 33.722
+  },
+  {
+   "id": 9,
+   "start": 33.722,
+   "end": 40.119
+  },
+  {
+   "id": 10,
+   "start": 40.119,
+   "end": 45.194
+  }
+ ],
+ "captions": [
+  {
+   "text": "In",
+   "start": 0.05,
+   "end": 0.196,
+   "spk": "N"
+  },
+  {
+   "text": "this",
+   "start": 0.196,
+   "end": 0.416,
+   "spk": "N"
+  },
+  {
+   "text": "town,",
+   "start": 0.416,
+   "end": 0.672,
+   "spk": "N"
+  },
+  {
+   "text": "music",
+   "start": 0.672,
+   "end": 0.928,
+   "spk": "N"
+  },
+  {
+   "text": "has",
+   "start": 0.928,
+   "end": 1.111,
+   "spk": "N"
+  },
+  {
+   "text": "been",
+   "start": 1.111,
+   "end": 1.331,
+   "spk": "N"
+  },
+  {
+   "text": "forbidden",
+   "start": 1.331,
+   "end": 1.733,
+   "spk": "N"
+  },
+  {
+   "text": "for",
+   "start": 1.733,
+   "end": 1.916,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 1.916,
+   "end": 2.026,
+   "spk": "N"
+  },
+  {
+   "text": "hundred",
+   "start": 2.026,
+   "end": 2.355,
+   "spk": "N"
+  },
+  {
+   "text": "years.",
+   "start": 2.355,
+   "end": 2.648,
+   "spk": "N"
+  },
+  {
+   "text": "Because",
+   "start": 2.948,
+   "end": 3.271,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 3.271,
+   "end": 3.378,
+   "spk": "N"
+  },
+  {
+   "text": "hundred",
+   "start": 3.378,
+   "end": 3.701,
+   "spk": "N"
+  },
+  {
+   "text": "years",
+   "start": 3.701,
+   "end": 3.952,
+   "spk": "N"
+  },
+  {
+   "text": "ago,",
+   "start": 3.952,
+   "end": 4.167,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 4.167,
+   "end": 4.274,
+   "spk": "N"
+  },
+  {
+   "text": "man",
+   "start": 4.274,
+   "end": 4.453,
+   "spk": "N"
+  },
+  {
+   "text": "with",
+   "start": 4.453,
+   "end": 4.669,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 4.669,
+   "end": 4.776,
+   "spk": "N"
+  },
+  {
+   "text": "flute",
+   "start": 4.776,
+   "end": 5.027,
+   "spk": "N"
+  },
+  {
+   "text": "came",
+   "start": 5.027,
+   "end": 5.242,
+   "spk": "N"
+  },
+  {
+   "text": "here\u2026",
+   "start": 5.242,
+   "end": 5.493,
+   "spk": "N"
+  },
+  {
+   "text": "and",
+   "start": 5.493,
+   "end": 5.672,
+   "spk": "N"
+  },
+  {
+   "text": "every",
+   "start": 5.672,
+   "end": 5.923,
+   "spk": "N"
+  },
+  {
+   "text": "child",
+   "start": 5.923,
+   "end": 6.174,
+   "spk": "N"
+  },
+  {
+   "text": "followed",
+   "start": 6.174,
+   "end": 6.532,
+   "spk": "N"
+  },
+  {
+   "text": "him.",
+   "start": 6.532,
+   "end": 6.747,
+   "spk": "N"
+  },
+  {
+   "text": "Tonight,",
+   "start": 7.047,
+   "end": 7.444,
+   "spk": "N"
+  },
+  {
+   "text": "it's",
+   "start": 7.444,
+   "end": 7.683,
+   "spk": "N"
+  },
+  {
+   "text": "exactly",
+   "start": 7.683,
+   "end": 8.04,
+   "spk": "N"
+  },
+  {
+   "text": "one",
+   "start": 8.04,
+   "end": 8.238,
+   "spk": "N"
+  },
+  {
+   "text": "hundred",
+   "start": 8.238,
+   "end": 8.596,
+   "spk": "N"
+  },
+  {
+   "text": "years.",
+   "start": 8.596,
+   "end": 8.913,
+   "spk": "N"
+  },
+  {
+   "text": "Parents",
+   "start": 8.913,
+   "end": 9.27,
+   "spk": "N"
+  },
+  {
+   "text": "lock",
+   "start": 9.27,
+   "end": 9.508,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 9.508,
+   "end": 9.707,
+   "spk": "N"
+  },
+  {
+   "text": "doors.",
+   "start": 9.707,
+   "end": 10.024,
+   "spk": "N"
+  },
+  {
+   "text": "Windows",
+   "start": 10.024,
+   "end": 10.382,
+   "spk": "N"
+  },
+  {
+   "text": "shut",
+   "start": 10.382,
+   "end": 10.62,
+   "spk": "N"
+  },
+  {
+   "text": "tight.",
+   "start": 10.62,
+   "end": 10.937,
+   "spk": "N"
+  },
+  {
+   "text": "At",
+   "start": 11.237,
+   "end": 11.382,
+   "spk": "N"
+  },
+  {
+   "text": "midnight,",
+   "start": 11.382,
+   "end": 11.779,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 11.779,
+   "end": 11.96,
+   "spk": "N"
+  },
+  {
+   "text": "flute",
+   "start": 11.96,
+   "end": 12.213,
+   "spk": "N"
+  },
+  {
+   "text": "plays.",
+   "start": 12.213,
+   "end": 12.502,
+   "spk": "N"
+  },
+  {
+   "text": "And",
+   "start": 12.502,
+   "end": 12.683,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 12.683,
+   "end": 12.863,
+   "spk": "N"
+  },
+  {
+   "text": "children",
+   "start": 12.863,
+   "end": 13.225,
+   "spk": "N"
+  },
+  {
+   "text": "walk",
+   "start": 13.225,
+   "end": 13.442,
+   "spk": "N"
+  },
+  {
+   "text": "out",
+   "start": 13.442,
+   "end": 13.622,
+   "spk": "N"
+  },
+  {
+   "text": "of",
+   "start": 13.622,
+   "end": 13.767,
+   "spk": "N"
+  },
+  {
+   "text": "their",
+   "start": 13.767,
+   "end": 14.02,
+   "spk": "N"
+  },
+  {
+   "text": "houses.",
+   "start": 14.02,
+   "end": 14.345,
+   "spk": "N"
+  },
+  {
+   "text": "All",
+   "start": 14.695,
+   "end": 14.889,
+   "spk": "N"
+  },
+  {
+   "text": "except",
+   "start": 14.889,
+   "end": 15.199,
+   "spk": "N"
+  },
+  {
+   "text": "Lena.",
+   "start": 15.199,
+   "end": 15.47,
+   "spk": "N"
+  },
+  {
+   "text": "Lena",
+   "start": 15.47,
+   "end": 15.703,
+   "spk": "N"
+  },
+  {
+   "text": "can't",
+   "start": 15.703,
+   "end": 15.974,
+   "spk": "N"
+  },
+  {
+   "text": "hear.",
+   "start": 15.974,
+   "end": 16.245,
+   "spk": "N"
+  },
+  {
+   "text": "Her",
+   "start": 16.245,
+   "end": 16.439,
+   "spk": "N"
+  },
+  {
+   "text": "hearing",
+   "start": 16.439,
+   "end": 16.788,
+   "spk": "N"
+  },
+  {
+   "text": "aids",
+   "start": 16.788,
+   "end": 17.02,
+   "spk": "N"
+  },
+  {
+   "text": "are",
+   "start": 17.02,
+   "end": 17.214,
+   "spk": "N"
+  },
+  {
+   "text": "on",
+   "start": 17.214,
+   "end": 17.369,
+   "spk": "N"
+  },
+  {
+   "text": "her",
+   "start": 17.369,
+   "end": 17.563,
+   "spk": "N"
+  },
+  {
+   "text": "nightstand.",
+   "start": 17.563,
+   "end": 18.067,
+   "spk": "N"
+  },
+  {
+   "text": "But",
+   "start": 18.217,
+   "end": 18.402,
+   "spk": "N"
+  },
+  {
+   "text": "she",
+   "start": 18.402,
+   "end": 18.588,
+   "spk": "N"
+  },
+  {
+   "text": "feels",
+   "start": 18.588,
+   "end": 18.847,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 18.847,
+   "end": 19.033,
+   "spk": "N"
+  },
+  {
+   "text": "floor",
+   "start": 19.033,
+   "end": 19.292,
+   "spk": "N"
+  },
+  {
+   "text": "shaking\u2026",
+   "start": 19.292,
+   "end": 19.663,
+   "spk": "N"
+  },
+  {
+   "text": "and",
+   "start": 19.663,
+   "end": 19.849,
+   "spk": "N"
+  },
+  {
+   "text": "sees",
+   "start": 19.849,
+   "end": 20.071,
+   "spk": "N"
+  },
+  {
+   "text": "every",
+   "start": 20.071,
+   "end": 20.331,
+   "spk": "N"
+  },
+  {
+   "text": "kid",
+   "start": 20.331,
+   "end": 20.516,
+   "spk": "N"
+  },
+  {
+   "text": "in",
+   "start": 20.516,
+   "end": 20.665,
+   "spk": "N"
+  },
+  {
+   "text": "town",
+   "start": 20.665,
+   "end": 20.887,
+   "spk": "N"
+  },
+  {
+   "text": "walking",
+   "start": 20.887,
+   "end": 21.221,
+   "spk": "N"
+  },
+  {
+   "text": "to",
+   "start": 21.221,
+   "end": 21.369,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 21.369,
+   "end": 21.555,
+   "spk": "N"
+  },
+  {
+   "text": "mountain.",
+   "start": 21.555,
+   "end": 21.963,
+   "spk": "N"
+  },
+  {
+   "text": "So",
+   "start": 22.263,
+   "end": 22.431,
+   "spk": "N"
+  },
+  {
+   "text": "she",
+   "start": 22.431,
+   "end": 22.641,
+   "spk": "N"
+  },
+  {
+   "text": "follows.",
+   "start": 22.641,
+   "end": 23.061,
+   "spk": "N"
+  },
+  {
+   "text": "Into",
+   "start": 23.061,
+   "end": 23.313,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 23.313,
+   "end": 23.523,
+   "spk": "N"
+  },
+  {
+   "text": "dark.",
+   "start": 23.523,
+   "end": 23.817,
+   "spk": "N"
+  },
+  {
+   "text": "Expecting",
+   "start": 23.817,
+   "end": 24.279,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 24.279,
+   "end": 24.405,
+   "spk": "N"
+  },
+  {
+   "text": "monster.",
+   "start": 24.405,
+   "end": 24.825,
+   "spk": "N"
+  },
+  {
+   "text": "Instead\u2026",
+   "start": 25.225,
+   "end": 25.635,
+   "spk": "N"
+  },
+  {
+   "text": "she",
+   "start": 25.635,
+   "end": 25.84,
+   "spk": "N"
+  },
+  {
+   "text": "finds",
+   "start": 25.84,
+   "end": 26.128,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 26.128,
+   "end": 26.251,
+   "spk": "N"
+  },
+  {
+   "text": "hundred",
+   "start": 26.251,
+   "end": 26.62,
+   "spk": "N"
+  },
+  {
+   "text": "kids.",
+   "start": 26.62,
+   "end": 26.908,
+   "spk": "N"
+  },
+  {
+   "text": "Dancing.",
+   "start": 26.908,
+   "end": 27.318,
+   "spk": "N"
+  },
+  {
+   "text": "Your",
+   "start": 27.818,
+   "end": 28.157,
+   "spk": "P"
+  },
+  {
+   "text": "town",
+   "start": 28.157,
+   "end": 28.495,
+   "spk": "P"
+  },
+  {
+   "text": "forgot",
+   "start": 28.495,
+   "end": 28.947,
+   "spk": "P"
+  },
+  {
+   "text": "how",
+   "start": 28.947,
+   "end": 29.229,
+   "spk": "P"
+  },
+  {
+   "text": "to",
+   "start": 29.229,
+   "end": 29.455,
+   "spk": "P"
+  },
+  {
+   "text": "sing.",
+   "start": 29.455,
+   "end": 29.85,
+   "spk": "P"
+  },
+  {
+   "text": "I",
+   "start": 29.85,
+   "end": 30.019,
+   "spk": "P"
+  },
+  {
+   "text": "only",
+   "start": 30.019,
+   "end": 30.358,
+   "spk": "P"
+  },
+  {
+   "text": "came",
+   "start": 30.358,
+   "end": 30.696,
+   "spk": "P"
+  },
+  {
+   "text": "back",
+   "start": 30.696,
+   "end": 31.035,
+   "spk": "P"
+  },
+  {
+   "text": "to",
+   "start": 31.035,
+   "end": 31.261,
+   "spk": "P"
+  },
+  {
+   "text": "teach",
+   "start": 31.261,
+   "end": 31.656,
+   "spk": "P"
+  },
+  {
+   "text": "them.",
+   "start": 31.656,
+   "end": 32.051,
+   "spk": "P"
+  },
+  {
+   "text": "Then",
+   "start": 32.301,
+   "end": 32.51,
+   "spk": "L"
+  },
+  {
+   "text": "teach",
+   "start": 32.51,
+   "end": 32.754,
+   "spk": "L"
+  },
+  {
+   "text": "the",
+   "start": 32.754,
+   "end": 32.929,
+   "spk": "L"
+  },
+  {
+   "text": "grown-ups",
+   "start": 32.929,
+   "end": 33.312,
+   "spk": "L"
+  },
+  {
+   "text": "too.",
+   "start": 33.312,
+   "end": 33.522,
+   "spk": "L"
+  },
+  {
+   "text": "So",
+   "start": 33.872,
+   "end": 34.029,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 34.029,
+   "end": 34.226,
+   "spk": "N"
+  },
+  {
+   "text": "next",
+   "start": 34.226,
+   "end": 34.463,
+   "spk": "N"
+  },
+  {
+   "text": "morning,",
+   "start": 34.463,
+   "end": 34.857,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 34.857,
+   "end": 34.975,
+   "spk": "N"
+  },
+  {
+   "text": "hundred",
+   "start": 34.975,
+   "end": 35.33,
+   "spk": "N"
+  },
+  {
+   "text": "kids",
+   "start": 35.33,
+   "end": 35.566,
+   "spk": "N"
+  },
+  {
+   "text": "marched",
+   "start": 35.566,
+   "end": 35.921,
+   "spk": "N"
+  },
+  {
+   "text": "home\u2026",
+   "start": 35.921,
+   "end": 36.197,
+   "spk": "N"
+  },
+  {
+   "text": "playing",
+   "start": 36.197,
+   "end": 36.551,
+   "spk": "N"
+  },
+  {
+   "text": "music.",
+   "start": 36.551,
+   "end": 36.867,
+   "spk": "N"
+  },
+  {
+   "text": "And",
+   "start": 37.017,
+   "end": 37.199,
+   "spk": "N"
+  },
+  {
+   "text": "for",
+   "start": 37.199,
+   "end": 37.381,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 37.381,
+   "end": 37.562,
+   "spk": "N"
+  },
+  {
+   "text": "first",
+   "start": 37.562,
+   "end": 37.817,
+   "spk": "N"
+  },
+  {
+   "text": "time",
+   "start": 37.817,
+   "end": 38.036,
+   "spk": "N"
+  },
+  {
+   "text": "in",
+   "start": 38.036,
+   "end": 38.181,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 38.181,
+   "end": 38.29,
+   "spk": "N"
+  },
+  {
+   "text": "hundred",
+   "start": 38.29,
+   "end": 38.618,
+   "spk": "N"
+  },
+  {
+   "text": "years\u2026",
+   "start": 38.618,
+   "end": 38.909,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 38.909,
+   "end": 39.091,
+   "spk": "N"
+  },
+  {
+   "text": "whole",
+   "start": 39.091,
+   "end": 39.346,
+   "spk": "N"
+  },
+  {
+   "text": "town",
+   "start": 39.346,
+   "end": 39.564,
+   "spk": "N"
+  },
+  {
+   "text": "sang.",
+   "start": 39.564,
+   "end": 39.819,
+   "spk": "N"
+  },
+  {
+   "text": "Some",
+   "start": 40.319,
+   "end": 40.528,
+   "spk": "N"
+  },
+  {
+   "text": "rules",
+   "start": 40.528,
+   "end": 40.772,
+   "spk": "N"
+  },
+  {
+   "text": "are",
+   "start": 40.772,
+   "end": 40.946,
+   "spk": "N"
+  },
+  {
+   "text": "older",
+   "start": 40.946,
+   "end": 41.19,
+   "spk": "N"
+  },
+  {
+   "text": "than",
+   "start": 41.19,
+   "end": 41.399,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 41.399,
+   "end": 41.573,
+   "spk": "N"
+  },
+  {
+   "text": "reasons",
+   "start": 41.573,
+   "end": 41.887,
+   "spk": "N"
+  },
+  {
+   "text": "for",
+   "start": 41.887,
+   "end": 42.061,
+   "spk": "N"
+  },
+  {
+   "text": "them.",
+   "start": 42.061,
+   "end": 42.305,
+   "spk": "N"
+  },
+  {
+   "text": "What",
+   "start": 42.555,
+   "end": 42.756,
+   "spk": "N"
+  },
+  {
+   "text": "song",
+   "start": 42.756,
+   "end": 42.957,
+   "spk": "N"
+  },
+  {
+   "text": "would",
+   "start": 42.957,
+   "end": 43.192,
+   "spk": "N"
+  },
+  {
+   "text": "YOU",
+   "start": 43.192,
+   "end": 43.36,
+   "spk": "N"
+  },
+  {
+   "text": "play?",
+   "start": 43.36,
+   "end": 43.594,
+   "spk": "N"
+  }
+ ],
+ "vo": {
+  "hook": {
+   "file": "audio/hook.wav",
+   "start": 0.05,
+   "dur": 2.598,
+   "spk": "N",
+   "scene": 1,
+   "text": "In this town, music has been forbidden for a hundred years."
+  },
+  "ago": {
+   "file": "audio/ago.wav",
+   "start": 2.948,
+   "dur": 3.799,
+   "spk": "N",
+   "scene": 2,
+   "text": "Because a hundred years ago, a man with a flute came here... and every child followed him."
+  },
+  "tonight": {
+   "file": "audio/tonight.wav",
+   "start": 7.047,
+   "dur": 3.89,
+   "spk": "N",
+   "scene": 3,
+   "text": "Tonight, it's exactly one hundred years. Parents lock the doors. Windows shut tight."
+  },
+  "midnight": {
+   "file": "audio/midnight.wav",
+   "start": 11.237,
+   "dur": 3.107,
+   "spk": "N",
+   "scene": 4,
+   "text": "At midnight, the flute plays. And the children walk out of their houses."
+  },
+  "except": {
+   "file": "audio/except.wav",
+   "start": 14.695,
+   "dur": 3.372,
+   "spk": "N",
+   "scene": 5,
+   "text": "All except Lena. Lena can't hear. Her hearing aids are on her nightstand."
+  },
+  "feels": {
+   "file": "audio/feels.wav",
+   "start": 18.217,
+   "dur": 3.746,
+   "spk": "N",
+   "scene": 5,
+   "text": "But she feels the floor shaking... and sees every kid in town walking to the mountain."
+  },
+  "follows": {
+   "file": "audio/follows.wav",
+   "start": 22.263,
+   "dur": 2.562,
+   "spk": "N",
+   "scene": 6,
+   "text": "So she follows. Into the dark. Expecting a monster."
+  },
+  "instead": {
+   "file": "audio/instead.wav",
+   "start": 25.225,
+   "dur": 2.093,
+   "spk": "N",
+   "scene": 7,
+   "text": "Instead... she finds a hundred kids. Dancing."
+  },
+  "forgot": {
+   "file": "audio/forgot.wav",
+   "start": 27.818,
+   "dur": 4.233,
+   "spk": "P",
+   "scene": 8,
+   "text": "Your town forgot how to sing. I only came back to teach them."
+  },
+  "grownups": {
+   "file": "audio/grownups.wav",
+   "start": 32.301,
+   "dur": 1.22,
+   "spk": "L",
+   "scene": 8,
+   "text": "Then teach the grown-ups too."
+  },
+  "morning": {
+   "file": "audio/morning.wav",
+   "start": 33.872,
+   "dur": 2.995,
+   "spk": "N",
+   "scene": 9,
+   "text": "So the next morning, a hundred kids marched home... playing music."
+  },
+  "sang": {
+   "file": "audio/sang.wav",
+   "start": 37.017,
+   "dur": 2.802,
+   "spk": "N",
+   "scene": 9,
+   "text": "And for the first time in a hundred years... the whole town sang."
+  },
+  "rules": {
+   "file": "audio/rules.wav",
+   "start": 40.319,
+   "dur": 1.986,
+   "spk": "N",
+   "scene": 10,
+   "text": "Some rules are older than the reasons for them."
+  },
+  "question": {
+   "file": "audio/question.wav",
+   "start": 42.555,
+   "dur": 1.04,
+   "spk": "N",
+   "scene": 10,
+   "text": "What song would YOU play?"
+  }
+ },
+ "duration": 45.194
+}

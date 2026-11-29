@@ -1,0 +1,6 @@
+[OK ] first word at 0.05 s (target <= 0.3)
+[OK ] 206 words/min over the whole video (target >= 200, viral median 261)
+[info] 236 words/min while speaking, 5.8 s without voice (13 %)
+[OK ] 1 silent gaps > 1.2 s: 43.6s (+1.6s)
+[(1, 0.0), (2, 2.8), (3, 6.9), (4, 11.09), (5, 14.54), (6, 22.11), (7, 25.02), (8, 27.62), (9, 33.72), (10, 40.12)] 45.194
+{'hook': (0.05, 2.6), 'ago': (2.95, 3.8), 'tonight': (7.05, 3.89), 'midnight': (11.24, 3.11), 'except': (14.7, 3.37), 'feels': (18.22, 3.75), 'follows': (22.26, 2.56), 'instead': (25.23, 2.09), 'forgot': (27.82, 4.23), 'grownups': (32.3, 1.22), 'morning': (33.87, 3.0), 'sang': (37.02, 2.8), 'rules': (40.32, 1.99), 'question': (42.55, 1.04)}
