@@ -1,6 +1,7 @@
 // ===== Interior + town-prop kit: rooms with sunlit windows, school furniture, home furniture,
 // signs, bus stop, a big school building, and a floating "energy battery" HUD sprite. =====
 import * as THREE from 'three';
+const _srng = (seed) => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 import { canvasTex, mat, rng } from './world_kit.js';
 
 const hex = c => `#${c.toString(16).padStart(6, '0')}`;
@@ -74,7 +75,7 @@ export function room({ w = 12, d = 10, h = 4.2, wall = 0xf2e6cf, stripe = 0x7aa0
       const frM = mat(0xffffff, { roughness: 0.5 });
       for (const [fw, fh, oy, oz] of [[ww + 0.16, 0.12, wy1, 0], [ww + 0.16, 0.16, wy0, 0], [0.1, wy1 - wy0, (wy0 + wy1) / 2, -ww / 2], [0.1, wy1 - wy0, (wy0 + wy1) / 2, ww / 2], [0.06, wy1 - wy0, (wy0 + wy1) / 2, 0], [ww, 0.06, (wy0 + wy1) / 2, 0]]) {
         const b = new THREE.Mesh(new THREE.BoxGeometry(0.14, fh, fw === 0.1 || fw === 0.06 ? fw : fw), frM);
-        b.scale.set(1, 1, 1); b.geometry = new THREE.BoxGeometry(0.14, fh, fw); b.position.set(x, oy, zc + oz); g.add(b);
+        b.scale.set(1, 1, 1); b.geometry = new THREE.BoxGeometry(fw === 0.06 || fh === 0.06 ? 0.12 : 0.14, fh, fw); // cross bars thinner → no coplanar faces b.position.set(x, oy, zc + oz); g.add(b);
       }
     }
   }
@@ -147,7 +148,7 @@ export function bed(blanket = 0x5a8ad0) {
   const mat_ = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.25, 2.5), mat(0xf4f0ea)); mat_.position.y = 0.6; g.add(mat_);
   const bl = new THREE.Mesh(new THREE.BoxGeometry(1.56, 0.12, 1.7), mat(blanket, { roughness: 0.95 })); bl.position.set(0, 0.76, 0.4); bl.castShadow = true; g.add(bl);
   const pil = new THREE.Mesh(new THREE.SphereGeometry(0.4, 16, 10), mat(0xffffff, { roughness: 1 })); pil.scale.set(1.3, 0.35, 0.7); pil.position.set(0, 0.82, -0.9); g.add(pil);
-  const head = new THREE.Mesh(new THREE.BoxGeometry(1.6, 1.1, 0.12), fr); head.position.set(0, 0.75, -1.3); head.castShadow = true; g.add(head);
+  const head = new THREE.Mesh(new THREE.BoxGeometry(1.64, 1.1, 0.12), fr); head.position.set(0, 0.75, -1.3); head.castShadow = true; g.add(head);
   return g;
 }
 export function nightLamp() { const g = new THREE.Group(); const tbl = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.6, 0.5), mat(0x9a6a44)); tbl.position.y = 0.3; g.add(tbl); const st = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.08, 0.35, 8), mat(0x444444)); st.position.y = 0.78; g.add(st); const shadeM = mat(0xfff0c8, { emissive: 0xffc870, emissiveIntensity: 0.0, side: THREE.DoubleSide }); const sh = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.24, 0.26, 16, 1, true), shadeM); sh.position.y = 1.02; g.add(sh); const light = new THREE.PointLight(0xffc880, 0, 6, 1.6); light.position.y = 1.0; g.add(light); g.userData = { shadeM, light }; return g; }
@@ -168,12 +169,12 @@ export function busStop() {
 }
 export function schoolBuilding(name = 'MAPLE HILL SCHOOL') {
   const g = new THREE.Group();
-  const brick = canvasTex(512, 512, (c) => { c.fillStyle = '#b4583e'; c.fillRect(0, 0, 512, 512); for (let y = 0; y < 512; y += 24) for (let x = (y / 24) % 2 ? -24 : 0; x < 512; x += 48) { c.fillStyle = `rgba(${150 + Math.random() * 40 | 0},${70 + Math.random() * 25 | 0},${50 + Math.random() * 20 | 0},1)`; c.fillRect(x + 2, y + 2, 44, 20); } });
+  const brick = canvasTex(512, 512, (c) => { const R = _srng(171); c.fillStyle = '#b4583e'; c.fillRect(0, 0, 512, 512); for (let y = 0; y < 512; y += 24) for (let x = (y / 24) % 2 ? -24 : 0; x < 512; x += 48) { c.fillStyle = `rgba(${150 + R() * 40 | 0},${70 + R() * 25 | 0},${50 + R() * 20 | 0},1)`; c.fillRect(x + 2, y + 2, 44, 20); } });
   brick.wrapS = brick.wrapT = THREE.RepeatWrapping; brick.repeat.set(4, 2);
   const bM = mat(0xffffff, { map: brick, roughness: 0.9 });
   const body = new THREE.Mesh(new THREE.BoxGeometry(22, 7, 8), bM); body.position.y = 3.5; body.castShadow = true; body.receiveShadow = true; g.add(body);
   const roof = new THREE.Mesh(new THREE.BoxGeometry(22.6, 0.4, 8.6), mat(0x3a3a40)); roof.position.y = 7.2; g.add(roof);
-  const tower = new THREE.Mesh(new THREE.BoxGeometry(5, 9.5, 8.4), bM); tower.position.set(0, 4.75, 0.2); tower.castShadow = true; g.add(tower);
+  const tower = new THREE.Mesh(new THREE.BoxGeometry(5, 9.5, 8.36), bM); tower.position.set(0, 4.75, 0.2); tower.castShadow = true; g.add(tower);
   const towerRoof = new THREE.Mesh(new THREE.ConeGeometry(4.0, 2.4, 4), mat(0x2a4a6a, { flatShading: true })); towerRoof.rotation.y = Math.PI / 4; towerRoof.position.set(0, 10.7, 0.2); g.add(towerRoof);
   const winM = mat(0x88b8d8, { roughness: 0.15, metalness: 0.3, emissive: 0x335577, emissiveIntensity: 0.2 });
   for (let row = 0; row < 2; row++) for (let i = 0; i < 8; i++) { const x = -10 + i * 2.6 + (i >= 4 ? 2.3 : 0) - (i < 4 ? 0 : 0); if (Math.abs(x) < 3) continue; const wn = new THREE.Mesh(new THREE.BoxGeometry(1.5, 1.7, 0.1), winM); wn.position.set(x, 2.2 + row * 2.8, 4.02); g.add(wn); const sill = new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.12, 0.25), mat(0xeeeeee)); sill.position.set(x, 1.3 + row * 2.8, 4.1); g.add(sill); }

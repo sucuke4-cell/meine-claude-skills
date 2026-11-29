@@ -153,3 +153,6 @@ Measured from titles, view counts and full-size thumbnails (the videos themselve
 
 ## Fine details (since 2026-11-28 — use for ALL new videos)
 - Follow `fine-details`: strand hair (automatic), ears + shoe soles (automatic), detailed dogs, 3-scale textures for ground and walls (detail_kit TEX + grassTufts + scatter), lively grade (on by default), and the colour check in qa.py.
+
+## Glitch guard (since 2026-11-29 — mandatory)
+- Before every full render: `node video-studio/shared/glitch_check.mjs video-studio/episodes/<name>` (expose `window.__scene = scene`) and fix everything; after the encode: `qa.py`. Follow `glitch-guard` for new assets (3-angle sheet) and reported glitches (fix in the shared kit).

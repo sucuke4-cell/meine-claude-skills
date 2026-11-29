@@ -222,4 +222,4 @@ window.renderAt = function (t) {
   popWord(cap ? cap.text : '', cap ? cap.start : 0, t, cap ? (HL(cap.text) || (cap.spk === 'N' ? null : '#ffffff')) : null);
   return true;
 };
-window.DURATION = TL.duration; window.READY = true;
+window.__scene = scene; window.DURATION = TL.duration; window.READY = true;

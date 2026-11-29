@@ -57,7 +57,7 @@ const PANTS = [0x2a3a5a, 0x3a3a42, 0x5a3a2a, 0x2a2a2a, 0x4a4a52, 0x3a2a4a];
 function roundedCap(r, len, m) { const g = new THREE.Group(); const cyl = new THREE.Mesh(new THREE.CylinderGeometry(r, r, len, 20), m); g.add(cyl); for (const s of [1, -1]) { const cap = new THREE.Mesh(new THREE.SphereGeometry(r, 20, 14), m); cap.position.y = s * len / 2; g.add(cap); } g.traverse(o => { o.castShadow = true; o.receiveShadow = true; }); return g; }
 
 export function makeAvatar(opt = {}) {
-  const r = rng(opt.seed ?? (Math.random() * 1e9 | 0));
+  const r = rng(opt.seed ?? 12345);
   const skin = opt.skin ?? SKINS[r() * SKINS.length | 0];
   const hairCol = opt.hair ?? HAIRS[r() * HAIRS.length | 0];
   const shirt = opt.top ?? SHIRTS[r() * SHIRTS.length | 0];

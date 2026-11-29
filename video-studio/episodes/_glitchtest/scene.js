@@ -1,0 +1,12 @@
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { v3, setupRenderer, setupComposer, makeSky, ground, building } from '../../shared/world_kit.js';
+const W = 1080, H = 1920; const renderer = setupRenderer(W, H); const scene = new THREE.Scene();
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.3;
+const camera = new THREE.PerspectiveCamera(50, W / H, 0.1, 800); const { composer } = setupComposer(renderer, scene, camera, W, H);
+scene.add(new THREE.HemisphereLight(0xe0f0ff, 0x5a5a3a, 1.2)); const sun = new THREE.DirectionalLight(0xfff0d8, 2.6); sun.position.set(14, 22, 18); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -30, right: 30, top: 30, bottom: -30 }); scene.add(sun);
+scene.add(makeSky(0x4aa8f0, 0xe8f4ff, 400)); scene.add(ground(200, 200, 'grass', 0x5aa040, 0x3a7a34));
+const specs = [['gable', 'brick', 0xd87a5a], ['hip', 'plaster', 0xf4dc90], ['gable', 'siding', 0xb8b4a8], ['flat', 'brick', 0xa85a40]];
+specs.forEach(([rk, wall, c], i) => { const b = building({ w: 6, h: 4.6, d: 5, wallColor: c, roofColor: 0x6a3a2a, roofKind: rk, wall, windowRows: 2, windowCols: 2, lit: 0.3, chimney: i % 2 === 0, seed: 70 + i }); b.scale.setScalar(1.55); b.position.set(-15 + i * 10, 0, -10); scene.add(b); });
+window.DURATION = 3; window.READY = true;
+window.renderAt = t => { if (t < 1) { camera.position.set(0, 12, 22); camera.lookAt(0, 5, -10); } else if (t < 2) { camera.position.set(-8, 4, 2); camera.lookAt(-12, 5, -10); } else { camera.position.set(25, 30, 60); camera.lookAt(0, 3, -10); } camera.updateMatrixWorld(); composer.render(); };

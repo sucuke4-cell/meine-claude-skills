@@ -35,6 +35,7 @@ Der Nutzer ist **Anfänger** (Ausbildung zur MFA), arbeitet **meist am Handy**, 
 | Karte/Welt zu klein, Hintergrund leer | `big-worlds` (city_kit.js: ganze Stadt, Skyline, Hügel) |
 | Gemessene Regeln für virale Story-Shorts (Hook, Kamera, Einstellungsgrößen, Schnitt, Schauspiel, Untertitel, Lautstärke, QA) | `story-shorts-playbook` |
 | Zu wenig Details / Haare zu klotzig / Farben wirken tot (Figuren, Tiere, Boden, Wände, Farbe) | `fine-details` (detail_kit.js, Farb-Grading, Farb-Check) |
+| Etwas flackert, ist kaputt, fehlt, schwebt oder „glitcht“ (Dächer, Wände, Texturen, Kamera) | `glitch-guard` (glitch_check.mjs: Code-Prüfung, Worker-Gleichheitstest, Szenen-Prüfung) |
 | Besondere Optik/Stile (VHS-Rückblende, Comic, Hologramm, Blueprint, Pixel, Neon, Split-Flap-Zähler, Kinetic Type) | `motion-graphics-styles` (style_kit.js) |
 | Erzählerstimme planen, Musik/Geräusche abmischen | `voice-performance-director`, `sound-design` |
 | 3D-Grafik der Story-Videos verbessern (Licht, Schatten, Materialien, Effekte) | `threejs-lighting`, `threejs-materials`, `threejs-textures`, `threejs-postprocessing` |

@@ -1,6 +1,7 @@
 // ===== World-building kit v2: richer materials, layered foliage, detailed buildings,
 // gradient sky+clouds, water with sparkle, contact shadows, bloom post-processing. =====
 import * as THREE from 'three';
+const _srng = (seed) => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
@@ -42,7 +43,7 @@ export function setupComposer(renderer, scene, camera, W, H, opt = {}) {
   // split toning (warm highlights / cool shadows), light sharpening. Tune per video via vignette.uniforms.
   const vignette = new ShaderPass({
     uniforms: { tDiffuse: { value: null }, amt: { value: 0.32 }, warm: { value: 0.0 }, contrast: { value: opt.contrast ?? 0.16 }, vibrance: { value: opt.vibrance ?? 0.38 },
-      split: { value: opt.split ?? 0.5 }, sharpen: { value: opt.sharpen ?? 0.35 }, texel: { value: new THREE.Vector2(1 / W, 1 / H) } },
+      split: { value: opt.split ?? 0.5 }, sharpen: { value: opt.sharpen ?? 0.18 }, texel: { value: new THREE.Vector2(1 / W, 1 / H) } },
     vertexShader: `varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
     fragmentShader: `uniform sampler2D tDiffuse; uniform float amt, warm, contrast, vibrance, split, sharpen; uniform vec2 texel; varying vec2 vUv;
       void main(){ vec4 src = texture2D(tDiffuse, vUv); vec3 c = src.rgb;
@@ -135,7 +136,7 @@ export function contactShadow(scale = 1.2) {
 export function treeRound(seed = 1, scale = 1) {
   const r = rng(seed); const g = new THREE.Group();
   const trunkH = 1.6 + r() * 0.8;
-  const barkTex = canvasTex(64, 128, (c) => { c.fillStyle = '#4a3522'; c.fillRect(0, 0, 64, 128); for (let i = 0; i < 40; i++) { c.strokeStyle = `rgba(0,0,0,${0.1 + Math.random() * 0.2})`; c.beginPath(); c.moveTo(Math.random() * 64, 0); c.lineTo(Math.random() * 64, 128); c.stroke(); } });
+  const barkTex = canvasTex(64, 128, (c) => { const R = _srng(seed + 138); c.fillStyle = '#4a3522'; c.fillRect(0, 0, 64, 128); for (let i = 0; i < 40; i++) { c.strokeStyle = `rgba(0,0,0,${0.1 + R() * 0.2})`; c.beginPath(); c.moveTo(R() * 64, 0); c.lineTo(R() * 64, 128); c.stroke(); } });
   const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.12 * scale, 0.18 * scale, trunkH * scale, 8), mat(0xffffff, { map: barkTex, roughness: 0.95 }));
   trunk.position.y = trunkH * scale / 2; trunk.castShadow = true; g.add(trunk);
   const greens = [0x2f6b2f, 0x376f34, 0x245c2a, 0x3c7a3a];
@@ -166,7 +167,7 @@ export function building(opt) {
   // base trim
   const base = new THREE.Mesh(new THREE.BoxGeometry(w + 0.1, 0.3, d + 0.1), mat(0x5a4a40, { roughness: 0.9 })); base.position.y = 0.15; g.add(base);
   // corner trim posts
-  for (const cx of [-w / 2, w / 2]) for (const cz of [-d / 2, d / 2]) { const post = new THREE.Mesh(new THREE.BoxGeometry(0.16, h, 0.16), mat(trimColor, { roughness: 0.8 })); post.position.set(cx, h / 2, cz); g.add(post); }
+  for (const cx of [-w / 2, w / 2]) for (const cz of [-d / 2, d / 2]) { const post = new THREE.Mesh(new THREE.BoxGeometry(0.16, h - 0.03, 0.16), mat(trimColor, { roughness: 0.8 })); post.position.set(cx, (h - 0.03) / 2, cz); g.add(post); }
   // windows (grid, each independently lit, with frame + sill + glow)
   const winMats = [];
   const faceWidth = w; const marginX = faceWidth * 0.18, usable = faceWidth - marginX * 2;
@@ -187,7 +188,7 @@ export function building(opt) {
   const door = new THREE.Mesh(new THREE.BoxGeometry(doorW, doorH, 0.1), doorM);
   door.position.set(w * 0.22 * doorSide, doorH / 2, d / 2 + 0.05); g.add(door);
   const doorFrame = new THREE.Mesh(new THREE.BoxGeometry(doorW + 0.18, doorH + 0.18, 0.06), mat(trimColor));
-  doorFrame.position.set(w * 0.22 * doorSide, doorH / 2, d / 2 + 0.02); g.add(doorFrame);
+  doorFrame.position.set(w * 0.22 * doorSide, doorH / 2, d / 2 + 0.017); g.add(doorFrame);
   const knob = new THREE.Mesh(new THREE.SphereGeometry(0.04, 8, 6), mat(0xd4af37, { metalness: 0.7, roughness: 0.3 }));
   knob.position.set(w * 0.22 * doorSide + doorW * 0.32, doorH * 0.5, d / 2 + 0.11); g.add(knob);
   // small porch roof over door
@@ -196,7 +197,17 @@ export function building(opt) {
   // roof
   const roofT = DT.roofTiles(roofColor, seed + 5); roofT.wrapS = roofT.wrapT = THREE.RepeatWrapping; roofT.repeat.set(3, 3); const roofM = mat(0xffffff, { map: roofT, roughness: 0.8 });
   if (roofKind === 'hip') { const roof = new THREE.Mesh(new THREE.ConeGeometry(Math.max(w, d) * 0.78, h * 0.48, 4), roofM); roof.position.y = h + h * 0.24; roof.rotation.y = Math.PI / 4; roof.castShadow = true; g.add(roof); }
-  else { const roofH = h * 0.42; const shape = new THREE.Group(); const half = new THREE.Mesh(new THREE.BoxGeometry(Math.max(w, d) * 0.82, 0.12, Math.max(w, d) * 0.62), roofM); for (const s of [-1, 1]) { const p = half.clone(); p.rotation.z = s * 0.5; p.position.set(0, h + roofH * 0.5, s * Math.max(w, d) * 0.16); p.castShadow = true; shape.add(p); } shape.position.y = roofH * 0.2; g.add(shape); }
+  else if (roofKind === 'flat') { const slab = new THREE.Mesh(new THREE.BoxGeometry(w + 0.3, 0.25, d + 0.3), mat(0x5a5e66, { roughness: 0.9 })); slab.position.y = h + 0.125; slab.castShadow = true; g.add(slab);
+    for (const [px, pz, sx, sz] of [[0, d / 2 + 0.1, w + 0.3, 0.15], [0, -d / 2 - 0.1, w + 0.3, 0.15], [w / 2 + 0.1, 0, 0.15, d + 0.3], [-w / 2 - 0.1, 0, 0.15, d + 0.3]]) { const pa = new THREE.Mesh(new THREE.BoxGeometry(sx, 0.45, sz), mat(trimColor)); pa.position.set(px, h + 0.4, pz); g.add(pa); } }
+  else { // GABLE: closed prism (gable walls in wall material) + two tiled slopes with overhang + ridge cap — no gaps, no floating parts
+    const rh = h * 0.42, ov = 0.35, half = d / 2; const tri = new THREE.Shape(); tri.moveTo(-half, 0); tri.lineTo(half, 0); tri.lineTo(0, rh); tri.closePath();
+    const pg = new THREE.ExtrudeGeometry(tri, { depth: w, bevelEnabled: false }); pg.translate(0, 0, -w / 2); pg.rotateY(Math.PI / 2);
+    const prism = new THREE.Mesh(pg, [wallM, roofM]); prism.position.y = h; prism.castShadow = true; prism.receiveShadow = true; g.add(prism);
+    const th = Math.atan2(rh, half), L = Math.hypot(half, rh) + ov, T = 0.14;
+    for (const sd of [-1, 1]) { const slab = new THREE.Mesh(new THREE.BoxGeometry(w + 2 * ov + (sd > 0 ? 0.03 : 0), T, L), roofM); slab.rotation.x = sd * th; slab.name = 'ok:roofSlab'; const mz = sd * (half - ov) / 2, my = rh / 2 - ov * Math.tan(th) / 2;
+      slab.position.set(0, h + my + (T / 2) / Math.cos(th) + 0.01, mz); slab.castShadow = true; slab.receiveShadow = true; g.add(slab); }
+    const ridge = new THREE.Mesh(new THREE.BoxGeometry(w + 2 * ov + 0.04, 0.16, 0.26), mat(0x3a2a22, { roughness: 0.7 })); ridge.position.y = h + rh + T / Math.cos(th) - 0.02; g.add(ridge);
+    for (const sx of [-1, 1]) { const fascia = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.06, 0.06), mat(trimColor)); fascia.position.set(sx * (w / 2 + ov), h, 0); } }
   if (chimney) { const ch = new THREE.Mesh(new THREE.BoxGeometry(0.4, 1.3, 0.4), mat(0x6a4a3a)); ch.position.set(w * 0.25, h + 1.0, -d * 0.2); ch.castShadow = true; g.add(ch); }
   g.userData.windowMats = winMats;
   return g;

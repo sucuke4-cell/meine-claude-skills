@@ -1,6 +1,7 @@
 // ===== Detailed blocky avatars ("block style"): rounded-edge boxes with painted clothing on every face,
 // expressive face decals, and lots of 3D accessories (hats, crowns, chains, glasses, hair, backpacks...). =====
 import * as THREE from 'three';
+const _srng = (seed) => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 import { buildHair } from './detail_kit.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
@@ -12,7 +13,7 @@ const GOLD = () => M(0xe8b830, { metalness: 0.85, roughness: 0.28 });
 function shade(c, k) { const r = Math.min(255, ((c >> 16) & 255) * k) | 0, g = Math.min(255, ((c >> 8) & 255) * k) | 0, b = Math.min(255, (c & 255) * k) | 0; return (r << 16) | (g << 8) | b; }
 function rbox(w, h, d, r = 0.08) { return new RoundedBoxGeometry(w, h, d, 4, r); }
 // fabric noise + seams so flat colours look like cloth
-function fabric(g, w, h, base, seam = true) { g.fillStyle = hex(base); g.fillRect(0, 0, w, h); for (let i = 0; i < 900; i++) { g.fillStyle = `rgba(${Math.random() < 0.5 ? '0,0,0' : '255,255,255'},${Math.random() * 0.05})`; g.fillRect(Math.random() * w, Math.random() * h, 2, 2); } if (seam) { g.strokeStyle = 'rgba(0,0,0,0.18)'; g.setLineDash([6, 5]); g.lineWidth = 2; g.strokeRect(6, 6, w - 12, h - 12); g.setLineDash([]); } }
+function fabric(g, w, h, base, seam = true) { const R = _srng((base & 0xffff) + w * 7 + h); g.fillStyle = hex(base); g.fillRect(0, 0, w, h); for (let i = 0; i < 900; i++) { g.fillStyle = `rgba(${R() < 0.5 ? '0,0,0' : '255,255,255'},${R() * 0.05})`; g.fillRect(R() * w, R() * h, 2, 2); } if (seam) { g.strokeStyle = 'rgba(0,0,0,0.18)'; g.setLineDash([6, 5]); g.lineWidth = 2; g.strokeRect(6, 6, w - 12, h - 12); g.setLineDash([]); } }
 
 // ---------------- clothing face painters (front/back/side of torso, arms, legs) ----------------
 const SHIRTS = {
@@ -102,7 +103,7 @@ function faceTex(skin, exprIn, o) {
     if (o.freckles) { g.fillStyle = 'rgba(140,70,40,0.5)'; for (const [x, y] of [[70, 140], [80, 146], [62, 148], [186, 140], [176, 146], [194, 148]]) { g.beginPath(); g.arc(x, y, 3, 0, 7); g.fill(); } }
     if (o.blush) { g.fillStyle = 'rgba(255,110,110,0.3)'; g.beginPath(); g.ellipse(64, 150, 18, 10, 0, 0, 7); g.fill(); g.beginPath(); g.ellipse(192, 150, 18, 10, 0, 0, 7); g.fill(); }
     if (o.mustache) { g.fillStyle = hex(o.mustache); g.beginPath(); g.moveTo(128, 154); g.bezierCurveTo(100, 142, 80, 160, 92, 168); g.bezierCurveTo(104, 164, 118, 160, 128, 162); g.bezierCurveTo(138, 160, 152, 164, 164, 168); g.bezierCurveTo(176, 160, 156, 142, 128, 154); g.fill(); }
-    if (o.beard) { g.fillStyle = hex(o.beard); g.beginPath(); g.moveTo(70, 150); g.quadraticCurveTo(76, 236, 128, 240); g.quadraticCurveTo(180, 236, 186, 150); g.quadraticCurveTo(170, 200, 128, 204); g.quadraticCurveTo(86, 200, 70, 150); g.fill(); g.fillStyle = 'rgba(255,255,255,0.12)'; for (let i = 0; i < 40; i++) g.fillRect(80 + Math.random() * 96, 170 + Math.random() * 60, 2, 6); }
+    if (o.beard) { const R = _srng(o.beard & 0xffff); g.fillStyle = hex(o.beard); g.beginPath(); g.moveTo(70, 150); g.quadraticCurveTo(76, 236, 128, 240); g.quadraticCurveTo(180, 236, 186, 150); g.quadraticCurveTo(170, 200, 128, 204); g.quadraticCurveTo(86, 200, 70, 150); g.fill(); g.fillStyle = 'rgba(255,255,255,0.12)'; for (let i = 0; i < 40; i++) g.fillRect(80 + R() * 96, 170 + R() * 60, 2, 6); }
   });
   faceCache.set(key, t); return t;
 }
