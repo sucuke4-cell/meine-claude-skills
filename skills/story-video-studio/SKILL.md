@@ -168,3 +168,5 @@ Measured from titles, view counts and full-size thumbnails (the videos themselve
 - First episode with all of this: `episodes/alive1` ("Things Come Alive on Their 100th Birthday", Willowmere).
 
 **Render queue (many episodes in a row):** background shell tasks are stopped after at most 2 h, so long chains of `until grep …; ./render_queue.sh` die. Put episodes into `episodes/QUEUE.txt` (one per line) and start `nohup setsid ./queue_runner.sh > queue_runner.log 2>&1 &` once — it renders them in order, skips finished ones, and picks up lines added later.
+
+**Real objects (object-craft):** never place a named prop as a single box — use `shared/prop_kit.js` (timberHouse, cart, barrel, crate, marketStall, well, lantern, archGate, cumulus …) or build a new multi-part object by the `object-craft` rules and add it to the kit.
