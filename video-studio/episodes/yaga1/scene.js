@@ -96,11 +96,11 @@ window.renderAt = function (t) {
     case 5: { hutInside(); dollAt(); T.act(doll, 'sleepy', SIT, 0); setBlockFace(doll, 'sleepy'); const give = t > vs('failed') + 1.8;
       if (!give) { put(vera, RX + 0.4, 0.6, 0.4, sitY(vera, 0.55)); T.act(vera, 'cry', addPose(SIT, { headX: 0.35 }), 0.5); S('x', '✗ ✗ ✗', null, vs('failed') + 0.3, { x: 540, y: 320, size: 100, color: '#ff5a4a', banner: true, dur: 1.4 }); C = cu(vera, { ang: 0.1, d: 6.4, zoom: 0.18 })(clamp((t - sc.start) / 1.8)); }
       else { put(vera, RX - 2.6, -1.6, -2.3); T.act(vera, 'smile', { armRx: -1.2, bodyX: 0.3, headX: 0.3 }, 0.6); bread.visible = true; bread.position.set(RX - 3.45, 0.62, -2.6); bread.rotation.y = 0.4;
-        C = push(v3(RX - 4.2, 1.6, -0.2), v3(RX - 3.3, 0.8, -2.6), 46, 0.2)(clamp((t - vs('failed') - 1.8) / 2.6)); }
+        C = { ...objCam(v3(RX - 3.1, 0.9, -2.2), -0.4, 3.4, 1.8, 48, 0.1)(clamp((t - vs('failed') - 1.8) / 2.6)), raw: true }; }
       break; }
     case 6: { hutInside(); dollAt(); T.act(doll, 'sleepy', SIT, 0); setBlockFace(doll, 'sleepy'); put(witch, RX + 0.6, -1.6, 0.3); put(vera, RX + 0.2, 1.4, Math.PI - 0.2);
       T.act(witch, t > vs('test') + 0.6 ? 'smile' : 'stern', t > vs('test') ? mixPose({}, { armLz: 1.2 }, gestureW(t, vs('test') + 0.2, 1.4)) : { armLx: -0.6 }, 0.5); T.act(vera, t > vs('test') + 1.0 ? 'confused' : 'sad', { headX: 0.2 }, 0.6);
-      C = shots(t, sc.start, [[vs('know'), cu(witch, { ang: 0.0, d: 6.0, zoom: 0.2 })], [vs('test'), cu(vera, { ang: 0.9, d: 6.4, zoom: 0.2 })], [99, T.twoShot(witch, vera, { side: 1, dist: 0.9, min: 4.4, h: 0.8, lookY: 2.4, fov: 50 })]]); break; }
+      C = shots(t, sc.start, [[vs('know'), cu(witch, { ang: 0.0, d: 6.0, zoom: 0.2 })], [vs('test'), cu(vera, { ang: 0.3, d: 5.6, zoom: 0.18 })], [99, cu(witch, { ang: 0.25, d: 6.0, zoom: 0.15 })]]); break; }
     case 7: { hutInside(); const tw = vs('doll') + 0.2; const up = clamp((t - tw) / 0.8); put(doll, RX - 3.6, -2.8, 0.4, lerp(sitY(doll, 0.6), 0.6, up)); T.act(doll, up > 0.6 ? 'beam' : 'sleepy', up < 1 ? SIT : { armRz: -2.4 + Math.sin(t * 9) * 0.3 }, 1.5); sparkle.visible = up > 0;
       put(witch, RX + 0.6, -1.6, 0.3); put(vera, RX + 0.2, 1.4, Math.PI - 0.2); T.act(witch, 'smile', {}, 0.5); T.act(vera, up > 0 ? 'surprise' : 'confused', {}, 0.8);
       const flash = t > vs('kicked') + 2.4 && t < vs('kicked') + 4.4; if (flash) { sty = 'sepia'; styAmt = 0.9; put(kicker, RX - 2.9, -2.0, -2.4); T.act(kicker, 'smug', { legR: -1.2 + Math.max(0, Math.sin(t * 8)) * 0.6 }, 1.2); dollAt(); doll.rotation.z = 1.2; T.act(doll, 'sad', {}, 0); vera.visible = witch.visible = false; sparkle.visible = false;
