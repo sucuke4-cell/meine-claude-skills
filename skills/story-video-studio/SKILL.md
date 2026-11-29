@@ -174,3 +174,5 @@ Measured from titles, view counts and full-size thumbnails (the videos themselve
 **Creatures + readable darkness (creature-craft):** animals and monsters come from `shared/creature_kit.js` (horse2, beast, bird, dragon, ghost, troll), never from boxes. Night/cave scenes stay readable: `night = 0` + mood night + moon key, warm practicals, rim and fill; `bright_check.py` must say OK (it runs in render_queue.sh).
 
 **Skies + backdrops (mood-skies):** every exterior has a near/middle/far backdrop (props → `treeWall`/houses → `horizonRing`) and a sky that tells the time (night: `nightSky()` moon + stars; day: `cumulus` clouds). Never a flat green or empty background — check low-angle shots, debug with `pick.mjs`.
+
+**Moves (move-library):** characters act with `shared/move_kit.js` (85 moves, `M.move / M.blend / M.sequence`): a gesture per speaking beat, a full-body move per emotion, every narrated action shown, varied idles for crowds.
