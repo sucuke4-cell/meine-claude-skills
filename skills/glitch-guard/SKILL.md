@@ -62,3 +62,16 @@ Before using a new building, Blender prop or effect in a video, render a **3-ang
 - **Night exteriors**: story_kit dims key ×0.75 / hemi ×0.85 only; for blue night readability pass `night: 0` with `mood: 'night'`.
 - **Shadows/silhouettes on dark walls are invisible** — give them a lit backdrop (glow gradient) and frame them wide enough.
 - Smoke/particles between camera and the subject hide the subject — hide them for that shot.
+
+## Lessons from rider1 / elves1 / piper1 / ripvan1 / paw1 / emperor1 (2026-11-29)
+- **Stage characters FACING the camera side**: a shopkeeper stands BEHIND the workbench (facing +z), not in front of it with his back to us.
+  The same goes for anyone at a table, piano, bed or counter — decide where the camera will be first, then where people face.
+- **`cu(av, { ang })` is relative to the avatar's facing**: ang 0 = in front of the face. Never "compensate" with π (that films the back).
+- **Hero props are blockers for safeCam** → mark them `userData.noBlock = true`, or the camera jumps inside them (teapot, horse, bike).
+- **Big animals (horse) fill the frame from 3 m** — film riders from 8–10 m to the side, never from in front of the head.
+- **Close shots of tiny things (paw, toaster, elves)**: the camera must not be closer than ~1.5 m to anything else; check that no character
+  stands between the camera and the prop (twice the camera ended up inside a sitting kid).
+- **Steam/smoke puffs next to a close-up read as big white blobs** — hide them in close-ups.
+- **build.sh now grades every video** (`eq` contrast/saturation) because dark stories always came out flat and dull.
+- **Thumbnail tool auto-shrinks the big line** to one line (a long title wrapped into the small line).
+- **Hearing aids / pyjamas / costume changes = a second avatar** (clothes can't change after build); keep the same seed for the same face.
