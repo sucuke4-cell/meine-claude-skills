@@ -111,7 +111,7 @@ function faceTex(skin, exprIn, o) {
 // ---------------- the avatar ----------------
 // o: { skin, shirt:'suit'|'tunic'|'jacket'|'uniform'|'tee', color, sleeve, cuff, tie, pants, pantsStripe, shoes, boots, gloves,
 //      face:{...}, hair:{style,color}, hat:'tophat'|'cap'|'conductor'|'nemes'|'beanie'|'bandana'|null, hatColor, glasses:'round'|'square'|null,
-//      chain:bool, backpack:color|null, scarf:color|null, scale }
+//      chain:bool, backpack:color|null, scarf:color|null, apron/headphones/bowtie:color|null, scale }
 export function makeBlockAvatar(o) {
   const g = new THREE.Group(); const P = { o }; g.userData.P = P; g.scale.setScalar(o.scale ?? 0.6);
   const skinM = M(o.skin, { roughness: 0.55 });
@@ -141,6 +141,10 @@ export function makeBlockAvatar(o) {
   if (o.pearls) { const pm = M(0xf8f4ec, { roughness: 0.15, metalness: 0.1 }); for (let i = 0; i <= 20; i++) { const u = i / 20; const bead = new THREE.Mesh(new THREE.SphereGeometry(0.065, 10, 8), pm); bead.position.set((u - 0.5) * 1.1, 1.98 - Math.sin(u * Math.PI) * 0.62, 0.53); body.add(bead); } }
   if (o.fur != null) { const fm = M(o.fur, { roughness: 1 }); for (let i = 0; i < 16; i++) { const a = i / 16 * Math.PI * 2; const puff = new THREE.Mesh(new THREE.IcosahedronGeometry(0.24, 1), fm); puff.position.set(Math.cos(a) * 0.82, 2.0 + Math.sin(i * 1.7) * 0.05, Math.sin(a) * 0.46); body.add(puff); } }
   if (o.satchel != null) { const sm = M(o.satchel, { roughness: 0.8 }); const strap = new THREE.Mesh(new THREE.BoxGeometry(0.16, 2.9, 0.06), sm); strap.position.set(0, 1.05, 0.53); strap.rotation.z = 0.72; body.add(strap); const bag = new THREE.Mesh(rbox(0.8, 0.62, 0.3, 0.08), sm); bag.position.set(-1.05, 0.2, 0.35); body.add(bag); const flap = new THREE.Mesh(rbox(0.82, 0.3, 0.06, 0.04), M(shade(o.satchel, 0.8))); flap.position.set(-1.05, 0.38, 0.52); body.add(flap); }
+  // pace-and-polish accessories (silhouette signatures): apron, headphones, bowtie
+  if (o.apron != null) { const am = M(o.apron, { roughness: 0.9 }); const ap = new THREE.Mesh(rbox(1.7, 2.3, 0.06, 0.03), am); ap.position.set(0, 0.55, 0.53); body.add(ap); const pk = new THREE.Mesh(rbox(0.8, 0.4, 0.05, 0.02), M(shade(o.apron, 0.8))); pk.position.set(0, 0.2, 0.575); body.add(pk); const neckS = new THREE.Mesh(new THREE.TorusGeometry(0.5, 0.05, 6, 20, Math.PI), am); neckS.position.set(0, 1.7, 0.5); body.add(neckS); }
+  if (o.headphones != null) { const hm = M(o.headphones, { roughness: 0.35, metalness: 0.2 }); const band = new THREE.Mesh(new THREE.TorusGeometry(0.72, 0.07, 8, 28, Math.PI), hm); band.position.y = 0.05; head.add(band); for (const s of [-1, 1]) { const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.2, 20), hm); cup.rotation.z = Math.PI / 2; cup.position.set(0.72 * s, -0.05, 0); head.add(cup); } }
+  if (o.bowtie != null) { const bm = M(o.bowtie, { roughness: 0.5 }); for (const s of [-1, 1]) { const w = new THREE.Mesh(new THREE.ConeGeometry(0.2, 0.36, 4), bm); w.rotation.z = s * Math.PI / 2; w.position.set(0.17 * s, 1.88, 0.55); body.add(w); } const k = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.14, 0.1), bm); k.position.set(0, 1.88, 0.56); body.add(k); }
   if (o.prop) addProp(P.armR, o.prop);
   addEarsAndSoles(P, o);
   g.traverse(m => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
