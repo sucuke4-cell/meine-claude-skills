@@ -1,6 +1,6 @@
 ---
 name: packaging-lab
-description: "Titles, thumbnails and posting for the user's story videos, from a measured study of a successful faceless-AI channel (E'Calm, 36 videos: concrete numbers, a time frame and a 'full system' promise in titles; one recognisable thumbnail template with face, proof and 2–3 huge words; long formats far above short ones). Turns it into rules for story Shorts and compilations: specific title formulas, a series thumbnail template, A/B testing, and posting each video to YouTube, TikTok, Instagram Reels and Facebook Reels with platform-specific text. Use when writing titles, thumbnails or descriptions, and before uploading."
+description: "Titles, thumbnails and posting for the user's story videos, from a measured study of a successful faceless-AI channel (E'Calm, 36 videos: concrete numbers, a time frame and a 'full system' promise in titles; one recognisable thumbnail template with face, proof and 2–3 huge words; long formats far above short ones). Turns it into rules for story Shorts and compilations: specific title formulas, a series thumbnail template, A/B testing, and posting each video to YouTube, TikTok, Instagram Reels and Facebook Reels with platform-specific text. Use when writing titles, thumbnails or descriptions, and before uploading (search/SEO side: upload-launch)."
 ---
 
 # Packaging Lab — the title and thumbnail decide if anyone watches
@@ -32,6 +32,12 @@ description: "Titles, thumbnails and posting for the user's story videos, from a
 4. **Proof / payoff in the thumbnail:** show the result, not the setup (the gold, the giant, the walking hut).
 5. **A/B test:** on YouTube use "Test & Compare" with 2–3 thumbnails per video. Log the winner in performance-loop.
 6. **Series signals:** "Part 2", "Fairy Tales Retold #7" and a playlist per series. End every video with the question and point to the next story.
+
+## Thumbnail modelling (from the full tutorial watched 2026-11-29)
+1. Search the niche on YouTube. Pick **3 channels with a similar style** and look at their best-performing thumbnails (sort by Popular).
+2. Write down only the **layout**: where the face/character sits, how many words, colours, what the "proof"/payoff object is, arrow or no arrow.
+3. Rebuild that layout with **our own character, our own scene and our own words** (thumbnail.mjs). Never trace, re-colour or reuse someone else's image; never put another creator's character or face in it.
+4. Make 2–3 variants and A/B test them (rule 5).
 
 ## Posting to every platform (same video, own text)
 | Platform | Title / first line | Hashtags | Note |

@@ -38,6 +38,8 @@ Der Nutzer ist **Anfänger** (Ausbildung zur MFA), arbeitet **meist am Handy**, 
 | Gebäude/Karren/Möbel wirken wie Blöcke, Objekte nicht erkennbar, Welt wirkt „nicht lebendig“ | `object-craft` (prop_kit.js: Fachwerkhäuser, Karren mit Speichenrädern, Fässer, Marktstände, Brunnen, Tore, Wolken, Texturen) |
 | Tiere/Monster wirken wie Blöcke oder komisch, Szene zu dunkel (Nacht, Höhle, Grusel) | `creature-craft` (creature_kit.js: Pferd, Wolf, Hund, Fuchs, Bär, Katze, Vögel, Drache, Geist, Troll + bright_check.py gegen zu dunkle Videos) |
 | Man sieht nicht, dass es Nacht ist / Hintergrund leer oder nur grün / kein Wald im Hintergrund | `mood-skies` (sky_kit.js: Mond, Sterne, Milchstraße, Wolken, Sternschnuppe, Baumwand, Horizont-Silhouetten) |
+| Eine Serie mit vielen Folgen aus einer Idee, „Teil 2/3…“, Karte/Grundriss/Zahl im Video zeigen | `series-engine` (series.py: Serien-Bibel + Folgen-Brief; info_card.js: animierte Karten + Tage-Zähler) |
+| Video hochladen: Keywords, Beschreibung, Tags, Playlist, YouTube-Einstellungen, „warum findet mich keiner“ | `upload-launch` (seo_pack.py → out/<ep>_upload.md) + `packaging-lab` |
 | Figuren sollen mehr/andere Bewegungen machen, Bewegungen wirken steif oder immer gleich | `move-library` (move_kit.js: 85 fertige, flüssige Bewegungen – Gehen, Gesten, Gefühle, Aktionen, Kampf, Tanz – plus weiche Übergänge) |
 | Wasser/Flüssigkeit wirkt flach, nur blau, tot oder still | `living-water` (water_kit.js: bewegte Wellen, Glitzern, Tiefe, Spiegelung, Schaum, Spritzer, Ringe, Flüsse/Wasserfälle) |
 | Mund passt nicht zur Stimme | `lip-sync` (visemes.py, läuft automatisch in build.sh) |

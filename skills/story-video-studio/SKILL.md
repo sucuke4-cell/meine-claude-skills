@@ -190,3 +190,7 @@ Measured from titles, view counts and full-size thumbnails (the videos themselve
 8. Foley per action/surface + matching music mood (sound-world).
 9. Recurring characters from cast/ (character-bible).
 10. After upload: log the stats (performance-loop).
+
+## Series + upload (since 2026-11-29)
+- Multi-part stories: plan and write every episode from `python3 shared/series.py prompt <slug> <n>` and log it afterwards (skill `series-engine`). Map/diagram/fact cards and the "DAY 7" counter come from `shared/info_card.js`.
+- Before every upload: `python3 shared/seo_pack.py <ep> …` → `out/<ep>_upload.md` (skill `upload-launch`).
