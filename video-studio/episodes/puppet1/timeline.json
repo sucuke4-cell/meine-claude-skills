@@ -1,0 +1,910 @@
+{
+ "scenes": [
+  {
+   "id": 1,
+   "start": 0.0,
+   "end": 3.296
+  },
+  {
+   "id": 2,
+   "start": 3.296,
+   "end": 7.995
+  },
+  {
+   "id": 3,
+   "start": 7.995,
+   "end": 13.255
+  },
+  {
+   "id": 4,
+   "start": 13.255,
+   "end": 16.897
+  },
+  {
+   "id": 5,
+   "start": 16.897,
+   "end": 20.536
+  },
+  {
+   "id": 6,
+   "start": 20.536,
+   "end": 23.006
+  },
+  {
+   "id": 7,
+   "start": 23.006,
+   "end": 25.964
+  },
+  {
+   "id": 8,
+   "start": 25.964,
+   "end": 32.27
+  },
+  {
+   "id": 9,
+   "start": 32.27,
+   "end": 37.36
+  }
+ ],
+ "captions": [
+  {
+   "text": "In",
+   "start": 0.05,
+   "end": 0.203,
+   "spk": "N"
+  },
+  {
+   "text": "this",
+   "start": 0.203,
+   "end": 0.432,
+   "spk": "N"
+  },
+  {
+   "text": "world,",
+   "start": 0.432,
+   "end": 0.738,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 0.738,
+   "end": 0.853,
+   "spk": "N"
+  },
+  {
+   "text": "wooden",
+   "start": 0.853,
+   "end": 1.158,
+   "spk": "N"
+  },
+  {
+   "text": "puppet",
+   "start": 1.158,
+   "end": 1.464,
+   "spk": "N"
+  },
+  {
+   "text": "becomes",
+   "start": 1.464,
+   "end": 1.808,
+   "spk": "N"
+  },
+  {
+   "text": "real",
+   "start": 1.808,
+   "end": 2.037,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 2.037,
+   "end": 2.228,
+   "spk": "N"
+  },
+  {
+   "text": "day",
+   "start": 2.228,
+   "end": 2.419,
+   "spk": "N"
+  },
+  {
+   "text": "he",
+   "start": 2.419,
+   "end": 2.572,
+   "spk": "N"
+  },
+  {
+   "text": "stops",
+   "start": 2.572,
+   "end": 2.84,
+   "spk": "N"
+  },
+  {
+   "text": "lying.",
+   "start": 2.84,
+   "end": 3.146,
+   "spk": "N"
+  },
+  {
+   "text": "Old",
+   "start": 3.446,
+   "end": 3.646,
+   "spk": "N"
+  },
+  {
+   "text": "Marta",
+   "start": 3.646,
+   "end": 3.926,
+   "spk": "N"
+  },
+  {
+   "text": "carved",
+   "start": 3.926,
+   "end": 4.247,
+   "spk": "N"
+  },
+  {
+   "text": "him",
+   "start": 4.247,
+   "end": 4.447,
+   "spk": "N"
+  },
+  {
+   "text": "from",
+   "start": 4.447,
+   "end": 4.687,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 4.687,
+   "end": 4.807,
+   "spk": "N"
+  },
+  {
+   "text": "fallen",
+   "start": 4.807,
+   "end": 5.128,
+   "spk": "N"
+  },
+  {
+   "text": "pine",
+   "start": 5.128,
+   "end": 5.368,
+   "spk": "N"
+  },
+  {
+   "text": "and",
+   "start": 5.368,
+   "end": 5.568,
+   "spk": "N"
+  },
+  {
+   "text": "named",
+   "start": 5.568,
+   "end": 5.849,
+   "spk": "N"
+  },
+  {
+   "text": "him",
+   "start": 5.849,
+   "end": 6.049,
+   "spk": "N"
+  },
+  {
+   "text": "Twig.",
+   "start": 6.049,
+   "end": 6.329,
+   "spk": "N"
+  },
+  {
+   "text": "Am",
+   "start": 6.529,
+   "end": 6.724,
+   "spk": "T"
+  },
+  {
+   "text": "I",
+   "start": 6.724,
+   "end": 6.87,
+   "spk": "T"
+  },
+  {
+   "text": "a",
+   "start": 6.87,
+   "end": 7.016,
+   "spk": "T"
+  },
+  {
+   "text": "real",
+   "start": 7.016,
+   "end": 7.309,
+   "spk": "T"
+  },
+  {
+   "text": "boy",
+   "start": 7.309,
+   "end": 7.552,
+   "spk": "T"
+  },
+  {
+   "text": "now?",
+   "start": 7.552,
+   "end": 7.845,
+   "spk": "T"
+  },
+  {
+   "text": "Not",
+   "start": 8.145,
+   "end": 8.352,
+   "spk": "N"
+  },
+  {
+   "text": "yet.",
+   "start": 8.352,
+   "end": 8.602,
+   "spk": "N"
+  },
+  {
+   "text": "Every",
+   "start": 8.602,
+   "end": 8.892,
+   "spk": "N"
+  },
+  {
+   "text": "time",
+   "start": 8.892,
+   "end": 9.142,
+   "spk": "N"
+  },
+  {
+   "text": "he",
+   "start": 9.142,
+   "end": 9.308,
+   "spk": "N"
+  },
+  {
+   "text": "lied,",
+   "start": 9.308,
+   "end": 9.599,
+   "spk": "N"
+  },
+  {
+   "text": "his",
+   "start": 9.599,
+   "end": 9.806,
+   "spk": "N"
+  },
+  {
+   "text": "nose",
+   "start": 9.806,
+   "end": 10.056,
+   "spk": "N"
+  },
+  {
+   "text": "grew.",
+   "start": 10.056,
+   "end": 10.347,
+   "spk": "N"
+  },
+  {
+   "text": "Did",
+   "start": 10.547,
+   "end": 10.845,
+   "spk": "M"
+  },
+  {
+   "text": "you",
+   "start": 10.845,
+   "end": 11.143,
+   "spk": "M"
+  },
+  {
+   "text": "eat",
+   "start": 11.143,
+   "end": 11.442,
+   "spk": "M"
+  },
+  {
+   "text": "the",
+   "start": 11.442,
+   "end": 11.74,
+   "spk": "M"
+  },
+  {
+   "text": "cookies?",
+   "start": 11.74,
+   "end": 12.337,
+   "spk": "M"
+  },
+  {
+   "text": "Nope!",
+   "start": 12.487,
+   "end": 13.055,
+   "spk": "T"
+  },
+  {
+   "text": "He",
+   "start": 13.405,
+   "end": 13.557,
+   "spk": "N"
+  },
+  {
+   "text": "lied",
+   "start": 13.557,
+   "end": 13.785,
+   "spk": "N"
+  },
+  {
+   "text": "about",
+   "start": 13.785,
+   "end": 14.05,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 14.05,
+   "end": 14.24,
+   "spk": "N"
+  },
+  {
+   "text": "broken",
+   "start": 14.24,
+   "end": 14.544,
+   "spk": "N"
+  },
+  {
+   "text": "vase.",
+   "start": 14.544,
+   "end": 14.81,
+   "spk": "N"
+  },
+  {
+   "text": "About",
+   "start": 14.81,
+   "end": 15.076,
+   "spk": "N"
+  },
+  {
+   "text": "his",
+   "start": 15.076,
+   "end": 15.266,
+   "spk": "N"
+  },
+  {
+   "text": "homework.",
+   "start": 15.266,
+   "end": 15.684,
+   "spk": "N"
+  },
+  {
+   "text": "About",
+   "start": 15.684,
+   "end": 15.95,
+   "spk": "N"
+  },
+  {
+   "text": "not",
+   "start": 15.95,
+   "end": 16.14,
+   "spk": "N"
+  },
+  {
+   "text": "being",
+   "start": 16.14,
+   "end": 16.405,
+   "spk": "N"
+  },
+  {
+   "text": "scared.",
+   "start": 16.405,
+   "end": 16.747,
+   "spk": "N"
+  },
+  {
+   "text": "Soon",
+   "start": 17.047,
+   "end": 17.264,
+   "spk": "N"
+  },
+  {
+   "text": "his",
+   "start": 17.264,
+   "end": 17.445,
+   "spk": "N"
+  },
+  {
+   "text": "nose",
+   "start": 17.445,
+   "end": 17.662,
+   "spk": "N"
+  },
+  {
+   "text": "poked",
+   "start": 17.662,
+   "end": 17.915,
+   "spk": "N"
+  },
+  {
+   "text": "out",
+   "start": 17.915,
+   "end": 18.095,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 18.095,
+   "end": 18.276,
+   "spk": "N"
+  },
+  {
+   "text": "window\u2026",
+   "start": 18.276,
+   "end": 18.601,
+   "spk": "N"
+  },
+  {
+   "text": "and",
+   "start": 18.601,
+   "end": 18.782,
+   "spk": "N"
+  },
+  {
+   "text": "knocked",
+   "start": 18.782,
+   "end": 19.107,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 19.107,
+   "end": 19.288,
+   "spk": "N"
+  },
+  {
+   "text": "cat",
+   "start": 19.288,
+   "end": 19.469,
+   "spk": "N"
+  },
+  {
+   "text": "right",
+   "start": 19.469,
+   "end": 19.722,
+   "spk": "N"
+  },
+  {
+   "text": "off",
+   "start": 19.722,
+   "end": 19.903,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 19.903,
+   "end": 20.083,
+   "spk": "N"
+  },
+  {
+   "text": "roof.",
+   "start": 20.083,
+   "end": 20.336,
+   "spk": "N"
+  },
+  {
+   "text": "Twig.",
+   "start": 20.736,
+   "end": 21.13,
+   "spk": "M"
+  },
+  {
+   "text": "Why",
+   "start": 21.13,
+   "end": 21.412,
+   "spk": "M"
+  },
+  {
+   "text": "do",
+   "start": 21.412,
+   "end": 21.637,
+   "spk": "M"
+  },
+  {
+   "text": "you",
+   "start": 21.637,
+   "end": 21.918,
+   "spk": "M"
+  },
+  {
+   "text": "keep",
+   "start": 21.918,
+   "end": 22.256,
+   "spk": "M"
+  },
+  {
+   "text": "lying?",
+   "start": 22.256,
+   "end": 22.706,
+   "spk": "M"
+  },
+  {
+   "text": "Because\u2026",
+   "start": 23.306,
+   "end": 23.648,
+   "spk": "T"
+  },
+  {
+   "text": "I'm",
+   "start": 23.648,
+   "end": 23.819,
+   "spk": "T"
+  },
+  {
+   "text": "scared",
+   "start": 23.819,
+   "end": 24.092,
+   "spk": "T"
+  },
+  {
+   "text": "you",
+   "start": 24.092,
+   "end": 24.263,
+   "spk": "T"
+  },
+  {
+   "text": "won't",
+   "start": 24.263,
+   "end": 24.502,
+   "spk": "T"
+  },
+  {
+   "text": "love",
+   "start": 24.502,
+   "end": 24.707,
+   "spk": "T"
+  },
+  {
+   "text": "me",
+   "start": 24.707,
+   "end": 24.844,
+   "spk": "T"
+  },
+  {
+   "text": "if",
+   "start": 24.844,
+   "end": 24.981,
+   "spk": "T"
+  },
+  {
+   "text": "I'm",
+   "start": 24.981,
+   "end": 25.151,
+   "spk": "T"
+  },
+  {
+   "text": "not",
+   "start": 25.151,
+   "end": 25.322,
+   "spk": "T"
+  },
+  {
+   "text": "perfect.",
+   "start": 25.322,
+   "end": 25.664,
+   "spk": "T"
+  },
+  {
+   "text": "The",
+   "start": 26.164,
+   "end": 26.355,
+   "spk": "N"
+  },
+  {
+   "text": "nose",
+   "start": 26.355,
+   "end": 26.584,
+   "spk": "N"
+  },
+  {
+   "text": "shrank.",
+   "start": 26.584,
+   "end": 26.928,
+   "spk": "N"
+  },
+  {
+   "text": "The",
+   "start": 26.928,
+   "end": 27.119,
+   "spk": "N"
+  },
+  {
+   "text": "wood",
+   "start": 27.119,
+   "end": 27.348,
+   "spk": "N"
+  },
+  {
+   "text": "turned",
+   "start": 27.348,
+   "end": 27.654,
+   "spk": "N"
+  },
+  {
+   "text": "warm.",
+   "start": 27.654,
+   "end": 27.921,
+   "spk": "N"
+  },
+  {
+   "text": "And",
+   "start": 27.921,
+   "end": 28.112,
+   "spk": "N"
+  },
+  {
+   "text": "Twig",
+   "start": 28.112,
+   "end": 28.341,
+   "spk": "N"
+  },
+  {
+   "text": "felt",
+   "start": 28.341,
+   "end": 28.571,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 28.571,
+   "end": 28.685,
+   "spk": "N"
+  },
+  {
+   "text": "heartbeat.",
+   "start": 28.685,
+   "end": 29.144,
+   "spk": "N"
+  },
+  {
+   "text": "I",
+   "start": 29.343,
+   "end": 29.543,
+   "spk": "M"
+  },
+  {
+   "text": "always",
+   "start": 29.543,
+   "end": 30.075,
+   "spk": "M"
+  },
+  {
+   "text": "loved",
+   "start": 30.075,
+   "end": 30.54,
+   "spk": "M"
+  },
+  {
+   "text": "you.",
+   "start": 30.54,
+   "end": 30.939,
+   "spk": "M"
+  },
+  {
+   "text": "Lies",
+   "start": 30.939,
+   "end": 31.338,
+   "spk": "M"
+  },
+  {
+   "text": "and",
+   "start": 31.338,
+   "end": 31.671,
+   "spk": "M"
+  },
+  {
+   "text": "all.",
+   "start": 31.671,
+   "end": 32.07,
+   "spk": "M"
+  },
+  {
+   "text": "The",
+   "start": 32.47,
+   "end": 32.647,
+   "spk": "N"
+  },
+  {
+   "text": "hardest",
+   "start": 32.647,
+   "end": 32.966,
+   "spk": "N"
+  },
+  {
+   "text": "truth",
+   "start": 32.966,
+   "end": 33.214,
+   "spk": "N"
+  },
+  {
+   "text": "is",
+   "start": 33.214,
+   "end": 33.356,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 33.356,
+   "end": 33.533,
+   "spk": "N"
+  },
+  {
+   "text": "one",
+   "start": 33.533,
+   "end": 33.71,
+   "spk": "N"
+  },
+  {
+   "text": "about",
+   "start": 33.71,
+   "end": 33.958,
+   "spk": "N"
+  },
+  {
+   "text": "you.",
+   "start": 33.958,
+   "end": 34.17,
+   "spk": "N"
+  },
+  {
+   "text": "What's",
+   "start": 34.42,
+   "end": 34.702,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 34.702,
+   "end": 34.879,
+   "spk": "N"
+  },
+  {
+   "text": "truth",
+   "start": 34.879,
+   "end": 35.125,
+   "spk": "N"
+  },
+  {
+   "text": "YOU",
+   "start": 35.125,
+   "end": 35.302,
+   "spk": "N"
+  },
+  {
+   "text": "never",
+   "start": 35.302,
+   "end": 35.548,
+   "spk": "N"
+  },
+  {
+   "text": "say?",
+   "start": 35.548,
+   "end": 35.76,
+   "spk": "N"
+  }
+ ],
+ "vo": {
+  "hook": {
+   "file": "audio/hook.wav",
+   "start": 0.05,
+   "dur": 3.096,
+   "spk": "N",
+   "scene": 1,
+   "text": "In this world, a wooden puppet becomes real the day he stops lying."
+  },
+  "carved": {
+   "file": "audio/carved.wav",
+   "start": 3.446,
+   "dur": 2.884,
+   "spk": "N",
+   "scene": 2,
+   "text": "Old Marta carved him from a fallen pine and named him Twig."
+  },
+  "real": {
+   "file": "audio/real.wav",
+   "start": 6.529,
+   "dur": 1.315,
+   "spk": "T",
+   "scene": 2,
+   "text": "Am I a real boy now?"
+  },
+  "notyet": {
+   "file": "audio/notyet.wav",
+   "start": 8.145,
+   "dur": 2.202,
+   "spk": "N",
+   "scene": 3,
+   "text": "Not yet. Every time he lied, his nose grew."
+  },
+  "cookies": {
+   "file": "audio/cookies.wav",
+   "start": 10.547,
+   "dur": 1.79,
+   "spk": "M",
+   "scene": 3,
+   "text": "Did you eat the cookies?"
+  },
+  "no": {
+   "file": "audio/no.wav",
+   "start": 12.487,
+   "dur": 0.568,
+   "spk": "T",
+   "scene": 3,
+   "text": "Nope!"
+  },
+  "more": {
+   "file": "audio/more.wav",
+   "start": 13.405,
+   "dur": 3.343,
+   "spk": "N",
+   "scene": 4,
+   "text": "He lied about the broken vase. About his homework. About not being scared."
+  },
+  "window": {
+   "file": "audio/window.wav",
+   "start": 17.047,
+   "dur": 3.289,
+   "spk": "N",
+   "scene": 5,
+   "text": "Soon his nose poked out the window... and knocked the cat right off the roof."
+  },
+  "why": {
+   "file": "audio/why.wav",
+   "start": 20.736,
+   "dur": 1.97,
+   "spk": "M",
+   "scene": 6,
+   "text": "Twig. Why do you keep lying?"
+  },
+  "truth": {
+   "file": "audio/truth.wav",
+   "start": 23.306,
+   "dur": 2.358,
+   "spk": "T",
+   "scene": 7,
+   "text": "Because... I'm scared you won't love me if I'm not perfect."
+  },
+  "shrank": {
+   "file": "audio/shrank.wav",
+   "start": 26.164,
+   "dur": 2.979,
+   "spk": "N",
+   "scene": 8,
+   "text": "The nose shrank. The wood turned warm. And Twig felt a heartbeat."
+  },
+  "always": {
+   "file": "audio/always.wav",
+   "start": 29.343,
+   "dur": 2.727,
+   "spk": "M",
+   "scene": 8,
+   "text": "I always loved you. Lies and all."
+  },
+  "hardest": {
+   "file": "audio/hardest.wav",
+   "start": 32.47,
+   "dur": 1.7,
+   "spk": "N",
+   "scene": 9,
+   "text": "The hardest truth is the one about you."
+  },
+  "question": {
+   "file": "audio/question.wav",
+   "start": 34.42,
+   "dur": 1.34,
+   "spk": "N",
+   "scene": 9,
+   "text": "What's the truth YOU never say?"
+  }
+ },
+ "duration": 37.36
+}

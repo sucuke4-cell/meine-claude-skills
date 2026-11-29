@@ -4,13 +4,13 @@ Order (variety): each line = idea id · episode dir · status
 2. F16 Headless rider returns lost things · rider1 · DONE (videos branch)
 3. F26 Elves and the shoemaker · elves1 · DONE (videos branch)
 4. F7  Pied Piper, 100 years · piper1 · DONE (videos branch)
-5. F25 Rip Van Winkle, daughter kept his chair · ripvan1 · rendering
-6. F22 Monkey's paw (child-safe) · paw1 · queued
+5. F25 Rip Van Winkle, daughter kept his chair · ripvan1 · DONE (videos branch)
+6. F22 Monkey's paw (child-safe) · paw1 · rendering
 7. F24 Emperor's new clothes · emperor1 · queued
 8. F14 Baba Yaga tests kindness · yaga1 · queued
-9. F19 Giant in the clouds (beanstalk) · giant1 · in progress
-10. F20 Fisherman's wife, every wish costs the sea · fish1 · todo
-11. F18 Wooden puppet becomes real · puppet1 · todo
+9. F19 Giant in the clouds (beanstalk) · giant1 · queued
+10. F20 Fisherman's wife, every wish costs the sea · fish1 · queued
+11. F18 Wooden puppet becomes real · puppet1 · in progress
 12. F17 Ali Baba, magic words · sesame1 · todo
 13. F23 Tower without a door (Rapunzel) · tower1 · todo
 14. F21 Down the well, seasons are made (Frau Holle) · holle1 · todo

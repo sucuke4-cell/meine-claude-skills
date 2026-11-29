@@ -75,3 +75,9 @@ Before using a new building, Blender prop or effect in a video, render a **3-ang
 - **build.sh now grades every video** (`eq` contrast/saturation) because dark stories always came out flat and dull.
 - **Thumbnail tool auto-shrinks the big line** to one line (a long title wrapped into the small line).
 - **Hearing aids / pyjamas / costume changes = a second avatar** (clothes can't change after build); keep the same seed for the same face.
+
+**fish1 lessons**
+- If the camera's look point sits INSIDE a prop (a small hero like the fish), safeCam's ray hits that prop first and drags the camera to 1.2 m → giant blob filling the frame. Every prop the camera looks at gets `userData.noBlock = true` — before the first still.
+- `pier()` from world_kit is centred on its position and its deck is 1.1 m high: put characters on it with the y argument (`put(a, x, z, ry, 1.49)`), else they stand in the water.
+- A character between camera and hero blocks the hook shot — check the sight line camera → hero for avatars (they are noBlock, safeCam won't fix it).
+- world_kit `building()` knows roofKind flat|hip and wall brick|plaster only; other names silently fall back.
