@@ -1,0 +1,1423 @@
+{
+ "scenes": [
+  {
+   "id": 1,
+   "start": 0.0,
+   "end": 2.964
+  },
+  {
+   "id": 2,
+   "start": 2.964,
+   "end": 10.746
+  },
+  {
+   "id": 3,
+   "start": 10.746,
+   "end": 13.406
+  },
+  {
+   "id": 4,
+   "start": 13.406,
+   "end": 18.44
+  },
+  {
+   "id": 5,
+   "start": 18.44,
+   "end": 23.806
+  },
+  {
+   "id": 6,
+   "start": 23.806,
+   "end": 29.689
+  },
+  {
+   "id": 7,
+   "start": 29.689,
+   "end": 32.928
+  },
+  {
+   "id": 8,
+   "start": 32.928,
+   "end": 46.665
+  },
+  {
+   "id": 9,
+   "start": 46.665,
+   "end": 52.402
+  },
+  {
+   "id": 10,
+   "start": 52.402,
+   "end": 58.658
+  }
+ ],
+ "captions": [
+  {
+   "text": "In",
+   "start": 0.05,
+   "end": 0.192,
+   "spk": "N"
+  },
+  {
+   "text": "this",
+   "start": 0.192,
+   "end": 0.404,
+   "spk": "N"
+  },
+  {
+   "text": "world,",
+   "start": 0.404,
+   "end": 0.688,
+   "spk": "N"
+  },
+  {
+   "text": "wolves",
+   "start": 0.688,
+   "end": 0.971,
+   "spk": "N"
+  },
+  {
+   "text": "are",
+   "start": 0.971,
+   "end": 1.148,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 1.148,
+   "end": 1.326,
+   "spk": "N"
+  },
+  {
+   "text": "ones",
+   "start": 1.326,
+   "end": 1.538,
+   "spk": "N"
+  },
+  {
+   "text": "who",
+   "start": 1.538,
+   "end": 1.715,
+   "spk": "N"
+  },
+  {
+   "text": "are",
+   "start": 1.715,
+   "end": 1.892,
+   "spk": "N"
+  },
+  {
+   "text": "afraid",
+   "start": 1.892,
+   "end": 2.176,
+   "spk": "N"
+  },
+  {
+   "text": "of",
+   "start": 2.176,
+   "end": 2.318,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 2.318,
+   "end": 2.495,
+   "spk": "N"
+  },
+  {
+   "text": "forest.",
+   "start": 2.495,
+   "end": 2.814,
+   "spk": "N"
+  },
+  {
+   "text": "Every",
+   "start": 3.114,
+   "end": 3.365,
+   "spk": "N"
+  },
+  {
+   "text": "night,",
+   "start": 3.365,
+   "end": 3.652,
+   "spk": "N"
+  },
+  {
+   "text": "Grandma",
+   "start": 3.652,
+   "end": 3.975,
+   "spk": "N"
+  },
+  {
+   "text": "Wolf",
+   "start": 3.975,
+   "end": 4.191,
+   "spk": "N"
+  },
+  {
+   "text": "tells",
+   "start": 4.191,
+   "end": 4.442,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 4.442,
+   "end": 4.621,
+   "spk": "N"
+  },
+  {
+   "text": "cubs",
+   "start": 4.621,
+   "end": 4.837,
+   "spk": "N"
+  },
+  {
+   "text": "about",
+   "start": 4.837,
+   "end": 5.088,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 5.088,
+   "end": 5.268,
+   "spk": "N"
+  },
+  {
+   "text": "girl",
+   "start": 5.268,
+   "end": 5.483,
+   "spk": "N"
+  },
+  {
+   "text": "in",
+   "start": 5.483,
+   "end": 5.627,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 5.627,
+   "end": 5.806,
+   "spk": "N"
+  },
+  {
+   "text": "red",
+   "start": 5.806,
+   "end": 5.986,
+   "spk": "N"
+  },
+  {
+   "text": "hood.",
+   "start": 5.986,
+   "end": 6.237,
+   "spk": "N"
+  },
+  {
+   "text": "She's",
+   "start": 6.437,
+   "end": 6.796,
+   "spk": "W"
+  },
+  {
+   "text": "taller",
+   "start": 6.796,
+   "end": 7.207,
+   "spk": "W"
+  },
+  {
+   "text": "than",
+   "start": 7.207,
+   "end": 7.515,
+   "spk": "W"
+  },
+  {
+   "text": "a",
+   "start": 7.515,
+   "end": 7.669,
+   "spk": "W"
+  },
+  {
+   "text": "tree\u2026",
+   "start": 7.669,
+   "end": 8.029,
+   "spk": "W"
+  },
+  {
+   "text": "and",
+   "start": 8.029,
+   "end": 8.286,
+   "spk": "W"
+  },
+  {
+   "text": "she",
+   "start": 8.286,
+   "end": 8.543,
+   "spk": "W"
+  },
+  {
+   "text": "eats",
+   "start": 8.543,
+   "end": 8.851,
+   "spk": "W"
+  },
+  {
+   "text": "little",
+   "start": 8.851,
+   "end": 9.262,
+   "spk": "W"
+  },
+  {
+   "text": "wolves",
+   "start": 9.262,
+   "end": 9.672,
+   "spk": "W"
+  },
+  {
+   "text": "for",
+   "start": 9.672,
+   "end": 9.929,
+   "spk": "W"
+  },
+  {
+   "text": "breakfast!",
+   "start": 9.929,
+   "end": 10.546,
+   "spk": "W"
+  },
+  {
+   "text": "Pip",
+   "start": 10.896,
+   "end": 11.099,
+   "spk": "N"
+  },
+  {
+   "text": "is",
+   "start": 11.099,
+   "end": 11.262,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 11.262,
+   "end": 11.465,
+   "spk": "N"
+  },
+  {
+   "text": "smallest",
+   "start": 11.465,
+   "end": 11.872,
+   "spk": "N"
+  },
+  {
+   "text": "cub.",
+   "start": 11.872,
+   "end": 12.116,
+   "spk": "N"
+  },
+  {
+   "text": "He",
+   "start": 12.116,
+   "end": 12.279,
+   "spk": "N"
+  },
+  {
+   "text": "believes",
+   "start": 12.279,
+   "end": 12.686,
+   "spk": "N"
+  },
+  {
+   "text": "every",
+   "start": 12.686,
+   "end": 12.971,
+   "spk": "N"
+  },
+  {
+   "text": "word.",
+   "start": 12.971,
+   "end": 13.256,
+   "spk": "N"
+  },
+  {
+   "text": "So",
+   "start": 13.556,
+   "end": 13.714,
+   "spk": "N"
+  },
+  {
+   "text": "when",
+   "start": 13.714,
+   "end": 13.951,
+   "spk": "N"
+  },
+  {
+   "text": "he",
+   "start": 13.951,
+   "end": 14.109,
+   "spk": "N"
+  },
+  {
+   "text": "chases",
+   "start": 14.109,
+   "end": 14.426,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 14.426,
+   "end": 14.544,
+   "spk": "N"
+  },
+  {
+   "text": "butterfly",
+   "start": 14.544,
+   "end": 14.979,
+   "spk": "N"
+  },
+  {
+   "text": "too",
+   "start": 14.979,
+   "end": 15.177,
+   "spk": "N"
+  },
+  {
+   "text": "far\u2026",
+   "start": 15.177,
+   "end": 15.414,
+   "spk": "N"
+  },
+  {
+   "text": "and",
+   "start": 15.414,
+   "end": 15.612,
+   "spk": "N"
+  },
+  {
+   "text": "every",
+   "start": 15.612,
+   "end": 15.888,
+   "spk": "N"
+  },
+  {
+   "text": "tree",
+   "start": 15.888,
+   "end": 16.125,
+   "spk": "N"
+  },
+  {
+   "text": "looks",
+   "start": 16.125,
+   "end": 16.402,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 16.402,
+   "end": 16.6,
+   "spk": "N"
+  },
+  {
+   "text": "same\u2026",
+   "start": 16.6,
+   "end": 16.877,
+   "spk": "N"
+  },
+  {
+   "text": "Pip",
+   "start": 17.027,
+   "end": 17.224,
+   "spk": "N"
+  },
+  {
+   "text": "knows",
+   "start": 17.224,
+   "end": 17.5,
+   "spk": "N"
+  },
+  {
+   "text": "he's",
+   "start": 17.5,
+   "end": 17.737,
+   "spk": "N"
+  },
+  {
+   "text": "in",
+   "start": 17.737,
+   "end": 17.895,
+   "spk": "N"
+  },
+  {
+   "text": "trouble.",
+   "start": 17.895,
+   "end": 18.29,
+   "spk": "N"
+  },
+  {
+   "text": "Then",
+   "start": 18.64,
+   "end": 18.888,
+   "spk": "N"
+  },
+  {
+   "text": "he",
+   "start": 18.888,
+   "end": 19.054,
+   "spk": "N"
+  },
+  {
+   "text": "hears",
+   "start": 19.054,
+   "end": 19.344,
+   "spk": "N"
+  },
+  {
+   "text": "footsteps.",
+   "start": 19.344,
+   "end": 19.841,
+   "spk": "N"
+  },
+  {
+   "text": "And",
+   "start": 19.841,
+   "end": 20.048,
+   "spk": "N"
+  },
+  {
+   "text": "sees\u2026",
+   "start": 20.048,
+   "end": 20.337,
+   "spk": "N"
+  },
+  {
+   "text": "red.",
+   "start": 20.337,
+   "end": 20.586,
+   "spk": "N"
+  },
+  {
+   "text": "Please",
+   "start": 20.886,
+   "end": 21.211,
+   "spk": "P"
+  },
+  {
+   "text": "don't",
+   "start": 21.211,
+   "end": 21.496,
+   "spk": "P"
+  },
+  {
+   "text": "eat",
+   "start": 21.496,
+   "end": 21.7,
+   "spk": "P"
+  },
+  {
+   "text": "me!",
+   "start": 21.7,
+   "end": 21.903,
+   "spk": "P"
+  },
+  {
+   "text": "Eat",
+   "start": 22.153,
+   "end": 22.318,
+   "spk": "R"
+  },
+  {
+   "text": "you?",
+   "start": 22.318,
+   "end": 22.516,
+   "spk": "R"
+  },
+  {
+   "text": "You're",
+   "start": 22.516,
+   "end": 22.78,
+   "spk": "R"
+  },
+  {
+   "text": "smaller",
+   "start": 22.78,
+   "end": 23.078,
+   "spk": "R"
+  },
+  {
+   "text": "than",
+   "start": 23.078,
+   "end": 23.276,
+   "spk": "R"
+  },
+  {
+   "text": "my",
+   "start": 23.276,
+   "end": 23.408,
+   "spk": "R"
+  },
+  {
+   "text": "cat.",
+   "start": 23.408,
+   "end": 23.606,
+   "spk": "R"
+  },
+  {
+   "text": "Her",
+   "start": 23.956,
+   "end": 24.151,
+   "spk": "N"
+  },
+  {
+   "text": "name",
+   "start": 24.151,
+   "end": 24.384,
+   "spk": "N"
+  },
+  {
+   "text": "is",
+   "start": 24.384,
+   "end": 24.54,
+   "spk": "N"
+  },
+  {
+   "text": "Rosie.",
+   "start": 24.54,
+   "end": 24.851,
+   "spk": "N"
+  },
+  {
+   "text": "She",
+   "start": 24.851,
+   "end": 25.045,
+   "spk": "N"
+  },
+  {
+   "text": "knows",
+   "start": 25.045,
+   "end": 25.318,
+   "spk": "N"
+  },
+  {
+   "text": "every",
+   "start": 25.318,
+   "end": 25.59,
+   "spk": "N"
+  },
+  {
+   "text": "path",
+   "start": 25.59,
+   "end": 25.823,
+   "spk": "N"
+  },
+  {
+   "text": "in",
+   "start": 25.823,
+   "end": 25.979,
+   "spk": "N"
+  },
+  {
+   "text": "this",
+   "start": 25.979,
+   "end": 26.212,
+   "spk": "N"
+  },
+  {
+   "text": "forest.",
+   "start": 26.212,
+   "end": 26.563,
+   "spk": "N"
+  },
+  {
+   "text": "She",
+   "start": 26.713,
+   "end": 26.894,
+   "spk": "N"
+  },
+  {
+   "text": "shares",
+   "start": 26.894,
+   "end": 27.184,
+   "spk": "N"
+  },
+  {
+   "text": "her",
+   "start": 27.184,
+   "end": 27.365,
+   "spk": "N"
+  },
+  {
+   "text": "sandwich.",
+   "start": 27.365,
+   "end": 27.764,
+   "spk": "N"
+  },
+  {
+   "text": "She",
+   "start": 27.764,
+   "end": 27.945,
+   "spk": "N"
+  },
+  {
+   "text": "shows",
+   "start": 27.945,
+   "end": 28.198,
+   "spk": "N"
+  },
+  {
+   "text": "him",
+   "start": 28.198,
+   "end": 28.38,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 28.38,
+   "end": 28.561,
+   "spk": "N"
+  },
+  {
+   "text": "star",
+   "start": 28.561,
+   "end": 28.778,
+   "spk": "N"
+  },
+  {
+   "text": "that",
+   "start": 28.778,
+   "end": 28.996,
+   "spk": "N"
+  },
+  {
+   "text": "points",
+   "start": 28.996,
+   "end": 29.286,
+   "spk": "N"
+  },
+  {
+   "text": "home.",
+   "start": 29.286,
+   "end": 29.539,
+   "spk": "N"
+  },
+  {
+   "text": "At",
+   "start": 29.839,
+   "end": 29.998,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 29.998,
+   "end": 30.197,
+   "spk": "N"
+  },
+  {
+   "text": "edge",
+   "start": 30.197,
+   "end": 30.435,
+   "spk": "N"
+  },
+  {
+   "text": "of",
+   "start": 30.435,
+   "end": 30.594,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 30.594,
+   "end": 30.792,
+   "spk": "N"
+  },
+  {
+   "text": "den,",
+   "start": 30.792,
+   "end": 31.031,
+   "spk": "N"
+  },
+  {
+   "text": "Pip",
+   "start": 31.031,
+   "end": 31.229,
+   "spk": "N"
+  },
+  {
+   "text": "turns",
+   "start": 31.229,
+   "end": 31.507,
+   "spk": "N"
+  },
+  {
+   "text": "around\u2026",
+   "start": 31.507,
+   "end": 31.865,
+   "spk": "N"
+  },
+  {
+   "text": "but",
+   "start": 31.865,
+   "end": 32.063,
+   "spk": "N"
+  },
+  {
+   "text": "Rosie",
+   "start": 32.063,
+   "end": 32.341,
+   "spk": "N"
+  },
+  {
+   "text": "is",
+   "start": 32.341,
+   "end": 32.5,
+   "spk": "N"
+  },
+  {
+   "text": "gone.",
+   "start": 32.5,
+   "end": 32.778,
+   "spk": "N"
+  },
+  {
+   "text": "Pip",
+   "start": 33.078,
+   "end": 33.283,
+   "spk": "N"
+  },
+  {
+   "text": "tells",
+   "start": 33.283,
+   "end": 33.57,
+   "spk": "N"
+  },
+  {
+   "text": "Grandma",
+   "start": 33.57,
+   "end": 33.939,
+   "spk": "N"
+  },
+  {
+   "text": "everything.",
+   "start": 33.939,
+   "end": 34.472,
+   "spk": "N"
+  },
+  {
+   "text": "A",
+   "start": 34.672,
+   "end": 34.908,
+   "spk": "W"
+  },
+  {
+   "text": "red",
+   "start": 34.908,
+   "end": 35.302,
+   "spk": "W"
+  },
+  {
+   "text": "hood?",
+   "start": 35.302,
+   "end": 35.853,
+   "spk": "W"
+  },
+  {
+   "text": "Grandma",
+   "start": 36.053,
+   "end": 36.425,
+   "spk": "N"
+  },
+  {
+   "text": "takes",
+   "start": 36.425,
+   "end": 36.715,
+   "spk": "N"
+  },
+  {
+   "text": "out",
+   "start": 36.715,
+   "end": 36.922,
+   "spk": "N"
+  },
+  {
+   "text": "an",
+   "start": 36.922,
+   "end": 37.088,
+   "spk": "N"
+  },
+  {
+   "text": "old",
+   "start": 37.088,
+   "end": 37.295,
+   "spk": "N"
+  },
+  {
+   "text": "photo.",
+   "start": 37.295,
+   "end": 37.626,
+   "spk": "N"
+  },
+  {
+   "text": "Sixty",
+   "start": 37.876,
+   "end": 38.279,
+   "spk": "W"
+  },
+  {
+   "text": "years",
+   "start": 38.279,
+   "end": 38.681,
+   "spk": "W"
+  },
+  {
+   "text": "ago,",
+   "start": 38.681,
+   "end": 39.026,
+   "spk": "W"
+  },
+  {
+   "text": "I",
+   "start": 39.026,
+   "end": 39.198,
+   "spk": "W"
+  },
+  {
+   "text": "got",
+   "start": 39.198,
+   "end": 39.486,
+   "spk": "W"
+  },
+  {
+   "text": "lost",
+   "start": 39.486,
+   "end": 39.831,
+   "spk": "W"
+  },
+  {
+   "text": "too.",
+   "start": 39.831,
+   "end": 40.175,
+   "spk": "W"
+  },
+  {
+   "text": "A",
+   "start": 40.175,
+   "end": 40.348,
+   "spk": "W"
+  },
+  {
+   "text": "girl",
+   "start": 40.348,
+   "end": 40.693,
+   "spk": "W"
+  },
+  {
+   "text": "in",
+   "start": 40.693,
+   "end": 40.923,
+   "spk": "W"
+  },
+  {
+   "text": "red",
+   "start": 40.923,
+   "end": 41.21,
+   "spk": "W"
+  },
+  {
+   "text": "walked",
+   "start": 41.21,
+   "end": 41.67,
+   "spk": "W"
+  },
+  {
+   "text": "me",
+   "start": 41.67,
+   "end": 41.9,
+   "spk": "W"
+  },
+  {
+   "text": "home.",
+   "start": 41.9,
+   "end": 42.302,
+   "spk": "W"
+  },
+  {
+   "text": "I",
+   "start": 42.602,
+   "end": 42.77,
+   "spk": "W"
+  },
+  {
+   "text": "made",
+   "start": 42.77,
+   "end": 43.106,
+   "spk": "W"
+  },
+  {
+   "text": "up",
+   "start": 43.106,
+   "end": 43.33,
+   "spk": "W"
+  },
+  {
+   "text": "the",
+   "start": 43.33,
+   "end": 43.61,
+   "spk": "W"
+  },
+  {
+   "text": "scary",
+   "start": 43.61,
+   "end": 44.002,
+   "spk": "W"
+  },
+  {
+   "text": "stories\u2026",
+   "start": 44.002,
+   "end": 44.562,
+   "spk": "W"
+  },
+  {
+   "text": "so",
+   "start": 44.562,
+   "end": 44.786,
+   "spk": "W"
+  },
+  {
+   "text": "you'd",
+   "start": 44.786,
+   "end": 45.178,
+   "spk": "W"
+  },
+  {
+   "text": "never",
+   "start": 45.178,
+   "end": 45.569,
+   "spk": "W"
+  },
+  {
+   "text": "go",
+   "start": 45.569,
+   "end": 45.793,
+   "spk": "W"
+  },
+  {
+   "text": "that",
+   "start": 45.793,
+   "end": 46.129,
+   "spk": "W"
+  },
+  {
+   "text": "far.",
+   "start": 46.129,
+   "end": 46.465,
+   "spk": "W"
+  },
+  {
+   "text": "The",
+   "start": 46.865,
+   "end": 47.047,
+   "spk": "N"
+  },
+  {
+   "text": "next",
+   "start": 47.047,
+   "end": 47.265,
+   "spk": "N"
+  },
+  {
+   "text": "morning,",
+   "start": 47.265,
+   "end": 47.628,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 47.628,
+   "end": 47.737,
+   "spk": "N"
+  },
+  {
+   "text": "basket",
+   "start": 47.737,
+   "end": 48.028,
+   "spk": "N"
+  },
+  {
+   "text": "stands",
+   "start": 48.028,
+   "end": 48.318,
+   "spk": "N"
+  },
+  {
+   "text": "at",
+   "start": 48.318,
+   "end": 48.464,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 48.464,
+   "end": 48.645,
+   "spk": "N"
+  },
+  {
+   "text": "den.",
+   "start": 48.645,
+   "end": 48.863,
+   "spk": "N"
+  },
+  {
+   "text": "Two",
+   "start": 49.013,
+   "end": 49.23,
+   "spk": "N"
+  },
+  {
+   "text": "sandwiches\u2026",
+   "start": 49.23,
+   "end": 49.794,
+   "spk": "N"
+  },
+  {
+   "text": "and",
+   "start": 49.794,
+   "end": 50.01,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 50.01,
+   "end": 50.14,
+   "spk": "N"
+  },
+  {
+   "text": "note.",
+   "start": 50.14,
+   "end": 50.444,
+   "spk": "N"
+  },
+  {
+   "text": "From",
+   "start": 50.644,
+   "end": 50.874,
+   "spk": "R"
+  },
+  {
+   "text": "Ruth.",
+   "start": 50.874,
+   "end": 51.143,
+   "spk": "R"
+  },
+  {
+   "text": "Tell",
+   "start": 51.143,
+   "end": 51.373,
+   "spk": "R"
+  },
+  {
+   "text": "her",
+   "start": 51.373,
+   "end": 51.565,
+   "spk": "R"
+  },
+  {
+   "text": "I",
+   "start": 51.565,
+   "end": 51.68,
+   "spk": "R"
+  },
+  {
+   "text": "said",
+   "start": 51.68,
+   "end": 51.91,
+   "spk": "R"
+  },
+  {
+   "text": "hi.",
+   "start": 51.91,
+   "end": 52.102,
+   "spk": "R"
+  },
+  {
+   "text": "Some",
+   "start": 52.652,
+   "end": 52.88,
+   "spk": "N"
+  },
+  {
+   "text": "monsters",
+   "start": 52.88,
+   "end": 53.261,
+   "spk": "N"
+  },
+  {
+   "text": "are",
+   "start": 53.261,
+   "end": 53.451,
+   "spk": "N"
+  },
+  {
+   "text": "just",
+   "start": 53.451,
+   "end": 53.679,
+   "spk": "N"
+  },
+  {
+   "text": "stories\u2026",
+   "start": 53.679,
+   "end": 54.059,
+   "spk": "N"
+  },
+  {
+   "text": "told",
+   "start": 54.059,
+   "end": 54.287,
+   "spk": "N"
+  },
+  {
+   "text": "by",
+   "start": 54.287,
+   "end": 54.439,
+   "spk": "N"
+  },
+  {
+   "text": "someone",
+   "start": 54.439,
+   "end": 54.782,
+   "spk": "N"
+  },
+  {
+   "text": "who",
+   "start": 54.782,
+   "end": 54.972,
+   "spk": "N"
+  },
+  {
+   "text": "loves",
+   "start": 54.972,
+   "end": 55.238,
+   "spk": "N"
+  },
+  {
+   "text": "you.",
+   "start": 55.238,
+   "end": 55.466,
+   "spk": "N"
+  },
+  {
+   "text": "Who",
+   "start": 55.716,
+   "end": 55.888,
+   "spk": "N"
+  },
+  {
+   "text": "told",
+   "start": 55.888,
+   "end": 56.095,
+   "spk": "N"
+  },
+  {
+   "text": "YOU",
+   "start": 56.095,
+   "end": 56.267,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 56.267,
+   "end": 56.439,
+   "spk": "N"
+  },
+  {
+   "text": "scariest",
+   "start": 56.439,
+   "end": 56.783,
+   "spk": "N"
+  },
+  {
+   "text": "story?",
+   "start": 56.783,
+   "end": 57.058,
+   "spk": "N"
+  }
+ ],
+ "vo": {
+  "hook": {
+   "file": "audio/hook.wav",
+   "start": 0.05,
+   "dur": 2.764,
+   "spk": "N",
+   "scene": 1,
+   "text": "In this world, wolves are the ones who are afraid of the forest."
+  },
+  "night": {
+   "file": "audio/night.wav",
+   "start": 3.114,
+   "dur": 3.123,
+   "spk": "N",
+   "scene": 2,
+   "text": "Every night, Grandma Wolf tells the cubs about the girl in the red hood."
+  },
+  "taller": {
+   "file": "audio/taller.wav",
+   "start": 6.437,
+   "dur": 4.109,
+   "spk": "W",
+   "scene": 2,
+   "text": "She's taller than a tree... and she eats little wolves for breakfast!"
+  },
+  "pip": {
+   "file": "audio/pip.wav",
+   "start": 10.896,
+   "dur": 2.361,
+   "spk": "N",
+   "scene": 3,
+   "text": "Pip is the smallest cub. He believes every word."
+  },
+  "chase": {
+   "file": "audio/chase.wav",
+   "start": 13.556,
+   "dur": 3.321,
+   "spk": "N",
+   "scene": 4,
+   "text": "So when he chases a butterfly too far... and every tree looks the same..."
+  },
+  "trouble": {
+   "file": "audio/trouble.wav",
+   "start": 17.027,
+   "dur": 1.263,
+   "spk": "N",
+   "scene": 4,
+   "text": "Pip knows he's in trouble."
+  },
+  "steps": {
+   "file": "audio/steps.wav",
+   "start": 18.64,
+   "dur": 1.946,
+   "spk": "N",
+   "scene": 5,
+   "text": "Then he hears footsteps. And sees... red."
+  },
+  "please": {
+   "file": "audio/please.wav",
+   "start": 20.886,
+   "dur": 1.017,
+   "spk": "P",
+   "scene": 5,
+   "text": "Please don't eat me!"
+  },
+  "eat": {
+   "file": "audio/eat.wav",
+   "start": 22.153,
+   "dur": 1.453,
+   "spk": "R",
+   "scene": 5,
+   "text": "Eat you? You're smaller than my cat."
+  },
+  "rosie": {
+   "file": "audio/rosie.wav",
+   "start": 23.956,
+   "dur": 2.607,
+   "spk": "N",
+   "scene": 6,
+   "text": "Her name is Rosie. She knows every path in this forest."
+  },
+  "sandwich": {
+   "file": "audio/sandwich.wav",
+   "start": 26.713,
+   "dur": 2.827,
+   "spk": "N",
+   "scene": 6,
+   "text": "She shares her sandwich. She shows him the star that points home."
+  },
+  "edge": {
+   "file": "audio/edge.wav",
+   "start": 29.839,
+   "dur": 2.939,
+   "spk": "N",
+   "scene": 7,
+   "text": "At the edge of the den, Pip turns around... but Rosie is gone."
+  },
+  "tells": {
+   "file": "audio/tells.wav",
+   "start": 33.078,
+   "dur": 1.394,
+   "spk": "N",
+   "scene": 8,
+   "text": "Pip tells Grandma everything."
+  },
+  "hood": {
+   "file": "audio/hood.wav",
+   "start": 34.672,
+   "dur": 1.181,
+   "spk": "W",
+   "scene": 8,
+   "text": "A red hood?"
+  },
+  "photo": {
+   "file": "audio/photo.wav",
+   "start": 36.053,
+   "dur": 1.573,
+   "spk": "N",
+   "scene": 8,
+   "text": "Grandma takes out an old photo."
+  },
+  "sixty": {
+   "file": "audio/sixty.wav",
+   "start": 37.876,
+   "dur": 4.426,
+   "spk": "W",
+   "scene": 8,
+   "text": "Sixty years ago, I got lost too. A girl in red walked me home."
+  },
+  "madeup": {
+   "file": "audio/madeup.wav",
+   "start": 42.602,
+   "dur": 3.863,
+   "spk": "W",
+   "scene": 8,
+   "text": "I made up the scary stories... so you'd never go that far."
+  },
+  "morning": {
+   "file": "audio/morning.wav",
+   "start": 46.865,
+   "dur": 1.998,
+   "spk": "N",
+   "scene": 9,
+   "text": "The next morning, a basket stands at the den."
+  },
+  "note": {
+   "file": "audio/note.wav",
+   "start": 49.013,
+   "dur": 1.43,
+   "spk": "N",
+   "scene": 9,
+   "text": "Two sandwiches... and a note."
+  },
+  "ruth": {
+   "file": "audio/ruth.wav",
+   "start": 50.644,
+   "dur": 1.458,
+   "spk": "R",
+   "scene": 9,
+   "text": "From Ruth. Tell her I said hi."
+  },
+  "monsters": {
+   "file": "audio/monsters.wav",
+   "start": 52.652,
+   "dur": 2.814,
+   "spk": "N",
+   "scene": 10,
+   "text": "Some monsters are just stories... told by someone who loves you."
+  },
+  "question": {
+   "file": "audio/question.wav",
+   "start": 55.716,
+   "dur": 1.342,
+   "spk": "N",
+   "scene": 10,
+   "text": "Who told YOU the scariest story?"
+  }
+ },
+ "duration": 58.658
+}

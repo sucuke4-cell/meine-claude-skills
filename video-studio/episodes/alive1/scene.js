@@ -168,7 +168,7 @@ window.renderAt = function (t) {
   const sc = TL.scenes.find(s => t >= s.start && t < s.end) || TL.scenes[TL.scenes.length - 1];
   let C = { cam: v3(0, 5, 12), look: v3(0, 1.5, -5), fov: 55 }, mood = 'bright', life = streetLife, sty = 'none', styAmt = 0, kin = null, shake = v3(), night = 0, glow = 0, inside = false, fallA = 0;
   sky.visible = clouds.visible = true; town.setNight(0); setRoom('day'); glowL.intensity = 0; PCLOTH.visible = clothFront.visible = t < vs('learn') + 0.9;
-  sheets[2].visible = t > vs('day3') - 0.3; sheets.forEach(m => m.visible = t < TL.scenes[7].start && (m !== sheets[2] || t > vs('day3') - 0.3)); // at night the music stand is empty → the eyes are free KEYS.forEach(k => k && (k.rotation.x = 0)); fall.rotation.x = 0; lampL.intensity = 0;
+  sheets[2].visible = t > vs('day3') - 0.3; sheets.forEach(m => m.visible = t < TL.scenes[7].start && (m !== sheets[2] || t > vs('day3') - 0.3)); /* at night the music stand is empty → the eyes are free */ KEYS.forEach(k => k && (k.rotation.x = 0)); fall.rotation.x = 0; lampL.intensity = 0;
   const walkers = (n, z, dir, speed = 1.1) => FOLK.slice(0, n).forEach((f, i) => { const d = (t * speed + i * 9.3) % 48; const x = dir > 0 ? -24 + d : 24 - d; put(f, x, z + (i % 2) * 0.9, dir > 0 ? Math.PI / 2 : -Math.PI / 2); act(f, 'smile', walk(d, 2.4 * f.scale.x)); });
   const pressKeys = () => { KEYS.forEach((k, i) => { if (k) k.rotation.x = keyDown(i, t) ? 0.08 : 0; }); };
   switch (sc.id) {

@@ -12,6 +12,7 @@ let problems = 0; const warn = (m) => { problems++; console.log('  ✗ ' + m); }
 console.log('LINT');
 for (const f of [path.join(epDir, 'scene.js'), ...fs.readdirSync(path.join(root, 'shared')).filter(x => x.endsWith('.js')).map(x => path.join(root, 'shared', x))]) {
   const src = fs.readFileSync(f, 'utf8').split('\n');
+  src.forEach((l, i) => { const ci = l.search(/[^:'"`]\/\/ /); if (ci > 0 && !/^\s*\/\//.test(l) && /;\s*(const |let |if \(|for \(|return |[A-Za-z_$][\w$.]*\s*(=[^=]|\())/.test(l.slice(ci + 3))) { console.log(`  ✗ ${path.basename(f)}:${i + 1} code after a // comment on the same line is silently disabled (use /* */)`); problems++; } });
   src.forEach((l, i) => { if (/^\s*\/\//.test(l)) return; for (const [re, why] of [[/Math\.random\(/, 'Math.random (use a seeded rng — workers must build identical textures)'], [/Date\.now\(|new Date\(|performance\.now\(/, 'wall-clock time (frames must depend only on t)'], [/setTimeout\(|setInterval\(|requestAnimationFrame\(/, 'timers / rAF (renderAt must be synchronous and pure)']]) if (re.test(l)) warn(`${path.relative(root, f)}:${i + 1} ${why}`); });
 }
 // ---- 2 + 3. determinism + audit in the browser ----

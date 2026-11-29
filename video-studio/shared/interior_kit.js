@@ -75,7 +75,7 @@ export function room({ w = 12, d = 10, h = 4.2, wall = 0xf2e6cf, stripe = 0x7aa0
       const frM = mat(0xffffff, { roughness: 0.5 });
       for (const [fw, fh, oy, oz] of [[ww + 0.16, 0.12, wy1, 0], [ww + 0.16, 0.16, wy0, 0], [0.1, wy1 - wy0, (wy0 + wy1) / 2, -ww / 2], [0.1, wy1 - wy0, (wy0 + wy1) / 2, ww / 2], [0.06, wy1 - wy0, (wy0 + wy1) / 2, 0], [ww, 0.06, (wy0 + wy1) / 2, 0]]) {
         const b = new THREE.Mesh(new THREE.BoxGeometry(0.14, fh, fw === 0.1 || fw === 0.06 ? fw : fw), frM);
-        b.scale.set(1, 1, 1); b.geometry = new THREE.BoxGeometry(fw === 0.06 || fh === 0.06 ? 0.12 : 0.14, fh, fw); // cross bars thinner → no coplanar faces b.position.set(x, oy, zc + oz); g.add(b);
+        b.scale.set(1, 1, 1); b.geometry = new THREE.BoxGeometry(fw === 0.06 ? 0.11 : fh === 0.06 ? 0.12 : fw === 0.1 ? 0.13 : 0.14, fh, fw); /* cross bars thinner → no coplanar faces */ b.position.set(x, oy, zc + oz); g.add(b);
       }
     }
   }
