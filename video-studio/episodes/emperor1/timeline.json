@@ -1,0 +1,998 @@
+{
+ "scenes": [
+  {
+   "id": 1,
+   "start": 0.0,
+   "end": 3.847
+  },
+  {
+   "id": 2,
+   "start": 3.847,
+   "end": 8.718
+  },
+  {
+   "id": 3,
+   "start": 8.718,
+   "end": 11.958
+  },
+  {
+   "id": 4,
+   "start": 11.958,
+   "end": 15.119
+  },
+  {
+   "id": 5,
+   "start": 15.119,
+   "end": 17.887
+  },
+  {
+   "id": 6,
+   "start": 17.887,
+   "end": 23.722
+  },
+  {
+   "id": 7,
+   "start": 23.722,
+   "end": 30.042
+  },
+  {
+   "id": 8,
+   "start": 30.042,
+   "end": 34.759
+  },
+  {
+   "id": 9,
+   "start": 34.759,
+   "end": 40.38
+  }
+ ],
+ "captions": [
+  {
+   "text": "In",
+   "start": 0.05,
+   "end": 0.214,
+   "spk": "N"
+  },
+  {
+   "text": "this",
+   "start": 0.214,
+   "end": 0.46,
+   "spk": "N"
+  },
+  {
+   "text": "town,",
+   "start": 0.46,
+   "end": 0.747,
+   "spk": "N"
+  },
+  {
+   "text": "two",
+   "start": 0.747,
+   "end": 0.951,
+   "spk": "N"
+  },
+  {
+   "text": "tailors",
+   "start": 0.951,
+   "end": 1.32,
+   "spk": "N"
+  },
+  {
+   "text": "sell",
+   "start": 1.32,
+   "end": 1.566,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 1.566,
+   "end": 1.689,
+   "spk": "N"
+  },
+  {
+   "text": "magic",
+   "start": 1.689,
+   "end": 1.976,
+   "spk": "N"
+  },
+  {
+   "text": "suit.",
+   "start": 1.976,
+   "end": 2.263,
+   "spk": "N"
+  },
+  {
+   "text": "Anyone",
+   "start": 2.263,
+   "end": 2.59,
+   "spk": "N"
+  },
+  {
+   "text": "foolish\u2026",
+   "start": 2.59,
+   "end": 3.0,
+   "spk": "N"
+  },
+  {
+   "text": "can't",
+   "start": 3.0,
+   "end": 3.287,
+   "spk": "N"
+  },
+  {
+   "text": "see",
+   "start": 3.287,
+   "end": 3.492,
+   "spk": "N"
+  },
+  {
+   "text": "it.",
+   "start": 3.492,
+   "end": 3.697,
+   "spk": "N"
+  },
+  {
+   "text": "The",
+   "start": 3.997,
+   "end": 4.173,
+   "spk": "N"
+  },
+  {
+   "text": "mayor",
+   "start": 4.173,
+   "end": 4.42,
+   "spk": "N"
+  },
+  {
+   "text": "buys",
+   "start": 4.42,
+   "end": 4.631,
+   "spk": "N"
+  },
+  {
+   "text": "it.",
+   "start": 4.631,
+   "end": 4.807,
+   "spk": "N"
+  },
+  {
+   "text": "He",
+   "start": 4.807,
+   "end": 4.948,
+   "spk": "N"
+  },
+  {
+   "text": "can't",
+   "start": 4.948,
+   "end": 5.195,
+   "spk": "N"
+  },
+  {
+   "text": "see",
+   "start": 5.195,
+   "end": 5.371,
+   "spk": "N"
+  },
+  {
+   "text": "it",
+   "start": 5.371,
+   "end": 5.512,
+   "spk": "N"
+  },
+  {
+   "text": "either.",
+   "start": 5.512,
+   "end": 5.83,
+   "spk": "N"
+  },
+  {
+   "text": "But",
+   "start": 5.83,
+   "end": 6.006,
+   "spk": "N"
+  },
+  {
+   "text": "he",
+   "start": 6.006,
+   "end": 6.147,
+   "spk": "N"
+  },
+  {
+   "text": "says",
+   "start": 6.147,
+   "end": 6.359,
+   "spk": "N"
+  },
+  {
+   "text": "it's",
+   "start": 6.359,
+   "end": 6.57,
+   "spk": "N"
+  },
+  {
+   "text": "beautiful.",
+   "start": 6.57,
+   "end": 6.993,
+   "spk": "N"
+  },
+  {
+   "text": "Magnificent!",
+   "start": 7.193,
+   "end": 8.568,
+   "spk": "M"
+  },
+  {
+   "text": "At",
+   "start": 8.868,
+   "end": 9.017,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 9.017,
+   "end": 9.203,
+   "spk": "N"
+  },
+  {
+   "text": "parade,",
+   "start": 9.203,
+   "end": 9.538,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 9.538,
+   "end": 9.724,
+   "spk": "N"
+  },
+  {
+   "text": "whole",
+   "start": 9.724,
+   "end": 9.984,
+   "spk": "N"
+  },
+  {
+   "text": "town",
+   "start": 9.984,
+   "end": 10.208,
+   "spk": "N"
+  },
+  {
+   "text": "claps.",
+   "start": 10.208,
+   "end": 10.505,
+   "spk": "N"
+  },
+  {
+   "text": "Nobody",
+   "start": 10.505,
+   "end": 10.803,
+   "spk": "N"
+  },
+  {
+   "text": "wants",
+   "start": 10.803,
+   "end": 11.064,
+   "spk": "N"
+  },
+  {
+   "text": "to",
+   "start": 11.064,
+   "end": 11.213,
+   "spk": "N"
+  },
+  {
+   "text": "look",
+   "start": 11.213,
+   "end": 11.436,
+   "spk": "N"
+  },
+  {
+   "text": "foolish.",
+   "start": 11.436,
+   "end": 11.808,
+   "spk": "N"
+  },
+  {
+   "text": "Except",
+   "start": 12.108,
+   "end": 12.477,
+   "spk": "N"
+  },
+  {
+   "text": "little",
+   "start": 12.477,
+   "end": 12.845,
+   "spk": "N"
+  },
+  {
+   "text": "Bo.",
+   "start": 12.845,
+   "end": 13.075,
+   "spk": "N"
+  },
+  {
+   "text": "Why",
+   "start": 13.275,
+   "end": 13.459,
+   "spk": "B"
+  },
+  {
+   "text": "is",
+   "start": 13.459,
+   "end": 13.606,
+   "spk": "B"
+  },
+  {
+   "text": "the",
+   "start": 13.606,
+   "end": 13.79,
+   "spk": "B"
+  },
+  {
+   "text": "mayor",
+   "start": 13.79,
+   "end": 14.047,
+   "spk": "B"
+  },
+  {
+   "text": "in",
+   "start": 14.047,
+   "end": 14.194,
+   "spk": "B"
+  },
+  {
+   "text": "his",
+   "start": 14.194,
+   "end": 14.378,
+   "spk": "B"
+  },
+  {
+   "text": "underwear?",
+   "start": 14.378,
+   "end": 14.819,
+   "spk": "B"
+  },
+  {
+   "text": "Gasp.",
+   "start": 15.269,
+   "end": 15.567,
+   "spk": "N"
+  },
+  {
+   "text": "Silence.",
+   "start": 15.567,
+   "end": 15.992,
+   "spk": "N"
+  },
+  {
+   "text": "Bo",
+   "start": 15.992,
+   "end": 16.162,
+   "spk": "N"
+  },
+  {
+   "text": "gets",
+   "start": 16.162,
+   "end": 16.418,
+   "spk": "N"
+  },
+  {
+   "text": "sent",
+   "start": 16.418,
+   "end": 16.673,
+   "spk": "N"
+  },
+  {
+   "text": "home",
+   "start": 16.673,
+   "end": 16.928,
+   "spk": "N"
+  },
+  {
+   "text": "for",
+   "start": 16.928,
+   "end": 17.141,
+   "spk": "N"
+  },
+  {
+   "text": "being",
+   "start": 17.141,
+   "end": 17.439,
+   "spk": "N"
+  },
+  {
+   "text": "rude.",
+   "start": 17.439,
+   "end": 17.737,
+   "spk": "N"
+  },
+  {
+   "text": "The",
+   "start": 18.037,
+   "end": 18.231,
+   "spk": "N"
+  },
+  {
+   "text": "next",
+   "start": 18.231,
+   "end": 18.465,
+   "spk": "N"
+  },
+  {
+   "text": "day,",
+   "start": 18.465,
+   "end": 18.698,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 18.698,
+   "end": 18.893,
+   "spk": "N"
+  },
+  {
+   "text": "tailors",
+   "start": 18.893,
+   "end": 19.243,
+   "spk": "N"
+  },
+  {
+   "text": "knock",
+   "start": 19.243,
+   "end": 19.516,
+   "spk": "N"
+  },
+  {
+   "text": "on",
+   "start": 19.516,
+   "end": 19.671,
+   "spk": "N"
+  },
+  {
+   "text": "Bo's",
+   "start": 19.671,
+   "end": 19.905,
+   "spk": "N"
+  },
+  {
+   "text": "door,",
+   "start": 19.905,
+   "end": 20.177,
+   "spk": "N"
+  },
+  {
+   "text": "with",
+   "start": 20.177,
+   "end": 20.411,
+   "spk": "N"
+  },
+  {
+   "text": "an",
+   "start": 20.411,
+   "end": 20.566,
+   "spk": "N"
+  },
+  {
+   "text": "invisible",
+   "start": 20.566,
+   "end": 20.995,
+   "spk": "N"
+  },
+  {
+   "text": "dress",
+   "start": 20.995,
+   "end": 21.267,
+   "spk": "N"
+  },
+  {
+   "text": "for",
+   "start": 21.267,
+   "end": 21.462,
+   "spk": "N"
+  },
+  {
+   "text": "his",
+   "start": 21.462,
+   "end": 21.656,
+   "spk": "N"
+  },
+  {
+   "text": "mom.",
+   "start": 21.656,
+   "end": 21.89,
+   "spk": "N"
+  },
+  {
+   "text": "Only",
+   "start": 22.09,
+   "end": 22.33,
+   "spk": "T"
+  },
+  {
+   "text": "smart",
+   "start": 22.33,
+   "end": 22.611,
+   "spk": "T"
+  },
+  {
+   "text": "mothers",
+   "start": 22.611,
+   "end": 22.971,
+   "spk": "T"
+  },
+  {
+   "text": "can",
+   "start": 22.971,
+   "end": 23.171,
+   "spk": "T"
+  },
+  {
+   "text": "see",
+   "start": 23.171,
+   "end": 23.372,
+   "spk": "T"
+  },
+  {
+   "text": "it.",
+   "start": 23.372,
+   "end": 23.572,
+   "spk": "T"
+  },
+  {
+   "text": "His",
+   "start": 23.872,
+   "end": 24.073,
+   "spk": "N"
+  },
+  {
+   "text": "mom",
+   "start": 24.073,
+   "end": 24.273,
+   "spk": "N"
+  },
+  {
+   "text": "looks",
+   "start": 24.273,
+   "end": 24.554,
+   "spk": "N"
+  },
+  {
+   "text": "at",
+   "start": 24.554,
+   "end": 24.714,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 24.714,
+   "end": 24.915,
+   "spk": "N"
+  },
+  {
+   "text": "empty",
+   "start": 24.915,
+   "end": 25.195,
+   "spk": "N"
+  },
+  {
+   "text": "hanger.",
+   "start": 25.195,
+   "end": 25.556,
+   "spk": "N"
+  },
+  {
+   "text": "Then",
+   "start": 25.556,
+   "end": 25.797,
+   "spk": "N"
+  },
+  {
+   "text": "at",
+   "start": 25.797,
+   "end": 25.957,
+   "spk": "N"
+  },
+  {
+   "text": "Bo.",
+   "start": 25.957,
+   "end": 26.158,
+   "spk": "N"
+  },
+  {
+   "text": "Bo\u2026",
+   "start": 26.358,
+   "end": 26.61,
+   "spk": "R"
+  },
+  {
+   "text": "what",
+   "start": 26.61,
+   "end": 26.912,
+   "spk": "R"
+  },
+  {
+   "text": "do",
+   "start": 26.912,
+   "end": 27.113,
+   "spk": "R"
+  },
+  {
+   "text": "you",
+   "start": 27.113,
+   "end": 27.365,
+   "spk": "R"
+  },
+  {
+   "text": "see?",
+   "start": 27.365,
+   "end": 27.667,
+   "spk": "R"
+  },
+  {
+   "text": "Nothing,",
+   "start": 27.867,
+   "end": 28.447,
+   "spk": "B"
+  },
+  {
+   "text": "Mom.",
+   "start": 28.447,
+   "end": 28.795,
+   "spk": "B"
+  },
+  {
+   "text": "Me",
+   "start": 29.095,
+   "end": 29.394,
+   "spk": "R"
+  },
+  {
+   "text": "too.",
+   "start": 29.394,
+   "end": 29.842,
+   "spk": "R"
+  },
+  {
+   "text": "And",
+   "start": 30.192,
+   "end": 30.37,
+   "spk": "N"
+  },
+  {
+   "text": "they",
+   "start": 30.37,
+   "end": 30.583,
+   "spk": "N"
+  },
+  {
+   "text": "laughed",
+   "start": 30.583,
+   "end": 30.902,
+   "spk": "N"
+  },
+  {
+   "text": "so",
+   "start": 30.902,
+   "end": 31.044,
+   "spk": "N"
+  },
+  {
+   "text": "loud,",
+   "start": 31.044,
+   "end": 31.293,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 31.293,
+   "end": 31.471,
+   "spk": "N"
+  },
+  {
+   "text": "whole",
+   "start": 31.471,
+   "end": 31.719,
+   "spk": "N"
+  },
+  {
+   "text": "street",
+   "start": 31.719,
+   "end": 32.003,
+   "spk": "N"
+  },
+  {
+   "text": "heard.",
+   "start": 32.003,
+   "end": 32.287,
+   "spk": "N"
+  },
+  {
+   "text": "By",
+   "start": 32.287,
+   "end": 32.429,
+   "spk": "N"
+  },
+  {
+   "text": "noon,",
+   "start": 32.429,
+   "end": 32.678,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 32.678,
+   "end": 32.855,
+   "spk": "N"
+  },
+  {
+   "text": "whole",
+   "start": 32.855,
+   "end": 33.104,
+   "spk": "N"
+  },
+  {
+   "text": "town",
+   "start": 33.104,
+   "end": 33.317,
+   "spk": "N"
+  },
+  {
+   "text": "was",
+   "start": 33.317,
+   "end": 33.494,
+   "spk": "N"
+  },
+  {
+   "text": "laughing.",
+   "start": 33.494,
+   "end": 33.885,
+   "spk": "N"
+  },
+  {
+   "text": "Even",
+   "start": 33.885,
+   "end": 34.098,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 34.098,
+   "end": 34.275,
+   "spk": "N"
+  },
+  {
+   "text": "mayor.",
+   "start": 34.275,
+   "end": 34.559,
+   "spk": "N"
+  },
+  {
+   "text": "It",
+   "start": 34.959,
+   "end": 35.125,
+   "spk": "N"
+  },
+  {
+   "text": "takes",
+   "start": 35.125,
+   "end": 35.415,
+   "spk": "N"
+  },
+  {
+   "text": "one",
+   "start": 35.415,
+   "end": 35.622,
+   "spk": "N"
+  },
+  {
+   "text": "honest",
+   "start": 35.622,
+   "end": 35.953,
+   "spk": "N"
+  },
+  {
+   "text": "voice\u2026",
+   "start": 35.953,
+   "end": 36.284,
+   "spk": "N"
+  },
+  {
+   "text": "to",
+   "start": 36.284,
+   "end": 36.45,
+   "spk": "N"
+  },
+  {
+   "text": "set",
+   "start": 36.45,
+   "end": 36.657,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 36.657,
+   "end": 36.781,
+   "spk": "N"
+  },
+  {
+   "text": "whole",
+   "start": 36.781,
+   "end": 37.071,
+   "spk": "N"
+  },
+  {
+   "text": "town",
+   "start": 37.071,
+   "end": 37.319,
+   "spk": "N"
+  },
+  {
+   "text": "free.",
+   "start": 37.319,
+   "end": 37.609,
+   "spk": "N"
+  },
+  {
+   "text": "Would",
+   "start": 37.859,
+   "end": 38.081,
+   "spk": "N"
+  },
+  {
+   "text": "YOU",
+   "start": 38.081,
+   "end": 38.24,
+   "spk": "N"
+  },
+  {
+   "text": "have",
+   "start": 38.24,
+   "end": 38.43,
+   "spk": "N"
+  },
+  {
+   "text": "said",
+   "start": 38.43,
+   "end": 38.621,
+   "spk": "N"
+  },
+  {
+   "text": "it?",
+   "start": 38.621,
+   "end": 38.78,
+   "spk": "N"
+  }
+ ],
+ "vo": {
+  "hook": {
+   "file": "audio/hook.wav",
+   "start": 0.05,
+   "dur": 3.647,
+   "spk": "N",
+   "scene": 1,
+   "text": "In this town, two tailors sell a magic suit. Anyone foolish... can't see it."
+  },
+  "buys": {
+   "file": "audio/buys.wav",
+   "start": 3.997,
+   "dur": 2.997,
+   "spk": "N",
+   "scene": 2,
+   "text": "The mayor buys it. He can't see it either. But he says it's beautiful."
+  },
+  "magnificent": {
+   "file": "audio/magnificent.wav",
+   "start": 7.193,
+   "dur": 1.375,
+   "spk": "M",
+   "scene": 2,
+   "text": "Magnificent!"
+  },
+  "parade": {
+   "file": "audio/parade.wav",
+   "start": 8.868,
+   "dur": 2.94,
+   "spk": "N",
+   "scene": 3,
+   "text": "At the parade, the whole town claps. Nobody wants to look foolish."
+  },
+  "except": {
+   "file": "audio/except.wav",
+   "start": 12.108,
+   "dur": 0.967,
+   "spk": "N",
+   "scene": 4,
+   "text": "Except little Bo."
+  },
+  "underwear": {
+   "file": "audio/underwear.wav",
+   "start": 13.275,
+   "dur": 1.543,
+   "spk": "B",
+   "scene": 4,
+   "text": "Why is the mayor in his underwear?"
+  },
+  "silence": {
+   "file": "audio/silence.wav",
+   "start": 15.269,
+   "dur": 2.468,
+   "spk": "N",
+   "scene": 5,
+   "text": "Gasp. Silence. Bo gets sent home for being rude."
+  },
+  "knock": {
+   "file": "audio/knock.wav",
+   "start": 18.037,
+   "dur": 3.853,
+   "spk": "N",
+   "scene": 6,
+   "text": "The next day, the tailors knock on Bo's door, with an invisible dress for his mom."
+  },
+  "smart": {
+   "file": "audio/smart.wav",
+   "start": 22.09,
+   "dur": 1.482,
+   "spk": "T",
+   "scene": 6,
+   "text": "Only smart mothers can see it."
+  },
+  "looks": {
+   "file": "audio/looks.wav",
+   "start": 23.872,
+   "dur": 2.286,
+   "spk": "N",
+   "scene": 7,
+   "text": "His mom looks at the empty hanger. Then at Bo."
+  },
+  "what": {
+   "file": "audio/what.wav",
+   "start": 26.358,
+   "dur": 1.31,
+   "spk": "R",
+   "scene": 7,
+   "text": "Bo... what do you see?"
+  },
+  "nothing": {
+   "file": "audio/nothing.wav",
+   "start": 27.867,
+   "dur": 0.927,
+   "spk": "B",
+   "scene": 7,
+   "text": "Nothing, Mom."
+  },
+  "metoo": {
+   "file": "audio/metoo.wav",
+   "start": 29.095,
+   "dur": 0.748,
+   "spk": "R",
+   "scene": 7,
+   "text": "Me too."
+  },
+  "laughed": {
+   "file": "audio/laughed.wav",
+   "start": 30.192,
+   "dur": 4.367,
+   "spk": "N",
+   "scene": 8,
+   "text": "And they laughed so loud, the whole street heard. By noon, the whole town was laughing. Even the mayor."
+  },
+  "honest": {
+   "file": "audio/honest.wav",
+   "start": 34.959,
+   "dur": 2.65,
+   "spk": "N",
+   "scene": 9,
+   "text": "It takes one honest voice... to set a whole town free."
+  },
+  "question": {
+   "file": "audio/question.wav",
+   "start": 37.859,
+   "dur": 0.921,
+   "spk": "N",
+   "scene": 9,
+   "text": "Would YOU have said it?"
+  }
+ },
+ "duration": 40.38
+}

@@ -1,0 +1,6 @@
+[OK ] first word at 0.05 s (target <= 0.3)
+[OK ] 202 words/min over the whole video (target >= 200, viral median 261)
+[info] 237 words/min while speaking, 5.9 s without voice (15 %)
+[OK ] 1 silent gaps > 1.2 s: 38.8s (+1.6s)
+[(1, 0.0), (2, 3.85), (3, 8.72), (4, 11.96), (5, 15.12), (6, 17.89), (7, 23.72), (8, 30.04), (9, 34.76)] 40.38
+{'hook': (0.05, 3.65), 'buys': (4.0, 3.0), 'magnificent': (7.19, 1.38), 'parade': (8.87, 2.94), 'except': (12.11, 0.97), 'underwear': (13.28, 1.54), 'silence': (15.27, 2.47), 'knock': (18.04, 3.85), 'smart': (22.09, 1.48), 'looks': (23.87, 2.29), 'what': (26.36, 1.31), 'nothing': (27.87, 0.93), 'metoo': (29.09, 0.75), 'laughed': (30.19, 4.37), 'honest': (34.96, 2.65), 'question': (37.86, 0.92)}
