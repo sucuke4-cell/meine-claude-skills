@@ -91,3 +91,5 @@ Before using a new building, Blender prop or effect in a video, render a **3-ang
 - `night = 1` (env dimming) on top of `mood: 'night'` makes faces black; for a readable night use `night = 0` + mood night + a soft coloured fill light near the faces.
 - Characters "in a window" of a solid tower must stand in FRONT of the wall surface (radius + 0.1), else the wall and the dark window plane hide them.
 - `shared/pick.mjs <ep> <t> x,y` tells which mesh is under a screen point (needs `window.__THREE = THREE` in scene.js) — use it instead of guessing what blocks a shot.
+
+**Skill-file lesson (marketplace warning, 2026-11-29):** a SKILL.md `description` longer than 1024 characters makes the marketplace show "1 mit Warnungen" (move-library had 1087). Keep every description ≤ 900 characters; put lists into the body.
