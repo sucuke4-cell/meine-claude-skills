@@ -104,35 +104,38 @@ F15. **In this world, whoever finds the goose with golden feathers must take eve
     breaks · *spark: The Golden Goose (Grimm)*
 Note: Bluebeard (forbidden room) is too close to the user's own "Never Open the Red Door" series — skip it.
 --- batch 3 (more suspense) ---
-F16. **In this town, a headless rider passes through every Halloween… and takes one thing back.** · everyone locks their doors ·
+F16. ⭐ CHOSEN BY THE USER **In this town, a headless rider passes through every Halloween… and takes one thing back.** · everyone locks their doors ·
      a new kid stays outside · twist: he isn't looking for a head — he collects the things people LOST that year and returns them ·
      *spark: The Legend of Sleepy Hollow (Washington Irving, 1820)*
-F17. **In this world, the magic words open any door… but you must remember them to get out.** · a boy follows thieves, hears
+F17. ⭐ CHOSEN BY THE USER **In this world, the magic words open any door… but you must remember them to get out.** · a boy follows thieves, hears
      "open sesame", finds the cave of stolen things · his greedy cousin goes in and forgets the word · twist: the stolen things are
      the town's, he gives everything back · *spark: Ali Baba and the Forty Thieves (1001 Nights)*
-F18. **In this world, a wooden puppet becomes real the day it stops lying.** · its nose grows with every lie (big visual meter) ·
+F18. ⭐ CHOSEN BY THE USER **In this world, a wooden puppet becomes real the day it stops lying.** · its nose grows with every lie (big visual meter) ·
      twist: it becomes real the day it tells the hardest truth — "I'm scared you won't love me if I'm not perfect" ·
      *spark: Pinocchio (Collodi, 1883 — never the film look)*
-F19. **In this world, the giant in the clouds steals one thing from the town every night…** · a boy climbs a beanstalk ·
+F19. ⭐ CHOSEN BY THE USER **In this world, the giant in the clouds steals one thing from the town every night…** · a boy climbs a beanstalk ·
      twist: the giant is a lonely kid giant who only wanted toys to play with; they trade · *spark: Jack and the Beanstalk*
-F20. **In this world, a magic fish grants wishes… but each one costs the sea.** · a fisherman's wife keeps wanting more (bigger
+F20. ⭐ CHOSEN BY THE USER **In this world, a magic fish grants wishes… but each one costs the sea.** · a fisherman's wife keeps wanting more (bigger
      house → palace → to control the sun) · escalating storm meter · twist: the last wish brings back the tiny hut, and they're happy ·
      *spark: The Fisherman and His Wife (Grimm)*
-F21. **In this world, whoever falls down the well lands in a land where the seasons are made.** · a lazy and a kind stepsister ·
+F21. ⭐ CHOSEN BY THE USER **In this world, whoever falls down the well lands in a land where the seasons are made.** · a lazy and a kind stepsister ·
      shaking feather pillows makes it snow on earth · twist: the gold/tar reward is decided by how you treat the old woman's tired
      helpers, not the work · *spark: Mother Hulda / Frau Holle (Grimm)*
-F22. **In this world, a monkey's paw grants three wishes… and every wish comes true the worst way.** · first wish: money (comes
+F22. ⭐ CHOSEN BY THE USER **In this world, a monkey's paw grants three wishes… and every wish comes true the worst way.** · first wish: money (comes
      from a sad accident payout) · tension builds · twist: the third wish is "undo everything" and the kid uses it to keep the
      paw from the next family · *spark: The Monkey's Paw (W. W. Jacobs, 1902, public domain)* — keep it child-safe, no gore
-F23. **In this world, a tower has no door, and the girl inside has never seen the ground.** · the only way in is her 30-metre braid ·
+F23. ⭐ CHOSEN BY THE USER **In this world, a tower has no door, and the girl inside has never seen the ground.** · the only way in is her 30-metre braid ·
      twist: the "witch" was protecting her from a flood that comes every 18 years — the girl decides to go out anyway, prepared ·
      *spark: Rapunzel (Grimm)*
-F24. **In this world, the emperor's new clothes are invisible to "stupid people"…** · whole town pretends · twist: the kid who says
+F24. ⭐ CHOSEN BY THE USER **In this world, the emperor's new clothes are invisible to "stupid people"…** · whole town pretends · twist: the kid who says
      "he's naked!" is punished — until the tailors try the same trick on the kid's own mom · *spark: The Emperor's New Clothes (Andersen)*
-F25. **In this world, if you sleep for 20 years, the world moves on without you…** · a dad naps in the mountains, wakes up old,
+F25. ⭐ CHOSEN BY THE USER **In this world, if you sleep for 20 years, the world moves on without you…** · a dad naps in the mountains, wakes up old,
      his daughter is grown · twist: she kept his chair and his coffee cup ready every single morning · *spark: Rip Van Winkle (Irving, 1819)*
-F26. **In this world, the shoemaker's shoes are made by tiny elves at night… and nobody ever thanked them.** · business booms ·
+F26. ⭐ CHOSEN BY THE USER **In this world, the shoemaker's shoes are made by tiny elves at night… and nobody ever thanked them.** · business booms ·
      the family hides and watches · twist: they make the elves clothes and the elves leave — the family must now learn to make shoes
      themselves, the elves secretly help once more at the end · *spark: The Elves and the Shoemaker (Grimm)*
-F27. **In this world, the giant's garden stays in winter as long as he keeps the kids out.** · eternal snow in one garden ·
+F27. ⭐ CHOSEN BY THE USER **In this world, the giant's garden stays in winter as long as he keeps the kids out.** · eternal snow in one garden ·
      twist: one tiny kid he lifts into a tree brings spring back · *spark: The Selfish Giant (Oscar Wilde, 1888)*
+
+**User's production queue (2026-11-29):** F1 (Red Riding Hood reversed) first, then F7, F14, F16–F27.
+Mix the order for variety (funny → scary → emotional), never two very similar ones back to back.
