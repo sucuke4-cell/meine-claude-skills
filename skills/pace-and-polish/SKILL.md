@@ -47,11 +47,17 @@ ALL.forEach(a => rimShade(a)); RIM.set(MOODS.golden.edge, MOODS.golden.edgeI);  
   `golden` (ending, warm), `storm`. Plan the mood row next to the scene list.
 - **Glow**: things that shine (signs, screens, lamps, stars) get emissive + bloom. `neonSign('OPEN', {color})` with `.flicker(t)`.
 
-## 3. Depth: foreground / middle / background in EVERY shot
-- Background: big world (big-worlds skill). Middle: the characters. Foreground: something soft at a frame CORNER.
-- `placeForeground(foreground('leaves'|'bush'|'grass'|'fence'|'lamp'), shotStartCam, shotLook, { side: ±1, down: ±0.9, fov })`
-  — place it with the SHOT'S START camera so the camera move gives parallax. It covers ≤ ¼ of the frame and never a face or the captions.
-- Fill places: shelves with depth, many items in different sizes, small signs and price tags (`priceTag('99c')`), a few background people.
+## 3. Depth: foreground / middle / background
+- Background: big world (big-worlds skill). Middle: the characters. Depth comes FIRST from these two layers and from the camera angle.
+- **Foreground cards (leaves, bush, grass, fence, lamp) are the EXCEPTION, not the default.** The user does not want things covering the
+  screen without a reason. Use one ONLY when all of these are true:
+  1. the object really exists at that spot in the place (the camera stands behind a hedge, under a tree, behind a fence, inside a shop shelf);
+  2. the shot needs it (spying/hiding, peeking, "we are watching from far away", a reveal from behind something);
+  3. it stays at the very edge, covers ≤ 1/6 of the frame, never a face, the action, a sticker or the captions.
+  If any answer is no → no foreground card. Most shots have none. Never add one just "for depth".
+- When used: `placeForeground(foreground('leaves'|'bush'|'grass'|'fence'|'lamp'), shotStartCam, shotLook, { side: ±1, down: ±0.9, fov, frac: 0.35 })`
+  with the SHOT'S START camera (parallax), and check the still at 1 fps.
+- Fill places instead: shelves with depth, many items in different sizes, small signs and price tags (`priceTag('99c')`), a few background people.
 
 ## 4. Characters (avatars_block.js)
 - **Silhouette signature**: every main character gets ONE accessory you could recognise as a shadow:
@@ -66,7 +72,7 @@ Keep Lilita (the user's signature). Keep them mostly WHITE; colour only for one 
 
 ## 6. Checklist before rendering a new episode
 1. Script words ÷ planned seconds ≥ 2.3?  2. VO gaps ≤ 0.35 s except 1–2 beats?  3. 2–3 shots per sentence, none > 4 s?
-4. Light mood per scene + rim on all characters?  5. Foreground card in each close/medium shot?  6. Each main character has a signature accessory?
+4. Light mood per scene + rim on all characters?  5. Foreground card ONLY where it fits the place and the shot needs it (usually none)?  6. Each main character has a signature accessory?
 7. `glitch_check.mjs` passes (glitch-guard)  8. After encode: `qa.py` and `pace_check.py` without `[FIX]`.
 
 Demo: `video-studio/episodes/_polishtest` (rain1 scenes with rim light, headphones, neon sign, foreground cards) → `out/polish_vorher_nachher.jpg`.

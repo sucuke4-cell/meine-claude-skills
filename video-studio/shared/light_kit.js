@@ -3,7 +3,7 @@
 // 2) rimShade: fresnel edge glow on characters so they always separate from the background (works on block faces too)
 // 3) MOODS: one light mood per place / beat (bright, whisper, night, golden, storm)
 // 4) neonSign / priceTag: small glowing signs that fill a place and feed the bloom
-// 5) foreground: soft out-of-focus cards (leaves, fence, bush, lamp) placed between camera and subject → depth in every shot
+// 5) foreground: soft out-of-focus cards — ONLY when the object really is there and the shot needs it (user rule), never by default
 // All of it is deterministic (no Math.random) and glitch-guard safe (noBlock, no depthWrite on soft cards).
 import * as THREE from 'three';
 import { canvasTex } from './world_kit.js';
@@ -112,6 +112,6 @@ export function placeForeground(card, cam, look, o = {}) {
   // frame edges at distance d (9:16): half width ≈ d·tan(fov/2)·0.5625, half height ≈ d·tan(fov/2). Keep the card in a CORNER, never over the face.
   const d = o.dist ?? 1.5, hh = d * Math.tan((o.fov ?? 50) * Math.PI / 360), hw = hh * 0.5625;
   card.position.copy(cam).addScaledVector(f, d).addScaledVector(right, (o.side ?? 1) * hw * (o.edge ?? 0.9)).addScaledVector(up, (o.down ?? -0.9) * hh);
-  card.scale.setScalar((o.frac ?? 0.5) * 2 * hh / card.geometry.parameters.height); // card = `frac` of the frame height
+  card.scale.setScalar((o.frac ?? 0.35) * 2 * hh / card.geometry.parameters.height); // card = `frac` of the frame height
   card.lookAt(cam); card.rotateZ(o.roll ?? 0); card.visible = true; return card;
 }
