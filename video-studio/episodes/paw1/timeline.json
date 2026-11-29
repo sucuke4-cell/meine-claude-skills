@@ -1,0 +1,957 @@
+{
+ "scenes": [
+  {
+   "id": 1,
+   "start": 0.0,
+   "end": 4.713
+  },
+  {
+   "id": 2,
+   "start": 4.713,
+   "end": 8.72
+  },
+  {
+   "id": 3,
+   "start": 8.72,
+   "end": 13.437
+  },
+  {
+   "id": 4,
+   "start": 13.437,
+   "end": 18.152
+  },
+  {
+   "id": 5,
+   "start": 18.152,
+   "end": 21.278
+  },
+  {
+   "id": 6,
+   "start": 21.278,
+   "end": 23.107
+  },
+  {
+   "id": 7,
+   "start": 23.107,
+   "end": 31.19
+  },
+  {
+   "id": 8,
+   "start": 31.19,
+   "end": 37.234
+  }
+ ],
+ "captions": [
+  {
+   "text": "In",
+   "start": 0.05,
+   "end": 0.206,
+   "spk": "N"
+  },
+  {
+   "text": "this",
+   "start": 0.206,
+   "end": 0.439,
+   "spk": "N"
+  },
+  {
+   "text": "world,",
+   "start": 0.439,
+   "end": 0.75,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 0.75,
+   "end": 0.867,
+   "spk": "N"
+  },
+  {
+   "text": "magic",
+   "start": 0.867,
+   "end": 1.139,
+   "spk": "N"
+  },
+  {
+   "text": "paw",
+   "start": 1.139,
+   "end": 1.334,
+   "spk": "N"
+  },
+  {
+   "text": "grants",
+   "start": 1.334,
+   "end": 1.645,
+   "spk": "N"
+  },
+  {
+   "text": "three",
+   "start": 1.645,
+   "end": 1.917,
+   "spk": "N"
+  },
+  {
+   "text": "wishes\u2026",
+   "start": 1.917,
+   "end": 2.267,
+   "spk": "N"
+  },
+  {
+   "text": "and",
+   "start": 2.267,
+   "end": 2.462,
+   "spk": "N"
+  },
+  {
+   "text": "every",
+   "start": 2.462,
+   "end": 2.734,
+   "spk": "N"
+  },
+  {
+   "text": "wish",
+   "start": 2.734,
+   "end": 2.968,
+   "spk": "N"
+  },
+  {
+   "text": "comes",
+   "start": 2.968,
+   "end": 3.24,
+   "spk": "N"
+  },
+  {
+   "text": "true",
+   "start": 3.24,
+   "end": 3.473,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 3.473,
+   "end": 3.668,
+   "spk": "N"
+  },
+  {
+   "text": "worst",
+   "start": 3.668,
+   "end": 3.94,
+   "spk": "N"
+  },
+  {
+   "text": "possible",
+   "start": 3.94,
+   "end": 4.329,
+   "spk": "N"
+  },
+  {
+   "text": "way.",
+   "start": 4.329,
+   "end": 4.563,
+   "spk": "N"
+  },
+  {
+   "text": "Ollie",
+   "start": 4.863,
+   "end": 5.133,
+   "spk": "N"
+  },
+  {
+   "text": "found",
+   "start": 5.133,
+   "end": 5.404,
+   "spk": "N"
+  },
+  {
+   "text": "it",
+   "start": 5.404,
+   "end": 5.558,
+   "spk": "N"
+  },
+  {
+   "text": "at",
+   "start": 5.558,
+   "end": 5.713,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 5.713,
+   "end": 5.829,
+   "spk": "N"
+  },
+  {
+   "text": "flea",
+   "start": 5.829,
+   "end": 6.061,
+   "spk": "N"
+  },
+  {
+   "text": "market.",
+   "start": 6.061,
+   "end": 6.409,
+   "spk": "N"
+  },
+  {
+   "text": "One",
+   "start": 6.409,
+   "end": 6.602,
+   "spk": "N"
+  },
+  {
+   "text": "dollar.",
+   "start": 6.602,
+   "end": 6.95,
+   "spk": "N"
+  },
+  {
+   "text": "No",
+   "start": 7.15,
+   "end": 7.556,
+   "spk": "S"
+  },
+  {
+   "text": "refunds.",
+   "start": 7.556,
+   "end": 8.57,
+   "spk": "S"
+  },
+  {
+   "text": "I",
+   "start": 8.92,
+   "end": 9.032,
+   "spk": "O"
+  },
+  {
+   "text": "wish",
+   "start": 9.032,
+   "end": 9.256,
+   "spk": "O"
+  },
+  {
+   "text": "I",
+   "start": 9.256,
+   "end": 9.368,
+   "spk": "O"
+  },
+  {
+   "text": "was",
+   "start": 9.368,
+   "end": 9.555,
+   "spk": "O"
+  },
+  {
+   "text": "never",
+   "start": 9.555,
+   "end": 9.817,
+   "spk": "O"
+  },
+  {
+   "text": "late",
+   "start": 9.817,
+   "end": 10.041,
+   "spk": "O"
+  },
+  {
+   "text": "for",
+   "start": 10.041,
+   "end": 10.228,
+   "spk": "O"
+  },
+  {
+   "text": "school",
+   "start": 10.228,
+   "end": 10.527,
+   "spk": "O"
+  },
+  {
+   "text": "again!",
+   "start": 10.527,
+   "end": 10.825,
+   "spk": "O"
+  },
+  {
+   "text": "Poof.",
+   "start": 11.025,
+   "end": 11.262,
+   "spk": "N"
+  },
+  {
+   "text": "He",
+   "start": 11.262,
+   "end": 11.397,
+   "spk": "N"
+  },
+  {
+   "text": "was",
+   "start": 11.397,
+   "end": 11.565,
+   "spk": "N"
+  },
+  {
+   "text": "at",
+   "start": 11.565,
+   "end": 11.7,
+   "spk": "N"
+  },
+  {
+   "text": "school.",
+   "start": 11.7,
+   "end": 12.004,
+   "spk": "N"
+  },
+  {
+   "text": "At",
+   "start": 12.004,
+   "end": 12.139,
+   "spk": "N"
+  },
+  {
+   "text": "three",
+   "start": 12.139,
+   "end": 12.375,
+   "spk": "N"
+  },
+  {
+   "text": "in",
+   "start": 12.375,
+   "end": 12.51,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 12.51,
+   "end": 12.679,
+   "spk": "N"
+  },
+  {
+   "text": "morning.",
+   "start": 12.679,
+   "end": 13.017,
+   "spk": "N"
+  },
+  {
+   "text": "Alone.",
+   "start": 13.017,
+   "end": 13.287,
+   "spk": "N"
+  },
+  {
+   "text": "I",
+   "start": 13.637,
+   "end": 13.768,
+   "spk": "O"
+  },
+  {
+   "text": "wish",
+   "start": 13.768,
+   "end": 14.032,
+   "spk": "O"
+  },
+  {
+   "text": "everyone",
+   "start": 14.032,
+   "end": 14.472,
+   "spk": "O"
+  },
+  {
+   "text": "liked",
+   "start": 14.472,
+   "end": 14.78,
+   "spk": "O"
+  },
+  {
+   "text": "me!",
+   "start": 14.78,
+   "end": 15.0,
+   "spk": "O"
+  },
+  {
+   "text": "The",
+   "start": 15.2,
+   "end": 15.391,
+   "spk": "N"
+  },
+  {
+   "text": "whole",
+   "start": 15.391,
+   "end": 15.66,
+   "spk": "N"
+  },
+  {
+   "text": "town",
+   "start": 15.66,
+   "end": 15.89,
+   "spk": "N"
+  },
+  {
+   "text": "followed",
+   "start": 15.89,
+   "end": 16.274,
+   "spk": "N"
+  },
+  {
+   "text": "him.",
+   "start": 16.274,
+   "end": 16.505,
+   "spk": "N"
+  },
+  {
+   "text": "Everywhere.",
+   "start": 16.505,
+   "end": 17.004,
+   "spk": "N"
+  },
+  {
+   "text": "Even",
+   "start": 17.004,
+   "end": 17.234,
+   "spk": "N"
+  },
+  {
+   "text": "to",
+   "start": 17.234,
+   "end": 17.387,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 17.387,
+   "end": 17.579,
+   "spk": "N"
+  },
+  {
+   "text": "bathroom.",
+   "start": 17.579,
+   "end": 18.002,
+   "spk": "N"
+  },
+  {
+   "text": "One",
+   "start": 18.302,
+   "end": 18.475,
+   "spk": "N"
+  },
+  {
+   "text": "wish",
+   "start": 18.475,
+   "end": 18.684,
+   "spk": "N"
+  },
+  {
+   "text": "left.",
+   "start": 18.684,
+   "end": 18.927,
+   "spk": "N"
+  },
+  {
+   "text": "Ollie",
+   "start": 18.927,
+   "end": 19.171,
+   "spk": "N"
+  },
+  {
+   "text": "looked",
+   "start": 19.171,
+   "end": 19.449,
+   "spk": "N"
+  },
+  {
+   "text": "at",
+   "start": 19.449,
+   "end": 19.588,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 19.588,
+   "end": 19.762,
+   "spk": "N"
+  },
+  {
+   "text": "paw\u2026",
+   "start": 19.762,
+   "end": 19.97,
+   "spk": "N"
+  },
+  {
+   "text": "and",
+   "start": 19.97,
+   "end": 20.144,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 20.144,
+   "end": 20.318,
+   "spk": "N"
+  },
+  {
+   "text": "paw",
+   "start": 20.318,
+   "end": 20.492,
+   "spk": "N"
+  },
+  {
+   "text": "looked",
+   "start": 20.492,
+   "end": 20.77,
+   "spk": "N"
+  },
+  {
+   "text": "sad.",
+   "start": 20.77,
+   "end": 20.978,
+   "spk": "N"
+  },
+  {
+   "text": "I",
+   "start": 21.578,
+   "end": 21.71,
+   "spk": "O"
+  },
+  {
+   "text": "wish\u2026",
+   "start": 21.71,
+   "end": 22.017,
+   "spk": "O"
+  },
+  {
+   "text": "you",
+   "start": 22.017,
+   "end": 22.237,
+   "spk": "O"
+  },
+  {
+   "text": "were",
+   "start": 22.237,
+   "end": 22.5,
+   "spk": "O"
+  },
+  {
+   "text": "free.",
+   "start": 22.5,
+   "end": 22.807,
+   "spk": "O"
+  },
+  {
+   "text": "The",
+   "start": 23.307,
+   "end": 23.493,
+   "spk": "N"
+  },
+  {
+   "text": "paw",
+   "start": 23.493,
+   "end": 23.679,
+   "spk": "N"
+  },
+  {
+   "text": "glowed.",
+   "start": 23.679,
+   "end": 24.014,
+   "spk": "N"
+  },
+  {
+   "text": "And",
+   "start": 24.014,
+   "end": 24.201,
+   "spk": "N"
+  },
+  {
+   "text": "for",
+   "start": 24.201,
+   "end": 24.387,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 24.387,
+   "end": 24.573,
+   "spk": "N"
+  },
+  {
+   "text": "first",
+   "start": 24.573,
+   "end": 24.833,
+   "spk": "N"
+  },
+  {
+   "text": "time",
+   "start": 24.833,
+   "end": 25.057,
+   "spk": "N"
+  },
+  {
+   "text": "in",
+   "start": 25.057,
+   "end": 25.206,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 25.206,
+   "end": 25.317,
+   "spk": "N"
+  },
+  {
+   "text": "hundred",
+   "start": 25.317,
+   "end": 25.652,
+   "spk": "N"
+  },
+  {
+   "text": "years\u2026",
+   "start": 25.652,
+   "end": 25.95,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 25.95,
+   "end": 26.062,
+   "spk": "N"
+  },
+  {
+   "text": "tiny",
+   "start": 26.062,
+   "end": 26.285,
+   "spk": "N"
+  },
+  {
+   "text": "monkey",
+   "start": 26.285,
+   "end": 26.583,
+   "spk": "N"
+  },
+  {
+   "text": "stood",
+   "start": 26.583,
+   "end": 26.844,
+   "spk": "N"
+  },
+  {
+   "text": "there.",
+   "start": 26.844,
+   "end": 27.141,
+   "spk": "N"
+  },
+  {
+   "text": "Smiling.",
+   "start": 27.141,
+   "end": 27.514,
+   "spk": "N"
+  },
+  {
+   "text": "Every",
+   "start": 27.714,
+   "end": 27.955,
+   "spk": "N"
+  },
+  {
+   "text": "owner",
+   "start": 27.955,
+   "end": 28.196,
+   "spk": "N"
+  },
+  {
+   "text": "had",
+   "start": 28.196,
+   "end": 28.369,
+   "spk": "N"
+  },
+  {
+   "text": "wished",
+   "start": 28.369,
+   "end": 28.645,
+   "spk": "N"
+  },
+  {
+   "text": "for",
+   "start": 28.645,
+   "end": 28.817,
+   "spk": "N"
+  },
+  {
+   "text": "themselves.",
+   "start": 28.817,
+   "end": 29.266,
+   "spk": "N"
+  },
+  {
+   "text": "Ollie",
+   "start": 29.266,
+   "end": 29.507,
+   "spk": "N"
+  },
+  {
+   "text": "was",
+   "start": 29.507,
+   "end": 29.68,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 29.68,
+   "end": 29.852,
+   "spk": "N"
+  },
+  {
+   "text": "first",
+   "start": 29.852,
+   "end": 30.093,
+   "spk": "N"
+  },
+  {
+   "text": "to",
+   "start": 30.093,
+   "end": 30.231,
+   "spk": "N"
+  },
+  {
+   "text": "wish",
+   "start": 30.231,
+   "end": 30.438,
+   "spk": "N"
+  },
+  {
+   "text": "for",
+   "start": 30.438,
+   "end": 30.611,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 30.611,
+   "end": 30.783,
+   "spk": "N"
+  },
+  {
+   "text": "paw.",
+   "start": 30.783,
+   "end": 30.99,
+   "spk": "N"
+  },
+  {
+   "text": "Be",
+   "start": 31.39,
+   "end": 31.527,
+   "spk": "N"
+  },
+  {
+   "text": "careful",
+   "start": 31.527,
+   "end": 31.836,
+   "spk": "N"
+  },
+  {
+   "text": "what",
+   "start": 31.836,
+   "end": 32.042,
+   "spk": "N"
+  },
+  {
+   "text": "you",
+   "start": 32.042,
+   "end": 32.213,
+   "spk": "N"
+  },
+  {
+   "text": "wish",
+   "start": 32.213,
+   "end": 32.419,
+   "spk": "N"
+  },
+  {
+   "text": "for\u2026",
+   "start": 32.419,
+   "end": 32.625,
+   "spk": "N"
+  },
+  {
+   "text": "unless",
+   "start": 32.625,
+   "end": 32.9,
+   "spk": "N"
+  },
+  {
+   "text": "you",
+   "start": 32.9,
+   "end": 33.071,
+   "spk": "N"
+  },
+  {
+   "text": "wish",
+   "start": 33.071,
+   "end": 33.277,
+   "spk": "N"
+  },
+  {
+   "text": "it",
+   "start": 33.277,
+   "end": 33.414,
+   "spk": "N"
+  },
+  {
+   "text": "for",
+   "start": 33.414,
+   "end": 33.586,
+   "spk": "N"
+  },
+  {
+   "text": "someone",
+   "start": 33.586,
+   "end": 33.894,
+   "spk": "N"
+  },
+  {
+   "text": "else.",
+   "start": 33.894,
+   "end": 34.134,
+   "spk": "N"
+  },
+  {
+   "text": "What",
+   "start": 34.384,
+   "end": 34.587,
+   "spk": "N"
+  },
+  {
+   "text": "would",
+   "start": 34.587,
+   "end": 34.824,
+   "spk": "N"
+  },
+  {
+   "text": "YOUR",
+   "start": 34.824,
+   "end": 35.026,
+   "spk": "N"
+  },
+  {
+   "text": "third",
+   "start": 35.026,
+   "end": 35.263,
+   "spk": "N"
+  },
+  {
+   "text": "wish",
+   "start": 35.263,
+   "end": 35.466,
+   "spk": "N"
+  },
+  {
+   "text": "be?",
+   "start": 35.466,
+   "end": 35.634,
+   "spk": "N"
+  }
+ ],
+ "vo": {
+  "hook": {
+   "file": "audio/hook.wav",
+   "start": 0.05,
+   "dur": 4.513,
+   "spk": "N",
+   "scene": 1,
+   "text": "In this world, a magic paw grants three wishes... and every wish comes true the worst possible way."
+  },
+  "found": {
+   "file": "audio/found.wav",
+   "start": 4.863,
+   "dur": 2.087,
+   "spk": "N",
+   "scene": 2,
+   "text": "Ollie found it at a flea market. One dollar."
+  },
+  "refunds": {
+   "file": "audio/refunds.wav",
+   "start": 7.15,
+   "dur": 1.42,
+   "spk": "S",
+   "scene": 2,
+   "text": "No refunds."
+  },
+  "late": {
+   "file": "audio/late.wav",
+   "start": 8.92,
+   "dur": 1.906,
+   "spk": "O",
+   "scene": 3,
+   "text": "I wish I was never late for school again!"
+  },
+  "poof": {
+   "file": "audio/poof.wav",
+   "start": 11.025,
+   "dur": 2.261,
+   "spk": "N",
+   "scene": 3,
+   "text": "Poof. He was at school. At three in the morning. Alone."
+  },
+  "liked": {
+   "file": "audio/liked.wav",
+   "start": 13.637,
+   "dur": 1.363,
+   "spk": "O",
+   "scene": 4,
+   "text": "I wish everyone liked me!"
+  },
+  "town": {
+   "file": "audio/town.wav",
+   "start": 15.2,
+   "dur": 2.802,
+   "spk": "N",
+   "scene": 4,
+   "text": "The whole town followed him. Everywhere. Even to the bathroom."
+  },
+  "left": {
+   "file": "audio/left.wav",
+   "start": 18.302,
+   "dur": 2.677,
+   "spk": "N",
+   "scene": 5,
+   "text": "One wish left. Ollie looked at the paw... and the paw looked sad."
+  },
+  "free": {
+   "file": "audio/free.wav",
+   "start": 21.578,
+   "dur": 1.229,
+   "spk": "O",
+   "scene": 6,
+   "text": "I wish... you were free."
+  },
+  "glowed": {
+   "file": "audio/glowed.wav",
+   "start": 23.307,
+   "dur": 4.206,
+   "spk": "N",
+   "scene": 7,
+   "text": "The paw glowed. And for the first time in a hundred years... a tiny monkey stood there. Smiling."
+  },
+  "every": {
+   "file": "audio/every.wav",
+   "start": 27.714,
+   "dur": 3.277,
+   "spk": "N",
+   "scene": 7,
+   "text": "Every owner had wished for themselves. Ollie was the first to wish for the paw."
+  },
+  "careful": {
+   "file": "audio/careful.wav",
+   "start": 31.39,
+   "dur": 2.744,
+   "spk": "N",
+   "scene": 8,
+   "text": "Be careful what you wish for... unless you wish it for someone else."
+  },
+  "question": {
+   "file": "audio/question.wav",
+   "start": 34.384,
+   "dur": 1.25,
+   "spk": "N",
+   "scene": 8,
+   "text": "What would YOUR third wish be?"
+  }
+ },
+ "duration": 37.234
+}

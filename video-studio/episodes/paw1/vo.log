@@ -1,0 +1,6 @@
+[OK ] first word at 0.05 s (target <= 0.3)
+[OK ] 216 words/min over the whole video (target >= 200, viral median 261)
+[info] 253 words/min while speaking, 5.5 s without voice (15 %)
+[OK ] 1 silent gaps > 1.2 s: 35.6s (+1.6s)
+[(1, 0.0), (2, 4.71), (3, 8.72), (4, 13.44), (5, 18.15), (6, 21.28), (7, 23.11), (8, 31.19)] 37.234
+{'hook': (0.05, 4.51), 'found': (4.86, 2.09), 'refunds': (7.15, 1.42), 'late': (8.92, 1.91), 'poof': (11.03, 2.26), 'liked': (13.64, 1.36), 'town': (15.2, 2.8), 'left': (18.3, 2.68), 'free': (21.58, 1.23), 'glowed': (23.31, 4.21), 'every': (27.71, 3.28), 'careful': (31.39, 2.74), 'question': (34.38, 1.25)}
