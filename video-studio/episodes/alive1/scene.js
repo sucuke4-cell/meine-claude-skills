@@ -154,7 +154,7 @@ const HL = w => /hundred/i.test(w) ? '#ffd24a' : /midnight|eyes/i.test(w) ? '#8a
 const $ = id => document.getElementById(id);
 function setRoom(kind, k = 0) { // daylight / evening / night look for the indoor windows + lamp
   const c = kind === 'night' ? 0x1a2a5a : kind === 'evening' ? 0xffb070 : 0xcfeaff; [...rWin, ...kitchen.userData.winGlow].forEach(m => m.color.setHex(c));
-  lampL.intensity = kind === 'night' ? 1.2 : kind === 'evening' ? 2.4 : 0.6; }
+  lampL.intensity = kind === 'night' ? 2.4 : kind === 'evening' ? 2.4 : 0.6; }
 
 window.renderAt = function (t) {
   T = t; stick = []; hideOverlays(); ALL.forEach(a => a.visible = false); cat.visible = false; bike.visible = true; notesFx.userData.update(t, 0);
@@ -226,7 +226,7 @@ window.renderAt = function (t) {
       C = shots(t, sc.start, [[vs('learn') + 1.15, glide(v3(RX + 3.4, 3.0, 2.8), v3(RX + 2.8, 2.8, 2.2), v3(RX + 0.6, 1.7, -2.4), null, 50)], [vs('day1'), push(v3(RX + 1.0, 3.2, -2.8), v3(RX + 0.5, 1.9, -1.4), 48, 0.1)],
         [vs('day1') + 1.05, push(v3(RX + 3.8, 2.7, 0.8), v3(RX + 0.6, 1.5, -2.1), 48, 0.12)], [vs('day2'), glide(v3(RX + 1.0, 1.4, 3.2), v3(RX + 1.3, 1.3, 3.0), v3(RX + 3.0, 0.6, 0.6), v3(RX + 3.8, 0.7, 1.0), 54)],
         [vs('day2') + 1.0, cu(mila, { ang: -1.2, d: 6.0, zoom: 0.15 })], [vs('day3'), objCam(v3(RX + 1.5, 3.2, -3.45), 0.2, 2.2, 0.2, 40, 0.15)],
-        [vs('day3') + 1.4, objCam(v3(RX + 0.92, 1.86, -2.83), -0.15, 1.4, 0.2, 40, 0.15)], [99, push(v3(RX + 0.1, 3.2, -2.8), v3(RX + 0.5, 1.9, -1.4), 48, 0.1)]]); break; }
+        [vs('day3') + 1.4, objCam(v3(RX + 0.92, 1.86, -2.83), 0.45, 1.05, 0.35, 42, 0.15)], [99, push(v3(RX + 0.1, 3.2, -2.8), v3(RX + 0.5, 1.9, -1.4), 48, 0.1)]]); break; }
     case 8: { inside = true; life = [roomMotes]; setRoom('night'); mood = 'night'; fallA = -1.75; night = 1;
       hands[0].rotation.z = 0; hands[1].rotation.z = 0; eyeClock.set(t, { open: 1, mood: 'surprise', look: [0, 0.3] });
       const tw = vs('opened') + 0.3, wk = wakeCurve(t, tw, 1.5); glow = wk; const lookAround = t > vs('where') - 0.3 ? [Math.sin((t - vs('where')) * 2.4) * 0.8, 0.1] : [0, 0];
@@ -265,7 +265,7 @@ window.renderAt = function (t) {
   if (camera.fov !== C.fov) { camera.fov = C.fov; camera.updateProjectionMatrix(); }
   camera.position.copy(C.cam).add(shake); camera.lookAt(C.look); camera.updateMatrixWorld(); sky.position.copy(camera.position);
   // light: one mood per beat, key/fill/rim re-aimed at what the camera looks at; rim edge glow on every character
-  scene.environmentIntensity = night ? 0.08 : 0.3; rig.update(camera, C.look, mood); const md = MOODS[mood]; RIM.set(md.edge, md.edgeI * (inside ? 0.8 : 1));
+  scene.environmentIntensity = night ? (inside ? 0.2 : 0.08) : 0.3; rig.update(camera, C.look, mood); const md = MOODS[mood]; RIM.set(md.edge, md.edgeI * (inside ? 0.8 : 1));
   if (inside) { rig.hemi.intensity *= 0.85; rig.key.intensity *= night ? 0.55 : 0.85; } else if (night) { rig.key.intensity *= 0.45; rig.hemi.intensity *= 0.6; } bloom.strength = night ? 0.45 : 0.3;
   style.set(sty, styAmt, t); composer.render();
   for (const id of stickIds) if (!stick.some(s => s[0] === id)) sticker(id, '', { x: -999, y: -999 }, t, -99, { dur: 0 });
