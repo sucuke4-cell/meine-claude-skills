@@ -14,7 +14,7 @@ Order (variety): each line = idea id · episode dir · status
 12. F17 Ali Baba, magic words · sesame1 · queued
 13. F23 Tower without a door (Rapunzel) · tower1 · queued
 14. F21 Down the well, seasons are made (Frau Holle) · holle1 · queued
-15. F27 Selfish giant's winter garden · garden1 · todo
+15. F27 Selfish giant's winter garden · garden1 · queued
 
 Per episode deliver: out/<ep>.mp4, out/<ep>_thumbnail.jpg, out/<ep>_beschreibung.md → pushed to branch `videos`.
 Checklist: glitch_check.mjs before render · 1-fps review · qa.py + pace_check.py after encode · fix → re-render range.

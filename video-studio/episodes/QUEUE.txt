@@ -7,3 +7,5 @@ puppet1
 sesame1
 tower1
 holle1
+garden1
+END

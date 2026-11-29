@@ -1,0 +1,884 @@
+{
+ "scenes": [
+  {
+   "id": 1,
+   "start": 0.0,
+   "end": 3.917
+  },
+  {
+   "id": 2,
+   "start": 3.917,
+   "end": 9.621
+  },
+  {
+   "id": 3,
+   "start": 9.621,
+   "end": 12.95
+  },
+  {
+   "id": 4,
+   "start": 12.95,
+   "end": 17.075
+  },
+  {
+   "id": 5,
+   "start": 17.075,
+   "end": 22.607
+  },
+  {
+   "id": 6,
+   "start": 22.607,
+   "end": 25.392
+  },
+  {
+   "id": 7,
+   "start": 25.392,
+   "end": 28.845
+  },
+  {
+   "id": 8,
+   "start": 28.845,
+   "end": 32.678
+  },
+  {
+   "id": 9,
+   "start": 32.678,
+   "end": 37.615
+  }
+ ],
+ "captions": [
+  {
+   "text": "In",
+   "start": 0.05,
+   "end": 0.196,
+   "spk": "N"
+  },
+  {
+   "text": "this",
+   "start": 0.196,
+   "end": 0.414,
+   "spk": "N"
+  },
+  {
+   "text": "world,",
+   "start": 0.414,
+   "end": 0.706,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 0.706,
+   "end": 0.888,
+   "spk": "N"
+  },
+  {
+   "text": "giant's",
+   "start": 0.888,
+   "end": 1.216,
+   "spk": "N"
+  },
+  {
+   "text": "garden",
+   "start": 1.216,
+   "end": 1.508,
+   "spk": "N"
+  },
+  {
+   "text": "stays",
+   "start": 1.508,
+   "end": 1.763,
+   "spk": "N"
+  },
+  {
+   "text": "in",
+   "start": 1.763,
+   "end": 1.908,
+   "spk": "N"
+  },
+  {
+   "text": "winter\u2026",
+   "start": 1.908,
+   "end": 2.236,
+   "spk": "N"
+  },
+  {
+   "text": "as",
+   "start": 2.236,
+   "end": 2.382,
+   "spk": "N"
+  },
+  {
+   "text": "long",
+   "start": 2.382,
+   "end": 2.601,
+   "spk": "N"
+  },
+  {
+   "text": "as",
+   "start": 2.601,
+   "end": 2.746,
+   "spk": "N"
+  },
+  {
+   "text": "he",
+   "start": 2.746,
+   "end": 2.892,
+   "spk": "N"
+  },
+  {
+   "text": "keeps",
+   "start": 2.892,
+   "end": 3.147,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 3.147,
+   "end": 3.329,
+   "spk": "N"
+  },
+  {
+   "text": "kids",
+   "start": 3.329,
+   "end": 3.548,
+   "spk": "N"
+  },
+  {
+   "text": "out.",
+   "start": 3.548,
+   "end": 3.767,
+   "spk": "N"
+  },
+  {
+   "text": "Every",
+   "start": 4.067,
+   "end": 4.322,
+   "spk": "N"
+  },
+  {
+   "text": "day",
+   "start": 4.322,
+   "end": 4.505,
+   "spk": "N"
+  },
+  {
+   "text": "after",
+   "start": 4.505,
+   "end": 4.761,
+   "spk": "N"
+  },
+  {
+   "text": "school,",
+   "start": 4.761,
+   "end": 5.09,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 5.09,
+   "end": 5.272,
+   "spk": "N"
+  },
+  {
+   "text": "kids",
+   "start": 5.272,
+   "end": 5.491,
+   "spk": "N"
+  },
+  {
+   "text": "played",
+   "start": 5.491,
+   "end": 5.784,
+   "spk": "N"
+  },
+  {
+   "text": "in",
+   "start": 5.784,
+   "end": 5.93,
+   "spk": "N"
+  },
+  {
+   "text": "Gorrum's",
+   "start": 5.93,
+   "end": 6.295,
+   "spk": "N"
+  },
+  {
+   "text": "garden.",
+   "start": 6.295,
+   "end": 6.624,
+   "spk": "N"
+  },
+  {
+   "text": "Then",
+   "start": 6.624,
+   "end": 6.843,
+   "spk": "N"
+  },
+  {
+   "text": "he",
+   "start": 6.843,
+   "end": 6.989,
+   "spk": "N"
+  },
+  {
+   "text": "came",
+   "start": 6.989,
+   "end": 7.208,
+   "spk": "N"
+  },
+  {
+   "text": "home.",
+   "start": 7.208,
+   "end": 7.464,
+   "spk": "N"
+  },
+  {
+   "text": "MY",
+   "start": 7.614,
+   "end": 7.995,
+   "spk": "G"
+  },
+  {
+   "text": "garden!",
+   "start": 7.995,
+   "end": 8.851,
+   "spk": "G"
+  },
+  {
+   "text": "OUT!",
+   "start": 8.851,
+   "end": 9.421,
+   "spk": "G"
+  },
+  {
+   "text": "He",
+   "start": 9.771,
+   "end": 9.923,
+   "spk": "N"
+  },
+  {
+   "text": "built",
+   "start": 9.923,
+   "end": 10.188,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 10.188,
+   "end": 10.302,
+   "spk": "N"
+  },
+  {
+   "text": "wall.",
+   "start": 10.302,
+   "end": 10.567,
+   "spk": "N"
+  },
+  {
+   "text": "Spring",
+   "start": 10.567,
+   "end": 10.87,
+   "spk": "N"
+  },
+  {
+   "text": "came",
+   "start": 10.87,
+   "end": 11.097,
+   "spk": "N"
+  },
+  {
+   "text": "to",
+   "start": 11.097,
+   "end": 11.248,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 11.248,
+   "end": 11.437,
+   "spk": "N"
+  },
+  {
+   "text": "whole",
+   "start": 11.437,
+   "end": 11.702,
+   "spk": "N"
+  },
+  {
+   "text": "town\u2026",
+   "start": 11.702,
+   "end": 11.968,
+   "spk": "N"
+  },
+  {
+   "text": "except",
+   "start": 11.968,
+   "end": 12.27,
+   "spk": "N"
+  },
+  {
+   "text": "his",
+   "start": 12.27,
+   "end": 12.46,
+   "spk": "N"
+  },
+  {
+   "text": "garden.",
+   "start": 12.46,
+   "end": 12.8,
+   "spk": "N"
+  },
+  {
+   "text": "Snow.",
+   "start": 13.101,
+   "end": 13.414,
+   "spk": "N"
+  },
+  {
+   "text": "Frost.",
+   "start": 13.414,
+   "end": 13.772,
+   "spk": "N"
+  },
+  {
+   "text": "Wind.",
+   "start": 13.772,
+   "end": 14.086,
+   "spk": "N"
+  },
+  {
+   "text": "Month",
+   "start": 14.086,
+   "end": 14.399,
+   "spk": "N"
+  },
+  {
+   "text": "after",
+   "start": 14.399,
+   "end": 14.712,
+   "spk": "N"
+  },
+  {
+   "text": "month.",
+   "start": 14.712,
+   "end": 15.071,
+   "spk": "N"
+  },
+  {
+   "text": "Why",
+   "start": 15.221,
+   "end": 15.552,
+   "spk": "G"
+  },
+  {
+   "text": "won't",
+   "start": 15.552,
+   "end": 16.015,
+   "spk": "G"
+  },
+  {
+   "text": "you",
+   "start": 16.015,
+   "end": 16.346,
+   "spk": "G"
+  },
+  {
+   "text": "leave?",
+   "start": 16.346,
+   "end": 16.875,
+   "spk": "G"
+  },
+  {
+   "text": "One",
+   "start": 17.225,
+   "end": 17.411,
+   "spk": "N"
+  },
+  {
+   "text": "morning:",
+   "start": 17.411,
+   "end": 17.782,
+   "spk": "N"
+  },
+  {
+   "text": "birdsong.",
+   "start": 17.782,
+   "end": 18.19,
+   "spk": "N"
+  },
+  {
+   "text": "The",
+   "start": 18.19,
+   "end": 18.376,
+   "spk": "N"
+  },
+  {
+   "text": "kids",
+   "start": 18.376,
+   "end": 18.598,
+   "spk": "N"
+  },
+  {
+   "text": "had",
+   "start": 18.598,
+   "end": 18.784,
+   "spk": "N"
+  },
+  {
+   "text": "crawled",
+   "start": 18.784,
+   "end": 19.118,
+   "spk": "N"
+  },
+  {
+   "text": "through",
+   "start": 19.118,
+   "end": 19.452,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 19.452,
+   "end": 19.563,
+   "spk": "N"
+  },
+  {
+   "text": "hole",
+   "start": 19.563,
+   "end": 19.786,
+   "spk": "N"
+  },
+  {
+   "text": "in",
+   "start": 19.786,
+   "end": 19.934,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 19.934,
+   "end": 20.12,
+   "spk": "N"
+  },
+  {
+   "text": "wall\u2026",
+   "start": 20.12,
+   "end": 20.379,
+   "spk": "N"
+  },
+  {
+   "text": "and",
+   "start": 20.379,
+   "end": 20.565,
+   "spk": "N"
+  },
+  {
+   "text": "every",
+   "start": 20.565,
+   "end": 20.825,
+   "spk": "N"
+  },
+  {
+   "text": "tree",
+   "start": 20.825,
+   "end": 21.047,
+   "spk": "N"
+  },
+  {
+   "text": "they",
+   "start": 21.047,
+   "end": 21.27,
+   "spk": "N"
+  },
+  {
+   "text": "climbed",
+   "start": 21.27,
+   "end": 21.604,
+   "spk": "N"
+  },
+  {
+   "text": "burst",
+   "start": 21.604,
+   "end": 21.864,
+   "spk": "N"
+  },
+  {
+   "text": "into",
+   "start": 21.864,
+   "end": 22.086,
+   "spk": "N"
+  },
+  {
+   "text": "blossom.",
+   "start": 22.086,
+   "end": 22.457,
+   "spk": "N"
+  },
+  {
+   "text": "Except",
+   "start": 22.757,
+   "end": 23.057,
+   "spk": "N"
+  },
+  {
+   "text": "one.",
+   "start": 23.057,
+   "end": 23.282,
+   "spk": "N"
+  },
+  {
+   "text": "The",
+   "start": 23.282,
+   "end": 23.469,
+   "spk": "N"
+  },
+  {
+   "text": "smallest",
+   "start": 23.469,
+   "end": 23.843,
+   "spk": "N"
+  },
+  {
+   "text": "boy",
+   "start": 23.843,
+   "end": 24.031,
+   "spk": "N"
+  },
+  {
+   "text": "couldn't",
+   "start": 24.031,
+   "end": 24.405,
+   "spk": "N"
+  },
+  {
+   "text": "reach",
+   "start": 24.405,
+   "end": 24.667,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 24.667,
+   "end": 24.855,
+   "spk": "N"
+  },
+  {
+   "text": "branch.",
+   "start": 24.855,
+   "end": 25.192,
+   "spk": "N"
+  },
+  {
+   "text": "Gorrum's",
+   "start": 25.542,
+   "end": 25.93,
+   "spk": "N"
+  },
+  {
+   "text": "heart",
+   "start": 25.93,
+   "end": 26.201,
+   "spk": "N"
+  },
+  {
+   "text": "melted.",
+   "start": 26.201,
+   "end": 26.55,
+   "spk": "N"
+  },
+  {
+   "text": "He",
+   "start": 26.55,
+   "end": 26.706,
+   "spk": "N"
+  },
+  {
+   "text": "lifted",
+   "start": 26.706,
+   "end": 27.016,
+   "spk": "N"
+  },
+  {
+   "text": "him",
+   "start": 27.016,
+   "end": 27.21,
+   "spk": "N"
+  },
+  {
+   "text": "up\u2026",
+   "start": 27.21,
+   "end": 27.404,
+   "spk": "N"
+  },
+  {
+   "text": "and",
+   "start": 27.404,
+   "end": 27.598,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 27.598,
+   "end": 27.792,
+   "spk": "N"
+  },
+  {
+   "text": "last",
+   "start": 27.792,
+   "end": 28.025,
+   "spk": "N"
+  },
+  {
+   "text": "tree",
+   "start": 28.025,
+   "end": 28.257,
+   "spk": "N"
+  },
+  {
+   "text": "bloomed.",
+   "start": 28.257,
+   "end": 28.645,
+   "spk": "N"
+  },
+  {
+   "text": "It's",
+   "start": 29.045,
+   "end": 29.474,
+   "spk": "G"
+  },
+  {
+   "text": "your",
+   "start": 29.474,
+   "end": 29.902,
+   "spk": "G"
+  },
+  {
+   "text": "garden",
+   "start": 29.902,
+   "end": 30.473,
+   "spk": "G"
+  },
+  {
+   "text": "now.",
+   "start": 30.473,
+   "end": 30.902,
+   "spk": "G"
+  },
+  {
+   "text": "He",
+   "start": 31.052,
+   "end": 31.194,
+   "spk": "N"
+  },
+  {
+   "text": "knocked",
+   "start": 31.194,
+   "end": 31.515,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 31.515,
+   "end": 31.694,
+   "spk": "N"
+  },
+  {
+   "text": "wall",
+   "start": 31.694,
+   "end": 31.907,
+   "spk": "N"
+  },
+  {
+   "text": "down",
+   "start": 31.907,
+   "end": 32.121,
+   "spk": "N"
+  },
+  {
+   "text": "himself.",
+   "start": 32.121,
+   "end": 32.478,
+   "spk": "N"
+  },
+  {
+   "text": "Some",
+   "start": 32.878,
+   "end": 33.122,
+   "spk": "N"
+  },
+  {
+   "text": "doors",
+   "start": 33.122,
+   "end": 33.407,
+   "spk": "N"
+  },
+  {
+   "text": "only",
+   "start": 33.407,
+   "end": 33.652,
+   "spk": "N"
+  },
+  {
+   "text": "open",
+   "start": 33.652,
+   "end": 33.896,
+   "spk": "N"
+  },
+  {
+   "text": "from",
+   "start": 33.896,
+   "end": 34.14,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 34.14,
+   "end": 34.344,
+   "spk": "N"
+  },
+  {
+   "text": "inside.",
+   "start": 34.344,
+   "end": 34.71,
+   "spk": "N"
+  },
+  {
+   "text": "Who",
+   "start": 34.96,
+   "end": 35.136,
+   "spk": "N"
+  },
+  {
+   "text": "are",
+   "start": 35.136,
+   "end": 35.312,
+   "spk": "N"
+  },
+  {
+   "text": "YOU",
+   "start": 35.312,
+   "end": 35.488,
+   "spk": "N"
+  },
+  {
+   "text": "keeping",
+   "start": 35.488,
+   "end": 35.804,
+   "spk": "N"
+  },
+  {
+   "text": "out?",
+   "start": 35.804,
+   "end": 36.015,
+   "spk": "N"
+  }
+ ],
+ "vo": {
+  "hook": {
+   "file": "audio/hook.wav",
+   "start": 0.05,
+   "dur": 3.717,
+   "spk": "N",
+   "scene": 1,
+   "text": "In this world, the giant's garden stays in winter... as long as he keeps the kids out."
+  },
+  "play": {
+   "file": "audio/play.wav",
+   "start": 4.067,
+   "dur": 3.397,
+   "spk": "N",
+   "scene": 2,
+   "text": "Every day after school, the kids played in Gorrum's garden. Then he came home."
+  },
+  "out": {
+   "file": "audio/out.wav",
+   "start": 7.614,
+   "dur": 1.807,
+   "spk": "G",
+   "scene": 2,
+   "text": "MY garden! OUT!"
+  },
+  "wall": {
+   "file": "audio/wall.wav",
+   "start": 9.771,
+   "dur": 3.029,
+   "spk": "N",
+   "scene": 3,
+   "text": "He built a wall. Spring came to the whole town... except his garden."
+  },
+  "snow": {
+   "file": "audio/snow.wav",
+   "start": 13.101,
+   "dur": 1.97,
+   "spk": "N",
+   "scene": 4,
+   "text": "Snow. Frost. Wind. Month after month."
+  },
+  "why": {
+   "file": "audio/why.wav",
+   "start": 15.221,
+   "dur": 1.655,
+   "spk": "G",
+   "scene": 4,
+   "text": "Why won't you leave?"
+  },
+  "birds": {
+   "file": "audio/birds.wav",
+   "start": 17.225,
+   "dur": 5.232,
+   "spk": "N",
+   "scene": 5,
+   "text": "One morning: birdsong. The kids had crawled through a hole in the wall... and every tree they climbed burst into blossom."
+  },
+  "tiny": {
+   "file": "audio/tiny.wav",
+   "start": 22.757,
+   "dur": 2.434,
+   "spk": "N",
+   "scene": 6,
+   "text": "Except one. The smallest boy couldn't reach the branch."
+  },
+  "melted": {
+   "file": "audio/melted.wav",
+   "start": 25.542,
+   "dur": 3.104,
+   "spk": "N",
+   "scene": 7,
+   "text": "Gorrum's heart melted. He lifted him up... and the last tree bloomed."
+  },
+  "yours": {
+   "file": "audio/yours.wav",
+   "start": 29.045,
+   "dur": 1.856,
+   "spk": "G",
+   "scene": 8,
+   "text": "It's your garden now."
+  },
+  "knocked": {
+   "file": "audio/knocked.wav",
+   "start": 31.052,
+   "dur": 1.426,
+   "spk": "N",
+   "scene": 8,
+   "text": "He knocked the wall down himself."
+  },
+  "inside": {
+   "file": "audio/inside.wav",
+   "start": 32.878,
+   "dur": 1.832,
+   "spk": "N",
+   "scene": 9,
+   "text": "Some doors only open from the inside."
+  },
+  "question": {
+   "file": "audio/question.wav",
+   "start": 34.96,
+   "dur": 1.055,
+   "spk": "N",
+   "scene": 9,
+   "text": "Who are YOU keeping out?"
+  }
+ },
+ "duration": 37.615
+}
