@@ -1,0 +1,910 @@
+{
+ "scenes": [
+  {
+   "id": 1,
+   "start": 0.0,
+   "end": 3.691
+  },
+  {
+   "id": 2,
+   "start": 3.691,
+   "end": 9.062
+  },
+  {
+   "id": 3,
+   "start": 9.062,
+   "end": 12.613
+  },
+  {
+   "id": 4,
+   "start": 12.613,
+   "end": 16.915
+  },
+  {
+   "id": 5,
+   "start": 16.915,
+   "end": 21.587
+  },
+  {
+   "id": 6,
+   "start": 21.587,
+   "end": 26.057
+  },
+  {
+   "id": 7,
+   "start": 26.057,
+   "end": 29.778
+  },
+  {
+   "id": 8,
+   "start": 29.778,
+   "end": 33.082
+  },
+  {
+   "id": 9,
+   "start": 33.082,
+   "end": 38.62
+  }
+ ],
+ "captions": [
+  {
+   "text": "In",
+   "start": 0.05,
+   "end": 0.2,
+   "spk": "N"
+  },
+  {
+   "text": "this",
+   "start": 0.2,
+   "end": 0.425,
+   "spk": "N"
+  },
+  {
+   "text": "world,",
+   "start": 0.425,
+   "end": 0.726,
+   "spk": "N"
+  },
+  {
+   "text": "magic",
+   "start": 0.726,
+   "end": 0.988,
+   "spk": "N"
+  },
+  {
+   "text": "words",
+   "start": 0.988,
+   "end": 1.251,
+   "spk": "N"
+  },
+  {
+   "text": "open",
+   "start": 1.251,
+   "end": 1.476,
+   "spk": "N"
+  },
+  {
+   "text": "any",
+   "start": 1.476,
+   "end": 1.664,
+   "spk": "N"
+  },
+  {
+   "text": "door\u2026",
+   "start": 1.664,
+   "end": 1.927,
+   "spk": "N"
+  },
+  {
+   "text": "but",
+   "start": 1.927,
+   "end": 2.115,
+   "spk": "N"
+  },
+  {
+   "text": "you",
+   "start": 2.115,
+   "end": 2.302,
+   "spk": "N"
+  },
+  {
+   "text": "need",
+   "start": 2.302,
+   "end": 2.528,
+   "spk": "N"
+  },
+  {
+   "text": "them",
+   "start": 2.528,
+   "end": 2.753,
+   "spk": "N"
+  },
+  {
+   "text": "to",
+   "start": 2.753,
+   "end": 2.903,
+   "spk": "N"
+  },
+  {
+   "text": "get",
+   "start": 2.903,
+   "end": 3.091,
+   "spk": "N"
+  },
+  {
+   "text": "back",
+   "start": 3.091,
+   "end": 3.316,
+   "spk": "N"
+  },
+  {
+   "text": "out.",
+   "start": 3.316,
+   "end": 3.541,
+   "spk": "N"
+  },
+  {
+   "text": "Rafi",
+   "start": 3.841,
+   "end": 4.066,
+   "spk": "N"
+  },
+  {
+   "text": "was",
+   "start": 4.066,
+   "end": 4.254,
+   "spk": "N"
+  },
+  {
+   "text": "gathering",
+   "start": 4.254,
+   "end": 4.667,
+   "spk": "N"
+  },
+  {
+   "text": "firewood",
+   "start": 4.667,
+   "end": 5.042,
+   "spk": "N"
+  },
+  {
+   "text": "when",
+   "start": 5.042,
+   "end": 5.268,
+   "spk": "N"
+  },
+  {
+   "text": "three",
+   "start": 5.268,
+   "end": 5.53,
+   "spk": "N"
+  },
+  {
+   "text": "thieves",
+   "start": 5.53,
+   "end": 5.868,
+   "spk": "N"
+  },
+  {
+   "text": "stopped",
+   "start": 5.868,
+   "end": 6.206,
+   "spk": "N"
+  },
+  {
+   "text": "at",
+   "start": 6.206,
+   "end": 6.356,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 6.356,
+   "end": 6.469,
+   "spk": "N"
+  },
+  {
+   "text": "cliff.",
+   "start": 6.469,
+   "end": 6.769,
+   "spk": "N"
+  },
+  {
+   "text": "Open,",
+   "start": 6.969,
+   "end": 7.667,
+   "spk": "X"
+  },
+  {
+   "text": "Moonstone!",
+   "start": 7.667,
+   "end": 8.862,
+   "spk": "X"
+  },
+  {
+   "text": "Inside:",
+   "start": 9.262,
+   "end": 9.597,
+   "spk": "N"
+  },
+  {
+   "text": "every",
+   "start": 9.597,
+   "end": 9.858,
+   "spk": "N"
+  },
+  {
+   "text": "bike,",
+   "start": 9.858,
+   "end": 10.118,
+   "spk": "N"
+  },
+  {
+   "text": "bell",
+   "start": 10.118,
+   "end": 10.342,
+   "spk": "N"
+  },
+  {
+   "text": "and",
+   "start": 10.342,
+   "end": 10.528,
+   "spk": "N"
+  },
+  {
+   "text": "teddy",
+   "start": 10.528,
+   "end": 10.788,
+   "spk": "N"
+  },
+  {
+   "text": "bear",
+   "start": 10.788,
+   "end": 11.012,
+   "spk": "N"
+  },
+  {
+   "text": "that",
+   "start": 11.012,
+   "end": 11.235,
+   "spk": "N"
+  },
+  {
+   "text": "had",
+   "start": 11.235,
+   "end": 11.421,
+   "spk": "N"
+  },
+  {
+   "text": "gone",
+   "start": 11.421,
+   "end": 11.644,
+   "spk": "N"
+  },
+  {
+   "text": "missing",
+   "start": 11.644,
+   "end": 11.979,
+   "spk": "N"
+  },
+  {
+   "text": "from",
+   "start": 11.979,
+   "end": 12.202,
+   "spk": "N"
+  },
+  {
+   "text": "town.",
+   "start": 12.202,
+   "end": 12.463,
+   "spk": "N"
+  },
+  {
+   "text": "Rafi",
+   "start": 12.763,
+   "end": 13.017,
+   "spk": "N"
+  },
+  {
+   "text": "told",
+   "start": 13.017,
+   "end": 13.27,
+   "spk": "N"
+  },
+  {
+   "text": "only",
+   "start": 13.27,
+   "end": 13.524,
+   "spk": "N"
+  },
+  {
+   "text": "his",
+   "start": 13.524,
+   "end": 13.735,
+   "spk": "N"
+  },
+  {
+   "text": "cousin",
+   "start": 13.735,
+   "end": 14.074,
+   "spk": "N"
+  },
+  {
+   "text": "Dex.",
+   "start": 14.074,
+   "end": 14.327,
+   "spk": "N"
+  },
+  {
+   "text": "Dex",
+   "start": 14.327,
+   "end": 14.539,
+   "spk": "N"
+  },
+  {
+   "text": "went",
+   "start": 14.539,
+   "end": 14.792,
+   "spk": "N"
+  },
+  {
+   "text": "alone",
+   "start": 14.792,
+   "end": 15.088,
+   "spk": "N"
+  },
+  {
+   "text": "that",
+   "start": 15.088,
+   "end": 15.342,
+   "spk": "N"
+  },
+  {
+   "text": "night.",
+   "start": 15.342,
+   "end": 15.68,
+   "spk": "N"
+  },
+  {
+   "text": "Open,",
+   "start": 15.88,
+   "end": 16.206,
+   "spk": "D"
+  },
+  {
+   "text": "Moonstone!",
+   "start": 16.206,
+   "end": 16.765,
+   "spk": "D"
+  },
+  {
+   "text": "He",
+   "start": 17.065,
+   "end": 17.214,
+   "spk": "N"
+  },
+  {
+   "text": "stuffed",
+   "start": 17.214,
+   "end": 17.55,
+   "spk": "N"
+  },
+  {
+   "text": "his",
+   "start": 17.55,
+   "end": 17.737,
+   "spk": "N"
+  },
+  {
+   "text": "pockets\u2026",
+   "start": 17.737,
+   "end": 18.11,
+   "spk": "N"
+  },
+  {
+   "text": "and",
+   "start": 18.11,
+   "end": 18.297,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 18.297,
+   "end": 18.484,
+   "spk": "N"
+  },
+  {
+   "text": "door",
+   "start": 18.484,
+   "end": 18.708,
+   "spk": "N"
+  },
+  {
+   "text": "slammed",
+   "start": 18.708,
+   "end": 19.044,
+   "spk": "N"
+  },
+  {
+   "text": "shut.",
+   "start": 19.044,
+   "end": 19.305,
+   "spk": "N"
+  },
+  {
+   "text": "Open,",
+   "start": 19.505,
+   "end": 19.835,
+   "spk": "D"
+  },
+  {
+   "text": "Mushroom?",
+   "start": 19.835,
+   "end": 20.352,
+   "spk": "D"
+  },
+  {
+   "text": "Open\u2026",
+   "start": 20.352,
+   "end": 20.681,
+   "spk": "D"
+  },
+  {
+   "text": "Marshmallow?!",
+   "start": 20.681,
+   "end": 21.387,
+   "spk": "D"
+  },
+  {
+   "text": "Rafi",
+   "start": 21.737,
+   "end": 21.968,
+   "spk": "N"
+  },
+  {
+   "text": "found",
+   "start": 21.968,
+   "end": 22.238,
+   "spk": "N"
+  },
+  {
+   "text": "him",
+   "start": 22.238,
+   "end": 22.43,
+   "spk": "N"
+  },
+  {
+   "text": "at",
+   "start": 22.43,
+   "end": 22.585,
+   "spk": "N"
+  },
+  {
+   "text": "dawn,",
+   "start": 22.585,
+   "end": 22.854,
+   "spk": "N"
+  },
+  {
+   "text": "right",
+   "start": 22.854,
+   "end": 23.124,
+   "spk": "N"
+  },
+  {
+   "text": "before",
+   "start": 23.124,
+   "end": 23.433,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 23.433,
+   "end": 23.625,
+   "spk": "N"
+  },
+  {
+   "text": "thieves",
+   "start": 23.625,
+   "end": 23.972,
+   "spk": "N"
+  },
+  {
+   "text": "came",
+   "start": 23.972,
+   "end": 24.204,
+   "spk": "N"
+  },
+  {
+   "text": "back.",
+   "start": 24.204,
+   "end": 24.473,
+   "spk": "N"
+  },
+  {
+   "text": "Open,",
+   "start": 24.673,
+   "end": 25.005,
+   "spk": "R"
+  },
+  {
+   "text": "Moonstone!",
+   "start": 25.005,
+   "end": 25.573,
+   "spk": "R"
+  },
+  {
+   "text": "Run!",
+   "start": 25.573,
+   "end": 25.857,
+   "spk": "R"
+  },
+  {
+   "text": "They",
+   "start": 26.207,
+   "end": 26.414,
+   "spk": "N"
+  },
+  {
+   "text": "didn't",
+   "start": 26.414,
+   "end": 26.691,
+   "spk": "N"
+  },
+  {
+   "text": "keep",
+   "start": 26.691,
+   "end": 26.898,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 26.898,
+   "end": 27.002,
+   "spk": "N"
+  },
+  {
+   "text": "single",
+   "start": 27.002,
+   "end": 27.278,
+   "spk": "N"
+  },
+  {
+   "text": "thing.",
+   "start": 27.278,
+   "end": 27.555,
+   "spk": "N"
+  },
+  {
+   "text": "They",
+   "start": 27.555,
+   "end": 27.762,
+   "spk": "N"
+  },
+  {
+   "text": "loaded",
+   "start": 27.762,
+   "end": 28.038,
+   "spk": "N"
+  },
+  {
+   "text": "it",
+   "start": 28.038,
+   "end": 28.177,
+   "spk": "N"
+  },
+  {
+   "text": "all",
+   "start": 28.177,
+   "end": 28.349,
+   "spk": "N"
+  },
+  {
+   "text": "on",
+   "start": 28.349,
+   "end": 28.488,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 28.488,
+   "end": 28.591,
+   "spk": "N"
+  },
+  {
+   "text": "cart",
+   "start": 28.591,
+   "end": 28.799,
+   "spk": "N"
+  },
+  {
+   "text": "and",
+   "start": 28.799,
+   "end": 28.971,
+   "spk": "N"
+  },
+  {
+   "text": "rolled",
+   "start": 28.971,
+   "end": 29.248,
+   "spk": "N"
+  },
+  {
+   "text": "it",
+   "start": 29.248,
+   "end": 29.386,
+   "spk": "N"
+  },
+  {
+   "text": "home.",
+   "start": 29.386,
+   "end": 29.628,
+   "spk": "N"
+  },
+  {
+   "text": "The",
+   "start": 29.928,
+   "end": 30.12,
+   "spk": "N"
+  },
+  {
+   "text": "whole",
+   "start": 30.12,
+   "end": 30.388,
+   "spk": "N"
+  },
+  {
+   "text": "town",
+   "start": 30.388,
+   "end": 30.619,
+   "spk": "N"
+  },
+  {
+   "text": "cheered.",
+   "start": 30.619,
+   "end": 31.002,
+   "spk": "N"
+  },
+  {
+   "text": "The",
+   "start": 31.002,
+   "end": 31.194,
+   "spk": "N"
+  },
+  {
+   "text": "thieves",
+   "start": 31.194,
+   "end": 31.539,
+   "spk": "N"
+  },
+  {
+   "text": "came",
+   "start": 31.539,
+   "end": 31.769,
+   "spk": "N"
+  },
+  {
+   "text": "back\u2026",
+   "start": 31.769,
+   "end": 32.038,
+   "spk": "N"
+  },
+  {
+   "text": "to",
+   "start": 32.038,
+   "end": 32.191,
+   "spk": "N"
+  },
+  {
+   "text": "an",
+   "start": 32.191,
+   "end": 32.345,
+   "spk": "N"
+  },
+  {
+   "text": "empty",
+   "start": 32.345,
+   "end": 32.613,
+   "spk": "N"
+  },
+  {
+   "text": "cave.",
+   "start": 32.613,
+   "end": 32.882,
+   "spk": "N"
+  },
+  {
+   "text": "Some",
+   "start": 33.282,
+   "end": 33.554,
+   "spk": "N"
+  },
+  {
+   "text": "words",
+   "start": 33.554,
+   "end": 33.872,
+   "spk": "N"
+  },
+  {
+   "text": "open",
+   "start": 33.872,
+   "end": 34.144,
+   "spk": "N"
+  },
+  {
+   "text": "doors.",
+   "start": 34.144,
+   "end": 34.508,
+   "spk": "N"
+  },
+  {
+   "text": "Honest",
+   "start": 34.508,
+   "end": 34.871,
+   "spk": "N"
+  },
+  {
+   "text": "ones",
+   "start": 34.871,
+   "end": 35.143,
+   "spk": "N"
+  },
+  {
+   "text": "open",
+   "start": 35.143,
+   "end": 35.416,
+   "spk": "N"
+  },
+  {
+   "text": "hearts.",
+   "start": 35.416,
+   "end": 35.824,
+   "spk": "N"
+  },
+  {
+   "text": "What",
+   "start": 36.074,
+   "end": 36.257,
+   "spk": "N"
+  },
+  {
+   "text": "would",
+   "start": 36.257,
+   "end": 36.471,
+   "spk": "N"
+  },
+  {
+   "text": "YOU",
+   "start": 36.471,
+   "end": 36.623,
+   "spk": "N"
+  },
+  {
+   "text": "have",
+   "start": 36.623,
+   "end": 36.806,
+   "spk": "N"
+  },
+  {
+   "text": "kept?",
+   "start": 36.806,
+   "end": 37.02,
+   "spk": "N"
+  }
+ ],
+ "vo": {
+  "hook": {
+   "file": "audio/hook.wav",
+   "start": 0.05,
+   "dur": 3.491,
+   "spk": "N",
+   "scene": 1,
+   "text": "In this world, magic words open any door... but you need them to get back out."
+  },
+  "wood": {
+   "file": "audio/wood.wav",
+   "start": 3.841,
+   "dur": 2.928,
+   "spk": "N",
+   "scene": 2,
+   "text": "Rafi was gathering firewood when three thieves stopped at a cliff."
+  },
+  "open1": {
+   "file": "audio/open1.wav",
+   "start": 6.969,
+   "dur": 1.893,
+   "spk": "X",
+   "scene": 2,
+   "text": "Open, Moonstone!"
+  },
+  "inside": {
+   "file": "audio/inside.wav",
+   "start": 9.262,
+   "dur": 3.2,
+   "spk": "N",
+   "scene": 3,
+   "text": "Inside: every bike, bell and teddy bear that had gone missing from town."
+  },
+  "dex": {
+   "file": "audio/dex.wav",
+   "start": 12.763,
+   "dur": 2.917,
+   "spk": "N",
+   "scene": 4,
+   "text": "Rafi told only his cousin Dex. Dex went alone that night."
+  },
+  "open2": {
+   "file": "audio/open2.wav",
+   "start": 15.88,
+   "dur": 0.884,
+   "spk": "D",
+   "scene": 4,
+   "text": "Open, Moonstone!"
+  },
+  "shut": {
+   "file": "audio/shut.wav",
+   "start": 17.065,
+   "dur": 2.241,
+   "spk": "N",
+   "scene": 5,
+   "text": "He stuffed his pockets... and the door slammed shut."
+  },
+  "forgot": {
+   "file": "audio/forgot.wav",
+   "start": 19.505,
+   "dur": 1.881,
+   "spk": "D",
+   "scene": 5,
+   "text": "Open, Mushroom? Open... Marshmallow?!"
+  },
+  "dawn": {
+   "file": "audio/dawn.wav",
+   "start": 21.737,
+   "dur": 2.737,
+   "spk": "N",
+   "scene": 6,
+   "text": "Rafi found him at dawn, right before the thieves came back."
+  },
+  "open3": {
+   "file": "audio/open3.wav",
+   "start": 24.673,
+   "dur": 1.183,
+   "spk": "R",
+   "scene": 6,
+   "text": "Open, Moonstone! Run!"
+  },
+  "cart": {
+   "file": "audio/cart.wav",
+   "start": 26.207,
+   "dur": 3.421,
+   "spk": "N",
+   "scene": 7,
+   "text": "They didn't keep a single thing. They loaded it all on a cart and rolled it home."
+  },
+  "cheer": {
+   "file": "audio/cheer.wav",
+   "start": 29.928,
+   "dur": 2.954,
+   "spk": "N",
+   "scene": 8,
+   "text": "The whole town cheered. The thieves came back... to an empty cave."
+  },
+  "honest": {
+   "file": "audio/honest.wav",
+   "start": 33.282,
+   "dur": 2.543,
+   "spk": "N",
+   "scene": 9,
+   "text": "Some words open doors. Honest ones open hearts."
+  },
+  "question": {
+   "file": "audio/question.wav",
+   "start": 36.074,
+   "dur": 0.945,
+   "spk": "N",
+   "scene": 9,
+   "text": "What would YOU have kept?"
+  }
+ },
+ "duration": 38.62
+}

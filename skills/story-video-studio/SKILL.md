@@ -166,3 +166,5 @@ Measured from titles, view counts and full-size thumbnails (the videos themselve
   so safeCam does not shove the camera into them. Mouths come from the object itself (piano fallboard, mailbox door, popping toast).
 - Music an object plays: make_audio.py writes `melody.json` (note times + key index); scene.js presses the keys from it → picture and sound stay in sync.
 - First episode with all of this: `episodes/alive1` ("Things Come Alive on Their 100th Birthday", Willowmere).
+
+**Render queue (many episodes in a row):** background shell tasks are stopped after at most 2 h, so long chains of `until grep …; ./render_queue.sh` die. Put episodes into `episodes/QUEUE.txt` (one per line) and start `nohup setsid ./queue_runner.sh > queue_runner.log 2>&1 &` once — it renders them in order, skips finished ones, and picks up lines added later.

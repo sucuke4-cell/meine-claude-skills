@@ -10,8 +10,8 @@ Order (variety): each line = idea id · episode dir · status
 8. F14 Baba Yaga tests kindness · yaga1 · queued
 9. F19 Giant in the clouds (beanstalk) · giant1 · queued
 10. F20 Fisherman's wife, every wish costs the sea · fish1 · queued
-11. F18 Wooden puppet becomes real · puppet1 · in progress
-12. F17 Ali Baba, magic words · sesame1 · todo
+11. F18 Wooden puppet becomes real · puppet1 · queued
+12. F17 Ali Baba, magic words · sesame1 · queued
 13. F23 Tower without a door (Rapunzel) · tower1 · todo
 14. F21 Down the well, seasons are made (Frau Holle) · holle1 · todo
 15. F27 Selfish giant's winter garden · garden1 · todo
