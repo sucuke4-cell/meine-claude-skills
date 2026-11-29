@@ -150,6 +150,7 @@ export function makeBlockAvatar(o) {
   if (o.animal) addAnimal(P, o);
   if (o.elfEars) for (const sx of [-1, 1]) { const e = new THREE.Mesh(new THREE.ConeGeometry(0.14, 0.55, 6), M(o.skin, { roughness: 0.55 })); e.position.set(0.72 * sx, 0.05, 0); e.rotation.z = -sx * 1.25; P.head.add(e); }
   if (o.cape != null) addCape(body, o.cape);
+  if (o.longBeard != null) { const L = o.beardLen ?? 1.2; const bm = M(o.longBeard, { roughness: 0.95 }); const b = new THREE.Mesh(new THREE.ConeGeometry(0.5, L, 8), bm); b.rotation.x = Math.PI; b.scale.z = 0.5; b.position.set(0, -0.45 - L / 2 + 0.15, 0.55); P.head.add(b); for (const sx of [-1, 1]) { const w = new THREE.Mesh(new THREE.SphereGeometry(0.22, 10, 8), bm); w.scale.set(1, 0.7, 0.6); w.position.set(sx * 0.42, -0.28, 0.58); P.head.add(w); } }
   g.traverse(m => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
   return g;
 }
