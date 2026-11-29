@@ -34,3 +34,4 @@ Format: title · symbol · twist · last line. Mark `[USED]` when made.
 [USED] In This Town, Every Smile Costs $1 (smile1, 2026-11-28)
 [USED] #2 In This Town, You Can Only Say 100 Words a Day (words1, 2026-11-28)
 [USED] #18 Countdown to Your Best Day (bestday1, 2026-11-28)
+[USED] #29 Rain Only Falls on Sad People — reworked: rain stops when someone stays (rain1, 2026-11-29)
