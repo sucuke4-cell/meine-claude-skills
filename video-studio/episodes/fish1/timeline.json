@@ -1,0 +1,996 @@
+{
+ "scenes": [
+  {
+   "id": 1,
+   "start": 0.0,
+   "end": 4.52
+  },
+  {
+   "id": 2,
+   "start": 4.52,
+   "end": 8.836
+  },
+  {
+   "id": 3,
+   "start": 8.836,
+   "end": 13.56
+  },
+  {
+   "id": 4,
+   "start": 13.56,
+   "end": 16.179
+  },
+  {
+   "id": 5,
+   "start": 16.179,
+   "end": 19.48
+  },
+  {
+   "id": 6,
+   "start": 19.48,
+   "end": 25.41
+  },
+  {
+   "id": 7,
+   "start": 25.41,
+   "end": 30.924
+  },
+  {
+   "id": 8,
+   "start": 30.924,
+   "end": 35.734
+  },
+  {
+   "id": 9,
+   "start": 35.734,
+   "end": 40.591
+  }
+ ],
+ "captions": [
+  {
+   "text": "In",
+   "start": 0.05,
+   "end": 0.203,
+   "spk": "N"
+  },
+  {
+   "text": "this",
+   "start": 0.203,
+   "end": 0.432,
+   "spk": "N"
+  },
+  {
+   "text": "world,",
+   "start": 0.432,
+   "end": 0.738,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 0.738,
+   "end": 0.853,
+   "spk": "N"
+  },
+  {
+   "text": "magic",
+   "start": 0.853,
+   "end": 1.121,
+   "spk": "N"
+  },
+  {
+   "text": "fish",
+   "start": 1.121,
+   "end": 1.35,
+   "spk": "N"
+  },
+  {
+   "text": "grants",
+   "start": 1.35,
+   "end": 1.656,
+   "spk": "N"
+  },
+  {
+   "text": "wishes\u2026",
+   "start": 1.656,
+   "end": 2.0,
+   "spk": "N"
+  },
+  {
+   "text": "but",
+   "start": 2.0,
+   "end": 2.191,
+   "spk": "N"
+  },
+  {
+   "text": "every",
+   "start": 2.191,
+   "end": 2.459,
+   "spk": "N"
+  },
+  {
+   "text": "wish",
+   "start": 2.459,
+   "end": 2.688,
+   "spk": "N"
+  },
+  {
+   "text": "costs",
+   "start": 2.688,
+   "end": 2.956,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 2.956,
+   "end": 3.147,
+   "spk": "N"
+  },
+  {
+   "text": "sea",
+   "start": 3.147,
+   "end": 3.338,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 3.338,
+   "end": 3.453,
+   "spk": "N"
+  },
+  {
+   "text": "little",
+   "start": 3.453,
+   "end": 3.759,
+   "spk": "N"
+  },
+  {
+   "text": "of",
+   "start": 3.759,
+   "end": 3.911,
+   "spk": "N"
+  },
+  {
+   "text": "its",
+   "start": 3.911,
+   "end": 4.103,
+   "spk": "N"
+  },
+  {
+   "text": "calm.",
+   "start": 4.103,
+   "end": 4.37,
+   "spk": "N"
+  },
+  {
+   "text": "Old",
+   "start": 4.67,
+   "end": 4.861,
+   "spk": "N"
+  },
+  {
+   "text": "Tobi",
+   "start": 4.861,
+   "end": 5.091,
+   "spk": "N"
+  },
+  {
+   "text": "caught",
+   "start": 5.091,
+   "end": 5.396,
+   "spk": "N"
+  },
+  {
+   "text": "it",
+   "start": 5.396,
+   "end": 5.549,
+   "spk": "N"
+  },
+  {
+   "text": "on",
+   "start": 5.549,
+   "end": 5.702,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 5.702,
+   "end": 5.817,
+   "spk": "N"
+  },
+  {
+   "text": "Tuesday,",
+   "start": 5.817,
+   "end": 6.199,
+   "spk": "N"
+  },
+  {
+   "text": "and",
+   "start": 6.199,
+   "end": 6.39,
+   "spk": "N"
+  },
+  {
+   "text": "let",
+   "start": 6.39,
+   "end": 6.581,
+   "spk": "N"
+  },
+  {
+   "text": "it",
+   "start": 6.581,
+   "end": 6.734,
+   "spk": "N"
+  },
+  {
+   "text": "go",
+   "start": 6.734,
+   "end": 6.887,
+   "spk": "N"
+  },
+  {
+   "text": "for",
+   "start": 6.887,
+   "end": 7.078,
+   "spk": "N"
+  },
+  {
+   "text": "free.",
+   "start": 7.078,
+   "end": 7.345,
+   "spk": "N"
+  },
+  {
+   "text": "Thank",
+   "start": 7.545,
+   "end": 7.773,
+   "spk": "F"
+  },
+  {
+   "text": "you!",
+   "start": 7.773,
+   "end": 7.969,
+   "spk": "F"
+  },
+  {
+   "text": "Wish",
+   "start": 7.969,
+   "end": 8.164,
+   "spk": "F"
+  },
+  {
+   "text": "for",
+   "start": 8.164,
+   "end": 8.327,
+   "spk": "F"
+  },
+  {
+   "text": "anything!",
+   "start": 8.327,
+   "end": 8.686,
+   "spk": "F"
+  },
+  {
+   "text": "Tobi",
+   "start": 8.986,
+   "end": 9.24,
+   "spk": "N"
+  },
+  {
+   "text": "only",
+   "start": 9.24,
+   "end": 9.495,
+   "spk": "N"
+  },
+  {
+   "text": "wanted",
+   "start": 9.495,
+   "end": 9.834,
+   "spk": "N"
+  },
+  {
+   "text": "to",
+   "start": 9.834,
+   "end": 10.004,
+   "spk": "N"
+  },
+  {
+   "text": "go",
+   "start": 10.004,
+   "end": 10.173,
+   "spk": "N"
+  },
+  {
+   "text": "home.",
+   "start": 10.173,
+   "end": 10.47,
+   "spk": "N"
+  },
+  {
+   "text": "But",
+   "start": 10.47,
+   "end": 10.682,
+   "spk": "N"
+  },
+  {
+   "text": "his",
+   "start": 10.682,
+   "end": 10.895,
+   "spk": "N"
+  },
+  {
+   "text": "wife",
+   "start": 10.895,
+   "end": 11.149,
+   "spk": "N"
+  },
+  {
+   "text": "Greta",
+   "start": 11.149,
+   "end": 11.446,
+   "spk": "N"
+  },
+  {
+   "text": "had",
+   "start": 11.446,
+   "end": 11.658,
+   "spk": "N"
+  },
+  {
+   "text": "ideas.",
+   "start": 11.658,
+   "end": 11.997,
+   "spk": "N"
+  },
+  {
+   "text": "A",
+   "start": 12.197,
+   "end": 12.389,
+   "spk": "G"
+  },
+  {
+   "text": "bigger",
+   "start": 12.389,
+   "end": 12.899,
+   "spk": "G"
+  },
+  {
+   "text": "house!",
+   "start": 12.899,
+   "end": 13.41,
+   "spk": "G"
+  },
+  {
+   "text": "Poof.",
+   "start": 13.71,
+   "end": 13.976,
+   "spk": "N"
+  },
+  {
+   "text": "A",
+   "start": 13.976,
+   "end": 14.09,
+   "spk": "N"
+  },
+  {
+   "text": "big",
+   "start": 14.09,
+   "end": 14.28,
+   "spk": "N"
+  },
+  {
+   "text": "house.",
+   "start": 14.28,
+   "end": 14.584,
+   "spk": "N"
+  },
+  {
+   "text": "The",
+   "start": 14.584,
+   "end": 14.774,
+   "spk": "N"
+  },
+  {
+   "text": "waves",
+   "start": 14.774,
+   "end": 15.04,
+   "spk": "N"
+  },
+  {
+   "text": "grew",
+   "start": 15.04,
+   "end": 15.269,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 15.269,
+   "end": 15.383,
+   "spk": "N"
+  },
+  {
+   "text": "little",
+   "start": 15.383,
+   "end": 15.687,
+   "spk": "N"
+  },
+  {
+   "text": "taller.",
+   "start": 15.687,
+   "end": 16.029,
+   "spk": "N"
+  },
+  {
+   "text": "A",
+   "start": 16.379,
+   "end": 16.601,
+   "spk": "G"
+  },
+  {
+   "text": "palace!",
+   "start": 16.601,
+   "end": 17.268,
+   "spk": "G"
+  },
+  {
+   "text": "Poof.",
+   "start": 17.468,
+   "end": 17.764,
+   "spk": "N"
+  },
+  {
+   "text": "A",
+   "start": 17.764,
+   "end": 17.891,
+   "spk": "N"
+  },
+  {
+   "text": "palace.",
+   "start": 17.891,
+   "end": 18.272,
+   "spk": "N"
+  },
+  {
+   "text": "The",
+   "start": 18.272,
+   "end": 18.484,
+   "spk": "N"
+  },
+  {
+   "text": "sky",
+   "start": 18.484,
+   "end": 18.695,
+   "spk": "N"
+  },
+  {
+   "text": "turned",
+   "start": 18.695,
+   "end": 19.034,
+   "spk": "N"
+  },
+  {
+   "text": "grey.",
+   "start": 19.034,
+   "end": 19.33,
+   "spk": "N"
+  },
+  {
+   "text": "I",
+   "start": 19.68,
+   "end": 19.835,
+   "spk": "G"
+  },
+  {
+   "text": "want",
+   "start": 19.835,
+   "end": 20.145,
+   "spk": "G"
+  },
+  {
+   "text": "to",
+   "start": 20.145,
+   "end": 20.351,
+   "spk": "G"
+  },
+  {
+   "text": "control",
+   "start": 20.351,
+   "end": 20.816,
+   "spk": "G"
+  },
+  {
+   "text": "the",
+   "start": 20.816,
+   "end": 21.074,
+   "spk": "G"
+  },
+  {
+   "text": "sun!",
+   "start": 21.074,
+   "end": 21.383,
+   "spk": "G"
+  },
+  {
+   "text": "The",
+   "start": 21.583,
+   "end": 21.785,
+   "spk": "N"
+  },
+  {
+   "text": "sea",
+   "start": 21.785,
+   "end": 21.986,
+   "spk": "N"
+  },
+  {
+   "text": "roared.",
+   "start": 21.986,
+   "end": 22.349,
+   "spk": "N"
+  },
+  {
+   "text": "Lightning",
+   "start": 22.349,
+   "end": 22.792,
+   "spk": "N"
+  },
+  {
+   "text": "cracked.",
+   "start": 22.792,
+   "end": 23.195,
+   "spk": "N"
+  },
+  {
+   "text": "The",
+   "start": 23.195,
+   "end": 23.397,
+   "spk": "N"
+  },
+  {
+   "text": "palace",
+   "start": 23.397,
+   "end": 23.719,
+   "spk": "N"
+  },
+  {
+   "text": "began",
+   "start": 23.719,
+   "end": 24.001,
+   "spk": "N"
+  },
+  {
+   "text": "to",
+   "start": 24.001,
+   "end": 24.162,
+   "spk": "N"
+  },
+  {
+   "text": "slide",
+   "start": 24.162,
+   "end": 24.444,
+   "spk": "N"
+  },
+  {
+   "text": "into",
+   "start": 24.444,
+   "end": 24.686,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 24.686,
+   "end": 24.888,
+   "spk": "N"
+  },
+  {
+   "text": "water.",
+   "start": 24.888,
+   "end": 25.21,
+   "spk": "N"
+  },
+  {
+   "text": "And",
+   "start": 25.61,
+   "end": 25.807,
+   "spk": "N"
+  },
+  {
+   "text": "Greta",
+   "start": 25.807,
+   "end": 26.084,
+   "spk": "N"
+  },
+  {
+   "text": "finally",
+   "start": 26.084,
+   "end": 26.439,
+   "spk": "N"
+  },
+  {
+   "text": "looked",
+   "start": 26.439,
+   "end": 26.755,
+   "spk": "N"
+  },
+  {
+   "text": "out",
+   "start": 26.755,
+   "end": 26.952,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 26.952,
+   "end": 27.15,
+   "spk": "N"
+  },
+  {
+   "text": "window\u2026",
+   "start": 27.15,
+   "end": 27.505,
+   "spk": "N"
+  },
+  {
+   "text": "at",
+   "start": 27.505,
+   "end": 27.663,
+   "spk": "N"
+  },
+  {
+   "text": "Tobi,",
+   "start": 27.663,
+   "end": 27.94,
+   "spk": "N"
+  },
+  {
+   "text": "alone",
+   "start": 27.94,
+   "end": 28.216,
+   "spk": "N"
+  },
+  {
+   "text": "in",
+   "start": 28.216,
+   "end": 28.374,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 28.374,
+   "end": 28.571,
+   "spk": "N"
+  },
+  {
+   "text": "storm,",
+   "start": 28.571,
+   "end": 28.887,
+   "spk": "N"
+  },
+  {
+   "text": "holding",
+   "start": 28.887,
+   "end": 29.243,
+   "spk": "N"
+  },
+  {
+   "text": "on",
+   "start": 29.243,
+   "end": 29.4,
+   "spk": "N"
+  },
+  {
+   "text": "to",
+   "start": 29.4,
+   "end": 29.558,
+   "spk": "N"
+  },
+  {
+   "text": "their",
+   "start": 29.558,
+   "end": 29.835,
+   "spk": "N"
+  },
+  {
+   "text": "little",
+   "start": 29.835,
+   "end": 30.151,
+   "spk": "N"
+  },
+  {
+   "text": "old",
+   "start": 30.151,
+   "end": 30.348,
+   "spk": "N"
+  },
+  {
+   "text": "boat.",
+   "start": 30.348,
+   "end": 30.624,
+   "spk": "N"
+  },
+  {
+   "text": "I",
+   "start": 31.224,
+   "end": 31.399,
+   "spk": "G"
+  },
+  {
+   "text": "wish\u2026",
+   "start": 31.399,
+   "end": 31.806,
+   "spk": "G"
+  },
+  {
+   "text": "we",
+   "start": 31.806,
+   "end": 32.038,
+   "spk": "G"
+  },
+  {
+   "text": "were",
+   "start": 32.038,
+   "end": 32.387,
+   "spk": "G"
+  },
+  {
+   "text": "home.",
+   "start": 32.387,
+   "end": 32.794,
+   "spk": "G"
+  },
+  {
+   "text": "Poof.",
+   "start": 33.044,
+   "end": 33.348,
+   "spk": "N"
+  },
+  {
+   "text": "The",
+   "start": 33.348,
+   "end": 33.565,
+   "spk": "N"
+  },
+  {
+   "text": "tiny",
+   "start": 33.565,
+   "end": 33.826,
+   "spk": "N"
+  },
+  {
+   "text": "hut.",
+   "start": 33.826,
+   "end": 34.087,
+   "spk": "N"
+  },
+  {
+   "text": "The",
+   "start": 34.087,
+   "end": 34.304,
+   "spk": "N"
+  },
+  {
+   "text": "calm",
+   "start": 34.304,
+   "end": 34.565,
+   "spk": "N"
+  },
+  {
+   "text": "sea.",
+   "start": 34.565,
+   "end": 34.825,
+   "spk": "N"
+  },
+  {
+   "text": "Tobi,",
+   "start": 34.825,
+   "end": 35.13,
+   "spk": "N"
+  },
+  {
+   "text": "safe.",
+   "start": 35.13,
+   "end": 35.434,
+   "spk": "N"
+  },
+  {
+   "text": "Some",
+   "start": 35.934,
+   "end": 36.14,
+   "spk": "N"
+  },
+  {
+   "text": "wishes",
+   "start": 36.14,
+   "end": 36.415,
+   "spk": "N"
+  },
+  {
+   "text": "cost",
+   "start": 36.415,
+   "end": 36.621,
+   "spk": "N"
+  },
+  {
+   "text": "more",
+   "start": 36.621,
+   "end": 36.828,
+   "spk": "N"
+  },
+  {
+   "text": "than",
+   "start": 36.828,
+   "end": 37.034,
+   "spk": "N"
+  },
+  {
+   "text": "you",
+   "start": 37.034,
+   "end": 37.206,
+   "spk": "N"
+  },
+  {
+   "text": "can",
+   "start": 37.206,
+   "end": 37.378,
+   "spk": "N"
+  },
+  {
+   "text": "see.",
+   "start": 37.378,
+   "end": 37.584,
+   "spk": "N"
+  },
+  {
+   "text": "What",
+   "start": 37.834,
+   "end": 38.044,
+   "spk": "N"
+  },
+  {
+   "text": "would",
+   "start": 38.044,
+   "end": 38.29,
+   "spk": "N"
+  },
+  {
+   "text": "YOU",
+   "start": 38.29,
+   "end": 38.465,
+   "spk": "N"
+  },
+  {
+   "text": "never",
+   "start": 38.465,
+   "end": 38.711,
+   "spk": "N"
+  },
+  {
+   "text": "trade?",
+   "start": 38.711,
+   "end": 38.991,
+   "spk": "N"
+  }
+ ],
+ "vo": {
+  "hook": {
+   "file": "audio/hook.wav",
+   "start": 0.05,
+   "dur": 4.32,
+   "spk": "N",
+   "scene": 1,
+   "text": "In this world, a magic fish grants wishes... but every wish costs the sea a little of its calm."
+  },
+  "caught": {
+   "file": "audio/caught.wav",
+   "start": 4.67,
+   "dur": 2.675,
+   "spk": "N",
+   "scene": 2,
+   "text": "Old Tobi caught it on a Tuesday, and let it go for free."
+  },
+  "thanks": {
+   "file": "audio/thanks.wav",
+   "start": 7.545,
+   "dur": 1.141,
+   "spk": "F",
+   "scene": 2,
+   "text": "Thank you! Wish for anything!"
+  },
+  "home": {
+   "file": "audio/home.wav",
+   "start": 8.986,
+   "dur": 3.011,
+   "spk": "N",
+   "scene": 3,
+   "text": "Tobi only wanted to go home. But his wife Greta had ideas."
+  },
+  "bigger": {
+   "file": "audio/bigger.wav",
+   "start": 12.197,
+   "dur": 1.213,
+   "spk": "G",
+   "scene": 3,
+   "text": "A bigger house!"
+  },
+  "poof1": {
+   "file": "audio/poof1.wav",
+   "start": 13.71,
+   "dur": 2.319,
+   "spk": "N",
+   "scene": 4,
+   "text": "Poof. A big house. The waves grew a little taller."
+  },
+  "palace": {
+   "file": "audio/palace.wav",
+   "start": 16.379,
+   "dur": 0.889,
+   "spk": "G",
+   "scene": 5,
+   "text": "A palace!"
+  },
+  "poof2": {
+   "file": "audio/poof2.wav",
+   "start": 17.468,
+   "dur": 1.863,
+   "spk": "N",
+   "scene": 5,
+   "text": "Poof. A palace. The sky turned grey."
+  },
+  "sun": {
+   "file": "audio/sun.wav",
+   "start": 19.68,
+   "dur": 1.703,
+   "spk": "G",
+   "scene": 6,
+   "text": "I want to control the sun!"
+  },
+  "roared": {
+   "file": "audio/roared.wav",
+   "start": 21.583,
+   "dur": 3.627,
+   "spk": "N",
+   "scene": 6,
+   "text": "The sea roared. Lightning cracked. The palace began to slide into the water."
+  },
+  "window": {
+   "file": "audio/window.wav",
+   "start": 25.61,
+   "dur": 5.014,
+   "spk": "N",
+   "scene": 7,
+   "text": "And Greta finally looked out the window... at Tobi, alone in the storm, holding on to their little old boat."
+  },
+  "wish": {
+   "file": "audio/wish.wav",
+   "start": 31.224,
+   "dur": 1.57,
+   "spk": "G",
+   "scene": 8,
+   "text": "I wish... we were home."
+  },
+  "poof3": {
+   "file": "audio/poof3.wav",
+   "start": 33.044,
+   "dur": 2.39,
+   "spk": "N",
+   "scene": 8,
+   "text": "Poof. The tiny hut. The calm sea. Tobi, safe."
+  },
+  "cost": {
+   "file": "audio/cost.wav",
+   "start": 35.934,
+   "dur": 1.65,
+   "spk": "N",
+   "scene": 9,
+   "text": "Some wishes cost more than you can see."
+  },
+  "question": {
+   "file": "audio/question.wav",
+   "start": 37.834,
+   "dur": 1.158,
+   "spk": "N",
+   "scene": 9,
+   "text": "What would YOU never trade?"
+  }
+ },
+ "duration": 40.591
+}
