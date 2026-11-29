@@ -14,3 +14,6 @@ episodes/*/render*.log
 episodes/*/review/
 episodes/_*/rev.jpg
 episodes/_polishtest/audio
+episodes/*/encode.log
+episodes/*/rerender.log
+episodes/*/vo.log
