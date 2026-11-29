@@ -192,3 +192,37 @@ export function personalRain(o = {}) {
   };
   return g;
 }
+// ===== HORSE (blocky, rideable): horse(color, { mane, eyes, seed }) → group; update(t, pos, yaw, dist, mode: 'gallop'|'walk'|'stand'|'rear', k)
+// sizes fit adult avatars at scale ~0.6 (shoulder ≈ 3.1). Rider: put the avatar at g.userData.saddle (world pos via localToWorld) with legs spread.
+export function horse(color = 0x1a1414, o = {}) {
+  const g = new THREE.Group(); const m = M(color, { roughness: 0.55 }), mane = M(o.mane ?? 0x0a0808, { roughness: 0.9 }), hoof = M(0x2a2420, { roughness: 0.6 });
+  const body = new THREE.Group(); body.position.y = 2.6; g.add(body);
+  const torso = new THREE.Mesh(new THREE.BoxGeometry(1.2, 1.25, 3.2), m); body.add(torso);
+  const rump = new THREE.Mesh(new THREE.SphereGeometry(0.72, 16, 12), m); rump.scale.set(0.95, 0.95, 0.8); rump.position.set(0, 0.1, -1.35); body.add(rump);
+  const chest = new THREE.Mesh(new THREE.SphereGeometry(0.7, 16, 12), m); chest.scale.set(0.95, 0.95, 0.8); chest.position.set(0, 0.05, 1.35); body.add(chest);
+  const neck = new THREE.Group(); neck.position.set(0, 0.35, 1.5); neck.rotation.x = -0.7; body.add(neck);
+  const nk = new THREE.Mesh(new THREE.BoxGeometry(0.62, 1.7, 0.78), m); nk.position.y = 0.8; neck.add(nk);
+  const head = new THREE.Group(); head.position.set(0, 1.62, 0.05); head.rotation.x = 1.45; neck.add(head);
+  const hd = new THREE.Mesh(new THREE.BoxGeometry(0.55, 1.15, 0.62), m); hd.position.y = 0.5; head.add(hd);
+  const muz = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.36, 0.56), M(0x2a2222, { roughness: 0.7 })); muz.position.set(0, 1.0, -0.02); head.add(muz);
+  for (const s of [-1, 1]) { const ear = new THREE.Mesh(new THREE.ConeGeometry(0.1, 0.3, 4), m); ear.position.set(0.18 * s, -0.12, -0.12); ear.rotation.x = Math.PI; head.add(ear);
+    const eye = new THREE.Mesh(new THREE.SphereGeometry(0.07, 10, 8), o.eyes != null ? new THREE.MeshBasicMaterial({ color: o.eyes }) : M(0x0a0a0a, { roughness: 0.2 })); eye.position.set(0.29 * s, 0.35, -0.12); head.add(eye); }
+  for (let i = 0; i < 7; i++) { const mn = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.36, 0.3), mane); mn.position.set(0, 0.25 + i * 0.22, -0.42); mn.rotation.x = 0.25; neck.add(mn); }
+  const tail = new THREE.Group(); tail.position.set(0, 0.35, -1.85); body.add(tail); for (let i = 0; i < 4; i++) { const tp = new THREE.Mesh(new THREE.BoxGeometry(0.22 - i * 0.02, 0.5, 0.22), mane); tp.position.set(0, -0.2 - i * 0.42, -0.12 - i * 0.12); tp.rotation.x = 0.25; tail.add(tp); }
+  const legs = []; for (const [x, z] of [[-0.38, 1.2], [0.38, 1.2], [-0.38, -1.2], [0.38, -1.2]]) { const p = new THREE.Group(); p.position.set(x, 2.15, z); g.add(p);
+    const up = new THREE.Mesh(new THREE.BoxGeometry(0.32, 1.1, 0.36), m); up.position.y = -0.55; p.add(up); const kn = new THREE.Group(); kn.position.y = -1.1; p.add(kn);
+    const lo = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.95, 0.26), m); lo.position.y = -0.48; kn.add(lo); const hf = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.15, 0.34), hoof); hf.position.y = -0.98; kn.add(hf); legs.push({ p, kn }); }
+  const saddle = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.16, 1.1), M(o.saddle ?? 0x3a1a10, { roughness: 0.6 })); saddle.position.set(0, 0.7, 0.2); body.add(saddle);
+  g.userData.saddle = new THREE.Vector3(0, 3.38, 0.2); g.userData.head = head; g.userData.body = body;
+  g.traverse(c => { if (c.isMesh) { c.castShadow = true; c.receiveShadow = true; } });
+  g.userData.update = (t, pos, yaw, dist = 0, mode = 'gallop', k = 1) => {
+    if (pos) g.position.copy(pos); if (yaw != null) g.rotation.y = yaw; const seed = o.seed ?? 0;
+    if (mode === 'gallop' || mode === 'walk') { const ph = dist / (mode === 'gallop' ? 3.6 : 2.4) * Math.PI * 2, A = mode === 'gallop' ? 0.75 : 0.35;
+      legs.forEach((l, i) => { const off = mode === 'gallop' ? [0, 0.4, 2.6, 3.0][i] : [0, Math.PI, Math.PI * 1.5, Math.PI * 0.5][i]; const s = Math.sin(ph + off); l.p.rotation.x = s * A; l.kn.rotation.x = Math.max(0, -Math.cos(ph + off)) * A * 1.2; });
+      body.position.y = 2.6 + (mode === 'gallop' ? Math.abs(Math.sin(ph)) * 0.22 : Math.abs(Math.sin(ph * 2)) * 0.05); body.rotation.x = mode === 'gallop' ? Math.sin(ph) * 0.06 : 0; neck.rotation.x = -0.7 + Math.sin(ph) * (mode === 'gallop' ? 0.12 : 0.05); tail.rotation.x = 0.5 + Math.sin(ph) * 0.2; }
+    else if (mode === 'rear') { const r = k; body.rotation.x = -0.75 * r; body.position.y = 2.6 + r * 0.9; legs[0].p.rotation.x = legs[1].p.rotation.x = -1.4 * r; legs[0].kn.rotation.x = legs[1].kn.rotation.x = 1.6 * r; legs[2].p.rotation.x = legs[3].p.rotation.x = 0.5 * r; neck.rotation.x = -0.7 - 0.3 * r; }
+    else { legs.forEach(l => { l.p.rotation.x = 0; l.kn.rotation.x = 0; }); body.position.y = 2.6 + Math.sin(t * 1.4 + seed) * 0.02; body.rotation.x = 0; neck.rotation.x = -0.7 + Math.sin(t * 0.9 + seed) * 0.06; tail.rotation.x = 0.35 + Math.sin(t * 1.7) * 0.08; }
+    head.rotation.z = Math.sin(t * 0.7 + seed) * 0.05;
+  };
+  g.userData.update(0, null, null, 0, 'stand'); return g;
+}

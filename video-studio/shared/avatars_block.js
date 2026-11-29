@@ -148,6 +148,7 @@ export function makeBlockAvatar(o) {
   if (o.prop) addProp(P.armR, o.prop);
   addEarsAndSoles(P, o);
   if (o.animal) addAnimal(P, o);
+  if (o.elfEars) for (const sx of [-1, 1]) { const e = new THREE.Mesh(new THREE.ConeGeometry(0.14, 0.55, 6), M(o.skin, { roughness: 0.55 })); e.position.set(0.72 * sx, 0.05, 0); e.rotation.z = -sx * 1.25; P.head.add(e); }
   if (o.cape != null) addCape(body, o.cape);
   g.traverse(m => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
   return g;
@@ -170,7 +171,7 @@ function addHairBlocky(head, o) {
 // ears (skin) + inner shade; shoe soles with a light rim and toe cap (fine details)
 function addEarsAndSoles(P, o) {
   const skin = M(o.skin, { roughness: 0.55 }), inner = M(shade(o.skin, 0.78), { roughness: 0.6 });
-  if (!o.animal && !(o.hair && ['long', 'bob'].includes(o.hair.style))) for (const s of [-1, 1]) { const e = new THREE.Mesh(rbox(0.12, 0.32, 0.24, 0.05), skin); e.position.set(0.66 * s, -0.04, 0.02); e.castShadow = true; P.head.add(e); const ie = new THREE.Mesh(rbox(0.04, 0.18, 0.12, 0.02), inner); ie.position.set(0.72 * s, -0.04, 0.03); P.head.add(ie); }
+  if (!o.animal && !o.elfEars && !(o.hair && ['long', 'bob'].includes(o.hair.style))) for (const s of [-1, 1]) { const e = new THREE.Mesh(rbox(0.12, 0.32, 0.24, 0.05), skin); e.position.set(0.66 * s, -0.04, 0.02); e.castShadow = true; P.head.add(e); const ie = new THREE.Mesh(rbox(0.04, 0.18, 0.12, 0.02), inner); ie.position.set(0.72 * s, -0.04, 0.03); P.head.add(ie); }
   const soleC = o.sole ?? (o.boots ? 0x2a1a10 : 0xf2f0ea), shoeC = o.shoes ?? 0x2a2a2a;
   for (const L of [P.legL, P.legR]) { const sole = new THREE.Mesh(rbox(1.04, 0.14, 1.12, 0.05), M(soleC, { roughness: 0.7 })); sole.position.set(0, -1.95, 0.04); L.add(sole);
     const toe = new THREE.Mesh(rbox(0.9, 0.22, 0.2, 0.06), M(shade(shoeC, 1.25), { roughness: 0.5 })); toe.position.set(0, -1.8, 0.52); L.add(toe);
@@ -205,6 +206,7 @@ function addCape(body, c) { const m = M(c, { roughness: 0.85, side: THREE.Double
   const clasp = new THREE.Mesh(new THREE.SphereGeometry(0.1, 10, 8), GOLD()); clasp.position.set(0, 1.95, 0.56); body.add(clasp); }
 function addHat(head, o) {
   const k = o.hat; if (!k) return; const c = o.hatColor ?? 0x222222;
+  if (k === 'pointy') { const m = M(c, { roughness: 0.8 }); const cone = new THREE.Mesh(new THREE.ConeGeometry(0.72, 1.5, 24), m); cone.position.set(0, 1.3, -0.08); cone.rotation.x = -0.18; head.add(cone); const band = new THREE.Mesh(new THREE.CylinderGeometry(0.74, 0.74, 0.16, 24), M(shade(c, 0.7))); band.position.y = 0.6; head.add(band); const pom = new THREE.Mesh(new THREE.SphereGeometry(0.16, 12, 10), M(0xffffff, { roughness: 0.9 })); pom.position.set(0, 2.0, -0.28); head.add(pom); return; }
   if (k === 'hood') { const m = M(c, { roughness: 0.85, side: THREE.DoubleSide }); const h = new THREE.Mesh(new THREE.SphereGeometry(0.86, 28, 18, Math.PI * 0.72, Math.PI * 1.56, 0, Math.PI * 0.78), m); h.position.set(0, 0.08, -0.06); h.scale.set(1, 1.05, 1.08); head.add(h);
     const rim = new THREE.Mesh(new THREE.TorusGeometry(0.8, 0.07, 8, 32, Math.PI * 1.3), M(shade(c, 0.8))); rim.position.set(0, 0.05, 0.42); rim.rotation.z = -Math.PI * 0.15; head.add(rim); return; }
   if (k === 'tophat') { const gm = GOLD(); const brim = new THREE.Mesh(new THREE.CylinderGeometry(1.05, 1.05, 0.08, 40), gm); brim.position.y = 0.66; head.add(brim); const crown = new THREE.Mesh(new THREE.CylinderGeometry(0.66, 0.7, 1.15, 40), gm); crown.position.y = 1.26; head.add(crown); const band = new THREE.Mesh(new THREE.CylinderGeometry(0.71, 0.71, 0.2, 40), M(0x2a1a0a)); band.position.y = 0.82; head.add(band); const top = new THREE.Mesh(new THREE.CylinderGeometry(0.66, 0.66, 0.04, 40), gm); top.position.y = 1.84; head.add(top); }

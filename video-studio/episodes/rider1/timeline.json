@@ -1,0 +1,1115 @@
+{
+ "scenes": [
+  {
+   "id": 1,
+   "start": 0.0,
+   "end": 2.999
+  },
+  {
+   "id": 2,
+   "start": 2.999,
+   "end": 7.449
+  },
+  {
+   "id": 3,
+   "start": 7.449,
+   "end": 10.794
+  },
+  {
+   "id": 4,
+   "start": 10.794,
+   "end": 13.737
+  },
+  {
+   "id": 5,
+   "start": 13.737,
+   "end": 18.347
+  },
+  {
+   "id": 6,
+   "start": 18.347,
+   "end": 21.441
+  },
+  {
+   "id": 7,
+   "start": 21.441,
+   "end": 34.215
+  },
+  {
+   "id": 8,
+   "start": 34.215,
+   "end": 39.334
+  },
+  {
+   "id": 9,
+   "start": 39.334,
+   "end": 43.86
+  },
+  {
+   "id": 10,
+   "start": 43.86,
+   "end": 49.326
+  }
+ ],
+ "captions": [
+  {
+   "text": "In",
+   "start": 0.05,
+   "end": 0.192,
+   "spk": "N"
+  },
+  {
+   "text": "this",
+   "start": 0.192,
+   "end": 0.404,
+   "spk": "N"
+  },
+  {
+   "text": "town,",
+   "start": 0.404,
+   "end": 0.652,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 0.652,
+   "end": 0.759,
+   "spk": "N"
+  },
+  {
+   "text": "headless",
+   "start": 0.759,
+   "end": 1.113,
+   "spk": "N"
+  },
+  {
+   "text": "rider",
+   "start": 1.113,
+   "end": 1.361,
+   "spk": "N"
+  },
+  {
+   "text": "comes",
+   "start": 1.361,
+   "end": 1.609,
+   "spk": "N"
+  },
+  {
+   "text": "through",
+   "start": 1.609,
+   "end": 1.928,
+   "spk": "N"
+  },
+  {
+   "text": "every",
+   "start": 1.928,
+   "end": 2.176,
+   "spk": "N"
+  },
+  {
+   "text": "Halloween",
+   "start": 2.176,
+   "end": 2.566,
+   "spk": "N"
+  },
+  {
+   "text": "night.",
+   "start": 2.566,
+   "end": 2.849,
+   "spk": "N"
+  },
+  {
+   "text": "Everyone",
+   "start": 3.149,
+   "end": 3.572,
+   "spk": "N"
+  },
+  {
+   "text": "locks",
+   "start": 3.572,
+   "end": 3.868,
+   "spk": "N"
+  },
+  {
+   "text": "their",
+   "start": 3.868,
+   "end": 4.164,
+   "spk": "N"
+  },
+  {
+   "text": "doors.",
+   "start": 4.164,
+   "end": 4.502,
+   "spk": "N"
+  },
+  {
+   "text": "Everyone",
+   "start": 4.502,
+   "end": 4.925,
+   "spk": "N"
+  },
+  {
+   "text": "hides.",
+   "start": 4.925,
+   "end": 5.263,
+   "spk": "N"
+  },
+  {
+   "text": "Because",
+   "start": 5.413,
+   "end": 5.759,
+   "spk": "N"
+  },
+  {
+   "text": "every",
+   "start": 5.759,
+   "end": 6.029,
+   "spk": "N"
+  },
+  {
+   "text": "year\u2026",
+   "start": 6.029,
+   "end": 6.298,
+   "spk": "N"
+  },
+  {
+   "text": "he",
+   "start": 6.298,
+   "end": 6.452,
+   "spk": "N"
+  },
+  {
+   "text": "takes",
+   "start": 6.452,
+   "end": 6.722,
+   "spk": "N"
+  },
+  {
+   "text": "things",
+   "start": 6.722,
+   "end": 7.03,
+   "spk": "N"
+  },
+  {
+   "text": "back.",
+   "start": 7.03,
+   "end": 7.299,
+   "spk": "N"
+  },
+  {
+   "text": "Last",
+   "start": 7.599,
+   "end": 7.83,
+   "spk": "N"
+  },
+  {
+   "text": "year,",
+   "start": 7.83,
+   "end": 8.1,
+   "spk": "N"
+  },
+  {
+   "text": "Mr.",
+   "start": 8.1,
+   "end": 8.293,
+   "spk": "N"
+  },
+  {
+   "text": "Pell's",
+   "start": 8.293,
+   "end": 8.601,
+   "spk": "N"
+  },
+  {
+   "text": "old",
+   "start": 8.601,
+   "end": 8.794,
+   "spk": "N"
+  },
+  {
+   "text": "trumpet.",
+   "start": 8.794,
+   "end": 9.179,
+   "spk": "N"
+  },
+  {
+   "text": "The",
+   "start": 9.179,
+   "end": 9.372,
+   "spk": "N"
+  },
+  {
+   "text": "year",
+   "start": 9.372,
+   "end": 9.603,
+   "spk": "N"
+  },
+  {
+   "text": "before,",
+   "start": 9.603,
+   "end": 9.95,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 9.95,
+   "end": 10.066,
+   "spk": "N"
+  },
+  {
+   "text": "whole",
+   "start": 10.066,
+   "end": 10.335,
+   "spk": "N"
+  },
+  {
+   "text": "swing.",
+   "start": 10.335,
+   "end": 10.644,
+   "spk": "N"
+  },
+  {
+   "text": "But",
+   "start": 10.944,
+   "end": 11.141,
+   "spk": "N"
+  },
+  {
+   "text": "Kai",
+   "start": 11.141,
+   "end": 11.338,
+   "spk": "N"
+  },
+  {
+   "text": "is",
+   "start": 11.338,
+   "end": 11.496,
+   "spk": "N"
+  },
+  {
+   "text": "new",
+   "start": 11.496,
+   "end": 11.693,
+   "spk": "N"
+  },
+  {
+   "text": "in",
+   "start": 11.693,
+   "end": 11.851,
+   "spk": "N"
+  },
+  {
+   "text": "town.",
+   "start": 11.851,
+   "end": 12.127,
+   "spk": "N"
+  },
+  {
+   "text": "And",
+   "start": 12.127,
+   "end": 12.324,
+   "spk": "N"
+  },
+  {
+   "text": "nobody",
+   "start": 12.324,
+   "end": 12.64,
+   "spk": "N"
+  },
+  {
+   "text": "told",
+   "start": 12.64,
+   "end": 12.877,
+   "spk": "N"
+  },
+  {
+   "text": "him",
+   "start": 12.877,
+   "end": 13.074,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 13.074,
+   "end": 13.271,
+   "spk": "N"
+  },
+  {
+   "text": "rules.",
+   "start": 13.271,
+   "end": 13.587,
+   "spk": "N"
+  },
+  {
+   "text": "So",
+   "start": 13.887,
+   "end": 14.037,
+   "spk": "N"
+  },
+  {
+   "text": "when",
+   "start": 14.037,
+   "end": 14.264,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 14.264,
+   "end": 14.452,
+   "spk": "N"
+  },
+  {
+   "text": "bells",
+   "start": 14.452,
+   "end": 14.716,
+   "spk": "N"
+  },
+  {
+   "text": "ring",
+   "start": 14.716,
+   "end": 14.942,
+   "spk": "N"
+  },
+  {
+   "text": "at",
+   "start": 14.942,
+   "end": 15.093,
+   "spk": "N"
+  },
+  {
+   "text": "midnight,",
+   "start": 15.093,
+   "end": 15.507,
+   "spk": "N"
+  },
+  {
+   "text": "Kai",
+   "start": 15.507,
+   "end": 15.696,
+   "spk": "N"
+  },
+  {
+   "text": "is",
+   "start": 15.696,
+   "end": 15.847,
+   "spk": "N"
+  },
+  {
+   "text": "still",
+   "start": 15.847,
+   "end": 16.11,
+   "spk": "N"
+  },
+  {
+   "text": "outside\u2026",
+   "start": 16.11,
+   "end": 16.487,
+   "spk": "N"
+  },
+  {
+   "text": "looking",
+   "start": 16.637,
+   "end": 16.98,
+   "spk": "N"
+  },
+  {
+   "text": "for",
+   "start": 16.98,
+   "end": 17.17,
+   "spk": "N"
+  },
+  {
+   "text": "his",
+   "start": 17.17,
+   "end": 17.36,
+   "spk": "N"
+  },
+  {
+   "text": "lost",
+   "start": 17.36,
+   "end": 17.588,
+   "spk": "N"
+  },
+  {
+   "text": "dog,",
+   "start": 17.588,
+   "end": 17.817,
+   "spk": "N"
+  },
+  {
+   "text": "Biscuit.",
+   "start": 17.817,
+   "end": 18.197,
+   "spk": "N"
+  },
+  {
+   "text": "Then",
+   "start": 18.497,
+   "end": 18.701,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 18.701,
+   "end": 18.871,
+   "spk": "N"
+  },
+  {
+   "text": "ground",
+   "start": 18.871,
+   "end": 19.142,
+   "spk": "N"
+  },
+  {
+   "text": "starts",
+   "start": 19.142,
+   "end": 19.414,
+   "spk": "N"
+  },
+  {
+   "text": "to",
+   "start": 19.414,
+   "end": 19.55,
+   "spk": "N"
+  },
+  {
+   "text": "shake.",
+   "start": 19.55,
+   "end": 19.822,
+   "spk": "N"
+  },
+  {
+   "text": "W-who",
+   "start": 20.122,
+   "end": 20.557,
+   "spk": "K"
+  },
+  {
+   "text": "are",
+   "start": 20.557,
+   "end": 20.868,
+   "spk": "K"
+  },
+  {
+   "text": "you?",
+   "start": 20.868,
+   "end": 21.241,
+   "spk": "K"
+  },
+  {
+   "text": "The",
+   "start": 21.641,
+   "end": 21.849,
+   "spk": "N"
+  },
+  {
+   "text": "rider",
+   "start": 21.849,
+   "end": 22.139,
+   "spk": "N"
+  },
+  {
+   "text": "opens",
+   "start": 22.139,
+   "end": 22.43,
+   "spk": "N"
+  },
+  {
+   "text": "his",
+   "start": 22.43,
+   "end": 22.637,
+   "spk": "N"
+  },
+  {
+   "text": "sack.",
+   "start": 22.637,
+   "end": 22.927,
+   "spk": "N"
+  },
+  {
+   "text": "Trumpets.",
+   "start": 22.927,
+   "end": 23.384,
+   "spk": "N"
+  },
+  {
+   "text": "Teddy",
+   "start": 23.384,
+   "end": 23.674,
+   "spk": "N"
+  },
+  {
+   "text": "bears.",
+   "start": 23.674,
+   "end": 24.006,
+   "spk": "N"
+  },
+  {
+   "text": "Kites.",
+   "start": 24.006,
+   "end": 24.338,
+   "spk": "N"
+  },
+  {
+   "text": "Hundreds",
+   "start": 24.338,
+   "end": 24.753,
+   "spk": "N"
+  },
+  {
+   "text": "of",
+   "start": 24.753,
+   "end": 24.919,
+   "spk": "N"
+  },
+  {
+   "text": "lost",
+   "start": 24.919,
+   "end": 25.168,
+   "spk": "N"
+  },
+  {
+   "text": "things.",
+   "start": 25.168,
+   "end": 25.541,
+   "spk": "N"
+  },
+  {
+   "text": "Every",
+   "start": 25.841,
+   "end": 26.373,
+   "spk": "H"
+  },
+  {
+   "text": "lost",
+   "start": 26.373,
+   "end": 26.829,
+   "spk": "H"
+  },
+  {
+   "text": "thing",
+   "start": 26.829,
+   "end": 27.362,
+   "spk": "H"
+  },
+  {
+   "text": "in",
+   "start": 27.362,
+   "end": 27.666,
+   "spk": "H"
+  },
+  {
+   "text": "this",
+   "start": 27.666,
+   "end": 28.122,
+   "spk": "H"
+  },
+  {
+   "text": "town",
+   "start": 28.122,
+   "end": 28.578,
+   "spk": "H"
+  },
+  {
+   "text": "comes",
+   "start": 28.578,
+   "end": 29.111,
+   "spk": "H"
+  },
+  {
+   "text": "to",
+   "start": 29.111,
+   "end": 29.415,
+   "spk": "H"
+  },
+  {
+   "text": "me.",
+   "start": 29.415,
+   "end": 29.795,
+   "spk": "H"
+  },
+  {
+   "text": "I",
+   "start": 30.045,
+   "end": 30.27,
+   "spk": "H"
+  },
+  {
+   "text": "only",
+   "start": 30.27,
+   "end": 30.719,
+   "spk": "H"
+  },
+  {
+   "text": "keep",
+   "start": 30.719,
+   "end": 31.168,
+   "spk": "H"
+  },
+  {
+   "text": "what",
+   "start": 31.168,
+   "end": 31.618,
+   "spk": "H"
+  },
+  {
+   "text": "people",
+   "start": 31.618,
+   "end": 32.217,
+   "spk": "H"
+  },
+  {
+   "text": "stopped",
+   "start": 32.217,
+   "end": 32.891,
+   "spk": "H"
+  },
+  {
+   "text": "looking",
+   "start": 32.891,
+   "end": 33.565,
+   "spk": "H"
+  },
+  {
+   "text": "for.",
+   "start": 33.565,
+   "end": 34.014,
+   "spk": "H"
+  },
+  {
+   "text": "Then",
+   "start": 34.465,
+   "end": 34.65,
+   "spk": "K"
+  },
+  {
+   "text": "you",
+   "start": 34.65,
+   "end": 34.804,
+   "spk": "K"
+  },
+  {
+   "text": "can't",
+   "start": 34.804,
+   "end": 35.02,
+   "spk": "K"
+  },
+  {
+   "text": "keep",
+   "start": 35.02,
+   "end": 35.205,
+   "spk": "K"
+  },
+  {
+   "text": "my",
+   "start": 35.205,
+   "end": 35.328,
+   "spk": "K"
+  },
+  {
+   "text": "dog.",
+   "start": 35.328,
+   "end": 35.513,
+   "spk": "K"
+  },
+  {
+   "text": "I",
+   "start": 35.513,
+   "end": 35.606,
+   "spk": "K"
+  },
+  {
+   "text": "never",
+   "start": 35.606,
+   "end": 35.822,
+   "spk": "K"
+  },
+  {
+   "text": "stopped",
+   "start": 35.822,
+   "end": 36.099,
+   "spk": "K"
+  },
+  {
+   "text": "looking.",
+   "start": 36.099,
+   "end": 36.408,
+   "spk": "K"
+  },
+  {
+   "text": "The",
+   "start": 36.808,
+   "end": 36.988,
+   "spk": "N"
+  },
+  {
+   "text": "rider",
+   "start": 36.988,
+   "end": 37.241,
+   "spk": "N"
+  },
+  {
+   "text": "is",
+   "start": 37.241,
+   "end": 37.386,
+   "spk": "N"
+  },
+  {
+   "text": "quiet.",
+   "start": 37.386,
+   "end": 37.675,
+   "spk": "N"
+  },
+  {
+   "text": "Then",
+   "start": 37.675,
+   "end": 37.892,
+   "spk": "N"
+  },
+  {
+   "text": "he",
+   "start": 37.892,
+   "end": 38.036,
+   "spk": "N"
+  },
+  {
+   "text": "whistles.",
+   "start": 38.036,
+   "end": 38.434,
+   "spk": "N"
+  },
+  {
+   "text": "The",
+   "start": 39.534,
+   "end": 39.725,
+   "spk": "N"
+  },
+  {
+   "text": "next",
+   "start": 39.725,
+   "end": 39.955,
+   "spk": "N"
+  },
+  {
+   "text": "morning,",
+   "start": 39.955,
+   "end": 40.339,
+   "spk": "N"
+  },
+  {
+   "text": "Mr.",
+   "start": 40.339,
+   "end": 40.531,
+   "spk": "N"
+  },
+  {
+   "text": "Pell",
+   "start": 40.531,
+   "end": 40.761,
+   "spk": "N"
+  },
+  {
+   "text": "finds",
+   "start": 40.761,
+   "end": 41.029,
+   "spk": "N"
+  },
+  {
+   "text": "his",
+   "start": 41.029,
+   "end": 41.221,
+   "spk": "N"
+  },
+  {
+   "text": "trumpet",
+   "start": 41.221,
+   "end": 41.566,
+   "spk": "N"
+  },
+  {
+   "text": "on",
+   "start": 41.566,
+   "end": 41.72,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 41.72,
+   "end": 41.911,
+   "spk": "N"
+  },
+  {
+   "text": "doorstep.",
+   "start": 41.911,
+   "end": 42.333,
+   "spk": "N"
+  },
+  {
+   "text": "With",
+   "start": 42.483,
+   "end": 42.704,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 42.704,
+   "end": 42.814,
+   "spk": "N"
+  },
+  {
+   "text": "note.",
+   "start": 42.814,
+   "end": 43.072,
+   "spk": "N"
+  },
+  {
+   "text": "Keep",
+   "start": 43.072,
+   "end": 43.292,
+   "spk": "N"
+  },
+  {
+   "text": "looking.",
+   "start": 43.292,
+   "end": 43.66,
+   "spk": "N"
+  },
+  {
+   "text": "Some",
+   "start": 44.11,
+   "end": 44.327,
+   "spk": "N"
+  },
+  {
+   "text": "things",
+   "start": 44.327,
+   "end": 44.615,
+   "spk": "N"
+  },
+  {
+   "text": "are",
+   "start": 44.615,
+   "end": 44.796,
+   "spk": "N"
+  },
+  {
+   "text": "only",
+   "start": 44.796,
+   "end": 45.012,
+   "spk": "N"
+  },
+  {
+   "text": "lost\u2026",
+   "start": 45.012,
+   "end": 45.265,
+   "spk": "N"
+  },
+  {
+   "text": "when",
+   "start": 45.265,
+   "end": 45.482,
+   "spk": "N"
+  },
+  {
+   "text": "you",
+   "start": 45.482,
+   "end": 45.662,
+   "spk": "N"
+  },
+  {
+   "text": "stop",
+   "start": 45.662,
+   "end": 45.879,
+   "spk": "N"
+  },
+  {
+   "text": "looking.",
+   "start": 45.879,
+   "end": 46.24,
+   "spk": "N"
+  },
+  {
+   "text": "What",
+   "start": 46.49,
+   "end": 46.69,
+   "spk": "N"
+  },
+  {
+   "text": "did",
+   "start": 46.69,
+   "end": 46.857,
+   "spk": "N"
+  },
+  {
+   "text": "YOU",
+   "start": 46.857,
+   "end": 47.024,
+   "spk": "N"
+  },
+  {
+   "text": "stop",
+   "start": 47.024,
+   "end": 47.225,
+   "spk": "N"
+  },
+  {
+   "text": "looking",
+   "start": 47.225,
+   "end": 47.526,
+   "spk": "N"
+  },
+  {
+   "text": "for?",
+   "start": 47.526,
+   "end": 47.726,
+   "spk": "N"
+  }
+ ],
+ "vo": {
+  "hook": {
+   "file": "audio/hook.wav",
+   "start": 0.05,
+   "dur": 2.799,
+   "spk": "N",
+   "scene": 1,
+   "text": "In this town, a headless rider comes through every Halloween night."
+  },
+  "lock": {
+   "file": "audio/lock.wav",
+   "start": 3.149,
+   "dur": 2.114,
+   "spk": "N",
+   "scene": 2,
+   "text": "Everyone locks their doors. Everyone hides."
+  },
+  "takes": {
+   "file": "audio/takes.wav",
+   "start": 5.413,
+   "dur": 1.886,
+   "spk": "N",
+   "scene": 2,
+   "text": "Because every year... he takes things back."
+  },
+  "last": {
+   "file": "audio/last.wav",
+   "start": 7.599,
+   "dur": 3.045,
+   "spk": "N",
+   "scene": 3,
+   "text": "Last year, Mr. Pell's old trumpet. The year before, a whole swing."
+  },
+  "kai": {
+   "file": "audio/kai.wav",
+   "start": 10.944,
+   "dur": 2.643,
+   "spk": "N",
+   "scene": 4,
+   "text": "But Kai is new in town. And nobody told him the rules."
+  },
+  "bells": {
+   "file": "audio/bells.wav",
+   "start": 13.887,
+   "dur": 2.601,
+   "spk": "N",
+   "scene": 5,
+   "text": "So when the bells ring at midnight, Kai is still outside..."
+  },
+  "dog": {
+   "file": "audio/dog.wav",
+   "start": 16.637,
+   "dur": 1.56,
+   "spk": "N",
+   "scene": 5,
+   "text": "looking for his lost dog, Biscuit."
+  },
+  "shake": {
+   "file": "audio/shake.wav",
+   "start": 18.497,
+   "dur": 1.325,
+   "spk": "N",
+   "scene": 6,
+   "text": "Then the ground starts to shake."
+  },
+  "who": {
+   "file": "audio/who.wav",
+   "start": 20.122,
+   "dur": 1.119,
+   "spk": "K",
+   "scene": 6,
+   "text": "W-who are you?"
+  },
+  "sack": {
+   "file": "audio/sack.wav",
+   "start": 21.641,
+   "dur": 3.9,
+   "spk": "N",
+   "scene": 7,
+   "text": "The rider opens his sack. Trumpets. Teddy bears. Kites. Hundreds of lost things."
+  },
+  "every": {
+   "file": "audio/every.wav",
+   "start": 25.841,
+   "dur": 3.954,
+   "spk": "H",
+   "scene": 7,
+   "text": "Every lost thing in this town comes to me."
+  },
+  "only": {
+   "file": "audio/only.wav",
+   "start": 30.045,
+   "dur": 3.97,
+   "spk": "H",
+   "scene": 7,
+   "text": "I only keep what people stopped looking for."
+  },
+  "still": {
+   "file": "audio/still.wav",
+   "start": 34.465,
+   "dur": 1.943,
+   "spk": "K",
+   "scene": 8,
+   "text": "Then you can't keep my dog. I never stopped looking."
+  },
+  "whistle": {
+   "file": "audio/whistle.wav",
+   "start": 36.808,
+   "dur": 1.626,
+   "spk": "N",
+   "scene": 8,
+   "text": "The rider is quiet. Then he whistles."
+  },
+  "morning": {
+   "file": "audio/morning.wav",
+   "start": 39.534,
+   "dur": 2.8,
+   "spk": "N",
+   "scene": 9,
+   "text": "The next morning, Mr. Pell finds his trumpet on the doorstep."
+  },
+  "note": {
+   "file": "audio/note.wav",
+   "start": 42.483,
+   "dur": 1.177,
+   "spk": "N",
+   "scene": 9,
+   "text": "With a note. Keep looking."
+  },
+  "lost": {
+   "file": "audio/lost.wav",
+   "start": 44.11,
+   "dur": 2.129,
+   "spk": "N",
+   "scene": 10,
+   "text": "Some things are only lost... when you stop looking."
+  },
+  "question": {
+   "file": "audio/question.wav",
+   "start": 46.49,
+   "dur": 1.237,
+   "spk": "N",
+   "scene": 10,
+   "text": "What did YOU stop looking for?"
+  }
+ },
+ "duration": 49.326
+}

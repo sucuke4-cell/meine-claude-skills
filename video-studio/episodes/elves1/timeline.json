@@ -1,0 +1,1246 @@
+{
+ "scenes": [
+  {
+   "id": 1,
+   "start": 0.0,
+   "end": 3.661
+  },
+  {
+   "id": 2,
+   "start": 3.661,
+   "end": 7.7
+  },
+  {
+   "id": 3,
+   "start": 7.7,
+   "end": 10.807
+  },
+  {
+   "id": 4,
+   "start": 10.807,
+   "end": 15.54
+  },
+  {
+   "id": 5,
+   "start": 15.54,
+   "end": 23.32
+  },
+  {
+   "id": 6,
+   "start": 23.32,
+   "end": 26.022
+  },
+  {
+   "id": 7,
+   "start": 26.022,
+   "end": 30.986
+  },
+  {
+   "id": 8,
+   "start": 30.986,
+   "end": 34.017
+  },
+  {
+   "id": 9,
+   "start": 34.017,
+   "end": 38.364
+  },
+  {
+   "id": 10,
+   "start": 38.364,
+   "end": 43.183
+  },
+  {
+   "id": 11,
+   "start": 43.183,
+   "end": 47.833
+  }
+ ],
+ "captions": [
+  {
+   "text": "In",
+   "start": 0.05,
+   "end": 0.204,
+   "spk": "N"
+  },
+  {
+   "text": "this",
+   "start": 0.204,
+   "end": 0.435,
+   "spk": "N"
+  },
+  {
+   "text": "world,",
+   "start": 0.435,
+   "end": 0.742,
+   "spk": "N"
+  },
+  {
+   "text": "tiny",
+   "start": 0.742,
+   "end": 0.973,
+   "spk": "N"
+  },
+  {
+   "text": "elves",
+   "start": 0.973,
+   "end": 1.242,
+   "spk": "N"
+  },
+  {
+   "text": "make",
+   "start": 1.242,
+   "end": 1.473,
+   "spk": "N"
+  },
+  {
+   "text": "shoes",
+   "start": 1.473,
+   "end": 1.742,
+   "spk": "N"
+  },
+  {
+   "text": "at",
+   "start": 1.742,
+   "end": 1.896,
+   "spk": "N"
+  },
+  {
+   "text": "night\u2026",
+   "start": 1.896,
+   "end": 2.203,
+   "spk": "N"
+  },
+  {
+   "text": "and",
+   "start": 2.203,
+   "end": 2.396,
+   "spk": "N"
+  },
+  {
+   "text": "nobody",
+   "start": 2.396,
+   "end": 2.703,
+   "spk": "N"
+  },
+  {
+   "text": "ever",
+   "start": 2.703,
+   "end": 2.934,
+   "spk": "N"
+  },
+  {
+   "text": "thanks",
+   "start": 2.934,
+   "end": 3.241,
+   "spk": "N"
+  },
+  {
+   "text": "them.",
+   "start": 3.241,
+   "end": 3.511,
+   "spk": "N"
+  },
+  {
+   "text": "Mr.",
+   "start": 3.811,
+   "end": 4.016,
+   "spk": "N"
+  },
+  {
+   "text": "Ambrose",
+   "start": 4.016,
+   "end": 4.386,
+   "spk": "N"
+  },
+  {
+   "text": "has",
+   "start": 4.386,
+   "end": 4.591,
+   "spk": "N"
+  },
+  {
+   "text": "one",
+   "start": 4.591,
+   "end": 4.797,
+   "spk": "N"
+  },
+  {
+   "text": "piece",
+   "start": 4.797,
+   "end": 5.085,
+   "spk": "N"
+  },
+  {
+   "text": "of",
+   "start": 5.085,
+   "end": 5.249,
+   "spk": "N"
+  },
+  {
+   "text": "leather",
+   "start": 5.249,
+   "end": 5.619,
+   "spk": "N"
+  },
+  {
+   "text": "left.",
+   "start": 5.619,
+   "end": 5.907,
+   "spk": "N"
+  },
+  {
+   "text": "Tomorrow,",
+   "start": 5.907,
+   "end": 6.359,
+   "spk": "N"
+  },
+  {
+   "text": "his",
+   "start": 6.359,
+   "end": 6.564,
+   "spk": "N"
+  },
+  {
+   "text": "shop",
+   "start": 6.564,
+   "end": 6.811,
+   "spk": "N"
+  },
+  {
+   "text": "closes",
+   "start": 6.811,
+   "end": 7.139,
+   "spk": "N"
+  },
+  {
+   "text": "forever.",
+   "start": 7.139,
+   "end": 7.55,
+   "spk": "N"
+  },
+  {
+   "text": "But",
+   "start": 7.85,
+   "end": 8.024,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 8.024,
+   "end": 8.197,
+   "spk": "N"
+  },
+  {
+   "text": "next",
+   "start": 8.197,
+   "end": 8.405,
+   "spk": "N"
+  },
+  {
+   "text": "morning\u2026",
+   "start": 8.405,
+   "end": 8.751,
+   "spk": "N"
+  },
+  {
+   "text": "there's",
+   "start": 8.751,
+   "end": 9.063,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 9.063,
+   "end": 9.167,
+   "spk": "N"
+  },
+  {
+   "text": "perfect",
+   "start": 9.167,
+   "end": 9.479,
+   "spk": "N"
+  },
+  {
+   "text": "pair",
+   "start": 9.479,
+   "end": 9.687,
+   "spk": "N"
+  },
+  {
+   "text": "of",
+   "start": 9.687,
+   "end": 9.825,
+   "spk": "N"
+  },
+  {
+   "text": "shoes",
+   "start": 9.825,
+   "end": 10.068,
+   "spk": "N"
+  },
+  {
+   "text": "on",
+   "start": 10.068,
+   "end": 10.207,
+   "spk": "N"
+  },
+  {
+   "text": "his",
+   "start": 10.207,
+   "end": 10.38,
+   "spk": "N"
+  },
+  {
+   "text": "table.",
+   "start": 10.38,
+   "end": 10.657,
+   "spk": "N"
+  },
+  {
+   "text": "They",
+   "start": 10.957,
+   "end": 11.186,
+   "spk": "N"
+  },
+  {
+   "text": "sell",
+   "start": 11.186,
+   "end": 11.416,
+   "spk": "N"
+  },
+  {
+   "text": "in",
+   "start": 11.416,
+   "end": 11.569,
+   "spk": "N"
+  },
+  {
+   "text": "one",
+   "start": 11.569,
+   "end": 11.76,
+   "spk": "N"
+  },
+  {
+   "text": "minute.",
+   "start": 11.76,
+   "end": 12.104,
+   "spk": "N"
+  },
+  {
+   "text": "So",
+   "start": 12.104,
+   "end": 12.256,
+   "spk": "N"
+  },
+  {
+   "text": "he",
+   "start": 12.256,
+   "end": 12.409,
+   "spk": "N"
+  },
+  {
+   "text": "buys",
+   "start": 12.409,
+   "end": 12.639,
+   "spk": "N"
+  },
+  {
+   "text": "more",
+   "start": 12.639,
+   "end": 12.868,
+   "spk": "N"
+  },
+  {
+   "text": "leather.",
+   "start": 12.868,
+   "end": 13.25,
+   "spk": "N"
+  },
+  {
+   "text": "Two",
+   "start": 13.25,
+   "end": 13.441,
+   "spk": "N"
+  },
+  {
+   "text": "pairs.",
+   "start": 13.441,
+   "end": 13.747,
+   "spk": "N"
+  },
+  {
+   "text": "Ten",
+   "start": 13.747,
+   "end": 13.938,
+   "spk": "N"
+  },
+  {
+   "text": "pairs.",
+   "start": 13.938,
+   "end": 14.244,
+   "spk": "N"
+  },
+  {
+   "text": "A",
+   "start": 14.244,
+   "end": 14.358,
+   "spk": "N"
+  },
+  {
+   "text": "line",
+   "start": 14.358,
+   "end": 14.588,
+   "spk": "N"
+  },
+  {
+   "text": "around",
+   "start": 14.588,
+   "end": 14.893,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 14.893,
+   "end": 15.085,
+   "spk": "N"
+  },
+  {
+   "text": "block.",
+   "start": 15.085,
+   "end": 15.39,
+   "spk": "N"
+  },
+  {
+   "text": "His",
+   "start": 15.69,
+   "end": 15.869,
+   "spk": "N"
+  },
+  {
+   "text": "daughter",
+   "start": 15.869,
+   "end": 16.227,
+   "spk": "N"
+  },
+  {
+   "text": "Ivy",
+   "start": 16.227,
+   "end": 16.405,
+   "spk": "N"
+  },
+  {
+   "text": "wants",
+   "start": 16.405,
+   "end": 16.656,
+   "spk": "N"
+  },
+  {
+   "text": "to",
+   "start": 16.656,
+   "end": 16.799,
+   "spk": "N"
+  },
+  {
+   "text": "know",
+   "start": 16.799,
+   "end": 17.013,
+   "spk": "N"
+  },
+  {
+   "text": "who's",
+   "start": 17.013,
+   "end": 17.264,
+   "spk": "N"
+  },
+  {
+   "text": "doing",
+   "start": 17.264,
+   "end": 17.514,
+   "spk": "N"
+  },
+  {
+   "text": "it.",
+   "start": 17.514,
+   "end": 17.693,
+   "spk": "N"
+  },
+  {
+   "text": "So",
+   "start": 17.693,
+   "end": 17.836,
+   "spk": "N"
+  },
+  {
+   "text": "one",
+   "start": 17.836,
+   "end": 18.015,
+   "spk": "N"
+  },
+  {
+   "text": "night,",
+   "start": 18.015,
+   "end": 18.301,
+   "spk": "N"
+  },
+  {
+   "text": "she",
+   "start": 18.301,
+   "end": 18.479,
+   "spk": "N"
+  },
+  {
+   "text": "hides.",
+   "start": 18.479,
+   "end": 18.766,
+   "spk": "N"
+  },
+  {
+   "text": "At",
+   "start": 18.966,
+   "end": 19.103,
+   "spk": "N"
+  },
+  {
+   "text": "midnight,",
+   "start": 19.103,
+   "end": 19.482,
+   "spk": "N"
+  },
+  {
+   "text": "three",
+   "start": 19.482,
+   "end": 19.724,
+   "spk": "N"
+  },
+  {
+   "text": "elves",
+   "start": 19.724,
+   "end": 19.965,
+   "spk": "N"
+  },
+  {
+   "text": "climb",
+   "start": 19.965,
+   "end": 20.206,
+   "spk": "N"
+  },
+  {
+   "text": "out",
+   "start": 20.206,
+   "end": 20.378,
+   "spk": "N"
+  },
+  {
+   "text": "of",
+   "start": 20.378,
+   "end": 20.516,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 20.516,
+   "end": 20.689,
+   "spk": "N"
+  },
+  {
+   "text": "floor.",
+   "start": 20.689,
+   "end": 20.964,
+   "spk": "N"
+  },
+  {
+   "text": "Their",
+   "start": 20.964,
+   "end": 21.205,
+   "spk": "N"
+  },
+  {
+   "text": "clothes",
+   "start": 21.205,
+   "end": 21.516,
+   "spk": "N"
+  },
+  {
+   "text": "are",
+   "start": 21.516,
+   "end": 21.688,
+   "spk": "N"
+  },
+  {
+   "text": "full",
+   "start": 21.688,
+   "end": 21.895,
+   "spk": "N"
+  },
+  {
+   "text": "of",
+   "start": 21.895,
+   "end": 22.032,
+   "spk": "N"
+  },
+  {
+   "text": "holes.",
+   "start": 22.032,
+   "end": 22.308,
+   "spk": "N"
+  },
+  {
+   "text": "Their",
+   "start": 22.308,
+   "end": 22.549,
+   "spk": "N"
+  },
+  {
+   "text": "feet",
+   "start": 22.549,
+   "end": 22.756,
+   "spk": "N"
+  },
+  {
+   "text": "are",
+   "start": 22.756,
+   "end": 22.928,
+   "spk": "N"
+  },
+  {
+   "text": "bare.",
+   "start": 22.928,
+   "end": 23.17,
+   "spk": "N"
+  },
+  {
+   "text": "They",
+   "start": 23.57,
+   "end": 23.816,
+   "spk": "I"
+  },
+  {
+   "text": "make",
+   "start": 23.816,
+   "end": 24.063,
+   "spk": "I"
+  },
+  {
+   "text": "shoes",
+   "start": 24.063,
+   "end": 24.351,
+   "spk": "I"
+  },
+  {
+   "text": "for",
+   "start": 24.351,
+   "end": 24.557,
+   "spk": "I"
+  },
+  {
+   "text": "everyone\u2026",
+   "start": 24.557,
+   "end": 25.009,
+   "spk": "I"
+  },
+  {
+   "text": "except",
+   "start": 25.009,
+   "end": 25.338,
+   "spk": "I"
+  },
+  {
+   "text": "themselves.",
+   "start": 25.338,
+   "end": 25.872,
+   "spk": "I"
+  },
+  {
+   "text": "So",
+   "start": 26.172,
+   "end": 26.333,
+   "spk": "N"
+  },
+  {
+   "text": "Ivy",
+   "start": 26.333,
+   "end": 26.534,
+   "spk": "N"
+  },
+  {
+   "text": "and",
+   "start": 26.534,
+   "end": 26.735,
+   "spk": "N"
+  },
+  {
+   "text": "her",
+   "start": 26.735,
+   "end": 26.936,
+   "spk": "N"
+  },
+  {
+   "text": "dad",
+   "start": 26.936,
+   "end": 27.137,
+   "spk": "N"
+  },
+  {
+   "text": "stay",
+   "start": 27.137,
+   "end": 27.379,
+   "spk": "N"
+  },
+  {
+   "text": "up",
+   "start": 27.379,
+   "end": 27.539,
+   "spk": "N"
+  },
+  {
+   "text": "all",
+   "start": 27.539,
+   "end": 27.74,
+   "spk": "N"
+  },
+  {
+   "text": "night\u2026",
+   "start": 27.74,
+   "end": 28.062,
+   "spk": "N"
+  },
+  {
+   "text": "and",
+   "start": 28.062,
+   "end": 28.263,
+   "spk": "N"
+  },
+  {
+   "text": "make",
+   "start": 28.263,
+   "end": 28.504,
+   "spk": "N"
+  },
+  {
+   "text": "three",
+   "start": 28.504,
+   "end": 28.786,
+   "spk": "N"
+  },
+  {
+   "text": "tiny",
+   "start": 28.786,
+   "end": 29.027,
+   "spk": "N"
+  },
+  {
+   "text": "pairs",
+   "start": 29.027,
+   "end": 29.308,
+   "spk": "N"
+  },
+  {
+   "text": "of",
+   "start": 29.308,
+   "end": 29.469,
+   "spk": "N"
+  },
+  {
+   "text": "shoes.",
+   "start": 29.469,
+   "end": 29.791,
+   "spk": "N"
+  },
+  {
+   "text": "And",
+   "start": 29.791,
+   "end": 29.992,
+   "spk": "N"
+  },
+  {
+   "text": "three",
+   "start": 29.992,
+   "end": 30.273,
+   "spk": "N"
+  },
+  {
+   "text": "tiny",
+   "start": 30.273,
+   "end": 30.514,
+   "spk": "N"
+  },
+  {
+   "text": "coats.",
+   "start": 30.514,
+   "end": 30.836,
+   "spk": "N"
+  },
+  {
+   "text": "The",
+   "start": 31.136,
+   "end": 31.301,
+   "spk": "N"
+  },
+  {
+   "text": "elves",
+   "start": 31.301,
+   "end": 31.533,
+   "spk": "N"
+  },
+  {
+   "text": "find",
+   "start": 31.533,
+   "end": 31.732,
+   "spk": "N"
+  },
+  {
+   "text": "them.",
+   "start": 31.732,
+   "end": 31.963,
+   "spk": "N"
+  },
+  {
+   "text": "They",
+   "start": 31.963,
+   "end": 32.162,
+   "spk": "N"
+  },
+  {
+   "text": "dance.",
+   "start": 32.162,
+   "end": 32.427,
+   "spk": "N"
+  },
+  {
+   "text": "They",
+   "start": 32.427,
+   "end": 32.625,
+   "spk": "N"
+  },
+  {
+   "text": "laugh.",
+   "start": 32.625,
+   "end": 32.89,
+   "spk": "N"
+  },
+  {
+   "text": "And",
+   "start": 32.89,
+   "end": 33.056,
+   "spk": "N"
+  },
+  {
+   "text": "then\u2026",
+   "start": 33.056,
+   "end": 33.287,
+   "spk": "N"
+  },
+  {
+   "text": "they're",
+   "start": 33.287,
+   "end": 33.585,
+   "spk": "N"
+  },
+  {
+   "text": "gone.",
+   "start": 33.585,
+   "end": 33.817,
+   "spk": "N"
+  },
+  {
+   "text": "Who",
+   "start": 34.167,
+   "end": 34.407,
+   "spk": "A"
+  },
+  {
+   "text": "will",
+   "start": 34.407,
+   "end": 34.695,
+   "spk": "A"
+  },
+  {
+   "text": "make",
+   "start": 34.695,
+   "end": 34.983,
+   "spk": "A"
+  },
+  {
+   "text": "the",
+   "start": 34.983,
+   "end": 35.223,
+   "spk": "A"
+  },
+  {
+   "text": "shoes",
+   "start": 35.223,
+   "end": 35.559,
+   "spk": "A"
+  },
+  {
+   "text": "now?",
+   "start": 35.559,
+   "end": 35.846,
+   "spk": "A"
+  },
+  {
+   "text": "So",
+   "start": 36.046,
+   "end": 36.191,
+   "spk": "N"
+  },
+  {
+   "text": "he",
+   "start": 36.191,
+   "end": 36.335,
+   "spk": "N"
+  },
+  {
+   "text": "learned.",
+   "start": 36.335,
+   "end": 36.697,
+   "spk": "N"
+  },
+  {
+   "text": "Badly.",
+   "start": 36.697,
+   "end": 36.986,
+   "spk": "N"
+  },
+  {
+   "text": "Then",
+   "start": 36.986,
+   "end": 37.203,
+   "spk": "N"
+  },
+  {
+   "text": "better.",
+   "start": 37.203,
+   "end": 37.528,
+   "spk": "N"
+  },
+  {
+   "text": "Then\u2026",
+   "start": 37.528,
+   "end": 37.781,
+   "spk": "N"
+  },
+  {
+   "text": "perfectly.",
+   "start": 37.781,
+   "end": 38.214,
+   "spk": "N"
+  },
+  {
+   "text": "A",
+   "start": 38.514,
+   "end": 38.622,
+   "spk": "N"
+  },
+  {
+   "text": "year",
+   "start": 38.622,
+   "end": 38.838,
+   "spk": "N"
+  },
+  {
+   "text": "later,",
+   "start": 38.838,
+   "end": 39.127,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 39.127,
+   "end": 39.235,
+   "spk": "N"
+  },
+  {
+   "text": "tiny",
+   "start": 39.235,
+   "end": 39.451,
+   "spk": "N"
+  },
+  {
+   "text": "note",
+   "start": 39.451,
+   "end": 39.667,
+   "spk": "N"
+  },
+  {
+   "text": "appears",
+   "start": 39.667,
+   "end": 39.992,
+   "spk": "N"
+  },
+  {
+   "text": "on",
+   "start": 39.992,
+   "end": 40.136,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 40.136,
+   "end": 40.316,
+   "spk": "N"
+  },
+  {
+   "text": "table.",
+   "start": 40.316,
+   "end": 40.605,
+   "spk": "N"
+  },
+  {
+   "text": "Thank",
+   "start": 40.805,
+   "end": 41.061,
+   "spk": "I"
+  },
+  {
+   "text": "you",
+   "start": 41.061,
+   "end": 41.245,
+   "spk": "I"
+  },
+  {
+   "text": "for",
+   "start": 41.245,
+   "end": 41.428,
+   "spk": "I"
+  },
+  {
+   "text": "the",
+   "start": 41.428,
+   "end": 41.612,
+   "spk": "I"
+  },
+  {
+   "text": "shoes.",
+   "start": 41.612,
+   "end": 41.906,
+   "spk": "I"
+  },
+  {
+   "text": "Now",
+   "start": 41.906,
+   "end": 42.089,
+   "spk": "I"
+  },
+  {
+   "text": "YOU",
+   "start": 42.089,
+   "end": 42.273,
+   "spk": "I"
+  },
+  {
+   "text": "are",
+   "start": 42.273,
+   "end": 42.456,
+   "spk": "I"
+  },
+  {
+   "text": "the",
+   "start": 42.456,
+   "end": 42.64,
+   "spk": "I"
+  },
+  {
+   "text": "magic.",
+   "start": 42.64,
+   "end": 42.933,
+   "spk": "I"
+  },
+  {
+   "text": "Two",
+   "start": 43.383,
+   "end": 43.561,
+   "spk": "N"
+  },
+  {
+   "text": "little",
+   "start": 43.561,
+   "end": 43.847,
+   "spk": "N"
+  },
+  {
+   "text": "words",
+   "start": 43.847,
+   "end": 44.096,
+   "spk": "N"
+  },
+  {
+   "text": "can",
+   "start": 44.096,
+   "end": 44.274,
+   "spk": "N"
+  },
+  {
+   "text": "change",
+   "start": 44.274,
+   "end": 44.559,
+   "spk": "N"
+  },
+  {
+   "text": "everything.",
+   "start": 44.559,
+   "end": 45.023,
+   "spk": "N"
+  },
+  {
+   "text": "Who",
+   "start": 45.273,
+   "end": 45.423,
+   "spk": "N"
+  },
+  {
+   "text": "do",
+   "start": 45.423,
+   "end": 45.543,
+   "spk": "N"
+  },
+  {
+   "text": "YOU",
+   "start": 45.543,
+   "end": 45.693,
+   "spk": "N"
+  },
+  {
+   "text": "need",
+   "start": 45.693,
+   "end": 45.873,
+   "spk": "N"
+  },
+  {
+   "text": "to",
+   "start": 45.873,
+   "end": 45.993,
+   "spk": "N"
+  },
+  {
+   "text": "thank?",
+   "start": 45.993,
+   "end": 46.233,
+   "spk": "N"
+  }
+ ],
+ "vo": {
+  "hook": {
+   "file": "audio/hook.wav",
+   "start": 0.05,
+   "dur": 3.461,
+   "spk": "N",
+   "scene": 1,
+   "text": "In this world, tiny elves make shoes at night... and nobody ever thanks them."
+  },
+  "last": {
+   "file": "audio/last.wav",
+   "start": 3.811,
+   "dur": 3.74,
+   "spk": "N",
+   "scene": 2,
+   "text": "Mr. Ambrose has one piece of leather left. Tomorrow, his shop closes forever."
+  },
+  "morning": {
+   "file": "audio/morning.wav",
+   "start": 7.85,
+   "dur": 2.807,
+   "spk": "N",
+   "scene": 3,
+   "text": "But the next morning... there's a perfect pair of shoes on his table."
+  },
+  "sold": {
+   "file": "audio/sold.wav",
+   "start": 10.957,
+   "dur": 4.433,
+   "spk": "N",
+   "scene": 4,
+   "text": "They sell in one minute. So he buys more leather. Two pairs. Ten pairs. A line around the block."
+  },
+  "ivy": {
+   "file": "audio/ivy.wav",
+   "start": 15.69,
+   "dur": 3.075,
+   "spk": "N",
+   "scene": 5,
+   "text": "His daughter Ivy wants to know who's doing it. So one night, she hides."
+  },
+  "midnight": {
+   "file": "audio/midnight.wav",
+   "start": 18.966,
+   "dur": 4.204,
+   "spk": "N",
+   "scene": 5,
+   "text": "At midnight, three elves climb out of the floor. Their clothes are full of holes. Their feet are bare."
+  },
+  "except": {
+   "file": "audio/except.wav",
+   "start": 23.57,
+   "dur": 2.303,
+   "spk": "I",
+   "scene": 6,
+   "text": "They make shoes for everyone... except themselves."
+  },
+  "sew": {
+   "file": "audio/sew.wav",
+   "start": 26.172,
+   "dur": 4.663,
+   "spk": "N",
+   "scene": 7,
+   "text": "So Ivy and her dad stay up all night... and make three tiny pairs of shoes. And three tiny coats."
+  },
+  "find": {
+   "file": "audio/find.wav",
+   "start": 31.136,
+   "dur": 2.681,
+   "spk": "N",
+   "scene": 8,
+   "text": "The elves find them. They dance. They laugh. And then... they're gone."
+  },
+  "who": {
+   "file": "audio/who.wav",
+   "start": 34.167,
+   "dur": 1.679,
+   "spk": "A",
+   "scene": 9,
+   "text": "Who will make the shoes now?"
+  },
+  "learned": {
+   "file": "audio/learned.wav",
+   "start": 36.046,
+   "dur": 2.168,
+   "spk": "N",
+   "scene": 9,
+   "text": "So he learned. Badly. Then better. Then... perfectly."
+  },
+  "note": {
+   "file": "audio/note.wav",
+   "start": 38.514,
+   "dur": 2.09,
+   "spk": "N",
+   "scene": 10,
+   "text": "A year later, a tiny note appears on the table."
+  },
+  "read": {
+   "file": "audio/read.wav",
+   "start": 40.805,
+   "dur": 2.129,
+   "spk": "I",
+   "scene": 10,
+   "text": "Thank you for the shoes. Now YOU are the magic."
+  },
+  "words": {
+   "file": "audio/words.wav",
+   "start": 43.383,
+   "dur": 1.64,
+   "spk": "N",
+   "scene": 11,
+   "text": "Two little words can change everything."
+  },
+  "question": {
+   "file": "audio/question.wav",
+   "start": 45.273,
+   "dur": 0.96,
+   "spk": "N",
+   "scene": 11,
+   "text": "Who do YOU need to thank?"
+  }
+ },
+ "duration": 47.833
+}
