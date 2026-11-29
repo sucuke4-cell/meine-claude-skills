@@ -25,7 +25,7 @@ export function infoCard(o) {
   const wrap = document.createElement('div');
   wrap.id = id;
   wrap.style.cssText = `position:absolute;pointer-events:none;z-index:6;opacity:0;font-family:'Arial Black',Arial,sans-serif;` +
-    (corner ? 'top:9%;right:5%;width:38%;' : 'left:8%;right:8%;top:50%;') + `background:${th.bg};border-radius:18px;box-shadow:${th.shadow};padding:3% 3% 4%;`;
+    (corner ? `top:${o.top ?? 9}%;right:5%;width:${o.width ?? 38}%;` : 'left:8%;right:8%;top:50%;') + `background:${th.bg};border-radius:18px;box-shadow:${th.shadow};padding:3% 3% 4%;`;
   const S = (n, a) => `<${n} ${Object.entries(a).map(([k, v]) => `${k}="${v}"`).join(' ')}/>`;
   let svg = '';
   (o.boxes ?? []).forEach((b, i) => {

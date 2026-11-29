@@ -1,0 +1,10 @@
+{
+ "id": "tamsin",
+ "episodes": ["_ferry preview"],
+ "name": "Tamsin Rook",
+ "role": "15-year-old deckhand on the night ferry Marrow Belle; holds a hand tally counter (series: 41 Aboard)",
+ "age": 15,
+ "look": { "seed": 7, "scale": 0.44, "skin": 15780008, "shirt": "puffer", "color": 2783882, "sleeve": 2783882, "pants": 2763318, "boots": true, "shoes": 3811872,
+   "hair": { "style": "ponytail", "color": 9057304 }, "hat": "beanie", "hatColor": 14725168, "scarf": 8006202, "face": { "freckles": true, "lashes": true } },
+ "voice": null
+}
