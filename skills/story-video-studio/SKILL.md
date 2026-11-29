@@ -156,3 +156,13 @@ Measured from titles, view counts and full-size thumbnails (the videos themselve
 
 ## Glitch guard (since 2026-11-29 — mandatory)
 - Before every full render: `node video-studio/shared/glitch_check.mjs video-studio/episodes/<name>` (expose `window.__scene = scene`) and fix everything; after the encode: `qa.py`. Follow `glitch-guard` for new assets (3-angle sheet) and reported glitches (fix in the shared kit).
+
+## Pace and polish + living objects (since 2026-11-29 — use for ALL new videos)
+- Follow the `pace-and-polish` skill: VO gaps 0.15–0.3 s, no forced scene minimum (scene = speech + short tail), 2–3 shots per sentence,
+  light rig with one mood per beat + rim light on every character (`light_kit.js`), foreground cards only when the place really has them.
+  After the encode: `python3 video-studio/shared/pace_check.py video-studio/episodes/<name>`.
+- Objects that come alive: `shared/alive_kit.js` → `addEyes(model, { pos, spread, size, lid })` + `ctrl.set(t, { open, look, mood, squeeze, glow })`,
+  `wakeCurve(t, t0)` for "it opens its eyes". Put eyes where nothing covers them (music sheets, cloth), and make hero props `userData.noBlock = true`
+  so safeCam does not shove the camera into them. Mouths come from the object itself (piano fallboard, mailbox door, popping toast).
+- Music an object plays: make_audio.py writes `melody.json` (note times + key index); scene.js presses the keys from it → picture and sound stay in sync.
+- First episode with all of this: `episodes/alive1` ("Things Come Alive on Their 100th Birthday", Willowmere).

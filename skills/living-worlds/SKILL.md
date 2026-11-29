@@ -11,7 +11,7 @@ Tool: `video-studio/shared/life_kit.js` (pure functions of t; call `updateAll(li
 | Layer | Pick 1–3 | Helpers |
 |---|---|---|
 | SKY (far) | flock of birds, drifting clouds, sun glare, plane/balloon, stars twinkle at night | `birds()`, `cloudField` + move x |
-| MID (world) | trees/bushes swaying, flags, bunting, chimney smoke, background walkers, a passing car, a dog/cat, lit windows that change | `windSway()`, `flag()`, `bunting()`, `smoke()`, `walker()`, `car()`, `dog()`, `livingWindows()` |
+| MID (world) | trees/bushes swaying, flags, bunting, chimney smoke, background walkers, a passing car, a dog/cat, lit windows that change | `windSway()`, `flag()`, `bunting()`, `smoke()`, `walker()`, `car()`, `dog()` (cat: `dog(c, seed, { cat: true })`), `livingWindows()` |
 | NEAR (in front of camera) | falling leaves/petals, dust motes in sunbeams, butterflies/moths, steam, rain/snow | `leaves()`, `motes()`, `butterflies()`, `smoke({color:0xffffff,height:1})` |
 Indoors: NEAR = dust in window light, steam from a cup/pot; MID = curtain sway, clock hand, TV flicker, a pet; window = trees moving / a bird outside.
 

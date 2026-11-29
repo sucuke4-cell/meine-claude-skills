@@ -82,9 +82,13 @@ export function dog(color = 0xc88a4a, seed = 0, o = {}) {
   nose.material = new THREE.MeshStandardMaterial({ color: 0x1a1010, roughness: 0.2 }); const muzzle = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.08, 0.2), M(o.belly ?? 0xf4e8d8)); muzzle.position.set(0, -0.15, 0.3); head.add(muzzle);
   const collar = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.035, 8, 20), M(o.collar ?? 0xd8304a, { roughness: 0.5 })); collar.rotation.x = Math.PI / 2 - 0.3; collar.position.set(0, 0.82, 0.42); g.add(collar);
   const tag = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.015, 12), M(0xf2c230, { metalness: 0.9, roughness: 0.25 })); tag.rotation.x = Math.PI / 2; tag.position.set(0, 0.7, 0.6); g.add(tag);
-  const ears = [-1, 1].map(s => { const p = new THREE.Group(); p.position.set(0.2 * s, 0.2, -0.05); const e = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.28, 0.16), dark); e.position.y = -0.12; p.add(e); head.add(p); return p; });
+  // o.cat: pointed upright ears, small snout, tail up, no dog tag (dog(color, seed, { cat: true }))
+  const ears = [-1, 1].map(s => { const p = new THREE.Group(); p.position.set(0.15 * s, 0.2, -0.05); let e;
+    if (o.cat) { e = new THREE.Mesh(new THREE.ConeGeometry(0.09, 0.2, 4), m); e.position.y = 0.08; e.rotation.y = Math.PI / 4; } else { e = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.28, 0.16), dark); e.position.y = -0.12; }
+    p.add(e); head.add(p); return p; });
+  if (o.cat) { snout.scale.set(0.8, 0.7, 0.45); muzzle.scale.set(0.8, 0.8, 0.5); nose.scale.set(0.6, 0.6, 1); nose.position.z = 0.36; tag.visible = false; body.scale.set(0.85, 0.85, 0.85); }
   const legs = []; for (const [x, z] of [[-0.17, 0.36], [0.17, 0.36], [-0.17, -0.36], [0.17, -0.36]]) { const p = new THREE.Group(); p.position.set(x, 0.42, z); const l = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.42, 0.15), m); l.position.y = -0.21; p.add(l); g.add(p); legs.push(p); }
-  const tail = new THREE.Group(); tail.position.set(0, 0.78, -0.5); const tm = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.08, 0.4), m); tm.position.z = -0.18; tail.add(tm); tail.rotation.x = 0.6; g.add(tail);
+  const tail = new THREE.Group(); tail.position.set(0, 0.78, -0.5); const tm = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.08, 0.4), m); tm.position.z = -0.18; tail.add(tm); tail.rotation.x = o.cat ? 1.25 : 0.6; if (o.cat) tm.scale.set(0.7, 0.7, 1.4); g.add(tail);
   g.traverse(o => { if (o.isMesh) o.castShadow = true; });
   g.userData.update = (t, pos, yaw, dist = 0, mode = 'trot') => {
     if (pos) g.position.copy(pos); if (yaw != null) g.rotation.y = yaw; const ph = dist / 0.9 * Math.PI * 2;

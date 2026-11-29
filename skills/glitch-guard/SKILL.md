@@ -40,3 +40,11 @@ Before using a new building, Blender prop or effect in a video, render a **3-ang
 1. Find the frame, crop it, compare with the next frame (flicker vs static error).
 2. Name the cause from the catalogue; if it is new, add a row here and a check to glitch_check.mjs.
 3. Fix it in the shared kit (not only in the episode) so it never comes back, then re-run glitch_check and re-render the affected seconds.
+
+## Lessons from alive1 (2026-11-29)
+- **Every animated prop is reset at the top of renderAt** (positions, rotations, scale, visibility) — a prop that is only moved inside one
+  scene keeps the last frame's state in the other scenes, which differs per worker (found by the determinism test at t=14 s).
+- **Never put a `//` comment in the middle of a one-line statement chain** — it silently comments out the rest of the line (the eye pupils vanished).
+  Use `/* */` inside long lines.
+- The audit now skips meshes whose parent is hidden (no false z-fighting alarms from hidden characters/props).
+- Door/window frames: the cross piece must be a hair thinner than the posts, or their side faces z-fight where they overlap.
