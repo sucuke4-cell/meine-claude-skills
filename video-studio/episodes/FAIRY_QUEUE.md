@@ -8,8 +8,8 @@ Order (variety): each line = idea id · episode dir · status
 6. F22 Monkey's paw (child-safe) · paw1 · DONE (videos branch)
 7. F24 Emperor's new clothes · emperor1 · DONE (videos branch)
 8. F14 Baba Yaga tests kindness · yaga1 · DONE (videos branch)
-9. F19 Giant in the clouds (beanstalk) · giant1 · rendering
-10. F20 Fisherman's wife, every wish costs the sea · fish1 · queued
+9. F19 Giant in the clouds (beanstalk) · giant1 · DONE (videos branch)
+10. F20 Fisherman's wife, every wish costs the sea · fish1 · rendering
 11. F18 Wooden puppet becomes real · puppet1 · queued
 12. F17 Ali Baba, magic words · sesame1 · queued
 13. F23 Tower without a door (Rapunzel) · tower1 · queued
