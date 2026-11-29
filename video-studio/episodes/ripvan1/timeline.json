@@ -1,0 +1,934 @@
+{
+ "scenes": [
+  {
+   "id": 1,
+   "start": 0.0,
+   "end": 2.036
+  },
+  {
+   "id": 2,
+   "start": 2.036,
+   "end": 7.075
+  },
+  {
+   "id": 3,
+   "start": 7.075,
+   "end": 9.271
+  },
+  {
+   "id": 4,
+   "start": 9.271,
+   "end": 17.054
+  },
+  {
+   "id": 5,
+   "start": 17.054,
+   "end": 19.274
+  },
+  {
+   "id": 6,
+   "start": 19.274,
+   "end": 24.052
+  },
+  {
+   "id": 7,
+   "start": 24.052,
+   "end": 26.792
+  },
+  {
+   "id": 8,
+   "start": 26.792,
+   "end": 32.068
+  },
+  {
+   "id": 9,
+   "start": 32.068,
+   "end": 37.885
+  }
+ ],
+ "captions": [
+  {
+   "text": "In",
+   "start": 0.05,
+   "end": 0.191,
+   "spk": "N"
+  },
+  {
+   "text": "this",
+   "start": 0.191,
+   "end": 0.403,
+   "spk": "N"
+  },
+  {
+   "text": "world,",
+   "start": 0.403,
+   "end": 0.685,
+   "spk": "N"
+  },
+  {
+   "text": "some",
+   "start": 0.685,
+   "end": 0.897,
+   "spk": "N"
+  },
+  {
+   "text": "naps",
+   "start": 0.897,
+   "end": 1.109,
+   "spk": "N"
+  },
+  {
+   "text": "last",
+   "start": 1.109,
+   "end": 1.321,
+   "spk": "N"
+  },
+  {
+   "text": "twenty",
+   "start": 1.321,
+   "end": 1.603,
+   "spk": "N"
+  },
+  {
+   "text": "years.",
+   "start": 1.603,
+   "end": 1.886,
+   "spk": "N"
+  },
+  {
+   "text": "Walt",
+   "start": 2.186,
+   "end": 2.413,
+   "spk": "N"
+  },
+  {
+   "text": "climbed",
+   "start": 2.413,
+   "end": 2.753,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 2.753,
+   "end": 2.942,
+   "spk": "N"
+  },
+  {
+   "text": "mountain",
+   "start": 2.942,
+   "end": 3.32,
+   "spk": "N"
+  },
+  {
+   "text": "to",
+   "start": 3.32,
+   "end": 3.472,
+   "spk": "N"
+  },
+  {
+   "text": "fix",
+   "start": 3.472,
+   "end": 3.661,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 3.661,
+   "end": 3.85,
+   "spk": "N"
+  },
+  {
+   "text": "old",
+   "start": 3.85,
+   "end": 4.039,
+   "spk": "N"
+  },
+  {
+   "text": "weather",
+   "start": 4.039,
+   "end": 4.379,
+   "spk": "N"
+  },
+  {
+   "text": "vane.",
+   "start": 4.379,
+   "end": 4.644,
+   "spk": "N"
+  },
+  {
+   "text": "He",
+   "start": 4.644,
+   "end": 4.795,
+   "spk": "N"
+  },
+  {
+   "text": "sat",
+   "start": 4.795,
+   "end": 4.984,
+   "spk": "N"
+  },
+  {
+   "text": "down",
+   "start": 4.984,
+   "end": 5.211,
+   "spk": "N"
+  },
+  {
+   "text": "for",
+   "start": 5.211,
+   "end": 5.4,
+   "spk": "N"
+  },
+  {
+   "text": "one",
+   "start": 5.4,
+   "end": 5.59,
+   "spk": "N"
+  },
+  {
+   "text": "minute\u2026",
+   "start": 5.59,
+   "end": 5.93,
+   "spk": "N"
+  },
+  {
+   "text": "and",
+   "start": 5.93,
+   "end": 6.119,
+   "spk": "N"
+  },
+  {
+   "text": "closed",
+   "start": 6.119,
+   "end": 6.422,
+   "spk": "N"
+  },
+  {
+   "text": "his",
+   "start": 6.422,
+   "end": 6.611,
+   "spk": "N"
+  },
+  {
+   "text": "eyes.",
+   "start": 6.611,
+   "end": 6.875,
+   "spk": "N"
+  },
+  {
+   "text": "When",
+   "start": 7.225,
+   "end": 7.423,
+   "spk": "N"
+  },
+  {
+   "text": "he",
+   "start": 7.423,
+   "end": 7.555,
+   "spk": "N"
+  },
+  {
+   "text": "woke",
+   "start": 7.555,
+   "end": 7.753,
+   "spk": "N"
+  },
+  {
+   "text": "up,",
+   "start": 7.753,
+   "end": 7.918,
+   "spk": "N"
+  },
+  {
+   "text": "his",
+   "start": 7.918,
+   "end": 8.083,
+   "spk": "N"
+  },
+  {
+   "text": "beard",
+   "start": 8.083,
+   "end": 8.313,
+   "spk": "N"
+  },
+  {
+   "text": "touched",
+   "start": 8.313,
+   "end": 8.61,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 8.61,
+   "end": 8.775,
+   "spk": "N"
+  },
+  {
+   "text": "ground.",
+   "start": 8.775,
+   "end": 9.071,
+   "spk": "N"
+  },
+  {
+   "text": "He",
+   "start": 9.421,
+   "end": 9.578,
+   "spk": "N"
+  },
+  {
+   "text": "ran",
+   "start": 9.578,
+   "end": 9.774,
+   "spk": "N"
+  },
+  {
+   "text": "home.",
+   "start": 9.774,
+   "end": 10.047,
+   "spk": "N"
+  },
+  {
+   "text": "But",
+   "start": 10.047,
+   "end": 10.243,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 10.243,
+   "end": 10.439,
+   "spk": "N"
+  },
+  {
+   "text": "town",
+   "start": 10.439,
+   "end": 10.673,
+   "spk": "N"
+  },
+  {
+   "text": "was",
+   "start": 10.673,
+   "end": 10.869,
+   "spk": "N"
+  },
+  {
+   "text": "different.",
+   "start": 10.869,
+   "end": 11.338,
+   "spk": "N"
+  },
+  {
+   "text": "New",
+   "start": 11.338,
+   "end": 11.534,
+   "spk": "N"
+  },
+  {
+   "text": "houses.",
+   "start": 11.534,
+   "end": 11.886,
+   "spk": "N"
+  },
+  {
+   "text": "New",
+   "start": 11.886,
+   "end": 12.082,
+   "spk": "N"
+  },
+  {
+   "text": "faces.",
+   "start": 12.082,
+   "end": 12.395,
+   "spk": "N"
+  },
+  {
+   "text": "Nobody",
+   "start": 12.395,
+   "end": 12.708,
+   "spk": "N"
+  },
+  {
+   "text": "knew",
+   "start": 12.708,
+   "end": 12.942,
+   "spk": "N"
+  },
+  {
+   "text": "his",
+   "start": 12.942,
+   "end": 13.138,
+   "spk": "N"
+  },
+  {
+   "text": "name.",
+   "start": 13.138,
+   "end": 13.412,
+   "spk": "N"
+  },
+  {
+   "text": "Has",
+   "start": 13.612,
+   "end": 13.9,
+   "spk": "W"
+  },
+  {
+   "text": "anyone",
+   "start": 13.9,
+   "end": 14.363,
+   "spk": "W"
+  },
+  {
+   "text": "seen",
+   "start": 14.363,
+   "end": 14.709,
+   "spk": "W"
+  },
+  {
+   "text": "my",
+   "start": 14.709,
+   "end": 14.94,
+   "spk": "W"
+  },
+  {
+   "text": "daughter?",
+   "start": 14.94,
+   "end": 15.575,
+   "spk": "W"
+  },
+  {
+   "text": "Junie?",
+   "start": 15.575,
+   "end": 16.038,
+   "spk": "W"
+  },
+  {
+   "text": "She's",
+   "start": 16.038,
+   "end": 16.442,
+   "spk": "W"
+  },
+  {
+   "text": "seven!",
+   "start": 16.442,
+   "end": 16.904,
+   "spk": "W"
+  },
+  {
+   "text": "People",
+   "start": 17.204,
+   "end": 17.503,
+   "spk": "N"
+  },
+  {
+   "text": "laughed.",
+   "start": 17.503,
+   "end": 17.877,
+   "spk": "N"
+  },
+  {
+   "text": "Junie",
+   "start": 17.877,
+   "end": 18.139,
+   "spk": "N"
+  },
+  {
+   "text": "wasn't",
+   "start": 18.139,
+   "end": 18.438,
+   "spk": "N"
+  },
+  {
+   "text": "seven",
+   "start": 18.438,
+   "end": 18.7,
+   "spk": "N"
+  },
+  {
+   "text": "anymore.",
+   "start": 18.7,
+   "end": 19.074,
+   "spk": "N"
+  },
+  {
+   "text": "Then",
+   "start": 19.424,
+   "end": 19.648,
+   "spk": "N"
+  },
+  {
+   "text": "he",
+   "start": 19.648,
+   "end": 19.798,
+   "spk": "N"
+  },
+  {
+   "text": "saw",
+   "start": 19.798,
+   "end": 19.984,
+   "spk": "N"
+  },
+  {
+   "text": "his",
+   "start": 19.984,
+   "end": 20.171,
+   "spk": "N"
+  },
+  {
+   "text": "old",
+   "start": 20.171,
+   "end": 20.357,
+   "spk": "N"
+  },
+  {
+   "text": "house.",
+   "start": 20.357,
+   "end": 20.656,
+   "spk": "N"
+  },
+  {
+   "text": "The",
+   "start": 20.656,
+   "end": 20.842,
+   "spk": "N"
+  },
+  {
+   "text": "porch.",
+   "start": 20.842,
+   "end": 21.141,
+   "spk": "N"
+  },
+  {
+   "text": "His",
+   "start": 21.141,
+   "end": 21.328,
+   "spk": "N"
+  },
+  {
+   "text": "chair.",
+   "start": 21.328,
+   "end": 21.626,
+   "spk": "N"
+  },
+  {
+   "text": "And",
+   "start": 21.776,
+   "end": 21.958,
+   "spk": "N"
+  },
+  {
+   "text": "on",
+   "start": 21.958,
+   "end": 22.104,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 22.104,
+   "end": 22.286,
+   "spk": "N"
+  },
+  {
+   "text": "table\u2026",
+   "start": 22.286,
+   "end": 22.577,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 22.577,
+   "end": 22.686,
+   "spk": "N"
+  },
+  {
+   "text": "cup",
+   "start": 22.686,
+   "end": 22.868,
+   "spk": "N"
+  },
+  {
+   "text": "of",
+   "start": 22.868,
+   "end": 23.014,
+   "spk": "N"
+  },
+  {
+   "text": "coffee.",
+   "start": 23.014,
+   "end": 23.342,
+   "spk": "N"
+  },
+  {
+   "text": "Still",
+   "start": 23.342,
+   "end": 23.597,
+   "spk": "N"
+  },
+  {
+   "text": "warm.",
+   "start": 23.597,
+   "end": 23.852,
+   "spk": "N"
+  },
+  {
+   "text": "A",
+   "start": 24.252,
+   "end": 24.374,
+   "spk": "N"
+  },
+  {
+   "text": "woman",
+   "start": 24.374,
+   "end": 24.661,
+   "spk": "N"
+  },
+  {
+   "text": "stepped",
+   "start": 24.661,
+   "end": 25.029,
+   "spk": "N"
+  },
+  {
+   "text": "out.",
+   "start": 25.029,
+   "end": 25.275,
+   "spk": "N"
+  },
+  {
+   "text": "You're",
+   "start": 25.525,
+   "end": 25.893,
+   "spk": "J"
+  },
+  {
+   "text": "late,",
+   "start": 25.893,
+   "end": 26.216,
+   "spk": "J"
+  },
+  {
+   "text": "Dad.",
+   "start": 26.216,
+   "end": 26.492,
+   "spk": "J"
+  },
+  {
+   "text": "For",
+   "start": 26.992,
+   "end": 27.18,
+   "spk": "N"
+  },
+  {
+   "text": "twenty",
+   "start": 27.18,
+   "end": 27.479,
+   "spk": "N"
+  },
+  {
+   "text": "years,",
+   "start": 27.479,
+   "end": 27.779,
+   "spk": "N"
+  },
+  {
+   "text": "every",
+   "start": 27.779,
+   "end": 28.041,
+   "spk": "N"
+  },
+  {
+   "text": "single",
+   "start": 28.041,
+   "end": 28.341,
+   "spk": "N"
+  },
+  {
+   "text": "morning,",
+   "start": 28.341,
+   "end": 28.716,
+   "spk": "N"
+  },
+  {
+   "text": "she",
+   "start": 28.716,
+   "end": 28.903,
+   "spk": "N"
+  },
+  {
+   "text": "made",
+   "start": 28.903,
+   "end": 29.128,
+   "spk": "N"
+  },
+  {
+   "text": "him",
+   "start": 29.128,
+   "end": 29.315,
+   "spk": "N"
+  },
+  {
+   "text": "coffee.",
+   "start": 29.315,
+   "end": 29.652,
+   "spk": "N"
+  },
+  {
+   "text": "Just",
+   "start": 29.652,
+   "end": 29.877,
+   "spk": "N"
+  },
+  {
+   "text": "in",
+   "start": 29.877,
+   "end": 30.027,
+   "spk": "N"
+  },
+  {
+   "text": "case.",
+   "start": 30.027,
+   "end": 30.289,
+   "spk": "N"
+  },
+  {
+   "text": "I",
+   "start": 30.589,
+   "end": 30.711,
+   "spk": "J"
+  },
+  {
+   "text": "knew",
+   "start": 30.711,
+   "end": 30.955,
+   "spk": "J"
+  },
+  {
+   "text": "you'd",
+   "start": 30.955,
+   "end": 31.24,
+   "spk": "J"
+  },
+  {
+   "text": "come",
+   "start": 31.24,
+   "end": 31.484,
+   "spk": "J"
+  },
+  {
+   "text": "back.",
+   "start": 31.484,
+   "end": 31.768,
+   "spk": "J"
+  },
+  {
+   "text": "Some",
+   "start": 32.268,
+   "end": 32.5,
+   "spk": "N"
+  },
+  {
+   "text": "people",
+   "start": 32.5,
+   "end": 32.809,
+   "spk": "N"
+  },
+  {
+   "text": "keep",
+   "start": 32.809,
+   "end": 33.041,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 33.041,
+   "end": 33.157,
+   "spk": "N"
+  },
+  {
+   "text": "chair",
+   "start": 33.157,
+   "end": 33.428,
+   "spk": "N"
+  },
+  {
+   "text": "warm\u2026",
+   "start": 33.428,
+   "end": 33.698,
+   "spk": "N"
+  },
+  {
+   "text": "longer",
+   "start": 33.698,
+   "end": 34.008,
+   "spk": "N"
+  },
+  {
+   "text": "than",
+   "start": 34.008,
+   "end": 34.239,
+   "spk": "N"
+  },
+  {
+   "text": "anyone",
+   "start": 34.239,
+   "end": 34.549,
+   "spk": "N"
+  },
+  {
+   "text": "else",
+   "start": 34.549,
+   "end": 34.78,
+   "spk": "N"
+  },
+  {
+   "text": "would.",
+   "start": 34.78,
+   "end": 35.09,
+   "spk": "N"
+  },
+  {
+   "text": "Who",
+   "start": 35.34,
+   "end": 35.503,
+   "spk": "N"
+  },
+  {
+   "text": "would",
+   "start": 35.503,
+   "end": 35.731,
+   "spk": "N"
+  },
+  {
+   "text": "wait",
+   "start": 35.731,
+   "end": 35.926,
+   "spk": "N"
+  },
+  {
+   "text": "for",
+   "start": 35.926,
+   "end": 36.089,
+   "spk": "N"
+  },
+  {
+   "text": "YOU?",
+   "start": 36.089,
+   "end": 36.285,
+   "spk": "N"
+  }
+ ],
+ "vo": {
+  "hook": {
+   "file": "audio/hook.wav",
+   "start": 0.05,
+   "dur": 1.836,
+   "spk": "N",
+   "scene": 1,
+   "text": "In this world, some naps last twenty years."
+  },
+  "walt": {
+   "file": "audio/walt.wav",
+   "start": 2.186,
+   "dur": 4.69,
+   "spk": "N",
+   "scene": 2,
+   "text": "Walt climbed the mountain to fix the old weather vane. He sat down for one minute... and closed his eyes."
+  },
+  "woke": {
+   "file": "audio/woke.wav",
+   "start": 7.225,
+   "dur": 1.846,
+   "spk": "N",
+   "scene": 3,
+   "text": "When he woke up, his beard touched the ground."
+  },
+  "town": {
+   "file": "audio/town.wav",
+   "start": 9.421,
+   "dur": 3.99,
+   "spk": "N",
+   "scene": 4,
+   "text": "He ran home. But the town was different. New houses. New faces. Nobody knew his name."
+  },
+  "seen": {
+   "file": "audio/seen.wav",
+   "start": 13.612,
+   "dur": 3.292,
+   "spk": "W",
+   "scene": 4,
+   "text": "Has anyone seen my daughter? Junie? She's seven!"
+  },
+  "laughed": {
+   "file": "audio/laughed.wav",
+   "start": 17.204,
+   "dur": 1.871,
+   "spk": "N",
+   "scene": 5,
+   "text": "People laughed. Junie wasn't seven anymore."
+  },
+  "house": {
+   "file": "audio/house.wav",
+   "start": 19.424,
+   "dur": 2.202,
+   "spk": "N",
+   "scene": 6,
+   "text": "Then he saw his old house. The porch. His chair."
+  },
+  "coffee": {
+   "file": "audio/coffee.wav",
+   "start": 21.776,
+   "dur": 2.075,
+   "spk": "N",
+   "scene": 6,
+   "text": "And on the table... a cup of coffee. Still warm."
+  },
+  "woman": {
+   "file": "audio/woman.wav",
+   "start": 24.252,
+   "dur": 1.023,
+   "spk": "N",
+   "scene": 7,
+   "text": "A woman stepped out."
+  },
+  "late": {
+   "file": "audio/late.wav",
+   "start": 25.525,
+   "dur": 0.968,
+   "spk": "J",
+   "scene": 7,
+   "text": "You're late, Dad."
+  },
+  "every": {
+   "file": "audio/every.wav",
+   "start": 26.992,
+   "dur": 3.296,
+   "spk": "N",
+   "scene": 8,
+   "text": "For twenty years, every single morning, she made him coffee. Just in case."
+  },
+  "knew": {
+   "file": "audio/knew.wav",
+   "start": 30.589,
+   "dur": 1.179,
+   "spk": "J",
+   "scene": 8,
+   "text": "I knew you'd come back."
+  },
+  "warm": {
+   "file": "audio/warm.wav",
+   "start": 32.268,
+   "dur": 2.821,
+   "spk": "N",
+   "scene": 9,
+   "text": "Some people keep a chair warm... longer than anyone else would."
+  },
+  "question": {
+   "file": "audio/question.wav",
+   "start": 35.34,
+   "dur": 0.945,
+   "spk": "N",
+   "scene": 9,
+   "text": "Who would wait for YOU?"
+  }
+ },
+ "duration": 37.885
+}

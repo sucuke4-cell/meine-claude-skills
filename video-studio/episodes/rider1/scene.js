@@ -98,15 +98,15 @@ window.renderAt = function (t) {
       riderAt(rx, -6, Math.PI / 2, rx, rear > 0 ? 'rear' : (t < tR + 1.2 ? 'gallop' : 'stand'), rear); lanternL.intensity = 5; lanternL.position.set(rx + 1.4, 3.6, -5.4); fogFar = 90;
       put(kai, 3.2, -5.6, -Math.PI / 2); T.act(kai, 'scared', t > vs('who') ? { armRx: -1.3, armLx: -0.9, bodyX: -0.1 } : take(t, vs('shake') + 0.1, 1), 1.8); flashOn(v3(-1, 0.05, 0));
       if (t < tR + 1.2) { shake = v3(Math.sin(t * 47) * 0.05, Math.sin(t * 53) * 0.05, 0); pumpkins.forEach((p, i) => p.position.y = p.userData.y0 + Math.abs(Math.sin(t * 30 + i)) * 0.06); }
-      C = shots(t, sc.start, [[vs('shake') + 1.0, push(v3(4.4, 0.8, -2.6), v3(-12, 2.0, -6.2), 46, 0.1)], [vs('who') - 0.05, push(v3(6.6, 1.2, -2.2), v3(-9, 3.8, -6), 44, 0.15)], [99, cu(kai, { ang: 0.4, d: 6.4, zoom: 0.2 })]]); break; }
+      C = shots(t, sc.start, [[vs('shake') + 1.0, push(v3(4.4, 1.0, -3.0), v3(-20, 2.6, -6.2), 38, 0.1)], [vs('who') - 0.05, push(v3(5.5, 1.6, -3.4), v3(-9, 3.4, -6), 46, 0.15)], [99, cu(kai, { ang: 0.4, d: 6.4, zoom: 0.2 })]]); break; }
     case 7: { riderAt(-6.5, -6, Math.PI / 2, 0, 'stand'); lanternL.intensity = 4 + (T.talking('H') ? 3 * Math.abs(Math.sin(t * 14)) : 0); lanternL.position.set(-5, 3.6, -5.4); fogFar = 120;
       put(kai, 3.2, -5.6, -Math.PI / 2 + (t > vs('every') ? 0.25 : 0)); T.act(kai, t > vs('only') + 1.6 ? 'determined' : t > vs('sack') + 1.0 ? 'surprise' : 'scared', t > vs('sack') + 1.0 ? { headX: -0.35 } : {}, 1.2); flashOn(v3(-1, 0.35, 0));
       sack.visible = true; sack.position.set(-2.4, 0, -6.4); const out = clamp((t - vs('sack') - 0.6) / 2.5); sparkles.visible = out > 0;
       LOSTS.forEach((o, i) => { const k = clamp(out * 1.3 - i * 0.04); if (k <= 0) return; o.visible = true; const a = i * 0.63 + t * 0.4, r = 1.0 + k * (1.6 + (i % 3) * 0.6), y = 1.2 + k * (2.0 + (i % 4) * 0.9) + Math.sin(t * 1.3 + i) * 0.2; o.position.set(-2.4 + Math.cos(a) * r, y, -6.4 + Math.sin(a) * r * 0.8); o.rotation.set(Math.sin(t + i) * 0.4, a, Math.cos(t * 0.8 + i) * 0.3); });
       S('100s', 'HUNDREDS', null, vs('sack') + 2.6, { x: 540, y: 330, size: 84, color: '#ffd24a', banner: true, dur: 1.4 });
       C = shots(t, sc.start, [[vs('sack') + 1.8, glide(v3(4, 3.0, 4.6), v3(3.4, 3.4, 3.8), v3(-3.6, 2.2, -6.4), v3(-3, 3.2, -6.4), 52)], [vs('every'), push(v3(0.2, 1.6, -2.8), v3(-2.4, 4.0, -6.4), 50, 0.12)],
-        [vs('every') + 2.0, push(v3(-1.0, 1.2, -1.0), v3(-6.5, 3.6, -6), 46, 0.15)], [vs('only'), glide(v3(8, 1.4, -2.2), v3(8.6, 1.2, -2.4), v3(0, 3.2, -6), null, 52)],
-        [vs('only') + 2.0, push(v3(0.5, 0.8, -1.8), v3(-6.5, 4.0, -6), 50, 0.15)], [99, cu(kai, { ang: 0.3, d: 6.0, zoom: 0.18 })]]); break; }
+        [vs('every') + 2.0, push(v3(-3.0, 2.2, 3.6), v3(-6.5, 3.4, -6), 50, 0.15)], [vs('only'), glide(v3(8, 1.4, -2.2), v3(8.6, 1.2, -2.4), v3(0, 3.2, -6), null, 52)],
+        [vs('only') + 2.0, push(v3(-13, 2.2, 3.4), v3(-6.5, 3.4, -6), 50, 0.15)], [99, cu(kai, { ang: 0.3, d: 6.0, zoom: 0.18 })]]); break; }
     case 8: { riderAt(-6.5, -6, Math.PI / 2, 0, 'stand'); lanternL.intensity = 4 + (t > vs('whistle') + 1.0 && t < vs('whistle') + 1.6 ? 6 : 0); lanternL.position.set(-5, 3.6, -5.4); fogFar = 120;
       const kx = 3.2 - travel(t, vs('still') + 0.1, 0.8, 0.9); put(kai, kx, -5.6, -Math.PI / 2); flashOn(v3(-1, 0.2, 0)); sack.visible = true; sack.position.set(-2.4, 0, -6.4);
       LOSTS.forEach((o, i) => { o.visible = true; const a = i * 0.63 + t * 0.4, r = 2.6 + (i % 3) * 0.6, y = 3.2 + (i % 4) * 0.9 + Math.sin(t * 1.3 + i) * 0.2; o.position.set(-2.4 + Math.cos(a) * r, y, -6.4 + Math.sin(a) * r * 0.8); o.rotation.set(Math.sin(t + i) * 0.4, a, 0); }); sparkles.visible = true;
@@ -115,7 +115,7 @@ window.renderAt = function (t) {
       if (t > tJ) { biscuit.visible = true; const d = clamp((t - tJ) / 0.9); const p = v3(-2.4, 0, -6.4).lerp(v3(kx - 0.9, 0, -5.6), E.out(d)); p.y = Math.sin(d * Math.PI) * 1.4; biscuit.userData.update(t, p, Math.PI / 2, d * 5, d < 1 ? 'trot' : 'sit'); }
       if (t > tJ + 0.9) S('love', '♥', headP(kai).add(v3(0, 0.6, 0)), tJ + 0.95, { size: 120, color: '#ff6a8a', dur: 1.2 });
       if (t > vs('whistle') + 0.3 && t < tJ) S('wh', '♪ FWEET', v3(-6.5, 5.2, -6), vs('whistle') + 0.3, { size: 70, dur: 1.2 });
-      C = shots(t, sc.start, [[vs('whistle'), cu(kai, { ang: 0.25, d: 6.2, zoom: 0.18 })], [tJ, push(v3(1.5, 1.3, -1.0), v3(-6.5, 4.2, -6), 50, 0.15)], [99, T.twoShot(kai, { position: v3(kx - 0.9, 0, -5.6) }, { side: -1, dist: 1.2, min: 4.2, h: 0.6, lookY: 0.9, fov: 50 })]]); break; }
+      C = shots(t, sc.start, [[vs('whistle'), cu(kai, { ang: 0.25, d: 6.2, zoom: 0.18 })], [tJ, push(v3(-0.6, 2.2, 3.4), v3(-6.5, 3.4, -6), 50, 0.15)], [99, T.twoShot(kai, { position: v3(kx - 0.9, 0, -5.6) }, { side: -1, dist: 1.2, min: 4.2, h: 0.6, lookY: 0.9, fov: 50 })]]); break; }
     case 9: { mood = 'bright'; life = dayLife; sky2 = [0x6ab0f0, 0xfff0dc]; fogC = 0xd8e0e8; fogFar = 600; town.setNight(0); moon.visible = false; lampLights.forEach(L => L.intensity = 0); pumpLights.forEach(L => L.intensity = 0);
       doorTrumpet.visible = true; note.visible = true; hook.visible = true; swingBack.visible = true; const op = clamp((t - vs('morning') - 0.6) / 0.8);
       put(pell, 0, -10.8 + op * 0.5, 0); T.act(pell, t > vs('morning') + 1.6 ? 'beam' : 'surprise', t > vs('note') ? { armRx: -1.2, headX: 0.35 } : take(t, vs('morning') + 1.2, 1), 0.6);

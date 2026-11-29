@@ -1,0 +1,6 @@
+[OK ] first word at 0.05 s (target <= 0.3)
+[OK ] 203 words/min over the whole video (target >= 200, viral median 261)
+[info] 240 words/min while speaking, 5.9 s without voice (15 %)
+[OK ] 1 silent gaps > 1.2 s: 36.3s (+1.6s)
+[(1, 0.0), (2, 2.04), (3, 7.08), (4, 9.27), (5, 17.05), (6, 19.27), (7, 24.05), (8, 26.79), (9, 32.07)] 37.885
+{'hook': (0.05, 1.84), 'walt': (2.19, 4.69), 'woke': (7.22, 1.85), 'town': (9.42, 3.99), 'seen': (13.61, 3.29), 'laughed': (17.2, 1.87), 'house': (19.42, 2.2), 'coffee': (21.78, 2.08), 'woman': (24.25, 1.02), 'late': (25.52, 0.97), 'every': (26.99, 3.3), 'knew': (30.59, 1.18), 'warm': (32.27, 2.82), 'question': (35.34, 0.94)}
