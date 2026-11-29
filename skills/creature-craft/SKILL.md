@@ -1,0 +1,47 @@
+---
+name: creature-craft
+description: "Builds animals and monsters with real anatomy instead of blocks for the user's three.js story videos — horse (barrel body, arched neck, long head with muzzle and nostrils, strand mane and tail, jointed legs with hooves, saddle and bridle), wolf, dog, fox, bear, cat (snout, ears, ruff, fluffy tail, paws), birds (crow, owl, songbird with flapping feathered wings), dragon (horned head with jaw and teeth, spine spikes, membrane wings, belly plates, tail spade, glowing eyes), ghost (flowing sheet with wavy hem and glow) and troll (tusks, big nose, long arms, club) — all animated (walk/gallop/trot/run/sit/howl/fly/roar/boo/smash) via creature_kit.js. Also keeps dark and night scenes READABLE (bright_check.py + lighting rules). Use whenever a story has an animal, creature or monster, when the user says an animal looks like blocks, weird or fake, and whenever a scene is at night, in a cave, spooky or dark."
+---
+
+# Creature Craft — animals & monsters with anatomy, scenes you can actually see
+
+Tools: `video-studio/shared/creature_kit.js`, `video-studio/shared/bright_check.py`. Test scene: `episodes/_creatures`.
+
+## Why (user feedback, 2026-11-29)
+"The horse in the headless-rider story was almost only blocks and looked weird" and "some stories are so dark you can't see properly".
+Measured: rider1 average luma 46, yaga1 29 (too dark) vs fish1 86, garden1 82 (fine).
+
+## Anatomy rules (what makes an animal read as that animal)
+1. **Masses, not boxes.** The body is overlapping ellipsoids (chest, barrel, rump/belly), the neck a tapered cylinder that is deeper than wide, legs taper from a muscled top to a thin lower leg.
+2. **Joints are visible.** Shoulder/hip muscle → knee/hock ball → thin cannon → fetlock → hoof/paw. Legs bend at the knee when walking (front and back bend opposite ways).
+3. **The head carries the identity.** Horse: long face, soft dark muzzle, nostrils, cheek, ears, forelock. Wolf/fox: pointed snout + black nose, triangle ears with pink inside, ruff. Cat: short face, whiskers. Dragon: long snout, jaw with teeth, brow ridges, horns.
+4. **Eyes with life.** White + iris + pupil + white shine dot (`eye()`), placed on the side for prey animals (horse), more forward for predators; monsters get glowing eyes (`glow`).
+5. **Hair and fur as strands.** Mane, tail, forelock, ruff and feathering are bundles of tapered curved strands (`strands()`), never a stack of boxes; coats get the fine-stroke `furTex` (low contrast, otherwise it looks spotted).
+6. **Secondary motion.** Tails and manes sway, heads nod, ears/tails react; wings flap; ghosts' hems ripple. Everything is a pure function of `t` (deterministic).
+7. **Silhouette test.** Look at a black silhouette of the creature: if you cannot tell what it is, fix the head/ears/tail first.
+
+## Builders (front = +z, origin on the ground, `g.userData.update(t, pos, yaw, dist, mode, k)`)
+| Builder | Modes | Notes |
+|---|---|---|
+| `horse2(color, {seed, mane, eyes, saddle, blanket, socks, feathers, muzzle})` | `gallop`, `walk`, `rear`, `stand`, `graze` | drop-in for `life_kit.horse` (same `userData.saddle/head/body`, same update) — `saddle:false` for a wild horse |
+| `beast({kind:'wolf'|'dog'|'fox'|'bear'|'cat', color, belly, eyes, seed})` | `trot`, `run`, `sit`, `howl`, `stand` | `dist` drives the legs |
+| `bird({kind:'crow'|'owl'|'songbird', color, eyes})` | `perch`, `fly` | perch: head turns |
+| `dragon({scale, color, belly, wing, eyes, wingSpan})` | `stand`, `walk`, `fly`, `roar` | `userData.jaw` opens on roar |
+| `ghost({scale, color, glow})` | `float`, `boo` | has its own point light, noBlock |
+| `troll({scale, color, cloth, eyes})` | `stand`, `walk`, `smash`, `roar` | club in the right hand |
+Always call `rimShade(creature)` (light_kit) so dark coats get a rim and don't melt into the background.
+
+## Readable darkness (night, caves, storms, spooky)
+- **Dark ≠ black.** Night = blue tint + contrast, not low exposure. Faces and creatures in the centre must stay readable.
+- Use `night = 0` with `mood: 'night'` (the `night = 1` env dimming made rider1 and yaga1 too dark) and add light where the story is: a moon key, warm practicals (lanterns, windows, fire), a soft fill near the camera, rim light on silhouettes.
+- Dark animals (black horse, black cat, crow) need a lighter coat value (0x2a2228–0x3a3038 instead of 0x1a1414), a rim light and a fill light near the camera.
+- Glowing eyes and lit windows are the accents — they only work if the rest is not pitch black.
+- **Check:** `python3 shared/bright_check.py out/<ep>.mp4` (runs automatically in `render_queue.sh`). FAIL when the average frame luma < 60 or > 30 % of the seconds have a centre < 55. Fix the listed seconds before delivery (brighten the lights, then RANGE re-render).
+
+## Checklist
+- [ ] No animal/monster is made of boxes; head, ears, eyes, mane/tail/fur read in silhouette.
+- [ ] Legs have joints and bend correctly when moving; tail/mane sway.
+- [ ] `rimShade` on every creature; dark coats lifted; glowing eyes only for magical creatures.
+- [ ] `bright_check.py` = OK.
+
+Related: `object-craft` (props and buildings), `fine-details` (hair, grade), `living-worlds` (background life), `motion-director` (movement), `glitch-guard`.

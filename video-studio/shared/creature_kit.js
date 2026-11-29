@@ -1,0 +1,236 @@
+// creature_kit.js — animals and monsters with real anatomy instead of blocks (skill: creature-craft).
+// Every creature: origin = ground between the feet, front = +z, metres, deterministic seed, shadows on,
+// g.userData.update(t, pos, yaw, dist, mode, k) for animation (same signature as life_kit.horse/dog).
+//   horse2(color, o)  — barrel body, chest + rump masses, arched tapered neck, long head with muzzle/nostrils/jaw,
+//                       eyes with shine, ears, strand mane + forelock, flowing tail, jointed legs (shoulder, knee, cannon,
+//                       fetlock, hoof), saddle with blanket + stirrups, bridle. Drop-in for life_kit.horse.
+//   beast(o)          — wolf / dog / fox / bear / cat: snout, ears, ruff, fluffy tail, jointed legs with paws.
+//   bird(o)           — crow / owl / songbird: feathered wings that flap, beak, tail fan, legs.
+//   dragon(o)         — long neck + horned head + jaw, spine spikes, belly plates, membrane wings, tail spade, glowing eyes.
+//   ghost(o)          — flowing sheet with wavy hem, glow, hollow eyes, wispy arms.
+//   troll(o)          — hunched big humanoid: tusks, big nose, ears, long arms, club, warts.
+import * as THREE from 'three';
+import { rng, canvasTex } from './world_kit.js';
+
+const M = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.7, ...o });
+const sph = (r, m, p, x = 0, y = 0, z = 0, sx = 1, sy = 1, sz = 1, seg = 18) => { const s = new THREE.Mesh(new THREE.SphereGeometry(r, seg, Math.round(seg * 0.7)), m); s.position.set(x, y, z); s.scale.set(sx, sy, sz); if (p) p.add(s); return s; };
+// tapered limb from the group origin along +y (length len), radius r1 at the base, r2 at the tip
+const taper = (r1, r2, len, m, p, seg = 12) => { const c = new THREE.Mesh(new THREE.CylinderGeometry(r2, r1, len, seg), m); c.position.y = len / 2; if (p) p.add(c); return c; };
+const grp = (p, x = 0, y = 0, z = 0) => { const g = new THREE.Group(); g.position.set(x, y, z); if (p) p.add(g); return g; };
+const shadow = g => { g.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } }); return g; };
+// coat texture: fine directional strokes so a big body does not read as flat plastic
+export function furTex(color, seed = 1, len = 10, density = 900) { const r = rng(seed), c = new THREE.Color(color); const t = canvasTex(256, 256, (g, w, h) => {
+  g.fillStyle = '#' + c.getHexString(); g.fillRect(0, 0, w, h);
+  for (let i = 0; i < density * 1.6; i++) { const k = 0.9 + r() * 0.2; const cc = c.clone().multiplyScalar(k); g.strokeStyle = `rgba(${Math.min(255, cc.r * 255) | 0},${Math.min(255, cc.g * 255) | 0},${Math.min(255, cc.b * 255) | 0},0.35)`; g.lineWidth = 0.8 + r();
+    const x = r() * w, y = r() * h; g.beginPath(); g.moveTo(x, y); g.lineTo(x + (r() - 0.5) * 3, y + len * (0.6 + r() * 0.8)); g.stroke(); } });
+  t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; }
+const coat = (color, seed, rough = 0.75) => new THREE.MeshStandardMaterial({ color: 0xffffff, map: furTex(color, seed), roughness: rough });
+// eye: white + iris + pupil + shine (glow > 0 → emissive monster eye)
+export function eye(r, o = {}) { const g = new THREE.Group(); const glow = o.glow ?? 0;
+  sph(r, M(glow ? o.iris ?? 0xff5a1a : 0xf4f0e8, { roughness: 0.25, emissive: glow ? o.iris ?? 0xff5a1a : 0x000000, emissiveIntensity: glow }), g, 0, 0, 0, 1, 1, 0.75);
+  if (!glow) { sph(r * 0.62, M(o.iris ?? 0x4a2a12, { roughness: 0.2 }), g, 0, 0, r * 0.45, 1, 1, 0.5); sph(r * 0.34, M(0x050505, { roughness: 0.1 }), g, 0, 0, r * 0.62, 1, 1, 0.4); }
+  else sph(r * 0.3, new THREE.MeshBasicMaterial({ color: 0x1a0500 }), g, 0, 0, r * 0.62, 0.35, 1.2, 0.3);
+  sph(r * 0.18, new THREE.MeshBasicMaterial({ color: 0xffffff }), g, r * 0.3, r * 0.32, r * 0.72, 1, 1, 0.5); return g; }
+// hair strands: n tapered curved locks hanging from a line (mane, tail, fur ruff)
+function strands(p, n, len, r0, m, spread, seed, bend = 0.5) { const r = rng(seed); const out = [];
+  for (let i = 0; i < n; i++) { const s = grp(p, (r() - 0.5) * spread[0], (r() - 0.5) * spread[1], (r() - 0.5) * spread[2]); const L = len * (0.7 + r() * 0.5);
+    const a = taper(r0 * (0.8 + r() * 0.4), 0.004, L * 0.55, m, s, 6); const b2 = grp(s, 0, L * 0.55, 0); b2.rotation.x = bend * (0.6 + r() * 0.6); taper(r0 * 0.55, 0.002, L * 0.5, m, b2, 6);
+    s.rotation.set(Math.PI + (r() - 0.5) * 0.4, 0, (r() - 0.5) * 0.5); out.push(s); } return out; }
+
+// ======================= HORSE =======================
+export function horse2(color = 0x6a3a1e, o = {}) {
+  const seed = o.seed ?? 1, g = new THREE.Group(), body = grp(g, 0, 2.6, 0);
+  const cm = coat(color, seed), dark = M(new THREE.Color(color).multiplyScalar(0.55).getHex(), { roughness: 0.6 }), maneM = M(o.mane ?? new THREE.Color(color).multiplyScalar(0.35).getHex(), { roughness: 0.85 });
+  const muzzM = M(o.muzzle ?? 0x2a2220, { roughness: 0.55 }), hoofM = M(0x2a2420, { roughness: 0.5 }), sock = o.socks ? M(0xf0ece4, { roughness: 0.8 }) : cm;
+  // torso: barrel + chest + rump + withers + belly
+  sph(0.66, cm, body, 0, 0, 0, 0.95, 0.95, 2.0, 24); sph(0.7, cm, body, 0, 0.02, 1.08, 0.92, 0.98, 0.9); sph(0.74, cm, body, 0, 0.08, -1.1, 0.95, 0.95, 0.95); sph(0.3, cm, body, 0, 0.55, 0.65, 0.8, 0.6, 1.6); sph(0.55, cm, body, 0, -0.22, 0.05, 0.9, 0.7, 1.6);
+  // neck: arched, tapered, deeper than wide
+  const neck = grp(body, 0, 0.35, 1.32); neck.rotation.x = 0.72; const nk = taper(0.42, 0.25, 1.55, cm, neck, 16); nk.scale.z = 1.35; sph(0.42, cm, neck, 0, 0.05, 0.05, 1, 1, 1.3);
+  // head: skull + long tapered face + soft muzzle + jaw + nostrils + eyes + ears + forelock
+  const head = grp(neck, 0, 1.5, 0.05); head.rotation.x = 1.55; sph(0.3, cm, head, 0, 0.12, 0.02, 0.95, 1.05, 1.0);
+  const face = taper(0.27, 0.19, 0.82, cm, head, 14); face.scale.z = 1.12; face.position.y += 0.12;
+  sph(0.22, muzzM, head, 0, 0.98, 0.02, 1.0, 0.85, 1.12); sph(0.2, cm, head, 0, 0.25, 0.15, 0.9, 1.25, 0.8);                     // muzzle + jaw/cheek
+  for (const s of [-1, 1]) { sph(0.045, M(0x0a0808), head, s * 0.1, 1.1, 0.12, 1, 0.8, 0.6); const e = eye(0.075, { glow: o.eyes != null ? 1.8 : 0, iris: o.eyes ?? 0x3a1e0c }); e.position.set(s * 0.26, 0.3, -0.04); e.rotation.y = s * 1.3; head.add(e);
+    const ear = grp(head, s * 0.14, -0.12, -0.02); ear.rotation.set(Math.PI + 0.2, 0, -s * 0.25); const em = new THREE.Mesh(new THREE.ConeGeometry(0.075, 0.28, 8), cm); em.scale.z = 0.5; em.position.y = 0.14; ear.add(em); }
+  strands(grp(head, 0, -0.05, -0.12), 7, 0.32, 0.035, maneM, [0.12, 0.04, 0.04], seed + 3, 0.3).forEach(s => s.rotation.x = -0.5);         // forelock
+  // mane: strands along the back of the neck, falling to one side
+  for (let i = 0; i < 9; i++) { const mg = grp(neck, 0.02, 0.15 + i * 0.16, -0.34 + i * 0.012); strands(mg, 4, 0.48 - i * 0.015, 0.045, maneM, [0.06, 0.05, 0.05], seed + 10 + i, 0.6).forEach(s => s.rotation.set(Math.PI - 0.5, 0, 0.9)); }
+  // tail: 3 nested joints with strand bundles (sways in update)
+  const tail = grp(body, 0, 0.42, -1.78); tail.rotation.x = 0.5; const tj = [tail]; let parent = tail;
+  for (let i = 0; i < 3; i++) { taper(0.09 - i * 0.02, 0.06 - i * 0.015, 0.4, maneM, parent, 8).rotation.x = Math.PI; strands(grp(parent, 0, -0.15, 0), 6, 0.75, 0.045, maneM, [0.14, 0.1, 0.14], seed + 30 + i, 0.25).forEach(s => s.rotation.x = Math.PI * 0 + (s.rotation.x - Math.PI) * 0.6);
+    const nx = grp(parent, 0, -0.38, 0); nx.rotation.x = 0.25; tj.push(nx); parent = nx; }
+  // legs: shoulder/hip muscle, forearm/gaskin, knee, cannon, fetlock, pastern, hoof
+  const legs = [];
+  for (const [x, z, back] of [[-0.36, 1.05, 0], [0.36, 1.05, 0], [-0.36, -1.08, 1], [0.36, -1.08, 1]]) {
+    const p = grp(g, x, 2.15, z); sph(back ? 0.36 : 0.3, cm, p, 0, 0.12, back ? -0.05 : 0.05, 0.9, 1.6, 1.15);
+    const up = grp(p, 0, -1.08, 0); up.rotation.x = Math.PI; taper(0.12, back ? 0.24 : 0.2, 1.1, cm, up, 12); up.rotation.x = 0; up.position.y = -1.08; // forearm from knee (bottom) widening up
+    const kn = grp(p, 0, -1.1, back ? -0.06 : 0); sph(0.12, cm, kn, 0, 0, 0, 1, 1.1, 1);
+    const cannon = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.095, 0.66, 10), sock); cannon.position.y = -0.36; kn.add(cannon);
+    sph(0.105, sock, kn, 0, -0.72, 0.01, 1, 0.9, 1.05); const pas = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.1, 0.16, 10), sock); pas.position.set(0, -0.84, 0.03); pas.rotation.x = 0.25; kn.add(pas);
+    const hf = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.145, 0.15, 14), hoofM); hf.position.set(0, -0.97, 0.05); kn.add(hf);
+    if (o.feathers) strands(grp(kn, 0, -0.75, 0), 8, 0.22, 0.03, M(0xf0ece4, { roughness: 1 }), [0.16, 0.04, 0.16], seed + 50 + x * 10 + z, 0.1);
+    legs.push({ p, kn }); }
+  // tack: blanket, shaped saddle with pommel + cantle, girth, stirrups, bridle
+  if (o.saddle !== false) { const sc = o.saddle ?? 0x4a2414, sm = M(sc, { roughness: 0.45 }), bl = M(o.blanket ?? 0x2a3a6a, { roughness: 0.9 }), metal = M(0xb8b0a0, { metalness: 0.8, roughness: 0.3 });
+    const blanket = new THREE.Mesh(new THREE.CylinderGeometry(0.69, 0.69, 1.05, 24, 1, true, -1.15, 2.3), bl); blanket.rotation.x = Math.PI / 2; blanket.rotation.y = Math.PI / 2; blanket.position.set(0, 0.04, 0.15); blanket.material.side = THREE.DoubleSide; body.add(blanket);
+    sph(0.36, sm, body, 0, 0.6, 0.15, 1.05, 0.28, 1.35); sph(0.12, sm, body, 0, 0.72, 0.58, 1.3, 1.1, 0.8); sph(0.16, sm, body, 0, 0.74, -0.27, 1.5, 0.9, 0.6);
+    const girth = new THREE.Mesh(new THREE.TorusGeometry(0.66, 0.035, 6, 30), sm); girth.position.set(0, -0.02, 0.32); girth.scale.set(0.97, 0.98, 1); girth.rotation.y = Math.PI / 2; body.add(girth);
+    for (const s of [-1, 1]) { const strap = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.65, 0.05), sm); strap.position.set(s * 0.66, 0.2, 0.15); body.add(strap); const st = new THREE.Mesh(new THREE.TorusGeometry(0.07, 0.015, 6, 12), metal); st.position.set(s * 0.68, -0.15, 0.15); st.rotation.y = Math.PI / 2; body.add(st); }
+    const nose = new THREE.Mesh(new THREE.TorusGeometry(0.22, 0.02, 6, 20), sm); nose.position.set(0, 0.78, 0.02); nose.rotation.x = Math.PI / 2; nose.scale.set(1.0, 1.15, 1); head.add(nose);
+    for (const s of [-1, 1]) { const ch = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.7, 0.04), sm); ch.position.set(s * 0.27, 0.42, 0.0); head.add(ch); sph(0.03, metal, head, s * 0.23, 0.9, -0.1); } }
+  g.userData.saddle = new THREE.Vector3(0, 3.38, 0.2); g.userData.head = head; g.userData.body = body; g.userData.neck = neck;
+  shadow(g);
+  g.userData.update = (t, pos, yaw, dist = 0, mode = 'gallop', k = 1) => {
+    if (pos) g.position.copy(pos); if (yaw != null) g.rotation.y = yaw;
+    const swayTail = (a, sp) => tj.forEach((j, i) => { j.rotation.z = Math.sin(t * sp + i * 0.8 + seed) * a * (i + 1) * 0.4; });
+    if (mode === 'gallop' || mode === 'walk') { const gal = mode === 'gallop', ph = dist / (gal ? 3.6 : 2.4) * Math.PI * 2, A = gal ? 0.75 : 0.35;
+      legs.forEach((l, i) => { const off = gal ? [0, 0.4, 2.6, 3.0][i] : [0, Math.PI, Math.PI * 1.5, Math.PI * 0.5][i]; const s = Math.sin(ph + off); l.p.rotation.x = s * A; l.kn.rotation.x = (i < 2 ? 1 : -1) * Math.max(0, -Math.cos(ph + off)) * A * 1.2; });
+      body.position.y = 2.6 + (gal ? Math.abs(Math.sin(ph)) * 0.22 : Math.abs(Math.sin(ph * 2)) * 0.05); body.rotation.x = gal ? Math.sin(ph) * 0.06 : 0; neck.rotation.x = 0.72 + Math.sin(ph) * (gal ? 0.12 : 0.05);
+      tail.rotation.x = 0.5 + (gal ? 0.6 : 0.1) + Math.sin(ph) * 0.15; swayTail(gal ? 0.12 : 0.05, gal ? 9 : 4); }
+    else if (mode === 'rear') { body.rotation.x = -0.75 * k; body.position.y = 2.6 + k * 0.9; legs[0].p.rotation.x = legs[1].p.rotation.x = -1.4 * k; legs[0].kn.rotation.x = legs[1].kn.rotation.x = 1.6 * k; legs[2].p.rotation.x = legs[3].p.rotation.x = 0.5 * k; neck.rotation.x = 0.72 - 0.4 * k; swayTail(0.1, 6); }
+    else { legs.forEach(l => { l.p.rotation.x = 0; l.kn.rotation.x = 0; }); body.position.y = 2.6 + Math.sin(t * 1.4 + seed) * 0.02; body.rotation.x = 0; neck.rotation.x = 0.72 + Math.sin(t * 0.9 + seed) * 0.06 - (mode === 'graze' ? 1.1 * k : 0); tail.rotation.x = 0.4 + Math.sin(t * 1.7) * 0.06; swayTail(0.06, 1.5); }
+    head.rotation.z = Math.sin(t * 0.7 + seed) * 0.05;
+  };
+  g.userData.update(0, null, null, 0, 'stand'); return g;
+}
+
+// ======================= FOUR-LEGGED BEASTS =======================
+const BEAST = { // body len, height, snout, ears, tail fluff, ruff
+  wolf: { s: 1.0, snout: 0.32, ear: 0.16, earR: 0.07, tail: 0.6, ruff: true, legs: 0.5 }, dog: { s: 0.9, snout: 0.25, ear: 0.13, earR: 0.07, tail: 0.45, ruff: false, legs: 0.45, floppy: true },
+  fox: { s: 0.75, snout: 0.3, ear: 0.18, earR: 0.07, tail: 0.75, ruff: true, legs: 0.38 }, bear: { s: 1.6, snout: 0.22, ear: 0.08, earR: 0.08, tail: 0.1, ruff: false, legs: 0.55, round: true },
+  cat: { s: 0.55, snout: 0.1, ear: 0.13, earR: 0.07, tail: 0.6, ruff: false, legs: 0.32, thinTail: true } };
+export function beast(o = {}) {
+  const kind = o.kind ?? 'wolf', P = BEAST[kind], S = P.s, seed = o.seed ?? 1, g = new THREE.Group();
+  const cm = coat(o.color ?? { wolf: 0x7a7470, dog: 0xb8864a, fox: 0xd8702a, bear: 0x5a3a22, cat: 0x8a8a8a }[kind], seed), belly = coat(o.belly ?? 0xece4d8, seed + 1), dark = M(0x1a1412, { roughness: 0.4 });
+  const LH = P.legs * S * 1.15, body = grp(g, 0, LH + 0.25 * S, 0);
+  sph(0.28 * S, cm, body, 0, 0, 0, P.round ? 1.15 : 0.9, P.round ? 1.05 : 0.95, 2.0); sph(0.27 * S, cm, body, 0, 0.03 * S, 0.38 * S, 1, 1.05, 1); sph(0.2 * S, belly, body, 0, -0.1 * S, 0.12 * S, 0.9, 0.7, 2.2);
+  if (P.ruff) strands(grp(body, 0, 0.05 * S, 0.45 * S), 14, 0.22 * S, 0.05 * S, cm, [0.4 * S, 0.3 * S, 0.1 * S], seed + 5, 0.3).forEach(s => s.rotation.x = Math.PI * 0.75);
+  const neck = grp(body, 0, 0.1 * S, 0.5 * S); neck.rotation.x = 0.9; taper(0.19 * S, 0.15 * S, 0.3 * S, cm, neck, 12);
+  const head = grp(neck, 0, 0.3 * S, 0.03 * S); head.rotation.x = -0.75; sph(0.17 * S, cm, head, 0, 0.08 * S, 0, 1.05, 1, 1.05);
+  const sn = taper(0.1 * S, 0.055 * S, P.snout * S, cm, grp(head, 0, 0.08 * S, 0.06 * S), 10); sn.parent.rotation.x = Math.PI / 2; sn.parent.position.set(0, 0.06 * S, 0.1 * S); sn.scale.z = 0.85;
+  sph(0.04 * S, dark, sn.parent, 0, P.snout * S, 0, 1.2, 0.8, 0.9); sph(0.06 * S, belly, sn.parent, 0, P.snout * S * 0.55, 0.035 * S, 1, 1.4, 0.7);
+  for (const s of [-1, 1]) { const e = eye(0.032 * S, { glow: o.eyes != null ? 1.5 : 0, iris: o.eyes ?? (kind === 'cat' ? 0x6ab030 : 0x8a5a10) }); e.position.set(s * 0.075 * S, 0.12 * S, 0.13 * S); e.rotation.y = s * 0.35; head.add(e);
+    const ear = grp(head, s * 0.1 * S, 0.2 * S, -0.02 * S); if (P.floppy) { ear.rotation.set(0.3, 0, s * 2.4); } else ear.rotation.set(-0.15, 0, -s * 0.25);
+    const em = new THREE.Mesh(new THREE.ConeGeometry(P.earR * S, P.ear * S, 8), cm); em.scale.z = 0.45; em.position.y = P.ear * S / 2; ear.add(em); const inner = new THREE.Mesh(new THREE.ConeGeometry(P.earR * S * 0.6, P.ear * S * 0.75, 8), M(0xd89a8a)); inner.scale.z = 0.3; inner.position.set(0, P.ear * S * 0.42, 0.012 * S); ear.add(inner); }
+  if (kind === 'cat') for (const s of [-1, 1]) for (let k = 0; k < 3; k++) { const w = new THREE.Mesh(new THREE.CylinderGeometry(0.002, 0.002, 0.16, 3), M(0xffffff)); w.rotation.z = Math.PI / 2 + s * (k - 1) * 0.15; w.position.set(s * 0.1 * S, P.snout * S * 0.7, 0.04 * S); sn.parent.add(w); }
+  const tail = grp(body, 0, 0.12 * S, -0.52 * S); tail.rotation.x = -2.2; const tj = [];
+  if (P.tail > 0.15) { let par = tail; for (let i = 0; i < 4; i++) { const seg = grp(par, 0, i ? P.tail * S / 4 : 0, 0); seg.rotation.x = 0.18; const r0 = P.thinTail ? 0.035 * S : (0.06 + i * 0.015) * S; sph(r0, i === 3 && kind === 'fox' ? belly : cm, seg, 0, P.tail * S / 8, 0, 1, P.tail * S / 4 / r0 / 1.6, 1); tj.push(seg); par = seg; } }
+  else sph(0.06 * S, cm, tail, 0, 0.03 * S, 0);
+  const legs = []; const LX = 0.13 * S;
+  for (const [x, z, back] of [[-LX, 0.38 * S, 0], [LX, 0.38 * S, 0], [-LX, -0.4 * S, 1], [LX, -0.4 * S, 1]]) { const p = grp(g, x, LH, z); sph(back ? 0.13 * S : 0.11 * S, cm, p, 0, 0, 0, 0.9, 1.5, 1.2);
+    const up = taper(0.05 * S, 0.085 * S, LH * 0.5, cm, grp(p, 0, -LH * 0.5, 0), 10); const kn = grp(p, 0, -LH * 0.5, back ? -0.02 * S : 0.02 * S);
+    const lo = new THREE.Mesh(new THREE.CylinderGeometry(0.045 * S, 0.04 * S, LH * 0.46, 10), cm); lo.position.y = -LH * 0.23; kn.add(lo);
+    sph(0.06 * S, cm, kn, 0, -LH * 0.48, 0.03 * S, 1, 0.6, 1.4); for (const t2 of [-1, 0, 1]) sph(0.018 * S, dark, kn, t2 * 0.025 * S, -LH * 0.5, 0.09 * S, 1, 0.6, 1); legs.push({ p, kn }); }
+  shadow(g); g.userData.head = head; g.userData.body = body;
+  g.userData.update = (t, pos, yaw, dist = 0, mode = 'trot', k = 1) => { if (pos) g.position.copy(pos); if (yaw != null) g.rotation.y = yaw;
+    const wag = (a, sp) => tj.forEach((j, i) => { j.rotation.z = Math.sin(t * sp + i * 0.7) * a; });
+    if (mode === 'trot' || mode === 'run') { const run = mode === 'run', ph = dist / ((run ? 1.6 : 0.9) * S) * Math.PI * 2, A = run ? 0.8 : 0.45;
+      legs.forEach((l, i) => { const off = run ? [0, 0.3, Math.PI, Math.PI + 0.3][i] : [0, Math.PI, Math.PI, 0][i]; l.p.rotation.x = Math.sin(ph + off) * A; l.kn.rotation.x = (i < 2 ? -1 : 1) * Math.max(0, Math.cos(ph + off)) * A; });
+      body.position.y = LH + 0.25 * S + Math.abs(Math.sin(ph)) * 0.05 * S; body.rotation.x = run ? Math.sin(ph) * 0.08 : 0; wag(run ? 0.1 : 0.25, run ? 6 : 8); }
+    else if (mode === 'sit') { legs[2].p.rotation.x = legs[3].p.rotation.x = -1.3 * k; legs[2].kn.rotation.x = legs[3].kn.rotation.x = 2.2 * k; body.rotation.x = -0.55 * k; body.position.y = LH + 0.25 * S - 0.12 * S * k; wag(0.3, 6); }
+    else if (mode === 'howl') { body.rotation.x = -0.3 * k; neck.rotation.x = 0.9 - 0.9 * k; head.rotation.x = 0.7 - 0.6 * k; wag(0.05, 2); }
+    else { legs.forEach(l => { l.p.rotation.x = 0; l.kn.rotation.x = 0; }); body.rotation.x = 0; body.position.y = LH + 0.25 * S + Math.sin(t * 2.2 + seed) * 0.006 * S; wag(0.15, 3); }
+    head.rotation.z = Math.sin(t * 0.8 + seed) * 0.06; };
+  g.userData.update(0, null, null, 0, 'stand'); return g;
+}
+
+// ======================= BIRD =======================
+export function bird(o = {}) { const kind = o.kind ?? 'crow', seed = o.seed ?? 1, S = o.size ?? ({ crow: 0.5, owl: 0.55, songbird: 0.25 }[kind]); const g = new THREE.Group();
+  const col = o.color ?? { crow: 0x1a1a22, owl: 0x8a6a4a, songbird: 0xd84a2a }[kind], m = coat(col, seed, 0.5), bel = coat(o.belly ?? (kind === 'crow' ? 0x2a2a34 : 0xe8dcc8), seed + 1, 0.6), beakM = M(kind === 'crow' ? 0x2a2a2a : 0xe8a830, { roughness: 0.35 });
+  const body = grp(g, 0, 0.5 * S, 0); sph(0.3 * S, m, body, 0, 0, 0, 0.9, 0.95, 1.4); sph(0.24 * S, bel, body, 0, -0.06 * S, 0.12 * S, 0.85, 0.9, 1.0);
+  const head = grp(body, 0, 0.3 * S, 0.3 * S); sph(kind === 'owl' ? 0.24 * S : 0.17 * S, m, head, 0, 0, 0, 1, 1, 1);
+  const bk = new THREE.Mesh(new THREE.ConeGeometry(0.05 * S, (kind === 'crow' ? 0.22 : 0.1) * S, 8), beakM); bk.rotation.x = Math.PI / 2; bk.position.set(0, -0.02 * S, (kind === 'owl' ? 0.24 : 0.2) * S); head.add(bk);
+  for (const s of [-1, 1]) { const e = eye((kind === 'owl' ? 0.07 : 0.035) * S, { glow: o.eyes != null ? 1.5 : 0, iris: o.eyes ?? (kind === 'owl' ? 0xe8a020 : 0x1a1008) }); e.position.set(s * (kind === 'owl' ? 0.09 : 0.11) * S, 0.04 * S, (kind === 'owl' ? 0.2 : 0.11) * S); e.rotation.y = kind === 'owl' ? 0 : s * 1.1; head.add(e);
+    if (kind === 'owl') { const tuft = new THREE.Mesh(new THREE.ConeGeometry(0.04 * S, 0.14 * S, 6), m); tuft.position.set(s * 0.14 * S, 0.22 * S, 0); tuft.rotation.z = -s * 0.4; head.add(tuft); } }
+  const wings = [-1, 1].map(s => { const w = grp(body, s * 0.22 * S, 0.1 * S, 0.05 * S); for (let i = 0; i < 6; i++) { const f = new THREE.Mesh(new THREE.BoxGeometry(0.42 * S - i * 0.03 * S, 0.012 * S, 0.11 * S), m); f.position.set(s * (0.2 * S + i * 0.03 * S), 0, -i * 0.07 * S); f.rotation.y = s * i * 0.12; w.add(f); } return w; });
+  const tailF = grp(body, 0, 0.04 * S, -0.38 * S); for (let i = -2; i <= 2; i++) { const f = new THREE.Mesh(new THREE.BoxGeometry(0.06 * S, 0.01 * S, 0.3 * S), m); f.position.set(i * 0.035 * S, 0, -0.12 * S); f.rotation.y = i * 0.12; tailF.add(f); }
+  for (const s of [-1, 1]) { const l = new THREE.Mesh(new THREE.CylinderGeometry(0.012 * S, 0.012 * S, 0.22 * S, 5), beakM); l.position.set(s * 0.08 * S, 0.12 * S, 0.02 * S); g.add(l); for (const a of [-0.4, 0, 0.4]) { const t2 = new THREE.Mesh(new THREE.CylinderGeometry(0.006 * S, 0.006 * S, 0.08 * S, 4), beakM); t2.rotation.x = Math.PI / 2; t2.rotation.y = a; t2.position.set(s * 0.08 * S + Math.sin(a) * 0.03 * S, 0.01 * S, 0.05 * S); g.add(t2); } }
+  shadow(g); g.userData.head = head;
+  g.userData.update = (t, pos, yaw, dist = 0, mode = 'perch', k = 1) => { if (pos) g.position.copy(pos); if (yaw != null) g.rotation.y = yaw;
+    const fl = mode === 'fly' ? Math.sin(t * 14 + seed) : 0; wings.forEach((w, i) => { const s = i ? 1 : -1; w.rotation.z = mode === 'fly' ? s * fl * 0.9 : s * -0.05; w.rotation.y = mode === 'fly' ? 0 : s * 0.15; });
+    head.rotation.y = mode === 'perch' ? Math.sin(t * 0.9 + seed) * 0.5 * (Math.sin(t * 0.37 + seed) > 0 ? 1 : 0) : 0; tailF.rotation.x = mode === 'fly' ? 0.1 : Math.sin(t * 2 + seed) * 0.05; };
+  g.userData.update(0); return g; }
+
+// ======================= DRAGON =======================
+export function dragon(o = {}) { const S = o.scale ?? 1, seed = o.seed ?? 1, g = new THREE.Group(), col = o.color ?? 0x2a6a3a;
+  const skin = new THREE.MeshStandardMaterial({ color: 0xffffff, map: scaleTex(col, seed), roughness: 0.5, metalness: 0.1 }), bellyM = M(o.belly ?? 0xd8b060, { roughness: 0.6 }), hornM = M(0xe8dcc0, { roughness: 0.4 }), memM = M(o.wing ?? new THREE.Color(col).multiplyScalar(0.7).getHex(), { roughness: 0.6, side: THREE.DoubleSide, transparent: true, opacity: 0.95 });
+  const body = grp(g, 0, 1.6 * S, 0); sph(0.8 * S, skin, body, 0, 0, 0, 1, 0.95, 1.7, 22); sph(0.6 * S, bellyM, body, 0, -0.25 * S, 0.1 * S, 0.9, 0.7, 1.6);
+  for (let i = 0; i < 6; i++) { const band = new THREE.Mesh(new THREE.TorusGeometry(0.5 * S, 0.03 * S, 6, 20, Math.PI), M(new THREE.Color(o.belly ?? 0xd8b060).multiplyScalar(0.8).getHex())); band.position.set(0, -0.38 * S, (-0.8 + i * 0.32) * S); band.rotation.set(Math.PI / 2, 0, Math.PI); band.scale.set(0.95, 1, 0.45); body.add(band); }
+  // neck chain + head
+  let par = grp(body, 0, 0.35 * S, 1.1 * S); par.rotation.x = 0.6; const neckJ = [];
+  for (let i = 0; i < 5; i++) { const j = grp(par, 0, i ? 0.4 * S : 0, 0); j.rotation.x = -0.12; sph((0.36 - i * 0.04) * S, skin, j, 0, 0.2 * S, 0, 1, 1.15, 1.1); taper((0.36 - i * 0.04) * S, (0.32 - i * 0.04) * S, 0.42 * S, skin, j, 14); spike(j, 0.18 * S, -0.3 * S + i * 0.01 * S, 0.12 * S - i * 0.015 * S, hornM); neckJ.push(j); par = j; }
+  const head = grp(par, 0, 0.5 * S, 0.05 * S); head.rotation.x = 0.9; sph(0.42 * S, skin, head, 0, 0.1 * S, 0, 1, 1, 1.1);
+  const snout = taper(0.3 * S, 0.19 * S, 0.75 * S, skin, grp(head, 0, 0.2 * S, 0.06 * S), 12); snout.scale.z = 0.8; const jaw = grp(head, 0, 0.12 * S, -0.14 * S); const jm = taper(0.18 * S, 0.12 * S, 0.62 * S, skin, jaw, 10); jm.scale.z = 0.55;
+  for (let i = 0; i < 6; i++) for (const s of [-1, 1]) { const tooth = new THREE.Mesh(new THREE.ConeGeometry(0.025 * S, 0.09 * S, 5), hornM); tooth.position.set(s * 0.13 * S, 0.3 * S + i * 0.07 * S, -0.06 * S); tooth.rotation.x = Math.PI / 2 + 1.3; jaw.add(tooth); }
+  for (const s of [-1, 1]) { const e = eye(0.075 * S, { glow: 2.2, iris: o.eyes ?? 0xffb020 }); e.position.set(s * 0.25 * S, 0.2 * S, 0.14 * S); e.rotation.y = s * 0.9; head.add(e);
+    const brow = sph(0.09 * S, skin, head, s * 0.22 * S, 0.24 * S, 0.22 * S, 1.4, 0.6, 0.8); brow.rotation.z = s * 0.4;
+    const horn = grp(head, s * 0.2 * S, -0.1 * S, 0.12 * S); horn.rotation.set(-0.6, 0, s * 0.5); taper(0.09 * S, 0.01 * S, 0.7 * S, hornM, horn, 10); sph(0.03 * S, M(0x1a0808), head, s * 0.08 * S, 0.78 * S, 0.12 * S); }
+  // spine spikes, wings, tail, legs
+  for (let i = 0; i < 7; i++) spike(body, 0.25 * S - Math.abs(i - 3) * 0.02 * S, 0.75 * S, (0.9 - i * 0.3) * S, hornM);
+  const wings = [-1, 1].map(s => { const w = grp(body, s * 0.55 * S, 0.55 * S, 0.3 * S); const span = (o.wingSpan ?? 3.2) * S;
+    // outline in (x, back) metres: wrist joint, wing tip, scalloped trailing edge between finger bones
+    const J = [s * span * 0.42, -span * 0.12], tips = [[s * span, span * 0.12], [s * span * 0.66, span * 0.42], [s * span * 0.36, span * 0.55]];
+    const shape = new THREE.Shape(); shape.moveTo(0, 0); shape.lineTo(J[0], J[1]); shape.lineTo(tips[0][0], tips[0][1]);
+    shape.quadraticCurveTo(s * span * 0.74, span * 0.2, tips[1][0], tips[1][1]); shape.quadraticCurveTo(s * span * 0.46, span * 0.38, tips[2][0], tips[2][1]); shape.quadraticCurveTo(s * span * 0.16, span * 0.36, 0, span * 0.42); shape.lineTo(0, 0);
+    const mem = new THREE.Mesh(new THREE.ShapeGeometry(shape, 14), memM); mem.rotation.x = Math.PI / 2; w.add(mem);   // (x, y) → (x, 0, y): y = backward... mirrored below
+    mem.scale.z = -1; mem.rotation.x = -Math.PI / 2;                                                                       // shape y (back) → world -z
+    const bone = (a, b, r) => { const tube = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(a[0], 0.02, -a[1]), new THREE.Vector3((a[0] + b[0]) / 2, 0.06, -(a[1] + b[1]) / 2), new THREE.Vector3(b[0], 0.02, -b[1])]), 8, r, 6), skin); w.add(tube); };
+    bone([0, 0], J, 0.07 * S); tips.forEach(tp => bone(J, tp, 0.035 * S)); sph(0.08 * S, skin, w, J[0], 0.02, -J[1]);
+    return w; });
+  const tail = grp(body, 0, 0.1 * S, -1.25 * S); tail.rotation.x = -1.9; const tj = []; par = tail;
+  for (let i = 0; i < 7; i++) { const j = grp(par, 0, i ? 0.42 * S : 0, 0); j.rotation.x = 0.1; sph((0.34 - i * 0.045) * S, skin, j, 0, 0.21 * S, 0, 1, 1.4, 1); if (i < 6) spike(j, 0.13 * S - i * 0.015 * S, 0, -(0.3 - i * 0.04) * S, hornM, true); tj.push(j); par = j; }
+  const spade = new THREE.Mesh(new THREE.ConeGeometry(0.2 * S, 0.45 * S, 4), skin); spade.scale.z = 0.25; spade.position.y = 0.55 * S; par.add(spade);
+  const legs = []; for (const [x, z, back] of [[-0.5, 0.75, 0], [0.5, 0.75, 0], [-0.55, -0.7, 1], [0.55, -0.7, 1]]) { const p = grp(g, x * S, 1.45 * S, z * S); sph((back ? 0.38 : 0.3) * S, skin, p, 0, 0, 0, 0.9, 1.3, 1.1);
+    const kn = grp(p, 0, -0.7 * S, back ? -0.15 * S : 0.1 * S); taper(0.14 * S, 0.2 * S, 0.72 * S, skin, grp(kn, 0, 0, 0), 10).position.y = 0.36 * S; taper(0.1 * S, 0.13 * S, 0.7 * S, skin, grp(kn, 0, -0.7 * S, 0), 10);
+    for (const c of [-1, 0, 1]) { const cl = new THREE.Mesh(new THREE.ConeGeometry(0.04 * S, 0.18 * S, 5), hornM); cl.rotation.x = Math.PI / 2; cl.position.set(c * 0.08 * S, -0.68 * S, 0.17 * S); kn.add(cl); } sph(0.15 * S, skin, kn, 0, -0.66 * S, 0.05 * S, 1.2, 0.6, 1.4); legs.push({ p, kn }); }
+  shadow(g); g.userData.head = head; g.userData.jaw = jaw; g.userData.mouth = head;
+  g.userData.update = (t, pos, yaw, dist = 0, mode = 'stand', k = 1) => { if (pos) g.position.copy(pos); if (yaw != null) g.rotation.y = yaw;
+    const fly = mode === 'fly', flap = fly ? Math.sin(t * 5 + seed) : Math.sin(t * 0.8) * 0.08;
+    wings.forEach((w, i) => { const s = i ? 1 : -1; w.rotation.z = s * (fly ? flap * 0.7 : 0.35 + Math.sin(t * 0.8) * 0.05); w.rotation.y = fly ? 0 : s * 0.25; });
+    tj.forEach((j, i) => { j.rotation.z = Math.sin(t * 1.8 - i * 0.5 + seed) * 0.08; }); neckJ.forEach((j, i) => { j.rotation.z = Math.sin(t * 0.9 - i * 0.4 + seed) * 0.03; });
+    jaw.rotation.x = mode === 'roar' ? -0.55 * k : Math.max(0, Math.sin(t * 0.5)) * 0.06;
+    legs.forEach((l, i) => { l.p.rotation.x = fly ? 0.7 : mode === 'walk' ? Math.sin(dist * 1.6 + [0, Math.PI, Math.PI, 0][i]) * 0.35 : 0; });
+    body.position.y = 1.6 * S + (fly ? Math.sin(t * 5 + seed - 0.6) * 0.15 * S : Math.sin(t * 1.2) * 0.02 * S); };
+  g.userData.update(0); return g; }
+const V0 = () => new THREE.Vector3();
+function spike(p, h, y, z, m, back = false) { const s = new THREE.Mesh(new THREE.ConeGeometry(h * 0.4, h, 6), m); s.position.set(0, y, z); s.rotation.x = back ? -0.9 : -0.35; s.scale.x = 0.5; p.add(s); return s; }
+function scaleTex(color, seed) { const r = rng(seed), c = new THREE.Color(color); const t = canvasTex(256, 256, (g, w, h) => { g.fillStyle = '#' + c.clone().multiplyScalar(0.6).getHexString(); g.fillRect(0, 0, w, h);
+  for (let row = 0; row < 16; row++) for (let i = 0; i < 17; i++) { const x = i * 16 + (row % 2) * 8, y = row * 16; g.fillStyle = '#' + c.clone().multiplyScalar(0.85 + r() * 0.3).getHexString(); g.beginPath(); g.arc(x, y, 9, 0, Math.PI); g.fill(); g.strokeStyle = 'rgba(0,0,0,0.3)'; g.stroke(); } });
+  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(3, 3); return t; }
+
+// ======================= GHOST =======================
+export function ghost(o = {}) { const S = o.scale ?? 1, seed = o.seed ?? 1, col = o.color ?? 0xdce8ff, g = new THREE.Group();
+  const pts = []; for (let i = 0; i <= 20; i++) { const u = i / 20; pts.push(new THREE.Vector2((u < 0.35 ? Math.sin(u / 0.35 * Math.PI / 2) * 0.45 : 0.45 + (u - 0.35) * 0.35) * S, (1 - u) * 1.9 * S)); }
+  const geo = new THREE.LatheGeometry(pts, 40); const base = geo.attributes.position.array.slice();
+  const m = new THREE.MeshStandardMaterial({ color: col, emissive: col, emissiveIntensity: o.glow ?? 0.55, transparent: true, opacity: 0.82, roughness: 0.6, side: THREE.DoubleSide, depthWrite: false });
+  const sheet = new THREE.Mesh(geo, m); sheet.position.y = 0.2 * S; g.add(sheet); const holeM = new THREE.MeshBasicMaterial({ color: 0x0a0a18 });
+  for (const s of [-1, 1]) { const e = sph(0.08 * S, holeM, g, s * 0.15 * S, 1.65 * S, 0.37 * S, 0.8, 1.3, 0.4); } const mouth = sph(0.07 * S, holeM, g, 0, 1.42 * S, 0.42 * S, 1, 1.4, 0.4);
+  const arms = [-1, 1].map(s => { const a = grp(g, s * 0.45 * S, 1.3 * S, 0.1 * S); const t2 = taper(0.1 * S, 0.03 * S, 0.55 * S, m, a, 10); a.rotation.z = -s * 2.2; return a; });
+  const light = new THREE.PointLight(col, (o.glow ?? 0.55) * 4, 6 * S, 1.6); light.position.y = 1.2 * S; g.add(light); g.traverse(c => { c.userData.noBlock = true; });
+  g.userData.update = (t, pos, yaw, dist = 0, mode = 'float', k = 1) => { if (pos) g.position.copy(pos); if (yaw != null) g.rotation.y = yaw; const p = geo.attributes.position.array;
+    for (let i = 0; i < p.length; i += 3) { const y = base[i + 1], hem = Math.max(0, 1 - y / (0.9 * S)); const a = Math.atan2(base[i + 2], base[i]); const w = Math.sin(a * 6 + t * 3 + seed) * 0.08 * S * hem; p[i] = base[i] * (1 + w / S); p[i + 2] = base[i + 2] * (1 + w / S); p[i + 1] = y + Math.sin(a * 6 + t * 3) * 0.06 * S * hem; }
+    geo.attributes.position.needsUpdate = true; sheet.position.y = 0.2 * S + Math.sin(t * 1.6 + seed) * 0.12 * S; arms.forEach((a, i) => { a.rotation.x = Math.sin(t * 1.3 + i) * 0.25 + (mode === 'boo' ? -1.2 * k : 0); a.position.y = 1.3 * S + Math.sin(t * 1.6 + seed) * 0.12 * S; });
+    mouth.scale.y = mode === 'boo' ? 2.4 * k + 1.4 : 1.4; };
+  g.userData.update(0); return g; }
+
+// ======================= TROLL =======================
+export function troll(o = {}) { const S = o.scale ?? 1.6, seed = o.seed ?? 1, g = new THREE.Group(), col = o.color ?? 0x6a8a5a, r = rng(seed);
+  const skin = new THREE.MeshStandardMaterial({ color: 0xffffff, map: furTex(col, seed, 3, 500), roughness: 0.8 }), cloth = M(o.cloth ?? 0x6a4a2a, { roughness: 0.95 }), tusk = M(0xf0e8d0, { roughness: 0.4 });
+  const body = grp(g, 0, 1.25 * S, 0); sph(0.55 * S, skin, body, 0, 0.1 * S, 0, 1.1, 1.0, 0.85); sph(0.5 * S, skin, body, 0, 0.5 * S, -0.08 * S, 1.25, 0.8, 0.85); sph(0.48 * S, cloth, body, 0, -0.35 * S, 0, 1.05, 0.55, 0.85);
+  const head = grp(body, 0, 0.82 * S, 0.3 * S); sph(0.3 * S, skin, head, 0, 0.1 * S, 0, 1.0, 0.95, 1.0); sph(0.1 * S, skin, head, 0, 0.06 * S, 0.29 * S, 0.9, 1.2, 1.0);
+  sph(0.18 * S, skin, head, 0, -0.08 * S, 0.17 * S, 1.3, 0.7, 0.9); const jaw = grp(head, 0, -0.08 * S, 0.05 * S); sph(0.2 * S, skin, jaw, 0, -0.06 * S, 0.12 * S, 1.3, 0.6, 1.0);
+  for (const s of [-1, 1]) { const tk = new THREE.Mesh(new THREE.ConeGeometry(0.035 * S, 0.14 * S, 6), tusk); tk.position.set(s * 0.11 * S, 0.02 * S, 0.27 * S); tk.rotation.set(-0.3, 0, -s * 0.2); jaw.add(tk);
+    const e = eye(0.05 * S, { glow: o.eyes != null ? 1.5 : 0, iris: o.eyes ?? 0xd8a020 }); e.position.set(s * 0.11 * S, 0.17 * S, 0.24 * S); head.add(e); sph(0.07 * S, skin, head, s * 0.11 * S, 0.24 * S, 0.24 * S, 1.3, 0.4, 0.6);
+    const ear = new THREE.Mesh(new THREE.ConeGeometry(0.07 * S, 0.28 * S, 6), skin); ear.position.set(s * 0.32 * S, 0.12 * S, 0); ear.rotation.z = -s * 1.2; ear.scale.z = 0.4; head.add(ear); }
+  for (let i = 0; i < 8; i++) sph(0.025 * S, M(new THREE.Color(col).multiplyScalar(0.7).getHex()), body, (r() - 0.5) * 0.9 * S, r() * 0.8 * S, 0.42 * S, 1, 1, 0.6);
+  const arms = [-1, 1].map(s => { const a = grp(body, s * 0.62 * S, 0.55 * S, 0); sph(0.22 * S, skin, a, 0, 0, 0); const up = grp(a, 0, 0, 0); up.rotation.x = Math.PI; taper(0.18 * S, 0.14 * S, 0.65 * S, skin, up, 10);
+    const el = grp(a, 0, -0.65 * S, 0); taper(0.16 * S, 0.12 * S, 0.6 * S, skin, grp(el, 0, 0, 0), 10).parent.rotation.x = Math.PI; sph(0.17 * S, skin, el, 0, -0.66 * S, 0.02 * S, 1, 0.9, 1.1); return { a, el }; });
+  const club = grp(arms[1].el, 0, -0.7 * S, 0.05 * S); club.rotation.x = 1.3; taper(0.05 * S, 0.12 * S, 1.1 * S, M(0x6a4a2a, { roughness: 0.9 }), club, 10);
+  const legs = [-1, 1].map(s => { const p = grp(g, s * 0.3 * S, 0.95 * S, 0); const l = grp(p, 0, 0, 0); l.rotation.x = Math.PI; taper(0.2 * S, 0.15 * S, 0.9 * S, skin, l, 10); sph(0.2 * S, skin, p, 0, -0.9 * S, 0.1 * S, 1.1, 0.55, 1.6); return p; });
+  shadow(g); g.userData.head = head;
+  g.userData.update = (t, pos, yaw, dist = 0, mode = 'stand', k = 1) => { if (pos) g.position.copy(pos); if (yaw != null) g.rotation.y = yaw; const ph = dist / (1.2 * S) * Math.PI * 2;
+    if (mode === 'walk') { legs.forEach((l, i) => l.rotation.x = Math.sin(ph + i * Math.PI) * 0.5); arms.forEach((a, i) => a.a.rotation.x = -Math.sin(ph + i * Math.PI) * 0.4); body.position.y = 1.25 * S + Math.abs(Math.sin(ph)) * 0.06 * S; body.rotation.z = Math.sin(ph) * 0.06; }
+    else if (mode === 'smash') { arms[1].a.rotation.x = -2.8 * (1 - k) + 0.3 * k; body.rotation.x = 0.3 * k; jaw.rotation.x = 0.3; }
+    else { legs.forEach(l => l.rotation.x = 0); arms.forEach((a, i) => a.a.rotation.x = Math.sin(t * 1.1 + i) * 0.06); body.position.y = 1.25 * S + Math.sin(t * 1.3) * 0.015 * S; body.rotation.set(0, 0, 0); }
+    jaw.rotation.x = mode === 'roar' ? 0.4 * k : jaw.rotation.x * 0.9; head.rotation.y = Math.sin(t * 0.5 + seed) * 0.15; };
+  g.userData.update(0); return g; }
