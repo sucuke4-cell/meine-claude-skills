@@ -40,6 +40,16 @@ Der Nutzer ist **Anfänger** (Ausbildung zur MFA), arbeitet **meist am Handy**, 
 | Man sieht nicht, dass es Nacht ist / Hintergrund leer oder nur grün / kein Wald im Hintergrund | `mood-skies` (sky_kit.js: Mond, Sterne, Milchstraße, Wolken, Sternschnuppe, Baumwand, Horizont-Silhouetten) |
 | Figuren sollen mehr/andere Bewegungen machen, Bewegungen wirken steif oder immer gleich | `move-library` (move_kit.js: 85 fertige, flüssige Bewegungen – Gehen, Gesten, Gefühle, Aktionen, Kampf, Tanz – plus weiche Übergänge) |
 | Wasser/Flüssigkeit wirkt flach, nur blau, tot oder still | `living-water` (water_kit.js: bewegte Wellen, Glitzern, Tiefe, Spiegelung, Schaum, Spritzer, Ringe, Flüsse/Wasserfälle) |
+| Mund passt nicht zur Stimme | `lip-sync` (visemes.py, läuft automatisch in build.sh) |
+| Figur hält/trägt/wirft/gibt etwas | `hand-props` (hand_kit.js) |
+| Story prüfen bevor gebaut wird, Geschichten wirken gleich/schwach | `story-doctor` (story_check.py) |
+| Nutzer schickt TikTok-/YouTube-Statistiken, „warum lief das gut/schlecht?“ | `performance-loop` (analytics_log.py) |
+| Stimmen klingen flach/gleich, Gefühl in der Stimme | `voice-emotion` (voice_fx.py, 5. Feld pro Zeile) |
+| Zauber, Feuer, Explosion, Blitz, Rauch, Aura | `vfx` (fx_kit.js) |
+| Szene spielt drinnen (Küche, Zimmer, Schule, Schloss, Taverne, Höhle) | `interiors` (room_kit.js) |
+| Übergänge, Kamera-Tricks, Video wirkt flach geschnitten | `cuts-and-camera` (cut_kit.js) |
+| Serie / Teil 2 / Figur kommt wieder | `character-bible` (cast/ + cast_kit.js) |
+| Geräusche, Schritte, Musik-Stimmungen | `sound-world` (foley.py) |
 | Etwas flackert, ist kaputt, fehlt, schwebt oder „glitcht“ (Dächer, Wände, Texturen, Kamera) | `glitch-guard` (glitch_check.mjs: Code-Prüfung, Worker-Gleichheitstest, Szenen-Prüfung) |
 | Besondere Optik/Stile (VHS-Rückblende, Comic, Hologramm, Blueprint, Pixel, Neon, Split-Flap-Zähler, Kinetic Type) | `motion-graphics-styles` (style_kit.js) |
 | Erzählerstimme planen, Musik/Geräusche abmischen | `voice-performance-director`, `sound-design` |

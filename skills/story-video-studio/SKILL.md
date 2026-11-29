@@ -178,3 +178,15 @@ Measured from titles, view counts and full-size thumbnails (the videos themselve
 **Moves (move-library):** characters act with `shared/move_kit.js` (85 moves, `M.move / M.blend / M.sequence`): a gesture per speaking beat, a full-body move per emotion, every narrated action shown, varied idles for crowds.
 
 **Water (living-water):** seas, lakes, rivers and ponds come from `shared/water_kit.js` (ocean with moving waves, glints, depth colour, sky reflection, foam; splash/ripples/stream) — never a flat blue plane.
+
+**Production upgrades (2026-11-29) — use in every new episode:**
+1. `story_check.py` after make_vo (score ≥ 7) — skill story-doctor.
+2. Emotion tags on lines (voice-emotion).
+3. Lip-sync runs automatically (lip-sync; list every speaking avatar in the SPEAK map).
+4. Props in hands via hand_kit (hand-props).
+5. Indoor scenes from room_kit (interiors).
+6. Effects from fx_kit on the magic/danger beats (vfx).
+7. 2–4 purposeful transitions + camera tricks (cuts-and-camera).
+8. Foley per action/surface + matching music mood (sound-world).
+9. Recurring characters from cast/ (character-bible).
+10. After upload: log the stats (performance-loop).

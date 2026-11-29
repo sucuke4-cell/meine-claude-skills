@@ -1,0 +1,34 @@
+---
+name: cuts-and-camera
+description: "Transitions and camera tricks that keep attention in the user's story Shorts (cut_kit.js): whip pan, white flash, dip to black, iris circle, zoom-blur punch, glitch, coloured swipe — drawn as overlays exactly at the cut — plus crash zoom, dolly zoom (vertigo), POV through a character's eyes, over-the-shoulder dialogue, dutch angle (roll) and slow orbit. Use when planning shots, for every location or time change, and when the user says the video feels flat or the cuts are boring."
+---
+
+# Cuts & Camera
+
+```js
+import { cuts, crashZoom, dollyZoom, pov, overShoulder, dutch, orbit } from '../../shared/cut_kit.js';
+const cut = cuts(stage.renderer.domElement, [['whip', 8.2], ['flash', 13.5], ['dip', 20.1], ['iris', 36.0]]);
+// in renderAt: cut.update(t)  ·  C = dutch(crashZoom(C, t, 14.0), 0.15)  ·  C = overShoulder(a, b)
+```
+
+**Which cut for what**
+
+| Cut | Use for |
+|---|---|
+| `whip` | another place / "meanwhile" |
+| `flash` | magic, memory, impact |
+| `dip` | time passes, sad beat |
+| `iris` | storybook ending |
+| `zoomBlur` | sudden realisation |
+| `glitch` | curse, dream, tech |
+| `swipe` | playful change |
+
+- **Place the scene switch exactly at the cut time.** The effect hides the jump.
+- **Use transitions on purpose:** 2–4 per video. A hard cut is still the default.
+- **Camera tricks:**
+  - crash zoom on reactions
+  - dolly zoom once per video at most (realisation or horror)
+  - POV when the character discovers something
+  - over-the-shoulder for every dialogue exchange
+  - dutch angle for danger
+- **Roll:** `story_kit.finish` applies `C.roll`.

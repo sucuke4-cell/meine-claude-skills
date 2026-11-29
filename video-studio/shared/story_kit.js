@@ -63,7 +63,7 @@ export function storyTools(stage, TL, SPEAK = {}) {
     // safeCam only for ground-level outdoor shots: aerials (camera > 8 m above the look point) would be shoved into canopies (wolf1 lesson)
     if (o.safe !== false && !C.raw && !o.inside && C.cam.y - C.look.y < 8) C.cam = safeCam(scene, C.look, C.cam).cam;
     if (camera.fov !== C.fov) { camera.fov = C.fov; camera.updateProjectionMatrix(); }
-    camera.position.copy(C.cam).add(o.shake || new THREE.Vector3()); camera.lookAt(C.look); camera.updateMatrixWorld();
+    camera.position.copy(C.cam).add(o.shake || new THREE.Vector3()); camera.lookAt(C.look); if (C.roll) camera.rotateZ(C.roll);   // dutch angle (cut_kit.dutch) camera.updateMatrixWorld();
     if (stage.sky) stage.sky.position.copy(camera.position);
     const mood = o.mood || 'bright', md = MOODS[mood]; scene.environmentIntensity = o.night ? (o.inside ? 0.2 : 0.12) : 0.3;
     // readable darkness: dark moods get a higher exposure (dark = blue moonlight, never black) — creature-craft lesson

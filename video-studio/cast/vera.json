@@ -1,0 +1,54 @@
+{
+ "id": "vera",
+ "episodes": [
+  "yaga1"
+ ],
+ "name": "Vera",
+ "role": "kind, brave village girl who shares her last bread (yaga1)",
+ "age": 12,
+ "look": {
+  "seed": 1,
+  "scale": 0.42,
+  "skin": 15913652,
+  "shirt": "coat",
+  "color": 14166570,
+  "sleeve": 14166570,
+  "pants": 3816026,
+  "shoes": 6961690,
+  "boots": true,
+  "hair": {
+   "style": "ponytail",
+   "color": 15253600
+  },
+  "scarf": 15909424,
+  "face": {
+   "lashes": true,
+   "freckles": true
+  }
+ },
+ "voice": {
+  "voice": "af_heart",
+  "speed": 1.0,
+  "pitch": [
+   "rs",
+   1000,
+   1120
+  ],
+  "lang": "en-us"
+ },
+ "personality": "quiet, stubborn, kind to everyone who is overlooked",
+ "catchphrase": "Somebody has to.",
+ "moves": [
+  "thinkChin",
+  "handsHips",
+  "hug"
+ ],
+ "idle": "idleCold",
+ "props": [
+  "lantern"
+ ],
+ "rules": [
+  "never mean",
+  "always notices the smallest one"
+ ]
+}

@@ -62,7 +62,7 @@ export function buildRoom(kind = 'living', o = {}) {
   const R = room({ w: W, d: D, h: H, wall: o.wall ?? cfg[0], stripe: cfg[1], floor: cfg[2], floorColor: o.floor ?? cfg[3], windowWall: 'left', windows: 2 }); const g = new THREE.Group(); g.add(R);
   const back = -D / 2 + 0.05, A = { center: V(0, 0, 0), door: V(W / 2 - 1.5, 0, D / 2 - 1), window: V(-W / 2 + 0.6, 0, -D * 0.2) }, lights = [];
   const warm = (x, y, z, i = 3, dist = 12) => { const L = new THREE.PointLight(0xffc890, i, dist, 1.6); L.position.set(x, y, z); g.add(L); lights.push(L); return L; };
-  g.add(Object.assign(rugMesh(W * 0.45, D * 0.4, kind === 'throne' ? '#7a1a2a' : '#a84a3a', '#e8c070'), {}));
+  if (kind !== 'cave') g.add(rugMesh(W * 0.45, D * 0.4, kind === 'throne' ? '#7a1a2a' : '#a84a3a', '#e8c070'));
   if (kind !== 'cave') { put(g, painting({ seed: 3 }), W * 0.15, back + 0.02, 0, S, H * 0.55); put(g, plant({ seed: 2 }), W / 2 - 0.8, back + 0.8); }
   switch (kind) {
     case 'kitchen': { put(g, kitchenStove(), -W * 0.2, back + 0.55); put(g, cupboard(), W * 0.18, back + 0.55); const t = put(g, table({ w: 1.8, d: 1.0 }), 0, 0.5); put(g, chair(), -1.6, 0.5, Math.PI / 2); put(g, chair(), 1.6, 0.5, -Math.PI / 2);
