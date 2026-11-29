@@ -23,15 +23,15 @@ export async function setupStage(TL, opt = {}) {
   const W = 1080, H = 1920; const renderer = setupRenderer(W, H); const scene = new THREE.Scene();
   scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.3;
   const camera = new THREE.PerspectiveCamera(55, W / H, 0.1, opt.far ?? 3000); scene.add(camera);
-  const { composer, bloom } = setupComposer(renderer, scene, camera, W, H, { contrast: opt.contrast ?? 0.24, vibrance: opt.vibrance ?? 0.42 });
+  const { composer, bloom, vignette } = setupComposer(renderer, scene, camera, W, H, { contrast: opt.contrast ?? 0.24, vibrance: opt.vibrance ?? 0.42 });
   const style = addStylePass(composer, W, H); const rig = lightRig(scene, { mood: opt.mood || 'bright', shadowSize: opt.shadowSize ?? 26 }); initHUD();
   const loader = new GLTFLoader();
   const glb = async (n, s = 1.8) => { const g = (await loader.loadAsync(`./models/${n}.glb`)).scene; g.scale.setScalar(s); g.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } }); return g; };
-  return { W, H, renderer, scene, camera, composer, bloom, style, rig, glb };
+  return { W, H, renderer, scene, camera, composer, bloom, vignette, style, rig, glb };
 }
 
 export function storyTools(stage, TL, SPEAK = {}) {
-  const { scene, camera, composer, bloom, style, rig } = stage; const VO = TL.vo; const tool = { T: 0 };
+  const { scene, camera, composer, bloom, style, rig, renderer } = stage; const VO = TL.vo; const tool = { T: 0 };
   const speaking = av => Object.values(VO).some(v => (SPEAK[v.spk] || []).includes(av) && tool.T >= v.start && tool.T < v.start + v.dur - 0.05);
   tool.talking = spk => Object.values(VO).some(v => v.spk === spk && tool.T >= v.start && tool.T < v.start + v.dur - 0.05);
   tool.put = (av, x, z, ry, y = 0) => { av.visible = true; av.position.set(x, y, z); av.rotation.set(0, ry, 0); av.userData.P.hip.rotation.set(0, 0, 0); return av; };
@@ -57,9 +57,14 @@ export function storyTools(stage, TL, SPEAK = {}) {
     if (camera.fov !== C.fov) { camera.fov = C.fov; camera.updateProjectionMatrix(); }
     camera.position.copy(C.cam).add(o.shake || new THREE.Vector3()); camera.lookAt(C.look); camera.updateMatrixWorld();
     if (stage.sky) stage.sky.position.copy(camera.position);
-    const mood = o.mood || 'bright', md = MOODS[mood]; scene.environmentIntensity = o.night ? (o.inside ? 0.2 : 0.08) : 0.3;
+    const mood = o.mood || 'bright', md = MOODS[mood]; scene.environmentIntensity = o.night ? (o.inside ? 0.2 : 0.12) : 0.3;
+    // readable darkness: dark moods get a higher exposure (dark = blue moonlight, never black) — creature-craft lesson
+    { const dark = mood === 'night' || mood === 'whisper'; if (stage.vignette) { stage.vignette.uniforms.expo.value = o.lift ?? (dark ? 1.25 : o.inside ? 1.15 : 1.0); stage.vignette.uniforms.gamma.value = o.liftGamma ?? (dark ? 0.78 : o.inside ? 0.86 : 1.0); } }
     rig.update(camera, C.look, mood); RIM.set(md.edge, md.edgeI * (o.inside ? 0.8 : 1));
     if (o.inside) { rig.hemi.intensity *= 0.85; rig.key.intensity *= o.night ? 0.55 : 0.85; } else if (o.night) { rig.key.intensity *= 0.75; rig.hemi.intensity *= 0.85; }  // lesson (alive1+wolf1): stronger dimming made night exteriors unreadable
+    // camera fill for dark moods: a soft light just above the lens keeps faces and creatures readable at night / in caves
+    if (!stage._camFill) { stage._camFill = new THREE.PointLight(0xc8d4ff, 0, 22, 1.3); scene.add(stage._camFill); }
+    stage._camFill.intensity = o.camFill ?? ((mood === 'night' || mood === 'whisper') ? 16 : 0); stage._camFill.position.copy(camera.position).add(new THREE.Vector3(0, 1.2, 0));
     bloom.strength = o.bloom ?? (o.night ? 0.45 : 0.3); style.set(o.sty || 'none', o.styAmt || 0, t); composer.render();
     if (typeof window !== 'undefined' && window.NOHUD) { popWord('', 0, t, null); for (const id of stickIds) sticker(id, '', { x: -999, y: -999 }, t, -99, { dur: 0 }); return true; }
     for (const id of stickIds) if (!stick.some(s => s[0] === id)) sticker(id, '', { x: -999, y: -999 }, t, -99, { dur: 0 });

@@ -50,3 +50,5 @@ Always call `rimShade(creature)` (light_kit) so dark coats get a rim and don't m
 - [ ] `bright_check.py` = OK.
 
 Related: `object-craft` (props and buildings), `fine-details` (hair, grade), `living-worlds` (background life), `motion-director` (movement), `glitch-guard`.
+
+**Built-in night lift (2026-11-29):** `story_kit.finish` now lifts dark moods automatically — `mood: 'night'|'whisper'` → exposure ×1.25 + gamma 0.78 in the grade, interiors ×1.15 / 0.86, a soft camera fill light, and a brighter blue-moonlight `night` mood in light_kit. Override per shot with `finish(..., { lift, liftGamma, camFill })`. Tested on rider1/yaga1 stills: shadows open up, lit windows and eyes still pop.

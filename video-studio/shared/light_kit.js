@@ -12,7 +12,8 @@ export const MOODS = {
   bright: { key: 0xfff0d8, keyI: 2.6, fill: 0xd8e8ff, fillI: 0.7, rim: 0xffffff, rimI: 2.2, hemiSky: 0xd8ecff, hemiGround: 0x50604a, hemiI: 1.1, edge: 0xfff6e0, edgeI: 0.55 },
   golden: { key: 0xffc080, keyI: 2.8, fill: 0x8aa0ff, fillI: 0.5, rim: 0xffd29a, rimI: 3.0, hemiSky: 0xffe0c0, hemiGround: 0x6a4a30, hemiI: 0.9, edge: 0xffc27a, edgeI: 0.7 },
   whisper: { key: 0xffe2c0, keyI: 1.6, fill: 0x5a6a9a, fillI: 0.35, rim: 0x9ab4ff, rimI: 2.4, hemiSky: 0x8090b0, hemiGround: 0x2a2a3a, hemiI: 0.6, edge: 0xa8c0ff, edgeI: 0.6 },
-  night: { key: 0xffd8a0, keyI: 1.4, fill: 0x3a4a8a, fillI: 0.4, rim: 0x7ab0ff, rimI: 3.2, hemiSky: 0x3a4a7a, hemiGround: 0x14141f, hemiI: 0.5, edge: 0x8ab8ff, edgeI: 0.8 },
+  // night = blue MOONLIGHT, not darkness (creature-craft lesson: rider1 avg luma 46, yaga1 29 were unreadable)
+  night: { key: 0xc8d6ff, keyI: 2.3, fill: 0x6a7ab8, fillI: 0.9, rim: 0x8ab8ff, rimI: 3.4, hemiSky: 0x5a6a9a, hemiGround: 0x2a2a3c, hemiI: 1.0, edge: 0x9ac0ff, edgeI: 0.9 },
   storm: { key: 0xdce6f0, keyI: 1.3, fill: 0x8a98b0, fillI: 0.6, rim: 0xc8dcff, rimI: 2.6, hemiSky: 0x9aa8bc, hemiGround: 0x30343c, hemiI: 0.9, edge: 0xd0e0ff, edgeI: 0.65 },
 };
 

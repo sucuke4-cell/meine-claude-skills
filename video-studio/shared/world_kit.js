@@ -42,11 +42,11 @@ export function setupComposer(renderer, scene, camera, W, H, opt = {}) {
   // vignette + LIVELY GRADE (fine-details skill): S-curve contrast, vibrance (boosts dull colours more than strong ones),
   // split toning (warm highlights / cool shadows), light sharpening. Tune per video via vignette.uniforms.
   const vignette = new ShaderPass({
-    uniforms: { tDiffuse: { value: null }, amt: { value: 0.32 }, warm: { value: 0.0 }, contrast: { value: opt.contrast ?? 0.16 }, vibrance: { value: opt.vibrance ?? 0.38 },
+    uniforms: { tDiffuse: { value: null }, expo: { value: 1.0 }, gamma: { value: 1.0 }, amt: { value: 0.32 }, warm: { value: 0.0 }, contrast: { value: opt.contrast ?? 0.16 }, vibrance: { value: opt.vibrance ?? 0.38 },
       split: { value: opt.split ?? 0.5 }, sharpen: { value: opt.sharpen ?? 0.18 }, texel: { value: new THREE.Vector2(1 / W, 1 / H) } },
     vertexShader: `varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
-    fragmentShader: `uniform sampler2D tDiffuse; uniform float amt, warm, contrast, vibrance, split, sharpen; uniform vec2 texel; varying vec2 vUv;
-      void main(){ vec4 src = texture2D(tDiffuse, vUv); vec3 c = src.rgb;
+    fragmentShader: `uniform sampler2D tDiffuse; uniform float expo, gamma, amt, warm, contrast, vibrance, split, sharpen; uniform vec2 texel; varying vec2 vUv;
+      void main(){ vec4 src = texture2D(tDiffuse, vUv); vec3 c = pow(max(src.rgb * expo, 0.0), vec3(gamma));   // expo/gamma: night lift (dark = moonlight, never black)
         vec3 blur = (texture2D(tDiffuse, vUv + vec2(texel.x, 0.0)).rgb + texture2D(tDiffuse, vUv - vec2(texel.x, 0.0)).rgb + texture2D(tDiffuse, vUv + vec2(0.0, texel.y)).rgb + texture2D(tDiffuse, vUv - vec2(0.0, texel.y)).rgb) * 0.25;
         c += (c - blur) * sharpen;
         float l = dot(c, vec3(0.299, 0.587, 0.114));
