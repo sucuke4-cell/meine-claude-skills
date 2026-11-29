@@ -47,3 +47,15 @@ Then hand the chosen idea to `bmad-forge-idea` (optional) and to `story-video-st
 
 ## 5. Idea bank
 See `references/idea-bank.md` — 30 pre-checked seeds. Mark a seed as USED there when a video is made from it.
+
+## Where to mine fresh sparks (researched 2026-11-29)
+Take ONE strange fact or old motif and build a brand-new world around it; never retell a creator's story.
+| Source | What it gives | Use |
+|---|---|---|
+| Strange-law lists (Fodor's, Listverse, World Nomads, Far & Wide) | a rule that sounds unreal | flip or exaggerate it into the opening rule |
+| "History facts that sound fake" lists (All That's Interesting, Ranker, Bored Panda) | absurd true events | keep it light; skip real tragedies with deaths |
+| Public-domain folklore (Gutenberg Aesop/Grimm, Pitt folktexts index, Wikipedia creature lists) | old creatures and morals | modern town + new characters; morals make great twists |
+| r/WritingPrompts (top posts) | high-concept "what if" patterns; dialogue openers do well | use the pattern, not the prompt text |
+| Atlas Obscura | odd places and local customs | a place-based rule ("a building split by a border") |
+| TikTok trend reports (TikTok Next 2026) | formats: microdramas, multi-part series, curiosity series | make some ideas SERIES with parts |
+Seeds 31–48 in references/idea-bank.md come from this research.

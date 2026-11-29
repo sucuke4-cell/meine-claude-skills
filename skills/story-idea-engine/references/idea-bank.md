@@ -35,3 +35,25 @@ Format: title · symbol · twist · last line. Mark `[USED]` when made.
 [USED] #2 In This Town, You Can Only Say 100 Words a Day (words1, 2026-11-28)
 [USED] #18 Countdown to Your Best Day (bestday1, 2026-11-28)
 [USED] #29 Rain Only Falls on Sad People — reworked: rain stops when someone stays (rain1, 2026-11-29)
+
+## Seeds from real sources (researched 2026-11-29)
+Only the SPARK comes from the source (a strange law, a true event, public-domain folklore, a trend format). Premise, characters,
+town and twist are our own. Never retell another creator's story. Real tragedies with deaths are not used for fun stories.
+31. **In This Town, Babies Get Their Name From a Lottery Machine…** · name ball over the cradle · the girl who drew "TROUBLE" grows up to be the firefighter everyone cheers "Trouble's here!" · *spark: Denmark's list of pre-approved baby names*
+32. **In This Town, Laughing Out Loud Is Against the Law…** · noise meter + police whistle · the grumpy mayor who made the law is the one who finally can't hold it in · *spark: old "no frowning" laws, flipped*
+33. **In This Town, Whatever Washes Up on the Beach Belongs to the Kid Who Finds It…** · finder's tag · a boy finds a lost dog on a raft; the owner is the lonely old lighthouse keeper — he gives it back and gains a grandpa · *spark: the old British whale-head law*
+34. **In This Town, Once a Year Nobody Can Stop Dancing…** · dance-o-meter · the boy who never danced is the reason it starts · *spark: the 1518 dancing plague (kept light)*
+35. **In This World, The Birds Won the War…** · humans pay seed tax · a girl befriends the pigeon general and negotiates peace with bread crumbs · *spark: the 1932 "Emu War"*
+36. **In This Kingdom, Rabbits Guard Every Castle…** · bunny rank badges · the mighty king is terrified of the smallest bunny — who saves him · *spark: the story of rabbits swarming Napoleon*
+37. **In This Town, Once a Year Everything Switches Sides…** · left↔right, jobs, houses · the left-handed boy who was always "wrong" is the only one who knows what to do · *spark: Sweden switching road sides overnight in 1967*
+38. **In This Town, a Line Runs Through Every House — One Side Is Day, One Side Is Night…** · day/night split · two brothers on different sides only meet at the doorway at dawn · *spark: a library built across a country border*
+39. **In This Town, Things Come Alive on Their 100th Birthday…** · age counter on objects · grandma's old umbrella wakes up and still remembers grandpa · *spark: Japanese tsukumogami folklore (public domain)*
+40. **In This World, Every House Has a Tiny Keeper Behind the Stove…** · keeper's mood lamp · the keeper packs his bag when the family fights; the boy must win him back · *spark: Slavic domovoi house spirit*
+41. **In This Town, The Forest Moves Every Night…** · map that redraws itself · the trees lead a lost girl not home — but to her missing dad · *spark: the Slavic leshy forest guardian*
+42. **In This World, Everyone Carries Their Energy in a Bowl on Their Head…** · water level meter · bowing spills it, so nobody is polite — except one girl, whose bowl is always refilled by kindness · *spark: the kappa's water dish*
+43. **In This Town, Retired Pets Start a Band…** · fan counter · old pets nobody wanted become the town's biggest show · *spark: Bremen Town Musicians tale type (public domain)*
+44. **In This Town, Robot Dogs Replace Old Dogs…** · battery vs. heartbeat · the old dog the family gave away is the one who finds the lost baby · *spark: Aesop's "The Old Hound"*
+45. **In This World, Everyone Has a Narrator Only They Can Hear…** · narrator bubble · the boy's narrator is rude all his life — until he learns it's his late dad's voice cheering him on · *spark: the dialogue-opener prompts that top r/WritingPrompts*
+46. **In This Fridge, The Oldest Yogurt Rules…** (series) · expiry-date crowns · food microdrama in parts: the new lemon vs. the yogurt queen · *spark: 2026 fruit/pet microdrama trend*
+47. **In This House, Pets Run a Secret Night Hospital…** (series) · shift clock · the lazy cat is the best surgeon · *spark: 2026 pet microdrama trend*
+48. **In This Town, a Bird Sings Tomorrow's Headline Every Morning…** · newspaper-bird · it sings "Girl Saves Town" and everyone guesses which girl — it's the one nobody looked at · *spark: prophetic bird myths (Gamayun/Alkonost)*
