@@ -1,6 +1,6 @@
 ---
 name: story-idea-engine
-description: "Invents fresh, surprising story ideas for the user's short animated 'In This Town' / 'What if' videos that nobody else has done yet: uses idea generators (hidden price, visible feeling, reversed rule, object with a rule, swap, countdown), checks every idea against a list of already-used and competitor ideas, scores hook, visual symbol, twist and comment-power, and outputs ready story seeds. Use when the user wants new video/story ideas, a better or more original idea, 'something nobody thought of', or before starting a new episode."
+description: "Invents fresh, surprising story ideas for the user's short animated 'In This Town' / 'What if' videos that nobody else has done yet: uses idea generators (hidden price, visible feeling, reversed rule, object with a rule, swap, countdown), checks every idea against a list of already-used and competitor ideas, finds outlier formats (≥ 3× a channel's median) to adapt and turns viewer comments into ideas, scores hook, visual symbol, twist and comment-power, and outputs ready story seeds. Use when the user wants new video/story ideas, a better or more original idea, 'something nobody thought of', or before starting a new episode."
 ---
 
 # Story Idea Engine
@@ -44,6 +44,25 @@ Last line:      "<question to the viewer>?"
 Score:          hook x/2 · visual x/2 · twist x/2 · comments x/2 · build x/2
 ```
 Then hand the chosen idea to `bmad-forge-idea` (optional) and to `story-video-studio`.
+
+## 4b. Outliers: find formats that are already proven
+(adapted from `youtube-outliers` in youtuber-skills, MIT, © 2026 CloudYeti)
+1. Pick 5–8 channels: 3 in the niche (animated stories, horror Shorts, fairy tales), 2 in a neighbouring niche (true-scary stories, "what if"), 1 unrelated with the same audience age.
+2. Look at each channel's last 20 videos (its public video list). Estimate the typical views (the median) and flag every video at **≥ 3× the median**.
+3. Drop outliers caused by news, a trend sound or a collab. Keep the ones that won because of their **format**.
+4. Write each format as one sentence with blanks, without the topic: "A [job] notices that [number] is wrong, [counter] counts down to [deadline]", "Every [time] in [town], [everyday thing] does [rule]".
+5. Fill the blanks with our own world: new characters, new town, new rule. **Never** take the topic, the story, the characters, the names or the look. Only the structure.
+6. Every adaptation adds something the original cannot: our own visual idea, a series counter, a twist.
+Output: a table (video · channel · views · median · multiple · format), then 3 adaptations, then the top pick. Never list an outlier without its multiple; if the view counts can't be read, say so.
+
+## 4c. Comments → ideas (once videos have comments)
+(adapted from `youtube-comments-to-ideas` in youtuber-skills, MIT, © 2026 CloudYeti)
+1. The user pastes or screenshots comments. Drop praise, spam and replies to other viewers.
+2. Group the rest by the wish or question underneath ("what happened to the girl in seat 22?", "do one about a train"). Count the comments per group.
+3. For the 5 biggest groups, quote the clearest comment **word for word** and write one idea or episode that answers it, with a working title.
+4. Rank by count. Write "1 comment" when it is one. Never round up.
+5. Fan questions about a series → the next episode or a spin-off (series-engine). Answer the asking comment with the new video.
+An idea with no quoted comment is a guess and does not belong in this list. No usernames go into files.
 
 ## 5. Idea bank
 See `references/idea-bank.md` — 30 pre-checked seeds. Mark a seed as USED there when a video is made from it.

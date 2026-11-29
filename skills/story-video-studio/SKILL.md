@@ -194,3 +194,4 @@ Measured from titles, view counts and full-size thumbnails (the videos themselve
 ## Series + upload (since 2026-11-29)
 - Multi-part stories: plan and write every episode from `python3 shared/series.py prompt <slug> <n>` and log it afterwards (skill `series-engine`). Map/diagram/fact cards and the "DAY 7" counter come from `shared/info_card.js`.
 - Before every upload: `python3 shared/seo_pack.py <ep> …` → `out/<ep>_upload.md` (skill `upload-launch`).
+- After QA and before upload: run the `ship-gate` (SHIP / FIX / KILL + own-contribution line). Stats screenshots → `performance-loop` curve fix list; new ideas → `story-idea-engine` outliers and comments.

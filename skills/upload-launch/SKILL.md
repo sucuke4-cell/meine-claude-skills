@@ -35,6 +35,7 @@ python3 shared/seo_pack.py <ep> --title "…" --keywords "main keyword,second,th
 - Verify the account (phone), so custom thumbnails and longer videos work.
 
 ## Every upload
+0. Run `ship-gate` first: only a SHIP verdict gets uploaded.
 1. Upload as **Unlisted**. Paste title, description and tags from `<ep>_upload.md`. Add the thumbnail.
 2. Playlist: the series playlist. For episode 1, create it with the same title and description.
 3. **Made for kids:** answer truthfully. It is a legal question (COPPA), not a trick. If the video is mainly aimed at children (fairy tales told for kids), say yes. This switches off comments and some features. Our stories aim at a general/teen audience; if unsure, tell the user.
