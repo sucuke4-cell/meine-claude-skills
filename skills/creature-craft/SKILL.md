@@ -11,6 +11,11 @@ Tools: `video-studio/shared/creature_kit.js`, `video-studio/shared/bright_check.
 "The horse in the headless-rider story was almost only blocks and looked weird" and "some stories are so dark you can't see properly".
 Measured: rider1 average luma 46, yaga1 29 (too dark) vs fish1 86, garden1 82 (fine).
 
+## Style decisions by the user (2026-11-29)
+- **Small animals (dog, cat, fox, birds, rabbits …) stay in the BLOCK style** (`life_kit.dog`, the avatars `animal` option) — the round detailed version did not look good on them.
+- **Big animals (horse) and monsters/creatures get the detailed anatomy** from this kit.
+- **Not everything round.** Only round blobs looks fat. Mix shapes: cylinders/tapered limbs for barrel, neck and legs, angular 6–7-sided torsos for trolls/ogres, spheres only for joints, muzzles, eyes and muscle accents. Keep bodies slim (scale the width to ~0.8 of the height).
+
 ## Anatomy rules (what makes an animal read as that animal)
 1. **Masses, not boxes.** The body is overlapping ellipsoids (chest, barrel, rump/belly), the neck a tapered cylinder that is deeper than wide, legs taper from a muscled top to a thin lower leg.
 2. **Joints are visible.** Shoulder/hip muscle → knee/hock ball → thin cannon → fetlock → hoof/paw. Legs bend at the knee when walking (front and back bend opposite ways).
@@ -24,8 +29,8 @@ Measured: rider1 average luma 46, yaga1 29 (too dark) vs fish1 86, garden1 82 (f
 | Builder | Modes | Notes |
 |---|---|---|
 | `horse2(color, {seed, mane, eyes, saddle, blanket, socks, feathers, muzzle})` | `gallop`, `walk`, `rear`, `stand`, `graze` | drop-in for `life_kit.horse` (same `userData.saddle/head/body`, same update) — `saddle:false` for a wild horse |
-| `beast({kind:'wolf'|'dog'|'fox'|'bear'|'cat', color, belly, eyes, seed})` | `trot`, `run`, `sit`, `howl`, `stand` | `dist` drives the legs |
-| `bird({kind:'crow'|'owl'|'songbird', color, eyes})` | `perch`, `fly` | perch: head turns |
+| `beast({kind:'wolf'|'bear', color, belly, eyes, seed})` | `trot`, `run`, `sit`, `howl`, `stand` | big/monster-like beasts only (werewolf, bear); small animals → block style |
+| `bird({kind:'crow'|'owl', color, eyes})` | `perch`, `fly` | only for a big magical/creepy bird; everyday small birds → `life_kit.birds` / block style |
 | `dragon({scale, color, belly, wing, eyes, wingSpan})` | `stand`, `walk`, `fly`, `roar` | `userData.jaw` opens on roar |
 | `ghost({scale, color, glow})` | `float`, `boo` | has its own point light, noBlock |
 | `troll({scale, color, cloth, eyes})` | `stand`, `walk`, `smash`, `roar` | club in the right hand |

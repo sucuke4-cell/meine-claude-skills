@@ -22,6 +22,6 @@ const cr = bird({ kind: 'crow' }); cr.position.set(46, 1.2, 1); scene.add(cr); c
 const fill = new THREE.PointLight(0xdde6ff, 0, 30, 1.2); scene.add(fill);
 const T = storyTools(stage, TL, {}); const { shots, objCam } = T; const all = [H, H2, W, F, D, C, B, dr, gh, tr, cr, ow, old];
 window.renderAt = function (t) { T.begin(t); all.forEach((c, i) => c.userData.update(t, null, null, 0, c === dr ? 'roar' : c === gh ? 'boo' : undefined, 0.6));
-  const C2 = shots(t, 0, [[1, objCam(v3(0.2, 2.5, 1.2), -1.0, 9.5, 0.6, 44, 0.05)], [2, objCam(v3(-59.8, 2.5, 1.2), -1.0, 9.5, 0.6, 44, 0.05)], [3, objCam(v3(-12.6, 0.6, 0.6), 0.9, 5.4, 0.7, 44, 0.05)], [4, objCam(v3(25, 2.5, -4), -1.4, 12, 2.0, 48, 0.05)], [5, objCam(v3(42, 1.6, 0.6), 0.3, 7.5, 0.3, 46, 0.05)], [99, objCam(v3(0, 3.6, 2.6), 1.0, 3.6, 0.2, 44, 0.05)]]);
+  const C2 = shots(t, 0, [[1, objCam(v3(0.2, 2.3, 0.6), -1.45, 9.5, 0.4, 44, 0.05)], [2, objCam(v3(-59.8, 2.3, 0.6), -1.45, 9.5, 0.4, 44, 0.05)], [3, objCam(v3(-12.6, 0.6, 0.6), 0.9, 5.4, 0.7, 44, 0.05)], [4, objCam(v3(25, 2.5, -4), -1.4, 12, 2.0, 48, 0.05)], [5, objCam(v3(42, 1.6, 0.6), 0.3, 7.5, 0.3, 46, 0.05)], [99, objCam(v3(0, 3.6, 2.6), 1.0, 3.6, 0.2, 44, 0.05)]]);
   fill.intensity = 40; fill.position.copy(C2.cam).add(v3(0, 1.5, 0)); return T.finish(t, C2, { mood: 'bright' }); };
 window.__THREE = THREE; window.__scene = scene; window.DURATION = TL.duration; window.READY = true;

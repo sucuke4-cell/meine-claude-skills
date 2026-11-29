@@ -4,7 +4,8 @@
 //   horse2(color, o)  — barrel body, chest + rump masses, arched tapered neck, long head with muzzle/nostrils/jaw,
 //                       eyes with shine, ears, strand mane + forelock, flowing tail, jointed legs (shoulder, knee, cannon,
 //                       fetlock, hoof), saddle with blanket + stirrups, bridle. Drop-in for life_kit.horse.
-//   beast(o)          — wolf / dog / fox / bear / cat: snout, ears, ruff, fluffy tail, jointed legs with paws.
+//   beast(o)          — wolf / bear (big): snout, ears, ruff, tail, jointed legs. SMALL animals (dog, cat, fox, birds) stay in the
+//                       block style of life_kit.dog / avatars animal option — the user prefers it for small animals.
 //   bird(o)           — crow / owl / songbird: feathered wings that flap, beak, tail fan, legs.
 //   dragon(o)         — long neck + horned head + jaw, spine spikes, belly plates, membrane wings, tail spade, glowing eyes.
 //   ghost(o)          — flowing sheet with wavy hem, glow, hollow eyes, wispy arms.
@@ -43,9 +44,10 @@ export function horse2(color = 0x6a3a1e, o = {}) {
   const cm = coat(color, seed), dark = M(new THREE.Color(color).multiplyScalar(0.55).getHex(), { roughness: 0.6 }), maneM = M(o.mane ?? new THREE.Color(color).multiplyScalar(0.35).getHex(), { roughness: 0.85 });
   const muzzM = M(o.muzzle ?? 0x2a2220, { roughness: 0.55 }), hoofM = M(0x2a2420, { roughness: 0.5 }), sock = o.socks ? M(0xf0ece4, { roughness: 0.8 }) : cm;
   // torso: barrel + chest + rump + withers + belly
-  sph(0.66, cm, body, 0, 0, 0, 0.95, 0.95, 2.0, 24); sph(0.7, cm, body, 0, 0.02, 1.08, 0.92, 0.98, 0.9); sph(0.74, cm, body, 0, 0.08, -1.1, 0.95, 0.95, 0.95); sph(0.3, cm, body, 0, 0.55, 0.65, 0.8, 0.6, 1.6); sph(0.55, cm, body, 0, -0.22, 0.05, 0.9, 0.7, 1.6);
+  { const barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.56, 0.6, 2.1, 20), cm); barrel.rotation.x = Math.PI / 2; barrel.scale.set(0.82, 1, 1.05); body.add(barrel); }
+  sph(0.58, cm, body, 0, 0.04, 1.05, 0.8, 0.98, 0.75); sph(0.62, cm, body, 0, 0.08, -1.05, 0.84, 0.95, 0.8); sph(0.22, cm, body, 0, 0.5, 0.75, 0.7, 0.5, 1.6);
   // neck: arched, tapered, deeper than wide
-  const neck = grp(body, 0, 0.35, 1.32); neck.rotation.x = 0.72; const nk = taper(0.42, 0.25, 1.55, cm, neck, 16); nk.scale.z = 1.35; sph(0.42, cm, neck, 0, 0.05, 0.05, 1, 1, 1.3);
+  const neck = grp(body, 0, 0.35, 1.32); neck.rotation.x = 0.72; const nk = taper(0.36, 0.22, 1.55, cm, neck, 16); nk.scale.set(0.8, 1, 1.35); sph(0.34, cm, neck, 0, 0.05, 0.05, 0.8, 1, 1.3);
   // head: skull + long tapered face + soft muzzle + jaw + nostrils + eyes + ears + forelock
   const head = grp(neck, 0, 1.5, 0.05); head.rotation.x = 1.55; sph(0.3, cm, head, 0, 0.12, 0.02, 0.95, 1.05, 1.0);
   const face = taper(0.27, 0.19, 0.82, cm, head, 14); face.scale.z = 1.12; face.position.y += 0.12;
@@ -62,8 +64,8 @@ export function horse2(color = 0x6a3a1e, o = {}) {
   // legs: shoulder/hip muscle, forearm/gaskin, knee, cannon, fetlock, pastern, hoof
   const legs = [];
   for (const [x, z, back] of [[-0.36, 1.05, 0], [0.36, 1.05, 0], [-0.36, -1.08, 1], [0.36, -1.08, 1]]) {
-    const p = grp(g, x, 2.15, z); sph(back ? 0.36 : 0.3, cm, p, 0, 0.12, back ? -0.05 : 0.05, 0.9, 1.6, 1.15);
-    const up = grp(p, 0, -1.08, 0); up.rotation.x = Math.PI; taper(0.12, back ? 0.24 : 0.2, 1.1, cm, up, 12); up.rotation.x = 0; up.position.y = -1.08; // forearm from knee (bottom) widening up
+    const p = grp(g, x, 2.15, z); sph(back ? 0.3 : 0.25, cm, p, 0, 0.15, back ? -0.05 : 0.05, 0.7, 1.6, 1.1);
+    const up = grp(p, 0, -1.08, 0); up.rotation.x = Math.PI; taper(0.1, back ? 0.2 : 0.16, 1.1, cm, up, 12); up.rotation.x = 0; up.position.y = -1.08; // forearm from knee (bottom) widening up
     const kn = grp(p, 0, -1.1, back ? -0.06 : 0); sph(0.12, cm, kn, 0, 0, 0, 1, 1.1, 1);
     const cannon = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.095, 0.66, 10), sock); cannon.position.y = -0.36; kn.add(cannon);
     sph(0.105, sock, kn, 0, -0.72, 0.01, 1, 0.9, 1.05); const pas = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.1, 0.16, 10), sock); pas.position.set(0, -0.84, 0.03); pas.rotation.x = 0.25; kn.add(pas);
@@ -72,10 +74,10 @@ export function horse2(color = 0x6a3a1e, o = {}) {
     legs.push({ p, kn }); }
   // tack: blanket, shaped saddle with pommel + cantle, girth, stirrups, bridle
   if (o.saddle !== false) { const sc = o.saddle ?? 0x4a2414, sm = M(sc, { roughness: 0.45 }), bl = M(o.blanket ?? 0x2a3a6a, { roughness: 0.9 }), metal = M(0xb8b0a0, { metalness: 0.8, roughness: 0.3 });
-    const blanket = new THREE.Mesh(new THREE.CylinderGeometry(0.69, 0.69, 1.05, 24, 1, true, -1.15, 2.3), bl); blanket.rotation.x = Math.PI / 2; blanket.rotation.y = Math.PI / 2; blanket.position.set(0, 0.04, 0.15); blanket.material.side = THREE.DoubleSide; body.add(blanket);
-    sph(0.36, sm, body, 0, 0.6, 0.15, 1.05, 0.28, 1.35); sph(0.12, sm, body, 0, 0.72, 0.58, 1.3, 1.1, 0.8); sph(0.16, sm, body, 0, 0.74, -0.27, 1.5, 0.9, 0.6);
-    const girth = new THREE.Mesh(new THREE.TorusGeometry(0.66, 0.035, 6, 30), sm); girth.position.set(0, -0.02, 0.32); girth.scale.set(0.97, 0.98, 1); girth.rotation.y = Math.PI / 2; body.add(girth);
-    for (const s of [-1, 1]) { const strap = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.65, 0.05), sm); strap.position.set(s * 0.66, 0.2, 0.15); body.add(strap); const st = new THREE.Mesh(new THREE.TorusGeometry(0.07, 0.015, 6, 12), metal); st.position.set(s * 0.68, -0.15, 0.15); st.rotation.y = Math.PI / 2; body.add(st); }
+    const blanket = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 0.6, 1.05, 24, 1, true, -1.15, 2.3), bl); blanket.rotation.x = Math.PI / 2; blanket.rotation.y = Math.PI / 2; blanket.position.set(0, 0.04, 0.15); blanket.material.side = THREE.DoubleSide; body.add(blanket);
+    sph(0.33, sm, body, 0, 0.58, 0.15, 1.0, 0.28, 1.35); sph(0.12, sm, body, 0, 0.72, 0.58, 1.3, 1.1, 0.8); sph(0.16, sm, body, 0, 0.74, -0.27, 1.5, 0.9, 0.6);
+    const girth = new THREE.Mesh(new THREE.TorusGeometry(0.58, 0.035, 6, 30), sm); girth.position.set(0, 0, 0.32); girth.scale.set(0.84, 1, 1); girth.rotation.y = Math.PI / 2; body.add(girth);
+    for (const s of [-1, 1]) { const strap = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.65, 0.05), sm); strap.position.set(s * 0.52, 0.2, 0.15); body.add(strap); const st = new THREE.Mesh(new THREE.TorusGeometry(0.07, 0.015, 6, 12), metal); st.position.set(s * 0.54, -0.15, 0.15); st.rotation.y = Math.PI / 2; body.add(st); }
     const nose = new THREE.Mesh(new THREE.TorusGeometry(0.22, 0.02, 6, 20), sm); nose.position.set(0, 0.78, 0.02); nose.rotation.x = Math.PI / 2; nose.scale.set(1.0, 1.15, 1); head.add(nose);
     for (const s of [-1, 1]) { const ch = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.7, 0.04), sm); ch.position.set(s * 0.27, 0.42, 0.0); head.add(ch); sph(0.03, metal, head, s * 0.23, 0.9, -0.1); } }
   g.userData.saddle = new THREE.Vector3(0, 3.38, 0.2); g.userData.head = head; g.userData.body = body; g.userData.neck = neck;
@@ -216,7 +218,7 @@ export function ghost(o = {}) { const S = o.scale ?? 1, seed = o.seed ?? 1, col 
 // ======================= TROLL =======================
 export function troll(o = {}) { const S = o.scale ?? 1.6, seed = o.seed ?? 1, g = new THREE.Group(), col = o.color ?? 0x6a8a5a, r = rng(seed);
   const skin = new THREE.MeshStandardMaterial({ color: 0xffffff, map: furTex(col, seed, 3, 500), roughness: 0.8 }), cloth = M(o.cloth ?? 0x6a4a2a, { roughness: 0.95 }), tusk = M(0xf0e8d0, { roughness: 0.4 });
-  const body = grp(g, 0, 1.25 * S, 0); sph(0.55 * S, skin, body, 0, 0.1 * S, 0, 1.1, 1.0, 0.85); sph(0.5 * S, skin, body, 0, 0.5 * S, -0.08 * S, 1.25, 0.8, 0.85); sph(0.48 * S, cloth, body, 0, -0.35 * S, 0, 1.05, 0.55, 0.85);
+  const body = grp(g, 0, 1.25 * S, 0); { const tor = new THREE.Mesh(new THREE.CylinderGeometry(0.62 * S, 0.45 * S, 1.0 * S, 7), skin); tor.position.y = 0.3 * S; tor.scale.z = 0.62; body.add(tor); const hip = new THREE.Mesh(new THREE.CylinderGeometry(0.46 * S, 0.42 * S, 0.4 * S, 7), cloth); hip.position.y = -0.32 * S; hip.scale.z = 0.66; body.add(hip); sph(0.3 * S, skin, body, 0, 0.42 * S, 0.12 * S, 1.3, 0.8, 0.7); }
   const head = grp(body, 0, 0.82 * S, 0.3 * S); sph(0.3 * S, skin, head, 0, 0.1 * S, 0, 1.0, 0.95, 1.0); sph(0.1 * S, skin, head, 0, 0.06 * S, 0.29 * S, 0.9, 1.2, 1.0);
   sph(0.18 * S, skin, head, 0, -0.08 * S, 0.17 * S, 1.3, 0.7, 0.9); const jaw = grp(head, 0, -0.08 * S, 0.05 * S); sph(0.2 * S, skin, jaw, 0, -0.06 * S, 0.12 * S, 1.3, 0.6, 1.0);
   for (const s of [-1, 1]) { const tk = new THREE.Mesh(new THREE.ConeGeometry(0.035 * S, 0.14 * S, 6), tusk); tk.position.set(s * 0.11 * S, 0.02 * S, 0.27 * S); tk.rotation.set(-0.3, 0, -s * 0.2); jaw.add(tk);
