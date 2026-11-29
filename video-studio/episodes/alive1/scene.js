@@ -24,7 +24,7 @@ const W = 1080, H = 1920, VO = TL.vo; const vs = k => VO[k].start, ve = k => VO[
 const renderer = setupRenderer(W, H); const scene = new THREE.Scene();
 scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.3;
 const camera = new THREE.PerspectiveCamera(55, W / H, 0.1, 3000); scene.add(camera);
-const { composer, bloom } = setupComposer(renderer, scene, camera, W, H); const style = addStylePass(composer, W, H);
+const { composer, bloom } = setupComposer(renderer, scene, camera, W, H, { contrast: 0.24, vibrance: 0.42 }); const style = addStylePass(composer, W, H);
 const rig = lightRig(scene, { mood: 'bright', shadowSize: 26 });
 initHUD();
 const loader = new GLTFLoader();
@@ -143,11 +143,11 @@ const PLAY = (t, k = 1) => ({ armLx: -1.25 + Math.sin(t * 11) * 0.08 * k, armRx:
 const headP = av => av.position.clone().add(v3(0, 4.6 * av.scale.y, 0)); const topP = av => av.position.clone().add(v3(0, 5.6 * av.scale.y, 0));
 // shots: list of [endTime, camFn(u)] starting at t0 → each shot gets its own 0..1
 function shots(t, t0, list) { let s0 = t0; for (let i = 0; i < list.length; i++) { const [end, f] = list[i]; if (t < end || i === list.length - 1) return f(clamp((t - s0) / Math.max(0.01, end - s0))); s0 = end; } }
-const push = (cam, look, fov = 50, k = 0.1, amp = 0.02) => u => ({ cam: cam.clone().lerp(look, k * E.inOut(u)).add(camBreath(T, amp)), look: look.clone(), fov });  // every hold pushes in
+const push = (cam, look, fov = 50, k = 0.1, amp = 0.02) => u => ({ cam: cam.clone().lerp(look, Math.min(0.4, k * 1.9) * E.inOut(u)).add(camBreath(T, amp)), look: look.clone(), fov });  // every hold pushes in
 const glide = (cA, cB, lA, lB, fov = 50, ez = 'inOut') => u => ({ cam: lerpV(cA, cB, E[ez](u)).add(camBreath(T, 0.015)), look: lerpV(lA, lB || lA, E[ez](u)), fov });
 const cu = (av, o = {}) => u => { const d = (o.d ?? 6.2) * 1.35 * av.scale.x, ang = (o.ang ?? 0.25) + av.rotation.y, h = headP(av); const dir = v3(Math.sin(ang), 0, Math.cos(ang)); const look = h.clone().add(v3(0, (o.ly ?? -0.35) * av.scale.x, 0));
   const c = h.clone().addScaledVector(dir, d * (1 - (o.zoom ?? 0.12) * E.inOut(u))).add(v3(0, (o.up ?? 0.2) * av.scale.x * 4, 0)).add(camBreath(T, 0.015)); return { cam: c, look, fov: o.fov ?? 44 }; };
-const objCam = (p, yaw, d, h, fov = 42, k = 0.12, lookY = 0) => u => { const c = p.clone().add(v3(Math.sin(yaw) * d, h, Math.cos(yaw) * d)); const l = p.clone().add(v3(0, lookY, 0)); return { cam: c.lerp(l, k * E.inOut(u)).add(camBreath(T, 0.012)), look: l, fov }; };
+const objCam = (p, yaw, d, h, fov = 42, k = 0.12, lookY = 0) => u => { const c = p.clone().add(v3(Math.sin(yaw) * d, h, Math.cos(yaw) * d)); const l = p.clone().add(v3(0, lookY, 0)); return { cam: c.lerp(l, Math.min(0.4, k * 1.9) * E.inOut(u)).add(camBreath(T, 0.012)), look: l, fov }; };
 let stick = []; const stickIds = new Set(); function S(id, text, at, t0, o = {}) { stick.push([id, text, at, t0, o]); stickIds.add(id); }
 const keyDown = (k, t) => MEL.some(n => n.k === k && t >= n.t && t < n.t + 0.22);
 const HL = w => /hundred/i.test(w) ? '#ffd24a' : /midnight|eyes/i.test(w) ? '#8ad0ff' : /Eli|ending/i.test(w) ? '#7dffa8' : null;
@@ -164,7 +164,7 @@ window.renderAt = function (t) {
   toast.forEach((o, i) => { o.position.copy(toast0[i]); o.rotation.set(0, 0, 0); }); lever.position.y = 0.18; toaster.scale.setScalar(1.8); mug.position.set(KX + 1.4, 1.39, -2.2); mug.visible = true;
   bike.position.set(HILL - 18, 0, -6); bike.rotation.set(0, 0, 0); wheelB.rotation.z = wheelF.rotation.z = 0;
   PCLOTH.position.set(RX + 0.5, 2.58, -3.25); PCLOTH.rotation.set(0, 0, 0); clothFront.position.set(RX + 0.5, 2.08, -2.84); clothFront.rotation.set(0, 0, 0);
-  hands[0].rotation.z = -2.2; hands[1].rotation.z = -0.6; style.light(0.5, 0.9);
+  hands[0].rotation.z = -2.2; hands[1].rotation.z = -0.6; style.light(0.5, 0.9); glowL.position.set(RX + 0.5, 2.2, -1.6); lroom.visible = true;
   const sc = TL.scenes.find(s => t >= s.start && t < s.end) || TL.scenes[TL.scenes.length - 1];
   let C = { cam: v3(0, 5, 12), look: v3(0, 1.5, -5), fov: 55 }, mood = 'bright', life = streetLife, sty = 'none', styAmt = 0, kin = null, shake = v3(), night = 0, glow = 0, inside = false, fallA = 0;
   sky.visible = clouds.visible = true; town.setNight(0); setRoom('day'); glowL.intensity = 0; PCLOTH.visible = clothFront.visible = t < vs('learn') + 0.9;
@@ -224,7 +224,7 @@ window.renderAt = function (t) {
       if (day === 1 || day === 2) S('x' + day, day === 1 ? '♪✗' : '♪✗✗', v3(RX + 0.5, 3.1, -2.4), [0, vs('day1'), vs('day2')][day] + 0.8, { size: 90, color: '#ff5a4a', dur: 1.2 });
       const clothK = clamp((t - vs('learn') - 0.3) / 0.6); PCLOTH.position.set(RX + 0.5 + clothK * 0.8, 2.58 - clothK * 2.4, -3.25 + clothK * 1.4); PCLOTH.rotation.z = -clothK * 1.2; clothFront.position.set(RX + 0.5 + clothK * 0.8, 2.08 - clothK * 1.6, -2.84 + clothK * 1.5); clothFront.rotation.x = clothK * 1.3;
       C = shots(t, sc.start, [[vs('learn') + 1.15, glide(v3(RX + 3.4, 3.0, 2.8), v3(RX + 2.8, 2.8, 2.2), v3(RX + 0.6, 1.7, -2.4), null, 50)], [vs('day1'), push(v3(RX + 1.0, 3.2, -2.8), v3(RX + 0.5, 1.9, -1.4), 48, 0.1)],
-        [vs('day1') + 1.05, push(v3(RX + 3.8, 2.7, 0.8), v3(RX + 0.6, 1.5, -2.1), 48, 0.12)], [vs('day2'), glide(v3(RX + 2.4, 1.2, 2.6), v3(RX + 2.0, 1.1, 2.4), v3(RX + 3.6, 0.6, 0.8), null, 50)],
+        [vs('day1') + 1.05, push(v3(RX + 3.8, 2.7, 0.8), v3(RX + 0.6, 1.5, -2.1), 48, 0.12)], [vs('day2'), glide(v3(RX + 1.0, 1.4, 3.2), v3(RX + 1.3, 1.3, 3.0), v3(RX + 3.0, 0.6, 0.6), v3(RX + 3.8, 0.7, 1.0), 54)],
         [vs('day2') + 1.0, cu(mila, { ang: -1.2, d: 6.0, zoom: 0.15 })], [vs('day3'), objCam(v3(RX + 1.5, 3.2, -3.45), 0.2, 2.2, 0.2, 40, 0.15)],
         [vs('day3') + 1.4, objCam(v3(RX + 0.92, 1.86, -2.83), -0.15, 1.4, 0.2, 40, 0.15)], [99, push(v3(RX + 0.1, 3.2, -2.8), v3(RX + 0.5, 1.9, -1.4), 48, 0.1)]]); break; }
     case 8: { inside = true; life = [roomMotes]; setRoom('night'); mood = 'night'; fallA = -1.75; night = 1;
@@ -241,7 +241,7 @@ window.renderAt = function (t) {
     case 9: { inside = true; life = [roomMotes]; setRoom('night'); night = 1; const solo = t > vs('keys') + 0.1; mood = solo ? 'golden' : 'night'; fallA = -1.75 + mouth(t, 'P') * 0.35;
       put(milaPJ, RX + 0.5, -1.45, Math.PI, sitY(milaPJ, 0.98)); const milaPlays = t > vs('learned') - 0.15 && t < ve('learned') - 0.2;
       act(milaPJ, t > vs('keys') + 0.4 ? (t > vs('promise') + 1.5 ? 'beam' : 'surprise') : t > vs('taught') ? 'surprise' : 'worried', addPose(SIT, milaPlays ? PLAY(t) : {}, t > vs('keys') ? { headY: -0.3, headX: -0.1 } : {}), 0.8);
-      pressKeys(); glow = 0.6 + (solo ? 0.4 : 0); glowL.intensity = solo ? 2.6 : 1.2; notesFx.userData.update(t, solo ? clamp((t - vs('keys')) / 0.8) : 0);
+      pressKeys(); glow = 0.6 + (solo ? 0.4 : 0); glowL.intensity = solo ? 1.5 : 0.9; glowL.position.set(RX + 0.5, 1.6, -2.4); notesFx.userData.update(t, solo ? clamp((t - vs('keys')) / 0.8) : 0);
       eyePiano.set(t, { open: 1, glow: glow * 0.6, mood: t > vs('taught') ? 'happy' : 'sad', look: t > vs('wedding') - 0.3 ? [-0.45, 0] : [0, -0.4] });
       const gSit = t > vs('promise') + 1.4; const gp = gSit ? v3(RX - 0.35, 0, -1.45) : v3(RX - 1.4, 0, -0.6); put(gmaPJ, gp.x, gp.z, gSit ? Math.PI : Math.PI - 0.6, gSit ? sitY(gmaPJ, 0.98) : 0);
       act(gmaPJ, t > vs('wedding') ? (t > ve('promise') - 1.0 ? 'beam' : 'cry') : t > vs('keys') ? 'surprise' : 'sad', addPose(gSit ? addPose(SIT, { armRz: -1.0, armRx: -0.4 }) : {}, t > vs('keys') + 0.3 && t < vs('wedding') ? { armRx: -2.0, armRz: -0.2 } : {}), 0.4);
@@ -250,10 +250,10 @@ window.renderAt = function (t) {
       C = shots(t, sc.start, [[vs('taught'), push(v3(RX + 1.0, 2.85, -2.8), v3(RX + 0.5, 2.0, -1.4), 48, 0.1)], [vs('keys'), push(v3(RX + 2.2, 3.0, 0.8), v3(RX + 0.5, 2.05, -3.0), 46, 0.15)],
         [vs('keys') + 1.6, objCam(v3(RX + 0.3, 1.28, -2.45), -0.9, 1.6, 0.9, 42, 0.12)], [ve('keys') + 0.1, glide(v3(RX + 3.6, 3.2, 3.6), v3(RX + 3.0, 3.0, 3.0), v3(RX + 0.2, 1.8, -2.2), null, 50)],
         [vs('wedding'), cu(gmaPJ, { ang: -0.5, d: 6.0, zoom: 0.16 })], [vs('promise'), objCam(v3(RX - 0.4, 2.92, -3.5), 0.4, 1.7, -0.1, 40, 0.15)],
-        [vs('promise') + 1.6, push(v3(RX + 2.2, 3.0, 0.8), v3(RX + 0.5, 2.05, -3.0), 46, 0.12)], [vs('promise') + 3.2, push(v3(RX + 1.9, 3.3, -2.5), v3(RX + 0.0, 2.0, -1.4), 54, 0.1)],
+        [vs('promise') + 1.6, push(v3(RX + 2.2, 3.0, 0.8), v3(RX + 0.5, 2.05, -3.0), 46, 0.12)], [vs('promise') + 3.2, push(v3(RX + 2.7, 2.5, -2.3), v3(RX - 0.1, 2.0, -1.4), 50, 0.05)],
         [99, glide(v3(RX + 3.2, 3.6, 4.2), v3(RX + 3.4, 3.9, 4.8), v3(RX + 0.2, 1.8, -2.2), null, 52)]]); break; }
-    case 10: { mood = 'night'; night = 1; town.setNight(1); sky.visible = true; walkers(0, 0, 1);
-      C = shots(t, sc.start, [[vs('question'), glide(v3(0, 3.2, -3.0), v3(10, 22, 30), v3(0, 3.2, -12.2), v3(0, 2, -14), 54, 'in')], [99, glide(v3(10, 22, 30), v3(18, 46, 70), v3(0, 2, -14), v3(0, 0, -30), 54)]]);
+    case 10: { mood = 'night'; night = 1; town.setNight(1); lroom.visible = false; sky.visible = true; walkers(0, 0, 1);
+      C = shots(t, sc.start, [[vs('wait') + 1.4, glide(v3(2.8, 3.4, -0.6), v3(2.0, 3.4, -2.6), v3(-0.6, 3.6, -12.2), null, 48)], [vs('question'), glide(v3(3, 6, 4), v3(10, 22, 30), v3(0, 3.2, -12.2), v3(0, 2, -14), 54, 'in')], [99, glide(v3(10, 22, 30), v3(18, 46, 70), v3(0, 2, -14), v3(0, 0, -30), 54)]]);
       kin = ['What', 'would', 'YOUR', 'oldest', 'thing', 'say?']; break; }
   }
   fall.rotation.x = fallA;
@@ -265,13 +265,14 @@ window.renderAt = function (t) {
   if (camera.fov !== C.fov) { camera.fov = C.fov; camera.updateProjectionMatrix(); }
   camera.position.copy(C.cam).add(shake); camera.lookAt(C.look); camera.updateMatrixWorld(); sky.position.copy(camera.position);
   // light: one mood per beat, key/fill/rim re-aimed at what the camera looks at; rim edge glow on every character
-  rig.update(camera, C.look, mood); const md = MOODS[mood]; RIM.set(md.edge, md.edgeI * (inside ? 0.8 : 1));
-  if (inside) { rig.hemi.intensity *= 0.85; rig.key.intensity *= night ? 0.55 : 0.85; } bloom.strength = night ? 0.45 : 0.3;
+  scene.environmentIntensity = night ? 0.08 : 0.3; rig.update(camera, C.look, mood); const md = MOODS[mood]; RIM.set(md.edge, md.edgeI * (inside ? 0.8 : 1));
+  if (inside) { rig.hemi.intensity *= 0.85; rig.key.intensity *= night ? 0.55 : 0.85; } else if (night) { rig.key.intensity *= 0.45; rig.hemi.intensity *= 0.6; } bloom.strength = night ? 0.45 : 0.3;
   style.set(sty, styAmt, t); composer.render();
   for (const id of stickIds) if (!stick.some(s => s[0] === id)) sticker(id, '', { x: -999, y: -999 }, t, -99, { dur: 0 });
   for (const [id, text, at, t0, o] of stick) { let pos = { x: o.x ?? 540, y: o.y ?? 400 }; if (at) { const p = toScreen(at, camera); if (p.behind) continue; pos = { x: clamp(p.x + (o.dx ?? 0), 170, 910), y: clamp(p.y + (o.dy ?? 0), 220, 1250) }; } sticker(id, text, pos, t, t0, o); }
   if (kin) kineticTitle('kin', kin, t, vs('question') - 0.1, { y: 360, size: 120, colors: ['#fff', '#fff', '#ffd24a', '#fff', '#fff', '#fff'] });
   const cap = kin && t > vs('question') - 0.1 ? null : TL.captions.find(c => t >= c.start && t < c.end + 0.05);
+  if (window.NOHUD) { popWord('', 0, t, null); for (const id of stickIds) sticker(id, '', { x: -999, y: -999 }, t, -99, { dur: 0 }); return true; }
   popWord(cap ? cap.text : '', cap ? cap.start : 0, t, cap ? (HL(cap.text) || null) : null);
   return true;
 };
