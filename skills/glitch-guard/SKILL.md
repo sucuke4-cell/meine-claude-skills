@@ -74,6 +74,7 @@ Before using a new building, Blender prop or effect in a video, render a **3-ang
 - **Steam/smoke puffs next to a close-up read as big white blobs** — hide them in close-ups.
 - **build.sh now grades every video** (`eq` contrast/saturation) because dark stories always came out flat and dull.
 - **Thumbnail tool auto-shrinks the big line** to one line (a long title wrapped into the small line).
+- The small (third) thumbnail line does not shrink: keep it ≤ 22 characters or it wraps to two lines (emperor1/fish1).
 - **Hearing aids / pyjamas / costume changes = a second avatar** (clothes can't change after build); keep the same seed for the same face.
 
 **fish1 lessons**
