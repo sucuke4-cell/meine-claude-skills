@@ -81,3 +81,12 @@ Before using a new building, Blender prop or effect in a video, render a **3-ang
 - `pier()` from world_kit is centred on its position and its deck is 1.1 m high: put characters on it with the y argument (`put(a, x, z, ry, 1.49)`), else they stand in the water.
 - A character between camera and hero blocks the hook shot — check the sight line camera → hero for avatars (they are noBlock, safeCam won't fix it).
 - world_kit `building()` knows roofKind flat|hip and wall brick|plaster only; other names silently fall back.
+
+**puppet1 / sesame1 / tower1 lessons**
+- Two characters facing each other: a `cu` from the front of one (ang 0) films THROUGH the other one (avatars are noBlock, safeCam won't move). Use ang ±0.8 (over-the-shoulder) or a `twoShot`.
+- Never put a camera position within ~1.5 m of a character who is not in the shot (check every `push`/`glide` start against everyone placed in that scene).
+- Compute the camera AFTER all `put()` calls of the frame — `cu()`/`twoShot()` read the avatar position at call time.
+- Low-roughness water (roughness < 0.5) blows out into a white sun blob in the grade → water roughness ≥ 0.6.
+- `night = 1` (env dimming) on top of `mood: 'night'` makes faces black; for a readable night use `night = 0` + mood night + a soft coloured fill light near the faces.
+- Characters "in a window" of a solid tower must stand in FRONT of the wall surface (radius + 0.1), else the wall and the dark window plane hide them.
+- `shared/pick.mjs <ep> <t> x,y` tells which mesh is under a screen point (needs `window.__THREE = THREE` in scene.js) — use it instead of guessing what blocks a shot.

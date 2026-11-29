@@ -1,0 +1,986 @@
+{
+ "scenes": [
+  {
+   "id": 1,
+   "start": 0.0,
+   "end": 3.993
+  },
+  {
+   "id": 2,
+   "start": 3.993,
+   "end": 9.214
+  },
+  {
+   "id": 3,
+   "start": 9.214,
+   "end": 13.299
+  },
+  {
+   "id": 4,
+   "start": 13.299,
+   "end": 16.489
+  },
+  {
+   "id": 5,
+   "start": 16.489,
+   "end": 21.212
+  },
+  {
+   "id": 6,
+   "start": 21.212,
+   "end": 28.427
+  },
+  {
+   "id": 7,
+   "start": 28.427,
+   "end": 31.388
+  },
+  {
+   "id": 8,
+   "start": 31.388,
+   "end": 35.368
+  },
+  {
+   "id": 9,
+   "start": 35.368,
+   "end": 39.924
+  }
+ ],
+ "captions": [
+  {
+   "text": "In",
+   "start": 0.05,
+   "end": 0.197,
+   "spk": "N"
+  },
+  {
+   "text": "this",
+   "start": 0.197,
+   "end": 0.418,
+   "spk": "N"
+  },
+  {
+   "text": "world,",
+   "start": 0.418,
+   "end": 0.713,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 0.713,
+   "end": 0.823,
+   "spk": "N"
+  },
+  {
+   "text": "tower",
+   "start": 0.823,
+   "end": 1.081,
+   "spk": "N"
+  },
+  {
+   "text": "has",
+   "start": 1.081,
+   "end": 1.265,
+   "spk": "N"
+  },
+  {
+   "text": "no",
+   "start": 1.265,
+   "end": 1.412,
+   "spk": "N"
+  },
+  {
+   "text": "door\u2026",
+   "start": 1.412,
+   "end": 1.67,
+   "spk": "N"
+  },
+  {
+   "text": "and",
+   "start": 1.67,
+   "end": 1.854,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 1.854,
+   "end": 2.038,
+   "spk": "N"
+  },
+  {
+   "text": "girl",
+   "start": 2.038,
+   "end": 2.259,
+   "spk": "N"
+  },
+  {
+   "text": "inside",
+   "start": 2.259,
+   "end": 2.554,
+   "spk": "N"
+  },
+  {
+   "text": "has",
+   "start": 2.554,
+   "end": 2.738,
+   "spk": "N"
+  },
+  {
+   "text": "never",
+   "start": 2.738,
+   "end": 2.996,
+   "spk": "N"
+  },
+  {
+   "text": "touched",
+   "start": 2.996,
+   "end": 3.327,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 3.327,
+   "end": 3.511,
+   "spk": "N"
+  },
+  {
+   "text": "ground.",
+   "start": 3.511,
+   "end": 3.843,
+   "spk": "N"
+  },
+  {
+   "text": "Only",
+   "start": 4.143,
+   "end": 4.393,
+   "spk": "N"
+  },
+  {
+   "text": "old",
+   "start": 4.393,
+   "end": 4.602,
+   "spk": "N"
+  },
+  {
+   "text": "Wren",
+   "start": 4.602,
+   "end": 4.852,
+   "spk": "N"
+  },
+  {
+   "text": "visited,",
+   "start": 4.852,
+   "end": 5.269,
+   "spk": "N"
+  },
+  {
+   "text": "climbing",
+   "start": 5.269,
+   "end": 5.687,
+   "spk": "N"
+  },
+  {
+   "text": "up",
+   "start": 5.687,
+   "end": 5.854,
+   "spk": "N"
+  },
+  {
+   "text": "Lyra's",
+   "start": 5.854,
+   "end": 6.187,
+   "spk": "N"
+  },
+  {
+   "text": "thirty-meter",
+   "start": 6.187,
+   "end": 6.772,
+   "spk": "N"
+  },
+  {
+   "text": "braid.",
+   "start": 6.772,
+   "end": 7.105,
+   "spk": "N"
+  },
+  {
+   "text": "Lyra!",
+   "start": 7.305,
+   "end": 7.921,
+   "spk": "W"
+  },
+  {
+   "text": "Rope",
+   "start": 7.921,
+   "end": 8.448,
+   "spk": "W"
+  },
+  {
+   "text": "down!",
+   "start": 8.448,
+   "end": 9.064,
+   "spk": "W"
+  },
+  {
+   "text": "Why",
+   "start": 9.364,
+   "end": 9.559,
+   "spk": "L"
+  },
+  {
+   "text": "can't",
+   "start": 9.559,
+   "end": 9.834,
+   "spk": "L"
+  },
+  {
+   "text": "I",
+   "start": 9.834,
+   "end": 9.951,
+   "spk": "L"
+  },
+  {
+   "text": "ever",
+   "start": 9.951,
+   "end": 10.187,
+   "spk": "L"
+  },
+  {
+   "text": "go",
+   "start": 10.187,
+   "end": 10.343,
+   "spk": "L"
+  },
+  {
+   "text": "down",
+   "start": 10.343,
+   "end": 10.578,
+   "spk": "L"
+  },
+  {
+   "text": "there?",
+   "start": 10.578,
+   "end": 10.892,
+   "spk": "L"
+  },
+  {
+   "text": "Because",
+   "start": 11.042,
+   "end": 11.569,
+   "spk": "W"
+  },
+  {
+   "text": "the",
+   "start": 11.569,
+   "end": 11.861,
+   "spk": "W"
+  },
+  {
+   "text": "ground",
+   "start": 11.861,
+   "end": 12.329,
+   "spk": "W"
+  },
+  {
+   "text": "isn't",
+   "start": 12.329,
+   "end": 12.739,
+   "spk": "W"
+  },
+  {
+   "text": "safe.",
+   "start": 12.739,
+   "end": 13.149,
+   "spk": "W"
+  },
+  {
+   "text": "One",
+   "start": 13.449,
+   "end": 13.639,
+   "spk": "N"
+  },
+  {
+   "text": "night,",
+   "start": 13.639,
+   "end": 13.943,
+   "spk": "N"
+  },
+  {
+   "text": "Lyra",
+   "start": 13.943,
+   "end": 14.171,
+   "spk": "N"
+  },
+  {
+   "text": "tied",
+   "start": 14.171,
+   "end": 14.399,
+   "spk": "N"
+  },
+  {
+   "text": "her",
+   "start": 14.399,
+   "end": 14.59,
+   "spk": "N"
+  },
+  {
+   "text": "braid",
+   "start": 14.59,
+   "end": 14.856,
+   "spk": "N"
+  },
+  {
+   "text": "to",
+   "start": 14.856,
+   "end": 15.008,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 15.008,
+   "end": 15.198,
+   "spk": "N"
+  },
+  {
+   "text": "window\u2026",
+   "start": 15.198,
+   "end": 15.54,
+   "spk": "N"
+  },
+  {
+   "text": "and",
+   "start": 15.54,
+   "end": 15.73,
+   "spk": "N"
+  },
+  {
+   "text": "climbed",
+   "start": 15.73,
+   "end": 16.073,
+   "spk": "N"
+  },
+  {
+   "text": "down.",
+   "start": 16.073,
+   "end": 16.339,
+   "spk": "N"
+  },
+  {
+   "text": "The",
+   "start": 16.639,
+   "end": 16.817,
+   "spk": "N"
+  },
+  {
+   "text": "grass",
+   "start": 16.817,
+   "end": 17.065,
+   "spk": "N"
+  },
+  {
+   "text": "was",
+   "start": 17.065,
+   "end": 17.243,
+   "spk": "N"
+  },
+  {
+   "text": "soft.",
+   "start": 17.243,
+   "end": 17.492,
+   "spk": "N"
+  },
+  {
+   "text": "The",
+   "start": 17.492,
+   "end": 17.67,
+   "spk": "N"
+  },
+  {
+   "text": "river",
+   "start": 17.67,
+   "end": 17.919,
+   "spk": "N"
+  },
+  {
+   "text": "was",
+   "start": 17.919,
+   "end": 18.096,
+   "spk": "N"
+  },
+  {
+   "text": "beautiful.",
+   "start": 18.096,
+   "end": 18.523,
+   "spk": "N"
+  },
+  {
+   "text": "Then",
+   "start": 18.523,
+   "end": 18.736,
+   "spk": "N"
+  },
+  {
+   "text": "she",
+   "start": 18.736,
+   "end": 18.914,
+   "spk": "N"
+  },
+  {
+   "text": "saw",
+   "start": 18.914,
+   "end": 19.092,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 19.092,
+   "end": 19.27,
+   "spk": "N"
+  },
+  {
+   "text": "marks",
+   "start": 19.27,
+   "end": 19.518,
+   "spk": "N"
+  },
+  {
+   "text": "on",
+   "start": 19.518,
+   "end": 19.661,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 19.661,
+   "end": 19.838,
+   "spk": "N"
+  },
+  {
+   "text": "trees\u2026",
+   "start": 19.838,
+   "end": 20.123,
+   "spk": "N"
+  },
+  {
+   "text": "high",
+   "start": 20.123,
+   "end": 20.336,
+   "spk": "N"
+  },
+  {
+   "text": "above",
+   "start": 20.336,
+   "end": 20.585,
+   "spk": "N"
+  },
+  {
+   "text": "her",
+   "start": 20.585,
+   "end": 20.763,
+   "spk": "N"
+  },
+  {
+   "text": "head.",
+   "start": 20.763,
+   "end": 21.012,
+   "spk": "N"
+  },
+  {
+   "text": "The",
+   "start": 21.412,
+   "end": 21.688,
+   "spk": "W"
+  },
+  {
+   "text": "flood",
+   "start": 21.688,
+   "end": 22.074,
+   "spk": "W"
+  },
+  {
+   "text": "comes",
+   "start": 22.074,
+   "end": 22.46,
+   "spk": "W"
+  },
+  {
+   "text": "every",
+   "start": 22.46,
+   "end": 22.846,
+   "spk": "W"
+  },
+  {
+   "text": "eighteen",
+   "start": 22.846,
+   "end": 23.398,
+   "spk": "W"
+  },
+  {
+   "text": "years.",
+   "start": 23.398,
+   "end": 23.839,
+   "spk": "W"
+  },
+  {
+   "text": "And",
+   "start": 23.839,
+   "end": 24.115,
+   "spk": "W"
+  },
+  {
+   "text": "it",
+   "start": 24.115,
+   "end": 24.336,
+   "spk": "W"
+  },
+  {
+   "text": "comes",
+   "start": 24.336,
+   "end": 24.722,
+   "spk": "W"
+  },
+  {
+   "text": "this",
+   "start": 24.722,
+   "end": 25.053,
+   "spk": "W"
+  },
+  {
+   "text": "spring.",
+   "start": 25.053,
+   "end": 25.55,
+   "spk": "W"
+  },
+  {
+   "text": "Wren",
+   "start": 25.7,
+   "end": 25.917,
+   "spk": "N"
+  },
+  {
+   "text": "wasn't",
+   "start": 25.917,
+   "end": 26.205,
+   "spk": "N"
+  },
+  {
+   "text": "keeping",
+   "start": 26.205,
+   "end": 26.53,
+   "spk": "N"
+  },
+  {
+   "text": "her",
+   "start": 26.53,
+   "end": 26.711,
+   "spk": "N"
+  },
+  {
+   "text": "in.",
+   "start": 26.711,
+   "end": 26.891,
+   "spk": "N"
+  },
+  {
+   "text": "She",
+   "start": 26.891,
+   "end": 27.072,
+   "spk": "N"
+  },
+  {
+   "text": "was",
+   "start": 27.072,
+   "end": 27.252,
+   "spk": "N"
+  },
+  {
+   "text": "keeping",
+   "start": 27.252,
+   "end": 27.577,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 27.577,
+   "end": 27.757,
+   "spk": "N"
+  },
+  {
+   "text": "water",
+   "start": 27.757,
+   "end": 28.01,
+   "spk": "N"
+  },
+  {
+   "text": "out.",
+   "start": 28.01,
+   "end": 28.227,
+   "spk": "N"
+  },
+  {
+   "text": "Then",
+   "start": 28.627,
+   "end": 28.851,
+   "spk": "L"
+  },
+  {
+   "text": "teach",
+   "start": 28.851,
+   "end": 29.112,
+   "spk": "L"
+  },
+  {
+   "text": "me.",
+   "start": 29.112,
+   "end": 29.298,
+   "spk": "L"
+  },
+  {
+   "text": "I",
+   "start": 29.298,
+   "end": 29.41,
+   "spk": "L"
+  },
+  {
+   "text": "don't",
+   "start": 29.41,
+   "end": 29.671,
+   "spk": "L"
+  },
+  {
+   "text": "want",
+   "start": 29.671,
+   "end": 29.895,
+   "spk": "L"
+  },
+  {
+   "text": "to",
+   "start": 29.895,
+   "end": 30.044,
+   "spk": "L"
+  },
+  {
+   "text": "hide.",
+   "start": 30.044,
+   "end": 30.305,
+   "spk": "L"
+  },
+  {
+   "text": "I",
+   "start": 30.305,
+   "end": 30.417,
+   "spk": "L"
+  },
+  {
+   "text": "want",
+   "start": 30.417,
+   "end": 30.641,
+   "spk": "L"
+  },
+  {
+   "text": "to",
+   "start": 30.641,
+   "end": 30.79,
+   "spk": "L"
+  },
+  {
+   "text": "be",
+   "start": 30.79,
+   "end": 30.939,
+   "spk": "L"
+  },
+  {
+   "text": "ready.",
+   "start": 30.939,
+   "end": 31.238,
+   "spk": "L"
+  },
+  {
+   "text": "So",
+   "start": 31.538,
+   "end": 31.674,
+   "spk": "N"
+  },
+  {
+   "text": "they",
+   "start": 31.674,
+   "end": 31.877,
+   "spk": "N"
+  },
+  {
+   "text": "built",
+   "start": 31.877,
+   "end": 32.115,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 32.115,
+   "end": 32.216,
+   "spk": "N"
+  },
+  {
+   "text": "boat.",
+   "start": 32.216,
+   "end": 32.454,
+   "spk": "N"
+  },
+  {
+   "text": "And",
+   "start": 32.454,
+   "end": 32.623,
+   "spk": "N"
+  },
+  {
+   "text": "when",
+   "start": 32.623,
+   "end": 32.827,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 32.827,
+   "end": 32.997,
+   "spk": "N"
+  },
+  {
+   "text": "flood",
+   "start": 32.997,
+   "end": 33.234,
+   "spk": "N"
+  },
+  {
+   "text": "came,",
+   "start": 33.234,
+   "end": 33.471,
+   "spk": "N"
+  },
+  {
+   "text": "Lyra",
+   "start": 33.471,
+   "end": 33.675,
+   "spk": "N"
+  },
+  {
+   "text": "rowed",
+   "start": 33.675,
+   "end": 33.912,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 33.912,
+   "end": 34.082,
+   "spk": "N"
+  },
+  {
+   "text": "whole",
+   "start": 34.082,
+   "end": 34.319,
+   "spk": "N"
+  },
+  {
+   "text": "village",
+   "start": 34.319,
+   "end": 34.625,
+   "spk": "N"
+  },
+  {
+   "text": "to",
+   "start": 34.625,
+   "end": 34.76,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 34.76,
+   "end": 34.93,
+   "spk": "N"
+  },
+  {
+   "text": "hill.",
+   "start": 34.93,
+   "end": 35.168,
+   "spk": "N"
+  },
+  {
+   "text": "Safe",
+   "start": 35.568,
+   "end": 35.792,
+   "spk": "N"
+  },
+  {
+   "text": "isn't",
+   "start": 35.792,
+   "end": 36.054,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 36.054,
+   "end": 36.241,
+   "spk": "N"
+  },
+  {
+   "text": "same",
+   "start": 36.241,
+   "end": 36.465,
+   "spk": "N"
+  },
+  {
+   "text": "as",
+   "start": 36.465,
+   "end": 36.615,
+   "spk": "N"
+  },
+  {
+   "text": "free.",
+   "start": 36.615,
+   "end": 36.877,
+   "spk": "N"
+  },
+  {
+   "text": "Would",
+   "start": 37.127,
+   "end": 37.366,
+   "spk": "N"
+  },
+  {
+   "text": "YOU",
+   "start": 37.366,
+   "end": 37.537,
+   "spk": "N"
+  },
+  {
+   "text": "stay",
+   "start": 37.537,
+   "end": 37.743,
+   "spk": "N"
+  },
+  {
+   "text": "in",
+   "start": 37.743,
+   "end": 37.879,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 37.879,
+   "end": 38.051,
+   "spk": "N"
+  },
+  {
+   "text": "tower?",
+   "start": 38.051,
+   "end": 38.324,
+   "spk": "N"
+  }
+ ],
+ "vo": {
+  "hook": {
+   "file": "audio/hook.wav",
+   "start": 0.05,
+   "dur": 3.793,
+   "spk": "N",
+   "scene": 1,
+   "text": "In this world, a tower has no door... and the girl inside has never touched the ground."
+  },
+  "braid": {
+   "file": "audio/braid.wav",
+   "start": 4.143,
+   "dur": 2.963,
+   "spk": "N",
+   "scene": 2,
+   "text": "Only old Wren visited, climbing up Lyra's thirty-meter braid."
+  },
+  "rope": {
+   "file": "audio/rope.wav",
+   "start": 7.305,
+   "dur": 1.758,
+   "spk": "W",
+   "scene": 2,
+   "text": "Lyra! Rope down!"
+  },
+  "why": {
+   "file": "audio/why.wav",
+   "start": 9.364,
+   "dur": 1.528,
+   "spk": "L",
+   "scene": 3,
+   "text": "Why can't I ever go down there?"
+  },
+  "safe": {
+   "file": "audio/safe.wav",
+   "start": 11.042,
+   "dur": 2.107,
+   "spk": "W",
+   "scene": 3,
+   "text": "Because the ground isn't safe."
+  },
+  "night": {
+   "file": "audio/night.wav",
+   "start": 13.449,
+   "dur": 2.89,
+   "spk": "N",
+   "scene": 4,
+   "text": "One night, Lyra tied her braid to the window... and climbed down."
+  },
+  "grass": {
+   "file": "audio/grass.wav",
+   "start": 16.639,
+   "dur": 4.373,
+   "spk": "N",
+   "scene": 5,
+   "text": "The grass was soft. The river was beautiful. Then she saw the marks on the trees... high above her head."
+  },
+  "flood": {
+   "file": "audio/flood.wav",
+   "start": 21.412,
+   "dur": 4.138,
+   "spk": "W",
+   "scene": 6,
+   "text": "The flood comes every eighteen years. And it comes this spring."
+  },
+  "notin": {
+   "file": "audio/notin.wav",
+   "start": 25.7,
+   "dur": 2.527,
+   "spk": "N",
+   "scene": 6,
+   "text": "Wren wasn't keeping her in. She was keeping the water out."
+  },
+  "teach": {
+   "file": "audio/teach.wav",
+   "start": 28.627,
+   "dur": 2.611,
+   "spk": "L",
+   "scene": 7,
+   "text": "Then teach me. I don't want to hide. I want to be ready."
+  },
+  "boat": {
+   "file": "audio/boat.wav",
+   "start": 31.538,
+   "dur": 3.63,
+   "spk": "N",
+   "scene": 8,
+   "text": "So they built a boat. And when the flood came, Lyra rowed the whole village to the hill."
+  },
+  "free": {
+   "file": "audio/free.wav",
+   "start": 35.568,
+   "dur": 1.309,
+   "spk": "N",
+   "scene": 9,
+   "text": "Safe isn't the same as free."
+  },
+  "question": {
+   "file": "audio/question.wav",
+   "start": 37.127,
+   "dur": 1.197,
+   "spk": "N",
+   "scene": 9,
+   "text": "Would YOU stay in the tower?"
+  }
+ },
+ "duration": 39.924
+}

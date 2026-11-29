@@ -5,3 +5,4 @@ giant1
 fish1
 puppet1
 sesame1
+tower1
