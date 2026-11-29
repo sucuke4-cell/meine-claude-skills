@@ -12,8 +12,8 @@ Order (variety): each line = idea id · episode dir · status
 10. F20 Fisherman's wife, every wish costs the sea · fish1 · DONE (videos branch)
 11. F18 Wooden puppet becomes real · puppet1 · DONE (videos branch)
 12. F17 Ali Baba, magic words · sesame1 · DONE (videos branch)
-13. F23 Tower without a door (Rapunzel) · tower1 · rendering
-14. F21 Down the well, seasons are made (Frau Holle) · holle1 · queued
+13. F23 Tower without a door (Rapunzel) · tower1 · DONE (videos branch)
+14. F21 Down the well, seasons are made (Frau Holle) · holle1 · rendering
 15. F27 Selfish giant's winter garden · garden1 · queued
 
 Per episode deliver: out/<ep>.mp4, out/<ep>_thumbnail.jpg, out/<ep>_beschreibung.md → pushed to branch `videos`.
