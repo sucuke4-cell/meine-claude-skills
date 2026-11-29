@@ -159,7 +159,7 @@ window.renderAt = function (t) {
       if (t < tGo - 0.2) { put(ada, 7.4, -3.4, -0.9); act(ada, 'sad', mixPose({}, { armRz: -2.6 }, gestureW(t, vs('moved') + 0.2, 1.4))); }
       put(ruby, 1.8, -5.8, 0.6); const rs = t > vs('started'); act(ruby, rs ? 'cry' : 'sad', t < tGo + 0.6 ? mixPose({}, { armRz: -2.5 }, gestureW(t, vs('moved') + 0.4, 2.2)) : { headX: 0.25 }, 0.7);
       rain(RAIN.ruby, ruby, rs ? clamp((t - vs('started')) / 1.5) : 0, 0, (t - vs('started')));
-      C = seq(t, [[vs('started') - 0.05, still(v3(1.0, 3.3, 2.6), v3(4.6, 1.6, -4.6), 54)], [99, cu(ruby, { ang: 0.2, d: 8.4, zoom: 0.2, ly: 0.1 })]]); break; }
+      C = seq(t, [[vs('started') - 0.05, u => ({ ...still(v3(4.6, 3.6, 7.0), v3(4.6, 1.6, -4.6), 60)(u), raw: true })], [99, cu(ruby, { ang: 0.2, d: 8.4, zoom: 0.2, ly: 0.1 })]]); break; }
     case 6: { if (t < vs('bed') - 0.05) { mood = 'day';
         if (t < vs('run') - 0.05) { const tT = vs('smile') + 1.5; put(ruby, 0.4, -5.6, 0.4); act(ruby, t < tT ? 'grin' : 'scared', t < tT ? {} : take(t, tT, 1)); rain(RAIN.ruby, ruby, 1, t > tT ? 0.7 : 0.1, 4);
           flash = Math.max(0, 1 - Math.abs(t - tT) / 0.12) * 0.75; bolt.intensity = flash * 30; bolt.position.copy(ruby.position).add(v3(0, 6, 1)); shake = kick(t, tT, 0.07); S('bang', '!', ruby, tT + 0.05, { dx: 120, dy: -50, size: 150, color: '#ffe14d' });
@@ -184,16 +184,16 @@ window.renderAt = function (t) {
       KIDS.forEach((k, i) => { const a = -0.9 + i * 0.36; const x = SCH - 6.3 + Math.sin(a) * 5.4, z = -3.4 + Math.cos(a) * 5.2 + 0.3; put(k, x, z, faceTo(x, z, SCH - 6.3, -3.4)); act(k, t > tSit ? 'surprise' : 'worried', {}); });
       C = seq(t, [[tSit, pcam(v3(SCH - 5.4, 0, -3), -0.35, 10, 5.5, 52)], [99, still(v3(SCH - 4.6, 2.2, 1.6), v3(SCH - 5.8, 1.5, -3.3), 44)]]); break; }
     case 9: case 10: { mood = sc.id === 9 ? 'afternoon' : 'golden'; fx = 0; fz = -6;
-      const bx = sc.id === 9 ? lerp(16, 5, clamp((t - sc.start) / 8)) : lerp(5, -6, clamp((t - sc.start) / 9)); put(benji, bx, -6.0, -Math.PI / 2); const walking = sc.id === 10 || t < vs('howlong');
+      const bx = sc.id === 9 ? lerp(4, -5, clamp((t - sc.start) / 9)) : lerp(-5, -14, clamp((t - sc.start) / 9)); put(benji, bx, -6.0, -Math.PI / 2); const walking = sc.id === 10 || t < vs('howlong');
       const together = sc.id === 10 && t > vs('walked') + 0.4; const storm = sc.id === 9 ? clamp((t - vs('alone') - 0.6) / 1.6) : 1 - clamp((t - vs('walked') - 0.4) / 1.4);
       act(benji, together ? (t > vs('sideup2') ? 'laugh' : 'smile') : sc.id === 9 && t > vs('howlong') ? 'cry' : 'sad', walking ? walk(Math.abs(bx) * 1.0, 2.4 * 0.46, 0.8) : { headX: 0.3 }, 0.6);
       rain(RAIN.benji, benji, storm, storm, 6); if (sc.id === 9) { const tB = vs('biggest') + 0.8; flash = Math.max(0, 1 - Math.abs(t - tB) / 0.1) * 0.8 + Math.max(0, 1 - Math.abs(t - tB - 2.6) / 0.1) * 0.5; bolt.intensity = flash * 40; bolt.position.copy(benji.position).add(v3(0, 7, 1)); shake = kick(t, tB, 0.05); }
-      if (sc.id === 9) { const rk = travel(t, vs('howlong') - 1.2, 1.4, 3.4); put(ruby, 9.4 - rk, -4.2, t < vs('howlong') - 1.2 ? -1.8 : faceTo(9.4 - rk, -4.2, bx, -6)); act(ruby, t > vs('howlong') ? 'sad' : 'surprise', rk > 0 && rk < 3.4 ? walk(rk, 2.4 * 0.46) : {}); }
+      if (sc.id === 9) { const rk = travel(t, vs('howlong') - 1.2, 1.6, 4.0); put(ruby, 11 - rk, -4.6, t < vs('howlong') - 1.2 ? -1.75 : faceTo(11 - rk, -4.6, bx, -6)); act(ruby, t > vs('howlong') ? 'sad' : 'surprise', rk > 0 && rk < 3.4 ? walk(rk, 2.4 * 0.46) : {}); }
       else { const rx = bx + (together ? 0.9 : 0.9 + (1 - clamp((t - sc.start) / 0.5)) * 3); put(ruby, rx, -5.0, -Math.PI / 2 + 0.25); act(ruby, t > vs('sideup') ? 'beam' : 'smile', walk(Math.abs(rx) * 1.0, 2.4 * 0.46, 0.8)); }
       if (sc.id === 10 && t > vs('stays')) { sty = 'rays'; styAmt = clamp((t - vs('stays')) / 0.8) * 0.45; style.light(0.1, 0.95); bloomS = 0.35; }
       if (sc.id === 10 && t > vs('sideup2') + 0.3) S('sun2', '☀', benji, vs('sideup2') + 0.3, { dx: 120, dy: -60, size: 110 });
       if (sc.id === 9) C = seq(t, [[vs('biggest') - 0.05, () => ({ cam: benji.position.clone().add(v3(1.6, 2.8, 7.4)).add(camBreath(T, 0.03)), look: benji.position.clone().add(v3(-1.2, 1.6, 0)), fov: 50 })],
-          [vs('howlong') - 0.05, () => ({ cam: v3(11.6, 2.6, -2.2).add(camBreath(T, 0.02)), look: benji.position.clone().add(v3(0, 2.4, 0)), fov: 46 })], [vs('dad') - 0.05, cu(ruby, { ang: 0.2, d: 8.6, ly: 0.15 })], [99, cu(benji, { ang: -0.25, d: 8.4, zoom: 0.18, ly: 0.15 })]]);
+          [vs('howlong') - 0.05, () => ({ cam: v3(14.2, 3.0, -2.4).add(camBreath(T, 0.02)), look: benji.position.clone().add(v3(0, 2.6, 0)), fov: 40, raw: true })], [vs('dad') - 0.05, cu(ruby, { ang: 0.2, d: 8.6, ly: 0.15 })], [99, cu(benji, { ang: -0.25, d: 8.4, zoom: 0.18, ly: 0.15 })]]);
       else C = seq(t, [[vs('sideup') - 0.05, () => ({ cam: benji.position.clone().add(v3(-6.5, 2.6, 6.2)).add(camBreath(T, 0.03)), look: benji.position.clone().add(v3(0.4, 1.6, 0.5)), fov: 48 })], [99, () => ({ cam: benji.position.clone().add(v3(-4.2, 2.1, 3.6)).add(camBreath(T, 0.02)), look: benji.position.clone().add(v3(0.5, 1.9, 0.5)), fov: 42 })]]);
       break; }
     case 11: { mood = t > vs('sun') + 0.6 ? 'golden' : 'day'; fx = -12; fz = -8;
@@ -205,7 +205,7 @@ window.renderAt = function (t) {
       if (sunK > 0) { sty = 'rays'; styAmt = sunK * (t > vs('sun') + 0.5 ? 0.3 : 0.55); style.light(0.08, 0.97); bloomS = 0.32; }
       C = seq(t, [[vs('sun') + 0.5, pcam(v3(HALE.x + 0.5, 0, HALE.z + 2.5), 0.35, 12, 6.5, 54)], [99, cu(hale, { ang: 0.15, d: 8.0, zoom: 0.18, ly: 0.1 })]]); break; }
     case 12: { mood = 'golden'; fx = 0; fz = -6; streetLife.forEach(o => o.visible = true);
-      C = seq(t, [[99, lin(v3(-6, 8, 10), v3(20, 46, 70), v3(-12, 2, -9), v3(0, 0, -60), 52, 'inOut')]]); kin = ['Who', 'would', 'YOU', 'stay', 'with?']; break; }
+      C = seq(t, [[99, lin(v3(4, 14, 18), v3(24, 50, 74), v3(-8, 2, -8), v3(0, 0, -60), 52, 'in')]]); kin = ['Who', 'would', 'YOU', 'stay', 'with?']; break; }
   }
   setMood(mood, fx, fz); updateAll(life, t); streetLife.forEach(o => o.visible = life === streetLife || sc.id === 12); schoolLife.forEach(o => o.visible = life === schoolLife); roomMotes.visible = life.includes?.(roomMotes) ?? false;
   clouds.position.x = (t * 1.2) % 60; fill.position.copy(C.cam).add(v3(0, 3, 0)); fill.target.position.copy(C.look); fill.intensity = mood === 'room' ? 0.7 : 0.85;
