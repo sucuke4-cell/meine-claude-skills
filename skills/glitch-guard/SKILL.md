@@ -48,3 +48,17 @@ Before using a new building, Blender prop or effect in a video, render a **3-ang
   Use `/* */` inside long lines.
 - The audit now skips meshes whose parent is hidden (no false z-fighting alarms from hidden characters/props).
 - Door/window frames: the cross piece must be a hair thinner than the posts, or their side faces z-fight where they overlap.
+
+## Lessons from wolf1 (2026-11-29)
+- **glitch_check now lints `//` comments with code after them on the same line** — it found a real old bug (`room()` window frames were
+  never positioned/added) and the same mistake again in forest_kit. Always use `/* */` inside one-liners.
+- **safeCam never runs on aerials** (story_kit: camera > 8 m above the look point) — it pushed the camera into tree canopies.
+- **Forest canopies overhang**: forest_kit keeps each tree's canopy radius (≈1.6·scale) off paths and clearings, not just the trunk.
+- **Decoration ("hero") trees ≥ 5 m away from where characters walk/run** — a tree placed on the path ate a whole chase shot.
+- **Camera targets must follow the character**: a shot that looks at a place the character reaches later shows an empty spot.
+  Aim at the character's position at that time (pp), not at the destination.
+- **Small characters (cubs/kids, scale ≤ 0.35)**: cameras placed for adults end up inside them — use `cu()`/`twoShot()` (scale-aware) or
+  put the camera on the side the character faces.
+- **Night exteriors**: story_kit dims key ×0.75 / hemi ×0.85 only; for blue night readability pass `night: 0` with `mood: 'night'`.
+- **Shadows/silhouettes on dark walls are invisible** — give them a lit backdrop (glow gradient) and frame them wide enough.
+- Smoke/particles between camera and the subject hide the subject — hide them for that shot.
