@@ -5,6 +5,7 @@ import numpy as np
 import soundfile as sf
 from scipy.signal import butter, sosfilt, resample_poly
 from kokoro_onnx import Kokoro
+import os; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'shared')); from voice_fx import EMO, perform
 V = sys.argv[1]
 k = Kokoro(f"{V}/kokoro.onnx", f"{V}/voices.bin")
 SPK = {"N": ("am_adam", 0.82, ("rs", 1000, 1414), "en-us"),
@@ -38,12 +39,14 @@ def chunks(text, n=2):
 t, scenes, caps, vo = 0.0, [], [], {}
 for sid, ml, segs, tail in SCENES:
     start, cur = t, t
-    for gap, spk, key, text in segs:
+    for seg in segs:
+        gap, spk, key, text = seg[:4]; emo = seg[4] if len(seg) > 4 else None   # optional 5th field = emotion (skill: voice-emotion)
         voice, speed, pitch, lang = SPK[spk]; cur += gap
-        s, sr = k.create(text, voice=voice, speed=speed, lang=lang)
+        s, sr = k.create(text, voice=voice, speed=speed * (EMO[emo]['speed'] if emo else 1), lang=lang)
         a = np.where(np.abs(s) > 0.01)[0]; s = s[max(0, a[0] - 600): a[-1] + 2400] if len(a) else s
         if isinstance(pitch, tuple): s = resample_poly(s, pitch[1], pitch[2])
         elif pitch != 1.0: s = np.interp(np.arange(0, len(s), pitch), np.arange(len(s)), s)
+        if emo: s = perform(s, sr, emo)
         if spk == "N": s = polish(s, sr)
         f = f"audio/{key}.wav"; sf.write(f, s, sr); d = len(s) / sr
         vo[key] = {"file": f, "start": round(cur, 3), "dur": round(d, 3), "spk": spk, "scene": sid, "text": text}

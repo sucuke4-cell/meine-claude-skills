@@ -1,0 +1,47 @@
+"""Emotion in the voice (skill: voice-emotion). Kokoro voices read every line the same way → shape each line per emotion.
+In make_vo.py a segment may get a 5th field:  (gap, spk, key, text, 'angry')
+  from voice_fx import EMO, perform
+  speed *= EMO[emo]['speed']   (before k.create)      s = perform(s, sr, emo)   (after pitch, before polish)
+Emotions: neutral, happy, excited, sad, scared, whisper, angry, shout, tired, mysterious, sarcastic
+What each does (all deterministic):
+  speed    tempo of the TTS (panic/excited faster, sad/tired slower)
+  pitch    extra semitones via resampling (happy/excited up, sad/tired/mysterious down)
+  gain     loudness (whisper quiet, shout loud)
+  whisper  replaces the voiced tone by breath noise shaped like the voice (envelope-follower × band noise) + a little original
+  grit     soft saturation for anger/shouting; tremble = fast amplitude wobble for fear/crying; air = breath noise mixed in
+  lead     extra silence before the line (dramatic pause) — make_vo adds it to the gap
+"""
+import numpy as np
+from scipy.signal import butter, sosfilt, resample_poly
+EMO = {
+  'neutral':    dict(speed=1.00, pitch=0.0, gain=1.0),
+  'happy':      dict(speed=1.06, pitch=1.0, gain=1.05, bright=0.3),
+  'excited':    dict(speed=1.14, pitch=1.6, gain=1.12, bright=0.4),
+  'sad':        dict(speed=0.88, pitch=-1.0, gain=0.85, air=0.05, dark=0.3, lead=0.15),
+  'scared':     dict(speed=1.12, pitch=0.8, gain=0.9, tremble=0.18, air=0.05),
+  'whisper':    dict(speed=0.94, pitch=0.0, gain=0.75, whisper=0.85),
+  'angry':      dict(speed=1.05, pitch=-0.6, gain=1.2, grit=0.35, bright=0.2),
+  'shout':      dict(speed=1.04, pitch=1.2, gain=1.35, grit=0.5, bright=0.4),
+  'tired':      dict(speed=0.84, pitch=-1.3, gain=0.85, air=0.06, dark=0.4),
+  'mysterious': dict(speed=0.9, pitch=-1.5, gain=0.92, air=0.04, dark=0.25, lead=0.2),
+  'sarcastic':  dict(speed=0.93, pitch=-0.4, gain=1.0),
+}
+def _bp(x, sr, lo, hi): return sosfilt(butter(2, [lo, hi], 'band', fs=sr, output='sos'), x)
+def _env(x, sr, ms=12):
+    n = max(1, int(sr * ms / 1000)); k = np.ones(n) / n; return np.convolve(np.abs(x), k, 'same')
+def perform(s, sr, emo='neutral', seed=7):
+    e = EMO.get(emo or 'neutral', EMO['neutral']); rng = np.random.default_rng(seed); s = s.astype(np.float64)
+    if e.get('pitch'):  # resample: up = higher + shorter; the tempo shift is small at ±1.5 st and fits the emotion
+        r = 2 ** (e['pitch'] / 12); a, b = 1000, int(round(1000 * r)); s = resample_poly(s, a, b)
+    if e.get('whisper'):
+        env = _env(s, sr, 15); noise = _bp(rng.standard_normal(len(s)), sr, 1200, 7000); noise *= env / (np.abs(noise).mean() + 1e-9) * 0.5
+        s = s * (1 - e['whisper']) + noise * e['whisper'] + _bp(s, sr, 2500, 7000) * 0.4 * e['whisper']
+    if e.get('air'): s = s + _bp(rng.standard_normal(len(s)), sr, 3000, 9000) * _env(s, sr, 20) * e['air'] * 4
+    if e.get('tremble'): t = np.arange(len(s)) / sr; s = s * (1 - e['tremble'] * (0.5 + 0.5 * np.sin(2 * np.pi * 9 * t)))
+    if e.get('grit'): g = 1 + e['grit'] * 6; s = np.tanh(s * g) / np.tanh(g) * np.max(np.abs(s))
+    if e.get('bright'): s = s + _bp(s, sr, 2500, 7500) * e['bright']
+    if e.get('dark'): s = s - _bp(s, sr, 3000, 9000) * e['dark']
+    s = s * e.get('gain', 1.0); pk = np.max(np.abs(s)) + 1e-9
+    if pk > 0.98: s = s * 0.98 / pk
+    if e.get('lead'): s = np.concatenate([np.zeros(int(sr * e['lead'])), s])
+    return s.astype(np.float32)

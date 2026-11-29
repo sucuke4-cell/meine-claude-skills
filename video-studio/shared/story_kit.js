@@ -27,15 +27,23 @@ export async function setupStage(TL, opt = {}) {
   const style = addStylePass(composer, W, H); const rig = lightRig(scene, { mood: opt.mood || 'bright', shadowSize: opt.shadowSize ?? 26 }); initHUD();
   const loader = new GLTFLoader();
   const glb = async (n, s = 1.8) => { const g = (await loader.loadAsync(`./models/${n}.glb`)).scene; g.scale.setScalar(s); g.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } }); return g; };
-  return { W, H, renderer, scene, camera, composer, bloom, vignette, style, rig, glb };
+  // lip-sync data (skill: lip-sync) — written by shared/visemes.py; optional
+  let visemes = null; try { const r = await fetch('./visemes.json'); if (r.ok) visemes = await r.json(); } catch (e) { }
+  return { W, H, renderer, scene, camera, composer, bloom, vignette, style, rig, glb, visemes };
 }
 
 export function storyTools(stage, TL, SPEAK = {}) {
   const { scene, camera, composer, bloom, style, rig, renderer } = stage; const VO = TL.vo; const tool = { T: 0 };
   const speaking = av => Object.values(VO).some(v => (SPEAK[v.spk] || []).includes(av) && tool.T >= v.start && tool.T < v.start + v.dur - 0.05);
+  // lip-sync: the mouth shape of the frame comes from visemes.json (real audio + text); falls back to random talk shapes
+  const lineOf = av => Object.entries(VO).find(([k, v]) => (SPEAK[v.spk] || []).includes(av) && tool.T >= v.start && tool.T < v.start + v.dur);
+  const mouth = (av, base, s) => { const L = lineOf(av); const vis = stage.visemes; if (!L || !vis || !vis.lines[L[0]]) return faceFrame(base, tool.T, speaking(av), s);
+    if (faceFrame(base, tool.T, false, s) !== base) return base + '~b'; const str = vis.lines[L[0]], i = Math.floor((tool.T - L[1].start) * vis.fps); const c = str[Math.min(str.length - 1, Math.max(0, i))];
+    return c && c !== '_' ? base + '~' + c : base; };
+  tool.mouth = mouth;
   tool.talking = spk => Object.values(VO).some(v => v.spk === spk && tool.T >= v.start && tool.T < v.start + v.dur - 0.05);
   tool.put = (av, x, z, ry, y = 0) => { av.visible = true; av.position.set(x, y, z); av.rotation.set(0, ry, 0); av.userData.P.hip.rotation.set(0, 0, 0); return av; };
-  tool.act = (av, face, p = {}, energy = 1) => { const s = av.userData.P.o.seed ?? 0; applyBlock(av, addPose(idle(tool.T, s, energy), p)); setBlockFace(av, faceFrame(face, tool.T, speaking(av), s));
+  tool.act = (av, face, p = {}, energy = 1) => { const s = av.userData.P.o.seed ?? 0; applyBlock(av, addPose(idle(tool.T, s, energy), p)); setBlockFace(av, mouth(av, face, s));
     const P = av.userData.P; if (P.tail) P.tail.rotation.y = Math.sin(tool.T * (face === 'beam' || face === 'laugh' ? 9 : 2.5) + s) * (face === 'scared' ? 0.08 : 0.35); };
   tool.SIT = { legL: -1.5, legR: -1.5 }; tool.sitY = (av, seat) => seat - 2.0 * av.scale.x;
   tool.headP = av => av.position.clone().add(v3(0, 4.6 * av.scale.y, 0)); tool.topP = av => av.position.clone().add(v3(0, 5.6 * av.scale.y, 0));

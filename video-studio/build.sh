@@ -6,6 +6,7 @@ cd "$(dirname "$0")"
 EP="$1"; ROOT="$(pwd)"; NAME="$(basename "$EP")"
 mkdir -p "$EP/audio"
 (cd "$EP" && python3 make_vo.py "$ROOT/voices" && python3 make_audio.py)
+python3 shared/visemes.py "$EP"   # lip-sync data (skill: lip-sync)
 ffmpeg -loglevel error -y -i "$EP/audio/mix.wav" -af loudnorm=I=-14:TP=-2.5:LRA=11 -ar 48000 "$EP/audio/final.wav"
 if [ "${2:-}" != "--skip-frames" ]; then rm -rf "$EP/frames"; WORKERS=${WORKERS:-4} node shared/render.mjs "$EP" 30; fi
 mkdir -p out
