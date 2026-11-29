@@ -76,7 +76,7 @@ function noseLen(t) { let L = 0.35;
   if (t > ve('truth') - 0.2) L = lerp(5.2, 0.35, E.inOut(clamp((t - ve('truth') + 0.2) / 1.6))); return L; }
 
 window.renderAt = function (t) {
-  T.begin(t); ALL.forEach(a => a.visible = false); sparkle.visible = false; jar.visible = true; crumbs.visible = false; vase.visible = false; homework.visible = false; outNose.visible = false; cat.visible = false;
+  shed.visible = true; T.begin(t); ALL.forEach(a => a.visible = false); sparkle.visible = false; jar.visible = true; crumbs.visible = false; vase.visible = false; homework.visible = false; outNose.visible = false; cat.visible = false;
   const sc = TL.scenes.find(s => t >= s.start && t < s.end) || TL.scenes[TL.scenes.length - 1];
   let C = { cam: v3(0, 5, 12), look: v3(0, 1.5, -5), fov: 55 }, mood = 'golden', inside = true, night = 0, kin = null, life = [shopMotes], sky2 = [0x5aa8f0, 0xfff0dc];
   win.forEach(m => m.color.setHex(0xcfeaff));
@@ -110,13 +110,13 @@ window.renderAt = function (t) {
     case 6: { put(twig, TW.x, TW.z, -0.9); put(marta, TW.x + 0.6, TW.z + 1.6, Math.PI - 0.5); T.act(twig, 'worried', { headX: 0.25, armLx: -0.4, armRx: -0.4 }, 0.6); T.act(marta, 'sad', { armLx: -0.9, armRx: -0.9 }, 0.8); marta.position.y = -0.35; // she kneels
       C = shots(t, sc.start, [[vs('why') + 0.9, cu(marta, { ang: 0.1, d: 5.6, zoom: 0.18 })], [99, T.twoShot(twig, marta, { side: -1, dist: 1.4, min: 6, h: 0.6, lookY: 1.6, fov: 50 })]]); break; }
     case 7: { put(twig, TW.x, TW.z, -0.9); put(marta, TW.x + 0.6, TW.z + 1.6, Math.PI - 0.5); marta.position.y = -0.35; T.act(twig, 'cry', { headX: 0.3, armLx: -0.8, armRx: -0.8 }, 0.5); T.act(marta, 'sad', {}, 0.4);
-      C = shots(t, sc.start, [[vs('truth') + 1.2, cu(twig, { ang: 0.15, d: 4.6, zoom: 0.22 })], [99, cu(twig, { ang: 1.2, d: 6.0, zoom: 0.12 })]]); break; }
+      C = shots(t, sc.start, [[vs('truth') + 1.2, cu(twig, { ang: 0.15, d: 4.6, zoom: 0.22 })], [99, cu(twig, { ang: -0.5, d: 5.6, zoom: 0.12 })]]); break; }
     case 8: { put(kid, TW.x, TW.z, -0.9); put(marta, TW.x + 0.6, TW.z + 1.6, Math.PI - 0.5); marta.position.y = -0.35; sparkle.visible = t < vs('always') + 0.5; sparkle.position.set(TW.x, 0.2, TW.z);
       const flash = Math.max(0, 1 - Math.abs(t - vs('shrank') - 1.6) / 0.25); document.getElementById('tint').style.background = '#fff6e0'; document.getElementById('tint').style.opacity = flash * 0.85;
       T.act(kid, real ? 'beam' : 'surprise', real ? { armLx: -1.6, armRx: -1.6 } : { armLx: -1.2, armRx: -1.2, headX: 0.4 }, 0.8); T.act(marta, real ? 'cry' : 'surprise', { armLx: -1.5, armRx: -1.5 }, 0.6);
       if (t > vs('shrank') + 2.0 && t < vs('always')) S('beat', '♥ ba-dum', headP(kid).add(v3(0, -0.6, 0.3)), vs('shrank') + 2.0, { size: 80, color: '#ff6a8a', dur: 1.0 });
       C = shots(t, sc.start, [[vs('shrank') + 1.0, cu(twig, { ang: 0.2, d: 4.8, zoom: 0.2 })], [vs('always'), cu(kid, { ang: 0.3, d: 4.4, zoom: 0.18 })], [99, T.twoShot(kid, marta, { side: -1, dist: 1.1, min: 5.2, h: 0.6, lookY: 1.6, fov: 50 })]]); break; }
-    case 9: { inside = false; mood = 'golden'; life = outLife; sky2 = [0xff9a5e, 0xffe8c0]; put(boy, 0.6, COT_FRONT + 3.2, 0.2); put(marta, -0.6, COT_FRONT + 3.0, 0.1); T.act(boy, 'laugh', { armRz: -2.5 + Math.sin(t * 8) * 0.3 }, 1); T.act(marta, 'beam', { armLz: 0.6 }, 0.6);
+    case 9: { shed.visible = false; inside = false; mood = 'golden'; life = outLife; sky2 = [0xff9a5e, 0xffe8c0]; put(boy, 0.6, COT_FRONT + 3.2, 0.2); put(marta, -0.6, COT_FRONT + 3.0, 0.1); T.act(boy, 'laugh', { armRz: -2.5 + Math.sin(t * 8) * 0.3 }, 1); T.act(marta, 'beam', { armLz: 0.6 }, 0.6);
       C = shots(t, sc.start, [[vs('question') - 0.1, glide(v3(0, 2.4, COT_FRONT + 7.5), v3(2, 6, COT_FRONT + 13), v3(0, 1.6, COT_FRONT + 3), v3(0, 2.4, COT_FRONT + 1), 50, 'in')], [99, glide(v3(2, 6, COT_FRONT + 13), v3(4, 20, COT_FRONT + 34), v3(0, 2.4, COT_FRONT + 1), v3(0, 0, COT_FRONT - 8), 52)]]);
       kin = ["What's", 'the', 'truth', 'YOU', 'never', 'say?']; break; }
   }
