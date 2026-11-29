@@ -6,8 +6,8 @@ Order (variety): each line = idea id · episode dir · status
 4. F7  Pied Piper, 100 years · piper1 · DONE (videos branch)
 5. F25 Rip Van Winkle, daughter kept his chair · ripvan1 · DONE (videos branch)
 6. F22 Monkey's paw (child-safe) · paw1 · DONE (videos branch)
-7. F24 Emperor's new clothes · emperor1 · rendering
-8. F14 Baba Yaga tests kindness · yaga1 · queued
+7. F24 Emperor's new clothes · emperor1 · DONE (videos branch)
+8. F14 Baba Yaga tests kindness · yaga1 · rendering
 9. F19 Giant in the clouds (beanstalk) · giant1 · queued
 10. F20 Fisherman's wife, every wish costs the sea · fish1 · queued
 11. F18 Wooden puppet becomes real · puppet1 · queued
