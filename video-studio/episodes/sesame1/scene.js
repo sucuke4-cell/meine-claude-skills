@@ -124,7 +124,7 @@ window.renderAt = function (t) {
       put(dex, RX + 0.6, 0.4, t < shutT ? 0.4 : Math.PI - 0.3); T.act(dex, t < shutT ? 'grin' : t < vs('forgot') ? 'scared' : 'confused', t < shutT ? { armLx: -1.6 + Math.sin(t * 9) * 0.4, armRx: -1.6 - Math.sin(t * 9) * 0.4 } : mixPose({}, { armLz: 2.4, armRz: -2.4 }, gestureW(t, vs('forgot'), 1.6)), 1.2);
       if (t > vs('forgot') + 0.2) S('m1', 'MUSHROOM?', null, vs('forgot') + 0.2, { x: 540, y: 330, size: 84, color: '#ffd24a', banner: true, dur: 0.8 });
       if (t > vs('forgot') + 1.0) S('m2', 'MARSHMALLOW?!', null, vs('forgot') + 1.0, { x: 540, y: 330, size: 84, color: '#ff8a5a', banner: true, dur: 0.9 });
-      C = shots(t, sc.start, [[shutT, cu(dex, { ang: -0.3, d: 5.2, zoom: 0.15 })], [vs('forgot'), push(v3(RX + 1.6, 2.2, 1.6), v3(RX, 2.0, 6.0), 50, 0.15)], [99, cu(dex, { ang: 0.0, d: 4.4, zoom: 0.2 })]]); break; }
+      C = shots(t, sc.start, [[shutT, cu(dex, { ang: -0.3, d: 5.2, zoom: 0.15 })], [vs('forgot'), cu(dex, { ang: 0.6, d: 6.0, zoom: 0.1 })], [99, cu(dex, { ang: 0.0, d: 4.4, zoom: 0.2 })]]); break; }
     case 6: { dawnOut(); const op = vs('open3') + 0.3; put(rafi, DOORX.x - 0.6, DOORX.z, Math.PI + 0.3); T.act(rafi, t < vs('open3') ? 'worried' : 'determined', t < vs('open3') ? { headY: -0.8 } : mixPose({}, { armLz: 2.6, armRz: -2.6 }, gestureW(t, vs('open3'), 0.8)), 1.2);
       const k = clamp((t - op) / 0.7); setDoor(E.inOut(k)); thieves.forEach((th, i) => { put(th, 22 + i * 1.6, 26 - (t - sc.start) * 1.2, -0.9); T.act(th, 'stern', walk(t * 4 + i, 2.4 * th.scale.x), 0.6); });
       if (k > 0.6) { const r = travel(t, op + 0.4, 1.2, 4); put(dex, DOORX.x + 0.4, FZ + 0.4 + r, 0); loot.forEach(o => o.visible = true); T.act(dex, 'scared', walk(r * 2, 2.4 * dex.scale.x), 1.2); }
