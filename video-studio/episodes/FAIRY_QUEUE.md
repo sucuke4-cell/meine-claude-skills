@@ -13,7 +13,7 @@ Order (variety): each line = idea id · episode dir · status
 11. F18 Wooden puppet becomes real · puppet1 · queued
 12. F17 Ali Baba, magic words · sesame1 · queued
 13. F23 Tower without a door (Rapunzel) · tower1 · queued
-14. F21 Down the well, seasons are made (Frau Holle) · holle1 · todo
+14. F21 Down the well, seasons are made (Frau Holle) · holle1 · queued
 15. F27 Selfish giant's winter garden · garden1 · todo
 
 Per episode deliver: out/<ep>.mp4, out/<ep>_thumbnail.jpg, out/<ep>_beschreibung.md → pushed to branch `videos`.

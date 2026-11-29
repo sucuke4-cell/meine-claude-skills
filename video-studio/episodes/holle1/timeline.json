@@ -1,0 +1,994 @@
+{
+ "scenes": [
+  {
+   "id": 1,
+   "start": 0.0,
+   "end": 3.347
+  },
+  {
+   "id": 2,
+   "start": 3.347,
+   "end": 6.088
+  },
+  {
+   "id": 3,
+   "start": 6.088,
+   "end": 13.952
+  },
+  {
+   "id": 4,
+   "start": 13.952,
+   "end": 18.671
+  },
+  {
+   "id": 5,
+   "start": 18.671,
+   "end": 21.997
+  },
+  {
+   "id": 6,
+   "start": 21.997,
+   "end": 27.23
+  },
+  {
+   "id": 7,
+   "start": 27.23,
+   "end": 30.67
+  },
+  {
+   "id": 8,
+   "start": 30.67,
+   "end": 34.646
+  },
+  {
+   "id": 9,
+   "start": 34.646,
+   "end": 39.365
+  }
+ ],
+ "captions": [
+  {
+   "text": "In",
+   "start": 0.05,
+   "end": 0.188,
+   "spk": "N"
+  },
+  {
+   "text": "this",
+   "start": 0.188,
+   "end": 0.396,
+   "spk": "N"
+  },
+  {
+   "text": "world,",
+   "start": 0.396,
+   "end": 0.673,
+   "spk": "N"
+  },
+  {
+   "text": "whoever",
+   "start": 0.673,
+   "end": 0.984,
+   "spk": "N"
+  },
+  {
+   "text": "falls",
+   "start": 0.984,
+   "end": 1.226,
+   "spk": "N"
+  },
+  {
+   "text": "down",
+   "start": 1.226,
+   "end": 1.433,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 1.433,
+   "end": 1.606,
+   "spk": "N"
+  },
+  {
+   "text": "well",
+   "start": 1.606,
+   "end": 1.814,
+   "spk": "N"
+  },
+  {
+   "text": "lands",
+   "start": 1.814,
+   "end": 2.056,
+   "spk": "N"
+  },
+  {
+   "text": "where",
+   "start": 2.056,
+   "end": 2.298,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 2.298,
+   "end": 2.471,
+   "spk": "N"
+  },
+  {
+   "text": "seasons",
+   "start": 2.471,
+   "end": 2.782,
+   "spk": "N"
+  },
+  {
+   "text": "are",
+   "start": 2.782,
+   "end": 2.955,
+   "spk": "N"
+  },
+  {
+   "text": "made.",
+   "start": 2.955,
+   "end": 3.197,
+   "spk": "N"
+  },
+  {
+   "text": "Mira",
+   "start": 3.497,
+   "end": 3.741,
+   "spk": "N"
+  },
+  {
+   "text": "leaned",
+   "start": 3.741,
+   "end": 4.065,
+   "spk": "N"
+  },
+  {
+   "text": "too",
+   "start": 4.065,
+   "end": 4.267,
+   "spk": "N"
+  },
+  {
+   "text": "far",
+   "start": 4.267,
+   "end": 4.47,
+   "spk": "N"
+  },
+  {
+   "text": "over",
+   "start": 4.47,
+   "end": 4.713,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 4.713,
+   "end": 4.916,
+   "spk": "N"
+  },
+  {
+   "text": "old",
+   "start": 4.916,
+   "end": 5.118,
+   "spk": "N"
+  },
+  {
+   "text": "well\u2026",
+   "start": 5.118,
+   "end": 5.402,
+   "spk": "N"
+  },
+  {
+   "text": "and",
+   "start": 5.402,
+   "end": 5.605,
+   "spk": "N"
+  },
+  {
+   "text": "fell.",
+   "start": 5.605,
+   "end": 5.888,
+   "spk": "N"
+  },
+  {
+   "text": "She",
+   "start": 6.238,
+   "end": 6.44,
+   "spk": "N"
+  },
+  {
+   "text": "woke",
+   "start": 6.44,
+   "end": 6.681,
+   "spk": "N"
+  },
+  {
+   "text": "in",
+   "start": 6.681,
+   "end": 6.843,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 6.843,
+   "end": 6.963,
+   "spk": "N"
+  },
+  {
+   "text": "meadow",
+   "start": 6.963,
+   "end": 7.286,
+   "spk": "N"
+  },
+  {
+   "text": "above",
+   "start": 7.286,
+   "end": 7.568,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 7.568,
+   "end": 7.769,
+   "spk": "N"
+  },
+  {
+   "text": "clouds.",
+   "start": 7.769,
+   "end": 8.132,
+   "spk": "N"
+  },
+  {
+   "text": "A",
+   "start": 8.132,
+   "end": 8.253,
+   "spk": "N"
+  },
+  {
+   "text": "tired",
+   "start": 8.253,
+   "end": 8.535,
+   "spk": "N"
+  },
+  {
+   "text": "old",
+   "start": 8.535,
+   "end": 8.736,
+   "spk": "N"
+  },
+  {
+   "text": "oven",
+   "start": 8.736,
+   "end": 8.978,
+   "spk": "N"
+  },
+  {
+   "text": "groaned.",
+   "start": 8.978,
+   "end": 9.38,
+   "spk": "N"
+  },
+  {
+   "text": "My",
+   "start": 9.53,
+   "end": 9.869,
+   "spk": "O"
+  },
+  {
+   "text": "bread",
+   "start": 9.869,
+   "end": 10.462,
+   "spk": "O"
+  },
+  {
+   "text": "is",
+   "start": 10.462,
+   "end": 10.801,
+   "spk": "O"
+  },
+  {
+   "text": "burning\u2026",
+   "start": 10.801,
+   "end": 11.648,
+   "spk": "O"
+  },
+  {
+   "text": "please.",
+   "start": 11.648,
+   "end": 12.411,
+   "spk": "O"
+  },
+  {
+   "text": "Mira",
+   "start": 12.511,
+   "end": 12.745,
+   "spk": "N"
+  },
+  {
+   "text": "pulled",
+   "start": 12.745,
+   "end": 13.059,
+   "spk": "N"
+  },
+  {
+   "text": "out",
+   "start": 13.059,
+   "end": 13.254,
+   "spk": "N"
+  },
+  {
+   "text": "every",
+   "start": 13.254,
+   "end": 13.528,
+   "spk": "N"
+  },
+  {
+   "text": "loaf.",
+   "start": 13.528,
+   "end": 13.802,
+   "spk": "N"
+  },
+  {
+   "text": "A",
+   "start": 14.102,
+   "end": 14.216,
+   "spk": "N"
+  },
+  {
+   "text": "snow",
+   "start": 14.216,
+   "end": 14.443,
+   "spk": "N"
+  },
+  {
+   "text": "cloud",
+   "start": 14.443,
+   "end": 14.707,
+   "spk": "N"
+  },
+  {
+   "text": "was",
+   "start": 14.707,
+   "end": 14.896,
+   "spk": "N"
+  },
+  {
+   "text": "too",
+   "start": 14.896,
+   "end": 15.085,
+   "spk": "N"
+  },
+  {
+   "text": "heavy",
+   "start": 15.085,
+   "end": 15.35,
+   "spk": "N"
+  },
+  {
+   "text": "to",
+   "start": 15.35,
+   "end": 15.501,
+   "spk": "N"
+  },
+  {
+   "text": "float.",
+   "start": 15.501,
+   "end": 15.804,
+   "spk": "N"
+  },
+  {
+   "text": "Shake",
+   "start": 15.954,
+   "end": 16.34,
+   "spk": "C"
+  },
+  {
+   "text": "me?",
+   "start": 16.34,
+   "end": 16.616,
+   "spk": "C"
+  },
+  {
+   "text": "She",
+   "start": 16.716,
+   "end": 16.886,
+   "spk": "N"
+  },
+  {
+   "text": "shook",
+   "start": 16.886,
+   "end": 17.125,
+   "spk": "N"
+  },
+  {
+   "text": "it\u2026",
+   "start": 17.125,
+   "end": 17.295,
+   "spk": "N"
+  },
+  {
+   "text": "and",
+   "start": 17.295,
+   "end": 17.465,
+   "spk": "N"
+  },
+  {
+   "text": "down",
+   "start": 17.465,
+   "end": 17.67,
+   "spk": "N"
+  },
+  {
+   "text": "on",
+   "start": 17.67,
+   "end": 17.806,
+   "spk": "N"
+  },
+  {
+   "text": "earth,",
+   "start": 17.806,
+   "end": 18.078,
+   "spk": "N"
+  },
+  {
+   "text": "it",
+   "start": 18.078,
+   "end": 18.215,
+   "spk": "N"
+  },
+  {
+   "text": "snowed.",
+   "start": 18.215,
+   "end": 18.521,
+   "spk": "N"
+  },
+  {
+   "text": "Old",
+   "start": 18.821,
+   "end": 19.034,
+   "spk": "N"
+  },
+  {
+   "text": "Nana",
+   "start": 19.034,
+   "end": 19.289,
+   "spk": "N"
+  },
+  {
+   "text": "Frost",
+   "start": 19.289,
+   "end": 19.586,
+   "spk": "N"
+  },
+  {
+   "text": "smiled,",
+   "start": 19.586,
+   "end": 19.969,
+   "spk": "N"
+  },
+  {
+   "text": "and",
+   "start": 19.969,
+   "end": 20.182,
+   "spk": "N"
+  },
+  {
+   "text": "sent",
+   "start": 20.182,
+   "end": 20.437,
+   "spk": "N"
+  },
+  {
+   "text": "her",
+   "start": 20.437,
+   "end": 20.649,
+   "spk": "N"
+  },
+  {
+   "text": "home\u2026",
+   "start": 20.649,
+   "end": 20.947,
+   "spk": "N"
+  },
+  {
+   "text": "covered",
+   "start": 20.947,
+   "end": 21.33,
+   "spk": "N"
+  },
+  {
+   "text": "in",
+   "start": 21.33,
+   "end": 21.5,
+   "spk": "N"
+  },
+  {
+   "text": "gold.",
+   "start": 21.5,
+   "end": 21.797,
+   "spk": "N"
+  },
+  {
+   "text": "Her",
+   "start": 22.147,
+   "end": 22.336,
+   "spk": "N"
+  },
+  {
+   "text": "cousin",
+   "start": 22.336,
+   "end": 22.638,
+   "spk": "N"
+  },
+  {
+   "text": "Tess",
+   "start": 22.638,
+   "end": 22.864,
+   "spk": "N"
+  },
+  {
+   "text": "jumped",
+   "start": 22.864,
+   "end": 23.166,
+   "spk": "N"
+  },
+  {
+   "text": "in",
+   "start": 23.166,
+   "end": 23.317,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 23.317,
+   "end": 23.506,
+   "spk": "N"
+  },
+  {
+   "text": "next",
+   "start": 23.506,
+   "end": 23.733,
+   "spk": "N"
+  },
+  {
+   "text": "day.",
+   "start": 23.733,
+   "end": 23.959,
+   "spk": "N"
+  },
+  {
+   "text": "The",
+   "start": 23.959,
+   "end": 24.148,
+   "spk": "N"
+  },
+  {
+   "text": "oven",
+   "start": 24.148,
+   "end": 24.374,
+   "spk": "N"
+  },
+  {
+   "text": "groaned.",
+   "start": 24.374,
+   "end": 24.752,
+   "spk": "N"
+  },
+  {
+   "text": "Not",
+   "start": 24.902,
+   "end": 25.173,
+   "spk": "T"
+  },
+  {
+   "text": "my",
+   "start": 25.173,
+   "end": 25.39,
+   "spk": "T"
+  },
+  {
+   "text": "job.",
+   "start": 25.39,
+   "end": 25.716,
+   "spk": "T"
+  },
+  {
+   "text": "She",
+   "start": 25.816,
+   "end": 26.008,
+   "spk": "N"
+  },
+  {
+   "text": "ignored",
+   "start": 26.008,
+   "end": 26.352,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 26.352,
+   "end": 26.544,
+   "spk": "N"
+  },
+  {
+   "text": "cloud,",
+   "start": 26.544,
+   "end": 26.85,
+   "spk": "N"
+  },
+  {
+   "text": "too.",
+   "start": 26.85,
+   "end": 27.08,
+   "spk": "N"
+  },
+  {
+   "text": "And",
+   "start": 27.38,
+   "end": 27.579,
+   "spk": "N"
+  },
+  {
+   "text": "when",
+   "start": 27.579,
+   "end": 27.818,
+   "spk": "N"
+  },
+  {
+   "text": "she",
+   "start": 27.818,
+   "end": 28.017,
+   "spk": "N"
+  },
+  {
+   "text": "came",
+   "start": 28.017,
+   "end": 28.256,
+   "spk": "N"
+  },
+  {
+   "text": "home\u2026",
+   "start": 28.256,
+   "end": 28.535,
+   "spk": "N"
+  },
+  {
+   "text": "it",
+   "start": 28.535,
+   "end": 28.694,
+   "spk": "N"
+  },
+  {
+   "text": "rained",
+   "start": 28.694,
+   "end": 29.013,
+   "spk": "N"
+  },
+  {
+   "text": "sticky",
+   "start": 29.013,
+   "end": 29.332,
+   "spk": "N"
+  },
+  {
+   "text": "black",
+   "start": 29.332,
+   "end": 29.611,
+   "spk": "N"
+  },
+  {
+   "text": "tar.",
+   "start": 29.611,
+   "end": 29.85,
+   "spk": "N"
+  },
+  {
+   "text": "Ewww!",
+   "start": 30.0,
+   "end": 30.47,
+   "spk": "T"
+  },
+  {
+   "text": "Nana",
+   "start": 30.82,
+   "end": 31.052,
+   "spk": "N"
+  },
+  {
+   "text": "Frost",
+   "start": 31.052,
+   "end": 31.322,
+   "spk": "N"
+  },
+  {
+   "text": "never",
+   "start": 31.322,
+   "end": 31.592,
+   "spk": "N"
+  },
+  {
+   "text": "cared",
+   "start": 31.592,
+   "end": 31.862,
+   "spk": "N"
+  },
+  {
+   "text": "about",
+   "start": 31.862,
+   "end": 32.132,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 32.132,
+   "end": 32.324,
+   "spk": "N"
+  },
+  {
+   "text": "work.",
+   "start": 32.324,
+   "end": 32.594,
+   "spk": "N"
+  },
+  {
+   "text": "She",
+   "start": 32.594,
+   "end": 32.787,
+   "spk": "N"
+  },
+  {
+   "text": "cared",
+   "start": 32.787,
+   "end": 33.057,
+   "spk": "N"
+  },
+  {
+   "text": "how",
+   "start": 33.057,
+   "end": 33.25,
+   "spk": "N"
+  },
+  {
+   "text": "you",
+   "start": 33.25,
+   "end": 33.443,
+   "spk": "N"
+  },
+  {
+   "text": "treat",
+   "start": 33.443,
+   "end": 33.713,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 33.713,
+   "end": 33.906,
+   "spk": "N"
+  },
+  {
+   "text": "tired",
+   "start": 33.906,
+   "end": 34.176,
+   "spk": "N"
+  },
+  {
+   "text": "ones.",
+   "start": 34.176,
+   "end": 34.446,
+   "spk": "N"
+  },
+  {
+   "text": "Kindness",
+   "start": 34.846,
+   "end": 35.222,
+   "spk": "N"
+  },
+  {
+   "text": "pays",
+   "start": 35.222,
+   "end": 35.448,
+   "spk": "N"
+  },
+  {
+   "text": "in",
+   "start": 35.448,
+   "end": 35.599,
+   "spk": "N"
+  },
+  {
+   "text": "ways",
+   "start": 35.599,
+   "end": 35.824,
+   "spk": "N"
+  },
+  {
+   "text": "you",
+   "start": 35.824,
+   "end": 36.013,
+   "spk": "N"
+  },
+  {
+   "text": "can't",
+   "start": 36.013,
+   "end": 36.276,
+   "spk": "N"
+  },
+  {
+   "text": "see.",
+   "start": 36.276,
+   "end": 36.502,
+   "spk": "N"
+  },
+  {
+   "text": "Who",
+   "start": 36.752,
+   "end": 36.94,
+   "spk": "N"
+  },
+  {
+   "text": "do",
+   "start": 36.94,
+   "end": 37.09,
+   "spk": "N"
+  },
+  {
+   "text": "YOU",
+   "start": 37.09,
+   "end": 37.277,
+   "spk": "N"
+  },
+  {
+   "text": "walk",
+   "start": 37.277,
+   "end": 37.502,
+   "spk": "N"
+  },
+  {
+   "text": "past?",
+   "start": 37.502,
+   "end": 37.765,
+   "spk": "N"
+  }
+ ],
+ "vo": {
+  "hook": {
+   "file": "audio/hook.wav",
+   "start": 0.05,
+   "dur": 3.147,
+   "spk": "N",
+   "scene": 1,
+   "text": "In this world, whoever falls down the well lands where the seasons are made."
+  },
+  "fell": {
+   "file": "audio/fell.wav",
+   "start": 3.497,
+   "dur": 2.391,
+   "spk": "N",
+   "scene": 2,
+   "text": "Mira leaned too far over the old well... and fell."
+  },
+  "meadow": {
+   "file": "audio/meadow.wav",
+   "start": 6.238,
+   "dur": 3.142,
+   "spk": "N",
+   "scene": 3,
+   "text": "She woke in a meadow above the clouds. A tired old oven groaned."
+  },
+  "burning": {
+   "file": "audio/burning.wav",
+   "start": 9.53,
+   "dur": 2.88,
+   "spk": "O",
+   "scene": 3,
+   "text": "My bread is burning... please."
+  },
+  "loaves": {
+   "file": "audio/loaves.wav",
+   "start": 12.511,
+   "dur": 1.292,
+   "spk": "N",
+   "scene": 3,
+   "text": "Mira pulled out every loaf."
+  },
+  "cloud": {
+   "file": "audio/cloud.wav",
+   "start": 14.102,
+   "dur": 1.701,
+   "spk": "N",
+   "scene": 4,
+   "text": "A snow cloud was too heavy to float."
+  },
+  "shake": {
+   "file": "audio/shake.wav",
+   "start": 15.954,
+   "dur": 0.662,
+   "spk": "C",
+   "scene": 4,
+   "text": "Shake me?"
+  },
+  "snowed": {
+   "file": "audio/snowed.wav",
+   "start": 16.716,
+   "dur": 1.805,
+   "spk": "N",
+   "scene": 4,
+   "text": "She shook it... and down on earth, it snowed."
+  },
+  "gold": {
+   "file": "audio/gold.wav",
+   "start": 18.821,
+   "dur": 2.976,
+   "spk": "N",
+   "scene": 5,
+   "text": "Old Nana Frost smiled, and sent her home... covered in gold."
+  },
+  "tess": {
+   "file": "audio/tess.wav",
+   "start": 22.147,
+   "dur": 2.605,
+   "spk": "N",
+   "scene": 6,
+   "text": "Her cousin Tess jumped in the next day. The oven groaned."
+  },
+  "notmy": {
+   "file": "audio/notmy.wav",
+   "start": 24.902,
+   "dur": 0.814,
+   "spk": "T",
+   "scene": 6,
+   "text": "Not my job."
+  },
+  "ignored": {
+   "file": "audio/ignored.wav",
+   "start": 25.816,
+   "dur": 1.263,
+   "spk": "N",
+   "scene": 6,
+   "text": "She ignored the cloud, too."
+  },
+  "tar": {
+   "file": "audio/tar.wav",
+   "start": 27.38,
+   "dur": 2.47,
+   "spk": "N",
+   "scene": 7,
+   "text": "And when she came home... it rained sticky black tar."
+  },
+  "ew": {
+   "file": "audio/ew.wav",
+   "start": 30.0,
+   "dur": 0.47,
+   "spk": "T",
+   "scene": 7,
+   "text": "Ewww!"
+  },
+  "care": {
+   "file": "audio/care.wav",
+   "start": 30.82,
+   "dur": 3.625,
+   "spk": "N",
+   "scene": 8,
+   "text": "Nana Frost never cared about the work. She cared how you treat the tired ones."
+  },
+  "kind": {
+   "file": "audio/kind.wav",
+   "start": 34.846,
+   "dur": 1.656,
+   "spk": "N",
+   "scene": 9,
+   "text": "Kindness pays in ways you can't see."
+  },
+  "question": {
+   "file": "audio/question.wav",
+   "start": 36.752,
+   "dur": 1.013,
+   "spk": "N",
+   "scene": 9,
+   "text": "Who do YOU walk past?"
+  }
+ },
+ "duration": 39.365
+}
