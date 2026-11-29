@@ -176,3 +176,5 @@ Measured from titles, view counts and full-size thumbnails (the videos themselve
 **Skies + backdrops (mood-skies):** every exterior has a near/middle/far backdrop (props → `treeWall`/houses → `horizonRing`) and a sky that tells the time (night: `nightSky()` moon + stars; day: `cumulus` clouds). Never a flat green or empty background — check low-angle shots, debug with `pick.mjs`.
 
 **Moves (move-library):** characters act with `shared/move_kit.js` (85 moves, `M.move / M.blend / M.sequence`): a gesture per speaking beat, a full-body move per emotion, every narrated action shown, varied idles for crowds.
+
+**Water (living-water):** seas, lakes, rivers and ponds come from `shared/water_kit.js` (ocean with moving waves, glints, depth colour, sky reflection, foam; splash/ripples/stream) — never a flat blue plane.

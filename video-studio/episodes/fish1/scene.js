@@ -10,6 +10,7 @@ import { birds, windSway, motes, smoke, updateAll } from '../../shared/life_kit.
 import { rimShade } from '../../shared/light_kit.js';
 import { addEyes } from '../../shared/alive_kit.js';
 import { setupStage, storyTools } from '../../shared/story_kit.js';
+import { ocean, splash, ripples } from '../../shared/water_kit.js';
 
 const VO = TL.vo; const vs = k => VO[k].start, ve = k => VO[k].start + VO[k].dur;
 const stage = await setupStage(TL); const { scene, camera, style, glb } = stage;
@@ -18,13 +19,12 @@ const sky = makeSky(0x5aa8f0, 0xfff0dc, 2600); scene.add(sky); stage.sky = sky; 
 scene.fog = new THREE.Fog(0xd8e4ec, 80, 700);
 
 // ================= SEA with real waves (vertex displacement, pure function of t + storm) =================
-const seaGeo = new THREE.PlaneGeometry(600, 400, 120, 80); seaGeo.rotateX(-Math.PI / 2); const seaBase = seaGeo.attributes.position.array.slice();
-const seaM = new THREE.MeshStandardMaterial({ color: 0x1a6a98, roughness: 0.5, metalness: 0.05, flatShading: true });
-const sea = new THREE.Mesh(seaGeo, seaM); sea.position.set(0, 0, -200); sea.userData.noBlock = true; sea.receiveShadow = true; scene.add(sea);
-function waves(t, storm) { const p = seaGeo.attributes.position.array; const A = 0.15 + storm * 1.8; for (let i = 0; i < p.length; i += 3) { const x = seaBase[i], z = seaBase[i + 2];
-  p[i + 1] = Math.sin(x * 0.08 + t * 1.1) * A * 0.6 + Math.sin(z * 0.11 - t * 1.6) * A * 0.5 + Math.sin((x + z) * 0.23 + t * 2.3) * A * 0.25; } seaGeo.attributes.position.needsUpdate = true; seaGeo.computeVertexNormals();
-  seaM.color.setHex(storm > 0.5 ? 0x1a3a4a : 0x1a6a98).lerp(new THREE.Color(0x1a3a4a), Math.min(1, storm)); }
-const seaY = (x, z, t, storm) => { const A = 0.15 + storm * 1.8; const zz = z + 200; return Math.sin(x * 0.08 + t * 1.1) * A * 0.6 + Math.sin(zz * 0.11 - t * 1.6) * A * 0.5 + Math.sin((x + zz) * 0.23 + t * 2.3) * A * 0.25; };
+const sea = ocean({ size: 900, segments: 260, shoreZ: -2, shoreDir: -1, deep: 0x0a3550, shallow: 0x1a8aa0, sky: 0xa8d4ff, seed: 4 }); sea.position.set(0, 0, -200); scene.add(sea);
+const SKYCOL = { calm: 0xa8d4ff, storm: 0x5a6878, sunset: 0xffb880 };
+function waves(t, storm) { sea.userData.update(t, { storm, sky: storm > 0.5 ? SKYCOL.storm : t > vs('poof3') ? SKYCOL.sunset : SKYCOL.calm, deep: storm > 0.5 ? 0x0a2230 : 0x0a3550, shallow: storm > 0.5 ? 0x2a5a68 : 0x1a8aa0 }); }
+const seaY = (x, z, t, storm) => sea.userData.heightAt(x, z, t);
+const fishSplash = splash({ position: new THREE.Vector3(3, 0, -22), t0: 0.15, power: 0.9, seed: 2 }); scene.add(fishSplash); const fishSplash2 = splash({ position: new THREE.Vector3(3, 0, -20), t0: 1.95, power: 0.7, seed: 3 }); scene.add(fishSplash2);
+const releaseRip = ripples({ position: new THREE.Vector3(6.5, 0.1, -19.6), rings: 4, period: 1.4, radius: 2.0 }); scene.add(releaseRip);
 // shore
 const sand = new THREE.Mesh(new THREE.PlaneGeometry(400, 120), mat(0xc8b080, { roughness: 1 })); sand.rotation.x = -Math.PI / 2; sand.position.set(0, 0.3, 58); sand.receiveShadow = true; sand.userData.noBlock = true; scene.add(sand);
 const grass = new THREE.Mesh(new THREE.PlaneGeometry(400, 100), mat(0x5aa040, { roughness: 1 })); grass.rotation.x = -Math.PI / 2; grass.position.set(0, 0.32, 72); grass.userData.noBlock = true; scene.add(grass);
@@ -69,7 +69,7 @@ window.renderAt = function (t) {
   flash = [tP, tPal, tH].reduce((a, p) => Math.max(a, 1 - Math.abs(t - p) / 0.18), 0); if (flash > 0) sparkle.visible = true;
   if (storm > 0.4) { mood = 'storm'; sky2 = [0x3a4050, 0x6a7080]; fogC = 0x5a6070; } if (storm > 0.8) { rain.visible = true; life = stormLife; const lb = [vs('roared') + 0.4, vs('roared') + 2.2, vs('window') + 1.5].reduce((a, p) => Math.max(a, 1 - Math.abs(t - p) / 0.12), 0); bolt.intensity = lb * 60; flash = Math.max(flash, lb * 0.6); shake = v3(Math.sin(t * 31) * 0.03, Math.sin(t * 27) * 0.03, 0); }
   if (t > tH) { mood = 'golden'; sky2 = [0xff9a5e, 0xffe8c0]; fogC = 0xe0c8a0; }
-  waves(t, storm); const boatY = seaY(9.5, -16, t, storm); tboat.position.y = boatY; tboat.rotation.z = Math.sin(t * 1.4) * (0.04 + storm * 0.3); tboat.rotation.x = Math.sin(t * 1.1) * (0.02 + storm * 0.2);
+  waves(t, storm); fishSplash.userData.update(t); fishSplash2.userData.update(t); releaseRip.userData.update(t); releaseRip.visible = sc.id === 2 && t > vs('caught') + 2.2; const boatY = seaY(9.5, -16, t, storm); tboat.position.y = boatY; tboat.rotation.z = Math.sin(t * 1.4) * (0.04 + storm * 0.3); tboat.rotation.x = Math.sin(t * 1.1) * (0.02 + storm * 0.2);
   switch (sc.id) {
     case 1: { const u = (t % 2.2) / 2.2; fish.visible = true; const fp = v3(3, -0.6 + Math.sin(Math.min(u, 1) * Math.PI) * 3.4, -22 + u * 2); fish.position.copy(fp); fish.rotation.set(0, -Math.PI / 2, 0.8 - u * 1.6); fishEyes.set(t, { open: 1, mood: 'happy' }); fishEyes2.set(t, { open: 1, mood: 'happy' });
       put(tobi, DOCK_END.x, DOCK_END.z + 1.2, Math.PI, DY); T.act(tobi, 'surprise', { armRx: -1.2 }, 0.6);

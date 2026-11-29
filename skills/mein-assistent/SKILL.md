@@ -39,6 +39,7 @@ Der Nutzer ist **Anfänger** (Ausbildung zur MFA), arbeitet **meist am Handy**, 
 | Tiere/Monster wirken wie Blöcke oder komisch, Szene zu dunkel (Nacht, Höhle, Grusel) | `creature-craft` (creature_kit.js: Pferd, Wolf, Hund, Fuchs, Bär, Katze, Vögel, Drache, Geist, Troll + bright_check.py gegen zu dunkle Videos) |
 | Man sieht nicht, dass es Nacht ist / Hintergrund leer oder nur grün / kein Wald im Hintergrund | `mood-skies` (sky_kit.js: Mond, Sterne, Milchstraße, Wolken, Sternschnuppe, Baumwand, Horizont-Silhouetten) |
 | Figuren sollen mehr/andere Bewegungen machen, Bewegungen wirken steif oder immer gleich | `move-library` (move_kit.js: 85 fertige, flüssige Bewegungen – Gehen, Gesten, Gefühle, Aktionen, Kampf, Tanz – plus weiche Übergänge) |
+| Wasser/Flüssigkeit wirkt flach, nur blau, tot oder still | `living-water` (water_kit.js: bewegte Wellen, Glitzern, Tiefe, Spiegelung, Schaum, Spritzer, Ringe, Flüsse/Wasserfälle) |
 | Etwas flackert, ist kaputt, fehlt, schwebt oder „glitcht“ (Dächer, Wände, Texturen, Kamera) | `glitch-guard` (glitch_check.mjs: Code-Prüfung, Worker-Gleichheitstest, Szenen-Prüfung) |
 | Besondere Optik/Stile (VHS-Rückblende, Comic, Hologramm, Blueprint, Pixel, Neon, Split-Flap-Zähler, Kinetic Type) | `motion-graphics-styles` (style_kit.js) |
 | Erzählerstimme planen, Musik/Geräusche abmischen | `voice-performance-director`, `sound-design` |
