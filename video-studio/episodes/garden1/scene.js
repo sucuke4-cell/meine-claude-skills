@@ -100,7 +100,7 @@ window.renderAt = function (t) {
     case 8: { spring(); const kd = t > vs('knocked'); wallFall = clamp((t - vs('knocked') - 0.3) / 1.2); put(gorrum, 0, FZ - 2.5, kd ? 0 : Math.PI); if (!kd) gorrum.position.y = -1.4; // kneels
       T.act(gorrum, kd ? 'determined' : 'beam', kd ? { armRx: -2.4 + Math.min(1, wallFall * 3) * 1.6 } : { armLx: -0.8, armRx: -0.8 }, 1); if (wallFall > 0 && wallFall < 0.4) shake = v3(Math.sin(t * 50) * 0.06, Math.sin(t * 41) * 0.06, 0);
       kids.forEach((k, i) => { put(k, -2.4 + i * 1.6, FZ - 5.2, 0.0); T.act(k, kd ? 'laugh' : 'beam', kd ? { armLz: 2.6, armRz: -2.6 } : {}, 1); }); put(tiny, 0.6, FZ - 4.2, Math.PI); T.act(tiny, 'beam', {}, 1);
-      C = shots(t, sc.start, [[vs('knocked'), cu(gorrum, { ang: 0.3, d: 6.5, zoom: 0.18 })], [99, glide(v3(6, 3, FZ + 10), v3(4, 3.6, FZ + 11), v3(0, 2, FZ), null, 54)]]); break; }
+      C = shots(t, sc.start, [[vs('knocked'), cu(gorrum, { ang: 0.3, d: 6.5, zoom: 0.18 })], [99, glide(v3(7, 9, FZ + 11), v3(5, 10, FZ + 12), v3(0, 2, FZ - 2), null, 54)]]); break; }
     case 9: { spring(); wallH = 0; mood = 'golden'; sky2 = [0xff9a6e, 0xffe0c0]; put(gorrum, 0, G.z - 1, 0); T.act(gorrum, 'laugh', { armLz: 2.4 + Math.sin(t * 5) * 0.2, armRz: -2.4 - Math.sin(t * 5) * 0.2 }, 1);
       kids.forEach((k, i) => { const a = t * 1.6 + i * Math.PI / 2; put(k, Math.cos(a) * 3.4, G.z + 2 + Math.sin(a) * 1.8, a + Math.PI, Math.abs(Math.sin(t * 6 + i)) * 0.2); T.act(k, 'laugh', walk(t * 8 + i, 2.4 * k.scale.x), 1.2); });
       gorrum.updateMatrixWorld(true); const sh = v3(); gorrum.userData.P.head.getWorldPosition(sh); put(tiny, sh.x + 0.9, sh.z, 0, sh.y - 1.4); T.act(tiny, 'laugh', { armLz: 2.6, armRz: -2.6, legL: -1.4, legR: -1.4 }, 1.2);
