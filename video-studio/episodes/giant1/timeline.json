@@ -1,0 +1,910 @@
+{
+ "scenes": [
+  {
+   "id": 1,
+   "start": 0.0,
+   "end": 4.594
+  },
+  {
+   "id": 2,
+   "start": 4.594,
+   "end": 7.378
+  },
+  {
+   "id": 3,
+   "start": 7.378,
+   "end": 11.052
+  },
+  {
+   "id": 4,
+   "start": 11.052,
+   "end": 14.666
+  },
+  {
+   "id": 5,
+   "start": 14.666,
+   "end": 17.581
+  },
+  {
+   "id": 6,
+   "start": 17.581,
+   "end": 22.206
+  },
+  {
+   "id": 7,
+   "start": 22.206,
+   "end": 26.938
+  },
+  {
+   "id": 8,
+   "start": 26.938,
+   "end": 32.209
+  },
+  {
+   "id": 9,
+   "start": 32.209,
+   "end": 38.563
+  }
+ ],
+ "captions": [
+  {
+   "text": "In",
+   "start": 0.05,
+   "end": 0.21,
+   "spk": "N"
+  },
+  {
+   "text": "this",
+   "start": 0.21,
+   "end": 0.449,
+   "spk": "N"
+  },
+  {
+   "text": "world,",
+   "start": 0.449,
+   "end": 0.769,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 0.769,
+   "end": 0.889,
+   "spk": "N"
+  },
+  {
+   "text": "giant",
+   "start": 0.889,
+   "end": 1.169,
+   "spk": "N"
+  },
+  {
+   "text": "lives",
+   "start": 1.169,
+   "end": 1.448,
+   "spk": "N"
+  },
+  {
+   "text": "above",
+   "start": 1.448,
+   "end": 1.728,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 1.728,
+   "end": 1.928,
+   "spk": "N"
+  },
+  {
+   "text": "clouds\u2026",
+   "start": 1.928,
+   "end": 2.287,
+   "spk": "N"
+  },
+  {
+   "text": "and",
+   "start": 2.287,
+   "end": 2.487,
+   "spk": "N"
+  },
+  {
+   "text": "every",
+   "start": 2.487,
+   "end": 2.766,
+   "spk": "N"
+  },
+  {
+   "text": "night,",
+   "start": 2.766,
+   "end": 3.086,
+   "spk": "N"
+  },
+  {
+   "text": "something",
+   "start": 3.086,
+   "end": 3.525,
+   "spk": "N"
+  },
+  {
+   "text": "in",
+   "start": 3.525,
+   "end": 3.685,
+   "spk": "N"
+  },
+  {
+   "text": "town",
+   "start": 3.685,
+   "end": 3.925,
+   "spk": "N"
+  },
+  {
+   "text": "disappears.",
+   "start": 3.925,
+   "end": 4.444,
+   "spk": "N"
+  },
+  {
+   "text": "A",
+   "start": 4.744,
+   "end": 4.861,
+   "spk": "N"
+  },
+  {
+   "text": "bicycle.",
+   "start": 4.861,
+   "end": 5.249,
+   "spk": "N"
+  },
+  {
+   "text": "A",
+   "start": 5.249,
+   "end": 5.365,
+   "spk": "N"
+  },
+  {
+   "text": "swing.",
+   "start": 5.365,
+   "end": 5.676,
+   "spk": "N"
+  },
+  {
+   "text": "The",
+   "start": 5.676,
+   "end": 5.87,
+   "spk": "N"
+  },
+  {
+   "text": "whole",
+   "start": 5.87,
+   "end": 6.141,
+   "spk": "N"
+  },
+  {
+   "text": "carousel",
+   "start": 6.141,
+   "end": 6.529,
+   "spk": "N"
+  },
+  {
+   "text": "from",
+   "start": 6.529,
+   "end": 6.762,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 6.762,
+   "end": 6.956,
+   "spk": "N"
+  },
+  {
+   "text": "park.",
+   "start": 6.956,
+   "end": 7.228,
+   "spk": "N"
+  },
+  {
+   "text": "So",
+   "start": 7.528,
+   "end": 7.694,
+   "spk": "N"
+  },
+  {
+   "text": "Jasper",
+   "start": 7.694,
+   "end": 8.028,
+   "spk": "N"
+  },
+  {
+   "text": "planted",
+   "start": 8.028,
+   "end": 8.403,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 8.403,
+   "end": 8.611,
+   "spk": "N"
+  },
+  {
+   "text": "magic",
+   "start": 8.611,
+   "end": 8.902,
+   "spk": "N"
+  },
+  {
+   "text": "beans",
+   "start": 8.902,
+   "end": 9.194,
+   "spk": "N"
+  },
+  {
+   "text": "his",
+   "start": 9.194,
+   "end": 9.402,
+   "spk": "N"
+  },
+  {
+   "text": "grandpa",
+   "start": 9.402,
+   "end": 9.777,
+   "spk": "N"
+  },
+  {
+   "text": "left",
+   "start": 9.777,
+   "end": 10.027,
+   "spk": "N"
+  },
+  {
+   "text": "him\u2026",
+   "start": 10.027,
+   "end": 10.277,
+   "spk": "N"
+  },
+  {
+   "text": "and",
+   "start": 10.277,
+   "end": 10.485,
+   "spk": "N"
+  },
+  {
+   "text": "climbed.",
+   "start": 10.485,
+   "end": 10.902,
+   "spk": "N"
+  },
+  {
+   "text": "Up",
+   "start": 11.202,
+   "end": 11.348,
+   "spk": "N"
+  },
+  {
+   "text": "through",
+   "start": 11.348,
+   "end": 11.675,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 11.675,
+   "end": 11.857,
+   "spk": "N"
+  },
+  {
+   "text": "clouds,",
+   "start": 11.857,
+   "end": 12.185,
+   "spk": "N"
+  },
+  {
+   "text": "past",
+   "start": 12.185,
+   "end": 12.404,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 12.404,
+   "end": 12.586,
+   "spk": "N"
+  },
+  {
+   "text": "birds,",
+   "start": 12.586,
+   "end": 12.877,
+   "spk": "N"
+  },
+  {
+   "text": "all",
+   "start": 12.877,
+   "end": 13.059,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 13.059,
+   "end": 13.241,
+   "spk": "N"
+  },
+  {
+   "text": "way",
+   "start": 13.241,
+   "end": 13.423,
+   "spk": "N"
+  },
+  {
+   "text": "to",
+   "start": 13.423,
+   "end": 13.569,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 13.569,
+   "end": 13.678,
+   "spk": "N"
+  },
+  {
+   "text": "castle",
+   "start": 13.678,
+   "end": 13.969,
+   "spk": "N"
+  },
+  {
+   "text": "in",
+   "start": 13.969,
+   "end": 14.115,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 14.115,
+   "end": 14.297,
+   "spk": "N"
+  },
+  {
+   "text": "sky.",
+   "start": 14.297,
+   "end": 14.515,
+   "spk": "N"
+  },
+  {
+   "text": "Inside,",
+   "start": 14.816,
+   "end": 15.181,
+   "spk": "N"
+  },
+  {
+   "text": "he",
+   "start": 15.181,
+   "end": 15.343,
+   "spk": "N"
+  },
+  {
+   "text": "found",
+   "start": 15.343,
+   "end": 15.627,
+   "spk": "N"
+  },
+  {
+   "text": "every",
+   "start": 15.627,
+   "end": 15.911,
+   "spk": "N"
+  },
+  {
+   "text": "missing",
+   "start": 15.911,
+   "end": 16.276,
+   "spk": "N"
+  },
+  {
+   "text": "thing\u2026",
+   "start": 16.276,
+   "end": 16.601,
+   "spk": "N"
+  },
+  {
+   "text": "and",
+   "start": 16.601,
+   "end": 16.803,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 16.803,
+   "end": 17.006,
+   "spk": "N"
+  },
+  {
+   "text": "giant.",
+   "start": 17.006,
+   "end": 17.331,
+   "spk": "N"
+  },
+  {
+   "text": "Please",
+   "start": 17.831,
+   "end": 18.345,
+   "spk": "G"
+  },
+  {
+   "text": "don't",
+   "start": 18.345,
+   "end": 18.794,
+   "spk": "G"
+  },
+  {
+   "text": "tell!",
+   "start": 18.794,
+   "end": 19.244,
+   "spk": "G"
+  },
+  {
+   "text": "I",
+   "start": 19.244,
+   "end": 19.437,
+   "spk": "G"
+  },
+  {
+   "text": "just",
+   "start": 19.437,
+   "end": 19.822,
+   "spk": "G"
+  },
+  {
+   "text": "wanted",
+   "start": 19.822,
+   "end": 20.336,
+   "spk": "G"
+  },
+  {
+   "text": "someone",
+   "start": 20.336,
+   "end": 20.914,
+   "spk": "G"
+  },
+  {
+   "text": "to",
+   "start": 20.914,
+   "end": 21.171,
+   "spk": "G"
+  },
+  {
+   "text": "play",
+   "start": 21.171,
+   "end": 21.557,
+   "spk": "G"
+  },
+  {
+   "text": "with.",
+   "start": 21.557,
+   "end": 22.006,
+   "spk": "G"
+  },
+  {
+   "text": "The",
+   "start": 22.356,
+   "end": 22.574,
+   "spk": "N"
+  },
+  {
+   "text": "giant",
+   "start": 22.574,
+   "end": 22.878,
+   "spk": "N"
+  },
+  {
+   "text": "was",
+   "start": 22.878,
+   "end": 23.096,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 23.096,
+   "end": 23.226,
+   "spk": "N"
+  },
+  {
+   "text": "kid.",
+   "start": 23.226,
+   "end": 23.487,
+   "spk": "N"
+  },
+  {
+   "text": "A",
+   "start": 23.487,
+   "end": 23.618,
+   "spk": "N"
+  },
+  {
+   "text": "giant",
+   "start": 23.618,
+   "end": 23.922,
+   "spk": "N"
+  },
+  {
+   "text": "kid.",
+   "start": 23.922,
+   "end": 24.183,
+   "spk": "N"
+  },
+  {
+   "text": "All",
+   "start": 24.183,
+   "end": 24.401,
+   "spk": "N"
+  },
+  {
+   "text": "alone",
+   "start": 24.401,
+   "end": 24.705,
+   "spk": "N"
+  },
+  {
+   "text": "in",
+   "start": 24.705,
+   "end": 24.879,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 24.879,
+   "end": 25.097,
+   "spk": "N"
+  },
+  {
+   "text": "sky.",
+   "start": 25.097,
+   "end": 25.358,
+   "spk": "N"
+  },
+  {
+   "text": "Then",
+   "start": 25.608,
+   "end": 25.777,
+   "spk": "J"
+  },
+  {
+   "text": "come",
+   "start": 25.777,
+   "end": 25.947,
+   "spk": "J"
+  },
+  {
+   "text": "down",
+   "start": 25.947,
+   "end": 26.116,
+   "spk": "J"
+  },
+  {
+   "text": "and",
+   "start": 26.116,
+   "end": 26.258,
+   "spk": "J"
+  },
+  {
+   "text": "play",
+   "start": 26.258,
+   "end": 26.427,
+   "spk": "J"
+  },
+  {
+   "text": "with",
+   "start": 26.427,
+   "end": 26.597,
+   "spk": "J"
+  },
+  {
+   "text": "us!",
+   "start": 26.597,
+   "end": 26.738,
+   "spk": "J"
+  },
+  {
+   "text": "Now",
+   "start": 27.138,
+   "end": 27.33,
+   "spk": "N"
+  },
+  {
+   "text": "every",
+   "start": 27.33,
+   "end": 27.599,
+   "spk": "N"
+  },
+  {
+   "text": "Saturday,",
+   "start": 27.599,
+   "end": 28.02,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 28.02,
+   "end": 28.212,
+   "spk": "N"
+  },
+  {
+   "text": "giant",
+   "start": 28.212,
+   "end": 28.481,
+   "spk": "N"
+  },
+  {
+   "text": "climbs",
+   "start": 28.481,
+   "end": 28.787,
+   "spk": "N"
+  },
+  {
+   "text": "down\u2026",
+   "start": 28.787,
+   "end": 29.056,
+   "spk": "N"
+  },
+  {
+   "text": "and",
+   "start": 29.056,
+   "end": 29.248,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 29.248,
+   "end": 29.439,
+   "spk": "N"
+  },
+  {
+   "text": "whole",
+   "start": 29.439,
+   "end": 29.708,
+   "spk": "N"
+  },
+  {
+   "text": "town",
+   "start": 29.708,
+   "end": 29.938,
+   "spk": "N"
+  },
+  {
+   "text": "plays",
+   "start": 29.938,
+   "end": 30.206,
+   "spk": "N"
+  },
+  {
+   "text": "on",
+   "start": 30.206,
+   "end": 30.36,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 30.36,
+   "end": 30.551,
+   "spk": "N"
+  },
+  {
+   "text": "biggest",
+   "start": 30.551,
+   "end": 30.897,
+   "spk": "N"
+  },
+  {
+   "text": "playground",
+   "start": 30.897,
+   "end": 31.357,
+   "spk": "N"
+  },
+  {
+   "text": "in",
+   "start": 31.357,
+   "end": 31.51,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 31.51,
+   "end": 31.702,
+   "spk": "N"
+  },
+  {
+   "text": "world.",
+   "start": 31.702,
+   "end": 32.009,
+   "spk": "N"
+  },
+  {
+   "text": "Sometimes",
+   "start": 32.409,
+   "end": 32.869,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 32.869,
+   "end": 33.078,
+   "spk": "N"
+  },
+  {
+   "text": "scariest",
+   "start": 33.078,
+   "end": 33.496,
+   "spk": "N"
+  },
+  {
+   "text": "thief\u2026",
+   "start": 33.496,
+   "end": 33.83,
+   "spk": "N"
+  },
+  {
+   "text": "just",
+   "start": 33.83,
+   "end": 34.081,
+   "spk": "N"
+  },
+  {
+   "text": "needs",
+   "start": 34.081,
+   "end": 34.374,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 34.374,
+   "end": 34.499,
+   "spk": "N"
+  },
+  {
+   "text": "friend.",
+   "start": 34.499,
+   "end": 34.876,
+   "spk": "N"
+  },
+  {
+   "text": "Who",
+   "start": 35.126,
+   "end": 35.309,
+   "spk": "N"
+  },
+  {
+   "text": "looks",
+   "start": 35.309,
+   "end": 35.566,
+   "spk": "N"
+  },
+  {
+   "text": "scary\u2026",
+   "start": 35.566,
+   "end": 35.86,
+   "spk": "N"
+  },
+  {
+   "text": "but",
+   "start": 35.86,
+   "end": 36.044,
+   "spk": "N"
+  },
+  {
+   "text": "just",
+   "start": 36.044,
+   "end": 36.265,
+   "spk": "N"
+  },
+  {
+   "text": "needs",
+   "start": 36.265,
+   "end": 36.522,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 36.522,
+   "end": 36.632,
+   "spk": "N"
+  },
+  {
+   "text": "friend?",
+   "start": 36.632,
+   "end": 36.963,
+   "spk": "N"
+  }
+ ],
+ "vo": {
+  "hook": {
+   "file": "audio/hook.wav",
+   "start": 0.05,
+   "dur": 4.394,
+   "spk": "N",
+   "scene": 1,
+   "text": "In this world, a giant lives above the clouds... and every night, something in town disappears."
+  },
+  "gone": {
+   "file": "audio/gone.wav",
+   "start": 4.744,
+   "dur": 2.483,
+   "spk": "N",
+   "scene": 2,
+   "text": "A bicycle. A swing. The whole carousel from the park."
+  },
+  "beans": {
+   "file": "audio/beans.wav",
+   "start": 7.528,
+   "dur": 3.374,
+   "spk": "N",
+   "scene": 3,
+   "text": "So Jasper planted the magic beans his grandpa left him... and climbed."
+  },
+  "up": {
+   "file": "audio/up.wav",
+   "start": 11.202,
+   "dur": 3.313,
+   "spk": "N",
+   "scene": 4,
+   "text": "Up through the clouds, past the birds, all the way to a castle in the sky."
+  },
+  "inside": {
+   "file": "audio/inside.wav",
+   "start": 14.816,
+   "dur": 2.515,
+   "spk": "N",
+   "scene": 5,
+   "text": "Inside, he found every missing thing... and the giant."
+  },
+  "please": {
+   "file": "audio/please.wav",
+   "start": 17.831,
+   "dur": 4.176,
+   "spk": "G",
+   "scene": 6,
+   "text": "Please don't tell! I just wanted someone to play with."
+  },
+  "kid": {
+   "file": "audio/kid.wav",
+   "start": 22.356,
+   "dur": 3.001,
+   "spk": "N",
+   "scene": 7,
+   "text": "The giant was a kid. A giant kid. All alone in the sky."
+  },
+  "come": {
+   "file": "audio/come.wav",
+   "start": 25.608,
+   "dur": 1.131,
+   "spk": "J",
+   "scene": 7,
+   "text": "Then come down and play with us!"
+  },
+  "saturday": {
+   "file": "audio/saturday.wav",
+   "start": 27.138,
+   "dur": 4.87,
+   "spk": "N",
+   "scene": 8,
+   "text": "Now every Saturday, the giant climbs down... and the whole town plays on the biggest playground in the world."
+  },
+  "thief": {
+   "file": "audio/thief.wav",
+   "start": 32.409,
+   "dur": 2.467,
+   "spk": "N",
+   "scene": 9,
+   "text": "Sometimes the scariest thief... just needs a friend."
+  },
+  "question": {
+   "file": "audio/question.wav",
+   "start": 35.126,
+   "dur": 1.837,
+   "spk": "N",
+   "scene": 9,
+   "text": "Who looks scary... but just needs a friend?"
+  }
+ },
+ "duration": 38.563
+}

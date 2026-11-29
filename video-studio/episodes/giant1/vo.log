@@ -1,0 +1,6 @@
+[OK ] first word at 0.05 s (target <= 0.3)
+[FIX] 199 words/min over the whole video (target >= 200, viral median 261)
+[info] 229 words/min while speaking, 5.0 s without voice (13 %)
+[OK ] 1 silent gaps > 1.2 s: 37.0s (+1.6s)
+[(1, 0.0), (2, 4.59), (3, 7.38), (4, 11.05), (5, 14.67), (6, 17.58), (7, 22.21), (8, 26.94), (9, 32.21)] 38.563
+{'hook': (0.05, 4.39), 'gone': (4.74, 2.48), 'beans': (7.53, 3.37), 'up': (11.2, 3.31), 'inside': (14.82, 2.52), 'please': (17.83, 4.18), 'kid': (22.36, 3.0), 'come': (25.61, 1.13), 'saturday': (27.14, 4.87), 'thief': (32.41, 2.47), 'question': (35.13, 1.84)}
