@@ -1,12 +1,12 @@
 # Fairy-tale production queue (user asked 2026-11-29: make ALL, one after another, learn from every mistake)
 Order (variety): each line = idea id · episode dir · status
 1. F1  Red Riding Hood reversed (wolves afraid of the forest) · wolf1 · DONE (videos branch)
-2. F16 Headless rider returns lost things · rider1 · queued
-3. F26 Elves and the shoemaker · elves1 · queued
-4. F7  Pied Piper, 100 years · piper1 · todo
-5. F25 Rip Van Winkle, daughter kept his chair · ripvan1 · todo
-6. F22 Monkey's paw (child-safe) · paw1 · todo
-7. F24 Emperor's new clothes · emperor1 · todo
+2. F16 Headless rider returns lost things · rider1 · DONE (videos branch)
+3. F26 Elves and the shoemaker · elves1 · DONE (videos branch)
+4. F7  Pied Piper, 100 years · piper1 · rendering
+5. F25 Rip Van Winkle, daughter kept his chair · ripvan1 · queued
+6. F22 Monkey's paw (child-safe) · paw1 · queued
+7. F24 Emperor's new clothes · emperor1 · queued
 8. F14 Baba Yaga tests kindness · yaga1 · todo
 9. F19 Giant in the clouds (beanstalk) · giant1 · todo
 10. F20 Fisherman's wife, every wish costs the sea · fish1 · todo
