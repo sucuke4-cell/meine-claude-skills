@@ -57,3 +57,49 @@ town and twist are our own. Never retell another creator's story. Real tragedies
 46. **In This Fridge, The Oldest Yogurt Rules…** (series) · expiry-date crowns · food microdrama in parts: the new lemon vs. the yogurt queen · *spark: 2026 fruit/pet microdrama trend*
 47. **In This House, Pets Run a Secret Night Hospital…** (series) · shift clock · the lazy cat is the best surgeon · *spark: 2026 pet microdrama trend*
 48. **In This Town, a Bird Sings Tomorrow's Headline Every Morning…** · newspaper-bird · it sings "Girl Saves Town" and everyone guesses which girl — it's the one nobody looked at · *spark: prophetic bird myths (Gamayun/Alkonost)*
+
+## Fairy-tale & fable seeds (public domain: Grimm, Perrault, Andersen, Aesop, Goethe) — added 2026-11-29
+Rule: only the OLD tale is the spark (all of these are 150+ years old and public domain). Never use the look, songs, names or
+designs of any film/series version (no Disney etc.). Modern town, new characters, our own twist.
+F1. ⭐ CHOSEN BY THE USER (next up) **In this world, wolves are the ones who are afraid of the forest…** · a little wolf is told
+    a terrible red-hooded girl lives in the woods · he gets lost, she finds him and walks him home · twist: Grandma Wolf invented
+    the stories to keep the cubs close — the girl is her oldest friend · *spark: Little Red Riding Hood (Grimm/Perrault), reversed*
+F2. **In this world, the slowest kid gets one wish a year…** · race at school, the fastest boy always wins · she wishes something
+    for HIM · twist: he never runs to win, he runs because at home he's never allowed to stop · *spark: The Tortoise and the Hare*
+F3. **In this world, the candy house is real… and it's lonely.** · every kid runs away screaming · two siblings stay · twist: it's
+    built from birthday cakes nobody ever picked up from an old baker · *spark: Hansel and Gretel*
+F4. **In this world, music keeps you warm in winter.** · the cricket plays all summer, the ants laugh · the coldest winter ever ·
+    twist: the ants have to ask for help for the first time · *spark: The Ant and the Grasshopper*
+F5. **In this world, your reflection shows who you'll become.** · a boy only sees a grey blur · twist: the blur is fog — he becomes
+    the pilot who flies through the storm · *spark: The Ugly Duckling*
+F6. **In this world, every lie turns into a real animal.** · nobody believes him when he finally tells the truth · twist: the
+    animals he invented are the only ones who believe him · *spark: The Boy Who Cried Wolf*
+--- more suspenseful ones ---
+F7. **In this town, a music man takes one child every hundred years…** · the town forgets to pay him, the anniversary comes ·
+    kids follow a tune nobody else can hear · the girl who can't hear (hearing aid off) stays behind and follows him alone ·
+    twist: he isn't stealing them — he takes them where the town sent its "unwanted" kids 100 years ago, and she brings them all
+    home · *spark: The Pied Piper of Hamelin*
+F8. **In this world, if someone guesses your secret name, you lose all your power…** · a tiny man spins gold for a desperate girl,
+    the price: her firstborn · three days to guess his name · twist: she doesn't guess it — she asks him, and nobody ever had;
+    he becomes the baby's godfather · *spark: Rumpelstiltskin*
+F9. **In this world, the mirror on the wall never lies… and it just named YOU.** · "who is the fairest" — the vain queen of a
+    school (class president) · the mirror names a quiet new girl · sabotage attempts escalate (3 tries) · twist: the mirror never
+    meant prettiest, it meant FAIREST — the most fair/just person · *spark: Snow White's magic mirror*
+F10. **In this world, twelve sisters wear out their shoes every single night…** · locked room, shoes full of holes every morning ·
+    the father offers a reward to whoever finds out · a broke kid follows them invisibly through a secret stair · twist: they dance
+    to keep an underground town's lights on — and now he must keep the secret · *spark: The Twelve Dancing Princesses*
+F11. **In this world, if you sleep in the wrong house, you sleep for 100 years…** · a sleeping town covered in thorns · a delivery
+    boy gets in by accident · twist: everyone is asleep because one sad girl wished time would stop the day her mom left; he
+    has to give her a reason to wake up · *spark: Sleeping Beauty (Grimm "Briar Rose")*
+F12. **In this world, the brooms do your chores… until you forget the stop word.** · an apprentice uses the master's spell ·
+    brooms multiply, water floods the tower (escalating chaos, great action) · twist: the master forgot the word too — they
+    stop it together with the OLDEST broom · *spark: The Sorcerer's Apprentice (Goethe, 1797)*
+F13. **In this world, a shard of a cursed mirror makes your heart cold…** · the best friend gets a splinter in his eye and turns
+    mean overnight · she travels north to the ice palace · twist: her tears melt it — not a kiss, a friendship · *spark: The Snow Queen (Andersen)*
+F14. **In this world, the witch in the forest will grant any wish… if you do her chores for three nights.** · a girl sent by her
+    stepmother for "fire" · impossible tasks, a talking doll helps · twist: the witch was testing who would be KIND to the doll,
+    not who finished the chores · *spark: Vasilisa the Beautiful / Baba Yaga (Russian folk tale)*
+F15. **In this world, whoever finds the goose with golden feathers must take everyone who touches it…** · a chain of stuck people
+    runs through town · comedy chase · twist: the princess who never laughed laughs — at the boy, not the goose, and the chain
+    breaks · *spark: The Golden Goose (Grimm)*
+Note: Bluebeard (forbidden room) is too close to the user's own "Never Open the Red Door" series — skip it.
