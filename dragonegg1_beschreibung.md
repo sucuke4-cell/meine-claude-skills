@@ -41,7 +41,7 @@ I'd name mine Nugget too. Send this to someone who needs a dragon 🐉
 | # | Gate | Result |
 |---|---|---|
 | 1 | Title trigger ("…Except Me") | PASS |
-| 2 | Cover adds (giant dragon on the broken house, "grew a little") | PASS |
+| 2 | Cover adds (giant Nugget roaring behind Otto, the jar, "THEY LAUGHED AT MY LIZARD… NOT ANYMORE.") | PASS |
 | 3 | First 2 seconds (eggs hatching in the kids' arms, rule spoken at 0.0 s) | PASS |
 | 4 | Promise kept (Otto gets his dragon) | PASS |
 | 5 | Stakes rise (lizard → egg → growth montage → race → giant landing) | PASS |
