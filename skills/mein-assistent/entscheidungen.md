@@ -5,6 +5,11 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-11-30 – react-native-reanimated (Software Mansion) geprüft: gut gemacht, aber passt gerade nicht**
+- Warum: Bibliothek für flüssige Animationen in Handy-Apps (React Native, iOS/Android), MIT, kostenlos, sehr ausgereift (seit 2016, viele Tests, nur „New Architecture“, RN 0.87–0.89). Wir bauen Videos mit three.js und Webseiten, keine Handy-App → kein Nutzen jetzt. Für Webseiten reichen CSS/Motion.
+- Folge: Nicht installieren. Wieder vorschlagen, falls der Nutzer eine eigene Handy-App bauen will (z. B. für den Kurs/Creator Pack).
+- Offen: ja (Nutzer entscheidet).
+
 **2026-11-30 – Rückmeldung zu dragonegg1: „echt gut“; Selbst-Verbesserung ausdrücklich gelobt**
 - Nutzer: findet gut, dass Claude sich von alleine verbessert und von selbst Skills erstellt/repariert, um Fehler zu beheben.
 - Folge: So weitermachen — Fehler selbst finden, in Skills/Werkzeuge einbauen, pushen und kurz sagen, welcher Skill geändert wurde. dragonegg1 ist abgeschlossen (offen: nein).
