@@ -18,7 +18,7 @@ import { grip } from '../../shared/hand_kit.js';
 import { rbox, signboard, timberHouse, marketStall, lantern, bread, sack, barrel, crate, cumulus, TEX } from '../../shared/prop_kit.js';
 import { birds, smoke, bunting, leaves, motes, windSway, walker, updateAll } from '../../shared/life_kit.js';
 import { buildRoom } from '../../shared/room_kit.js';
-import { dragon } from '../../shared/creature_kit.js';
+import { cuteDragon } from '../../shared/creature_kit.js';
 import { fire, explosion, smokeColumn } from '../../shared/fx_kit.js';
 import { lookAt, flinch, listen, doubleTake, shiver } from '../../shared/acting_kit.js';
 import { cuts, crashZoom, dutch } from '../../shared/cut_kit.js';
@@ -90,12 +90,10 @@ const crowdLook = [[0x3a7ad0, 'curly', 0x2a1a10, 0xc8946a], [0xe8b030, 'bob', 0x
 const crowd = crowdLook.map(([c, st, hc, sk], i) => mk('Customer ' + i, { seed: 80 + i, scale: 0.44 + (i % 3) * 0.03, skin: sk, shirt: i % 2 ? 'jacket' : 'tee', color: c, sleeve: c, pants: [0x2a3a6a, 0x4a3a2a, 0x3a3a3a][i % 3], hair: { style: st, color: hc }, hat: i === 2 ? 'cap' : null, hatColor: 0xd8302a, scarf: i === 4 ? 0xe8c040 : undefined, face: {} }));
 const walkers = [0, 1].map(i => { const a = mk('Walker ' + i, { seed: 90 + i, scale: 0.46, skin: [0xf0c8a0, 0xa8744a][i], shirt: 'coat', color: [0x6a3a2a, 0x2a4a6a][i], sleeve: [0x6a3a2a, 0x2a4a6a][i], pants: 0x2a2a2a, hair: { style: ['bun', 'curly'][i], color: 0x2a1a10 }, face: {} });
   return walker(a, i ? [v3(26, 0, 8), v3(-26, 0, 8)] : [v3(-26, 0, -8.2), v3(26, 0, -8.2)], 1.3, i + 3, applyBlock); });
-const gerald = dragon({ scale: 1.0, seed: 5, color: 0xd8742a, belly: 0xf4d890, eyes: 0x2a8a4a, wingSpan: 2.6 }); gerald.name = 'Gerald'; scene.add(gerald); rimShade(gerald);
+const gerald = cuteDragon({ scale: 1.25, seed: 5, hat: 'chef' });   /* v2: built from the user's ChatGPT reference sheet */ gerald.name = 'Gerald'; scene.add(gerald); rimShade(gerald);
 const GH = gerald.userData.head, GJ = gerald.userData.jaw;
 // Gerald's chef hat (on top of his head: head local +z is "up", +y is the snout)
-const gHat = new THREE.Group(); { const m = mat(0xf8f6f0, { roughness: 0.85 }); const b = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.25, 0.18, 24), m); gHat.add(b); const c = new THREE.Mesh(new THREE.SphereGeometry(0.22, 16, 12), m); c.position.y = 0.24; gHat.add(c);
-  for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2, s = new THREE.Mesh(new THREE.SphereGeometry(0.16, 12, 10), m); s.position.set(Math.cos(a) * 0.18, 0.2, Math.sin(a) * 0.18); gHat.add(s); } }
-GH.add(gHat);
+const gHat = gerald.userData.hat;
 // "oven" disguise: iron door held in front + stovepipe on his head
 const ovenDoor = new THREE.Group(); { const iron = mat(0x26262a, { metalness: 0.6, roughness: 0.45 }); const p = rbox(1.9, 1.6, 0.12, 0.08, iron); ovenDoor.add(p);
   const win = new THREE.Mesh(new THREE.CircleGeometry(0.42, 28), mat(0xff8a30, { emissive: 0xff6a10, emissiveIntensity: 1.2 })); win.position.z = 0.07; ovenDoor.add(win);
@@ -103,7 +101,7 @@ const ovenDoor = new THREE.Group(); { const iron = mat(0x26262a, { metalness: 0.
   const hd = rbox(1.0, 0.1, 0.12, 0.04, mat(0xb8b8c0, { metalness: 0.8, roughness: 0.3 })); hd.position.set(0, 0.62, 0.14); ovenDoor.add(hd);
   const lbl = signboard('OVEN', '#ffd24a', 0.7); lbl.position.set(0, -0.82, 0.1); ovenDoor.add(lbl); }
 ovenDoor.userData.noBlock = true; scene.add(ovenDoor);
-const pipeHat = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.9, 14), mat(0x2a2a2e, { metalness: 0.5, roughness: 0.5 })); GH.add(pipeHat);
+const pipeHat = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.9, 14), mat(0x2a2a2e, { metalness: 0.5, roughness: 0.5 })); pipeHat.position.set(0, 0.95, -0.05); GH.add(pipeHat);
 const pipeSmoke = smoke(v3(0, 0, 0), { height: 2, color: 0x8a8a8a, size: 0.12, count: 8, rate: 0.4, drift: 0.3 }); scene.add(pipeSmoke);
 // props in hands
 const paper = new THREE.Mesh(new THREE.PlaneGeometry(0.34, 0.46), new THREE.MeshStandardMaterial({ map: (() => { const c = document.createElement('canvas'); c.width = 128; c.height = 170; const g = c.getContext('2d'); g.fillStyle = '#fbf6e8'; g.fillRect(0, 0, 128, 170); g.fillStyle = '#2a2a2a'; g.font = 'bold 18px Arial'; g.fillText('GERALD', 22, 26); g.fillStyle = '#888'; for (let i = 0; i < 7; i++) g.fillRect(14, 44 + i * 16, 100 - (i % 3) * 18, 4); g.fillStyle = '#d8342c'; g.font = 'bold 15px Arial'; g.fillText('2 CASTLES', 18, 160); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })(), side: THREE.DoubleSide, roughness: 0.9 }));
@@ -133,13 +131,11 @@ const GSPOT = IN(2.9, 0, 0.1), GYAW = -1.3;     // 3/4 profile from the camera s
 const DOOR_G = IN(3.6, 0, 2.6), DYAW = -1.35;
 const OSPOT = IN(-2.6, 0, -3.2), OYAW = 0.9;    // Gerald "being an oven", turned toward Prim
 const gAt = (p, yaw, o = {}) => { gerald.visible = true; gerald.userData.update(T.T, p, yaw, o.dist ?? 0, o.mode ?? 'stand', o.k ?? 1);
-  const talk = T.talking('G'); GJ.rotation.x = o.jaw ?? (talk ? -0.12 - 0.22 * Math.abs(Math.sin(T.T * 13)) : -0.04); GH.rotation.z = o.tilt ?? 0;
-  GH.parent.rotation.x = -0.2 - (o.lift ?? 0); /* set EVERY frame: frames render out of order */ gerald.position.y = o.y ?? 0; gerald.updateMatrixWorld(true);
-  // hats sit on the REAL top of the head: world up expressed in head space (the head pitch changes with the pose)
-  const up = v3(0, 1, 0).applyQuaternion(GH.getWorldQuaternion(new THREE.Quaternion()).invert()); const q = new THREE.Quaternion().setFromUnitVectors(v3(0, 1, 0), up);
-  gHat.position.copy(up).multiplyScalar(0.06);   /* head origin = top of the skull (tested) */ gHat.quaternion.copy(q); pipeHat.position.copy(up).multiplyScalar(0.42); pipeHat.quaternion.copy(q); GH.userData.up = up; };
-const gHead = () => { GH.updateMatrixWorld(true); return GH.localToWorld(v3(0, 0.3, 0.1)); };
-const gSnout = () => { GH.updateMatrixWorld(true); return GH.localToWorld(v3(0, 1.0, 0.08)); };
+  const talk = T.talking('G'); GJ.rotation.x = Math.max(0, -(o.jaw ?? (talk ? -0.12 - 0.22 * Math.abs(Math.sin(T.T * 13)) : -0.02)));   /* cuteDragon: + opens */ gerald.userData.setFace({ squint: 0, brow: 0, smile: 1, ...(o.face || {}) }); GH.rotation.z = o.tilt ?? 0;
+  GH.parent.rotation.x = -(o.lift ?? 0) * 0.9; /* set EVERY frame: frames render out of order */ gerald.position.y = o.y ?? 0; gerald.updateMatrixWorld(true);
+  GH.userData.up = v3(0, 1, 0); };
+const gHead = () => { GH.updateMatrixWorld(true); return GH.localToWorld(v3(0, 0.0, 0.15)); };
+const gSnout = () => { GH.updateMatrixWorld(true); return GH.localToWorld(gerald.userData.snoutTip.clone()); };
 // camera by WORLD angle (0 = from +z, the open side of every set): no more guessing what "ang" means after a character turns
 const gcuW = (wa, o = {}) => { const h = gHead(), d = (o.d ?? 4.4) * 1.45; return { cam: h.clone().add(v3(Math.sin(wa) * d, o.h ?? 0.3, Math.cos(wa) * d)).add(camBreath(T.T, 0.012)), look: h.clone().add(v3(0, o.ly ?? -0.75, 0)), fov: o.fov ?? 44, raw: true }; };
 const cuW = (av, wa, o = {}) => u => ({ ...cu(av, { ...o, ang: wa - av.rotation.y, d: o.d ?? 5.6, ly: o.ly ?? -0.5, up: o.up ?? 0.06, fov: o.fov ?? 42 })(u), raw: true });
@@ -150,9 +146,9 @@ const bakeK = t => E.inOut(clamp((t - vs('breathed') - 0.6) / 2.2));   // dough 
 const SPK_OF = new Map([[bramble, 'B'], [poppy, 'P'], [prim, 'I']]);
 const LA = (av, p) => T.talking(SPK_OF.get(av)) ? { headY: 0.08 * Math.sin(T.T * 1.7) } : lookAt(av, p);   // a speaker looks at the camera side, not away
 const free = o => { if (o.parent !== scene) scene.add(o); o.scale.setScalar(1); return o; };
-const paperInMouth = () => { free(paper); paper.visible = true; GJ.updateMatrixWorld(true); paper.position.copy(GJ.localToWorld(v3(0, 0.62, 0.02))); paper.quaternion.copy(GH.getWorldQuaternion(new THREE.Quaternion())); paper.rotateX(-Math.PI / 2); paper.rotateZ(0.2); };
+const paperInMouth = () => { free(paper); paper.visible = true; GJ.updateMatrixWorld(true); paper.position.copy(GJ.localToWorld(v3(0, -0.3, 0.72))); paper.quaternion.copy(GH.getWorldQuaternion(new THREE.Quaternion())); paper.rotateZ(0.15); paper.scale.setScalar(1.25); };
 const oven3 = (t, y = -0.55, o = {}) => { gAt(OSPOT, OYAW, { y, ...o }); ovenDoor.visible = true; ovenDoor.position.copy(OSPOT).add(v3(Math.sin(OYAW) * 1.7, 1.35 + y * 0.3, Math.cos(OYAW) * 1.7)); ovenDoor.rotation.set(0, OYAW, 0); pipeHat.visible = true;
-  pipeSmoke.visible = true; GH.updateMatrixWorld(true); pipeSmoke.position.copy(GH.localToWorld(GH.userData.up.clone().multiplyScalar(0.95))); pipeSmoke.userData.update(t); };
+  pipeSmoke.visible = true; GH.updateMatrixWorld(true); pipeSmoke.position.copy(GH.localToWorld(v3(0, 1.45, -0.05))); pipeSmoke.userData.update(t); };
 const FLOUR3 = flour[3].position.clone();
 const PRIM = [1.2, -0.4, -0.85], BRAM = [3.0, 1.2, -0.45], POP = [4.2, 2.4, -0.6];   // cheated toward the camera (lesson 7)   // oven-scene marks (x, z, rotY)
 
@@ -218,7 +214,7 @@ window.renderAt = function (t) {
       break; }
     case 6: { // flour allergy: "Ah... ah..." → SNEEZE → Bramble's hat is charred → "My hat."
       const a = vs('allergic'); gHat.visible = true; const wind = clamp((t - vs('ah1')) / 1.2), snz = t > SNEEZE1;
-      gAt(GSPOT, GYAW, { lift: snz ? -0.25 * Math.exp(-(t - SNEEZE1) * 4) : wind * 0.35, jaw: snz && t < SNEEZE1 + 0.4 ? -0.55 : t > vs('ah1') ? -0.25 : undefined });
+      gAt(GSPOT, GYAW, { face: snz ? (t < SNEEZE1 + 0.5 ? { squint: 1, brow: 0.5 } : { brow: -1, smile: 0.25 }) : t > vs('ah1') ? { squint: 0.4 + 0.6 * wind, brow: 0.5 * wind } : {}, lift: snz ? -0.25 * Math.exp(-(t - SNEEZE1) * 4) : wind * 0.35, jaw: snz && t < SNEEZE1 + 0.4 ? -0.55 : t > vs('ah1') ? -0.25 : undefined });
       put(bramble, KX - 1.4, 1.8, 0.5, 0); act(bramble, charred ? 'flat' : t > vs('ah1') ? 'worried' : 'stern', { ...LA(bramble, gHead()), ...flinch(t, SNEEZE1 + 0.05, 1.4) }, 0.3); brambleHat();
       put(poppy, KX - 2.9, 2.4, 0.7, 0); act(poppy, snz ? 'surprise' : 'worried', { ...LA(poppy, gHead()), ...flinch(t, SNEEZE1 + 0.05) }, 0.5);
       sneezeDust.visible = t > a + 1.2 && t < SNEEZE1 + 0.3; sneezeDust.position.copy(gSnout()); sneezeDust.userData.update(t);
@@ -237,7 +233,7 @@ window.renderAt = function (t) {
       else { C = cuW(poppy, 0.4, { d: 5.0, ly: -0.7, zoom: 0.3 })((t - vs('hide')) / 0.6); fill = 3; }
       break; }
     case 8: { // "So Gerald became... an oven." — "This oven is breathing." — "It's a very modern oven."
-      const a = vs('oven'); const br = Math.sin(t * 3.2) * 0.07; oven3(t, -0.55 + br, { jaw: -0.02 });
+      const a = vs('oven'); const br = Math.sin(t * 3.2) * 0.07; oven3(t, -0.55 + br, { jaw: -0.02, face: { brow: -0.7, smile: 0.5 } });
       put(prim, KX + PRIM[0], PRIM[1], PRIM[2], 0); act(prim, 'suspicious', { ...LA(prim, gHead()), armLx: -1.2 }, 0.3); clip.visible = true; grip(prim, clip, { kind: 'palm', hand: 'L', size: 1.3 });
       put(bramble, KX + BRAM[0], BRAM[1], BRAM[2], 0); act(bramble, t > vs('modern') ? 'grin' : 'worried', { ...LA(bramble, headP(prim)), armRz: t > vs('modern') ? 0.5 : 0 }, 0.3); brambleHat();
       put(poppy, KX + POP[0], POP[1], POP[2], 0); act(poppy, 'worried', LA(poppy, headP(prim)), 0.4);
@@ -246,7 +242,7 @@ window.renderAt = function (t) {
       else { C = cuW(bramble, -0.05, { d: 6.2, ly: -0.3, zoom: 0.15 })((t - vs('modern')) / 2); fill = 2; T.S('modern', 'OVEN 3000™', OSPOT.clone().add(v3(0.8, 3.6, 1.0)), vs('modern') + 0.6, { dur: 1.4, size: 60, color: '#ffd24a' }); }
       break; }
     case 9: { // Prim taps the flour sack … "Ah… ah…" — everyone freezes (slow push, silence)
-      const a = vs('tapped'), wind = clamp((t - vs('ah2')) / 1.2); oven3(t, -0.55, { lift: wind * 0.35, jaw: t > vs('ah2') ? -0.3 : -0.02 });
+      const a = vs('tapped'), wind = clamp((t - vs('ah2')) / 1.2); oven3(t, -0.55, { face: t > vs('ah2') ? { squint: 0.4 + 0.6 * wind, brow: 0.5 * wind } : { brow: -0.6, smile: 0.4 }, lift: wind * 0.35, jaw: t > vs('ah2') ? -0.3 : -0.02 });
       const tap = t > a + 0.3 && t < a + 0.9; put(prim, KX + PRIM[0], PRIM[1], 0.35, 0); act(prim, 'suspicious', { ...LA(prim, IN(1.9, 0.9, 0.9)), armRx: tap ? -1.0 - 0.3 * Math.sin((t - a) * 20) : -0.3, armLx: -1.2 }, 0.3); clip.visible = true; grip(prim, clip, { kind: 'palm', hand: 'L', size: 1.3 });
       flour[3].position.copy(IN(1.9, 0, 0.9)); flour[3].scale.setScalar(1.3);
       sneezeDust.visible = t > a + 0.5; sneezeDust.position.copy(t < vs('ah2') ? IN(1.9, 1.3, 0.9) : gSnout()); sneezeDust.userData.update(t);
@@ -255,7 +251,7 @@ window.renderAt = function (t) {
       else { C = gcuW(0.0, { d: 4.6 - wind * 1.1, fov: 40, h: 0.9 }); fill = 3; }
       break; }
     case 10: { // SNEEZE #2: clipboard gone … a perfect croissant in her hand → "Five stars. Hire him."
-      const a = vs('gone'), snz = t - SNEEZE2; oven3(t, -0.55, { lift: snz < 0.6 && snz > 0 ? -0.2 : 0, jaw: snz < 0.5 ? -0.55 : -0.05 });
+      const a = vs('gone'), snz = t - SNEEZE2; oven3(t, -0.55, { face: snz < 0.5 ? { squint: 1, brow: 0.5 } : snz < 3 ? { brow: -1, smile: 0.25 } : {}, lift: snz < 0.6 && snz > 0 ? -0.2 : 0, jaw: snz < 0.5 ? -0.55 : -0.05 });
       boom2.position.copy(gSnout()).lerp(headP(prim), 0.55); boom2.userData.update(t);
       put(prim, KX + PRIM[0], PRIM[1], PRIM[2] + (t > vs('stars') - 0.3 ? 1.2 : 0), 0); const bite = t > vs('stars') - 0.6 && t < vs('stars') - 0.15;
       act(prim, t > vs('stars') - 0.2 ? 'beam' : snz < 0.4 ? 'surprise' : 'flat', { ...flinch(t, SNEEZE2 + 0.05, 1.5), armRx: -1.5 - (bite ? 0.5 : 0) }, 0.3);
@@ -266,7 +262,7 @@ window.renderAt = function (t) {
       else { C = cuW(prim, -0.3, { d: 5.0, ly: -0.6, zoom: 0.25 })((t - vs('stars')) / 1.5); fill = 3; T.S('stars', '★★★★★', null, vs('stars') + 0.1, { x: 540, y: 470, dur: 1.8, size: 96, color: '#ffd24a', rot: 0 }); }
       break; }
     case 11: { // golden afternoon: happy line, white chimney smoke, Gerald in a chef's hat at the door, Bramble (charred hat) proud
-      crowdLine(t, 0.4); gAt(v3(-2.8, 0, BFRONT + 2.2), 1.2); gHat.visible = true; free(loafHand); loafHand.visible = true; GJ.updateMatrixWorld(true); loafHand.position.copy(GJ.localToWorld(v3(0, 0.6, 0.05))); loafHand.rotation.set(0, 1.2, 0); loafHand.scale.setScalar(1.6);
+      crowdLine(t, 0.4); gAt(v3(-2.8, 0, BFRONT + 2.2), 1.2); gHat.visible = true; free(loafHand); loafHand.visible = true; GJ.updateMatrixWorld(true); loafHand.position.copy(GJ.localToWorld(v3(0, -0.12, 0.72))); loafHand.rotation.set(0, 1.2, 0); loafHand.scale.setScalar(1.6);
       put(bramble, 1.4, BFRONT + 2.6, -0.3, 0); act(bramble, t > vs('stay') ? 'grin' : 'smug', { armLx: -1.2, armLz: 0.9, armRx: -1.2, armRz: -0.9, ...LA(bramble, gHead()) }, 0.3);
       put(poppy, 0.0, BFRONT + 3.6, 0.1, 0); act(poppy, 'laugh', { armLx: -2.4, armRx: -2.4 }, 0.8);
       if (t < vs('stay') - 0.1) C = { ...glide(v3(8, 8.5, 13), v3(3.5, 4.2, 10.5), v3(0, 3.8, -14), v3(-0.6, 2.6, BFRONT + 1.8), 50)((t - sc.start) / (vs('stay') - sc.start)), raw: true };
@@ -281,6 +277,7 @@ window.renderAt = function (t) {
   }
   // the new sign as a 2D card (lesson 14: readable text = HTML overlay)
   const card = document.getElementById('helpCard'); const cardOn = t > vs('stay') + 1.3; card.style.opacity = cardOn ? 1 : 0; card.style.transform = `translate(-50%, 0) rotate(-3deg) scale(${cardOn ? 1 + 0.25 * Math.exp(-(t - vs('stay') - 1.3) * 10) : 1})`;
+  if (window.CAMOVR) C = window.CAMOVR(t, C, v3);   /* stills only: custom camera for a showcase picture */
   const r = T.finish(t, C, { mood, inside, night: 0, camFill: fill, kin, kinT0: vs('question'), HL, shake, kinColors: ['#fff', '#ffd24a', '#fff', '#fff', '#ff7a2a'] }); cut.update(t); return r;
 };
 window.__THREE = THREE; window.__scene = scene; window.DURATION = TL.duration; window.READY = true;

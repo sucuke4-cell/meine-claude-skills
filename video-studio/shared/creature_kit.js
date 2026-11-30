@@ -237,3 +237,83 @@ export function troll(o = {}) { const S = o.scale ?? 1.6, seed = o.seed ?? 1, g 
     else { legs.forEach(l => l.rotation.x = 0); arms.forEach((a, i) => a.a.rotation.x = Math.sin(t * 1.1 + i) * 0.06); body.position.y = 1.25 * S + Math.sin(t * 1.3) * 0.015 * S; body.rotation.set(0, 0, 0); }
     jaw.rotation.x = mode === 'roar' ? 0.4 * k : jaw.rotation.x * 0.9; head.rotation.y = Math.sin(t * 0.5 + seed) * 0.15; };
   g.userData.update(0); return g; }
+
+// ======================= CUTE DRAGON (dragon1 v2, from the user's ChatGPT reference sheet) =======================
+// Chibi proportions: big round head (≈ body size), short rounded snout with nostrils, big green eyes with lids + shine,
+// brown brows, wide smile + jaw that opens (mouth + tongue inside), cream horns, small back spikes, stubby legs with cream claws,
+// small bat wings, spiky tail, yellow belly with plates. Options: apron, hat ('chef'), colours. Front = +z, head local: +z = snout, +y = up.
+// userData: head, neck (tilt: rotation.x < 0 lifts the chin), jaw (rotation.x > 0 opens), hat, snoutTip / headTop (head-local Vector3),
+//           setFace({ blink 0..1, squint 0..1, brow -1 (worried) .. 1 (angry), smile 0..1 }), update(t, pos, yaw, dist, mode, k)
+export function cuteDragon(o = {}) { const S = o.scale ?? 1, g = new THREE.Group(), seed = o.seed ?? 3;
+  const skinC = o.color ?? 0xf08a2a, bellyC = o.belly ?? 0xf6c45a, hornC = 0xf0dcb0, browC = 0x7a4420;
+  const skin = new THREE.MeshStandardMaterial({ color: 0xffffff, map: softScaleTex(skinC, seed), roughness: 0.5 }), muzzle = new THREE.MeshStandardMaterial({ color: 0xffffff, map: softScaleTex(o.muzzle ?? 0xf7a547, seed + 1), roughness: 0.5 }), belly = M(bellyC, { roughness: 0.55 }), horn = M(hornC, { roughness: 0.45 });
+  const root = grp(g); root.scale.setScalar(S);
+  // body + belly
+  const body = grp(root, 0, 0, 0); sph(0.72, skin, body, 0, 0.95, -0.15, 1, 0.92, 1.25, 28); sph(0.5, belly, body, 0, 1.0, 0.42, 1, 1.25, 0.72, 24);
+  for (let i = 0; i < 5; i++) { const b = new THREE.Mesh(new THREE.TorusGeometry(0.42 - Math.abs(i - 2) * 0.04, 0.012, 6, 24, Math.PI), M(new THREE.Color(bellyC).multiplyScalar(0.85).getHex())); b.position.set(0, 0.62 + i * 0.17, 0.7 - Math.abs(i - 2) * 0.02); b.rotation.set(0, 0, Math.PI); b.scale.set(1, 0.5, 1); b.rotation.x = -0.25; body.add(b); }
+  // neck
+  const neckBase = grp(root, 0, 1.35, 0.32); sph(0.36, skin, neckBase, 0, 0.25, 0, 1, 1.3, 0.95, 20); sph(0.26, belly, neckBase, 0, 0.22, 0.18, 1, 1.35, 0.7, 18);
+  const neck = grp(neckBase, 0, 0.55, 0.05);
+  // head
+  const head = grp(neck, 0, 0.42, 0.08); sph(0.62, skin, head, 0, 0, 0, 1.05, 0.95, 0.95, 32);
+  sph(0.44, muzzle, head, 0, -0.2, 0.42, 0.98, 0.7, 0.85, 26);                               // snout (upper)
+  for (const s of [-1, 1]) { sph(0.045, M(0x6a2a10), head, s * 0.13, -0.08, 0.78, 1, 0.8, 0.6, 10); sph(0.2, muzzle, head, s * 0.36, -0.18, 0.3, 1, 0.9, 1, 16); }   // nostrils, cheeks
+  const inner = sph(0.3, M(0x6a1020, { roughness: 0.8 }), head, 0, -0.45, 0.5, 1.0, 0.3, 0.75, 18);   // mouth inside: grows with the jaw opening (onBeforeRender reads jaw.rotation.x)
+  const tongue = sph(0.15, M(0xe86a7a, { roughness: 0.6 }), head, 0, -0.5, 0.6, 1, 0.3, 0.9, 14);
+  const smileCurve = new THREE.CatmullRomCurve3([[-0.42, -0.16, 0.46], [-0.3, -0.3, 0.66], [0, -0.37, 0.79], [0.3, -0.3, 0.66], [0.42, -0.16, 0.46]].map(p => new THREE.Vector3(...p)));
+  const smile = new THREE.Mesh(new THREE.TubeGeometry(smileCurve, 30, 0.026, 6), M(0x5a2a12)); head.add(smile);
+  const jaw = grp(head, 0, -0.3, 0.15); sph(0.36, belly, jaw, 0, -0.08, 0.3, 1.05, 0.45, 0.85, 22);   // chin
+  const openK = () => Math.max(0, Math.min(1, jaw.rotation.x / 0.45));
+  inner.onBeforeRender = () => { const k = openK(); inner.scale.y = 0.05 + 1.15 * k; inner.position.y = -0.4 - 0.1 * k; };
+  tongue.onBeforeRender = () => { const k = openK(); tongue.scale.y = 0.3 + 0.4 * k; tongue.position.y = -0.46 - 0.14 * k; };
+  // eyes: white, green iris, pupil, shine; lids (skin) close from the top; brows
+  const lids = [], brows = [];
+  for (const s of [-1, 1]) { const e = grp(head, s * 0.25, 0.1, 0.46); e.rotation.y = s * 0.28;
+    sph(0.17, M(0xffffff, { roughness: 0.2 }), e, 0, 0, 0, 1, 1.12, 0.75, 22);
+    const iris = new THREE.Mesh(new THREE.CircleGeometry(0.105, 24), M(0x3a9a3a, { roughness: 0.3 })); iris.position.z = 0.13; e.add(iris);
+    const pup = new THREE.Mesh(new THREE.CircleGeometry(0.055, 20), M(0x0a0a0a)); pup.position.z = 0.132; e.add(pup);
+    const sh = new THREE.Mesh(new THREE.CircleGeometry(0.03, 12), new THREE.MeshBasicMaterial({ color: 0xffffff })); sh.position.set(0.03 * s, 0.04, 0.134); e.add(sh);
+    const lid = new THREE.Mesh(new THREE.SphereGeometry(0.182, 22, 12, 0, Math.PI * 2, 0, Math.PI / 2), skin); lid.scale.set(1, 1.12, 0.8); e.add(lid); lids.push(lid);
+    const br = new THREE.Mesh(new THREE.CapsuleGeometry(0.03, 0.2, 4, 8), M(browC)); br.rotation.z = Math.PI / 2; br.position.set(0, 0.26, 0.06); e.add(br); brows.push(br); }
+  // horns + head spikes
+  for (const s of [-1, 1]) { const h = grp(head, s * 0.38, 0.42, -0.15); h.rotation.set(-0.35, 0, -s * 0.45); taper(0.1, 0.03, 0.32, horn, h, 12); }
+  for (let i = 0; i < 3; i++) { const sp = new THREE.Mesh(new THREE.ConeGeometry(0.07, 0.17, 8), skin); sp.position.set(0, 0.38 - i * 0.28, -0.58 + i * 0.03); sp.rotation.x = -1.2 - i * 0.3; head.add(sp); }
+  // back spikes + wings
+  for (let i = 0; i < 4; i++) { const sp = new THREE.Mesh(new THREE.ConeGeometry(0.09, 0.2, 8), skin); sp.position.set(0, 1.58 - i * 0.12, -0.25 - i * 0.28); sp.rotation.x = -0.6; root.add(sp); }
+  const memM = M(o.wing ?? 0xf6a84a, { side: THREE.DoubleSide, roughness: 0.6 });
+  const wings = [-1, 1].map(s => { const w = grp(root, s * 0.42, 1.5, -0.2); const sh = new THREE.Shape(); sh.moveTo(0, 0); sh.lineTo(s * 0.55, 0.45); sh.lineTo(s * 0.95, 0.2);
+    sh.quadraticCurveTo(s * 0.78, 0.02, s * 0.72, -0.28); sh.quadraticCurveTo(s * 0.52, -0.12, s * 0.4, -0.38); sh.quadraticCurveTo(s * 0.22, -0.18, 0, -0.25); sh.lineTo(0, 0);
+    const m = new THREE.Mesh(new THREE.ShapeGeometry(sh, 10), memM); m.rotation.y = s * -0.5; w.add(m);
+    const bone = new THREE.Mesh(new THREE.CapsuleGeometry(0.035, 0.6, 4, 8), skin); bone.position.set(s * 0.26, 0.22, 0); bone.rotation.z = -s * 0.9; m.add(bone); return w; });
+  // legs: stubby with cream claws
+  const legs = [[-0.36, 0.42, 0.24], [0.36, 0.42, 0.24], [-0.48, -0.55, 0.3], [0.48, -0.55, 0.3]].map(([x, z, r]) => { const p = grp(root, x, 0.62, z); const l = sph(r, skin, p, 0, -0.2, 0, 1, 1.5, 1.1, 18);
+    sph(0.2, skin, p, 0, -0.55, 0.06, 1.1, 0.55, 1.35, 16); for (const c of [-1, 0, 1]) sph(0.05, horn, p, c * 0.09, -0.6, 0.3, 1, 0.8, 1, 10); return p; });
+  // tail
+  const tail = grp(root, 0, 0.75, -1.0); const tj = []; let par = tail;
+  for (let i = 0; i < 6; i++) { const j = grp(par, 0, -0.04, i ? -0.26 : 0); sph(0.3 - i * 0.042, skin, j, 0, 0, 0, 1, 0.9, 1.2, 16); const sp = new THREE.Mesh(new THREE.ConeGeometry(0.06 - i * 0.006, 0.15, 8), skin); sp.position.set(0, 0.26 - i * 0.035, 0); sp.rotation.x = -0.5; j.add(sp); tj.push(j); par = j; }
+  const tip = new THREE.Mesh(new THREE.ConeGeometry(0.14, 0.3, 4), skin); tip.rotation.x = -Math.PI / 2; tip.scale.y = 0.4; tip.position.z = -0.25; par.add(tip);
+  // apron + chef hat
+  if (o.apron !== false) { const ap = new THREE.Mesh(new THREE.CylinderGeometry(0.8, 0.86, 0.78, 28, 1, true, -0.8, 1.6), M(0xf6f0e2, { side: THREE.DoubleSide, roughness: 0.9 })); ap.position.set(0, 0.92, 0.02); body.add(ap);
+    const strap = new THREE.Mesh(new THREE.TorusGeometry(0.33, 0.025, 6, 24), M(0xf6f0e2)); strap.position.set(0, 0.25, 0.05); strap.rotation.x = Math.PI / 2 - 0.3; neckBase.add(strap);
+    const pocket = new THREE.Mesh(new THREE.PlaneGeometry(0.3, 0.2), M(0xe8e0cc, { side: THREE.DoubleSide })); pocket.position.set(0, 0.8, 0.885); body.add(pocket); }
+  const hat = grp(head, 0, 0.5, -0.05); { const hm = M(0xf8f2e6, { roughness: 0.9 }); const band = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.42, 0.34, 28), hm); band.position.y = 0.12; hat.add(band);
+    sph(0.36, hm, hat, 0, 0.5, 0, 1, 0.8, 1, 18); for (let i = 0; i < 7; i++) { const a = i / 7 * Math.PI * 2; sph(0.24, hm, hat, Math.cos(a) * 0.3, 0.42, Math.sin(a) * 0.3, 1, 0.9, 1, 14); } }
+  hat.visible = o.hat === 'chef';
+  shadow(g);
+  let face = { blink: 0, squint: 0, brow: 0, smile: 1 };
+  const setFace = f => { face = { ...face, ...f }; const close = Math.max(face.blink, face.squint);
+    lids.forEach(l => { l.rotation.x = -1.7 + close * 2.35; }); brows.forEach((b, i) => { const s = i ? 1 : -1; b.rotation.z = Math.PI / 2 + s * face.brow * 0.35; b.position.y = 0.26 - face.squint * 0.05 + (face.brow < 0 ? -face.brow * 0.04 : 0); });
+    smile.scale.set(1, 0.6 + 0.4 * face.smile, 1); };
+  g.userData = { head, neck, jaw, hat, setFace, snoutTip: new THREE.Vector3(0, -0.22, 0.86), headTop: new THREE.Vector3(0, 0.62, 0), scale: S };
+  g.userData.update = (t, pos, yaw, dist = 0, mode = 'stand', k = 1) => { if (pos) g.position.copy(pos); if (yaw != null) g.rotation.y = yaw;
+    body.position.y = Math.sin(t * 2.2) * 0.012; neckBase.rotation.x = Math.sin(t * 1.1 + 1) * 0.03;
+    wings.forEach((w, i) => { const s = i ? 1 : -1; w.rotation.z = s * (0.15 + Math.sin(t * 2 + i) * 0.06); w.rotation.y = s * 0.3; });
+    tj.forEach((j, i) => { j.rotation.y = Math.sin(t * 2.2 - i * 0.6 + seed) * 0.12; j.rotation.x = 0.06; });
+    legs.forEach((l, i) => { l.rotation.x = mode === 'walk' ? Math.sin(dist * 3 + [0, Math.PI, Math.PI, 0][i]) * 0.45 : 0; });
+    const bl = ((t + seed * 0.7) % 3.7) < 0.14 ? 1 : 0; setFace({ blink: bl }); jaw.rotation.x = 0; };
+  setFace({}); g.userData.update(0); return g; }
+
+// soft, small scales (cuteDragon): the base colour with faint lighter arcs — reads as smooth skin from afar, scaly up close
+function softScaleTex(color, seed) { const r = rng(seed), c = new THREE.Color(color); const t = canvasTex(256, 256, (g, w, h) => { g.fillStyle = '#' + c.getHexString(); g.fillRect(0, 0, w, h);
+  for (let row = 0; row < 22; row++) for (let i = 0; i < 23; i++) { const x = i * 12 + (row % 2) * 6, y = row * 12; g.strokeStyle = `rgba(${r() < 0.5 ? '120,40,0' : '255,220,160'},0.16)`; g.lineWidth = 1.5; g.beginPath(); g.arc(x, y, 6, 0.1, Math.PI - 0.1); g.stroke(); } });
+  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(4, 4); return t; }
