@@ -224,7 +224,7 @@ window.renderAt = function (t) {
       if (t < vs('glass')) { const u = clamp((t - sc.start) / (vs('glass') - sc.start)); const z = lerp(-11, -6.5, u), p = inP(0, 0, z); put(tamsin, p.x, p.z, 0, 0); act(tamsin, 'worried', { ...walk(u * 4.5, 2.4 * tamsin.scale.x), armRx: -1.0, armRz: -0.3, headY: Math.sin(t * 3) * 0.5 }, 0.5); grip(tamsin, clicker, { kind: 'palm', size: 1.8 });
         C = { cam: inP(0.3, 3.3, 3).add(camBreath(t, 0.02)), look: inP(0, 2.0, -8), fov: 50, raw: true }; }
       else { const p = inP(0.2, 0, 3.2); put(tamsin, p.x, p.z, -Math.PI / 2 + 0.8, 0); act(tamsin, t > vs('where') - 0.2 ? 'scared' : 'worried', { ...HOLD, headY: -0.6 }, 0.4); grip(tamsin, clicker, { kind: 'palm', size: 1.8 }); setLayer(mother, 1);   // the mother has no reflection
-        if (t < vs('where') - 0.1) C = { ...push(inP(-0.6, 4.05, 2.75), inP(-RW, 2.45, 1.0), 50, 0.2)((t - vs('glass')) / 3.3), raw: true }; if (t > vs('glass') + 1.6) T.S('empty', 'EMPTY?', inP(-RW - 3.2, 2.1, 1.5), vs('glass') + 1.6, { size: 70, color: '#ff4a3a', dur: 1.8 });
+        if (t < vs('where') - 0.1) { C = { ...push(inP(-0.6, 4.05, 2.75), inP(-RW, 2.45, 1.0), 50, 0.2)((t - vs('glass')) / 3.3), raw: true }; if (t > vs('glass') + 1.6) T.S('empty', 'EMPTY?', inP(-RW - 3.2, 2.1, 1.5), vs('glass') + 1.6, { size: 70, color: '#ff4a3a', dur: 1.8 }); }
         else { C = cu(tamsin, { ang: 0.0, d: 5.0, ly: -0.6, up: 0.05, fov: 42, zoom: 0.25 })((t - vs('where')) / 1.2); C.raw = true; fill = 3; } }
       break; }
     case 6: { cabin(false); const p = inP(0.9, 0, 0.8); put(tamsin, p.x, p.z, -Math.PI / 2 + 0.3, 0); act(tamsin, 'scared', HOLD, 0.4); grip(tamsin, clicker, { kind: 'palm', size: 1.8 });

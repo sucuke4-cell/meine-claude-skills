@@ -31,6 +31,16 @@ console.log('DETERMINISM (same moment, two workers, different render order)');
 await grab(B, dur * 0.5); // B renders something else first, like a real worker
 for (const t of times) { const a = await grab(A, t), b = await grab(B, t); let d = 0; for (let i = 0; i < a.length; i += 4) d += Math.abs(a[i] - b[i]) + Math.abs(a[i + 1] - b[i + 1]) + Math.abs(a[i + 2] - b[i + 2]); const m = d / (a.length / 4 * 3);
   if (m > 0.8) warn(`t=${t.toFixed(2)}s differs between workers (mean diff ${m.toFixed(2)}) → flicker. Look for state kept between frames, random numbers, or order-dependent code.`); else note(`t=${t.toFixed(2)}s identical (diff ${m.toFixed(2)})`); }
+// SMOKE TEST (aboard_full lesson: a branch without a camera crashed the render at 25.8 s, 13 min in):
+// call renderAt around every scene cut and every voice line (start, middle, end) and report exceptions — cheap, catches crashes before the full render
+{ const tl = await A.evaluate(async () => { try { return await (await fetch('./timeline.json')).json(); } catch { return null; } });
+  const ts = new Set(); if (tl) { for (const s of tl.scenes || []) [s.start + 0.02, (s.start + s.end) / 2, s.end - 0.04].forEach(x => ts.add(+x.toFixed(2)));
+    for (const v of Object.values(tl.vo || {})) [v.start - 0.12, v.start + 0.03, v.start + v.dur / 2, v.start + v.dur + 0.05].forEach(x => ts.add(+x.toFixed(2))); }
+  for (let x = 0; x < dur; x += 1) ts.add(+x.toFixed(2));
+  const list = [...ts].filter(x => x >= 0 && x < dur).sort((a, b) => a - b); let bad = 0;
+  console.log(`SMOKE TEST (${list.length} moments)`);
+  for (const t of list) { const err = await A.evaluate(t => { try { window.renderAt(t); return null; } catch (e) { return String(e && e.message || e); } }, t); if (err) { bad++; if (bad <= 8) warn(`renderAt(${t}) throws: ${err}`); } }
+  if (!bad) note('every scene and voice line renders without an error'); }
 console.log('AUDIT (scene at t=' + (dur * 0.3).toFixed(1) + 's)');
 const audit = await A.evaluate(async (t) => { window.renderAt(t); const out = []; const THREE = await import('three'); const scene = window.__scene; if (!scene) return ['(expose the scene as window.__scene in scene.js to audit geometry)'];
   scene.updateMatrixWorld(); const boxes = []; const v = new THREE.Vector3();

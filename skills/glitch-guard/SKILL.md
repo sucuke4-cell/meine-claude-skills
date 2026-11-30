@@ -93,3 +93,8 @@ Before using a new building, Blender prop or effect in a video, render a **3-ang
 - `shared/pick.mjs <ep> <t> x,y` tells which mesh is under a screen point (needs `window.__THREE = THREE` in scene.js) — use it instead of guessing what blocks a shot.
 
 **Skill-file lesson (marketplace warning, 2026-11-29):** a SKILL.md `description` longer than 1024 characters makes the marketplace show "1 mit Warnungen" (move-library had 1087). Keep every description ≤ 900 characters; put lists into the body.
+
+## Smoke test before every full render (aboard_full, 2026-11-30)
+A shot branch that never set the camera crashed the render 13 minutes in, at 25.8 s. The cause was `if (a) C = …; if (b) T.S(…); else {…}`: the `else` belonged to the second `if`. glitch_check.mjs now has a **SMOKE TEST**. It calls `renderAt` around every scene cut, at the start, middle and end of every voice line, and once per second, and lists every exception. Rules:
+- After a one-line `if (…) C = …;` never add a second statement on the same line. Use braces: `if (…) { C = …; extra(); } else { … }`.
+- Every branch of a shot switch must set `C`.
