@@ -2,11 +2,18 @@
 // Lesson: in portrait the horizontal view is only ~56 % of the vertical one, so hand-placed cameras cut heads, feet and wings.
 //   frameOn(objects, { dir: angle around Y (0 = from +z) | Vector3, elev: 0.25, fov: 50, pad: 1.15, aspect: 9/16, lookY: 0.5, safeTop: 0.12, safeBottom: 0.18 })
 //   → { cam, look, fov, raw: true }  — every object fits inside the frame (with room for the caption at the bottom and the title at the top)
+//   creatures with wings are framed by corePoints() automatically (o.core:false for a wings-spread shot)
 //   frameShot(objects, o)(u) → same, with an optional slow push-in (o.push 0..0.3) for storyTools-style shot functions
 import * as THREE from 'three';
 const _b = new THREE.Box3(), _t = new THREE.Box3();
 export function boxOf(objects) { _b.makeEmpty(); for (const o of [].concat(objects)) { if (!o) continue; if (o.isVector3) { _b.expandByPoint(o); continue; } o.updateMatrixWorld(true); _t.setFromObject(o, true); if (!_t.isEmpty()) _b.union(_t); } return _b.clone(); }
-export function frameOn(objects, o = {}) { const box = boxOf(objects); if (box.isEmpty()) return null;
+// corePoints(obj): a winged creature (has userData.head + body + wings, e.g. westernDragon) is framed by feet / body / head,
+// NOT by wing tips + tail (~18 m box → the dragon came out tiny; lesson dragonegg1). Everything else is returned unchanged.
+const _w = () => new THREE.Vector3();
+export function corePoints(obj) { const u = obj && !obj.isVector3 && obj.userData; if (!u || !u.head || !u.body || !(u.wings || u.frameCore)) return [obj];
+  obj.updateMatrixWorld(true); return [obj.getWorldPosition(_w()), u.head.getWorldPosition(_w()), u.body.getWorldPosition(_w()), ...(u.seat && u.seat.isObject3D ? [u.seat.getWorldPosition(_w())] : [])]; }
+export function frameOn(objects, o = {}) { if (o.core !== false) objects = [].concat(objects).flatMap(corePoints);   // o.core:false → whole model incl. wings
+  const box = boxOf(objects); if (box.isEmpty()) return null;
   const fov = o.fov ?? 50, aspect = o.aspect ?? 9 / 16, pad = o.pad ?? 1.15, elev = o.elev ?? 0.25, safeT = o.safeTop ?? 0.12, safeB = o.safeBottom ?? 0.18;
   const c = box.getCenter(new THREE.Vector3()), size = box.getSize(new THREE.Vector3());
   const dir = o.dir && o.dir.isVector3 ? o.dir.clone().setY(0).normalize() : new THREE.Vector3(Math.sin(o.dir ?? 0), 0, Math.cos(o.dir ?? 0));

@@ -218,3 +218,9 @@ The japan stories (kappa1/shop1/kumo1) were built with a new kit and forgot the 
 - A prop that one scene grips (parented to a hand) and another scene places in the world must be re-parented to the scene first (`free()`), because frames render out of order.
 - Jokes for "humor: strong": rule of three with an absurd 3rd item, a deadpan one-word reply ("No."), a running gag that pays off on the 2nd time (sneeze 1 burns the hat, sneeze 2 turns the clipboard into a croissant), a visual gag sticker on each joke beat, and a sign card at the end.
 - `skill_gate.py` now also counts timberHouse / marketStall / treeWall as background set dressing.
+
+## Lessons from dragonegg1 (2026-11-30, fixed in the tools afterwards — video not re-rendered)
+- **Contrast lives in the light, not the encode.** setupStage now builds the light rig with `punch: 0.45` (light_kit `rig.punch`: key + rim up, fill/hemi down); override with `setupStage(TL, { punch: 0.3 })` for soft scenes. Day sky top ≥ `#6aa6ee` (mood-skies rule 5). eq/curves in the grade made the measure worse.
+- **`./build.sh <ep> --preview` now runs `hook_check.py` + `contrast_check.py`** (per-scene contrast with a reason: "no highlights" vs "shadows lifted"). Fix both before the full render.
+- **Dragons/winged creatures:** `frameOn` frames them by core points automatically (auto-frame).
+- **Hook:** a cut or crash zoom inside the first 1.8 s even if scene 1 is longer (hook-lab rule 5).

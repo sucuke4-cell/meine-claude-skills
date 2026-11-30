@@ -17,7 +17,7 @@ export const MOODS = {
   storm: { key: 0xdce6f0, keyI: 1.3, fill: 0x8a98b0, fillI: 0.6, rim: 0xc8dcff, rimI: 2.6, hemiSky: 0x9aa8bc, hemiGround: 0x30343c, hemiI: 0.9, edge: 0xd0e0ff, edgeI: 0.65 },
 };
 
-// lightRig(scene, {mood, shadowSize}) → rig.update(camera, subject: Vector3, mood?, k?) every frame.
+// lightRig(scene, {mood, shadowSize, punch}) — punch 0..1 = deeper shadows (contrast) on every mood → rig.update(camera, subject: Vector3, mood?, k?) every frame.
 // The key comes from the side/above the camera (45° off), the fill from the other side, the rim from BEHIND the subject.
 export function lightRig(scene, o = {}) {
   const hemi = new THREE.HemisphereLight(0xffffff, 0x404040, 1); scene.add(hemi);
@@ -43,6 +43,12 @@ export function lightRig(scene, o = {}) {
     fill.position.copy(subject).addScaledVector(_f, -16).addScaledVector(_s, -18).add(new THREE.Vector3(0, 6, 0)); fill.target.position.copy(subject);
     rim.position.copy(subject).addScaledVector(_f, 22).addScaledVector(_s, -6).add(new THREE.Vector3(0, 14, 0)); rim.target.position.copy(subject);
   };
+  // rig.punch(k = 0.5): deeper shadows IN THE SCENE (lesson dragonegg1: qa.py 'flat contrast 101 < 110'; eq/curves in the encode
+  // made it worse). Tested on dragonegg1 stills: shadows were already dark, HIGHLIGHTS were missing — so it mostly lifts key + rim
+  // and lowers fill/hemi a little. setupStage uses punch 0.45 by default. Call after apply()/blend(), every frame.
+  // Typical: day scenes 0.5, golden 0.4, night 0.3 (night must stay readable — bright_check). Measure with contrast_check.py on the preview.
+  rig.punch = (k = 0.5) => { fill.intensity *= 1 - 0.4 * k; hemi.intensity *= 1 - 0.2 * k; key.intensity *= 1 + 0.8 * k; rim.intensity *= 1 + 0.4 * k; };
+  if (o.punch) { const ap = rig.apply; rig.apply = m => { ap(m); rig.punch(o.punch); }; }   // lightRig(scene, {punch: 0.5}) = always on
   rig.apply(rig.mood); return rig;
 }
 

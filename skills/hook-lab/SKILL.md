@@ -13,7 +13,7 @@ YouTube 28 days: 6,640 views, **59.2 % watched / 40.8 % swiped**. Best: "The Pia
 2. **The strange rule is on screen as big text on frame 0** and spoken from 0.0–0.3 s.
 3. **Frame 0 is the most colourful, brightest image** of the video (hook_check compares it with the median) — dragon1 failed this (dark smoky street).
 4. **A face or creature is big by 1.5 s** (≥ 25 % of the frame height), looking at the camera or at the danger.
-5. **A cut or big move by 2 s.**
+5. **A cut or big move by 2 s.** dragonegg1 failed this: scene 1 was ONE 4.4 s shot. Plan it in scene.js: a `cuts()` change or a crash zoom at ≤ 1.8 s inside scene 1 (e.g. rule text on a wide shot 0–1.6 s → hard cut to the hero's face).
 
 ## Hook line formulas (pick 2, test both)
 - Rule + exception: "In Emberfall, every kid gets a dragon… except Otto."
@@ -28,6 +28,7 @@ Every 8–12 s: a new question, a reveal, a counter ("DAY 30"), a sticker joke o
 ## Check
 ```bash
 python3 shared/hook_check.py episodes/<ep> out/<ep>.mp4     # score /10 + fixes; build.sh runs it after the encode
+./build.sh episodes/<ep> --preview                          # since 2026-11-30 the PREVIEW already runs hook_check + contrast_check — fix the first 2 s there, not after the full render
 ```
 Test: write **2 hook variants** per video (ship-gate already asks for 3 hook lines); if a video stalls under 50 % watched, re-cut only the first 3 s with the other hook and repost the idea later.
 

@@ -24,7 +24,7 @@ export async function setupStage(TL, opt = {}) {
   scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.3;
   const camera = new THREE.PerspectiveCamera(55, W / H, 0.1, opt.far ?? 3000); scene.add(camera);
   const { composer, bloom, vignette } = setupComposer(renderer, scene, camera, W, H, { contrast: opt.contrast ?? 0.24, vibrance: opt.vibrance ?? 0.42 });
-  const style = addStylePass(composer, W, H); const rig = lightRig(scene, { mood: opt.mood || 'bright', shadowSize: opt.shadowSize ?? 26 }); initHUD();
+  const style = addStylePass(composer, W, H); const rig = lightRig(scene, { mood: opt.mood || 'bright', shadowSize: opt.shadowSize ?? 26, punch: opt.punch ?? 0.45 }); initHUD();   // punch: deeper shadows = contrast in the light, not the grade (lesson dragonegg1)
   const loader = new GLTFLoader();
   const glb = async (n, s = 1.8) => { const g = (await loader.loadAsync(`./models/${n}.glb`)).scene; g.scale.setScalar(s); g.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } }); return g; };
   // lip-sync data (skill: lip-sync) — written by shared/visemes.py; optional

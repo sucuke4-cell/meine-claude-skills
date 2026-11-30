@@ -17,13 +17,15 @@ Root cause found with `pick.mjs`: the green wall behind the witch's hut was (1) 
 2. **Every exterior has a real backdrop at 3 distances:** near = props/hero set, middle = `treeWall` (2–3 rows of real trees, 1–3 m outside the clearing, gap where paths/cameras go), far = `horizonRing` (forest/hills/mountains silhouettes, fog-tinted per layer). A low camera must see trees/houses/hills against a detailed sky — never a flat colour.
 3. **Two locations in one scene file:** turn off `makeWorld({hills:false})` on the neighbour or move it ≥ 6× its radius away — its horizon hills will invade the other set. Use a `horizonRing` per location instead.
 4. **Big single-colour surfaces get texture:** roofs (`TEX.roofTiles`), trees (jagged needle tiers, not smooth cones), ground (cobble/forest floor). A flat-coloured large mesh in a close shot reads as "nothing".
-5. **Day skies too:** big `cumulus()` clouds (prop_kit), warm sun glow at golden hour, tinted clouds for emotional beats.
-6. **Debug the background, don't guess:** `node shared/pick.mjs <ep> <t> x,y` names the mesh under any screen point (Points/sprites skipped).
+5. **9:16 sky = 40 % of the frame — keep it LIGHT enough** (lesson dragonegg1, contrast_check): top colour `#3a7ad8` rendered as deep dark blue and the whole frame had no highlights (90 % luma 75–100 → qa "flat contrast 100"). Day sky top ≥ `#6aa6ee`, bottom warm/pale (`#ffe2c4`); night: moon + lit windows/lanterns in frame give the highlights. Tested: lighter sky + `rig.punch` raised the contrast spread by +12 … +27 per shot without overexposing.
+6. **Day skies too:** big `cumulus()` clouds (prop_kit), warm sun glow at golden hour, tinted clouds for emotional beats.
+7. **Debug the background, don't guess:** `node shared/pick.mjs <ep> <t> x,y` names the mesh under any screen point (Points/sprites skipped).
 
 ## Checklist (every exterior)
 - [ ] Night: moon/stars visible in at least the establishing shot; day: clouds.
 - [ ] Middle distance: tree wall / houses / fences, no bare plane.
 - [ ] Far: horizon ring, nothing from a neighbouring set invading.
 - [ ] Low-angle shots checked: no flat green or flat sky filling > 30 % of the frame.
+- [ ] `contrast_check.py` on the preview: every scene ≥ 110; "no highlights" → lighter sky / lit windows / moon.
 
 Related: `creature-craft` (readable darkness, bright_check.py), `object-craft`, `big-worlds`, `living-worlds`, `fine-details`.

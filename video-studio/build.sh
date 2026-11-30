@@ -25,7 +25,7 @@ ffmpeg -v error -f lavfi -i color=c=gray:s=64x64:d=0.1 -vf "$GRADE" -f null - ||
 ffmpeg -loglevel error -y -framerate $FPS -i "$EP/frames/f%05d.jpg" -i "$EP/audio/final.wav" -vf "$GRADE" \
   -c:v libx264 -preset slow -crf 22 -maxrate 8M -bufsize 16M -pix_fmt yuv420p -profile:v high -movflags +faststart -r 30 \
   -c:a aac -b:a 192k -shortest "$OUT"
-if [ "$MODE" = "--preview" ]; then echo "Preview: $OUT"; exit 0; fi
+if [ "$MODE" = "--preview" ]; then python3 shared/hook_check.py "$EP" "$OUT" || true; python3 shared/contrast_check.py "$EP" "$OUT" || true; echo "Preview: $OUT  (fix hook + flat scenes NOW, before the full render)"; exit 0; fi
 python3 shared/qa.py "$OUT" || echo "QA found problems (see above)"
 python3 shared/background_check.py "$OUT" || true
 python3 shared/hook_check.py "$EP" "$OUT" || true   # hook-lab: the first 3 seconds   # empty backgrounds? (mood-skies / big-worlds / living-worlds)

@@ -17,6 +17,7 @@ C = frameShot([otto], { dir: -0.2, push: 0.15 })(u);                       // wi
 - Portrait: horizontal view ≈ 56 % of the vertical one — frameOn computes both and takes the larger distance.
 - Keeps the subject between the title zone (top 12 %) and the caption zone (bottom 18 %).
 - `pad` 1.1 = tight, 1.5 = room around, 2+ = wide.
+- **Winged creatures are framed by their core automatically** (`corePoints`: feet + body + head + saddle, not wing tips + tail). A grown westernDragon: 7.8 m camera distance instead of 18.9 m → the dragon is ~2.4× bigger in frame. Wings-spread hero shot on purpose: `frameOn([d], { core: false })`. The local `dp()` helper of dragonegg1 is no longer needed.
 
 ## 2. New models: `shared/model_check.mjs`
 ```bash
