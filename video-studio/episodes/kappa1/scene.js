@@ -120,7 +120,7 @@ window.renderAt = function (t) {
       renAt(rz, Math.PI, 'scared', { ...flinch(t, vs('drag') + 0.1), armLx: drag > 0 ? -2.2 : -0.4, armRx: drag > 0 ? -2.0 : -1.2, bodyX: -0.3 * drag }); renHold();
       if (t < vs('rude') - 0.1) { C = cu(ren, { ang: 0.1, d: 5.0, ly: -0.6, up: 0.05, fov: 42, zoom: 0.2 })(0.5); C.raw = true; fill = 3; }
       else if (t < vs('drag') - 0.1) { C = kcu({ x: -0.5, d: 3.0, fov: 38 }); fill = 3; }
-      else C = { cam: v3(3.8, 2.0, 1.8).add(camBreath(t, 0.02)), look: v3(0.2, 0.6, -1.6), fov: 52, raw: true };
+      else C = { cam: v3(2.6, 2.3, 4.2).add(camBreath(t, 0.02)), look: v3(0.1, 0.7, -2.0), fov: 50, raw: true };
       break; }
     case 7: { // cucumber throw + munch, still pulling: knees, then waist
       const deeper = E.inOut(clamp((t - vs('knees')) / 1.8)), rz = lerp(-0.4, -1.9, deeper);
@@ -138,10 +138,10 @@ window.renderAt = function (t) {
       C = { cam: v3(5.2, 1.6, -2.4).add(camBreath(t, 0.02)), look: v3(0.2, 0.8, -2.6), fov: 50, raw: true }; break; }
     case 9: { // the kappa must bow back — the dish spills
       const b = E.inOut(clamp((t - vs('mustbow') - 0.3) / 0.5)), dish = 1 - clamp((t - vs('mustbow') - 0.7) / 0.4);
-      kapAt(-1.15, { bow: b, dish, glow: 0.2, munch: T.talking('K') ? 0.5 : 0 }); SPILL.userData.update(t);
+      kapAt(-1.15, { bow: b * 0.7, dish, glow: 0.2, munch: T.talking('K') ? 0.5 : 0 }); SPILL.userData.update(t);
       renAt(-1.9, Math.PI, 'surprise', { bodyX: 0.9 * (1 - clamp((t - vs('mustbow') - 1) / 0.5)), headX: 0.3, ...listen(t, 2) });
       if (t < vs('notagain') - 0.1) C = { cam: v3(5.2, 1.8, -2.4).add(camBreath(t, 0.02)), look: v3(0.1, 1.0, -2.8), fov: 50, raw: true };
-      else { ren.visible = false; C = { cam: v3(-1.4, 1.2, -0.9).add(camBreath(t, 0.015)), look: v3(0, 0.6, -3.1), fov: 44, raw: true }; fill = 3; }
+      else { ren.visible = false; C = { cam: v3(-3.4, 1.8, 0.2).add(camBreath(t, 0.015)), look: v3(0, 0.9, -3.0), fov: 40, raw: true }; fill = 3; }
       break; }
     case 10: { // soft as a noodle; Ren escapes up the ramp and runs home
       kapAt(-1.15, { limp: E.out(clamp((t - sc.start) / 0.8)), dish: 0, glow: 0 });
