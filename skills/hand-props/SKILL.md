@@ -26,3 +26,6 @@ handOver(t, tSwap, letter, avA, avB, { kind: 'pinch' });
 - **Pose the arm with move_kit:** carry, carryOverhead, eat, read, castSpell, throwIt, pickUp.
 - **Time grip changes to the move:** pickUp at d > 0.6, throwIt at d ≈ 0.45.
 - **Test:** `episodes/_hands`.
+
+## grip() makes the prop visible (shop1 lesson, 2026-11-30)
+`grip()` always sets `prop.visible = true`. To hide a held prop in a shot (a close-up where it would block the face), set `prop.visible = false` **after** the grip call, not before. Build props in real metres (a trash bag has a 0.2 m radius, not 0.35): grip scales them by HAND × avatar scale.

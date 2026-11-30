@@ -63,11 +63,11 @@ armchair.position.copy(inP(-4.2, 0, 2.4)); armchair.rotation.y = 0.6; scene.add(
 const lan = lanternYokai({ size: 2.2 }); lan.position.copy(inP(-1.2, 3.3, -1.5)); scene.add(lan);
 const umb = umbrellaYokai({ color: 0x2a5a9a }); scene.add(umb);
 const pot = teapotYokai({ size: 1.3 }); pot.position.copy(inP(2.6, 1.5, 0.6)); scene.add(pot);
-const chairFace = lanternYokai({ size: 1.0, color: 0x6a2a2a }); chairFace.userData.body.children[0].visible = false; chairFace.position.copy(inP(-4.2, 1.6, 2.4)).add(v3(-0.25, 0, 0.35)); chairFace.visible = false; scene.add(chairFace);
+const chairFace = lanternYokai({ size: 1.0, color: 0x6a2a2a }); chairFace.userData.body.children[0].visible = false; chairFace.position.copy(v3(0.8, 1.15, 0.78).applyAxisAngle(v3(0, 1, 0), 0.6).add(inP(-4.2, 0, 2.4))); chairFace.rotation.y = 0.6; chairFace.visible = false; scene.add(chairFace);
 const mk = (name, o) => { const a = makeBlockAvatar({ shoes: 0x2a2a2a, ...o }); a.name = name; a.userData.noBlock = true; a.add(contactShadow(1.7 / a.scale.x)); scene.add(a); rimShade(a); return a; };
 const mika = mk('Mika', { seed: 61, scale: 0.45, skin: 0xf2d0b0, shirt: 'puffer', color: 0xc83a4a, sleeve: 0xc83a4a, pants: 0x2a2a3a, boots: true, hair: { style: 'long', color: 0x1a1414 }, scarf: 0xf2e8d8, face: { lashes: true } });
 const dad = mk('Dad', { seed: 62, scale: 0.55, skin: 0xe8c0a0, shirt: 'jacket', color: 0x5a6a5a, sleeve: 0x5a6a5a, pants: 0x3a3a4a, hair: { style: 'slick', color: 0x2a2020 }, glasses: 'square', face: {} });
-const bag = new THREE.Mesh(new THREE.SphereGeometry(0.35, 14, 10), mat(0x111114, { roughness: 0.4 })); bag.scale.y = 1.2; scene.add(bag);
+const bag = new THREE.Mesh(new THREE.SphereGeometry(0.2, 14, 10), mat(0x111114, { roughness: 0.4 })); bag.scale.y = 1.2; scene.add(bag);
 const ALL = [mika, dad];
 const T = storyTools(stage, TL, { N: [], M: [mika], D: [dad] }); const { put, act, cu, headP, push, glide } = T;
 const HL = roleHL({ key: /hundred|100/i, red: /trash|junk|revenge/i, green: /thank/i, gold: /umbrella/i });
@@ -95,42 +95,42 @@ window.renderAt = function (t) {
   const shopShake = s => { if (s) scene.children.forEach(() => { }); };
   switch (sc.id) {
     case 1: { // hook: the wall clock and the lantern's eye opening in the dark shop
-      lampL.intensity = 6; C = t < 1.6 ? objCU(clock.position, { x: 0.3, y: 0.3, d: 2.4, ly: 0.3 }) : objCU(lan.position, { x: 0.3, d: 2.2, fov: 38 }); break; }
+      lampL.intensity = 6; fill = 0; C = t < 1.6 ? objCU(clock.position, { x: 0.3, y: 0.3, d: 2.4, ly: 0.3 }) : objCU(lan.position, { x: 0.4, d: 3.4, fov: 40 }); break; }
     case 2: { // exterior → Dad throws things into the bag, Mika protests
       if (t < vs('shop') + 2.1) { inside = false; snow.visible = true; updateAll([snow], t); C = { ...glide(v3(3, 2.5, 24), v3(2, 3, 16), v3(-6, 3, 0), v3(-8, 3.2, 0), 46)((t - sc.start) / 3.2), raw: true }; fill = 0; break; }
-      put(dad, IN.x + 0.8, IN.z - 1.6, -0.6, 0); act(dad, 'stern', { armRx: -1.2 + Math.sin(t * 5) * 0.3, ...lookAt(dad, inP(0.8, 1.2, -4.6)) }, 0.6); bag.visible = true; grip(dad, bag, { kind: 'hang', size: 1.1 });
+      put(dad, IN.x + 0.8, IN.z - 1.6, -0.6, 0); put(mika, IN.x - 1.6, IN.z + 0.6, 0.7, 0); act(dad, 'stern', { armRx: -1.2 + Math.sin(t * 5) * 0.3, ...lookAt(dad, t > vs('junk') - 0.2 ? headP(mika) : inP(0.8, 1.2, -4.6)) }, 0.6); grip(dad, bag, { kind: 'hang', size: 1.1 }); bag.visible = t < vs('junk') - 0.1;
       put(mika, IN.x - 1.6, IN.z + 0.6, 0.7, 0); act(mika, 'worried', { ...lookAt(mika, headP(dad)), armLx: -0.8, armRx: -0.8 }, 0.6);
       if (t < vs('junk') - 0.1) C = { cam: inP(4.5, 2.6, 4.6), look: inP(-0.5, 1.8, -1.2), fov: 50, raw: true };
-      else { C = cu(dad, { ang: 0.4, d: 5.0, ly: -0.6, up: 0.05, fov: 42, zoom: 0.2 })((t - vs('junk')) / 2); C.raw = true; }
+      else { mika.visible = false; C = cu(dad, { ang: 0.4, d: 5.0, ly: -0.6, up: 0.05, fov: 42, zoom: 0.2 })((t - vs('junk')) / 2); C.raw = true; }
       break; }
     case 3: { // midnight: the clock strikes; everything trembles
       put(dad, IN.x + 0.8, IN.z - 1.6, -0.6, 0); act(dad, 'surprise', { ...flinch(t, tMid) }, 0.5); put(mika, IN.x - 1.6, IN.z + 0.6, 0.7, 0); act(mika, 'scared', { ...flinch(t, tMid + 0.05), ...lookAt(mika, clock.position) }, 0.5); bag.visible = true; grip(dad, bag, { kind: 'hang', size: 1.1 });
-      if (t < tMid) C = objCU(clock.position, { x: 0.2, y: 0.4, d: 1.8, ly: 0.45, fov: 36 });
+      if (t < tMid) { fill = 0; lampL.intensity = 7; C = objCU(clock.position, { x: 0.3, y: 0.4, d: 2.6, ly: 0.4, fov: 40 }); }
       else C = { cam: inP(0, 3.0, 5.2).add(v3(Math.sin(t * 40) * shake, 0, 0)), look: inP(0, 1.8, -3), fov: 54, raw: true };
       break; }
     case 4: { // the lantern's eye and tongue; Mika's reaction
       put(mika, IN.x - 1.6, IN.z + 0.6, 0.4, 0); act(mika, 'scared', { ...lookAt(mika, lan.position), ...flinch(t, vs('lantern') + 1.4) }, 0.5);
-      C = t < vs('lantern') + 2.1 ? objCU(lan.position, { x: 0.2, d: 2.0, fov: 36 }) : { ...cu(mika, { ang: 0.5, d: 5.0, ly: -0.6, up: 0.05, fov: 42, zoom: 0.2 })(0.5), raw: true }; break; }
+      C = t < vs('lantern') + 2.1 ? objCU(lan.position, { x: 0.3, d: 3.2, fov: 40 }) : { ...cu(mika, { ang: 0.5, d: 5.0, ly: -0.6, up: 0.05, fov: 42, zoom: 0.2 })(0.5), raw: true }; break; }
     case 5: { // the umbrella hops off the shelf, then shouts
       put(mika, IN.x - 1.6, IN.z + 0.6, 0.4, 0); act(mika, 'surprise', lookAt(mika, umb.position.clone().add(v3(0, 1.5, 0))), 0.5);
       C = t < vs('hop') - 0.1 ? { cam: inP(-0.5, 2.4, 3.6), look: umb.position.clone().add(v3(0, 1.2, 0)), fov: 50, raw: true } : objCU(umb.position.clone().add(v3(0, 1.4, 0)), { x: 0.3, d: 2.6, fov: 40 }); break; }
     case 6: { // the teapot complains
       C = objCU(pot.position.clone().add(v3(0, 0.6, 0)), { x: -0.3, y: 0.2, d: 2.4, fov: 38 }); break; }
     case 7: { // doors slam, red shadows, the old things close in on Dad
-      put(dad, IN.x + 0.8, IN.z + 2.6, Math.PI, 0); const back = clamp((t - vs('revenge')) / 3); act(dad, 'scared', { ...flinch(t, vs('revenge') + 0.15), armLx: -1.2, armRx: -1.2, bodyX: -0.25 }, 0.6); bag.visible = true; grip(dad, bag, { kind: 'hang', size: 1.1 });
+      put(dad, IN.x + 0.8, IN.z + 2.6, Math.PI, 0); const back = clamp((t - vs('revenge')) / 3); act(dad, 'scared', { ...flinch(t, vs('revenge') + 0.15), armLx: -1.2, armRx: -1.2, bodyX: -0.25 }, 0.6); grip(dad, bag, { kind: 'hang', size: 1.1 }); bag.visible = t < vs('what') - 0.1;
       umb.position.copy(inP(lerp(1.0, 0.9, back), 0, lerp(1.6, 1.0, back)));
       if (t < vs('what') - 0.1) C = { cam: inP(-1.8, 2.0, -1.8).add(v3(Math.sin(t * 40) * 0.03, 0, 0)), look: inP(0.8, 1.8, 2.4), fov: 52, raw: true };
-      else { C = cu(dad, { ang: 0.0, d: 5.0, ly: -0.6, up: 0.05, fov: 42, zoom: 0.25 })((t - vs('what')) / 1.3); C.raw = true; }
+      else { umb.visible = false; C = cu(dad, { ang: 0.5, d: 5.0, ly: -0.6, up: 0.05, fov: 42, zoom: 0.25 })((t - vs('what')) / 1.3); C.raw = true; }
       break; }
     case 8: { // Mika steps in between and bows
       put(dad, IN.x + 0.8, IN.z + 2.6, Math.PI, 0); act(dad, 'scared', {}, 0.4); put(mika, IN.x + 0.4, IN.z + 0.9, Math.PI, 0); const b = E.inOut(clamp((t - vs('wait') - 2.4) / 0.5));
       act(mika, 'sad', { bodyX: b * 0.9, headX: b * 0.3, armLx: -0.3 + b * 0.3, armRx: -0.3 + b * 0.3 }, 0.5);
-      if (t < vs('wait') + 2.2) { C = cu(mika, { ang: Math.PI - 0.2, d: 5.0, ly: -0.6, up: 0.05, fov: 42, zoom: 0.2 })(0.5); C.raw = true; }
-      else C = { cam: inP(3.6, 2.4, -0.6), look: inP(0.5, 1.4, 1.2), fov: 50, raw: true };
+      if (t < vs('wait') + 2.2) { C = cu(mika, { ang: 0.25, d: 5.0, ly: -0.6, up: 0.05, fov: 42, zoom: 0.2 })(0.5); C.raw = true; }
+      else C = { cam: inP(3.2, 2.3, -2.9), look: inP(0.5, 1.4, 1.4), fov: 52, raw: true };
       break; }
     case 9: { // blink, sniff, cry
       put(mika, IN.x + 0.4, IN.z + 0.9, Math.PI, 0); act(mika, 'beam', {}, 0.4);
-      const k = t - vs('blink'); C = k < 1.1 ? objCU(lan.position, { x: 0.2, d: 2.0 }) : k < 2.0 ? objCU(pot.position.clone().add(v3(0, 0.6, 0)), { x: -0.3, d: 2.3 }) : objCU(umb.position.clone().add(v3(0, 1.4, 0)), { x: 0.3, d: 2.5 }); break; }
+      const k = t - vs('blink'); C = k < 1.1 ? objCU(lan.position, { x: 0.3, d: 3.2 }) : k < 2.0 ? objCU(pot.position.clone().add(v3(0, 0.6, 0)), { x: -0.3, d: 2.3 }) : objCU(umb.position.clone().add(v3(0, 1.4, 0)), { x: 0.3, d: 2.5 }); break; }
     case 10: { // rainy day: the umbrella walks Mika to school
       inside = false; mood = 'storm'; rain.visible = true; updateAll([rain], t); const u = clamp((t - sc.start) / (sc.end - sc.start)), z = lerp(-6, 10, u);
       put(mika, 0.2, z, 0, 0); act(mika, 'beam', walk(u * 16, 2.4 * mika.scale.x), 0.6); umb.position.set(0.9, 0, z + 0.2); umb.rotation.y = 0;
@@ -139,7 +139,7 @@ window.renderAt = function (t) {
     case 11: { // Dad in the old armchair; the chair opens one eye. Question.
       umb.scale.setScalar(1); put(dad, armchair.position.x, armchair.position.z + 0.2, 0.6, T.sitY(dad, 0.95)); act(dad, 'flat', { ...T.SIT, armLx: -1.0, armRx: -1.0, headX: 0.2 }, 0.3);
       chairFace.visible = true; chairFace.userData.update(t, { eye: t > vs('chair') + 1.6 ? 1 : 0, glow: 0.3 });
-      C = t < vs('question') ? { ...push(inP(-1.2, 2.2, 6.0), inP(-4.2, 1.6, 2.4), 46, 0.25)((t - sc.start) / 3.5), raw: true } : objCU(chairFace.position, { x: 0.2, d: 2.4, fov: 40 });
+      C = t < vs('question') ? { ...push(inP(-1.2, 2.2, 6.0), inP(-4.2, 1.6, 2.4), 46, 0.25)((t - sc.start) / 3.5), raw: true } : { cam: chairFace.position.clone().add(v3(Math.sin(0.6) * 2.0 + 0.4, 0.5, Math.cos(0.6) * 2.0)), look: chairFace.position.clone(), fov: 40, raw: true };
       if (t >= vs('question')) kin = ['What', 'would', 'YOUR', 'things', 'say', 'about', 'you?']; break; }
   }
   if (!inside) { sky.visible = true; } else { sky.visible = true; }

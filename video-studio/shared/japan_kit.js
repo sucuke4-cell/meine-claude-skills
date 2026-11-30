@@ -147,18 +147,19 @@ export function kappa(o = {}) {
 function yokaiFace(parent, o = {}) {
   const r = o.r ?? 0.22, eyeG = new THREE.Group(); eyeG.position.copy(o.eyePos ?? new THREE.Vector3(0, 0, 0.3)); parent.add(eyeG);
   const white = new THREE.Mesh(new THREE.SphereGeometry(r, 18, 14), mat(0xfafaf0, { roughness: 0.3 })); white.scale.z = 0.5; eyeG.add(white);
-  const pupil = new THREE.Mesh(new THREE.SphereGeometry(r * 0.45, 14, 10), new THREE.MeshStandardMaterial({ color: 0x111111, emissive: 0xff3a1a, emissiveIntensity: 0, roughness: 0.2 })); pupil.position.z = r * 0.42; eyeG.add(pupil);
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(r * 1.02, r * 0.14, 8, 28), mat(0x111111)); ring.position.z = r * 0.12; eyeG.add(ring);   // dark outline so the eye reads on a glowing lantern
+  const pupil = new THREE.Mesh(new THREE.SphereGeometry(r * 0.38, 14, 10), new THREE.MeshStandardMaterial({ color: 0x111111, emissive: 0xff3a1a, emissiveIntensity: 0, roughness: 0.2 })); pupil.position.z = r * 0.42; eyeG.add(pupil);
   const lid = new THREE.Mesh(new THREE.SphereGeometry(r * 1.05, 18, 10, 0, Math.PI * 2, 0, Math.PI / 2), mat(o.lidColor ?? 0xe8d8b0)); lid.scale.z = 0.55; eyeG.add(lid);
   const tongue = new THREE.Group(); tongue.position.copy(o.mouthPos ?? new THREE.Vector3(0, -0.3, 0.3)); parent.add(tongue);
   const tm = mat(0xd8304a, { roughness: 0.4 }); const segs = []; let prev = tongue; for (let i = 0; i < 5; i++) { const s = new THREE.Group(); s.position.y = i ? -0.09 : 0; const m = new THREE.Mesh(new THREE.BoxGeometry(0.11 - i * 0.01, 0.1, 0.04), tm); m.position.y = -0.05; s.add(m); prev.add(s); segs.push(s); prev = s; }
   return { set(t, s = {}) { const open = s.eye ?? 1; lid.rotation.x = -Math.PI * 0.5 * (1 - open) + (s.blink ? Math.PI * 0.5 * Math.max(0, Math.sin(t * 9)) ** 30 : 0); lid.visible = open < 0.98 || !!s.blink; lid.rotation.x = open >= 0.98 && !s.blink ? 0 : lid.rotation.x;
-      pupil.position.x = (s.lookX ?? 0) * r * 0.3; pupil.material.emissiveIntensity = (s.glow ?? 0) * 2; const tg = s.tongue ?? 0; tongue.visible = tg > 0.02; tongue.scale.setScalar(Math.max(0.01, tg));
+      pupil.position.x = (s.lookX ?? 0) * r * 0.3; pupil.material.emissiveIntensity = 0.6 + (s.glow ?? 0) * 2; ring.visible = open > 0.05; const tg = s.tongue ?? 0; tongue.visible = tg > 0.02; tongue.scale.setScalar(Math.max(0.01, tg));
       segs.forEach((sg, i) => sg.rotation.x = Math.sin(t * 7 + i) * 0.25 * tg + (i ? 0.15 : 0)); } };
 }
 // chochin-obake: paper lantern with one eye and a long tongue. update(t, {eye, tongue, glow, blink, sway})
 export function lanternYokai(o = {}) {
-  const g = chochin({ color: o.color ?? 0xf2e2b8, glow: 0.7, light: 2.5, seed: 3 }); g.scale.setScalar(o.size ?? 2.2);
-  const face = yokaiFace(g.userData.body, { r: 0.13, eyePos: new THREE.Vector3(0, 0.08, 0.27), mouthPos: new THREE.Vector3(0, -0.15, 0.3), lidColor: o.color ?? 0xf2e2b8 });
+  const g = chochin({ color: o.color ?? 0xf2e2b8, glow: 0.3, light: 2.5, seed: 3 }); g.scale.setScalar(o.size ?? 2.2);
+  const face = yokaiFace(g.userData.body, { r: 0.12, eyePos: new THREE.Vector3(0, 0.06, 0.33), mouthPos: new THREE.Vector3(0, -0.16, 0.31), lidColor: 0xe8d8a8 });
   const base = g.userData.update; g.userData.update = (t, s = {}) => { base(t); g.userData.body.rotation.z += (s.sway ?? 0) * Math.sin(t * 5) * 0.2; face.set(t, s); }; g.name = 'lantern yokai'; return g;
 }
 // kasa-obake: umbrella with one eye, tongue and one leg; update(t, {eye, tongue, hop 0..1 phase, open 0..1, glow, cry})
