@@ -68,7 +68,7 @@ const FX = 700; const F = (x, y, z) => v3(FX + x, y, z);
 const fground = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), texMat(DT.grass(0x3a5a2a), 40, 40)); fground.rotation.x = -Math.PI / 2; fground.position.set(FX, 0.01, 0); scene.add(fground);
 scene.add(treeWall({ center: F(0, 0, 0), radius: 14, rows: 3, seed: 8, gaps: [{ a: Math.PI / 2, w: 0.6 }] }));
 scene.add(grassTufts(700, { x0: FX - 12, x1: FX + 12, z0: -12, z1: 12 }, { flowers: 0.1, seed: 12 }));
-const rocks = []; for (let i = 0; i < 9; i++) { const r = new THREE.Mesh(new THREE.IcosahedronGeometry(0.4 + (i % 3) * 0.25, 0), new THREE.MeshStandardMaterial({ color: 0x5a5048, flatShading: true })); r.position.set(FX - 5 + (i * 37 % 10), 0.2, -4 + (i * 13 % 8)); scene.add(r); rocks.push(r); }
+const rocks = []; for (let i = 0; i < 9; i++) { const r = new THREE.Mesh(new THREE.IcosahedronGeometry(0.4 + (i % 3) * 0.25, 0), new THREE.MeshStandardMaterial({ color: 0x5a5048, flatShading: true })); r.position.set(FX - 6 + (i * 37 % 12), 0.2, -5 - (i * 13 % 5)); scene.add(r); rocks.push(r); }
 const embers = motes(80, { x0: FX - 10, x1: FX + 10, y0: 0.3, y1: 6, z0: -10, z1: 8 }, 0xffa040, 0.06, 31); scene.add(embers);
 const fireflies = motes(40, { x0: FX - 8, x1: FX + 8, y0: 0.5, y1: 3, z0: -8, z1: 6 }, 0xd8ff80, 0.05, 32); scene.add(fireflies);
 const egg = dragonEgg({ scale: 0.55, seed: 3 }); egg.position.copy(F(0.6, 0, -1.2)); scene.add(egg);
@@ -124,6 +124,7 @@ const HL = roleHL({ gold: /otto|nugget/i, key: /dragon|egg/i, red: /lizard|roof/
 const cut = cuts(stage.renderer.domElement, [['whip', vs('others') - 0.1], ['dip', vs('forest') - 0.15, { half: 0.25 }], ['flash', vs('notrock') + 0.25, { half: 0.12 }], ['swipe', vs('ate') - 0.1, { color: '#ffd24a' }],
   ['whip', vs('day3') - 0.08], ['whip', vs('day10') - 0.08, { dir: -1 }], ['whip', vs('day30') - 0.08], ['dip', vs('race') - 0.15, { half: 0.25 }], ['zoomBlur', vs('bigger') - 0.1], ['whip', vs('won') - 0.1]]);
 // ================= helpers =================
+const dp = d => [d.position.clone(), d.userData.head.getWorldPosition(new THREE.Vector3()), d.userData.body.getWorldPosition(new THREE.Vector3())];   // frame a dragon by feet/body/head, not by wing tips + tail
 const pts = (...avs) => avs.flatMap(a => [a.position.clone(), topP(a)]);
 const mix = (...ps) => ps.reduce((a, p) => { for (const k in p) a[k] = (a[k] || 0) + (p[k] || 0); return a; }, {});
 const life = (av, seed, mood) => bodyLife(T.T, seed, { mood });
@@ -149,7 +150,7 @@ window.renderAt = function (t) {
       const a = vs('others'), seg = (vs('jar') - a) / 3;
       if (t < a + seg) { const d = kidDragons[0]; show(d); dragonMove(d, t, { mode: 'roar', k: (t - a) / seg, pos: v3(-4, 0, -1), yaw: 1.0 }); put(kids[0], -2.2, 1.0, -0.6, 0); act(kids[0], 'laugh', mix(life(kids[0], 4), reactTo(t, a + seg * 0.4, 'laugh')), 0.8);
         sockFire.visible = true; sockFire.scale.setScalar(4); sockFire.position.copy(d.userData.head.getWorldPosition(v3(0, 0, 0))).add(v3(1.2, -0.6, 0.8)); sockFire.userData.update(t);
-        C = frameOn([d, kids[0]], { dir: 0.4, elev: 0.15, fov: 52 }); T.S('fire', 'FIRE ✓', null, a + 0.2, { x: 300, y: 420, dur: seg, size: 70, color: '#ff7a2a' }); }
+        C = frameOn([...dp(d), ...pts(kids[0])], { dir: 0.4, elev: 0.15, fov: 52 }); T.S('fire', 'FIRE ✓', null, a + 0.2, { x: 300, y: 420, dur: seg, size: 70, color: '#ff7a2a' }); }
       else if (t < a + seg * 2) { const d = kidDragons[1]; show(d); const u = (t - a - seg) / seg; dragonMove(d, t, { mode: 'fly', pos: v3(-14 + u * 26, 8, -4), yaw: Math.PI / 2 }); plate.visible = false;
         C = { cam: v3(0, 2.0, 12), look: v3(-4 + u * 10, 7, -4), fov: 55, raw: true }; lo.blur = { x: 1, y: 0, amt: 0.35 }; T.S('mail', 'MAIL ✓', null, a + seg, { x: 300, y: 420, dur: seg, size: 70, color: '#46d6e0' }); }
       else if (t < vs('jar') - 0.05) { const d = kidDragons[2]; show(d); const u = (t - a - seg * 2) / seg; riderOn(d, kids[2])(); dragonMove(d, t, { mode: 'fly', pos: v3(10 - u * 22, 9, -6), yaw: -Math.PI / 2 }); act(kids[2], 'laugh', { armLx: -2.5, armRx: -2.5 }, 0.8);
@@ -184,7 +185,7 @@ window.renderAt = function (t) {
       if (hatched) { baby.visible = true; dragonMove(baby, t, { mode: t > sneezeT - 1.2 && t < sneezeT + 0.6 ? 'sneeze' : t > vs('nugget') ? 'happy' : 'curious', k: (t - sneezeT + 1.2) / 1.8, pos: F(0.6, 0, -1.0), yaw: 0.2, look: headP(otto) }); }
       if (burning) { sockFire.visible = true; sockFire.scale.setScalar(1); sockFire.position.copy(otto.position).add(v3(0.15, 0.25 + Math.abs(Math.sin(t * 12)) * 0.25 * 0.4, 0.1)); sockFire.userData.update(t); T.S('sock', 'OW OW OW', headP(otto), sneezeT + 0.4, { dur: 1.2, size: 64, color: '#ff7a2a' }); }
       if (t < vs('smallest')) C = { cam: F(1.6, 0.9, 1.6), look: F(0.6, 0.45, -1.1), fov: 42, raw: true };
-      else if (t < sneezeT + 0.3) { C = frameOn([baby.visible ? baby : egg, egg], { dir: 0.3, elev: 0.2, fov: 40, pad: 1.8 }); lo.focusOn = egg.position.clone().add(v3(0, 0.3, 0)); }
+      else if (t < sneezeT + 0.3) { C = frameOn([...(baby.visible ? dp(baby) : []), egg.position, egg.position.clone().add(v3(0, 0.7, 0))], { dir: 0.3, elev: 0.2, fov: 40, pad: 1.8 }); lo.focusOn = egg.position.clone().add(v3(0, 0.3, 0)); }
       else C = frameOn([...pts(otto), baby.position, baby.position.clone().add(v3(0, 0.6, 0))], { dir: t > vs('nugget') - 0.5 ? 0.25 : 1.25, elev: 0.15, fov: 46, pad: 1.2 });
       T.S('crack', 'CRACK', egg.position.clone().add(v3(0, 1.0, 0)), vs('notrock') + 0.2, { dur: 0.8, size: 72 });
       break; }
@@ -192,14 +193,14 @@ window.renderAt = function (t) {
       const a = vs('ate'), w = (vs('day3') - a) / 3;
       if (t < vs('day3') - 0.08) { const d = nug[1]; show(d); dragonMove(d, t, { mode: 'eat', pos: v3(0, 0, -2), yaw: 0.4 }); const k = Math.floor((t - a) / w); const item = [plate, homework, fencePiece][Math.min(2, Math.max(0, k))];
         item.visible = true; const head = d.userData.head.getWorldPosition(v3(0, 0, 0)); item.position.copy(head).add(v3(0.2, -0.25, 0.35)); item.rotation.set(k === 1 ? -1.2 : 0, 0.4, 0); item.scale.setScalar(k === 2 ? 0.5 : 1);
-        C = frameOn([d, item], { dir: 0.5, elev: 0.1, fov: 46, pad: 1.3 }); T.S('eat' + k, ['BREAKFAST', 'HOMEWORK', 'THE FENCE'][Math.max(0, Math.min(2, k))], null, a + k * w + 0.1, { x: 540, y: 400, dur: w - 0.15, size: 72, color: k === 2 ? '#ff4a3a' : '#ffd24a' }); }
+        C = frameOn([...dp(d), item.position], { dir: 0.5, elev: 0.1, fov: 46, pad: 1.3 }); T.S('eat' + k, ['BREAKFAST', 'HOMEWORK', 'THE FENCE'][Math.max(0, Math.min(2, k))], null, a + k * w + 0.1, { x: 540, y: 400, dur: w - 0.15, size: 72, color: k === 2 ? '#ff4a3a' : '#ffd24a' }); }
       else if (t < vs('day10') - 0.08) { inside = true; mood = 'bright'; const d = nug[2]; show(d); dragonMove(d, t, { mode: 'sleep', pos: BED.clone().add(v3(0, 0.55, 0.2)), yaw: 0.0 }); put(otto, KX + 1.2, 0.8, -0.4, 0); act(otto, 'sleepy', mix(life(otto, 3), { headZ: 0.25 }), 0.3);
-        C = frameOn([d, ...pts(otto)], { dir: 0.35, elev: 0.25, fov: 50, pad: 1.1 }); T.S('d3', 'DAY 3', null, vs('day3') + 0.05, { x: 540, y: 330, dur: 1.7, size: 110, color: '#ffd24a', rot: 0 }); }
+        C = frameOn([...dp(d), ...pts(otto)], { dir: 0.35, elev: 0.25, fov: 50, pad: 1.1 }); T.S('d3', 'DAY 3', null, vs('day3') + 0.05, { x: 540, y: 330, dur: 1.7, size: 110, color: '#ffd24a', rot: 0 }); }
       else if (t < vs('day30') - 0.08) { const d = nug[3]; show(d); dragonMove(d, t, { mode: 'curious', pos: v3(1.8, 0, -7.5), yaw: 0.2 }); put(otto, -1.6, -5.0, 0.4, 0); act(otto, 'worried', mix(life(otto, 3, 'nervous'), lookAt(otto, d.userData.head.getWorldPosition(v3(0, 0, 0)))), 0.5);
-        C = frameOn([d, ...pts(otto)], { dir: 0.4, elev: 0.2, fov: 52, pad: 1.15 }); T.S('d10', 'DAY 10', null, vs('day10') + 0.05, { x: 540, y: 330, dur: 1.7, size: 110, color: '#ffd24a', rot: 0 }); }
+        C = frameOn([...dp(d), ...pts(otto)], { dir: 0.4, elev: 0.2, fov: 52, pad: 1.15 }); T.S('d10', 'DAY 10', null, vs('day10') + 0.05, { x: 540, y: 330, dur: 1.7, size: 110, color: '#ffd24a', rot: 0 }); }
       else { const d = GIANT; show(d); const crash = t > vs('day30') + 0.55; dragonMove(d, t, { mode: 'idle', pos: v3(0, crash ? 0.5 : 7.4, -14.5), yaw: 0.3 }); if (crash) roofParts.forEach(m => m.visible = false);
         put(otto, 3.0, -4.6, -0.3, 0); act(otto, 'scared', mix(reactTo(t, vs('day30') + 0.6, 'startle')), 0.5);
-        C = frameOn([d, ottoHouse], { dir: 0.15, elev: 0.15, fov: 55, pad: 1.1 }); if (crash && t < vs('day30') + 1.1) shake = v3(Math.sin(t * 60), Math.cos(t * 53), 0).multiplyScalar(0.25);
+        C = frameOn([...dp(d), v3(-4, 0, -12), v3(4, 9, -16)], { dir: 0.15, elev: 0.15, fov: 55, pad: 1.1 }); if (crash && t < vs('day30') + 1.1) shake = v3(Math.sin(t * 60), Math.cos(t * 53), 0).multiplyScalar(0.25);
         T.S('d30', 'DAY 30', null, vs('day30') + 0.05, { x: 540, y: 330, dur: 1.7, size: 110, color: '#ff4a3a', rot: 0 }); T.S('crash', 'CRUNCH', null, vs('day30') + 0.6, { x: 540, y: 560, dur: 1.0, size: 90 }); }
       break; }
     case 7: { // the Great Dragon Race: riders line up; announcer; Lucius: "Where's your lizard, Otto?"
@@ -219,13 +220,13 @@ window.renderAt = function (t) {
       show(GIANT); dragonMove(GIANT, t, { mode: 'land', k: landK, pos: v3(0, 0, -9), yaw: 0.25 }); ottoOnGiant(); act(otto, 'beam', mix(talkBeats(t, VO.bigger), { armRx: -2.4 }), 0.6);
       shadowDisc.visible = t < vs('bigger'); shadowDisc.position.set(lerp(-60, 0, clamp((t - vs('shadow')) / 1.6)), 0.05, -6); mood = t < vs('bigger') - 0.3 ? 'storm' : 'golden';
       if (t < vs('bigger') - 0.4) { C = { cam: v3(4, 1.6, 12), look: v3(0, 9, -10), fov: 62, raw: true }; T.S('wh', '…?', null, vs('shadow') + 0.4, { x: 540, y: 520, dur: 1.4, size: 90 }); }
-      else if (t < vs('bigger') - 0.05) { C = frameOn([GIANT], { dir: 0.4, elev: 0.1, fov: 56, pad: 1.1 }); shake = v3(Math.sin(t * 60), Math.cos(t * 50), 0).multiplyScalar(0.2 * Math.max(0, 1 - (t - vs('bigger') + 0.4) * 3)); }
+      else if (t < vs('bigger') - 0.05) { C = frameOn(dp(GIANT), { dir: 0.4, elev: 0.1, fov: 56, pad: 1.1 }); shake = v3(Math.sin(t * 60), Math.cos(t * 50), 0).multiplyScalar(0.2 * Math.max(0, 1 - (t - vs('bigger') + 0.4) * 3)); }
       else { C = frameOn([headP(otto), GIANT.userData.head], { dir: 0.25, elev: 0.08, fov: 44, pad: 1.3 }); lo.focusOn = headP(otto); }
       break; }
     case 9: { // Lucius didn't say a word. Nightfang hid behind him.
       show(night); dragonMove(night, t, { mode: 'bow', k: clamp((t - vs('silent') - 1.2) / 0.6), pos: v3(-1.5 - clamp((t - vs('silent') - 1.2) / 0.6) * 1.2, 0, -3.2), yaw: 0.6 }); unseat(lucius);
       put(lucius, 0, 0.4, 0.2, 0); act(lucius, 'surprise', mix({ headX: -0.45 }, reactTo(t, vs('silent'), 'startle')), 0.2); show(GIANT); dragonMove(GIANT, t, { mode: 'idle', pos: v3(1, 0, -11), yaw: 0.2, look: headP(lucius) }); ottoOnGiant();
-      C = t < vs('silent') + 1.2 ? frameOn([...pts(lucius)], { dir: 0.0, elev: -0.15, fov: 42, pad: 1.5 }) : frameOn([...pts(lucius), night], { dir: 0.4, elev: 0.05, fov: 48, pad: 1.2 });
+      C = t < vs('silent') + 1.2 ? frameOn([...pts(lucius)], { dir: 0.0, elev: -0.15, fov: 42, pad: 1.5 }) : frameOn([...pts(lucius), ...dp(night)], { dir: 0.4, elev: 0.05, fov: 48, pad: 1.2 });
       if (t < vs('silent') + 1.2) lo.focusOn = headP(lucius); T.S('shh', '. . .', headP(lucius), vs('silent') + 0.3, { dur: 1.2, size: 80 });
       break; }
     case 10: { // Otto won the race (flight over the finish) · Nugget ate the trophy
