@@ -71,6 +71,11 @@ export function storyTools(stage, TL, SPEAK = {}) {
       if (hit) { let o = hit.object, vis = true; while (o) { if (!o.visible) vis = false; o = o.parent; } if (vis) out.push(`${t.toFixed(2)}s ${nm}'s face is blocked by ${hit.object.name || hit.object.parent?.name || hit.object.geometry.type} at ${hit.distance.toFixed(1)} m`); }
       const mouth = h.clone().add(new THREE.Vector3(0, -0.35 * av.scale.y, 0)).project(camera);
       if (mouth.y < -0.14 && mouth.y > -0.34 && Math.abs(mouth.x) < 0.45) out.push(`${t.toFixed(2)}s caption line covers ${nm}'s mouth (aim lower: cu ly -0.6)`); } };
+  // view guard: something big right in front of the lens (a tree, a wall, a lantern) — kappa1 lesson: a tree wall at the bank blacked out 3 shots
+  const viewGuard = (t, C) => { const out = (window.__shotIssues ||= []); const dir = C.look.clone().sub(camera.position); const dist = dir.length(); if (dist < 0.5) return;
+    _rc.set(camera.position, dir.normalize()); _rc.camera = camera; _rc.far = Math.min(dist * 0.35, 3); let hits = []; try { hits = _rc.intersectObjects(scene.children, true); } catch (e) { }
+    const hit = hits.find(x => x.object.isMesh && x.object.visible && !x.object.userData.noGuard && !(x.object.material && x.object.material.transparent && x.object.material.opacity < 0.5));
+    if (hit) { let o = hit.object, vis = true; while (o) { if (!o.visible) vis = false; o = o.parent; } if (vis) out.push(`${t.toFixed(2)}s view blocked ${hit.distance.toFixed(1)} m in front of the camera by ${hit.object.name || hit.object.parent?.name || hit.object.geometry.type}`); } };
   tool.begin = t => { tool.T = t; stick = []; hideOverlays(); };
   tool.finish = (t, C, o = {}) => {
     // safeCam only for ground-level outdoor shots: aerials (camera > 8 m above the look point) would be shoved into canopies (wolf1 lesson)
@@ -87,7 +92,7 @@ export function storyTools(stage, TL, SPEAK = {}) {
     if (!stage._camFill) { stage._camFill = new THREE.PointLight(0xc8d4ff, 0, 22, 1.3); scene.add(stage._camFill); }
     stage._camFill.intensity = o.camFill ?? ((mood === 'night' || mood === 'whisper') ? 16 : 0); stage._camFill.position.copy(camera.position).add(new THREE.Vector3(0, 1.2, 0));
     bloom.strength = o.bloom ?? (o.night ? 0.45 : 0.3); style.set(o.sty || 'none', o.styAmt || 0, t); composer.render();
-    if (typeof window !== 'undefined' && window.SHOTGUARD) shotGuard(t);   // skill shot-guard: speaker visible, not blocked, no caption over the mouth
+    if (typeof window !== 'undefined' && window.SHOTGUARD) { shotGuard(t); viewGuard(t, C); }   // skill shot-guard: speaker visible, not blocked, no caption over the mouth
     if (typeof window !== 'undefined' && window.NOHUD) { popWord('', 0, t, null); for (const id of stickIds) sticker(id, '', { x: -999, y: -999 }, t, -99, { dur: 0 }); return true; }
     for (const id of stickIds) if (!stick.some(s => s[0] === id)) sticker(id, '', { x: -999, y: -999 }, t, -99, { dur: 0 });
     for (const [id, text, at, t0, so] of stick) { let pos = { x: so.x ?? 540, y: so.y ?? 400 }; if (at) { const p = toScreen(at, camera); if (p.behind) { sticker(id, '', { x: -999, y: -999 }, t, -99, { dur: 0 }); continue; } pos = { x: clamp(p.x + (so.dx ?? 0), 170, 910), y: clamp(p.y + (so.dy ?? 0), 220, 1250) }; } sticker(id, text, pos, t, t0, so); }

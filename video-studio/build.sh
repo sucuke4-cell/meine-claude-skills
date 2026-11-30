@@ -7,6 +7,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 EP="$1"; ROOT="$(pwd)"; NAME="$(basename "$EP")"; MODE="${2:-}"
 mkdir -p "$EP/audio" out
+for f in make_vo.py make_audio.py scene.js index.html; do [ -f "$EP/$f" ] || { echo "MISSING $EP/$f — write it before building"; exit 3; }; done   # kappa1 lesson: a missing make_audio.py was found only after the start
 (cd "$EP" && python3 make_vo.py "$ROOT/voices" && python3 make_audio.py)
 python3 shared/vo_check.py "$EP"   # every line equally loud (skill: voice-emotion)
 python3 shared/visemes.py "$EP"   # lip-sync data (skill: lip-sync)

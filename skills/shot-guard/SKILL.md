@@ -26,3 +26,6 @@ Built after "41 Aboard", where more than 15 camera mistakes were only found on t
 - An intentional off-screen voice (a radio voice, a voice from behind a door): mark it in the scene comment and ignore the finding.
 
 Related: `glitch-guard`, `cuts-and-camera`, `lip-sync`, `interiors`.
+
+## View guard (kappa1 lesson, 2026-11-30)
+Every frame of the smoke test also casts a ray from the camera toward the look point. If something visible sits in the first 35 % of the way (max 3 m), it reports "view blocked … by …". A tree wall placed right at the river bank had turned three close-ups black. Keep tree walls and big set dressing ≥ 15 units away from where the cameras stand.
