@@ -34,4 +34,4 @@ const cut = cuts(stage.renderer.domElement, [['whip', 8.2], ['flash', 13.5], ['d
 - **Roll:** `story_kit.finish` applies `C.roll`.
 
 ## POV rule (aboard_full, 2026-11-30)
-In a point-of-view shot (camera at a character's eyes), hide that character for the shot (`av.visible = false`). Otherwise the back of their own head or hair fills half the frame. The same goes for any shot where the camera sits inside or just behind a character.
+In a point-of-view shot (camera at a character's eyes), hide that character for the shot (`av.visible = false`). Otherwise the back of their own head or hair fills half the frame. The same goes for any shot where the camera sits inside or just behind a character. A close-up of A that points toward B, who stands close by, puts the camera inside B: hide B for that shot (Odell in Tamsin's "home" close-up).
