@@ -24,6 +24,7 @@ Der Nutzer ist **Anfänger** (Ausbildung zur MFA), arbeitet **meist am Handy**, 
 | Marke, Name, Farben, Schriften, Stimme | `brand` → dann `design-system` |
 | Logo, Icon, Banner, Thumbnail, Social-Grafik | `design`, `banner-design` |
 | Webseite / Landingpage / Shop bauen | `ui-ux-pro-max` (Design-System zuerst) → `ui-styling` + `frontend-ui-engineering` (sauber, handytauglich) → `performance-optimization` (schnell laden) → `shipping-and-launch` (Check vor dem Veröffentlichen) → `webseite-online` |
+| Hochwertige Verkaufs-/Landingpage mit Scroll-Effekten (Apple-Stil, Video beim Scrollen, Ebenen-Hero) | `scroll-craft` (mit `ui-ux-pro-max`; eigene Bilder = gratis, Bild-Erzeugung über kie.ai kostet Credits → vorher fragen) |
 | Webseite online stellen, Domain | `webseite-online` |
 | Video-Idee, Story, Hook, Skript, Untertitel, Posting-Plan | `social-video` |
 | Fertiges animiertes Video / neue Folge von „Never Open the Red Door“ | `story-video-studio` (braucht Claude Code mit dem Repo) |
