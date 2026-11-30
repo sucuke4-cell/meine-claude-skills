@@ -1,0 +1,1541 @@
+{
+ "scenes": [
+  {
+   "id": 1,
+   "start": 0.0,
+   "end": 3.55
+  },
+  {
+   "id": 2,
+   "start": 3.55,
+   "end": 6.75
+  },
+  {
+   "id": 3,
+   "start": 6.75,
+   "end": 11.315
+  },
+  {
+   "id": 4,
+   "start": 11.315,
+   "end": 20.471
+  },
+  {
+   "id": 5,
+   "start": 20.471,
+   "end": 27.046
+  },
+  {
+   "id": 6,
+   "start": 27.046,
+   "end": 32.817
+  },
+  {
+   "id": 7,
+   "start": 32.817,
+   "end": 38.206
+  },
+  {
+   "id": 8,
+   "start": 38.206,
+   "end": 44.549
+  },
+  {
+   "id": 9,
+   "start": 44.549,
+   "end": 52.345
+  },
+  {
+   "id": 10,
+   "start": 52.345,
+   "end": 55.998
+  },
+  {
+   "id": 11,
+   "start": 55.998,
+   "end": 59.43
+  },
+  {
+   "id": 12,
+   "start": 59.43,
+   "end": 65.966
+  },
+  {
+   "id": 13,
+   "start": 65.966,
+   "end": 70.884
+  },
+  {
+   "id": 14,
+   "start": 70.884,
+   "end": 74.33
+  }
+ ],
+ "captions": [
+  {
+   "text": "Forty",
+   "start": 0.05,
+   "end": 0.484,
+   "spk": "N"
+  },
+  {
+   "text": "seats.",
+   "start": 0.484,
+   "end": 0.981,
+   "spk": "N"
+  },
+  {
+   "text": "But",
+   "start": 0.981,
+   "end": 1.291,
+   "spk": "N"
+  },
+  {
+   "text": "tonight\u2026",
+   "start": 1.291,
+   "end": 1.911,
+   "spk": "N"
+  },
+  {
+   "text": "forty-one",
+   "start": 1.911,
+   "end": 2.594,
+   "spk": "N"
+  },
+  {
+   "text": "passengers.",
+   "start": 2.594,
+   "end": 3.401,
+   "spk": "N"
+  },
+  {
+   "text": "Tamsin",
+   "start": 3.65,
+   "end": 3.975,
+   "spk": "N"
+  },
+  {
+   "text": "counted",
+   "start": 3.975,
+   "end": 4.341,
+   "spk": "N"
+  },
+  {
+   "text": "every",
+   "start": 4.341,
+   "end": 4.625,
+   "spk": "N"
+  },
+  {
+   "text": "one",
+   "start": 4.625,
+   "end": 4.829,
+   "spk": "N"
+  },
+  {
+   "text": "of",
+   "start": 4.829,
+   "end": 4.991,
+   "spk": "N"
+  },
+  {
+   "text": "them",
+   "start": 4.991,
+   "end": 5.235,
+   "spk": "N"
+  },
+  {
+   "text": "aboard.",
+   "start": 5.235,
+   "end": 5.6,
+   "spk": "N"
+  },
+  {
+   "text": "Forty.",
+   "start": 5.6,
+   "end": 5.925,
+   "spk": "N"
+  },
+  {
+   "text": "The",
+   "start": 6.85,
+   "end": 7.101,
+   "spk": "N"
+  },
+  {
+   "text": "ramp",
+   "start": 7.101,
+   "end": 7.401,
+   "spk": "N"
+  },
+  {
+   "text": "went",
+   "start": 7.401,
+   "end": 7.702,
+   "spk": "N"
+  },
+  {
+   "text": "up\u2026",
+   "start": 7.702,
+   "end": 7.952,
+   "spk": "N"
+  },
+  {
+   "text": "and",
+   "start": 7.952,
+   "end": 8.202,
+   "spk": "N"
+  },
+  {
+   "text": "her",
+   "start": 8.202,
+   "end": 8.453,
+   "spk": "N"
+  },
+  {
+   "text": "counter",
+   "start": 8.453,
+   "end": 8.903,
+   "spk": "N"
+  },
+  {
+   "text": "clicked.",
+   "start": 8.903,
+   "end": 9.404,
+   "spk": "N"
+  },
+  {
+   "text": "By",
+   "start": 9.404,
+   "end": 9.604,
+   "spk": "N"
+  },
+  {
+   "text": "itself.",
+   "start": 9.604,
+   "end": 10.055,
+   "spk": "N"
+  },
+  {
+   "text": "Forty-one?",
+   "start": 10.305,
+   "end": 11.065,
+   "spk": "T"
+  },
+  {
+   "text": "Tamsin.",
+   "start": 11.515,
+   "end": 12.122,
+   "spk": "O"
+  },
+  {
+   "text": "Did",
+   "start": 12.122,
+   "end": 12.46,
+   "spk": "O"
+  },
+  {
+   "text": "you",
+   "start": 12.46,
+   "end": 12.797,
+   "spk": "O"
+  },
+  {
+   "text": "say",
+   "start": 12.797,
+   "end": 13.135,
+   "spk": "O"
+  },
+  {
+   "text": "the",
+   "start": 13.135,
+   "end": 13.473,
+   "spk": "O"
+  },
+  {
+   "text": "number",
+   "start": 13.473,
+   "end": 14.013,
+   "spk": "O"
+  },
+  {
+   "text": "out",
+   "start": 14.013,
+   "end": 14.35,
+   "spk": "O"
+  },
+  {
+   "text": "loud?",
+   "start": 14.35,
+   "end": 14.823,
+   "spk": "O"
+  },
+  {
+   "text": "Yes\u2026",
+   "start": 15.023,
+   "end": 15.425,
+   "spk": "T"
+  },
+  {
+   "text": "why?",
+   "start": 15.425,
+   "end": 15.827,
+   "spk": "T"
+  },
+  {
+   "text": "Then",
+   "start": 16.027,
+   "end": 16.444,
+   "spk": "O"
+  },
+  {
+   "text": "it",
+   "start": 16.444,
+   "end": 16.722,
+   "spk": "O"
+  },
+  {
+   "text": "knows",
+   "start": 16.722,
+   "end": 17.209,
+   "spk": "O"
+  },
+  {
+   "text": "you",
+   "start": 17.209,
+   "end": 17.557,
+   "spk": "O"
+  },
+  {
+   "text": "counted.",
+   "start": 17.557,
+   "end": 18.253,
+   "spk": "O"
+  },
+  {
+   "text": "Find",
+   "start": 18.253,
+   "end": 18.671,
+   "spk": "O"
+  },
+  {
+   "text": "it",
+   "start": 18.671,
+   "end": 18.949,
+   "spk": "O"
+  },
+  {
+   "text": "before",
+   "start": 18.949,
+   "end": 19.506,
+   "spk": "O"
+  },
+  {
+   "text": "we",
+   "start": 19.506,
+   "end": 19.784,
+   "spk": "O"
+  },
+  {
+   "text": "dock.",
+   "start": 19.784,
+   "end": 20.271,
+   "spk": "O"
+  },
+  {
+   "text": "She",
+   "start": 20.621,
+   "end": 20.793,
+   "spk": "N"
+  },
+  {
+   "text": "checked",
+   "start": 20.793,
+   "end": 21.104,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 21.104,
+   "end": 21.276,
+   "spk": "N"
+  },
+  {
+   "text": "cabin,",
+   "start": 21.276,
+   "end": 21.552,
+   "spk": "N"
+  },
+  {
+   "text": "seat",
+   "start": 21.552,
+   "end": 21.759,
+   "spk": "N"
+  },
+  {
+   "text": "by",
+   "start": 21.759,
+   "end": 21.897,
+   "spk": "N"
+  },
+  {
+   "text": "seat.",
+   "start": 21.897,
+   "end": 22.139,
+   "spk": "N"
+  },
+  {
+   "text": "But",
+   "start": 22.339,
+   "end": 22.616,
+   "spk": "N"
+  },
+  {
+   "text": "in",
+   "start": 22.616,
+   "end": 22.839,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 22.839,
+   "end": 23.117,
+   "spk": "N"
+  },
+  {
+   "text": "dark",
+   "start": 23.117,
+   "end": 23.45,
+   "spk": "N"
+  },
+  {
+   "text": "window\u2026",
+   "start": 23.45,
+   "end": 23.95,
+   "spk": "N"
+  },
+  {
+   "text": "seat",
+   "start": 23.95,
+   "end": 24.283,
+   "spk": "N"
+  },
+  {
+   "text": "twenty-two",
+   "start": 24.283,
+   "end": 24.95,
+   "spk": "N"
+  },
+  {
+   "text": "was",
+   "start": 24.95,
+   "end": 25.228,
+   "spk": "N"
+  },
+  {
+   "text": "empty.",
+   "start": 25.228,
+   "end": 25.673,
+   "spk": "N"
+  },
+  {
+   "text": "Where",
+   "start": 25.923,
+   "end": 26.303,
+   "spk": "T"
+  },
+  {
+   "text": "is",
+   "start": 26.303,
+   "end": 26.52,
+   "spk": "T"
+  },
+  {
+   "text": "she?",
+   "start": 26.52,
+   "end": 26.846,
+   "spk": "T"
+  },
+  {
+   "text": "When",
+   "start": 27.196,
+   "end": 27.483,
+   "spk": "N"
+  },
+  {
+   "text": "she",
+   "start": 27.483,
+   "end": 27.723,
+   "spk": "N"
+  },
+  {
+   "text": "turned",
+   "start": 27.723,
+   "end": 28.106,
+   "spk": "N"
+  },
+  {
+   "text": "around,",
+   "start": 28.106,
+   "end": 28.537,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 28.537,
+   "end": 28.776,
+   "spk": "N"
+  },
+  {
+   "text": "mother",
+   "start": 28.776,
+   "end": 29.16,
+   "spk": "N"
+  },
+  {
+   "text": "was",
+   "start": 29.16,
+   "end": 29.399,
+   "spk": "N"
+  },
+  {
+   "text": "gone.",
+   "start": 29.399,
+   "end": 29.734,
+   "spk": "N"
+  },
+  {
+   "text": "Only",
+   "start": 29.734,
+   "end": 30.022,
+   "spk": "N"
+  },
+  {
+   "text": "her",
+   "start": 30.022,
+   "end": 30.261,
+   "spk": "N"
+  },
+  {
+   "text": "scarf",
+   "start": 30.261,
+   "end": 30.597,
+   "spk": "N"
+  },
+  {
+   "text": "was",
+   "start": 30.597,
+   "end": 30.836,
+   "spk": "N"
+  },
+  {
+   "text": "left.",
+   "start": 30.836,
+   "end": 31.172,
+   "spk": "N"
+  },
+  {
+   "text": "Forty\u2026",
+   "start": 31.372,
+   "end": 31.726,
+   "spk": "T"
+  },
+  {
+   "text": "but",
+   "start": 31.726,
+   "end": 31.947,
+   "spk": "T"
+  },
+  {
+   "text": "she's",
+   "start": 31.947,
+   "end": 32.257,
+   "spk": "T"
+  },
+  {
+   "text": "gone.",
+   "start": 32.257,
+   "end": 32.567,
+   "spk": "T"
+  },
+  {
+   "text": "On",
+   "start": 32.967,
+   "end": 33.103,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 33.103,
+   "end": 33.274,
+   "spk": "N"
+  },
+  {
+   "text": "back",
+   "start": 33.274,
+   "end": 33.479,
+   "spk": "N"
+  },
+  {
+   "text": "deck",
+   "start": 33.479,
+   "end": 33.685,
+   "spk": "N"
+  },
+  {
+   "text": "stood",
+   "start": 33.685,
+   "end": 33.924,
+   "spk": "N"
+  },
+  {
+   "text": "two",
+   "start": 33.924,
+   "end": 34.095,
+   "spk": "N"
+  },
+  {
+   "text": "men",
+   "start": 34.095,
+   "end": 34.266,
+   "spk": "N"
+  },
+  {
+   "text": "in",
+   "start": 34.266,
+   "end": 34.403,
+   "spk": "N"
+  },
+  {
+   "text": "yellow",
+   "start": 34.403,
+   "end": 34.676,
+   "spk": "N"
+  },
+  {
+   "text": "coats.",
+   "start": 34.676,
+   "end": 34.95,
+   "spk": "N"
+  },
+  {
+   "text": "Same",
+   "start": 35.1,
+   "end": 35.536,
+   "spk": "N"
+  },
+  {
+   "text": "coat.",
+   "start": 35.536,
+   "end": 36.044,
+   "spk": "N"
+  },
+  {
+   "text": "Same",
+   "start": 36.044,
+   "end": 36.48,
+   "spk": "N"
+  },
+  {
+   "text": "face.",
+   "start": 36.48,
+   "end": 36.989,
+   "spk": "N"
+  },
+  {
+   "text": "Same",
+   "start": 36.989,
+   "end": 37.425,
+   "spk": "N"
+  },
+  {
+   "text": "smile.",
+   "start": 37.425,
+   "end": 38.006,
+   "spk": "N"
+  },
+  {
+   "text": "Biscuit,",
+   "start": 38.356,
+   "end": 38.7,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 38.7,
+   "end": 38.872,
+   "spk": "N"
+  },
+  {
+   "text": "ship's",
+   "start": 38.872,
+   "end": 39.148,
+   "spk": "N"
+  },
+  {
+   "text": "dog,",
+   "start": 39.148,
+   "end": 39.354,
+   "spk": "N"
+  },
+  {
+   "text": "growled",
+   "start": 39.354,
+   "end": 39.664,
+   "spk": "N"
+  },
+  {
+   "text": "at",
+   "start": 39.664,
+   "end": 39.802,
+   "spk": "N"
+  },
+  {
+   "text": "one",
+   "start": 39.802,
+   "end": 39.974,
+   "spk": "N"
+  },
+  {
+   "text": "of",
+   "start": 39.974,
+   "end": 40.112,
+   "spk": "N"
+  },
+  {
+   "text": "them\u2026",
+   "start": 40.112,
+   "end": 40.353,
+   "spk": "N"
+  },
+  {
+   "text": "then",
+   "start": 40.353,
+   "end": 40.56,
+   "spk": "N"
+  },
+  {
+   "text": "at",
+   "start": 40.56,
+   "end": 40.697,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 40.697,
+   "end": 40.869,
+   "spk": "N"
+  },
+  {
+   "text": "other.",
+   "start": 40.869,
+   "end": 41.145,
+   "spk": "N"
+  },
+  {
+   "text": "Which",
+   "start": 41.395,
+   "end": 41.7,
+   "spk": "T"
+  },
+  {
+   "text": "one",
+   "start": 41.7,
+   "end": 41.917,
+   "spk": "T"
+  },
+  {
+   "text": "of",
+   "start": 41.917,
+   "end": 42.091,
+   "spk": "T"
+  },
+  {
+   "text": "you",
+   "start": 42.091,
+   "end": 42.309,
+   "spk": "T"
+  },
+  {
+   "text": "is",
+   "start": 42.309,
+   "end": 42.483,
+   "spk": "T"
+  },
+  {
+   "text": "it?",
+   "start": 42.483,
+   "end": 42.7,
+   "spk": "T"
+  },
+  {
+   "text": "Count",
+   "start": 43.0,
+   "end": 43.583,
+   "spk": "X"
+  },
+  {
+   "text": "again.",
+   "start": 43.583,
+   "end": 44.249,
+   "spk": "X"
+  },
+  {
+   "text": "Suddenly,",
+   "start": 44.699,
+   "end": 45.116,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 45.116,
+   "end": 45.23,
+   "spk": "N"
+  },
+  {
+   "text": "wave",
+   "start": 45.23,
+   "end": 45.458,
+   "spk": "N"
+  },
+  {
+   "text": "crashed",
+   "start": 45.458,
+   "end": 45.799,
+   "spk": "N"
+  },
+  {
+   "text": "over",
+   "start": 45.799,
+   "end": 46.027,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 46.027,
+   "end": 46.216,
+   "spk": "N"
+  },
+  {
+   "text": "rail.",
+   "start": 46.216,
+   "end": 46.482,
+   "spk": "N"
+  },
+  {
+   "text": "One",
+   "start": 46.632,
+   "end": 46.882,
+   "spk": "N"
+  },
+  {
+   "text": "man",
+   "start": 46.882,
+   "end": 47.133,
+   "spk": "N"
+  },
+  {
+   "text": "stepped",
+   "start": 47.133,
+   "end": 47.584,
+   "spk": "N"
+  },
+  {
+   "text": "back",
+   "start": 47.584,
+   "end": 47.885,
+   "spk": "N"
+  },
+  {
+   "text": "from",
+   "start": 47.885,
+   "end": 48.186,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 48.186,
+   "end": 48.436,
+   "spk": "N"
+  },
+  {
+   "text": "water.",
+   "start": 48.436,
+   "end": 48.837,
+   "spk": "N"
+  },
+  {
+   "text": "The",
+   "start": 48.837,
+   "end": 49.088,
+   "spk": "N"
+  },
+  {
+   "text": "other",
+   "start": 49.088,
+   "end": 49.439,
+   "spk": "N"
+  },
+  {
+   "text": "didn't",
+   "start": 49.439,
+   "end": 49.84,
+   "spk": "N"
+  },
+  {
+   "text": "even",
+   "start": 49.84,
+   "end": 50.141,
+   "spk": "N"
+  },
+  {
+   "text": "blink.",
+   "start": 50.141,
+   "end": 50.542,
+   "spk": "N"
+  },
+  {
+   "text": "It",
+   "start": 50.792,
+   "end": 50.978,
+   "spk": "T"
+  },
+  {
+   "text": "can't",
+   "start": 50.978,
+   "end": 51.305,
+   "spk": "T"
+  },
+  {
+   "text": "touch",
+   "start": 51.305,
+   "end": 51.632,
+   "spk": "T"
+  },
+  {
+   "text": "the",
+   "start": 51.632,
+   "end": 51.865,
+   "spk": "T"
+  },
+  {
+   "text": "sea.",
+   "start": 51.865,
+   "end": 52.145,
+   "spk": "T"
+  },
+  {
+   "text": "Tamsin",
+   "start": 52.495,
+   "end": 52.783,
+   "spk": "N"
+  },
+  {
+   "text": "grabbed",
+   "start": 52.783,
+   "end": 53.107,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 53.107,
+   "end": 53.286,
+   "spk": "N"
+  },
+  {
+   "text": "bucket",
+   "start": 53.286,
+   "end": 53.574,
+   "spk": "N"
+  },
+  {
+   "text": "of",
+   "start": 53.574,
+   "end": 53.718,
+   "spk": "N"
+  },
+  {
+   "text": "sea",
+   "start": 53.718,
+   "end": 53.898,
+   "spk": "N"
+  },
+  {
+   "text": "water.",
+   "start": 53.898,
+   "end": 54.185,
+   "spk": "N"
+  },
+  {
+   "text": "Sorry",
+   "start": 54.335,
+   "end": 54.645,
+   "spk": "T"
+  },
+  {
+   "text": "if",
+   "start": 54.645,
+   "end": 54.822,
+   "spk": "T"
+  },
+  {
+   "text": "I'm",
+   "start": 54.822,
+   "end": 55.043,
+   "spk": "T"
+  },
+  {
+   "text": "wrong!",
+   "start": 55.043,
+   "end": 55.398,
+   "spk": "T"
+  },
+  {
+   "text": "The",
+   "start": 56.198,
+   "end": 56.378,
+   "spk": "N"
+  },
+  {
+   "text": "man",
+   "start": 56.378,
+   "end": 56.559,
+   "spk": "N"
+  },
+  {
+   "text": "turned",
+   "start": 56.559,
+   "end": 56.847,
+   "spk": "N"
+  },
+  {
+   "text": "to",
+   "start": 56.847,
+   "end": 56.992,
+   "spk": "N"
+  },
+  {
+   "text": "fog.",
+   "start": 56.992,
+   "end": 57.208,
+   "spk": "N"
+  },
+  {
+   "text": "The",
+   "start": 57.208,
+   "end": 57.389,
+   "spk": "N"
+  },
+  {
+   "text": "counter",
+   "start": 57.389,
+   "end": 57.714,
+   "spk": "N"
+  },
+  {
+   "text": "clicked",
+   "start": 57.714,
+   "end": 58.039,
+   "spk": "N"
+  },
+  {
+   "text": "down\u2026",
+   "start": 58.039,
+   "end": 58.291,
+   "spk": "N"
+  },
+  {
+   "text": "then",
+   "start": 58.291,
+   "end": 58.508,
+   "spk": "N"
+  },
+  {
+   "text": "up",
+   "start": 58.508,
+   "end": 58.652,
+   "spk": "N"
+  },
+  {
+   "text": "again.",
+   "start": 58.652,
+   "end": 58.941,
+   "spk": "N"
+  },
+  {
+   "text": "Forty.",
+   "start": 58.941,
+   "end": 59.23,
+   "spk": "N"
+  },
+  {
+   "text": "In",
+   "start": 59.58,
+   "end": 59.721,
+   "spk": "N"
+  },
+  {
+   "text": "seat",
+   "start": 59.721,
+   "end": 59.933,
+   "spk": "N"
+  },
+  {
+   "text": "twenty-two,",
+   "start": 59.933,
+   "end": 60.391,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 60.391,
+   "end": 60.568,
+   "spk": "N"
+  },
+  {
+   "text": "mother",
+   "start": 60.568,
+   "end": 60.85,
+   "spk": "N"
+  },
+  {
+   "text": "was",
+   "start": 60.85,
+   "end": 61.026,
+   "spk": "N"
+  },
+  {
+   "text": "back,",
+   "start": 61.026,
+   "end": 61.273,
+   "spk": "N"
+  },
+  {
+   "text": "holding",
+   "start": 61.273,
+   "end": 61.591,
+   "spk": "N"
+  },
+  {
+   "text": "her",
+   "start": 61.591,
+   "end": 61.767,
+   "spk": "N"
+  },
+  {
+   "text": "sleeping",
+   "start": 61.767,
+   "end": 62.12,
+   "spk": "N"
+  },
+  {
+   "text": "girl.",
+   "start": 62.12,
+   "end": 62.367,
+   "spk": "N"
+  },
+  {
+   "text": "You",
+   "start": 62.617,
+   "end": 62.935,
+   "spk": "O"
+  },
+  {
+   "text": "found",
+   "start": 62.935,
+   "end": 63.381,
+   "spk": "O"
+  },
+  {
+   "text": "it,",
+   "start": 63.381,
+   "end": 63.699,
+   "spk": "O"
+  },
+  {
+   "text": "kid.",
+   "start": 63.699,
+   "end": 64.082,
+   "spk": "O"
+  },
+  {
+   "text": "Forty.",
+   "start": 64.282,
+   "end": 64.692,
+   "spk": "T"
+  },
+  {
+   "text": "Everyone's",
+   "start": 64.692,
+   "end": 65.307,
+   "spk": "T"
+  },
+  {
+   "text": "home.",
+   "start": 65.307,
+   "end": 65.666,
+   "spk": "T"
+  },
+  {
+   "text": "But",
+   "start": 66.116,
+   "end": 66.305,
+   "spk": "N"
+  },
+  {
+   "text": "as",
+   "start": 66.305,
+   "end": 66.456,
+   "spk": "N"
+  },
+  {
+   "text": "they",
+   "start": 66.456,
+   "end": 66.683,
+   "spk": "N"
+  },
+  {
+   "text": "docked,",
+   "start": 66.683,
+   "end": 67.023,
+   "spk": "N"
+  },
+  {
+   "text": "Tamsin",
+   "start": 67.023,
+   "end": 67.325,
+   "spk": "N"
+  },
+  {
+   "text": "passed",
+   "start": 67.325,
+   "end": 67.627,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 67.627,
+   "end": 67.816,
+   "spk": "N"
+  },
+  {
+   "text": "dark",
+   "start": 67.816,
+   "end": 68.043,
+   "spk": "N"
+  },
+  {
+   "text": "window\u2026",
+   "start": 68.043,
+   "end": 68.383,
+   "spk": "N"
+  },
+  {
+   "text": "and",
+   "start": 68.583,
+   "end": 68.846,
+   "spk": "N"
+  },
+  {
+   "text": "her",
+   "start": 68.846,
+   "end": 69.109,
+   "spk": "N"
+  },
+  {
+   "text": "reflection",
+   "start": 69.109,
+   "end": 69.741,
+   "spk": "N"
+  },
+  {
+   "text": "wasn't",
+   "start": 69.741,
+   "end": 70.163,
+   "spk": "N"
+  },
+  {
+   "text": "there.",
+   "start": 70.163,
+   "end": 70.584,
+   "spk": "N"
+  },
+  {
+   "text": "So",
+   "start": 71.284,
+   "end": 71.415,
+   "spk": "N"
+  },
+  {
+   "text": "who",
+   "start": 71.415,
+   "end": 71.579,
+   "spk": "N"
+  },
+  {
+   "text": "do",
+   "start": 71.579,
+   "end": 71.71,
+   "spk": "N"
+  },
+  {
+   "text": "YOU",
+   "start": 71.71,
+   "end": 71.874,
+   "spk": "N"
+  },
+  {
+   "text": "think",
+   "start": 71.874,
+   "end": 72.104,
+   "spk": "N"
+  },
+  {
+   "text": "came",
+   "start": 72.104,
+   "end": 72.3,
+   "spk": "N"
+  },
+  {
+   "text": "home?",
+   "start": 72.3,
+   "end": 72.53,
+   "spk": "N"
+  }
+ ],
+ "vo": {
+  "hook": {
+   "file": "audio/hook.wav",
+   "start": 0.05,
+   "dur": 3.35,
+   "spk": "N",
+   "scene": 1,
+   "text": "Forty seats. But tonight... forty-one passengers."
+  },
+  "count": {
+   "file": "audio/count.wav",
+   "start": 3.65,
+   "dur": 2.275,
+   "spk": "N",
+   "scene": 2,
+   "text": "Tamsin counted every one of them aboard. Forty."
+  },
+  "ramp": {
+   "file": "audio/ramp.wav",
+   "start": 6.85,
+   "dur": 3.204,
+   "spk": "N",
+   "scene": 3,
+   "text": "The ramp went up... and her counter clicked. By itself."
+  },
+  "what": {
+   "file": "audio/what.wav",
+   "start": 10.305,
+   "dur": 0.76,
+   "spk": "T",
+   "scene": 3,
+   "text": "Forty-one?"
+  },
+  "radio": {
+   "file": "audio/radio.wav",
+   "start": 11.515,
+   "dur": 3.308,
+   "spk": "O",
+   "scene": 4,
+   "text": "Tamsin. Did you say the number out loud?"
+  },
+  "yes": {
+   "file": "audio/yes.wav",
+   "start": 15.023,
+   "dur": 0.804,
+   "spk": "T",
+   "scene": 4,
+   "text": "Yes... why?"
+  },
+  "knows": {
+   "file": "audio/knows.wav",
+   "start": 16.027,
+   "dur": 4.245,
+   "spk": "O",
+   "scene": 4,
+   "text": "Then it knows you counted. Find it before we dock."
+  },
+  "cabin": {
+   "file": "audio/cabin.wav",
+   "start": 20.621,
+   "dur": 1.518,
+   "spk": "N",
+   "scene": 5,
+   "text": "She checked the cabin, seat by seat."
+  },
+  "glass": {
+   "file": "audio/glass.wav",
+   "start": 22.339,
+   "dur": 3.334,
+   "spk": "N",
+   "scene": 5,
+   "text": "But in the dark window... seat twenty-two was empty."
+  },
+  "where": {
+   "file": "audio/where.wav",
+   "start": 25.923,
+   "dur": 0.923,
+   "spk": "T",
+   "scene": 5,
+   "text": "Where is she?"
+  },
+  "gone": {
+   "file": "audio/gone.wav",
+   "start": 27.196,
+   "dur": 3.976,
+   "spk": "N",
+   "scene": 6,
+   "text": "When she turned around, the mother was gone. Only her scarf was left."
+  },
+  "forty": {
+   "file": "audio/forty.wav",
+   "start": 31.372,
+   "dur": 1.195,
+   "spk": "T",
+   "scene": 6,
+   "text": "Forty... but she's gone."
+  },
+  "coats": {
+   "file": "audio/coats.wav",
+   "start": 32.967,
+   "dur": 1.983,
+   "spk": "N",
+   "scene": 7,
+   "text": "On the back deck stood two men in yellow coats."
+  },
+  "same": {
+   "file": "audio/same.wav",
+   "start": 35.1,
+   "dur": 2.906,
+   "spk": "N",
+   "scene": 7,
+   "text": "Same coat. Same face. Same smile."
+  },
+  "dog": {
+   "file": "audio/dog.wav",
+   "start": 38.356,
+   "dur": 2.789,
+   "spk": "N",
+   "scene": 8,
+   "text": "Biscuit, the ship's dog, growled at one of them... then at the other."
+  },
+  "which": {
+   "file": "audio/which.wav",
+   "start": 41.395,
+   "dur": 1.306,
+   "spk": "T",
+   "scene": 8,
+   "text": "Which one of you is it?"
+  },
+  "again": {
+   "file": "audio/again.wav",
+   "start": 43.0,
+   "dur": 1.249,
+   "spk": "X",
+   "scene": 8,
+   "text": "Count again."
+  },
+  "wave": {
+   "file": "audio/wave.wav",
+   "start": 44.699,
+   "dur": 1.783,
+   "spk": "N",
+   "scene": 9,
+   "text": "Suddenly, a wave crashed over the rail."
+  },
+  "step": {
+   "file": "audio/step.wav",
+   "start": 46.632,
+   "dur": 3.91,
+   "spk": "N",
+   "scene": 9,
+   "text": "One man stepped back from the water. The other didn't even blink."
+  },
+  "sea": {
+   "file": "audio/sea.wav",
+   "start": 50.792,
+   "dur": 1.354,
+   "spk": "T",
+   "scene": 9,
+   "text": "It can't touch the sea."
+  },
+  "bucket": {
+   "file": "audio/bucket.wav",
+   "start": 52.495,
+   "dur": 1.69,
+   "spk": "N",
+   "scene": 10,
+   "text": "Tamsin grabbed the bucket of sea water."
+  },
+  "sorry": {
+   "file": "audio/sorry.wav",
+   "start": 54.335,
+   "dur": 1.062,
+   "spk": "T",
+   "scene": 10,
+   "text": "Sorry if I'm wrong!"
+  },
+  "fog": {
+   "file": "audio/fog.wav",
+   "start": 56.198,
+   "dur": 3.032,
+   "spk": "N",
+   "scene": 11,
+   "text": "The man turned to fog. The counter clicked down... then up again. Forty."
+  },
+  "back": {
+   "file": "audio/back.wav",
+   "start": 59.58,
+   "dur": 2.787,
+   "spk": "N",
+   "scene": 12,
+   "text": "In seat twenty-two, the mother was back, holding her sleeping girl."
+  },
+  "found": {
+   "file": "audio/found.wav",
+   "start": 62.617,
+   "dur": 1.465,
+   "spk": "O",
+   "scene": 12,
+   "text": "You found it, kid."
+  },
+  "home": {
+   "file": "audio/home.wav",
+   "start": 64.282,
+   "dur": 1.385,
+   "spk": "T",
+   "scene": 12,
+   "text": "Forty. Everyone's home."
+  },
+  "dock": {
+   "file": "audio/dock.wav",
+   "start": 66.116,
+   "dur": 2.266,
+   "spk": "N",
+   "scene": 13,
+   "text": "But as they docked, Tamsin passed the dark window..."
+  },
+  "reflect": {
+   "file": "audio/reflect.wav",
+   "start": 68.583,
+   "dur": 2.001,
+   "spk": "N",
+   "scene": 13,
+   "text": "and her reflection wasn't there."
+  },
+  "question": {
+   "file": "audio/question.wav",
+   "start": 71.284,
+   "dur": 1.246,
+   "spk": "N",
+   "scene": 14,
+   "text": "So who do YOU think came home?"
+  }
+ },
+ "duration": 74.33
+}
