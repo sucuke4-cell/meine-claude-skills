@@ -102,6 +102,8 @@ export function applyBlock(av, p = {}) {
   P.legL.rotation.x = p.legL || 0; P.legR.rotation.x = p.legR || 0;
   P.head.rotation.set(p.headX || 0, p.headY || 0, p.headZ || 0); P.body.rotation.set(p.bodyX || 0, p.bodyY || 0, p.bodyZ || 0);
   P.hip.position.y = 2.0 + (p.hipY || 0); P.hip.rotation.x = p.hipX || 0;
+  if (P.elbowL) for (const sd of ['L', 'R']) { const ex = p['elbow' + sd + 'x'] || 0, ez = p['elbow' + sd + 'z'] || 0; P['elbow' + sd].rotation.set(ex, 0, ez);   // elbows (avatars_block o.elbows)
+    const b = P['bicep' + sd]; if (b) { const k = Math.min(1, (Math.abs(ex) + Math.abs(ez)) / 1.8), m = P.o.muscles; b.scale.set(0.9 + 0.35 * k * m, 1.0 + 0.2 * k * m, 0.6 + 0.25 * m + 0.55 * k * m); } }
   const sq = p.squash || 0, br = p.breath || 0; P.body.scale.set(1 - sq * 0.5 - br * 0.3, 1 + sq + br, 1 - sq * 0.5 + br * 0.5);
 }
 

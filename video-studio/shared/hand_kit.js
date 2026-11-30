@@ -29,9 +29,10 @@ const KIND = {
 function setParent(prop, parent) { if (prop.parent !== parent) parent.add(prop); }
 export function grip(av, prop, o = {}) {
   const P = av.userData.P, arm = o.hand === 'L' ? P.armL : P.armR, k = KIND[o.kind ?? 'fist'], s = HAND;
-  setParent(prop, arm); prop.visible = true; prop.position.set(k.p[0], k.p[1], k.p[2]); prop.rotation.set(k.r[0], k.r[1], k.r[2]); prop.scale.setScalar((o.size ?? 1) * s);
+  const el = P['elbow' + (o.hand === 'L' ? 'L' : 'R')], host = el || arm, dy = el ? 0.93 : 0;   // avatars with elbows: the hand sits on the forearm
+  setParent(prop, host); prop.visible = true; prop.position.set(k.p[0], k.p[1] + dy, k.p[2]); prop.rotation.set(k.r[0], k.r[1], k.r[2]); prop.scale.setScalar((o.size ?? 1) * s);
   if (k.hang || k.upright) { // keep hanging / upright things vertical in the world whatever the arm does (gravity)
-    arm.updateMatrixWorld(true); const q = new THREE.Quaternion(); arm.getWorldQuaternion(q); prop.quaternion.copy(q.invert()).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), av.rotation.y));
+    host.updateMatrixWorld(true); const q = new THREE.Quaternion(); host.getWorldQuaternion(q); prop.quaternion.copy(q.invert()).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), av.rotation.y));
     if (k.hang) prop.position.y -= prop.userData.hangLen ?? 0; }
   if (o.offset) prop.position.add(o.offset); if (o.rot) { prop.rotation.x += o.rot[0] || 0; prop.rotation.y += o.rot[1] || 0; prop.rotation.z += o.rot[2] || 0; }
   return prop;
@@ -45,5 +46,5 @@ export function toss(scene, prop, from, to, t, t0, dur = 0.8, o = {}) { const u 
   setParent(prop, scene); prop.visible = true; prop.position.copy(from).lerp(to, k); prop.position.y += 4 * (o.height ?? 1.2) * k * (1 - k);
   prop.rotation.set((o.spin ?? 8) * k, 0, (o.spin ?? 8) * 0.4 * k); prop.scale.setScalar(o.size ?? 1); return u >= 1; }
 // world position of a hand (for toss start points, sparkles, splashes)
-export function handPos(av, hand = 'R') { const arm = hand === 'L' ? av.userData.P.armL : av.userData.P.armR; arm.updateMatrixWorld(true); return new THREE.Vector3(0, -1.86, 0.2).applyMatrix4(arm.matrixWorld); }
+export function handPos(av, hand = 'R') { const P = av.userData.P, el = P['elbow' + hand], arm = el || (hand === 'L' ? P.armL : P.armR); arm.updateMatrixWorld(true); return new THREE.Vector3(0, el ? -0.93 : -1.86, 0.2).applyMatrix4(arm.matrixWorld); }
 export function handOver(t, tSwap, prop, avA, avB, o = {}) { return t < tSwap ? grip(avA, prop, { ...o, hand: o.handA ?? 'R' }) : grip(avB, prop, { ...o, hand: o.handB ?? 'R' }); }

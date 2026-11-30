@@ -90,6 +90,7 @@ function faceTex(skin, exprIn, o) {
       case 'suspicious': eye(L, 0.4); eye(R, 0.9); g.lineWidth = 8; g.beginPath(); g.moveTo(L - 22, 92); g.lineTo(L + 14, 94); g.moveTo(R + 22, 78); g.lineTo(R - 14, 84); g.stroke(); g.lineWidth = 7; g.beginPath(); g.moveTo(108, 186); g.lineTo(150, 178); g.stroke(); break;
       case 'determined': eye(L, 0.75); eye(R, 0.75); brow(94, 80); g.lineWidth = 7; g.beginPath(); g.moveTo(106, 180); g.quadraticCurveTo(128, 186, 150, 178); g.stroke(); break;
       case 'sleepy': eye(L, 0.1); eye(R, 0.1); brow(90, 90); g.beginPath(); g.ellipse(128, 186, 7, 9, 0, 0, 7); g.fill(); break;
+      case 'sleep': g.lineWidth = 7; for (const x of [L, R]) { g.beginPath(); g.arc(x, eyeY - 6, 14, Math.PI * 0.15, Math.PI * 0.85); g.stroke(); } g.lineWidth = 6; g.beginPath(); g.arc(128, 180, 9, Math.PI * 0.1, Math.PI * 0.9); g.stroke(); break;   // eyes fully closed (meme1: sleeping cat)
       case 'evil': eye(L, 0.55); eye(R, 0.55); brow(96, 78); g.beginPath(); g.moveTo(94, 168); g.quadraticCurveTo(128, 206, 162, 168); g.quadraticCurveTo(128, 186, 94, 168); g.fill(); g.fillStyle = '#fff'; for (let i = 0; i < 4; i++) { g.beginPath(); g.moveTo(104 + i * 13, 172); g.lineTo(110 + i * 13, 182); g.lineTo(116 + i * 13, 173); g.fill(); } break;
       case 'confused': eye(L, 0.9); eye(R, 1.1); g.lineWidth = 8; g.beginPath(); g.moveTo(L - 22, 90); g.lineTo(L + 14, 86); g.moveTo(R + 22, 72); g.lineTo(R - 14, 84); g.stroke(); g.lineWidth = 6; g.beginPath(); g.moveTo(108, 184); for (let i = 0; i < 5; i++) g.lineTo(116 + i * 8, i % 2 ? 180 : 188); g.stroke(); break;
       case 'love': g.fillStyle = '#e8304a'; for (const x of [L, R]) { g.beginPath(); g.moveTo(x, eyeY + 14); g.bezierCurveTo(x - 26, eyeY - 4, x - 12, eyeY - 22, x, eyeY - 8); g.bezierCurveTo(x + 12, eyeY - 22, x + 26, eyeY - 4, x, eyeY + 14); g.fill(); } g.fillStyle = ink; g.lineWidth = 7; g.beginPath(); g.arc(128, 162, 24, Math.PI * 0.2, Math.PI * 0.8); g.stroke(); break;
@@ -127,7 +128,14 @@ export function makeBlockAvatar(o) {
   const torso = new THREE.Mesh(rbox(2, 2, 1, 0.1), torsoMats); torso.position.y = 1.0; torso.castShadow = torso.receiveShadow = true; body.add(torso);
   // arms
   const armM = M(0xffffff, { map: sleeveTex(o) }); const armMats = [armM, armM, M(o.sleeve ?? o.color), M(o.gloves ?? o.skin), armM, armM];
-  for (const s of [-1, 1]) { const pivot = new THREE.Group(); pivot.position.set(1.5 * s, 1.85, 0); body.add(pivot); const arm = new THREE.Mesh(rbox(0.96, 2, 0.96, 0.12), armMats); arm.position.y = -0.85; arm.castShadow = true; pivot.add(arm); P[s < 0 ? 'armL' : 'armR'] = pivot; }
+  for (const s of [-1, 1]) { const pivot = new THREE.Group(); pivot.position.set(1.5 * s, 1.85, 0); body.add(pivot); const side = s < 0 ? 'L' : 'R';
+    if (!o.elbows) { const arm = new THREE.Mesh(rbox(0.96, 2, 0.96, 0.12), armMats); arm.position.y = -0.85; arm.castShadow = true; pivot.add(arm); }
+    else { // o.elbows (meme2 "bicep heart", 2026-11-30): upper arm + forearm with an elbow joint → flexing, real waves, hands on hips.
+      // pose keys elbowLx/elbowRx (bend forward, negative) and elbowLz/elbowRz (bend sideways); o.muscles 0..1.5 adds a biceps that bulges when bent
+      const sleeveM = M(o.sleeve ?? o.color); const up = new THREE.Mesh(rbox(0.96, 1.08, 0.96, 0.12), [armM, armM, sleeveM, armM, armM, armM]); up.position.y = -0.4; up.castShadow = true; pivot.add(up);
+      const el = new THREE.Group(); el.position.y = -0.93; pivot.add(el); const fo = new THREE.Mesh(rbox(0.94, 1.08, 0.94, 0.12), armMats); fo.position.y = -0.45; fo.castShadow = true; el.add(fo); P['elbow' + side] = el;
+      if (o.muscles) { const mm = M(o.muscleColor ?? o.sleeve ?? o.color, { roughness: 0.5 }); const b = new THREE.Mesh(new THREE.SphereGeometry(0.42, 18, 12), mm); b.position.set(0, -0.45, 0.32); b.scale.set(0.9, 1.0, 0.6 + 0.25 * o.muscles); b.castShadow = true; pivot.add(b); P['bicep' + side] = b; } }
+    P['arm' + side] = pivot; }
   // legs
   const legM = M(0xffffff, { map: legTex(o) }); const legMats = [legM, legM, M(o.pants), M(o.shoes ?? 0x2a2a2a), legM, legM];
   for (const s of [-1, 1]) { const pivot = new THREE.Group(); pivot.position.set(0.5 * s, 0, 0); hip.add(pivot); const leg = new THREE.Mesh(rbox(0.98, 2, 0.98, 0.1), legMats); leg.position.y = -1.0; leg.castShadow = true; pivot.add(leg); P[s < 0 ? 'legL' : 'legR'] = pivot; }
@@ -260,8 +268,18 @@ function addProp(arm, kind) {
 function addBelt(body, c) { const b = new THREE.Mesh(rbox(2.06, 0.22, 1.06, 0.06), M(c)); b.position.y = 0.12; body.add(b); const buckle = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.2, 0.06), GOLD()); buckle.position.set(0, 0.12, 0.54); body.add(buckle); }
 
 // ---------------- animation helpers ----------------
+// elbows (only avatars built with o.elbows): forearm bend + biceps bulge (bigger the more the elbow is bent)
+export function bendElbows(P, p = {}) { if (!P.elbowL) return; for (const sd of ['L', 'R']) { const ex = p['elbow' + sd + 'x'] || 0, ez = p['elbow' + sd + 'z'] || 0; P['elbow' + sd].rotation.set(ex, 0, ez);
+    const b = P['bicep' + sd]; if (b) { const k = Math.min(1, (Math.abs(ex) + Math.abs(ez)) / 1.8), m = P.o.muscles; b.scale.set(0.9 + 0.35 * k * m, 1.0 + 0.2 * k * m, 0.6 + 0.25 * m + 0.55 * k * m); } } }
+// flex poses (elbows needed): bicepHeart = both arms up, forearms bent in over the head (the arms + head draw a heart);
+// doubleBiceps = classic bodybuilder flex; noodle = the same try with shaking, half-bent arms (k = how hard he tries)
+export const FLEX = {
+  bicepHeart: (k = 1) => ({ armLz: -2.7 * k, armRz: 2.7 * k, armLx: -0.1 * k, armRx: -0.1 * k, elbowLz: -1.3 * k, elbowRz: 1.3 * k, headX: -0.08 * k }),
+  doubleBiceps: (k = 1) => ({ armLz: -1.45 * k, armRz: 1.45 * k, elbowLz: -1.75 * k, elbowRz: 1.75 * k, bodyX: -0.05 * k, legL: 0.12 * k, legR: -0.12 * k }),
+  noodle: (t, k = 1) => { const sh = Math.sin(t * 47) * 0.09 * k; return { armLz: (-1.2 + sh) * k, armRz: (1.2 - sh) * k, elbowLz: (-0.7 + sh) * k, elbowRz: (0.7 + sh) * k, headZ: sh * 0.5 }; },
+};
 export function setBlockFace(av, expr) { const P = av.userData.P; if (P._e === expr) return; P._e = expr; P.faceM.map = faceTex(P.o.skin, expr, P.o.face || {}); P.faceM.needsUpdate = true; }
-export function poseBlock(av, p = {}) { const P = av.userData.P; P.armL.rotation.set(p.armLx || 0, 0, p.armLz || 0); P.armR.rotation.set(p.armRx || 0, 0, p.armRz || 0); P.legL.rotation.x = p.legL || 0; P.legR.rotation.x = p.legR || 0; P.head.rotation.set(p.headX || 0, p.headY || 0, p.headZ || 0); P.body.rotation.set(p.bodyX || 0, p.bodyY || 0, p.bodyZ || 0); }
+export function poseBlock(av, p = {}) { const P = av.userData.P; P.armL.rotation.set(p.armLx || 0, 0, p.armLz || 0); P.armR.rotation.set(p.armRx || 0, 0, p.armRz || 0); bendElbows(P, p); P.legL.rotation.x = p.legL || 0; P.legR.rotation.x = p.legR || 0; P.head.rotation.set(p.headX || 0, p.headY || 0, p.headZ || 0); P.body.rotation.set(p.bodyX || 0, p.bodyY || 0, p.bodyZ || 0); }
 
 // lip flap while speaking (call every frame)
 export function talkBlock(av, t, speaking, base) { if (!speaking) { setBlockFace(av, base); return; } const k = Math.floor(t * 9) % 4; setBlockFace(av, k === 3 ? base : base + '~' + ['a', 'o', 'e'][k]); }
