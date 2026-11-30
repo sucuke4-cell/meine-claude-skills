@@ -1,6 +1,6 @@
 ---
 name: channel-look
-description: "Gives each channel/series one recognisable look so viewers know the user's videos in the feed: a look file video-studio/looks/<name>.json (colour grade, caption colours, thumbnail colours/frame, music mood + key, info-card theme, set rules) that build.sh applies when an episode has look.json {\"use\": \"<name>\"}. Use when starting a new series or channel, for every episode of an existing one, and when the user says the videos all look different or not recognisable."
+description: "Gives each channel/series one recognisable look so viewers know the user's videos in the feed: a look file video-studio/looks/NAME.json (colour grade, caption colours, thumbnail colours/frame, music mood + key, info-card theme, set rules) that build.sh applies when an episode has look.json {\"use\": \"NAME\"}. Use when starting a new series or channel, for every episode of an existing one, and when the user says the videos all look different or not recognisable."
 ---
 
 # Channel Look
