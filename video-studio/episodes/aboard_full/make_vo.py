@@ -5,7 +5,7 @@ import numpy as np
 import soundfile as sf
 from scipy.signal import butter, sosfilt, resample_poly
 from kokoro_onnx import Kokoro
-import os; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'shared')); from voice_fx import EMO, perform
+import os; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'shared')); from voice_fx import EMO, perform, level, narrator_emo
 V = sys.argv[1]
 k = Kokoro(f"{V}/kokoro.onnx", f"{V}/voices.bin")
 SPK = {"N": ("am_adam", 0.82, ("rs", 1000, 1414), "en-us"),
@@ -61,15 +61,16 @@ for sid, ml, segs, tail in SCENES:
     for seg in segs:
         gap, spk, key, text = seg[:4]; emo = seg[4] if len(seg) > 4 else None   # optional 5th field = emotion (skill: voice-emotion)
         voice, speed, pitch, lang = SPK[spk]; cur += gap
-        s, sr = k.create(text, voice=voice, speed=speed * (EMO[emo]['speed'] if emo else 1), lang=lang)
+        s, sr = k.create(text, voice=voice, speed=speed * ((narrator_emo(emo) if spk == 'N' else EMO[emo]['speed']) if emo else 1), lang=lang)
         if spk == "X":   # two identical men speak together: second voice, slightly offset, summed
             s2, _ = k.create(text, voice=TWIN[0], speed=TWIN[1], lang=TWIN[3]); s2 = resample_poly(s2, TWIN[2][1], TWIN[2][2])
             s = resample_poly(s, pitch[1], pitch[2]); L = max(len(s), len(s2) + 600); a = np.zeros(L); a[:len(s)] += s * 0.6; a[600:600 + len(s2)] += s2 * 0.6; s = a; pitch = 1.0
         a = np.where(np.abs(s) > 0.01)[0]; s = s[max(0, a[0] - 600): a[-1] + 2400] if len(a) else s
         if isinstance(pitch, tuple): s = resample_poly(s, pitch[1], pitch[2])
         elif pitch != 1.0: s = np.interp(np.arange(0, len(s), pitch), np.arange(len(s)), s)
-        if emo: s = perform(s, sr, emo)
+        if emo and spk != 'N': s = perform(s, sr, emo)   # the narrator keeps his exact voice
         if spk == "N": s = polish(s, sr)
+        s = level(s, -19.0)   # every line equally loud (whispers too)
         f = f"audio/{key}.wav"; sf.write(f, s, sr); d = len(s) / sr
         vo[key] = {"file": f, "start": round(cur, 3), "dur": round(d, 3), "spk": spk, "scene": sid, "text": text}
         parts = chunks(text, 1); tot = sum(len(p) + 2 for p in parts); c = cur

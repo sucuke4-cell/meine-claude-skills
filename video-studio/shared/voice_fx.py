@@ -19,7 +19,7 @@ EMO = {
   'excited':    dict(speed=1.14, pitch=1.6, gain=1.12, bright=0.4),
   'sad':        dict(speed=0.88, pitch=-1.0, gain=0.85, air=0.05, dark=0.3, lead=0.15),
   'scared':     dict(speed=1.12, pitch=0.8, gain=0.9, tremble=0.18, air=0.05),
-  'whisper':    dict(speed=0.94, pitch=0.0, gain=0.75, whisper=0.85),
+  'whisper':    dict(speed=0.94, pitch=0.0, gain=0.75, whisper=0.4),   # 0.85 made the words vanish (aboard_full): keep the voice, add breath
   'angry':      dict(speed=1.05, pitch=-0.6, gain=1.2, grit=0.35, bright=0.2),
   'shout':      dict(speed=1.04, pitch=1.2, gain=1.35, grit=0.5, bright=0.4),
   'tired':      dict(speed=0.84, pitch=-1.3, gain=0.85, air=0.06, dark=0.4),
@@ -45,3 +45,15 @@ def perform(s, sr, emo='neutral', seed=7):
     if pk > 0.98: s = s * 0.98 / pk
     if e.get('lead'): s = np.concatenate([np.zeros(int(sr * e['lead'])), s])
     return s.astype(np.float32)
+
+
+# ---------- loudness: every line the same level after the effects (aboard_full lesson: whispered lines were 10-14 dB too quiet → "no voice") ----------
+def level(s, target_db=-19.0):
+    """Scale a voice line so its voiced RMS sits at target_db (dBFS). Use on EVERY line after perform()."""
+    s = np.asarray(s, dtype=np.float64); v = s[np.abs(s) > 0.02 * (np.max(np.abs(s)) + 1e-9)]
+    rms = np.sqrt(np.mean(v ** 2)) + 1e-9; s = s * (10 ** (target_db / 20) / rms)
+    pk = np.max(np.abs(s)); return s * (0.98 / pk) if pk > 0.98 else s
+
+def narrator_emo(emo):
+    """The narrator keeps the user's chosen voice: only a small tempo change, no pitch/dark/air/whisper."""
+    e = EMO.get(emo or 'neutral', EMO['neutral']); return max(0.95, min(1.05, e.get('speed', 1.0)))

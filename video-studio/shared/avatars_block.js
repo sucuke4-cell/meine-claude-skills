@@ -99,11 +99,13 @@ function faceTex(skin, exprIn, o) {
       case 'beam': eye(L, 1.05); eye(R, 1.05); brow(80, 84); g.beginPath(); g.moveTo(90, 160); g.quadraticCurveTo(128, 226, 166, 160); g.closePath(); g.fill(); g.fillStyle = '#fff'; g.fillRect(98, 162, 60, 10); g.fillStyle = '#e0605a'; g.beginPath(); g.ellipse(128, 194, 16, 8, 0, 0, 7); g.fill(); break;
       default: eye(L); eye(R); if (o.brows !== false) brow(86, 86); g.lineWidth = 7; g.beginPath(); g.arc(128, 160, 24, Math.PI * 0.2, Math.PI * 0.8); g.stroke();
     }
-    if (talk && !blink) { g.fillStyle = hex(skin); g.fillRect(88, 150, 80, 70); g.fillStyle = ink; g.beginPath(); if (talk === 'o') g.ellipse(128, 184, 14, 18, 0, 0, 7); else if (talk === 'e') g.ellipse(128, 178, 24, 9, 0, 0, 7); else { g.moveTo(102, 166); g.quadraticCurveTo(128, 210, 154, 166); g.closePath(); } g.fill(); g.fillStyle = '#c8504a'; g.beginPath(); g.ellipse(128, talk === 'e' ? 182 : 192, 10, 5, 0, 0, 7); g.fill(); g.fillStyle = ink; }
+    const drawTalk = (erase = true) => {if (talk && !blink) { if (erase) { g.fillStyle = hex(skin); g.fillRect(88, 150, 80, 70); } g.fillStyle = ink; g.beginPath(); if (talk === 'o') g.ellipse(128, 184, 14, 18, 0, 0, 7); else if (talk === 'e') g.ellipse(128, 178, 24, 9, 0, 0, 7); else { g.moveTo(102, 166); g.quadraticCurveTo(128, 210, 154, 166); g.closePath(); } g.fill(); g.fillStyle = '#c8504a'; g.beginPath(); g.ellipse(128, talk === 'e' ? 182 : 192, 10, 5, 0, 0, 7); g.fill(); g.fillStyle = ink; } };
+    if (!(o.beard || o.mustache)) drawTalk();
     if (o.freckles) { g.fillStyle = 'rgba(140,70,40,0.5)'; for (const [x, y] of [[70, 140], [80, 146], [62, 148], [186, 140], [176, 146], [194, 148]]) { g.beginPath(); g.arc(x, y, 3, 0, 7); g.fill(); } }
     if (o.blush) { g.fillStyle = 'rgba(255,110,110,0.3)'; g.beginPath(); g.ellipse(64, 150, 18, 10, 0, 0, 7); g.fill(); g.beginPath(); g.ellipse(192, 150, 18, 10, 0, 0, 7); g.fill(); }
     if (o.mustache) { g.fillStyle = hex(o.mustache); g.beginPath(); g.moveTo(128, 154); g.bezierCurveTo(100, 142, 80, 160, 92, 168); g.bezierCurveTo(104, 164, 118, 160, 128, 162); g.bezierCurveTo(138, 160, 152, 164, 164, 168); g.bezierCurveTo(176, 160, 156, 142, 128, 154); g.fill(); }
     if (o.beard) { const R = _srng(o.beard & 0xffff); g.fillStyle = hex(o.beard); g.beginPath(); g.moveTo(70, 150); g.quadraticCurveTo(76, 236, 128, 240); g.quadraticCurveTo(180, 236, 186, 150); g.quadraticCurveTo(170, 200, 128, 204); g.quadraticCurveTo(86, 200, 70, 150); g.fill(); g.fillStyle = 'rgba(255,255,255,0.12)'; for (let i = 0; i < 40; i++) g.fillRect(80 + R() * 96, 170 + R() * 60, 2, 6); }
+    if (o.beard || o.mustache) { g.save(); g.translate(128, 176); g.scale(1.25, 1.25); g.translate(-128, -170); drawTalk(false); g.restore(); }   // talking mouth on top of the hair (lip-sync lesson aboard_full)
   });
   faceCache.set(key, t); return t;
 }

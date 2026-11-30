@@ -14,3 +14,12 @@ SCENES = [ (3, 0, [(0.15,"N","door","Something knocked.", 'mysterious'),
 - **Contrast sells:** whisper before a scare, shout after a quiet line, a sad line slower with a pause before it.
 - **Don't overdo it:** at most 2–3 emotional lines per video plus the narrator's mood shifts.
 - **Demo:** the same sentence in 9 emotions is in the session scratchpad (stimmen_gefuehle.mp3).
+
+## Hard rules after user feedback on "41 Aboard" (2026-11-30): "the characters talk but have no voice", "the voice sounds a bit different"
+- **Every line equally loud.** After `perform()`, always run `s = level(s, -19.0)` (voice_fx). The old whisper preset left lines 10–14 dB under the narrator, and in the mix they disappeared. `shared/vo_check.py <ep>` runs in build.sh and FAILS any line > 3 dB under the median.
+- **Whisper = breath on top of the voice, never instead of it** (`whisper=0.4`, was 0.85). The words must stay understandable.
+- **The narrator never gets a timbre effect.** The user chose am_adam 0.82 +6 st and wants exactly that voice. For `spk == 'N'` use only `narrator_emo(emo)` (tempo 0.95–1.05) and skip `perform()`. Emotions (pitch, dark, air, whisper, tremble) are for the characters only.
+- Template lines for make_vo.py:
+  `from voice_fx import EMO, perform, level, narrator_emo`
+  `speed=speed * ((narrator_emo(emo) if spk == 'N' else EMO[emo]['speed']) if emo else 1)`
+  `if emo and spk != 'N': s = perform(s, sr, emo)` … `s = level(s, -19.0)`

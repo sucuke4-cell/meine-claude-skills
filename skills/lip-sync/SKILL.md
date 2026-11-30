@@ -11,3 +11,8 @@ description: "Mouth shapes that follow the real voice in the user's three.js sto
 - **Why text + audio:** Kokoro TTS is very even, so audio alone gave "always open". Letters decide the shape: vowels a/o/e, m/b/p closed, the rest wide. The audio decides *when*: only voiced frames move, and syllable valleys close.
 - **Check:** render 6–8 stills 0.1 s apart during a line in a close-up. The mouth must change shape and close at least once.
 - **Objects with eyes** (alive_kit) have no mouth. Let them squash or pulse while talking (`T.talking('F')`).
+
+## Visible talking (user feedback 2026-11-30: "the grandpa doesn't talk")
+- Characters with a **beard or mustache** now draw the talking mouth ON TOP of the hair, 25 % bigger, without erasing the beard (avatars_block.js `drawTalk(false)`). Before, the open mouth was hidden under the mustache.
+- **The speaker stays on screen for the whole line.** Don't cut to a wide shot halfway through a character's line (Odell's "…Find it before we dock." played over the ferry). Sticker/establishing shots come after the line.
+- **Speaker at least 3/4 to the camera and big enough** (close-up/medium). A far side-view two-shot hides the mouth. When a character in a two-shot talks, cut to their close-up.

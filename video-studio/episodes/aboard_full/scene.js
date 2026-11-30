@@ -217,8 +217,8 @@ window.renderAt = function (t) {
       const po = W(0.6, 2.21, 10.2); put(odell, po.x, po.z, R + Math.PI + 0.2, po.y); act(odell, t > vs('knows') + 1.5 ? 'stern' : t > vs('knows') ? 'scared' : 'stern', { armLx: -1.45, armLz: 0.75 }, 0.5); walkieO.visible = true; grip(odell, walkieO, { kind: 'palm', size: 1.6, hand: 'L' });
       if (t < vs('yes') - 0.15) C = cu(odell, { ang: -0.15, d: 5.8, ly: -0.7, up: 0.1, fov: 42, zoom: 0.15 })((t - sc.start) / 3.5);
       else if (t < vs('knows') - 0.1) { C = cu(tamsin, { ang: -0.15, d: 5.4, ly: -0.7, up: 0.05, fov: 42, zoom: 0.1 })(0.5); fill = 3; }
-      else if (t < vs('knows') + 2.2) C = cu(odell, { ang: -0.2, d: 5.6, ly: -0.7, up: 0.05, fov: 40, zoom: 0.35 })((t - vs('knows')) / 2.2);
-      else { C = { cam: v3(-30, 14, 40).add(camBreath(t, 0.03)), look: v3(0, 5, 0), fov: 40, raw: true }; fill = 0; T.S('47', '47 MIN TO DOCK', null, vs('knows') + 2.3, { x: 540, y: 420, size: 78, color: '#ffd24a', banner: true, dur: 1.9 }); }
+      else if (t < ve('knows') + 0.1) C = cu(odell, { ang: -0.2, d: 5.6, ly: -0.7, up: 0.05, fov: 40, zoom: 0.35 })((t - vs('knows')) / VO.knows.dur);   // the speaker stays on screen for his whole line
+      else { C = { cam: v3(-30, 14, 40).add(camBreath(t, 0.03)), look: v3(0, 5, 0), fov: 40, raw: true }; fill = 0; T.S('47', '47 MIN TO DOCK', null, ve('knows') + 0.1, { x: 540, y: 420, size: 78, color: '#ffd24a', banner: true, dur: 1.9 }); }
       C.raw = true; break; }
     case 5: { cabin(true);
       if (t < vs('glass')) { const u = clamp((t - sc.start) / (vs('glass') - sc.start)); const z = lerp(-11, -6.5, u), p = inP(0, 0, z); put(tamsin, p.x, p.z, 0, 0); act(tamsin, 'worried', { ...walk(u * 4.5, 2.4 * tamsin.scale.x), armRx: -1.0, armRz: -0.3, headY: Math.sin(t * 3) * 0.5 }, 0.5); grip(tamsin, clicker, { kind: 'palm', size: 1.8 });
@@ -279,7 +279,7 @@ window.renderAt = function (t) {
           act(mother, 'beam', { ...T.SIT, armLz: 0.9, armLx: -0.6 }, 0.3);
           C = { ...push(inP(0.4, 3.2, 2.85), inP(-3.3, 1.55, 1.6), 60, 0.2)((t - sc.start) / 3), raw: true }; }
       else { tamsinAt(0.2, -13.0, -1.27, t > vs('home') - 0.1 ? 'laugh' : 'beam', HOLD); const po = W(-1.1, 2.21, -12.6); put(odell, po.x, po.z, R + 1.87, po.y); act(odell, 'beam', { armRx: -0.9, armRz: -0.4 }, 0.6);
-        if (t < vs('home') - 0.1) C = { cam: W(-0.3, 2.21 + 2.2, -15.4).add(camBreath(t, 0.02)), look: W(-0.45, 2.21 + 1.1, -12.8), fov: 58, raw: true };
+        if (t < vs('home') - 0.1) { tamsin.visible = t < vs('found') + 0.6 ? true : tamsin.visible; C = cu(odell, { ang: 0.55, d: 5.4, ly: -0.7, up: 0.05, fov: 42, zoom: 0.2 })((t - vs('found') + 0.1) / 1.6); C.raw = true; fill = 3; }   // Odell speaks → his face, 3/4 to camera
         else { odell.visible = false; C = cu(tamsin, { ang: 0.2, d: 5.0, ly: -0.6, up: 0.05, fov: 42, zoom: 0.2 })((t - vs('home')) / 1.4); C.raw = true; fill = 3; } }
       break; }
     case 13: { if (t < vs('reflect') - 0.1) { tamsinAt(0.2, -13.0, Math.PI, 'beam', HOLD); C = { ...glide(v3(-46, 16, -20), v3(-40, 14, -8), v3(14, 5, 40), v3(18, 5, 60), 46)(clamp((t - sc.start) / 2.5)), raw: true }; fill = 0; }
