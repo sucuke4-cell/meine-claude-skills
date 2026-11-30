@@ -48,7 +48,7 @@ export function setupComposer(renderer, scene, camera, W, H, opt = {}) {
     fragmentShader: `uniform sampler2D tDiffuse; uniform float expo, gamma, amt, warm, contrast, vibrance, split, sharpen; uniform vec2 texel; varying vec2 vUv;
       void main(){ vec4 src = texture2D(tDiffuse, vUv); vec3 c = pow(max(src.rgb * expo, 0.0), vec3(gamma));   // expo/gamma: night lift (dark = moonlight, never black)
         vec3 blur = (texture2D(tDiffuse, vUv + vec2(texel.x, 0.0)).rgb + texture2D(tDiffuse, vUv - vec2(texel.x, 0.0)).rgb + texture2D(tDiffuse, vUv + vec2(0.0, texel.y)).rgb + texture2D(tDiffuse, vUv - vec2(0.0, texel.y)).rgb) * 0.25;
-        c += (c - blur) * sharpen;
+        c += (c - blur) * sharpen; c = clamp(c, 0.0, 1.0);   // dragon1 lesson: HDR (> 1, additive fire + bloom) made sat > 1 → vibrance inverted the colour → cyan blotches
         float l = dot(c, vec3(0.299, 0.587, 0.114));
         float mx = max(c.r, max(c.g, c.b)), mn = min(c.r, min(c.g, c.b)); float sat = mx - mn;
         c = mix(vec3(l), c, 1.0 + vibrance * (1.0 - sat));

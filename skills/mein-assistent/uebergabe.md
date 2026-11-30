@@ -1,11 +1,12 @@
-# Übergabe an den nächsten Chat (Stand 2026-11-30)
+# Übergabe an den nächsten Chat (Stand 2026-11-30, nach dragon1)
 
 ## Fertig
-- Rook Survives (2D) hat jetzt ein Skill-Gate: `video-studio/rook2d/shared/rook_gate.py`; `render.cjs full` bricht ab, wenn eine Szene Hintergrund / Leben / Mimik / Schnitte / Licht vergisst. Schritt 8 im Skill rook-2d-studio: background_check auf dem fertigen Video.
-- 3D-Pipeline: skill_gate.py + background_check.py laufen in build.sh.
+- **dragon1 „The Dragon Who Applied at the Bakery“** (1:03, viel Humor) – Video, Cover und Beschreibung im Branch `videos` (`dragon1.mp4`, `dragon1_thumbnail.jpg`, `dragon1_beschreibung.md`). Code auf `main` unter `video-studio/episodes/dragon1`.
+- Kits verbessert: creature_kit-Drache (S-Hals, Schnauze nach vorn, `neck`/`headPitch`-Optionen), world_kit-Farbfilter (keine türkisen Flecken mehr bei Feuer), avatars_block `hat:'chef'`, skill_gate (timberHouse/marketStall/treeWall zählen als Hintergrund).
+- Lektionen stehen in den Skills story-video-studio (Grundriss planen, Kamera nach Welt-Winkel `cuW`/`gcuW`, Sprecher schauen zur Kamera `LA()`, `free()` für Requisiten) und creature-craft (Drache nie frontal filmen, Hüte über echte Kopf-Oberseite).
 
 ## Als Nächstes
-NEUE Geschichte mit **viel Humor** (der Nutzer hat schon geantwortet, nicht nochmal fragen). Keine alten Videos neu machen.
-- Neue Figuren, neuer Ort. 3D-Pipeline (video-studio/build.sh), Vorlage für Dateien: episodes/kappa1 (make_vo.py, make_audio.py, scene.js, index.html, look.json).
-- Vorschlag (noch nicht gebaut, Nutzer kurz fragen ob ok): „Der Drache, der sich in der Bäckerei bewirbt“ – Städtchen Crumbleford, grummeliger Bäcker, Tochter, Drache „Gerald“ (creature_kit Drache), Bäckerei-Innenraum (room_kit), Gesundheitsinspektor kommt, Drache tarnt sich als Ofen, Schild am Ende: „Help wanted: must be fireproof“.
-- PFLICHT: Skill-Durchgang aus skills/story-video-studio/SKILL.md (Abschnitt MANDATORY) vor scene.js; story_check, ship-gate, Cover + Beschreibung (human-speak), Lieferung in den Branch `videos`, Eintrag in entscheidungen.md.
+- Rückmeldung des Nutzers zu dragon1 abwarten. Bei Kritik: Skills/Kits verbessern, NICHT neu rendern (Regel vom 2026-11-30).
+- Vor jedem neuen Skript nach Humor fragen (nein / ein bisschen / viel).
+- Bekannte Schwäche: der Drachen-Kopf ist noch recht einfach (Zylinder-Schnauze). Wenn wieder ein Drache vorkommt: Kopf im creature_kit runder/freundlicher machen (Augenlider, rundere Schnauze) und mit `episodes/_dragontest` von 3 Seiten prüfen.
+- Wenn Nutzer will: Gemini-Schlüssel (watch) und Verkaufsseite sind weiter offen (siehe entscheidungen.md).

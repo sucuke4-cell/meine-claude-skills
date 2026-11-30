@@ -160,8 +160,9 @@ export function dragon(o = {}) { const S = o.scale ?? 1, seed = o.seed ?? 1, g =
   for (let i = 0; i < 6; i++) { const band = new THREE.Mesh(new THREE.TorusGeometry(0.5 * S, 0.03 * S, 6, 20, Math.PI), M(new THREE.Color(o.belly ?? 0xd8b060).multiplyScalar(0.8).getHex())); band.position.set(0, -0.38 * S, (-0.8 + i * 0.32) * S); band.rotation.set(Math.PI / 2, 0, Math.PI); band.scale.set(0.95, 1, 0.45); body.add(band); }
   // neck chain + head
   let par = grp(body, 0, 0.35 * S, 1.1 * S); par.rotation.x = 0.6; const neckJ = [];
-  for (let i = 0; i < 5; i++) { const j = grp(par, 0, i ? 0.4 * S : 0, 0); j.rotation.x = -0.12; sph((0.36 - i * 0.04) * S, skin, j, 0, 0.2 * S, 0, 1, 1.15, 1.1); taper((0.36 - i * 0.04) * S, (0.32 - i * 0.04) * S, 0.42 * S, skin, j, 14); spike(j, 0.18 * S, -0.3 * S + i * 0.01 * S, 0.12 * S - i * 0.015 * S, hornM); neckJ.push(j); par = j; }
-  const head = grp(par, 0, 0.5 * S, 0.05 * S); head.rotation.x = 0.9; sph(0.42 * S, skin, head, 0, 0.1 * S, 0, 1, 1, 1.1);
+  const NECK = o.neck ?? [0.1, -0.05, -0.12, -0.15, -0.2];   // S-curve (dragon1 fix: -0.12 on every joint cancelled the base tilt → giraffe neck, snout pointing at the sky)
+  for (let i = 0; i < 5; i++) { const j = grp(par, 0, i ? 0.4 * S : 0, 0); j.rotation.x = NECK[i]; sph((0.36 - i * 0.04) * S, skin, j, 0, 0.2 * S, 0, 1, 1.15, 1.1); taper((0.36 - i * 0.04) * S, (0.32 - i * 0.04) * S, 0.42 * S, skin, j, 14); spike(j, 0.18 * S, -0.3 * S + i * 0.01 * S, 0.12 * S - i * 0.015 * S, hornM); neckJ.push(j); par = j; }
+  const head = grp(par, 0, 0.5 * S, 0.05 * S); head.rotation.x = o.headPitch ?? 1.9;   // snout forward, slightly down (was 0.9 = snout up) sph(0.42 * S, skin, head, 0, 0.1 * S, 0, 1, 1, 1.1);
   const snout = taper(0.3 * S, 0.19 * S, 0.75 * S, skin, grp(head, 0, 0.2 * S, 0.06 * S), 12); snout.scale.z = 0.8; const jaw = grp(head, 0, 0.12 * S, -0.14 * S); const jm = taper(0.18 * S, 0.12 * S, 0.62 * S, skin, jaw, 10); jm.scale.z = 0.55;
   for (let i = 0; i < 6; i++) for (const s of [-1, 1]) { const tooth = new THREE.Mesh(new THREE.ConeGeometry(0.025 * S, 0.09 * S, 5), hornM); tooth.position.set(s * 0.13 * S, 0.3 * S + i * 0.07 * S, -0.06 * S); tooth.rotation.x = Math.PI / 2 + 1.3; jaw.add(tooth); }
   for (const s of [-1, 1]) { const e = eye(0.075 * S, { glow: 2.2, iris: o.eyes ?? 0xffb020 }); e.position.set(s * 0.25 * S, 0.2 * S, 0.14 * S); e.rotation.y = s * 0.9; head.add(e);
@@ -185,7 +186,7 @@ export function dragon(o = {}) { const S = o.scale ?? 1, seed = o.seed ?? 1, g =
   const legs = []; for (const [x, z, back] of [[-0.5, 0.75, 0], [0.5, 0.75, 0], [-0.55, -0.7, 1], [0.55, -0.7, 1]]) { const p = grp(g, x * S, 1.45 * S, z * S); sph((back ? 0.38 : 0.3) * S, skin, p, 0, 0, 0, 0.9, 1.3, 1.1);
     const kn = grp(p, 0, -0.7 * S, back ? -0.15 * S : 0.1 * S); taper(0.14 * S, 0.2 * S, 0.72 * S, skin, grp(kn, 0, 0, 0), 10).position.y = 0.36 * S; taper(0.1 * S, 0.13 * S, 0.7 * S, skin, grp(kn, 0, -0.7 * S, 0), 10);
     for (const c of [-1, 0, 1]) { const cl = new THREE.Mesh(new THREE.ConeGeometry(0.04 * S, 0.18 * S, 5), hornM); cl.rotation.x = Math.PI / 2; cl.position.set(c * 0.08 * S, -0.68 * S, 0.17 * S); kn.add(cl); } sph(0.15 * S, skin, kn, 0, -0.66 * S, 0.05 * S, 1.2, 0.6, 1.4); legs.push({ p, kn }); }
-  shadow(g); g.userData.head = head; g.userData.jaw = jaw; g.userData.mouth = head;
+  shadow(g); g.userData.head = head; g.userData.jaw = jaw; g.userData.mouth = head; g.userData.neck = neckJ;   // head local: +y = snout, +z = top of the head
   g.userData.update = (t, pos, yaw, dist = 0, mode = 'stand', k = 1) => { if (pos) g.position.copy(pos); if (yaw != null) g.rotation.y = yaw;
     const fly = mode === 'fly', flap = fly ? Math.sin(t * 5 + seed) : Math.sin(t * 0.8) * 0.08;
     wings.forEach((w, i) => { const s = i ? 1 : -1; w.rotation.z = s * (fly ? flap * 0.7 : 0.35 + Math.sin(t * 0.8) * 0.05); w.rotation.y = fly ? 0 : s * 0.25; });

@@ -1,0 +1,9 @@
+{
+  "name": "Crumbleford Comedy",
+  "grade": "eq=contrast=1.14:brightness=0.025:saturation=1.18,colorbalance=rh=0.03:gh=0.01:bs=-0.02",
+  "captions": { "red": "#ff4a3a", "key": "#46d6e0", "green": "#7dffa8", "gold": "#ffd24a" },
+  "thumbnail": { "big": "#ff7a2a", "top": "#ffffff", "font": "Lilita", "frame": "warm oven glow" },
+  "music": { "comedy": "playful / spooky_comedy", "key": 0 },
+  "card": "wood",
+  "rules": ["warm bakery colours (cream, brick, orange dragon)", "every sneeze = flash cut + shake", "sticker on every joke beat"]
+}

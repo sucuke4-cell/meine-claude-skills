@@ -15,7 +15,7 @@ night = has(r"mood\s*[:=]\s*'night'", r"'night'")
 interior = has(r"inside\s*[:=]\s*true", r"inside = true", r"buildRoom\(", r"interior")
 if exterior:
     need(has(r"horizonRing\(", r"makeWorld\(", r"skyline", r"treeWall\("), 'mood-skies / big-worlds', 'background: horizon ring / tree wall / town — never an empty plane behind the hero')
-    need(len(re.findall(r"\b(treePine|treeRound|bamboo|forest|makeForest|machiya|building)\(", src)) >= 2, 'big-worlds', 'at least 2 kinds of background set dressing (trees, houses …)')
+    need(len(re.findall(r"\b(treePine|treeRound|bamboo|forest|makeForest|machiya|building|timberHouse|marketStall|treeWall)\(", src)) >= 2, 'big-worlds', 'at least 2 kinds of background set dressing (trees, houses …)')
 if night: need(has(r"nightSky\("), 'mood-skies', 'night sky with moon + stars')
 life = set(re.findall(r"\b(birds|motes|fireflies|smoke|smokeColumn|windSway|walker|leaves|butterflies|flag|bunting|livingWindows|rainField|cloudField|ripples|splash|stream|chochin|aurora)\(", src))
 need(len(life) >= 3, 'living-worlds', f'at least 3 kinds of life (found {len(life)}: {", ".join(sorted(life)) or "none"}) — fireflies, mist, birds, smoke, swaying lanterns, ripples …')

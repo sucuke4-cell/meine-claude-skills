@@ -31,7 +31,7 @@ Measured: rider1 average luma 46, yaga1 29 (too dark) vs fish1 86, garden1 82 (f
 | `horse2(color, {seed, mane, eyes, saddle, blanket, socks, feathers, muzzle})` | `gallop`, `walk`, `rear`, `stand`, `graze` | drop-in for `life_kit.horse` (same `userData.saddle/head/body`, same update) — `saddle:false` for a wild horse |
 | `beast({kind:'wolf'|'bear', color, belly, eyes, seed})` | `trot`, `run`, `sit`, `howl`, `stand` | big/monster-like beasts only (werewolf, bear); small animals → block style |
 | `bird({kind:'crow'|'owl', color, eyes})` | `perch`, `fly` | only for a big magical/creepy bird; everyday small birds → `life_kit.birds` / block style |
-| `dragon({scale, color, belly, wing, eyes, wingSpan})` | `stand`, `walk`, `fly`, `roar` | `userData.jaw` opens on roar |
+| `dragon({scale, color, belly, wing, eyes, wingSpan, neck, headPitch})` | `stand`, `walk`, `fly`, `roar` | `userData.jaw` opens on roar; `userData.neck` = 5 joints; head local +y = snout, origin = top of the skull |
 | `ghost({scale, color, glow})` | `float`, `boo` | has its own point light, noBlock |
 | `troll({scale, color, cloth, eyes})` | `stand`, `walk`, `smash`, `roar` | club in the right hand |
 Always call `rimShade(creature)` (light_kit) so dark coats get a rim and don't melt into the background.
@@ -52,3 +52,10 @@ Always call `rimShade(creature)` (light_kit) so dark coats get a rim and don't m
 Related: `object-craft` (props and buildings), `fine-details` (hair, grade), `living-worlds` (background life), `motion-director` (movement), `glitch-guard`.
 
 **Built-in night lift (2026-11-29):** `story_kit.finish` now lifts dark moods automatically — `mood: 'night'|'whisper'` → exposure ×1.25 + gamma 0.78 in the grade, interiors ×1.15 / 0.86, a soft camera fill light, and a brighter blue-moonlight `night` mood in light_kit. Override per shot with `finish(..., { lift, liftGamma, camFill })`. Tested on rider1/yaga1 stills: shadows open up, lit windows and eyes still pop.
+
+## Dragon lessons (dragon1, 2026-11-30)
+- The kit dragon had a **giraffe neck with the snout pointing at the sky** (every neck joint -0.12 cancelled the base tilt, head pitch 0.9). Fixed in the kit: S-curve `neck: [0.1, -0.05, -0.12, -0.15, -0.2]`, `headPitch: 1.9` (snout forward, a bit down). Check any creature with a 3-angle test sheet (`episodes/_dragontest`) before using it in a story.
+- **Never film a dragon head-on in a close-up**: the snout hides the whole face. Use a 3/4 profile (camera 60–100° off the snout direction), a bit above the head, ~6 m away, and stage the dragon so that this side faces the open side of the set.
+- Hats / props on a creature head: compute the real "up" in head space every frame (`v3(0,1,0).applyQuaternion(head.getWorldQuaternion().invert())`) — the head pitch changes with the pose. For the dragon the head origin is the top of the skull (offset ≈ 0).
+- A creature talking: open `userData.jaw.rotation.x` (−0.12 … −0.34) while its line plays; the dragon's mouth carries props too (paper, a loaf) via `jaw.localToWorld`.
+- Any pose you set on a joint (neck lift for a sneeze) must be set in EVERY frame, not only in the scene that uses it (frames render out of order in parallel workers).

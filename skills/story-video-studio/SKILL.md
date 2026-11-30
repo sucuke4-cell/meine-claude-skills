@@ -209,3 +209,11 @@ The japan stories (kappa1/shop1/kumo1) were built with a new kit and forgot the 
 2. `shared/skill_gate.py <ep>` runs first in build.sh and **stops the build** if a skill is missing (background, ≥ 3 kinds of life, detail, acting, rim light, night sky, water kit, furnished interior).
 3. `shared/background_check.py out/<ep>.mp4` runs after the encode and flags videos where > 15 % of the seconds have an empty-looking background.
 4. Props/creatures near the camera: keep them small and in their own space. A huge lantern, teapot or bag in front of a face is clutter, not detail.
+
+## Lessons from dragon1 "The Dragon Who Applied at the Bakery" (2026-11-30, humor: strong)
+- Plan a **floor plan** for every interior before writing shots (camera side = +z, see-through front wall), and keep every speaker turned ≤ 45° away from that side.
+- Use camera helpers by **world angle** (`cuW(av, worldAngle)`, `gcuW(worldAngle)`), not by an angle relative to the character: after a character turns, a relative angle silently puts the camera behind the head.
+- A character that **speaks** faces the camera side: `lookAt` only while silent (the `LA()` helper in dragon1). Otherwise half the close-ups show the back of the head.
+- A prop that one scene grips (parented to a hand) and another scene places in the world must be re-parented to the scene first (`free()`), because frames render out of order.
+- Jokes for "humor: strong": rule of three with an absurd 3rd item, a deadpan one-word reply ("No."), a running gag that pays off on the 2nd time (sneeze 1 burns the hat, sneeze 2 turns the clipboard into a croissant), a visual gag sticker on each joke beat, and a sign card at the end.
+- `skill_gate.py` now also counts timberHouse / marketStall / treeWall as background set dressing.

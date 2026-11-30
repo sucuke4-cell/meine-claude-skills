@@ -5,6 +5,12 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-11-30 – Neue Humor-Geschichte „The Dragon Who Applied at the Bakery“ (dragon1), viel Humor**
+- Warum: Übergabe-Vorschlag umgesetzt; Nutzer wollte eine neue Geschichte mit viel Humor in der 3D-Pipeline, mit allen passenden Skills.
+- Folge: Stadt Crumbleford (Marktstraße + Bäckerei innen), Bäcker Mr. Bramble, Tochter Poppy, Drache Gerald, Inspektorin Prim – nicht wiederverwenden. Look `looks/crumbleford.json`. Witze: Dreier-Regel, „No.“, Lebenslauf „zwei Burgen … professionell“, Mehl-Allergie (Niesen 2×, das 2. Mal zahlt sich aus), „ein sehr modernes Ofen“, Schild „HELP WANTED – MUST BE FIREPROOF“.
+- Repariert unterwegs (gilt für alle künftigen Videos): Drachen-Hals/Schnauze im creature_kit (war Giraffe mit Schnauze nach oben), Farbfilter-Fehler (türkise Flecken bei hellem Feuer, world_kit), Bäckermütze `hat:'chef'`, skill_gate kennt Fachwerkhäuser.
+- Offen: ja (Nutzer schaut das Video noch an).
+
 **2026-11-30 – 3 japanische Horror-Geschichten mit Humor (viel / mittel / wenig), über Nacht gebaut**
 - Warum: Nutzer wollte japanische Geschichten aus dem Internet, „die besten“, mit Humor und Horror; er schlief, also selbstständig gebaut und laufend gespeichert.
 - Folge: kappa1 „The Polite River“ (Kappa, viel Humor), shop1 „The Hundred-Year Shop“ (Tsukumogami, mittel), kumo1 „Kumo Pass“ (Noppera-bō, wenig; Aufbau angelehnt an „Mujina“ aus Hearns Kwaidan 1904, gemeinfrei). Eigene Figuren/Orte, Look `japan-yokai`. Neue Bausteine: japan_kit.js (Häuser, Torii, Laternen, Brücke, Bambus, Nudelstand, Roller, Kappa, Laternen-/Schirm-/Teekannen-Yokai), Gesicht „blank“.

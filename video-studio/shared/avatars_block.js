@@ -113,7 +113,7 @@ function faceTex(skin, exprIn, o) {
 
 // ---------------- the avatar ----------------
 // o: { skin, shirt:'suit'|'tunic'|'jacket'|'uniform'|'tee', color, sleeve, cuff, tie, pants, pantsStripe, shoes, boots, gloves,
-//      face:{...}, hair:{style,color}, hat:'tophat'|'cap'|'conductor'|'nemes'|'beanie'|'bandana'|null, hatColor, glasses:'round'|'square'|null,
+//      face:{...}, hair:{style,color}, hat:'tophat'|'cap'|'chef'|'conductor'|'nemes'|'beanie'|'bandana'|null, hatColor, glasses:'round'|'square'|null,
 //      chain:bool, backpack:color|null, scarf:color|null, apron/headphones/bowtie:color|null, scale }
 export function makeBlockAvatar(o) {
   const g = new THREE.Group(); const P = { o }; g.userData.P = P; g.scale.setScalar(o.scale ?? 0.6);
@@ -210,6 +210,11 @@ function addCape(body, c) { const m = M(c, { roughness: 0.85, side: THREE.Double
   const clasp = new THREE.Mesh(new THREE.SphereGeometry(0.1, 10, 8), GOLD()); clasp.position.set(0, 1.95, 0.56); body.add(clasp); }
 function addHat(head, o) {
   const k = o.hat; if (!k) return; const c = o.hatColor ?? 0x222222;
+  if (k === 'chef') { // baker's toque (dragon1): band + puffy top; head.userData.hatMat lets a scene char it (sneeze gag)
+    const m = M(c === 0x222222 ? 0xf8f6f0 : c, { roughness: 0.85 }); head.userData.hatMat = m; const band = new THREE.Mesh(new THREE.CylinderGeometry(0.7, 0.68, 0.42, 32), m); band.position.y = 0.8; head.add(band);
+    const puff = new THREE.Group(); puff.position.y = 1.32; head.add(puff); const c0 = new THREE.Mesh(new THREE.SphereGeometry(0.5, 20, 14), m); c0.position.y = 0.1; puff.add(c0);
+    for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2, b = new THREE.Mesh(new THREE.SphereGeometry(0.38, 16, 12), m); b.position.set(Math.cos(a) * 0.42, -0.02, Math.sin(a) * 0.42); puff.add(b); }
+    head.userData.hat = puff; return; }
   if (k === 'pointy') { const m = M(c, { roughness: 0.8 }); const cone = new THREE.Mesh(new THREE.ConeGeometry(0.72, 1.5, 24), m); cone.position.set(0, 1.3, -0.08); cone.rotation.x = -0.18; head.add(cone); const band = new THREE.Mesh(new THREE.CylinderGeometry(0.74, 0.74, 0.16, 24), M(shade(c, 0.7))); band.position.y = 0.6; head.add(band); const pom = new THREE.Mesh(new THREE.SphereGeometry(0.16, 12, 10), M(0xffffff, { roughness: 0.9 })); pom.position.set(0, 2.0, -0.28); head.add(pom); return; }
   if (k === 'hood') { const m = M(c, { roughness: 0.85, side: THREE.DoubleSide }); const h = new THREE.Mesh(new THREE.SphereGeometry(0.86, 28, 18, Math.PI * 0.72, Math.PI * 1.56, 0, Math.PI * 0.78), m); h.position.set(0, 0.08, -0.06); h.scale.set(1, 1.05, 1.08); head.add(h);
     const rim = new THREE.Mesh(new THREE.TorusGeometry(0.8, 0.07, 8, 32, Math.PI * 1.3), M(shade(c, 0.8))); rim.position.set(0, 0.05, 0.42); rim.rotation.z = -Math.PI * 0.15; head.add(rim); return; }

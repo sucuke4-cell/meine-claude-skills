@@ -1,0 +1,1209 @@
+{
+ "scenes": [
+  {
+   "id": 1,
+   "start": 0.0,
+   "end": 3.861
+  },
+  {
+   "id": 2,
+   "start": 3.861,
+   "end": 9.229
+  },
+  {
+   "id": 3,
+   "start": 9.229,
+   "end": 16.581
+  },
+  {
+   "id": 4,
+   "start": 16.581,
+   "end": 21.308
+  },
+  {
+   "id": 5,
+   "start": 21.308,
+   "end": 24.618
+  },
+  {
+   "id": 6,
+   "start": 24.618,
+   "end": 31.748
+  },
+  {
+   "id": 7,
+   "start": 31.748,
+   "end": 36.901
+  },
+  {
+   "id": 8,
+   "start": 36.901,
+   "end": 44.064
+  },
+  {
+   "id": 9,
+   "start": 44.064,
+   "end": 47.883
+  },
+  {
+   "id": 10,
+   "start": 47.883,
+   "end": 53.366
+  },
+  {
+   "id": 11,
+   "start": 53.366,
+   "end": 60.234
+  },
+  {
+   "id": 12,
+   "start": 60.234,
+   "end": 63.186
+  }
+ ],
+ "captions": [
+  {
+   "text": "Crumbleford's",
+   "start": 0.05,
+   "end": 0.666,
+   "spk": "N"
+  },
+  {
+   "text": "only",
+   "start": 0.666,
+   "end": 0.912,
+   "spk": "N"
+  },
+  {
+   "text": "oven",
+   "start": 0.912,
+   "end": 1.158,
+   "spk": "N"
+  },
+  {
+   "text": "broke.",
+   "start": 1.158,
+   "end": 1.486,
+   "spk": "N"
+  },
+  {
+   "text": "And",
+   "start": 1.486,
+   "end": 1.691,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 1.691,
+   "end": 1.897,
+   "spk": "N"
+  },
+  {
+   "text": "only",
+   "start": 1.897,
+   "end": 2.143,
+   "spk": "N"
+  },
+  {
+   "text": "one",
+   "start": 2.143,
+   "end": 2.348,
+   "spk": "N"
+  },
+  {
+   "text": "who",
+   "start": 2.348,
+   "end": 2.553,
+   "spk": "N"
+  },
+  {
+   "text": "applied\u2026",
+   "start": 2.553,
+   "end": 2.964,
+   "spk": "N"
+  },
+  {
+   "text": "was",
+   "start": 2.964,
+   "end": 3.169,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 3.169,
+   "end": 3.292,
+   "spk": "N"
+  },
+  {
+   "text": "dragon.",
+   "start": 3.292,
+   "end": 3.661,
+   "spk": "N"
+  },
+  {
+   "text": "Mr.",
+   "start": 3.961,
+   "end": 4.196,
+   "spk": "N"
+  },
+  {
+   "text": "Bramble",
+   "start": 4.196,
+   "end": 4.619,
+   "spk": "N"
+  },
+  {
+   "text": "hated",
+   "start": 4.619,
+   "end": 4.948,
+   "spk": "N"
+  },
+  {
+   "text": "three",
+   "start": 4.948,
+   "end": 5.277,
+   "spk": "N"
+  },
+  {
+   "text": "things.",
+   "start": 5.277,
+   "end": 5.7,
+   "spk": "N"
+  },
+  {
+   "text": "Cold",
+   "start": 5.7,
+   "end": 5.982,
+   "spk": "N"
+  },
+  {
+   "text": "bread.",
+   "start": 5.982,
+   "end": 6.358,
+   "spk": "N"
+  },
+  {
+   "text": "Loud",
+   "start": 6.358,
+   "end": 6.639,
+   "spk": "N"
+  },
+  {
+   "text": "customers.",
+   "start": 6.639,
+   "end": 7.203,
+   "spk": "N"
+  },
+  {
+   "text": "And",
+   "start": 7.203,
+   "end": 7.438,
+   "spk": "N"
+  },
+  {
+   "text": "dragons.",
+   "start": 7.438,
+   "end": 7.908,
+   "spk": "N"
+  },
+  {
+   "text": "No.",
+   "start": 8.158,
+   "end": 8.929,
+   "spk": "B"
+  },
+  {
+   "text": "Good",
+   "start": 9.329,
+   "end": 9.694,
+   "spk": "G"
+  },
+  {
+   "text": "morning!",
+   "start": 9.694,
+   "end": 10.303,
+   "spk": "G"
+  },
+  {
+   "text": "I'm",
+   "start": 10.303,
+   "end": 10.608,
+   "spk": "G"
+  },
+  {
+   "text": "Gerald.",
+   "start": 10.608,
+   "end": 11.156,
+   "spk": "G"
+  },
+  {
+   "text": "I've",
+   "start": 11.156,
+   "end": 11.521,
+   "spk": "G"
+  },
+  {
+   "text": "burned",
+   "start": 11.521,
+   "end": 12.008,
+   "spk": "G"
+  },
+  {
+   "text": "down",
+   "start": 12.008,
+   "end": 12.374,
+   "spk": "G"
+  },
+  {
+   "text": "two",
+   "start": 12.374,
+   "end": 12.678,
+   "spk": "G"
+  },
+  {
+   "text": "castles.",
+   "start": 12.678,
+   "end": 13.287,
+   "spk": "G"
+  },
+  {
+   "text": "Professionally.",
+   "start": 13.637,
+   "end": 15.178,
+   "spk": "G"
+  },
+  {
+   "text": "Dad,",
+   "start": 15.378,
+   "end": 15.593,
+   "spk": "P"
+  },
+  {
+   "text": "he",
+   "start": 15.593,
+   "end": 15.736,
+   "spk": "P"
+  },
+  {
+   "text": "has",
+   "start": 15.736,
+   "end": 15.915,
+   "spk": "P"
+  },
+  {
+   "text": "experience!",
+   "start": 15.915,
+   "end": 16.381,
+   "spk": "P"
+  },
+  {
+   "text": "But",
+   "start": 16.681,
+   "end": 16.873,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 16.873,
+   "end": 17.065,
+   "spk": "N"
+  },
+  {
+   "text": "line",
+   "start": 17.065,
+   "end": 17.295,
+   "spk": "N"
+  },
+  {
+   "text": "was",
+   "start": 17.295,
+   "end": 17.487,
+   "spk": "N"
+  },
+  {
+   "text": "out",
+   "start": 17.487,
+   "end": 17.679,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 17.679,
+   "end": 17.871,
+   "spk": "N"
+  },
+  {
+   "text": "door\u2026",
+   "start": 17.871,
+   "end": 18.139,
+   "spk": "N"
+  },
+  {
+   "text": "and",
+   "start": 18.139,
+   "end": 18.331,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 18.331,
+   "end": 18.523,
+   "spk": "N"
+  },
+  {
+   "text": "oven",
+   "start": 18.523,
+   "end": 18.753,
+   "spk": "N"
+  },
+  {
+   "text": "was",
+   "start": 18.753,
+   "end": 18.945,
+   "spk": "N"
+  },
+  {
+   "text": "stone",
+   "start": 18.945,
+   "end": 19.214,
+   "spk": "N"
+  },
+  {
+   "text": "cold.",
+   "start": 19.214,
+   "end": 19.483,
+   "spk": "N"
+  },
+  {
+   "text": "One",
+   "start": 19.683,
+   "end": 20.102,
+   "spk": "B"
+  },
+  {
+   "text": "day.",
+   "start": 20.102,
+   "end": 20.605,
+   "spk": "B"
+  },
+  {
+   "text": "ONE.",
+   "start": 20.605,
+   "end": 21.108,
+   "spk": "B"
+  },
+  {
+   "text": "Gerald",
+   "start": 21.408,
+   "end": 21.729,
+   "spk": "N"
+  },
+  {
+   "text": "breathed",
+   "start": 21.729,
+   "end": 22.13,
+   "spk": "N"
+  },
+  {
+   "text": "on",
+   "start": 22.13,
+   "end": 22.291,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 22.291,
+   "end": 22.492,
+   "spk": "N"
+  },
+  {
+   "text": "dough.",
+   "start": 22.492,
+   "end": 22.813,
+   "spk": "N"
+  },
+  {
+   "text": "Four",
+   "start": 22.813,
+   "end": 23.054,
+   "spk": "N"
+  },
+  {
+   "text": "seconds.",
+   "start": 23.054,
+   "end": 23.455,
+   "spk": "N"
+  },
+  {
+   "text": "Golden.",
+   "start": 23.455,
+   "end": 23.816,
+   "spk": "N"
+  },
+  {
+   "text": "Perfect.",
+   "start": 23.816,
+   "end": 24.218,
+   "spk": "N"
+  },
+  {
+   "text": "There",
+   "start": 24.718,
+   "end": 25.02,
+   "spk": "N"
+  },
+  {
+   "text": "was",
+   "start": 25.02,
+   "end": 25.236,
+   "spk": "N"
+  },
+  {
+   "text": "one",
+   "start": 25.236,
+   "end": 25.452,
+   "spk": "N"
+  },
+  {
+   "text": "tiny",
+   "start": 25.452,
+   "end": 25.711,
+   "spk": "N"
+  },
+  {
+   "text": "problem.",
+   "start": 25.711,
+   "end": 26.143,
+   "spk": "N"
+  },
+  {
+   "text": "Gerald",
+   "start": 26.143,
+   "end": 26.488,
+   "spk": "N"
+  },
+  {
+   "text": "was",
+   "start": 26.488,
+   "end": 26.704,
+   "spk": "N"
+  },
+  {
+   "text": "allergic",
+   "start": 26.704,
+   "end": 27.136,
+   "spk": "N"
+  },
+  {
+   "text": "to",
+   "start": 27.136,
+   "end": 27.309,
+   "spk": "N"
+  },
+  {
+   "text": "flour.",
+   "start": 27.309,
+   "end": 27.655,
+   "spk": "N"
+  },
+  {
+   "text": "Ah\u2026",
+   "start": 27.855,
+   "end": 28.466,
+   "spk": "G"
+  },
+  {
+   "text": "ah\u2026",
+   "start": 28.466,
+   "end": 29.077,
+   "spk": "G"
+  },
+  {
+   "text": "My",
+   "start": 30.077,
+   "end": 30.625,
+   "spk": "B"
+  },
+  {
+   "text": "hat.",
+   "start": 30.625,
+   "end": 31.448,
+   "spk": "B"
+  },
+  {
+   "text": "Then",
+   "start": 31.848,
+   "end": 32.115,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 32.115,
+   "end": 32.338,
+   "spk": "N"
+  },
+  {
+   "text": "door",
+   "start": 32.338,
+   "end": 32.606,
+   "spk": "N"
+  },
+  {
+   "text": "opened.",
+   "start": 32.606,
+   "end": 33.007,
+   "spk": "N"
+  },
+  {
+   "text": "Inspector",
+   "start": 33.007,
+   "end": 33.497,
+   "spk": "N"
+  },
+  {
+   "text": "Prim.",
+   "start": 33.497,
+   "end": 33.809,
+   "spk": "N"
+  },
+  {
+   "text": "She",
+   "start": 33.809,
+   "end": 34.032,
+   "spk": "N"
+  },
+  {
+   "text": "once",
+   "start": 34.032,
+   "end": 34.299,
+   "spk": "N"
+  },
+  {
+   "text": "closed",
+   "start": 34.299,
+   "end": 34.656,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 34.656,
+   "end": 34.789,
+   "spk": "N"
+  },
+  {
+   "text": "bakery\u2026",
+   "start": 34.789,
+   "end": 35.19,
+   "spk": "N"
+  },
+  {
+   "text": "for",
+   "start": 35.19,
+   "end": 35.413,
+   "spk": "N"
+  },
+  {
+   "text": "one",
+   "start": 35.413,
+   "end": 35.636,
+   "spk": "N"
+  },
+  {
+   "text": "crumb.",
+   "start": 35.636,
+   "end": 35.993,
+   "spk": "N"
+  },
+  {
+   "text": "Hide",
+   "start": 36.193,
+   "end": 36.447,
+   "spk": "P"
+  },
+  {
+   "text": "him!",
+   "start": 36.447,
+   "end": 36.701,
+   "spk": "P"
+  },
+  {
+   "text": "You",
+   "start": 37.001,
+   "end": 37.213,
+   "spk": "N"
+  },
+  {
+   "text": "can't",
+   "start": 37.213,
+   "end": 37.509,
+   "spk": "N"
+  },
+  {
+   "text": "hide",
+   "start": 37.509,
+   "end": 37.763,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 37.763,
+   "end": 37.89,
+   "spk": "N"
+  },
+  {
+   "text": "dragon.",
+   "start": 37.89,
+   "end": 38.27,
+   "spk": "N"
+  },
+  {
+   "text": "So",
+   "start": 38.27,
+   "end": 38.44,
+   "spk": "N"
+  },
+  {
+   "text": "Gerald",
+   "start": 38.44,
+   "end": 38.778,
+   "spk": "N"
+  },
+  {
+   "text": "became\u2026",
+   "start": 38.778,
+   "end": 39.159,
+   "spk": "N"
+  },
+  {
+   "text": "an",
+   "start": 39.159,
+   "end": 39.328,
+   "spk": "N"
+  },
+  {
+   "text": "oven.",
+   "start": 39.328,
+   "end": 39.624,
+   "spk": "N"
+  },
+  {
+   "text": "This",
+   "start": 39.924,
+   "end": 40.271,
+   "spk": "I"
+  },
+  {
+   "text": "oven",
+   "start": 40.271,
+   "end": 40.617,
+   "spk": "I"
+  },
+  {
+   "text": "is",
+   "start": 40.617,
+   "end": 40.849,
+   "spk": "I"
+  },
+  {
+   "text": "breathing.",
+   "start": 40.849,
+   "end": 41.542,
+   "spk": "I"
+  },
+  {
+   "text": "It's",
+   "start": 41.742,
+   "end": 42.166,
+   "spk": "B"
+  },
+  {
+   "text": "a",
+   "start": 42.166,
+   "end": 42.379,
+   "spk": "B"
+  },
+  {
+   "text": "very",
+   "start": 42.379,
+   "end": 42.803,
+   "spk": "B"
+  },
+  {
+   "text": "modern",
+   "start": 42.803,
+   "end": 43.369,
+   "spk": "B"
+  },
+  {
+   "text": "oven.",
+   "start": 43.369,
+   "end": 43.864,
+   "spk": "B"
+  },
+  {
+   "text": "Prim",
+   "start": 44.164,
+   "end": 44.391,
+   "spk": "N"
+  },
+  {
+   "text": "tapped",
+   "start": 44.391,
+   "end": 44.693,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 44.693,
+   "end": 44.882,
+   "spk": "N"
+  },
+  {
+   "text": "flour",
+   "start": 44.882,
+   "end": 45.147,
+   "spk": "N"
+  },
+  {
+   "text": "sack.",
+   "start": 45.147,
+   "end": 45.411,
+   "spk": "N"
+  },
+  {
+   "text": "Ah\u2026",
+   "start": 45.661,
+   "end": 46.272,
+   "spk": "G"
+  },
+  {
+   "text": "ah\u2026",
+   "start": 46.272,
+   "end": 46.883,
+   "spk": "G"
+  },
+  {
+   "text": "Her",
+   "start": 48.033,
+   "end": 48.241,
+   "spk": "N"
+  },
+  {
+   "text": "clipboard",
+   "start": 48.241,
+   "end": 48.698,
+   "spk": "N"
+  },
+  {
+   "text": "was",
+   "start": 48.698,
+   "end": 48.906,
+   "spk": "N"
+  },
+  {
+   "text": "gone.",
+   "start": 48.906,
+   "end": 49.197,
+   "spk": "N"
+  },
+  {
+   "text": "But",
+   "start": 49.197,
+   "end": 49.404,
+   "spk": "N"
+  },
+  {
+   "text": "in",
+   "start": 49.404,
+   "end": 49.57,
+   "spk": "N"
+  },
+  {
+   "text": "her",
+   "start": 49.57,
+   "end": 49.778,
+   "spk": "N"
+  },
+  {
+   "text": "hand\u2026",
+   "start": 49.778,
+   "end": 50.069,
+   "spk": "N"
+  },
+  {
+   "text": "one",
+   "start": 50.069,
+   "end": 50.277,
+   "spk": "N"
+  },
+  {
+   "text": "perfect",
+   "start": 50.277,
+   "end": 50.651,
+   "spk": "N"
+  },
+  {
+   "text": "croissant.",
+   "start": 50.651,
+   "end": 51.149,
+   "spk": "N"
+  },
+  {
+   "text": "Five",
+   "start": 51.649,
+   "end": 51.976,
+   "spk": "I"
+  },
+  {
+   "text": "stars.",
+   "start": 51.976,
+   "end": 52.412,
+   "spk": "I"
+  },
+  {
+   "text": "Hire",
+   "start": 52.412,
+   "end": 52.739,
+   "spk": "I"
+  },
+  {
+   "text": "him.",
+   "start": 52.739,
+   "end": 53.066,
+   "spk": "I"
+  },
+  {
+   "text": "Now",
+   "start": 53.516,
+   "end": 53.704,
+   "spk": "N"
+  },
+  {
+   "text": "Crumbleford",
+   "start": 53.704,
+   "end": 54.193,
+   "spk": "N"
+  },
+  {
+   "text": "has",
+   "start": 54.193,
+   "end": 54.381,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 54.381,
+   "end": 54.569,
+   "spk": "N"
+  },
+  {
+   "text": "best",
+   "start": 54.569,
+   "end": 54.795,
+   "spk": "N"
+  },
+  {
+   "text": "bread",
+   "start": 54.795,
+   "end": 55.058,
+   "spk": "N"
+  },
+  {
+   "text": "in",
+   "start": 55.058,
+   "end": 55.209,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 55.209,
+   "end": 55.397,
+   "spk": "N"
+  },
+  {
+   "text": "kingdom.",
+   "start": 55.397,
+   "end": 55.773,
+   "spk": "N"
+  },
+  {
+   "text": "And",
+   "start": 55.773,
+   "end": 55.961,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 55.961,
+   "end": 56.074,
+   "spk": "N"
+  },
+  {
+   "text": "very",
+   "start": 56.074,
+   "end": 56.3,
+   "spk": "N"
+  },
+  {
+   "text": "proud",
+   "start": 56.3,
+   "end": 56.563,
+   "spk": "N"
+  },
+  {
+   "text": "baker.",
+   "start": 56.563,
+   "end": 56.864,
+   "spk": "N"
+  },
+  {
+   "text": "Fine.",
+   "start": 57.064,
+   "end": 57.481,
+   "spk": "B"
+  },
+  {
+   "text": "He",
+   "start": 57.481,
+   "end": 57.719,
+   "spk": "B"
+  },
+  {
+   "text": "can",
+   "start": 57.719,
+   "end": 58.017,
+   "spk": "B"
+  },
+  {
+   "text": "stay.",
+   "start": 58.017,
+   "end": 58.434,
+   "spk": "B"
+  },
+  {
+   "text": "Would",
+   "start": 60.434,
+   "end": 60.703,
+   "spk": "N"
+  },
+  {
+   "text": "YOU",
+   "start": 60.703,
+   "end": 60.895,
+   "spk": "N"
+  },
+  {
+   "text": "hire",
+   "start": 60.895,
+   "end": 61.125,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 61.125,
+   "end": 61.241,
+   "spk": "N"
+  },
+  {
+   "text": "dragon?",
+   "start": 61.241,
+   "end": 61.586,
+   "spk": "N"
+  }
+ ],
+ "vo": {
+  "hook": {
+   "file": "audio/hook.wav",
+   "start": 0.05,
+   "dur": 3.611,
+   "spk": "N",
+   "scene": 1,
+   "text": "Crumbleford's only oven broke. And the only one who applied... was a dragon."
+  },
+  "hated": {
+   "file": "audio/hated.wav",
+   "start": 3.961,
+   "dur": 3.947,
+   "spk": "N",
+   "scene": 2,
+   "text": "Mr. Bramble hated three things. Cold bread. Loud customers. And dragons."
+  },
+  "no": {
+   "file": "audio/no.wav",
+   "start": 8.158,
+   "dur": 0.771,
+   "spk": "B",
+   "scene": 2,
+   "text": "No."
+  },
+  "gerald": {
+   "file": "audio/gerald.wav",
+   "start": 9.329,
+   "dur": 3.958,
+   "spk": "G",
+   "scene": 3,
+   "text": "Good morning! I'm Gerald. I've burned down two castles."
+  },
+  "pro": {
+   "file": "audio/pro.wav",
+   "start": 13.637,
+   "dur": 1.541,
+   "spk": "G",
+   "scene": 3,
+   "text": "Professionally."
+  },
+  "dad": {
+   "file": "audio/dad.wav",
+   "start": 15.378,
+   "dur": 1.004,
+   "spk": "P",
+   "scene": 3,
+   "text": "Dad, he has experience!"
+  },
+  "line": {
+   "file": "audio/line.wav",
+   "start": 16.681,
+   "dur": 2.801,
+   "spk": "N",
+   "scene": 4,
+   "text": "But the line was out the door... and the oven was stone cold."
+  },
+  "oneday": {
+   "file": "audio/oneday.wav",
+   "start": 19.683,
+   "dur": 1.425,
+   "spk": "B",
+   "scene": 4,
+   "text": "One day. ONE."
+  },
+  "breathed": {
+   "file": "audio/breathed.wav",
+   "start": 21.408,
+   "dur": 2.81,
+   "spk": "N",
+   "scene": 5,
+   "text": "Gerald breathed on the dough. Four seconds. Golden. Perfect."
+  },
+  "allergic": {
+   "file": "audio/allergic.wav",
+   "start": 24.718,
+   "dur": 2.937,
+   "spk": "N",
+   "scene": 6,
+   "text": "There was one tiny problem. Gerald was allergic to flour."
+  },
+  "ah1": {
+   "file": "audio/ah1.wav",
+   "start": 27.855,
+   "dur": 1.222,
+   "spk": "G",
+   "scene": 6,
+   "text": "Ah... ah..."
+  },
+  "hat": {
+   "file": "audio/hat.wav",
+   "start": 30.077,
+   "dur": 1.371,
+   "spk": "B",
+   "scene": 6,
+   "text": "My hat."
+  },
+  "door": {
+   "file": "audio/door.wav",
+   "start": 31.848,
+   "dur": 4.145,
+   "spk": "N",
+   "scene": 7,
+   "text": "Then the door opened. Inspector Prim. She once closed a bakery... for one crumb."
+  },
+  "hide": {
+   "file": "audio/hide.wav",
+   "start": 36.193,
+   "dur": 0.509,
+   "spk": "P",
+   "scene": 7,
+   "text": "Hide him!"
+  },
+  "oven": {
+   "file": "audio/oven.wav",
+   "start": 37.001,
+   "dur": 2.623,
+   "spk": "N",
+   "scene": 8,
+   "text": "You can't hide a dragon. So Gerald became... an oven."
+  },
+  "breathing": {
+   "file": "audio/breathing.wav",
+   "start": 39.924,
+   "dur": 1.618,
+   "spk": "I",
+   "scene": 8,
+   "text": "This oven is breathing."
+  },
+  "modern": {
+   "file": "audio/modern.wav",
+   "start": 41.742,
+   "dur": 2.122,
+   "spk": "B",
+   "scene": 8,
+   "text": "It's a very modern oven."
+  },
+  "tapped": {
+   "file": "audio/tapped.wav",
+   "start": 44.164,
+   "dur": 1.247,
+   "spk": "N",
+   "scene": 9,
+   "text": "Prim tapped the flour sack."
+  },
+  "ah2": {
+   "file": "audio/ah2.wav",
+   "start": 45.661,
+   "dur": 1.222,
+   "spk": "G",
+   "scene": 9,
+   "text": "Ah... ah..."
+  },
+  "gone": {
+   "file": "audio/gone.wav",
+   "start": 48.033,
+   "dur": 3.116,
+   "spk": "N",
+   "scene": 10,
+   "text": "Her clipboard was gone. But in her hand... one perfect croissant."
+  },
+  "stars": {
+   "file": "audio/stars.wav",
+   "start": 51.649,
+   "dur": 1.417,
+   "spk": "I",
+   "scene": 10,
+   "text": "Five stars. Hire him."
+  },
+  "sign": {
+   "file": "audio/sign.wav",
+   "start": 53.516,
+   "dur": 3.348,
+   "spk": "N",
+   "scene": 11,
+   "text": "Now Crumbleford has the best bread in the kingdom. And a very proud baker."
+  },
+  "stay": {
+   "file": "audio/stay.wav",
+   "start": 57.064,
+   "dur": 1.37,
+   "spk": "B",
+   "scene": 11,
+   "text": "Fine. He can stay."
+  },
+  "question": {
+   "file": "audio/question.wav",
+   "start": 60.434,
+   "dur": 1.153,
+   "spk": "N",
+   "scene": 12,
+   "text": "Would YOU hire a dragon?"
+  }
+ },
+ "duration": 63.186
+}
