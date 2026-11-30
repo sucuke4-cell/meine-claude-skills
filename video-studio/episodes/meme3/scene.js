@@ -182,7 +182,7 @@ window.renderAt = function (t) {
       C = { cam: v3(0, 2.4, 8.5).lerp(v3(0, 2.2, 7.2), (t - sc.start) / 3.8), look: v3(0, 1.6, -2), fov: 50, raw: true }; kin = ['Are', 'YOU', 'glossy,', 'or', 'matte?']; break; }
   }
   if (!C) C = { cam: v3(0, 3, 10), look: v3(0, 1.5, -4), fov: 55, raw: true };
-  if (window.COVER) { hideAll(); mood = 'bright'; lo = { t, grain: 0.02, ca: 0.2 }; kin = null; put(dex, -0.4, 1.0, 0.25, 0); act(dex, 'bored', {}, 0.1); folks.forEach((f, i) => { put(f, -3 + i * 2.0, -1.2, 0.1, 0); act(f, 'surprise', { headX: 0.1 }, 0.1); }); pupAt(5.0, 1.4, 1.6, -0.3, 'sit'); }
+  if (window.COVER) { hideAll(); mood = 'bright'; lo = { t, grain: 0.02, ca: 0.2 }; kin = null; put(dex, 0, 1.2, 0.1, 0); act(dex, 'bored', {}, 0.1); folks.forEach((f, i) => { put(f, [-2.6, -1.4, 1.4, 2.6][i], -1.0 - (i % 2) * 0.5, [0.5, 0.3, -0.3, -0.5][i], 0); act(f, 'surprise', mix(lookAt(f, headP(dex)), { armLx: -0.8, armRx: -0.8 }), 0.1); }); pupAt(5.0, -1.0, 2.2, 0.4, 'sit'); }
   if (window.CAMOVR) C = window.CAMOVR(t, C, v3);
   lens.set(lo); const r = T.finish(t, C, { mood, inside: false, night: 0, kin, kinT0: vs('question'), HL, shake, lift, kinColors: ['#fff', '#ffd24a', '#3ae0ff', '#fff', '#c8c8c8'] }); cut.update(t); return r;
 };

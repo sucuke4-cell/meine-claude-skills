@@ -23,3 +23,8 @@ act(otto, 'worried', mix(bodyLife(t, 3, { mood: 'nervous' }), talkBeats(t, VO.ro
 4. Use `move-library` for big actions (run, climb, throw); body-motion is the layer that fills the time between them.
 
 Related: `motion-director`, `move-library`, `acting`, `lip-sync`, `dragon-motion`.
+
+## Elbows + biceps (meme2 "bicep heart", 2026-11-30)
+- `makeBlockAvatar({ elbows: true, muscles: 0..1.5, muscleColor })` splits each arm into upper arm + forearm. Pose keys `elbowLx/elbowRx` (bend forward, negative) and `elbowLz/elbowRz` (sideways); the biceps bulges the more the elbow bends. Works with `applyBlock`, `T.act` and `grip` (props sit on the forearm). Old avatars without `elbows` are unchanged.
+- Ready poses: `FLEX.bicepHeart(k)` (arms + head make a heart; signs found by test: armLz −2.7 / elbowLz −1.3, right side mirrored), `FLEX.doubleBiceps(k)`, `FLEX.noodle(t, k)` (shaky failed flex). Finger heart (hands at the chest, face stays free): `armLx −0.4, armLz 0.35, elbowLx −1.25` (mirror R). Test sheet: `episodes/_flextest`.
+- New face `'sleep'` (eyes fully closed) for sleeping characters.

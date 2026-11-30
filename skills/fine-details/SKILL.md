@@ -44,3 +44,6 @@ Every surface needs **macro** variation (big soft colour blotches), **meso** det
 4. Wall behind the subject: texture + trim + dirt band?
 5. Colour: does the hero colour pop against the background? Shadows cool, not muddy?
 Demo: `video-studio/episodes/_detailtest/scene.js` (old vs new hair, 8 hair styles, street, grass, dog).
+
+## Lesson meme1 (2026-11-30): grass tufts hide small characters
+- `grassTufts` blades are ~0.4 m tall: with a pet-sized hero (block cat, scale 0.2) and a low camera they covered the face in every shot. Put tufts only along walls/fences/the sidewalk edge, never on the open lawn between the camera and a small character.

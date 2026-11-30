@@ -224,3 +224,13 @@ The japan stories (kappa1/shop1/kumo1) were built with a new kit and forgot the 
 - **`./build.sh <ep> --preview` now runs `hook_check.py` + `contrast_check.py`** (per-scene contrast with a reason: "no highlights" vs "shadows lifted"). Fix both before the full render.
 - **Dragons/winged creatures:** `frameOn` frames them by core points automatically (auto-frame).
 - **Hook:** a cut or crash zoom inside the first 1.8 s even if scene 1 is longer (hook-lab rule 5).
+
+## Lessons from the meme videos meme1–3 (2026-11-30, humor: strong)
+- **Meme videos:** pick viral memes with NO real people, scandals, religion or other creators' characters; use the meme's format/joke, build our own cast and town. Look `looks/meme-town.json` for all of them.
+- **Close-ups:** never `frameOn([oneHead])` — a single point is a zero-size box and the camera sat inside the head (frame_kit now pads tiny boxes). Use `face(av)` = head-top + chin points (see meme1–3 scene.js).
+- **Camera vs. bystanders:** before a close-up, check that nobody stands between the camera direction and the face (meme3: the mayor's CU was shot from behind Dex). Camera `dir` should be within ±60° of where the character faces, on the side away from the other person.
+- **Tree walls behind the set:** wide shots of spread-out characters push the camera far back — into the `treeWall` ring (meme3 lake shot was all green). Keep the ring radius > camera distance + 6, or frame such shots by hand.
+- **Contact sheets:** `python3 shared/contact_sheet.py <ep> out.jpg t1,t2,…` (PIL; ffmpeg crashed with many inputs). Two stills per scene before every preview.
+- **Render time here:** ~1.5–2 s per frame with 4 workers (50 s video = 25–45 min). Run `build.sh` in the background without a short timeout; a `timeout 1500` killed the meme1 preview at 90 %. Chain several episodes with a detached script (nohup setsid), not a 2 h background task.
+- **Glossy look:** `shared/gloss_kit.js` (glossy/glass/bubbleMat/finish) — Frutiger Aero town in `episodes/meme3`.
+- **Covers:** `shared/tools_cover/cover_shot.mjs '[[t,cam,look,fov,out]]' <ep>` (uses the scene's `window.COVER` layout) + `thumbnail_free.mjs bg out '{"top","bottom","tag",…}'`. Pick a cover time far from a cut (a whip blur ruined one try).

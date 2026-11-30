@@ -61,3 +61,7 @@ Related: `object-craft` (props and buildings), `fine-details` (hair, grade), `li
 - Any pose you set on a joint (neck lift for a sneeze) must be set in EVERY frame, not only in the scene that uses it (frames render out of order in parallel workers).
 
 - **Moving dragons:** use the `dragon-motion` skill (`shared/dragon_moves.js`, `dragonMove(...)`) instead of `userData.update` — varied idle, lizard walk, flap with folded upstroke, takeoff/landing, roar with anticipation.
+
+## Pet moves (meme1 "karate cat", 2026-11-30)
+- `beast()` (wolf/dog/fox/bear/cat) now has `userData.update(t, pos, yaw, dist, mode, k)` modes **rear** (on the hind legs, karate guard), **punch** (rear + paw jabs), **kick** (rear + one hind leg high), **loaf** (lying with folded paws, sleeping), **lick** (sit + licks a raised paw). Pass `pos` every frame in rear/punch/kick (the pitch lifts the body). Test sheet: `episodes/_cattest`.
+- Decision log: SMALL animals stay block style. A pet that must act like a person (karate, talking, flexing) = block avatar with `animal: { kind: 'cat' }` (ears, muzzle, tail; face decal still acts) at scale ~0.2; the karate poses are in `episodes/meme1/scene.js` (`KA.guard/punch/kick/sleep`). Make its tail bigger (`P.tail.scale`) when a story needs it (stepped on).

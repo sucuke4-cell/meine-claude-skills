@@ -14,6 +14,7 @@ export function corePoints(obj) { const u = obj && !obj.isVector3 && obj.userDat
   obj.updateMatrixWorld(true); return [obj.getWorldPosition(_w()), u.head.getWorldPosition(_w()), u.body.getWorldPosition(_w()), ...(u.seat && u.seat.isObject3D ? [u.seat.getWorldPosition(_w())] : [])]; }
 export function frameOn(objects, o = {}) { if (o.core !== false) objects = [].concat(objects).flatMap(corePoints);   // o.core:false → whole model incl. wings
   const box = boxOf(objects); if (box.isEmpty()) return null;
+  { const sz = box.getSize(new THREE.Vector3()); if (sz.length() < 0.5) box.expandByScalar(0.45); }   // meme1 lesson: ONE point (a head) = zero-size box → the camera sat inside the head. Frame a head with face(av) = head-top + chin.
   const fov = o.fov ?? 50, aspect = o.aspect ?? 9 / 16, pad = o.pad ?? 1.15, elev = o.elev ?? 0.25, safeT = o.safeTop ?? 0.12, safeB = o.safeBottom ?? 0.18;
   const c = box.getCenter(new THREE.Vector3()), size = box.getSize(new THREE.Vector3());
   const dir = o.dir && o.dir.isVector3 ? o.dir.clone().setY(0).normalize() : new THREE.Vector3(Math.sin(o.dir ?? 0), 0, Math.cos(o.dir ?? 0));

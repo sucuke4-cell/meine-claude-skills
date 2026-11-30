@@ -23,3 +23,6 @@ SCENES = [ (3, 0, [(0.15,"N","door","Something knocked.", 'mysterious'),
   `from voice_fx import EMO, perform, level, narrator_emo`
   `speed=speed * ((narrator_emo(emo) if spk == 'N' else EMO[emo]['speed']) if emo else 1)`
   `if emo and spk != 'N': s = perform(s, sr, emo)` … `s = level(s, -19.0)`
+
+## Lesson meme1 (2026-11-30)
+- The `whisper` preset AND a pitched-down `am_michael` both made "kitty" sound like "carry" (final_check heard "nice carry"). If final_check misses a key word: change the voice (am_onyx worked) or the wording first, then the effect. "Hi-yah!" → heard "hiya" is fine (spelling only).

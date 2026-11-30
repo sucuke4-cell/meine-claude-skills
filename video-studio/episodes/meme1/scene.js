@@ -213,7 +213,7 @@ window.renderAt = function (t) {
   sky.userData.setColors(night ? 0x1a2a50 : 0x6aa6ee, night ? 0x3a4a70 : 0xffe2c4); scene.fog.color.setHex(night ? 0x2a3450 : 0xd8e4f0);
   houses.forEach(h => (h.userData.windowMats || []).forEach((m, i) => { if (m.emissiveIntensity !== undefined) m.emissiveIntensity = night ? (i % 3 ? 1.4 : 0.3) : 0.3; }));
   if (window.COVER) { hideAll(); mood = 'bright'; night = 0; lo = { t, grain: 0.02, ca: 0.2 }; kin = null; guards(5.3);
-    put(mango, 0.4, 1.0, 0.1, 0); act(mango, 'angry', KA.kick(5.3, 1), 0.2); put(burglar, -1.4, 0.4, 0.7, 0); act(burglar, 'scared', { armLx: -2.6, armRx: -2.6, bodyX: -0.3 }, 0.2); }
+    put(mango, 0.15, 2.0, 0.45, 0); act(mango, 'angry', KA.kick(5.3, 1), 0.2); mango.position.y = 0.25; put(burglar, -0.9, -0.6, 0.5, 0); act(burglar, 'scared', { armLx: -2.9, armRx: -2.9, armLz: -0.3, armRz: 0.3, bodyX: -0.3 }, 0.2); }
   if (window.CAMOVR) C = window.CAMOVR(t, C, v3);
   lens.set(lo); const r = T.finish(t, C, { mood, inside, night, kin, kinT0: vs('question'), HL, shake, kinColors: ['#fff', '#fff', '#ffd24a', '#fff', '#fff', '#46d6e0'] }); cut.update(t); return r;
 };
