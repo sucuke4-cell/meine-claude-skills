@@ -23,37 +23,37 @@
   {
    "id": 5,
    "start": 19.403,
-   "end": 25.28
+   "end": 25.557
   },
   {
    "id": 6,
-   "start": 25.28,
-   "end": 28.591
+   "start": 25.557,
+   "end": 28.867
   },
   {
    "id": 7,
-   "start": 28.591,
-   "end": 32.021
+   "start": 28.867,
+   "end": 32.297
   },
   {
    "id": 8,
-   "start": 32.021,
-   "end": 38.329
+   "start": 32.297,
+   "end": 38.606
   },
   {
    "id": 9,
-   "start": 38.329,
-   "end": 41.436
+   "start": 38.606,
+   "end": 41.712
   },
   {
    "id": 10,
-   "start": 41.436,
-   "end": 46.521
+   "start": 41.712,
+   "end": 46.798
   },
   {
    "id": 11,
-   "start": 46.521,
-   "end": 50.846
+   "start": 46.798,
+   "end": 51.123
   }
  ],
  "captions": [
@@ -486,475 +486,487 @@
   {
    "text": "Nice",
    "start": 22.333,
-   "end": 22.762,
+   "end": 22.706,
    "spk": "B"
   },
   {
-   "text": "kitty.",
-   "start": 22.762,
-   "end": 23.335,
+   "text": "kitty",
+   "start": 22.706,
+   "end": 23.142,
+   "spk": "B"
+  },
+  {
+   "text": "cat.",
+   "start": 23.142,
+   "end": 23.515,
    "spk": "B"
   },
   {
    "text": "Good,",
-   "start": 23.335,
-   "end": 23.836,
+   "start": 23.515,
+   "end": 23.951,
    "spk": "B"
   },
   {
    "text": "sleepy",
-   "start": 23.836,
-   "end": 24.408,
+   "start": 23.951,
+   "end": 24.448,
    "spk": "B"
   },
   {
-   "text": "kitty.",
-   "start": 24.408,
-   "end": 24.98,
+   "text": "kitty",
+   "start": 24.448,
+   "end": 24.884,
+   "spk": "B"
+  },
+  {
+   "text": "cat.",
+   "start": 24.884,
+   "end": 25.257,
    "spk": "B"
   },
   {
    "text": "The",
-   "start": 25.38,
-   "end": 25.564,
+   "start": 25.657,
+   "end": 25.84,
    "spk": "N"
   },
   {
    "text": "burglar",
-   "start": 25.564,
-   "end": 25.893,
+   "start": 25.84,
+   "end": 26.17,
    "spk": "N"
   },
   {
    "text": "stepped",
-   "start": 25.893,
-   "end": 26.223,
+   "start": 26.17,
+   "end": 26.5,
    "spk": "N"
   },
   {
    "text": "on",
-   "start": 26.223,
-   "end": 26.37,
+   "start": 26.5,
+   "end": 26.646,
    "spk": "N"
   },
   {
    "text": "Mango's",
-   "start": 26.37,
-   "end": 26.7,
+   "start": 26.646,
+   "end": 26.976,
    "spk": "N"
   },
   {
    "text": "tail.",
-   "start": 26.7,
-   "end": 26.956,
+   "start": 26.976,
+   "end": 27.233,
    "spk": "N"
   },
   {
    "text": "Big",
-   "start": 27.456,
-   "end": 27.734,
+   "start": 27.733,
+   "end": 28.011,
    "spk": "N"
   },
   {
    "text": "mistake.",
-   "start": 27.734,
-   "end": 28.291,
+   "start": 28.011,
+   "end": 28.567,
    "spk": "N"
   },
   {
    "text": "But",
-   "start": 28.791,
-   "end": 28.997,
+   "start": 29.067,
+   "end": 29.274,
    "spk": "N"
   },
   {
    "text": "Mango",
-   "start": 28.997,
-   "end": 29.286,
+   "start": 29.274,
+   "end": 29.562,
    "spk": "N"
   },
   {
    "text": "wasn't",
-   "start": 29.286,
-   "end": 29.616,
+   "start": 29.562,
+   "end": 29.893,
    "spk": "N"
   },
   {
    "text": "asleep.",
-   "start": 29.616,
-   "end": 29.988,
+   "start": 29.893,
+   "end": 30.264,
    "spk": "N"
   },
   {
    "text": "He",
-   "start": 29.988,
-   "end": 30.153,
+   "start": 30.264,
+   "end": 30.429,
    "spk": "N"
   },
   {
    "text": "opened",
-   "start": 30.153,
-   "end": 30.483,
+   "start": 30.429,
+   "end": 30.759,
    "spk": "N"
   },
   {
    "text": "one",
-   "start": 30.483,
-   "end": 30.689,
+   "start": 30.759,
+   "end": 30.966,
    "spk": "N"
   },
   {
    "text": "eye.",
-   "start": 30.689,
-   "end": 30.937,
+   "start": 30.966,
+   "end": 31.213,
    "spk": "N"
   },
   {
    "text": "Hi-yah!",
-   "start": 31.287,
-   "end": 31.821,
+   "start": 31.563,
+   "end": 32.097,
    "spk": "C"
   },
   {
    "text": "Kick.",
-   "start": 32.121,
-   "end": 32.367,
+   "start": 32.397,
+   "end": 32.644,
    "spk": "N"
   },
   {
    "text": "Then",
-   "start": 32.367,
-   "end": 32.579,
+   "start": 32.644,
+   "end": 32.856,
    "spk": "N"
   },
   {
    "text": "another",
-   "start": 32.579,
-   "end": 32.897,
+   "start": 32.856,
+   "end": 33.173,
    "spk": "N"
   },
   {
    "text": "kick.",
-   "start": 32.897,
-   "end": 33.143,
+   "start": 33.173,
+   "end": 33.42,
    "spk": "N"
   },
   {
    "text": "Then",
-   "start": 33.143,
-   "end": 33.355,
+   "start": 33.42,
+   "end": 33.632,
    "spk": "N"
   },
   {
    "text": "a",
-   "start": 33.355,
-   "end": 33.461,
+   "start": 33.632,
+   "end": 33.737,
    "spk": "N"
   },
   {
    "text": "spin",
-   "start": 33.461,
-   "end": 33.673,
+   "start": 33.737,
+   "end": 33.949,
    "spk": "N"
   },
   {
    "text": "kick.",
-   "start": 33.673,
-   "end": 33.919,
+   "start": 33.949,
+   "end": 34.196,
    "spk": "N"
   },
   {
    "text": "The",
-   "start": 33.919,
-   "end": 34.096,
+   "start": 34.196,
+   "end": 34.372,
    "spk": "N"
   },
   {
    "text": "burglar",
-   "start": 34.096,
-   "end": 34.413,
+   "start": 34.372,
+   "end": 34.69,
    "spk": "N"
   },
   {
    "text": "flew",
-   "start": 34.413,
-   "end": 34.625,
+   "start": 34.69,
+   "end": 34.902,
    "spk": "N"
   },
   {
    "text": "out",
-   "start": 34.625,
-   "end": 34.801,
+   "start": 34.902,
+   "end": 35.078,
    "spk": "N"
   },
   {
    "text": "the",
-   "start": 34.801,
-   "end": 34.978,
+   "start": 35.078,
+   "end": 35.254,
    "spk": "N"
   },
   {
    "text": "window,",
-   "start": 34.978,
-   "end": 35.295,
+   "start": 35.254,
+   "end": 35.572,
    "spk": "N"
   },
   {
    "text": "over",
-   "start": 35.295,
-   "end": 35.507,
+   "start": 35.572,
+   "end": 35.783,
    "spk": "N"
   },
   {
    "text": "the",
-   "start": 35.507,
-   "end": 35.683,
+   "start": 35.783,
+   "end": 35.96,
    "spk": "N"
   },
   {
    "text": "fence,",
-   "start": 35.683,
-   "end": 35.965,
+   "start": 35.96,
+   "end": 36.242,
    "spk": "N"
   },
   {
    "text": "and",
-   "start": 35.965,
-   "end": 36.142,
+   "start": 36.242,
+   "end": 36.418,
    "spk": "N"
   },
   {
    "text": "into",
-   "start": 36.142,
-   "end": 36.353,
+   "start": 36.418,
+   "end": 36.63,
    "spk": "N"
   },
   {
    "text": "Mrs.",
-   "start": 36.353,
-   "end": 36.565,
+   "start": 36.63,
+   "end": 36.842,
    "spk": "N"
   },
   {
    "text": "Pryce's",
-   "start": 36.565,
-   "end": 36.883,
+   "start": 36.842,
+   "end": 37.159,
    "spk": "N"
   },
   {
    "text": "pool.",
-   "start": 36.883,
-   "end": 37.129,
+   "start": 37.159,
+   "end": 37.406,
    "spk": "N"
   },
   {
    "text": "Okay.",
-   "start": 38.479,
-   "end": 38.88,
+   "start": 38.756,
+   "end": 39.157,
    "spk": "O"
   },
   {
    "text": "Who",
-   "start": 38.88,
-   "end": 39.167,
+   "start": 39.157,
+   "end": 39.443,
    "spk": "O"
   },
   {
    "text": "did",
-   "start": 39.167,
-   "end": 39.453,
+   "start": 39.443,
+   "end": 39.729,
    "spk": "O"
   },
   {
    "text": "this?",
-   "start": 39.453,
-   "end": 39.854,
+   "start": 39.729,
+   "end": 40.13,
    "spk": "O"
   },
   {
    "text": "Meow.",
-   "start": 40.354,
-   "end": 40.936,
+   "start": 40.63,
+   "end": 41.212,
    "spk": "C"
   },
   {
    "text": "The",
-   "start": 41.586,
-   "end": 41.777,
+   "start": 41.862,
+   "end": 42.053,
    "spk": "N"
   },
   {
    "text": "next",
-   "start": 41.777,
-   "end": 42.006,
+   "start": 42.053,
+   "end": 42.283,
    "spk": "N"
   },
   {
    "text": "day,",
-   "start": 42.006,
-   "end": 42.236,
+   "start": 42.283,
+   "end": 42.512,
    "spk": "N"
   },
   {
    "text": "Mango",
-   "start": 42.236,
-   "end": 42.503,
+   "start": 42.512,
+   "end": 42.78,
    "spk": "N"
   },
   {
    "text": "got",
-   "start": 42.503,
-   "end": 42.694,
+   "start": 42.78,
+   "end": 42.971,
    "spk": "N"
   },
   {
    "text": "his",
-   "start": 42.694,
-   "end": 42.886,
+   "start": 42.971,
+   "end": 43.162,
    "spk": "N"
   },
   {
    "text": "black",
-   "start": 42.886,
-   "end": 43.153,
+   "start": 43.162,
+   "end": 43.43,
    "spk": "N"
   },
   {
    "text": "belt.",
-   "start": 43.153,
-   "end": 43.421,
+   "start": 43.43,
+   "end": 43.697,
    "spk": "N"
   },
   {
    "text": "He",
-   "start": 43.421,
-   "end": 43.574,
+   "start": 43.697,
+   "end": 43.85,
    "spk": "N"
   },
   {
    "text": "ate",
-   "start": 43.574,
-   "end": 43.765,
+   "start": 43.85,
+   "end": 44.042,
    "spk": "N"
   },
   {
    "text": "that",
-   "start": 43.765,
-   "end": 43.994,
+   "start": 44.042,
+   "end": 44.271,
    "spk": "N"
   },
   {
    "text": "one",
-   "start": 43.994,
-   "end": 44.186,
+   "start": 44.271,
+   "end": 44.462,
    "spk": "N"
   },
   {
    "text": "too.",
-   "start": 44.186,
-   "end": 44.415,
+   "start": 44.462,
+   "end": 44.692,
    "spk": "N"
   },
   {
    "text": "Mrs.",
-   "start": 44.415,
-   "end": 44.645,
+   "start": 44.692,
+   "end": 44.921,
    "spk": "N"
   },
   {
    "text": "Pryce",
-   "start": 44.645,
-   "end": 44.912,
+   "start": 44.921,
+   "end": 45.189,
    "spk": "N"
   },
   {
    "text": "still",
-   "start": 44.912,
-   "end": 45.18,
+   "start": 45.189,
+   "end": 45.456,
    "spk": "N"
   },
   {
    "text": "doesn't",
-   "start": 45.18,
-   "end": 45.524,
+   "start": 45.456,
+   "end": 45.801,
    "spk": "N"
   },
   {
    "text": "trust",
-   "start": 45.524,
-   "end": 45.792,
+   "start": 45.801,
+   "end": 46.068,
    "spk": "N"
   },
   {
    "text": "him.",
-   "start": 45.792,
-   "end": 46.021,
+   "start": 46.068,
+   "end": 46.298,
    "spk": "N"
   },
   {
    "text": "Be",
-   "start": 46.821,
-   "end": 46.969,
+   "start": 47.098,
+   "end": 47.246,
    "spk": "N"
   },
   {
    "text": "honest.",
-   "start": 46.969,
-   "end": 47.303,
+   "start": 47.246,
+   "end": 47.58,
    "spk": "N"
   },
   {
    "text": "Is",
-   "start": 47.303,
-   "end": 47.452,
+   "start": 47.58,
+   "end": 47.728,
    "spk": "N"
   },
   {
    "text": "YOUR",
-   "start": 47.452,
-   "end": 47.674,
+   "start": 47.728,
+   "end": 47.951,
    "spk": "N"
   },
   {
    "text": "cat",
-   "start": 47.674,
-   "end": 47.859,
+   "start": 47.951,
+   "end": 48.136,
    "spk": "N"
   },
   {
    "text": "a",
-   "start": 47.859,
-   "end": 47.971,
+   "start": 48.136,
+   "end": 48.247,
    "spk": "N"
   },
   {
    "text": "guard",
-   "start": 47.971,
-   "end": 48.23,
+   "start": 48.247,
+   "end": 48.507,
    "spk": "N"
   },
   {
    "text": "cat,",
-   "start": 48.23,
-   "end": 48.453,
+   "start": 48.507,
+   "end": 48.729,
    "spk": "N"
   },
   {
    "text": "or",
-   "start": 48.453,
-   "end": 48.601,
+   "start": 48.729,
+   "end": 48.878,
    "spk": "N"
   },
   {
    "text": "a",
-   "start": 48.601,
-   "end": 48.713,
+   "start": 48.878,
+   "end": 48.989,
    "spk": "N"
   },
   {
    "text": "pillow?",
-   "start": 48.713,
-   "end": 49.046,
+   "start": 48.989,
+   "end": 49.323,
    "spk": "N"
   }
  ],
@@ -1010,14 +1022,14 @@
   "kitty": {
    "file": "audio/kitty.wav",
    "start": 22.333,
-   "dur": 2.647,
+   "dur": 2.924,
    "spk": "B",
    "scene": 5,
-   "text": "Nice kitty. Good, sleepy kitty."
+   "text": "Nice kitty cat. Good, sleepy kitty cat."
   },
   "tail": {
    "file": "audio/tail.wav",
-   "start": 25.38,
+   "start": 25.657,
    "dur": 1.576,
    "spk": "N",
    "scene": 6,
@@ -1025,7 +1037,7 @@
   },
   "mistake": {
    "file": "audio/mistake.wav",
-   "start": 27.456,
+   "start": 27.733,
    "dur": 0.835,
    "spk": "N",
    "scene": 6,
@@ -1033,7 +1045,7 @@
   },
   "eye": {
    "file": "audio/eye.wav",
-   "start": 28.791,
+   "start": 29.067,
    "dur": 2.146,
    "spk": "N",
    "scene": 7,
@@ -1041,7 +1053,7 @@
   },
   "hiyah": {
    "file": "audio/hiyah.wav",
-   "start": 31.287,
+   "start": 31.563,
    "dur": 0.534,
    "spk": "C",
    "scene": 7,
@@ -1049,7 +1061,7 @@
   },
   "kick": {
    "file": "audio/kick.wav",
-   "start": 32.121,
+   "start": 32.397,
    "dur": 5.009,
    "spk": "N",
    "scene": 8,
@@ -1057,7 +1069,7 @@
   },
   "who": {
    "file": "audio/who.wav",
-   "start": 38.479,
+   "start": 38.756,
    "dur": 1.374,
    "spk": "O",
    "scene": 9,
@@ -1065,7 +1077,7 @@
   },
   "meow": {
    "file": "audio/meow.wav",
-   "start": 40.354,
+   "start": 40.63,
    "dur": 0.582,
    "spk": "C",
    "scene": 9,
@@ -1073,7 +1085,7 @@
   },
   "blackbelt": {
    "file": "audio/blackbelt.wav",
-   "start": 41.586,
+   "start": 41.862,
    "dur": 4.436,
    "spk": "N",
    "scene": 10,
@@ -1081,12 +1093,12 @@
   },
   "question": {
    "file": "audio/question.wav",
-   "start": 46.821,
+   "start": 47.098,
    "dur": 2.225,
    "spk": "N",
    "scene": 11,
    "text": "Be honest. Is YOUR cat a guard cat, or a pillow?"
   }
  },
- "duration": 50.846
+ "duration": 51.123
 }

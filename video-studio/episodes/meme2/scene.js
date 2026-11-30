@@ -40,7 +40,7 @@ scene.add(grassTufts(260, { x0: -30, x1: 30, z0: -11.4, z1: -10.9 }, { flowers: 
 for (const x of [-10, 10]) { const b = bench(2.0); b.position.set(x, 0, -8.6); scene.add(b); }
 for (const [x, z, s] of [[-26, -6, 1], [26, -6, 2], [-30, 6, 3], [30, 6, 4]]) { const t = treeRound(s, 1.2); t.position.set(x, 0, z); scene.add(t); }
 for (const [x, z, s] of [[-40, -24, 5], [40, -26, 6]]) { const t = treePine(s, 1.3); t.position.set(x, 0, z); scene.add(t); }
-const stroller = new THREE.Group(); { const bm = mat(0x5ab0d8), wm = mat(0x2a2a2a); const tub = rbox(0.9, 0.55, 0.6, 0.12, bm); tub.position.y = 0.75; stroller.add(tub); const hood = new THREE.Mesh(new THREE.SphereGeometry(0.42, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2), bm); hood.scale.set(1, 0.9, 0.8); hood.rotation.z = Math.PI / 2; hood.position.set(-0.35, 0.95, 0); stroller.add(hood);
+const stroller = new THREE.Group(); { const bm = mat(0x5ab0d8), wm = mat(0x2a2a2a); const tub = rbox(0.9, 0.55, 0.6, 0.12, bm); tub.position.y = 0.75; stroller.add(tub); const hood = new THREE.Mesh(new THREE.SphereGeometry(0.42, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2), bm); hood.scale.set(1, 0.9, 0.8); hood.rotation.z = Math.PI / 2; hood.position.set(-0.35, 0.95, 0); hood.visible = false; stroller.add(hood);   // hood off: it covered the baby
   for (const [x, z] of [[-0.35, 0.3], [0.35, 0.3], [-0.35, -0.3], [0.35, -0.3]]) { const w = new THREE.Mesh(new THREE.TorusGeometry(0.15, 0.04, 6, 14), wm); w.position.set(x, 0.17, z); stroller.add(w); }
   const handle = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.8, 8), wm); handle.rotation.z = 0.6; handle.position.set(0.6, 1.1, 0); stroller.add(handle); }
 stroller.position.set(3.4, 0, -5.4); stroller.rotation.y = -0.4; scene.add(stroller);
@@ -69,7 +69,7 @@ const cake = new THREE.Group(); { const c1 = new THREE.Mesh(new THREE.CylinderGe
 cake.position.copy(P(-3.2, 0.8, -4.2)); scene.add(cake);
 const balloons = [[-6, -6, 0xff5a8a], [-5.3, -6.4, 0xffd24a], [5.6, -6.2, 0x5ad0ff], [6.3, -5.8, 0x8a5ae0], [-4.4, -6.6, 0x5ae08a]].map(([x, z, c], i) => { const g = new THREE.Group(); const b = new THREE.Mesh(new THREE.SphereGeometry(0.35, 16, 12), mat(c, { roughness: 0.25 })); b.scale.y = 1.2; b.position.y = 2.6; g.add(b);
   const s = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 2.2, 4), mat(0xffffff)); s.position.y = 1.3; g.add(s); g.position.copy(P(x, 0, z)); scene.add(g); return g; });
-const partyLife = [bunting(P(-7.5, 3.4, -2), P(7.5, 3.4, -2), { count: 24, sag: 0.7, colors: [0xff5a8a, 0xffd24a, 0x5ad0ff, 0x7dffa8] }), bunting(P(-7.5, 3.2, 2.5), P(7.5, 3.2, 2.5), { count: 24, sag: 0.6, colors: [0xffd24a, 0xff5a8a] }),
+const partyLife = [bunting(P(-7.5, 4.6, -4.5), P(7.5, 4.6, -4.5), { count: 24, sag: 0.7, colors: [0xff5a8a, 0xffd24a, 0x5ad0ff, 0x7dffa8] }),   // only behind the guests: a string in front hung in the close-ups
   motes(50, { x0: PX - 7, x1: PX + 7, y0: 0.5, y1: 4, z0: -6, z1: 4 }, 0xffe0a0, 0.05, 13), birds(5, P(0, 24, -30), 18, 7)];
 partyLife.forEach(o => scene.add(o));
 const confetti = magicBurst({ t0: vs('watch') + 1.8, size: 2.2, color: 0xff5a8a }); confetti.position.copy(P(0.3, 3.6, -1.0)); scene.add(confetti);
@@ -102,7 +102,7 @@ const face = (av, up = 0.55, down = 0.9) => [headP(av).add(v3(0, up * av.scale.x
 const pts = (...avs) => avs.flatMap(a => [a.position.clone(), topP(a)]);
 const mix = (...ps) => ps.reduce((a, p) => { for (const k in p) a[k] = (a[k] || 0) + (p[k] || 0); return a; }, {});
 const heartAt = (id, at, t0, dur = 1.4, size = 110, color = '#ff3a7a') => T.S(id, '♥', at, t0, { dur, size, color });
-const FINGER = (k = 1) => ({ armLx: -0.75 * k, armRx: -0.75 * k, armLz: 0.4 * k, armRz: -0.4 * k, elbowLx: -1.35 * k, elbowRx: -1.35 * k });
+const FINGER = (k = 1) => ({ armLx: -0.4 * k, armRx: -0.4 * k, armLz: 0.35 * k, armRz: -0.35 * k, elbowLx: -1.25 * k, elbowRx: -1.25 * k });   // hands at the chest, face stays free
 const flexIn = (t, t0, d = 0.35) => E.out(clamp((t - t0) / d));
 const hideAll = () => { [leo, mia, brock, guy, girl, mailman, grandma, baby, ...crowd, pet, dumbbell, spoon, stroller].forEach(a => { a.visible = false; a.rotation.set(0, 0, 0); }); stroller.visible = true; stroller.rotation.y = -0.4; };
 
@@ -113,16 +113,16 @@ window.renderAt = function (t) {
   let C, mood = 'bright', lo = { t, grain: 0.03, ca: 0.25 }, kin = null, shake = null, inside = false;
   switch (sc.id) {
     case 1: { // HOOK: frame 0 = a couple on the square, both already mid-flex → big ♥ pops; 1.4 s whip → close on her flex + "You flex it."
-      put(guy, -0.9, -4.0, 0.55, 0); put(girl, 0.9, -4.0, -0.55, 0); const k = 0.6 + 0.4 * flexIn(t, 0);
+      put(guy, -0.75, -4.0, 0.45, 0); put(girl, 0.75, -4.0, -0.45, 0); const k = 0.6 + 0.4 * flexIn(t, 0);
       act(guy, 'love', mix(bodyLife(t, 1), FLEX.bicepHeart(k)), 0.4); act(girl, 'love', mix(bodyLife(t, 2), FLEX.bicepHeart(k)), 0.4);
-      if (t < 1.4) { C = frameOn([...pts(guy, girl)], { dir: 0.0, elev: 0.08, fov: 46, pad: 1.15 }); heartAt('h1', v3(0, 2.9, -4.0), 0.2, 1.2, 150); }
+      if (t < 1.4) { C = frameOn([...pts(guy, girl), headP(guy).add(v3(-0.9, 0.9, 0)), headP(girl).add(v3(0.9, 0.9, 0))], { dir: 0.0, elev: 0.08, fov: 46, pad: 1.2 }); heartAt('h1', v3(0, 2.9, -4.0), 0.2, 1.2, 150); }
       else { C = frameOn(face(girl, 1.6, 1.4), { dir: -0.45, elev: 0.06, fov: 40, pad: 1.25 }); lo.focusOn = headP(girl); heartAt('h1b', headP(girl).add(v3(0, 0.9, 0)), 1.5, 1.0, 120); }
       break; }
     case 2: { // the mailman flexes it · your grandma flexes it · even the baby flexes it
       const a = vs('everyone'), w1 = a + 1.25, w2 = a + 2.4;
       if (t < w1) { put(mailman, -6, -6.5, 0.3, 0); act(mailman, 'beam', mix(bodyLife(t, 3), FLEX.bicepHeart(flexIn(t, a + 0.1))), 0.5); C = frameOn(pts(mailman), { dir: 0.3, elev: 0.08, fov: 44, pad: 1.4 }); heartAt('h2', headP(mailman).add(v3(0, 1.0, 0)), a + 0.5, 0.8, 100); T.S('mail', '📬', null, a + 0.2, { x: 230, y: 430, dur: 1.0, size: 90 }); }
       else if (t < w2) { put(grandma, 6, -10.2, -0.1, 0); act(grandma, 'grin', mix(bodyLife(t, 4), FLEX.bicepHeart(flexIn(t, w1 + 0.1))), 0.5); C = frameOn(pts(grandma), { dir: -0.15, elev: 0.08, fov: 42, pad: 1.45 }); heartAt('h3', headP(grandma).add(v3(0, 0.9, 0)), w1 + 0.45, 0.7, 100); }
-      else { baby.visible = true; put(baby, 3.4, -5.4, 0.2, 0.62); act(baby, 'beam', mix({ legL: -1.5, legR: -1.5 }, FLEX.bicepHeart(flexIn(t, w2 + 0.15))), 0.3);
+      else { baby.visible = true; put(baby, 3.4, -5.4, 0.2, 0.78); act(baby, 'beam', mix({ legL: -1.5, legR: -1.5 }, FLEX.bicepHeart(flexIn(t, w2 + 0.15))), 0.3);
         C = frameOn([headP(baby).add(v3(0, 0.45, 0)), baby.position.clone().add(v3(0, -0.2, 0))], { dir: 0.2, elev: 0.15, fov: 38, pad: 1.6 }); lo.focusOn = headP(baby); heartAt('h4', headP(baby).add(v3(0, 0.4, 0)), w2 + 0.45, 0.9, 90); T.S('swole', 'SWOLE', null, w2 + 0.4, { x: 540, y: 430, dur: 1.0, size: 90, color: '#ffd24a' }); }
       break; }
     case 3: { // Leo has noodle arms … "looks like a sad paperclip"
@@ -133,9 +133,9 @@ window.renderAt = function (t) {
       else { C = frameOn(face(leo, 0.9, 1.6), { dir: 0.1, elev: 0.04, fov: 40, pad: 1.25 }); lo.focusOn = headP(leo); T.S('clip', '📎 sad paperclip', null, vs('noodle') + 2.2, { x: 540, y: 430, dur: 1.4, size: 64, color: '#ffffff' }); }
       break; }
     case 4: { // bedroom: the calendar (MIA ♥ tomorrow) → Leo: "I have one day to get biceps."
-      inside = true; put(leo, KX + 1.2, -1.0, -0.4, 0);
+      inside = true; put(leo, KX + 1.6, -1.6, 0.35, 0);
       act(leo, t > vs('oneday') - 0.1 ? 'scared' : 'worried', mix(bodyLife(t, 5, { mood: 'nervous' }), talkBeats(t, VO.oneday), T.talking('L') ? {} : lookAt(leo, calendar.position)), 0.6);
-      if (t < vs('oneday') - 0.1) { C = { cam: v3(KX + 1.4, 2.4, -2.2), look: calendar.position.clone(), fov: 42, raw: true }; T.S('tmrw', 'TOMORROW!', null, vs('birthday') + 0.3, { x: 540, y: 1250, dur: 1.4, size: 80, color: '#ff3a7a', rot: -4 }); }
+      if (t < vs('oneday') - 0.1) { C = frameOn([headP(leo), leo.position.clone().add(v3(0, 1, 0)), calendar.position.clone().add(v3(0, 0.7, 0)), calendar.position.clone().add(v3(0, -0.7, 0))], { dir: 0.15, elev: 0.05, fov: 44, pad: 1.1 }); T.S('tmrw', 'TOMORROW!', null, vs('birthday') + 0.3, { x: 540, y: 1250, dur: 1.4, size: 80, color: '#ff3a7a', rot: -4 }); T.S('cal', "📅 MIA'S BIRTHDAY", null, vs('birthday') + 0.05, { x: 540, y: 420, dur: 1.6, size: 70, color: '#ffffff' }); }
       else { C = frameOn(face(leo), { dir: 0.2, elev: 0.02, fov: 36, pad: 1.3 }); lo.focusOn = headP(leo); T.S('24h', '24 HOURS', null, vs('oneday') + 0.2, { x: 540, y: 420, dur: 1.2, size: 84, color: '#ff4a3a' }); }
       break; }
     case 5: { // training montage: weights → his cat → a spoon … "The spoon won." (Leo flat on the floor under a spoon)
@@ -147,8 +147,8 @@ window.renderAt = function (t) {
         C = frameOn([...pts(leo), pet.position.clone().add(v3(0, 1.1, 0))], { dir: 0.35, elev: 0.04, fov: 46, pad: 1.2 }); T.S('w2', 'HIS CAT', null, b1 + 0.1, { x: 540, y: 420, dur: 0.85, size: 80 }); T.S('meh', '…', headP(pet).add(v3(0.2, 0.3, 0)), b1 + 0.4, { dur: 0.6, size: 60 }); }
       else if (t < vs('spoon') - 0.05) { put(leo, KX, 0, 0.2, 0); spoon.visible = true; grip(leo, spoon, { hand: 'R', kind: 'fist', size: 1.6 }); const shake_ = Math.sin(t * 40) * 0.08;
         act(leo, 'scared', mix(FLEX.noodle(t, 1), { armRx: -1.4 + shake_, elbowRx: -0.6 }), 0.3); C = frameOn(face(leo, 0.8, 2.2), { dir: 0.15, elev: 0.04, fov: 40, pad: 1.2 }); T.S('w3', 'A SPOON', null, b2 + 0.1, { x: 540, y: 420, dur: 0.85, size: 80 }); }
-      else { put(leo, KX, -0.6, 0, 0); leo.rotation.x = -Math.PI / 2; leo.position.y = 0.25; act(leo, 'cry', { armLx: -2.9, armRx: -2.9 }, 0.2); spoon.visible = true; spoon.position.copy(v3(KX, 0.62, -1.05)); spoon.rotation.set(0, 0, Math.PI / 2);
-        C = { cam: v3(KX + 0.4, 3.0, 1.2), look: v3(KX, 0.2, -1.2), fov: 46, raw: true }; T.S('won', 'SPOON: 1  LEO: 0', null, vs('spoon') + 0.05, { x: 540, y: 430, dur: 1.4, size: 70, color: '#ff4a3a' }); }
+      else { put(leo, KX + 1.5, 1.5, 0, 0); leo.rotation.x = -Math.PI / 2; leo.position.y = 0.25; act(leo, 'cry', { armLx: -2.9, armRx: -2.9 }, 0.2); spoon.visible = true; spoon.position.copy(v3(KX + 1.5, 0.66, 0.45)); spoon.rotation.set(0, 0, Math.PI / 2); spoon.scale.setScalar(5);
+        C = { cam: v3(KX + 2.1, 3.1, 3.4), look: v3(KX + 1.5, 0.2, 0.8), fov: 46, raw: true }; T.S('won', 'SPOON: 1  LEO: 0', null, vs('spoon') + 0.05, { x: 540, y: 430, dur: 1.4, size: 70, color: '#ff4a3a' }); }
       break; }
     case 6: { // the party (golden hour): Brock: "Watch this, noodle." → giant bicep heart, confetti, crowd OOOH
       mood = 'golden'; put(brock, PX + 0.3, -1.0, 0.05, 0); put(mia, PX + 2.2, 0.8, -0.8, 0); put(leo, PX - 2.0, 1.0, 0.7, 0);

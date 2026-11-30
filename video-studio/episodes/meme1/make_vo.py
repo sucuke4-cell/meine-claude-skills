@@ -12,7 +12,7 @@ V = sys.argv[1]
 k = Kokoro(f"{V}/kokoro.onnx", f"{V}/voices.bin")
 SPK = {"N": ("am_adam", 0.82, ("rs", 1000, 1414), "en-us"),
        "P": ("bf_isabella", 0.96, ("rs", 1040, 1000), "en-gb"),   # Mrs. Pryce, neighbour (dry, posh)
-       "B": ("am_michael", 0.95, ("rs", 1080, 1000), "en-us"),    # burglar (low, sneaky)
+       "B": ("am_onyx", 0.95, ("rs", 1040, 1000), "en-us"),       # burglar (low, sneaky; am_michael said "kitty" like "carry")
        "O": ("am_eric", 1.0, ("rs", 1000, 1000), "en-us"),        # police officer
        "C": ("af_sky", 1.05, ("rs", 1000, 1260), "en-us")}        # Mango (tiny high voice: only "Hi-yah!" and "Meow.")
 TWIN = None
@@ -23,7 +23,7 @@ SCENES = [
  (3, 0, [(0.1,"P","failed","That cat failed karate school. Twice. He fell asleep during the exam.","sarcastic")],0.4),
  (4, 0, [(0.1,"N","sleeps","Mango sleeps nineteen hours a day. The other five hours, he thinks about sleeping.")],0.4),
  (5, 0, [(0.15,"N","night","Then, one night, a burglar climbed through our window.","mysterious"),
-         (0.25,"B","kitty","Nice kitty. Good, sleepy kitty.","whisper")],0.3),
+         (0.25,"B","kitty","Nice kitty cat. Good, sleepy kitty cat.","sarcastic")],0.3),
  (6, 0, [(0.1,"N","tail","The burglar stepped on Mango's tail."),
          (0.5,"N","mistake","Big mistake.")],0.3),
  (7, 0, [(0.2,"N","eye","But Mango wasn't asleep. He opened one eye."),
