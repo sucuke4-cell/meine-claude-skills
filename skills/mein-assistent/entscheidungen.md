@@ -5,6 +5,11 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-11-30 – Drachen-Geschichte: Ort und Namen festgelegt**
+- Nutzer: Bergstadt, viel Humor, am Ende staunt der Gegenspieler; Namen durfte Claude aussuchen.
+- Folge: Stadt **Emberfall** (Bergstadt unter rauchendem Vulkan mit Lava), Held **Otto** (10, einziger ohne Drachen, leerer Stall mit Schild „OTTO“), Gegenspieler **Lucius** mit Schattendrache **Nightfang**, Ottos Drache heißt **Nugget** (Baby → größter Drache der Stadt). Vorschau-Szene: `episodes/_emberfall`. Regel/Titel: „In this town, every kid gets a dragon egg on their 10th birthday… except me.“
+- Offen: ja (Skript noch vom Nutzer freizugeben).
+
 **2026-11-30 – Drachen-Geschichte geplant (noch kein Video) + neue Drachen-Bausteine**
 - Idee des Nutzers: In der Welt hat jeder seinen eigenen Drachen, nur die Hauptfigur nicht – bis er über ein Ei stolpert; daraus wächst ein Riesendrache, den er am Ende reitet.
 - Gebaut (creature_kit.js): westernDragon (Halskrause mit Haut zwischen Stacheln, Muskeln, `age` Baby→Riese, `saddle` + `seat` zum Reiten, `wyvern`, `crystals`), DRAGON_TYPES (Feuer, Eis, Wald, Sturm, Sand, Schatten), lungDragon (östlicher Schlangendrache), dragonKin (Drachenkrieger, gerade/leicht gebeugte Beine, kleinere Flügel, Pose 'guard'), dragonEgg (Risse + Leuchten + Schlüpfen), cuteDragon (Gerald v2).
