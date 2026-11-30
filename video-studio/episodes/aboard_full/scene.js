@@ -280,7 +280,7 @@ window.renderAt = function (t) {
           C = { ...push(inP(0.4, 3.2, 2.85), inP(-3.3, 1.55, 1.6), 60, 0.2)((t - sc.start) / 3), raw: true }; }
       else { tamsinAt(0.2, -13.0, -1.27, t > vs('home') - 0.1 ? 'laugh' : 'beam', HOLD); const po = W(-1.1, 2.21, -12.6); put(odell, po.x, po.z, R + 1.87, po.y); act(odell, 'beam', { armRx: -0.9, armRz: -0.4 }, 0.6);
         if (t < vs('home') - 0.1) C = { cam: W(-0.3, 2.21 + 2.2, -15.4).add(camBreath(t, 0.02)), look: W(-0.45, 2.21 + 1.1, -12.8), fov: 58, raw: true };
-        else { C = cu(tamsin, { ang: 0.2, d: 5.0, ly: -0.6, up: 0.05, fov: 42, zoom: 0.2 })((t - vs('home')) / 1.4); C.raw = true; fill = 3; } }
+        else { odell.visible = false; C = cu(tamsin, { ang: 0.2, d: 5.0, ly: -0.6, up: 0.05, fov: 42, zoom: 0.2 })((t - vs('home')) / 1.4); C.raw = true; fill = 3; } }
       break; }
     case 13: { if (t < vs('reflect') - 0.1) { tamsinAt(0.2, -13.0, Math.PI, 'beam', HOLD); C = { ...glide(v3(-46, 16, -20), v3(-40, 14, -8), v3(14, 5, 40), v3(18, 5, 60), 46)(clamp((t - sc.start) / 2.5)), raw: true }; fill = 0; }
       else { cabin(true); setLayer(tamsin, 1); const u = clamp((t - vs('reflect') + 0.3) / 2.4), p = inP(-3.6, 0, -12.3); put(tamsin, p.x, p.z, -Math.PI / 2, 0); act(tamsin, 'flat', HOLD, 0.3); grip(tamsin, clicker, { kind: 'palm', size: 1.8 });
