@@ -42,6 +42,10 @@ else: good(f"escalation beats: {esc}")
 # 5 twist / turn
 if not re.search(r"\b(but|turns out|wasn't|weren't|never|actually|instead|realized|truth|the real|secret)\b", full.lower()): fix(1.5, "no twist/turn word — the best Shorts flip the meaning in the last third")
 else: good("has a turn")
+# 5b AI-story clichés (skill: story-voice) — they make the narrator sound generic
+CLICHE = [r"little did (?:they|he|she|i|we) know", r"unbeknownst", r"in a world where", r"in a land far", r"chill ran down", r"heart (?:pounded|was pounding)", r"testament to", r"tapestry", r"\bdelve", r"\brealm\b", r"everything changed forever", r"would never be the same", r"and (?:she|he|they) learned that"]
+hits = [c for c in CLICHE if re.search(c, full.lower())]
+if hits: fix(min(1.5, 0.5 * len(hits)), "story clichés: " + ", ".join(re.sub(r"\\b|[\\()?:|]", "", re.sub(r"\(\?:[^)]*\)", "…", h))[:28] for h in hits) + " — say the concrete thing instead (skill story-voice)")
 # 6 emotional payoff
 if not re.search(r"\b(hug|cried|tears|smiled|laughed|home|safe|loved|love|friend|sorry|together|forgave|thank|afraid|shaking|froze|scream|alone|trust)\b", full.lower()): fix(0.5, "no emotional payoff word — end on a feeling (relief, love, regret, pride — or for horror: fear, distrust)")
 # 7 ending question

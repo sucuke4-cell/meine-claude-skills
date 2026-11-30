@@ -51,3 +51,6 @@ description: "Titles, thumbnails and posting for the user's story videos, from a
 
 ## Long-form (bigger money per view)
 Long videos made far more views on the studied channel, and long-form YouTube pays more per view than Shorts. Use **compilation-maker** to turn 8–15 finished Shorts into one 8–12 min video with chapters, and give it its own thumbnail in the same template.
+
+## Wording
+Titles and platform texts go through `human-speak` before upload. Keep the concrete hook and the number; remove AI phrasing (secret-insight framing, "Here's where it gets crazy", emoji on every line).

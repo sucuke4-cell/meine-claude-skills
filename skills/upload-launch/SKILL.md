@@ -48,3 +48,6 @@ python3 shared/seo_pack.py <ep> --title "…" --keywords "main keyword,second,th
 - Long-form (compilations, series finales): full SEO pack plus chapters (compilation-maker writes them). This is where search traffic adds up.
 
 Related: `packaging-lab`, `series-engine`, `compilation-maker`, `performance-loop`, `mein-assistent` (cost rule).
+
+## Wording
+Before pasting, run the title, description and pinned comment through `human-speak` (no AI phrasing like "Here's the kicker", "unlock", "It's not X, it's Y"). Hashtags and the hook question stay.

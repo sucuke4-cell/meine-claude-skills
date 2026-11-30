@@ -5,6 +5,10 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-11-30 – human-speak installiert + eigener Skill story-voice (Humor nur auf Nachfrage)**
+- Warum: human-speak macht veröffentlichte Texte natürlicher (klein, kostenlos, MIT). Für Videos wollte der Nutzer einen eigenen Skill, der die Story-Technik nicht verändert.
+- Wer: Nutzer · Folge: human-speak für Titel/Beschreibungen/Bios/Posts/Webseiten, NICHT für Skripte. story-voice für Skripte: Klischees raus, Haken/Rhythmus bleiben. **Vor jedem neuen Skript fragen: „Mit Humor oder ohne?“** – ohne Antwort kein Humor.
+
 **2026-11-30 – Cap (Bildschirmaufnahme-App) nicht jetzt, vielleicht später für Kurs-Videos**
 - Warum: Cap ist kein Skill, sondern eine Desktop-App (Windows/Mac/Linux), keine Handy-App; für die animierten Story-Videos unnötig; Handy-Bildschirmaufnahme reicht zum Analysieren.
 - Wer: Nutzer (nach Analyse) · Folge: Beim Bau des Kurses/Creator Packs für Tutorial-Videos am Laptop wieder vorschlagen (Studio-Modus lokal kostenlos; Alternative OBS Studio). Cloud-Funktionen nur nach Preis-Check.

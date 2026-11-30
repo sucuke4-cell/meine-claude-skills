@@ -46,6 +46,8 @@ Lies **`entscheidungen.md`** (in diesem Skill-Ordner) am Anfang jeder Sitzung bz
 | Eine Serie mit vielen Folgen aus einer Idee, „Teil 2/3…“, Karte/Grundriss/Zahl im Video zeigen | `series-engine` (series.py: Serien-Bibel + Folgen-Brief; info_card.js: animierte Karten + Tage-Zähler) |
 | Video hochladen: Keywords, Beschreibung, Tags, Playlist, YouTube-Einstellungen, „warum findet mich keiner“ | `upload-launch` (seo_pack.py → out/<ep>_upload.md) + `packaging-lab` |
 | Ist das Video bereit zum Hochladen? Gut genug? | `ship-gate` (8 Punkte → SHIP / FIX / KILL + Eigenleistungs-Check gegen YouTubes „inauthentic content“-Regel) |
+| Texte, die veröffentlicht werden (Titel, Beschreibung, Bio, Post, Webseite) natürlich statt nach KI klingen lassen | `human-speak` (nicht für Story-Skripte) |
+| Video-Skript schreiben/überarbeiten: natürliche Erzählung, Humor nur auf Wunsch | `story-voice` (vor JEDEM neuen Skript fragen: „Mit Humor oder ohne?“) |
 | Zuschauerkurve auswerten / Ausreißer-Videos finden / Ideen aus Kommentaren | `performance-loop` (Kurven-Fixliste mit Zeitstempeln) · `story-idea-engine` (Ausreißer ≥ 3×, Kommentare → Ideen) |
 | Figuren sollen mehr/andere Bewegungen machen, Bewegungen wirken steif oder immer gleich | `move-library` (move_kit.js: 85 fertige, flüssige Bewegungen – Gehen, Gesten, Gefühle, Aktionen, Kampf, Tanz – plus weiche Übergänge) |
 | Wasser/Flüssigkeit wirkt flach, nur blau, tot oder still | `living-water` (water_kit.js: bewegte Wellen, Glitzern, Tiefe, Spiegelung, Schaum, Spritzer, Ringe, Flüsse/Wasserfälle) |
