@@ -5,6 +5,12 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-11-30 – Nächstes Video: Meme-Geschichte aus aktuell viralen Memes, viel Humor; human-speak erlaubt**
+- Nutzer: im Internet schauen, welche Memes gerade viral sind, daraus eine sehr lustige Geschichte machen; Humor: viel. human-speak darf verwendet werden.
+- Auswahl (Stand 30.11.2026): Fancy-Cafe-Verwechslung (auf dem Tisch sitzen), Frutiger-Aero-Look, „The Dad???“ (muskulöser Känguru-Papa), Bizeps-Herz, „Remember November 2026“ (Eisbär aus der Zukunft, ohne fremden Song), Karate-Katze, Satzbau „In this town, everybody goes out partying except me“.
+- Weggelassen: echte Personen/Skandale (Ethan Klein, Jensen Huang, Microsoft), fremde Figuren (Anakin, Randy Marsh, Roblox-Clip), Religion („Then Pray Alone“), „O Algo Keys“ (Suizid-Bezug).
+- Offen: ja (Plan wartet auf OK des Nutzers).
+
 **2026-11-30 – react-native-reanimated (Software Mansion) geprüft: gut gemacht, aber passt gerade nicht**
 - Warum: Bibliothek für flüssige Animationen in Handy-Apps (React Native, iOS/Android), MIT, kostenlos, sehr ausgereift (seit 2016, viele Tests, nur „New Architecture“, RN 0.87–0.89). Wir bauen Videos mit three.js und Webseiten, keine Handy-App → kein Nutzen jetzt. Für Webseiten reichen CSS/Motion.
 - Folge: Nicht installieren. Wieder vorschlagen, falls der Nutzer eine eigene Handy-App bauen will (z. B. für den Kurs/Creator Pack).
