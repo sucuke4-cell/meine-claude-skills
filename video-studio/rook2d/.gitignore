@@ -7,3 +7,5 @@ sheet*.jpg
 render.log
 __pycache__/
 .cl*.txt
+.pt*.txt
+partcheck.jpg

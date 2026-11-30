@@ -24,7 +24,8 @@ node shared/render.cjs episodes/<ep> stills     # 4. 2 stills per line -> LOOK a
 node shared/render.cjs episodes/<ep> full       # 5. video_only.mp4 (prints page errors + facing warnings)
 python3 episodes/<ep>/sound.py                  # 6. mix.wav with level guard (prints auto-fixed windows)
 ffmpeg -i video_only.mp4 -i mix.wav -af loudnorm=I=-14:TP=-1.5 -c:v copy -c:a aac ...   # 7. final
-python3 shared/clips.py episodes/<ep>           # 8. vertical TikTok clips (blurred background)
+python3 shared/parts.py episodes/<ep> <final.mp4>   # 8. TikTok: the WHOLE story as Part 1/3, 2/3, 3/3 (cuts in parts.json at cliffhangers)
+python3 shared/clips.py episodes/<ep> <final.mp4>   #    optional extra highlight clips (clips.json)
 ```
 Model files: download `kokoro-v1.0.onnx` and `voices-v1.0.bin` from github.com/thewh1teagle/kokoro-onnx releases (model-files-v1.0) into `video-studio/rook2d/.models/` (git-ignored).
 
@@ -51,6 +52,7 @@ Cold open at the scariest day (badge countdown) → "let's go back to day 1" →
 - After each episode: write every new lesson into THIS file (section below) and push the repo, so the next session starts smarter.
 
 ## Lessons learned
+- 2026-11-30: the user wants the TikTok version as the **full story split into parts** (Part 1/3 …), not loose highlight clips. Cut each part right after a cliffhanger line (ep.1: after "Two eyes glow in the dark…" and after "Tomorrow is day forty-one."), show PART n/N under the title and "FOLLOW FOR PART n+1" in the last 5 s.
 - 2026-11-30 ep.1 v1: front-facing walk and climb looked bad → side/back rigs. Water bed too loud → BED bus + guard. "Pebble runs, Rook waits 6 days" made no sense → same-night reaction + countdown device.
 - `np.convolve` with long windows on 9-min audio takes minutes → use `movavg` (cumsum).
 - Lying pose: `rook(x,y,{lie:1})` rotates around the feet; head goes LEFT by ~243 px at scale 1.05; body spans y±48 → place y = surface − 48.
