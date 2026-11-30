@@ -5,6 +5,14 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-11-30 – 3 japanische Horror-Geschichten mit Humor (viel / mittel / wenig), über Nacht gebaut**
+- Warum: Nutzer wollte japanische Geschichten aus dem Internet, „die besten“, mit Humor und Horror; er schlief, also selbstständig gebaut und laufend gespeichert.
+- Folge: kappa1 „The Polite River“ (Kappa, viel Humor), shop1 „The Hundred-Year Shop“ (Tsukumogami, mittel), kumo1 „Kumo Pass“ (Noppera-bō, wenig; Aufbau angelehnt an „Mujina“ aus Hearns Kwaidan 1904, gemeinfrei). Eigene Figuren/Orte, Look `japan-yokai`. Neue Bausteine: japan_kit.js (Häuser, Torii, Laternen, Brücke, Bambus, Nudelstand, Roller, Kappa, Laternen-/Schirm-/Teekannen-Yokai), Gesicht „blank“.
+- Offen: ja (Nutzer schaut sie sich noch an).
+
+**2026-11-30 – Alle Punkte der Selbst-Verbesserungsliste umgesetzt**
+- shot-guard (Sprecher sichtbar/verdeckt/Untertitel über Mund + Sicht blockiert), früher Ton-Check vor dem Rendern, --preview, acting_kit, music-library (spooky_comedy), channel-look (looks/), Hook-Varianten in ship-gate, Posting-Plan in wochen-ritual.
+
 **2026-11-30 – human-speak installiert + eigener Skill story-voice (Humor nur auf Nachfrage)**
 - Warum: human-speak macht veröffentlichte Texte natürlicher (klein, kostenlos, MIT). Für Videos wollte der Nutzer einen eigenen Skill, der die Story-Technik nicht verändert.
 - Wer: Nutzer · Folge: human-speak für Titel/Beschreibungen/Bios/Posts/Webseiten, NICHT für Skripte. story-voice für Skripte: Klischees raus, Haken/Rhythmus bleiben. **Vor jedem neuen Skript fragen: „Mit Humor oder ohne?“** – ohne Antwort kein Humor.
