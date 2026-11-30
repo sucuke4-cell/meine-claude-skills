@@ -1,0 +1,1182 @@
+{
+ "scenes": [
+  {
+   "id": 1,
+   "start": 0.0,
+   "end": 3.031
+  },
+  {
+   "id": 2,
+   "start": 3.031,
+   "end": 9.57
+  },
+  {
+   "id": 3,
+   "start": 9.57,
+   "end": 14.753
+  },
+  {
+   "id": 4,
+   "start": 14.753,
+   "end": 17.837
+  },
+  {
+   "id": 5,
+   "start": 17.837,
+   "end": 22.4
+  },
+  {
+   "id": 6,
+   "start": 22.4,
+   "end": 26.977
+  },
+  {
+   "id": 7,
+   "start": 26.977,
+   "end": 31.712
+  },
+  {
+   "id": 8,
+   "start": 31.712,
+   "end": 36.681
+  },
+  {
+   "id": 9,
+   "start": 36.681,
+   "end": 41.923
+  },
+  {
+   "id": 10,
+   "start": 41.923,
+   "end": 46.608
+  },
+  {
+   "id": 11,
+   "start": 46.608,
+   "end": 53.61
+  }
+ ],
+ "captions": [
+  {
+   "text": "When",
+   "start": 0.05,
+   "end": 0.307,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 0.307,
+   "end": 0.436,
+   "spk": "N"
+  },
+  {
+   "text": "thing",
+   "start": 0.436,
+   "end": 0.736,
+   "spk": "N"
+  },
+  {
+   "text": "turns",
+   "start": 0.736,
+   "end": 1.037,
+   "spk": "N"
+  },
+  {
+   "text": "one",
+   "start": 1.037,
+   "end": 1.251,
+   "spk": "N"
+  },
+  {
+   "text": "hundred",
+   "start": 1.251,
+   "end": 1.637,
+   "spk": "N"
+  },
+  {
+   "text": "years",
+   "start": 1.637,
+   "end": 1.937,
+   "spk": "N"
+  },
+  {
+   "text": "old\u2026",
+   "start": 1.937,
+   "end": 2.195,
+   "spk": "N"
+  },
+  {
+   "text": "it",
+   "start": 2.195,
+   "end": 2.366,
+   "spk": "N"
+  },
+  {
+   "text": "wakes",
+   "start": 2.366,
+   "end": 2.667,
+   "spk": "N"
+  },
+  {
+   "text": "up.",
+   "start": 2.667,
+   "end": 2.881,
+   "spk": "N"
+  },
+  {
+   "text": "Grandpa",
+   "start": 3.131,
+   "end": 3.478,
+   "spk": "N"
+  },
+  {
+   "text": "left",
+   "start": 3.478,
+   "end": 3.709,
+   "spk": "N"
+  },
+  {
+   "text": "Mika",
+   "start": 3.709,
+   "end": 3.941,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 3.941,
+   "end": 4.056,
+   "spk": "N"
+  },
+  {
+   "text": "shop",
+   "start": 4.056,
+   "end": 4.288,
+   "spk": "N"
+  },
+  {
+   "text": "full",
+   "start": 4.288,
+   "end": 4.519,
+   "spk": "N"
+  },
+  {
+   "text": "of",
+   "start": 4.519,
+   "end": 4.673,
+   "spk": "N"
+  },
+  {
+   "text": "old",
+   "start": 4.673,
+   "end": 4.866,
+   "spk": "N"
+  },
+  {
+   "text": "things.",
+   "start": 4.866,
+   "end": 5.213,
+   "spk": "N"
+  },
+  {
+   "text": "Tonight,",
+   "start": 5.213,
+   "end": 5.598,
+   "spk": "N"
+  },
+  {
+   "text": "Dad",
+   "start": 5.598,
+   "end": 5.791,
+   "spk": "N"
+  },
+  {
+   "text": "wanted",
+   "start": 5.791,
+   "end": 6.099,
+   "spk": "N"
+  },
+  {
+   "text": "it",
+   "start": 6.099,
+   "end": 6.253,
+   "spk": "N"
+  },
+  {
+   "text": "all",
+   "start": 6.253,
+   "end": 6.446,
+   "spk": "N"
+  },
+  {
+   "text": "in",
+   "start": 6.446,
+   "end": 6.6,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 6.6,
+   "end": 6.793,
+   "spk": "N"
+  },
+  {
+   "text": "trash.",
+   "start": 6.793,
+   "end": 7.101,
+   "spk": "N"
+  },
+  {
+   "text": "It's",
+   "start": 7.301,
+   "end": 7.646,
+   "spk": "D"
+  },
+  {
+   "text": "junk,",
+   "start": 7.646,
+   "end": 8.048,
+   "spk": "D"
+  },
+  {
+   "text": "Mika.",
+   "start": 8.048,
+   "end": 8.451,
+   "spk": "D"
+  },
+  {
+   "text": "Out",
+   "start": 8.451,
+   "end": 8.738,
+   "spk": "D"
+  },
+  {
+   "text": "it",
+   "start": 8.738,
+   "end": 8.968,
+   "spk": "D"
+  },
+  {
+   "text": "goes.",
+   "start": 8.968,
+   "end": 9.37,
+   "spk": "D"
+  },
+  {
+   "text": "At",
+   "start": 9.72,
+   "end": 9.886,
+   "spk": "N"
+  },
+  {
+   "text": "midnight,",
+   "start": 9.886,
+   "end": 10.343,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 10.343,
+   "end": 10.55,
+   "spk": "N"
+  },
+  {
+   "text": "old",
+   "start": 10.55,
+   "end": 10.758,
+   "spk": "N"
+  },
+  {
+   "text": "clock",
+   "start": 10.758,
+   "end": 11.049,
+   "spk": "N"
+  },
+  {
+   "text": "struck",
+   "start": 11.049,
+   "end": 11.381,
+   "spk": "N"
+  },
+  {
+   "text": "twelve\u2026",
+   "start": 11.381,
+   "end": 11.754,
+   "spk": "N"
+  },
+  {
+   "text": "and",
+   "start": 11.754,
+   "end": 11.962,
+   "spk": "N"
+  },
+  {
+   "text": "every",
+   "start": 11.962,
+   "end": 12.253,
+   "spk": "N"
+  },
+  {
+   "text": "single",
+   "start": 12.253,
+   "end": 12.585,
+   "spk": "N"
+  },
+  {
+   "text": "thing",
+   "start": 12.585,
+   "end": 12.875,
+   "spk": "N"
+  },
+  {
+   "text": "in",
+   "start": 12.875,
+   "end": 13.041,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 13.041,
+   "end": 13.249,
+   "spk": "N"
+  },
+  {
+   "text": "shop",
+   "start": 13.249,
+   "end": 13.498,
+   "spk": "N"
+  },
+  {
+   "text": "turned",
+   "start": 13.498,
+   "end": 13.83,
+   "spk": "N"
+  },
+  {
+   "text": "one",
+   "start": 13.83,
+   "end": 14.038,
+   "spk": "N"
+  },
+  {
+   "text": "hundred.",
+   "start": 14.038,
+   "end": 14.453,
+   "spk": "N"
+  },
+  {
+   "text": "A",
+   "start": 14.903,
+   "end": 15.025,
+   "spk": "N"
+  },
+  {
+   "text": "paper",
+   "start": 15.025,
+   "end": 15.311,
+   "spk": "N"
+  },
+  {
+   "text": "lantern",
+   "start": 15.311,
+   "end": 15.678,
+   "spk": "N"
+  },
+  {
+   "text": "opened",
+   "start": 15.678,
+   "end": 16.005,
+   "spk": "N"
+  },
+  {
+   "text": "one",
+   "start": 16.005,
+   "end": 16.209,
+   "spk": "N"
+  },
+  {
+   "text": "eye.",
+   "start": 16.209,
+   "end": 16.453,
+   "spk": "N"
+  },
+  {
+   "text": "And",
+   "start": 16.453,
+   "end": 16.657,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 16.657,
+   "end": 16.78,
+   "spk": "N"
+  },
+  {
+   "text": "long,",
+   "start": 16.78,
+   "end": 17.065,
+   "spk": "N"
+  },
+  {
+   "text": "red",
+   "start": 17.065,
+   "end": 17.27,
+   "spk": "N"
+  },
+  {
+   "text": "tongue.",
+   "start": 17.27,
+   "end": 17.637,
+   "spk": "N"
+  },
+  {
+   "text": "An",
+   "start": 17.937,
+   "end": 18.102,
+   "spk": "N"
+  },
+  {
+   "text": "umbrella",
+   "start": 18.102,
+   "end": 18.515,
+   "spk": "N"
+  },
+  {
+   "text": "hopped",
+   "start": 18.515,
+   "end": 18.845,
+   "spk": "N"
+  },
+  {
+   "text": "off",
+   "start": 18.845,
+   "end": 19.051,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 19.051,
+   "end": 19.258,
+   "spk": "N"
+  },
+  {
+   "text": "shelf.",
+   "start": 19.258,
+   "end": 19.588,
+   "spk": "N"
+  },
+  {
+   "text": "On",
+   "start": 19.588,
+   "end": 19.753,
+   "spk": "N"
+  },
+  {
+   "text": "one",
+   "start": 19.753,
+   "end": 19.959,
+   "spk": "N"
+  },
+  {
+   "text": "leg.",
+   "start": 19.959,
+   "end": 20.207,
+   "spk": "N"
+  },
+  {
+   "text": "Hop!",
+   "start": 20.407,
+   "end": 20.641,
+   "spk": "U"
+  },
+  {
+   "text": "Hop!",
+   "start": 20.641,
+   "end": 20.875,
+   "spk": "U"
+  },
+  {
+   "text": "Who",
+   "start": 20.875,
+   "end": 21.07,
+   "spk": "U"
+  },
+  {
+   "text": "wants",
+   "start": 21.07,
+   "end": 21.343,
+   "spk": "U"
+  },
+  {
+   "text": "to",
+   "start": 21.343,
+   "end": 21.499,
+   "spk": "U"
+  },
+  {
+   "text": "throw",
+   "start": 21.499,
+   "end": 21.771,
+   "spk": "U"
+  },
+  {
+   "text": "US",
+   "start": 21.771,
+   "end": 21.927,
+   "spk": "U"
+  },
+  {
+   "text": "away?",
+   "start": 21.927,
+   "end": 22.2,
+   "spk": "U"
+  },
+  {
+   "text": "One",
+   "start": 22.55,
+   "end": 22.902,
+   "spk": "P"
+  },
+  {
+   "text": "hundred",
+   "start": 22.902,
+   "end": 23.536,
+   "spk": "P"
+  },
+  {
+   "text": "years",
+   "start": 23.536,
+   "end": 24.03,
+   "spk": "P"
+  },
+  {
+   "text": "of",
+   "start": 24.03,
+   "end": 24.311,
+   "spk": "P"
+  },
+  {
+   "text": "tea.",
+   "start": 24.311,
+   "end": 24.734,
+   "spk": "P"
+  },
+  {
+   "text": "And",
+   "start": 24.734,
+   "end": 25.086,
+   "spk": "P"
+  },
+  {
+   "text": "THIS",
+   "start": 25.086,
+   "end": 25.509,
+   "spk": "P"
+  },
+  {
+   "text": "is",
+   "start": 25.509,
+   "end": 25.791,
+   "spk": "P"
+  },
+  {
+   "text": "the",
+   "start": 25.791,
+   "end": 26.143,
+   "spk": "P"
+  },
+  {
+   "text": "thanks?",
+   "start": 26.143,
+   "end": 26.777,
+   "spk": "P"
+  },
+  {
+   "text": "The",
+   "start": 27.127,
+   "end": 27.31,
+   "spk": "N"
+  },
+  {
+   "text": "doors",
+   "start": 27.31,
+   "end": 27.567,
+   "spk": "N"
+  },
+  {
+   "text": "slammed.",
+   "start": 27.567,
+   "end": 27.933,
+   "spk": "N"
+  },
+  {
+   "text": "The",
+   "start": 27.933,
+   "end": 28.116,
+   "spk": "N"
+  },
+  {
+   "text": "shadows",
+   "start": 28.116,
+   "end": 28.446,
+   "spk": "N"
+  },
+  {
+   "text": "grew.",
+   "start": 28.446,
+   "end": 28.703,
+   "spk": "N"
+  },
+  {
+   "text": "The",
+   "start": 28.703,
+   "end": 28.886,
+   "spk": "N"
+  },
+  {
+   "text": "old",
+   "start": 28.886,
+   "end": 29.069,
+   "spk": "N"
+  },
+  {
+   "text": "things",
+   "start": 29.069,
+   "end": 29.362,
+   "spk": "N"
+  },
+  {
+   "text": "wanted",
+   "start": 29.362,
+   "end": 29.655,
+   "spk": "N"
+  },
+  {
+   "text": "Dad.",
+   "start": 29.655,
+   "end": 29.875,
+   "spk": "N"
+  },
+  {
+   "text": "Mika\u2026",
+   "start": 30.075,
+   "end": 30.398,
+   "spk": "D"
+  },
+  {
+   "text": "what",
+   "start": 30.398,
+   "end": 30.675,
+   "spk": "D"
+  },
+  {
+   "text": "is",
+   "start": 30.675,
+   "end": 30.859,
+   "spk": "D"
+  },
+  {
+   "text": "happening?",
+   "start": 30.859,
+   "end": 31.412,
+   "spk": "D"
+  },
+  {
+   "text": "Wait!",
+   "start": 31.862,
+   "end": 32.396,
+   "spk": "M"
+  },
+  {
+   "text": "I'm",
+   "start": 32.396,
+   "end": 32.777,
+   "spk": "M"
+  },
+  {
+   "text": "sorry.",
+   "start": 32.777,
+   "end": 33.386,
+   "spk": "M"
+  },
+  {
+   "text": "Thank",
+   "start": 33.386,
+   "end": 33.92,
+   "spk": "M"
+  },
+  {
+   "text": "you\u2026",
+   "start": 33.92,
+   "end": 34.377,
+   "spk": "M"
+  },
+  {
+   "text": "for",
+   "start": 34.377,
+   "end": 34.758,
+   "spk": "M"
+  },
+  {
+   "text": "a",
+   "start": 34.758,
+   "end": 34.986,
+   "spk": "M"
+  },
+  {
+   "text": "hundred",
+   "start": 34.986,
+   "end": 35.672,
+   "spk": "M"
+  },
+  {
+   "text": "years.",
+   "start": 35.672,
+   "end": 36.281,
+   "spk": "M"
+  },
+  {
+   "text": "The",
+   "start": 36.831,
+   "end": 37.019,
+   "spk": "N"
+  },
+  {
+   "text": "lantern",
+   "start": 37.019,
+   "end": 37.358,
+   "spk": "N"
+  },
+  {
+   "text": "blinked.",
+   "start": 37.358,
+   "end": 37.734,
+   "spk": "N"
+  },
+  {
+   "text": "The",
+   "start": 37.734,
+   "end": 37.922,
+   "spk": "N"
+  },
+  {
+   "text": "teapot",
+   "start": 37.922,
+   "end": 38.223,
+   "spk": "N"
+  },
+  {
+   "text": "sniffed.",
+   "start": 38.223,
+   "end": 38.599,
+   "spk": "N"
+  },
+  {
+   "text": "And",
+   "start": 38.599,
+   "end": 38.788,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 38.788,
+   "end": 38.976,
+   "spk": "N"
+  },
+  {
+   "text": "umbrella",
+   "start": 38.976,
+   "end": 39.352,
+   "spk": "N"
+  },
+  {
+   "text": "cried",
+   "start": 39.352,
+   "end": 39.615,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 39.615,
+   "end": 39.728,
+   "spk": "N"
+  },
+  {
+   "text": "little.",
+   "start": 39.728,
+   "end": 40.067,
+   "spk": "N"
+  },
+  {
+   "text": "Nobody",
+   "start": 40.267,
+   "end": 40.595,
+   "spk": "U"
+  },
+  {
+   "text": "ever",
+   "start": 40.595,
+   "end": 40.842,
+   "spk": "U"
+  },
+  {
+   "text": "said",
+   "start": 40.842,
+   "end": 41.089,
+   "spk": "U"
+  },
+  {
+   "text": "thank",
+   "start": 41.089,
+   "end": 41.376,
+   "spk": "U"
+  },
+  {
+   "text": "you!",
+   "start": 41.376,
+   "end": 41.623,
+   "spk": "U"
+  },
+  {
+   "text": "Now",
+   "start": 42.073,
+   "end": 42.258,
+   "spk": "N"
+  },
+  {
+   "text": "nothing",
+   "start": 42.258,
+   "end": 42.593,
+   "spk": "N"
+  },
+  {
+   "text": "in",
+   "start": 42.593,
+   "end": 42.741,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 42.741,
+   "end": 42.927,
+   "spk": "N"
+  },
+  {
+   "text": "shop",
+   "start": 42.927,
+   "end": 43.15,
+   "spk": "N"
+  },
+  {
+   "text": "gets",
+   "start": 43.15,
+   "end": 43.373,
+   "spk": "N"
+  },
+  {
+   "text": "thrown",
+   "start": 43.373,
+   "end": 43.67,
+   "spk": "N"
+  },
+  {
+   "text": "away.",
+   "start": 43.67,
+   "end": 43.93,
+   "spk": "N"
+  },
+  {
+   "text": "And",
+   "start": 43.93,
+   "end": 44.116,
+   "spk": "N"
+  },
+  {
+   "text": "on",
+   "start": 44.116,
+   "end": 44.265,
+   "spk": "N"
+  },
+  {
+   "text": "rainy",
+   "start": 44.265,
+   "end": 44.525,
+   "spk": "N"
+  },
+  {
+   "text": "days,",
+   "start": 44.525,
+   "end": 44.785,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 44.785,
+   "end": 44.971,
+   "spk": "N"
+  },
+  {
+   "text": "umbrella",
+   "start": 44.971,
+   "end": 45.342,
+   "spk": "N"
+  },
+  {
+   "text": "walks",
+   "start": 45.342,
+   "end": 45.602,
+   "spk": "N"
+  },
+  {
+   "text": "Mika",
+   "start": 45.602,
+   "end": 45.825,
+   "spk": "N"
+  },
+  {
+   "text": "to",
+   "start": 45.825,
+   "end": 45.974,
+   "spk": "N"
+  },
+  {
+   "text": "school.",
+   "start": 45.974,
+   "end": 46.308,
+   "spk": "N"
+  },
+  {
+   "text": "But",
+   "start": 46.758,
+   "end": 46.987,
+   "spk": "N"
+  },
+  {
+   "text": "Dad's",
+   "start": 46.987,
+   "end": 47.307,
+   "spk": "N"
+  },
+  {
+   "text": "old",
+   "start": 47.307,
+   "end": 47.536,
+   "spk": "N"
+  },
+  {
+   "text": "armchair",
+   "start": 47.536,
+   "end": 47.993,
+   "spk": "N"
+  },
+  {
+   "text": "creaked.",
+   "start": 47.993,
+   "end": 48.451,
+   "spk": "N"
+  },
+  {
+   "text": "Tomorrow,",
+   "start": 48.451,
+   "end": 48.954,
+   "spk": "N"
+  },
+  {
+   "text": "it",
+   "start": 48.954,
+   "end": 49.137,
+   "spk": "N"
+  },
+  {
+   "text": "turns",
+   "start": 49.137,
+   "end": 49.457,
+   "spk": "N"
+  },
+  {
+   "text": "one",
+   "start": 49.457,
+   "end": 49.685,
+   "spk": "N"
+  },
+  {
+   "text": "hundred.",
+   "start": 49.685,
+   "end": 50.143,
+   "spk": "N"
+  },
+  {
+   "text": "What",
+   "start": 50.443,
+   "end": 50.625,
+   "spk": "N"
+  },
+  {
+   "text": "would",
+   "start": 50.625,
+   "end": 50.838,
+   "spk": "N"
+  },
+  {
+   "text": "YOUR",
+   "start": 50.838,
+   "end": 51.02,
+   "spk": "N"
+  },
+  {
+   "text": "things",
+   "start": 51.02,
+   "end": 51.263,
+   "spk": "N"
+  },
+  {
+   "text": "say",
+   "start": 51.263,
+   "end": 51.415,
+   "spk": "N"
+  },
+  {
+   "text": "about",
+   "start": 51.415,
+   "end": 51.628,
+   "spk": "N"
+  },
+  {
+   "text": "you?",
+   "start": 51.628,
+   "end": 51.81,
+   "spk": "N"
+  }
+ ],
+ "vo": {
+  "hook": {
+   "file": "audio/hook.wav",
+   "start": 0.05,
+   "dur": 2.831,
+   "spk": "N",
+   "scene": 1,
+   "text": "When a thing turns one hundred years old... it wakes up."
+  },
+  "shop": {
+   "file": "audio/shop.wav",
+   "start": 3.131,
+   "dur": 3.97,
+   "spk": "N",
+   "scene": 2,
+   "text": "Grandpa left Mika a shop full of old things. Tonight, Dad wanted it all in the trash."
+  },
+  "junk": {
+   "file": "audio/junk.wav",
+   "start": 7.301,
+   "dur": 2.069,
+   "spk": "D",
+   "scene": 2,
+   "text": "It's junk, Mika. Out it goes."
+  },
+  "midnight": {
+   "file": "audio/midnight.wav",
+   "start": 9.72,
+   "dur": 4.733,
+   "spk": "N",
+   "scene": 3,
+   "text": "At midnight, the old clock struck twelve... and every single thing in the shop turned one hundred."
+  },
+  "lantern": {
+   "file": "audio/lantern.wav",
+   "start": 14.903,
+   "dur": 2.734,
+   "spk": "N",
+   "scene": 4,
+   "text": "A paper lantern opened one eye. And a long, red tongue."
+  },
+  "umbrella": {
+   "file": "audio/umbrella.wav",
+   "start": 17.937,
+   "dur": 2.27,
+   "spk": "N",
+   "scene": 5,
+   "text": "An umbrella hopped off the shelf. On one leg."
+  },
+  "hop": {
+   "file": "audio/hop.wav",
+   "start": 20.407,
+   "dur": 1.793,
+   "spk": "U",
+   "scene": 5,
+   "text": "Hop! Hop! Who wants to throw US away?"
+  },
+  "tea": {
+   "file": "audio/tea.wav",
+   "start": 22.55,
+   "dur": 4.227,
+   "spk": "P",
+   "scene": 6,
+   "text": "One hundred years of tea. And THIS is the thanks?"
+  },
+  "revenge": {
+   "file": "audio/revenge.wav",
+   "start": 27.127,
+   "dur": 2.748,
+   "spk": "N",
+   "scene": 7,
+   "text": "The doors slammed. The shadows grew. The old things wanted Dad."
+  },
+  "what": {
+   "file": "audio/what.wav",
+   "start": 30.075,
+   "dur": 1.337,
+   "spk": "D",
+   "scene": 7,
+   "text": "Mika... what is happening?"
+  },
+  "wait": {
+   "file": "audio/wait.wav",
+   "start": 31.862,
+   "dur": 4.419,
+   "spk": "M",
+   "scene": 8,
+   "text": "Wait! I'm sorry. Thank you... for a hundred years."
+  },
+  "blink": {
+   "file": "audio/blink.wav",
+   "start": 36.831,
+   "dur": 3.235,
+   "spk": "N",
+   "scene": 9,
+   "text": "The lantern blinked. The teapot sniffed. And the umbrella cried a little."
+  },
+  "nobody": {
+   "file": "audio/nobody.wav",
+   "start": 40.267,
+   "dur": 1.356,
+   "spk": "U",
+   "scene": 9,
+   "text": "Nobody ever said thank you!"
+  },
+  "now": {
+   "file": "audio/now.wav",
+   "start": 42.073,
+   "dur": 4.236,
+   "spk": "N",
+   "scene": 10,
+   "text": "Now nothing in the shop gets thrown away. And on rainy days, the umbrella walks Mika to school."
+  },
+  "chair": {
+   "file": "audio/chair.wav",
+   "start": 46.758,
+   "dur": 3.385,
+   "spk": "N",
+   "scene": 11,
+   "text": "But Dad's old armchair creaked. Tomorrow, it turns one hundred."
+  },
+  "question": {
+   "file": "audio/question.wav",
+   "start": 50.443,
+   "dur": 1.368,
+   "spk": "N",
+   "scene": 11,
+   "text": "What would YOUR things say about you?"
+  }
+ },
+ "duration": 53.61
+}
