@@ -1,0 +1,57 @@
+---
+name: rook-2d-studio
+description: "Builds the user's long 2D cartoon survival videos for the channel 'Rook Survives' (16:9, 6-10 min, '60 Days Trapped in…' format) with free code: canvas-drawn places, the rigged character Rook (front / side / back view) and Pebble the cat, flashlight darkness, day cards, supply HUD, comment-choice overlays, Kokoro narrator bm_lewis, procedural music and SFX with an automatic level guard, plus TikTok clips. Includes the self-checks that stop the mistakes the user found in episode 1. Use for every Rook episode, for any 2D survival/day-counter story, and when the user asks for a long YouTube video in this style."
+---
+
+# Rook 2D Studio
+
+Folder: `video-studio/rook2d/` (shared code) and `video-studio/rook2d/episodes/<ep>/` (one folder per episode).
+Everything is free: HTML canvas + Playwright Chromium + ffmpeg + kokoro-onnx. Never use paid tools (Vsub etc.).
+
+## The look (channel identity – keep it)
+- Flat cartoon, thick black outlines (5 px), round white face, dot eyes, thin black stick legs.
+- **Rook**: yellow raincoat, green beanie with red pompom, round glasses, brown backpack. **Pebble**: small grey cat, white chest.
+- Dark painted places, light comes from the flashlight (darkness layer with a cone cut out), lamps, exit signs.
+- Narrator: Kokoro `bm_lewis`, speed 0.88 (user picked voice no. 2 on 2026-11-30). Third person about Rook + "What would YOU do?" questions.
+
+## Pipeline (run from `video-studio/rook2d`)
+```bash
+pip install kokoro-onnx soundfile          # once; model files go to .models/ (see below)
+python3 shared/story_check.py episodes/<ep>     # 1. logic of the days  -> must say STORY OK
+python3 shared/tts.py episodes/<ep>             # 2. narration.wav + timeline.json
+python3 -m http.server 8770 &                   # 3. serve the folder
+node shared/render.cjs episodes/<ep> stills     # 4. 2 stills per line -> LOOK at contact sheets, fix
+node shared/render.cjs episodes/<ep> full       # 5. video_only.mp4 (prints page errors + facing warnings)
+python3 episodes/<ep>/sound.py                  # 6. mix.wav with level guard (prints auto-fixed windows)
+ffmpeg -i video_only.mp4 -i mix.wav -af loudnorm=I=-14:TP=-1.5 -c:v copy -c:a aac ...   # 7. final
+python3 shared/clips.py episodes/<ep>           # 8. vertical TikTok clips (blurred background)
+```
+Model files: download `kokoro-v1.0.onnx` and `voices-v1.0.bin` from github.com/thewh1teagle/kokoro-onnx releases (model-files-v1.0) into `video-studio/rook2d/.models/` (git-ignored).
+
+## Files
+- `shared/lib.js`: drawing helpers (path, circ, line…), Rook front rig v1, station background.
+- `shared/rigs2.js`: `rookSide()` profile walk (knees bend, arms swing, feet don't slide), `rookBack()` walk / climb / hit, `travel()` (ease in/out, phase from distance).
+- `shared/engine.js`: cached backgrounds (platform, train, hall, kiosk, camp, tunnelA, tunnelB, shaft, outside), `rook()` front rig, `cat()`, `lighting()`, HUD, captions, day cards, `walker()`, `dayFlip()`, `montageDay()`, `bench()`, `rocks()`, `mouse()`, `countdownBadge()`. The frame engine reads `timeline.json`.
+- Episode: `script.py` (scenes with day range + reason), `scenes.js` (one `SC.<id>` per scene: `shots[]` per line, `draw()`, optional `hud()`, `choice()`, `post()`), `sound.py` (cues), `film.html`.
+
+## Hard rules (from the user's feedback – never break)
+1. **Facing:** walking = `rookSide` (profile, `dir` = direction). Climbing / walking away / into a tunnel = `rookBack`. Front `rook()` ONLY when standing, sitting or lying. Use `walker()`: it walks side-on and turns to the front ~0.2 s after arriving. The engine logs `FRONT rig used while walking` into `window.QA`; render.cjs prints it; it must be 0.
+2. **Days must make sense:** every jump of more than 1 day needs a visible reason: routine montage ("Every morning…"), `dayFlip()` counter, tally marks growing, HUD supplies falling. Urgent events get an immediate reaction (Pebble runs → Rook follows the same night, NOT 6 days later). `story_check.py` enforces this.
+3. **Numbers must add up:** food/water/battery in the HUD must match the narration (24 cans, half a can per day → ~48 days; flood leaves 4 cans…). Change the HUD whenever the story changes the supplies.
+4. **Sound under the voice:** voice is the reference; music ≈ 18–20 dB under it; SFX ≥ 6 dB under it; water / rain / rumble are quiet beds (BED bus, 0.015–0.03). `audio_kit.finalize()` measures every 0.5 s and lowers music/SFX/beds automatically (prints how many windows it fixed). If one scene shows many fixes, lower its cue levels in `sound.py` instead of relying on the guard.
+5. **No hiss:** only low-passed noise (`movavg`), never raw white noise.
+6. Captions: ≤ 6 words per chunk, never a single orphan word, white with black outline at the bottom; HUD top-left, choice boxes top-centre.
+
+## Story recipe for an episode (≈ 8–9 min, ≈ 1150 words)
+Cold open at the scariest day (badge countdown) → "let's go back to day 1" → arrival → first night → exits sealed (choice A/B) → supplies found + the math → camp → routine montage → companion → a loss (light/flood) → mystery clue with a deadline day → failed search → crisis + countdown → deadline day: the choice (same night) → long struggle montage → escape → twist that re-frames the clue → teaser "DAY 1." + question to YOU + subscribe.
+
+## Self-improvement loop (user's wish 2026-11-30)
+- Before building: check which skills fit (story-doctor rules, motion-director rules, sound-design levels, pace-and-polish).
+- During building: render stills after every bigger change, read the contact sheets, fix at once (do not wait for the full render).
+- After each episode: write every new lesson into THIS file (section below) and push the repo, so the next session starts smarter.
+
+## Lessons learned
+- 2026-11-30 ep.1 v1: front-facing walk and climb looked bad → side/back rigs. Water bed too loud → BED bus + guard. "Pebble runs, Rook waits 6 days" made no sense → same-night reaction + countdown device.
+- `np.convolve` with long windows on 9-min audio takes minutes → use `movavg` (cumsum).
+- Lying pose: `rook(x,y,{lie:1})` rotates around the feet; head goes LEFT by ~243 px at scale 1.05; body spans y±48 → place y = surface − 48.
+- Portrait-safe captions are not needed here (16:9), but TikTok clips put the 16:9 frame on a blurred 9:16 background with titles above/below; use `textfile=` for text with apostrophes in ffmpeg drawtext.

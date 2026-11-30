@@ -1,0 +1,705 @@
+{
+ "total": 538.9954166666671,
+ "scenes": [
+  {
+   "id": "cold",
+   "card": "DAY 41",
+   "d0": 41,
+   "d1": 41,
+   "start": 0.0,
+   "lines": [
+    {
+     "text": "Day forty-one. Midnight.",
+     "start": 2.4,
+     "dur": 1.920875
+    },
+    {
+     "text": "Rook's flashlight is at three percent.",
+     "start": 4.870875,
+     "dur": 2.511416666666667
+    },
+    {
+     "text": "Deep inside Tunnel B, a row of lights has just turned on. All by themselves.",
+     "start": 7.932291666666667,
+     "dur": 5.714625
+    },
+    {
+     "text": "And Pebble, the only friend he has down here, just ran straight toward them.",
+     "start": 14.196916666666667,
+     "dur": 4.710791666666666
+    },
+    {
+     "text": "A note on the wall said: never follow the lights. Rook has ten seconds to decide.",
+     "start": 19.457708333333333,
+     "dur": 5.810041666666667
+    },
+    {
+     "text": "But to understand how he got here, we have to go back. To day one.",
+     "start": 25.81775,
+     "dur": 4.44225
+    }
+   ],
+   "end": 31.31
+  },
+  {
+   "id": "train",
+   "card": "DAY 1",
+   "d0": 1,
+   "d1": 1,
+   "start": 31.31,
+   "lines": [
+    {
+     "text": "It's eleven fifty-eight p.m. The last train of the night.",
+     "start": 33.71,
+     "dur": 4.344625
+    },
+    {
+     "text": "Rook is on his way home from his grandma's. He's tired. Too tired.",
+     "start": 38.604625,
+     "dur": 4.863208333333334
+    },
+    {
+     "text": "His eyes close. Just for one second.",
+     "start": 44.01783333333333,
+     "dur": 2.625625
+    },
+    {
+     "text": "When he opens them again, the train is silent. The doors are open. And nobody else is on board.",
+     "start": 47.193458333333325,
+     "dur": 6.632541666666667
+    }
+   ],
+   "end": 54.87599999999999
+  },
+  {
+   "id": "platform",
+   "card": null,
+   "d0": 1,
+   "d1": 1,
+   "start": 54.87599999999999,
+   "lines": [
+    {
+     "text": "He steps out onto a platform he has never seen before.",
+     "start": 55.47599999999999,
+     "dur": 3.5410416666666666
+    },
+    {
+     "text": "The sign says: Hollow Street.",
+     "start": 59.567041666666654,
+     "dur": 2.0730416666666667
+    },
+    {
+     "text": "Rook knows every station on this line. Hollow Street isn't one of them.",
+     "start": 62.19008333333332,
+     "dur": 4.936958333333333
+    },
+    {
+     "text": "Behind him, the doors close. And the train rolls away into the tunnel... without him.",
+     "start": 67.67704166666665,
+     "dur": 5.627791666666667
+    },
+    {
+     "text": "Then the lights go out.",
+     "start": 73.85483333333332,
+     "dur": 1.4356666666666666
+    }
+   ],
+   "end": 76.34049999999998
+  },
+  {
+   "id": "night1",
+   "card": null,
+   "d0": 1,
+   "d1": 1,
+   "start": 76.34049999999998,
+   "lines": [
+    {
+     "text": "That first night, Rook doesn't sleep.",
+     "start": 76.94049999999997,
+     "dur": 2.3793333333333333
+    },
+    {
+     "text": "He curls up on a bench, with his backpack as a pillow, and listens to the dark.",
+     "start": 79.8698333333333,
+     "dur": 5.137125
+    },
+    {
+     "text": "Every drip sounds like a footstep.",
+     "start": 85.5569583333333,
+     "dur": 2.2035
+    }
+   ],
+   "end": 88.8104583333333
+  },
+  {
+   "id": "hall",
+   "card": "DAY 2",
+   "d0": 2,
+   "d1": 2,
+   "start": 88.8104583333333,
+   "lines": [
+    {
+     "text": "In the morning, Rook finds the stairs up to the ticket hall. There are three exits.",
+     "start": 91.2104583333333,
+     "dur": 5.189916666666667
+    },
+    {
+     "text": "The first gate is chained. The second one is bricked up.",
+     "start": 96.95037499999997,
+     "dur": 3.645208333333333
+    },
+    {
+     "text": "The third one is welded shut.",
+     "start": 101.14558333333329,
+     "dur": 2.180833333333333
+    },
+    {
+     "text": "Through a crack in the wall, he can hear rain. A lot of rain. A storm is flooding the city above him.",
+     "start": 103.87641666666663,
+     "dur": 6.990666666666667
+    },
+    {
+     "text": "He shouts for help until his voice is gone. Nobody answers.",
+     "start": 111.4170833333333,
+     "dur": 4.208916666666667
+    },
+    {
+     "text": "No signal. One flashlight. Half a bottle of water. What would you do first? Look for food... or look for a way out?",
+     "start": 116.17599999999996,
+     "dur": 8.169166666666667
+    }
+   ],
+   "end": 125.79516666666663
+  },
+  {
+   "id": "kiosk",
+   "card": "DAY 3",
+   "d0": 3,
+   "d1": 3,
+   "start": 125.79516666666663,
+   "lines": [
+    {
+     "text": "Rook chooses food. Smart move.",
+     "start": 128.19516666666664,
+     "dur": 2.438
+    },
+    {
+     "text": "Behind an old kiosk, he finds a vending machine. Six bags of crisps, four chocolate bars, and three bottles of water.",
+     "start": 131.18316666666664,
+     "dur": 8.554416666666667
+    },
+    {
+     "text": "Then he finds the kiosk's storeroom. Inside: a dusty box with twenty-four cans of beans.",
+     "start": 140.28758333333332,
+     "dur": 6.619
+    },
+    {
+     "text": "He does the math. One can a day is twenty-four days. Half a can a day... is forty-eight.",
+     "start": 147.45658333333333,
+     "dur": 6.0849166666666665
+    },
+    {
+     "text": "If someone comes to get him, that's more than enough. If nobody comes...",
+     "start": 154.0915,
+     "dur": 4.723208333333333
+    }
+   ],
+   "end": 159.86470833333334
+  },
+  {
+   "id": "camp",
+   "card": "DAY 5",
+   "d0": 4,
+   "d1": 5,
+   "start": 159.86470833333334,
+   "lines": [
+    {
+     "text": "On day five, he finds the staff room. An old mattress, a first aid kit, and a box of batteries.",
+     "start": 162.26470833333335,
+     "dur": 6.993708333333333
+    },
+    {
+     "text": "This is his camp now.",
+     "start": 169.8084166666667,
+     "dur": 1.6642083333333333
+    },
+    {
+     "text": "From a pipe in the ceiling, water drips. Slowly. But it never stops.",
+     "start": 172.02262500000003,
+     "dur": 4.878041666666666
+    },
+    {
+     "text": "Rook puts an empty bottle under it. By the next morning, it's full.",
+     "start": 177.4506666666667,
+     "dur": 4.5595
+    }
+   ],
+   "end": 183.0601666666667
+  },
+  {
+   "id": "routine",
+   "card": "DAY 6",
+   "d0": 6,
+   "d1": 8,
+   "start": 183.0601666666667,
+   "lines": [
+    {
+     "text": "And so the days begin to look the same.",
+     "start": 185.4601666666667,
+     "dur": 2.4414166666666666
+    },
+    {
+     "text": "Every morning: one line on the wall. Half a can of beans. One bottle from the pipe.",
+     "start": 188.4515833333334,
+     "dur": 5.67275
+    },
+    {
+     "text": "Every afternoon, he walks to the end of the platform and shouts into the tunnels.",
+     "start": 194.6743333333334,
+     "dur": 5.0755
+    },
+    {
+     "text": "Day six. Day seven. Day eight. Nobody ever answers.",
+     "start": 200.29983333333342,
+     "dur": 4.134166666666666
+    }
+   ],
+   "end": 205.4840000000001
+  },
+  {
+   "id": "cat",
+   "card": "DAY 9",
+   "d0": 9,
+   "d1": 9,
+   "start": 205.4840000000001,
+   "lines": [
+    {
+     "text": "On the ninth night, Rook hears something scratching at the door.",
+     "start": 207.8840000000001,
+     "dur": 3.6466666666666665
+    },
+    {
+     "text": "He grabs his flashlight. His heart is pounding.",
+     "start": 212.0806666666668,
+     "dur": 3.2592916666666665
+    },
+    {
+     "text": "Two eyes glow in the dark...",
+     "start": 215.88995833333345,
+     "dur": 1.854875
+    },
+    {
+     "text": "A small grey cat. Skinny, wet, and just as lost as he is.",
+     "start": 218.29483333333346,
+     "dur": 4.522666666666667
+    },
+    {
+     "text": "Rook shares half a chocolate bar with her. He calls her Pebble.",
+     "start": 223.36750000000015,
+     "dur": 3.7115416666666667
+    },
+    {
+     "text": "For the first time in nine days, he isn't alone.",
+     "start": 227.62904166666684,
+     "dur": 3.107
+    }
+   ],
+   "end": 231.78604166666685
+  },
+  {
+   "id": "friends",
+   "card": "DAY 10",
+   "d0": 10,
+   "d1": 13,
+   "start": 231.78604166666685,
+   "lines": [
+    {
+     "text": "Day after day, Pebble proves she is very good at one thing: catching mice. Every single morning.",
+     "start": 234.18604166666685,
+     "dur": 6.572541666666667
+    },
+    {
+     "text": "She brings them to Rook as a present. He politely says no thank you.",
+     "start": 241.30858333333353,
+     "dur": 4.320375
+    },
+    {
+     "text": "At night, she sleeps on his chest. And for the first time, Rook sleeps through the night too.",
+     "start": 246.17895833333355,
+     "dur": 5.676375
+    }
+   ],
+   "end": 252.90533333333357
+  },
+  {
+   "id": "dark",
+   "card": "DAY 14",
+   "d0": 14,
+   "d1": 14,
+   "start": 252.90533333333357,
+   "lines": [
+    {
+     "text": "On day fourteen, the last emergency light dies.",
+     "start": 255.30533333333358,
+     "dur": 3.63725
+    },
+    {
+     "text": "Now the only light in Hollow Street is Rook's flashlight.",
+     "start": 259.4925833333336,
+     "dur": 3.8125833333333334
+    },
+    {
+     "text": "He has twelve batteries left. So he makes a rule: one hour of light per day. No more.",
+     "start": 263.85516666666695,
+     "dur": 6.070791666666667
+    },
+    {
+     "text": "The rest of the time, he sits in the dark with Pebble, and listens.",
+     "start": 270.4759583333336,
+     "dur": 4.266666666666667
+    },
+    {
+     "text": "Sometimes he hears trains. Far away. They never stop here.",
+     "start": 275.29262500000027,
+     "dur": 4.2156666666666665
+    }
+   ],
+   "end": 280.55829166666695
+  },
+  {
+   "id": "away",
+   "card": "DAY 15",
+   "d0": 15,
+   "d1": 20,
+   "start": 280.55829166666695,
+   "lines": [
+    {
+     "text": "Then something strange starts to happen.",
+     "start": 282.9582916666669,
+     "dur": 2.6944583333333334
+    },
+    {
+     "text": "Every morning, Pebble disappears into Tunnel A. For hours.",
+     "start": 286.20275000000026,
+     "dur": 4.2404166666666665
+    },
+    {
+     "text": "And every evening, she comes back covered in old dust.",
+     "start": 290.9931666666669,
+     "dur": 3.4479166666666665
+    },
+    {
+     "text": "Day sixteen. Day eighteen. Day twenty. Rook makes a decision: tomorrow, he follows her.",
+     "start": 294.9910833333336,
+     "dur": 6.443208333333334
+    }
+   ],
+   "end": 302.484291666667
+  },
+  {
+   "id": "notes",
+   "card": "DAY 21",
+   "d0": 21,
+   "d1": 21,
+   "start": 302.484291666667,
+   "lines": [
+    {
+     "text": "On day twenty-one, Rook follows Pebble deep into Tunnel A.",
+     "start": 304.88429166666697,
+     "dur": 3.9856666666666665
+    },
+    {
+     "text": "And there, on the wall, someone has written something.",
+     "start": 309.4199583333336,
+     "dur": 3.1351666666666667
+    },
+    {
+     "text": "Day one. Day two. Day ten. Hundreds of lines.",
+     "start": 313.1051250000003,
+     "dur": 3.9372083333333334
+    },
+    {
+     "text": "Someone else was trapped down here. Before him.",
+     "start": 317.59233333333367,
+     "dur": 2.9677083333333334
+    },
+    {
+     "text": "The lines stop on day forty-one. And under them, one last note: Don't follow the lights in Tunnel B.",
+     "start": 321.11004166666703,
+     "dur": 7.138541666666667
+    },
+    {
+     "text": "Day forty-one. Twenty days from now. That night, Rook doesn't sleep.",
+     "start": 328.7985833333337,
+     "dur": 4.709625
+    }
+   ],
+   "end": 334.5582083333337
+  },
+  {
+   "id": "search",
+   "card": "DAY 22",
+   "d0": 22,
+   "d1": 29,
+   "start": 334.5582083333337,
+   "lines": [
+    {
+     "text": "Rook won't just wait to find out what happens on day forty-one.",
+     "start": 336.9582083333337,
+     "dur": 4.351041666666666
+    },
+    {
+     "text": "Every day for a whole week, he searches Tunnel A for another way out.",
+     "start": 341.8592500000004,
+     "dur": 4.162458333333333
+    },
+    {
+     "text": "Deep inside, the tunnel simply ends. A wall of rocks and broken concrete. It collapsed years ago.",
+     "start": 346.57170833333373,
+     "dur": 7.302333333333333
+    },
+    {
+     "text": "On day twenty-nine, he walks back to camp. There is no other way.",
+     "start": 354.42404166666705,
+     "dur": 4.390208333333334
+    }
+   ],
+   "end": 359.86425000000037
+  },
+  {
+   "id": "flood",
+   "card": "DAY 30",
+   "d0": 30,
+   "d1": 30,
+   "start": 359.86425000000037,
+   "lines": [
+    {
+     "text": "On day thirty, the storm above gets worse.",
+     "start": 362.26425000000035,
+     "dur": 3.0381666666666667
+    },
+    {
+     "text": "Water pours down the stairs into the station.",
+     "start": 365.852416666667,
+     "dur": 2.913291666666667
+    },
+    {
+     "text": "It reaches his camp in minutes.",
+     "start": 369.3157083333337,
+     "dur": 2.22775
+    },
+    {
+     "text": "Rook saves Pebble, the batteries, and four cans of beans. Everything else is gone.",
+     "start": 372.09345833333373,
+     "dur": 5.711666666666667
+    },
+    {
+     "text": "Four cans. Eleven days to go until day forty-one. What would you have saved first?",
+     "start": 378.3551250000004,
+     "dur": 5.941875
+    }
+   ],
+   "end": 385.74700000000036
+  },
+  {
+   "id": "hunger",
+   "card": "DAY 31",
+   "d0": 31,
+   "d1": 40,
+   "start": 385.74700000000036,
+   "lines": [
+    {
+     "text": "So Rook eats less. Much less. A few spoons a day.",
+     "start": 388.14700000000033,
+     "dur": 4.149541666666667
+    },
+    {
+     "text": "Pebble eats mice. Rook tries not to think about it.",
+     "start": 392.846541666667,
+     "dur": 3.4831666666666665
+    },
+    {
+     "text": "He gets weaker. And the flashlight gets weaker too.",
+     "start": 396.87970833333367,
+     "dur": 3.45775
+    },
+    {
+     "text": "Day thirty-eight. Day thirty-nine. Day forty.",
+     "start": 400.88745833333365,
+     "dur": 3.4032916666666666
+    },
+    {
+     "text": "Tomorrow is day forty-one.",
+     "start": 404.84075000000036,
+     "dur": 1.9335416666666667
+    }
+   ],
+   "end": 407.824291666667
+  },
+  {
+   "id": "lights",
+   "card": "DAY 41",
+   "d0": 41,
+   "d1": 41,
+   "start": 407.824291666667,
+   "lines": [
+    {
+     "text": "Day forty-one. Midnight.",
+     "start": 410.224291666667,
+     "dur": 1.920875
+    },
+    {
+     "text": "Deep inside Tunnel B, lights turn on. One after another.",
+     "start": 412.69516666666703,
+     "dur": 4.3762083333333335
+    },
+    {
+     "text": "Pebble's ears go up. And she runs.",
+     "start": 417.6213750000004,
+     "dur": 2.527625
+    },
+    {
+     "text": "Rook remembers the note. Don't follow the lights.",
+     "start": 420.6990000000004,
+     "dur": 3.3113333333333332
+    },
+    {
+     "text": "But he also remembers who wrote it. Someone who stayed down here. Someone who stopped counting on day forty-one.",
+     "start": 424.56033333333374,
+     "dur": 6.887833333333333
+    },
+    {
+     "text": "Rook grabs his flashlight, and runs after her.",
+     "start": 431.9981666666671,
+     "dur": 3.2085833333333333
+    }
+   ],
+   "end": 436.2567500000004
+  },
+  {
+   "id": "door",
+   "card": null,
+   "d0": 41,
+   "d1": 41,
+   "start": 436.2567500000004,
+   "lines": [
+    {
+     "text": "The lights are just old work lamps on a timer. Every few weeks they switch on, and nobody knows why.",
+     "start": 436.85675000000043,
+     "dur": 6.844666666666667
+    },
+    {
+     "text": "And they lead to a rusty door: Maintenance. Staff only.",
+     "start": 444.2514166666671,
+     "dur": 4.065708333333333
+    },
+    {
+     "text": "Behind it, Pebble is waiting. Next to a ladder that goes up... and up... and up.",
+     "start": 448.8671250000005,
+     "dur": 5.509
+    }
+   ],
+   "end": 455.4261250000005
+  },
+  {
+   "id": "shaft",
+   "card": "DAY 42",
+   "d0": 42,
+   "d1": 58,
+   "start": 455.4261250000005,
+   "lines": [
+    {
+     "text": "At the top: a hatch. Rusted shut.",
+     "start": 457.8261250000005,
+     "dur": 2.7504583333333334
+    },
+    {
+     "text": "Rook finds an old pipe, and he starts hitting it.",
+     "start": 461.1265833333338,
+     "dur": 3.239333333333333
+    },
+    {
+     "text": "Every day, he climbs up and hits the hatch until his arms hurt. Then he climbs down, drinks from a leaking pipe, and sleeps next to the ladder.",
+     "start": 464.91591666666716,
+     "dur": 9.401125
+    },
+    {
+     "text": "The beans run out on day forty-four. After that, there is only water... and hope.",
+     "start": 474.86704166666715,
+     "dur": 5.992625
+    },
+    {
+     "text": "Day forty-eight. Day fifty-two. Day fifty-five.",
+     "start": 481.40966666666714,
+     "dur": 3.8041666666666667
+    },
+    {
+     "text": "On day fifty-eight, the hatch moves. Just a little. Just enough for a thin line of light.",
+     "start": 485.7638333333338,
+     "dur": 6.10525
+    }
+   ],
+   "end": 492.91908333333384
+  },
+  {
+   "id": "outside",
+   "card": "DAY 60",
+   "d0": 59,
+   "d1": 60,
+   "start": 492.91908333333384,
+   "lines": [
+    {
+     "text": "Day sixty. With one last hit, the hatch opens.",
+     "start": 495.3190833333338,
+     "dur": 3.609208333333333
+    },
+    {
+     "text": "Sunlight. Real sunlight. The storm is over.",
+     "start": 499.4782916666672,
+     "dur": 3.313083333333333
+    },
+    {
+     "text": "And scratched into the inside of the hatch, in the same handwriting as the notes: Day forty-one. I was wrong. Follow the lights.",
+     "start": 503.34137500000054,
+     "dur": 8.598291666666666
+    },
+    {
+     "text": "The other person made it out too.",
+     "start": 512.4896666666672,
+     "dur": 2.0353333333333334
+    },
+    {
+     "text": "Rook climbs out with Pebble in his jacket. He breathes the cold air, and he laughs. For the first time in sixty days.",
+     "start": 515.0750000000005,
+     "dur": 8.001666666666667
+    }
+   ],
+   "end": 524.1266666666671
+  },
+  {
+   "id": "tease",
+   "card": null,
+   "d0": 60,
+   "d1": 60,
+   "start": 524.1266666666671,
+   "lines": [
+    {
+     "text": "But deep down in Hollow Street, under the last line on the wall...",
+     "start": 524.7266666666671,
+     "dur": 3.9673333333333334
+    },
+    {
+     "text": "someone has just written something new.",
+     "start": 529.2440000000005,
+     "dur": 2.3762916666666665
+    },
+    {
+     "text": "Would you have followed the lights? Tell me in the comments. And subscribe, to survive with Rook.",
+     "start": 532.1702916666671,
+     "dur": 5.775125
+    }
+   ],
+   "end": 538.9954166666671
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+.models/
+*.wav
+*.mp4
+frames/
+stills/
+sheet*.jpg
+render.log
+__pycache__/
+.cl*.txt
