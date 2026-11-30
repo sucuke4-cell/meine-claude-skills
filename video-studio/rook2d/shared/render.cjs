@@ -1,6 +1,7 @@
 // node shared/render.cjs <episode> stills|full   (serve video-studio/rook2d on :8770 first)
 const {chromium}=require('playwright');const {spawn}=require('child_process');const fs=require('fs');const path=require('path');
-const [ep,mode]=process.argv.slice(2);const dir=path.resolve(ep);const url=`http://localhost:8770/${ep}/film.html`;
+const [ep,mode]=process.argv.slice(2);
+if(mode==='full'&&!process.env.SKIP_GATE){try{require('child_process').execFileSync('python3',[path.join(__dirname,'rook_gate.py'),ep],{stdio:'inherit'})}catch(e){console.error('ROOK GATE failed: fix the scenes (SKIP_GATE=1 only for old episodes)');process.exit(5)}}const dir=path.resolve(ep);const url=`http://localhost:8770/${ep}/film.html`;
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1920,height:1080}});
  const errs=[];p.on('pageerror',e=>errs.push(e.message));
  await p.goto(url);await p.waitForFunction('window.READY');const total=await p.evaluate(()=>window.TOTAL);

@@ -21,9 +21,11 @@ python3 shared/story_check.py episodes/<ep>     # 1. logic of the days  -> must 
 python3 shared/tts.py episodes/<ep>             # 2. narration.wav + timeline.json
 python3 -m http.server 8770 &                   # 3. serve the folder
 node shared/render.cjs episodes/<ep> stills     # 4. 2 stills per line -> LOOK at contact sheets, fix
-node shared/render.cjs episodes/<ep> full       # 5. video_only.mp4 (prints page errors + facing warnings)
+python3 shared/rook_gate.py episodes/<ep>       # 4b. SKILL GATE: every scene has background, ≥2 life kinds, expr + eyes, ≥2 shots, lighting
+node shared/render.cjs episodes/<ep> full       # 5. video_only.mp4 (runs the gate first, exit 5 if it fails; prints page errors + facing warnings)
 python3 episodes/<ep>/sound.py                  # 6. mix.wav with level guard (prints auto-fixed windows)
 ffmpeg -i video_only.mp4 -i mix.wav -af loudnorm=I=-14:TP=-1.5 -c:v copy -c:a aac ...   # 7. final
+python3 ../shared/background_check.py <final.mp4>  # 8. no empty/flat backgrounds (FAIL > 15 % flat seconds)
 python3 shared/parts.py episodes/<ep> <final.mp4>   # 8. TikTok: the WHOLE story as Part 1/3, 2/3, 3/3 (cuts in parts.json at cliffhangers)
 python3 shared/clips.py episodes/<ep> <final.mp4>   #    optional extra highlight clips (clips.json)
 ```
@@ -57,3 +59,7 @@ Cold open at the scariest day (badge countdown) → "let's go back to day 1" →
 - `np.convolve` with long windows on 9-min audio takes minutes → use `movavg` (cumsum).
 - Lying pose: `rook(x,y,{lie:1})` rotates around the feet; head goes LEFT by ~243 px at scale 1.05; body spans y±48 → place y = surface − 48.
 - Portrait-safe captions are not needed here (16:9), but TikTok clips put the 16:9 frame on a blurred 9:16 background with titles above/below; use `textfile=` for text with apostrophes in ffmpeg drawtext.
+
+
+## Mandatory skill pass (user feedback 2026-11-30)
+The user noticed that skills were skipped (empty backgrounds, lifeless scenes). Before writing scenes.js, go through: painted background per scene, ≥ 2 kinds of life (dust, rain, cat, mouse, walker, flicker, catEyes, steam…), Rook's expression + blinks/look, ≥ 2 shots per scene, lighting mood. `rook_gate.py` enforces it and `render.cjs full` refuses to render without it. Never use SKIP_GATE=1 for a new episode.
