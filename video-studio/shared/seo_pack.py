@@ -25,8 +25,11 @@ main = kws[0]
 summary = ''
 if a.script and os.path.exists(a.script):
     text = re.sub(r'\s+', ' ', open(a.script, encoding='utf-8').read()).strip()
-    sents = re.split(r'(?<=[.!?])\s+', text)
-    summary = ' '.join(sents[:2])
+    sents = [x for x in re.split(r'(?<![.…])(?<=[.!?])\s+', text.replace('...', '…')) if x]   # "..." / "…" is a pause, not a sentence end
+    summary = ''
+    for x in sents:   # at least ~120 characters, so the summary never stops after a teaser half-sentence
+        summary = (summary + ' ' + x).strip()
+        if len(summary) >= 120: break
     if len(summary) > 220:
         summary = summary[:217].rsplit(' ', 1)[0] + '…'
 
