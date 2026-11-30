@@ -330,14 +330,15 @@ const seg = (p, len, r1, r2, m, sides = 6) => { const c = new THREE.Mesh(new THR
 const cone = (p, r, h, m, x, y, z, rx = 0, ry = 0, rz = 0, sides = 5, flat = 1) => { const c = new THREE.Mesh(new THREE.ConeGeometry(r, h, sides), m); c.position.set(x, y, z); c.rotation.set(rx, ry, rz); c.scale.z = flat; p.add(c); return c; };
 function dragonMats(o) { const gl = o.glow != null ? { emissive: o.glow, emissiveIntensity: 0.55 } : {};   // glow: emissive accents (shadow dragon stays readable in the dark)
   return { skin: flatM(o.color ?? 0xa8302c, o.glow != null ? { roughness: 0.38, metalness: 0.25 } : {}), plate: flatM(o.belly ?? 0xd8c39a, gl), horn: flatM(o.horn ?? 0xe6d8b8, { roughness: 0.45 }), claw: flatM(0x1c1616, { roughness: 0.4 }),
-  wing: flatM(o.wing ?? 0xcdb38a, { side: THREE.DoubleSide, roughness: 0.75 }), frill: flatM(o.frill ?? o.wing ?? 0xd8c39a, { side: THREE.DoubleSide, roughness: 0.75, ...gl }), eye: new THREE.MeshStandardMaterial({ color: o.eyes ?? 0x40e0ff, emissive: o.eyes ?? 0x40e0ff, emissiveIntensity: 1.6 }), dark: flatM(0x2a0a0a) }; }
+  wing: flatM(o.wing ?? 0xcdb38a, { side: THREE.DoubleSide, roughness: 0.75 }), frill: flatM(o.frill ?? o.wing ?? 0xd8c39a, { side: THREE.DoubleSide, roughness: 0.75, ...gl }), eye: new THREE.MeshBasicMaterial({ color: new THREE.Color(o.eyes ?? 0x40e0ff).multiplyScalar(1.6) }), eyeColor: o.eyes ?? 0x40e0ff, dark: flatM(0x2a0a0a) }; }
 // head: local +z = snout, +y = up; ~1.2 long at hs = 1
 function dragonHead(p, m, hs = 1, ho = {}) { const head = grp(p); const H = grp(head); H.scale.setScalar(hs);
   lowp(0.32, m.skin, H, 0, 0.05, 0, 1.0, 0.85, 1.2);                                                                  // skull
   const sn = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.21, 0.78, 6), m.skin); sn.rotation.x = Math.PI / 2; sn.position.set(0, 0.0, 0.48); sn.scale.set(1.15, 1, 0.72); H.add(sn);   // snout (wedge)
   for (const s of [-1, 1]) { lowp(0.03, m.dark, H, s * 0.07, 0.07, 0.84, 1, 0.7, 1, 0);                               // nostrils
     const brow = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.06, 0.32), m.skin); brow.position.set(s * 0.15, 0.2, 0.2); brow.rotation.set(0.15, s * 0.3, s * -0.35); H.add(brow);
-    lowp(0.05, m.eye, H, s * 0.17, 0.12, 0.24, 0.8, 0.55, 1.2, 0);                                                     // glowing eye
+    lowp(0.07, m.eye, H, s * 0.215, 0.085, 0.29, 0.85, 0.6, 1.2, 1);                                                    // glowing eye (unlit, bigger, in front of the brow)
+    const halo = new THREE.Sprite(eyeGlowMat(m.eyeColor)); halo.scale.setScalar(0.42); halo.position.set(s * 0.24, 0.085, 0.32); H.add(halo);
     const pu = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.06, 0.02), m.dark); pu.position.set(s * 0.205, 0.12, 0.25); pu.rotation.y = s * 0.9; H.add(pu);
     for (let i = 0; i < 5; i++) cone(H, 0.022, 0.08, m.horn, s * (0.12 - i * 0.008), -0.1, 0.78 - i * 0.12, Math.PI, 0, 0, 4);   // upper teeth
     // main horns: curve back + up
@@ -498,3 +499,9 @@ export function dragonEgg(o = {}) { const S = o.scale ?? 1, g = new THREE.Group(
   g.userData = { cap }; g.userData.update = (t, crack = 0) => { root.rotation.z = crack > 0.05 ? Math.sin(t * 9) * 0.06 * crack * (Math.sin(t * 2.3) > 0.2 ? 1 : 0.15) : 0;
     cracks.forEach(cr => cr.visible = crack > cr.userData.k * 0.9); light.intensity = crack * 6; const h = Math.max(0, (crack - 0.85) / 0.15); cap.position.set(h * 0.3, 0.68 + h * 0.5, 0); cap.rotation.z = -h * 0.9; };
   g.userData.update(0); return g; }
+
+// soft additive glow sprite around glowing eyes (user 2026-11-30: "die Augen leuchten nicht")
+const _eyeGlow = new Map();
+function eyeGlowMat(color) { if (_eyeGlow.has(color)) return _eyeGlow.get(color); const c = new THREE.Color(color);
+  const tex = canvasTex(64, 64, (g, w, h) => { const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, `rgba(${c.r * 255 | 0},${c.g * 255 | 0},${c.b * 255 | 0},1)`); gr.addColorStop(0.35, `rgba(${c.r * 255 | 0},${c.g * 255 | 0},${c.b * 255 | 0},0.45)`); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+  const mm = new THREE.SpriteMaterial({ map: tex, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true }); _eyeGlow.set(color, mm); return mm; }
