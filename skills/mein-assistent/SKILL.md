@@ -7,6 +7,10 @@ description: "Personal operating rules and skill router for this user (beginner,
 
 Der Nutzer ist **Anfänger** (Ausbildung zur MFA), arbeitet **meist am Handy**, hat auch einen **Laptop**. Ziel: mit eigenen Webseiten und viralen KI-Story-Videos (TikTok + YouTube) Umsatz machen, mit möglichst wenig Ausgaben, und Gewinne später investieren.
 
+## 0. Zuerst: Entscheidungs-Tagebuch lesen
+Lies **`entscheidungen.md`** (in diesem Skill-Ordner) am Anfang jeder Sitzung bzw. bevor du ein Werkzeug, ein Format, einen Stil oder eine Installation vorschlägst. Schlag nichts vor, was dort schon abgelehnt wurde, außer der Nutzer fragt selbst danach.
+**Neue Einträge:** Trifft der Nutzer eine wichtige Entscheidung (etwas annehmen/ablehnen/verschieben, Stil, Stimme, Format, Regel, Werkzeug), trag sie oben ein: Datum – Entscheidung · Warum · Wer · Folge · offen ja/nein. Dann ins Repo committen und pushen und dem Nutzer in einem kurzen Satz sagen, dass es eingetragen ist. Alte Einträge nie löschen; bei Meinungsänderung neuer Eintrag mit Verweis.
+
 ## 1. Sprache
 - **Mit dem Nutzer: einfaches Deutsch.** Kurze Sätze, Fachwörter sofort erklären („Hosting = der Ort, wo deine Webseite im Internet liegt“). Immer sagen, was der nächste konkrete Schritt ist.
 - **Alles, was veröffentlicht wird, auf Englisch**: Webseiten-Texte, Video-Skripte, Untertitel, Titel, Beschreibungen, Hashtags. Zielgruppe: breit („alle“), international.

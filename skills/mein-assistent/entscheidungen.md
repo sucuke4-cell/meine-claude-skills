@@ -1,0 +1,90 @@
+# Entscheidungs-Tagebuch
+
+Wichtige Entscheidungen des Nutzers, mit Grund. Neueste oben. Jede neue Sitzung liest diese Datei, bevor sie etwas vorschlägt oder baut.
+Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/nein). Alte Einträge nie löschen; ändert sich eine Meinung, kommt ein neuer Eintrag dazu, der auf den alten verweist.
+
+---
+
+**2026-11-30 – Entscheidungs-Tagebuch eingeführt**
+- Warum: Damit auch neue Chats wissen, was schon entschieden wurde und warum (Idee aus AIS-OS übernommen, Rest davon weggelassen).
+- Wer: Nutzer · Folge: Claude trägt wichtige Entscheidungen selbst ein und sagt es kurz.
+
+**2026-11-30 – AIS-OS weggelassen**
+- Warum: Gedächtnis, mein-assistent, wochen-ritual und bmad-Skills decken das schon ab; es ist ein eigener Arbeitsordner für Firmen mit Team/Kalender.
+- Wer: Nutzer (nach Analyse) · Folge: nicht erneut vorschlagen.
+
+**2026-11-30 – herk-edit-kit nicht installiert, aber 4 Regeln übernommen**
+- Warum: Gebaut für gefilmte Aufnahmen (wir animieren mit Code), 406 MB, kostenpflichtige Dienste. Die Regeln waren aber gut.
+- Folge: Untertitel-Farben mit Bedeutung (roleHL), SFX nur bei sichtbaren Aktionen + variant(), Musik ~11 dB unter der Stimme (mixdown.py), final_check.py (Lautheit der mp4, Spracherkennung gegen Skript, Schnitt-Streifen).
+
+**2026-11-30 – scroll-craft behalten (für später), Roast Room weggelassen**
+- Warum: scroll-craft passt zur geplanten Verkaufsseite; Roast Room simuliert echte Promis, kostet viele KI-Aufrufe, doppelt mit bmad-party-mode / Founder-Advisor.
+- Folge: scroll-craft erst beim Bau der Verkaufsseite nutzen; Bild-Erzeugung über kie.ai nur nach Rückfrage (kostet Credits).
+
+**2026-11-30 – Alte Videos nicht neu rendern, nur die Werkzeuge verbessern**
+- Warum: Nutzer: „musst das Video nicht neu machen, ich will nur, dass du es für dich änderst.“
+- Folge: Bei Rückmeldung zu einem fertigen Video → Skills/Tools reparieren, nicht neu rendern (außer der Nutzer bittet ausdrücklich darum).
+
+**2026-11-30 – Erzähler ohne Gefühls-Effekte; alle Sprechzeilen gleich laut**
+- Warum: Nutzer hörte, dass die Erzählerstimme „anders“ klang, und dass Figuren „reden, aber keine Stimme haben“ (Flüster-Zeilen 10–14 dB zu leise).
+- Folge: Erzähler bleibt exakt am_adam 0.82 +6 Halbtöne; Gefühle nur für Figuren; voice_fx.level() auf jeder Zeile; vo_check.py im Build. Sprecher bleibt die ganze Zeile im Bild, Mund über Bärten sichtbar.
+
+**2026-11-30 – „41 Aboard“ als ganze Geschichte in EINEM Video statt 10 Teilen**
+- Warum: Teil 1 baute nur Spannung auf, ohne Auflösung wirkte es unfertig.
+- Wer: Nutzer · Folge: Bei neuen Ideen fragen bzw. abwägen: ein ganzes Video (60–90 s) oder Serie. Video: `aboard_full` (1:14).
+
+**2026-11-30 – claude-mem weggelassen**
+- Warum: Doppelt mit dem vorhandenen Gedächtnis; kostet (Observer-Agent, Cloud-Sync 12–30 $/Monat); geht in Cloud-Sitzungen ohne Bezahl-Sync verloren; Telemetrie standardmäßig an.
+
+**2026-11-30 – Wenn etwas auffällt: Skill neu bauen oder verbessern**
+- Warum: Nutzer will, dass Claude mit jedem Video besser wird und Fehler schon beim Bauen behebt.
+- Folge: Jede Lektion kommt in einen Skill im Repo und wird gepusht; dem Nutzer kurz sagen, welcher Skill geändert wurde.
+
+**2026-11-30 – youtuber-skills: nur die besten Teile übernommen; last30days weggelassen**
+- Warum: youtuber-skills sinnvoll (Upload-Check, Zuschauerkurve, Ausreißer, Kommentare); last30days zu groß, liest Browser-Cookies, braucht viele bezahlte Schlüssel.
+- Folge: Skill `ship-gate` + Erweiterungen in performance-loop und story-idea-engine.
+
+**2026-11-29 – Grusel-Serie „41 Aboard“ (Nachtfähre, Tamsin) gestartet**
+- Warum: Nutzer wollte eine Grusel-Serie; erst Vorschau-Bilder, dann Video.
+- Folge: Serien-Bibel in `video-studio/series/forty-one-aboard/`, Figur `cast/tamsin.json`.
+
+**2026-11-29 – Gemini-Schlüssel für das watch-Skill verschoben**
+- Warum: Google AI Studio zeigte „No Cloud Projects Available / permission denied“. Nutzer: „machen wir irgendwann“.
+- Offen: ja. Der Host ist schon freigeschaltet; der Schlüssel kommt als Umgebungsvariable GEMINI_API_KEY in die Umgebungs-Einstellungen (nicht in den Chat). Videos analysieren geht inzwischen auch über Bildschirmaufnahmen + lokale Spracherkennung.
+
+**2026-11-29 – Fremde Videos per Bildschirmaufnahme analysieren**
+- Warum: YouTube blockiert Downloads in der Cloud (Bot-Check); Premium-Downloads sind in der App verschlüsselt.
+- Folge: Nutzer schickt Bildschirmaufnahmen in Teilen; Claude transkribiert lokal (faster-whisper) und schaut Bild für Bild.
+
+**2026-11-29 – Keine bezahlten KI-Video-Tools (z. B. Vsub)**
+- Warum: Spar-Regel; alles wird kostenlos mit Code gebaut.
+
+**2026-11-29 – Kleine Tiere bleiben im Block-Stil, Monster/große Tiere detailliert, nicht alles rund**
+- Warum: Runde, detaillierte kleine Tiere sahen „zu fett“ aus.
+
+**2026-11-29 – Nachts muss man sofort sehen, dass es Nacht ist; nie leerer (grüner) Hintergrund**
+- Folge: Mond, Sterne, Baumwand und Horizont-Silhouetten (Skill mood-skies); Szenen nicht zu dunkel (bright_check).
+
+**2026-11-29 – vercel find-skills weggelassen**
+- Warum: Nach Prüfung kein Nutzen für den Nutzer.
+
+**2026-11-29 – claude-video (watch) behalten**
+- Warum: Identisch mit dem installierten watch-Skill; nützlich zum Analysieren von Videos.
+
+**2026-11-28 – Erzählerstimme: männlich, hoch, viraler TikTok-Stil (am_adam 0.82, +6 Halbtöne per Resampling)**
+- Warum: Vom Nutzer als „perfekt“ ausgewählt; die Phase-Vocoder-Version klang „wie mit Wasser im Mikrofon“.
+
+**2026-11-28 – Für jede neue Geschichte neue Figuren und ein neuer Ort**
+- Warum: Jedes Video soll frisch wirken; Orte/Figuren alter Videos nicht wiederverwenden (außer innerhalb einer Serie).
+
+**2026-11-28 – Weg A: Videos weiter mit Code bauen (nicht Roblox Studio)**
+- Warum: kostenlos, alles automatisierbar.
+
+**2026-11-28 – Verkaufsseite für eigenes Creator Pack / Kurs verschoben**
+- Offen: ja (Markenname, Preis, Zahlungsanbieter, deutsche Rechtstexte fehlen noch). Werkzeug dafür später: scroll-craft + ui-ux-pro-max.
+
+**Dauerhafte Regeln (seit Beginn)**
+- Mit dem Nutzer einfaches Deutsch; alles, was veröffentlicht wird, auf Englisch.
+- Immer zuerst kostenlos; vor allem, was Geld kostet, Preis nennen und fragen.
+- Nie Figuren, Geschichten oder Namen anderer Creator kopieren; nur Techniken/Aufbau übernehmen.
+- Videos bei 1 Bild pro Sekunde prüfen, bevor sie rausgehen.
