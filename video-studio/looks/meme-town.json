@@ -1,0 +1,9 @@
+{
+  "name": "Meme Town (viral-meme comedy shorts, 2026-11-30)",
+  "grade": "eq=contrast=1.12:brightness=0.03:saturation=1.22,colorbalance=rh=0.02:bs=0.01",
+  "captions": { "red": "#ff4a3a", "key": "#46d6e0", "green": "#7dffa8", "gold": "#ffd24a" },
+  "thumbnail": { "big": "#ffd24a", "top": "#ffffff", "font": "Lilita", "frame": "bright sky blue + one meme pose" },
+  "music": { "comedy": "playful", "key": 2 },
+  "card": "pop",
+  "rules": ["one viral meme per video, original characters only", "light sky (top >= #6aa6ee)", "sticker on every joke beat", "hard cut or crash zoom on every punchline"]
+}

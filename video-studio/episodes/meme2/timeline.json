@@ -1,0 +1,952 @@
+{
+ "scenes": [
+  {
+   "id": 1,
+   "start": 0.0,
+   "end": 2.621
+  },
+  {
+   "id": 2,
+   "start": 2.621,
+   "end": 6.704
+  },
+  {
+   "id": 3,
+   "start": 6.704,
+   "end": 10.809
+  },
+  {
+   "id": 4,
+   "start": 10.809,
+   "end": 14.243
+  },
+  {
+   "id": 5,
+   "start": 14.243,
+   "end": 18.872
+  },
+  {
+   "id": 6,
+   "start": 18.872,
+   "end": 23.234
+  },
+  {
+   "id": 7,
+   "start": 23.234,
+   "end": 25.998
+  },
+  {
+   "id": 8,
+   "start": 25.998,
+   "end": 28.583
+  },
+  {
+   "id": 9,
+   "start": 28.583,
+   "end": 34.309
+  },
+  {
+   "id": 10,
+   "start": 34.309,
+   "end": 38.023
+  },
+  {
+   "id": 11,
+   "start": 38.023,
+   "end": 42.527
+  }
+ ],
+ "captions": [
+  {
+   "text": "In",
+   "start": 0.05,
+   "end": 0.192,
+   "spk": "N"
+  },
+  {
+   "text": "our",
+   "start": 0.192,
+   "end": 0.369,
+   "spk": "N"
+  },
+  {
+   "text": "town,",
+   "start": 0.369,
+   "end": 0.618,
+   "spk": "N"
+  },
+  {
+   "text": "you",
+   "start": 0.618,
+   "end": 0.795,
+   "spk": "N"
+  },
+  {
+   "text": "never",
+   "start": 0.795,
+   "end": 1.044,
+   "spk": "N"
+  },
+  {
+   "text": "say",
+   "start": 1.044,
+   "end": 1.221,
+   "spk": "N"
+  },
+  {
+   "text": "I",
+   "start": 1.221,
+   "end": 1.327,
+   "spk": "N"
+  },
+  {
+   "text": "love",
+   "start": 1.327,
+   "end": 1.54,
+   "spk": "N"
+  },
+  {
+   "text": "you.",
+   "start": 1.54,
+   "end": 1.753,
+   "spk": "N"
+  },
+  {
+   "text": "You",
+   "start": 1.753,
+   "end": 1.931,
+   "spk": "N"
+  },
+  {
+   "text": "flex",
+   "start": 1.931,
+   "end": 2.144,
+   "spk": "N"
+  },
+  {
+   "text": "it.",
+   "start": 2.144,
+   "end": 2.321,
+   "spk": "N"
+  },
+  {
+   "text": "The",
+   "start": 2.721,
+   "end": 2.932,
+   "spk": "N"
+  },
+  {
+   "text": "mailman",
+   "start": 2.932,
+   "end": 3.311,
+   "spk": "N"
+  },
+  {
+   "text": "flexes",
+   "start": 3.311,
+   "end": 3.648,
+   "spk": "N"
+  },
+  {
+   "text": "it.",
+   "start": 3.648,
+   "end": 3.859,
+   "spk": "N"
+  },
+  {
+   "text": "Your",
+   "start": 3.859,
+   "end": 4.112,
+   "spk": "N"
+  },
+  {
+   "text": "grandma",
+   "start": 4.112,
+   "end": 4.492,
+   "spk": "N"
+  },
+  {
+   "text": "flexes",
+   "start": 4.492,
+   "end": 4.829,
+   "spk": "N"
+  },
+  {
+   "text": "it.",
+   "start": 4.829,
+   "end": 5.04,
+   "spk": "N"
+  },
+  {
+   "text": "Even",
+   "start": 5.04,
+   "end": 5.293,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 5.293,
+   "end": 5.503,
+   "spk": "N"
+  },
+  {
+   "text": "baby",
+   "start": 5.503,
+   "end": 5.756,
+   "spk": "N"
+  },
+  {
+   "text": "flexes",
+   "start": 5.756,
+   "end": 6.094,
+   "spk": "N"
+  },
+  {
+   "text": "it.",
+   "start": 6.094,
+   "end": 6.304,
+   "spk": "N"
+  },
+  {
+   "text": "Leo",
+   "start": 6.804,
+   "end": 7.024,
+   "spk": "N"
+  },
+  {
+   "text": "has",
+   "start": 7.024,
+   "end": 7.244,
+   "spk": "N"
+  },
+  {
+   "text": "noodle",
+   "start": 7.244,
+   "end": 7.596,
+   "spk": "N"
+  },
+  {
+   "text": "arms.",
+   "start": 7.596,
+   "end": 7.903,
+   "spk": "N"
+  },
+  {
+   "text": "When",
+   "start": 7.903,
+   "end": 8.167,
+   "spk": "N"
+  },
+  {
+   "text": "Leo",
+   "start": 8.167,
+   "end": 8.387,
+   "spk": "N"
+  },
+  {
+   "text": "flexes,",
+   "start": 8.387,
+   "end": 8.782,
+   "spk": "N"
+  },
+  {
+   "text": "it",
+   "start": 8.782,
+   "end": 8.958,
+   "spk": "N"
+  },
+  {
+   "text": "looks",
+   "start": 8.958,
+   "end": 9.266,
+   "spk": "N"
+  },
+  {
+   "text": "like",
+   "start": 9.266,
+   "end": 9.53,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 9.53,
+   "end": 9.661,
+   "spk": "N"
+  },
+  {
+   "text": "sad",
+   "start": 9.661,
+   "end": 9.881,
+   "spk": "N"
+  },
+  {
+   "text": "paperclip.",
+   "start": 9.881,
+   "end": 10.409,
+   "spk": "N"
+  },
+  {
+   "text": "And",
+   "start": 10.909,
+   "end": 11.119,
+   "spk": "N"
+  },
+  {
+   "text": "tomorrow",
+   "start": 11.119,
+   "end": 11.541,
+   "spk": "N"
+  },
+  {
+   "text": "is",
+   "start": 11.541,
+   "end": 11.71,
+   "spk": "N"
+  },
+  {
+   "text": "Mia's",
+   "start": 11.71,
+   "end": 12.005,
+   "spk": "N"
+  },
+  {
+   "text": "birthday.",
+   "start": 12.005,
+   "end": 12.468,
+   "spk": "N"
+  },
+  {
+   "text": "I",
+   "start": 12.668,
+   "end": 12.764,
+   "spk": "L"
+  },
+  {
+   "text": "have",
+   "start": 12.764,
+   "end": 12.954,
+   "spk": "L"
+  },
+  {
+   "text": "one",
+   "start": 12.954,
+   "end": 13.113,
+   "spk": "L"
+  },
+  {
+   "text": "day",
+   "start": 13.113,
+   "end": 13.271,
+   "spk": "L"
+  },
+  {
+   "text": "to",
+   "start": 13.271,
+   "end": 13.398,
+   "spk": "L"
+  },
+  {
+   "text": "get",
+   "start": 13.398,
+   "end": 13.557,
+   "spk": "L"
+  },
+  {
+   "text": "biceps.",
+   "start": 13.557,
+   "end": 13.843,
+   "spk": "L"
+  },
+  {
+   "text": "He",
+   "start": 14.343,
+   "end": 14.483,
+   "spk": "N"
+  },
+  {
+   "text": "lifted",
+   "start": 14.483,
+   "end": 14.765,
+   "spk": "N"
+  },
+  {
+   "text": "weights.",
+   "start": 14.765,
+   "end": 15.117,
+   "spk": "N"
+  },
+  {
+   "text": "Then",
+   "start": 15.117,
+   "end": 15.328,
+   "spk": "N"
+  },
+  {
+   "text": "he",
+   "start": 15.328,
+   "end": 15.468,
+   "spk": "N"
+  },
+  {
+   "text": "lifted",
+   "start": 15.468,
+   "end": 15.75,
+   "spk": "N"
+  },
+  {
+   "text": "his",
+   "start": 15.75,
+   "end": 15.926,
+   "spk": "N"
+  },
+  {
+   "text": "cat.",
+   "start": 15.926,
+   "end": 16.137,
+   "spk": "N"
+  },
+  {
+   "text": "Then",
+   "start": 16.137,
+   "end": 16.348,
+   "spk": "N"
+  },
+  {
+   "text": "he",
+   "start": 16.348,
+   "end": 16.489,
+   "spk": "N"
+  },
+  {
+   "text": "lifted",
+   "start": 16.489,
+   "end": 16.77,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 16.77,
+   "end": 16.876,
+   "spk": "N"
+  },
+  {
+   "text": "spoon.",
+   "start": 16.876,
+   "end": 17.157,
+   "spk": "N"
+  },
+  {
+   "text": "The",
+   "start": 17.457,
+   "end": 17.683,
+   "spk": "N"
+  },
+  {
+   "text": "spoon",
+   "start": 17.683,
+   "end": 18.0,
+   "spk": "N"
+  },
+  {
+   "text": "won.",
+   "start": 18.0,
+   "end": 18.272,
+   "spk": "N"
+  },
+  {
+   "text": "Then",
+   "start": 18.972,
+   "end": 19.227,
+   "spk": "N"
+  },
+  {
+   "text": "came",
+   "start": 19.227,
+   "end": 19.482,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 19.482,
+   "end": 19.695,
+   "spk": "N"
+  },
+  {
+   "text": "party.",
+   "start": 19.695,
+   "end": 20.036,
+   "spk": "N"
+  },
+  {
+   "text": "Watch",
+   "start": 20.236,
+   "end": 20.661,
+   "spk": "B"
+  },
+  {
+   "text": "this,",
+   "start": 20.661,
+   "end": 21.087,
+   "spk": "B"
+  },
+  {
+   "text": "noodle.",
+   "start": 21.087,
+   "end": 21.634,
+   "spk": "B"
+  },
+  {
+   "text": "Then",
+   "start": 23.384,
+   "end": 23.631,
+   "spk": "N"
+  },
+  {
+   "text": "it",
+   "start": 23.631,
+   "end": 23.795,
+   "spk": "N"
+  },
+  {
+   "text": "was",
+   "start": 23.795,
+   "end": 24.001,
+   "spk": "N"
+  },
+  {
+   "text": "Leo's",
+   "start": 24.001,
+   "end": 24.288,
+   "spk": "N"
+  },
+  {
+   "text": "turn.",
+   "start": 24.288,
+   "end": 24.576,
+   "spk": "N"
+  },
+  {
+   "text": "Everybody",
+   "start": 24.576,
+   "end": 25.028,
+   "spk": "N"
+  },
+  {
+   "text": "stared.",
+   "start": 25.028,
+   "end": 25.398,
+   "spk": "N"
+  },
+  {
+   "text": "So",
+   "start": 26.098,
+   "end": 26.242,
+   "spk": "N"
+  },
+  {
+   "text": "Leo",
+   "start": 26.242,
+   "end": 26.422,
+   "spk": "N"
+  },
+  {
+   "text": "did",
+   "start": 26.422,
+   "end": 26.602,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 26.602,
+   "end": 26.782,
+   "spk": "N"
+  },
+  {
+   "text": "only",
+   "start": 26.782,
+   "end": 26.998,
+   "spk": "N"
+  },
+  {
+   "text": "thing",
+   "start": 26.998,
+   "end": 27.25,
+   "spk": "N"
+  },
+  {
+   "text": "he",
+   "start": 27.25,
+   "end": 27.394,
+   "spk": "N"
+  },
+  {
+   "text": "could.",
+   "start": 27.394,
+   "end": 27.683,
+   "spk": "N"
+  },
+  {
+   "text": "Finally.",
+   "start": 28.833,
+   "end": 29.288,
+   "spk": "M"
+  },
+  {
+   "text": "Someone",
+   "start": 29.288,
+   "end": 29.698,
+   "spk": "M"
+  },
+  {
+   "text": "who",
+   "start": 29.698,
+   "end": 29.926,
+   "spk": "M"
+  },
+  {
+   "text": "uses",
+   "start": 29.926,
+   "end": 30.199,
+   "spk": "M"
+  },
+  {
+   "text": "his",
+   "start": 30.199,
+   "end": 30.427,
+   "spk": "M"
+  },
+  {
+   "text": "hands.",
+   "start": 30.427,
+   "end": 30.792,
+   "spk": "M"
+  },
+  {
+   "text": "But",
+   "start": 30.992,
+   "end": 31.19,
+   "spk": "N"
+  },
+  {
+   "text": "Mia",
+   "start": 31.19,
+   "end": 31.388,
+   "spk": "N"
+  },
+  {
+   "text": "wasn't",
+   "start": 31.388,
+   "end": 31.706,
+   "spk": "N"
+  },
+  {
+   "text": "looking",
+   "start": 31.706,
+   "end": 32.063,
+   "spk": "N"
+  },
+  {
+   "text": "at",
+   "start": 32.063,
+   "end": 32.222,
+   "spk": "N"
+  },
+  {
+   "text": "Brock",
+   "start": 32.222,
+   "end": 32.499,
+   "spk": "N"
+  },
+  {
+   "text": "anymore.",
+   "start": 32.499,
+   "end": 32.896,
+   "spk": "N"
+  },
+  {
+   "text": "She",
+   "start": 32.896,
+   "end": 33.094,
+   "spk": "N"
+  },
+  {
+   "text": "smiled",
+   "start": 33.094,
+   "end": 33.412,
+   "spk": "N"
+  },
+  {
+   "text": "at",
+   "start": 33.412,
+   "end": 33.571,
+   "spk": "N"
+  },
+  {
+   "text": "Leo.",
+   "start": 33.571,
+   "end": 33.809,
+   "spk": "N"
+  },
+  {
+   "text": "Brock",
+   "start": 34.459,
+   "end": 34.73,
+   "spk": "N"
+  },
+  {
+   "text": "flexed",
+   "start": 34.73,
+   "end": 35.039,
+   "spk": "N"
+  },
+  {
+   "text": "so",
+   "start": 35.039,
+   "end": 35.194,
+   "spk": "N"
+  },
+  {
+   "text": "hard,",
+   "start": 35.194,
+   "end": 35.465,
+   "spk": "N"
+  },
+  {
+   "text": "his",
+   "start": 35.465,
+   "end": 35.659,
+   "spk": "N"
+  },
+  {
+   "text": "arms",
+   "start": 35.659,
+   "end": 35.891,
+   "spk": "N"
+  },
+  {
+   "text": "got",
+   "start": 35.891,
+   "end": 36.085,
+   "spk": "N"
+  },
+  {
+   "text": "stuck.",
+   "start": 36.085,
+   "end": 36.394,
+   "spk": "N"
+  },
+  {
+   "text": "They're",
+   "start": 36.394,
+   "end": 36.743,
+   "spk": "N"
+  },
+  {
+   "text": "still",
+   "start": 36.743,
+   "end": 37.014,
+   "spk": "N"
+  },
+  {
+   "text": "stuck.",
+   "start": 37.014,
+   "end": 37.323,
+   "spk": "N"
+  },
+  {
+   "text": "Pick",
+   "start": 38.323,
+   "end": 38.526,
+   "spk": "N"
+  },
+  {
+   "text": "one.",
+   "start": 38.526,
+   "end": 38.73,
+   "spk": "N"
+  },
+  {
+   "text": "Would",
+   "start": 38.73,
+   "end": 38.966,
+   "spk": "N"
+  },
+  {
+   "text": "YOU",
+   "start": 38.966,
+   "end": 39.136,
+   "spk": "N"
+  },
+  {
+   "text": "send",
+   "start": 39.136,
+   "end": 39.339,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 39.339,
+   "end": 39.44,
+   "spk": "N"
+  },
+  {
+   "text": "bicep",
+   "start": 39.44,
+   "end": 39.677,
+   "spk": "N"
+  },
+  {
+   "text": "heart,",
+   "start": 39.677,
+   "end": 39.948,
+   "spk": "N"
+  },
+  {
+   "text": "or",
+   "start": 39.948,
+   "end": 40.084,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 40.084,
+   "end": 40.185,
+   "spk": "N"
+  },
+  {
+   "text": "finger",
+   "start": 40.185,
+   "end": 40.456,
+   "spk": "N"
+  },
+  {
+   "text": "heart?",
+   "start": 40.456,
+   "end": 40.727,
+   "spk": "N"
+  }
+ ],
+ "vo": {
+  "hook": {
+   "file": "audio/hook.wav",
+   "start": 0.05,
+   "dur": 2.271,
+   "spk": "N",
+   "scene": 1,
+   "text": "In our town, you never say I love you. You flex it."
+  },
+  "everyone": {
+   "file": "audio/everyone.wav",
+   "start": 2.721,
+   "dur": 3.584,
+   "spk": "N",
+   "scene": 2,
+   "text": "The mailman flexes it. Your grandma flexes it. Even the baby flexes it."
+  },
+  "noodle": {
+   "file": "audio/noodle.wav",
+   "start": 6.804,
+   "dur": 3.604,
+   "spk": "N",
+   "scene": 3,
+   "text": "Leo has noodle arms. When Leo flexes, it looks like a sad paperclip."
+  },
+  "birthday": {
+   "file": "audio/birthday.wav",
+   "start": 10.909,
+   "dur": 1.56,
+   "spk": "N",
+   "scene": 4,
+   "text": "And tomorrow is Mia's birthday."
+  },
+  "oneday": {
+   "file": "audio/oneday.wav",
+   "start": 12.668,
+   "dur": 1.174,
+   "spk": "L",
+   "scene": 4,
+   "text": "I have one day to get biceps."
+  },
+  "lifted": {
+   "file": "audio/lifted.wav",
+   "start": 14.343,
+   "dur": 2.815,
+   "spk": "N",
+   "scene": 5,
+   "text": "He lifted weights. Then he lifted his cat. Then he lifted a spoon."
+  },
+  "spoon": {
+   "file": "audio/spoon.wav",
+   "start": 17.457,
+   "dur": 0.815,
+   "spk": "N",
+   "scene": 5,
+   "text": "The spoon won."
+  },
+  "party": {
+   "file": "audio/party.wav",
+   "start": 18.972,
+   "dur": 1.064,
+   "spk": "N",
+   "scene": 6,
+   "text": "Then came the party."
+  },
+  "watch": {
+   "file": "audio/watch.wav",
+   "start": 20.236,
+   "dur": 1.399,
+   "spk": "B",
+   "scene": 6,
+   "text": "Watch this, noodle."
+  },
+  "turn": {
+   "file": "audio/turn.wav",
+   "start": 23.384,
+   "dur": 2.014,
+   "spk": "N",
+   "scene": 7,
+   "text": "Then it was Leo's turn. Everybody stared."
+  },
+  "only": {
+   "file": "audio/only.wav",
+   "start": 26.098,
+   "dur": 1.584,
+   "spk": "N",
+   "scene": 8,
+   "text": "So Leo did the only thing he could."
+  },
+  "finally": {
+   "file": "audio/finally.wav",
+   "start": 28.833,
+   "dur": 1.959,
+   "spk": "M",
+   "scene": 9,
+   "text": "Finally. Someone who uses his hands."
+  },
+  "smiled": {
+   "file": "audio/smiled.wav",
+   "start": 30.992,
+   "dur": 2.817,
+   "spk": "N",
+   "scene": 9,
+   "text": "But Mia wasn't looking at Brock anymore. She smiled at Leo."
+  },
+  "stuck": {
+   "file": "audio/stuck.wav",
+   "start": 34.459,
+   "dur": 2.865,
+   "spk": "N",
+   "scene": 10,
+   "text": "Brock flexed so hard, his arms got stuck. They're still stuck."
+  },
+  "question": {
+   "file": "audio/question.wav",
+   "start": 38.323,
+   "dur": 2.404,
+   "spk": "N",
+   "scene": 11,
+   "text": "Pick one. Would YOU send a bicep heart, or a finger heart?"
+  }
+ },
+ "duration": 42.527
+}

@@ -1,0 +1,977 @@
+{
+ "scenes": [
+  {
+   "id": 1,
+   "start": 0.0,
+   "end": 2.865
+  },
+  {
+   "id": 2,
+   "start": 2.865,
+   "end": 7.511
+  },
+  {
+   "id": 3,
+   "start": 7.511,
+   "end": 10.476
+  },
+  {
+   "id": 4,
+   "start": 10.476,
+   "end": 15.222
+  },
+  {
+   "id": 5,
+   "start": 15.222,
+   "end": 20.635
+  },
+  {
+   "id": 6,
+   "start": 20.635,
+   "end": 26.4
+  },
+  {
+   "id": 7,
+   "start": 26.4,
+   "end": 29.952
+  },
+  {
+   "id": 8,
+   "start": 29.952,
+   "end": 33.1
+  },
+  {
+   "id": 9,
+   "start": 33.1,
+   "end": 40.843
+  },
+  {
+   "id": 10,
+   "start": 40.843,
+   "end": 44.628
+  }
+ ],
+ "captions": [
+  {
+   "text": "In",
+   "start": 0.05,
+   "end": 0.21,
+   "spk": "N"
+  },
+  {
+   "text": "Glossbrook,",
+   "start": 0.21,
+   "end": 0.729,
+   "spk": "N"
+  },
+  {
+   "text": "everything",
+   "start": 0.729,
+   "end": 1.208,
+   "spk": "N"
+  },
+  {
+   "text": "has",
+   "start": 1.208,
+   "end": 1.407,
+   "spk": "N"
+  },
+  {
+   "text": "to",
+   "start": 1.407,
+   "end": 1.567,
+   "spk": "N"
+  },
+  {
+   "text": "shine.",
+   "start": 1.567,
+   "end": 1.886,
+   "spk": "N"
+  },
+  {
+   "text": "Even",
+   "start": 1.886,
+   "end": 2.126,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 2.126,
+   "end": 2.325,
+   "spk": "N"
+  },
+  {
+   "text": "dog.",
+   "start": 2.325,
+   "end": 2.565,
+   "spk": "N"
+  },
+  {
+   "text": "The",
+   "start": 2.965,
+   "end": 3.158,
+   "spk": "N"
+  },
+  {
+   "text": "grass",
+   "start": 3.158,
+   "end": 3.43,
+   "spk": "N"
+  },
+  {
+   "text": "is",
+   "start": 3.43,
+   "end": 3.585,
+   "spk": "N"
+  },
+  {
+   "text": "glossy.",
+   "start": 3.585,
+   "end": 3.933,
+   "spk": "N"
+  },
+  {
+   "text": "The",
+   "start": 3.933,
+   "end": 4.127,
+   "spk": "N"
+  },
+  {
+   "text": "houses",
+   "start": 4.127,
+   "end": 4.437,
+   "spk": "N"
+  },
+  {
+   "text": "are",
+   "start": 4.437,
+   "end": 4.631,
+   "spk": "N"
+  },
+  {
+   "text": "made",
+   "start": 4.631,
+   "end": 4.863,
+   "spk": "N"
+  },
+  {
+   "text": "of",
+   "start": 4.863,
+   "end": 5.018,
+   "spk": "N"
+  },
+  {
+   "text": "glass.",
+   "start": 5.018,
+   "end": 5.328,
+   "spk": "N"
+  },
+  {
+   "text": "The",
+   "start": 5.328,
+   "end": 5.522,
+   "spk": "N"
+  },
+  {
+   "text": "fish",
+   "start": 5.522,
+   "end": 5.755,
+   "spk": "N"
+  },
+  {
+   "text": "swim",
+   "start": 5.755,
+   "end": 5.987,
+   "spk": "N"
+  },
+  {
+   "text": "in",
+   "start": 5.987,
+   "end": 6.142,
+   "spk": "N"
+  },
+  {
+   "text": "bubbles,",
+   "start": 6.142,
+   "end": 6.53,
+   "spk": "N"
+  },
+  {
+   "text": "in",
+   "start": 6.53,
+   "end": 6.685,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 6.685,
+   "end": 6.878,
+   "spk": "N"
+  },
+  {
+   "text": "sky.",
+   "start": 6.878,
+   "end": 7.111,
+   "spk": "N"
+  },
+  {
+   "text": "Then",
+   "start": 7.611,
+   "end": 7.884,
+   "spk": "N"
+  },
+  {
+   "text": "Dex",
+   "start": 7.884,
+   "end": 8.111,
+   "spk": "N"
+  },
+  {
+   "text": "moved",
+   "start": 8.111,
+   "end": 8.43,
+   "spk": "N"
+  },
+  {
+   "text": "in.",
+   "start": 8.43,
+   "end": 8.657,
+   "spk": "N"
+  },
+  {
+   "text": "Dex",
+   "start": 8.657,
+   "end": 8.885,
+   "spk": "N"
+  },
+  {
+   "text": "was",
+   "start": 8.885,
+   "end": 9.112,
+   "spk": "N"
+  },
+  {
+   "text": "matte.",
+   "start": 9.112,
+   "end": 9.476,
+   "spk": "N"
+  },
+  {
+   "text": "Young",
+   "start": 10.576,
+   "end": 10.915,
+   "spk": "Y"
+  },
+  {
+   "text": "man.",
+   "start": 10.915,
+   "end": 11.206,
+   "spk": "Y"
+  },
+  {
+   "text": "You're",
+   "start": 11.206,
+   "end": 11.594,
+   "spk": "Y"
+  },
+  {
+   "text": "not",
+   "start": 11.594,
+   "end": 11.836,
+   "spk": "Y"
+  },
+  {
+   "text": "reflecting",
+   "start": 11.836,
+   "end": 12.418,
+   "spk": "Y"
+  },
+  {
+   "text": "anything.",
+   "start": 12.418,
+   "end": 12.951,
+   "spk": "Y"
+  },
+  {
+   "text": "I'm",
+   "start": 13.201,
+   "end": 13.471,
+   "spk": "D"
+  },
+  {
+   "text": "just",
+   "start": 13.471,
+   "end": 13.795,
+   "spk": "D"
+  },
+  {
+   "text": "a",
+   "start": 13.795,
+   "end": 13.957,
+   "spk": "D"
+  },
+  {
+   "text": "normal",
+   "start": 13.957,
+   "end": 14.39,
+   "spk": "D"
+  },
+  {
+   "text": "color.",
+   "start": 14.39,
+   "end": 14.822,
+   "spk": "D"
+  },
+  {
+   "text": "So",
+   "start": 15.322,
+   "end": 15.462,
+   "spk": "N"
+  },
+  {
+   "text": "they",
+   "start": 15.462,
+   "end": 15.671,
+   "spk": "N"
+  },
+  {
+   "text": "polished",
+   "start": 15.671,
+   "end": 16.02,
+   "spk": "N"
+  },
+  {
+   "text": "him.",
+   "start": 16.02,
+   "end": 16.23,
+   "spk": "N"
+  },
+  {
+   "text": "Then",
+   "start": 16.23,
+   "end": 16.439,
+   "spk": "N"
+  },
+  {
+   "text": "they",
+   "start": 16.439,
+   "end": 16.649,
+   "spk": "N"
+  },
+  {
+   "text": "waxed",
+   "start": 16.649,
+   "end": 16.893,
+   "spk": "N"
+  },
+  {
+   "text": "him.",
+   "start": 16.893,
+   "end": 17.102,
+   "spk": "N"
+  },
+  {
+   "text": "Then",
+   "start": 17.102,
+   "end": 17.312,
+   "spk": "N"
+  },
+  {
+   "text": "they",
+   "start": 17.312,
+   "end": 17.521,
+   "spk": "N"
+  },
+  {
+   "text": "sprayed",
+   "start": 17.521,
+   "end": 17.835,
+   "spk": "N"
+  },
+  {
+   "text": "him",
+   "start": 17.835,
+   "end": 18.01,
+   "spk": "N"
+  },
+  {
+   "text": "with",
+   "start": 18.01,
+   "end": 18.219,
+   "spk": "N"
+  },
+  {
+   "text": "window",
+   "start": 18.219,
+   "end": 18.499,
+   "spk": "N"
+  },
+  {
+   "text": "cleaner.",
+   "start": 18.499,
+   "end": 18.848,
+   "spk": "N"
+  },
+  {
+   "text": "Please",
+   "start": 19.098,
+   "end": 19.704,
+   "spk": "D"
+  },
+  {
+   "text": "stop.",
+   "start": 19.704,
+   "end": 20.235,
+   "spk": "D"
+  },
+  {
+   "text": "But",
+   "start": 20.785,
+   "end": 20.973,
+   "spk": "N"
+  },
+  {
+   "text": "then,",
+   "start": 20.973,
+   "end": 21.237,
+   "spk": "N"
+  },
+  {
+   "text": "at",
+   "start": 21.237,
+   "end": 21.388,
+   "spk": "N"
+  },
+  {
+   "text": "noon,",
+   "start": 21.388,
+   "end": 21.652,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 21.652,
+   "end": 21.841,
+   "spk": "N"
+  },
+  {
+   "text": "sun",
+   "start": 21.841,
+   "end": 22.029,
+   "spk": "N"
+  },
+  {
+   "text": "hit",
+   "start": 22.029,
+   "end": 22.218,
+   "spk": "N"
+  },
+  {
+   "text": "Glossbrook.",
+   "start": 22.218,
+   "end": 22.708,
+   "spk": "N"
+  },
+  {
+   "text": "Every",
+   "start": 22.958,
+   "end": 23.246,
+   "spk": "N"
+  },
+  {
+   "text": "shiny",
+   "start": 23.246,
+   "end": 23.534,
+   "spk": "N"
+  },
+  {
+   "text": "thing",
+   "start": 23.534,
+   "end": 23.823,
+   "spk": "N"
+  },
+  {
+   "text": "reflected",
+   "start": 23.823,
+   "end": 24.276,
+   "spk": "N"
+  },
+  {
+   "text": "it.",
+   "start": 24.276,
+   "end": 24.482,
+   "spk": "N"
+  },
+  {
+   "text": "The",
+   "start": 24.482,
+   "end": 24.688,
+   "spk": "N"
+  },
+  {
+   "text": "whole",
+   "start": 24.688,
+   "end": 24.976,
+   "spk": "N"
+  },
+  {
+   "text": "town",
+   "start": 24.976,
+   "end": 25.223,
+   "spk": "N"
+  },
+  {
+   "text": "went",
+   "start": 25.223,
+   "end": 25.47,
+   "spk": "N"
+  },
+  {
+   "text": "blind.",
+   "start": 25.47,
+   "end": 25.8,
+   "spk": "N"
+  },
+  {
+   "text": "Only",
+   "start": 26.55,
+   "end": 26.76,
+   "spk": "N"
+  },
+  {
+   "text": "Dex",
+   "start": 26.76,
+   "end": 26.935,
+   "spk": "N"
+  },
+  {
+   "text": "could",
+   "start": 26.935,
+   "end": 27.179,
+   "spk": "N"
+  },
+  {
+   "text": "see.",
+   "start": 27.179,
+   "end": 27.389,
+   "spk": "N"
+  },
+  {
+   "text": "And",
+   "start": 27.389,
+   "end": 27.564,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 27.564,
+   "end": 27.739,
+   "spk": "N"
+  },
+  {
+   "text": "mayor",
+   "start": 27.739,
+   "end": 27.983,
+   "spk": "N"
+  },
+  {
+   "text": "was",
+   "start": 27.983,
+   "end": 28.158,
+   "spk": "N"
+  },
+  {
+   "text": "walking",
+   "start": 28.158,
+   "end": 28.473,
+   "spk": "N"
+  },
+  {
+   "text": "straight",
+   "start": 28.473,
+   "end": 28.823,
+   "spk": "N"
+  },
+  {
+   "text": "into",
+   "start": 28.823,
+   "end": 29.032,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 29.032,
+   "end": 29.207,
+   "spk": "N"
+  },
+  {
+   "text": "lake.",
+   "start": 29.207,
+   "end": 29.452,
+   "spk": "N"
+  },
+  {
+   "text": "You",
+   "start": 30.152,
+   "end": 30.428,
+   "spk": "Y"
+  },
+  {
+   "text": "saved",
+   "start": 30.428,
+   "end": 30.814,
+   "spk": "Y"
+  },
+  {
+   "text": "me!",
+   "start": 30.814,
+   "end": 31.089,
+   "spk": "Y"
+  },
+  {
+   "text": "How?",
+   "start": 31.089,
+   "end": 31.42,
+   "spk": "Y"
+  },
+  {
+   "text": "Matte.",
+   "start": 31.67,
+   "end": 32.3,
+   "spk": "D"
+  },
+  {
+   "text": "Now",
+   "start": 33.25,
+   "end": 33.442,
+   "spk": "N"
+  },
+  {
+   "text": "everyone",
+   "start": 33.442,
+   "end": 33.826,
+   "spk": "N"
+  },
+  {
+   "text": "in",
+   "start": 33.826,
+   "end": 33.979,
+   "spk": "N"
+  },
+  {
+   "text": "Glossbrook",
+   "start": 33.979,
+   "end": 34.44,
+   "spk": "N"
+  },
+  {
+   "text": "wears",
+   "start": 34.44,
+   "end": 34.708,
+   "spk": "N"
+  },
+  {
+   "text": "one",
+   "start": 34.708,
+   "end": 34.9,
+   "spk": "N"
+  },
+  {
+   "text": "matte",
+   "start": 34.9,
+   "end": 35.169,
+   "spk": "N"
+  },
+  {
+   "text": "thing.",
+   "start": 35.169,
+   "end": 35.476,
+   "spk": "N"
+  },
+  {
+   "text": "The",
+   "start": 35.476,
+   "end": 35.667,
+   "spk": "N"
+  },
+  {
+   "text": "mayor",
+   "start": 35.667,
+   "end": 35.936,
+   "spk": "N"
+  },
+  {
+   "text": "picked",
+   "start": 35.936,
+   "end": 36.243,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 36.243,
+   "end": 36.358,
+   "spk": "N"
+  },
+  {
+   "text": "hat.",
+   "start": 36.358,
+   "end": 36.588,
+   "spk": "N"
+  },
+  {
+   "text": "And",
+   "start": 36.588,
+   "end": 36.78,
+   "spk": "N"
+  },
+  {
+   "text": "Dex",
+   "start": 36.78,
+   "end": 36.972,
+   "spk": "N"
+  },
+  {
+   "text": "has",
+   "start": 36.972,
+   "end": 37.164,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 37.164,
+   "end": 37.279,
+   "spk": "N"
+  },
+  {
+   "text": "new",
+   "start": 37.279,
+   "end": 37.471,
+   "spk": "N"
+  },
+  {
+   "text": "best",
+   "start": 37.471,
+   "end": 37.701,
+   "spk": "N"
+  },
+  {
+   "text": "friend.",
+   "start": 37.701,
+   "end": 38.046,
+   "spk": "N"
+  },
+  {
+   "text": "The",
+   "start": 38.246,
+   "end": 38.459,
+   "spk": "N"
+  },
+  {
+   "text": "dog",
+   "start": 38.459,
+   "end": 38.671,
+   "spk": "N"
+  },
+  {
+   "text": "said",
+   "start": 38.671,
+   "end": 38.926,
+   "spk": "N"
+  },
+  {
+   "text": "no.",
+   "start": 38.926,
+   "end": 39.138,
+   "spk": "N"
+  },
+  {
+   "text": "The",
+   "start": 39.138,
+   "end": 39.351,
+   "spk": "N"
+  },
+  {
+   "text": "dog",
+   "start": 39.351,
+   "end": 39.563,
+   "spk": "N"
+  },
+  {
+   "text": "still",
+   "start": 39.563,
+   "end": 39.861,
+   "spk": "N"
+  },
+  {
+   "text": "shines.",
+   "start": 39.861,
+   "end": 40.243,
+   "spk": "N"
+  },
+  {
+   "text": "Be",
+   "start": 41.143,
+   "end": 41.296,
+   "spk": "N"
+  },
+  {
+   "text": "honest.",
+   "start": 41.296,
+   "end": 41.641,
+   "spk": "N"
+  },
+  {
+   "text": "Are",
+   "start": 41.641,
+   "end": 41.832,
+   "spk": "N"
+  },
+  {
+   "text": "YOU",
+   "start": 41.832,
+   "end": 42.024,
+   "spk": "N"
+  },
+  {
+   "text": "glossy,",
+   "start": 42.024,
+   "end": 42.368,
+   "spk": "N"
+  },
+  {
+   "text": "or",
+   "start": 42.368,
+   "end": 42.522,
+   "spk": "N"
+  },
+  {
+   "text": "matte?",
+   "start": 42.522,
+   "end": 42.828,
+   "spk": "N"
+  }
+ ],
+ "vo": {
+  "hook": {
+   "file": "audio/hook.wav",
+   "start": 0.05,
+   "dur": 2.515,
+   "spk": "N",
+   "scene": 1,
+   "text": "In Glossbrook, everything has to shine. Even the dog."
+  },
+  "glossy": {
+   "file": "audio/glossy.wav",
+   "start": 2.965,
+   "dur": 4.146,
+   "spk": "N",
+   "scene": 2,
+   "text": "The grass is glossy. The houses are made of glass. The fish swim in bubbles, in the sky."
+  },
+  "dex": {
+   "file": "audio/dex.wav",
+   "start": 7.611,
+   "dur": 1.865,
+   "spk": "N",
+   "scene": 3,
+   "text": "Then Dex moved in. Dex was matte."
+  },
+  "reflect": {
+   "file": "audio/reflect.wav",
+   "start": 10.576,
+   "dur": 2.375,
+   "spk": "Y",
+   "scene": 4,
+   "text": "Young man. You're not reflecting anything."
+  },
+  "normal": {
+   "file": "audio/normal.wav",
+   "start": 13.201,
+   "dur": 1.621,
+   "spk": "D",
+   "scene": 4,
+   "text": "I'm just a normal color."
+  },
+  "polish": {
+   "file": "audio/polish.wav",
+   "start": 15.322,
+   "dur": 3.526,
+   "spk": "N",
+   "scene": 5,
+   "text": "So they polished him. Then they waxed him. Then they sprayed him with window cleaner."
+  },
+  "stop": {
+   "file": "audio/stop.wav",
+   "start": 19.098,
+   "dur": 1.137,
+   "spk": "D",
+   "scene": 5,
+   "text": "Please stop."
+  },
+  "noon": {
+   "file": "audio/noon.wav",
+   "start": 20.785,
+   "dur": 1.923,
+   "spk": "N",
+   "scene": 6,
+   "text": "But then, at noon, the sun hit Glossbrook."
+  },
+  "blind": {
+   "file": "audio/blind.wav",
+   "start": 22.958,
+   "dur": 2.842,
+   "spk": "N",
+   "scene": 6,
+   "text": "Every shiny thing reflected it. The whole town went blind."
+  },
+  "only": {
+   "file": "audio/only.wav",
+   "start": 26.55,
+   "dur": 2.902,
+   "spk": "N",
+   "scene": 7,
+   "text": "Only Dex could see. And the mayor was walking straight into the lake."
+  },
+  "saved": {
+   "file": "audio/saved.wav",
+   "start": 30.152,
+   "dur": 1.268,
+   "spk": "Y",
+   "scene": 8,
+   "text": "You saved me! How?"
+  },
+  "matte": {
+   "file": "audio/matte.wav",
+   "start": 31.67,
+   "dur": 0.63,
+   "spk": "D",
+   "scene": 8,
+   "text": "Matte."
+  },
+  "now": {
+   "file": "audio/now.wav",
+   "start": 33.25,
+   "dur": 4.796,
+   "spk": "N",
+   "scene": 9,
+   "text": "Now everyone in Glossbrook wears one matte thing. The mayor picked a hat. And Dex has a new best friend."
+  },
+  "dog": {
+   "file": "audio/dog.wav",
+   "start": 38.246,
+   "dur": 1.997,
+   "spk": "N",
+   "scene": 9,
+   "text": "The dog said no. The dog still shines."
+  },
+  "question": {
+   "file": "audio/question.wav",
+   "start": 41.143,
+   "dur": 1.685,
+   "spk": "N",
+   "scene": 10,
+   "text": "Be honest. Are YOU glossy, or matte?"
+  }
+ },
+ "duration": 44.628
+}
