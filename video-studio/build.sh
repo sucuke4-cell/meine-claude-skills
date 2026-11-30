@@ -8,6 +8,7 @@ cd "$(dirname "$0")"
 EP="$1"; ROOT="$(pwd)"; NAME="$(basename "$EP")"; MODE="${2:-}"
 mkdir -p "$EP/audio" out
 for f in make_vo.py make_audio.py scene.js index.html; do [ -f "$EP/$f" ] || { echo "MISSING $EP/$f — write it before building"; exit 3; }; done   # kappa1 lesson: a missing make_audio.py was found only after the start
+python3 shared/code_guard.py "$EP" || { echo "CODE GUARD: fix scene.js first (see above)"; exit 6; }   # auto-frame skill: syntax, code after // comments, objects never added
 [ "${SKIP_GATE:-}" = "1" ] || python3 shared/skill_gate.py "$EP" || { echo "SKILL GATE: the scene does not use the skills yet (see above). Fix it, or SKIP_GATE=1 on purpose."; exit 5; }
 (cd "$EP" && python3 make_vo.py "$ROOT/voices" && python3 make_audio.py)
 python3 shared/vo_check.py "$EP"   # every line equally loud (skill: voice-emotion)
@@ -26,6 +27,7 @@ ffmpeg -loglevel error -y -framerate $FPS -i "$EP/frames/f%05d.jpg" -i "$EP/audi
   -c:a aac -b:a 192k -shortest "$OUT"
 if [ "$MODE" = "--preview" ]; then echo "Preview: $OUT"; exit 0; fi
 python3 shared/qa.py "$OUT" || echo "QA found problems (see above)"
-python3 shared/background_check.py "$OUT" || true   # empty backgrounds? (mood-skies / big-worlds / living-worlds)
+python3 shared/background_check.py "$OUT" || true
+python3 shared/hook_check.py "$EP" "$OUT" || true   # hook-lab: the first 3 seconds   # empty backgrounds? (mood-skies / big-worlds / living-worlds)
 python3 shared/final_check.py "$EP" || true   # loudness of the mp4, every word understood, strips at every cut (skill: glitch-guard)
 echo "Done: $OUT"

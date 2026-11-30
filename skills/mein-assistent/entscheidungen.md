@@ -5,6 +5,15 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-11-30 – Deutsche Version der Videos: Idee gespeichert, NICHT umsetzen**
+- Warum: Statistik zeigt ~45–48 % Zuschauer aus Deutschland (dazu Belgien, Niederlande), obwohl die Videos auf Englisch sind. Nutzer: Videos bleiben auf Englisch.
+- Folge: Keine deutschen Versionen bauen, bis der Nutzer es ausdrücklich will. Möglicher Weg später: kostenlose deutsche Offline-Stimmen (z. B. Piper TTS), da Kokoro kein Deutsch kann.
+- Offen: ja (für später).
+
+**2026-11-30 – Statistik-Auswertung + Verbesserungsplan; neue Skills: hook-lab, comeback-engine, auto-frame/model-check, cinematic-lens, body-motion**
+- YouTube 28 Tage: 6.640 Aufrufe, 59 % angesehen / 41 % weggewischt, 99,6 % neue Zuschauer, +15 Abos. TikTok 7 Tage: 8,4K Aufrufe, 2 Shares, +17 Follower.
+- Folge: Anfang stärken (hook-lab), Wiederkommen/Teilen (comeback-engine), weniger Fehlversuche (auto-frame + model-check), Kino-Look (cinematic-lens), lebendige Menschen (body-motion).
+
 **2026-11-30 – Drachen-Geschichte: Ort und Namen festgelegt**
 - Nutzer: Bergstadt, viel Humor, am Ende staunt der Gegenspieler; Namen durfte Claude aussuchen.
 - Folge: Stadt **Emberfall** (Bergstadt unter rauchendem Vulkan mit Lava), Held **Otto** (10, einziger ohne Drachen, leerer Stall mit Schild „OTTO“), Gegenspieler **Lucius** mit Schattendrache **Nightfang**, Ottos Drache heißt **Nugget** (Baby → größter Drache der Stadt). Vorschau-Szene: `episodes/_emberfall`. Regel/Titel: „In this town, every kid gets a dragon egg on their 10th birthday… except me.“
