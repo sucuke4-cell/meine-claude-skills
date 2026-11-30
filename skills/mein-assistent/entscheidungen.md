@@ -5,6 +5,11 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-11-30 – Cap (Bildschirmaufnahme-App) nicht jetzt, vielleicht später für Kurs-Videos**
+- Warum: Cap ist kein Skill, sondern eine Desktop-App (Windows/Mac/Linux), keine Handy-App; für die animierten Story-Videos unnötig; Handy-Bildschirmaufnahme reicht zum Analysieren.
+- Wer: Nutzer (nach Analyse) · Folge: Beim Bau des Kurses/Creator Packs für Tutorial-Videos am Laptop wieder vorschlagen (Studio-Modus lokal kostenlos; Alternative OBS Studio). Cloud-Funktionen nur nach Preis-Check.
+- Offen: ja (bis zum Kurs-Projekt).
+
 **2026-11-30 – Entscheidungs-Tagebuch eingeführt**
 - Warum: Damit auch neue Chats wissen, was schon entschieden wurde und warum (Idee aus AIS-OS übernommen, Rest davon weggelassen).
 - Wer: Nutzer · Folge: Claude trägt wichtige Entscheidungen selbst ein und sagt es kurz.
