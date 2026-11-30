@@ -328,8 +328,9 @@ const lowp = (r, m, p, x = 0, y = 0, z = 0, sx = 1, sy = 1, sz = 1, det = 1) => 
 // limb segment hanging from the group origin along -y; the next joint goes at y = -len
 const seg = (p, len, r1, r2, m, sides = 6) => { const c = new THREE.Mesh(new THREE.CylinderGeometry(r1, r2, len, sides), m); c.position.y = -len / 2; p.add(c); return c; };
 const cone = (p, r, h, m, x, y, z, rx = 0, ry = 0, rz = 0, sides = 5, flat = 1) => { const c = new THREE.Mesh(new THREE.ConeGeometry(r, h, sides), m); c.position.set(x, y, z); c.rotation.set(rx, ry, rz); c.scale.z = flat; p.add(c); return c; };
-function dragonMats(o) { return { skin: flatM(o.color ?? 0xa8302c), plate: flatM(o.belly ?? 0xd8c39a), horn: flatM(o.horn ?? 0xe6d8b8, { roughness: 0.45 }), claw: flatM(0x1c1616, { roughness: 0.4 }),
-  wing: flatM(o.wing ?? 0xcdb38a, { side: THREE.DoubleSide, roughness: 0.75 }), frill: flatM(o.frill ?? o.wing ?? 0xd8c39a, { side: THREE.DoubleSide, roughness: 0.75 }), eye: new THREE.MeshStandardMaterial({ color: o.eyes ?? 0x40e0ff, emissive: o.eyes ?? 0x40e0ff, emissiveIntensity: 1.6 }), dark: flatM(0x2a0a0a) }; }
+function dragonMats(o) { const gl = o.glow != null ? { emissive: o.glow, emissiveIntensity: 0.55 } : {};   // glow: emissive accents (shadow dragon stays readable in the dark)
+  return { skin: flatM(o.color ?? 0xa8302c, o.glow != null ? { roughness: 0.38, metalness: 0.25 } : {}), plate: flatM(o.belly ?? 0xd8c39a, gl), horn: flatM(o.horn ?? 0xe6d8b8, { roughness: 0.45 }), claw: flatM(0x1c1616, { roughness: 0.4 }),
+  wing: flatM(o.wing ?? 0xcdb38a, { side: THREE.DoubleSide, roughness: 0.75 }), frill: flatM(o.frill ?? o.wing ?? 0xd8c39a, { side: THREE.DoubleSide, roughness: 0.75, ...gl }), eye: new THREE.MeshStandardMaterial({ color: o.eyes ?? 0x40e0ff, emissive: o.eyes ?? 0x40e0ff, emissiveIntensity: 1.6 }), dark: flatM(0x2a0a0a) }; }
 // head: local +z = snout, +y = up; ~1.2 long at hs = 1
 function dragonHead(p, m, hs = 1, ho = {}) { const head = grp(p); const H = grp(head); H.scale.setScalar(hs);
   lowp(0.32, m.skin, H, 0, 0.05, 0, 1.0, 0.85, 1.2);                                                                  // skull
@@ -463,7 +464,7 @@ export const DRAGON_TYPES = {
   forest: { color: 0x3a7a3a, belly: 0xc8d890, wing: 0x8ab85a, frill: 0x9ac85a, horn: 0x6a4a2a, eyes: 0xffd040 },
   storm:  { color: 0x4a3a7a, belly: 0xb8b0d8, wing: 0x6a5aa8, frill: 0xf0d840, horn: 0xf0d840, eyes: 0xfff060 },
   sand:   { color: 0xc8963a, belly: 0xf0dca8, wing: 0xe0b870, frill: 0xa8602a, horn: 0x5a3a1a, eyes: 0x40ff90 },
-  shadow: { color: 0x1e1c24, belly: 0x4a3a44, wing: 0x3a1a2a, frill: 0x8a1a2a, horn: 0x9a9aa0, eyes: 0xff3030 },
+  shadow: { color: 0x34303e, belly: 0x6a1a28, wing: 0x5a1830, frill: 0x9a1a2c, horn: 0xc8c8d0, eyes: 0xff3030, glow: 0xff2030 },   // v2: lighter charcoal with sheen + glowing red plates/frill (v1 vanished on dark backgrounds)
 };
 
 // eastern "lung" dragon: long floating serpent body, four small legs, whiskers, mane, no wings. Body follows a travelling wave.
