@@ -20,7 +20,9 @@ if not re.search(r"in this world|every|never|only|if you|whoever|can't|cannot|bu
 if len(h.split()) > 18: fix(0.5, f"hook has {len(h.split())} words — keep it ≤ 16")
 # 2 length + pace
 D = TL['duration']
-if D < 28 or D > 55: fix(1, f"duration {D:.0f} s — aim for 30–50 s")
+LONG = '--long' in sys.argv   # a whole multi-beat story in one video (e.g. a series told as one part): 55–150 s is fine
+lo, hi = (55, 150) if LONG else (28, 55)
+if D < lo or D > hi: fix(1, f"duration {D:.0f} s — aim for {'60–120' if LONG else '30–50'} s" + ("" if LONG else " (whole story in one video? run with --long)"))
 else: good(f"duration {D:.0f} s")
 wpm = len(full.split()) / (D / 60)
 if wpm < 190: fix(0.5, f"{wpm:.0f} words/min — tighten pauses or text (target ≥ 200)")

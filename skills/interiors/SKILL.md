@@ -16,3 +16,10 @@ put(hero, 2400 + R.anchors.table.x, R.anchors.table.z, 0);
 - **Lighting:** warm practicals are included. In dark rooms add the night lift (mood `whisper` / `night`).
 - **Extending:** add your own furniture with the exported builders, or new ones following the object-craft rules.
 - **Test:** `episodes/_rooms` (one room per second).
+
+## Night windows as real mirrors + "no reflection" trick (aboard_full, 2026-11-30)
+- At night a window is a mirror. Use `Reflector` from `three/addons/objects/Reflector.js` as the glass between frame bars: `new Reflector(new THREE.PlaneGeometry(w, h), { textureWidth: 1280, textureHeight: 192, color: 0x8a92a0, clipBias: 0.003 })`. A texture under ~1000 px wide looks blocky. Keep `mirror.visible = false` when the room is not on screen (it renders the scene a second time).
+- **Someone without a reflection** (ghost, copy, vampire, twist ending): `camera.layers.enable(1)` once, then `obj.traverse(c => c.layers.set(1))` for that character. The main camera still sees them, but the Reflector's own camera only sees layer 0. Set them back with `layers.set(0)` in shots where they should reflect normally.
+- Best framing for the reveal: behind the people, slightly to the side, so the camera sees the backs of the real people AND their faces in the glass. A missing face then reads at once. A red "?" sticker at the mirrored spot (x mirrored across the glass plane) makes it unmissable.
+- **Seats face +z → the camera must stand IN FRONT of a row** (between that row's cushion and the next row's backrest), otherwise every shot shows the back of a seat. In a cabin/cinema/bus with rows, check this first in every interior shot.
+- Separate interior sets far away (`IN = v3(3000, 0, 0)`) keep the exterior world out of frame. Close every corner without coplanar faces (end walls 0.24 narrower than the room, frame bars 0.01 thinner than the posts); glitch_check catches the rest.
