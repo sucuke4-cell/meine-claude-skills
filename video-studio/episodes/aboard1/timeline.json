@@ -1,0 +1,714 @@
+{
+ "scenes": [
+  {
+   "id": 1,
+   "start": 0.0,
+   "end": 3.55
+  },
+  {
+   "id": 2,
+   "start": 3.55,
+   "end": 6.95
+  },
+  {
+   "id": 3,
+   "start": 6.95,
+   "end": 11.876
+  },
+  {
+   "id": 4,
+   "start": 11.876,
+   "end": 16.989
+  },
+  {
+   "id": 5,
+   "start": 16.989,
+   "end": 25.153
+  },
+  {
+   "id": 6,
+   "start": 25.153,
+   "end": 31.153
+  },
+  {
+   "id": 7,
+   "start": 31.153,
+   "end": 39.275
+  }
+ ],
+ "captions": [
+  {
+   "text": "Forty",
+   "start": 0.05,
+   "end": 0.484,
+   "spk": "N"
+  },
+  {
+   "text": "seats.",
+   "start": 0.484,
+   "end": 0.981,
+   "spk": "N"
+  },
+  {
+   "text": "But",
+   "start": 0.981,
+   "end": 1.291,
+   "spk": "N"
+  },
+  {
+   "text": "tonight\u2026",
+   "start": 1.291,
+   "end": 1.911,
+   "spk": "N"
+  },
+  {
+   "text": "forty-one",
+   "start": 1.911,
+   "end": 2.594,
+   "spk": "N"
+  },
+  {
+   "text": "passengers.",
+   "start": 2.594,
+   "end": 3.401,
+   "spk": "N"
+  },
+  {
+   "text": "Tamsin",
+   "start": 3.65,
+   "end": 3.953,
+   "spk": "N"
+  },
+  {
+   "text": "counted",
+   "start": 3.953,
+   "end": 4.294,
+   "spk": "N"
+  },
+  {
+   "text": "every",
+   "start": 4.294,
+   "end": 4.559,
+   "spk": "N"
+  },
+  {
+   "text": "one",
+   "start": 4.559,
+   "end": 4.748,
+   "spk": "N"
+  },
+  {
+   "text": "of",
+   "start": 4.748,
+   "end": 4.899,
+   "spk": "N"
+  },
+  {
+   "text": "them",
+   "start": 4.899,
+   "end": 5.127,
+   "spk": "N"
+  },
+  {
+   "text": "aboard.",
+   "start": 5.127,
+   "end": 5.467,
+   "spk": "N"
+  },
+  {
+   "text": "Forty.",
+   "start": 7.05,
+   "end": 7.447,
+   "spk": "N"
+  },
+  {
+   "text": "The",
+   "start": 7.447,
+   "end": 7.694,
+   "spk": "N"
+  },
+  {
+   "text": "ramp",
+   "start": 7.694,
+   "end": 7.991,
+   "spk": "N"
+  },
+  {
+   "text": "went",
+   "start": 7.991,
+   "end": 8.288,
+   "spk": "N"
+  },
+  {
+   "text": "up\u2026",
+   "start": 8.288,
+   "end": 8.536,
+   "spk": "N"
+  },
+  {
+   "text": "and",
+   "start": 8.536,
+   "end": 8.784,
+   "spk": "N"
+  },
+  {
+   "text": "her",
+   "start": 8.784,
+   "end": 9.031,
+   "spk": "N"
+  },
+  {
+   "text": "counter",
+   "start": 9.031,
+   "end": 9.477,
+   "spk": "N"
+  },
+  {
+   "text": "clicked.",
+   "start": 9.477,
+   "end": 9.972,
+   "spk": "N"
+  },
+  {
+   "text": "By",
+   "start": 9.972,
+   "end": 10.17,
+   "spk": "N"
+  },
+  {
+   "text": "itself.",
+   "start": 10.17,
+   "end": 10.616,
+   "spk": "N"
+  },
+  {
+   "text": "Forty-one?",
+   "start": 10.866,
+   "end": 11.626,
+   "spk": "T"
+  },
+  {
+   "text": "She",
+   "start": 12.026,
+   "end": 12.219,
+   "spk": "N"
+  },
+  {
+   "text": "counted",
+   "start": 12.219,
+   "end": 12.565,
+   "spk": "N"
+  },
+  {
+   "text": "again.",
+   "start": 12.565,
+   "end": 12.873,
+   "spk": "N"
+  },
+  {
+   "text": "Every",
+   "start": 12.873,
+   "end": 13.143,
+   "spk": "N"
+  },
+  {
+   "text": "seat.",
+   "start": 13.143,
+   "end": 13.412,
+   "spk": "N"
+  },
+  {
+   "text": "Every",
+   "start": 13.412,
+   "end": 13.682,
+   "spk": "N"
+  },
+  {
+   "text": "face.",
+   "start": 13.682,
+   "end": 13.951,
+   "spk": "N"
+  },
+  {
+   "text": "Forty.",
+   "start": 13.951,
+   "end": 14.26,
+   "spk": "N"
+  },
+  {
+   "text": "But",
+   "start": 14.46,
+   "end": 14.719,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 14.719,
+   "end": 14.978,
+   "spk": "N"
+  },
+  {
+   "text": "counter",
+   "start": 14.978,
+   "end": 15.444,
+   "spk": "N"
+  },
+  {
+   "text": "still",
+   "start": 15.444,
+   "end": 15.807,
+   "spk": "N"
+  },
+  {
+   "text": "said",
+   "start": 15.807,
+   "end": 16.118,
+   "spk": "N"
+  },
+  {
+   "text": "forty-one.",
+   "start": 16.118,
+   "end": 16.739,
+   "spk": "N"
+  },
+  {
+   "text": "Tamsin.",
+   "start": 17.189,
+   "end": 17.797,
+   "spk": "O"
+  },
+  {
+   "text": "Did",
+   "start": 17.797,
+   "end": 18.134,
+   "spk": "O"
+  },
+  {
+   "text": "you",
+   "start": 18.134,
+   "end": 18.472,
+   "spk": "O"
+  },
+  {
+   "text": "say",
+   "start": 18.472,
+   "end": 18.81,
+   "spk": "O"
+  },
+  {
+   "text": "the",
+   "start": 18.81,
+   "end": 19.147,
+   "spk": "O"
+  },
+  {
+   "text": "number",
+   "start": 19.147,
+   "end": 19.687,
+   "spk": "O"
+  },
+  {
+   "text": "out",
+   "start": 19.687,
+   "end": 20.025,
+   "spk": "O"
+  },
+  {
+   "text": "loud?",
+   "start": 20.025,
+   "end": 20.497,
+   "spk": "O"
+  },
+  {
+   "text": "Yes\u2026",
+   "start": 20.697,
+   "end": 21.099,
+   "spk": "T"
+  },
+  {
+   "text": "why?",
+   "start": 21.099,
+   "end": 21.501,
+   "spk": "T"
+  },
+  {
+   "text": "Because",
+   "start": 21.701,
+   "end": 22.433,
+   "spk": "O"
+  },
+  {
+   "text": "now",
+   "start": 22.433,
+   "end": 22.839,
+   "spk": "O"
+  },
+  {
+   "text": "it",
+   "start": 22.839,
+   "end": 23.165,
+   "spk": "O"
+  },
+  {
+   "text": "knows",
+   "start": 23.165,
+   "end": 23.734,
+   "spk": "O"
+  },
+  {
+   "text": "you",
+   "start": 23.734,
+   "end": 24.14,
+   "spk": "O"
+  },
+  {
+   "text": "counted.",
+   "start": 24.14,
+   "end": 24.953,
+   "spk": "O"
+  },
+  {
+   "text": "On",
+   "start": 25.353,
+   "end": 25.49,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 25.49,
+   "end": 25.661,
+   "spk": "N"
+  },
+  {
+   "text": "back",
+   "start": 25.661,
+   "end": 25.866,
+   "spk": "N"
+  },
+  {
+   "text": "deck",
+   "start": 25.866,
+   "end": 26.071,
+   "spk": "N"
+  },
+  {
+   "text": "stood",
+   "start": 26.071,
+   "end": 26.311,
+   "spk": "N"
+  },
+  {
+   "text": "two",
+   "start": 26.311,
+   "end": 26.482,
+   "spk": "N"
+  },
+  {
+   "text": "men",
+   "start": 26.482,
+   "end": 26.653,
+   "spk": "N"
+  },
+  {
+   "text": "in",
+   "start": 26.653,
+   "end": 26.79,
+   "spk": "N"
+  },
+  {
+   "text": "yellow",
+   "start": 26.79,
+   "end": 27.063,
+   "spk": "N"
+  },
+  {
+   "text": "coats.",
+   "start": 27.063,
+   "end": 27.337,
+   "spk": "N"
+  },
+  {
+   "text": "Same",
+   "start": 27.487,
+   "end": 27.923,
+   "spk": "N"
+  },
+  {
+   "text": "coat.",
+   "start": 27.923,
+   "end": 28.431,
+   "spk": "N"
+  },
+  {
+   "text": "Same",
+   "start": 28.431,
+   "end": 28.867,
+   "spk": "N"
+  },
+  {
+   "text": "face.",
+   "start": 28.867,
+   "end": 29.376,
+   "spk": "N"
+  },
+  {
+   "text": "Same",
+   "start": 29.376,
+   "end": 29.812,
+   "spk": "N"
+  },
+  {
+   "text": "smile.",
+   "start": 29.812,
+   "end": 30.393,
+   "spk": "N"
+  },
+  {
+   "text": "One",
+   "start": 31.353,
+   "end": 31.612,
+   "spk": "N"
+  },
+  {
+   "text": "of",
+   "start": 31.612,
+   "end": 31.819,
+   "spk": "N"
+  },
+  {
+   "text": "them",
+   "start": 31.819,
+   "end": 32.129,
+   "spk": "N"
+  },
+  {
+   "text": "is",
+   "start": 32.129,
+   "end": 32.336,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 32.336,
+   "end": 32.491,
+   "spk": "N"
+  },
+  {
+   "text": "passenger.",
+   "start": 32.491,
+   "end": 33.112,
+   "spk": "N"
+  },
+  {
+   "text": "The",
+   "start": 33.112,
+   "end": 33.371,
+   "spk": "N"
+  },
+  {
+   "text": "other",
+   "start": 33.371,
+   "end": 33.733,
+   "spk": "N"
+  },
+  {
+   "text": "one\u2026",
+   "start": 33.733,
+   "end": 34.043,
+   "spk": "N"
+  },
+  {
+   "text": "is",
+   "start": 34.043,
+   "end": 34.25,
+   "spk": "N"
+  },
+  {
+   "text": "not.",
+   "start": 34.25,
+   "end": 34.56,
+   "spk": "N"
+  },
+  {
+   "text": "Who",
+   "start": 34.76,
+   "end": 35.02,
+   "spk": "T"
+  },
+  {
+   "text": "do",
+   "start": 35.02,
+   "end": 35.228,
+   "spk": "T"
+  },
+  {
+   "text": "I",
+   "start": 35.228,
+   "end": 35.383,
+   "spk": "T"
+  },
+  {
+   "text": "trust",
+   "start": 35.383,
+   "end": 35.747,
+   "spk": "T"
+  },
+  {
+   "text": "now?",
+   "start": 35.747,
+   "end": 36.059,
+   "spk": "T"
+  },
+  {
+   "text": "Which",
+   "start": 36.359,
+   "end": 36.576,
+   "spk": "N"
+  },
+  {
+   "text": "one",
+   "start": 36.576,
+   "end": 36.731,
+   "spk": "N"
+  },
+  {
+   "text": "would",
+   "start": 36.731,
+   "end": 36.948,
+   "spk": "N"
+  },
+  {
+   "text": "YOU",
+   "start": 36.948,
+   "end": 37.103,
+   "spk": "N"
+  },
+  {
+   "text": "point",
+   "start": 37.103,
+   "end": 37.32,
+   "spk": "N"
+  },
+  {
+   "text": "at?",
+   "start": 37.32,
+   "end": 37.475,
+   "spk": "N"
+  }
+ ],
+ "vo": {
+  "hook": {
+   "file": "audio/hook.wav",
+   "start": 0.05,
+   "dur": 3.35,
+   "spk": "N",
+   "scene": 1,
+   "text": "Forty seats. But tonight... forty-one passengers."
+  },
+  "count": {
+   "file": "audio/count.wav",
+   "start": 3.65,
+   "dur": 1.817,
+   "spk": "N",
+   "scene": 2,
+   "text": "Tamsin counted every one of them aboard."
+  },
+  "ramp": {
+   "file": "audio/ramp.wav",
+   "start": 7.05,
+   "dur": 3.565,
+   "spk": "N",
+   "scene": 3,
+   "text": "Forty. The ramp went up... and her counter clicked. By itself."
+  },
+  "what": {
+   "file": "audio/what.wav",
+   "start": 10.866,
+   "dur": 0.76,
+   "spk": "T",
+   "scene": 3,
+   "text": "Forty-one?"
+  },
+  "again": {
+   "file": "audio/again.wav",
+   "start": 12.026,
+   "dur": 2.233,
+   "spk": "N",
+   "scene": 4,
+   "text": "She counted again. Every seat. Every face. Forty."
+  },
+  "still": {
+   "file": "audio/still.wav",
+   "start": 14.46,
+   "dur": 2.28,
+   "spk": "N",
+   "scene": 4,
+   "text": "But the counter still said forty-one."
+  },
+  "radio": {
+   "file": "audio/radio.wav",
+   "start": 17.189,
+   "dur": 3.308,
+   "spk": "O",
+   "scene": 5,
+   "text": "Tamsin. Did you say the number out loud?"
+  },
+  "yes": {
+   "file": "audio/yes.wav",
+   "start": 20.697,
+   "dur": 0.804,
+   "spk": "T",
+   "scene": 5,
+   "text": "Yes... why?"
+  },
+  "knows": {
+   "file": "audio/knows.wav",
+   "start": 21.701,
+   "dur": 3.252,
+   "spk": "O",
+   "scene": 5,
+   "text": "Because now it knows you counted."
+  },
+  "coats": {
+   "file": "audio/coats.wav",
+   "start": 25.353,
+   "dur": 1.983,
+   "spk": "N",
+   "scene": 6,
+   "text": "On the back deck stood two men in yellow coats."
+  },
+  "same": {
+   "file": "audio/same.wav",
+   "start": 27.487,
+   "dur": 2.906,
+   "spk": "N",
+   "scene": 6,
+   "text": "Same coat. Same face. Same smile."
+  },
+  "onlyone": {
+   "file": "audio/onlyone.wav",
+   "start": 31.353,
+   "dur": 3.207,
+   "spk": "N",
+   "scene": 7,
+   "text": "One of them is a passenger. The other one... is not."
+  },
+  "trust": {
+   "file": "audio/trust.wav",
+   "start": 34.76,
+   "dur": 1.299,
+   "spk": "T",
+   "scene": 7,
+   "text": "Who do I trust now?"
+  },
+  "question": {
+   "file": "audio/question.wav",
+   "start": 36.359,
+   "dur": 1.116,
+   "spk": "N",
+   "scene": 7,
+   "text": "Which one would YOU point at?"
+  }
+ },
+ "duration": 39.275
+}

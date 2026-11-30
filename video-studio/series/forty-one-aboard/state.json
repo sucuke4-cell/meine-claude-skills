@@ -2,8 +2,22 @@
   "title": "41 Aboard",
   "episodes_planned": 10,
   "counter_name": "Minute",
-  "episodes": {},
-  "facts": [],
-  "open": [],
+  "episodes": {
+    "1": {
+      "summary": "Tamsin clicks 40 passengers aboard the night ferry Marrow Belle; after the ramp goes up her counter clicks to 41 by itself. Uncle Odell warns her over the walkie that saying the number out loud lets 'it' know she counted.",
+      "cliff": "Two identical men in yellow coats stand on the back deck; one is a passenger, one is not.",
+      "counter": "0"
+    }
+  },
+  "facts": [
+    "Marrow Belle has 40 seats, 2 lifeboats, a 47-minute crossing",
+    "Tamsin said 'forty-one' out loud",
+    "Passengers: mother + sleepy girl, old man with round glasses, night-shift nurse",
+    "The Yellow Coats stand by the cabin's back wall under the deck lamps"
+  ],
+  "open": [
+    "Which Yellow Coat is the copy?",
+    "What is 'it' and why does counting matter?"
+  ],
   "closed": []
 }
