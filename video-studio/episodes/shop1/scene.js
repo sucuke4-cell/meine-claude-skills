@@ -75,7 +75,7 @@ const cut = cuts(stage.renderer.domElement, [['whip', vs('shop') + 2.1], ['flash
 const objCU = (p, o = {}) => ({ cam: p.clone().add(v3(o.x ?? 0.4, o.y ?? 0.15, o.d ?? 2.4)).add(camBreath(T.T, 0.012)), look: p.clone().add(v3(0, o.ly ?? 0, 0)), fov: o.fov ?? 40, raw: true });
 
 window.renderAt = function (t) {
-  T.begin(t); ALL.forEach(a => a.visible = false); bag.visible = false; snow.visible = false; rain.visible = false; chairFace.visible = false;
+  T.begin(t); ALL.forEach(a => a.visible = false); bag.visible = false; umb.visible = true;   // reset every frame (a shot hid it) snow.visible = false; rain.visible = false; chairFace.visible = false;
   const sc = TL.scenes.find(s => t >= s.start && t < s.end) || TL.scenes[TL.scenes.length - 1];
   let mood = 'night', inside = true, C, fill = 4, kin = null; ns.userData.update(t, camera); updateAll(life, t);
   const doorsShut = clamp((t - vs('revenge') - 0.1) / 0.25); shop.userData.doors.forEach((d, i) => d.position.x = (i ? 1 : -1) * lerp(4.5, 1.5, E.out(doorsShut)) * (t > vs('now') - 0.2 ? 0 : 1) + (t > vs('now') - 0.2 ? (i ? 4.5 : -4.5) : 0));
@@ -119,7 +119,7 @@ window.renderAt = function (t) {
     case 7: { // doors slam, red shadows, the old things close in on Dad
       put(dad, IN.x + 0.8, IN.z + 2.6, Math.PI, 0); const back = clamp((t - vs('revenge')) / 3); act(dad, 'scared', { ...flinch(t, vs('revenge') + 0.15), armLx: -1.2, armRx: -1.2, bodyX: -0.25 }, 0.6); grip(dad, bag, { kind: 'hang', size: 1.1 }); bag.visible = t < vs('what') - 0.1;
       umb.position.copy(inP(lerp(1.0, 0.9, back), 0, lerp(1.6, 1.0, back)));
-      if (t < vs('what') - 0.1) C = { cam: inP(-1.8, 2.0, -1.8).add(v3(Math.sin(t * 40) * 0.03, 0, 0)), look: inP(0.8, 1.8, 2.4), fov: 52, raw: true };
+      if (t < vs('what') - 0.1) C = { cam: inP(3.0, 2.4, -2.6).add(v3(Math.sin(t * 40) * 0.03, 0, 0)), look: inP(0.6, 1.8, 2.4), fov: 54, raw: true };
       else { umb.visible = false; C = cu(dad, { ang: 0.5, d: 5.0, ly: -0.6, up: 0.05, fov: 42, zoom: 0.25 })((t - vs('what')) / 1.3); C.raw = true; }
       break; }
     case 8: { // Mika steps in between and bows

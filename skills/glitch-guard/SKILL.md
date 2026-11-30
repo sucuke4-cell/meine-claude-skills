@@ -104,3 +104,5 @@ Runs at the end of build.sh:
 1. **Loudness of the encoded file** (−14 LUFS ±1, true peak ≤ −1.5 dBTP), not of the wav.
 2. **Every word understood:** it transcribes the final video with local faster-whisper and compares the result with each voice line. A line where < 70 % of the words are heard is too quiet, clipped or covered. On aboard_full it found exactly the lines the user said had "no voice".
 3. **Cut strips:** 10 frames on each side of every scene cut → `out/<ep>_cuts/cut_XX.jpg`. Look at them to spot one-frame flashes and captions over the wrong shot.
+
+Lesson (shop1, 2026-11-30): hiding a prop in one shot (`umb.visible = false` so it doesn't block a close-up) without resetting it at the top of renderAt made it vanish for the rest of the video. **Reset the visibility of every object you ever hide at the start of renderAt.**
