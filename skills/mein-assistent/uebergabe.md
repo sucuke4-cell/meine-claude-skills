@@ -1,15 +1,19 @@
-# Übergabe an den nächsten Chat (Stand 2026-11-30, nach dragonegg1)
+# Übergabe an den nächsten Chat (Stand 2026-11-30, nach dem Werkzeug-Update)
 
 ## Fertig
 - **dragonegg1** „In This Town, Every Kid Gets a Dragon… Except Me“ (1:02, viel Humor) — im Branch `videos` (dragonegg1.mp4, dragonegg1_thumbnail.jpg, dragonegg1_beschreibung.md). Code: `video-studio/episodes/dragonegg1`.
-- Neue Skills heute: dragon-motion, auto-frame, hook-lab, comeback-engine, cinematic-lens, body-motion (+ Drachen-Bausteine in creature_kit, Welt Emberfall).
+- **Die 3 bekannten Schwächen von dragonegg1 sind jetzt in den Werkzeugen behoben** (Video nicht neu gerendert):
+  - Kontrast: `setupStage` baut das Licht mit `punch: 0.45` (light_kit `rig.punch`), Tag-Himmel oben heller (≥ #6aa6ee, Regel in mood-skies). Gemessen an dragonegg1-Standbildern: +12 bis +27 Spannweite. Grund war: Schatten schon dunkel, aber **keine hellen Stellen** (dunkelblauer Himmel = 40 % vom Hochformat).
+  - `./build.sh <ep> --preview` führt jetzt `hook_check.py` + neues `contrast_check.py` (pro Szene, mit Ursache) aus → vor dem langen Rendern beheben.
+  - `frameOn` rahmt Drachen/Flügelwesen automatisch nach Füßen/Körper/Kopf (`corePoints`; `core:false` für Flügel-Totale).
+  - Hook-Regel: Schnitt oder Crash-Zoom bei ≤ 1,8 s, auch wenn Szene 1 länger ist.
 - Regeln: KEIN Serien-Abzeichen im Video; Videos bleiben Englisch (deutsche Version nur Idee).
 
-## Bekannte Schwächen (beim nächsten Video verbessern)
-- qa.py meldet flachen Kontrast (101 < 110) bei dragonegg1; eq/curves-Versuche machten den Messwert schlechter → beim nächsten Mal im Szenen-Licht (dunklere Schatten, light_kit) lösen, nicht im Encode.
-- Hook-Check: kein Schnitt in den ersten 2 s; Schlussbild (Hügel) nicht wie geplant.
-- Drachen über dp() (Füße/Körper/Kopf) rahmen, nicht über das ganze Modell (Flügel+Schwanz ~18 m).
+## Offen / beim nächsten Video prüfen
+- Nachtszenen bleiben unter 110 Kontrast, wenn nichts Helles im Bild ist → Mond, beleuchtete Fenster, Laternen ins Bild (contrast_check sagt „no highlights“).
+- Schlussbild (Hügel) von dragonegg1 war nicht wie geplant — beim nächsten Ende mit Standbild in der Vorschau prüfen.
+- Repo-Hinweis: Zum Testen im Browser `NOHUD=1 node shared/render.mjs <ep> 30 8,20,36` (Standbilder in `<ep>/stills/`, danach löschen). `npm install` in video-studio nötig.
 
 ## Als Nächstes
 - Rückmeldung des Nutzers zu dragonegg1 abwarten; Kritik → Skills verbessern, nicht neu rendern.
-- Vor jedem neuen Skript nach Humor fragen. Nutzer erinnern: claude.ai Plugins „Synchronisieren“.
+- Vor jedem neuen Skript nach Humor fragen (nein / ein bisschen / viel). Nutzer erinnern: claude.ai Plugins „Synchronisieren“.

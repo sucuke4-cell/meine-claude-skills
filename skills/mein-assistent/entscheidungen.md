@@ -5,6 +5,10 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-11-30 – Schwächen von dragonegg1 in den Werkzeugen behoben (Video NICHT neu gerendert)**
+- Warum: Übergabe-Liste („flacher Kontrast“, „kein Schnitt in den ersten 2 s“, „Drachen über dp() rahmen“). Regel: Werkzeuge verbessern statt neu rendern.
+- Folge: Kontrast kommt aus dem Licht (light_kit `rig.punch`, in setupStage Standard 0.45) und einem helleren Himmel im Hochformat (Tag-Oben-Farbe ≥ #6aa6ee). Gemessen: Spannweite +12 bis +27 pro Bild. Neues `contrast_check.py` (pro Szene, mit Grund) und `hook_check.py` laufen schon in `--preview`. `frameOn` rahmt Drachen automatisch nach Körper (7,8 m statt 18,9 m Abstand). Skills: hook-lab, auto-frame, mood-skies, story-video-studio.
+
 **2026-11-30 – Drachen-Video dragonegg1 gebaut („In This Town, Every Kid Gets a Dragon… Except Me“)**
 - Folge: Emberfall, Otto, Lucius + Nightfang, Nugget (Baby → Riese), viel Humor, alle neuen Skills benutzt, kein Serien-Abzeichen. Cover „HIS DRAGON GREW… A LITTLE.“
 - Offen: ja (Nutzer schaut das Video noch an).
