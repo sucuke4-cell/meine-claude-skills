@@ -6,6 +6,8 @@ metadata:
   version: "1.1.0"
 ---
 
+> **Scope in this repo (added 2026-11-30, user rule):** use this skill for published copy only: titles, descriptions, bios, posts, pinned comments, website text. **Never rewrite story scripts or voice lines with it.** Hook fragments ("Forty seats. But tonight…"), rule-of-three rhythm ("Same coat. Same face. Same smile.") and cliffhangers are intended Shorts techniques there. Scripts use the skill `story-voice`.
+
 # Human Speak
 
 Make writing sound like a specific person with something real to say. Remove canned AI patterns without replacing the writer's voice with generic polished prose.
