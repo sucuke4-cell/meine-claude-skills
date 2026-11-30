@@ -5,6 +5,10 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-11-30 – Rückmeldung zu dragonegg1: „echt gut“; Selbst-Verbesserung ausdrücklich gelobt**
+- Nutzer: findet gut, dass Claude sich von alleine verbessert und von selbst Skills erstellt/repariert, um Fehler zu beheben.
+- Folge: So weitermachen — Fehler selbst finden, in Skills/Werkzeuge einbauen, pushen und kurz sagen, welcher Skill geändert wurde. dragonegg1 ist abgeschlossen (offen: nein).
+
 **2026-11-30 – Schwächen von dragonegg1 in den Werkzeugen behoben (Video NICHT neu gerendert)**
 - Warum: Übergabe-Liste („flacher Kontrast“, „kein Schnitt in den ersten 2 s“, „Drachen über dp() rahmen“). Regel: Werkzeuge verbessern statt neu rendern.
 - Folge: Kontrast kommt aus dem Licht (light_kit `rig.punch`, in setupStage Standard 0.45) und einem helleren Himmel im Hochformat (Tag-Oben-Farbe ≥ #6aa6ee). Gemessen: Spannweite +12 bis +27 pro Bild. Neues `contrast_check.py` (pro Szene, mit Grund) und `hook_check.py` laufen schon in `--preview`. `frameOn` rahmt Drachen automatisch nach Körper (7,8 m statt 18,9 m Abstand). Skills: hook-lab, auto-frame, mood-skies, story-video-studio.

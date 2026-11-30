@@ -15,5 +15,6 @@
 - Repo-Hinweis: Zum Testen im Browser `NOHUD=1 node shared/render.mjs <ep> 30 8,20,36` (Standbilder in `<ep>/stills/`, danach löschen). `npm install` in video-studio nötig.
 
 ## Als Nächstes
-- Rückmeldung des Nutzers zu dragonegg1 abwarten; Kritik → Skills verbessern, nicht neu rendern.
+- dragonegg1: Nutzer fand es „echt gut“ (abgeschlossen). Selbst-Verbesserung + eigene Skills ausdrücklich erwünscht.
+- Nächstes Video: Idee vom Nutzer holen (z. B. Drachen-Fortsetzung mit Otto + Nugget oder neue Geschichte).
 - Vor jedem neuen Skript nach Humor fragen (nein / ein bisschen / viel). Nutzer erinnern: claude.ai Plugins „Synchronisieren“.
