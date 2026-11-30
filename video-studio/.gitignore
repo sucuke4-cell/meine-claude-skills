@@ -18,4 +18,4 @@ episodes/*/encode.log
 episodes/*/rerender.log
 episodes/*/vo.log
 queue_runner.log
-episodes/*/build.log
+episodes/*/build*.log
