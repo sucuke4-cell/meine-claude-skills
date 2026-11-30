@@ -54,3 +54,7 @@ Long videos made far more views on the studied channel, and long-form YouTube pa
 
 ## Wording
 Titles and platform texts go through `human-speak` before upload. Keep the concrete hook and the number; remove AI phrasing (secret-insight framing, "Here's where it gets crazy", emoji on every line).
+
+## Cover lesson (dragonegg1, 2026-11-30)
+- A plain frame from the video made a weak cover. Better: a **cover-only layout** in scene.js (`if (window.COVER) { … }`) that stages the contrast of the story in ONE image (hero + small thing in front, the giant payoff behind, low wide angle, eyes glowing), rendered with `shared/tools_cover/cover_shot.mjs` (custom camera, no captions).
+- Text with `shared/tools_cover/thumbnail_free.mjs`: setup line at the top, payoff line at the very bottom, never over the face; one small joke tag (e.g. ← "lizard" pointing at the dragon).

@@ -240,6 +240,10 @@ window.renderAt = function (t) {
       C = { cam: v3(9, 4.5, 8).lerp(v3(10, 6, 11), (t - sc.start) / 3), look: v3(-2.5, 5.0, -8), fov: 55, raw: true }; kin = ['What', 'would', 'YOU', 'name', 'your', 'dragon?']; break; }
   }
   if (!C) C = { cam: v3(0, 5, 18), look: v3(0, 3, 0), fov: 55, raw: true };
+  if (window.COVER) { hideAll(); mood = 'golden'; lo = { t, grain: 0.02, ca: 0.2 }; kin = null;   /* cover layout: Otto + lizard jar in front, giant Nugget behind (thumbnail only) */
+    put(otto, 0.2, 2.2, 0.15, 0); jar.visible = true; act(otto, 'smug', { armRx: -2.0, armRz: 0.15, headX: -0.05 }, 0.2); grip(otto, jar, { kind: 'palm', hand: 'R', size: 2.4 });
+    show(GIANT); dragonMove(GIANT, 5.2, { mode: 'roar', k: 0.62, pos: v3(-0.6, 0, -9), yaw: 0.05 }); }
+  if (window.CAMOVR) C = window.CAMOVR(t, C, v3);   /* stills only: custom camera for covers */
   lens.set(lo); const r = T.finish(t, C, { mood, inside, night: 0, kin, kinT0: vs('question'), HL, shake, kinColors: ['#fff', '#fff', '#ffd24a', '#fff', '#fff', '#ff7a2a'] }); cut.update(t); return r;
 };
 window.__THREE = THREE; window.__scene = scene; window.DURATION = TL.duration; window.READY = true;
