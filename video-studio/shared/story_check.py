@@ -41,7 +41,7 @@ else: good(f"escalation beats: {esc}")
 if not re.search(r"\b(but|turns out|wasn't|weren't|never|actually|instead|realized|truth|the real|secret)\b", full.lower()): fix(1.5, "no twist/turn word — the best Shorts flip the meaning in the last third")
 else: good("has a turn")
 # 6 emotional payoff
-if not re.search(r"\b(hug|cried|tears|smiled|laughed|home|safe|loved|love|friend|sorry|together|forgave|thank)\b", full.lower()): fix(0.5, "no emotional payoff word — end on a feeling (relief, love, regret, pride)")
+if not re.search(r"\b(hug|cried|tears|smiled|laughed|home|safe|loved|love|friend|sorry|together|forgave|thank|afraid|shaking|froze|scream|alone|trust)\b", full.lower()): fix(0.5, "no emotional payoff word — end on a feeling (relief, love, regret, pride — or for horror: fear, distrust)")
 # 7 ending question
 last = texts[-1].strip()
 if not last.endswith('?'): fix(1.5, "last line is not a question to the viewer — end with one (drives comments)")

@@ -54,3 +54,13 @@ const day = counterCard({ t0: 0.2, dur: 2.2, text: 'NIGHT 7 · LANTERN 12' });
 - [ ] New characters and town per *series* (the user's rule). Inside one series the cast stays the same.
 
 Related: `story-idea-engine`, `story-doctor`, `character-bible`, `upload-launch`, `packaging-lab`, `compilation-maker` (a finished series = one long video).
+
+## Lessons from building 41 Aboard Part 1 (aboard1, 2026-11-30)
+- **Scaled sets:** the ferry is built in real metres inside a group scaled ×1.6. Use one helper `W(x, y, z)` that scales ALL three axes and applies the set's rotation. A block head sits at `4.6 × avatarScale` world units = `4.6 × scale / 1.6` local units. Camera heights that forget the scale end up above the heads ("same face" showed only caps).
+- **Captions sit at ~y 1200 px.** In close-ups, aim below the face (`cu(..., { ly: -0.6 … -0.7 })`) so the face stays above the caption.
+- **A coloured point light next to a small prop tints it** (the red display glow turned the clicker pink). Keep such glows ≤ 0.4.
+- **Phone/walkie talk pose:** `armLx: -1.45, armLz: 0.75` + `grip(..., { kind: 'palm', hand: 'L' })` and the close-up from `ang ≈ -0.15`. `armLx -2.0` lifts the hand above the head, out of frame.
+- **Info cards must end before the next close-up** of the same corner (the deck-plan card hid the clicker).
+- **Shape + ExtrudeGeometry rotated -90° on x:** shape y becomes -z, so draw the bow at negative y.
+- **Recurring prop with a number** (counter, clock, day board): one canvas texture per value, cached, swapped per frame (`digits(n)`). It stays deterministic and needs no redraw.
+- Horror endings may end on fear/distrust instead of a warm payoff (story_check.py now accepts afraid/alone/trust/…).
