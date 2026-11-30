@@ -100,4 +100,5 @@ export function dragonMove(dr, t, o = {}) { const R = rig(dr), u = R.u, mode = o
   if (o.look) { dr.updateMatrixWorld(true); const hp = new THREE.Vector3(); u.head.getWorldPosition(hp); const d = o.look.clone().sub(hp); const inv = dr.quaternion.clone().invert(); d.applyQuaternion(inv);
     const yaw = cl(Math.atan2(d.x, d.z), -1.2, 1.2), pitch = cl(-Math.atan2(d.y, Math.hypot(d.x, d.z)), -0.6, 0.6); neck(R, pitch * 0.6, yaw * 1.0); u.hj.rotation.y += yaw * 0.3; }
   if (o.pos) dr.position.add(off.applyAxisAngle(new THREE.Vector3(0, 1, 0), dr.rotation.y));
+  dr.updateMatrixWorld(true);   // dragonegg1 lesson: props/cameras read head/jaw world positions right after this call
 }

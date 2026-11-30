@@ -46,7 +46,7 @@ const roofDragons = [];
 HOUSES.forEach(([x, w, r, dt], i) => { const h = S12(timberHouse({ w: 6.5, d: 5, wall: w, roof: r, seed: 300 + i, lit: 0.7 })); h.position.set(x, 0, -14); scene.add(h); houses.push(h);
   if (dt) { const d = westernDragon({ ...DRAGON_TYPES[dt], scale: 0.38, seed: i }); d.userData.update(0.3, v3(x + 1.0, h.userData.height * 1.2 + 0.1, -14 - 0.6), 0.6 + i * 0.4); scene.add(d); rimShade(d); roofDragons.push(d); } });
 const ottoHouse = houses[1]; const roofParts = []; ottoHouse.updateMatrixWorld(true); ottoHouse.traverse(o => { if (o.isMesh) { const p = new THREE.Vector3(); o.getWorldPosition(p); if (p.y > 3.6) roofParts.push(o); } });
-[[-10, 0xe8c8b0, 0x6a3a2a], [6, 0xc8d8e8, 0x2a4a6a], [20, 0xf0e8c8, 0x7a4a2a]].forEach(([x, w, r], i) => { const h = S12(timberHouse({ w: 6.5, d: 5, wall: w, roof: r, seed: 320 + i, lit: 0.6 })); h.position.set(x, 0, 27); h.rotation.y = Math.PI; scene.add(h); });
+[[-10, 0xe8c8b0, 0x6a3a2a], [6, 0xc8d8e8, 0x2a4a6a], [20, 0xf0e8c8, 0x7a4a2a]].forEach(([x, w, r], i) => { const h = S12(timberHouse({ w: 6.5, d: 5, wall: w, roof: r, seed: 320 + i, lit: 0.6 })); h.position.set(x, 0, 46); h.rotation.y = Math.PI; scene.add(h); });
 const stable = (x) => { const g = new THREE.Group(); const wood = new THREE.MeshStandardMaterial({ map: TEX.planks(0x7a5030, 4), roughness: 0.8 });
   for (const sx of [-1.8, 1.8]) for (const sz of [-1.2, 1.2]) { const p = new THREE.Mesh(new THREE.BoxGeometry(0.2, 3.2, 0.2), wood); p.position.set(sx, 1.6, sz); g.add(p); }
   const roof = new THREE.Mesh(new THREE.BoxGeometry(4.2, 0.15, 3.0), wood); roof.position.y = 3.25; roof.rotation.x = 0.12; g.add(roof); const hay = haystack(0.9); hay.position.set(-0.9, 0, -0.6); g.add(hay);
@@ -56,7 +56,7 @@ const ottoSign = signboard('OTTO', '#f6d890', 1.4); ottoSign.scale.setScalar(1.2
 const street = new THREE.Mesh(new THREE.PlaneGeometry(80, 14), texMat(TEX.cobble(0x9a9080, 5), 12, 2.2)); street.rotation.x = -Math.PI / 2; street.position.set(0, 0.02, 2); scene.add(street);
 scene.add(grassTufts(500, { x0: -32, x1: 32, z0: -9.6, z1: -8.2 }, { flowers: 0.2, seed: 41 }));
 for (const x of [-18, -6, 6, 18]) { const l = lantern({ h: 3.4 }); l.scale.setScalar(1.6); l.position.set(x, 0, -4.8); scene.add(l); }
-const raceSign = signboard('GREAT DRAGON RACE', '#ffd24a', 4.2); raceSign.scale.setScalar(1.4); raceSign.position.set(0, 7.2, 4.5); scene.add(raceSign);
+const raceSign = signboard('GREAT DRAGON RACE', '#ffd24a', 4.2); raceSign.scale.setScalar(1.4); raceSign.position.set(0, 8.6, -9.9); scene.add(raceSign);
 const finish = signboard('FINISH', '#ffffff', 3.0); finish.scale.setScalar(1.6); finish.position.set(0, 16, -30); scene.add(finish);
 const streetLife = [bunting(v3(-14, 6.5, -5), v3(14, 6.5, -5), { count: 22, sag: 0.9 }), bunting(v3(-12, 8.5, 4.5), v3(12, 8.5, 4.5), { count: 22, sag: 0.6, colors: [0xffd24a, 0xd83a2a] }), smoke(houses[0].localToWorld(houses[0].userData.chimneyTop.clone()), { height: 6 }), birds(6, v3(0, 30, -30), 26, 4), leaves(30, { x0: -14, x1: 14, y0: 0.3, y1: 6, z0: -10, z1: 6 }, undefined, 9)];
 streetLife.forEach(o => scene.add(o));
@@ -141,7 +141,7 @@ window.renderAt = function (t) {
       const cutT = vs('hook') + 2.75; if (t < cutT) { kids.forEach((k, i) => { const x = -3 + i * 2, z = 1 + (i % 2) * 0.6; put(k, x, z, 0.2 - i * 0.1, 0); act(k, i % 2 ? 'beam' : 'laugh', mix(life(k, i + 1), { armLx: -1.0, armRx: -1.0 }), 0.8);
           const e = kidEggs[i], b = babies[i], hatch = clamp((t - 0.1 - i * 0.35) / 1.2); e.visible = true; e.position.set(x, 0, z + 0.9); e.userData.update(t, Math.min(1, hatch * 1.2));
           if (hatch > 0.85) { b.visible = true; dragonMove(b, t, { mode: 'happy', pos: v3(x + 0.3, 0, z + 1.1), yaw: 0.2 }); } });
-        C = frameOn([kids[1], kids[2], kidEggs[1], kidEggs[2]], { dir: 0.15, elev: 0.18, fov: 50, pad: 1.25 }); C.cam.lerp(C.look, 0.12 * t / cutT); T.S('pop', 'POP!', v3(-1, 1.6, 2.4), 0.55, { dur: 0.7, size: 76, color: '#ffd24a' }); }
+        C = frameOn([...pts(kids[1]), ...pts(kids[2]), kidEggs[1].position, kidEggs[2].position], { dir: 0.15, elev: 0.12, fov: 50, pad: 1.12 }); C.cam.lerp(C.look, 0.12 * t / cutT); T.S('pop', 'POP!', v3(-1, 1.6, 2.4), 0.55, { dur: 0.7, size: 76, color: '#ffd24a' }); }
       else { put(otto, 0, 1.0, 0, 0); jar.visible = true; act(otto, 'flat', mix(life(otto, 3), { armRx: -1.4, armRz: 0.2 }), 0.4); grip(otto, jar, { kind: 'palm', hand: 'R', size: 1.7 }); jar.userData.lizard.rotation.y = 0.6;
         C = frameOn([headP(otto), jar], { dir: 0.0, elev: 0.05, fov: 40, pad: 1.9 }); lo.focusOn = headP(otto); T.S('liz', '🦎', null, cutT + 0.2, { x: 800, y: 560, dur: 1.4, size: 110, rot: 10 }); }
       break; }
@@ -173,19 +173,19 @@ window.renderAt = function (t) {
       if (t < vs('tripped') + 0.7) { const u = clamp((t - vs('forest')) / (vs('tripped') + 0.7 - vs('forest'))), z = lerp(9, 1.2, u); put(otto, FX + 0.3, z, Math.PI, 0); act(otto, 'worried', mix(walk(u * 9, 0.9), lookAt(otto, F(0, 2, -6))), 0.6);
         C = t < vs('tripped') ? { cam: F(4.5, 2.6, z + 6.5), look: F(0, 1.8, z - 2), fov: 52, raw: true } : frameOn([...pts(otto), egg], { dir: 0.9, elev: 0.1, fov: 48 }); }
       else { const fall = E.out(clamp((t - vs('tripped') - 0.7) / 0.35)); put(otto, FX + 0.3, 1.2 - fall * 0.9, Math.PI, 0.05); otto.rotation.x = -fall * 1.35; act(otto, t > vs('rocks') - 0.1 ? 'surprise' : 'scared', { headX: fall * 0.9, armLx: -2.6 * fall, armRx: -2.6 * fall }, 0.3);
-        C = t < vs('rocks') - 0.1 ? { cam: F(3.0, 1.2, 2.2).add(T.T > 0 ? v3(0, 0, 0) : v3()), look: F(0.4, 0.4, -0.2), fov: 46, raw: true } : { cam: F(0.9, 0.55, 1.4), look: F(0.5, 0.45, -1.0), fov: 42, raw: true };
+        C = frameOn([headP(otto), otto.position, egg.position.clone().add(v3(0, 0.6, 0))], { dir: t < vs('rocks') - 0.1 ? 1.3 : 1.0, elev: 0.12, fov: 44, pad: t < vs('rocks') - 0.1 ? 1.5 : 1.25 });
         if (t > vs('rocks') - 0.1) { lo.focusOn = egg.position.clone().add(v3(0, 0.4, 0)); lo.aperture = 0.005; } if (t > vs('tripped') + 1.0 && t < vs('tripped') + 1.4) shake = v3(Math.sin(t * 60), Math.cos(t * 50), 0).multiplyScalar(0.05); }
       break; }
     case 5: { // it wasn't a rock: crack → hatch → tiny dragon sneezes, Otto's sock on fire → "I'm calling you Nugget."
       mood = 'whisper'; const crack = clamp((t - vs('notrock')) / 1.0); egg.visible = true; egg.userData.update(t, crack); eggLight.intensity = 3 + crack * 4;
-      const baby = nug[0], hatched = t > vs('notrock') + 1.0; put(otto, FX + 0.3, 0.6, Math.PI + 0.3, 0); otto.rotation.x = 0;
+      const baby = nug[0], hatched = t > vs('notrock') + 1.0; put(otto, FX + 0.3, 0.6, t > vs('nugget') - 0.5 ? 0.35 : Math.PI + 0.3, 0); otto.rotation.x = 0;
       const sneezeT = vs('smallest') + 2.0, burning = t > sneezeT + 0.35 && t < vs('nugget') - 0.2;
       act(otto, t > vs('nugget') - 0.2 ? 'beam' : burning ? 'scared' : 'surprise', mix(life(otto, 3), burning ? { hipY: Math.abs(Math.sin(t * 12)) * 0.25, legR: -0.9, armLz: -0.6, armRz: 0.6 } : { bodyX: 0.35, armLx: -0.8, armRx: -0.8 }, t > vs('nugget') - 0.2 ? talkBeats(t, VO.nugget) : {}), 0.6);
       if (hatched) { baby.visible = true; dragonMove(baby, t, { mode: t > sneezeT - 1.2 && t < sneezeT + 0.6 ? 'sneeze' : t > vs('nugget') ? 'happy' : 'curious', k: (t - sneezeT + 1.2) / 1.8, pos: F(0.6, 0, -1.0), yaw: 0.2, look: headP(otto) }); }
       if (burning) { sockFire.visible = true; sockFire.scale.setScalar(1); sockFire.position.copy(otto.position).add(v3(0.15, 0.25 + Math.abs(Math.sin(t * 12)) * 0.25 * 0.4, 0.1)); sockFire.userData.update(t); T.S('sock', 'OW OW OW', headP(otto), sneezeT + 0.4, { dur: 1.2, size: 64, color: '#ff7a2a' }); }
       if (t < vs('smallest')) C = { cam: F(1.6, 0.9, 1.6), look: F(0.6, 0.45, -1.1), fov: 42, raw: true };
       else if (t < sneezeT + 0.3) { C = frameOn([baby.visible ? baby : egg, egg], { dir: 0.3, elev: 0.2, fov: 40, pad: 1.8 }); lo.focusOn = egg.position.clone().add(v3(0, 0.3, 0)); }
-      else C = frameOn([...pts(otto), baby], { dir: -0.5, elev: 0.15, fov: 48, pad: 1.2 });
+      else C = frameOn([...pts(otto), baby.position, baby.position.clone().add(v3(0, 0.6, 0))], { dir: t > vs('nugget') - 0.5 ? 0.25 : 1.25, elev: 0.15, fov: 46, pad: 1.2 });
       T.S('crack', 'CRACK', egg.position.clone().add(v3(0, 1.0, 0)), vs('notrock') + 0.2, { dur: 0.8, size: 72 });
       break; }
     case 6: { // growth montage: ate breakfast / homework / fence · DAY 3 bed · DAY 10 house · DAY 30 roof gave up
@@ -194,9 +194,9 @@ window.renderAt = function (t) {
         item.visible = true; const head = d.userData.head.getWorldPosition(v3(0, 0, 0)); item.position.copy(head).add(v3(0.2, -0.25, 0.35)); item.rotation.set(k === 1 ? -1.2 : 0, 0.4, 0); item.scale.setScalar(k === 2 ? 0.5 : 1);
         C = frameOn([d, item], { dir: 0.5, elev: 0.1, fov: 46, pad: 1.3 }); T.S('eat' + k, ['BREAKFAST', 'HOMEWORK', 'THE FENCE'][Math.max(0, Math.min(2, k))], null, a + k * w + 0.1, { x: 540, y: 400, dur: w - 0.15, size: 72, color: k === 2 ? '#ff4a3a' : '#ffd24a' }); }
       else if (t < vs('day10') - 0.08) { inside = true; mood = 'bright'; const d = nug[2]; show(d); dragonMove(d, t, { mode: 'sleep', pos: BED.clone().add(v3(0, 0.55, 0.2)), yaw: 0.0 }); put(otto, KX + 1.2, 0.8, -0.4, 0); act(otto, 'sleepy', mix(life(otto, 3), { headZ: 0.25 }), 0.3);
-        C = { cam: v3(KX + 1.4, 3.6, 5.6), look: v3(KX - 1.0, 1.1, -2.2), fov: 50, raw: true }; T.S('d3', 'DAY 3', null, vs('day3') + 0.05, { x: 540, y: 330, dur: 1.7, size: 110, color: '#ffd24a', rot: 0 }); }
+        C = frameOn([d, ...pts(otto)], { dir: 0.35, elev: 0.25, fov: 50, pad: 1.1 }); T.S('d3', 'DAY 3', null, vs('day3') + 0.05, { x: 540, y: 330, dur: 1.7, size: 110, color: '#ffd24a', rot: 0 }); }
       else if (t < vs('day30') - 0.08) { const d = nug[3]; show(d); dragonMove(d, t, { mode: 'curious', pos: v3(1.8, 0, -7.5), yaw: 0.2 }); put(otto, -1.6, -5.0, 0.4, 0); act(otto, 'worried', mix(life(otto, 3, 'nervous'), lookAt(otto, d.userData.head.getWorldPosition(v3(0, 0, 0)))), 0.5);
-        C = frameOn([d, ...pts(otto), ottoSign], { dir: 0.1, elev: 0.12, fov: 52, pad: 1.15 }); T.S('d10', 'DAY 10', null, vs('day10') + 0.05, { x: 540, y: 330, dur: 1.7, size: 110, color: '#ffd24a', rot: 0 }); }
+        C = frameOn([d, ...pts(otto)], { dir: 0.4, elev: 0.2, fov: 52, pad: 1.15 }); T.S('d10', 'DAY 10', null, vs('day10') + 0.05, { x: 540, y: 330, dur: 1.7, size: 110, color: '#ffd24a', rot: 0 }); }
       else { const d = GIANT; show(d); const crash = t > vs('day30') + 0.55; dragonMove(d, t, { mode: 'idle', pos: v3(0, crash ? 0.5 : 7.4, -14.5), yaw: 0.3 }); if (crash) roofParts.forEach(m => m.visible = false);
         put(otto, 3.0, -4.6, -0.3, 0); act(otto, 'scared', mix(reactTo(t, vs('day30') + 0.6, 'startle')), 0.5);
         C = frameOn([d, ottoHouse], { dir: 0.15, elev: 0.15, fov: 55, pad: 1.1 }); if (crash && t < vs('day30') + 1.1) shake = v3(Math.sin(t * 60), Math.cos(t * 53), 0).multiplyScalar(0.25);
