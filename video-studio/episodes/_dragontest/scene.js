@@ -1,19 +1,27 @@
+// dragon line-up + growth sequence for the user's dragon-story plan (stills only)
 const TL = await (await fetch('./timeline.json')).json();
 import * as THREE from 'three';
 import { v3, makeSky } from '../../shared/world_kit.js';
-import { westernDragon, dragonKin } from '../../shared/creature_kit.js';
+import { westernDragon, dragonKin, lungDragon, dragonEgg, DRAGON_TYPES } from '../../shared/creature_kit.js';
+import { makeBlockAvatar } from '../../shared/avatars_block.js';
 import { setupStage, storyTools } from '../../shared/story_kit.js';
-const stage = await setupStage(TL); const { scene } = stage; const sky = makeSky(0x5a5e66, 0x8a8e96, 2600); scene.add(sky); stage.sky = sky;
-const fl = new THREE.Mesh(new THREE.PlaneGeometry(80, 80), new THREE.MeshStandardMaterial({ color: 0x6a6e74 })); fl.rotation.x = -Math.PI / 2; scene.add(fl);
-const dr = westernDragon({ scale: 1 }); scene.add(dr); const kin = dragonKin({ scale: 1, sword: true }); scene.add(kin);
+import { applyBlock } from '../../shared/motion_kit.js';
+const stage = await setupStage(TL); const { scene } = stage; const sky = makeSky(0x6a7a90, 0xc8ccd4, 2600); scene.add(sky); stage.sky = sky;
+const fl = new THREE.Mesh(new THREE.PlaneGeometry(3000, 3000), new THREE.MeshStandardMaterial({ color: 0x6a705e })); fl.rotation.x = -Math.PI / 2; fl.position.x = 200; scene.add(fl);
 const T = storyTools(stage, TL, {});
-// 0-3: dragon (3/4 front, side, front, roar)   4-6: kin (front, 3/4, side)
-const ROCK = new THREE.MeshStandardMaterial({ color: 0x5a5650, flatShading: true, roughness: 0.95 }); for (let i = 0; i < 14; i++) { const r = new THREE.Mesh(new THREE.IcosahedronGeometry(0.6 + (i * 37 % 10) / 6, 0), ROCK); r.position.set(-14 + i * 2.1, 0.2, -9 - (i * 13 % 5)); r.scale.y = 0.6; scene.add(r); }
-window.renderAt = function (t) { if (t > 8) { T.begin(t); dr.visible = kin.visible = true; dr.userData.update(0.6, v3(-1.6, 0, -1.5), 0.5, 0, 'roar'); dr.scale.setScalar(1.5);
-    kin.userData.update(0.6, v3(2.4, 0, 2.2), -0.35, 0, 'stand', 1, { armR: -0.4, elbowR: -1.3, armL: 0.2 }); kin.scale.setScalar(1.15);
-    return T.finish(t, { cam: v3(1.8, 3.2, 12.5), look: v3(0.6, 3.0, -0.5), fov: 55, raw: true }, { mood: 'golden' }); }
-  dr.scale.setScalar(1); kin.scale.setScalar(1); T.begin(t); const i = Math.round(t); dr.visible = i < 4; kin.visible = i >= 4;
-  dr.userData.update(0.6, v3(0, 0, 0), 0, 0, i === 3 ? 'roar' : 'stand'); kin.userData.update(0.6, v3(0, 0, 0), 0, 0, 'stand', 1, { armR: -0.5, elbowR: -1.2 });
-  const a = [0.75, 1.57, 0.05, 0.6, 0.15, 0.7, 1.57][i], d = i < 4 ? 9 : 7.2, ly = i < 4 ? 2.4 : 1.55;
-  const C = { cam: v3(Math.sin(a) * d, ly + 0.8, Math.cos(a) * d), look: v3(0, ly, i < 4 ? -0.3 : 0), fov: i < 4 ? 50 : 42, raw: true }; return T.finish(t, C, { mood: 'bright' }); };
-window.__scene = scene; window.DURATION = 10; window.READY = true;
+const X = i => i * 40, items = [];   // one subject per slot; camera per slot: [subject, centre height, distance, yaw of camera]
+const add = (o, i, yaw, h, d, upd, lz = 0) => { o.position.set(X(i), 0, 0); scene.add(o); items[i] = { o, h, d, yaw, upd, lz }; };
+['fire', 'frost', 'forest', 'storm', 'sand', 'shadow'].forEach((k, i) => { const dr = westernDragon({ ...DRAGON_TYPES[k], scale: 0.9, seed: i }); add(dr, i, 0.8, 2.3, 10.5, t => dr.userData.update(t, null, 0, 0, i % 2 ? 'roar' : 'stand')); });
+const wyv = westernDragon({ ...DRAGON_TYPES.forest, wyvern: true, scale: 0.9, seed: 9 }); add(wyv, 6, 0.8, 2.3, 10.5, t => wyv.userData.update(t, null, 0));
+const lung = lungDragon({ scale: 0.9 }); add(lung, 7, 0.95, 2.4, 6.5, t => lung.userData.update(t, null, 0), 0.2); lung.userData.update(0.5, null, 0);
+const kin = dragonKin({ scale: 1, sword: true }); add(kin, 8, 0.5, 1.6, 5.2, t => kin.userData.update(t, null, 0, 0, 'guard'));
+[0, 0.55, 1].forEach((c, k) => { const e = dragonEgg({ scale: 1.2, seed: 3 }); add(e, 9 + k, 0.4, 0.8, 3.4, t => e.userData.update(t, c)); });
+const baby = westernDragon({ ...DRAGON_TYPES.fire, age: 0, scale: 0.17 }); baby.position.set(X(11) + 0.75, 0, 0.5); baby.rotation.y = 0.2; scene.add(baby);
+const young = westernDragon({ ...DRAGON_TYPES.fire, age: 0.5, scale: 0.8 }); add(young, 12, 0.8, 2.0, 9, t => young.userData.update(t, null, 0));
+const giant = westernDragon({ ...DRAGON_TYPES.fire, age: 1, scale: 2.2, saddle: true }); add(giant, 13, 1.25, 5.0, 19, t => giant.userData.update(t, null, 0, 0, 'roar'));
+const rider = makeBlockAvatar({ seed: 11, scale: 0.42 / 2.2, skin: 0xf0c8a0, shirt: 'jacket', color: 0x3a6ab0, sleeve: 0x3a6ab0, pants: 0x3a3a3a, hair: { style: 'swoop', color: 0x4a2a1a }, face: {} });
+giant.userData.seat.add(rider); applyBlock(rider, { legL: -1.5, legR: -1.5, armLx: -1.0, armRx: -1.0 }); rider.position.y = -2.0 * rider.scale.x;
+window.renderAt = function (t) { T.begin(t); const i = Math.round(t), it = items[i]; it.upd(0.6);
+  const c = v3(X(i), it.h, it.lz || 0); const C = { cam: c.clone().add(v3(Math.sin(it.yaw) * it.d, it.d * 0.22, Math.cos(it.yaw) * it.d)), look: c, fov: 50, raw: true };
+  return T.finish(t, C, { mood: 'golden' }); };
+window.__scene = scene; window.DURATION = 20; window.READY = true;

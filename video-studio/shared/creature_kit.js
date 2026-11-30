@@ -329,9 +329,9 @@ const lowp = (r, m, p, x = 0, y = 0, z = 0, sx = 1, sy = 1, sz = 1, det = 1) => 
 const seg = (p, len, r1, r2, m, sides = 6) => { const c = new THREE.Mesh(new THREE.CylinderGeometry(r1, r2, len, sides), m); c.position.y = -len / 2; p.add(c); return c; };
 const cone = (p, r, h, m, x, y, z, rx = 0, ry = 0, rz = 0, sides = 5, flat = 1) => { const c = new THREE.Mesh(new THREE.ConeGeometry(r, h, sides), m); c.position.set(x, y, z); c.rotation.set(rx, ry, rz); c.scale.z = flat; p.add(c); return c; };
 function dragonMats(o) { return { skin: flatM(o.color ?? 0xa8302c), plate: flatM(o.belly ?? 0xd8c39a), horn: flatM(o.horn ?? 0xe6d8b8, { roughness: 0.45 }), claw: flatM(0x1c1616, { roughness: 0.4 }),
-  wing: flatM(o.wing ?? 0xcdb38a, { side: THREE.DoubleSide, roughness: 0.75 }), eye: new THREE.MeshStandardMaterial({ color: o.eyes ?? 0x40e0ff, emissive: o.eyes ?? 0x40e0ff, emissiveIntensity: 1.6 }), dark: flatM(0x2a0a0a) }; }
+  wing: flatM(o.wing ?? 0xcdb38a, { side: THREE.DoubleSide, roughness: 0.75 }), frill: flatM(o.frill ?? o.wing ?? 0xd8c39a, { side: THREE.DoubleSide, roughness: 0.75 }), eye: new THREE.MeshStandardMaterial({ color: o.eyes ?? 0x40e0ff, emissive: o.eyes ?? 0x40e0ff, emissiveIntensity: 1.6 }), dark: flatM(0x2a0a0a) }; }
 // head: local +z = snout, +y = up; ~1.2 long at hs = 1
-function dragonHead(p, m, hs = 1) { const head = grp(p); const H = grp(head); H.scale.setScalar(hs);
+function dragonHead(p, m, hs = 1, ho = {}) { const head = grp(p); const H = grp(head); H.scale.setScalar(hs);
   lowp(0.32, m.skin, H, 0, 0.05, 0, 1.0, 0.85, 1.2);                                                                  // skull
   const sn = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.21, 0.78, 6), m.skin); sn.rotation.x = Math.PI / 2; sn.position.set(0, 0.0, 0.48); sn.scale.set(1.15, 1, 0.72); H.add(sn);   // snout (wedge)
   for (const s of [-1, 1]) { lowp(0.03, m.dark, H, s * 0.07, 0.07, 0.84, 1, 0.7, 1, 0);                               // nostrils
@@ -344,7 +344,13 @@ function dragonHead(p, m, hs = 1) { const head = grp(p); const H = grp(head); H.
     cone(hp, 0.02, 0.12, m.horn, 0, 0.05, 0, 0, 0, 0, 4);
     for (let k = 0; k < 2; k++) cone(H, 0.04, 0.32 - k * 0.08, m.horn, s * (0.24 + k * 0.03), 0.02 - k * 0.14, -0.2 - k * 0.04, -1.9, 0, s * -0.5, 4);   // cheek horns
   }
-  for (let i = 0; i < 9; i++) { const a = -1.75 + i * (3.5 / 8); const f = grp(H, 0, 0.02, -0.22); f.rotation.z = a; cone(f, 0.07, 0.5 - Math.abs(i - 4) * 0.03, m.plate, 0, 0.3, -0.12, -0.7, 0, 0, 4, 0.35); }   // cream frill fan
+  if (ho.frill !== false) { const tips = [], ctr = new THREE.Vector3(0, 0.02, -0.3), Z = new THREE.Vector3(0, 0, 1), n = ho.frillSpines ?? 9;   // webbed frill: spines + membrane between them
+    for (let i = 0; i < n; i++) { const a = -1.75 + i * (3.5 / (n - 1)), h = (ho.frillSize ?? 0.55) - Math.abs(i - (n - 1) / 2) * 0.035; const f = grp(H, 0, 0.02, -0.22); f.rotation.z = a; cone(f, 0.035, h, m.horn, 0, 0.3, -0.12, -0.7, 0, 0, 4, 0.5);
+      tips.push(new THREE.Vector3(0, 0.3 + 0.765 * h / 2, -0.12 - 0.644 * h / 2).applyAxisAngle(Z, a).add(new THREE.Vector3(0, 0.02, -0.22))); }
+    const tri = []; for (let i = 0; i < tips.length - 1; i++) { const mid = tips[i].clone().lerp(tips[i + 1], 0.5).lerp(ctr, 0.28); tri.push(ctr, tips[i], mid, ctr, mid, tips[i + 1]); }
+    const fg = new THREE.BufferGeometry().setFromPoints(tri); fg.computeVertexNormals(); H.add(new THREE.Mesh(fg, m.frill || m.plate)); }
+  if (ho.whiskers) for (const s of [-1, 1]) { const c = new THREE.CatmullRomCurve3([[s * 0.1, -0.02, 0.8], [s * 0.4, -0.05, 0.75], [s * 0.75, -0.25, 0.5], [s * 0.95, -0.55, 0.2]].map(v => new THREE.Vector3(...v)));
+    H.add(new THREE.Mesh(new THREE.TubeGeometry(c, 16, 0.018, 5), m.horn)); }
   const jaw = grp(H, 0, -0.12, 0.08); const jm = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.16, 0.7, 5), m.skin); jm.rotation.x = Math.PI / 2; jm.position.set(0, -0.03, 0.36); jm.scale.set(1.15, 1, 0.6); jaw.add(jm);
   const jp = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.03, 0.55), m.plate); jp.position.set(0, -0.08, 0.34); jaw.add(jp);
   for (const s of [-1, 1]) for (let i = 0; i < 4; i++) cone(jaw, 0.02, 0.07, m.horn, s * (0.1 - i * 0.008), 0.03, 0.64 - i * 0.13, 0, 0, 0, 4);
@@ -371,36 +377,42 @@ function dragonTail(p, m, n, len, r0, o = {}) { const tj = []; let par = p;
   return tj; }
 const ground = (g, root) => { g.updateMatrixWorld(true); const b = new THREE.Box3().setFromObject(root); root.position.y -= b.min.y - g.position.y; };
 
-export function westernDragon(o = {}) { const S = o.scale ?? 1, g = new THREE.Group(), m = dragonMats(o), seed = o.seed ?? 4;
+export function westernDragon(o = {}) { const S = o.scale ?? 1, g = new THREE.Group(), m = dragonMats(o), seed = o.seed ?? 4, age = o.age ?? 1, wyv = !!o.wyvern;
   const root = grp(g); root.scale.setScalar(S); const body = grp(root, 0, 1.55, 0);
   lowp(0.75, m.skin, body, 0, 0.1, 0.55, 0.85, 0.92, 1.05); lowp(0.66, m.skin, body, 0, 0, -0.35, 0.82, 0.85, 1.1); lowp(0.58, m.skin, body, 0, 0.05, -1.1, 0.85, 0.85, 0.95);
   for (let i = 0; i < 8; i++) { const pl = new THREE.Mesh(new THREE.BoxGeometry(0.62 - Math.abs(i - 3) * 0.04, 0.06, 0.34), m.plate); pl.position.set(0, -0.62 + Math.abs(i - 3.5) * 0.03, 1.05 - i * 0.28); pl.rotation.x = 0.12; body.add(pl); }
   for (let i = 0; i < 9; i++) cone(body, 0.07, 0.3, i % 2 ? m.plate : m.skin, 0, 0.78 - Math.abs(i - 3) * 0.03, 0.9 - i * 0.27, -0.6, 0, 0, 4, 0.45);   // dorsal spikes
   // neck (S-curve) with front plates + side frill spikes
   const nb = grp(body, 0, 0.35, 1.0); nb.rotation.x = 0.6; const neck = []; let par = nb;
-  for (let i = 0; i < 6; i++) { const j = grp(par, 0, i ? 0.34 : 0, 0); j.rotation.x = [0, -0.06, -0.12, -0.16, -0.14, -0.02][i]; const r = 0.36 - i * 0.03; lowp(r, m.skin, j, 0, 0.17, 0, 0.95, 1.15, 1.0);
+  const nL = 0.34 * (0.45 + 0.55 * age); for (let i = 0; i < 6; i++) { const j = grp(par, 0, i ? nL : 0, 0); j.rotation.x = [0, -0.06, -0.12, -0.16, -0.14, -0.02][i]; const r = 0.36 - i * 0.03; lowp(r, m.skin, j, 0, 0.17, 0, 0.95, 1.15, 1.0);
     const pl = new THREE.Mesh(new THREE.BoxGeometry(r * 1.1, 0.3, 0.05), m.plate); pl.position.set(0, 0.17, r * 0.9); j.add(pl);
     cone(j, 0.05, 0.26, m.skin, 0, 0.17, -r * 0.95, -1.9, 0, 0, 4, 0.45); for (const s of [-1, 1]) cone(j, 0.05, 0.34 - i * 0.03, m.plate, s * r * 0.9, 0.2, -r * 0.3, -1.8, 0, s * -0.6, 4, 0.35); neck.push(j); par = j; }
-  const hj = grp(par, 0, 0.34, 0); hj.rotation.x = 0.0; const head = dragonHead(hj, m, 1.35 * (o.headScale ?? 1)); head.position.z = 0.1;
+  const hj = grp(par, 0, nL, 0); hj.rotation.x = 0.0; const head = dragonHead(hj, m, 1.35 * (o.headScale ?? 1) * (1 + (1 - age) * 0.7), { frillSize: 0.55 * (0.5 + 0.5 * age), whiskers: o.whiskers }); head.position.z = 0.1;
   // legs
   const leg = (x, y, z, hind, side) => { const hip = grp(body, x, y, z); const r0 = hind ? 0.3 : 0.22;
-    lowp(r0 * 1.35, m.skin, hip, 0, -0.1, 0, 0.9, 1.3, 1.1); const th = grp(hip); seg(th, hind ? 0.75 : 0.65, r0, r0 * 0.75, m.skin); const kn = grp(th, 0, hind ? -0.75 : -0.65, 0);
-    seg(kn, hind ? 0.6 : 0.55, r0 * 0.7, r0 * 0.5, m.skin); const an = grp(kn, 0, hind ? -0.6 : -0.55, 0); seg(an, hind ? 0.42 : 0.18, r0 * 0.45, r0 * 0.4, m.skin); const ft = grp(an, 0, hind ? -0.42 : -0.18, 0);
+    lowp(r0 * 1.35, m.skin, hip, 0, -0.1, 0, 0.9, 1.3, 1.1); const th = grp(hip); seg(th, hind ? 0.75 : 0.65, r0, r0 * 0.75, m.skin); lowp(r0 * 1.05, m.skin, th, 0, -0.3, 0.02, 1, 1.7, 1.15);   /* muscle */ const kn = grp(th, 0, hind ? -0.75 : -0.65, 0);
+    seg(kn, hind ? 0.6 : 0.55, r0 * 0.7, r0 * 0.5, m.skin); lowp(r0 * 0.7, m.skin, kn, 0, -0.18, -0.04, 1, 1.6, 1.1); const an = grp(kn, 0, hind ? -0.6 : -0.55, 0); seg(an, hind ? 0.42 : 0.18, r0 * 0.45, r0 * 0.4, m.skin); const ft = grp(an, 0, hind ? -0.42 : -0.18, 0);
     const foot = new THREE.Mesh(new THREE.BoxGeometry(r0 * 1.4, 0.1, r0 * 1.6), m.skin); foot.position.set(0, -0.02, r0 * 0.5); ft.add(foot);
     for (const c of [-1, 0, 1]) cone(ft, 0.035, 0.18, m.claw, c * r0 * 0.45, -0.03, r0 * 1.35, Math.PI / 2 + 0.3, 0, 0, 4);
     if (hind) { th.rotation.x = 0.55; kn.rotation.x = -1.15; an.rotation.x = 0.75; ft.rotation.x = -0.15; } else { th.rotation.x = -0.2; kn.rotation.x = 0.25; an.rotation.x = 0.0; ft.rotation.x = -0.05; }
     return { th, kn, an, ft, base: [th.rotation.x, kn.rotation.x, an.rotation.x] }; };
-  const legs = [leg(-0.42, -0.25, 0.75, false), leg(0.42, -0.25, 0.75, false), leg(-0.48, -0.05, -1.1, true), leg(0.48, -0.05, -1.1, true)];
-  const wings = [-1, 1].map(s => { const w = dragonWing(body, m, s, (o.wingScale ?? 1) * 1.15); w.position.set(s * 0.42, 0.62, 0.55); return w; });
+  const legs = wyv ? [leg(-0.5, -0.05, -0.6, true), leg(0.5, -0.05, -0.6, true)] : [leg(-0.42, -0.25, 0.75, false), leg(0.42, -0.25, 0.75, false), leg(-0.48, -0.05, -1.1, true), leg(0.48, -0.05, -1.1, true)];
+  if (wyv) body.rotation.x = -0.3;   // wyvern: two legs, body tilted up, the wings are its arms
+  const wings = [-1, 1].map(s => { const w = dragonWing(body, m, s, (o.wingScale ?? 1) * 1.15 * (0.45 + 0.55 * age)); w.position.set(s * 0.42, 0.62, 0.55); return w; });
+  if (o.crystals) for (let i = 0; i < 7; i++) { const c = new THREE.Mesh(new THREE.OctahedronGeometry(0.12 + (i % 3) * 0.05, 0), new THREE.MeshStandardMaterial({ color: o.crystals, emissive: o.crystals, emissiveIntensity: 0.8, flatShading: true, roughness: 0.2 })); c.scale.y = 2.2; c.position.set((i % 2 ? 1 : -1) * 0.15, 0.8, 0.8 - i * 0.3); c.rotation.z = (i % 2 ? -1 : 1) * 0.4; body.add(c); }
+  let seat = null; if (o.saddle) { const lea = flatM(0x6a3a1e), bl = flatM(o.blanket ?? 0x2a5aa8); const blanket = new THREE.Mesh(new THREE.BoxGeometry(1.0, 0.05, 0.9), bl); blanket.position.set(0, 0.78, 0.3); blanket.rotation.x = -0.05; body.add(blanket);
+    const sad = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.14, 0.7), lea); sad.position.set(0, 0.86, 0.3); body.add(sad); const horn = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.06, 0.25, 6), lea); horn.position.set(0, 1.0, 0.62); body.add(horn);
+    const back = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.22, 0.08), lea); back.position.set(0, 0.98, -0.02); body.add(back); for (const s2 of [-1, 1]) { const st = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.6, 0.06), lea); st.position.set(s2 * 0.45, 0.55, 0.3); body.add(st); }
+    seat = grp(body, 0, 0.93, 0.3); }
   const tailRoot = grp(body, 0, 0.05, -1.55); const tail = dragonTail(tailRoot, m, 12, 0.42, 0.34);
   shadow(g); ground(g, root);
-  g.userData = { head, jaw: head.userData.jaw, neck, wings, tail, snoutTip: head.userData.snoutTip };
+  g.userData = { head, jaw: head.userData.jaw, neck, wings, tail, seat, snoutTip: head.userData.snoutTip };   // seat: add a rider avatar as its child (sitting pose)
   g.userData.update = (t, pos, yaw, dist = 0, mode = 'stand', k = 1) => { if (pos) g.position.copy(pos); if (yaw != null) g.rotation.y = yaw;
     const fly = mode === 'fly', roar = mode === 'roar', br = Math.sin(t * 1.6 + seed);
     body.scale.set(1 + br * 0.012, 1 + br * 0.012, 1); neck.forEach((j, i) => { j.rotation.y = Math.sin(t * 0.7 - i * 0.4 + seed) * 0.04; });
-    wings.forEach((w, i) => { const s = i ? 1 : -1; const up = fly ? Math.sin(t * 4 + seed) * 0.8 : roar ? 0.25 : 0.75 + Math.sin(t * 0.9) * 0.04; w.rotation.z = s * up; w.rotation.y = fly ? 0 : s * (roar ? 0.1 : -0.55); w.rotation.x = fly ? 0 : roar ? 0 : 0.45; });
+    wings.forEach((w, i) => { const s = i ? 1 : -1; const up = fly ? Math.sin(t * 4 + seed) * 0.8 : roar ? 0.25 : wyv ? 0.95 : 0.75 + Math.sin(t * 0.9) * 0.04; w.rotation.z = s * up; w.rotation.y = fly ? 0 : s * (roar ? 0.1 : wyv ? -0.7 : -0.55); w.rotation.x = fly ? 0 : roar ? 0 : wyv ? 0.6 : 0.45; });
     tail.forEach((j, i) => { j.rotation.y = Math.sin(t * 1.4 - i * 0.45 + seed) * 0.07; });
-    legs.forEach((l, i) => { const ph = [0, Math.PI, Math.PI, 0][i], sw = mode === 'walk' ? Math.sin(dist * 2.2 + ph) : 0; l.th.rotation.x = l.base[0] + sw * 0.4; l.kn.rotation.x = l.base[1] + Math.max(0, -sw) * 0.3 * (i > 1 ? -1 : 1); });
+    legs.forEach((l, i) => { const ph = (wyv ? [0, Math.PI] : [0, Math.PI, Math.PI, 0])[i], sw = mode === 'walk' ? Math.sin(dist * 2.2 + ph) : 0; l.th.rotation.x = l.base[0] + sw * 0.4; l.kn.rotation.x = l.base[1] + Math.max(0, -sw) * 0.3 * (i > 1 ? -1 : 1); });
     head.userData.jaw.rotation.x = roar ? 0.55 * k : Math.max(0, Math.sin(t * 0.4 + seed)) * 0.04; };
   g.userData.update(0); return g; }
 
@@ -414,6 +426,7 @@ export function dragonKin(o = {}) { const S = o.scale ?? 1, g = new THREE.Group(
   const hj = grp(nk, 0, 0.3, 0.05); const head = dragonHead(hj, m, 0.95 * (o.headScale ?? 1));
   // arms
   const arm = s => { const sh = grp(chest, s * 0.52, 0.78, 0); lowp(0.16, m.skin, sh, 0, 0, 0, 1, 1, 1); const ua = grp(sh); seg(ua, 0.55, 0.16, 0.12, m.skin); lowp(0.13, m.skin, ua, 0, -0.22, 0.03, 1, 1.6, 1); const el = grp(ua, 0, -0.55, 0); seg(el, 0.5, 0.13, 0.09, m.skin); lowp(0.1, m.skin, el, 0, -0.15, 0, 1, 1.6, 1);
+    if (o.armour !== false) { const br = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.1, 0.22, 7), leather); br.position.y = -0.35; el.add(br); for (let k = 0; k < 2; k++) cone(el, 0.025, 0.1, metal, s * 0.1, -0.3 - k * 0.1, 0, 0, 0, s * -1.5, 4); }
     const hd = grp(el, 0, -0.5, 0); lowp(0.08, m.skin, hd, 0, -0.06, 0.02, 1, 1.1, 0.8); for (let f = 0; f < 4; f++) { const fg = grp(hd, (f - 1.5) * 0.04, -0.12, 0.05); seg(fg, 0.12, 0.022, 0.016, m.skin, 4); cone(fg, 0.018, 0.07, m.claw, 0, -0.15, 0, Math.PI, 0, 0, 4); fg.rotation.x = 0.4; }
     if (o.armour !== false) { const pd = lowp(0.21, metal, sh, s * 0.04, 0.06, 0, 1.1, 0.7, 1.1); for (let i = 0; i < 3; i++) cone(sh, 0.03, 0.16, metal, s * (0.05 + i * 0.05), 0.2, -0.05 + i * 0.03, 0, 0, s * -0.4, 4); }
     return { sh, ua, el, hd }; };
@@ -437,6 +450,50 @@ export function dragonKin(o = {}) { const S = o.scale ?? 1, g = new THREE.Group(
     const br = Math.sin(t * 1.7 + seed), walk = mode === 'walk' ? Math.sin(dist * 2.6) : 0; chest.scale.set(1 + br * 0.015, 1 + br * 0.015, 1); chest.rotation.x = 0.0;
     arms.forEach((a, i) => { const s = i ? 1 : -1; a.ua.rotation.set((pose[i ? 'armR' : 'armL'] ?? 0.15) - walk * s * 0.4, 0, s * 0.22); a.el.rotation.x = pose[i ? 'elbowR' : 'elbowL'] ?? -0.6; });
     legs.forEach((l, i) => { const s = i ? 1 : -1; l.th.rotation.x = l.base[0] + walk * s * 0.45; l.kn.rotation.x = l.base[1] + Math.max(0, walk * s) * 0.3; });
+    if (sword) sword.rotation.x = mode === 'guard' ? 0 : -Math.PI / 2; if (mode === 'guard') { arms[1].ua.rotation.x = -0.35; arms[1].el.rotation.x = -0.15; arms[0].ua.rotation.set(-0.35, 0, 0.5); arms[0].el.rotation.x = -0.3; }
     wings.forEach((w, i) => { const s = i ? 1 : -1; w.rotation.z = s * (mode === 'roar' ? 0.5 : 1.0 + br * 0.03); w.rotation.y = s * -0.7; w.rotation.x = 0.5; });
     tail.forEach((j, i) => { j.rotation.y = Math.sin(t * 1.3 - i * 0.45 + seed) * 0.08; }); head.userData.jaw.rotation.x = mode === 'roar' ? 0.5 * k : 0.02; hj.rotation.x = -0.45; };
+  g.userData.update(0); return g; }
+
+// ---------- dragon kinds for a world where everyone has a dragon (user story plan 2026-11-30) ----------
+// DRAGON_TYPES[name] → options for westernDragon / dragonKin; e.g. westernDragon({ ...DRAGON_TYPES.frost, scale: 0.6 })
+export const DRAGON_TYPES = {
+  fire:   { color: 0xa8302c, belly: 0xd8c39a, wing: 0xcdb38a, frill: 0xd8c39a, horn: 0xe6d8b8, eyes: 0x40e0ff },
+  frost:  { color: 0x8ab8d8, belly: 0xe8f4ff, wing: 0xc8e4f4, frill: 0xd8f0ff, horn: 0xffffff, eyes: 0x60c8ff, crystals: 0x9ae8ff },
+  forest: { color: 0x3a7a3a, belly: 0xc8d890, wing: 0x8ab85a, frill: 0x9ac85a, horn: 0x6a4a2a, eyes: 0xffd040 },
+  storm:  { color: 0x4a3a7a, belly: 0xb8b0d8, wing: 0x6a5aa8, frill: 0xf0d840, horn: 0xf0d840, eyes: 0xfff060 },
+  sand:   { color: 0xc8963a, belly: 0xf0dca8, wing: 0xe0b870, frill: 0xa8602a, horn: 0x5a3a1a, eyes: 0x40ff90 },
+  shadow: { color: 0x1e1c24, belly: 0x4a3a44, wing: 0x3a1a2a, frill: 0x8a1a2a, horn: 0x9a9aa0, eyes: 0xff3030 },
+};
+
+// eastern "lung" dragon: long floating serpent body, four small legs, whiskers, mane, no wings. Body follows a travelling wave.
+export function lungDragon(o = {}) { const S = o.scale ?? 1, g = new THREE.Group(), m = dragonMats({ color: 0x2a8a6a, belly: 0xf0d88a, frill: 0xd84a2a, horn: 0xf0e0b0, eyes: 0xffd040, ...o }), seed = o.seed ?? 8, N = o.segments ?? 26, L = 0.42;
+  const root = grp(g); root.scale.setScalar(S); const segs = [];
+  for (let i = 0; i < N; i++) { const u = i / N, r = 0.32 * (1 - u * 0.75) * (i < 2 ? 0.85 : 1); const sg = grp(root); lowp(r, m.skin, sg, 0, 0, 0, 1, 1, 1.5);
+    const pl = new THREE.Mesh(new THREE.BoxGeometry(r * 1.2, 0.04, L * 0.9), m.plate); pl.position.y = -r * 0.85; sg.add(pl);
+    cone(sg, r * 0.45, r * 1.3 + 0.05, m.frill, 0, r * 1.0, 0, -0.5, 0, 0, 4, 0.35); segs.push(sg); }
+  for (let k = 0; k < 5; k++) cone(segs[N - 1], 0.05, 0.6, m.frill, 0, 0, -0.2, -Math.PI / 2 + (k - 2) * 0.4, 0, 0, 4, 0.3);   // tail tuft
+  const legAt = [3, 14].flatMap(i => [-1, 1].map(s => { const l = grp(segs[i], s * 0.22, -0.1, 0); seg(l, 0.35, 0.07, 0.05, m.skin); const ft = grp(l, 0, -0.35, 0); for (const c of [-1, 0, 1]) cone(ft, 0.02, 0.1, m.claw, c * 0.04, 0, 0.05, Math.PI / 2, 0, 0, 4); l.rotation.set(0.6, 0, s * 0.5); return l; }));
+  const head = dragonHead(root, m, 1.1, { whiskers: true, frillSpines: 11, frillSize: 0.45 });
+  shadow(g); const P = new THREE.Vector3(), Q = new THREE.Vector3();
+  const pathAt = (s, t) => P.set(Math.sin(t * 1.1 - s * 0.55 + seed) * 0.7 * Math.min(1, s / 2.5 + 0.3), (o.height ?? 2.2) + Math.sin(t * 0.8 - s * 0.4) * 0.45, -s).clone();
+  g.userData = { head, jaw: head.userData.jaw, segs, legs: legAt, snoutTip: head.userData.snoutTip };
+  g.userData.update = (t, pos, yaw, dist = 0, mode = 'float', k = 1) => { if (pos) g.position.copy(pos); if (yaw != null) g.rotation.y = yaw; const tt = t + dist * 0.6;
+    const Zf = new THREE.Vector3(0, 0, 1); for (let i = 0; i < N; i++) { const a = pathAt(i * L, tt), b = pathAt(i * L + 0.1, tt); segs[i].position.copy(a); segs[i].quaternion.setFromUnitVectors(Zf, a.sub(b).normalize()); }
+    const h0 = pathAt(-0.55, tt), h1 = pathAt(-0.45, tt); head.position.copy(h0); head.quaternion.setFromUnitVectors(Zf, h0.clone().sub(h1).normalize());   /* local frames (root is scaled) */ head.userData.jaw.rotation.x = mode === 'roar' ? 0.5 * k : 0.04; };
+  g.userData.update(0); return g; }
+
+// dragon egg: ovoid with scales and spots; update(t, crack 0..1): wobble, glowing cracks, light inside; hatch at crack 1 (shell top lifts)
+export function dragonEgg(o = {}) { const S = o.scale ?? 1, g = new THREE.Group(), c = new THREE.Color(o.color ?? 0x8a3a2a), spot = new THREE.Color(o.spots ?? 0xe8c070), glow = o.glow ?? 0xffa030;
+  const tex = canvasTex(256, 256, (cx, w, h) => { cx.fillStyle = '#' + c.getHexString(); cx.fillRect(0, 0, w, h); const r = rng(o.seed ?? 2); for (let row = 0; row < 20; row++) for (let i = 0; i < 21; i++) { cx.strokeStyle = 'rgba(0,0,0,0.18)'; cx.beginPath(); cx.arc(i * 13 + (row % 2) * 6, row * 13, 7, 0.2, Math.PI - 0.2); cx.stroke(); }
+    for (let i = 0; i < 26; i++) { cx.fillStyle = '#' + spot.clone().multiplyScalar(0.8 + r() * 0.4).getHexString(); cx.beginPath(); cx.ellipse(r() * w, r() * h, 4 + r() * 10, 3 + r() * 6, r() * 3, 0, 7); cx.fill(); } }); tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  const shellM = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.45 }); const root = grp(g); root.scale.setScalar(S);
+  const lower = new THREE.Mesh(new THREE.SphereGeometry(0.5, 32, 20, 0, Math.PI * 2, Math.PI * 0.42, Math.PI * 0.58), shellM); lower.scale.set(1, 1.35, 1); lower.position.y = 0.68; root.add(lower);
+  const cap = grp(root, 0, 0.68, 0); const top = new THREE.Mesh(new THREE.SphereGeometry(0.5, 32, 12, 0, Math.PI * 2, 0, Math.PI * 0.42), shellM); top.scale.set(1, 1.35, 1); cap.add(top);
+  const cm = new THREE.MeshBasicMaterial({ color: glow }); const cracks = []; const r = rng(o.seed ?? 5);
+  for (let k = 0; k < 7; k++) { const a0 = r() * Math.PI * 2, pts = []; let a = a0, y = 0.75 + r() * 0.3; for (let j = 0; j < 6; j++) { pts.push(new THREE.Vector3(Math.cos(a) * 0.505 * Math.sqrt(Math.max(0.05, 1 - ((y - 0.68) / 0.675) ** 2)), y, Math.sin(a) * 0.505 * Math.sqrt(Math.max(0.05, 1 - ((y - 0.68) / 0.675) ** 2)))); a += (r() - 0.5) * 0.5; y += (r() - 0.6) * 0.15; }
+    const cr = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 12, 0.022, 4), cm); cr.userData.k = k / 7; root.add(cr); cracks.push(cr); }
+  const light = new THREE.PointLight(glow, 0, 4, 1.6); light.position.y = 0.7; root.add(light); shadow(g);
+  g.userData = { cap }; g.userData.update = (t, crack = 0) => { root.rotation.z = crack > 0.05 ? Math.sin(t * 9) * 0.06 * crack * (Math.sin(t * 2.3) > 0.2 ? 1 : 0.15) : 0;
+    cracks.forEach(cr => cr.visible = crack > cr.userData.k * 0.9); light.intensity = crack * 6; const h = Math.max(0, (crack - 0.85) / 0.15); cap.position.set(h * 0.3, 0.68 + h * 0.5, 0); cap.rotation.z = -h * 0.9; };
   g.userData.update(0); return g; }

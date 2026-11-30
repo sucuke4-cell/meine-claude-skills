@@ -5,6 +5,12 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-11-30 – Drachen-Geschichte geplant (noch kein Video) + neue Drachen-Bausteine**
+- Idee des Nutzers: In der Welt hat jeder seinen eigenen Drachen, nur die Hauptfigur nicht – bis er über ein Ei stolpert; daraus wächst ein Riesendrache, den er am Ende reitet.
+- Gebaut (creature_kit.js): westernDragon (Halskrause mit Haut zwischen Stacheln, Muskeln, `age` Baby→Riese, `saddle` + `seat` zum Reiten, `wyvern`, `crystals`), DRAGON_TYPES (Feuer, Eis, Wald, Sturm, Sand, Schatten), lungDragon (östlicher Schlangendrache), dragonKin (Drachenkrieger, gerade/leicht gebeugte Beine, kleinere Flügel, Pose 'guard'), dragonEgg (Risse + Leuchten + Schlüpfen), cuteDragon (Gerald v2).
+- Vorschau-Bilder mit OpenAI (GPT Image über OpenArt, 20 Credits, Bilder haben Wasserzeichen). Nie 1:1 fremde Drachen kopieren, nur Stil.
+- Offen: ja (Humor-Frage, Skript, Ort, Namen fehlen noch).
+
 **2026-11-30 – Neue Humor-Geschichte „The Dragon Who Applied at the Bakery“ (dragon1), viel Humor**
 - Warum: Übergabe-Vorschlag umgesetzt; Nutzer wollte eine neue Geschichte mit viel Humor in der 3D-Pipeline, mit allen passenden Skills.
 - Folge: Stadt Crumbleford (Marktstraße + Bäckerei innen), Bäcker Mr. Bramble, Tochter Poppy, Drache Gerald, Inspektorin Prim – nicht wiederverwenden. Look `looks/crumbleford.json`. Witze: Dreier-Regel, „No.“, Lebenslauf „zwei Burgen … professionell“, Mehl-Allergie (Niesen 2×, das 2. Mal zahlt sich aus), „ein sehr modernes Ofen“, Schild „HELP WANTED – MUST BE FIREPROOF“.
