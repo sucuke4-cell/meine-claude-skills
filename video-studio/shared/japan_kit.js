@@ -21,9 +21,9 @@ const glowMat = (col, k = 1) => new THREE.MeshStandardMaterial({ color: col, emi
 export function machiya(o = {}) {
   const w = o.w ?? 6, d = o.d ?? 6, h1 = 2.8, h2 = 2.2, g = new THREE.Group(), r = rng(o.seed ?? 1);
   const wood = mat(o.wood ?? DARKWOOD, { roughness: 0.8 }), plaster = mat(o.plaster ?? PLASTER, { roughness: 0.9 });
-  add(g, box(w, h1, d, plaster), 0, h1 / 2, 0); add(g, box(w - 0.6, h2, d - 0.6, plaster), 0, h1 + h2 / 2, -0.2);
+  add(g, box(w, h1, d, plaster), 0, h1 / 2, 0); add(g, box(w - 0.6, h2, d - 0.6, plaster), 0, h1 + h2 / 2 + 0.012, -0.2);   // +0.012: no shared face with the ground floor (z-fighting)
   // timber posts + beams on the front
-  for (let i = 0; i <= 4; i++) add(g, box(0.16, h1, 0.16, wood), -w / 2 + i * w / 4, h1 / 2, d / 2 + 0.02);
+  for (let i = 0; i <= 4; i++) add(g, box(0.16, h1 - 0.02, 0.16, wood), -w / 2 + 0.09 + i * (w - 0.18) / 4, h1 / 2 - 0.01, d / 2 + 0.03);
   add(g, box(w + 0.1, 0.18, 0.2, wood), 0, h1 - 0.1, d / 2 + 0.04);
   // koshi lattice windows lit from inside
   const lit = o.lit ?? 0.8, lm = glowMat(0xffc878, lit * 0.9);
