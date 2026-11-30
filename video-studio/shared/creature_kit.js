@@ -123,14 +123,26 @@ export function beast(o = {}) {
     const up = taper(0.05 * S, 0.085 * S, LH * 0.5, cm, grp(p, 0, -LH * 0.5, 0), 10); const kn = grp(p, 0, -LH * 0.5, back ? -0.02 * S : 0.02 * S);
     const lo = new THREE.Mesh(new THREE.CylinderGeometry(0.045 * S, 0.04 * S, LH * 0.46, 10), cm); lo.position.y = -LH * 0.23; kn.add(lo);
     sph(0.06 * S, cm, kn, 0, -LH * 0.48, 0.03 * S, 1, 0.6, 1.4); for (const t2 of [-1, 0, 1]) sph(0.018 * S, dark, kn, t2 * 0.025 * S, -LH * 0.5, 0.09 * S, 1, 0.6, 1); legs.push({ p, kn }); }
-  shadow(g); g.userData.head = head; g.userData.body = body;
-  g.userData.update = (t, pos, yaw, dist = 0, mode = 'trot', k = 1) => { if (pos) g.position.copy(pos); if (yaw != null) g.rotation.y = yaw;
+  shadow(g); g.rotation.order = 'YXZ'; g.userData.head = head; g.userData.body = body; g.userData.legs = legs; g.userData.neck = neck; g.userData.tail = tj;
+  g.userData.update = (t, pos, yaw, dist = 0, mode = 'trot', k = 1) => { if (pos) g.position.copy(pos); if (yaw != null) g.rotation.y = yaw; g.rotation.x = 0; head.rotation.x = -0.75; neck.rotation.x = 0.9;
     const wag = (a, sp) => tj.forEach((j, i) => { j.rotation.z = Math.sin(t * sp + i * 0.7) * a; });
     if (mode === 'trot' || mode === 'run') { const run = mode === 'run', ph = dist / ((run ? 1.6 : 0.9) * S) * Math.PI * 2, A = run ? 0.8 : 0.45;
       legs.forEach((l, i) => { const off = run ? [0, 0.3, Math.PI, Math.PI + 0.3][i] : [0, Math.PI, Math.PI, 0][i]; l.p.rotation.x = Math.sin(ph + off) * A; l.kn.rotation.x = (i < 2 ? -1 : 1) * Math.max(0, Math.cos(ph + off)) * A; });
       body.position.y = LH + 0.25 * S + Math.abs(Math.sin(ph)) * 0.05 * S; body.rotation.x = run ? Math.sin(ph) * 0.08 : 0; wag(run ? 0.1 : 0.25, run ? 6 : 8); }
     else if (mode === 'sit') { legs[2].p.rotation.x = legs[3].p.rotation.x = -1.3 * k; legs[2].kn.rotation.x = legs[3].kn.rotation.x = 2.2 * k; body.rotation.x = -0.55 * k; body.position.y = LH + 0.25 * S - 0.12 * S * k; wag(0.3, 6); }
     else if (mode === 'howl') { body.rotation.x = -0.3 * k; neck.rotation.x = 0.9 - 0.9 * k; head.rotation.x = 0.7 - 0.6 * k; wag(0.05, 2); }
+    // ---- cat / pet moves (meme1 "karate cat", 2026-11-30): rear = stand on the hind legs (karate guard), punch = rear + paw jabs,
+    // kick = rear + one hind leg up high, loaf = lie down with folded paws (sleep), lick = sit + lick a raised paw. k = 0..1 blend.
+    else if (mode === 'rear' || mode === 'punch' || mode === 'kick') { const a = 1.15 * k; g.rotation.x = -a; if (pos) { g.position.y += Math.sin(a) * 0.42 * S; g.position.z -= (1 - Math.cos(a)) * 0.4 * S * Math.cos(g.rotation.y); g.position.x -= (1 - Math.cos(a)) * 0.4 * S * Math.sin(g.rotation.y); }   // pass pos every frame in these modes
+      legs[2].p.rotation.x = legs[3].p.rotation.x = a * 0.95; legs[2].kn.rotation.x = legs[3].kn.rotation.x = 0.15 * k;
+      const jab = mode === 'punch' ? Math.max(0, Math.sin(t * 14)) : 0, jab2 = mode === 'punch' ? Math.max(0, -Math.sin(t * 14)) : 0;
+      legs[0].p.rotation.x = -0.9 * k - jab * 0.9 + a * 0.4; legs[0].kn.rotation.x = -1.4 * k * (1 - jab); legs[1].p.rotation.x = -0.9 * k - jab2 * 0.9 + a * 0.4; legs[1].kn.rotation.x = -1.4 * k * (1 - jab2);
+      if (mode === 'kick') { legs[3].p.rotation.x = a * 0.95 - 1.9 * k; legs[3].kn.rotation.x = 0; }
+      body.rotation.x = 0; neck.rotation.x = 0.9 + a * 0.55; head.rotation.x = -0.75 + a * 0.25; wag(0.4, 5); }
+    else if (mode === 'loaf') { legs.forEach((l, i) => { l.p.rotation.x = (i < 2 ? -1.45 : 1.45) * k; l.kn.rotation.x = (i < 2 ? 1.2 : -1.6) * k; }); body.position.y = LH + 0.25 * S - (LH - 0.02 * S) * k + Math.sin(t * 1.6 + seed) * 0.008 * S;
+      neck.rotation.x = 0.9 + 0.5 * k; head.rotation.x = -0.75 + 0.1 * k; body.rotation.x = 0; wag(0.06, 1.2); }
+    else if (mode === 'lick') { legs[2].p.rotation.x = legs[3].p.rotation.x = -1.3; legs[2].kn.rotation.x = legs[3].kn.rotation.x = 2.2; body.rotation.x = -0.55; body.position.y = LH + 0.25 * S - 0.12 * S;
+      legs[0].p.rotation.x = -1.2; legs[0].kn.rotation.x = -1.3; neck.rotation.x = 1.3; head.rotation.x = -0.2 + Math.sin(t * 9) * 0.18; wag(0.2, 3); }
     else { legs.forEach(l => { l.p.rotation.x = 0; l.kn.rotation.x = 0; }); body.rotation.x = 0; body.position.y = LH + 0.25 * S + Math.sin(t * 2.2 + seed) * 0.006 * S; wag(0.15, 3); }
     head.rotation.z = Math.sin(t * 0.8 + seed) * 0.06; };
   g.userData.update(0, null, null, 0, 'stand'); return g;

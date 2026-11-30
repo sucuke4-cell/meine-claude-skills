@@ -1,0 +1,1092 @@
+{
+ "scenes": [
+  {
+   "id": 1,
+   "start": 0.0,
+   "end": 4.067
+  },
+  {
+   "id": 2,
+   "start": 4.067,
+   "end": 9.582
+  },
+  {
+   "id": 3,
+   "start": 9.582,
+   "end": 15.119
+  },
+  {
+   "id": 4,
+   "start": 15.119,
+   "end": 19.403
+  },
+  {
+   "id": 5,
+   "start": 19.403,
+   "end": 25.28
+  },
+  {
+   "id": 6,
+   "start": 25.28,
+   "end": 28.591
+  },
+  {
+   "id": 7,
+   "start": 28.591,
+   "end": 32.021
+  },
+  {
+   "id": 8,
+   "start": 32.021,
+   "end": 38.329
+  },
+  {
+   "id": 9,
+   "start": 38.329,
+   "end": 41.436
+  },
+  {
+   "id": 10,
+   "start": 41.436,
+   "end": 46.521
+  },
+  {
+   "id": 11,
+   "start": 46.521,
+   "end": 50.846
+  }
+ ],
+ "captions": [
+  {
+   "text": "In",
+   "start": 0.05,
+   "end": 0.213,
+   "spk": "N"
+  },
+  {
+   "text": "our",
+   "start": 0.213,
+   "end": 0.418,
+   "spk": "N"
+  },
+  {
+   "text": "town,",
+   "start": 0.418,
+   "end": 0.704,
+   "spk": "N"
+  },
+  {
+   "text": "every",
+   "start": 0.704,
+   "end": 0.989,
+   "spk": "N"
+  },
+  {
+   "text": "house",
+   "start": 0.989,
+   "end": 1.275,
+   "spk": "N"
+  },
+  {
+   "text": "has",
+   "start": 1.275,
+   "end": 1.48,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 1.48,
+   "end": 1.602,
+   "spk": "N"
+  },
+  {
+   "text": "guard",
+   "start": 1.602,
+   "end": 1.888,
+   "spk": "N"
+  },
+  {
+   "text": "cat",
+   "start": 1.888,
+   "end": 2.092,
+   "spk": "N"
+  },
+  {
+   "text": "that",
+   "start": 2.092,
+   "end": 2.337,
+   "spk": "N"
+  },
+  {
+   "text": "knows",
+   "start": 2.337,
+   "end": 2.623,
+   "spk": "N"
+  },
+  {
+   "text": "karate.",
+   "start": 2.623,
+   "end": 2.991,
+   "spk": "N"
+  },
+  {
+   "text": "Ours",
+   "start": 2.991,
+   "end": 3.236,
+   "spk": "N"
+  },
+  {
+   "text": "is",
+   "start": 3.236,
+   "end": 3.399,
+   "spk": "N"
+  },
+  {
+   "text": "orange.",
+   "start": 3.399,
+   "end": 3.767,
+   "spk": "N"
+  },
+  {
+   "text": "The",
+   "start": 4.167,
+   "end": 4.343,
+   "spk": "N"
+  },
+  {
+   "text": "neighbor's",
+   "start": 4.343,
+   "end": 4.766,
+   "spk": "N"
+  },
+  {
+   "text": "cat",
+   "start": 4.766,
+   "end": 4.942,
+   "spk": "N"
+  },
+  {
+   "text": "has",
+   "start": 4.942,
+   "end": 5.119,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 5.119,
+   "end": 5.224,
+   "spk": "N"
+  },
+  {
+   "text": "black",
+   "start": 5.224,
+   "end": 5.471,
+   "spk": "N"
+  },
+  {
+   "text": "belt.",
+   "start": 5.471,
+   "end": 5.718,
+   "spk": "N"
+  },
+  {
+   "text": "The",
+   "start": 5.718,
+   "end": 5.894,
+   "spk": "N"
+  },
+  {
+   "text": "other",
+   "start": 5.894,
+   "end": 6.141,
+   "spk": "N"
+  },
+  {
+   "text": "neighbor's",
+   "start": 6.141,
+   "end": 6.563,
+   "spk": "N"
+  },
+  {
+   "text": "cat",
+   "start": 6.563,
+   "end": 6.74,
+   "spk": "N"
+  },
+  {
+   "text": "has",
+   "start": 6.74,
+   "end": 6.916,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 6.916,
+   "end": 7.022,
+   "spk": "N"
+  },
+  {
+   "text": "brown",
+   "start": 7.022,
+   "end": 7.268,
+   "spk": "N"
+  },
+  {
+   "text": "belt.",
+   "start": 7.268,
+   "end": 7.515,
+   "spk": "N"
+  },
+  {
+   "text": "Our",
+   "start": 7.715,
+   "end": 7.905,
+   "spk": "N"
+  },
+  {
+   "text": "cat,",
+   "start": 7.905,
+   "end": 8.133,
+   "spk": "N"
+  },
+  {
+   "text": "Mango,",
+   "start": 8.133,
+   "end": 8.436,
+   "spk": "N"
+  },
+  {
+   "text": "ate",
+   "start": 8.436,
+   "end": 8.626,
+   "spk": "N"
+  },
+  {
+   "text": "his",
+   "start": 8.626,
+   "end": 8.816,
+   "spk": "N"
+  },
+  {
+   "text": "belt.",
+   "start": 8.816,
+   "end": 9.082,
+   "spk": "N"
+  },
+  {
+   "text": "That",
+   "start": 9.682,
+   "end": 10.05,
+   "spk": "P"
+  },
+  {
+   "text": "cat",
+   "start": 10.05,
+   "end": 10.357,
+   "spk": "P"
+  },
+  {
+   "text": "failed",
+   "start": 10.357,
+   "end": 10.849,
+   "spk": "P"
+  },
+  {
+   "text": "karate",
+   "start": 10.849,
+   "end": 11.34,
+   "spk": "P"
+  },
+  {
+   "text": "school.",
+   "start": 11.34,
+   "end": 11.893,
+   "spk": "P"
+  },
+  {
+   "text": "Twice.",
+   "start": 11.893,
+   "end": 12.384,
+   "spk": "P"
+  },
+  {
+   "text": "He",
+   "start": 12.384,
+   "end": 12.63,
+   "spk": "P"
+  },
+  {
+   "text": "fell",
+   "start": 12.63,
+   "end": 12.999,
+   "spk": "P"
+  },
+  {
+   "text": "asleep",
+   "start": 12.999,
+   "end": 13.49,
+   "spk": "P"
+  },
+  {
+   "text": "during",
+   "start": 13.49,
+   "end": 13.981,
+   "spk": "P"
+  },
+  {
+   "text": "the",
+   "start": 13.981,
+   "end": 14.289,
+   "spk": "P"
+  },
+  {
+   "text": "exam.",
+   "start": 14.289,
+   "end": 14.719,
+   "spk": "P"
+  },
+  {
+   "text": "Mango",
+   "start": 15.219,
+   "end": 15.492,
+   "spk": "N"
+  },
+  {
+   "text": "sleeps",
+   "start": 15.492,
+   "end": 15.804,
+   "spk": "N"
+  },
+  {
+   "text": "nineteen",
+   "start": 15.804,
+   "end": 16.194,
+   "spk": "N"
+  },
+  {
+   "text": "hours",
+   "start": 16.194,
+   "end": 16.467,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 16.467,
+   "end": 16.584,
+   "spk": "N"
+  },
+  {
+   "text": "day.",
+   "start": 16.584,
+   "end": 16.818,
+   "spk": "N"
+  },
+  {
+   "text": "The",
+   "start": 16.818,
+   "end": 17.013,
+   "spk": "N"
+  },
+  {
+   "text": "other",
+   "start": 17.013,
+   "end": 17.286,
+   "spk": "N"
+  },
+  {
+   "text": "five",
+   "start": 17.286,
+   "end": 17.52,
+   "spk": "N"
+  },
+  {
+   "text": "hours,",
+   "start": 17.52,
+   "end": 17.832,
+   "spk": "N"
+  },
+  {
+   "text": "he",
+   "start": 17.832,
+   "end": 17.988,
+   "spk": "N"
+  },
+  {
+   "text": "thinks",
+   "start": 17.988,
+   "end": 18.301,
+   "spk": "N"
+  },
+  {
+   "text": "about",
+   "start": 18.301,
+   "end": 18.574,
+   "spk": "N"
+  },
+  {
+   "text": "sleeping.",
+   "start": 18.574,
+   "end": 19.003,
+   "spk": "N"
+  },
+  {
+   "text": "Then,",
+   "start": 19.553,
+   "end": 19.83,
+   "spk": "N"
+  },
+  {
+   "text": "one",
+   "start": 19.83,
+   "end": 20.027,
+   "spk": "N"
+  },
+  {
+   "text": "night,",
+   "start": 20.027,
+   "end": 20.344,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 20.344,
+   "end": 20.462,
+   "spk": "N"
+  },
+  {
+   "text": "burglar",
+   "start": 20.462,
+   "end": 20.818,
+   "spk": "N"
+  },
+  {
+   "text": "climbed",
+   "start": 20.818,
+   "end": 21.174,
+   "spk": "N"
+  },
+  {
+   "text": "through",
+   "start": 21.174,
+   "end": 21.53,
+   "spk": "N"
+  },
+  {
+   "text": "our",
+   "start": 21.53,
+   "end": 21.727,
+   "spk": "N"
+  },
+  {
+   "text": "window.",
+   "start": 21.727,
+   "end": 22.083,
+   "spk": "N"
+  },
+  {
+   "text": "Nice",
+   "start": 22.333,
+   "end": 22.762,
+   "spk": "B"
+  },
+  {
+   "text": "kitty.",
+   "start": 22.762,
+   "end": 23.335,
+   "spk": "B"
+  },
+  {
+   "text": "Good,",
+   "start": 23.335,
+   "end": 23.836,
+   "spk": "B"
+  },
+  {
+   "text": "sleepy",
+   "start": 23.836,
+   "end": 24.408,
+   "spk": "B"
+  },
+  {
+   "text": "kitty.",
+   "start": 24.408,
+   "end": 24.98,
+   "spk": "B"
+  },
+  {
+   "text": "The",
+   "start": 25.38,
+   "end": 25.564,
+   "spk": "N"
+  },
+  {
+   "text": "burglar",
+   "start": 25.564,
+   "end": 25.893,
+   "spk": "N"
+  },
+  {
+   "text": "stepped",
+   "start": 25.893,
+   "end": 26.223,
+   "spk": "N"
+  },
+  {
+   "text": "on",
+   "start": 26.223,
+   "end": 26.37,
+   "spk": "N"
+  },
+  {
+   "text": "Mango's",
+   "start": 26.37,
+   "end": 26.7,
+   "spk": "N"
+  },
+  {
+   "text": "tail.",
+   "start": 26.7,
+   "end": 26.956,
+   "spk": "N"
+  },
+  {
+   "text": "Big",
+   "start": 27.456,
+   "end": 27.734,
+   "spk": "N"
+  },
+  {
+   "text": "mistake.",
+   "start": 27.734,
+   "end": 28.291,
+   "spk": "N"
+  },
+  {
+   "text": "But",
+   "start": 28.791,
+   "end": 28.997,
+   "spk": "N"
+  },
+  {
+   "text": "Mango",
+   "start": 28.997,
+   "end": 29.286,
+   "spk": "N"
+  },
+  {
+   "text": "wasn't",
+   "start": 29.286,
+   "end": 29.616,
+   "spk": "N"
+  },
+  {
+   "text": "asleep.",
+   "start": 29.616,
+   "end": 29.988,
+   "spk": "N"
+  },
+  {
+   "text": "He",
+   "start": 29.988,
+   "end": 30.153,
+   "spk": "N"
+  },
+  {
+   "text": "opened",
+   "start": 30.153,
+   "end": 30.483,
+   "spk": "N"
+  },
+  {
+   "text": "one",
+   "start": 30.483,
+   "end": 30.689,
+   "spk": "N"
+  },
+  {
+   "text": "eye.",
+   "start": 30.689,
+   "end": 30.937,
+   "spk": "N"
+  },
+  {
+   "text": "Hi-yah!",
+   "start": 31.287,
+   "end": 31.821,
+   "spk": "C"
+  },
+  {
+   "text": "Kick.",
+   "start": 32.121,
+   "end": 32.367,
+   "spk": "N"
+  },
+  {
+   "text": "Then",
+   "start": 32.367,
+   "end": 32.579,
+   "spk": "N"
+  },
+  {
+   "text": "another",
+   "start": 32.579,
+   "end": 32.897,
+   "spk": "N"
+  },
+  {
+   "text": "kick.",
+   "start": 32.897,
+   "end": 33.143,
+   "spk": "N"
+  },
+  {
+   "text": "Then",
+   "start": 33.143,
+   "end": 33.355,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 33.355,
+   "end": 33.461,
+   "spk": "N"
+  },
+  {
+   "text": "spin",
+   "start": 33.461,
+   "end": 33.673,
+   "spk": "N"
+  },
+  {
+   "text": "kick.",
+   "start": 33.673,
+   "end": 33.919,
+   "spk": "N"
+  },
+  {
+   "text": "The",
+   "start": 33.919,
+   "end": 34.096,
+   "spk": "N"
+  },
+  {
+   "text": "burglar",
+   "start": 34.096,
+   "end": 34.413,
+   "spk": "N"
+  },
+  {
+   "text": "flew",
+   "start": 34.413,
+   "end": 34.625,
+   "spk": "N"
+  },
+  {
+   "text": "out",
+   "start": 34.625,
+   "end": 34.801,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 34.801,
+   "end": 34.978,
+   "spk": "N"
+  },
+  {
+   "text": "window,",
+   "start": 34.978,
+   "end": 35.295,
+   "spk": "N"
+  },
+  {
+   "text": "over",
+   "start": 35.295,
+   "end": 35.507,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 35.507,
+   "end": 35.683,
+   "spk": "N"
+  },
+  {
+   "text": "fence,",
+   "start": 35.683,
+   "end": 35.965,
+   "spk": "N"
+  },
+  {
+   "text": "and",
+   "start": 35.965,
+   "end": 36.142,
+   "spk": "N"
+  },
+  {
+   "text": "into",
+   "start": 36.142,
+   "end": 36.353,
+   "spk": "N"
+  },
+  {
+   "text": "Mrs.",
+   "start": 36.353,
+   "end": 36.565,
+   "spk": "N"
+  },
+  {
+   "text": "Pryce's",
+   "start": 36.565,
+   "end": 36.883,
+   "spk": "N"
+  },
+  {
+   "text": "pool.",
+   "start": 36.883,
+   "end": 37.129,
+   "spk": "N"
+  },
+  {
+   "text": "Okay.",
+   "start": 38.479,
+   "end": 38.88,
+   "spk": "O"
+  },
+  {
+   "text": "Who",
+   "start": 38.88,
+   "end": 39.167,
+   "spk": "O"
+  },
+  {
+   "text": "did",
+   "start": 39.167,
+   "end": 39.453,
+   "spk": "O"
+  },
+  {
+   "text": "this?",
+   "start": 39.453,
+   "end": 39.854,
+   "spk": "O"
+  },
+  {
+   "text": "Meow.",
+   "start": 40.354,
+   "end": 40.936,
+   "spk": "C"
+  },
+  {
+   "text": "The",
+   "start": 41.586,
+   "end": 41.777,
+   "spk": "N"
+  },
+  {
+   "text": "next",
+   "start": 41.777,
+   "end": 42.006,
+   "spk": "N"
+  },
+  {
+   "text": "day,",
+   "start": 42.006,
+   "end": 42.236,
+   "spk": "N"
+  },
+  {
+   "text": "Mango",
+   "start": 42.236,
+   "end": 42.503,
+   "spk": "N"
+  },
+  {
+   "text": "got",
+   "start": 42.503,
+   "end": 42.694,
+   "spk": "N"
+  },
+  {
+   "text": "his",
+   "start": 42.694,
+   "end": 42.886,
+   "spk": "N"
+  },
+  {
+   "text": "black",
+   "start": 42.886,
+   "end": 43.153,
+   "spk": "N"
+  },
+  {
+   "text": "belt.",
+   "start": 43.153,
+   "end": 43.421,
+   "spk": "N"
+  },
+  {
+   "text": "He",
+   "start": 43.421,
+   "end": 43.574,
+   "spk": "N"
+  },
+  {
+   "text": "ate",
+   "start": 43.574,
+   "end": 43.765,
+   "spk": "N"
+  },
+  {
+   "text": "that",
+   "start": 43.765,
+   "end": 43.994,
+   "spk": "N"
+  },
+  {
+   "text": "one",
+   "start": 43.994,
+   "end": 44.186,
+   "spk": "N"
+  },
+  {
+   "text": "too.",
+   "start": 44.186,
+   "end": 44.415,
+   "spk": "N"
+  },
+  {
+   "text": "Mrs.",
+   "start": 44.415,
+   "end": 44.645,
+   "spk": "N"
+  },
+  {
+   "text": "Pryce",
+   "start": 44.645,
+   "end": 44.912,
+   "spk": "N"
+  },
+  {
+   "text": "still",
+   "start": 44.912,
+   "end": 45.18,
+   "spk": "N"
+  },
+  {
+   "text": "doesn't",
+   "start": 45.18,
+   "end": 45.524,
+   "spk": "N"
+  },
+  {
+   "text": "trust",
+   "start": 45.524,
+   "end": 45.792,
+   "spk": "N"
+  },
+  {
+   "text": "him.",
+   "start": 45.792,
+   "end": 46.021,
+   "spk": "N"
+  },
+  {
+   "text": "Be",
+   "start": 46.821,
+   "end": 46.969,
+   "spk": "N"
+  },
+  {
+   "text": "honest.",
+   "start": 46.969,
+   "end": 47.303,
+   "spk": "N"
+  },
+  {
+   "text": "Is",
+   "start": 47.303,
+   "end": 47.452,
+   "spk": "N"
+  },
+  {
+   "text": "YOUR",
+   "start": 47.452,
+   "end": 47.674,
+   "spk": "N"
+  },
+  {
+   "text": "cat",
+   "start": 47.674,
+   "end": 47.859,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 47.859,
+   "end": 47.971,
+   "spk": "N"
+  },
+  {
+   "text": "guard",
+   "start": 47.971,
+   "end": 48.23,
+   "spk": "N"
+  },
+  {
+   "text": "cat,",
+   "start": 48.23,
+   "end": 48.453,
+   "spk": "N"
+  },
+  {
+   "text": "or",
+   "start": 48.453,
+   "end": 48.601,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 48.601,
+   "end": 48.713,
+   "spk": "N"
+  },
+  {
+   "text": "pillow?",
+   "start": 48.713,
+   "end": 49.046,
+   "spk": "N"
+  }
+ ],
+ "vo": {
+  "hook": {
+   "file": "audio/hook.wav",
+   "start": 0.05,
+   "dur": 3.717,
+   "spk": "N",
+   "scene": 1,
+   "text": "In our town, every house has a guard cat that knows karate. Ours is orange."
+  },
+  "belts": {
+   "file": "audio/belts.wav",
+   "start": 4.167,
+   "dur": 3.348,
+   "spk": "N",
+   "scene": 2,
+   "text": "The neighbor's cat has a black belt. The other neighbor's cat has a brown belt."
+  },
+  "ate": {
+   "file": "audio/ate.wav",
+   "start": 7.715,
+   "dur": 1.367,
+   "spk": "N",
+   "scene": 2,
+   "text": "Our cat, Mango, ate his belt."
+  },
+  "failed": {
+   "file": "audio/failed.wav",
+   "start": 9.682,
+   "dur": 5.037,
+   "spk": "P",
+   "scene": 3,
+   "text": "That cat failed karate school. Twice. He fell asleep during the exam."
+  },
+  "sleeps": {
+   "file": "audio/sleeps.wav",
+   "start": 15.219,
+   "dur": 3.784,
+   "spk": "N",
+   "scene": 4,
+   "text": "Mango sleeps nineteen hours a day. The other five hours, he thinks about sleeping."
+  },
+  "night": {
+   "file": "audio/night.wav",
+   "start": 19.553,
+   "dur": 2.53,
+   "spk": "N",
+   "scene": 5,
+   "text": "Then, one night, a burglar climbed through our window."
+  },
+  "kitty": {
+   "file": "audio/kitty.wav",
+   "start": 22.333,
+   "dur": 2.647,
+   "spk": "B",
+   "scene": 5,
+   "text": "Nice kitty. Good, sleepy kitty."
+  },
+  "tail": {
+   "file": "audio/tail.wav",
+   "start": 25.38,
+   "dur": 1.576,
+   "spk": "N",
+   "scene": 6,
+   "text": "The burglar stepped on Mango's tail."
+  },
+  "mistake": {
+   "file": "audio/mistake.wav",
+   "start": 27.456,
+   "dur": 0.835,
+   "spk": "N",
+   "scene": 6,
+   "text": "Big mistake."
+  },
+  "eye": {
+   "file": "audio/eye.wav",
+   "start": 28.791,
+   "dur": 2.146,
+   "spk": "N",
+   "scene": 7,
+   "text": "But Mango wasn't asleep. He opened one eye."
+  },
+  "hiyah": {
+   "file": "audio/hiyah.wav",
+   "start": 31.287,
+   "dur": 0.534,
+   "spk": "C",
+   "scene": 7,
+   "text": "Hi-yah!"
+  },
+  "kick": {
+   "file": "audio/kick.wav",
+   "start": 32.121,
+   "dur": 5.009,
+   "spk": "N",
+   "scene": 8,
+   "text": "Kick. Then another kick. Then a spin kick. The burglar flew out the window, over the fence, and into Mrs. Pryce's pool."
+  },
+  "who": {
+   "file": "audio/who.wav",
+   "start": 38.479,
+   "dur": 1.374,
+   "spk": "O",
+   "scene": 9,
+   "text": "Okay. Who did this?"
+  },
+  "meow": {
+   "file": "audio/meow.wav",
+   "start": 40.354,
+   "dur": 0.582,
+   "spk": "C",
+   "scene": 9,
+   "text": "Meow."
+  },
+  "blackbelt": {
+   "file": "audio/blackbelt.wav",
+   "start": 41.586,
+   "dur": 4.436,
+   "spk": "N",
+   "scene": 10,
+   "text": "The next day, Mango got his black belt. He ate that one too. Mrs. Pryce still doesn't trust him."
+  },
+  "question": {
+   "file": "audio/question.wav",
+   "start": 46.821,
+   "dur": 2.225,
+   "spk": "N",
+   "scene": 11,
+   "text": "Be honest. Is YOUR cat a guard cat, or a pillow?"
+  }
+ },
+ "duration": 50.846
+}
