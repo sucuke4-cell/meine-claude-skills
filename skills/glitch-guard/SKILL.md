@@ -98,3 +98,9 @@ Before using a new building, Blender prop or effect in a video, render a **3-ang
 A shot branch that never set the camera crashed the render 13 minutes in, at 25.8 s. The cause was `if (a) C = …; if (b) T.S(…); else {…}`: the `else` belonged to the second `if`. glitch_check.mjs now has a **SMOKE TEST**. It calls `renderAt` around every scene cut, at the start, middle and end of every voice line, and once per second, and lists every exception. Rules:
 - After a one-line `if (…) C = …;` never add a second statement on the same line. Use braces: `if (…) { C = …; extra(); } else { … }`.
 - Every branch of a shot switch must set `C`.
+
+## final_check.py on the finished mp4 (from the herk-edit-kit playbook, MIT, 2026-11-30)
+Runs at the end of build.sh:
+1. **Loudness of the encoded file** (−14 LUFS ±1, true peak ≤ −1.5 dBTP), not of the wav.
+2. **Every word understood:** it transcribes the final video with local faster-whisper and compares the result with each voice line. A line where < 70 % of the words are heard is too quiet, clipped or covered. On aboard_full it found exactly the lines the user said had "no voice".
+3. **Cut strips:** 10 frames on each side of every scene cut → `out/<ep>_cuts/cut_XX.jpg`. Look at them to spot one-frame flashes and captions over the wrong shot.

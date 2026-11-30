@@ -65,3 +65,9 @@ Adapted from two free MIT-licensed skills studied on 2026-11-28 (licences in `li
 3. Measure before rendering: per shot, how many people in frame, FOV, close-up share — compare with section 3 targets.
 4. After the final encode run **`python3 video-studio/shared/qa.py out/<name>.mp4`** (black/white frames, frozen spans, 1-frame pops, loudness, true peak, length). Fix what it finds.
 5. Sound-off test: in every shot, can a viewer tell what happens? Is there one moment per place worth showing a friend?
+
+## Caption colour roles (from the herk-edit-kit playbook, MIT, 2026-11-30)
+- Colour means something, always the whole word: **red** = danger / loss / the wrong way, **teal** = the key idea or rule, **green** = the fix / payoff / safety, **gold** = YOU and the series' magic word.
+- Colour about 25–45 % of the meaningful words, never filler words. Keep one caption look for the whole video.
+- Never place captions over a mouth. In close-ups, aim the camera below the face (`ly -0.6`) so the face sits above the caption line.
+- Code: `import { roleHL } from '../../shared/story_kit.js'; const HL = roleHL({ key: /forty-one|41/i });` → `T.finish(t, C, { HL, … })`.

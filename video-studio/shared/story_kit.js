@@ -84,3 +84,16 @@ export function storyTools(stage, TL, SPEAK = {}) {
   };
   return tool;
 }
+
+// ---------- caption colour roles (from the herk-edit-kit playbook, MIT): colour MEANS something, whole word only ----------
+// red = danger / loss / the wrong way · teal = the key idea or rule · green = the fix / payoff / safety · gold = YOU and the series' magic word
+// Use:  const HL = roleHL({ key: /forty-one|41/i, gold: /lantern/i });   then  T.finish(t, C, { HL, ... })
+// Aim for colour on roughly 25–45 % of the words that carry meaning — not on every word, never on filler.
+export function roleHL(extra = {}) {
+  const R = { red: '#ff4a3a', teal: '#46d6e0', green: '#7dffa8', gold: '#ffd24a' };
+  const danger = /^(gone|dead|die[sd]?|lost|lose|never|wrong|trapped|alone|blood|scream|monster|copy|fake|fire|broke|stolen|vanish\w*|missing|empty|afraid|run)\W*$/i;
+  const payoff = /^(home|safe|saved|free|found|love[sd]?|friends?|together|back|alive|win|won|yes|thank\w*)\W*$/i;
+  return w => { const s = String(w);
+    if (extra.red && extra.red.test(s)) return R.red; if (extra.key && extra.key.test(s)) return R.teal; if (extra.green && extra.green.test(s)) return R.green; if (extra.gold && extra.gold.test(s)) return R.gold;
+    if (/^YOU\W*$/.test(s)) return R.gold; if (danger.test(s)) return R.red; if (payoff.test(s)) return R.green; return null; };
+}

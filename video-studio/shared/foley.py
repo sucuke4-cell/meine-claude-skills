@@ -82,7 +82,7 @@ def chime(n=4, base=1047):
     for i in range(n): s = tone(base * 2 ** ([0, 4, 7, 12, 16][i % 5] / 12), 1.3, 3, (1, 0.3)) * 0.12; j = int(i * 0.09 * SR); out[j:j + len(s)] += s
     return out
 def boing(): t = _t(0.5); f = 180 * (1 + 2.2 * t) * (1 + 0.12 * np.sin(t * 60)); return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 5) * 0.4
-def pop(): return tone(880, 0.12, 30, (1, 0.4)) * 0.3 + bp(_r(19).standard_normal(int(0.05 * SR)), 2000, 6000) * env(0.05, 0.001, 60) * 0.3
+def pop(): a = tone(880, 0.12, 30, (1, 0.4)) * 0.3; b = bp(_r(19).standard_normal(int(0.05 * SR)), 2000, 6000) * env(0.05, 0.001, 60) * 0.3; a[:len(b)] += b; return a
 def heartbeat(n=3, bpm=70):
     per = 60 / bpm; out = np.zeros(int((per * n + 0.4) * SR)); beat = lp(_r(20).standard_normal(int(0.12 * SR)), 120) * env(0.12, 0.002, 25) * 3
     for i in range(n):
@@ -116,3 +116,9 @@ def medieval(d, seed=4): return _seq(d, 110, [0, 2, 3, 5, 7, 5, 3, 2, 0, None, 3
 def epic(d, seed=5):
     drum = lambda f: lp(_r(seed).standard_normal(int(0.6 * SR)), 160) * env(0.6, 0.002, 6) * 2
     return _seq(d, 88, [0, None, 0, 0, None, 0, None, None], drum, 0.35, 40) + _pad(_hz(48), d) * 1.6 + _pad(_hz(55), d) * 1.2 + _seq(d, 88, [12, None, None, None, 14, None, 15, None, 14, None, None, None, 10, None, None, None], _bellish, 0.05, 60)
+
+# ---------- variation (herk-edit-kit playbook, MIT): repeated sounds must not sound like a loop ----------
+def variant(sig, i, pitch=0.04, gain_db=1.5):
+    """Return copy i of a repeated SFX (clicks, steps, taps): pitch ±4 % and gain ±1.5 dB, deterministic per i."""
+    r = np.random.default_rng(1000 + i); p = 1 + (r.random() * 2 - 1) * pitch; g = 10 ** ((r.random() * 2 - 1) * gain_db / 20)
+    a, b = 1000, int(round(1000 * p)); return resample_poly(sig, a, b) * g

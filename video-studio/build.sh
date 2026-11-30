@@ -17,4 +17,5 @@ ffmpeg -loglevel error -y -framerate 30 -i "$EP/frames/f%05d.jpg" -i "$EP/audio/
   -c:v libx264 -preset slow -crf 22 -maxrate 8M -bufsize 16M -pix_fmt yuv420p -profile:v high -movflags +faststart \
   -c:a aac -b:a 192k -shortest "out/$NAME.mp4"
 python3 shared/qa.py "out/$NAME.mp4" || echo "QA found problems (see above)"
+python3 shared/final_check.py "$EP" || true   # loudness of the mp4, every word understood, strips at every cut (skill: glitch-guard)
 echo "Done: out/$NAME.mp4"

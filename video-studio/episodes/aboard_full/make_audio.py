@@ -53,9 +53,5 @@ for key, v in VO.items():
     s, sr = sf.read(v["file"])
     if sr != SR: s = np.interp(np.arange(0, len(s), sr / SR), np.arange(len(s)), s)
     i = int(v["start"] * SR); j = min(n, i + len(s)); voice[i:j] += s[: j - i]
-env_v = lp(np.abs(voice), 6); duck = 1 - np.clip(env_v * 5, 0, 0.5)
-vr = np.sqrt(np.mean(voice[np.abs(voice) > 0.01] ** 2)); mr = np.sqrt(np.mean((mix * duck) ** 2)) + 1e-9
-if mr > vr * 0.5: mix *= vr * 0.5 / mr; print("level guard: bed scaled to", round(vr * 0.5 / mr, 2))
-out = mix * duck + voice
-out = np.tanh(out * 1.1); out *= 0.95 / np.max(np.abs(out)); out *= np.clip((D - t) / 0.5, 0, 1)
-sf.write("audio/mix.wav", np.stack([out, out], 1).astype(np.float32), SR); print("ok", round(D, 1))
+from mixdown import finish_mix
+finish_mix(mix, voice, "audio/mix.wav", SR, last_word_end=ve("question"))   # bed 11 dB under the voice, no fade on the last word
