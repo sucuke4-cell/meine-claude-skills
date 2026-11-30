@@ -1,0 +1,24 @@
+// dragon-motion demo: every move of dragon_moves.js in a row (skill: dragon-motion)
+const TL = await (await fetch('./timeline.json')).json();
+import * as THREE from 'three';
+import { v3, makeSky, cloudField } from '../../shared/world_kit.js';
+import { horizonRing } from '../../shared/sky_kit.js';
+import { TEX, texMat, grassTufts } from '../../shared/detail_kit.js';
+import { westernDragon, DRAGON_TYPES } from '../../shared/creature_kit.js';
+import { dragonMove } from '../../shared/dragon_moves.js';
+import { rimShade } from '../../shared/light_kit.js';
+import { setupStage, storyTools } from '../../shared/story_kit.js';
+const stage = await setupStage(TL); const { scene } = stage; const sky = makeSky(0x4a9ef0, 0xfff0dc, 2600); scene.add(sky); stage.sky = sky; scene.add(cloudField(12, 900, 120, 3));
+const gr = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), texMat(TEX.grass(0x5a9a3a), 60, 60)); gr.rotation.x = -Math.PI / 2; scene.add(gr);
+scene.add(horizonRing({ center: v3(0, 0, 0), radius: 320, kind: 'hills', color: 0x6a7488, fogColor: 0xc8d4e0 })); scene.add(grassTufts(900, { x0: -20, x1: 20, z0: -14, z1: 10 }, { flowers: 0.2, seed: 3 }));
+const dr = westernDragon({ ...DRAGON_TYPES.fire, scale: 1, seed: 2 }); scene.add(dr); rimShade(dr);
+const T = storyTools(stage, TL, {});
+const SEQ = [[0, 4, 'idle'], [4, 7, 'walk'], [7, 8.8, 'roar'], [8.8, 10.8, 'takeoff'], [10.8, 13, 'fly'], [13, 15, 'land'], [15, 16.6, 'sneeze'], [16.6, 18.2, 'happy'], [18.2, 19.8, 'eat'], [19.8, 21.4, 'curious'], [21.4, 24, 'sleep']];
+const NAMES = { idle: 'IDLE (atmen, umschauen)', walk: 'GEHEN', roar: 'BRÜLLEN', takeoff: 'ABHEBEN', fly: 'FLIEGEN', land: 'LANDEN', sneeze: 'NIESEN', happy: 'FREUEN', eat: 'FRESSEN', curious: 'NEUGIERIG', sleep: 'SCHLAFEN' };
+window.renderAt = function (t) { T.begin(t); const [a, b, mode] = SEQ.find(s => t >= s[0] && t < s[1]) || SEQ[SEQ.length - 1]; const k = (t - a) / (b - a);
+  let pos = v3(0, 0, 0); if (mode === 'walk') pos = v3(0, 0, -3 + k * 4.5); if (mode === 'fly') pos = v3(0, 6, 3); if (mode === 'land') pos = v3(0, 0, 1.5); if (mode !== 'walk' && mode !== 'fly' && mode !== 'land' && t > 7) pos = v3(0, 0, 1.5);
+  dragonMove(dr, t, { mode, k, dist: k * 4.5, pos, yaw: 0.0, look: mode === 'curious' ? v3(4, 1, 6) : null });
+  const C = { cam: v3(9, 3.2 + (mode === 'fly' || mode === 'takeoff' ? 3 : 0), 10), look: v3(0, 2.2 + (mode === 'fly' ? 5 : mode === 'takeoff' ? k * 4 : 0), 0.5), fov: 50, raw: true };
+  T.S('lbl', NAMES[mode], null, a, { x: 540, y: 330, dur: b - a, size: 72, color: '#ffd24a', rot: 0 });
+  return T.finish(t, C, { mood: 'bright' }); };
+window.__scene = scene; window.DURATION = 24; window.READY = true;

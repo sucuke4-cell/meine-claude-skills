@@ -408,7 +408,7 @@ export function westernDragon(o = {}) { const S = o.scale ?? 1, g = new THREE.Gr
     seat = grp(body, 0, 0.93, 0.3); }
   const tailRoot = grp(body, 0, 0.05, -1.55); const tail = dragonTail(tailRoot, m, 12, 0.42, 0.34);
   shadow(g); ground(g, root);
-  g.userData = { head, jaw: head.userData.jaw, neck, wings, tail, seat, snoutTip: head.userData.snoutTip };   // seat: add a rider avatar as its child (sitting pose)
+  g.userData = { head, jaw: head.userData.jaw, neck, wings, tail, seat, snoutTip: head.userData.snoutTip, body, legs, nb, hj, root, S, wyv, wingInner: wings.map(w => w.children[0]) };   // seat: add a rider avatar as its child; body/legs/nb/hj/wingInner: for dragon_moves.js
   g.userData.update = (t, pos, yaw, dist = 0, mode = 'stand', k = 1) => { if (pos) g.position.copy(pos); if (yaw != null) g.rotation.y = yaw;
     const fly = mode === 'fly', roar = mode === 'roar', br = Math.sin(t * 1.6 + seed);
     body.scale.set(1 + br * 0.012, 1 + br * 0.012, 1); neck.forEach((j, i) => { j.rotation.y = Math.sin(t * 0.7 - i * 0.4 + seed) * 0.04; });

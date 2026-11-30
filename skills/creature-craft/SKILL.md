@@ -59,3 +59,5 @@ Related: `object-craft` (props and buildings), `fine-details` (hair, grade), `li
 - Hats / props on a creature head: compute the real "up" in head space every frame (`v3(0,1,0).applyQuaternion(head.getWorldQuaternion().invert())`) — the head pitch changes with the pose. For the dragon the head origin is the top of the skull (offset ≈ 0).
 - A creature talking: open `userData.jaw.rotation.x` (−0.12 … −0.34) while its line plays; the dragon's mouth carries props too (paper, a loaf) via `jaw.localToWorld`.
 - Any pose you set on a joint (neck lift for a sneeze) must be set in EVERY frame, not only in the scene that uses it (frames render out of order in parallel workers).
+
+- **Moving dragons:** use the `dragon-motion` skill (`shared/dragon_moves.js`, `dragonMove(...)`) instead of `userData.update` — varied idle, lizard walk, flap with folded upstroke, takeoff/landing, roar with anticipation.
