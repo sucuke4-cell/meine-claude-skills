@@ -106,3 +106,6 @@ Runs at the end of build.sh:
 3. **Cut strips:** 10 frames on each side of every scene cut → `out/<ep>_cuts/cut_XX.jpg`. Look at them to spot one-frame flashes and captions over the wrong shot.
 
 Lesson (shop1, 2026-11-30): hiding a prop in one shot (`umb.visible = false` so it doesn't block a close-up) without resetting it at the top of renderAt made it vanish for the rest of the video. **Reset the visibility of every object you ever hide at the start of renderAt.**
+
+## Skill gate + background check (2026-11-30)
+build.sh: `skill_gate.py` before anything renders (exit 5 when skills are missing) and `background_check.py` on the final mp4. Both exist because the user saw empty backgrounds and a cluttered scene even though the skills to prevent that were installed.

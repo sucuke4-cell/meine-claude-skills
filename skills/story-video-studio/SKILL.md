@@ -197,3 +197,15 @@ Measured from titles, view counts and full-size thumbnails (the videos themselve
 - After QA and before upload: run the `ship-gate` (SHIP / FIX / KILL + own-contribution line). Stats screenshots → `performance-loop` curve fix list; new ideas → `story-idea-engine` outliers and comments.
 - Before writing a new script: ask the user about humor (skill `story-voice`, default no humor) and keep narration free of story clichés (story_check flags them).
 - build.sh now: early word check on the mix (before frames), smoke test + shot guard before rendering, `--preview` = 10 fps draft (≈3× faster), look.json → channel grade. Use `--preview` first for every new episode, then the full render.
+
+## MANDATORY skill pass before every scene (user feedback 2026-11-30: "you have all these skills but you don't use them")
+The japan stories (kappa1/shop1/kumo1) were built with a new kit and forgot the existing skills: empty river backgrounds, a cluttered/buggy shop. Never again:
+1. **Before writing scene.js**, list every location and for each one write which skills fill it:
+   - background → `mood-skies` (horizonRing / treeWall / nightSky) + `big-worlds` (town, skyline, many houses/trees) — what does the camera see BEHIND the hero in every shot?
+   - life → `living-worlds`: at least 3 kinds per location (fireflies, mist, birds, smoke, swaying lanterns, ripples, falling leaves, walkers)
+   - surfaces → `fine-details` (textured ground, grass tufts, dirt, weathering), objects → `object-craft`, rooms → `interiors` (furnished, never an empty box)
+   - characters → `acting` (lookAt / flinch / listen), `lip-sync`, `hand-props`; creatures → `creature-craft`; water → `living-water`
+   - shots → `cuts-and-camera`, `shot-guard`; sound → `sound-world`, `music-library`; voices → `voice-emotion`; story → `story-doctor`, `story-voice`
+2. `shared/skill_gate.py <ep>` runs first in build.sh and **stops the build** if a skill is missing (background, ≥ 3 kinds of life, detail, acting, rim light, night sky, water kit, furnished interior).
+3. `shared/background_check.py out/<ep>.mp4` runs after the encode and flags videos where > 15 % of the seconds have an empty-looking background.
+4. Props/creatures near the camera: keep them small and in their own space. A huge lantern, teapot or bag in front of a face is clutter, not detail.

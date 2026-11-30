@@ -1,0 +1,18 @@
+#!/usr/bin/env python3
+"""background_check.py <video.mp4> — measures how EMPTY the backgrounds look (user feedback 2026-11-30: "the river story has no background again").
+For every second: the upper 55 % of the frame (where the background is), share of flat pixels (almost no detail/gradient).
+FAIL when more than 15 % of the seconds have a mostly flat background (> 70 % flat). Lists those seconds."""
+import subprocess, sys, numpy as np
+vid = sys.argv[1]; W, H = 216, 384
+raw = subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-i', vid, '-vf', f'fps=1,scale={W}:{H},format=gray', '-f', 'rawvideo', '-'], capture_output=True).stdout
+fr = np.frombuffer(raw, np.uint8).reshape(-1, H, W).astype(np.float32)
+bad = []
+for i, f in enumerate(fr):
+    top = f[int(H * 0.05):int(H * 0.55)]
+    gx = np.abs(np.diff(top, axis=1))[:-1, :]; gy = np.abs(np.diff(top, axis=0))[:, :-1]; g = gx + gy
+    flat = float((g < 2.5).mean())
+    if flat > 0.70: bad.append((i, flat))
+share = len(bad) / max(1, len(fr))
+print(f"BACKGROUND {vid}: {len(bad)}/{len(fr)} seconds with an empty-looking background ({share:.0%})")
+if bad: print("  seconds:", ", ".join(f"{i}s ({f:.0%} flat)" for i, f in bad[:20]))
+print("  RESULT:", "FIX NEEDED — add set dressing / life / sky detail behind the action (mood-skies, big-worlds, living-worlds)" if share > 0.15 else "OK")
