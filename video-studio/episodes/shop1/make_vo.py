@@ -15,7 +15,7 @@ SPK = {"N": ("am_adam", 0.82, ("rs", 1000, 1414), "en-us"),
        "P": ("bm_george", 0.85, ("rs", 1060, 1000), "en-gb")}     # the teapot (grumpy, old)
 TWIN = None
 SCENES = [
- (1, 0, [(0.05,"N","hook","When a thing turns one hundred years old... it wakes up.","mysterious")],0.15),
+ (1, 0, [(0.05,"N","hook","Every thing that turns one hundred years old... wakes up.","mysterious")],0.15),
  (2, 0, [(0.1,"N","shop","Grandpa left Mika a shop full of old things. Tonight, Dad wanted it all in the trash."),
          (0.2,"D","junk","It's junk, Mika. Out it goes.")],0.2),
  (3, 0, [(0.15,"N","midnight","At midnight, the old clock struck twelve... and every single thing in the shop turned one hundred.","mysterious")],0.3),
@@ -23,7 +23,7 @@ SCENES = [
  (5, 0, [(0.1,"N","umbrella","An umbrella hopped off the shelf. On one leg."),
          (0.2,"U","hop","Hop! Hop! Who wants to throw US away?","angry")],0.2),
  (6, 0, [(0.15,"P","tea","One hundred years of tea. And THIS is the thanks?","angry")],0.2),
- (7, 0, [(0.15,"N","revenge","The doors slammed. The shadows grew. The old things wanted Dad.","scared"),
+ (7, 0, [(0.15,"N","revenge","Then the doors slammed. Then the shadows grew. And the old things wanted Dad.","scared"),
          (0.2,"D","what","Mika... what is happening?","scared")],0.3),
  (8, 0, [(0.15,"M","wait","Wait! I'm sorry. Thank you... for a hundred years.","sad")],0.4),
  (9, 0, [(0.15,"N","blink","The lantern blinked. The teapot sniffed. And the umbrella cried a little."),

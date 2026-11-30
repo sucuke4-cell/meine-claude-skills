@@ -142,3 +142,54 @@ export function kappa(o = {}) {
     water.visible = (s.dish ?? 1) > 0.05; water.scale.setScalar(Math.max(0.05, s.dish ?? 1)); };
   g.userData.update(0); return g;
 }
+
+// tsukumogami helpers: one big eye (opens), a long red tongue (wiggles) — shared by lantern / umbrella / teapot / chair
+function yokaiFace(parent, o = {}) {
+  const r = o.r ?? 0.22, eyeG = new THREE.Group(); eyeG.position.copy(o.eyePos ?? new THREE.Vector3(0, 0, 0.3)); parent.add(eyeG);
+  const white = new THREE.Mesh(new THREE.SphereGeometry(r, 18, 14), mat(0xfafaf0, { roughness: 0.3 })); white.scale.z = 0.5; eyeG.add(white);
+  const pupil = new THREE.Mesh(new THREE.SphereGeometry(r * 0.45, 14, 10), new THREE.MeshStandardMaterial({ color: 0x111111, emissive: 0xff3a1a, emissiveIntensity: 0, roughness: 0.2 })); pupil.position.z = r * 0.42; eyeG.add(pupil);
+  const lid = new THREE.Mesh(new THREE.SphereGeometry(r * 1.05, 18, 10, 0, Math.PI * 2, 0, Math.PI / 2), mat(o.lidColor ?? 0xe8d8b0)); lid.scale.z = 0.55; eyeG.add(lid);
+  const tongue = new THREE.Group(); tongue.position.copy(o.mouthPos ?? new THREE.Vector3(0, -0.3, 0.3)); parent.add(tongue);
+  const tm = mat(0xd8304a, { roughness: 0.4 }); const segs = []; let prev = tongue; for (let i = 0; i < 5; i++) { const s = new THREE.Group(); s.position.y = i ? -0.09 : 0; const m = new THREE.Mesh(new THREE.BoxGeometry(0.11 - i * 0.01, 0.1, 0.04), tm); m.position.y = -0.05; s.add(m); prev.add(s); segs.push(s); prev = s; }
+  return { set(t, s = {}) { const open = s.eye ?? 1; lid.rotation.x = -Math.PI * 0.5 * (1 - open) + (s.blink ? Math.PI * 0.5 * Math.max(0, Math.sin(t * 9)) ** 30 : 0); lid.visible = open < 0.98 || !!s.blink; lid.rotation.x = open >= 0.98 && !s.blink ? 0 : lid.rotation.x;
+      pupil.position.x = (s.lookX ?? 0) * r * 0.3; pupil.material.emissiveIntensity = (s.glow ?? 0) * 2; const tg = s.tongue ?? 0; tongue.visible = tg > 0.02; tongue.scale.setScalar(Math.max(0.01, tg));
+      segs.forEach((sg, i) => sg.rotation.x = Math.sin(t * 7 + i) * 0.25 * tg + (i ? 0.15 : 0)); } };
+}
+// chochin-obake: paper lantern with one eye and a long tongue. update(t, {eye, tongue, glow, blink, sway})
+export function lanternYokai(o = {}) {
+  const g = chochin({ color: o.color ?? 0xf2e2b8, glow: 0.7, light: 2.5, seed: 3 }); g.scale.setScalar(o.size ?? 2.2);
+  const face = yokaiFace(g.userData.body, { r: 0.13, eyePos: new THREE.Vector3(0, 0.08, 0.27), mouthPos: new THREE.Vector3(0, -0.15, 0.3), lidColor: o.color ?? 0xf2e2b8 });
+  const base = g.userData.update; g.userData.update = (t, s = {}) => { base(t); g.userData.body.rotation.z += (s.sway ?? 0) * Math.sin(t * 5) * 0.2; face.set(t, s); }; g.name = 'lantern yokai'; return g;
+}
+// kasa-obake: umbrella with one eye, tongue and one leg; update(t, {eye, tongue, hop 0..1 phase, open 0..1, glow, cry})
+export function umbrellaYokai(o = {}) {
+  const g = new THREE.Group(), body = new THREE.Group(); g.add(body); const col = o.color ?? 0x2a5a9a, pm = mat(col, { roughness: 0.7, side: THREE.DoubleSide });
+  const closed = new THREE.Mesh(new THREE.ConeGeometry(0.42, 1.9, 12, 1, true), pm); closed.position.y = 1.55; body.add(closed);
+  const openC = new THREE.Mesh(new THREE.ConeGeometry(1.9, 0.75, 16, 1, true), pm); openC.position.y = 2.6; body.add(openC);
+  for (let i = 0; i < 8; i++) { const rib = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.03, 1.95), mat(0x3a2a1a)); rib.rotation.y = i * Math.PI / 4; rib.rotation.x = 0.36; rib.position.y = 2.45; rib.userData.open = true; body.add(rib); }
+  const tip = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.4, 6), mat(0x3a2a1a)); tip.position.y = 2.65; body.add(tip);
+  const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.7, 8), mat(0xe8c8a0)); leg.position.y = 0.35; body.add(leg);
+  const foot = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.08, 0.38), mat(0xe8c8a0)); foot.position.set(0, 0.04, 0.08); body.add(foot);
+  const clog = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.1, 0.44), mat(0x6a4428)); clog.position.set(0, -0.02, 0.08); body.add(clog);
+  const face = yokaiFace(body, { r: 0.16, eyePos: new THREE.Vector3(0, 1.55, 0.3), mouthPos: new THREE.Vector3(0, 1.2, 0.33), lidColor: col });
+  const tears = new THREE.Group(); body.add(tears); const tmM = new THREE.MeshStandardMaterial({ color: 0x9ad8ff, transparent: true, opacity: 0.85, depthWrite: false }); const TD = []; for (let i = 0; i < 6; i++) { const d = new THREE.Mesh(new THREE.SphereGeometry(0.04, 8, 6), tmM); tears.add(d); TD.push(d); }
+  g.name = 'umbrella yokai'; g.userData.update = (t, s = {}) => { const op = s.open ?? 0; closed.visible = op < 0.5; openC.visible = op >= 0.5; body.children.forEach(c => { if (c.userData.open) c.visible = op >= 0.5; }); tip.position.y = op >= 0.5 ? 3.0 : 2.65;
+    const hp = s.hop; body.position.y = hp == null ? 0 : Math.abs(Math.sin(hp * Math.PI)) * 0.6; body.rotation.z = hp == null ? 0 : Math.sin(hp * Math.PI * 2) * 0.08; face.set(t, s);
+    tears.visible = !!s.cry; TD.forEach((d, i) => { const k = ((t * 1.4 + i / 6) % 1); d.position.set((i % 2 ? 0.14 : -0.14), 1.45 - k * 1.0, 0.3); }); };
+  g.userData.update(0); return g;
+}
+// teapot (old iron kettle) with eyes; lid rattles when it talks; update(t, {eye, talk, steam 0..1, glow, sniff})
+export function teapotYokai(o = {}) {
+  const g = new THREE.Group(), iron = mat(o.color ?? 0x3a3630, { roughness: 0.5, metalness: 0.4 }), S = o.size ?? 1;
+  const body = new THREE.Mesh(new THREE.SphereGeometry(0.5, 20, 14), iron); body.scale.set(1, 0.8, 1); body.position.y = 0.4; g.add(body);
+  const lid = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.3, 0.08, 18), iron); lid.position.y = 0.82; g.add(lid); const knob = new THREE.Mesh(new THREE.SphereGeometry(0.07, 10, 8), iron); knob.position.y = 0.9; g.add(knob);
+  const spout = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.1, 0.5, 10), iron); spout.rotation.z = -0.9; spout.position.set(0.55, 0.55, 0); g.add(spout);
+  const handle = new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.03, 8, 24, Math.PI), mat(0x2a2420)); handle.position.y = 0.8; g.add(handle);
+  const faces = [-1, 1].map(s => yokaiFace(g, { r: 0.1, eyePos: new THREE.Vector3(s * 0.17, 0.5, 0.43), mouthPos: new THREE.Vector3(0, 0.2, 0.47), lidColor: 0x3a3630 }));
+  const steam = new THREE.Group(); g.add(steam); const sm = new THREE.MeshBasicMaterial({ color: 0xf0f0f0, transparent: true, opacity: 0.5, depthWrite: false }); const P = []; for (let i = 0; i < 8; i++) { const p = new THREE.Mesh(new THREE.SphereGeometry(0.1, 8, 6), sm.clone()); steam.add(p); P.push(p); }
+  g.scale.setScalar(S); g.name = 'teapot yokai';
+  g.userData.update = (t, s = {}) => { const talk = s.talk ? 1 : 0; lid.position.y = 0.82 + talk * Math.abs(Math.sin(t * 16)) * 0.08; knob.position.y = lid.position.y + 0.08; lid.rotation.z = talk * Math.sin(t * 13) * 0.12;
+    faces.forEach((f, i) => f.set(t, { ...s, tongue: i ? 0 : (s.tongue ?? 0) })); const st = s.steam ?? 0.3;
+    P.forEach((p, i) => { const k = ((t * 0.8 + i / 8) % 1); p.position.set(0.8 + k * 0.4, 0.75 + k * 1.2, Math.sin(i * 2 + t) * 0.1); p.scale.setScalar(0.6 + k * 1.6); p.material.opacity = st * 0.55 * (1 - k); }); };
+  g.userData.update(0); return g;
+}
