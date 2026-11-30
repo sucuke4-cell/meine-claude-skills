@@ -1,0 +1,1406 @@
+{
+ "scenes": [
+  {
+   "id": 1,
+   "start": 0.0,
+   "end": 4.413
+  },
+  {
+   "id": 2,
+   "start": 4.413,
+   "end": 11.651
+  },
+  {
+   "id": 3,
+   "start": 11.651,
+   "end": 16.395
+  },
+  {
+   "id": 4,
+   "start": 16.395,
+   "end": 24.169
+  },
+  {
+   "id": 5,
+   "start": 24.169,
+   "end": 31.44
+  },
+  {
+   "id": 6,
+   "start": 31.44,
+   "end": 40.445
+  },
+  {
+   "id": 7,
+   "start": 40.445,
+   "end": 48.415
+  },
+  {
+   "id": 8,
+   "start": 48.415,
+   "end": 52.778
+  },
+  {
+   "id": 9,
+   "start": 52.778,
+   "end": 56.082
+  },
+  {
+   "id": 10,
+   "start": 56.082,
+   "end": 58.921
+  },
+  {
+   "id": 11,
+   "start": 58.921,
+   "end": 62.234
+  }
+ ],
+ "captions": [
+  {
+   "text": "In",
+   "start": 0.05,
+   "end": 0.209,
+   "spk": "N"
+  },
+  {
+   "text": "Emberfall,",
+   "start": 0.209,
+   "end": 0.687,
+   "spk": "N"
+  },
+  {
+   "text": "every",
+   "start": 0.687,
+   "end": 0.966,
+   "spk": "N"
+  },
+  {
+   "text": "kid",
+   "start": 0.966,
+   "end": 1.165,
+   "spk": "N"
+  },
+  {
+   "text": "gets",
+   "start": 1.165,
+   "end": 1.404,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 1.404,
+   "end": 1.524,
+   "spk": "N"
+  },
+  {
+   "text": "dragon",
+   "start": 1.524,
+   "end": 1.842,
+   "spk": "N"
+  },
+  {
+   "text": "egg",
+   "start": 1.842,
+   "end": 2.042,
+   "spk": "N"
+  },
+  {
+   "text": "on",
+   "start": 2.042,
+   "end": 2.201,
+   "spk": "N"
+  },
+  {
+   "text": "their",
+   "start": 2.201,
+   "end": 2.48,
+   "spk": "N"
+  },
+  {
+   "text": "tenth",
+   "start": 2.48,
+   "end": 2.759,
+   "spk": "N"
+  },
+  {
+   "text": "birthday.",
+   "start": 2.759,
+   "end": 3.197,
+   "spk": "N"
+  },
+  {
+   "text": "Otto",
+   "start": 3.197,
+   "end": 3.436,
+   "spk": "N"
+  },
+  {
+   "text": "got",
+   "start": 3.436,
+   "end": 3.635,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 3.635,
+   "end": 3.754,
+   "spk": "N"
+  },
+  {
+   "text": "lizard.",
+   "start": 3.754,
+   "end": 4.113,
+   "spk": "N"
+  },
+  {
+   "text": "The",
+   "start": 4.513,
+   "end": 4.701,
+   "spk": "N"
+  },
+  {
+   "text": "other",
+   "start": 4.701,
+   "end": 4.964,
+   "spk": "N"
+  },
+  {
+   "text": "kids",
+   "start": 4.964,
+   "end": 5.19,
+   "spk": "N"
+  },
+  {
+   "text": "have",
+   "start": 5.19,
+   "end": 5.416,
+   "spk": "N"
+  },
+  {
+   "text": "dragons",
+   "start": 5.416,
+   "end": 5.754,
+   "spk": "N"
+  },
+  {
+   "text": "that",
+   "start": 5.754,
+   "end": 5.98,
+   "spk": "N"
+  },
+  {
+   "text": "breathe",
+   "start": 5.98,
+   "end": 6.319,
+   "spk": "N"
+  },
+  {
+   "text": "fire,",
+   "start": 6.319,
+   "end": 6.582,
+   "spk": "N"
+  },
+  {
+   "text": "carry",
+   "start": 6.582,
+   "end": 6.846,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 6.846,
+   "end": 7.034,
+   "spk": "N"
+  },
+  {
+   "text": "mail,",
+   "start": 7.034,
+   "end": 7.297,
+   "spk": "N"
+  },
+  {
+   "text": "and",
+   "start": 7.297,
+   "end": 7.485,
+   "spk": "N"
+  },
+  {
+   "text": "fly",
+   "start": 7.485,
+   "end": 7.673,
+   "spk": "N"
+  },
+  {
+   "text": "them",
+   "start": 7.673,
+   "end": 7.899,
+   "spk": "N"
+  },
+  {
+   "text": "to",
+   "start": 7.899,
+   "end": 8.049,
+   "spk": "N"
+  },
+  {
+   "text": "school.",
+   "start": 8.049,
+   "end": 8.388,
+   "spk": "N"
+  },
+  {
+   "text": "Otto's",
+   "start": 8.538,
+   "end": 8.883,
+   "spk": "N"
+  },
+  {
+   "text": "lizard",
+   "start": 8.883,
+   "end": 9.227,
+   "spk": "N"
+  },
+  {
+   "text": "sleeps",
+   "start": 9.227,
+   "end": 9.572,
+   "spk": "N"
+  },
+  {
+   "text": "in",
+   "start": 9.572,
+   "end": 9.744,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 9.744,
+   "end": 9.874,
+   "spk": "N"
+  },
+  {
+   "text": "jar.",
+   "start": 9.874,
+   "end": 10.132,
+   "spk": "N"
+  },
+  {
+   "text": "He's",
+   "start": 10.332,
+   "end": 10.529,
+   "spk": "O"
+  },
+  {
+   "text": "resting",
+   "start": 10.529,
+   "end": 10.824,
+   "spk": "O"
+  },
+  {
+   "text": "his",
+   "start": 10.824,
+   "end": 10.988,
+   "spk": "O"
+  },
+  {
+   "text": "wings.",
+   "start": 10.988,
+   "end": 11.251,
+   "spk": "O"
+  },
+  {
+   "text": "Nice",
+   "start": 11.751,
+   "end": 12.039,
+   "spk": "L"
+  },
+  {
+   "text": "dragon,",
+   "start": 12.039,
+   "end": 12.471,
+   "spk": "L"
+  },
+  {
+   "text": "Otto.",
+   "start": 12.471,
+   "end": 12.807,
+   "spk": "L"
+  },
+  {
+   "text": "Does",
+   "start": 12.807,
+   "end": 13.095,
+   "spk": "L"
+  },
+  {
+   "text": "it",
+   "start": 13.095,
+   "end": 13.287,
+   "spk": "L"
+  },
+  {
+   "text": "breathe",
+   "start": 13.287,
+   "end": 13.719,
+   "spk": "L"
+  },
+  {
+   "text": "fire,",
+   "start": 13.719,
+   "end": 14.055,
+   "spk": "L"
+  },
+  {
+   "text": "or",
+   "start": 14.055,
+   "end": 14.247,
+   "spk": "L"
+  },
+  {
+   "text": "does",
+   "start": 14.247,
+   "end": 14.535,
+   "spk": "L"
+  },
+  {
+   "text": "it",
+   "start": 14.535,
+   "end": 14.727,
+   "spk": "L"
+  },
+  {
+   "text": "just",
+   "start": 14.727,
+   "end": 15.015,
+   "spk": "L"
+  },
+  {
+   "text": "breathe?",
+   "start": 15.015,
+   "end": 15.495,
+   "spk": "L"
+  },
+  {
+   "text": "So",
+   "start": 16.495,
+   "end": 16.659,
+   "spk": "N"
+  },
+  {
+   "text": "Otto",
+   "start": 16.659,
+   "end": 16.907,
+   "spk": "N"
+  },
+  {
+   "text": "walked",
+   "start": 16.907,
+   "end": 17.236,
+   "spk": "N"
+  },
+  {
+   "text": "into",
+   "start": 17.236,
+   "end": 17.484,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 17.484,
+   "end": 17.69,
+   "spk": "N"
+  },
+  {
+   "text": "forest",
+   "start": 17.69,
+   "end": 18.019,
+   "spk": "N"
+  },
+  {
+   "text": "under",
+   "start": 18.019,
+   "end": 18.308,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 18.308,
+   "end": 18.514,
+   "spk": "N"
+  },
+  {
+   "text": "volcano,",
+   "start": 18.514,
+   "end": 18.926,
+   "spk": "N"
+  },
+  {
+   "text": "where",
+   "start": 18.926,
+   "end": 19.214,
+   "spk": "N"
+  },
+  {
+   "text": "nobody",
+   "start": 19.214,
+   "end": 19.544,
+   "spk": "N"
+  },
+  {
+   "text": "goes.",
+   "start": 19.544,
+   "end": 19.833,
+   "spk": "N"
+  },
+  {
+   "text": "He",
+   "start": 20.033,
+   "end": 20.174,
+   "spk": "N"
+  },
+  {
+   "text": "tripped",
+   "start": 20.174,
+   "end": 20.493,
+   "spk": "N"
+  },
+  {
+   "text": "over",
+   "start": 20.493,
+   "end": 20.706,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 20.706,
+   "end": 20.812,
+   "spk": "N"
+  },
+  {
+   "text": "rock.",
+   "start": 20.812,
+   "end": 21.06,
+   "spk": "N"
+  },
+  {
+   "text": "The",
+   "start": 21.06,
+   "end": 21.238,
+   "spk": "N"
+  },
+  {
+   "text": "rock",
+   "start": 21.238,
+   "end": 21.45,
+   "spk": "N"
+  },
+  {
+   "text": "was",
+   "start": 21.45,
+   "end": 21.627,
+   "spk": "N"
+  },
+  {
+   "text": "warm,",
+   "start": 21.627,
+   "end": 21.876,
+   "spk": "N"
+  },
+  {
+   "text": "and",
+   "start": 21.876,
+   "end": 22.053,
+   "spk": "N"
+  },
+  {
+   "text": "it",
+   "start": 22.053,
+   "end": 22.195,
+   "spk": "N"
+  },
+  {
+   "text": "was",
+   "start": 22.195,
+   "end": 22.372,
+   "spk": "N"
+  },
+  {
+   "text": "glowing.",
+   "start": 22.372,
+   "end": 22.726,
+   "spk": "N"
+  },
+  {
+   "text": "Rocks",
+   "start": 22.926,
+   "end": 23.174,
+   "spk": "O"
+  },
+  {
+   "text": "don't",
+   "start": 23.174,
+   "end": 23.421,
+   "spk": "O"
+  },
+  {
+   "text": "glow.",
+   "start": 23.421,
+   "end": 23.669,
+   "spk": "O"
+  },
+  {
+   "text": "It",
+   "start": 24.319,
+   "end": 24.491,
+   "spk": "N"
+  },
+  {
+   "text": "wasn't",
+   "start": 24.491,
+   "end": 24.837,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 24.837,
+   "end": 24.966,
+   "spk": "N"
+  },
+  {
+   "text": "rock.",
+   "start": 24.966,
+   "end": 25.269,
+   "spk": "N"
+  },
+  {
+   "text": "Out",
+   "start": 25.869,
+   "end": 26.076,
+   "spk": "N"
+  },
+  {
+   "text": "came",
+   "start": 26.076,
+   "end": 26.325,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 26.325,
+   "end": 26.533,
+   "spk": "N"
+  },
+  {
+   "text": "smallest",
+   "start": 26.533,
+   "end": 26.948,
+   "spk": "N"
+  },
+  {
+   "text": "dragon",
+   "start": 26.948,
+   "end": 27.28,
+   "spk": "N"
+  },
+  {
+   "text": "in",
+   "start": 27.28,
+   "end": 27.446,
+   "spk": "N"
+  },
+  {
+   "text": "Emberfall.",
+   "start": 27.446,
+   "end": 27.944,
+   "spk": "N"
+  },
+  {
+   "text": "It",
+   "start": 27.944,
+   "end": 28.111,
+   "spk": "N"
+  },
+  {
+   "text": "sneezed",
+   "start": 28.111,
+   "end": 28.484,
+   "spk": "N"
+  },
+  {
+   "text": "and",
+   "start": 28.484,
+   "end": 28.692,
+   "spk": "N"
+  },
+  {
+   "text": "set",
+   "start": 28.692,
+   "end": 28.899,
+   "spk": "N"
+  },
+  {
+   "text": "Otto's",
+   "start": 28.899,
+   "end": 29.231,
+   "spk": "N"
+  },
+  {
+   "text": "sock",
+   "start": 29.231,
+   "end": 29.48,
+   "spk": "N"
+  },
+  {
+   "text": "on",
+   "start": 29.48,
+   "end": 29.646,
+   "spk": "N"
+  },
+  {
+   "text": "fire.",
+   "start": 29.646,
+   "end": 29.937,
+   "spk": "N"
+  },
+  {
+   "text": "I'm",
+   "start": 30.187,
+   "end": 30.339,
+   "spk": "O"
+  },
+  {
+   "text": "calling",
+   "start": 30.339,
+   "end": 30.613,
+   "spk": "O"
+  },
+  {
+   "text": "you",
+   "start": 30.613,
+   "end": 30.766,
+   "spk": "O"
+  },
+  {
+   "text": "Nugget.",
+   "start": 30.766,
+   "end": 31.04,
+   "spk": "O"
+  },
+  {
+   "text": "Nugget",
+   "start": 31.54,
+   "end": 31.826,
+   "spk": "N"
+  },
+  {
+   "text": "ate",
+   "start": 31.826,
+   "end": 32.005,
+   "spk": "N"
+  },
+  {
+   "text": "breakfast,",
+   "start": 32.005,
+   "end": 32.434,
+   "spk": "N"
+  },
+  {
+   "text": "Otto's",
+   "start": 32.434,
+   "end": 32.72,
+   "spk": "N"
+  },
+  {
+   "text": "homework,",
+   "start": 32.72,
+   "end": 33.113,
+   "spk": "N"
+  },
+  {
+   "text": "and",
+   "start": 33.113,
+   "end": 33.292,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 33.292,
+   "end": 33.471,
+   "spk": "N"
+  },
+  {
+   "text": "neighbor's",
+   "start": 33.471,
+   "end": 33.9,
+   "spk": "N"
+  },
+  {
+   "text": "fence.",
+   "start": 33.9,
+   "end": 34.186,
+   "spk": "N"
+  },
+  {
+   "text": "On",
+   "start": 34.386,
+   "end": 34.523,
+   "spk": "N"
+  },
+  {
+   "text": "day",
+   "start": 34.523,
+   "end": 34.695,
+   "spk": "N"
+  },
+  {
+   "text": "three,",
+   "start": 34.695,
+   "end": 34.97,
+   "spk": "N"
+  },
+  {
+   "text": "he",
+   "start": 34.97,
+   "end": 35.107,
+   "spk": "N"
+  },
+  {
+   "text": "didn't",
+   "start": 35.107,
+   "end": 35.382,
+   "spk": "N"
+  },
+  {
+   "text": "fit",
+   "start": 35.382,
+   "end": 35.553,
+   "spk": "N"
+  },
+  {
+   "text": "in",
+   "start": 35.553,
+   "end": 35.691,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 35.691,
+   "end": 35.863,
+   "spk": "N"
+  },
+  {
+   "text": "bed.",
+   "start": 35.863,
+   "end": 36.069,
+   "spk": "N"
+  },
+  {
+   "text": "On",
+   "start": 36.219,
+   "end": 36.356,
+   "spk": "N"
+  },
+  {
+   "text": "day",
+   "start": 36.356,
+   "end": 36.528,
+   "spk": "N"
+  },
+  {
+   "text": "ten,",
+   "start": 36.528,
+   "end": 36.734,
+   "spk": "N"
+  },
+  {
+   "text": "he",
+   "start": 36.734,
+   "end": 36.871,
+   "spk": "N"
+  },
+  {
+   "text": "didn't",
+   "start": 36.871,
+   "end": 37.146,
+   "spk": "N"
+  },
+  {
+   "text": "fit",
+   "start": 37.146,
+   "end": 37.318,
+   "spk": "N"
+  },
+  {
+   "text": "in",
+   "start": 37.318,
+   "end": 37.456,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 37.456,
+   "end": 37.628,
+   "spk": "N"
+  },
+  {
+   "text": "house.",
+   "start": 37.628,
+   "end": 37.902,
+   "spk": "N"
+  },
+  {
+   "text": "On",
+   "start": 38.052,
+   "end": 38.212,
+   "spk": "N"
+  },
+  {
+   "text": "day",
+   "start": 38.212,
+   "end": 38.411,
+   "spk": "N"
+  },
+  {
+   "text": "thirty,",
+   "start": 38.411,
+   "end": 38.769,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 38.769,
+   "end": 38.968,
+   "spk": "N"
+  },
+  {
+   "text": "roof",
+   "start": 38.968,
+   "end": 39.207,
+   "spk": "N"
+  },
+  {
+   "text": "gave",
+   "start": 39.207,
+   "end": 39.446,
+   "spk": "N"
+  },
+  {
+   "text": "up.",
+   "start": 39.446,
+   "end": 39.645,
+   "spk": "N"
+  },
+  {
+   "text": "Then",
+   "start": 40.545,
+   "end": 40.8,
+   "spk": "N"
+  },
+  {
+   "text": "came",
+   "start": 40.8,
+   "end": 41.055,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 41.055,
+   "end": 41.267,
+   "spk": "N"
+  },
+  {
+   "text": "Great",
+   "start": 41.267,
+   "end": 41.564,
+   "spk": "N"
+  },
+  {
+   "text": "Dragon",
+   "start": 41.564,
+   "end": 41.904,
+   "spk": "N"
+  },
+  {
+   "text": "Race.",
+   "start": 41.904,
+   "end": 42.201,
+   "spk": "N"
+  },
+  {
+   "text": "Lucius",
+   "start": 42.201,
+   "end": 42.541,
+   "spk": "N"
+  },
+  {
+   "text": "wins",
+   "start": 42.541,
+   "end": 42.796,
+   "spk": "N"
+  },
+  {
+   "text": "it",
+   "start": 42.796,
+   "end": 42.966,
+   "spk": "N"
+  },
+  {
+   "text": "every",
+   "start": 42.966,
+   "end": 43.263,
+   "spk": "N"
+  },
+  {
+   "text": "year.",
+   "start": 43.263,
+   "end": 43.56,
+   "spk": "N"
+  },
+  {
+   "text": "Riders,",
+   "start": 43.76,
+   "end": 44.38,
+   "spk": "A"
+  },
+  {
+   "text": "take",
+   "start": 44.38,
+   "end": 44.792,
+   "spk": "A"
+  },
+  {
+   "text": "your",
+   "start": 44.792,
+   "end": 45.205,
+   "spk": "A"
+  },
+  {
+   "text": "places!",
+   "start": 45.205,
+   "end": 45.825,
+   "spk": "A"
+  },
+  {
+   "text": "Where's",
+   "start": 46.025,
+   "end": 46.573,
+   "spk": "L"
+  },
+  {
+   "text": "your",
+   "start": 46.573,
+   "end": 46.939,
+   "spk": "L"
+  },
+  {
+   "text": "lizard,",
+   "start": 46.939,
+   "end": 47.488,
+   "spk": "L"
+  },
+  {
+   "text": "Otto?",
+   "start": 47.488,
+   "end": 47.915,
+   "spk": "L"
+  },
+  {
+   "text": "Then",
+   "start": 48.615,
+   "end": 48.86,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 48.86,
+   "end": 48.983,
+   "spk": "N"
+  },
+  {
+   "text": "shadow",
+   "start": 48.983,
+   "end": 49.31,
+   "spk": "N"
+  },
+  {
+   "text": "covered",
+   "start": 49.31,
+   "end": 49.678,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 49.678,
+   "end": 49.883,
+   "spk": "N"
+  },
+  {
+   "text": "whole",
+   "start": 49.883,
+   "end": 50.169,
+   "spk": "N"
+  },
+  {
+   "text": "town.",
+   "start": 50.169,
+   "end": 50.455,
+   "spk": "N"
+  },
+  {
+   "text": "He's",
+   "start": 51.355,
+   "end": 51.515,
+   "spk": "O"
+  },
+  {
+   "text": "a",
+   "start": 51.515,
+   "end": 51.594,
+   "spk": "O"
+  },
+  {
+   "text": "little",
+   "start": 51.594,
+   "end": 51.807,
+   "spk": "O"
+  },
+  {
+   "text": "bigger",
+   "start": 51.807,
+   "end": 52.019,
+   "spk": "O"
+  },
+  {
+   "text": "now.",
+   "start": 52.019,
+   "end": 52.178,
+   "spk": "O"
+  },
+  {
+   "text": "Lucius",
+   "start": 52.928,
+   "end": 53.276,
+   "spk": "N"
+  },
+  {
+   "text": "didn't",
+   "start": 53.276,
+   "end": 53.624,
+   "spk": "N"
+  },
+  {
+   "text": "say",
+   "start": 53.624,
+   "end": 53.842,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 53.842,
+   "end": 53.972,
+   "spk": "N"
+  },
+  {
+   "text": "word.",
+   "start": 53.972,
+   "end": 54.277,
+   "spk": "N"
+  },
+  {
+   "text": "Nightfang",
+   "start": 54.277,
+   "end": 54.755,
+   "spk": "N"
+  },
+  {
+   "text": "hid",
+   "start": 54.755,
+   "end": 54.973,
+   "spk": "N"
+  },
+  {
+   "text": "behind",
+   "start": 54.973,
+   "end": 55.321,
+   "spk": "N"
+  },
+  {
+   "text": "him.",
+   "start": 55.321,
+   "end": 55.582,
+   "spk": "N"
+  },
+  {
+   "text": "Otto",
+   "start": 56.232,
+   "end": 56.482,
+   "spk": "N"
+  },
+  {
+   "text": "won",
+   "start": 56.482,
+   "end": 56.691,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 56.691,
+   "end": 56.9,
+   "spk": "N"
+  },
+  {
+   "text": "race.",
+   "start": 56.9,
+   "end": 57.193,
+   "spk": "N"
+  },
+  {
+   "text": "Nugget",
+   "start": 57.193,
+   "end": 57.527,
+   "spk": "N"
+  },
+  {
+   "text": "ate",
+   "start": 57.527,
+   "end": 57.736,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 57.736,
+   "end": 57.945,
+   "spk": "N"
+  },
+  {
+   "text": "trophy.",
+   "start": 57.945,
+   "end": 58.321,
+   "spk": "N"
+  },
+  {
+   "text": "What",
+   "start": 59.221,
+   "end": 59.407,
+   "spk": "N"
+  },
+  {
+   "text": "would",
+   "start": 59.407,
+   "end": 59.625,
+   "spk": "N"
+  },
+  {
+   "text": "YOU",
+   "start": 59.625,
+   "end": 59.781,
+   "spk": "N"
+  },
+  {
+   "text": "name",
+   "start": 59.781,
+   "end": 59.968,
+   "spk": "N"
+  },
+  {
+   "text": "your",
+   "start": 59.968,
+   "end": 60.154,
+   "spk": "N"
+  },
+  {
+   "text": "dragon?",
+   "start": 60.154,
+   "end": 60.434,
+   "spk": "N"
+  }
+ ],
+ "vo": {
+  "hook": {
+   "file": "audio/hook.wav",
+   "start": 0.05,
+   "dur": 4.063,
+   "spk": "N",
+   "scene": 1,
+   "text": "In Emberfall, every kid gets a dragon egg on their tenth birthday. Otto got a lizard."
+  },
+  "others": {
+   "file": "audio/others.wav",
+   "start": 4.513,
+   "dur": 3.875,
+   "spk": "N",
+   "scene": 2,
+   "text": "The other kids have dragons that breathe fire, carry the mail, and fly them to school."
+  },
+  "jar": {
+   "file": "audio/jar.wav",
+   "start": 8.538,
+   "dur": 1.594,
+   "spk": "N",
+   "scene": 2,
+   "text": "Otto's lizard sleeps in a jar."
+  },
+  "resting": {
+   "file": "audio/resting.wav",
+   "start": 10.332,
+   "dur": 0.919,
+   "spk": "O",
+   "scene": 2,
+   "text": "He's resting his wings."
+  },
+  "nice": {
+   "file": "audio/nice.wav",
+   "start": 11.751,
+   "dur": 3.744,
+   "spk": "L",
+   "scene": 3,
+   "text": "Nice dragon, Otto. Does it breathe fire, or does it just breathe?"
+  },
+  "forest": {
+   "file": "audio/forest.wav",
+   "start": 16.495,
+   "dur": 3.338,
+   "spk": "N",
+   "scene": 4,
+   "text": "So Otto walked into the forest under the volcano, where nobody goes."
+  },
+  "tripped": {
+   "file": "audio/tripped.wav",
+   "start": 20.033,
+   "dur": 2.694,
+   "spk": "N",
+   "scene": 4,
+   "text": "He tripped over a rock. The rock was warm, and it was glowing."
+  },
+  "rocks": {
+   "file": "audio/rocks.wav",
+   "start": 22.926,
+   "dur": 0.742,
+   "spk": "O",
+   "scene": 4,
+   "text": "Rocks don't glow."
+  },
+  "notrock": {
+   "file": "audio/notrock.wav",
+   "start": 24.319,
+   "dur": 0.95,
+   "spk": "N",
+   "scene": 5,
+   "text": "It wasn't a rock."
+  },
+  "smallest": {
+   "file": "audio/smallest.wav",
+   "start": 25.869,
+   "dur": 4.068,
+   "spk": "N",
+   "scene": 5,
+   "text": "Out came the smallest dragon in Emberfall. It sneezed and set Otto's sock on fire."
+  },
+  "nugget": {
+   "file": "audio/nugget.wav",
+   "start": 30.187,
+   "dur": 0.853,
+   "spk": "O",
+   "scene": 5,
+   "text": "I'm calling you Nugget."
+  },
+  "ate": {
+   "file": "audio/ate.wav",
+   "start": 31.54,
+   "dur": 2.646,
+   "spk": "N",
+   "scene": 6,
+   "text": "Nugget ate breakfast, Otto's homework, and the neighbor's fence."
+  },
+  "day3": {
+   "file": "audio/day3.wav",
+   "start": 34.386,
+   "dur": 1.683,
+   "spk": "N",
+   "scene": 6,
+   "text": "On day three, he didn't fit in the bed."
+  },
+  "day10": {
+   "file": "audio/day10.wav",
+   "start": 36.219,
+   "dur": 1.684,
+   "spk": "N",
+   "scene": 6,
+   "text": "On day ten, he didn't fit in the house."
+  },
+  "day30": {
+   "file": "audio/day30.wav",
+   "start": 38.052,
+   "dur": 1.593,
+   "spk": "N",
+   "scene": 6,
+   "text": "On day thirty, the roof gave up."
+  },
+  "race": {
+   "file": "audio/race.wav",
+   "start": 40.545,
+   "dur": 3.015,
+   "spk": "N",
+   "scene": 7,
+   "text": "Then came the Great Dragon Race. Lucius wins it every year."
+  },
+  "ready": {
+   "file": "audio/ready.wav",
+   "start": 43.76,
+   "dur": 2.064,
+   "spk": "A",
+   "scene": 7,
+   "text": "Riders, take your places!"
+  },
+  "lizard": {
+   "file": "audio/lizard.wav",
+   "start": 46.025,
+   "dur": 1.89,
+   "spk": "L",
+   "scene": 7,
+   "text": "Where's your lizard, Otto?"
+  },
+  "shadow": {
+   "file": "audio/shadow.wav",
+   "start": 48.615,
+   "dur": 1.841,
+   "spk": "N",
+   "scene": 8,
+   "text": "Then a shadow covered the whole town."
+  },
+  "bigger": {
+   "file": "audio/bigger.wav",
+   "start": 51.355,
+   "dur": 0.823,
+   "spk": "O",
+   "scene": 8,
+   "text": "He's a little bigger now."
+  },
+  "silent": {
+   "file": "audio/silent.wav",
+   "start": 52.928,
+   "dur": 2.653,
+   "spk": "N",
+   "scene": 9,
+   "text": "Lucius didn't say a word. Nightfang hid behind him."
+  },
+  "won": {
+   "file": "audio/won.wav",
+   "start": 56.232,
+   "dur": 2.089,
+   "spk": "N",
+   "scene": 10,
+   "text": "Otto won the race. Nugget ate the trophy."
+  },
+  "question": {
+   "file": "audio/question.wav",
+   "start": 59.221,
+   "dur": 1.214,
+   "spk": "N",
+   "scene": 11,
+   "text": "What would YOU name your dragon?"
+  }
+ },
+ "duration": 62.234
+}
