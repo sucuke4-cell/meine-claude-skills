@@ -19,3 +19,4 @@ episodes/*/rerender.log
 episodes/*/vo.log
 queue_runner.log
 episodes/*/build*.log
+episodes/_modelcheck/model.json
