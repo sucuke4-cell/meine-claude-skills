@@ -1,0 +1,1216 @@
+{
+ "scenes": [
+  {
+   "id": 1,
+   "start": 0.0,
+   "end": 3.992
+  },
+  {
+   "id": 2,
+   "start": 3.992,
+   "end": 10.735
+  },
+  {
+   "id": 3,
+   "start": 10.735,
+   "end": 14.429
+  },
+  {
+   "id": 4,
+   "start": 14.429,
+   "end": 17.048
+  },
+  {
+   "id": 5,
+   "start": 17.048,
+   "end": 21.879
+  },
+  {
+   "id": 6,
+   "start": 21.879,
+   "end": 26.651
+  },
+  {
+   "id": 7,
+   "start": 26.651,
+   "end": 33.163
+  },
+  {
+   "id": 8,
+   "start": 33.163,
+   "end": 35.234
+  },
+  {
+   "id": 9,
+   "start": 35.234,
+   "end": 39.036
+  },
+  {
+   "id": 10,
+   "start": 39.036,
+   "end": 42.727
+  },
+  {
+   "id": 11,
+   "start": 42.727,
+   "end": 45.514
+  },
+  {
+   "id": 12,
+   "start": 45.514,
+   "end": 49.269
+  },
+  {
+   "id": 13,
+   "start": 49.269,
+   "end": 52.571
+  }
+ ],
+ "captions": [
+  {
+   "text": "Never",
+   "start": 0.05,
+   "end": 0.414,
+   "spk": "N"
+  },
+  {
+   "text": "swim",
+   "start": 0.414,
+   "end": 0.725,
+   "spk": "N"
+  },
+  {
+   "text": "in",
+   "start": 0.725,
+   "end": 0.933,
+   "spk": "N"
+  },
+  {
+   "text": "Sagiri",
+   "start": 0.933,
+   "end": 1.349,
+   "spk": "N"
+  },
+  {
+   "text": "Bend.",
+   "start": 1.349,
+   "end": 1.712,
+   "spk": "N"
+  },
+  {
+   "text": "The",
+   "start": 1.712,
+   "end": 1.972,
+   "spk": "N"
+  },
+  {
+   "text": "monster",
+   "start": 1.972,
+   "end": 2.44,
+   "spk": "N"
+  },
+  {
+   "text": "there",
+   "start": 2.44,
+   "end": 2.803,
+   "spk": "N"
+  },
+  {
+   "text": "is\u2026",
+   "start": 2.803,
+   "end": 3.063,
+   "spk": "N"
+  },
+  {
+   "text": "very",
+   "start": 3.063,
+   "end": 3.375,
+   "spk": "N"
+  },
+  {
+   "text": "polite.",
+   "start": 3.375,
+   "end": 3.842,
+   "spk": "N"
+  },
+  {
+   "text": "Grandma",
+   "start": 4.092,
+   "end": 4.467,
+   "spk": "N"
+  },
+  {
+   "text": "Fumi",
+   "start": 4.467,
+   "end": 4.717,
+   "spk": "N"
+  },
+  {
+   "text": "had",
+   "start": 4.717,
+   "end": 4.925,
+   "spk": "N"
+  },
+  {
+   "text": "one",
+   "start": 4.925,
+   "end": 5.133,
+   "spk": "N"
+  },
+  {
+   "text": "rule.",
+   "start": 5.133,
+   "end": 5.425,
+   "spk": "N"
+  },
+  {
+   "text": "Bow",
+   "start": 5.425,
+   "end": 5.633,
+   "spk": "N"
+  },
+  {
+   "text": "to",
+   "start": 5.633,
+   "end": 5.799,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 5.799,
+   "end": 6.008,
+   "spk": "N"
+  },
+  {
+   "text": "river.",
+   "start": 6.008,
+   "end": 6.341,
+   "spk": "N"
+  },
+  {
+   "text": "Every",
+   "start": 6.341,
+   "end": 6.632,
+   "spk": "N"
+  },
+  {
+   "text": "time.",
+   "start": 6.632,
+   "end": 6.924,
+   "spk": "N"
+  },
+  {
+   "text": "Bow,",
+   "start": 7.124,
+   "end": 7.651,
+   "spk": "G"
+  },
+  {
+   "text": "Ren!",
+   "start": 7.651,
+   "end": 8.178,
+   "spk": "G"
+  },
+  {
+   "text": "Grandma,",
+   "start": 8.378,
+   "end": 8.77,
+   "spk": "R"
+  },
+  {
+   "text": "it's",
+   "start": 8.77,
+   "end": 9.005,
+   "spk": "R"
+  },
+  {
+   "text": "a",
+   "start": 9.005,
+   "end": 9.123,
+   "spk": "R"
+  },
+  {
+   "text": "river.",
+   "start": 9.123,
+   "end": 9.437,
+   "spk": "R"
+  },
+  {
+   "text": "Rivers",
+   "start": 9.437,
+   "end": 9.75,
+   "spk": "R"
+  },
+  {
+   "text": "don't",
+   "start": 9.75,
+   "end": 10.025,
+   "spk": "R"
+  },
+  {
+   "text": "have",
+   "start": 10.025,
+   "end": 10.26,
+   "spk": "R"
+  },
+  {
+   "text": "eyes.",
+   "start": 10.26,
+   "end": 10.535,
+   "spk": "R"
+  },
+  {
+   "text": "Ren",
+   "start": 10.835,
+   "end": 11.014,
+   "spk": "N"
+  },
+  {
+   "text": "never",
+   "start": 11.014,
+   "end": 11.264,
+   "spk": "N"
+  },
+  {
+   "text": "bowed.",
+   "start": 11.264,
+   "end": 11.551,
+   "spk": "N"
+  },
+  {
+   "text": "Not",
+   "start": 11.551,
+   "end": 11.73,
+   "spk": "N"
+  },
+  {
+   "text": "to",
+   "start": 11.73,
+   "end": 11.873,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 11.873,
+   "end": 12.052,
+   "spk": "N"
+  },
+  {
+   "text": "river.",
+   "start": 12.052,
+   "end": 12.339,
+   "spk": "N"
+  },
+  {
+   "text": "Not",
+   "start": 12.339,
+   "end": 12.518,
+   "spk": "N"
+  },
+  {
+   "text": "to",
+   "start": 12.518,
+   "end": 12.661,
+   "spk": "N"
+  },
+  {
+   "text": "his",
+   "start": 12.661,
+   "end": 12.84,
+   "spk": "N"
+  },
+  {
+   "text": "teacher.",
+   "start": 12.84,
+   "end": 13.198,
+   "spk": "N"
+  },
+  {
+   "text": "Not",
+   "start": 13.198,
+   "end": 13.377,
+   "spk": "N"
+  },
+  {
+   "text": "even",
+   "start": 13.377,
+   "end": 13.592,
+   "spk": "N"
+  },
+  {
+   "text": "to",
+   "start": 13.592,
+   "end": 13.735,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 13.735,
+   "end": 13.914,
+   "spk": "N"
+  },
+  {
+   "text": "cat.",
+   "start": 13.914,
+   "end": 14.129,
+   "spk": "N"
+  },
+  {
+   "text": "So",
+   "start": 14.579,
+   "end": 14.759,
+   "spk": "N"
+  },
+  {
+   "text": "one",
+   "start": 14.759,
+   "end": 14.984,
+   "spk": "N"
+  },
+  {
+   "text": "evening\u2026",
+   "start": 14.984,
+   "end": 15.434,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 15.434,
+   "end": 15.659,
+   "spk": "N"
+  },
+  {
+   "text": "river",
+   "start": 15.659,
+   "end": 15.974,
+   "spk": "N"
+  },
+  {
+   "text": "looked",
+   "start": 15.974,
+   "end": 16.334,
+   "spk": "N"
+  },
+  {
+   "text": "back.",
+   "start": 16.334,
+   "end": 16.648,
+   "spk": "N"
+  },
+  {
+   "text": "A",
+   "start": 17.198,
+   "end": 17.31,
+   "spk": "N"
+  },
+  {
+   "text": "kappa.",
+   "start": 17.31,
+   "end": 17.607,
+   "spk": "N"
+  },
+  {
+   "text": "Green",
+   "start": 17.607,
+   "end": 17.868,
+   "spk": "N"
+  },
+  {
+   "text": "skin,",
+   "start": 17.868,
+   "end": 18.128,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 18.128,
+   "end": 18.24,
+   "spk": "N"
+  },
+  {
+   "text": "turtle",
+   "start": 18.24,
+   "end": 18.537,
+   "spk": "N"
+  },
+  {
+   "text": "shell,",
+   "start": 18.537,
+   "end": 18.835,
+   "spk": "N"
+  },
+  {
+   "text": "and",
+   "start": 18.835,
+   "end": 19.021,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 19.021,
+   "end": 19.132,
+   "spk": "N"
+  },
+  {
+   "text": "dish",
+   "start": 19.132,
+   "end": 19.355,
+   "spk": "N"
+  },
+  {
+   "text": "of",
+   "start": 19.355,
+   "end": 19.504,
+   "spk": "N"
+  },
+  {
+   "text": "water",
+   "start": 19.504,
+   "end": 19.764,
+   "spk": "N"
+  },
+  {
+   "text": "on",
+   "start": 19.764,
+   "end": 19.913,
+   "spk": "N"
+  },
+  {
+   "text": "its",
+   "start": 19.913,
+   "end": 20.099,
+   "spk": "N"
+  },
+  {
+   "text": "head.",
+   "start": 20.099,
+   "end": 20.359,
+   "spk": "N"
+  },
+  {
+   "text": "Good",
+   "start": 20.609,
+   "end": 20.831,
+   "spk": "K"
+  },
+  {
+   "text": "evening,",
+   "start": 20.831,
+   "end": 21.199,
+   "spk": "K"
+  },
+  {
+   "text": "young",
+   "start": 21.199,
+   "end": 21.457,
+   "spk": "K"
+  },
+  {
+   "text": "man.",
+   "start": 21.457,
+   "end": 21.679,
+   "spk": "K"
+  },
+  {
+   "text": "Uh\u2026",
+   "start": 22.029,
+   "end": 22.289,
+   "spk": "R"
+  },
+  {
+   "text": "hi?",
+   "start": 22.289,
+   "end": 22.55,
+   "spk": "R"
+  },
+  {
+   "text": "No",
+   "start": 22.8,
+   "end": 23.024,
+   "spk": "K"
+  },
+  {
+   "text": "bow?",
+   "start": 23.024,
+   "end": 23.359,
+   "spk": "K"
+  },
+  {
+   "text": "How",
+   "start": 23.359,
+   "end": 23.639,
+   "spk": "K"
+  },
+  {
+   "text": "rude.",
+   "start": 23.639,
+   "end": 24.03,
+   "spk": "K"
+  },
+  {
+   "text": "Kappas",
+   "start": 24.23,
+   "end": 24.593,
+   "spk": "N"
+  },
+  {
+   "text": "drag",
+   "start": 24.593,
+   "end": 24.865,
+   "spk": "N"
+  },
+  {
+   "text": "rude",
+   "start": 24.865,
+   "end": 25.136,
+   "spk": "N"
+  },
+  {
+   "text": "children",
+   "start": 25.136,
+   "end": 25.59,
+   "spk": "N"
+  },
+  {
+   "text": "into",
+   "start": 25.59,
+   "end": 25.861,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 25.861,
+   "end": 26.088,
+   "spk": "N"
+  },
+  {
+   "text": "river.",
+   "start": 26.088,
+   "end": 26.451,
+   "spk": "N"
+  },
+  {
+   "text": "Ren",
+   "start": 26.801,
+   "end": 26.98,
+   "spk": "N"
+  },
+  {
+   "text": "threw",
+   "start": 26.98,
+   "end": 27.23,
+   "spk": "N"
+  },
+  {
+   "text": "his",
+   "start": 27.23,
+   "end": 27.409,
+   "spk": "N"
+  },
+  {
+   "text": "cucumber.",
+   "start": 27.409,
+   "end": 27.803,
+   "spk": "N"
+  },
+  {
+   "text": "The",
+   "start": 27.803,
+   "end": 27.982,
+   "spk": "N"
+  },
+  {
+   "text": "kappa",
+   "start": 27.982,
+   "end": 28.233,
+   "spk": "N"
+  },
+  {
+   "text": "caught",
+   "start": 28.233,
+   "end": 28.519,
+   "spk": "N"
+  },
+  {
+   "text": "it.",
+   "start": 28.519,
+   "end": 28.698,
+   "spk": "N"
+  },
+  {
+   "text": "And",
+   "start": 28.698,
+   "end": 28.877,
+   "spk": "N"
+  },
+  {
+   "text": "kept",
+   "start": 28.877,
+   "end": 29.092,
+   "spk": "N"
+  },
+  {
+   "text": "pulling.",
+   "start": 29.092,
+   "end": 29.45,
+   "spk": "N"
+  },
+  {
+   "text": "Delicious.",
+   "start": 29.65,
+   "end": 30.177,
+   "spk": "K"
+  },
+  {
+   "text": "Still",
+   "start": 30.177,
+   "end": 30.485,
+   "spk": "K"
+  },
+  {
+   "text": "rude.",
+   "start": 30.485,
+   "end": 30.792,
+   "spk": "K"
+  },
+  {
+   "text": "The",
+   "start": 30.992,
+   "end": 31.178,
+   "spk": "N"
+  },
+  {
+   "text": "water",
+   "start": 31.178,
+   "end": 31.438,
+   "spk": "N"
+  },
+  {
+   "text": "reached",
+   "start": 31.438,
+   "end": 31.773,
+   "spk": "N"
+  },
+  {
+   "text": "his",
+   "start": 31.773,
+   "end": 31.959,
+   "spk": "N"
+  },
+  {
+   "text": "knees.",
+   "start": 31.959,
+   "end": 32.256,
+   "spk": "N"
+  },
+  {
+   "text": "Then",
+   "start": 32.256,
+   "end": 32.479,
+   "spk": "N"
+  },
+  {
+   "text": "his",
+   "start": 32.479,
+   "end": 32.665,
+   "spk": "N"
+  },
+  {
+   "text": "waist.",
+   "start": 32.665,
+   "end": 32.963,
+   "spk": "N"
+  },
+  {
+   "text": "Okay,",
+   "start": 33.313,
+   "end": 33.609,
+   "spk": "R"
+  },
+  {
+   "text": "okay!",
+   "start": 33.609,
+   "end": 33.904,
+   "spk": "R"
+  },
+  {
+   "text": "Grandma",
+   "start": 33.904,
+   "end": 34.284,
+   "spk": "R"
+  },
+  {
+   "text": "said\u2026",
+   "start": 34.284,
+   "end": 34.58,
+   "spk": "R"
+  },
+  {
+   "text": "bow!",
+   "start": 34.58,
+   "end": 34.834,
+   "spk": "R"
+  },
+  {
+   "text": "And",
+   "start": 35.434,
+   "end": 35.62,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 35.62,
+   "end": 35.732,
+   "spk": "N"
+  },
+  {
+   "text": "kappa",
+   "start": 35.732,
+   "end": 35.994,
+   "spk": "N"
+  },
+  {
+   "text": "must",
+   "start": 35.994,
+   "end": 36.218,
+   "spk": "N"
+  },
+  {
+   "text": "always",
+   "start": 36.218,
+   "end": 36.517,
+   "spk": "N"
+  },
+  {
+   "text": "bow",
+   "start": 36.517,
+   "end": 36.703,
+   "spk": "N"
+  },
+  {
+   "text": "back.",
+   "start": 36.703,
+   "end": 36.965,
+   "spk": "N"
+  },
+  {
+   "text": "Oh",
+   "start": 37.265,
+   "end": 37.532,
+   "spk": "K"
+  },
+  {
+   "text": "no.",
+   "start": 37.532,
+   "end": 37.867,
+   "spk": "K"
+  },
+  {
+   "text": "Not",
+   "start": 37.867,
+   "end": 38.201,
+   "spk": "K"
+  },
+  {
+   "text": "again.",
+   "start": 38.201,
+   "end": 38.736,
+   "spk": "K"
+  },
+  {
+   "text": "The",
+   "start": 39.186,
+   "end": 39.381,
+   "spk": "N"
+  },
+  {
+   "text": "water",
+   "start": 39.381,
+   "end": 39.652,
+   "spk": "N"
+  },
+  {
+   "text": "spilled",
+   "start": 39.652,
+   "end": 40.002,
+   "spk": "N"
+  },
+  {
+   "text": "from",
+   "start": 40.002,
+   "end": 40.235,
+   "spk": "N"
+  },
+  {
+   "text": "its",
+   "start": 40.235,
+   "end": 40.429,
+   "spk": "N"
+  },
+  {
+   "text": "dish\u2026",
+   "start": 40.429,
+   "end": 40.701,
+   "spk": "N"
+  },
+  {
+   "text": "and",
+   "start": 40.701,
+   "end": 40.896,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 40.896,
+   "end": 41.09,
+   "spk": "N"
+  },
+  {
+   "text": "monster",
+   "start": 41.09,
+   "end": 41.439,
+   "spk": "N"
+  },
+  {
+   "text": "went",
+   "start": 41.439,
+   "end": 41.673,
+   "spk": "N"
+  },
+  {
+   "text": "soft",
+   "start": 41.673,
+   "end": 41.906,
+   "spk": "N"
+  },
+  {
+   "text": "as",
+   "start": 41.906,
+   "end": 42.061,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 42.061,
+   "end": 42.178,
+   "spk": "N"
+  },
+  {
+   "text": "noodle.",
+   "start": 42.178,
+   "end": 42.527,
+   "spk": "N"
+  },
+  {
+   "text": "Ren!",
+   "start": 42.877,
+   "end": 43.279,
+   "spk": "G"
+  },
+  {
+   "text": "Did",
+   "start": 43.279,
+   "end": 43.613,
+   "spk": "G"
+  },
+  {
+   "text": "you",
+   "start": 43.613,
+   "end": 43.948,
+   "spk": "G"
+  },
+  {
+   "text": "bow?",
+   "start": 43.948,
+   "end": 44.349,
+   "spk": "G"
+  },
+  {
+   "text": "Twice.",
+   "start": 44.599,
+   "end": 45.214,
+   "spk": "R"
+  },
+  {
+   "text": "Now",
+   "start": 45.664,
+   "end": 45.868,
+   "spk": "N"
+  },
+  {
+   "text": "Ren",
+   "start": 45.868,
+   "end": 46.072,
+   "spk": "N"
+  },
+  {
+   "text": "bows",
+   "start": 46.072,
+   "end": 46.317,
+   "spk": "N"
+  },
+  {
+   "text": "to",
+   "start": 46.317,
+   "end": 46.48,
+   "spk": "N"
+  },
+  {
+   "text": "everyone.",
+   "start": 46.48,
+   "end": 46.929,
+   "spk": "N"
+  },
+  {
+   "text": "His",
+   "start": 46.929,
+   "end": 47.133,
+   "spk": "N"
+  },
+  {
+   "text": "teacher.",
+   "start": 47.133,
+   "end": 47.541,
+   "spk": "N"
+  },
+  {
+   "text": "The",
+   "start": 47.541,
+   "end": 47.745,
+   "spk": "N"
+  },
+  {
+   "text": "mailman.",
+   "start": 47.745,
+   "end": 48.153,
+   "spk": "N"
+  },
+  {
+   "text": "Even",
+   "start": 48.153,
+   "end": 48.398,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 48.398,
+   "end": 48.602,
+   "spk": "N"
+  },
+  {
+   "text": "fridge.",
+   "start": 48.602,
+   "end": 48.969,
+   "spk": "N"
+  },
+  {
+   "text": "Would",
+   "start": 49.569,
+   "end": 49.832,
+   "spk": "N"
+  },
+  {
+   "text": "YOU",
+   "start": 49.832,
+   "end": 50.02,
+   "spk": "N"
+  },
+  {
+   "text": "remember",
+   "start": 50.02,
+   "end": 50.395,
+   "spk": "N"
+  },
+  {
+   "text": "to",
+   "start": 50.395,
+   "end": 50.546,
+   "spk": "N"
+  },
+  {
+   "text": "bow?",
+   "start": 50.546,
+   "end": 50.771,
+   "spk": "N"
+  }
+ ],
+ "vo": {
+  "hook": {
+   "file": "audio/hook.wav",
+   "start": 0.05,
+   "dur": 3.792,
+   "spk": "N",
+   "scene": 1,
+   "text": "Never swim in Sagiri Bend. The monster there is... very polite."
+  },
+  "rule": {
+   "file": "audio/rule.wav",
+   "start": 4.092,
+   "dur": 2.832,
+   "spk": "N",
+   "scene": 2,
+   "text": "Grandma Fumi had one rule. Bow to the river. Every time."
+  },
+  "bow": {
+   "file": "audio/bow.wav",
+   "start": 7.124,
+   "dur": 1.054,
+   "spk": "G",
+   "scene": 2,
+   "text": "Bow, Ren!"
+  },
+  "eyes": {
+   "file": "audio/eyes.wav",
+   "start": 8.378,
+   "dur": 2.157,
+   "spk": "R",
+   "scene": 2,
+   "text": "Grandma, it's a river. Rivers don't have eyes."
+  },
+  "never": {
+   "file": "audio/never.wav",
+   "start": 10.835,
+   "dur": 3.295,
+   "spk": "N",
+   "scene": 3,
+   "text": "Ren never bowed. Not to the river. Not to his teacher. Not even to the cat."
+  },
+  "looked": {
+   "file": "audio/looked.wav",
+   "start": 14.579,
+   "dur": 2.069,
+   "spk": "N",
+   "scene": 4,
+   "text": "So one evening... the river looked back."
+  },
+  "kappa": {
+   "file": "audio/kappa.wav",
+   "start": 17.198,
+   "dur": 3.161,
+   "spk": "N",
+   "scene": 5,
+   "text": "A kappa. Green skin, a turtle shell, and a dish of water on its head."
+  },
+  "evening": {
+   "file": "audio/evening.wav",
+   "start": 20.609,
+   "dur": 1.069,
+   "spk": "K",
+   "scene": 5,
+   "text": "Good evening, young man."
+  },
+  "hi": {
+   "file": "audio/hi.wav",
+   "start": 22.029,
+   "dur": 0.522,
+   "spk": "R",
+   "scene": 6,
+   "text": "Uh... hi?"
+  },
+  "rude": {
+   "file": "audio/rude.wav",
+   "start": 22.8,
+   "dur": 1.23,
+   "spk": "K",
+   "scene": 6,
+   "text": "No bow? How rude."
+  },
+  "drag": {
+   "file": "audio/drag.wav",
+   "start": 24.23,
+   "dur": 2.22,
+   "spk": "N",
+   "scene": 6,
+   "text": "Kappas drag rude children into the river."
+  },
+  "cucumber": {
+   "file": "audio/cucumber.wav",
+   "start": 26.801,
+   "dur": 2.65,
+   "spk": "N",
+   "scene": 7,
+   "text": "Ren threw his cucumber. The kappa caught it. And kept pulling."
+  },
+  "crunch": {
+   "file": "audio/crunch.wav",
+   "start": 29.65,
+   "dur": 1.142,
+   "spk": "K",
+   "scene": 7,
+   "text": "Delicious. Still rude."
+  },
+  "knees": {
+   "file": "audio/knees.wav",
+   "start": 30.992,
+   "dur": 1.971,
+   "spk": "N",
+   "scene": 7,
+   "text": "The water reached his knees. Then his waist."
+  },
+  "okay": {
+   "file": "audio/okay.wav",
+   "start": 33.313,
+   "dur": 1.521,
+   "spk": "R",
+   "scene": 8,
+   "text": "Okay, okay! Grandma said... bow!"
+  },
+  "mustbow": {
+   "file": "audio/mustbow.wav",
+   "start": 35.434,
+   "dur": 1.531,
+   "spk": "N",
+   "scene": 9,
+   "text": "And a kappa must always bow back."
+  },
+  "notagain": {
+   "file": "audio/notagain.wav",
+   "start": 37.265,
+   "dur": 1.472,
+   "spk": "K",
+   "scene": 9,
+   "text": "Oh no. Not again."
+  },
+  "spill": {
+   "file": "audio/spill.wav",
+   "start": 39.186,
+   "dur": 3.341,
+   "spk": "N",
+   "scene": 10,
+   "text": "The water spilled from its dish... and the monster went soft as a noodle."
+  },
+  "didyou": {
+   "file": "audio/didyou.wav",
+   "start": 42.877,
+   "dur": 1.472,
+   "spk": "G",
+   "scene": 11,
+   "text": "Ren! Did you bow?"
+  },
+  "twice": {
+   "file": "audio/twice.wav",
+   "start": 44.599,
+   "dur": 0.615,
+   "spk": "R",
+   "scene": 11,
+   "text": "Twice."
+  },
+  "now": {
+   "file": "audio/now.wav",
+   "start": 45.664,
+   "dur": 3.304,
+   "spk": "N",
+   "scene": 12,
+   "text": "Now Ren bows to everyone. His teacher. The mailman. Even the fridge."
+  },
+  "question": {
+   "file": "audio/question.wav",
+   "start": 49.569,
+   "dur": 1.202,
+   "spk": "N",
+   "scene": 13,
+   "text": "Would YOU remember to bow?"
+  }
+ },
+ "duration": 52.571
+}

@@ -107,3 +107,38 @@ export function stairs(o = {}) {
   const n = o.steps ?? 14, w = o.w ?? 3, g = new THREE.Group(), st = mat(0x8a8a82, { roughness: 1 });
   for (let i = 0; i < n; i++) add(g, box(w, 0.22, 0.45, st), 0, i * 0.22 + 0.11, -i * 0.4); g.userData.topY = n * 0.22; g.userData.topZ = -(n - 1) * 0.4; return g;
 }
+
+// ---------------- YOKAI ----------------
+// kappa(o): river imp ~2.7 units tall (fits block kids). update(t, s) with s = { bow 0..1, reachR 0..1, reachL, munch 0..1, limp 0..1, glow 0..1, dish 0..1 (water left) }
+export function kappa(o = {}) {
+  const g = new THREE.Group(), skin = mat(o.color ?? 0x5a9a4a, { roughness: 0.55 }), belly = mat(0xc8c878, { roughness: 0.7 }), dark = mat(0x2a4a2a, { roughness: 0.8 });
+  const shellTex = canvasTex(256, 256, (c, w, h) => { c.fillStyle = '#6a4a2a'; c.fillRect(0, 0, w, h); c.strokeStyle = '#3a2614'; c.lineWidth = 6; for (let y = 0; y < 5; y++) for (let x = 0; x < 5; x++) { const cx = x * 56 + (y % 2) * 28, cy = y * 52; c.beginPath(); for (let k = 0; k < 6; k++) { const a = k / 6 * Math.PI * 2; c.lineTo(cx + Math.cos(a) * 26, cy + Math.sin(a) * 26); } c.closePath(); c.stroke(); } });
+  const hips = new THREE.Group(); hips.position.y = 0.95; g.add(hips);
+  const legs = [-1, 1].map(s => { const L = new THREE.Group(); L.position.set(s * 0.28, 0.95, 0); g.add(L); const th = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.12, 0.85, 10), skin); th.position.y = -0.42; L.add(th);
+    const foot = new THREE.Mesh(new THREE.SphereGeometry(0.2, 12, 8), skin); foot.scale.set(1, 0.35, 1.6); foot.position.set(0, -0.88, 0.12); L.add(foot); return L; });
+  const torso = new THREE.Group(); hips.add(torso);
+  const body = new THREE.Mesh(new THREE.SphereGeometry(0.55, 20, 16), skin); body.scale.set(1, 1.15, 0.85); body.position.y = 0.55; torso.add(body);
+  const bp = new THREE.Mesh(new THREE.SphereGeometry(0.5, 18, 14), belly); bp.scale.set(0.8, 1.0, 0.5); bp.position.set(0, 0.5, 0.25); torso.add(bp);
+  const shell = new THREE.Mesh(new THREE.SphereGeometry(0.62, 22, 14, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshStandardMaterial({ map: shellTex, roughness: 0.6 })); shell.rotation.x = -Math.PI / 2; shell.scale.set(1, 1.25, 0.9); shell.position.set(0, 0.6, -0.2); torso.add(shell);
+  const neck = new THREE.Group(); neck.position.y = 1.15; torso.add(neck);
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.42, 20, 16), skin); head.position.y = 0.32; neck.add(head);
+  const beak = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.34, 12), mat(0xe8b830, { roughness: 0.4 })); beak.rotation.x = Math.PI / 2; beak.position.set(0, 0.22, 0.48); neck.add(beak);
+  const jaw = new THREE.Mesh(new THREE.ConeGeometry(0.12, 0.24, 10), mat(0xd8a020)); jaw.rotation.x = Math.PI / 2; jaw.position.set(0, 0.12, 0.42); neck.add(jaw);
+  const eyeW = mat(0xffffff, { roughness: 0.2 }), pupilM = new THREE.MeshStandardMaterial({ color: 0x111111, emissive: 0xffe040, emissiveIntensity: 0, roughness: 0.2 });
+  for (const s of [-1, 1]) { const e = new THREE.Mesh(new THREE.SphereGeometry(0.12, 14, 10), eyeW); e.position.set(s * 0.17, 0.42, 0.33); neck.add(e); const p = new THREE.Mesh(new THREE.SphereGeometry(0.06, 10, 8), pupilM); p.position.set(s * 0.18, 0.42, 0.44); neck.add(p); }
+  const hair = new THREE.Mesh(new THREE.TorusGeometry(0.33, 0.09, 8, 24), dark); hair.rotation.x = Math.PI / 2; hair.position.y = 0.62; neck.add(hair);
+  const dish = new THREE.Mesh(new THREE.TorusGeometry(0.24, 0.05, 8, 24), mat(0xe8e4d8, { roughness: 0.4 })); dish.rotation.x = Math.PI / 2; dish.position.y = 0.72; neck.add(dish);
+  const water = new THREE.Mesh(new THREE.CircleGeometry(0.22, 20), new THREE.MeshStandardMaterial({ color: 0x5ab8e8, emissive: 0x1a6aa0, emissiveIntensity: 0.5, roughness: 0.05 })); water.rotation.x = -Math.PI / 2; water.position.y = 0.73; neck.add(water);
+  const arms = [-1, 1].map(s => { const A = new THREE.Group(); A.position.set(s * 0.55, 0.95, 0); torso.add(A); const up = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.08, 0.75, 8), skin); up.position.y = -0.37; A.add(up);
+    const hand = new THREE.Mesh(new THREE.SphereGeometry(0.15, 10, 8), skin); hand.scale.set(1.3, 0.5, 1.1); hand.position.y = -0.78; A.add(hand); A.userData.hand = hand; return A; });
+  g.traverse(m => { if (m.isMesh) { m.castShadow = true; } }); g.name = 'kappa';
+  g.userData.parts = { hips, torso, neck, jaw, arms, legs, water, pupilM, hand: arms[1].userData.hand };
+  g.userData.update = (t, s = {}) => { const bow = s.bow ?? 0, limp = s.limp ?? 0, br = Math.sin(t * 2.2) * 0.02;
+    torso.rotation.x = bow * 1.25 + limp * 0.5 + br; neck.rotation.x = bow * 0.35 + limp * 0.4 * Math.sin(t * 3); torso.rotation.z = limp * Math.sin(t * 2.3) * 0.35;
+    hips.position.y = 0.95 - limp * 0.45; legs.forEach((L, i) => L.rotation.x = limp * (i ? -0.9 : -0.6));
+    arms[1].rotation.x = -(s.reachR ?? 0) * 1.5 - limp * Math.sin(t * 2.5) * 0.4; arms[0].rotation.x = -(s.reachL ?? 0) * 1.5 + limp * Math.sin(t * 2.7) * 0.4;
+    arms.forEach((A, i) => A.rotation.z = (i ? -1 : 1) * (0.15 + 0.1 * Math.sin(t * 1.7 + i) + limp * 0.6));
+    jaw.rotation.x = Math.PI / 2 + (s.munch ?? 0) * Math.abs(Math.sin(t * 14)) * 0.5; pupilM.emissiveIntensity = (s.glow ?? 0) * 2.5;
+    water.visible = (s.dish ?? 1) > 0.05; water.scale.setScalar(Math.max(0.05, s.dish ?? 1)); };
+  g.userData.update(0); return g;
+}
