@@ -1,13 +1,13 @@
 ---
 name: comeback-engine
-description: "Turns one-time viewers into returning viewers, followers and sharers for the user's story channel (YouTube 2026-11-29: 99.6 % new viewers, 0.4 % returning; TikTok: 2 shares on 8.4K views): one recognisable series identity (name + numbered badge + cover template + colour), an end card with a teaser for the next video and a FOLLOW button (comeback_kit.js), share and comment triggers, pinned comments, playlists and a posting rhythm. Use for every video's ending, cover, description and posting plan, and whenever returning viewers, followers or shares are low."
+description: "Turns one-time viewers into returning viewers, followers and sharers for the user's story channel (YouTube 2026-11-29: 99.6 % new viewers, 0.4 % returning; TikTok: 2 shares on 8.4K views): one recognisable series identity (name in the title + cover template + colour; no badge in the video), an end card with a teaser for the next video and a FOLLOW button (comeback_kit.js), share and comment triggers, pinned comments, playlists and a posting rhythm. Use for every video's ending, cover, description and posting plan, and whenever returning viewers, followers or shares are low."
 ---
 
 # Comeback engine — why should they come back?
 
 ## 1. One recognisable series
 - Series name in every title: **"In This Town, …"** (best format of the channel). Number every episode.
-- `comeback_kit.js` → `seriesBadge({ series: 'IN THIS TOWN', ep: 13 })`: small badge top-left the whole video (inside the safe zone).
+- **NO series badge in the video** (user 2026-11-30: the "IN THIS TOWN #13" corner badge looks bad on TikTok/Reels). `seriesBadge()` stays in the kit but is NOT used; the series identity lives in the title, the cover and the end card.
 - Same cover template every time (packaging-lab + channel-look): same font, same colour bar, episode number.
 - A recurring face helps: the narrator's town, or a mascot who appears for 1 s in every video (e.g. the crow on the sign).
 

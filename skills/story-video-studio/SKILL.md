@@ -205,7 +205,7 @@ The japan stories (kappa1/shop1/kumo1) were built with a new kit and forgot the 
    - life → `living-worlds`: at least 3 kinds per location (fireflies, mist, birds, smoke, swaying lanterns, ripples, falling leaves, walkers)
    - surfaces → `fine-details` (textured ground, grass tufts, dirt, weathering), objects → `object-craft`, rooms → `interiors` (furnished, never an empty box)
    - characters → `acting` (lookAt / flinch / listen), `lip-sync`, `hand-props`; creatures → `creature-craft`; **dragons → `dragon-motion` (dragonMove: idle variety, walk, fly, takeoff, land, roar …)**; water → `living-water`
-   - people → **`body-motion`** (bodyLife / talkBeats / reactTo on every character); look → **`cinematic-lens`** (DOF in close-ups, motion blur, god rays, dust); first 2 s → **`hook-lab`**; ending → **`comeback-engine`** (series badge + end card); new models → **`auto-frame`** (model_check, frameOn)
+   - people → **`body-motion`** (bodyLife / talkBeats / reactTo on every character); look → **`cinematic-lens`** (DOF in close-ups, motion blur, god rays, dust); first 2 s → **`hook-lab`**; ending → **`comeback-engine`** (end card; NO series badge — user rule); new models → **`auto-frame`** (model_check, frameOn)
    - shots → `cuts-and-camera`, `shot-guard`; sound → `sound-world`, `music-library`; voices → `voice-emotion`; story → `story-doctor`, `story-voice`
 2. `shared/skill_gate.py <ep>` runs first in build.sh and **stops the build** if a skill is missing (background, ≥ 3 kinds of life, detail, acting, rim light, night sky, water kit, furnished interior).
 3. `shared/background_check.py out/<ep>.mp4` runs after the encode and flags videos where > 15 % of the seconds have an empty-looking background.

@@ -1,7 +1,7 @@
 // comeback_kit.js — reasons to come back, follow and share (skill: comeback-engine, 2026-11-30)
 // YouTube data 2026-11-29: 99.6 % new viewers, 0.4 % returning; TikTok: 2 shares on 8.4K views → the channel needs a recognisable series identity
 // and an explicit next step at the end.
-//   const badge = seriesBadge({ series: 'IN THIS TOWN', ep: 13, color: '#ffd24a' });   badge.update(t)   — small corner badge the whole video (top-left, inside the safe zone)
+//   (NOT USED — user 2026-11-30: no corner badge in videos)  const badge = seriesBadge({ series: 'IN THIS TOWN', ep: 13, color: '#ffd24a' });   badge.update(t)   — small corner badge the whole video (top-left, inside the safe zone)
 //   const end = endCard({ t0: TL.duration - 2.6, teaser: "Tomorrow: the town where shadows clock out", cta: 'FOLLOW', share: 'Send this to someone who needs a dragon' });  end.update(t)
 // Both are HTML overlays (sharp text, captured by the renderer); they never cover the right-side app buttons or the bottom caption area.
 function el(css, html = '') { const d = document.createElement('div'); d.style.cssText = 'position:absolute;pointer-events:none;z-index:7;font-family:Lilita,Inter,sans-serif;' + css; d.innerHTML = html; document.body.appendChild(d); return d; }
