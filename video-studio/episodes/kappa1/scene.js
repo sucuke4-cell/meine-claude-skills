@@ -120,7 +120,7 @@ window.renderAt = function (t) {
       renAt(rz, Math.PI, 'scared', { ...flinch(t, vs('drag') + 0.1), armLx: drag > 0 ? -2.2 : -0.4, armRx: drag > 0 ? -2.0 : -1.2, bodyX: -0.3 * drag }); renHold();
       if (t < vs('rude') - 0.1) { C = cu(ren, { ang: 0.1, d: 5.0, ly: -0.6, up: 0.05, fov: 42, zoom: 0.2 })(0.5); C.raw = true; fill = 3; }
       else if (t < vs('drag') - 0.1) { C = kcu({ x: -0.5, d: 3.0, fov: 38 }); fill = 3; }
-      else C = { cam: v3(5.0, 0.6, -0.8).add(camBreath(t, 0.02)), look: v3(0.2, 0.6, -1.2), fov: 50, raw: true };
+      else C = { cam: v3(3.8, 2.0, 1.8).add(camBreath(t, 0.02)), look: v3(0.2, 0.6, -1.6), fov: 52, raw: true };
       break; }
     case 7: { // cucumber throw + munch, still pulling: knees, then waist
       const deeper = E.inOut(clamp((t - vs('knees')) / 1.8)), rz = lerp(-0.4, -1.9, deeper);
@@ -141,21 +141,21 @@ window.renderAt = function (t) {
       kapAt(-1.15, { bow: b, dish, glow: 0.2, munch: T.talking('K') ? 0.5 : 0 }); SPILL.userData.update(t);
       renAt(-1.9, Math.PI, 'surprise', { bodyX: 0.9 * (1 - clamp((t - vs('mustbow') - 1) / 0.5)), headX: 0.3, ...listen(t, 2) });
       if (t < vs('notagain') - 0.1) C = { cam: v3(5.2, 1.8, -2.4).add(camBreath(t, 0.02)), look: v3(0.1, 1.0, -2.8), fov: 50, raw: true };
-      else { C = { cam: v3(0.9, 0.9, -1.0).add(camBreath(t, 0.015)), look: v3(0, 0.6, -3.0), fov: 42, raw: true }; fill = 3; }
+      else { ren.visible = false; C = { cam: v3(-1.4, 1.2, -0.9).add(camBreath(t, 0.015)), look: v3(0, 0.6, -3.1), fov: 44, raw: true }; fill = 3; }
       break; }
     case 10: { // soft as a noodle; Ren escapes up the ramp and runs home
       kapAt(-1.15, { limp: E.out(clamp((t - sc.start) / 0.8)), dish: 0, glow: 0 });
       const u = clamp((t - sc.start - 0.6) / 2.6), z = lerp(-1.9, 7, u); put(ren, RENX + u * 0.4, z, 0, -depthAt(z)); act(ren, 'scared', walk(u * 9, 2.4 * ren.scale.x * 1.4), 1.2); drips.visible = true; drips.position.copy(ren.position); updateAll([drips], t);
       C = { ...glide(v3(6.5, 3.2, -6.5), v3(6.0, 3.6, -4.5), v3(0, 0.8, -2.4), v3(0.4, 1.2, 1.5), 50)((t - sc.start) / 3.6), raw: true }; break; }
     case 11: { // Grandma at the door: did you bow? Twice.
-      put(fumi, HOME.x - 1.1, HOME.z - 0.6, 0.3, 0); act(fumi, t > vs('twice') ? 'beam' : 'stern', { ...lookAt(fumi, headP(ren)), armLz: 0.5, armRz: -0.5 }, 0.4);
-      put(ren, HOME.x + 0.9, HOME.z - 2.0, -0.9 + Math.PI, 0); act(ren, 'sleepy', { headX: 0.25, armLz: 0.2, armRz: -0.2 }, 0.3); drips.visible = true; drips.position.copy(ren.position); updateAll([drips], t);
+      put(fumi, HOME.x - 0.6, HOME.z - 0.6, Math.PI + 0.25, 0); act(fumi, t > vs('twice') ? 'beam' : 'stern', { ...lookAt(fumi, headP(ren)), armLz: 0.5, armRz: -0.5 }, 0.4);
+      put(ren, HOME.x + 0.4, HOME.z - 2.6, 0.2, 0); act(ren, 'sleepy', { headX: 0.25, armLz: 0.2, armRz: -0.2 }, 0.3); drips.visible = true; drips.position.copy(ren.position); updateAll([drips], t);
       if (t < vs('twice') - 0.1) { C = cu(fumi, { ang: 0.2, d: 5.2, ly: -0.6, up: 0.05, fov: 42, zoom: 0.15 })(0.5); C.raw = true; fill = 3; }
       else { C = cu(ren, { ang: 0.1, d: 4.8, ly: -0.6, up: 0.05, fov: 42, zoom: 0.25 })((t - vs('twice')) / 1.2); C.raw = true; fill = 3; }
       break; }
     case 12: { // now he bows to everyone: grandma, teacher, mailman, the fridge
       const k = t - vs('now'), bowAt = t0 => { const b = E.inOut(clamp((t - t0) / 0.3)) * (1 - E.inOut(clamp((t - t0 - 0.6) / 0.3))); return { bodyX: b * 0.9, headX: b * 0.3 }; };
-      if (k < 1.25) { put(fumi, HOME.x - 1.1, HOME.z - 0.6, 0.6, 0); act(fumi, 'beam', {}, 0.4); put(ren, HOME.x + 0.6, HOME.z - 1.6, Math.PI - 0.9, 0); act(ren, 'beam', bowAt(vs('now') + 0.3), 0.4);
+      if (k < 1.25) { put(fumi, HOME.x - 0.6, HOME.z - 0.6, Math.PI + 0.25, 0); act(fumi, 'beam', {}, 0.4); put(ren, HOME.x + 0.4, HOME.z - 2.4, 0.2, 0); act(ren, 'beam', bowAt(vs('now') + 0.3), 0.4);
         C = { cam: v3(HOME.x + 5, 2.4, HOME.z - 6), look: v3(HOME.x - 0.2, 1.6, HOME.z - 1.2), fov: 46, raw: true }; }
       else if (k < 1.95) { put(teacher, -0.6, 8.2, 1.2, 0); act(teacher, 'surprise', { headY: doubleTake(t, vs('now') + 1.35, 1) * 0.5 }, 0.4); put(ren, 1.4, 8.4, -1.9, 0); act(ren, 'beam', bowAt(vs('now') + 1.3), 0.4);
         C = { cam: v3(3.8, 2.5, 3.0), look: v3(0.4, 1.7, 8.3), fov: 46, raw: true }; }
