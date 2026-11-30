@@ -8,6 +8,8 @@ import json, os, re, subprocess, sys
 ep = sys.argv[1].rstrip('/'); name = os.path.basename(ep); root = os.path.dirname(os.path.dirname(os.path.abspath(ep))) if 'episodes' in ep else '.'
 vid = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'out', name + '.mp4'); TL = json.load(open(os.path.join(ep, 'timeline.json')))
 bad = 0
+WAV = '--wav' in sys.argv   # early mode (build.sh, before frames): check the mixed audio only
+if WAV: vid = os.path.join(ep, 'audio', 'final.wav')
 # 1 loudness
 r = subprocess.run(['ffmpeg', '-nostdin', '-i', vid, '-af', 'ebur128=peak=true', '-f', 'null', '-'], capture_output=True, text=True).stderr
 I = float(re.findall(r'I:\s+(-?[\d.]+) LUFS', r)[-1]); TP = float(re.findall(r'Peak:\s+(-?[\d.]+) dBFS', r)[-1])
@@ -35,6 +37,7 @@ if '--no-asr' not in sys.argv:
         bad += miss_lines > 0; print(f"WORDS {'OK' if not miss_lines else f'{miss_lines} line(s) not understood'} ({len(TL['vo'])} lines)")
     except Exception as e: print('WORDS skipped:', e)
 # 3 cut strips
+if WAV: print('RESULT (early, audio only):', 'FIX NEEDED — fix the mix before rendering' if bad else 'OK'); sys.exit(0)
 out = os.path.join(os.path.dirname(vid), name + '_cuts'); os.makedirs(out, exist_ok=True)
 for i, s in enumerate(TL['scenes'][1:], 1):
     t0 = max(0, s['start'] - 10 / 30)

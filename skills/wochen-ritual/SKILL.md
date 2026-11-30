@@ -48,3 +48,10 @@ Halte jeden Block auf höchstens eine Bildschirmseite. Die Websuche wird für Na
 - Zahlen immer mit Quelle und Stand. Wenn Daten fehlen oder veraltet sind, sag es offen, statt zu raten.
 - Du bist der Analyst, der Nutzer entscheidet. Jede Aktion nur mit seiner Freigabe.
 - Schließe mit: „Keine Anlageberatung. Du entscheidest selbst.“
+
+
+## Posting plan for the videos (added 2026-11-30)
+- Every week: a small table with day, video, platform, title, posting time. Same time on every posting day (returning viewers).
+- Keep **2–3 finished videos in reserve** (built ahead and checked), so a busy week never breaks the rhythm.
+- Same video on YouTube Shorts, TikTok, Instagram Reels and Facebook Reels with platform texts from upload-launch / packaging-lab.
+- After 48 h: screenshots → performance-loop.

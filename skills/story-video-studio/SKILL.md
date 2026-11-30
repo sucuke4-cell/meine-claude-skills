@@ -196,3 +196,4 @@ Measured from titles, view counts and full-size thumbnails (the videos themselve
 - Before every upload: `python3 shared/seo_pack.py <ep> …` → `out/<ep>_upload.md` (skill `upload-launch`).
 - After QA and before upload: run the `ship-gate` (SHIP / FIX / KILL + own-contribution line). Stats screenshots → `performance-loop` curve fix list; new ideas → `story-idea-engine` outliers and comments.
 - Before writing a new script: ask the user about humor (skill `story-voice`, default no humor) and keep narration free of story clichés (story_check flags them).
+- build.sh now: early word check on the mix (before frames), smoke test + shot guard before rendering, `--preview` = 10 fps draft (≈3× faster), look.json → channel grade. Use `--preview` first for every new episode, then the full render.

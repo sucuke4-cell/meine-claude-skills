@@ -47,3 +47,6 @@ Verdict: FIX (6/7) — do first: gate 2
 ```
 
 Related: `story-doctor` (gate 5), `packaging-lab` (gates 1–2), `story-idea-engine` (gate 7, outliers), `upload-launch` (next step), `performance-loop` (did the verdict hold?).
+
+## Hook variants (A/B the first 2 seconds)
+Write **3 hooks** for every video (different first line + first shot): a rule ("Every night one lantern goes out…"), a number ("40 seats. 41 passengers."), a direct question/threat ("Don't bow to the river."). Score each against gates 1–3 and build the best one. If two are equally strong, make a second version that differs only in the first 3 s (`make_vo` hook line + scene 1) and post them on different platforms (TikTok vs YouTube Shorts). After 48 h, compare the 3-second retention in performance-loop and keep the winner's pattern.

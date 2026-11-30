@@ -48,6 +48,10 @@ Lies **`entscheidungen.md`** (in diesem Skill-Ordner) am Anfang jeder Sitzung bz
 | Ist das Video bereit zum Hochladen? Gut genug? | `ship-gate` (8 Punkte → SHIP / FIX / KILL + Eigenleistungs-Check gegen YouTubes „inauthentic content“-Regel) |
 | Texte, die veröffentlicht werden (Titel, Beschreibung, Bio, Post, Webseite) natürlich statt nach KI klingen lassen | `human-speak` (nicht für Story-Skripte) |
 | Video-Skript schreiben/überarbeiten: natürliche Erzählung, Humor nur auf Wunsch | `story-voice` (vor JEDEM neuen Skript fragen: „Mit Humor oder ohne?“) |
+| Kamera-Fehler vor dem Rendern finden (Sprecher nicht im Bild, verdeckt, Untertitel über dem Mund) | `shot-guard` (läuft automatisch im glitch_check) |
+| Figuren wirken steif / schauen ins Leere / reagieren nicht | `acting` (acting_kit.js: lookAt, flinch, listen, doubleTake) |
+| Musik zu einfach / falsche Stimmung / echte Musik nutzen | `music-library` (+ spooky_comedy für Horror mit Humor) |
+| Einheitlicher Look pro Kanal/Serie | `channel-look` (looks/<name>.json) |
 | Zuschauerkurve auswerten / Ausreißer-Videos finden / Ideen aus Kommentaren | `performance-loop` (Kurven-Fixliste mit Zeitstempeln) · `story-idea-engine` (Ausreißer ≥ 3×, Kommentare → Ideen) |
 | Figuren sollen mehr/andere Bewegungen machen, Bewegungen wirken steif oder immer gleich | `move-library` (move_kit.js: 85 fertige, flüssige Bewegungen – Gehen, Gesten, Gefühle, Aktionen, Kampf, Tanz – plus weiche Übergänge) |
 | Wasser/Flüssigkeit wirkt flach, nur blau, tot oder still | `living-water` (water_kit.js: bewegte Wellen, Glitzern, Tiefe, Spiegelung, Schaum, Spritzer, Ringe, Flüsse/Wasserfälle) |

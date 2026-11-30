@@ -1,0 +1,9 @@
+{
+  "name": "Japan Yokai Tales",
+  "grade": "eq=contrast=1.15:brightness=0.02:saturation=1.12,colorbalance=bs=0.05:ms=0.02:hr=0.04",
+  "captions": { "red": "#ff4a3a", "key": "#46d6e0", "green": "#7dffa8", "gold": "#ffd24a" },
+  "thumbnail": { "big": "#ff4a3a", "top": "#ffffff", "font": "Lilita", "frame": "red paper-lantern glow on one side" },
+  "music": { "horror": "dread / mystery", "comedy": "spooky_comedy", "key": -2 },
+  "card": "paper",
+  "rules": ["paper lanterns or a red torii in every location", "one shrine bell sound per video", "title: [yokai rule] + [cost]"]
+}

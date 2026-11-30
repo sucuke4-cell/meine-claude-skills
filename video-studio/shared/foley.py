@@ -122,3 +122,11 @@ def variant(sig, i, pitch=0.04, gain_db=1.5):
     """Return copy i of a repeated SFX (clicks, steps, taps): pitch ±4 % and gain ±1.5 dB, deterministic per i."""
     r = np.random.default_rng(1000 + i); p = 1 + (r.random() * 2 - 1) * pitch; g = 10 ** ((r.random() * 2 - 1) * gain_db / 20)
     a, b = 1000, int(round(1000 * p)); return resample_poly(sig, a, b) * g
+
+
+# ---------- horror-comedy bed (skill: music-library): sneaky pizzicato walk + music box, minor key ----------
+def spooky_comedy(d, seed=6):
+    """Tiptoe pizzicato bass + plinky music box: scary but silly. For horror stories with humor."""
+    bass = _seq(d, 104, [0, None, 7, None, 3, None, 7, None, 0, None, 8, None, 7, None, 3, None], _pluck, 0.16, 45, seed)
+    box = _seq(d, 104, [12, None, None, 15, None, 14, None, None, 12, None, 11, None, 12, None, None, None], _bellish, 0.05, 72, seed + 1)
+    return bass + box

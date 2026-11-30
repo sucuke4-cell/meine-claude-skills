@@ -1,21 +1,27 @@
 #!/usr/bin/env bash
-# Build one episode: voices -> music/sfx mix -> frames -> MP4.
-# Usage: ./build.sh episodes/part2 [--skip-frames]
+# Build one episode: voices -> mix -> EARLY word check -> smoke test + shot guard -> frames -> MP4 -> final checks.
+# Usage: ./build.sh episodes/part2 [--skip-frames | --preview]
+#   --preview  10 fps draft (≈3× faster) → out/<ep>_preview.mp4, to look at timing and shots before the full render
+# Look: episodes/<ep>/look.json  {"use": "<name>"} loads looks/<name>.json (grade, caption colours …) — skill channel-look
 set -euo pipefail
 cd "$(dirname "$0")"
-EP="$1"; ROOT="$(pwd)"; NAME="$(basename "$EP")"
-mkdir -p "$EP/audio"
+EP="$1"; ROOT="$(pwd)"; NAME="$(basename "$EP")"; MODE="${2:-}"
+mkdir -p "$EP/audio" out
 (cd "$EP" && python3 make_vo.py "$ROOT/voices" && python3 make_audio.py)
 python3 shared/vo_check.py "$EP"   # every line equally loud (skill: voice-emotion)
 python3 shared/visemes.py "$EP"   # lip-sync data (skill: lip-sync)
 ffmpeg -loglevel error -y -i "$EP/audio/mix.wav" -af loudnorm=I=-14:TP=-2.5:LRA=11 -ar 48000 "$EP/audio/final.wav"
-if [ "${2:-}" != "--skip-frames" ]; then rm -rf "$EP/frames"; WORKERS=${WORKERS:-4} node shared/render.mjs "$EP" 30; fi
-mkdir -p out
-# grade (lesson alive1+wolf1: dark/night stories came out flat + dull every time) — override with GRADE="eq=..."
-GRADE="${GRADE:-eq=contrast=1.14:brightness=0.025:saturation=1.16}"
-ffmpeg -loglevel error -y -framerate 30 -i "$EP/frames/f%05d.jpg" -i "$EP/audio/final.wav" -vf "$GRADE" \
-  -c:v libx264 -preset slow -crf 22 -maxrate 8M -bufsize 16M -pix_fmt yuv420p -profile:v high -movflags +faststart \
-  -c:a aac -b:a 192k -shortest "out/$NAME.mp4"
-python3 shared/qa.py "out/$NAME.mp4" || echo "QA found problems (see above)"
+python3 shared/final_check.py "$EP" --wav || true   # EARLY: can every line be understood in the mix? (before the long render)
+if [ "$MODE" != "--skip-frames" ]; then node shared/glitch_check.mjs "$EP" 2>&1 | grep -v "404" | tail -25 || true; fi   # smoke test + shot guard
+FPS=30; OUT="out/$NAME.mp4"; [ "$MODE" = "--preview" ] && { FPS=10; OUT="out/${NAME}_preview.mp4"; }
+if [ "$MODE" != "--skip-frames" ]; then rm -rf "$EP/frames"; WORKERS=${WORKERS:-4} node shared/render.mjs "$EP" $FPS; fi
+# grade: look.json (channel-look) → GRADE env → default (lesson alive1+wolf1: dark stories came out flat + dull)
+LOOKGRADE=$(python3 -c "import json,os,sys;p='$EP/look.json';d=json.load(open(p)) if os.path.exists(p) else {};d={**json.load(open('looks/'+d['use']+'.json')),**d} if 'use' in d else d;print(d.get('grade',''))" 2>/dev/null || true)
+GRADE="${GRADE:-${LOOKGRADE:-eq=contrast=1.14:brightness=0.025:saturation=1.16}}"
+ffmpeg -loglevel error -y -framerate $FPS -i "$EP/frames/f%05d.jpg" -i "$EP/audio/final.wav" -vf "$GRADE" \
+  -c:v libx264 -preset slow -crf 22 -maxrate 8M -bufsize 16M -pix_fmt yuv420p -profile:v high -movflags +faststart -r 30 \
+  -c:a aac -b:a 192k -shortest "$OUT"
+if [ "$MODE" = "--preview" ]; then echo "Preview: $OUT"; exit 0; fi
+python3 shared/qa.py "$OUT" || echo "QA found problems (see above)"
 python3 shared/final_check.py "$EP" || true   # loudness of the mp4, every word understood, strips at every cut (skill: glitch-guard)
-echo "Done: out/$NAME.mp4"
+echo "Done: $OUT"
