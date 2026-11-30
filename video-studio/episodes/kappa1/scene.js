@@ -3,7 +3,7 @@ const TL = await (await fetch('./timeline.json')).json();
 import * as THREE from 'three';
 import { makeBlockAvatar } from '../../shared/avatars_block.js';
 import { v3, mat, makeSky, contactShadow, ground } from '../../shared/world_kit.js';
-import { nightSky, horizonRing, treeWall } from '../../shared/sky_kit.js';
+import { nightSky, horizonRing } from '../../shared/sky_kit.js';
 import { stream, splash, ripples } from '../../shared/water_kit.js';
 import { rimShade } from '../../shared/light_kit.js';
 import { grip, toss } from '../../shared/hand_kit.js';
@@ -43,7 +43,6 @@ for (const x of [-6.5, 6.5]) { const l = S16(toro({ light: 5 })); l.position.set
 const br = S16(bridge({ length: 10, width: 2.4, rise: 1.2 })); br.rotation.y = Math.PI / 2; br.position.set(24, 0, -7.5); scene.add(br);
 for (const [x, z, s] of [[-14, -20, 1], [-6, -22, 2], [8, -21, 3], [16, -19, 4], [-24, 6, 5], [30, 5, 6]]) { const b = S16(bamboo({ seed: s })); b.position.set(x, 0, z); scene.add(b); life.push(b); }
 const gate = S16(torii({ w: 4.5, h: 4.5 })); gate.position.set(-30, 0, 6); gate.rotation.y = 0.3; scene.add(gate);
-scene.add(treeWall({ center: v3(0, 0, -30), radius: 30, rows: 2, seed: 6, night: 0.2, arc: [Math.PI * 1.1, Math.PI * 1.9] }));
 const sign = signboard('NO SWIMMING', '#f2d08a', 1.6); sign.scale.setScalar(1.6); sign.position.set(-3.4, 0, 2.2); scene.add(sign);
 
 // ================= KITCHEN (fridge gag), far away =================
@@ -89,7 +88,7 @@ window.renderAt = function (t) {
   switch (sc.id) {
     case 1: { // hook: dusk river, two eyes and a dish just above the water
       kapAt(-2.35, { glow: 0.6 + 0.4 * Math.sin(t * 3) }); bubbles.visible = true; updateAll([bubbles], t); rips.visible = true; rips.userData.update(t);
-      C = { ...push(v3(1.5, 0.9, -9.5), v3(0, 0.5, 2.5), 46, 0.25)(t / 4), raw: true }; break; }
+      C = { ...push(v3(0.9, 0.9, 2.6), v3(0, 0.35, -3.4), 44, 0.3)(t / 4), raw: true }; break; }
     case 2: { // Grandma bows to the river; Ren refuses
       const fz = 2.0; put(fumi, -1.3, fz, Math.PI, 0); const bowU = E.inOut(clamp((t - vs('rule') - 0.9) / 0.6)) * (t < vs('bow') ? 1 : Math.max(0, 1 - (t - vs('bow')) / 0.4));
       act(fumi, t > vs('bow') - 0.1 ? 'stern' : 'beam', t > vs('bow') ? { ...lookAt(fumi, headP(ren)), armRx: -0.9 } : { bodyX: bowU * 0.75, headX: bowU * 0.3, armLx: -0.2, armRx: -0.2 }, 0.5);
@@ -108,11 +107,11 @@ window.renderAt = function (t) {
       break; }
     case 4: { // evening: the river looks back — eyes in the foreground, Ren unaware
       renAt(1.2, Math.PI, 'flat', { armRx: -1.3 + Math.abs(Math.sin(t * 4)) * 0.4, headX: 0.15 }); renHold(); kapAt(-2.4, { glow: clamp((t - sc.start) / 1.2) }); bubbles.visible = true; updateAll([bubbles], t);
-      C = { cam: v3(-0.9, 0.55, -6.2).add(camBreath(t, 0.01)), look: v3(0.3, 1.2, 1.2), fov: 44, raw: true }; break; }
+      C = { cam: v3(4.8, 1.0, -1.6).add(camBreath(t, 0.01)), look: v3(0.0, 0.9, -0.8), fov: 52, raw: true }; break; }
     case 5: { // the kappa rises; polite greeting
       const rise = E.out(clamp((t - vs('kappa') + 0.6) / 1.4)); kapAt(lerp(-2.4, -1.15, rise), { glow: 0.3, munch: T.talking('K') ? 0.6 : 0 }); RISE.userData.update(t);
       renAt(1.2, Math.PI, 'surprise', { ...flinch(t, vs('kappa') - 0.5), ...lookAt(ren, kHead()) }); renHold();
-      if (t < vs('evening') - 0.1) C = { ...glide(v3(1.4, 1.2, -9.0), v3(1.2, 2.2, -8.0), v3(0, 0.4, -3.4), v3(0, 1.6, -3.4), 46)((t - sc.start) / 3.3), raw: true };
+      if (t < vs('evening') - 0.1) C = { ...glide(v3(2.0, 2.3, 4.6), v3(1.8, 2.9, 3.8), v3(0, 0.6, -3.4), v3(0, 1.6, -3.4), 46)((t - sc.start) / 3.3), raw: true };
       else { kap.userData.update(t, { glow: 0, munch: 0.6, bow: 0.12 * Math.sin(clamp((t - vs('evening')) / 1.1) * Math.PI) }); C = kcu({ x: 0.6, d: 3.4 }); fill = 3; }
       break; }
     case 6: { // "hi?" / "how rude" / it grabs his ankle and drags
