@@ -21,7 +21,8 @@ const young = westernDragon({ ...DRAGON_TYPES.fire, age: 0.5, scale: 0.8 }); add
 const giant = westernDragon({ ...DRAGON_TYPES.fire, age: 1, scale: 2.2, saddle: true }); add(giant, 13, 1.25, 5.0, 19, t => giant.userData.update(t, null, 0, 0, 'roar'));
 const rider = makeBlockAvatar({ seed: 11, scale: 0.42 / 2.2, skin: 0xf0c8a0, shirt: 'jacket', color: 0x3a6ab0, sleeve: 0x3a6ab0, pants: 0x3a3a3a, hair: { style: 'swoop', color: 0x4a2a1a }, face: {} });
 giant.userData.seat.add(rider); applyBlock(rider, { legL: -1.5, legR: -1.5, armLx: -1.0, armRx: -1.0 }); rider.position.y = -2.0 * rider.scale.x;
+items[14] = { ...items[6], yaw: -1.45, d: 8.5 }; items[15] = { ...items[6], yaw: -0.6, d: 8.0, h: 2.6 };   // big wyvern views
 window.renderAt = function (t) { T.begin(t); const i = Math.round(t), it = items[i]; it.upd(0.6);
-  const c = v3(X(i), it.h, it.lz || 0); const C = { cam: c.clone().add(v3(Math.sin(it.yaw) * it.d, it.d * 0.22, Math.cos(it.yaw) * it.d)), look: c, fov: 50, raw: true };
-  return T.finish(t, C, { mood: 'golden' }); };
+  const c = v3(it.o.position.x, it.h, it.lz || 0); const C = { cam: c.clone().add(v3(Math.sin(it.yaw) * it.d, it.d * 0.22, Math.cos(it.yaw) * it.d)), look: c, fov: 50, raw: true };
+  return T.finish(t, C, { mood: t >= 14 ? 'bright' : 'golden' }); };
 window.__scene = scene; window.DURATION = 20; window.READY = true;

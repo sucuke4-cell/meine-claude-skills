@@ -398,7 +398,7 @@ export function westernDragon(o = {}) { const S = o.scale ?? 1, g = new THREE.Gr
     return { th, kn, an, ft, base: [th.rotation.x, kn.rotation.x, an.rotation.x] }; };
   const legs = wyv ? [leg(-0.5, -0.05, -0.6, true), leg(0.5, -0.05, -0.6, true)] : [leg(-0.42, -0.25, 0.75, false), leg(0.42, -0.25, 0.75, false), leg(-0.48, -0.05, -1.1, true), leg(0.48, -0.05, -1.1, true)];
   if (wyv) body.rotation.x = -0.3;   // wyvern: two legs, body tilted up, the wings are its arms
-  const wings = [-1, 1].map(s => { const w = dragonWing(body, m, s, (o.wingScale ?? 1) * 1.15 * (0.45 + 0.55 * age)); w.position.set(s * 0.42, 0.62, 0.55); return w; });
+  const wings = [-1, 1].map(s => { const w = dragonWing(body, m, s, (o.wingScale ?? 1) * (wyv ? 0.8 : 1.15) * (0.45 + 0.55 * age)); w.position.set(s * 0.42, 0.62, 0.55); return w; });
   if (o.crystals) for (let i = 0; i < 7; i++) { const c = new THREE.Mesh(new THREE.OctahedronGeometry(0.12 + (i % 3) * 0.05, 0), new THREE.MeshStandardMaterial({ color: o.crystals, emissive: o.crystals, emissiveIntensity: 0.8, flatShading: true, roughness: 0.2 })); c.scale.y = 2.2; c.position.set((i % 2 ? 1 : -1) * 0.15, 0.8, 0.8 - i * 0.3); c.rotation.z = (i % 2 ? -1 : 1) * 0.4; body.add(c); }
   let seat = null; if (o.saddle) { const lea = flatM(0x6a3a1e), bl = flatM(o.blanket ?? 0x2a5aa8); const blanket = new THREE.Mesh(new THREE.BoxGeometry(1.0, 0.05, 0.9), bl); blanket.position.set(0, 0.78, 0.3); blanket.rotation.x = -0.05; body.add(blanket);
     const sad = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.14, 0.7), lea); sad.position.set(0, 0.86, 0.3); body.add(sad); const horn = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.06, 0.25, 6), lea); horn.position.set(0, 1.0, 0.62); body.add(horn);
@@ -410,7 +410,7 @@ export function westernDragon(o = {}) { const S = o.scale ?? 1, g = new THREE.Gr
   g.userData.update = (t, pos, yaw, dist = 0, mode = 'stand', k = 1) => { if (pos) g.position.copy(pos); if (yaw != null) g.rotation.y = yaw;
     const fly = mode === 'fly', roar = mode === 'roar', br = Math.sin(t * 1.6 + seed);
     body.scale.set(1 + br * 0.012, 1 + br * 0.012, 1); neck.forEach((j, i) => { j.rotation.y = Math.sin(t * 0.7 - i * 0.4 + seed) * 0.04; });
-    wings.forEach((w, i) => { const s = i ? 1 : -1; const up = fly ? Math.sin(t * 4 + seed) * 0.8 : roar ? 0.25 : wyv ? 0.95 : 0.75 + Math.sin(t * 0.9) * 0.04; w.rotation.z = s * up; w.rotation.y = fly ? 0 : s * (roar ? 0.1 : wyv ? -0.7 : -0.55); w.rotation.x = fly ? 0 : roar ? 0 : wyv ? 0.6 : 0.45; });
+    wings.forEach((w, i) => { const s = i ? 1 : -1; const up = fly ? Math.sin(t * 4 + seed) * 0.8 : roar ? 0.25 : wyv ? -0.3 : 0.75 + Math.sin(t * 0.9) * 0.04; w.rotation.z = s * up; w.rotation.y = fly ? 0 : s * (roar ? 0.1 : wyv ? 1.25 : -0.55); w.rotation.x = fly ? 0 : roar ? 0 : wyv ? 0.35 : 0.45;   /* wyvern: wings folded back along the body, head free */ });
     tail.forEach((j, i) => { j.rotation.y = Math.sin(t * 1.4 - i * 0.45 + seed) * 0.07; });
     legs.forEach((l, i) => { const ph = (wyv ? [0, Math.PI] : [0, Math.PI, Math.PI, 0])[i], sw = mode === 'walk' ? Math.sin(dist * 2.2 + ph) : 0; l.th.rotation.x = l.base[0] + sw * 0.4; l.kn.rotation.x = l.base[1] + Math.max(0, -sw) * 0.3 * (i > 1 ? -1 : 1); });
     head.userData.jaw.rotation.x = roar ? 0.55 * k : Math.max(0, Math.sin(t * 0.4 + seed)) * 0.04; };
