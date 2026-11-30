@@ -1,6 +1,6 @@
 ---
 name: move-library
-description: "Library of 85 ready, smooth moves for the block avatars in the user's three.js story videos (move_kit.js): walking/running/sneaking, idles, gestures (wave, point, shrug, nod, clap, bow, hug), emotions (cheer, cry, scared, angry), actions (knock, pick up, throw, push, climb, sit, jump, fall), fight/magic and dances — with anticipation, easing, overshoot and follow-through built in, plus blend/sequence helpers for smooth transitions. Use whenever a character has to DO something in a story video, or when the user says movement is stiff, repetitive or always the same.
+description: "Library of 85 ready, smooth moves for the block avatars in the user's three.js story videos (move_kit.js): walking/running/sneaking, idles, gestures (wave, point, shrug, nod, clap, bow, hug), emotions (cheer, cry, scared, angry), actions (knock, pick up, throw, push, climb, sit, jump, fall), fight/magic and dances — with anticipation, easing, overshoot and follow-through built in, plus blend/sequence helpers for smooth transitions. Use whenever a character has to DO something in a story video, or when the user says movement is stiff, repetitive or always the same."
 ---
 
 # Move Library — 85 smooth moves, ready to use
