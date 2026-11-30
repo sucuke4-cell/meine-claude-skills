@@ -19,6 +19,7 @@ if [ "$MODE" != "--skip-frames" ]; then rm -rf "$EP/frames"; WORKERS=${WORKERS:-
 # grade: look.json (channel-look) → GRADE env → default (lesson alive1+wolf1: dark stories came out flat + dull)
 LOOKGRADE=$(python3 -c "import json,os,sys;p='$EP/look.json';d=json.load(open(p)) if os.path.exists(p) else {};d={**json.load(open('looks/'+d['use']+'.json')),**d} if 'use' in d else d;print(d.get('grade',''))" 2>/dev/null || true)
 GRADE="${GRADE:-${LOOKGRADE:-eq=contrast=1.14:brightness=0.025:saturation=1.16}}"
+ffmpeg -v error -f lavfi -i color=c=gray:s=64x64:d=0.1 -vf "$GRADE" -f null - || { echo "BAD GRADE FILTER: $GRADE (looks/*.json)"; exit 4; }
 ffmpeg -loglevel error -y -framerate $FPS -i "$EP/frames/f%05d.jpg" -i "$EP/audio/final.wav" -vf "$GRADE" \
   -c:v libx264 -preset slow -crf 22 -maxrate 8M -bufsize 16M -pix_fmt yuv420p -profile:v high -movflags +faststart -r 30 \
   -c:a aac -b:a 192k -shortest "$OUT"

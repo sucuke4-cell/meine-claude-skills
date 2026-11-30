@@ -11,3 +11,5 @@ description: "Gives each channel/series one recognisable look so viewers know th
 - Looks so far: `japan-yokai` (cool shadows, warm lantern highlights, paper cards, red/teal captions).
 
 Related: `packaging-lab` (thumbnail template), `story-shorts-playbook` (caption roles), `music-library`.
+
+Lesson (kappa1, 2026-11-30): a typo in the grade filter (`colorbalance=…:ms=…`) only failed at the very end, after a 24-minute render. build.sh now tests the grade filter before rendering. When you write a new look, test it once: `ffmpeg -f lavfi -i color=c=gray:s=64x64:d=0.1 -vf "<grade>" -f null -`.
