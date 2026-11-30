@@ -14,6 +14,6 @@ window.renderAt = function (t) { if (t > 8) { T.begin(t); dr.visible = kin.visib
     return T.finish(t, { cam: v3(1.8, 3.2, 12.5), look: v3(0.6, 3.0, -0.5), fov: 55, raw: true }, { mood: 'golden' }); }
   dr.scale.setScalar(1); kin.scale.setScalar(1); T.begin(t); const i = Math.round(t); dr.visible = i < 4; kin.visible = i >= 4;
   dr.userData.update(0.6, v3(0, 0, 0), 0, 0, i === 3 ? 'roar' : 'stand'); kin.userData.update(0.6, v3(0, 0, 0), 0, 0, 'stand', 1, { armR: -0.5, elbowR: -1.2 });
-  const a = [0.75, 1.57, 0.05, 0.6, 0.15, 0.7, 1.57][i], d = i < 4 ? 9 : 5.2, ly = i < 4 ? 2.4 : 1.7;
+  const a = [0.75, 1.57, 0.05, 0.6, 0.15, 0.7, 1.57][i], d = i < 4 ? 9 : 7.2, ly = i < 4 ? 2.4 : 1.55;
   const C = { cam: v3(Math.sin(a) * d, ly + 0.8, Math.cos(a) * d), look: v3(0, ly, i < 4 ? -0.3 : 0), fov: i < 4 ? 50 : 42, raw: true }; return T.finish(t, C, { mood: 'bright' }); };
 window.__scene = scene; window.DURATION = 10; window.READY = true;
