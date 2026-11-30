@@ -21,7 +21,7 @@ const server = http.createServer((q, r) => { const f = path.join(root, decodeURI
 const url = `http://127.0.0.1:${server.address().port}${epUrl}/index.html`;
 const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 async function page() { const p = await browser.newPage({ viewport: { width: 1080, height: 1920 } }); p.on('pageerror', e => warn('page error: ' + e.message));
-  await p.addInitScript(() => { let s = 0x2F6E2B1; Math.random = () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; });
+  await p.addInitScript(() => { window.SHOTGUARD = true; }); await p.addInitScript(() => { let s = 0x2F6E2B1; Math.random = () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; });
   await p.goto(url); await p.waitForFunction(() => window.READY === true, null, { timeout: 90000 }); return p; }
 const grab = (p, t) => p.evaluate(t => { window.renderAt(t); const c = document.querySelector('canvas'); const o = document.createElement('canvas'); o.width = 108; o.height = 192; o.getContext('2d').drawImage(c, 0, 0, 108, 192); return Array.from(o.getContext('2d').getImageData(0, 0, 108, 192).data); }, t);
 const A = await page(), B = await page();
@@ -40,7 +40,11 @@ for (const t of times) { const a = await grab(A, t), b = await grab(B, t); let d
   const list = [...ts].filter(x => x >= 0 && x < dur).sort((a, b) => a - b); let bad = 0;
   console.log(`SMOKE TEST (${list.length} moments)`);
   for (const t of list) { const err = await A.evaluate(t => { try { window.renderAt(t); return null; } catch (e) { return String(e && e.message || e); } }, t); if (err) { bad++; if (bad <= 8) warn(`renderAt(${t}) throws: ${err}`); } }
-  if (!bad) note('every scene and voice line renders without an error'); }
+  if (!bad) note('every scene and voice line renders without an error');
+  // SHOT GUARD results (story_kit records them while SHOTGUARD is on)
+  const issues = await A.evaluate(() => (window.__shotIssues || []));
+  const uniq = [...new Map(issues.map(x => [x.replace(/^[\d.]+s /, '').replace(/ at [\d.]+ m$/, ''), x])).values()];
+  console.log(`SHOT GUARD (${issues.length} findings, ${uniq.length} distinct)`); uniq.slice(0, 15).forEach(x => warn(x)); if (!uniq.length) note('speakers visible, unblocked, no caption over a mouth'); }
 console.log('AUDIT (scene at t=' + (dur * 0.3).toFixed(1) + 's)');
 const audit = await A.evaluate(async (t) => { window.renderAt(t); const out = []; const THREE = await import('three'); const scene = window.__scene; if (!scene) return ['(expose the scene as window.__scene in scene.js to audit geometry)'];
   scene.updateMatrixWorld(); const boxes = []; const v = new THREE.Vector3();

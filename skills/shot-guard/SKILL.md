@@ -1,0 +1,28 @@
+---
+name: shot-guard
+description: "Finds camera mistakes in the user's three.js story videos BEFORE the long render: during glitch_check's smoke test story_kit checks every frame where a character speaks — is the face on screen, is something between the camera and the face (a seat, another character, a railing, the camera inside an object), and does the caption line sit over the mouth. Prints the times and the blocking object. Use before every full render (glitch_check runs it automatically) and whenever a shot shows the back of a seat, a head cut off or someone talking off-screen."
+---
+
+# Shot Guard — catch bad shots before rendering
+
+Built after "41 Aboard", where more than 15 camera mistakes were only found on test stills (camera behind the seats, inside Odell, Tamsin's own hair in a POV shot, a speaker off-screen).
+
+## How it works
+- `glitch_check.mjs` sets `window.SHOTGUARD = true` and calls `renderAt` around every cut and voice line (smoke test).
+- In `story_kit.finish`, for every character who is speaking (SPEAK map in `storyTools(stage, TL, { T: [tamsin], … })`):
+  1. **Off-screen:** the head projects outside the frame or behind the camera.
+  2. **Blocked:** a raycast from the camera to the head hits another visible mesh first (not transparent, not `userData.noGuard`). It names the object and the distance.
+  3. **Caption over mouth:** the mouth sits in the caption band (≈ y 1130–1260 px).
+- Output: the `SHOT GUARD` section of glitch_check, one line per distinct problem.
+
+## Fixes
+| Finding | Fix |
+|---|---|
+| speaks but the face is off-screen | cut to their close-up for the line, or turn them to the camera (lip-sync rule: the speaker stays on screen for the whole line) |
+| face blocked by … | move the camera in front of the row/object, hide the neighbour for a close-up, or hide the POV owner |
+| caption covers the mouth | `cu(av, { ly: -0.6 … -0.7 })` so the face sits higher |
+
+- Give every character a `name` (`av.name = 'Odell'`) so the messages are readable.
+- An intentional off-screen voice (a radio voice, a voice from behind a door): mark it in the scene comment and ignore the finding.
+
+Related: `glitch-guard`, `cuts-and-camera`, `lip-sync`, `interiors`.

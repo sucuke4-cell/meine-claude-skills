@@ -58,6 +58,19 @@ export function storyTools(stage, TL, SPEAK = {}) {
     const perp = v3(-d.z, 0, d.x).multiplyScalar(o.side ?? 1); const dist = (o.dist ?? 1.6) * L + (o.min ?? 2.5); const look = mid.clone().add(v3(0, o.lookY ?? 1.2, 0));
     const cam = mid.clone().addScaledVector(perp, dist).add(v3(0, o.h ?? 1.5, 0)).lerp(look, Math.min(0.35, (o.k ?? 0.1) * 1.9) * E.inOut(u)).add(camBreath(tool.T, 0.015)); return { cam, look, fov: o.fov ?? 50 }; };
   let stick = []; const stickIds = new Set(); tool.S = (id, text, at, t0, o = {}) => { stick.push([id, text, at, t0, o]); stickIds.add(id); };
+  // ---------- SHOT GUARD (skill shot-guard): checks every frame of the smoke test before a full render ----------
+  const _rc = new THREE.Raycaster(), _v = new THREE.Vector3();
+  const isChild = (o, av) => { while (o) { if (o === av) return true; o = o.parent; } return false; };
+  const shotGuard = t => { const out = (window.__shotIssues ||= []); camera.updateMatrixWorld(); const avs = [...new Set(Object.values(SPEAK).flat())];
+    for (const av of avs) { if (!av || !av.visible || !speaking(av)) continue; const h = tool.headP(av); const ndc = h.clone().project(camera);
+      const nm = av.name || ('speaker ' + (Object.entries(SPEAK).find(([k, v]) => v.includes(av)) || ['?'])[0]);
+      if (ndc.z > 1 || Math.abs(ndc.x) > 0.92 || ndc.y > 0.95 || ndc.y < -0.95) { out.push(`${t.toFixed(2)}s ${nm} speaks but the face is off-screen`); continue; }
+      const dir = h.clone().sub(camera.position); const dist = dir.length(); _rc.set(camera.position, dir.normalize()); _rc.camera = camera; _rc.far = dist - 0.25 * av.scale.x * 4;
+      let hits = []; try { hits = _rc.intersectObjects(scene.children, true); } catch (e) { }
+      const hit = hits.find(x => x.object.isMesh && x.object.visible && !isChild(x.object, av) && !(x.object.material && x.object.material.transparent && x.object.material.opacity < 0.5) && !x.object.userData.noGuard);
+      if (hit) { let o = hit.object, vis = true; while (o) { if (!o.visible) vis = false; o = o.parent; } if (vis) out.push(`${t.toFixed(2)}s ${nm}'s face is blocked by ${hit.object.name || hit.object.parent?.name || hit.object.geometry.type} at ${hit.distance.toFixed(1)} m`); }
+      const mouth = h.clone().add(new THREE.Vector3(0, -0.35 * av.scale.y, 0)).project(camera);
+      if (mouth.y < -0.14 && mouth.y > -0.34 && Math.abs(mouth.x) < 0.45) out.push(`${t.toFixed(2)}s caption line covers ${nm}'s mouth (aim lower: cu ly -0.6)`); } };
   tool.begin = t => { tool.T = t; stick = []; hideOverlays(); };
   tool.finish = (t, C, o = {}) => {
     // safeCam only for ground-level outdoor shots: aerials (camera > 8 m above the look point) would be shoved into canopies (wolf1 lesson)
@@ -74,6 +87,7 @@ export function storyTools(stage, TL, SPEAK = {}) {
     if (!stage._camFill) { stage._camFill = new THREE.PointLight(0xc8d4ff, 0, 22, 1.3); scene.add(stage._camFill); }
     stage._camFill.intensity = o.camFill ?? ((mood === 'night' || mood === 'whisper') ? 16 : 0); stage._camFill.position.copy(camera.position).add(new THREE.Vector3(0, 1.2, 0));
     bloom.strength = o.bloom ?? (o.night ? 0.45 : 0.3); style.set(o.sty || 'none', o.styAmt || 0, t); composer.render();
+    if (typeof window !== 'undefined' && window.SHOTGUARD) shotGuard(t);   // skill shot-guard: speaker visible, not blocked, no caption over the mouth
     if (typeof window !== 'undefined' && window.NOHUD) { popWord('', 0, t, null); for (const id of stickIds) sticker(id, '', { x: -999, y: -999 }, t, -99, { dur: 0 }); return true; }
     for (const id of stickIds) if (!stick.some(s => s[0] === id)) sticker(id, '', { x: -999, y: -999 }, t, -99, { dur: 0 });
     for (const [id, text, at, t0, so] of stick) { let pos = { x: so.x ?? 540, y: so.y ?? 400 }; if (at) { const p = toScreen(at, camera); if (p.behind) { sticker(id, '', { x: -999, y: -999 }, t, -99, { dur: 0 }); continue; } pos = { x: clamp(p.x + (so.dx ?? 0), 170, 910), y: clamp(p.y + (so.dy ?? 0), 220, 1250) }; } sticker(id, text, pos, t, t0, so); }
