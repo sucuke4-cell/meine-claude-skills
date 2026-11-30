@@ -123,15 +123,15 @@ window.renderAt = function (t) {
   let C, fill = 5, mood = 'night', kin = null; const bodyY = deckY + bob;
   const tamsinAt = (x, z, ry, face, pose = {}, e = 0.4) => { const p = W(x, 2.21, z); put(tamsin, p.x, p.z, R + ry, p.y); act(tamsin, face, pose, e); grip(tamsin, clicker, { kind: 'palm', size: 1.8 }); };
   const HOLD = { armRx: -1.25, armRz: -0.35, armLx: -0.7, armLz: 0.15 };
-  const clickCU = (face) => { tamsin.updateMatrixWorld(true); const p = new THREE.Vector3(); clicker.getWorldPosition(p); const f = v3(Math.sin(tamsin.rotation.y), 0, Math.cos(tamsin.rotation.y));
-    dispGlow.position.copy(p).add(v3(0, 0.2, 0)).addScaledVector(f, 0.3); dispGlow.intensity = 0.35; return { cam: p.clone().addScaledVector(f, 1.3).add(v3(0.25, 0.2, 0)).add(camBreath(t, 0.01)), look: p.clone().add(v3(0, -0.07, 0)), fov: 36, raw: true }; };
+  const clickCU = (face, t0 = sc.start) => { const dk = 1.45 - 0.35 * E.inOut(clamp((t - t0) / 2.2)); tamsin.updateMatrixWorld(true); const p = new THREE.Vector3(); clicker.getWorldPosition(p); const f = v3(Math.sin(tamsin.rotation.y), 0, Math.cos(tamsin.rotation.y));
+    dispGlow.position.copy(p).add(v3(0, 0.2, 0)).addScaledVector(f, 0.3); dispGlow.intensity = 0.35; return { cam: p.clone().addScaledVector(f, dk).add(v3(0.25 + 0.12 * Math.sin(t * 0.9), 0.2, 0)).add(camBreath(t, 0.01)), look: p.clone().add(v3(0, -0.07, 0)), fov: 36, raw: true }; };
   const twinsAt = (face = 'smug', turn = 0) => { const pa = W(-0.68, 2.21, -10.75), pb = W(0.68, 2.21, -10.75); put(twinA, pa.x, pa.z, R + Math.PI + 0.12, pa.y); put(twinB, pb.x, pb.z, R + Math.PI - 0.12, pb.y);
     act(twinA, face, { headY: turn }, 0.08); act(twinB, face, { headY: turn }, 0.08); };
   dispGlow.intensity = 0;
   switch (sc.id) {
     case 1: { // hook: the ferry at night → the counter reads 0041
       tamsinAt(0.2, -12.6, Math.PI + 0.1, 'worried', HOLD);
-      C = t < 1.9 ? { ...glide(v3(-70, 6, 52), v3(-58, 6.5, 44), v3(2, 7, -6), v3(1, 6, -8), 36)(t / 1.9), raw: true } : clickCU(); fill = 0; break; }
+      C = t < 1.9 ? { ...glide(v3(-70, 6, 52), v3(-58, 6.5, 44), v3(2, 7, -6), v3(1, 6, -8), 36)(t / 1.9), raw: true } : clickCU(null, 1.9); fill = 0; break; }
     case 2: { // boarding: four passengers walk past Tamsin into the cabin door; she clicks each one
       tamsinAt(-3.0, -10.9, Math.PI * 0.75, 'flat', HOLD);
       PAX.forEach((a, i) => { const t0 = BOARD[i] - 1.6, u = clamp((t - t0) / 1.6); if (t < t0 || u >= 1) return; const from = W(2.6 - i * 0.2, 2.21, -13.6), to = W(-2.1, 2.21, -10.3);
@@ -140,14 +140,14 @@ window.renderAt = function (t) {
     case 3: { // the ramp goes up / the ferry leaves / the counter clicks by itself / "Forty-one?"
       tamsinAt(0.2, -12.6, Math.PI + 0.1, t > vs('what') - 0.2 ? 'scared' : 'worried', HOLD);
       if (t < vs('ramp') + 2.1) { C = { cam: v3(-22, 9, 62).add(camBreath(t, 0.03)), look: v3(14, 3, -50), fov: 44, raw: true }; fill = 0; }
-      else if (t < vs('what') - 0.1) C = clickCU();
+      else if (t < vs('what') - 0.1) C = clickCU(null, vs('ramp') + 2.1);
       else { C = cu(tamsin, { ang: 0.1, d: 5.0, ly: -0.6, up: 0.05, fov: 40, zoom: 0.2 })((t - vs('what') + 0.1) / 1.2); C.raw = true; fill = 3; }
       break; }
     case 4: { // she walks the side deck counting the windows → deck plan card → the counter still says 41
       if (t < vs('still')) { const u = clamp((t - sc.start) / (vs('still') - sc.start)); const z = lerp(-9.2, -2.2, u), p = W(3.5, 2.21, z);
         put(tamsin, p.x, p.z, R, p.y); act(tamsin, 'worried', { ...walk(u * 7 * 1.6, 2.4 * tamsin.scale.x), armRx: -1.0, armRz: -0.3, headY: 0.9 }, 0.5); grip(tamsin, clicker, { kind: 'palm', size: 1.8 });
-        C = { cam: W(9.5, 4.2, z + 0.6).add(camBreath(t, 0.02)), look: W(3.4, 3.6, z + 0.4), fov: 46, raw: true }; }
-      else { tamsinAt(3.5, -2.2, 0, 'scared', HOLD); C = clickCU(); }
+        C = u < 0.5 ? { cam: W(9.5, 4.2, z + 0.6).add(camBreath(t, 0.02)), look: W(3.4, 3.6, z + 0.4), fov: 46, raw: true } : { cam: W(5.6, 3.3, z + 3.6).add(camBreath(t, 0.02)), look: W(3.5, 3.55, z), fov: 50, raw: true }; }
+      else { tamsinAt(3.5, -2.2, 0, 'scared', HOLD); C = clickCU(null, vs('still')); }
       break; }
     case 5: { // the walkie call with Uncle Odell on the bow deck
       tamsinAt(0.2, -12.6, Math.PI + 0.1, t > vs('yes') ? 'scared' : 'worried', { armLx: -1.45, armLz: 0.75, armRx: -0.3 }); walkieT.visible = true; grip(tamsin, walkieT, { kind: 'palm', size: 1.6, hand: 'L' });
@@ -160,8 +160,8 @@ window.renderAt = function (t) {
     case 6: { // "On the back deck stood two men in yellow coats. Same coat. Same face. Same smile."
       twinsAt('smug', 0);
       if (t < vs('coats') + 1.15) { tamsinAt(0.2, -13.3, 0.1, 'worried', { ...HOLD, headY: lerp(0, 0.9, E.inOut(clamp((t - sc.start) / 1.2))) }); C = cu(tamsin, { ang: 0.0, d: 5.0, ly: -0.6, up: 0.05, fov: 42, zoom: 0.1 })(0.5); C.raw = true; fill = 3; }
-      else { const h = W(0.2, 2.21 + 1.35, -13.3); const look = W(0, 2.21 + 1.05, -10.75);
-        if (t < vs('same') + 0.05) C = { ...push(h, look, 60, 0.15)((t - vs('coats') - 1.15) / 1.5), raw: true };
+      else { const h = W(0.2, 2.21 + 1.3, -13.8); const look = W(0, 2.21 + 1.2, -10.75);
+        if (t < vs('same') + 0.05) C = { ...push(h, look, 70, 0.05)((t - vs('coats') - 1.15) / 1.5), raw: true };
         else if (t < vs('same') + 0.95) C = { cam: W(-0.68, 2.21 + 0.95, -12.3), look: W(-0.68, 2.21 + 0.75, -10.75), fov: 46, raw: true };           // same coat
         else if (t < vs('same') + 1.9) C = { cam: W(-0.68, 2.21 + 1.4, -11.95), look: W(-0.68, 2.21 + 1.32, -10.75), fov: 40, raw: true };          // same face
         else { twinsAt('smug', 0.18); C = { cam: W(0.68, 2.21 + 1.4, -11.95), look: W(0.68, 2.21 + 1.32, -10.75), fov: 40, raw: true }; }       // same smile (both heads tilt together)
