@@ -1,0 +1,1106 @@
+{
+ "scenes": [
+  {
+   "id": 1,
+   "start": 0.0,
+   "end": 3.413
+  },
+  {
+   "id": 2,
+   "start": 3.413,
+   "end": 7.035
+  },
+  {
+   "id": 3,
+   "start": 7.035,
+   "end": 10.84
+  },
+  {
+   "id": 4,
+   "start": 10.84,
+   "end": 13.114
+  },
+  {
+   "id": 5,
+   "start": 13.114,
+   "end": 16.239
+  },
+  {
+   "id": 6,
+   "start": 16.239,
+   "end": 19.734
+  },
+  {
+   "id": 7,
+   "start": 19.734,
+   "end": 24.122
+  },
+  {
+   "id": 8,
+   "start": 24.122,
+   "end": 28.463
+  },
+  {
+   "id": 9,
+   "start": 28.463,
+   "end": 30.751
+  },
+  {
+   "id": 10,
+   "start": 30.751,
+   "end": 35.69
+  },
+  {
+   "id": 11,
+   "start": 35.69,
+   "end": 39.738
+  },
+  {
+   "id": 12,
+   "start": 39.738,
+   "end": 45.529
+  },
+  {
+   "id": 13,
+   "start": 45.529,
+   "end": 49.617
+  }
+ ],
+ "captions": [
+  {
+   "text": "Never",
+   "start": 0.05,
+   "end": 0.386,
+   "spk": "N"
+  },
+  {
+   "text": "stop",
+   "start": 0.386,
+   "end": 0.673,
+   "spk": "N"
+  },
+  {
+   "text": "on",
+   "start": 0.673,
+   "end": 0.865,
+   "spk": "N"
+  },
+  {
+   "text": "Kumo",
+   "start": 0.865,
+   "end": 1.153,
+   "spk": "N"
+  },
+  {
+   "text": "Pass.",
+   "start": 1.153,
+   "end": 1.489,
+   "spk": "N"
+  },
+  {
+   "text": "Not",
+   "start": 1.489,
+   "end": 1.728,
+   "spk": "N"
+  },
+  {
+   "text": "even",
+   "start": 1.728,
+   "end": 2.016,
+   "spk": "N"
+  },
+  {
+   "text": "if",
+   "start": 2.016,
+   "end": 2.208,
+   "spk": "N"
+  },
+  {
+   "text": "someone",
+   "start": 2.208,
+   "end": 2.639,
+   "spk": "N"
+  },
+  {
+   "text": "is",
+   "start": 2.639,
+   "end": 2.831,
+   "spk": "N"
+  },
+  {
+   "text": "crying.",
+   "start": 2.831,
+   "end": 3.263,
+   "spk": "N"
+  },
+  {
+   "text": "Kenji",
+   "start": 3.513,
+   "end": 3.777,
+   "spk": "N"
+  },
+  {
+   "text": "delivered",
+   "start": 3.777,
+   "end": 4.192,
+   "spk": "N"
+  },
+  {
+   "text": "noodles",
+   "start": 4.192,
+   "end": 4.532,
+   "spk": "N"
+  },
+  {
+   "text": "at",
+   "start": 4.532,
+   "end": 4.683,
+   "spk": "N"
+  },
+  {
+   "text": "night.",
+   "start": 4.683,
+   "end": 4.985,
+   "spk": "N"
+  },
+  {
+   "text": "Last",
+   "start": 4.985,
+   "end": 5.211,
+   "spk": "N"
+  },
+  {
+   "text": "order:",
+   "start": 5.211,
+   "end": 5.513,
+   "spk": "N"
+  },
+  {
+   "text": "all",
+   "start": 5.513,
+   "end": 5.702,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 5.702,
+   "end": 5.891,
+   "spk": "N"
+  },
+  {
+   "text": "way",
+   "start": 5.891,
+   "end": 6.08,
+   "spk": "N"
+  },
+  {
+   "text": "up",
+   "start": 6.08,
+   "end": 6.231,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 6.231,
+   "end": 6.419,
+   "spk": "N"
+  },
+  {
+   "text": "mountain.",
+   "start": 6.419,
+   "end": 6.835,
+   "spk": "N"
+  },
+  {
+   "text": "At",
+   "start": 7.185,
+   "end": 7.364,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 7.364,
+   "end": 7.587,
+   "spk": "N"
+  },
+  {
+   "text": "shrine",
+   "start": 7.587,
+   "end": 7.945,
+   "spk": "N"
+  },
+  {
+   "text": "stairs,",
+   "start": 7.945,
+   "end": 8.348,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 8.348,
+   "end": 8.482,
+   "spk": "N"
+  },
+  {
+   "text": "girl",
+   "start": 8.482,
+   "end": 8.751,
+   "spk": "N"
+  },
+  {
+   "text": "sat",
+   "start": 8.751,
+   "end": 8.974,
+   "spk": "N"
+  },
+  {
+   "text": "alone\u2026",
+   "start": 8.974,
+   "end": 9.332,
+   "spk": "N"
+  },
+  {
+   "text": "crying",
+   "start": 9.332,
+   "end": 9.69,
+   "spk": "N"
+  },
+  {
+   "text": "into",
+   "start": 9.69,
+   "end": 9.959,
+   "spk": "N"
+  },
+  {
+   "text": "her",
+   "start": 9.959,
+   "end": 10.182,
+   "spk": "N"
+  },
+  {
+   "text": "hands.",
+   "start": 10.182,
+   "end": 10.54,
+   "spk": "N"
+  },
+  {
+   "text": "Hey\u2026",
+   "start": 10.99,
+   "end": 11.264,
+   "spk": "K"
+  },
+  {
+   "text": "are",
+   "start": 11.264,
+   "end": 11.492,
+   "spk": "K"
+  },
+  {
+   "text": "you",
+   "start": 11.492,
+   "end": 11.72,
+   "spk": "K"
+  },
+  {
+   "text": "okay?",
+   "start": 11.72,
+   "end": 12.039,
+   "spk": "K"
+  },
+  {
+   "text": "Are",
+   "start": 12.039,
+   "end": 12.267,
+   "spk": "K"
+  },
+  {
+   "text": "you",
+   "start": 12.267,
+   "end": 12.495,
+   "spk": "K"
+  },
+  {
+   "text": "lost?",
+   "start": 12.495,
+   "end": 12.814,
+   "spk": "K"
+  },
+  {
+   "text": "She",
+   "start": 13.314,
+   "end": 13.548,
+   "spk": "N"
+  },
+  {
+   "text": "stopped",
+   "start": 13.548,
+   "end": 13.969,
+   "spk": "N"
+  },
+  {
+   "text": "crying.",
+   "start": 13.969,
+   "end": 14.39,
+   "spk": "N"
+  },
+  {
+   "text": "Slowly\u2026",
+   "start": 14.39,
+   "end": 14.811,
+   "spk": "N"
+  },
+  {
+   "text": "she",
+   "start": 14.811,
+   "end": 15.044,
+   "spk": "N"
+  },
+  {
+   "text": "turned",
+   "start": 15.044,
+   "end": 15.419,
+   "spk": "N"
+  },
+  {
+   "text": "around.",
+   "start": 15.419,
+   "end": 15.839,
+   "spk": "N"
+  },
+  {
+   "text": "Her",
+   "start": 16.439,
+   "end": 16.639,
+   "spk": "N"
+  },
+  {
+   "text": "face",
+   "start": 16.639,
+   "end": 16.879,
+   "spk": "N"
+  },
+  {
+   "text": "was",
+   "start": 16.879,
+   "end": 17.078,
+   "spk": "N"
+  },
+  {
+   "text": "smooth,",
+   "start": 17.078,
+   "end": 17.438,
+   "spk": "N"
+  },
+  {
+   "text": "like",
+   "start": 17.438,
+   "end": 17.677,
+   "spk": "N"
+  },
+  {
+   "text": "an",
+   "start": 17.677,
+   "end": 17.837,
+   "spk": "N"
+  },
+  {
+   "text": "egg.",
+   "start": 17.837,
+   "end": 18.077,
+   "spk": "N"
+  },
+  {
+   "text": "No",
+   "start": 18.077,
+   "end": 18.236,
+   "spk": "N"
+  },
+  {
+   "text": "eyes.",
+   "start": 18.236,
+   "end": 18.516,
+   "spk": "N"
+  },
+  {
+   "text": "No",
+   "start": 18.516,
+   "end": 18.675,
+   "spk": "N"
+  },
+  {
+   "text": "nose.",
+   "start": 18.675,
+   "end": 18.955,
+   "spk": "N"
+  },
+  {
+   "text": "No",
+   "start": 18.955,
+   "end": 19.115,
+   "spk": "N"
+  },
+  {
+   "text": "mouth.",
+   "start": 19.115,
+   "end": 19.434,
+   "spk": "N"
+  },
+  {
+   "text": "Kenji",
+   "start": 19.834,
+   "end": 20.102,
+   "spk": "N"
+  },
+  {
+   "text": "ran.",
+   "start": 20.102,
+   "end": 20.331,
+   "spk": "N"
+  },
+  {
+   "text": "Then",
+   "start": 20.331,
+   "end": 20.56,
+   "spk": "N"
+  },
+  {
+   "text": "he",
+   "start": 20.56,
+   "end": 20.713,
+   "spk": "N"
+  },
+  {
+   "text": "jumped",
+   "start": 20.713,
+   "end": 21.018,
+   "spk": "N"
+  },
+  {
+   "text": "on",
+   "start": 21.018,
+   "end": 21.171,
+   "spk": "N"
+  },
+  {
+   "text": "his",
+   "start": 21.171,
+   "end": 21.362,
+   "spk": "N"
+  },
+  {
+   "text": "scooter.",
+   "start": 21.362,
+   "end": 21.744,
+   "spk": "N"
+  },
+  {
+   "text": "Then",
+   "start": 21.744,
+   "end": 21.973,
+   "spk": "N"
+  },
+  {
+   "text": "he",
+   "start": 21.973,
+   "end": 22.126,
+   "spk": "N"
+  },
+  {
+   "text": "raced",
+   "start": 22.126,
+   "end": 22.394,
+   "spk": "N"
+  },
+  {
+   "text": "down",
+   "start": 22.394,
+   "end": 22.623,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 22.623,
+   "end": 22.814,
+   "spk": "N"
+  },
+  {
+   "text": "pass,",
+   "start": 22.814,
+   "end": 23.081,
+   "spk": "N"
+  },
+  {
+   "text": "faster",
+   "start": 23.081,
+   "end": 23.387,
+   "spk": "N"
+  },
+  {
+   "text": "and",
+   "start": 23.387,
+   "end": 23.578,
+   "spk": "N"
+  },
+  {
+   "text": "faster.",
+   "start": 23.578,
+   "end": 23.922,
+   "spk": "N"
+  },
+  {
+   "text": "Far",
+   "start": 24.272,
+   "end": 24.466,
+   "spk": "N"
+  },
+  {
+   "text": "below,",
+   "start": 24.466,
+   "end": 24.776,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 24.776,
+   "end": 24.892,
+   "spk": "N"
+  },
+  {
+   "text": "ramen",
+   "start": 24.892,
+   "end": 25.163,
+   "spk": "N"
+  },
+  {
+   "text": "stall",
+   "start": 25.163,
+   "end": 25.434,
+   "spk": "N"
+  },
+  {
+   "text": "glowed",
+   "start": 25.434,
+   "end": 25.744,
+   "spk": "N"
+  },
+  {
+   "text": "in",
+   "start": 25.744,
+   "end": 25.899,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 25.899,
+   "end": 26.093,
+   "spk": "N"
+  },
+  {
+   "text": "dark.",
+   "start": 26.093,
+   "end": 26.364,
+   "spk": "N"
+  },
+  {
+   "text": "An",
+   "start": 26.364,
+   "end": 26.519,
+   "spk": "N"
+  },
+  {
+   "text": "old",
+   "start": 26.519,
+   "end": 26.713,
+   "spk": "N"
+  },
+  {
+   "text": "cook",
+   "start": 26.713,
+   "end": 26.946,
+   "spk": "N"
+  },
+  {
+   "text": "stood",
+   "start": 26.946,
+   "end": 27.217,
+   "spk": "N"
+  },
+  {
+   "text": "with",
+   "start": 27.217,
+   "end": 27.45,
+   "spk": "N"
+  },
+  {
+   "text": "his",
+   "start": 27.45,
+   "end": 27.643,
+   "spk": "N"
+  },
+  {
+   "text": "back",
+   "start": 27.643,
+   "end": 27.876,
+   "spk": "N"
+  },
+  {
+   "text": "to",
+   "start": 27.876,
+   "end": 28.031,
+   "spk": "N"
+  },
+  {
+   "text": "him.",
+   "start": 28.031,
+   "end": 28.263,
+   "spk": "N"
+  },
+  {
+   "text": "Please!",
+   "start": 28.613,
+   "end": 28.958,
+   "spk": "K"
+  },
+  {
+   "text": "I",
+   "start": 28.958,
+   "end": 29.073,
+   "spk": "K"
+  },
+  {
+   "text": "saw",
+   "start": 29.073,
+   "end": 29.264,
+   "spk": "K"
+  },
+  {
+   "text": "a",
+   "start": 29.264,
+   "end": 29.379,
+   "spk": "K"
+  },
+  {
+   "text": "girl\u2026",
+   "start": 29.379,
+   "end": 29.647,
+   "spk": "K"
+  },
+  {
+   "text": "she",
+   "start": 29.647,
+   "end": 29.838,
+   "spk": "K"
+  },
+  {
+   "text": "had",
+   "start": 29.838,
+   "end": 30.03,
+   "spk": "K"
+  },
+  {
+   "text": "no",
+   "start": 30.03,
+   "end": 30.183,
+   "spk": "K"
+  },
+  {
+   "text": "face!",
+   "start": 30.183,
+   "end": 30.451,
+   "spk": "K"
+  },
+  {
+   "text": "No",
+   "start": 30.951,
+   "end": 31.648,
+   "spk": "C"
+  },
+  {
+   "text": "face?",
+   "start": 31.648,
+   "end": 32.867,
+   "spk": "C"
+  },
+  {
+   "text": "You",
+   "start": 33.367,
+   "end": 33.732,
+   "spk": "C"
+  },
+  {
+   "text": "mean\u2026",
+   "start": 33.732,
+   "end": 34.242,
+   "spk": "C"
+  },
+  {
+   "text": "like",
+   "start": 34.242,
+   "end": 34.679,
+   "spk": "C"
+  },
+  {
+   "text": "this?",
+   "start": 34.679,
+   "end": 35.19,
+   "spk": "C"
+  },
+  {
+   "text": "The",
+   "start": 35.89,
+   "end": 36.095,
+   "spk": "N"
+  },
+  {
+   "text": "lantern",
+   "start": 36.095,
+   "end": 36.466,
+   "spk": "N"
+  },
+  {
+   "text": "went",
+   "start": 36.466,
+   "end": 36.712,
+   "spk": "N"
+  },
+  {
+   "text": "out.",
+   "start": 36.712,
+   "end": 36.959,
+   "spk": "N"
+  },
+  {
+   "text": "I'm\u2026",
+   "start": 37.559,
+   "end": 37.948,
+   "spk": "K"
+  },
+  {
+   "text": "not",
+   "start": 37.948,
+   "end": 38.272,
+   "spk": "K"
+  },
+  {
+   "text": "hungry",
+   "start": 38.272,
+   "end": 38.79,
+   "spk": "K"
+  },
+  {
+   "text": "anymore.",
+   "start": 38.79,
+   "end": 39.438,
+   "spk": "K"
+  },
+  {
+   "text": "In",
+   "start": 39.938,
+   "end": 40.094,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 40.094,
+   "end": 40.289,
+   "spk": "N"
+  },
+  {
+   "text": "morning,",
+   "start": 40.289,
+   "end": 40.678,
+   "spk": "N"
+  },
+  {
+   "text": "they",
+   "start": 40.678,
+   "end": 40.911,
+   "spk": "N"
+  },
+  {
+   "text": "found",
+   "start": 40.911,
+   "end": 41.183,
+   "spk": "N"
+  },
+  {
+   "text": "his",
+   "start": 41.183,
+   "end": 41.378,
+   "spk": "N"
+  },
+  {
+   "text": "scooter",
+   "start": 41.378,
+   "end": 41.728,
+   "spk": "N"
+  },
+  {
+   "text": "at",
+   "start": 41.728,
+   "end": 41.884,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 41.884,
+   "end": 42.078,
+   "spk": "N"
+  },
+  {
+   "text": "shrine",
+   "start": 42.078,
+   "end": 42.389,
+   "spk": "N"
+  },
+  {
+   "text": "stairs.",
+   "start": 42.389,
+   "end": 42.739,
+   "spk": "N"
+  },
+  {
+   "text": "And",
+   "start": 42.739,
+   "end": 42.934,
+   "spk": "N"
+  },
+  {
+   "text": "there",
+   "start": 42.934,
+   "end": 43.206,
+   "spk": "N"
+  },
+  {
+   "text": "has",
+   "start": 43.206,
+   "end": 43.401,
+   "spk": "N"
+  },
+  {
+   "text": "never",
+   "start": 43.401,
+   "end": 43.673,
+   "spk": "N"
+  },
+  {
+   "text": "been",
+   "start": 43.673,
+   "end": 43.907,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 43.907,
+   "end": 44.023,
+   "spk": "N"
+  },
+  {
+   "text": "ramen",
+   "start": 44.023,
+   "end": 44.296,
+   "spk": "N"
+  },
+  {
+   "text": "stall",
+   "start": 44.296,
+   "end": 44.568,
+   "spk": "N"
+  },
+  {
+   "text": "on",
+   "start": 44.568,
+   "end": 44.724,
+   "spk": "N"
+  },
+  {
+   "text": "Kumo",
+   "start": 44.724,
+   "end": 44.957,
+   "spk": "N"
+  },
+  {
+   "text": "Pass.",
+   "start": 44.957,
+   "end": 45.229,
+   "spk": "N"
+  },
+  {
+   "text": "Would",
+   "start": 45.829,
+   "end": 46.065,
+   "spk": "N"
+  },
+  {
+   "text": "YOU",
+   "start": 46.065,
+   "end": 46.233,
+   "spk": "N"
+  },
+  {
+   "text": "stop",
+   "start": 46.233,
+   "end": 46.436,
+   "spk": "N"
+  },
+  {
+   "text": "for",
+   "start": 46.436,
+   "end": 46.604,
+   "spk": "N"
+  },
+  {
+   "text": "someone",
+   "start": 46.604,
+   "end": 46.907,
+   "spk": "N"
+  },
+  {
+   "text": "crying",
+   "start": 46.907,
+   "end": 47.177,
+   "spk": "N"
+  },
+  {
+   "text": "alone",
+   "start": 47.177,
+   "end": 47.413,
+   "spk": "N"
+  },
+  {
+   "text": "at",
+   "start": 47.413,
+   "end": 47.547,
+   "spk": "N"
+  },
+  {
+   "text": "night?",
+   "start": 47.547,
+   "end": 47.817,
+   "spk": "N"
+  }
+ ],
+ "vo": {
+  "hook": {
+   "file": "audio/hook.wav",
+   "start": 0.05,
+   "dur": 3.213,
+   "spk": "N",
+   "scene": 1,
+   "text": "Never stop on Kumo Pass. Not even if someone is crying."
+  },
+  "rider": {
+   "file": "audio/rider.wav",
+   "start": 3.513,
+   "dur": 3.322,
+   "spk": "N",
+   "scene": 2,
+   "text": "Kenji delivered noodles at night. Last order: all the way up the mountain."
+  },
+  "girl": {
+   "file": "audio/girl.wav",
+   "start": 7.185,
+   "dur": 3.355,
+   "spk": "N",
+   "scene": 3,
+   "text": "At the shrine stairs, a girl sat alone... crying into her hands."
+  },
+  "okay": {
+   "file": "audio/okay.wav",
+   "start": 10.99,
+   "dur": 1.824,
+   "spk": "K",
+   "scene": 4,
+   "text": "Hey... are you okay? Are you lost?"
+  },
+  "turned": {
+   "file": "audio/turned.wav",
+   "start": 13.314,
+   "dur": 2.525,
+   "spk": "N",
+   "scene": 5,
+   "text": "She stopped crying. Slowly... she turned around."
+  },
+  "egg": {
+   "file": "audio/egg.wav",
+   "start": 16.439,
+   "dur": 2.995,
+   "spk": "N",
+   "scene": 6,
+   "text": "Her face was smooth, like an egg. No eyes. No nose. No mouth."
+  },
+  "ran": {
+   "file": "audio/ran.wav",
+   "start": 19.834,
+   "dur": 4.088,
+   "spk": "N",
+   "scene": 7,
+   "text": "Kenji ran. Then he jumped on his scooter. Then he raced down the pass, faster and faster."
+  },
+  "stall": {
+   "file": "audio/stall.wav",
+   "start": 24.272,
+   "dur": 3.992,
+   "spk": "N",
+   "scene": 8,
+   "text": "Far below, a ramen stall glowed in the dark. An old cook stood with his back to him."
+  },
+  "please": {
+   "file": "audio/please.wav",
+   "start": 28.613,
+   "dur": 1.838,
+   "spk": "K",
+   "scene": 9,
+   "text": "Please! I saw a girl... she had no face!"
+  },
+  "noface": {
+   "file": "audio/noface.wav",
+   "start": 30.951,
+   "dur": 1.917,
+   "spk": "C",
+   "scene": 10,
+   "text": "No face?"
+  },
+  "likethis": {
+   "file": "audio/likethis.wav",
+   "start": 33.367,
+   "dur": 1.822,
+   "spk": "C",
+   "scene": 10,
+   "text": "You mean... like this?"
+  },
+  "out": {
+   "file": "audio/out.wav",
+   "start": 35.89,
+   "dur": 1.07,
+   "spk": "N",
+   "scene": 11,
+   "text": "The lantern went out."
+  },
+  "hungry": {
+   "file": "audio/hungry.wav",
+   "start": 37.559,
+   "dur": 1.879,
+   "spk": "K",
+   "scene": 11,
+   "text": "I'm... not hungry anymore."
+  },
+  "morning": {
+   "file": "audio/morning.wav",
+   "start": 39.938,
+   "dur": 5.291,
+   "spk": "N",
+   "scene": 12,
+   "text": "In the morning, they found his scooter at the shrine stairs. And there has never been a ramen stall on Kumo Pass."
+  },
+  "question": {
+   "file": "audio/question.wav",
+   "start": 45.829,
+   "dur": 1.988,
+   "spk": "N",
+   "scene": 13,
+   "text": "Would YOU stop for someone crying alone at night?"
+  }
+ },
+ "duration": 49.617
+}

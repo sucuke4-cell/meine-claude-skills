@@ -194,3 +194,21 @@ export function teapotYokai(o = {}) {
     P.forEach((p, i) => { const k = ((t * 0.8 + i / 8) % 1); p.position.set(0.8 + k * 0.4, 0.75 + k * 1.2, Math.sin(i * 2 + t) * 0.1); p.scale.setScalar(0.6 + k * 1.6); p.material.opacity = st * 0.55 * (1 - k); }); };
   g.userData.update(0); return g;
 }
+
+// scooter (delivery scooter, real metres → scale 1.6): body, leg shield, seat, wheels, handlebar, headlight + beam, delivery box
+export function scooter(o = {}) {
+  const g = new THREE.Group(), body = mat(o.color ?? 0xd8d4c8, { roughness: 0.4, metalness: 0.2 }), dark = mat(0x1a1a1e, { roughness: 0.6 });
+  const deck = box(0.38, 0.12, 0.9, dark); add(g, deck, 0, 0.32, 0.05);
+  const rear = box(0.42, 0.42, 0.75, body); add(g, rear, 0, 0.55, -0.42);
+  const seat = box(0.34, 0.1, 0.6, mat(0x2a2a2a, { roughness: 0.8 })); add(g, seat, 0, 0.8, -0.35);
+  const shield = box(0.44, 0.75, 0.12, body); shield.rotation.x = -0.25; add(g, shield, 0, 0.7, 0.55);
+  const col = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.6, 8), dark); col.rotation.x = -0.3; add(g, col, 0, 0.95, 0.68);
+  const bar = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.62, 8), dark); bar.rotation.z = Math.PI / 2; add(g, bar, 0, 1.22, 0.76);
+  const lampM = new THREE.MeshStandardMaterial({ color: 0xfff4d0, emissive: 0xfff4d0, emissiveIntensity: 1.5 }); const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.07, 12, 8), lampM); add(g, lamp, 0, 1.12, 0.84);
+  for (const z of [-0.6, 0.62]) { const w = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.1, 18), dark); w.rotation.z = Math.PI / 2; add(g, w, 0, 0.2, z); const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.11, 12), mat(0xa0a0a8, { metalness: 0.7 })); hub.rotation.z = Math.PI / 2; add(g, hub, 0, 0.2, z); }
+  const bx = box(0.5, 0.42, 0.5, mat(o.boxColor ?? 0xc83a2a, { roughness: 0.6 })); add(g, bx, 0, 1.06, -0.72);
+  const tt = canvasTex(256, 128, (c, w, h) => { c.fillStyle = '#c83a2a'; c.fillRect(0, 0, w, h); c.fillStyle = '#fff'; c.font = 'bold 54px Arial'; c.textAlign = 'center'; c.fillText(o.text ?? 'RAMEN', w / 2, 84); });
+  const lbl = new THREE.Mesh(new THREE.PlaneGeometry(0.46, 0.22), new THREE.MeshBasicMaterial({ map: tt })); lbl.rotation.y = Math.PI / 2; add(g, lbl, 0.256, 1.06, -0.72);
+  const beam = new THREE.SpotLight(0xfff0d0, o.beam ?? 40, 30, 0.45, 0.5, 1.2); beam.position.set(0, 1.12, 0.9); beam.target.position.set(0, 0, 8); g.add(beam, beam.target);
+  g.userData.seatY = 0.85; g.userData.beam = beam; g.userData.lamp = lampM; g.name = 'scooter'; return g;
+}
