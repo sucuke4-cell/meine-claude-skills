@@ -5,6 +5,10 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-11-30 – Drachen-Video dragonegg1 gebaut („In This Town, Every Kid Gets a Dragon… Except Me“)**
+- Folge: Emberfall, Otto, Lucius + Nightfang, Nugget (Baby → Riese), viel Humor, alle neuen Skills benutzt, kein Serien-Abzeichen. Cover „HIS DRAGON GREW… A LITTLE.“
+- Offen: ja (Nutzer schaut das Video noch an).
+
 **2026-11-30 – Kein Serien-Abzeichen („IN THIS TOWN #13“) oben links im Video**
 - Warum: Nutzer: kommt auf TikTok/Reels nicht gut an.
 - Folge: seriesBadge() wird nicht benutzt; Serien-Wiedererkennung nur über Titel, Cover und End-Karte.
