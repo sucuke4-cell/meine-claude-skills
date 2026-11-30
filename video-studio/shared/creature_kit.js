@@ -422,9 +422,9 @@ export function dragonKin(o = {}) { const S = o.scale ?? 1, g = new THREE.Group(
   const leg = s => { const hp = grp(hips, s * 0.2, -0.05, 0); const th = grp(hp); lowp(0.2, m.skin, th, 0, -0.22, 0, 1, 1.6, 1.1); seg(th, 0.62, 0.17, 0.12, m.skin); const kn = grp(th, 0, -0.62, 0); seg(kn, 0.5, 0.14, 0.09, m.skin); lowp(0.12, m.skin, kn, 0, -0.14, -0.05, 1, 1.5, 1.1);
     const an = grp(kn, 0, -0.5, 0); seg(an, 0.38, 0.09, 0.07, m.skin); const ft = grp(an, 0, -0.38, 0); const foot = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.07, 0.26), m.skin); foot.position.set(0, -0.02, 0.08); ft.add(foot);
     for (const c of [-1, 0, 1]) cone(ft, 0.025, 0.13, m.claw, c * 0.055, -0.02, 0.25, Math.PI / 2 + 0.3, 0, 0, 4);
-    th.rotation.x = 0.45; kn.rotation.x = -1.1; an.rotation.x = 0.85; ft.rotation.x = -0.2; return { th, kn, an, ft, base: [0.45, -1.1, 0.85] }; };
+    th.rotation.x = 0.12; kn.rotation.x = -0.22; an.rotation.x = 0.1; ft.rotation.x = 0; return { th, kn, an, ft, base: [0.12, -0.22, 0.1] }; };   /* user 2026-11-30: legs must not bend backwards → nearly straight, knee slightly forward */
   const legs = [leg(-1), leg(1)];
-  const wings = [-1, 1].map(s => { const w = dragonWing(chest, m, s, 0.55 * (o.wingScale ?? 1)); w.position.set(s * 0.18, 0.75, -0.25); return w; });
+  const wings = [-1, 1].map(s => { const w = dragonWing(chest, m, s, 0.36 * (o.wingScale ?? 1));   /* user: wings were too big */ w.position.set(s * 0.18, 0.75, -0.25); return w; });
   const tailRoot = grp(hips, 0, -0.05, -0.25); const tail = dragonTail(tailRoot, m, 10, 0.24, 0.17, { droop: 0.12 });
   if (o.armour !== false) { const belt = new THREE.Mesh(new THREE.TorusGeometry(0.33, 0.04, 5, 16), leather); belt.rotation.x = Math.PI / 2; belt.scale.set(1.05, 0.85, 1); belt.position.y = 0.02; hips.add(belt);
     const buckle = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.08, 0.03), metal); buckle.position.set(0, 0.02, 0.28); hips.add(buckle);
@@ -434,9 +434,9 @@ export function dragonKin(o = {}) { const S = o.scale ?? 1, g = new THREE.Group(
   shadow(g); ground(g, root);
   g.userData = { head, jaw: head.userData.jaw, arms, legs, wings, tail, sword, snoutTip: head.userData.snoutTip };
   g.userData.update = (t, pos, yaw, dist = 0, mode = 'stand', k = 1, pose = {}) => { if (pos) g.position.copy(pos); if (yaw != null) g.rotation.y = yaw;
-    const br = Math.sin(t * 1.7 + seed), walk = mode === 'walk' ? Math.sin(dist * 2.6) : 0; chest.scale.set(1 + br * 0.015, 1 + br * 0.015, 1); chest.rotation.x = 0.08;
+    const br = Math.sin(t * 1.7 + seed), walk = mode === 'walk' ? Math.sin(dist * 2.6) : 0; chest.scale.set(1 + br * 0.015, 1 + br * 0.015, 1); chest.rotation.x = 0.0;
     arms.forEach((a, i) => { const s = i ? 1 : -1; a.ua.rotation.set((pose[i ? 'armR' : 'armL'] ?? 0.15) - walk * s * 0.4, 0, s * 0.22); a.el.rotation.x = pose[i ? 'elbowR' : 'elbowL'] ?? -0.6; });
     legs.forEach((l, i) => { const s = i ? 1 : -1; l.th.rotation.x = l.base[0] + walk * s * 0.45; l.kn.rotation.x = l.base[1] - Math.max(0, walk * s) * 0.3; });
-    wings.forEach((w, i) => { const s = i ? 1 : -1; w.rotation.z = s * (mode === 'roar' ? 0.3 : 1.15 + br * 0.03); w.rotation.y = s * -0.5; w.rotation.x = 0.35; });
+    wings.forEach((w, i) => { const s = i ? 1 : -1; w.rotation.z = s * (mode === 'roar' ? 0.5 : 1.0 + br * 0.03); w.rotation.y = s * -0.7; w.rotation.x = 0.5; });
     tail.forEach((j, i) => { j.rotation.y = Math.sin(t * 1.3 - i * 0.45 + seed) * 0.08; }); head.userData.jaw.rotation.x = mode === 'roar' ? 0.5 * k : 0.02; hj.rotation.x = -0.45; };
   g.userData.update(0); return g; }
