@@ -66,7 +66,7 @@ window.renderAt = function (t) {
     case 2: { const u = ride(40, 14, sc.start, 3.6, t, -1); act(kenji, 'flat', { ...T.SIT, armLx: -1.3, armRx: -1.3 }, 0.3); girlAt();
       C = { cam: v3(-1.5, 2.2, moto.position.z - 2.5).add(camBreath(t, 0.03)), look: v3(2.2, 1.6, moto.position.z + 1.0), fov: 50, raw: true }; fill = 2; break; }
     case 3: { const u = ride(14, 3.2, sc.start, 2.6, t, -1); act(kenji, 'worried', { ...T.SIT, armLx: -1.3, armRx: -1.3, ...lookAt(kenji, v3(-3.4, 1.2, 0)) }, 0.3); girlAt();
-      if (t < sc.start + 1.6) kenji.visible = false; C = t < sc.start + 1.6 ? { cam: v3(2.2, 2.9, moto.position.z + 1.6), look: v3(-3.4, 1.0, 0), fov: 46, raw: true } : { ...push(v3(0.5, 1.6, 4.2), v3(-3.4, 1.1, 0), 42, 0.2)((t - sc.start - 1.6) / 2), raw: true }; break; }
+      if (t < sc.start + 1.6) kenji.visible = false; C = t < sc.start + 1.6 ? { cam: v3(3.6, 3.6, moto.position.z + 2.4), look: v3(-3.4, 1.0, 0), fov: 46, raw: true } : { ...push(v3(0.5, 1.6, 4.2), v3(-3.4, 1.1, 0), 42, 0.2)((t - sc.start - 1.6) / 2), raw: true }; break; }
     case 4: { moto.visible = true; moto.position.set(2.2, 0, 3.2); moto.rotation.y = Math.PI; const u = clamp((t - sc.start) / 2), p = v3(1.6, 0, 2.8).lerp(v3(-1.6, 0, 1.6), E.inOut(u));
       put(kenji, p.x, p.z, -1.9, 0); act(kenji, 'worried', { ...walk(u * 3.4, 2.4 * kenji.scale.x), ...lookAt(kenji, v3(-3.4, 1.0, 0)) }, 0.5); girlAt();
       C = cu(kenji, { ang: -0.5, d: 5.2, ly: -0.6, up: 0.05, fov: 44, zoom: 0.15 })(0.5); C.raw = true; break; }
@@ -81,7 +81,7 @@ window.renderAt = function (t) {
         C = { cam: v3(-1.0, 1.6, moto.position.z + 4.5).add(camBreath(t, 0.06)), look: v3(2.2, 1.4, moto.position.z - 3), fov: 56, raw: true }; } break; }
     case 8: { const u = ride(STALL.z + 26, STALL.z + 6, sc.start, 2.6, t, -1); act(kenji, 'scared', { ...T.SIT, armLx: -1.3, armRx: -1.3 }, 0.3);
       cook.visible = true; put(cook, STALL.x + 1.6, STALL.z + 2.4, -Math.PI / 2, 0); act(cook, 'flat', { armLx: -0.9, armRx: -0.9 }, 0.3);
-      C = { ...glide(v3(4.5, 3.2, STALL.z + 14), v3(4.0, 2.6, STALL.z + 9), STALL.clone().add(v3(0, 1.8, 0)), null, 46)((t - sc.start) / 4.2), raw: true }; break; }
+      C = { ...glide(v3(-1.6, 3.6, STALL.z + 16), v3(-1.4, 3.4, STALL.z + 11), STALL.clone().add(v3(1.2, 1.8, 0)), null, 46)((t - sc.start) / 4.2), raw: true }; break; }
     case 9: { moto.visible = true; moto.position.set(2.2, 0, STALL.z + 6); moto.rotation.y = Math.PI; put(kenji, 0.6, STALL.z + 3.4, Math.PI - 0.4, 0); act(kenji, 'scared', { armLx: -1.0, armRx: -1.6 }, 0.8);
       put(cook, STALL.x + 1.6, STALL.z + 2.4, -Math.PI / 2, 0); act(cook, 'flat', { armLx: -0.9, armRx: -0.9 }, 0.3);
       C = cu(kenji, { ang: 0.1, d: 5.0, ly: -0.6, up: 0.05, fov: 42, zoom: 0.2 })((t - sc.start) / 2.3); C.raw = true; break; }
