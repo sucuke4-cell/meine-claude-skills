@@ -15,6 +15,8 @@
 - Tiere: beast-Modi rear/punch/kick/loaf/lick (creature-craft); Karate-Posen für Block-Katzen in meme1.
 - `gloss_kit.js` (Frutiger-Aero-Glanz), `contact_sheet.py`, frame_kit polstert Ein-Punkt-Rahmen, Cover-Tools nehmen Folge + Text.
 - Look `looks/meme-town.json` für die Meme-Videos.
+- NEU 2026-12-01: Skill **motion-presets** (`shared/motion_presets.js`): 10 Auftritts-Arten für Sticker (`anim: 'auto'`), Federn, `land()`, `decay()`. Beim nächsten Video benutzen!
+- Higgsfield: nur für Thumbnails neuer Videos, solange die Gratis-Credits reichen (8,5 übrig). Kein Abo.
 
 ## Als Nächstes
 - Nutzer erinnern: Memes schnell posten (Trends verfliegen), KI-Label einschalten.
