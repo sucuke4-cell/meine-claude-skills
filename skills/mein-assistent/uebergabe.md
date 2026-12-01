@@ -49,3 +49,10 @@
 - 2026-12-01 Nacht: Recherche Video 2+3 fertig, Skripte für alle 3 geschrieben, Stimme Video 1 läuft (am_onyx, Tempo 0.9). Neuer Baukasten im tech-kanal-Repo (Rex-Studio, Kassenbon, Handy, Diagramme). Logos von Wikimedia.
 - 2026-12-01 ~06:00: VIDEO 1 „The End of Free AI“ FERTIG (7:38) + 3 Thumbnails + Upload-Texte + Quellen → tech-kanal Branch `videos`, Ordner end-of-free-ai/. Video 2 rendert, Video 3 Stimme läuft. Lektion: während eines Renders nie Root/Kit ändern (render_long bündelt pro Abschnitt neu) → render_bundle.sh.
 - 2026-12-01: VIDEO 2 „$8, $20, $200“ FERTIG (7:40) → tech-kanal Branch videos/ai-subscriptions. Video 3 rendert.
+
+## Stand 2026-12-01 ~07:00 (Tech-Kanal Byte Receipts) — ALLE 3 VIDEOS FERTIG
+- 1) "The End of Free AI" (7:38) · 2) "$8, $20, $200: What Do AI Subscriptions Really Buy?" (7:40) · 3) "Why AI Can't Stay Cheap: Chips, Power and Memory" (7:50).
+- Abgelegt im privaten Repo tech-kanal, Branch `videos`, je Ordner: mp4, thumb1-3.jpg, upload-texte.md (Titel, Beschreibung mit Kapiteln, TikTok-Text, Kommentar), Quellen, Stimme.
+- Stimme am_onyx, echte Logos (Wikimedia), keine echten Gesichter, Rex als Moderator, Humor ein bisschen.
+- Bekannte Schwächen (nicht neu gerendert, im Skill story-pipeline als Lektion): manche Szenen 1-2 s leer am Anfang, einzelne lange Szenen.
+- Als Nächstes: Rückmeldung des Nutzers abwarten (Änderungen nach Minute:Sekunde, Stage 10). Nutzer erinnern: KI-Stimme/KI-Inhalt beim Hochladen kennzeichnen, Quellen in die Beschreibung.

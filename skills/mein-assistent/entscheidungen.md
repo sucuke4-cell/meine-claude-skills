@@ -5,6 +5,10 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-01 – Ablage der fertigen Tech-Kanal-Videos: Branch `videos` im privaten Repo tech-kanal**
+- Warum: Videos (≈70 MB) nicht in den Arbeits-Branch; gleiche Regel wie beim Story-Kanal (Branch videos). Ein Ordner pro Video mit mp4, 3 Thumbnails, Upload-Texten, Quellen, Stimme.
+- Wer: Claude (über Nacht, Nutzer schlief). Offen: nein (Nutzer kann es ändern).
+
 **2026-12-01 – Tech-Kanal: 3 Videos à 8 min, leichter Humor, echte Firmen-Logos, über Nacht ohne Zwischenstopps**
 - Nutzer: Video 2 + 3 „ja ja“ (8 min, ein bisschen Humor); „logos ja“; geht schlafen, Claude arbeitet durch.
 - Logos: offizielle Logos von Wikimedia Commons (kein Upload nötig), nur für Berichterstattung: nicht verändern/verspotten, kein Sponsor-Eindruck, nie als Kanal-Logo. Fehlt ein sauberes Logo → Namensschild.
