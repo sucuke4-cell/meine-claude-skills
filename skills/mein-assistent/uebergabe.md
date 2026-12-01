@@ -31,3 +31,7 @@
 - Nutzer erinnern: Memes schnell posten (Trends verfliegen), KI-Label einschalten.
 - Rückmeldung des Nutzers zu den 3 Videos abwarten → Kritik in Skills, nicht neu rendern.
 - Vor jedem neuen Skript nach Humor fragen. Nutzer erinnern: claude.ai Plugins „Synchronisieren“.
+
+## Stand 2026-12-01 (Branding)
+- Tech-Kanal Branding fertig: tech-kanal/branding (Profilbild, Banner, Wasserzeichen, kanal-texte.md). Wartet darauf, dass der Nutzer die Accounts anlegt.
+- Danach weiter: Stage 4 (Länge + Render-Schätzung) für "The End of Free AI" — vorher fragen: neuer Blickwinkel ok? echte Gesichter erlaubt? Humor-Frage stellen.

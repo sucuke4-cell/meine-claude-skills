@@ -231,3 +231,6 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 - Immer zuerst kostenlos; vor allem, was Geld kostet, Preis nennen und fragen.
 - Nie Figuren, Geschichten oder Namen anderer Creator kopieren; nur Techniken/Aufbau übernehmen.
 - Videos bei 1 Bild pro Sekunde prüfen, bevor sie rausgehen.
+
+## 2026-12-01 Tech-Kanal Branding
+- Kanalname-Vorschlag: **Byte Receipts** (@bytereceipts), Slogan "Tech news, with receipts." Eigenes Maskottchen "Rex" (grüner Hoodie, runde Brille). Farben: Grün #76ff3a + fast Schwarz + Papierweiß. Dateien + Texte im privaten Repo tech-kanal/branding (Code: 00-setup/engine/src/brand/Brand.tsx).
