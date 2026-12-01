@@ -43,3 +43,4 @@
 - Gefragt: Blickwinkel ok? echte Gesichter? Humor (nein / ein bisschen / viel)? → Antworten abwarten, dann Stage 5 (Skript).
 - 2026-12-01: Antworten: 8 min, Blickwinkel ok, keine echten Gesichter, Humor ein bisschen. Nutzer will vorher 4 weitere Themen wählen (insgesamt 5 Videos), geht gleich schlafen. Themenliste gezeigt.
 - 2026-12-01: Nutzer wählt nur 2 weitere Themen: 5 (Abo-Preistreppe) und 7 (Chips/Strom/RAM) → 3 Videos. 4 Stimmproben geschickt (tech-kanal/stimmproben/); offene Fragen: Länge + Humor Video 2/3, Stimme, Logos.
+- 2026-12-01: Nutzer gefallen die 4 Standard-Stimmen nicht → 8 andere Kokoro-Stimmen als Proben geschickt.
