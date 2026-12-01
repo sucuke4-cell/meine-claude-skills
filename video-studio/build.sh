@@ -28,6 +28,7 @@ ffmpeg -loglevel error -y -framerate $FPS -i "$EP/frames/f%05d.jpg" -i "$EP/audi
 if [ "$MODE" = "--preview" ]; then python3 shared/hook_check.py "$EP" "$OUT" || true; python3 shared/contrast_check.py "$EP" "$OUT" || true; echo "Preview: $OUT  (fix hook + flat scenes NOW, before the full render)"; exit 0; fi
 python3 shared/qa.py "$OUT" || echo "QA found problems (see above)"
 python3 shared/background_check.py "$OUT" || true
-python3 shared/hook_check.py "$EP" "$OUT" || true   # hook-lab: the first 3 seconds   # empty backgrounds? (mood-skies / big-worlds / living-worlds)
+python3 shared/hook_check.py "$EP" "$OUT" || true
+python3 shared/film_gate.py "$OUT" || true   # storytime-comedy: slideshow / empty middle / blue-purple (RED = fix before upload)   # hook-lab: the first 3 seconds   # empty backgrounds? (mood-skies / big-worlds / living-worlds)
 python3 shared/final_check.py "$EP" || true   # loudness of the mp4, every word understood, strips at every cut (skill: glitch-guard)
 echo "Done: $OUT"

@@ -206,6 +206,7 @@ The japan stories (kappa1/shop1/kumo1) were built with a new kit and forgot the 
    - surfaces → `fine-details` (textured ground, grass tufts, dirt, weathering), objects → `object-craft`, rooms → `interiors` (furnished, never an empty box)
    - characters → `acting` (lookAt / flinch / listen), `lip-sync`, `hand-props`; creatures → `creature-craft`; **dragons → `dragon-motion` (dragonMove: idle variety, walk, fly, takeoff, land, roar …)**; water → `living-water`
    - people → **`body-motion`** (bodyLife / talkBeats / reactTo on every character); look → **`cinematic-lens`** (DOF in close-ups, motion blur, god rays, dust); first 2 s → **`hook-lab`**; ending → **`comeback-engine`** (end card; NO series badge — user rule); new models → **`auto-frame`** (model_check, frameOn)
+   - humor scripts / joke timing → **`storytime-comedy`** (snap→hold, reaction close-up + 0.8–1.5 s silence, film_gate.py before upload)
    - hits, corrections, reveals, dreams → **`impact-fx`** (anime impact once per video, hit-stop + combo on fights, typewriter correction, glitch, spotlight)
    - stickers / titles / props appearing → **`motion-presets`** (`anim: 'auto'` on every sticker, `land()` for drops, `decay()` for slides)
    - shots → `cuts-and-camera`, `shot-guard`; sound → `sound-world`, `music-library`; voices → `voice-emotion`; story → `story-doctor`, `story-voice`

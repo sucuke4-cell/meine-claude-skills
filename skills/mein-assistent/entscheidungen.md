@@ -10,7 +10,8 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 - Gut: echte Messwerte (Storytime-Kanäle: Schnitt alle ~2,4 s, 70 % stehende Bilder, Witz = Schnitt auf Reaktions-Großaufnahme + kurze Pause), Prüfwerkzeuge, gemeinfreie Gemälde (Met Open Access, CC0).
 - Schlecht: viele Stile kopieren lebende Künstler/Marken (Ghibli, Shinkai, Kusama, Rick & Morty, Kirby, Super-Mario-Demo, Kurzgesagt/Vox) → widerspricht unserer Regel „nie fremde Creator kopieren“; Figuren über bezahltes gpt-image; eigene Engine; Chinesisch.
 - Empfehlung Claude: nicht installieren; übernehmen: Storytime-Regeln + Messwerte, „Diashow-/leere-Mitte“-Check, Zerlege-Idee für Referenzvideos, und nur gemeinfreie Malstile (alte Meister) als Traum-/Rückblick-Look.
-- Offen: ja (Nutzer entscheidet).
+- Nutzer: „ja“ → eigener Skill **storytime-comedy** gebaut: Witz-Timing-Regeln mit Messwerten, `film_gate.py` (läuft jetzt in build.sh), `breakdown.py`, 4 Maler-Looks im style_kit (oil, pointillism, impression, fresco). huashu-art-motion selbst NICHT installiert.
+- Offen: nein.
 
 **2026-12-01 – video-shotcraft (Vincentwei1021) geprüft: nicht installieren, aber gute Ideen-Quelle**
 - Was: Skill für Claude Code/Codex, macht PRODUKT-Werbefilme für Webseiten/Apps mit Remotion (React): 124 „Shot-Rezeptkarten“ (150 Effekte mit genauen Werten), Vorlage „Ink Press“, Beat-Sync, Soundsuche (Freesound), Export nach CapCut/JianYing, Auto-Upload über Upload-Post. Apache-2.0, sehr aktiv (letzte Änderung 29.11.2026), 57 MB, Anleitungen fast nur Chinesisch.

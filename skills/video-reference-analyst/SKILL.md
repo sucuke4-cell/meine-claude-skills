@@ -58,3 +58,6 @@ Recommend one and say why. After the user picks, hand over to `bmad-forge-idea` 
 ## Rules
 - Respect copyright: take inspiration from structure, pacing and techniques, never copy the reference's characters, names, story, art or music.
 - Keep the user's standing rules: new cast + new place every story, English content, explanations in simple German, free tools only.
+
+## Measure, don't guess (2026-12-01)
+`python3 video-studio/shared/breakdown.py ref.mp4 out_dir` → cut times, shot lengths, average shot length, still-frame share, beat grid (BPM) and a keyframe sheet of every shot (idea from huashu-art-motion, MIT). Compare with our own video the same way. See skill `storytime-comedy` for the measured storytime numbers.

@@ -76,13 +76,40 @@ void main(){
     float tr = exp(-dist * 9.0) * cell; o = c * 0.35 * vec3(0.6, 1.0, 0.7) + vec3(0.2, 1.0, 0.4) * tr + vec3(0.8, 1.0, 0.85) * step(dist, 0.012) * cell; }
   else if (mode < 18.5) { // 18 WARP / INFINITE ZOOM: radial zoom blur toward the centre (transitions, starfield warp)
     vec2 dir = uv - 0.5; vec3 acc = vec3(0.0); for (int i = 0; i < 16; i++) { float k = 1.0 - float(i) * 0.03 * amt; acc += texture2D(tDiffuse, 0.5 + dir * k).rgb; } o = acc / 16.0 * 1.1; }
-  else { // 19 GOD RAYS / VOLUMETRIC: light shafts from the bright sky/sun toward the camera (lp = light position on screen)
+  else if (mode < 19.5) { // 19 GOD RAYS / VOLUMETRIC: light shafts from the bright sky/sun toward the camera (lp = light position on screen)
     vec2 d = (uv - lp) / 40.0; vec2 p = uv; float decay = 1.0; vec3 acc = vec3(0.0);
     for (int i = 0; i < 40; i++) { p -= d; vec3 s2 = texture2D(tDiffuse, p).rgb; acc += max(s2 - 0.75, 0.0) * decay; decay *= 0.96; }
     o = c + acc * 0.35 * vec3(1.0, 0.92, 0.75); }
+  // ---- OLD-MASTER LOOKS (public-domain painters only — skill storytime-comedy / motion-graphics-styles, 2026-12-01;
+  //      idea from huashu-art-motion's style cards, MIT; shaders written from scratch). Use for dreams, flashbacks, "stepping into a painting".
+  else if (mode < 20.5) { // 20 OIL / IMPASTO (Van Gogh-like): Kuwahara filter (flat paint areas, sharp edges) + swirling brush streaks + canvas
+    vec2 px = 1.0 / res; float ang = sin(uv.y * 18.0 + time * 0.4) * 1.2 + cos(uv.x * 14.0) * 1.0; vec2 sw = vec2(cos(ang), sin(ang)) * 4.0 * px;
+    vec3 m0 = vec3(0.0), m1 = vec3(0.0), m2 = vec3(0.0), m3 = vec3(0.0), s0 = vec3(0.0), s1 = vec3(0.0), s2b = vec3(0.0), s3 = vec3(0.0);
+    for (int j = 0; j <= 4; j++) for (int i = 0; i <= 4; i++) { vec2 f = vec2(float(i), float(j)) * 3.0 * px;
+      vec3 a = texture2D(tDiffuse, uv + sw + vec2(-f.x, -f.y)).rgb; m0 += a; s0 += a * a; vec3 b = texture2D(tDiffuse, uv + sw + vec2(f.x, -f.y)).rgb; m1 += b; s1 += b * b;
+      vec3 cc = texture2D(tDiffuse, uv + sw + vec2(f.x, f.y)).rgb; m2 += cc; s2b += cc * cc; vec3 dd = texture2D(tDiffuse, uv + sw + vec2(-f.x, f.y)).rgb; m3 += dd; s3 += dd * dd; }
+    m0 /= 25.0; m1 /= 25.0; m2 /= 25.0; m3 /= 25.0; float v0 = dot(s0 / 25.0 - m0 * m0, vec3(1.0)), v1 = dot(s1 / 25.0 - m1 * m1, vec3(1.0)), v2 = dot(s2b / 25.0 - m2 * m2, vec3(1.0)), v3 = dot(s3 / 25.0 - m3 * m3, vec3(1.0));
+    o = m0; float vm = v0; if (v1 < vm) { vm = v1; o = m1; } if (v2 < vm) { vm = v2; o = m2; } if (v3 < vm) { o = m3; }
+    float streak = sin(dot(uv * res, vec2(cos(ang), sin(ang))) * 0.9 + hash(floor(uv * res / 10.0)) * 6.0) * 0.13; o = o * (1.0 + streak); o = mix(vec3(lum(o)), o, 1.45);
+    o *= 0.94 + 0.06 * hash(floor(uv * res / 2.0)); }
+  else if (mode < 21.5) { // 21 POINTILLISM (Seurat-like): jittered colour dots on cream paper, two offset dot layers
+    vec3 paper = vec3(0.96, 0.93, 0.85); o = paper; float S = 18.0;
+    for (int L = 0; L < 2; L++) { vec2 off = vec2(float(L) * 9.0); vec2 p = (uv * res + off) / S; vec2 ip = floor(p); vec2 ctr = ip + 0.5 + (vec2(hash(ip + float(L)), hash(ip + 3.3 + float(L))) - 0.5) * 0.5;
+      vec3 cc = texture2D(tDiffuse, (ctr * S - off) / res).rgb; cc = clamp(mix(vec3(lum(cc)), cc, 1.6) + (vec3(hash(ip), hash(ip + 1.7), hash(ip + 2.9)) - 0.5) * 0.12, 0.0, 1.0);
+      float r = 0.5 + 0.15 * hash(ip + 9.0); o = mix(o, cc, step(length(p - ctr), r)); } }
+  else if (mode < 22.5) { // 22 IMPRESSIONISM (Monet-like): short light dabs, soft broken colour, glowing highlights
+    vec2 cell = floor(uv * res / 14.0); float a = hash(cell) * 6.2831; vec2 dab = vec2(cos(a), sin(a)) * (hash(cell + 2.0) - 0.5) * 18.0 / res;
+    vec3 b = (texture2D(tDiffuse, uv + dab).rgb * 2.0 + texture2D(tDiffuse, uv + dab * 2.0 + vec2(3.0, 0.0) / res).rgb + texture2D(tDiffuse, uv - dab + vec2(0.0, 3.0) / res).rgb) * 0.25;
+    b = floor(b * 9.0 + hash(cell + 5.0)) / 9.0; o = mix(vec3(lum(b)), b, 1.35) + (vec3(hash(cell + 7.0), hash(cell + 8.0), hash(cell + 9.0)) - 0.5) * 0.05; o += max(lum(b) - 0.7, 0.0) * vec3(0.25, 0.2, 0.1); }
+  else { // 23 EGYPTIAN FRESCO: flat earthy palette (ochre, red-brown, turquoise, lapis, black), papyrus grain, ink outlines
+    float l = lum(c); vec3 h = c / max(l, 0.05) * 0.5; vec3 pal;
+    if (l < 0.18) pal = vec3(0.12, 0.09, 0.07); else if (h.b > h.r * 1.15 && h.b > h.g) pal = l > 0.5 ? vec3(0.25, 0.62, 0.62) : vec3(0.13, 0.25, 0.52);
+    else if (h.g > h.r * 1.05) pal = vec3(0.35, 0.55, 0.36); else if (h.r > h.g * 1.25) pal = l > 0.45 ? vec3(0.78, 0.38, 0.22) : vec3(0.55, 0.22, 0.14); else pal = l > 0.6 ? vec3(0.93, 0.84, 0.62) : vec3(0.82, 0.62, 0.32);
+    vec3 papyrus = vec3(0.92, 0.85, 0.66) * (0.93 + 0.07 * hash(vec2(floor(uv.y * res.y / 3.0), floor(uv.x * res.x / 40.0)))); o = mix(papyrus, pal, 0.88);
+    o = mix(o, vec3(0.1, 0.07, 0.05), smoothstep(0.2, 0.5, sobel(uv).r)); }
   gl_FragColor = vec4(mix(c, o, amt), src.a);
 }`;
-export const STYLE = { none: 0, vhs: 1, halftone: 2, comic: 2, pixel: 3, blueprint: 4, hologram: 5, neon: 6, ascii: 7, clay: 8, sepia: 9, ink: 10, cel: 11, chalk: 12, sumie: 13, stained: 14, topo: 15, kaleido: 16, matrix: 17, warp: 18, rays: 19 };
+export const STYLE = { none: 0, vhs: 1, halftone: 2, comic: 2, pixel: 3, blueprint: 4, hologram: 5, neon: 6, ascii: 7, clay: 8, sepia: 9, ink: 10, cel: 11, chalk: 12, sumie: 13, stained: 14, topo: 15, kaleido: 16, matrix: 17, warp: 18, rays: 19, oil: 20, vangogh: 20, pointillism: 21, seurat: 21, impression: 22, monet: 22, fresco: 23, egypt: 23 };
 
 // add once after setupComposer(): const style = addStylePass(composer, W, H);  then each frame: style.set('vhs', 1, t)
 export function addStylePass(composer, W, H) {

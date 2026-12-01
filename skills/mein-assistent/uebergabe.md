@@ -17,6 +17,7 @@
 - Look `looks/meme-town.json` für die Meme-Videos.
 - NEU 2026-12-01: Skill **motion-presets** (`shared/motion_presets.js`): 10 Auftritts-Arten für Sticker (`anim: 'auto'`), Federn, `land()`, `decay()`. Beim nächsten Video benutzen!
 - NEU 2026-12-01: Skill **impact-fx** (`shared/impact_fx.js`): Anime-Treffer, Hit-Stop, Combo, Schreibmaschine, Glitch, Spotlight, Blitze, Standbild. Beim nächsten Video passende Momente damit machen.
+- NEU 2026-12-01: Skill **storytime-comedy**: Witz-Timing (Reaktions-Nahaufnahme + 0,8–1,5 s Stille), `film_gate.py` (Diashow-Check, läuft in build.sh), `breakdown.py` (Vorbild-Videos messen), Maler-Looks oil/pointillism/impression/fresco.
 - Higgsfield: nur für Thumbnails neuer Videos, solange die Gratis-Credits reichen (8,5 übrig). Kein Abo.
 
 ## Als Nächstes
