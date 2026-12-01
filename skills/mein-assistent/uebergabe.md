@@ -60,3 +60,4 @@
 - 2026-12-01: Nutzer: nur die Stimme ändern, Skript bleibt. 12 weitere Proben geschickt (tech-kanal/stimmproben3, Nr. 7–18).
 - 2026-12-01: Nutzer: Stimme NICHT schneller, nur eine andere Stimme (Tempo bleibt 0.9). 14 Proben im gleichen Tempo geschickt (tech-kanal/stimmproben4).
 - 2026-12-01: Nutzer will gleiche Geschwindigkeit wie in den Videos, nur eine menschlichere Stimme. Volles Kokoro-Modell (natürlicher als int8) geladen, 8 Proben im Video-Tempo geschickt (tech-kanal/stimmproben5). Wahl offen.
+- 2026-12-01: Nutzer mag fenrir, aber mit weniger Akzent → 5 Varianten (Mischungen) geschickt (tech-kanal/stimmproben6).
