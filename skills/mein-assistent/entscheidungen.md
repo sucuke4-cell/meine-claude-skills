@@ -5,6 +5,12 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-01 – Rook Survives: Rook muss ECHT überleben + Zuschauer sollen etwas lernen**
+- Warum: Nutzer: „bis jetzt vergehen zwar die Tage, aber er macht nichts Richtiges, um zu überleben … vielleicht noch bisschen Allgemeinwissen rein, damit man was lernt.“
+- Folge: jede Szene zeigt eine konkrete Überlebens-Aufgabe (Wasser, Wärme, Essen einteilen, Licht, Wunde, Signal) mit echtem, richtigem Wissen und einer kurzen SURVIVAL-TIP-Karte; Tipps immer sicher (z. B. nie Feuer/Heizer im geschlossenen Raum). Regel im Skill rook-2d-studio.
+- Außerdem: Folge 2 erst bauen, wenn der Nutzer es sagt. Ort + Humor noch offen.
+- Offen: ja (Ort, Humor).
+
 **2026-12-01 – Kanal „Rook Survives“: 2D-Cartoon-Survival, Sprecher bm_lewis, TikTok in Teilen**
 - Warum: Nutzer wollte einen zweiten Kanal mit ganz neuem Stil nach Vorbild-Videos (2D-Survival „60 Days…“, Tool Vsub). Vsub kostet Geld → alles selbst kostenlos im Code (Canvas) nachgebaut, mit eigener Figur Rook (gelbe Regenjacke, grüne Mütze, Brille) + Katze Pebble.
 - Folge: Sprecher Kokoro **bm_lewis**, Tempo 0.88 (Nutzer wählte Probe Nr. 2); Erzählung in 3. Person über Rook + Fragen „What would YOU do?“; lange 16:9-Videos (~8–9 min) für YouTube; für TikTok die **ganze Geschichte als Part 1/3, 2/3, 3/3** (Schnitt nach Cliffhangern), nicht nur Einzel-Clips. Regeln siehe Skill rook-2d-studio.

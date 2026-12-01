@@ -81,3 +81,4 @@
 - Repo angehängt, Memory + Tagebuch + Entscheidungen + Skill rook-2d-studio gelesen, Kokoro-Modell neu geladen.
 - 3 Ort-Ideen für Folge 2 gezeigt (1. eingefrorenes Einkaufszentrum im Schneesturm, 2. versiegelter Bunker mit Luftfilter-Countdown, 3. Hochhaus in einer überfluteten Stadt). Serienfaden: der unbekannte Zettel-Schreiber aus Folge 1 hinterlässt auch hier Spuren.
 - Gefragt: welcher Ort, Humor (nein / ein bisschen / viel), Plan ok? → Antwort abwarten, erst dann bauen.
+- 2026-12-01: Nutzer: NOCH NICHT bauen, erst wenn er es sagt. Wunsch: mehr Details, WIE Rook überlebt (echte Aufgaben), plus Allgemeinwissen zum Lernen → Regel „Real survival + learning“ im Skill rook-2d-studio. Kokoro-Modell liegt in .models/. Offen: Ort + Humor.

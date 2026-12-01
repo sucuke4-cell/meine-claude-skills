@@ -53,6 +53,14 @@ Cold open at the scariest day (badge countdown) → "let's go back to day 1" →
 - During building: render stills after every bigger change, read the contact sheets, fix at once (do not wait for the full render).
 - After each episode: write every new lesson into THIS file (section below) and push the repo, so the next session starts smarter.
 
+## Real survival + learning (user feedback 2026-12-01 – most important rule)
+The user: "it's a survival account – he must really SURVIVE. Until now the days pass, but he does nothing real to survive. Add general knowledge so viewers learn something."
+- **Every scene shows Rook DOING a concrete survival task, step by step** (not just "days pass"): find/clean water, ration food, keep warm, build shelter, make light, treat a wound, signal for help, keep a routine against panic.
+- **Each task explains WHY with a real, correct fact** (e.g. Rule of 3: ~3 min without air, ~3 h without shelter in extreme cold, ~3 days without water, ~3 weeks without food; boil water ≥ 1 min to kill germs; insulate from the ground first – it steals heat faster than air; layers trap warm air; cotton is bad when wet).
+- Show it on screen as a short **SURVIVAL TIP card** (icon + ≤ 8 words), 6–10 per episode, plus a recap of the tips in the description. Keep tips correct and safe: never show something that would hurt a viewer who copies it (no fire/fuel heaters indoors without air → carbon monoxide; no eating unknown food; no drinking untreated water). If a tip has a danger, Rook says it ("never in a closed room").
+- Mistakes teach too: Rook does one thing wrong, it goes badly, the narrator explains the right way.
+- Plan check before writing: list each scene → task → fact → tip card. story_check must also find ≥ 1 task per scene.
+
 ## Lessons learned
 - 2026-11-30: the user wants the TikTok version as the **full story split into parts** (Part 1/3 …), not loose highlight clips. Cut each part right after a cliffhanger line (ep.1: after "Two eyes glow in the dark…" and after "Tomorrow is day forty-one."), show PART n/N under the title and "FOLLOW FOR PART n+1" in the last 5 s.
 - 2026-11-30 ep.1 v1: front-facing walk and climb looked bad → side/back rigs. Water bed too loud → BED bus + guard. "Pebble runs, Rook waits 6 days" made no sense → same-night reaction + countdown device.
