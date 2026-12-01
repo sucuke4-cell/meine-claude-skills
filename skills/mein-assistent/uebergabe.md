@@ -36,3 +36,8 @@
 - Tech-Kanal Branding fertig: tech-kanal/branding (Profilbild, Banner, Wasserzeichen, kanal-texte.md). Wartet darauf, dass der Nutzer die Accounts anlegt.
 - Danach weiter: Stage 4 (Länge + Render-Schätzung) für "The End of Free AI" — vorher fragen: neuer Blickwinkel ok? echte Gesichter erlaubt? Humor-Frage stellen.
 - TAGEBUCH-REGEL (Nutzer 2026-12-01): Jede Sitzung liest am Anfang Memory + uebergabe.md + entscheidungen.md (+ tech-kanal/02-videos/STATUS.md) und schreibt nach jedem größeren Schritt einen datierten Eintrag hier rein, dann commit + push.
+
+## 2026-12-01 (neue Sitzung, Tech-Kanal)
+- Repos meine-claude-skills + tech-kanal angehängt, alles gelesen, setup.sh neu gestartet.
+- "The End of Free AI": Stage 4 gezeigt (Längen-Menü, Empfehlung 8 min, Rendern ca. 40–100 min) — tech-kanal/02-videos/end-of-free-ai/length.md.
+- Gefragt: Blickwinkel ok? echte Gesichter? Humor (nein / ein bisschen / viel)? → Antworten abwarten, dann Stage 5 (Skript).
