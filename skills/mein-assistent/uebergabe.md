@@ -64,3 +64,4 @@
 - 2026-12-01: Stimme gewählt: fenrir original (A). Alle 3 Videos werden mit fenrir neu vertont und neu gerendert (sonst alles gleich).
 - 2026-12-01: ALLE 3 Videos mit Stimme fenrir neu gerendert (7:14 / 7:25 / 7:52), sonst gleich; Kapitelzeiten in upload-texte.md angepasst; Branch videos aktualisiert. Wartet auf Rückmeldung.
 - 2026-12-01: Komplettes Paket zum Posten an Nutzer geschickt (3 Videos + Thumbnails + Upload-Texte). Nächstes: Nutzer postet; danach Statistik/Rückmeldung abwarten.
+- 2026-12-01: TikTok-Clips (Hochformat, 51–60 s) aus allen 3 Videos gemacht und geschickt; Werkzeug make_vertical.py im tech-kanal-Repo; auch im Branch videos.
