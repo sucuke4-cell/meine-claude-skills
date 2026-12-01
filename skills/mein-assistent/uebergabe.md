@@ -101,3 +101,4 @@
 - Analyse gemacht (Bilder 1/s + Transkript mit faster-whisper). 6 Stimmproben mit indischem Englisch (Kokoro hm_omega/hm_psi/hf_alpha/hf_beta, auch britisch) geschickt: video-studio/out/stimmproben_scam/ (nicht in git).
 - Plan: `video-studio/episodes/scam1/PLAN.md` — Scammer „Steve“ (Raju) ruft die falsche Oma an und verliert; Witz über die Masche, nicht über Inder; echter Schutz-Tipp am Ende. Wartet auf OK + Stimmwahl.
 - 2026-12-01: Nutzer: Akzent in den 6 Proben zu schwach („viel mehr“). Neue Proben (Englisch): „Stark“ = englische Laute mit indischen Lauten getauscht (t/d → ʈ/ɖ, r → ɾ, v/w → ʋ, ð → d, əʊ → oː, eɪ → eː; Kokoro is_phonemes), „Sehr stark“ = englischer Text in Hindi-Schrift (Devanagari), gelesen von der Hindi-Stimme (lang 'hi'). Proben: hm_omega, hm_psi, hf_alpha. Wahl offen.
+- 2026-12-01: Stimme gewählt: Stark 1 (hm_omega). human-speak erlaubt. Plan v2 mit mehr indischem Flair geschrieben (PLAN.md), zeigt dem Nutzer, wartet auf OK.

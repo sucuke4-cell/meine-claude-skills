@@ -5,6 +5,10 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-01 – scam1: Stimme „Stark 1“, human-speak erlaubt, mehr indische Kultur – aber Pointen auf die Masche**
+- Nutzer: Stimme „Stark 1“ (hm_omega, englische Laute mit indischen Lauten getauscht), human-speak ja; Kultur darf Witz sein, „Hauptsache es kommt gut an“.
+- Claude: viel indisches Flair mit Herz (Chai-Verkäufer, Mama am Telefon, Cricket, Bollywood-Finale), Pointen aber über die Betrugsmasche und den Scammer – nicht „Inder scammen“ (Hass-Regeln von TikTok/YouTube, Reichweite). Plan v2: episodes/scam1/PLAN.md. Offen: ja (Plan-Freigabe).
+
 **2026-12-01 – Scam-Anruf-Komödie (scam1) geplant: Scammer verliert gegen eine Oma; Akzent echt, nicht zum Auslachen**
 - Nutzer: eigene Story über indische Scammer nach Vorbild-Video, „richtig lustig“, indischer Akzent.
 - Claude-Vorschlag: lustig über die MASCHE (falscher „Steve von Microsoft“, Gutscheinkarten, „do not hang up“), nicht über Inder als Menschen; der Scammer verliert; am Ende echter Tipp (FTC: keine echte Firma will Gutscheinkarten). Vom Vorbild nichts kopieren (kein Geldzähler auf der Stirn, kein Bootcamp).
