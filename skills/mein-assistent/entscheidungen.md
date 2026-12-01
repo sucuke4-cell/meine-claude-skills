@@ -8,6 +8,7 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 **2026-12-01 – Higgsfield (KI-Video/Bild-Plattform, per MCP verbunden) geprüft**
 - Stand: Gratis-Konto mit 10 Credits. Preise: PLUS 49 €/Monat (27 €/Monat bei Jahresabo) = 1.000 Credits; ULTRA 129 €/Monat (65 € Jahresabo) = 3.000 Credits. 3-Tage-Test: 0 €, aber Karte nötig, danach automatisch 79 € / dann 129 € pro Monat, wenn man nicht kündigt.
 - Kosten gemessen: 5-s-Clip 9:16 mit Seedance 2.5 (720p) = 35 Credits, MAGI-2 = 12,5, Grok Lite = 5. Ein 50-s-Video komplett mit Seedance ≈ 350 Credits ≈ 17 € (PLUS monatlich).
+- Test 2026-12-01 mit den Gratis-Credits: Videos (auch Grok Lite) und GPT Image sind im Gratis-Konto GESPERRT („Basic plan or higher“). Nano Banana 2 ging (1,5 Credits): Mango-Cover blieb gleich (Figuren erkannt!), dazu Bewegungsunschärfe, weicheres Licht, besseres Erschrecken im Gesicht – aber etwas dunkler. Rest: 8,5 Credits. Vergleich: `video-studio/out/higgsfield_test/vergleich.jpg` (nicht in git).
 - Empfehlung Claude: kein Abo jetzt (Spar-Regel; unsere Code-Videos sind kostenlos, Figuren bleiben gleich). Höchstens gezielt: einzelne „Wow“-Einstellungen (Hook-Clip, Cover-Bild) oder ein Test mit den 10 Gratis-Credits. Testabo nur mit Erinnerung zum Kündigen.
 - Offen: ja (Nutzer entscheidet).
 
