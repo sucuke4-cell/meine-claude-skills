@@ -5,6 +5,13 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-01 – librosa (Python-Audio-Analyse) geprüft: gutes Werkzeug, nur bei Bedarf benutzen**
+- Was: die Standard-Bibliothek zum Analysieren von Musik und Sprache (ISC-Lizenz = frei, seit 2013, sehr aktiv: letzte Änderung 30.11.2026, viel in der Forschung genutzt). Kann: Takt/Beats und Tempo erkennen, Einsätze (Onsets) finden, Lautstärke-Verlauf, Tonhöhe (pyin), Musik/Geräusch trennen (HPSS), Spektren.
+- Gut: kostenlos, zuverlässig, gut dokumentiert; nützlich für Takt-Analyse von Vorbild-Videos, Schnitte genau auf den Beat, Tonhöhen-Check der Erzählerstimme.
+- Schlecht: viele schwere Abhängigkeiten (numba, scikit-learn …, einige hundert MB); macht keine Videos; pitch_shift/time_stretch klingen „wie Wasser im Mikro“ (alte Lektion, story-video-studio) → nie für die Stimme benutzen.
+- Empfehlung Claude: nicht dauerhaft in setup.sh; nur bei Bedarf installieren für Analyse (Beat-Sync, Vorbild-Musik messen, Stimm-Check).
+- Offen: ja (Nutzer entscheidet).
+
 **2026-12-01 – huashu-art-motion (alchaincyf) geprüft: nicht installieren, Teile als Ideen-Quelle**
 - Was: Skill (MIT, 74 MB, fast nur Chinesisch, aktiv bis 28.11.2026) für „Kunststile, die sich bewegen“: 36 Kunststil-Rezepte mit Code (Höhle, Ägypten, Van Gogh, Monet, Pixel, Tusche …), 9 Erklärvideo-Grammatiken (u. a. „Storytime“ mit gemessenen Schnittlängen), Werkzeuge: breakdown.py (Referenzvideo zerlegen: Schnitte, Takt, Bewegungskarte), film_gate.py (erkennt Diashow-Schnitte und leere Mitte), qa.py, Musik aus Code.
 - Gut: echte Messwerte (Storytime-Kanäle: Schnitt alle ~2,4 s, 70 % stehende Bilder, Witz = Schnitt auf Reaktions-Großaufnahme + kurze Pause), Prüfwerkzeuge, gemeinfreie Gemälde (Met Open Access, CC0).
