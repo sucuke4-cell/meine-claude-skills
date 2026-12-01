@@ -56,3 +56,4 @@
 - Stimme am_onyx, echte Logos (Wikimedia), keine echten Gesichter, Rex als Moderator, Humor ein bisschen.
 - Bekannte Schwächen (nicht neu gerendert, im Skill story-pipeline als Lektion): manche Szenen 1-2 s leer am Anfang, einzelne lange Szenen.
 - Als Nächstes: Rückmeldung des Nutzers abwarten (Änderungen nach Minute:Sekunde, Stage 10). Nutzer erinnern: KI-Stimme/KI-Inhalt beim Hochladen kennzeichnen, Quellen in die Beschreibung.
+- 2026-12-01: Nutzer: Stimme am_onyx zu entspannt → alle 3 Videos neu mit energischerer Stimme. 6 Proben geschickt (tech-kanal/stimmproben2), Wahl offen.
