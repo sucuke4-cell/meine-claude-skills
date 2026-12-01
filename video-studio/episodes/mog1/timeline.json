@@ -90,1542 +90,1542 @@
   {
    "text": "In",
    "start": 0.05,
-   "end": 0.209,
+   "end": 0.15,
    "spk": "N"
   },
   {
    "text": "Chiselton,",
-   "start": 0.209,
-   "end": 0.685,
+   "start": 0.15,
+   "end": 0.99,
    "spk": "N"
   },
   {
    "text": "every",
-   "start": 0.685,
-   "end": 0.962,
+   "start": 0.99,
+   "end": 1.15,
    "spk": "N"
   },
   {
    "text": "argument",
-   "start": 0.962,
-   "end": 1.359,
+   "start": 1.15,
+   "end": 1.47,
    "spk": "N"
   },
   {
    "text": "is",
-   "start": 1.359,
-   "end": 1.517,
+   "start": 1.47,
+   "end": 1.65,
    "spk": "N"
   },
   {
    "text": "settled",
-   "start": 1.517,
-   "end": 1.874,
+   "start": 1.65,
+   "end": 1.89,
    "spk": "N"
   },
   {
    "text": "with",
-   "start": 1.874,
-   "end": 2.112,
+   "start": 1.89,
+   "end": 2.07,
    "spk": "N"
   },
   {
    "text": "a",
-   "start": 2.112,
-   "end": 2.231,
+   "start": 2.07,
+   "end": 2.15,
    "spk": "N"
   },
   {
    "text": "mog",
-   "start": 2.231,
-   "end": 2.43,
+   "start": 2.15,
+   "end": 2.35,
    "spk": "N"
   },
   {
    "text": "battle.",
-   "start": 2.43,
+   "start": 2.35,
    "end": 2.786,
    "spk": "N"
   },
   {
    "text": "Last",
    "start": 3.786,
-   "end": 4.056,
+   "end": 3.986,
    "spk": "N"
   },
   {
    "text": "slice",
-   "start": 4.056,
-   "end": 4.37,
+   "start": 3.986,
+   "end": 4.206,
    "spk": "N"
   },
   {
    "text": "of",
-   "start": 4.37,
-   "end": 4.55,
+   "start": 4.206,
+   "end": 4.326,
    "spk": "N"
   },
   {
    "text": "pizza?",
-   "start": 4.55,
-   "end": 4.909,
+   "start": 4.326,
+   "end": 4.886,
    "spk": "N"
   },
   {
    "text": "Mog",
-   "start": 4.909,
-   "end": 5.134,
+   "start": 4.886,
+   "end": 5.086,
    "spk": "N"
   },
   {
    "text": "battle.",
-   "start": 5.134,
-   "end": 5.538,
+   "start": 5.086,
+   "end": 5.486,
    "spk": "N"
   },
   {
    "text": "Parking",
-   "start": 5.538,
-   "end": 5.942,
+   "start": 5.486,
+   "end": 5.726,
    "spk": "N"
   },
   {
    "text": "spot?",
-   "start": 5.942,
-   "end": 6.256,
+   "start": 5.726,
+   "end": 6.206,
    "spk": "N"
   },
   {
    "text": "Mog",
-   "start": 6.256,
-   "end": 6.481,
+   "start": 6.206,
+   "end": 6.446,
    "spk": "N"
   },
   {
    "text": "battle.",
-   "start": 6.481,
-   "end": 6.885,
+   "start": 6.446,
+   "end": 6.884,
    "spk": "N"
   },
   {
    "text": "The",
    "start": 7.135,
-   "end": 7.311,
+   "end": 7.235,
    "spk": "N"
   },
   {
    "text": "mayor",
-   "start": 7.311,
-   "end": 7.557,
+   "start": 7.235,
+   "end": 7.415,
    "spk": "N"
   },
   {
    "text": "won",
-   "start": 7.557,
-   "end": 7.733,
+   "start": 7.415,
+   "end": 7.615,
    "spk": "N"
   },
   {
    "text": "the",
-   "start": 7.733,
-   "end": 7.91,
+   "start": 7.615,
+   "end": 7.715,
    "spk": "N"
   },
   {
    "text": "election",
-   "start": 7.91,
-   "end": 8.262,
+   "start": 7.715,
+   "end": 7.995,
    "spk": "N"
   },
   {
    "text": "with",
-   "start": 8.262,
-   "end": 8.473,
+   "start": 7.995,
+   "end": 8.215,
    "spk": "N"
   },
   {
    "text": "his",
-   "start": 8.473,
-   "end": 8.649,
+   "start": 8.215,
+   "end": 8.335,
    "spk": "N"
   },
   {
    "text": "side",
-   "start": 8.649,
-   "end": 8.86,
+   "start": 8.335,
+   "end": 8.595,
    "spk": "N"
   },
   {
    "text": "profile.",
-   "start": 8.86,
+   "start": 8.595,
    "end": 9.213,
    "spk": "N"
   },
   {
    "text": "Then",
    "start": 9.863,
-   "end": 10.087,
+   "end": 10.003,
    "spk": "N"
   },
   {
    "text": "there's",
-   "start": 10.087,
-   "end": 10.424,
+   "start": 10.003,
+   "end": 10.223,
    "spk": "N"
   },
   {
    "text": "Wes.",
-   "start": 10.424,
-   "end": 10.649,
+   "start": 10.223,
+   "end": 10.663,
    "spk": "N"
   },
   {
    "text": "Wes",
-   "start": 10.649,
-   "end": 10.837,
+   "start": 10.663,
+   "end": 10.863,
    "spk": "N"
   },
   {
    "text": "has",
-   "start": 10.837,
-   "end": 11.024,
+   "start": 10.863,
+   "end": 11.043,
    "spk": "N"
   },
   {
    "text": "never",
-   "start": 11.024,
-   "end": 11.286,
+   "start": 11.043,
+   "end": 11.243,
    "spk": "N"
   },
   {
    "text": "won",
-   "start": 11.286,
-   "end": 11.473,
+   "start": 11.243,
+   "end": 11.423,
    "spk": "N"
   },
   {
    "text": "a",
-   "start": 11.473,
-   "end": 11.586,
+   "start": 11.423,
+   "end": 11.483,
    "spk": "N"
   },
   {
    "text": "mog",
-   "start": 11.586,
-   "end": 11.773,
+   "start": 11.483,
+   "end": 11.683,
    "spk": "N"
   },
   {
    "text": "battle.",
-   "start": 11.773,
-   "end": 12.11,
+   "start": 11.683,
+   "end": 12.111,
    "spk": "N"
   },
   {
    "text": "He",
    "start": 12.31,
-   "end": 12.475,
+   "end": 12.43,
    "spk": "N"
   },
   {
    "text": "lost",
-   "start": 12.475,
-   "end": 12.722,
+   "start": 12.43,
+   "end": 12.63,
    "spk": "N"
   },
   {
    "text": "to",
-   "start": 12.722,
-   "end": 12.886,
+   "start": 12.63,
+   "end": 12.79,
    "spk": "N"
   },
   {
    "text": "a",
-   "start": 12.886,
-   "end": 13.009,
+   "start": 12.79,
+   "end": 12.87,
    "spk": "N"
   },
   {
    "text": "door.",
-   "start": 13.009,
-   "end": 13.297,
+   "start": 12.87,
+   "end": 13.33,
    "spk": "N"
   },
   {
    "text": "He",
-   "start": 13.297,
-   "end": 13.462,
+   "start": 13.33,
+   "end": 13.43,
    "spk": "N"
   },
   {
    "text": "lost",
-   "start": 13.462,
-   "end": 13.709,
+   "start": 13.43,
+   "end": 13.59,
    "spk": "N"
   },
   {
    "text": "to",
-   "start": 13.709,
-   "end": 13.873,
+   "start": 13.59,
+   "end": 13.79,
    "spk": "N"
   },
   {
    "text": "a",
-   "start": 13.873,
-   "end": 13.997,
+   "start": 13.79,
+   "end": 13.87,
    "spk": "N"
   },
   {
    "text": "toddler.",
-   "start": 13.997,
+   "start": 13.87,
    "end": 14.408,
    "spk": "N"
   },
   {
    "text": "He",
    "start": 14.708,
-   "end": 14.866,
+   "end": 14.828,
    "spk": "N"
   },
   {
    "text": "lost",
-   "start": 14.866,
-   "end": 15.103,
+   "start": 14.828,
+   "end": 15.048,
    "spk": "N"
   },
   {
    "text": "to",
-   "start": 15.103,
-   "end": 15.261,
+   "start": 15.048,
+   "end": 15.208,
    "spk": "N"
   },
   {
    "text": "his",
-   "start": 15.261,
-   "end": 15.459,
+   "start": 15.208,
+   "end": 15.268,
    "spk": "N"
   },
   {
    "text": "own",
-   "start": 15.459,
-   "end": 15.656,
+   "start": 15.268,
+   "end": 15.408,
    "spk": "N"
   },
   {
    "text": "cat.",
-   "start": 15.656,
+   "start": 15.408,
    "end": 15.893,
    "spk": "N"
   },
   {
    "text": "The",
    "start": 17.193,
-   "end": 17.363,
+   "end": 17.273,
    "spk": "G"
   },
   {
    "text": "annual",
-   "start": 17.363,
-   "end": 17.635,
+   "start": 17.273,
+   "end": 17.433,
    "spk": "G"
   },
   {
    "text": "Mog-Off",
-   "start": 17.635,
-   "end": 17.94,
+   "start": 17.433,
+   "end": 17.833,
    "spk": "G"
   },
   {
    "text": "is",
-   "start": 17.94,
-   "end": 18.076,
+   "start": 17.833,
+   "end": 17.973,
    "spk": "G"
   },
   {
    "text": "back!",
-   "start": 18.076,
-   "end": 18.314,
+   "start": 17.973,
+   "end": 18.353,
    "spk": "G"
   },
   {
    "text": "Winner",
-   "start": 18.314,
-   "end": 18.585,
+   "start": 18.353,
+   "end": 18.513,
    "spk": "G"
   },
   {
    "text": "gets",
-   "start": 18.585,
-   "end": 18.789,
+   "start": 18.513,
+   "end": 18.653,
    "spk": "G"
   },
   {
    "text": "one",
-   "start": 18.789,
-   "end": 18.959,
+   "start": 18.653,
+   "end": 18.833,
    "spk": "G"
   },
   {
    "text": "million",
-   "start": 18.959,
-   "end": 19.264,
+   "start": 18.833,
+   "end": 19.093,
    "spk": "G"
   },
   {
    "text": "aura",
-   "start": 19.264,
-   "end": 19.468,
+   "start": 19.093,
+   "end": 19.293,
    "spk": "G"
   },
   {
    "text": "points!",
-   "start": 19.468,
+   "start": 19.293,
    "end": 19.773,
    "spk": "G"
   },
   {
    "text": "The",
    "start": 19.973,
-   "end": 20.183,
+   "end": 20.053,
    "spk": "N"
   },
   {
    "text": "champion:",
-   "start": 20.183,
-   "end": 20.644,
+   "start": 20.053,
+   "end": 20.593,
    "spk": "N"
   },
   {
    "text": "Thorne.",
-   "start": 20.644,
-   "end": 21.022,
+   "start": 20.593,
+   "end": 21.153,
    "spk": "N"
   },
   {
    "text": "His",
-   "start": 21.022,
-   "end": 21.231,
+   "start": 21.153,
+   "end": 21.273,
    "spk": "N"
   },
   {
    "text": "jawline",
-   "start": 21.231,
-   "end": 21.609,
+   "start": 21.273,
+   "end": 21.713,
    "spk": "N"
   },
   {
    "text": "has",
-   "start": 21.609,
-   "end": 21.818,
+   "start": 21.713,
+   "end": 21.853,
    "spk": "N"
   },
   {
    "text": "its",
-   "start": 21.818,
-   "end": 22.028,
+   "start": 21.853,
+   "end": 21.973,
    "spk": "N"
   },
   {
    "text": "own",
-   "start": 22.028,
-   "end": 22.238,
+   "start": 21.973,
+   "end": 22.113,
    "spk": "N"
   },
   {
    "text": "zip",
-   "start": 22.238,
-   "end": 22.447,
+   "start": 22.113,
+   "end": 22.293,
    "spk": "N"
   },
   {
    "text": "code.",
-   "start": 22.447,
-   "end": 22.741,
+   "start": 22.293,
+   "end": 22.74,
    "spk": "N"
   },
   {
    "text": "Who's",
    "start": 22.941,
-   "end": 23.548,
+   "end": 23.381,
    "spk": "T"
   },
   {
    "text": "next?",
-   "start": 23.548,
-   "end": 24.154,
+   "start": 23.381,
+   "end": 24.155,
    "spk": "T"
   },
   {
    "text": "So",
    "start": 24.854,
-   "end": 25.03,
+   "end": 25.014,
    "spk": "N"
   },
   {
    "text": "Wes",
-   "start": 25.03,
-   "end": 25.251,
+   "start": 25.014,
+   "end": 25.154,
    "spk": "N"
   },
   {
    "text": "started",
-   "start": 25.251,
-   "end": 25.647,
+   "start": 25.154,
+   "end": 25.414,
    "spk": "N"
   },
   {
    "text": "looksmaxxing.",
-   "start": 25.647,
-   "end": 26.307,
+   "start": 25.414,
+   "end": 26.274,
    "spk": "N"
   },
   {
    "text": "Step",
-   "start": 26.307,
-   "end": 26.571,
+   "start": 26.274,
+   "end": 26.474,
    "spk": "N"
   },
   {
    "text": "one:",
-   "start": 26.571,
-   "end": 26.835,
+   "start": 26.474,
+   "end": 26.794,
    "spk": "N"
   },
   {
    "text": "mewing.",
-   "start": 26.835,
+   "start": 26.794,
    "end": 27.231,
    "spk": "N"
   },
   {
    "text": "Tongue",
    "start": 27.431,
-   "end": 27.771,
+   "end": 27.671,
    "spk": "W"
   },
   {
    "text": "on",
-   "start": 27.771,
-   "end": 27.94,
+   "start": 27.671,
+   "end": 27.731,
    "spk": "W"
   },
   {
    "text": "the",
-   "start": 27.94,
-   "end": 28.153,
+   "start": 27.731,
+   "end": 27.831,
    "spk": "W"
   },
   {
    "text": "roof",
-   "start": 28.153,
-   "end": 28.408,
+   "start": 27.831,
+   "end": 27.971,
    "spk": "W"
   },
   {
    "text": "of",
-   "start": 28.408,
-   "end": 28.577,
+   "start": 27.971,
+   "end": 28.091,
    "spk": "W"
   },
   {
    "text": "the",
-   "start": 28.577,
-   "end": 28.79,
+   "start": 28.091,
+   "end": 28.191,
    "spk": "W"
   },
   {
    "text": "mouth.",
-   "start": 28.79,
-   "end": 29.129,
+   "start": 28.191,
+   "end": 28.671,
    "spk": "W"
   },
   {
    "text": "Mm-hmm.",
-   "start": 29.129,
-   "end": 29.512,
+   "start": 28.671,
+   "end": 28.871,
    "spk": "W"
   },
   {
    "text": "Mm-mm-hmm.",
-   "start": 29.512,
+   "start": 28.871,
    "end": 30.021,
    "spk": "W"
   },
   {
    "text": "Step",
    "start": 31.021,
-   "end": 31.284,
+   "end": 31.221,
    "spk": "N"
   },
   {
    "text": "two:",
-   "start": 31.284,
-   "end": 31.546,
+   "start": 31.221,
+   "end": 31.501,
    "spk": "N"
   },
   {
    "text": "hunter",
-   "start": 31.546,
-   "end": 31.896,
+   "start": 31.501,
+   "end": 31.681,
    "spk": "N"
   },
   {
    "text": "eyes.",
-   "start": 31.896,
+   "start": 31.681,
    "end": 32.202,
    "spk": "N"
   },
   {
    "text": "Sweetie,",
    "start": 32.502,
-   "end": 33.066,
+   "end": 33.222,
    "spk": "D"
   },
   {
    "text": "do",
-   "start": 33.066,
-   "end": 33.291,
+   "start": 33.222,
+   "end": 33.302,
    "spk": "D"
   },
   {
    "text": "you",
-   "start": 33.291,
-   "end": 33.572,
+   "start": 33.302,
+   "end": 33.402,
    "spk": "D"
   },
   {
    "text": "need",
-   "start": 33.572,
-   "end": 33.91,
+   "start": 33.402,
+   "end": 33.582,
    "spk": "D"
   },
   {
    "text": "glasses?",
-   "start": 33.91,
+   "start": 33.582,
    "end": 34.473,
    "spk": "D"
   },
   {
    "text": "I",
    "start": 34.623,
-   "end": 34.779,
+   "end": 34.743,
    "spk": "W"
   },
   {
    "text": "HAVE",
-   "start": 34.779,
-   "end": 35.092,
+   "start": 34.743,
+   "end": 34.923,
    "spk": "W"
   },
   {
    "text": "glasses!",
-   "start": 35.092,
+   "start": 34.923,
    "end": 35.612,
    "spk": "W"
   },
   {
    "text": "Step",
    "start": 36.312,
-   "end": 36.518,
+   "end": 36.492,
    "spk": "N"
   },
   {
    "text": "three:",
-   "start": 36.518,
-   "end": 36.792,
+   "start": 36.492,
+   "end": 36.732,
    "spk": "N"
   },
   {
    "text": "shoe",
-   "start": 36.792,
-   "end": 36.997,
+   "start": 36.732,
+   "end": 36.852,
    "spk": "N"
   },
   {
    "text": "lifts.",
-   "start": 36.997,
-   "end": 37.271,
+   "start": 36.852,
+   "end": 37.312,
    "spk": "N"
   },
   {
    "text": "Seven",
-   "start": 37.271,
-   "end": 37.511,
+   "start": 37.312,
+   "end": 37.492,
    "spk": "N"
   },
   {
    "text": "of",
-   "start": 37.511,
-   "end": 37.648,
+   "start": 37.492,
+   "end": 37.612,
    "spk": "N"
   },
   {
    "text": "them.",
-   "start": 37.648,
-   "end": 37.888,
+   "start": 37.612,
+   "end": 37.792,
    "spk": "N"
   },
   {
    "text": "Stacked.",
-   "start": 37.888,
+   "start": 37.792,
    "end": 38.23,
    "spk": "N"
   },
   {
    "text": "He",
    "start": 38.43,
-   "end": 38.573,
+   "end": 38.51,
    "spk": "N"
   },
   {
    "text": "practiced",
-   "start": 38.573,
-   "end": 38.965,
+   "start": 38.51,
+   "end": 38.79,
    "spk": "N"
   },
   {
    "text": "his",
-   "start": 38.965,
-   "end": 39.143,
+   "start": 38.79,
+   "end": 38.99,
    "spk": "N"
   },
   {
    "text": "side",
-   "start": 39.143,
-   "end": 39.357,
+   "start": 38.99,
+   "end": 39.21,
    "spk": "N"
   },
   {
    "text": "profile",
-   "start": 39.357,
-   "end": 39.678,
+   "start": 39.21,
+   "end": 39.59,
    "spk": "N"
   },
   {
    "text": "until",
-   "start": 39.678,
-   "end": 39.927,
+   "start": 39.59,
+   "end": 39.89,
    "spk": "N"
   },
   {
    "text": "his",
-   "start": 39.927,
-   "end": 40.105,
+   "start": 39.89,
+   "end": 40.01,
    "spk": "N"
   },
   {
    "text": "neck",
-   "start": 40.105,
-   "end": 40.319,
+   "start": 40.01,
+   "end": 40.19,
    "spk": "N"
   },
   {
    "text": "got",
-   "start": 40.319,
-   "end": 40.498,
+   "start": 40.19,
+   "end": 40.37,
    "spk": "N"
   },
   {
    "text": "stuck.",
-   "start": 40.498,
+   "start": 40.37,
    "end": 40.783,
    "spk": "N"
   },
   {
    "text": "It's",
    "start": 41.283,
-   "end": 41.553,
+   "end": 41.463,
    "spk": "W"
   },
   {
    "text": "over.",
-   "start": 41.553,
-   "end": 41.869,
+   "start": 41.463,
+   "end": 41.843,
    "spk": "W"
   },
   {
    "text": "I'm",
-   "start": 41.869,
-   "end": 42.095,
+   "start": 41.843,
+   "end": 41.943,
    "spk": "W"
   },
   {
    "text": "cooked.",
-   "start": 42.095,
+   "start": 41.943,
    "end": 42.501,
    "spk": "W"
   },
   {
    "text": "It's",
    "start": 42.801,
-   "end": 43.078,
+   "end": 43.021,
    "spk": "D"
   },
   {
    "text": "not",
-   "start": 43.078,
-   "end": 43.309,
+   "start": 43.021,
+   "end": 43.161,
    "spk": "D"
   },
   {
    "text": "over.",
-   "start": 43.309,
-   "end": 43.632,
+   "start": 43.161,
+   "end": 43.821,
    "spk": "D"
   },
   {
    "text": "You're",
-   "start": 43.632,
-   "end": 44.002,
+   "start": 43.821,
+   "end": 43.941,
    "spk": "D"
   },
   {
    "text": "just",
-   "start": 44.002,
-   "end": 44.279,
+   "start": 43.941,
+   "end": 44.121,
    "spk": "D"
   },
   {
    "text": "doing",
-   "start": 44.279,
-   "end": 44.603,
+   "start": 44.121,
+   "end": 44.401,
    "spk": "D"
   },
   {
    "text": "it",
-   "start": 44.603,
-   "end": 44.787,
+   "start": 44.401,
+   "end": 44.561,
    "spk": "D"
   },
   {
    "text": "wrong.",
-   "start": 44.787,
+   "start": 44.561,
    "end": 45.157,
    "spk": "D"
   },
   {
    "text": "Round",
    "start": 45.957,
-   "end": 46.233,
+   "end": 46.077,
    "spk": "G"
   },
   {
    "text": "one:",
-   "start": 46.233,
-   "end": 46.469,
+   "start": 46.077,
+   "end": 46.397,
    "spk": "G"
   },
   {
    "text": "height",
-   "start": 46.469,
-   "end": 46.785,
+   "start": 46.397,
+   "end": 46.497,
    "spk": "G"
   },
   {
    "text": "mog!",
-   "start": 46.785,
+   "start": 46.497,
    "end": 47.021,
    "spk": "G"
   },
   {
    "text": "Wes",
    "start": 47.221,
-   "end": 47.41,
+   "end": 47.401,
    "spk": "N"
   },
   {
    "text": "stood",
-   "start": 47.41,
-   "end": 47.674,
+   "start": 47.401,
+   "end": 47.641,
    "spk": "N"
   },
   {
    "text": "on",
-   "start": 47.674,
-   "end": 47.824,
+   "start": 47.641,
+   "end": 47.781,
    "spk": "N"
   },
   {
    "text": "all",
-   "start": 47.824,
-   "end": 48.013,
+   "start": 47.781,
+   "end": 47.901,
    "spk": "N"
   },
   {
    "text": "seven",
-   "start": 48.013,
-   "end": 48.277,
+   "start": 47.901,
+   "end": 48.121,
    "spk": "N"
   },
   {
    "text": "lifts.",
-   "start": 48.277,
-   "end": 48.578,
+   "start": 48.121,
+   "end": 48.701,
    "spk": "N"
   },
   {
    "text": "Then",
-   "start": 48.578,
-   "end": 48.804,
+   "start": 48.701,
+   "end": 48.841,
    "spk": "N"
   },
   {
    "text": "he",
-   "start": 48.804,
-   "end": 48.955,
+   "start": 48.841,
+   "end": 48.921,
    "spk": "N"
   },
   {
    "text": "fell",
-   "start": 48.955,
-   "end": 49.181,
+   "start": 48.921,
+   "end": 49.061,
    "spk": "N"
   },
   {
    "text": "off",
-   "start": 49.181,
-   "end": 49.37,
+   "start": 49.061,
+   "end": 49.261,
    "spk": "N"
   },
   {
    "text": "all",
-   "start": 49.37,
-   "end": 49.558,
+   "start": 49.261,
+   "end": 49.421,
    "spk": "N"
   },
   {
    "text": "seven",
-   "start": 49.558,
-   "end": 49.822,
+   "start": 49.421,
+   "end": 49.641,
    "spk": "N"
   },
   {
    "text": "lifts.",
-   "start": 49.822,
+   "start": 49.641,
    "end": 50.123,
    "spk": "N"
   },
   {
    "text": "Round",
    "start": 51.023,
-   "end": 51.322,
+   "end": 51.163,
    "spk": "G"
   },
   {
    "text": "two:",
-   "start": 51.322,
-   "end": 51.578,
+   "start": 51.163,
+   "end": 51.383,
    "spk": "G"
   },
   {
    "text": "frame",
-   "start": 51.578,
-   "end": 51.876,
+   "start": 51.383,
+   "end": 51.603,
    "spk": "G"
   },
   {
    "text": "mog!",
-   "start": 51.876,
+   "start": 51.603,
    "end": 52.132,
    "spk": "G"
   },
   {
    "text": "Wes",
    "start": 52.332,
-   "end": 52.524,
+   "end": 52.492,
    "spk": "N"
   },
   {
    "text": "stuffed",
-   "start": 52.524,
-   "end": 52.868,
+   "start": 52.492,
+   "end": 52.712,
    "spk": "N"
   },
   {
    "text": "four",
-   "start": 52.868,
-   "end": 53.097,
+   "start": 52.712,
+   "end": 52.972,
    "spk": "N"
   },
   {
    "text": "pillows",
-   "start": 53.097,
-   "end": 53.441,
+   "start": 52.972,
+   "end": 53.212,
    "spk": "N"
   },
   {
    "text": "in",
-   "start": 53.441,
-   "end": 53.594,
+   "start": 53.212,
+   "end": 53.432,
    "spk": "N"
   },
   {
    "text": "his",
-   "start": 53.594,
-   "end": 53.786,
+   "start": 53.432,
+   "end": 53.532,
    "spk": "N"
   },
   {
    "text": "hoodie.",
-   "start": 53.786,
-   "end": 54.13,
+   "start": 53.532,
+   "end": 54.072,
    "spk": "N"
   },
   {
    "text": "The",
-   "start": 54.13,
-   "end": 54.321,
+   "start": 54.072,
+   "end": 54.132,
    "spk": "N"
   },
   {
    "text": "pillows",
-   "start": 54.321,
-   "end": 54.665,
+   "start": 54.132,
+   "end": 54.392,
    "spk": "N"
   },
   {
    "text": "did",
-   "start": 54.665,
-   "end": 54.856,
+   "start": 54.392,
+   "end": 54.612,
    "spk": "N"
   },
   {
    "text": "not",
-   "start": 54.856,
-   "end": 55.048,
+   "start": 54.612,
+   "end": 54.752,
    "spk": "N"
   },
   {
    "text": "survive.",
-   "start": 55.048,
+   "start": 54.752,
    "end": 55.43,
    "spk": "N"
   },
   {
    "text": "Round",
    "start": 56.23,
-   "end": 56.522,
+   "end": 56.37,
    "spk": "G"
   },
   {
    "text": "three:",
-   "start": 56.522,
-   "end": 56.857,
+   "start": 56.37,
+   "end": 56.61,
    "spk": "G"
   },
   {
    "text": "jawline!",
-   "start": 56.857,
+   "start": 56.61,
    "end": 57.274,
    "spk": "G"
   },
   {
    "text": "Thorne",
    "start": 57.474,
-   "end": 57.784,
+   "end": 57.794,
    "spk": "N"
   },
   {
    "text": "turned",
-   "start": 57.784,
-   "end": 58.093,
+   "start": 57.794,
+   "end": 58.014,
    "spk": "N"
   },
   {
    "text": "his",
-   "start": 58.093,
-   "end": 58.287,
+   "start": 58.014,
+   "end": 58.074,
    "spk": "N"
   },
   {
    "text": "head.",
-   "start": 58.287,
-   "end": 58.557,
+   "start": 58.074,
+   "end": 58.574,
    "spk": "N"
   },
   {
    "text": "His",
-   "start": 58.557,
-   "end": 58.751,
+   "start": 58.574,
+   "end": 58.674,
    "spk": "N"
   },
   {
    "text": "jaw",
-   "start": 58.751,
-   "end": 58.944,
+   "start": 58.674,
+   "end": 58.914,
    "spk": "N"
   },
   {
    "text": "cut",
-   "start": 58.944,
-   "end": 59.138,
+   "start": 58.914,
+   "end": 59.114,
    "spk": "N"
   },
   {
    "text": "the",
-   "start": 59.138,
-   "end": 59.331,
+   "start": 59.114,
+   "end": 59.254,
    "spk": "N"
   },
   {
    "text": "ribbon.",
-   "start": 59.331,
+   "start": 59.254,
    "end": 59.679,
    "spk": "N"
   },
   {
    "text": "Final",
    "start": 60.679,
-   "end": 60.964,
+   "end": 60.899,
    "spk": "G"
   },
   {
    "text": "round!",
-   "start": 60.964,
-   "end": 61.29,
+   "start": 60.899,
+   "end": 61.339,
    "spk": "G"
   },
   {
    "text": "Wes",
-   "start": 61.29,
-   "end": 61.493,
+   "start": 61.339,
+   "end": 61.399,
    "spk": "G"
   },
   {
    "text": "versus",
-   "start": 61.493,
-   "end": 61.819,
+   "start": 61.399,
+   "end": 61.699,
    "spk": "G"
   },
   {
    "text": "Thorne!",
-   "start": 61.819,
+   "start": 61.699,
    "end": 62.185,
    "spk": "G"
   },
   {
    "text": "They",
    "start": 62.385,
-   "end": 62.615,
+   "end": 62.525,
    "spk": "N"
   },
   {
    "text": "stared.",
-   "start": 62.615,
-   "end": 62.958,
+   "start": 62.525,
+   "end": 62.985,
    "spk": "N"
   },
   {
    "text": "The",
-   "start": 62.958,
-   "end": 63.149,
+   "start": 62.985,
+   "end": 63.045,
    "spk": "N"
   },
   {
    "text": "music",
-   "start": 63.149,
-   "end": 63.417,
+   "start": 63.045,
+   "end": 63.205,
    "spk": "N"
   },
   {
    "text": "got",
-   "start": 63.417,
-   "end": 63.608,
+   "start": 63.205,
+   "end": 63.405,
    "spk": "N"
   },
   {
    "text": "louder.",
-   "start": 63.608,
-   "end": 63.952,
+   "start": 63.405,
+   "end": 64.005,
    "spk": "N"
   },
   {
    "text": "Somebody",
-   "start": 63.952,
-   "end": 64.334,
+   "start": 64.005,
+   "end": 64.345,
    "spk": "N"
   },
   {
    "text": "in",
-   "start": 64.334,
-   "end": 64.487,
+   "start": 64.345,
+   "end": 64.505,
    "spk": "N"
   },
   {
    "text": "the",
-   "start": 64.487,
-   "end": 64.678,
+   "start": 64.505,
+   "end": 64.565,
    "spk": "N"
   },
   {
    "text": "back",
-   "start": 64.678,
-   "end": 64.907,
+   "start": 64.565,
+   "end": 64.745,
    "spk": "N"
   },
   {
    "text": "fainted.",
-   "start": 64.907,
+   "start": 64.745,
    "end": 65.289,
    "spk": "N"
   },
   {
    "text": "Excuse",
    "start": 66.189,
-   "end": 66.839,
+   "end": 66.569,
    "spk": "D"
   },
   {
    "text": "me,",
-   "start": 66.839,
-   "end": 67.246,
+   "start": 66.569,
+   "end": 67.049,
    "spk": "D"
   },
   {
    "text": "boys.",
-   "start": 67.246,
-   "end": 67.815,
+   "start": 67.049,
+   "end": 67.814,
    "spk": "D"
   },
   {
    "text": "Nana",
    "start": 68.115,
-   "end": 68.38,
+   "end": 68.315,
    "spk": "N"
   },
   {
    "text": "Dot.",
-   "start": 68.38,
-   "end": 68.646,
+   "start": 68.315,
+   "end": 68.855,
    "spk": "N"
   },
   {
    "text": "Seventy-eight",
-   "start": 68.646,
-   "end": 69.311,
+   "start": 68.855,
+   "end": 69.295,
    "spk": "N"
   },
   {
    "text": "years",
-   "start": 69.311,
-   "end": 69.622,
+   "start": 69.295,
+   "end": 69.475,
    "spk": "N"
   },
   {
    "text": "old.",
-   "start": 69.622,
-   "end": 69.888,
+   "start": 69.475,
+   "end": 70.015,
    "spk": "N"
   },
   {
    "text": "Sunglasses",
-   "start": 69.888,
-   "end": 70.42,
+   "start": 70.015,
+   "end": 70.475,
    "spk": "N"
   },
   {
    "text": "from",
-   "start": 70.42,
-   "end": 70.686,
+   "start": 70.475,
+   "end": 70.695,
    "spk": "N"
   },
   {
    "text": "nineteen",
-   "start": 70.686,
-   "end": 71.129,
+   "start": 70.695,
+   "end": 70.895,
    "spk": "N"
   },
   {
    "text": "seventy-four.",
-   "start": 71.129,
+   "start": 70.895,
    "end": 71.794,
    "spk": "N"
   },
   {
    "text": "Double",
    "start": 71.994,
-   "end": 72.441,
+   "end": 72.234,
    "spk": "G"
   },
   {
    "text": "mog!",
-   "start": 72.441,
+   "start": 72.234,
    "end": 72.777,
    "spk": "G"
   },
   {
    "text": "I",
    "start": 73.077,
-   "end": 73.269,
+   "end": 73.297,
    "spk": "D"
   },
   {
    "text": "invented",
-   "start": 73.269,
-   "end": 73.909,
+   "start": 73.297,
+   "end": 73.737,
    "spk": "D"
   },
   {
    "text": "this,",
-   "start": 73.909,
-   "end": 74.356,
+   "start": 73.737,
+   "end": 74.257,
    "spk": "D"
   },
   {
    "text": "sweetie.",
-   "start": 74.356,
+   "start": 74.257,
    "end": 74.996,
    "spk": "D"
   },
   {
    "text": "And",
    "start": 76.096,
-   "end": 76.282,
+   "end": 76.216,
    "spk": "N"
   },
   {
    "text": "Wes",
-   "start": 76.282,
-   "end": 76.468,
+   "start": 76.216,
+   "end": 76.316,
    "spk": "N"
   },
   {
    "text": "laughed.",
-   "start": 76.468,
-   "end": 76.84,
+   "start": 76.316,
+   "end": 76.776,
    "spk": "N"
   },
   {
    "text": "Not",
-   "start": 76.84,
-   "end": 77.027,
+   "start": 76.776,
+   "end": 76.856,
    "spk": "N"
   },
   {
    "text": "a",
-   "start": 77.027,
-   "end": 77.138,
+   "start": 76.856,
+   "end": 76.936,
    "spk": "N"
   },
   {
    "text": "pose.",
-   "start": 77.138,
-   "end": 77.399,
+   "start": 76.936,
+   "end": 77.356,
    "spk": "N"
   },
   {
    "text": "A",
-   "start": 77.399,
-   "end": 77.511,
+   "start": 77.356,
+   "end": 77.416,
    "spk": "N"
   },
   {
    "text": "real",
-   "start": 77.511,
-   "end": 77.734,
+   "start": 77.416,
+   "end": 77.596,
    "spk": "N"
   },
   {
    "text": "laugh.",
-   "start": 77.734,
+   "start": 77.596,
    "end": 78.032,
    "spk": "N"
   },
   {
    "text": "Wait.",
    "start": 78.332,
-   "end": 78.799,
+   "end": 78.952,
    "spk": "T"
   },
   {
    "text": "Is",
-   "start": 78.799,
-   "end": 79.066,
+   "start": 78.952,
+   "end": 79.012,
    "spk": "T"
   },
   {
    "text": "he\u2026",
-   "start": 79.066,
-   "end": 79.4,
+   "start": 79.012,
+   "end": 79.412,
    "spk": "T"
   },
   {
    "text": "aura",
-   "start": 79.4,
-   "end": 79.8,
+   "start": 79.412,
+   "end": 79.632,
    "spk": "T"
   },
   {
    "text": "farming?",
-   "start": 79.8,
+   "start": 79.632,
    "end": 80.468,
    "spk": "T"
   },
   {
    "text": "Aura",
    "start": 80.718,
-   "end": 80.987,
+   "end": 80.918,
    "spk": "G"
   },
   {
    "text": "level:",
-   "start": 80.987,
-   "end": 81.346,
+   "start": 80.918,
+   "end": 81.138,
    "spk": "G"
   },
   {
    "text": "infinite!",
-   "start": 81.346,
+   "start": 81.138,
    "end": 81.839,
    "spk": "G"
   },
   {
    "text": "Turns",
    "start": 82.539,
-   "end": 82.765,
+   "end": 82.679,
    "spk": "N"
   },
   {
    "text": "out",
-   "start": 82.765,
-   "end": 82.926,
+   "start": 82.679,
+   "end": 82.899,
    "spk": "N"
   },
   {
    "text": "you",
-   "start": 82.926,
-   "end": 83.087,
+   "start": 82.899,
+   "end": 83.039,
    "spk": "N"
   },
   {
    "text": "can't",
-   "start": 83.087,
-   "end": 83.313,
+   "start": 83.039,
+   "end": 83.279,
    "spk": "N"
   },
   {
    "text": "mog",
-   "start": 83.313,
-   "end": 83.474,
+   "start": 83.279,
+   "end": 83.479,
    "spk": "N"
   },
   {
    "text": "someone",
-   "start": 83.474,
-   "end": 83.764,
+   "start": 83.479,
+   "end": 83.759,
    "spk": "N"
   },
   {
    "text": "who's",
-   "start": 83.764,
-   "end": 83.99,
+   "start": 83.759,
+   "end": 83.999,
    "spk": "N"
   },
   {
    "text": "having",
-   "start": 83.99,
-   "end": 84.248,
+   "start": 83.999,
+   "end": 84.119,
    "spk": "N"
   },
   {
    "text": "more",
-   "start": 84.248,
-   "end": 84.442,
+   "start": 84.119,
+   "end": 84.339,
    "spk": "N"
   },
   {
    "text": "fun",
-   "start": 84.442,
-   "end": 84.603,
+   "start": 84.339,
+   "end": 84.579,
    "spk": "N"
   },
   {
    "text": "than",
-   "start": 84.603,
-   "end": 84.796,
+   "start": 84.579,
+   "end": 84.759,
    "spk": "N"
   },
   {
    "text": "you.",
-   "start": 84.796,
+   "start": 84.759,
    "end": 84.99,
    "spk": "N"
   },
   {
    "text": "Then",
    "start": 85.69,
-   "end": 85.947,
+   "end": 85.87,
    "spk": "N"
   },
   {
    "text": "Biscuit",
-   "start": 85.947,
-   "end": 86.333,
+   "start": 85.87,
+   "end": 86.27,
    "spk": "N"
   },
   {
    "text": "walked",
-   "start": 86.333,
-   "end": 86.676,
+   "start": 86.27,
+   "end": 86.47,
    "spk": "N"
   },
   {
    "text": "in.",
-   "start": 86.676,
+   "start": 86.47,
    "end": 86.891,
    "spk": "N"
   },
   {
    "text": "Okay.",
    "start": 88.091,
-   "end": 88.579,
+   "end": 88.711,
    "spk": "D"
   },
   {
    "text": "That's",
-   "start": 88.579,
-   "end": 89.137,
+   "start": 88.711,
+   "end": 89.011,
    "spk": "D"
   },
   {
    "text": "fair.",
-   "start": 89.137,
+   "start": 89.011,
    "end": 89.626,
    "spk": "D"
   },
   {
    "text": "Who",
    "start": 90.926,
-   "end": 91.118,
+   "end": 91.026,
    "spk": "N"
   },
   {
    "text": "mogs",
-   "start": 91.118,
-   "end": 91.349,
+   "start": 91.026,
+   "end": 91.466,
    "spk": "N"
   },
   {
    "text": "everyone",
-   "start": 91.349,
-   "end": 91.733,
+   "start": 91.466,
+   "end": 91.726,
    "spk": "N"
   },
   {
    "text": "in",
-   "start": 91.733,
-   "end": 91.887,
+   "start": 91.726,
+   "end": 91.906,
    "spk": "N"
   },
   {
    "text": "YOUR",
-   "start": 91.887,
-   "end": 92.118,
+   "start": 91.906,
+   "end": 91.966,
    "spk": "N"
   },
   {
    "text": "family?",
-   "start": 92.118,
+   "start": 91.966,
    "end": 92.464,
    "spk": "N"
   }
