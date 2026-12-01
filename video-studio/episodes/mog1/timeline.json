@@ -1823,8 +1823,8 @@
    "scene": 11,
    "text": "Thorne turned his head. His jaw cut the ribbon."
   },
-  "final": {
-   "file": "audio/final.wav",
+  "finalround": {
+   "file": "audio/finalround.wav",
    "start": 60.679,
    "dur": 1.506,
    "spk": "G",

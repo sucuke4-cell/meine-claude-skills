@@ -153,3 +153,21 @@ def phonk(d, bpm=128, root=49, seed=7, intensity=1.0):
         hat = lambda f: hp(_r(seed + 3).standard_normal(int(0.05 * SR)), 7000) * env(0.05, 0.001, 60)
         out += _seq(d, bpm * 2, [0, 0, 0, None, 0, 0, 0, 0], hat, 0.10 * intensity, 60, seed)
     return out
+
+
+# ---------- real tracks from video-studio/music/ (user downloads, free licence; see music/LIZENZEN.md) ----------
+# 2026-12-01: the user said the code-made "phonk" was not phonk → genre music comes from real tracks.
+_TRACKS = {}
+def music_track(name, d, offset=0.0, loop=True, fade=0.4):
+    """Return d seconds (48 kHz mono) of music/<name>.mp3 starting at `offset` s in the track; loops with a 1 s crossfade if too short.
+    Typical use in make_audio.py:  ph = music_track('pixabay_sub_clair_phonk_606923', D)  then  mix += ph * region(a, b) * 0.3"""
+    import os, subprocess
+    if name not in _TRACKS:
+        p = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'music', name + ('' if name.endswith('.mp3') else '.mp3'))
+        raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout
+        x = np.frombuffer(raw, dtype=np.float32).astype(np.float64); _TRACKS[name] = x / (np.abs(x).max() + 1e-9) * 0.9
+    x = _TRACKS[name]; n = int(d * SR); i0 = int(offset * SR) % len(x); cf = int(1.0 * SR)
+    out = x[i0:i0 + n].copy()
+    while loop and len(out) < n:   # append the track again with a 1 s equal-power crossfade
+        k = min(cf, len(out)); r = np.linspace(0, 1, k); out[-k:] = out[-k:] * np.sqrt(1 - r) + x[:k] * np.sqrt(r); out = np.concatenate([out, x[k:]])
+    out = np.pad(out[:n], (0, max(0, n - len(out)))); f = int(fade * SR); out[:f] *= np.linspace(0, 1, f); return out

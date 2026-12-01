@@ -1,4 +1,4 @@
-"""mog1 soundtrack: own phonk-style beat for every mog battle (foley.phonk, no samples, no songs), playful bed for Wes's training,
+"""mog1 soundtrack v2 (2026-12-01): REAL phonk (Pixabay, sub_clair) for every mog battle and the comedy track (ikoliks_aj) for training + ending — the user said the earlier code-made phonk was not phonk.
 a deep "boom" on every MOGGED, crowd gasps/cheers at the Mog-Off, record scratch + silence when Nana walks in, warm ending.
 Rules: SFX on visible actions, variants for repeats, bed ~11 dB under the voice (mixdown), ambience low, silence after punchlines
 (storytime-comedy: the cat line and "Okay. That's fair." get quiet room)."""
@@ -26,17 +26,17 @@ def scratch(at, g=0.08):         # record scratch (noise band, back-and-forth pi
     for k in range(0, len(x), 480): y[k:k + 480] = bp(x[k:k + 480], max(200, f[k] * 0.7), min(9000, f[k] * 1.6)) if len(x[k:k + 480]) > 30 else 0
     add(y * np.exp(-t_ * 2.0), at, g)
 # ---------- music ----------
-ph = phonk(D, bpm=128, root=49, intensity=0.5); ph_hot = phonk(D, bpm=128, root=49, intensity=1.0)
-pl = key(playful(D, seed=3), 2)[:n]
-quiet_cat = region(ve("cat") - 0.05, vs("mogoff") - 0.1)                 # silence on Wes's face after "his own cat"
-mix += ph[:n] * np.clip(region(0, vs("wes") - 0.1), 0, 1) * 0.30
-mix += pl * np.clip(region(vs("wes") - 0.1, ve("cat")) + region(vs("looks") - 0.1, vs("height") - 0.1), 0, 1) * 0.22
-mix += ph[:n] * np.clip(region(vs("mogoff") - 0.1, vs("looks") - 0.1) + region(vs("height") - 0.1, vs("final") - 0.1), 0, 1) * 0.28
+# v2 (2026-12-01): the user said the code-made phonk "was definitely not phonk" → real tracks from music/ (Pixabay, see LIZENZEN.md):
+#   real phonk (sub_clair) for every mog battle, the comedy track (ikoliks_aj) for Wes's training and the ending.
+ph = music_track('pixabay_sub_clair_phonk_606923', D)              # track time = video time (it "keeps playing" under the cuts)
+co = music_track('pixabay_ikoliks_aj_comedy_638517', D, offset=4.7)  # skip its quiet intro
+mix += ph * np.clip(region(0, vs("wes") - 0.1), 0, 1) * 0.30
+mix += co * np.clip(region(vs("wes") - 0.1, ve("cat")) + region(vs("looks") - 0.1, vs("height") - 0.1), 0, 1) * 0.42
+mix += ph * np.clip(region(vs("mogoff") - 0.1, vs("looks") - 0.1) + region(vs("height") - 0.1, vs("finalround") - 0.1), 0, 1) * 0.26
 louder = np.clip((np.arange(n) / SR - vs("stared")) / 2.2, 0, 1)                # "The music got louder."
-mix += ph_hot[:n] * np.clip(region(vs("final") - 0.1, vs("excuse") - 0.25), 0, 1) * (0.32 + 0.38 * louder)
-mix += ph_hot[:n] * np.clip(region(vs("nana") + 1.0, vs("laughed") - 0.1), 0, 1) * 0.3   # Nana gets her own entrance beat
-mix += render_music([(0, "silence"), (vs("laughed") - 0.1, "warm"), (vs("biscuit") - 0.15, "silence"), (vs("question") - 0.1, "hope")], D) * 0.14
-mix += pl * np.clip(region(vs("fun") - 0.1, vs("biscuit") - 0.15), 0, 1) * 0.16
+mix += ph * np.clip(region(vs("finalround") - 0.1, vs("excuse") - 0.25), 0, 1) * (0.30 + 0.42 * louder)
+mix += ph * np.clip(region(vs("nana") + 1.0, vs("laughed") - 0.1), 0, 1) * 0.30   # Nana gets her own entrance beat
+mix += co * np.clip(region(vs("laughed") - 0.1, vs("biscuit") - 0.15) + region(vs("question") - 0.1, D), 0, 1) * 0.40
 # ---------- beds ----------
 outside = np.clip(region(0, vs("cat") - 0.12) + region(vs("mogoff") - 0.1, vs("looks") - 0.1) + region(vs("height") - 0.1, D), 0, 1)
 mix += crowd(D, 'happy', seed=3)[:n] * outside * 0.022

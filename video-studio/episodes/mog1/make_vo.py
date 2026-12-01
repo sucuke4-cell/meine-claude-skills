@@ -43,7 +43,7 @@ SCENES = [
           (0.2,"N","pillows","Wes stuffed four pillows in his hoodie. The pillows did not survive.")],0.7),
  (11, 0, [(0.1,"G","jaw","Round three: jawline!","excited"),
           (0.2,"N","ribbon","Thorne turned his head. His jaw cut the ribbon.")],0.9),
- (12, 0, [(0.1,"G","final","Final round! Wes versus Thorne!","excited"),
+ (12, 0, [(0.1,"G","finalround","Final round! Wes versus Thorne!","excited"),
           (0.2,"N","stared","They stared. The music got louder. Somebody in the back fainted.")],0.8),
  (13, 0, [(0.1,"D","excuse","Excuse me, boys."),
           (0.3,"N","nana","Nana Dot. Seventy-eight years old. Sunglasses from nineteen seventy-four."),

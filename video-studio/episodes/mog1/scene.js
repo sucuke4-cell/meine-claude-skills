@@ -122,7 +122,7 @@ const HL = roleHL({ gold: /wes|nana|aura|infinite/i, key: /mog|mogging|looksmaxx
 const cut = cuts(stage.renderer.domElement, [['whip', 1.4], ['whip', vs('pizza') - 0.08], ['whip', vs('pizza') + 1.55, { dir: -1 }], ['whip', vs('mayor') - 0.1], ['swipe', vs('wes') - 0.1, { color: '#ffd24a' }],
   ['whip', vs('lost') - 0.08], ['whip', vs('lost') + 1.05, { dir: -1 }], ['dip', vs('cat') - 0.12, { half: 0.12 }], ['flash', vs('mogoff') - 0.08, { half: 0.12 }], ['zoomBlur', vs('thorne') - 0.06], ['zoomBlur', vs('next') - 0.06],
   ['swipe', vs('looks') - 0.1, { color: '#7dffa8' }], ['whip', vs('hunter') - 0.08], ['whip', vs('lifts') - 0.08], ['whip', vs('neck') - 0.08], ['dip', vs('over') - 0.15, { half: 0.18 }],
-  ['flash', vs('height') - 0.08, { half: 0.12 }], ['whip', vs('frame') - 0.08], ['whip', vs('jaw') - 0.08], ['flash', vs('final') - 0.08, { half: 0.12 }], ['whip', vs('excuse') - 0.1],
+  ['flash', vs('height') - 0.08, { half: 0.12 }], ['whip', vs('frame') - 0.08], ['whip', vs('jaw') - 0.08], ['flash', vs('finalround') - 0.08, { half: 0.12 }], ['whip', vs('excuse') - 0.1],
   ['zoomBlur', vs('nana') - 0.06], ['zoomBlur', vs('laughed') - 0.06], ['whip', vs('farming') - 0.08], ['swipe', vs('fun') - 0.1, { color: '#ffd24a' }], ['dip', vs('biscuit') - 0.15, { half: 0.15 }], ['zoomBlur', vs('fair') - 0.25]]);
 // ================= helpers =================
 const face = (av, up = 0.55, down = 0.9) => [headP(av).add(v3(0, up * av.scale.x / 0.4, 0)), headP(av).add(v3(0, -down * av.scale.x / 0.4, 0))];
@@ -263,11 +263,11 @@ window.renderAt = function (t) {
       break; }
     case 12: { // FINAL: Wes vs Thorne, side by side, slow dramatic push-in, phonk gets louder, somebody in the back faints
       put(wes, -0.8, SZ + 0.8, 0.08, SY); put(thorne, 0.8, SZ + 0.8, -0.08, SY); act(wes, 'determined', mix(bodyLife(t, 4, { calm: 0.9 }), MOG(1)), 0.3); act(thorne, 'smug', mix(bodyLife(t, 8, { calm: 0.9 }), MOG(1)), 0.3);
-      const faintT = vs('stared') + 2.0; crowdAt(t, 0, faintT); put(greg, -4.4, SZ + 0.4, 0.4, SY); act(greg, 'beam', mix(talkBeats(t, VO.final), { armRx: -2.6, armRz: -0.4 }), 0.6);
+      const faintT = vs('stared') + 2.0; crowdAt(t, 0, faintT); put(greg, -4.4, SZ + 0.4, 0.4, SY); act(greg, 'beam', mix(talkBeats(t, VO.finalround), { armRx: -2.6, armRz: -0.4 }), 0.6);
       if (t < vs('stared') - 0.08) C = frameOn([...pts(greg, wes, thorne)], { dir: 0.0, elev: 0.08, fov: 46, pad: 1.1 });
       else if (t < faintT - 0.05) { C = mogShot([wes, thorne], t, vs('stared'), faintT, { fov: 40, zoom: 9 }); shake = v3(Math.sin(t * 23), Math.cos(t * 19), 0).multiplyScalar(0.006 * clamp((t - vs('stared')) / 2)); }
       else { C = { cam: v3(2.1, SY + 2.3, SZ + 1.2), look: v3(4.8, 0.45, -0.9), fov: 54, raw: true }; T.S('faint', '*faints*', null, faintT + 0.1, { x: 540, y: 470, dur: 1.2, size: 72, color: '#bfe4ff', anim: 'auto' }); }
-      T.S('vs', 'WES  VS  THORNE', null, vs('final') + 0.6, { x: 540, y: 420, dur: 1.0, size: 76, color: '#ffd24a', anim: 'auto' });
+      T.S('vs', 'WES  VS  THORNE', null, vs('finalround') + 0.6, { x: 540, y: 420, dur: 1.0, size: 76, color: '#ffd24a', anim: 'auto' });
       break; }
     case 13: { // "Excuse me, boys." Nana walks BETWEEN them → sepia flash "1974" → DOUBLE MOG (anime impact, the one big hit) → "I invented this, sweetie."
       const walkU = clamp((t - (vs('excuse') - 0.6)) / 1.8); put(wes, -1.0, SZ + 0.8, 0.08, SY); put(thorne, 1.0, SZ + 0.8, -0.08, SY); put(nana, lerp(-5.2, 0, E.out(walkU)), SZ + 1.0, walkU < 1 ? Math.PI / 2 : 0, SY);
