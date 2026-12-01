@@ -76,3 +76,8 @@
 - Code + Regeln: Skill `rook-2d-studio`, Ordner `video-studio/rook2d/` (engine.js, rigs2.js, audio_kit.py, story_check.py, tts.py, render.cjs, parts.py, clips.py; Folge in `episodes/rook01_subway/`). Fertige MP4s sind NICHT im Repo (zu groß, gitignored) – der Nutzer hat sie auf dem Handy.
 - Feedback des Nutzers zu v1 (alles im Skill umgesetzt): Rook muss beim Laufen seitlich / beim Klettern von hinten zu sehen sein; Wasser-Geräusche zu laut; Tage dürfen nie ohne Grund springen (Montagen, Countdown, Pebble rennt → Rook folgt sofort).
 - Als Nächstes: Folge 2 planen (neuer Ort, z. B. Bunker / eingefrorenes Einkaufszentrum; Rook + Pebble bleiben). Vorher: Humor-Frage stellen, Plan vorstellen, Stimme bleibt bm_lewis 0.88.
+
+## 2026-12-01 – Rook Survives, Folge 2 (neue Sitzung)
+- Repo angehängt, Memory + Tagebuch + Entscheidungen + Skill rook-2d-studio gelesen, Kokoro-Modell neu geladen.
+- 3 Ort-Ideen für Folge 2 gezeigt (1. eingefrorenes Einkaufszentrum im Schneesturm, 2. versiegelter Bunker mit Luftfilter-Countdown, 3. Hochhaus in einer überfluteten Stadt). Serienfaden: der unbekannte Zettel-Schreiber aus Folge 1 hinterlässt auch hier Spuren.
+- Gefragt: welcher Ort, Humor (nein / ein bisschen / viel), Plan ok? → Antwort abwarten, erst dann bauen.
