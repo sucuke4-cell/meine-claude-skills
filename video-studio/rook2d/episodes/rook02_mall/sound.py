@@ -79,6 +79,6 @@ t=S0(s)+1
 while t<SE(s): m.chirp(t,0.025); t+=1.7
 for k in range(7): m.add('SFX',L(s,1)+0.2+k*LD(s,1)/7.5,m.piano(1318.5,0.6,1),0.03)
 m.MUS*=0.55; m.SFX*=0.8  # quieter at the source (guard should rarely act)
-fixes=finalize(m,os.path.join(EP,'narration.wav'),os.path.join(EP,'mix.wav'))
+fixes=finalize(m,os.path.join(EP,'narration.wav'),os.path.join(EP,'mix.wav'),limit_db=-9.0)
 import numpy as np;print('auto-fixed windows:',len(fixes),'median dB',np.median([d for _,d in fixes]) if fixes else 0); scen=lambda t:next((x['id'] for x in TL['scenes'] if x['start']<=t<x['end']),'end')
 from collections import Counter; print(Counter(scen(t) for t,_ in fixes).most_common())

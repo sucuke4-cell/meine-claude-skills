@@ -81,6 +81,8 @@ The user: "it's a survival account – he must really SURVIVE. Until now the day
   - Sound: when the level guard fixes > ~100 windows, the music is too loud at the source → scale MUS/SFX down in sound.py (ep.2: MUS ×0.55 brought 180 → 79 fixes).
   - TikTok parts: balance the lengths (ep.2: 4:12 / 4:15 / 2:08) by picking question cliffhangers, not just the biggest twist (that would make part 1 = 5:36).
   - **Parallel render crash went unnoticed:** a shot function returned `undefined` exactly at a line change (camFor passes the full previous-line duration / a slightly negative time) → one Chromium crashed, the joined video was 1 min short. Fixes: clamp every sub-shot index; engine falls back to a wide shot and logs it in QA; `stills` now also runs every line change (−0.2/−0.05/+0.05 s); render_par.sh stops if any part is missing. ALWAYS compare the final length with timeline.json total + 2 s.
+  - background_check.py on the final video (cards excluded): ep.2 had 16 % flat seconds, mostly the dark cinema and close-ups on plain walls → night interiors need painted detail (panels, frost, sconces, seat lights) + a soft fill cut (L ≥ 0.2), plain walls get posters/racks. Check it with test frames before the full render.
+  - Voice margin: use `finalize(..., limit_db=-9)` → 95 % of speech ≥ 8 dB over music/SFX (with -6 only ~6 dB).
   - Survival tips must be correct AND safe; state the danger (CO, never rub frostbite, eating snow cools you) and add "In a real emergency, call your local emergency number" to the description.
 
 
