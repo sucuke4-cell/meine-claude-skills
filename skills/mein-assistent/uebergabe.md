@@ -102,3 +102,4 @@
 - Plan: `video-studio/episodes/scam1/PLAN.md` — Scammer „Steve“ (Raju) ruft die falsche Oma an und verliert; Witz über die Masche, nicht über Inder; echter Schutz-Tipp am Ende. Wartet auf OK + Stimmwahl.
 - 2026-12-01: Nutzer: Akzent in den 6 Proben zu schwach („viel mehr“). Neue Proben (Englisch): „Stark“ = englische Laute mit indischen Lauten getauscht (t/d → ʈ/ɖ, r → ɾ, v/w → ʋ, ð → d, əʊ → oː, eɪ → eː; Kokoro is_phonemes), „Sehr stark“ = englischer Text in Hindi-Schrift (Devanagari), gelesen von der Hindi-Stimme (lang 'hi'). Proben: hm_omega, hm_psi, hf_alpha. Wahl offen.
 - 2026-12-01: Stimme gewählt: Stark 1 (hm_omega). human-speak erlaubt. Plan v2 mit mehr indischem Flair geschrieben (PLAN.md), zeigt dem Nutzer, wartet auf OK.
+- 2026-12-01: Nutzer: Phonk in mog1 war kein echter Phonk → Regel im Skill music-library. Musik für scam1: Vorschlag echte freie Tracks (Nutzer lädt bei Pixabay Music herunter) statt Code-Musik. Wartet auf Antwort.

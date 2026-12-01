@@ -5,6 +5,9 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-01 – Selbstgebauter „Phonk“ aus mog1 klingt nicht nach Phonk**
+- Nutzer: „das war auf jeden Fall kein Phonk“. Folge: Genre-Musik (Phonk, Bollywood …) nicht mehr nur aus Code behaupten; besser echte freie Tracks (Pixabay Music / YouTube Audio Library, vom Nutzer heruntergeladen – Pixabay blockt Downloads aus der Cloud) oder TikTok-Sound beim Hochladen. Regel im Skill music-library. Offen: ja (Musik-Weg für scam1).
+
 **2026-12-01 – scam1: Stimme „Stark 1“, human-speak erlaubt, mehr indische Kultur – aber Pointen auf die Masche**
 - Nutzer: Stimme „Stark 1“ (hm_omega, englische Laute mit indischen Lauten getauscht), human-speak ja; Kultur darf Witz sein, „Hauptsache es kommt gut an“.
 - Claude: viel indisches Flair mit Herz (Chai-Verkäufer, Mama am Telefon, Cricket, Bollywood-Finale), Pointen aber über die Betrugsmasche und den Scammer – nicht „Inder scammen“ (Hass-Regeln von TikTok/YouTube, Reichweite). Plan v2: episodes/scam1/PLAN.md. Offen: ja (Plan-Freigabe).
