@@ -67,3 +67,4 @@
 - 2026-12-01: TikTok-Clips (Hochformat, 51–60 s) aus allen 3 Videos gemacht und geschickt; Werkzeug make_vertical.py im tech-kanal-Repo; auch im Branch videos.
 - 2026-12-01: Nutzer will die ganzen Videos auf TikTok → jedes Video in 3 Teile (Hochformat, 2–3 min, 'PART 1/3') geschnitten, 9 Clips + TikTok-Texte geschickt; Branch videos/tiktok-parts.
 - 2026-12-01: Nutzer: TikTok bleibt bei 3 Teilen (4-Teile-Schnitt abgebrochen).
+- 2026-12-01: TikTok-Cover (Hochformat) für alle 9 Teile gemacht und geschickt.
