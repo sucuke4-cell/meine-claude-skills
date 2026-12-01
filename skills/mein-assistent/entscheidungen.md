@@ -5,6 +5,13 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-01 – huashu-art-motion (alchaincyf) geprüft: nicht installieren, Teile als Ideen-Quelle**
+- Was: Skill (MIT, 74 MB, fast nur Chinesisch, aktiv bis 28.11.2026) für „Kunststile, die sich bewegen“: 36 Kunststil-Rezepte mit Code (Höhle, Ägypten, Van Gogh, Monet, Pixel, Tusche …), 9 Erklärvideo-Grammatiken (u. a. „Storytime“ mit gemessenen Schnittlängen), Werkzeuge: breakdown.py (Referenzvideo zerlegen: Schnitte, Takt, Bewegungskarte), film_gate.py (erkennt Diashow-Schnitte und leere Mitte), qa.py, Musik aus Code.
+- Gut: echte Messwerte (Storytime-Kanäle: Schnitt alle ~2,4 s, 70 % stehende Bilder, Witz = Schnitt auf Reaktions-Großaufnahme + kurze Pause), Prüfwerkzeuge, gemeinfreie Gemälde (Met Open Access, CC0).
+- Schlecht: viele Stile kopieren lebende Künstler/Marken (Ghibli, Shinkai, Kusama, Rick & Morty, Kirby, Super-Mario-Demo, Kurzgesagt/Vox) → widerspricht unserer Regel „nie fremde Creator kopieren“; Figuren über bezahltes gpt-image; eigene Engine; Chinesisch.
+- Empfehlung Claude: nicht installieren; übernehmen: Storytime-Regeln + Messwerte, „Diashow-/leere-Mitte“-Check, Zerlege-Idee für Referenzvideos, und nur gemeinfreie Malstile (alte Meister) als Traum-/Rückblick-Look.
+- Offen: ja (Nutzer entscheidet).
+
 **2026-12-01 – video-shotcraft (Vincentwei1021) geprüft: nicht installieren, aber gute Ideen-Quelle**
 - Was: Skill für Claude Code/Codex, macht PRODUKT-Werbefilme für Webseiten/Apps mit Remotion (React): 124 „Shot-Rezeptkarten“ (150 Effekte mit genauen Werten), Vorlage „Ink Press“, Beat-Sync, Soundsuche (Freesound), Export nach CapCut/JianYing, Auto-Upload über Upload-Post. Apache-2.0, sehr aktiv (letzte Änderung 29.11.2026), 57 MB, Anleitungen fast nur Chinesisch.
 - Gut: sehr genaue Bewegungs-Rezepte (z. B. Treffer-Effekte mit Freeze-Frames, Anime-Impact-Frames, fliegende Wörter, Spotlight, Glitch, Countdown), Bild-für-Bild-Prüfung, Sounddesign-Regeln.
