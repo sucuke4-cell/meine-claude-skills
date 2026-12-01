@@ -1,0 +1,2052 @@
+{
+ "scenes": [
+  {
+   "id": 1,
+   "start": 0.0,
+   "end": 6.093
+  },
+  {
+   "id": 2,
+   "start": 6.093,
+   "end": 10.205
+  },
+  {
+   "id": 3,
+   "start": 10.205,
+   "end": 18.001
+  },
+  {
+   "id": 4,
+   "start": 18.001,
+   "end": 22.151
+  },
+  {
+   "id": 5,
+   "start": 22.151,
+   "end": 33.33
+  },
+  {
+   "id": 6,
+   "start": 33.33,
+   "end": 45.301
+  },
+  {
+   "id": 7,
+   "start": 45.301,
+   "end": 51.774
+  },
+  {
+   "id": 8,
+   "start": 51.774,
+   "end": 56.739
+  },
+  {
+   "id": 9,
+   "start": 56.739,
+   "end": 65.806
+  },
+  {
+   "id": 10,
+   "start": 65.806,
+   "end": 71.437
+  },
+  {
+   "id": 11,
+   "start": 71.437,
+   "end": 81.024
+  },
+  {
+   "id": 12,
+   "start": 81.024,
+   "end": 90.429
+  },
+  {
+   "id": 13,
+   "start": 90.429,
+   "end": 99.391
+  },
+  {
+   "id": 14,
+   "start": 99.391,
+   "end": 105.515
+  },
+  {
+   "id": 15,
+   "start": 105.515,
+   "end": 111.747
+  }
+ ],
+ "captions": [
+  {
+   "text": "Hello",
+   "start": 0.05,
+   "end": 0.23,
+   "spk": "R"
+  },
+  {
+   "text": "madam,",
+   "start": 0.23,
+   "end": 1.01,
+   "spk": "R"
+  },
+  {
+   "text": "this",
+   "start": 1.01,
+   "end": 1.17,
+   "spk": "R"
+  },
+  {
+   "text": "is",
+   "start": 1.17,
+   "end": 1.37,
+   "spk": "R"
+  },
+  {
+   "text": "Steve",
+   "start": 1.37,
+   "end": 1.69,
+   "spk": "R"
+  },
+  {
+   "text": "from",
+   "start": 1.69,
+   "end": 1.93,
+   "spk": "R"
+  },
+  {
+   "text": "Microsoft.",
+   "start": 1.93,
+   "end": 2.677,
+   "spk": "R"
+  },
+  {
+   "text": "Steve!",
+   "start": 2.877,
+   "end": 3.557,
+   "spk": "M"
+  },
+  {
+   "text": "Finally!",
+   "start": 3.557,
+   "end": 4.177,
+   "spk": "M"
+  },
+  {
+   "text": "Nobody",
+   "start": 4.177,
+   "end": 4.377,
+   "spk": "M"
+  },
+  {
+   "text": "calls",
+   "start": 4.377,
+   "end": 4.697,
+   "spk": "M"
+  },
+  {
+   "text": "me",
+   "start": 4.697,
+   "end": 4.957,
+   "spk": "M"
+  },
+  {
+   "text": "anymore.",
+   "start": 4.957,
+   "end": 5.693,
+   "spk": "M"
+  },
+  {
+   "text": "In",
+   "start": 6.193,
+   "end": 6.293,
+   "spk": "N"
+  },
+  {
+   "text": "this",
+   "start": 6.293,
+   "end": 6.433,
+   "spk": "N"
+  },
+  {
+   "text": "office,",
+   "start": 6.433,
+   "end": 6.833,
+   "spk": "N"
+  },
+  {
+   "text": "everybody",
+   "start": 6.833,
+   "end": 7.073,
+   "spk": "N"
+  },
+  {
+   "text": "is",
+   "start": 7.073,
+   "end": 7.293,
+   "spk": "N"
+  },
+  {
+   "text": "called",
+   "start": 7.293,
+   "end": 7.473,
+   "spk": "N"
+  },
+  {
+   "text": "Steve.",
+   "start": 7.473,
+   "end": 8.233,
+   "spk": "N"
+  },
+  {
+   "text": "Raju",
+   "start": 8.233,
+   "end": 8.673,
+   "spk": "N"
+  },
+  {
+   "text": "is",
+   "start": 8.673,
+   "end": 8.733,
+   "spk": "N"
+  },
+  {
+   "text": "Steve",
+   "start": 8.733,
+   "end": 8.953,
+   "spk": "N"
+  },
+  {
+   "text": "number",
+   "start": 8.953,
+   "end": 9.173,
+   "spk": "N"
+  },
+  {
+   "text": "fourteen.",
+   "start": 9.173,
+   "end": 9.805,
+   "spk": "N"
+  },
+  {
+   "text": "Madam,",
+   "start": 10.305,
+   "end": 11.005,
+   "spk": "R"
+  },
+  {
+   "text": "your",
+   "start": 11.005,
+   "end": 11.085,
+   "spk": "R"
+  },
+  {
+   "text": "computer",
+   "start": 11.085,
+   "end": 11.605,
+   "spk": "R"
+  },
+  {
+   "text": "is",
+   "start": 11.605,
+   "end": 12.085,
+   "spk": "R"
+  },
+  {
+   "text": "having",
+   "start": 12.085,
+   "end": 12.325,
+   "spk": "R"
+  },
+  {
+   "text": "very",
+   "start": 12.325,
+   "end": 12.705,
+   "spk": "R"
+  },
+  {
+   "text": "big",
+   "start": 12.705,
+   "end": 12.985,
+   "spk": "R"
+  },
+  {
+   "text": "virus.",
+   "start": 12.985,
+   "end": 13.707,
+   "spk": "R"
+  },
+  {
+   "text": "I",
+   "start": 13.957,
+   "end": 14.117,
+   "spk": "M"
+  },
+  {
+   "text": "don't",
+   "start": 14.117,
+   "end": 14.377,
+   "spk": "M"
+  },
+  {
+   "text": "have",
+   "start": 14.377,
+   "end": 14.497,
+   "spk": "M"
+  },
+  {
+   "text": "a",
+   "start": 14.497,
+   "end": 14.577,
+   "spk": "M"
+  },
+  {
+   "text": "computer,",
+   "start": 14.577,
+   "end": 15.237,
+   "spk": "M"
+  },
+  {
+   "text": "dear.",
+   "start": 15.237,
+   "end": 15.697,
+   "spk": "M"
+  },
+  {
+   "text": "I",
+   "start": 15.697,
+   "end": 15.817,
+   "spk": "M"
+  },
+  {
+   "text": "have",
+   "start": 15.817,
+   "end": 16.017,
+   "spk": "M"
+  },
+  {
+   "text": "a",
+   "start": 16.017,
+   "end": 16.117,
+   "spk": "M"
+  },
+  {
+   "text": "toaster.",
+   "start": 16.117,
+   "end": 17.002,
+   "spk": "M"
+  },
+  {
+   "text": "Sir.",
+   "start": 18.101,
+   "end": 18.461,
+   "spk": "R"
+  },
+  {
+   "text": "She",
+   "start": 18.461,
+   "end": 18.561,
+   "spk": "R"
+  },
+  {
+   "text": "has",
+   "start": 18.561,
+   "end": 18.781,
+   "spk": "R"
+  },
+  {
+   "text": "a",
+   "start": 18.781,
+   "end": 18.841,
+   "spk": "R"
+  },
+  {
+   "text": "toaster.",
+   "start": 18.841,
+   "end": 19.595,
+   "spk": "R"
+  },
+  {
+   "text": "Then",
+   "start": 19.795,
+   "end": 20.075,
+   "spk": "B"
+  },
+  {
+   "text": "hack",
+   "start": 20.075,
+   "end": 20.455,
+   "spk": "B"
+  },
+  {
+   "text": "the",
+   "start": 20.455,
+   "end": 20.755,
+   "spk": "B"
+  },
+  {
+   "text": "toaster!",
+   "start": 20.755,
+   "end": 21.551,
+   "spk": "B"
+  },
+  {
+   "text": "Open",
+   "start": 22.251,
+   "end": 22.491,
+   "spk": "R"
+  },
+  {
+   "text": "the",
+   "start": 22.491,
+   "end": 22.711,
+   "spk": "R"
+  },
+  {
+   "text": "black",
+   "start": 22.711,
+   "end": 22.971,
+   "spk": "R"
+  },
+  {
+   "text": "box",
+   "start": 22.971,
+   "end": 23.351,
+   "spk": "R"
+  },
+  {
+   "text": "and",
+   "start": 23.351,
+   "end": 23.551,
+   "spk": "R"
+  },
+  {
+   "text": "type:",
+   "start": 23.551,
+   "end": 23.951,
+   "spk": "R"
+  },
+  {
+   "text": "event",
+   "start": 23.951,
+   "end": 24.451,
+   "spk": "R"
+  },
+  {
+   "text": "viewer.",
+   "start": 24.451,
+   "end": 25.171,
+   "spk": "R"
+  },
+  {
+   "text": "You",
+   "start": 25.171,
+   "end": 25.331,
+   "spk": "R"
+  },
+  {
+   "text": "see",
+   "start": 25.331,
+   "end": 25.571,
+   "spk": "R"
+  },
+  {
+   "text": "all",
+   "start": 25.571,
+   "end": 25.851,
+   "spk": "R"
+  },
+  {
+   "text": "the",
+   "start": 25.851,
+   "end": 26.031,
+   "spk": "R"
+  },
+  {
+   "text": "red",
+   "start": 26.031,
+   "end": 26.271,
+   "spk": "R"
+  },
+  {
+   "text": "errors?",
+   "start": 26.271,
+   "end": 26.887,
+   "spk": "R"
+  },
+  {
+   "text": "It",
+   "start": 27.187,
+   "end": 27.327,
+   "spk": "M"
+  },
+  {
+   "text": "says:",
+   "start": 27.327,
+   "end": 27.627,
+   "spk": "M"
+  },
+  {
+   "text": "scones.",
+   "start": 27.627,
+   "end": 28.467,
+   "spk": "M"
+  },
+  {
+   "text": "Two",
+   "start": 28.467,
+   "end": 28.587,
+   "spk": "M"
+  },
+  {
+   "text": "eggs.",
+   "start": 28.587,
+   "end": 29.207,
+   "spk": "M"
+  },
+  {
+   "text": "A",
+   "start": 29.207,
+   "end": 29.267,
+   "spk": "M"
+  },
+  {
+   "text": "pinch",
+   "start": 29.267,
+   "end": 29.447,
+   "spk": "M"
+  },
+  {
+   "text": "of",
+   "start": 29.447,
+   "end": 29.687,
+   "spk": "M"
+  },
+  {
+   "text": "salt.",
+   "start": 29.687,
+   "end": 30.404,
+   "spk": "M"
+  },
+  {
+   "text": "Madam.",
+   "start": 30.904,
+   "end": 31.604,
+   "spk": "R"
+  },
+  {
+   "text": "That",
+   "start": 31.604,
+   "end": 31.704,
+   "spk": "R"
+  },
+  {
+   "text": "is",
+   "start": 31.704,
+   "end": 31.984,
+   "spk": "R"
+  },
+  {
+   "text": "a",
+   "start": 31.984,
+   "end": 32.124,
+   "spk": "R"
+  },
+  {
+   "text": "recipe.",
+   "start": 32.124,
+   "end": 32.73,
+   "spk": "R"
+  },
+  {
+   "text": "Go",
+   "start": 33.43,
+   "end": 33.61,
+   "spk": "R"
+  },
+  {
+   "text": "to",
+   "start": 33.61,
+   "end": 33.79,
+   "spk": "R"
+  },
+  {
+   "text": "the",
+   "start": 33.79,
+   "end": 33.95,
+   "spk": "R"
+  },
+  {
+   "text": "shop.",
+   "start": 33.95,
+   "end": 34.61,
+   "spk": "R"
+  },
+  {
+   "text": "Buy",
+   "start": 34.61,
+   "end": 34.83,
+   "spk": "R"
+  },
+  {
+   "text": "five",
+   "start": 34.83,
+   "end": 35.17,
+   "spk": "R"
+  },
+  {
+   "text": "hundred",
+   "start": 35.17,
+   "end": 35.57,
+   "spk": "R"
+  },
+  {
+   "text": "dollars",
+   "start": 35.57,
+   "end": 36.03,
+   "spk": "R"
+  },
+  {
+   "text": "Google",
+   "start": 36.03,
+   "end": 36.43,
+   "spk": "R"
+  },
+  {
+   "text": "Play",
+   "start": 36.43,
+   "end": 36.77,
+   "spk": "R"
+  },
+  {
+   "text": "cards.",
+   "start": 36.77,
+   "end": 37.47,
+   "spk": "R"
+  },
+  {
+   "text": "And",
+   "start": 37.47,
+   "end": 37.73,
+   "spk": "R"
+  },
+  {
+   "text": "do",
+   "start": 37.73,
+   "end": 37.95,
+   "spk": "R"
+  },
+  {
+   "text": "not",
+   "start": 37.95,
+   "end": 38.13,
+   "spk": "R"
+  },
+  {
+   "text": "hang",
+   "start": 38.13,
+   "end": 38.43,
+   "spk": "R"
+  },
+  {
+   "text": "up",
+   "start": 38.43,
+   "end": 38.65,
+   "spk": "R"
+  },
+  {
+   "text": "the",
+   "start": 38.65,
+   "end": 38.81,
+   "spk": "R"
+  },
+  {
+   "text": "phone.",
+   "start": 38.81,
+   "end": 39.268,
+   "spk": "R"
+  },
+  {
+   "text": "Of",
+   "start": 39.468,
+   "end": 39.648,
+   "spk": "M"
+  },
+  {
+   "text": "course,",
+   "start": 39.648,
+   "end": 40.228,
+   "spk": "M"
+  },
+  {
+   "text": "dear.",
+   "start": 40.228,
+   "end": 40.568,
+   "spk": "M"
+  },
+  {
+   "text": "Let",
+   "start": 40.568,
+   "end": 40.648,
+   "spk": "M"
+  },
+  {
+   "text": "me",
+   "start": 40.648,
+   "end": 40.788,
+   "spk": "M"
+  },
+  {
+   "text": "just",
+   "start": 40.788,
+   "end": 41.028,
+   "spk": "M"
+  },
+  {
+   "text": "read",
+   "start": 41.028,
+   "end": 41.268,
+   "spk": "M"
+  },
+  {
+   "text": "the",
+   "start": 41.268,
+   "end": 41.428,
+   "spk": "M"
+  },
+  {
+   "text": "back",
+   "start": 41.428,
+   "end": 41.668,
+   "spk": "M"
+  },
+  {
+   "text": "first.",
+   "start": 41.668,
+   "end": 42.541,
+   "spk": "M"
+  },
+  {
+   "text": "She",
+   "start": 42.741,
+   "end": 42.861,
+   "spk": "N"
+  },
+  {
+   "text": "read",
+   "start": 42.861,
+   "end": 43.001,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 43.001,
+   "end": 43.101,
+   "spk": "N"
+  },
+  {
+   "text": "back.",
+   "start": 43.101,
+   "end": 43.441,
+   "spk": "N"
+  },
+  {
+   "text": "All",
+   "start": 43.441,
+   "end": 43.561,
+   "spk": "N"
+  },
+  {
+   "text": "of",
+   "start": 43.561,
+   "end": 43.661,
+   "spk": "N"
+  },
+  {
+   "text": "it.",
+   "start": 43.661,
+   "end": 43.901,
+   "spk": "N"
+  },
+  {
+   "text": "Forty-seven",
+   "start": 43.901,
+   "end": 44.321,
+   "spk": "N"
+  },
+  {
+   "text": "minutes.",
+   "start": 44.321,
+   "end": 44.801,
+   "spk": "N"
+  },
+  {
+   "text": "Now",
+   "start": 45.401,
+   "end": 45.701,
+   "spk": "R"
+  },
+  {
+   "text": "read",
+   "start": 45.701,
+   "end": 46.061,
+   "spk": "R"
+  },
+  {
+   "text": "me",
+   "start": 46.061,
+   "end": 46.281,
+   "spk": "R"
+  },
+  {
+   "text": "the",
+   "start": 46.281,
+   "end": 46.501,
+   "spk": "R"
+  },
+  {
+   "text": "code.",
+   "start": 46.501,
+   "end": 46.915,
+   "spk": "R"
+  },
+  {
+   "text": "Seven!",
+   "start": 47.115,
+   "end": 47.335,
+   "spk": "P"
+  },
+  {
+   "text": "Three!",
+   "start": 47.335,
+   "end": 47.695,
+   "spk": "P"
+  },
+  {
+   "text": "Cracker!",
+   "start": 47.695,
+   "end": 47.935,
+   "spk": "P"
+  },
+  {
+   "text": "Seven!",
+   "start": 47.935,
+   "end": 48.421,
+   "spk": "P"
+  },
+  {
+   "text": "Madam,",
+   "start": 48.721,
+   "end": 49.381,
+   "spk": "R"
+  },
+  {
+   "text": "why",
+   "start": 49.381,
+   "end": 49.561,
+   "spk": "R"
+  },
+  {
+   "text": "is",
+   "start": 49.561,
+   "end": 49.781,
+   "spk": "R"
+  },
+  {
+   "text": "the",
+   "start": 49.781,
+   "end": 49.921,
+   "spk": "R"
+  },
+  {
+   "text": "code",
+   "start": 49.921,
+   "end": 50.201,
+   "spk": "R"
+  },
+  {
+   "text": "saying",
+   "start": 50.201,
+   "end": 50.481,
+   "spk": "R"
+  },
+  {
+   "text": "cracker?",
+   "start": 50.481,
+   "end": 51.174,
+   "spk": "R"
+  },
+  {
+   "text": "I'll",
+   "start": 51.874,
+   "end": 52.134,
+   "spk": "M"
+  },
+  {
+   "text": "send",
+   "start": 52.134,
+   "end": 52.454,
+   "spk": "M"
+  },
+  {
+   "text": "you",
+   "start": 52.454,
+   "end": 52.634,
+   "spk": "M"
+  },
+  {
+   "text": "a",
+   "start": 52.634,
+   "end": 52.754,
+   "spk": "M"
+  },
+  {
+   "text": "photo,",
+   "start": 52.754,
+   "end": 53.514,
+   "spk": "M"
+  },
+  {
+   "text": "dear.",
+   "start": 53.514,
+   "end": 54.178,
+   "spk": "M"
+  },
+  {
+   "text": "It",
+   "start": 54.579,
+   "end": 54.679,
+   "spk": "N"
+  },
+  {
+   "text": "was",
+   "start": 54.679,
+   "end": 54.839,
+   "spk": "N"
+  },
+  {
+   "text": "her",
+   "start": 54.839,
+   "end": 54.959,
+   "spk": "N"
+  },
+  {
+   "text": "birthday",
+   "start": 54.959,
+   "end": 55.219,
+   "spk": "N"
+  },
+  {
+   "text": "card.",
+   "start": 55.219,
+   "end": 55.739,
+   "spk": "N"
+  },
+  {
+   "text": "Okay.",
+   "start": 56.839,
+   "end": 57.239,
+   "spk": "R"
+  },
+  {
+   "text": "New",
+   "start": 57.239,
+   "end": 57.399,
+   "spk": "R"
+  },
+  {
+   "text": "plan.",
+   "start": 57.399,
+   "end": 58.039,
+   "spk": "R"
+  },
+  {
+   "text": "We",
+   "start": 58.039,
+   "end": 58.279,
+   "spk": "R"
+  },
+  {
+   "text": "sent",
+   "start": 58.279,
+   "end": 58.599,
+   "spk": "R"
+  },
+  {
+   "text": "you",
+   "start": 58.599,
+   "end": 58.799,
+   "spk": "R"
+  },
+  {
+   "text": "two",
+   "start": 58.799,
+   "end": 59.039,
+   "spk": "R"
+  },
+  {
+   "text": "hundred",
+   "start": 59.039,
+   "end": 59.419,
+   "spk": "R"
+  },
+  {
+   "text": "dollars",
+   "start": 59.419,
+   "end": 59.799,
+   "spk": "R"
+  },
+  {
+   "text": "refund.",
+   "start": 59.799,
+   "end": 60.459,
+   "spk": "R"
+  },
+  {
+   "text": "Twenty",
+   "start": 60.859,
+   "end": 61.219,
+   "spk": "R"
+  },
+  {
+   "text": "thousand?!",
+   "start": 61.219,
+   "end": 62.051,
+   "spk": "R"
+  },
+  {
+   "text": "Oh",
+   "start": 62.351,
+   "end": 62.571,
+   "spk": "M"
+  },
+  {
+   "text": "no,",
+   "start": 62.571,
+   "end": 63.011,
+   "spk": "M"
+  },
+  {
+   "text": "dear.",
+   "start": 63.011,
+   "end": 63.411,
+   "spk": "M"
+  },
+  {
+   "text": "Now",
+   "start": 63.411,
+   "end": 63.531,
+   "spk": "M"
+  },
+  {
+   "text": "I",
+   "start": 63.531,
+   "end": 63.771,
+   "spk": "M"
+  },
+  {
+   "text": "must",
+   "start": 63.771,
+   "end": 63.991,
+   "spk": "M"
+  },
+  {
+   "text": "refund",
+   "start": 63.991,
+   "end": 64.411,
+   "spk": "M"
+  },
+  {
+   "text": "YOU.",
+   "start": 64.411,
+   "end": 65.006,
+   "spk": "M"
+  },
+  {
+   "text": "Hour",
+   "start": 65.906,
+   "end": 66.126,
+   "spk": "N"
+  },
+  {
+   "text": "two.",
+   "start": 66.126,
+   "end": 66.659,
+   "spk": "N"
+  },
+  {
+   "text": "Chai!",
+   "start": 66.759,
+   "end": 67.159,
+   "spk": "C"
+  },
+  {
+   "text": "Chai!",
+   "start": 67.159,
+   "end": 67.578,
+   "spk": "C"
+  },
+  {
+   "text": "Cheers,",
+   "start": 67.878,
+   "end": 68.578,
+   "spk": "M"
+  },
+  {
+   "text": "Steve.",
+   "start": 68.578,
+   "end": 69.452,
+   "spk": "M"
+  },
+  {
+   "text": "\u2026Cheers.",
+   "start": 70.312,
+   "end": 70.837,
+   "spk": "R"
+  },
+  {
+   "text": "Hour",
+   "start": 71.537,
+   "end": 71.737,
+   "spk": "N"
+  },
+  {
+   "text": "three.",
+   "start": 71.737,
+   "end": 72.257,
+   "spk": "N"
+  },
+  {
+   "text": "His",
+   "start": 72.257,
+   "end": 72.317,
+   "spk": "N"
+  },
+  {
+   "text": "mum",
+   "start": 72.317,
+   "end": 72.477,
+   "spk": "N"
+  },
+  {
+   "text": "called.",
+   "start": 72.477,
+   "end": 72.994,
+   "spk": "N"
+  },
+  {
+   "text": "Beta,",
+   "start": 73.143,
+   "end": 73.663,
+   "spk": "U"
+  },
+  {
+   "text": "three",
+   "start": 73.663,
+   "end": 73.843,
+   "spk": "U"
+  },
+  {
+   "text": "hours",
+   "start": 73.843,
+   "end": 74.163,
+   "spk": "U"
+  },
+  {
+   "text": "on",
+   "start": 74.163,
+   "end": 74.523,
+   "spk": "U"
+  },
+  {
+   "text": "the",
+   "start": 74.523,
+   "end": 74.623,
+   "spk": "U"
+  },
+  {
+   "text": "phone",
+   "start": 74.623,
+   "end": 74.903,
+   "spk": "U"
+  },
+  {
+   "text": "with",
+   "start": 74.903,
+   "end": 75.103,
+   "spk": "U"
+  },
+  {
+   "text": "an",
+   "start": 75.103,
+   "end": 75.383,
+   "spk": "U"
+  },
+  {
+   "text": "old",
+   "start": 75.383,
+   "end": 75.643,
+   "spk": "U"
+  },
+  {
+   "text": "lady?",
+   "start": 75.643,
+   "end": 76.303,
+   "spk": "U"
+  },
+  {
+   "text": "Is",
+   "start": 76.303,
+   "end": 76.403,
+   "spk": "U"
+  },
+  {
+   "text": "she",
+   "start": 76.403,
+   "end": 76.543,
+   "spk": "U"
+  },
+  {
+   "text": "paying",
+   "start": 76.543,
+   "end": 76.783,
+   "spk": "U"
+  },
+  {
+   "text": "you?",
+   "start": 76.783,
+   "end": 77.137,
+   "spk": "U"
+  },
+  {
+   "text": "No,",
+   "start": 77.287,
+   "end": 77.647,
+   "spk": "R"
+  },
+  {
+   "text": "Mummy.",
+   "start": 77.647,
+   "end": 78.212,
+   "spk": "R"
+  },
+  {
+   "text": "Then",
+   "start": 78.362,
+   "end": 78.582,
+   "spk": "U"
+  },
+  {
+   "text": "marry",
+   "start": 78.582,
+   "end": 78.942,
+   "spk": "U"
+  },
+  {
+   "text": "her!",
+   "start": 78.942,
+   "end": 79.382,
+   "spk": "U"
+  },
+  {
+   "text": "And",
+   "start": 79.382,
+   "end": 79.622,
+   "spk": "U"
+  },
+  {
+   "text": "are",
+   "start": 79.622,
+   "end": 79.722,
+   "spk": "U"
+  },
+  {
+   "text": "you",
+   "start": 79.722,
+   "end": 79.862,
+   "spk": "U"
+  },
+  {
+   "text": "eating?",
+   "start": 79.862,
+   "end": 80.424,
+   "spk": "U"
+  },
+  {
+   "text": "Hour",
+   "start": 81.124,
+   "end": 81.324,
+   "spk": "N"
+  },
+  {
+   "text": "four.",
+   "start": 81.324,
+   "end": 81.847,
+   "spk": "N"
+  },
+  {
+   "text": "Give",
+   "start": 81.947,
+   "end": 82.227,
+   "spk": "B"
+  },
+  {
+   "text": "me",
+   "start": 82.227,
+   "end": 82.507,
+   "spk": "B"
+  },
+  {
+   "text": "that",
+   "start": 82.507,
+   "end": 82.767,
+   "spk": "B"
+  },
+  {
+   "text": "phone!",
+   "start": 82.767,
+   "end": 83.425,
+   "spk": "B"
+  },
+  {
+   "text": "Is",
+   "start": 83.725,
+   "end": 83.905,
+   "spk": "M"
+  },
+  {
+   "text": "this",
+   "start": 83.905,
+   "end": 84.105,
+   "spk": "M"
+  },
+  {
+   "text": "your",
+   "start": 84.105,
+   "end": 84.305,
+   "spk": "M"
+  },
+  {
+   "text": "manager?",
+   "start": 84.305,
+   "end": 85.025,
+   "spk": "M"
+  },
+  {
+   "text": "Young",
+   "start": 85.025,
+   "end": 85.185,
+   "spk": "M"
+  },
+  {
+   "text": "man.",
+   "start": 85.185,
+   "end": 85.805,
+   "spk": "M"
+  },
+  {
+   "text": "Sit.",
+   "start": 85.805,
+   "end": 86.145,
+   "spk": "M"
+  },
+  {
+   "text": "Down.",
+   "start": 86.145,
+   "end": 86.933,
+   "spk": "M"
+  },
+  {
+   "text": "He",
+   "start": 87.433,
+   "end": 87.533,
+   "spk": "N"
+  },
+  {
+   "text": "sat",
+   "start": 87.533,
+   "end": 87.713,
+   "spk": "N"
+  },
+  {
+   "text": "down.",
+   "start": 87.713,
+   "end": 88.293,
+   "spk": "N"
+  },
+  {
+   "text": "Somebody",
+   "start": 88.293,
+   "end": 88.573,
+   "spk": "N"
+  },
+  {
+   "text": "even",
+   "start": 88.573,
+   "end": 88.773,
+   "spk": "N"
+  },
+  {
+   "text": "paused",
+   "start": 88.773,
+   "end": 89.033,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 89.033,
+   "end": 89.233,
+   "spk": "N"
+  },
+  {
+   "text": "cricket.",
+   "start": 89.233,
+   "end": 89.629,
+   "spk": "N"
+  },
+  {
+   "text": "At",
+   "start": 90.529,
+   "end": 90.609,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 90.609,
+   "end": 90.709,
+   "spk": "N"
+  },
+  {
+   "text": "end",
+   "start": 90.709,
+   "end": 90.829,
+   "spk": "N"
+  },
+  {
+   "text": "of",
+   "start": 90.829,
+   "end": 90.929,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 90.929,
+   "end": 90.989,
+   "spk": "N"
+  },
+  {
+   "text": "call,",
+   "start": 90.989,
+   "end": 91.369,
+   "spk": "N"
+  },
+  {
+   "text": "Raju",
+   "start": 91.369,
+   "end": 91.669,
+   "spk": "N"
+  },
+  {
+   "text": "bought",
+   "start": 91.669,
+   "end": 91.829,
+   "spk": "N"
+  },
+  {
+   "text": "HER",
+   "start": 91.829,
+   "end": 91.909,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 91.909,
+   "end": 92.009,
+   "spk": "N"
+  },
+  {
+   "text": "gift",
+   "start": 92.009,
+   "end": 92.169,
+   "spk": "N"
+  },
+  {
+   "text": "card.",
+   "start": 92.169,
+   "end": 92.809,
+   "spk": "N"
+  },
+  {
+   "text": "For",
+   "start": 92.809,
+   "end": 92.969,
+   "spk": "N"
+  },
+  {
+   "text": "her",
+   "start": 92.969,
+   "end": 93.049,
+   "spk": "N"
+  },
+  {
+   "text": "grandson's",
+   "start": 93.049,
+   "end": 93.589,
+   "spk": "N"
+  },
+  {
+   "text": "birthday.",
+   "start": 93.589,
+   "end": 94.115,
+   "spk": "N"
+  },
+  {
+   "text": "You're",
+   "start": 94.414,
+   "end": 94.714,
+   "spk": "M"
+  },
+  {
+   "text": "a",
+   "start": 94.714,
+   "end": 94.814,
+   "spk": "M"
+  },
+  {
+   "text": "good",
+   "start": 94.814,
+   "end": 95.054,
+   "spk": "M"
+  },
+  {
+   "text": "boy,",
+   "start": 95.054,
+   "end": 95.574,
+   "spk": "M"
+  },
+  {
+   "text": "Steve.",
+   "start": 95.574,
+   "end": 96.537,
+   "spk": "M"
+  },
+  {
+   "text": "My",
+   "start": 96.838,
+   "end": 97.038,
+   "spk": "R"
+  },
+  {
+   "text": "name",
+   "start": 97.038,
+   "end": 97.358,
+   "spk": "R"
+  },
+  {
+   "text": "is",
+   "start": 97.358,
+   "end": 97.658,
+   "spk": "R"
+  },
+  {
+   "text": "Raju.",
+   "start": 97.658,
+   "end": 98.391,
+   "spk": "R"
+  },
+  {
+   "text": "Raju",
+   "start": 99.491,
+   "end": 99.551,
+   "spk": "N"
+  },
+  {
+   "text": "quit",
+   "start": 99.551,
+   "end": 99.611,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 99.611,
+   "end": 99.732,
+   "spk": "N"
+  },
+  {
+   "text": "next",
+   "start": 99.732,
+   "end": 100.012,
+   "spk": "N"
+  },
+  {
+   "text": "day.",
+   "start": 100.012,
+   "end": 100.291,
+   "spk": "N"
+  },
+  {
+   "text": "Now",
+   "start": 100.291,
+   "end": 100.771,
+   "spk": "N"
+  },
+  {
+   "text": "he",
+   "start": 100.771,
+   "end": 101.251,
+   "spk": "N"
+  },
+  {
+   "text": "runs",
+   "start": 101.251,
+   "end": 101.431,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 101.431,
+   "end": 101.571,
+   "spk": "N"
+  },
+  {
+   "text": "real",
+   "start": 101.571,
+   "end": 101.751,
+   "spk": "N"
+  },
+  {
+   "text": "help",
+   "start": 101.751,
+   "end": 101.991,
+   "spk": "N"
+  },
+  {
+   "text": "line.",
+   "start": 101.991,
+   "end": 102.511,
+   "spk": "N"
+  },
+  {
+   "text": "For",
+   "start": 102.511,
+   "end": 102.591,
+   "spk": "N"
+  },
+  {
+   "text": "grandmas.",
+   "start": 102.591,
+   "end": 103.315,
+   "spk": "N"
+  },
+  {
+   "text": "Real",
+   "start": 105.715,
+   "end": 105.915,
+   "spk": "N"
+  },
+  {
+   "text": "companies",
+   "start": 105.915,
+   "end": 106.275,
+   "spk": "N"
+  },
+  {
+   "text": "never",
+   "start": 106.275,
+   "end": 106.555,
+   "spk": "N"
+  },
+  {
+   "text": "ask",
+   "start": 106.555,
+   "end": 106.795,
+   "spk": "N"
+  },
+  {
+   "text": "for",
+   "start": 106.795,
+   "end": 106.935,
+   "spk": "N"
+  },
+  {
+   "text": "gift",
+   "start": 106.935,
+   "end": 107.075,
+   "spk": "N"
+  },
+  {
+   "text": "cards.",
+   "start": 107.075,
+   "end": 107.735,
+   "spk": "N"
+  },
+  {
+   "text": "Just",
+   "start": 107.735,
+   "end": 107.895,
+   "spk": "N"
+  },
+  {
+   "text": "hang",
+   "start": 107.895,
+   "end": 108.075,
+   "spk": "N"
+  },
+  {
+   "text": "up.",
+   "start": 108.075,
+   "end": 108.401,
+   "spk": "N"
+  },
+  {
+   "text": "What",
+   "start": 108.801,
+   "end": 108.961,
+   "spk": "N"
+  },
+  {
+   "text": "would",
+   "start": 108.961,
+   "end": 109.041,
+   "spk": "N"
+  },
+  {
+   "text": "YOU",
+   "start": 109.041,
+   "end": 109.141,
+   "spk": "N"
+  },
+  {
+   "text": "say",
+   "start": 109.141,
+   "end": 109.281,
+   "spk": "N"
+  },
+  {
+   "text": "to",
+   "start": 109.281,
+   "end": 109.401,
+   "spk": "N"
+  },
+  {
+   "text": "Steve?",
+   "start": 109.401,
+   "end": 109.948,
+   "spk": "N"
+  }
+ ],
+ "vo": {
+  "hello": {
+   "file": "audio/hello.wav",
+   "start": 0.05,
+   "dur": 2.627,
+   "spk": "R",
+   "scene": 1,
+   "text": "Hello madam, this is Steve from Microsoft."
+  },
+  "finally": {
+   "file": "audio/finally.wav",
+   "start": 2.877,
+   "dur": 2.816,
+   "spk": "M",
+   "scene": 1,
+   "text": "Steve! Finally! Nobody calls me anymore."
+  },
+  "office": {
+   "file": "audio/office.wav",
+   "start": 6.193,
+   "dur": 3.612,
+   "spk": "N",
+   "scene": 2,
+   "text": "In this office, everybody is called Steve. Raju is Steve number fourteen."
+  },
+  "virus": {
+   "file": "audio/virus.wav",
+   "start": 10.305,
+   "dur": 3.402,
+   "spk": "R",
+   "scene": 3,
+   "text": "Madam, your computer is having very big virus."
+  },
+  "toaster": {
+   "file": "audio/toaster.wav",
+   "start": 13.957,
+   "dur": 3.045,
+   "spk": "M",
+   "scene": 3,
+   "text": "I don't have a computer, dear. I have a toaster."
+  },
+  "sir": {
+   "file": "audio/sir.wav",
+   "start": 18.101,
+   "dur": 1.494,
+   "spk": "R",
+   "scene": 4,
+   "text": "Sir. She has a toaster."
+  },
+  "hack": {
+   "file": "audio/hack.wav",
+   "start": 19.795,
+   "dur": 1.756,
+   "spk": "B",
+   "scene": 4,
+   "text": "Then hack the toaster!"
+  },
+  "viewer": {
+   "file": "audio/viewer.wav",
+   "start": 22.251,
+   "dur": 4.636,
+   "spk": "R",
+   "scene": 5,
+   "text": "Open the black box and type: event viewer. You see all the red errors?"
+  },
+  "recipe": {
+   "file": "audio/recipe.wav",
+   "start": 27.187,
+   "dur": 3.217,
+   "spk": "M",
+   "scene": 5,
+   "text": "It says: scones. Two eggs. A pinch of salt."
+  },
+  "isrecipe": {
+   "file": "audio/isrecipe.wav",
+   "start": 30.904,
+   "dur": 1.826,
+   "spk": "R",
+   "scene": 5,
+   "text": "Madam. That is a recipe."
+  },
+  "cards": {
+   "file": "audio/cards.wav",
+   "start": 33.43,
+   "dur": 5.838,
+   "spk": "R",
+   "scene": 6,
+   "text": "Go to the shop. Buy five hundred dollars Google Play cards. And do not hang up the phone."
+  },
+  "back": {
+   "file": "audio/back.wav",
+   "start": 39.468,
+   "dur": 3.073,
+   "spk": "M",
+   "scene": 6,
+   "text": "Of course, dear. Let me just read the back first."
+  },
+  "read": {
+   "file": "audio/read.wav",
+   "start": 42.741,
+   "dur": 2.06,
+   "spk": "N",
+   "scene": 6,
+   "text": "She read the back. All of it. Forty-seven minutes."
+  },
+  "code": {
+   "file": "audio/code.wav",
+   "start": 45.401,
+   "dur": 1.514,
+   "spk": "R",
+   "scene": 7,
+   "text": "Now read me the code."
+  },
+  "cracker": {
+   "file": "audio/cracker.wav",
+   "start": 47.115,
+   "dur": 1.306,
+   "spk": "P",
+   "scene": 7,
+   "text": "Seven! Three! Cracker! Seven!"
+  },
+  "whycracker": {
+   "file": "audio/whycracker.wav",
+   "start": 48.721,
+   "dur": 2.453,
+   "spk": "R",
+   "scene": 7,
+   "text": "Madam, why is the code saying cracker?"
+  },
+  "photo": {
+   "file": "audio/photo.wav",
+   "start": 51.874,
+   "dur": 2.304,
+   "spk": "M",
+   "scene": 8,
+   "text": "I'll send you a photo, dear."
+  },
+  "bday": {
+   "file": "audio/bday.wav",
+   "start": 54.579,
+   "dur": 1.16,
+   "spk": "N",
+   "scene": 8,
+   "text": "It was her birthday card."
+  },
+  "refund": {
+   "file": "audio/refund.wav",
+   "start": 56.839,
+   "dur": 3.62,
+   "spk": "R",
+   "scene": 9,
+   "text": "Okay. New plan. We sent you two hundred dollars refund."
+  },
+  "twenty": {
+   "file": "audio/twenty.wav",
+   "start": 60.859,
+   "dur": 1.192,
+   "spk": "R",
+   "scene": 9,
+   "text": "Twenty thousand?!"
+  },
+  "refundyou": {
+   "file": "audio/refundyou.wav",
+   "start": 62.351,
+   "dur": 2.655,
+   "spk": "M",
+   "scene": 9,
+   "text": "Oh no, dear. Now I must refund YOU."
+  },
+  "hour2": {
+   "file": "audio/hour2.wav",
+   "start": 65.906,
+   "dur": 0.753,
+   "spk": "N",
+   "scene": 10,
+   "text": "Hour two."
+  },
+  "chai": {
+   "file": "audio/chai.wav",
+   "start": 66.759,
+   "dur": 0.819,
+   "spk": "C",
+   "scene": 10,
+   "text": "Chai! Chai!"
+  },
+  "cheers": {
+   "file": "audio/cheers.wav",
+   "start": 67.878,
+   "dur": 1.574,
+   "spk": "M",
+   "scene": 10,
+   "text": "Cheers, Steve."
+  },
+  "cheers2": {
+   "file": "audio/cheers2.wav",
+   "start": 69.952,
+   "dur": 0.885,
+   "spk": "R",
+   "scene": 10,
+   "text": "\u2026Cheers."
+  },
+  "hour3": {
+   "file": "audio/hour3.wav",
+   "start": 71.537,
+   "dur": 1.457,
+   "spk": "N",
+   "scene": 11,
+   "text": "Hour three. His mum called."
+  },
+  "beta": {
+   "file": "audio/beta.wav",
+   "start": 73.143,
+   "dur": 3.994,
+   "spk": "U",
+   "scene": 11,
+   "text": "Beta, three hours on the phone with an old lady? Is she paying you?"
+  },
+  "nomummy": {
+   "file": "audio/nomummy.wav",
+   "start": 77.287,
+   "dur": 0.925,
+   "spk": "R",
+   "scene": 11,
+   "text": "No, Mummy."
+  },
+  "marry": {
+   "file": "audio/marry.wav",
+   "start": 78.362,
+   "dur": 2.062,
+   "spk": "U",
+   "scene": 11,
+   "text": "Then marry her! And are you eating?"
+  },
+  "hour4": {
+   "file": "audio/hour4.wav",
+   "start": 81.124,
+   "dur": 0.723,
+   "spk": "N",
+   "scene": 12,
+   "text": "Hour four."
+  },
+  "givephone": {
+   "file": "audio/givephone.wav",
+   "start": 81.947,
+   "dur": 1.478,
+   "spk": "B",
+   "scene": 12,
+   "text": "Give me that phone!"
+  },
+  "manager": {
+   "file": "audio/manager.wav",
+   "start": 83.725,
+   "dur": 3.208,
+   "spk": "M",
+   "scene": 12,
+   "text": "Is this your manager? Young man. Sit. Down."
+  },
+  "satdown": {
+   "file": "audio/satdown.wav",
+   "start": 87.433,
+   "dur": 2.196,
+   "spk": "N",
+   "scene": 12,
+   "text": "He sat down. Somebody even paused the cricket."
+  },
+  "end": {
+   "file": "audio/end.wav",
+   "start": 90.529,
+   "dur": 3.586,
+   "spk": "N",
+   "scene": 13,
+   "text": "At the end of the call, Raju bought HER a gift card. For her grandson's birthday."
+  },
+  "goodboy": {
+   "file": "audio/goodboy.wav",
+   "start": 94.414,
+   "dur": 2.123,
+   "spk": "M",
+   "scene": 13,
+   "text": "You're a good boy, Steve."
+  },
+  "raju": {
+   "file": "audio/raju.wav",
+   "start": 96.838,
+   "dur": 1.553,
+   "spk": "R",
+   "scene": 13,
+   "text": "My name is Raju."
+  },
+  "quit": {
+   "file": "audio/quit.wav",
+   "start": 99.491,
+   "dur": 3.824,
+   "spk": "N",
+   "scene": 14,
+   "text": "Raju quit the next day. Now he runs a real help line. For grandmas."
+  },
+  "tip": {
+   "file": "audio/tip.wav",
+   "start": 105.715,
+   "dur": 2.686,
+   "spk": "N",
+   "scene": 15,
+   "text": "Real companies never ask for gift cards. Just hang up."
+  },
+  "question": {
+   "file": "audio/question.wav",
+   "start": 108.801,
+   "dur": 1.147,
+   "spk": "N",
+   "scene": 15,
+   "text": "What would YOU say to Steve?"
+  }
+ },
+ "duration": 111.747
+}

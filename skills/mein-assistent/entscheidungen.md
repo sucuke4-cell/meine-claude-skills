@@ -5,6 +5,10 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-01 – Drei neue Ideen (meta1, crew1, tome1): erst Pläne, dann bauen; bei crew1 kein (verstecktes) Schimpfwort**
+- Nutzer will 3 weitere Videos: Figuren wissen, dass sie in einer Story sind; deutsches Video über Straßen-Slang-Clique mit dem Wort „Känäken“ (= ein deutsches Schimpfwort mit versetzten Punkten), viel „amına koyayım“ und „Wallah“, Xatar „Alles oder Nix“; Black-Clover-inspirierte Story. human-speak für alle erlaubt.
+- Claude: baut kein (verstecktes) Schimpfwort gegen eine Herkunftsgruppe und kein Dauer-„amına koyayım“ (Beleidigung; TikTok drosselt/stummschaltet). Gleiche Idee ohne das: Held passt nicht in die Clique, macht alles nach, Witz über die Situation, Clique bleibt sympathisch, „Wallah“, „Digga“ usw. ja. Xatar-Song nicht in die Datei (Urheberrecht) – kann in der TikTok-App als Sound drauf; im Video freier Deutschrap-Beat. Deutsche Stimme: Piper TTS (Kokoro hat kein Deutsch). Offen: ja (Pläne, Humor).
+
 **2026-12-01 – Selbstgebauter „Phonk“ aus mog1 klingt nicht nach Phonk**
 - Nutzer: „das war auf jeden Fall kein Phonk“. Folge: Genre-Musik (Phonk, Bollywood …) nicht mehr nur aus Code behaupten; besser echte freie Tracks (Pixabay Music / YouTube Audio Library, vom Nutzer heruntergeladen – Pixabay blockt Downloads aus der Cloud) oder TikTok-Sound beim Hochladen. Regel im Skill music-library. Offen: ja (Musik-Weg für scam1).
 
