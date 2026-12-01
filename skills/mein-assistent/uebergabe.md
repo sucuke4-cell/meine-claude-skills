@@ -58,3 +58,4 @@
 - Als Nächstes: Rückmeldung des Nutzers abwarten (Änderungen nach Minute:Sekunde, Stage 10). Nutzer erinnern: KI-Stimme/KI-Inhalt beim Hochladen kennzeichnen, Quellen in die Beschreibung.
 - 2026-12-01: Nutzer: Stimme am_onyx zu entspannt → alle 3 Videos neu mit energischerer Stimme. 6 Proben geschickt (tech-kanal/stimmproben2), Wahl offen.
 - 2026-12-01: Nutzer: nur die Stimme ändern, Skript bleibt. 12 weitere Proben geschickt (tech-kanal/stimmproben3, Nr. 7–18).
+- 2026-12-01: Nutzer: Stimme NICHT schneller, nur eine andere Stimme (Tempo bleibt 0.9). 14 Proben im gleichen Tempo geschickt (tech-kanal/stimmproben4).
