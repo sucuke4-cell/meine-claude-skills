@@ -5,6 +5,13 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-01 – „StickStory-Pack“ (ZIP vom Nutzer) geprüft: gut gebaut, aber andere Nische**
+- Was: fertiges Paket für Claude Code: lange 16:9-Erklärvideos (2–20 min) über Tech-News (NVIDIA, RAM-Preise, KI, CEOs) im 2D-Cartoon-Stil mit Remotion; 10 Stufen mit Warten auf den Nutzer (Kategorien → Themen → Recherche → Länge → Skript → Materialliste → Video → 3 Thumbnails → Änderungen); Beispiel „RAM-Preise“ (24 s) mit Code-gemalten Hintergründen, 3D-Nachtkarte, 3D-Balken, Freeze-Frame mit Ring; Kokoro-Stimme, selbst erzeugte SFX, Render in Stücken (fortsetzbar), „Anti-Wiederholungs“-Liste, Quellen-Datei.
+- Gut: kostenlos lauffähig, sauberes Setup (lädt nur Kokoro-Modell + Weltkarte von GitHub), keine bezahlten Dienste, gute Struktur, fortsetzbares Rendern.
+- Schlecht: andere Nische (Tech-Doku statt Story-Shorts), Querformat lang; Karikaturen ECHTER Personen (CEOs) aus deren Fotos → Persönlichkeits-/Rufschädigungs-Risiko; keine Lizenz-Datei (Herkunft/Rechte unklar); andere Technik (Remotion) als unsere Werkstatt; 1–2 h Rendern pro 10 min.
+- Empfehlung Claude: nicht als zweite Werkstatt einführen; übernehmen: fortsetzbares Rendern in Stücken, Quellen-/Credits-Datei, Anti-Wiederholungs-Liste, Ideen für Karten/Diagramme. Falls der Nutzer später einen Tech-News-Kanal will, neu entscheiden (dann ohne echte Gesichter).
+- Offen: ja (Nutzer entscheidet).
+
 **2026-12-01 – Automatischer Code-Check nach jeder Änderung (Hook), Vorschlag aus /insights**
 - Warum: zweimal Code hinter einem `//`-Kommentar (story_kit initHUD, meme3) erst spät gefunden. Nutzer: „ja mach“.
 - Folge: `hooks/scripts/edit-check.py` läuft nach jedem Edit/Write und nach Kommandozeilen-Änderungen (node --check, „Code hinter Kommentar“, py_compile, bash -n); meldet Probleme sofort. Eingetragen im Plugin (hooks/hooks.json, Version 1.11.0) und im Repo (.claude/settings.json). Beim ersten Lauf echten alten Fehler in shop1 gefunden (Schnee/Regen/Stuhl-Gesicht wurden nie zurückgesetzt) → Code repariert, Video nicht neu gerendert.
