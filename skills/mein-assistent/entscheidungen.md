@@ -5,6 +5,12 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-01 – Tech-Kanal: 3 Videos à 8 min, leichter Humor, echte Firmen-Logos, über Nacht ohne Zwischenstopps**
+- Nutzer: Video 2 + 3 „ja ja“ (8 min, ein bisschen Humor); „logos ja“; geht schlafen, Claude arbeitet durch.
+- Logos: offizielle Logos von Wikimedia Commons (kein Upload nötig), nur für Berichterstattung: nicht verändern/verspotten, kein Sponsor-Eindruck, nie als Kanal-Logo. Fehlt ein sauberes Logo → Namensschild.
+- Ablauf: Stufen-Sperre (eine Stufe pro Antwort) für diese Nacht ausgesetzt; alle Stufen (Recherche → Skript → Video → 3 Thumbnails) selbstständig, Reihenfolge Video 1 → 2 → 3, nach jedem Schritt speichern.
+- Offen: nein.
+
 **2026-12-01 – Tech-Kanal Byte Receipts: Erzählerstimme am_onyx (Kokoro, offline)**
 - Nutzer gefielen am_michael/am_adam/bm_george/af_heart nicht; aus 8 weiteren Proben gewählt: „onyx passt“.
 - Folge: alle Tech-Kanal-Videos mit Kokoro am_onyx (tief, dunkel). Videos geplant: end-of-free-ai, Thema 5 (Abo-Preistreppe), Thema 7 (Chips/Strom/RAM).

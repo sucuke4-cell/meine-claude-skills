@@ -45,3 +45,4 @@
 - 2026-12-01: Nutzer wählt nur 2 weitere Themen: 5 (Abo-Preistreppe) und 7 (Chips/Strom/RAM) → 3 Videos. 4 Stimmproben geschickt (tech-kanal/stimmproben/); offene Fragen: Länge + Humor Video 2/3, Stimme, Logos.
 - 2026-12-01: Nutzer gefallen die 4 Standard-Stimmen nicht → 8 andere Kokoro-Stimmen als Proben geschickt.
 - 2026-12-01: Stimme gewählt: am_onyx. Noch offen: Länge/Humor Video 2+3, Logos ja/nein.
+- 2026-12-01: Alles geklärt: 3 Videos à 8 min, Humor ein bisschen, Stimme am_onyx, echte Logos (Wikimedia). Nutzer schläft → Claude baut durch (1 → 2 → 3).
