@@ -5,6 +5,11 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-01 – Automatischer Code-Check nach jeder Änderung (Hook), Vorschlag aus /insights**
+- Warum: zweimal Code hinter einem `//`-Kommentar (story_kit initHUD, meme3) erst spät gefunden. Nutzer: „ja mach“.
+- Folge: `hooks/scripts/edit-check.py` läuft nach jedem Edit/Write und nach Kommandozeilen-Änderungen (node --check, „Code hinter Kommentar“, py_compile, bash -n); meldet Probleme sofort. Eingetragen im Plugin (hooks/hooks.json, Version 1.11.0) und im Repo (.claude/settings.json). Beim ersten Lauf echten alten Fehler in shop1 gefunden (Schnee/Regen/Stuhl-Gesicht wurden nie zurückgesetzt) → Code repariert, Video nicht neu gerendert.
+- Bericht-Fehler notiert: /insights behauptete, die Meme-Videos seien nicht fertig – sie sind fertig (Branch videos).
+
 **2026-12-01 – open-higgsfield (wide-trace) geprüft: SCHLECHT für uns – nicht benutzen**
 - Was: eine Webseite/Oberfläche (Next.js) für 38 Bild-/Video-Modelle. Sie erzeugt NICHTS selbst: jede Anfrage geht mit DEINEM „Platform-Key“ (id:secret) an die bezahlte Higgsfield-Plattform (Modelle Soul, DoP, Seedance, Kling …). „Free“ heißt nur: die Oberfläche kostet nichts – die Bilder/Videos kosten weiter Higgsfield-Credits.
 - Warnsignale: KEINE Lizenz-Datei (rechtlich darf man den Code nicht einfach benutzen), nur 1 Commit (Geschichte gelöscht), unbekannter Autor, nutzt den Markennamen „Higgsfield“, die gehostete Seite openhiggsfield.ai will, dass man seinen Bezahl-Schlüssel dort einträgt (Risiko: fremde Seite hat Zugriff auf deine Credits).

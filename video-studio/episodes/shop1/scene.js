@@ -75,7 +75,7 @@ const cut = cuts(stage.renderer.domElement, [['whip', vs('shop') + 2.1], ['flash
 const objCU = (p, o = {}) => ({ cam: p.clone().add(v3(o.x ?? 0.4, o.y ?? 0.15, o.d ?? 2.4)).add(camBreath(T.T, 0.012)), look: p.clone().add(v3(0, o.ly ?? 0, 0)), fov: o.fov ?? 40, raw: true });
 
 window.renderAt = function (t) {
-  T.begin(t); ALL.forEach(a => a.visible = false); bag.visible = false; umb.visible = true;   // reset every frame (a shot hid it) snow.visible = false; rain.visible = false; chairFace.visible = false;
+  T.begin(t); ALL.forEach(a => a.visible = false); bag.visible = false; umb.visible = true; snow.visible = false; rain.visible = false; chairFace.visible = false;   // reset every frame (a shot hid it) — the 3 resets after the comment never ran before 2026-12-01 (found by edit-check)
   const sc = TL.scenes.find(s => t >= s.start && t < s.end) || TL.scenes[TL.scenes.length - 1];
   let mood = 'night', inside = true, C, fill = 4, kin = null; ns.userData.update(t, camera); updateAll(life, t);
   const doorsShut = clamp((t - vs('revenge') - 0.1) / 0.25); shop.userData.doors.forEach((d, i) => d.position.x = (i ? 1 : -1) * lerp(4.5, 1.5, E.out(doorsShut)) * (t > vs('now') - 0.2 ? 0 : 1) + (t > vs('now') - 0.2 ? (i ? 4.5 : -4.5) : 0));
