@@ -5,6 +5,11 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-01 – Tech-Kanal Byte Receipts: Erzählerstimme am_onyx (Kokoro, offline)**
+- Nutzer gefielen am_michael/am_adam/bm_george/af_heart nicht; aus 8 weiteren Proben gewählt: „onyx passt“.
+- Folge: alle Tech-Kanal-Videos mit Kokoro am_onyx (tief, dunkel). Videos geplant: end-of-free-ai, Thema 5 (Abo-Preistreppe), Thema 7 (Chips/Strom/RAM).
+- Offen: nein.
+
 **2026-12-01 – Tech-Kanal, „The End of Free AI“: 8 min, Blickwinkel ok, keine echten Gesichter, Humor: ein bisschen**
 - Nutzer: „8 min passen, passt, nein, bisschen“.
 - Folge: Skript ~1200 Wörter, Aufhänger „Free AI isn't ending. It's just not free anymore.“; keine CEO-Karikaturen (Firmen als Logos/Gebäude, Maskottchen Rex erklärt); leichter Humor.
