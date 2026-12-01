@@ -1,13 +1,13 @@
-# Übergabe an den nächsten Chat (Stand 2026-12-01, Meme-Videos)
+# Übergabe an den nächsten Chat (Stand 2026-12-01, alle 3 Meme-Videos fertig)
 
 ## Auftrag des Nutzers (2026-11-30)
 3 sehr lustige Videos aus aktuell viralen Memes: **Karate-Katze**, **Bizeps-Herz**, **Frutiger Aero**; human-speak erlaubt; Humor: viel. Nutzer war ein paar Stunden weg.
 
 ## Stand
 - **meme1** „In Our Town, Every House Has a Karate Cat… Ours Is Orange“ (0:51) — FERTIG, im Branch `videos` (meme1.mp4, meme1_thumbnail.jpg, meme1_beschreibung.md). Kontrast 152 (vorher dragonegg1: 100).
-- **meme2** „…You Never Say I Love You. You Flex It.“ (0:43) — rendert (Code fertig: `video-studio/episodes/meme2`).
-- **meme3** „In Glossbrook, Everything Has to Shine. Even the Dog.“ (0:45) — wartet aufs Rendern (Code fertig: `episodes/meme3`).
-- Cover + Beschreibungen für alle 3 liegen in `video-studio/out/` (nicht in git) → kommen mit den Videos in den Branch `videos`.
+- **meme2** „In Our Town, You Never Say I Love You. You Flex It.“ (0:43) — FERTIG, im Branch `videos`. Schwächen (Lektion im Skill): Kalender-Szene Leo von hinten, Sticker über Untertitel.
+- **meme3** „In Glossbrook, Everything Has to Shine. Even the Dog.“ (0:45) — FERTIG, im Branch `videos`. Hook-Check 10/10.
+- Cover + Beschreibungen (Titel, YouTube-Text, TikTok-Text, Kommentar zum Anpinnen) für alle 3 sind im Branch `videos`.
 - Rendern: `./build.sh episodes/<ep>` im Hintergrund (ohne kurzes timeout!), ~45 min pro Video. Danach Kopie nach Branch `videos` (git worktree).
 
 ## Neu gebaut (alles im Repo, siehe Skills)
@@ -17,6 +17,6 @@
 - Look `looks/meme-town.json` für die Meme-Videos.
 
 ## Als Nächstes
-- Wenn meme2/meme3 nicht im Branch `videos` sind: `./build.sh episodes/meme2` bzw. meme3 rendern, 1-fps-Kontaktbogen ansehen, dann mit `out/memeX_*` in den Branch `videos`.
+- Nutzer erinnern: Memes schnell posten (Trends verfliegen), KI-Label einschalten.
 - Rückmeldung des Nutzers zu den 3 Videos abwarten → Kritik in Skills, nicht neu rendern.
 - Vor jedem neuen Skript nach Humor fragen. Nutzer erinnern: claude.ai Plugins „Synchronisieren“.

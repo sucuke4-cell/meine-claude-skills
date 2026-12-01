@@ -8,6 +8,7 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 **2026-11-30 – Drei Meme-Videos statt einem: Karate-Katze, Bizeps-Herz, Frutiger Aero**
 - Nutzer: „mach Karate-Katze, dann Bizeps-Herz, und zum Schluss Frutiger Aero“, alle sehr lustig, human-speak für alle 3 erlaubt; Nutzer war ein paar Stunden weg → selbstständig gebaut, laufend gespeichert.
 - Folge: meme1 (Katze Mango, Mrs. Pryce, Einbrecher), meme2 (Leo, Mia, Brock), meme3 (Stadt Glossbrook, Dex, Bürgermeister, glänzender Hund). Eigene Figuren/Orte, kein Serien-Abzeichen, Look meme-town.
+- Stand 2026-12-01: alle 3 fertig im Branch `videos`.
 - Offen: ja (Nutzer schaut die Videos noch an).
 
 **2026-11-30 – Nächstes Video: Meme-Geschichte aus aktuell viralen Memes, viel Humor; human-speak erlaubt**
