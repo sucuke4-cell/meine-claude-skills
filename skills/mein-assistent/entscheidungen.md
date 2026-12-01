@@ -10,7 +10,8 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 - Gut: kostenlos lauffähig, sauberes Setup (lädt nur Kokoro-Modell + Weltkarte von GitHub), keine bezahlten Dienste, gute Struktur, fortsetzbares Rendern.
 - Schlecht: andere Nische (Tech-Doku statt Story-Shorts), Querformat lang; Karikaturen ECHTER Personen (CEOs) aus deren Fotos → Persönlichkeits-/Rufschädigungs-Risiko; keine Lizenz-Datei (Herkunft/Rechte unklar); andere Technik (Remotion) als unsere Werkstatt; 1–2 h Rendern pro 10 min.
 - Empfehlung Claude: nicht als zweite Werkstatt einführen; übernehmen: fortsetzbares Rendern in Stücken, Quellen-/Credits-Datei, Anti-Wiederholungs-Liste, Ideen für Karten/Diagramme. Falls der Nutzer später einen Tech-News-Kanal will, neu entscheiden (dann ohne echte Gesichter).
-- Offen: ja (Nutzer entscheidet).
+- Nutzer 2026-12-01: „ja ich will so einen Kanal erstellen, lade es herunter“ → Paket in der Arbeitsumgebung eingerichtet (/home/user/stickstory, SETUP OK, Selbsttest gut). NICHT ins öffentliche Skill-Repo gelegt (keine Lizenz). Dauerhafte Ablage: privates Repo des Nutzers (offen).
+- Offen: ja (privates Repo; Regel zu echten Gesichtern).
 
 **2026-12-01 – Automatischer Code-Check nach jeder Änderung (Hook), Vorschlag aus /insights**
 - Warum: zweimal Code hinter einem `//`-Kommentar (story_kit initHUD, meme3) erst spät gefunden. Nutzer: „ja mach“.

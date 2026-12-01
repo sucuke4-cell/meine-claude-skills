@@ -23,6 +23,10 @@
 - NEU 2026-12-01: **Hook edit-check** prüft jede Code-Änderung sofort (Plugin 1.11.0 + .claude/settings.json).
 - Higgsfield: nur für Thumbnails neuer Videos, solange die Gratis-Credits reichen (8,5 übrig). Kein Abo.
 
+## Neuer Kanal: Tech-News-Dokus (StickStory-Pack, 2026-12-01)
+- Nutzer will einen Tech-News-Kanal (lange 16:9-Videos) mit dem hochgeladenen Paket StickStory-Pack.zip. Eingerichtet in /home/user/stickstory/StickStory-Pack (nur in dieser Cloud-Sitzung! Die ZIP ist nicht im Repo – Skill-Repo ist öffentlich, Paket ohne Lizenz). Stufe 1 (Kategorien) gezeigt, Status in 02-videos/STATUS.md des Pakets.
+- Neue Sitzung: Nutzer die ZIP erneut anhängen lassen (oder privates Repo), dann `bash 00-setup/setup.sh`, dann MASTER-PROMPT.md ab gespeicherter Stufe.
+
 ## Als Nächstes
 - Nutzer erinnern: Memes schnell posten (Trends verfliegen), KI-Label einschalten.
 - Rückmeldung des Nutzers zu den 3 Videos abwarten → Kritik in Skills, nicht neu rendern.
