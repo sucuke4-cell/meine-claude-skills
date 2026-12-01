@@ -5,6 +5,11 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-01 – Tech-Kanal: neue Erzählerstimme am_fenrir (ersetzt am_onyx), volles Kokoro-Modell, gleiches Tempo**
+- Warum: Nutzer fand onyx „zu relaxed“. Wollte NICHT schneller, sondern eine andere, menschlichere Stimme im gleichen Tempo; alles andere bleibt gleich. Aus vielen Proben: fenrir; Akzent-Mischungen getestet, Nutzer: „Nimm dann A“ (= fenrir original, ohne Mischung).
+- Folge: Kokoro am_fenrir, Tempo 0.9, volles Modell kokoro-v1.0.onnx (KOKORO_MODEL=kokoro-v1.0.onnx). Alle 3 Videos werden nur mit neuer Stimme neu gebaut (Skript, Bilder, Thumbnails gleich). Lehre: bei Stimmproben immer im Video-Tempo vorspielen und klar sagen, dass sich nur die Stimme ändert.
+- Offen: nein. (Ersetzt Eintrag „Erzählerstimme am_onyx“.)
+
 **2026-12-01 – Ablage der fertigen Tech-Kanal-Videos: Branch `videos` im privaten Repo tech-kanal**
 - Warum: Videos (≈70 MB) nicht in den Arbeits-Branch; gleiche Regel wie beim Story-Kanal (Branch videos). Ein Ordner pro Video mit mp4, 3 Thumbnails, Upload-Texten, Quellen, Stimme.
 - Wer: Claude (über Nacht, Nutzer schlief). Offen: nein (Nutzer kann es ändern).
