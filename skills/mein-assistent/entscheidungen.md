@@ -5,6 +5,13 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-01 – video-shotcraft (Vincentwei1021) geprüft: nicht installieren, aber gute Ideen-Quelle**
+- Was: Skill für Claude Code/Codex, macht PRODUKT-Werbefilme für Webseiten/Apps mit Remotion (React): 124 „Shot-Rezeptkarten“ (150 Effekte mit genauen Werten), Vorlage „Ink Press“, Beat-Sync, Soundsuche (Freesound), Export nach CapCut/JianYing, Auto-Upload über Upload-Post. Apache-2.0, sehr aktiv (letzte Änderung 29.11.2026), 57 MB, Anleitungen fast nur Chinesisch.
+- Gut: sehr genaue Bewegungs-Rezepte (z. B. Treffer-Effekte mit Freeze-Frames, Anime-Impact-Frames, fliegende Wörter, Spotlight, Glitch, Countdown), Bild-für-Bild-Prüfung, Sounddesign-Regeln.
+- Schlecht: für Produkt-Werbung mit Screenshots gemacht, nicht für Geschichten; andere Technik (Remotion statt unser three.js); groß; Werbung für Sponsoren im README; einige Sounds ohne geprüfte Lizenz; Upload-Funktion über Fremddienst.
+- Empfehlung Claude: nicht installieren; passende Rezepte (Treffer-Effekte, Text-Effekte, Übergänge) als eigene Skills nachbauen, wie bei motion-presets (Apache-2.0 erlaubt das mit Quellenangabe). Keine Sounds übernehmen.
+- Offen: ja (Nutzer entscheidet).
+
 **2026-12-01 – Aus react-native-reanimated eigenen Skill gebaut (motion-presets), ohne Installation**
 - Nutzer: „kannst du daraus eigene Skills für Animationen bauen?“ → ja. Ideen (Federn mit Masse/Härte/Dämpfung, Ausrutschen mit Reibung, 10 Auftritts-Familien, seq/delay/repeat) nachgebaut in `shared/motion_presets.js` (MIT, Herkunft vermerkt).
 - Folge: Sticker haben `anim: 'auto'` (abwechslungsreich, alte Videos unverändert); `land()` für fallende Dinge (ein normaler Federweg sank durch den Boden). Reanimated selbst bleibt NICHT installiert.
