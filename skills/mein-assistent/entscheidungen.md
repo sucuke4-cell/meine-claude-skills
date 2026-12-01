@@ -5,6 +5,12 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-01 – Tech-Kanal, „The End of Free AI“: 8 min, Blickwinkel ok, keine echten Gesichter, Humor: ein bisschen**
+- Nutzer: „8 min passen, passt, nein, bisschen“.
+- Folge: Skript ~1200 Wörter, Aufhänger „Free AI isn't ending. It's just not free anymore.“; keine CEO-Karikaturen (Firmen als Logos/Gebäude, Maskottchen Rex erklärt); leichter Humor.
+- Außerdem: Nutzer will vor dem Bauen insgesamt 5 Videos und sucht dafür 4 weitere Themen aus (Liste aus Kategorie 9 gezeigt).
+- Offen: ja (4 Themen noch zu wählen).
+
 **2026-12-01 – „StickStory-Pack“ (ZIP vom Nutzer) geprüft: gut gebaut, aber andere Nische**
 - Was: fertiges Paket für Claude Code: lange 16:9-Erklärvideos (2–20 min) über Tech-News (NVIDIA, RAM-Preise, KI, CEOs) im 2D-Cartoon-Stil mit Remotion; 10 Stufen mit Warten auf den Nutzer (Kategorien → Themen → Recherche → Länge → Skript → Materialliste → Video → 3 Thumbnails → Änderungen); Beispiel „RAM-Preise“ (24 s) mit Code-gemalten Hintergründen, 3D-Nachtkarte, 3D-Balken, Freeze-Frame mit Ring; Kokoro-Stimme, selbst erzeugte SFX, Render in Stücken (fortsetzbar), „Anti-Wiederholungs“-Liste, Quellen-Datei.
 - Gut: kostenlos lauffähig, sauberes Setup (lädt nur Kokoro-Modell + Weltkarte von GitHub), keine bezahlten Dienste, gute Struktur, fortsetzbares Rendern.

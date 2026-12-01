@@ -41,3 +41,4 @@
 - Repos meine-claude-skills + tech-kanal angehängt, alles gelesen, setup.sh neu gestartet.
 - "The End of Free AI": Stage 4 gezeigt (Längen-Menü, Empfehlung 8 min, Rendern ca. 40–100 min) — tech-kanal/02-videos/end-of-free-ai/length.md.
 - Gefragt: Blickwinkel ok? echte Gesichter? Humor (nein / ein bisschen / viel)? → Antworten abwarten, dann Stage 5 (Skript).
+- 2026-12-01: Antworten: 8 min, Blickwinkel ok, keine echten Gesichter, Humor ein bisschen. Nutzer will vorher 4 weitere Themen wählen (insgesamt 5 Videos), geht gleich schlafen. Themenliste gezeigt.
