@@ -5,6 +5,10 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-01 – Rook Folge 2: 10:33 min statt 8–9, TikTok wieder in 3 Teilen**
+- Warum: mehr echtes Überlebenswissen (Wunsch des Nutzers) macht die Folge länger; über 8 min ist für YouTube ok. TikTok-Schnitt nach Fragen-Cliffhangern, damit die Teile gleich lang sind (4:12 / 4:15 / 2:08).
+- Wer: Claude (Nutzer kann es ändern). Offen: nein.
+
 **2026-12-01 – Rook Folge 2: „60 Days Trapped in a Frozen Shopping Mall“, Humor ein bisschen**
 - Nutzer: „1 und bisschen Humor“. Humor nur in kleinen Pebble-Momenten, Spannung bleibt. Plan: episodes/rook02_mall/PLAN.md (22 Szenen, ~12 Survival-Tipps). Bauen erst nach „Ja“.
 - Offen: ja (Plan-Freigabe).

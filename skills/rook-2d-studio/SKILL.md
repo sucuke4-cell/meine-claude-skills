@@ -23,6 +23,7 @@ python3 -m http.server 8770 &                   # 3. serve the folder
 node shared/render.cjs episodes/<ep> stills     # 4. 2 stills per line -> LOOK at contact sheets, fix
 python3 shared/rook_gate.py episodes/<ep>       # 4b. SKILL GATE: every scene has background, ≥2 life kinds, expr + eyes, ≥2 shots, lighting
 node shared/render.cjs episodes/<ep> full       # 5. video_only.mp4 (runs the gate first, exit 5 if it fails; prints page errors + facing warnings)
+bash shared/render_par.sh episodes/<ep> 4       # 5b. FASTER: same, but 4 frame ranges at once (4 CPU cores ≈ 1 h for 10 min)
 python3 episodes/<ep>/sound.py                  # 6. mix.wav with level guard (prints auto-fixed windows)
 ffmpeg -i video_only.mp4 -i mix.wav -af loudnorm=I=-14:TP=-1.5 -c:v copy -c:a aac ...   # 7. final
 python3 ../shared/background_check.py <final.mp4>  # 8. no empty/flat backgrounds (FAIL > 15 % flat seconds)
@@ -33,6 +34,8 @@ Model files: download `kokoro-v1.0.onnx` and `voices-v1.0.bin` from github.com/t
 
 ## Files
 - `shared/lib.js`: drawing helpers (path, circ, line…), Rook front rig v1, station background.
+- `episodes/<ep>/bg.js` (since ep.2): the episode's own cached backgrounds (`cache('name',()=>{…})`), loaded in film.html after engine.js. Keep shared/engine.js for reusable code only.
+- Engine helpers added in ep.2: `tipCard` (automatic from script.py `tips`), `snow()`, `breath()` (visible breath = cold), `frost()`, `candle()`, `daysBadge()`, HUD `temp`, icons soup/cereal/crackers/bag/radio, `cat({sweater,grump})`, side rig `armMode:'point'`. audio_kit: `wind`, `whistle`, `crack`, `shatter`, `heli`, `engine`, `radio`.
 - `shared/rigs2.js`: `rookSide()` profile walk (knees bend, arms swing, feet don't slide), `rookBack()` walk / climb / hit, `travel()` (ease in/out, phase from distance).
 - `shared/engine.js`: cached backgrounds (platform, train, hall, kiosk, camp, tunnelA, tunnelB, shaft, outside), `rook()` front rig, `cat()`, `lighting()`, HUD, captions, day cards, `walker()`, `dayFlip()`, `montageDay()`, `bench()`, `rocks()`, `mouse()`, `countdownBadge()`. The frame engine reads `timeline.json`.
 - Episode: `script.py` (scenes with day range + reason), `scenes.js` (one `SC.<id>` per scene: `shots[]` per line, `draw()`, optional `hud()`, `choice()`, `post()`), `sound.py` (cues), `film.html`.
@@ -67,6 +70,17 @@ The user: "it's a survival account – he must really SURVIVE. Until now the day
 - `np.convolve` with long windows on 9-min audio takes minutes → use `movavg` (cumsum).
 - Lying pose: `rook(x,y,{lie:1})` rotates around the feet; head goes LEFT by ~243 px at scale 1.05; body spans y±48 → place y = surface − 48.
 - Portrait-safe captions are not needed here (16:9), but TikTok clips put the 16:9 frame on a blurred 9:16 background with titles above/below; use `textfile=` for text with apostrophes in ffmpeg drawtext.
+- 2026-12-01 ep.2 (Frozen Mall) – found in the stills and fixed before the full render:
+  - **Supplies logic in the PICTURE too:** the narration said the last battery died on day 35, but day 38 still showed a flashlight → after a resource runs out, swap the prop (glow sticks). Check every prop against the HUD numbers.
+  - **Camera must stay inside the painted 1280×720 world** (black borders at zoom/edges) → engine now clamps CAM; zoom < 1 is not allowed.
+  - **Lying on the floor:** pivot y ≈ 612 (body straddles the floor line), on a bed: bed top − 48. With pivot FL−48 Rook looks like he floats in front of the wall.
+  - Close-ups (z ≥ 1.8) put the face under the captions → frame faces at cy ≈ 420–470, z ≤ 1.8.
+  - Captions break at ≤ 30 characters as well as ≤ 6 words (long numbers in words made one line wider than the screen).
+  - Choice boxes shrink their text to fit; overlays (labels, timers) never sit where the SURVIVAL TIP card is (top-right) or on a face.
+  - Climbing the escalator: the camera must follow the walker (shot as a function of ltl), else he walks out of frame.
+  - Sound: when the level guard fixes > ~100 windows, the music is too loud at the source → scale MUS/SFX down in sound.py (ep.2: MUS ×0.55 brought 180 → 79 fixes).
+  - TikTok parts: balance the lengths (ep.2: 4:12 / 4:15 / 2:08) by picking question cliffhangers, not just the biggest twist (that would make part 1 = 5:36).
+  - Survival tips must be correct AND safe; state the danger (CO, never rub frostbite, eating snow cools you) and add "In a real emergency, call your local emergency number" to the description.
 
 
 ## Mandatory skill pass (user feedback 2026-11-30)
