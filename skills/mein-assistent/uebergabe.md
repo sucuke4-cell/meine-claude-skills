@@ -82,3 +82,4 @@
 - 3 Ort-Ideen für Folge 2 gezeigt (1. eingefrorenes Einkaufszentrum im Schneesturm, 2. versiegelter Bunker mit Luftfilter-Countdown, 3. Hochhaus in einer überfluteten Stadt). Serienfaden: der unbekannte Zettel-Schreiber aus Folge 1 hinterlässt auch hier Spuren.
 - Gefragt: welcher Ort, Humor (nein / ein bisschen / viel), Plan ok? → Antwort abwarten, erst dann bauen.
 - 2026-12-01: Nutzer: NOCH NICHT bauen, erst wenn er es sagt. Wunsch: mehr Details, WIE Rook überlebt (echte Aufgaben), plus Allgemeinwissen zum Lernen → Regel „Real survival + learning“ im Skill rook-2d-studio. Kokoro-Modell liegt in .models/. Offen: Ort + Humor.
+- 2026-12-01: Nutzer wählt Ort 1 (eingefrorenes Einkaufszentrum) + Humor „ein bisschen“. Szenen-Plan mit Überlebens-Aufgaben + Tipp-Karten: video-studio/rook2d/episodes/rook02_mall/PLAN.md. Warte auf „Ja“ zum Bauen.

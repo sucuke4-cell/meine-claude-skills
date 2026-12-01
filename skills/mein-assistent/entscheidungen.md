@@ -5,6 +5,10 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-01 – Rook Folge 2: „60 Days Trapped in a Frozen Shopping Mall“, Humor ein bisschen**
+- Nutzer: „1 und bisschen Humor“. Humor nur in kleinen Pebble-Momenten, Spannung bleibt. Plan: episodes/rook02_mall/PLAN.md (22 Szenen, ~12 Survival-Tipps). Bauen erst nach „Ja“.
+- Offen: ja (Plan-Freigabe).
+
 **2026-12-01 – Rook Survives: Rook muss ECHT überleben + Zuschauer sollen etwas lernen**
 - Warum: Nutzer: „bis jetzt vergehen zwar die Tage, aber er macht nichts Richtiges, um zu überleben … vielleicht noch bisschen Allgemeinwissen rein, damit man was lernt.“
 - Folge: jede Szene zeigt eine konkrete Überlebens-Aufgabe (Wasser, Wärme, Essen einteilen, Licht, Wunde, Signal) mit echtem, richtigem Wissen und einer kurzen SURVIVAL-TIP-Karte; Tipps immer sicher (z. B. nie Feuer/Heizer im geschlossenen Raum). Regel im Skill rook-2d-studio.
