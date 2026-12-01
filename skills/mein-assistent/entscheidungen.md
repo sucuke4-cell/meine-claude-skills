@@ -5,6 +5,11 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-01 – Kanal „Rook Survives“: 2D-Cartoon-Survival, Sprecher bm_lewis, TikTok in Teilen**
+- Warum: Nutzer wollte einen zweiten Kanal mit ganz neuem Stil nach Vorbild-Videos (2D-Survival „60 Days…“, Tool Vsub). Vsub kostet Geld → alles selbst kostenlos im Code (Canvas) nachgebaut, mit eigener Figur Rook (gelbe Regenjacke, grüne Mütze, Brille) + Katze Pebble.
+- Folge: Sprecher Kokoro **bm_lewis**, Tempo 0.88 (Nutzer wählte Probe Nr. 2); Erzählung in 3. Person über Rook + Fragen „What would YOU do?“; lange 16:9-Videos (~8–9 min) für YouTube; für TikTok die **ganze Geschichte als Part 1/3, 2/3, 3/3** (Schnitt nach Cliffhangern), nicht nur Einzel-Clips. Regeln siehe Skill rook-2d-studio.
+- Offen: nein.
+
 **2026-12-01 – Tech-Kanal: neue Erzählerstimme am_fenrir (ersetzt am_onyx), volles Kokoro-Modell, gleiches Tempo**
 - Warum: Nutzer fand onyx „zu relaxed“. Wollte NICHT schneller, sondern eine andere, menschlichere Stimme im gleichen Tempo; alles andere bleibt gleich. Aus vielen Proben: fenrir; Akzent-Mischungen getestet, Nutzer: „Nimm dann A“ (= fenrir original, ohne Mischung).
 - Folge: Kokoro am_fenrir, Tempo 0.9, volles Modell kokoro-v1.0.onnx (KOKORO_MODEL=kokoro-v1.0.onnx). Alle 3 Videos werden nur mit neuer Stimme neu gebaut (Skript, Bilder, Thumbnails gleich). Lehre: bei Stimmproben immer im Video-Tempo vorspielen und klar sagen, dass sich nur die Stimme ändert.
