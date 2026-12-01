@@ -32,3 +32,8 @@ description: "Checks every story script BEFORE the scene is built (shared/story_
 - **Count logic:** when the story has a number that changes (passengers, days, coins, lives), write the number after EVERY event in a small table before recording. One person vanishes and one fake person leaves → the counter must go 41 → 40 → 39 → 40 (when the vanished one returns), not straight back to 40. The user notices these gaps.
 - **Words must match the picture:** "every seat was full" is wrong if two passengers stand on deck. Say "seat by seat" instead.
 - A whole multi-part story in ONE video is fine at 60–120 s: run `story_check.py <ep> --long`. Every act needs its own small payoff (the empty reflection, the scarf, the dog, the wave), not only a cliffhanger.
+
+## Fixes 2026-12-01 (found on the meme videos)
+- Possessives are one name: "Leo's" no longer counts as a second name "Leos".
+- Humor scripts (make_vo.py docstring says `humor: strong/light`) may run slower (target ≥ 170 words/min instead of 200): the joke NEEDS a 0.8–1.5 s pause after the absurd line (skill `storytime-comedy`).
+- Known false positive left: event names in capitals ("Great Dragon Race") count as several names — ignore that note.

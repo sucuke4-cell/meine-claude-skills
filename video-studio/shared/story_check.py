@@ -25,13 +25,15 @@ lo, hi = (55, 150) if LONG else (28, 55)
 if D < lo or D > hi: fix(1, f"duration {D:.0f} s — aim for {'60–120' if LONG else '30–50'} s" + ("" if LONG else " (whole story in one video? run with --long)"))
 else: good(f"duration {D:.0f} s")
 wpm = len(full.split()) / (D / 60)
-if wpm < 190: fix(0.5, f"{wpm:.0f} words/min — tighten pauses or text (target ≥ 200)")
+_src = open(os.path.join(EP, 'make_vo.py'), encoding='utf-8').read() if os.path.exists(os.path.join(EP, 'make_vo.py')) else ''
+_humor = re.search(r"humor:\s*(strong|light|a bit|viel)", _src, re.I)   # storytime-comedy: jokes NEED a 0.8–1.5 s pause after the absurd line
+if wpm < (165 if _humor else 190): fix(0.5, f"{wpm:.0f} words/min — tighten pauses or text (target ≥ {170 if _humor else 200}{', humor: pauses after punchlines are fine' if _humor else ''})")
 # 3 names
 names = set()
 for sent in re.split(r"[.!?…]+|\.\.\.", full):
     ws = sent.split()
     for w in ws[1:]:
-        w2 = re.sub(r"\W", "", w)
+        w2 = re.sub(r"\W", "", re.sub(r"['’]s\b", "", w))   # "Leo's" is Leo, not a 2nd name "Leos" (meme2)
         if re.fullmatch(r"[A-Z][a-z]{2,}", w2) and w2 not in ('YOU', 'I'): names.add(w2)
 names -= {'Moonstone', 'Mushroom', 'Marshmallow', 'Halloween', 'Tuesday', 'Monday', 'Christmas'}
 if len(names) > 3: fix(0.5, f"{len(names)} names ({', '.join(sorted(names))}) — viewers track max 2–3")
