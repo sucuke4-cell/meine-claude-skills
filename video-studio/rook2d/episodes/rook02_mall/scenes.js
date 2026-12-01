@@ -221,7 +221,7 @@ SC.heater={shots:[C_(1.1,640,400),C_(2.0,560,470,true),C_(1.2,540,420,true),C_(1
  hud:()=>H(6)};
 
 /* ================= DAY 7-14: routine montage ================= */
-SC.routine={shots:[C_(1.0,640,380),(ltl)=>{const sub=Math.min(2,Math.floor(ltl/(dur('routine',1)/3)));return [C_(1.1,640,420,true),C_(1.15,640,420,true),C_(1.4,560,470,true)][sub]},C_(1.3,860,380,true),C_(1.3,600,450,true)],
+SC.routine={shots:[C_(1.0,640,380),(ltl)=>{const sub=clamp(Math.floor(ltl/(dur('routine',1)/3)),0,2);return [C_(1.1,640,420,true),C_(1.15,640,420,true),C_(1.4,560,470,true)][sub]},C_(1.3,860,380,true),C_(1.3,600,450,true)],
  draw(lt,li,ltl,ln){
   if(li===1){const d=dur('routine',1)/3,sub=Math.min(2,Math.floor(ltl/d)),t0=ln(1)+sub*d;
    if(sub===0){W();bg('roof');for(let k=0;k<4;k++)trashBag(BAGS[k][0],BAGS[k][1],1,0.5);const w=walker(lt,t0+0.1,t0+d-0.2,160,900,620,S,{stayside:true,side:{armMode:'hold',expr:'calm'}});trashBag(w.x+40*S,620-120*S,0.8);snow(lt,30,[0,0,1280,720],60,0.8);lighting(0.95,[]);return}

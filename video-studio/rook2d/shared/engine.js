@@ -309,7 +309,7 @@ function captions(sc,t){for(const l of sc.lines){if(t>=l.start&&t<l.start+l.dur+
 /* ================= ENGINE ================= */
 let TL=null;
 window.QA=[];async function init(){TL=await (await fetch('timeline.json')).json();window.TOTAL=TL.total+TAIL;window.READY=true}
-function camFor(S,sc,lt,li,ltl,ln){const get=(k,lx)=>{const s=S.shots[clamp(k,0,S.shots.length-1)];return typeof s==='function'?s(lx):s};
+function camFor(S,sc,lt,li,ltl,ln){const get=(k,lx)=>{const s=S.shots[clamp(k,0,S.shots.length-1)];const r=typeof s==='function'?s(lx):s;if(!r){window.QA&&QA.push('shot function returned nothing: '+sc.id+' line '+k);return {z:1,cx:640,cy:360}}return r};
  const k=Math.max(0,li);const cur=get(k,ltl);if(li<=0||cur.cut)return cur;const prev=get(k-1,ln(k)-ln(k-1));const e=ease(ltl/0.9);return {z:lerp(prev.z,cur.z,e),cx:lerp(prev.cx,cur.cx,e),cy:lerp(prev.cy,cur.cy,e)}}
 function frame(i){const t=i/FPS;window.T_=t;O.setTransform(1,0,0,1,0,0);O.globalAlpha=1;O.globalCompositeOperation='source-over';O.fillStyle='#000';O.fillRect(0,0,1920,1080);
  let sc=TL.scenes.find(s=>t>=s.start&&t<s.end)||TL.scenes[TL.scenes.length-1];const S=SC[sc.id];const lt=t-sc.start;

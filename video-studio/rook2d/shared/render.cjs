@@ -8,6 +8,7 @@ if(mode==='full'&&!process.env.SKIP_GATE&&!(part>0)){try{require('child_process'
  await p.goto(url);await p.waitForFunction('window.READY');const total=await p.evaluate(()=>window.TOTAL);
  const grab=i=>p.evaluate(i=>{frame(i);return document.getElementById('out').toDataURL('image/jpeg',0.92)},i);
  if(mode==='stills'){const tl=JSON.parse(fs.readFileSync(path.join(dir,'timeline.json')));fs.mkdirSync(path.join(dir,'stills'),{recursive:true});let k=0;
+  for(const s of tl.scenes)for(const l of s.lines)for(const dt of [-0.2,-0.05,0.05])await p.evaluate(i=>frame(i),Math.max(0,Math.round((l.start+dt)*30))); // line changes: catch crashes the stills miss
   for(const s of tl.scenes)for(const l of s.lines){for(const f of [0.15,0.7]){const d=await grab(Math.round((l.start+l.dur*f)*30));fs.writeFileSync(path.join(dir,'stills',`s${String(k++).padStart(3,'0')}.jpg`),Buffer.from(d.split(',')[1],'base64'))}}}
  else{const N=Math.ceil(total*30);const i0=part==null?0:Math.floor(N*part/np),i1=part==null?N:Math.floor(N*(part+1)/np);const outF=path.join(dir,part==null?'video_only.mp4':`video_part_${part}.mp4`);
   const ff=spawn('ffmpeg',['-v','error','-y','-f','image2pipe','-framerate','30','-c:v','mjpeg','-i','-','-c:v','libx264','-preset','medium','-crf','19','-pix_fmt','yuv420p',outF]);
