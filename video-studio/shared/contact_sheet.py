@@ -6,6 +6,7 @@ import os, subprocess, sys
 from PIL import Image, ImageDraw
 ep, out, ts = sys.argv[1], sys.argv[2], sys.argv[3]; hud = '--hud' in sys.argv; root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if '--norender' not in sys.argv:
+    if subprocess.run(['python3', 'shared/code_guard.py', ep], cwd=root).returncode: sys.exit('fix scene.js first (code_guard) — meme3: two edits had put code behind a // comment and the sheet still looked fine')
     env = dict(os.environ); env.pop('NOHUD', None)
     if not hud: env['NOHUD'] = '1'
     subprocess.run(['rm', '-rf', os.path.join(ep, 'stills')], cwd=root); subprocess.run(['node', 'shared/render.mjs', ep, '30', ts], cwd=root, env=env)

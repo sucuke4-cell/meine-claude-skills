@@ -41,7 +41,7 @@ scene.environmentIntensity = 0.6;
 // ================= GLOSSBROOK PLAZA (x 0) =================
 const ground = new THREE.Mesh(new THREE.PlaneGeometry(220, 220), new THREE.MeshPhysicalMaterial({ map: (() => { const t = DT.grass(0x5ad040, 21); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(40, 40); return t; })(), roughness: 0.25, clearcoat: 0.8, clearcoatRoughness: 0.1 }));
 ground.rotation.x = -Math.PI / 2; ground.position.set(-96, 0.01, 0); scene.add(ground);   // ends at x = 14: the lake begins there
-const path = new THREE.Mesh(new THREE.PlaneGeometry(34, 5), glossy(0x8acce0, { rough: 0.35 }));   // pale aqua: a white glossy path blew out every shot path.rotation.x = -Math.PI / 2; path.position.set(0, 0.03, -1); scene.add(path);
+const path = new THREE.Mesh(new THREE.PlaneGeometry(34, 5), glossy(0x8acce0, { rough: 0.35 })); path.rotation.x = -Math.PI / 2; path.position.set(0, 0.03, -1); scene.add(path);   // pale aqua: a white glossy path blew out every shot
 scene.add(horizonRing({ center: v3(0, 0, 0), radius: 300, kind: 'hills', color: 0x3ab040, fogColor: 0xc8ecff, seed: 14 }));
 scene.add(treeWall({ center: v3(-6, 0, -6), radius: 28, rows: 2, seed: 17, gaps: [{ a: Math.PI / 2, w: 1.4 }, { a: 0, w: 1.2 }] }));
 scene.add(grassTufts(400, { x0: -14, x1: 12, z0: -9.5, z1: -7.5 }, { flowers: 0.3, seed: 33 }));
@@ -151,7 +151,7 @@ window.renderAt = function (t) {
       break; }
     case 6: { // NOON: the sun hits Glossbrook, everything reflects it, the whole town goes blind
       const hit = vs('noon') + 1.0, k = clamp((t - hit) / 0.6); noonFlare.visible = true; noonFlare.children.forEach(m => m.material.opacity = 0.25 * k);
-      lift = 1.0 + k * 0.3 * (1 - clamp((t - hit - 1.2) / 1.5) * 0.6);   // blinding flash, then readable again folks.forEach((f, i) => { put(f, -5 + i * 2.6, -1.8 - (i % 2), 0.2 - i * 0.1, 0); act(f, k > 0.3 ? 'scared' : 'beam', mix(bodyLife(t, 10 + i), k > 0.3 ? BLIND : {}, reactTo(t, hit + 0.1 + i * 0.05, 'startle')), 0.6); });
+      lift = 1.0 + k * 0.3 * (1 - clamp((t - hit - 1.2) / 1.5) * 0.6); /* blinding flash, then readable again */ folks.forEach((f, i) => { put(f, -5 + i * 2.6, -1.8 - (i % 2), 0.2 - i * 0.1, 0); act(f, k > 0.3 ? 'scared' : 'beam', mix(bodyLife(t, 10 + i), k > 0.3 ? BLIND : {}, reactTo(t, hit + 0.1 + i * 0.05, 'startle')), 0.6); });
       put(mayor, 1.4, 0.6, 0.1, 0); act(mayor, k > 0.3 ? 'scared' : 'beam', mix(bodyLife(t, 4), k > 0.3 ? BLIND : {}), 0.5); put(dex, -2.0, 1.4, 0.3, 0); act(dex, 'bored', bodyLife(t, 3), 0.3);
       pupAt(t, 3.2, 0.2, -0.6, 'sit'); if (k > 0.3) sparkle('dogglow', pup.position.clone().add(v3(0, 1.4, 0.4)), hit + 0.4, 1.4, 120);
       if (t < hit) { C = { cam: v3(0, 1.0, 9), look: v3(0, 18, -40), fov: 60, raw: true }; T.S('noon', '12:00', null, vs('noon') + 0.2, { x: 540, y: 420, dur: 1.0, size: 110, color: '#ffd040' }); }
