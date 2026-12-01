@@ -25,7 +25,7 @@
 
 ## Neuer Kanal: Tech-News-Dokus (StickStory-Pack, 2026-12-01)
 - Nutzer will einen Tech-News-Kanal (lange 16:9-Videos) mit dem hochgeladenen Paket StickStory-Pack.zip. Eingerichtet in /home/user/stickstory/StickStory-Pack (nur in dieser Cloud-Sitzung! Die ZIP ist nicht im Repo – Skill-Repo ist öffentlich, Paket ohne Lizenz). Stufe 1 (Kategorien) gezeigt, Status in 02-videos/STATUS.md des Pakets.
-- Neue Sitzung: Nutzer die ZIP erneut anhängen lassen (oder privates Repo), dann `bash 00-setup/setup.sh`, dann MASTER-PROMPT.md ab gespeicherter Stufe.
+- GESICHERT im PRIVATEN Repo **sucuke4-cell/tech-kanal** (2026-12-01). Neue Sitzung: Repo tech-kanal anhängen, `bash 00-setup/setup.sh`, dann MASTER-PROMPT.md ab der Stufe in 02-videos/STATUS.md. Fertige Videos dieses Kanals dort speichern (nicht im öffentlichen Skill-Repo).
 
 ## Als Nächstes
 - Nutzer erinnern: Memes schnell posten (Trends verfliegen), KI-Label einschalten.
