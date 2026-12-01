@@ -5,6 +5,11 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-01 – Scam-Anruf-Komödie (scam1) geplant: Scammer verliert gegen eine Oma; Akzent echt, nicht zum Auslachen**
+- Nutzer: eigene Story über indische Scammer nach Vorbild-Video, „richtig lustig“, indischer Akzent.
+- Claude-Vorschlag: lustig über die MASCHE (falscher „Steve von Microsoft“, Gutscheinkarten, „do not hang up“), nicht über Inder als Menschen; der Scammer verliert; am Ende echter Tipp (FTC: keine echte Firma will Gutscheinkarten). Vom Vorbild nichts kopieren (kein Geldzähler auf der Stirn, kein Bootcamp).
+- Stimme: kostenlose Kokoro-Hindi-Stimmen sprechen Englisch (6 Proben). Offen: ja (Plan + Stimme).
+
 **2026-12-01 – Neues Humor-Video über den TikTok-Trend „Mogging“ (mog1), Humor: viel, human-speak erlaubt**
 - Nutzer: „richtig lustig“, „alles drinnen, was mit Moggen zu tun hat“, erst zeigen, wie ich es machen würde.
 - Folge: Plan in `video-studio/episodes/mog1/PLAN.md` (Stadt Chiselton, Wes, Thorne, Nana Dot, Katze Biscuit). Keine echten Personen, keine gefährlichen Looksmaxxing-Tipps. Bauen erst nach OK.
