@@ -8,7 +8,8 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 **2026-12-01 – Neues Humor-Video über den TikTok-Trend „Mogging“ (mog1), Humor: viel, human-speak erlaubt**
 - Nutzer: „richtig lustig“, „alles drinnen, was mit Moggen zu tun hat“, erst zeigen, wie ich es machen würde.
 - Folge: Plan in `video-studio/episodes/mog1/PLAN.md` (Stadt Chiselton, Wes, Thorne, Nana Dot, Katze Biscuit). Keine echten Personen, keine gefährlichen Looksmaxxing-Tipps. Bauen erst nach OK.
-- Offen: ja (Plan-Freigabe).
+- Nutzer: „es passt, fang an“ → gebaut, fertig (1:34), Branch `videos`. Chiselton + diese Figuren nicht wiederverwenden.
+- Offen: ja (Nutzer schaut das Video noch an).
 
 **2026-12-01 – Rook Folge 2: 10:33 min statt 8–9, TikTok wieder in 3 Teilen**
 - Warum: mehr echtes Überlebenswissen (Wunsch des Nutzers) macht die Folge länger; über 8 min ist für YouTube ok. TikTok-Schnitt nach Fragen-Cliffhangern, damit die Teile gleich lang sind (4:12 / 4:15 / 2:08).
