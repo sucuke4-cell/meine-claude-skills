@@ -92,3 +92,4 @@
 ## 2026-12-01 – Neue Sitzung: Mogging-Video (mog1)
 - Memory + Tagebuch + Entscheidungen gelesen, offene Serien gezeigt (Rook 3, Shadow Shift 4, blaue Tür, 41 Aboard, Drachen Teil 2, Memes).
 - Nutzer will stattdessen ein sehr lustiges Video über den TikTok-Trend Mogging / Mog-Battles (human-speak erlaubt, Humor viel). Plan geschrieben: `video-studio/episodes/mog1/PLAN.md`. Warte auf OK, dann bauen.
+- 2026-12-01: Nutzer: „es passt, fang an“. mog1 gebaut: Skript (17 Szenen, 94 s, Stimmen Wes/Thorne/Nana/Greg + Erzähler am_adam), Stadt Chiselton (Platz mit Kinn-Statue, Mog-Off-Bühne), Wes' Zimmer mit Spiegel, eigener Phonk-Beat (`foley.phonk`), AURA-Anzeige, Anime-Treffer bei „DOUBLE MOG“, Sepia-Rückblick „1974“. 3 Runden Kontrollbilder → Fehler behoben (Publikum vor der Bühne, Pfosten vor Gesichtern, Kamera im Spiegel, gesenkte Köpfe). Lektionen im Skill story-video-studio + music-library. Cover `mog1_thumbnail.jpg`, Texte `beschreibung.md`. Komplett-Rendern läuft.

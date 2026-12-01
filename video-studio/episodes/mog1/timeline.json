@@ -1,0 +1,1932 @@
+{
+ "scenes": [
+  {
+   "id": 1,
+   "start": 0.0,
+   "end": 3.686
+  },
+  {
+   "id": 2,
+   "start": 3.686,
+   "end": 9.713
+  },
+  {
+   "id": 3,
+   "start": 9.713,
+   "end": 17.093
+  },
+  {
+   "id": 4,
+   "start": 17.093,
+   "end": 24.754
+  },
+  {
+   "id": 5,
+   "start": 24.754,
+   "end": 30.921
+  },
+  {
+   "id": 6,
+   "start": 30.921,
+   "end": 36.212
+  },
+  {
+   "id": 7,
+   "start": 36.212,
+   "end": 41.183
+  },
+  {
+   "id": 8,
+   "start": 41.183,
+   "end": 45.857
+  },
+  {
+   "id": 9,
+   "start": 45.857,
+   "end": 50.923
+  },
+  {
+   "id": 10,
+   "start": 50.923,
+   "end": 56.13
+  },
+  {
+   "id": 11,
+   "start": 56.13,
+   "end": 60.579
+  },
+  {
+   "id": 12,
+   "start": 60.579,
+   "end": 66.089
+  },
+  {
+   "id": 13,
+   "start": 66.089,
+   "end": 75.996
+  },
+  {
+   "id": 14,
+   "start": 75.996,
+   "end": 82.439
+  },
+  {
+   "id": 15,
+   "start": 82.439,
+   "end": 85.59
+  },
+  {
+   "id": 16,
+   "start": 85.59,
+   "end": 90.626
+  },
+  {
+   "id": 17,
+   "start": 90.626,
+   "end": 94.264
+  }
+ ],
+ "captions": [
+  {
+   "text": "In",
+   "start": 0.05,
+   "end": 0.209,
+   "spk": "N"
+  },
+  {
+   "text": "Chiselton,",
+   "start": 0.209,
+   "end": 0.685,
+   "spk": "N"
+  },
+  {
+   "text": "every",
+   "start": 0.685,
+   "end": 0.962,
+   "spk": "N"
+  },
+  {
+   "text": "argument",
+   "start": 0.962,
+   "end": 1.359,
+   "spk": "N"
+  },
+  {
+   "text": "is",
+   "start": 1.359,
+   "end": 1.517,
+   "spk": "N"
+  },
+  {
+   "text": "settled",
+   "start": 1.517,
+   "end": 1.874,
+   "spk": "N"
+  },
+  {
+   "text": "with",
+   "start": 1.874,
+   "end": 2.112,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 2.112,
+   "end": 2.231,
+   "spk": "N"
+  },
+  {
+   "text": "mog",
+   "start": 2.231,
+   "end": 2.43,
+   "spk": "N"
+  },
+  {
+   "text": "battle.",
+   "start": 2.43,
+   "end": 2.786,
+   "spk": "N"
+  },
+  {
+   "text": "Last",
+   "start": 3.786,
+   "end": 4.056,
+   "spk": "N"
+  },
+  {
+   "text": "slice",
+   "start": 4.056,
+   "end": 4.37,
+   "spk": "N"
+  },
+  {
+   "text": "of",
+   "start": 4.37,
+   "end": 4.55,
+   "spk": "N"
+  },
+  {
+   "text": "pizza?",
+   "start": 4.55,
+   "end": 4.909,
+   "spk": "N"
+  },
+  {
+   "text": "Mog",
+   "start": 4.909,
+   "end": 5.134,
+   "spk": "N"
+  },
+  {
+   "text": "battle.",
+   "start": 5.134,
+   "end": 5.538,
+   "spk": "N"
+  },
+  {
+   "text": "Parking",
+   "start": 5.538,
+   "end": 5.942,
+   "spk": "N"
+  },
+  {
+   "text": "spot?",
+   "start": 5.942,
+   "end": 6.256,
+   "spk": "N"
+  },
+  {
+   "text": "Mog",
+   "start": 6.256,
+   "end": 6.481,
+   "spk": "N"
+  },
+  {
+   "text": "battle.",
+   "start": 6.481,
+   "end": 6.885,
+   "spk": "N"
+  },
+  {
+   "text": "The",
+   "start": 7.135,
+   "end": 7.311,
+   "spk": "N"
+  },
+  {
+   "text": "mayor",
+   "start": 7.311,
+   "end": 7.557,
+   "spk": "N"
+  },
+  {
+   "text": "won",
+   "start": 7.557,
+   "end": 7.733,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 7.733,
+   "end": 7.91,
+   "spk": "N"
+  },
+  {
+   "text": "election",
+   "start": 7.91,
+   "end": 8.262,
+   "spk": "N"
+  },
+  {
+   "text": "with",
+   "start": 8.262,
+   "end": 8.473,
+   "spk": "N"
+  },
+  {
+   "text": "his",
+   "start": 8.473,
+   "end": 8.649,
+   "spk": "N"
+  },
+  {
+   "text": "side",
+   "start": 8.649,
+   "end": 8.86,
+   "spk": "N"
+  },
+  {
+   "text": "profile.",
+   "start": 8.86,
+   "end": 9.213,
+   "spk": "N"
+  },
+  {
+   "text": "Then",
+   "start": 9.863,
+   "end": 10.087,
+   "spk": "N"
+  },
+  {
+   "text": "there's",
+   "start": 10.087,
+   "end": 10.424,
+   "spk": "N"
+  },
+  {
+   "text": "Wes.",
+   "start": 10.424,
+   "end": 10.649,
+   "spk": "N"
+  },
+  {
+   "text": "Wes",
+   "start": 10.649,
+   "end": 10.837,
+   "spk": "N"
+  },
+  {
+   "text": "has",
+   "start": 10.837,
+   "end": 11.024,
+   "spk": "N"
+  },
+  {
+   "text": "never",
+   "start": 11.024,
+   "end": 11.286,
+   "spk": "N"
+  },
+  {
+   "text": "won",
+   "start": 11.286,
+   "end": 11.473,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 11.473,
+   "end": 11.586,
+   "spk": "N"
+  },
+  {
+   "text": "mog",
+   "start": 11.586,
+   "end": 11.773,
+   "spk": "N"
+  },
+  {
+   "text": "battle.",
+   "start": 11.773,
+   "end": 12.11,
+   "spk": "N"
+  },
+  {
+   "text": "He",
+   "start": 12.31,
+   "end": 12.475,
+   "spk": "N"
+  },
+  {
+   "text": "lost",
+   "start": 12.475,
+   "end": 12.722,
+   "spk": "N"
+  },
+  {
+   "text": "to",
+   "start": 12.722,
+   "end": 12.886,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 12.886,
+   "end": 13.009,
+   "spk": "N"
+  },
+  {
+   "text": "door.",
+   "start": 13.009,
+   "end": 13.297,
+   "spk": "N"
+  },
+  {
+   "text": "He",
+   "start": 13.297,
+   "end": 13.462,
+   "spk": "N"
+  },
+  {
+   "text": "lost",
+   "start": 13.462,
+   "end": 13.709,
+   "spk": "N"
+  },
+  {
+   "text": "to",
+   "start": 13.709,
+   "end": 13.873,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 13.873,
+   "end": 13.997,
+   "spk": "N"
+  },
+  {
+   "text": "toddler.",
+   "start": 13.997,
+   "end": 14.408,
+   "spk": "N"
+  },
+  {
+   "text": "He",
+   "start": 14.708,
+   "end": 14.866,
+   "spk": "N"
+  },
+  {
+   "text": "lost",
+   "start": 14.866,
+   "end": 15.103,
+   "spk": "N"
+  },
+  {
+   "text": "to",
+   "start": 15.103,
+   "end": 15.261,
+   "spk": "N"
+  },
+  {
+   "text": "his",
+   "start": 15.261,
+   "end": 15.459,
+   "spk": "N"
+  },
+  {
+   "text": "own",
+   "start": 15.459,
+   "end": 15.656,
+   "spk": "N"
+  },
+  {
+   "text": "cat.",
+   "start": 15.656,
+   "end": 15.893,
+   "spk": "N"
+  },
+  {
+   "text": "The",
+   "start": 17.193,
+   "end": 17.363,
+   "spk": "G"
+  },
+  {
+   "text": "annual",
+   "start": 17.363,
+   "end": 17.635,
+   "spk": "G"
+  },
+  {
+   "text": "Mog-Off",
+   "start": 17.635,
+   "end": 17.94,
+   "spk": "G"
+  },
+  {
+   "text": "is",
+   "start": 17.94,
+   "end": 18.076,
+   "spk": "G"
+  },
+  {
+   "text": "back!",
+   "start": 18.076,
+   "end": 18.314,
+   "spk": "G"
+  },
+  {
+   "text": "Winner",
+   "start": 18.314,
+   "end": 18.585,
+   "spk": "G"
+  },
+  {
+   "text": "gets",
+   "start": 18.585,
+   "end": 18.789,
+   "spk": "G"
+  },
+  {
+   "text": "one",
+   "start": 18.789,
+   "end": 18.959,
+   "spk": "G"
+  },
+  {
+   "text": "million",
+   "start": 18.959,
+   "end": 19.264,
+   "spk": "G"
+  },
+  {
+   "text": "aura",
+   "start": 19.264,
+   "end": 19.468,
+   "spk": "G"
+  },
+  {
+   "text": "points!",
+   "start": 19.468,
+   "end": 19.773,
+   "spk": "G"
+  },
+  {
+   "text": "The",
+   "start": 19.973,
+   "end": 20.183,
+   "spk": "N"
+  },
+  {
+   "text": "champion:",
+   "start": 20.183,
+   "end": 20.644,
+   "spk": "N"
+  },
+  {
+   "text": "Thorne.",
+   "start": 20.644,
+   "end": 21.022,
+   "spk": "N"
+  },
+  {
+   "text": "His",
+   "start": 21.022,
+   "end": 21.231,
+   "spk": "N"
+  },
+  {
+   "text": "jawline",
+   "start": 21.231,
+   "end": 21.609,
+   "spk": "N"
+  },
+  {
+   "text": "has",
+   "start": 21.609,
+   "end": 21.818,
+   "spk": "N"
+  },
+  {
+   "text": "its",
+   "start": 21.818,
+   "end": 22.028,
+   "spk": "N"
+  },
+  {
+   "text": "own",
+   "start": 22.028,
+   "end": 22.238,
+   "spk": "N"
+  },
+  {
+   "text": "zip",
+   "start": 22.238,
+   "end": 22.447,
+   "spk": "N"
+  },
+  {
+   "text": "code.",
+   "start": 22.447,
+   "end": 22.741,
+   "spk": "N"
+  },
+  {
+   "text": "Who's",
+   "start": 22.941,
+   "end": 23.548,
+   "spk": "T"
+  },
+  {
+   "text": "next?",
+   "start": 23.548,
+   "end": 24.154,
+   "spk": "T"
+  },
+  {
+   "text": "So",
+   "start": 24.854,
+   "end": 25.03,
+   "spk": "N"
+  },
+  {
+   "text": "Wes",
+   "start": 25.03,
+   "end": 25.251,
+   "spk": "N"
+  },
+  {
+   "text": "started",
+   "start": 25.251,
+   "end": 25.647,
+   "spk": "N"
+  },
+  {
+   "text": "looksmaxxing.",
+   "start": 25.647,
+   "end": 26.307,
+   "spk": "N"
+  },
+  {
+   "text": "Step",
+   "start": 26.307,
+   "end": 26.571,
+   "spk": "N"
+  },
+  {
+   "text": "one:",
+   "start": 26.571,
+   "end": 26.835,
+   "spk": "N"
+  },
+  {
+   "text": "mewing.",
+   "start": 26.835,
+   "end": 27.231,
+   "spk": "N"
+  },
+  {
+   "text": "Tongue",
+   "start": 27.431,
+   "end": 27.771,
+   "spk": "W"
+  },
+  {
+   "text": "on",
+   "start": 27.771,
+   "end": 27.94,
+   "spk": "W"
+  },
+  {
+   "text": "the",
+   "start": 27.94,
+   "end": 28.153,
+   "spk": "W"
+  },
+  {
+   "text": "roof",
+   "start": 28.153,
+   "end": 28.408,
+   "spk": "W"
+  },
+  {
+   "text": "of",
+   "start": 28.408,
+   "end": 28.577,
+   "spk": "W"
+  },
+  {
+   "text": "the",
+   "start": 28.577,
+   "end": 28.79,
+   "spk": "W"
+  },
+  {
+   "text": "mouth.",
+   "start": 28.79,
+   "end": 29.129,
+   "spk": "W"
+  },
+  {
+   "text": "Mm-hmm.",
+   "start": 29.129,
+   "end": 29.512,
+   "spk": "W"
+  },
+  {
+   "text": "Mm-mm-hmm.",
+   "start": 29.512,
+   "end": 30.021,
+   "spk": "W"
+  },
+  {
+   "text": "Step",
+   "start": 31.021,
+   "end": 31.284,
+   "spk": "N"
+  },
+  {
+   "text": "two:",
+   "start": 31.284,
+   "end": 31.546,
+   "spk": "N"
+  },
+  {
+   "text": "hunter",
+   "start": 31.546,
+   "end": 31.896,
+   "spk": "N"
+  },
+  {
+   "text": "eyes.",
+   "start": 31.896,
+   "end": 32.202,
+   "spk": "N"
+  },
+  {
+   "text": "Sweetie,",
+   "start": 32.502,
+   "end": 33.066,
+   "spk": "D"
+  },
+  {
+   "text": "do",
+   "start": 33.066,
+   "end": 33.291,
+   "spk": "D"
+  },
+  {
+   "text": "you",
+   "start": 33.291,
+   "end": 33.572,
+   "spk": "D"
+  },
+  {
+   "text": "need",
+   "start": 33.572,
+   "end": 33.91,
+   "spk": "D"
+  },
+  {
+   "text": "glasses?",
+   "start": 33.91,
+   "end": 34.473,
+   "spk": "D"
+  },
+  {
+   "text": "I",
+   "start": 34.623,
+   "end": 34.779,
+   "spk": "W"
+  },
+  {
+   "text": "HAVE",
+   "start": 34.779,
+   "end": 35.092,
+   "spk": "W"
+  },
+  {
+   "text": "glasses!",
+   "start": 35.092,
+   "end": 35.612,
+   "spk": "W"
+  },
+  {
+   "text": "Step",
+   "start": 36.312,
+   "end": 36.518,
+   "spk": "N"
+  },
+  {
+   "text": "three:",
+   "start": 36.518,
+   "end": 36.792,
+   "spk": "N"
+  },
+  {
+   "text": "shoe",
+   "start": 36.792,
+   "end": 36.997,
+   "spk": "N"
+  },
+  {
+   "text": "lifts.",
+   "start": 36.997,
+   "end": 37.271,
+   "spk": "N"
+  },
+  {
+   "text": "Seven",
+   "start": 37.271,
+   "end": 37.511,
+   "spk": "N"
+  },
+  {
+   "text": "of",
+   "start": 37.511,
+   "end": 37.648,
+   "spk": "N"
+  },
+  {
+   "text": "them.",
+   "start": 37.648,
+   "end": 37.888,
+   "spk": "N"
+  },
+  {
+   "text": "Stacked.",
+   "start": 37.888,
+   "end": 38.23,
+   "spk": "N"
+  },
+  {
+   "text": "He",
+   "start": 38.43,
+   "end": 38.573,
+   "spk": "N"
+  },
+  {
+   "text": "practiced",
+   "start": 38.573,
+   "end": 38.965,
+   "spk": "N"
+  },
+  {
+   "text": "his",
+   "start": 38.965,
+   "end": 39.143,
+   "spk": "N"
+  },
+  {
+   "text": "side",
+   "start": 39.143,
+   "end": 39.357,
+   "spk": "N"
+  },
+  {
+   "text": "profile",
+   "start": 39.357,
+   "end": 39.678,
+   "spk": "N"
+  },
+  {
+   "text": "until",
+   "start": 39.678,
+   "end": 39.927,
+   "spk": "N"
+  },
+  {
+   "text": "his",
+   "start": 39.927,
+   "end": 40.105,
+   "spk": "N"
+  },
+  {
+   "text": "neck",
+   "start": 40.105,
+   "end": 40.319,
+   "spk": "N"
+  },
+  {
+   "text": "got",
+   "start": 40.319,
+   "end": 40.498,
+   "spk": "N"
+  },
+  {
+   "text": "stuck.",
+   "start": 40.498,
+   "end": 40.783,
+   "spk": "N"
+  },
+  {
+   "text": "It's",
+   "start": 41.283,
+   "end": 41.553,
+   "spk": "W"
+  },
+  {
+   "text": "over.",
+   "start": 41.553,
+   "end": 41.869,
+   "spk": "W"
+  },
+  {
+   "text": "I'm",
+   "start": 41.869,
+   "end": 42.095,
+   "spk": "W"
+  },
+  {
+   "text": "cooked.",
+   "start": 42.095,
+   "end": 42.501,
+   "spk": "W"
+  },
+  {
+   "text": "It's",
+   "start": 42.801,
+   "end": 43.078,
+   "spk": "D"
+  },
+  {
+   "text": "not",
+   "start": 43.078,
+   "end": 43.309,
+   "spk": "D"
+  },
+  {
+   "text": "over.",
+   "start": 43.309,
+   "end": 43.632,
+   "spk": "D"
+  },
+  {
+   "text": "You're",
+   "start": 43.632,
+   "end": 44.002,
+   "spk": "D"
+  },
+  {
+   "text": "just",
+   "start": 44.002,
+   "end": 44.279,
+   "spk": "D"
+  },
+  {
+   "text": "doing",
+   "start": 44.279,
+   "end": 44.603,
+   "spk": "D"
+  },
+  {
+   "text": "it",
+   "start": 44.603,
+   "end": 44.787,
+   "spk": "D"
+  },
+  {
+   "text": "wrong.",
+   "start": 44.787,
+   "end": 45.157,
+   "spk": "D"
+  },
+  {
+   "text": "Round",
+   "start": 45.957,
+   "end": 46.233,
+   "spk": "G"
+  },
+  {
+   "text": "one:",
+   "start": 46.233,
+   "end": 46.469,
+   "spk": "G"
+  },
+  {
+   "text": "height",
+   "start": 46.469,
+   "end": 46.785,
+   "spk": "G"
+  },
+  {
+   "text": "mog!",
+   "start": 46.785,
+   "end": 47.021,
+   "spk": "G"
+  },
+  {
+   "text": "Wes",
+   "start": 47.221,
+   "end": 47.41,
+   "spk": "N"
+  },
+  {
+   "text": "stood",
+   "start": 47.41,
+   "end": 47.674,
+   "spk": "N"
+  },
+  {
+   "text": "on",
+   "start": 47.674,
+   "end": 47.824,
+   "spk": "N"
+  },
+  {
+   "text": "all",
+   "start": 47.824,
+   "end": 48.013,
+   "spk": "N"
+  },
+  {
+   "text": "seven",
+   "start": 48.013,
+   "end": 48.277,
+   "spk": "N"
+  },
+  {
+   "text": "lifts.",
+   "start": 48.277,
+   "end": 48.578,
+   "spk": "N"
+  },
+  {
+   "text": "Then",
+   "start": 48.578,
+   "end": 48.804,
+   "spk": "N"
+  },
+  {
+   "text": "he",
+   "start": 48.804,
+   "end": 48.955,
+   "spk": "N"
+  },
+  {
+   "text": "fell",
+   "start": 48.955,
+   "end": 49.181,
+   "spk": "N"
+  },
+  {
+   "text": "off",
+   "start": 49.181,
+   "end": 49.37,
+   "spk": "N"
+  },
+  {
+   "text": "all",
+   "start": 49.37,
+   "end": 49.558,
+   "spk": "N"
+  },
+  {
+   "text": "seven",
+   "start": 49.558,
+   "end": 49.822,
+   "spk": "N"
+  },
+  {
+   "text": "lifts.",
+   "start": 49.822,
+   "end": 50.123,
+   "spk": "N"
+  },
+  {
+   "text": "Round",
+   "start": 51.023,
+   "end": 51.322,
+   "spk": "G"
+  },
+  {
+   "text": "two:",
+   "start": 51.322,
+   "end": 51.578,
+   "spk": "G"
+  },
+  {
+   "text": "frame",
+   "start": 51.578,
+   "end": 51.876,
+   "spk": "G"
+  },
+  {
+   "text": "mog!",
+   "start": 51.876,
+   "end": 52.132,
+   "spk": "G"
+  },
+  {
+   "text": "Wes",
+   "start": 52.332,
+   "end": 52.524,
+   "spk": "N"
+  },
+  {
+   "text": "stuffed",
+   "start": 52.524,
+   "end": 52.868,
+   "spk": "N"
+  },
+  {
+   "text": "four",
+   "start": 52.868,
+   "end": 53.097,
+   "spk": "N"
+  },
+  {
+   "text": "pillows",
+   "start": 53.097,
+   "end": 53.441,
+   "spk": "N"
+  },
+  {
+   "text": "in",
+   "start": 53.441,
+   "end": 53.594,
+   "spk": "N"
+  },
+  {
+   "text": "his",
+   "start": 53.594,
+   "end": 53.786,
+   "spk": "N"
+  },
+  {
+   "text": "hoodie.",
+   "start": 53.786,
+   "end": 54.13,
+   "spk": "N"
+  },
+  {
+   "text": "The",
+   "start": 54.13,
+   "end": 54.321,
+   "spk": "N"
+  },
+  {
+   "text": "pillows",
+   "start": 54.321,
+   "end": 54.665,
+   "spk": "N"
+  },
+  {
+   "text": "did",
+   "start": 54.665,
+   "end": 54.856,
+   "spk": "N"
+  },
+  {
+   "text": "not",
+   "start": 54.856,
+   "end": 55.048,
+   "spk": "N"
+  },
+  {
+   "text": "survive.",
+   "start": 55.048,
+   "end": 55.43,
+   "spk": "N"
+  },
+  {
+   "text": "Round",
+   "start": 56.23,
+   "end": 56.522,
+   "spk": "G"
+  },
+  {
+   "text": "three:",
+   "start": 56.522,
+   "end": 56.857,
+   "spk": "G"
+  },
+  {
+   "text": "jawline!",
+   "start": 56.857,
+   "end": 57.274,
+   "spk": "G"
+  },
+  {
+   "text": "Thorne",
+   "start": 57.474,
+   "end": 57.784,
+   "spk": "N"
+  },
+  {
+   "text": "turned",
+   "start": 57.784,
+   "end": 58.093,
+   "spk": "N"
+  },
+  {
+   "text": "his",
+   "start": 58.093,
+   "end": 58.287,
+   "spk": "N"
+  },
+  {
+   "text": "head.",
+   "start": 58.287,
+   "end": 58.557,
+   "spk": "N"
+  },
+  {
+   "text": "His",
+   "start": 58.557,
+   "end": 58.751,
+   "spk": "N"
+  },
+  {
+   "text": "jaw",
+   "start": 58.751,
+   "end": 58.944,
+   "spk": "N"
+  },
+  {
+   "text": "cut",
+   "start": 58.944,
+   "end": 59.138,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 59.138,
+   "end": 59.331,
+   "spk": "N"
+  },
+  {
+   "text": "ribbon.",
+   "start": 59.331,
+   "end": 59.679,
+   "spk": "N"
+  },
+  {
+   "text": "Final",
+   "start": 60.679,
+   "end": 60.964,
+   "spk": "G"
+  },
+  {
+   "text": "round!",
+   "start": 60.964,
+   "end": 61.29,
+   "spk": "G"
+  },
+  {
+   "text": "Wes",
+   "start": 61.29,
+   "end": 61.493,
+   "spk": "G"
+  },
+  {
+   "text": "versus",
+   "start": 61.493,
+   "end": 61.819,
+   "spk": "G"
+  },
+  {
+   "text": "Thorne!",
+   "start": 61.819,
+   "end": 62.185,
+   "spk": "G"
+  },
+  {
+   "text": "They",
+   "start": 62.385,
+   "end": 62.615,
+   "spk": "N"
+  },
+  {
+   "text": "stared.",
+   "start": 62.615,
+   "end": 62.958,
+   "spk": "N"
+  },
+  {
+   "text": "The",
+   "start": 62.958,
+   "end": 63.149,
+   "spk": "N"
+  },
+  {
+   "text": "music",
+   "start": 63.149,
+   "end": 63.417,
+   "spk": "N"
+  },
+  {
+   "text": "got",
+   "start": 63.417,
+   "end": 63.608,
+   "spk": "N"
+  },
+  {
+   "text": "louder.",
+   "start": 63.608,
+   "end": 63.952,
+   "spk": "N"
+  },
+  {
+   "text": "Somebody",
+   "start": 63.952,
+   "end": 64.334,
+   "spk": "N"
+  },
+  {
+   "text": "in",
+   "start": 64.334,
+   "end": 64.487,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 64.487,
+   "end": 64.678,
+   "spk": "N"
+  },
+  {
+   "text": "back",
+   "start": 64.678,
+   "end": 64.907,
+   "spk": "N"
+  },
+  {
+   "text": "fainted.",
+   "start": 64.907,
+   "end": 65.289,
+   "spk": "N"
+  },
+  {
+   "text": "Excuse",
+   "start": 66.189,
+   "end": 66.839,
+   "spk": "D"
+  },
+  {
+   "text": "me,",
+   "start": 66.839,
+   "end": 67.246,
+   "spk": "D"
+  },
+  {
+   "text": "boys.",
+   "start": 67.246,
+   "end": 67.815,
+   "spk": "D"
+  },
+  {
+   "text": "Nana",
+   "start": 68.115,
+   "end": 68.38,
+   "spk": "N"
+  },
+  {
+   "text": "Dot.",
+   "start": 68.38,
+   "end": 68.646,
+   "spk": "N"
+  },
+  {
+   "text": "Seventy-eight",
+   "start": 68.646,
+   "end": 69.311,
+   "spk": "N"
+  },
+  {
+   "text": "years",
+   "start": 69.311,
+   "end": 69.622,
+   "spk": "N"
+  },
+  {
+   "text": "old.",
+   "start": 69.622,
+   "end": 69.888,
+   "spk": "N"
+  },
+  {
+   "text": "Sunglasses",
+   "start": 69.888,
+   "end": 70.42,
+   "spk": "N"
+  },
+  {
+   "text": "from",
+   "start": 70.42,
+   "end": 70.686,
+   "spk": "N"
+  },
+  {
+   "text": "nineteen",
+   "start": 70.686,
+   "end": 71.129,
+   "spk": "N"
+  },
+  {
+   "text": "seventy-four.",
+   "start": 71.129,
+   "end": 71.794,
+   "spk": "N"
+  },
+  {
+   "text": "Double",
+   "start": 71.994,
+   "end": 72.441,
+   "spk": "G"
+  },
+  {
+   "text": "mog!",
+   "start": 72.441,
+   "end": 72.777,
+   "spk": "G"
+  },
+  {
+   "text": "I",
+   "start": 73.077,
+   "end": 73.269,
+   "spk": "D"
+  },
+  {
+   "text": "invented",
+   "start": 73.269,
+   "end": 73.909,
+   "spk": "D"
+  },
+  {
+   "text": "this,",
+   "start": 73.909,
+   "end": 74.356,
+   "spk": "D"
+  },
+  {
+   "text": "sweetie.",
+   "start": 74.356,
+   "end": 74.996,
+   "spk": "D"
+  },
+  {
+   "text": "And",
+   "start": 76.096,
+   "end": 76.282,
+   "spk": "N"
+  },
+  {
+   "text": "Wes",
+   "start": 76.282,
+   "end": 76.468,
+   "spk": "N"
+  },
+  {
+   "text": "laughed.",
+   "start": 76.468,
+   "end": 76.84,
+   "spk": "N"
+  },
+  {
+   "text": "Not",
+   "start": 76.84,
+   "end": 77.027,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 77.027,
+   "end": 77.138,
+   "spk": "N"
+  },
+  {
+   "text": "pose.",
+   "start": 77.138,
+   "end": 77.399,
+   "spk": "N"
+  },
+  {
+   "text": "A",
+   "start": 77.399,
+   "end": 77.511,
+   "spk": "N"
+  },
+  {
+   "text": "real",
+   "start": 77.511,
+   "end": 77.734,
+   "spk": "N"
+  },
+  {
+   "text": "laugh.",
+   "start": 77.734,
+   "end": 78.032,
+   "spk": "N"
+  },
+  {
+   "text": "Wait.",
+   "start": 78.332,
+   "end": 78.799,
+   "spk": "T"
+  },
+  {
+   "text": "Is",
+   "start": 78.799,
+   "end": 79.066,
+   "spk": "T"
+  },
+  {
+   "text": "he\u2026",
+   "start": 79.066,
+   "end": 79.4,
+   "spk": "T"
+  },
+  {
+   "text": "aura",
+   "start": 79.4,
+   "end": 79.8,
+   "spk": "T"
+  },
+  {
+   "text": "farming?",
+   "start": 79.8,
+   "end": 80.468,
+   "spk": "T"
+  },
+  {
+   "text": "Aura",
+   "start": 80.718,
+   "end": 80.987,
+   "spk": "G"
+  },
+  {
+   "text": "level:",
+   "start": 80.987,
+   "end": 81.346,
+   "spk": "G"
+  },
+  {
+   "text": "infinite!",
+   "start": 81.346,
+   "end": 81.839,
+   "spk": "G"
+  },
+  {
+   "text": "Turns",
+   "start": 82.539,
+   "end": 82.765,
+   "spk": "N"
+  },
+  {
+   "text": "out",
+   "start": 82.765,
+   "end": 82.926,
+   "spk": "N"
+  },
+  {
+   "text": "you",
+   "start": 82.926,
+   "end": 83.087,
+   "spk": "N"
+  },
+  {
+   "text": "can't",
+   "start": 83.087,
+   "end": 83.313,
+   "spk": "N"
+  },
+  {
+   "text": "mog",
+   "start": 83.313,
+   "end": 83.474,
+   "spk": "N"
+  },
+  {
+   "text": "someone",
+   "start": 83.474,
+   "end": 83.764,
+   "spk": "N"
+  },
+  {
+   "text": "who's",
+   "start": 83.764,
+   "end": 83.99,
+   "spk": "N"
+  },
+  {
+   "text": "having",
+   "start": 83.99,
+   "end": 84.248,
+   "spk": "N"
+  },
+  {
+   "text": "more",
+   "start": 84.248,
+   "end": 84.442,
+   "spk": "N"
+  },
+  {
+   "text": "fun",
+   "start": 84.442,
+   "end": 84.603,
+   "spk": "N"
+  },
+  {
+   "text": "than",
+   "start": 84.603,
+   "end": 84.796,
+   "spk": "N"
+  },
+  {
+   "text": "you.",
+   "start": 84.796,
+   "end": 84.99,
+   "spk": "N"
+  },
+  {
+   "text": "Then",
+   "start": 85.69,
+   "end": 85.947,
+   "spk": "N"
+  },
+  {
+   "text": "Biscuit",
+   "start": 85.947,
+   "end": 86.333,
+   "spk": "N"
+  },
+  {
+   "text": "walked",
+   "start": 86.333,
+   "end": 86.676,
+   "spk": "N"
+  },
+  {
+   "text": "in.",
+   "start": 86.676,
+   "end": 86.891,
+   "spk": "N"
+  },
+  {
+   "text": "Okay.",
+   "start": 88.091,
+   "end": 88.579,
+   "spk": "D"
+  },
+  {
+   "text": "That's",
+   "start": 88.579,
+   "end": 89.137,
+   "spk": "D"
+  },
+  {
+   "text": "fair.",
+   "start": 89.137,
+   "end": 89.626,
+   "spk": "D"
+  },
+  {
+   "text": "Who",
+   "start": 90.926,
+   "end": 91.118,
+   "spk": "N"
+  },
+  {
+   "text": "mogs",
+   "start": 91.118,
+   "end": 91.349,
+   "spk": "N"
+  },
+  {
+   "text": "everyone",
+   "start": 91.349,
+   "end": 91.733,
+   "spk": "N"
+  },
+  {
+   "text": "in",
+   "start": 91.733,
+   "end": 91.887,
+   "spk": "N"
+  },
+  {
+   "text": "YOUR",
+   "start": 91.887,
+   "end": 92.118,
+   "spk": "N"
+  },
+  {
+   "text": "family?",
+   "start": 92.118,
+   "end": 92.464,
+   "spk": "N"
+  }
+ ],
+ "vo": {
+  "hook": {
+   "file": "audio/hook.wav",
+   "start": 0.05,
+   "dur": 2.736,
+   "spk": "N",
+   "scene": 1,
+   "text": "In Chiselton, every argument is settled with a mog battle."
+  },
+  "pizza": {
+   "file": "audio/pizza.wav",
+   "start": 3.786,
+   "dur": 3.098,
+   "spk": "N",
+   "scene": 2,
+   "text": "Last slice of pizza? Mog battle. Parking spot? Mog battle."
+  },
+  "mayor": {
+   "file": "audio/mayor.wav",
+   "start": 7.135,
+   "dur": 2.078,
+   "spk": "N",
+   "scene": 2,
+   "text": "The mayor won the election with his side profile."
+  },
+  "wes": {
+   "file": "audio/wes.wav",
+   "start": 9.863,
+   "dur": 2.248,
+   "spk": "N",
+   "scene": 3,
+   "text": "Then there's Wes. Wes has never won a mog battle."
+  },
+  "lost": {
+   "file": "audio/lost.wav",
+   "start": 12.31,
+   "dur": 2.098,
+   "spk": "N",
+   "scene": 3,
+   "text": "He lost to a door. He lost to a toddler."
+  },
+  "cat": {
+   "file": "audio/cat.wav",
+   "start": 14.708,
+   "dur": 1.185,
+   "spk": "N",
+   "scene": 3,
+   "text": "He lost to his own cat."
+  },
+  "mogoff": {
+   "file": "audio/mogoff.wav",
+   "start": 17.193,
+   "dur": 2.58,
+   "spk": "G",
+   "scene": 4,
+   "text": "The annual Mog-Off is back! Winner gets one million aura points!"
+  },
+  "thorne": {
+   "file": "audio/thorne.wav",
+   "start": 19.973,
+   "dur": 2.767,
+   "spk": "N",
+   "scene": 4,
+   "text": "The champion: Thorne. His jawline has its own zip code."
+  },
+  "next": {
+   "file": "audio/next.wav",
+   "start": 22.941,
+   "dur": 1.214,
+   "spk": "T",
+   "scene": 4,
+   "text": "Who's next?"
+  },
+  "looks": {
+   "file": "audio/looks.wav",
+   "start": 24.854,
+   "dur": 2.377,
+   "spk": "N",
+   "scene": 5,
+   "text": "So Wes started looksmaxxing. Step one: mewing."
+  },
+  "mew": {
+   "file": "audio/mew.wav",
+   "start": 27.431,
+   "dur": 2.59,
+   "spk": "W",
+   "scene": 5,
+   "text": "Tongue on the roof of the mouth. Mm-hmm. Mm-mm-hmm."
+  },
+  "hunter": {
+   "file": "audio/hunter.wav",
+   "start": 31.021,
+   "dur": 1.181,
+   "spk": "N",
+   "scene": 6,
+   "text": "Step two: hunter eyes."
+  },
+  "glasses": {
+   "file": "audio/glasses.wav",
+   "start": 32.502,
+   "dur": 1.971,
+   "spk": "D",
+   "scene": 6,
+   "text": "Sweetie, do you need glasses?"
+  },
+  "have": {
+   "file": "audio/have.wav",
+   "start": 34.623,
+   "dur": 0.989,
+   "spk": "W",
+   "scene": 6,
+   "text": "I HAVE glasses!"
+  },
+  "lifts": {
+   "file": "audio/lifts.wav",
+   "start": 36.312,
+   "dur": 1.918,
+   "spk": "N",
+   "scene": 7,
+   "text": "Step three: shoe lifts. Seven of them. Stacked."
+  },
+  "neck": {
+   "file": "audio/neck.wav",
+   "start": 38.43,
+   "dur": 2.353,
+   "spk": "N",
+   "scene": 7,
+   "text": "He practiced his side profile until his neck got stuck."
+  },
+  "over": {
+   "file": "audio/over.wav",
+   "start": 41.283,
+   "dur": 1.218,
+   "spk": "W",
+   "scene": 8,
+   "text": "It's over. I'm cooked."
+  },
+  "wrong": {
+   "file": "audio/wrong.wav",
+   "start": 42.801,
+   "dur": 2.356,
+   "spk": "D",
+   "scene": 8,
+   "text": "It's not over. You're just doing it wrong."
+  },
+  "height": {
+   "file": "audio/height.wav",
+   "start": 45.957,
+   "dur": 1.064,
+   "spk": "G",
+   "scene": 9,
+   "text": "Round one: height mog!"
+  },
+  "fell": {
+   "file": "audio/fell.wav",
+   "start": 47.221,
+   "dur": 2.902,
+   "spk": "N",
+   "scene": 9,
+   "text": "Wes stood on all seven lifts. Then he fell off all seven lifts."
+  },
+  "frame": {
+   "file": "audio/frame.wav",
+   "start": 51.023,
+   "dur": 1.109,
+   "spk": "G",
+   "scene": 10,
+   "text": "Round two: frame mog!"
+  },
+  "pillows": {
+   "file": "audio/pillows.wav",
+   "start": 52.332,
+   "dur": 3.098,
+   "spk": "N",
+   "scene": 10,
+   "text": "Wes stuffed four pillows in his hoodie. The pillows did not survive."
+  },
+  "jaw": {
+   "file": "audio/jaw.wav",
+   "start": 56.23,
+   "dur": 1.044,
+   "spk": "G",
+   "scene": 11,
+   "text": "Round three: jawline!"
+  },
+  "ribbon": {
+   "file": "audio/ribbon.wav",
+   "start": 57.474,
+   "dur": 2.205,
+   "spk": "N",
+   "scene": 11,
+   "text": "Thorne turned his head. His jaw cut the ribbon."
+  },
+  "final": {
+   "file": "audio/final.wav",
+   "start": 60.679,
+   "dur": 1.506,
+   "spk": "G",
+   "scene": 12,
+   "text": "Final round! Wes versus Thorne!"
+  },
+  "stared": {
+   "file": "audio/stared.wav",
+   "start": 62.385,
+   "dur": 2.904,
+   "spk": "N",
+   "scene": 12,
+   "text": "They stared. The music got louder. Somebody in the back fainted."
+  },
+  "excuse": {
+   "file": "audio/excuse.wav",
+   "start": 66.189,
+   "dur": 1.625,
+   "spk": "D",
+   "scene": 13,
+   "text": "Excuse me, boys."
+  },
+  "nana": {
+   "file": "audio/nana.wav",
+   "start": 68.115,
+   "dur": 3.679,
+   "spk": "N",
+   "scene": 13,
+   "text": "Nana Dot. Seventy-eight years old. Sunglasses from nineteen seventy-four."
+  },
+  "double": {
+   "file": "audio/double.wav",
+   "start": 71.994,
+   "dur": 0.783,
+   "spk": "G",
+   "scene": 13,
+   "text": "Double mog!"
+  },
+  "invented": {
+   "file": "audio/invented.wav",
+   "start": 73.077,
+   "dur": 1.919,
+   "spk": "D",
+   "scene": 13,
+   "text": "I invented this, sweetie."
+  },
+  "laughed": {
+   "file": "audio/laughed.wav",
+   "start": 76.096,
+   "dur": 1.936,
+   "spk": "N",
+   "scene": 14,
+   "text": "And Wes laughed. Not a pose. A real laugh."
+  },
+  "farming": {
+   "file": "audio/farming.wav",
+   "start": 78.332,
+   "dur": 2.136,
+   "spk": "T",
+   "scene": 14,
+   "text": "Wait. Is he\u2026 aura farming?"
+  },
+  "infinite": {
+   "file": "audio/infinite.wav",
+   "start": 80.718,
+   "dur": 1.121,
+   "spk": "G",
+   "scene": 14,
+   "text": "Aura level: infinite!"
+  },
+  "fun": {
+   "file": "audio/fun.wav",
+   "start": 82.539,
+   "dur": 2.451,
+   "spk": "N",
+   "scene": 15,
+   "text": "Turns out you can't mog someone who's having more fun than you."
+  },
+  "biscuit": {
+   "file": "audio/biscuit.wav",
+   "start": 85.69,
+   "dur": 1.201,
+   "spk": "N",
+   "scene": 16,
+   "text": "Then Biscuit walked in."
+  },
+  "fair": {
+   "file": "audio/fair.wav",
+   "start": 88.091,
+   "dur": 1.535,
+   "spk": "D",
+   "scene": 16,
+   "text": "Okay. That's fair."
+  },
+  "question": {
+   "file": "audio/question.wav",
+   "start": 90.926,
+   "dur": 1.538,
+   "spk": "N",
+   "scene": 17,
+   "text": "Who mogs everyone in YOUR family?"
+  }
+ },
+ "duration": 94.264
+}

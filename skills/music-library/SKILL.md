@@ -7,7 +7,7 @@ description: "Better music for the user's story videos: picks the music mood per
 
 ## 1. Built-in (always free, no license questions)
 - `music.render_music(cues, D)` moods: mystery, tension, action, sad, otherworld, dread, climax, warm, hope, silence.
-- `foley` beds: playful, magic, spooky, medieval, epic, **spooky_comedy** (tiptoe pizzicato + music box) for horror with humor.
+- `foley` beds: playful, magic, spooky, medieval, epic, **spooky_comedy** (tiptoe pizzicato + music box) for horror with humor, **phonk** (mog1, 2026-12-01: cowbell riff + sliding distorted 808 + clap/hats, `intensity` 0..1) for trend edits, stare-downs and "aura" moments — own sound, no samples.
 - Pick by beat: hook = mystery/dread, set-up = tension, scare = silence → hit, funny beat = spooky_comedy for 2–6 s, ending = warm or dread (twist).
 - Transpose with `foley.key(x, semis)` so each episode sounds a little different; series keep one key (looks/<name>.json → music.key).
 

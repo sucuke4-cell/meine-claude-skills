@@ -130,3 +130,26 @@ def spooky_comedy(d, seed=6):
     bass = _seq(d, 104, [0, None, 7, None, 3, None, 7, None, 0, None, 8, None, 7, None, 3, None], _pluck, 0.16, 45, seed)
     box = _seq(d, 104, [12, None, None, 15, None, 14, None, None, 12, None, 11, None, 12, None, None, None], _bellish, 0.05, 72, seed + 1)
     return bass + box
+
+
+# ---------- phonk-style bed (mog1, 2026-12-01): the "mogging edit" sound, built from scratch (no samples, no songs) ----------
+def _cowbell(f):
+    """Short metallic cowbell-ish lead (two detuned square-ish partials, fast decay) — the signature phonk melody colour."""
+    d = 0.32; t = _t(d); sq = lambda x: np.tanh(4 * np.sin(x))
+    return bp(sq(2 * np.pi * f * t) + 0.7 * sq(2 * np.pi * f * 1.48 * t), 500, 4200) * np.exp(-t * 11) * 0.5
+def _808(f, d=0.5):
+    """Distorted 808 with a downward pitch glide."""
+    t = _t(d); ph = 2 * np.pi * np.cumsum(f * (1 + 0.6 * np.exp(-t * 30))) / SR
+    return np.tanh(2.2 * np.sin(ph)) * np.exp(-t * 3.2) * np.minimum(1, t / 0.004)
+def phonk(d, bpm=128, root=49, seed=7, intensity=1.0):
+    """Drift-phonk bed: cowbell riff (minor), sliding distorted 808, clap on 2+4, rattling hats. intensity 0..1 adds hats/clap
+    (use a low value under narration, 1.0 for the stare-down). Mix it ≥ 11 dB under the voice (finish_mix does that)."""
+    riff = [12, None, 12, 15, None, 12, 10, None, 12, None, 12, 15, None, 17, 15, None]
+    out = _seq(d, bpm, riff, _cowbell, 0.32, root + 24, seed)
+    out += _seq(d, bpm, [0, None, None, None, None, None, 0, None, -2, None, None, None, 3, None, None, None], lambda f: _808(f), 0.42, root - 12, seed)
+    if intensity > 0.3:
+        clap = lambda f: bp(_r(seed).standard_normal(int(0.18 * SR)), 900, 5000) * env(0.18, 0.002, 18)
+        out += _seq(d, bpm, [None, None, None, None, 0, None, None, None] * 2, clap, 0.22 * intensity, 60, seed)
+        hat = lambda f: hp(_r(seed + 3).standard_normal(int(0.05 * SR)), 7000) * env(0.05, 0.001, 60)
+        out += _seq(d, bpm * 2, [0, 0, 0, None, 0, 0, 0, 0], hat, 0.10 * intensity, 60, seed)
+    return out
