@@ -35,3 +35,4 @@
 ## Stand 2026-12-01 (Branding)
 - Tech-Kanal Branding fertig: tech-kanal/branding (Profilbild, Banner, Wasserzeichen, kanal-texte.md). Wartet darauf, dass der Nutzer die Accounts anlegt.
 - Danach weiter: Stage 4 (Länge + Render-Schätzung) für "The End of Free AI" — vorher fragen: neuer Blickwinkel ok? echte Gesichter erlaubt? Humor-Frage stellen.
+- TAGEBUCH-REGEL (Nutzer 2026-12-01): Jede Sitzung liest am Anfang Memory + uebergabe.md + entscheidungen.md (+ tech-kanal/02-videos/STATUS.md) und schreibt nach jedem größeren Schritt einen datierten Eintrag hier rein, dann commit + push.
