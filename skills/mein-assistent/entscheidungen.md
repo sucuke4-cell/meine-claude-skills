@@ -5,6 +5,13 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-01 – WhisperX (m-bain) geprüft: gut, aber zu schwer für uns – wir haben den Kern schon**
+- Was: Spracherkennung mit genauen Zeitstempeln pro Wort (BSD-2, frei; letzte Änderung 21.11.2026). Baut auf faster-whisper auf (haben wir schon), plus: Wort-genaue Ausrichtung (wav2vec2), Stimmerkennung VAD, „wer spricht wann“ (pyannote).
+- Gut: sehr genaue Wort-Zeiten (perfekt getimte Untertitel), schnell auf Grafikkarte, viele Sprachen, „wer spricht“.
+- Schlecht: riesige Abhängigkeiten (PyTorch 2.8, transformers, pyannote … mehrere GB), für Grafikkarte gebaut (wir haben nur CPU), „wer spricht“ braucht ein Hugging-Face-Konto + Token + Zustimmung zu Modell-Bedingungen.
+- Empfehlung Claude: nicht installieren. Unsere Untertitel werden heute nur geschätzt (Wortlänge); besser mit dem schon installierten faster-whisper (word_timestamps) genau ausrichten.
+- Offen: ja (Nutzer entscheidet).
+
 **2026-12-01 – librosa (Python-Audio-Analyse) geprüft: gutes Werkzeug, nur bei Bedarf benutzen**
 - Was: die Standard-Bibliothek zum Analysieren von Musik und Sprache (ISC-Lizenz = frei, seit 2013, sehr aktiv: letzte Änderung 30.11.2026, viel in der Forschung genutzt). Kann: Takt/Beats und Tempo erkennen, Einsätze (Onsets) finden, Lautstärke-Verlauf, Tonhöhe (pyin), Musik/Geräusch trennen (HPSS), Spektren.
 - Gut: kostenlos, zuverlässig, gut dokumentiert; nützlich für Takt-Analyse von Vorbild-Videos, Schnitte genau auf den Beat, Tonhöhen-Check der Erzählerstimme.
