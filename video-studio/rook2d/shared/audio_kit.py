@@ -110,6 +110,27 @@ class Mix:
     def scratch(self, t0, n=5, v=0.07):
         for k in range(n):
             m = int(0.1*SR); self.add('SFX', t0+k*0.36, self.noise(m, 0.25)*np.sin(np.pi*np.arange(m)/m), v)
+    # ---------- v3 (ep.2): winter sounds, all quiet beds / soft SFX ----------
+    def wind(self, t0, d, v=0.02):
+        """low howling wind bed (low-passed noise, slow swells)"""
+        t = self.tt(d); s = self.noise(len(t), 0.008)*(0.55+0.45*np.sin(2*np.pi*0.13*t+np.sin(2*np.pi*0.05*t)*2))
+        self.add('BED', t0, s*np.minimum(1, t/1.5)*np.minimum(1, (d-t)/1.5), v)
+    def whistle(self, t0, v=0.06, d=0.45):
+        t = self.tt(d); f = 2600+60*np.sin(2*np.pi*28*t); ph = 2*np.pi*np.cumsum(f)/SR
+        self.add('SFX', t0, np.sin(ph)*np.minimum(1, t/0.02)*np.minimum(1, (d-t)/0.05), v)
+    def crack(self, t0, v=0.12):
+        for k in range(6): self.click(t0+k*0.05+self.rng.random()*0.03, v*(1-k*0.1))
+        self.add('SFX', t0, self.piano(2093, 0.6, 1), v*0.25)
+    def shatter(self, t0, v=0.12):
+        for k in range(26): self.add('SFX', t0+self.rng.random()*1.2, self.piano(1800+self.rng.random()*2400, 0.4, 1), v*0.25*(1-k/30))
+        self.add('SFX', t0, self.thump(40, 1.2, v*2))
+    def heli(self, t0, d, v=0.05, f=11):
+        t = self.tt(d); s = np.sin(2*np.pi*55*t)*np.maximum(0, np.sin(2*np.pi*f*t))**6+self.noise(len(t), 0.02)*0.3*np.maximum(0, np.sin(2*np.pi*f*t))**4
+        self.add('BED', t0, s*np.minimum(1, t/1.5)*np.minimum(1, (d-t)/1.5), v)
+    def engine(self, t0, d, v=0.05): self.rumble(t0, d, v, 58)
+    def radio(self, t0, d, v=0.03):
+        t = self.tt(d); gate = (self.rng.random(len(t)//2400+2) > 0.5).repeat(2400)[:len(t)]
+        self.add('BED', t0, self.noise(len(t), 0.3)*(0.3+0.7*gate)*np.minimum(1, t/0.2)*np.minimum(1, (d-t)/0.2), v)
     def card(self, t0): self.add('SFX', t0, self.thump(48, 1.2, 0.45)); self.whoosh(t0+1.6, 0.1, 0.8)
 
 def finalize(m, narration_path, out_path, limit_db=-6.0):

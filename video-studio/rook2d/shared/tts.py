@@ -10,8 +10,10 @@ SR=24000;CARD=2.4;GAP=0.55
 tl=[];t=0.0;audio=[]
 def pad(sec):
     global t;audio.append(np.zeros(int(sec*SR),np.float32));t+=sec
-for sid,card,d0,d1,why,lines in m.S:
+for row in m.S:
+    sid,card,d0,d1,why,lines=row[:6]
     sc={'id':sid,'card':card,'d0':d0,'d1':d1,'start':t,'lines':[]}
+    if len(row)>6: sc['tips']=row[6].get('tips',[])
     pad(CARD if card else 0.6)
     for ln in lines:
         a,sr=k.create(ln,voice=VOICE,speed=SPEED,lang='en-gb')

@@ -1,0 +1,785 @@
+{
+ "total": 633.2191249999996,
+ "scenes": [
+  {
+   "id": "cold",
+   "card": "DAY 38",
+   "d0": 38,
+   "d1": 38,
+   "start": 0.0,
+   "lines": [
+    {
+     "text": "Day thirty-eight. Minus twenty-two degrees outside.",
+     "start": 2.4,
+     "dur": 3.523833333333333
+    },
+    {
+     "text": "Five weeks inside a frozen shopping mall. Then, at three in the morning... a crack. Right above his head.",
+     "start": 6.473833333333332,
+     "dur": 7.402666666666667
+    },
+    {
+     "text": "The glass roof is breaking. And under it is everything he has. His camp. His blankets. And Pebble.",
+     "start": 14.4265,
+     "dur": 6.89
+    },
+    {
+     "text": "He has seconds. What would you grab first?",
+     "start": 21.866500000000002,
+     "dur": 2.7312916666666665
+    },
+    {
+     "text": "But to understand how he got here, we have to go back. To day one.",
+     "start": 25.54779166666667,
+     "dur": 4.44225
+    }
+   ],
+   "tips": [],
+   "end": 31.04004166666667
+  },
+  {
+   "id": "arrival",
+   "card": "DAY 1",
+   "d0": 1,
+   "d1": 1,
+   "start": 31.04004166666667,
+   "lines": [
+    {
+     "text": "The worst winter in a hundred years. Rook and Pebble are still outside when the blizzard hits.",
+     "start": 33.44004166666667,
+     "dur": 6.2843333333333335
+    },
+    {
+     "text": "The only light nearby is the Brightwater Mall. Rook runs inside, just before it closes.",
+     "start": 40.274375000000006,
+     "dur": 6.685291666666667
+    },
+    {
+     "text": "Then the power dies. And the steel shutters crash down behind him. All of them.",
+     "start": 47.50966666666667,
+     "dur": 5.264208333333333
+    },
+    {
+     "text": "No signal. No staff. Just Rook, a cat, and three floors of empty shops.",
+     "start": 53.323875,
+     "dur": 5.852041666666667
+    }
+   ],
+   "tips": [],
+   "end": 60.22591666666666
+  },
+  {
+   "id": "night1",
+   "card": null,
+   "d0": 1,
+   "d1": 1,
+   "start": 60.22591666666666,
+   "lines": [
+    {
+     "text": "That first night, Rook makes his first mistake. He lies down on the cold stone floor.",
+     "start": 60.825916666666664,
+     "dur": 5.920625
+    },
+    {
+     "text": "Within an hour, he's shaking. The floor pulls heat out of his body much faster than the air does.",
+     "start": 67.29654166666666,
+     "dur": 6.271583333333333
+    },
+    {
+     "text": "So he drags flat boxes out of a shoe shop and builds a bed. Three layers of cardboard.",
+     "start": 74.11812499999999,
+     "dur": 6.12275
+    },
+    {
+     "text": "It works. He's warmer. Pebble thinks so too... and takes the warmest spot.",
+     "start": 80.79087499999999,
+     "dur": 5.119875
+    }
+   ],
+   "tips": [
+    [
+     1,
+     "THE FLOOR STEALS YOUR HEAT. INSULATE BELOW YOU FIRST."
+    ]
+   ],
+   "end": 86.96074999999998
+  },
+  {
+   "id": "exits",
+   "card": "DAY 2",
+   "d0": 2,
+   "d1": 2,
+   "start": 86.96074999999998,
+   "lines": [
+    {
+     "text": "In the morning, Rook checks every exit. Buried. Blocked. Frozen shut.",
+     "start": 89.36074999999998,
+     "dur": 4.987666666666667
+    },
+    {
+     "text": "So he grabs a shovel from the hardware store and digs at the main doors. For three hours.",
+     "start": 94.89841666666665,
+     "dur": 6.156333333333333
+    },
+    {
+     "text": "That night, he can't stop shivering. His shirt is soaked with sweat. And wet clothes lose their warmth.",
+     "start": 101.60474999999998,
+     "dur": 6.4671666666666665
+    },
+    {
+     "text": "From now on, he works slowly, and opens his jacket before he gets hot.",
+     "start": 108.62191666666665,
+     "dur": 4.85775
+    },
+    {
+     "text": "Keep digging... or save your strength? What would you do?",
+     "start": 114.02966666666664,
+     "dur": 3.541166666666667
+    }
+   ],
+   "tips": [
+    [
+     3,
+     "DON'T SWEAT IN THE COLD. WET MEANS COLD."
+    ]
+   ],
+   "end": 119.02083333333331
+  },
+  {
+   "id": "food",
+   "card": "DAY 3",
+   "d0": 3,
+   "d1": 3,
+   "start": 119.02083333333331,
+   "lines": [
+    {
+     "text": "Rook saves his strength, and looks for food. The food court is freezing cold. And that's good news: the whole mall is now a giant freezer. Nothing goes bad.",
+     "start": 121.42083333333332,
+     "dur": 11.014666666666667
+    },
+    {
+     "text": "Forty cans of soup, crackers, and a mountain of cereal. If he's careful, enough for two months.",
+     "start": 132.9855,
+     "dur": 6.627291666666666
+    },
+    {
+     "text": "Water is the problem. The pipes are frozen solid.",
+     "start": 140.1627916666667,
+     "dur": 3.6249166666666666
+    },
+    {
+     "text": "Snow is everywhere. But eating snow is a trap. It cools you from the inside, and burns energy you need to stay warm.",
+     "start": 144.33770833333338,
+     "dur": 8.600041666666666
+    },
+    {
+     "text": "And only white snow, Pebble. Only white snow.",
+     "start": 153.48775000000006,
+     "dur": 3.2385
+    }
+   ],
+   "tips": [
+    [
+     3,
+     "NEVER EAT SNOW. MELT IT FIRST."
+    ]
+   ],
+   "end": 157.77625000000006
+  },
+  {
+   "id": "water",
+   "card": null,
+   "d0": 3,
+   "d1": 4,
+   "start": 157.77625000000006,
+   "lines": [
+    {
+     "text": "So Rook climbs to the roof. He fills black trash bags with snow, and lays them on the glass.",
+     "start": 158.37625000000006,
+     "dur": 6.2752083333333335
+    },
+    {
+     "text": "Black soaks up sunlight. Even at minus fifteen, the snow inside slowly melts.",
+     "start": 165.2014583333334,
+     "dur": 5.889458333333334
+    },
+    {
+     "text": "In the cold, you lose water with every breath you can see. He needs about two litres a day, and keeps a bottle inside his jacket so it won't freeze.",
+     "start": 171.64091666666673,
+     "dur": 9.70875
+    },
+    {
+     "text": "By day four, he has six full bottles.",
+     "start": 181.89966666666675,
+     "dur": 2.6115
+    }
+   ],
+   "tips": [],
+   "end": 185.56116666666676
+  },
+  {
+   "id": "camp",
+   "card": "DAY 5",
+   "d0": 5,
+   "d1": 5,
+   "start": 185.56116666666676,
+   "lines": [
+    {
+     "text": "Day five. Minus four degrees inside. A huge room is impossible to heat. So Rook makes his world smaller.",
+     "start": 187.96116666666677,
+     "dur": 8.027583333333334
+    },
+    {
+     "text": "He sets up a tent inside the camping store, and throws blankets over it. A room, inside a room, inside a mall.",
+     "start": 196.5387500000001,
+     "dur": 8.281708333333333
+    },
+    {
+     "text": "From the clothes shop, he takes wool socks, a wool hat, and three thin layers instead of one thick one. Layers trap warm air.",
+     "start": 205.37045833333346,
+     "dur": 8.738
+    },
+    {
+     "text": "Pebble gets a sweater too. From the doll shop. She is not happy about it.",
+     "start": 214.65845833333347,
+     "dur": 4.811791666666666
+    }
+   ],
+   "tips": [
+    [
+     1,
+     "SMALL SPACE = WARM SPACE."
+    ],
+    [
+     2,
+     "WOOL STAYS WARM WHEN WET. COTTON DOESN'T."
+    ]
+   ],
+   "end": 220.52025000000015
+  },
+  {
+   "id": "heater",
+   "card": "DAY 6",
+   "d0": 6,
+   "d1": 6,
+   "start": 220.52025000000015,
+   "lines": [
+    {
+     "text": "On day six, Rook finds something amazing in the hardware store. A gas heater.",
+     "start": 222.92025000000015,
+     "dur": 5.447583333333333
+    },
+    {
+     "text": "His frozen fingers are already on the switch. And then he stops. He remembers what his grandma always told him.",
+     "start": 228.9178333333335,
+     "dur": 7.749791666666667
+    },
+    {
+     "text": "Anything that burns fuel makes carbon monoxide. You can't see it or smell it. In a closed tent, you fall asleep... and never wake up.",
+     "start": 237.21762500000017,
+     "dur": 9.446458333333334
+    },
+    {
+     "text": "Rook carries the heater back out. Would you have turned it on?",
+     "start": 247.21408333333352,
+     "dur": 3.7885833333333334
+    }
+   ],
+   "tips": [
+    [
+     2,
+     "NEVER BURN FUEL INDOORS. CARBON MONOXIDE IS INVISIBLE."
+    ]
+   ],
+   "end": 252.45266666666683
+  },
+  {
+   "id": "routine",
+   "card": "DAY 7",
+   "d0": 7,
+   "d1": 14,
+   "start": 252.45266666666683,
+   "lines": [
+    {
+     "text": "So Rook builds a routine.",
+     "start": 254.85266666666683,
+     "dur": 1.8369583333333332
+    },
+    {
+     "text": "Every morning: snow bags on the roof. Every noon: two hundred steps, to keep his blood moving. Every evening: one can of soup, with a little for Pebble.",
+     "start": 257.23962500000016,
+     "dur": 10.30225
+    },
+    {
+     "text": "And every night, a new line on the wall. Day eight. Day ten. Day fourteen.",
+     "start": 268.0918750000002,
+     "dur": 5.260916666666667
+    },
+    {
+     "text": "Some days, he dances just to stay warm. Pebble watches. She does not approve.",
+     "start": 273.9027916666669,
+     "dur": 5.638333333333334
+    }
+   ],
+   "tips": [
+    [
+     1,
+     "A ROUTINE KEEPS PANIC AWAY."
+    ]
+   ],
+   "end": 280.5911250000002
+  },
+  {
+   "id": "signal",
+   "card": "DAY 15",
+   "d0": 15,
+   "d1": 15,
+   "start": 280.5911250000002,
+   "lines": [
+    {
+     "text": "Day fifteen. Rook lays dark red banners on the white roof. Three huge letters. S. O. S.",
+     "start": 282.9911250000002,
+     "dur": 7.060416666666667
+    },
+    {
+     "text": "Then he blows a whistle. Three times. He waits. Three times again.",
+     "start": 290.60154166666683,
+     "dur": 4.591333333333333
+    },
+    {
+     "text": "Three of anything, fires, whistles, flashes, means help, almost everywhere in the world.",
+     "start": 295.7428750000002,
+     "dur": 6.107666666666667
+    }
+   ],
+   "tips": [
+    [
+     2,
+     "THREE OF ANYTHING MEANS HELP."
+    ]
+   ],
+   "end": 302.90054166666687
+  },
+  {
+   "id": "candles",
+   "card": null,
+   "d0": 15,
+   "d1": 15,
+   "start": 302.90054166666687,
+   "lines": [
+    {
+     "text": "Nobody answers. But that night, on the third floor, next to the closed cinema... a light turns on.",
+     "start": 303.5005416666669,
+     "dur": 6.77025
+    },
+    {
+     "text": "Candles. Someone else is in the mall.",
+     "start": 310.8207916666669,
+     "dur": 2.4247916666666667
+    },
+    {
+     "text": "Rook doesn't wait. He grabs his flashlight and climbs the frozen escalator. Right now.",
+     "start": 313.7955833333336,
+     "dur": 6.339
+    },
+    {
+     "text": "The candles are still warm. But nobody is there.",
+     "start": 320.6845833333336,
+     "dur": 3.4147083333333335
+    },
+    {
+     "text": "Only a note, in handwriting Rook has seen before. In Hollow Street.",
+     "start": 324.64929166666695,
+     "dur": 4.82525
+    },
+    {
+     "text": "It says: Help comes when the river ice breaks. Day forty. Stay warm.",
+     "start": 330.02454166666695,
+     "dur": 4.879041666666667
+    }
+   ],
+   "tips": [],
+   "end": 335.95358333333365
+  },
+  {
+   "id": "saving",
+   "card": "DAY 16",
+   "d0": 16,
+   "d1": 25,
+   "start": 335.95358333333365,
+   "lines": [
+    {
+     "text": "From now on, Rook counts. Twenty-four days to go.",
+     "start": 338.35358333333363,
+     "dur": 3.6275416666666667
+    },
+    {
+     "text": "Only twelve batteries left. So he lives with the sun: up at first light, asleep when it gets dark.",
+     "start": 342.5311250000003,
+     "dur": 6.777666666666667
+    },
+    {
+     "text": "Day eighteen. Day twenty-one. The cold gets worse.",
+     "start": 349.858791666667,
+     "dur": 3.8313333333333333
+    },
+    {
+     "text": "One morning, his fingertips are white, hard, and numb. Frostbite.",
+     "start": 354.2401250000003,
+     "dur": 4.488625
+    },
+    {
+     "text": "Rubbing frozen skin damages it even more. So he tucks his hands under his arms, and warms them slowly.",
+     "start": 359.27875000000034,
+     "dur": 7.57625
+    }
+   ],
+   "tips": [
+    [
+     4,
+     "FROSTBITE: WARM SLOWLY. NEVER RUB."
+    ]
+   ],
+   "end": 367.90500000000037
+  },
+  {
+   "id": "injury",
+   "card": "DAY 26",
+   "d0": 26,
+   "d1": 26,
+   "start": 367.90500000000037,
+   "lines": [
+    {
+     "text": "Day twenty-six. On the icy roof, Rook slips, and lands on broken glass.",
+     "start": 370.30500000000035,
+     "dur": 5.555958333333334
+    },
+    {
+     "text": "His hand is bleeding. Badly.",
+     "start": 376.41095833333367,
+     "dur": 2.393125
+    },
+    {
+     "text": "He presses a clean cloth onto the cut. Hard. And he doesn't let go for ten whole minutes.",
+     "start": 379.3540833333337,
+     "dur": 6.107125
+    },
+    {
+     "text": "Then he rinses it with clean water, and wraps it tight. Pebble stays by his side all night.",
+     "start": 386.0112083333337,
+     "dur": 6.221666666666667
+    }
+   ],
+   "tips": [
+    [
+     2,
+     "PRESS HARD ON A CUT TO STOP BLEEDING."
+    ]
+   ],
+   "end": 393.2828750000004
+  },
+  {
+   "id": "countdown",
+   "card": "DAY 27",
+   "d0": 27,
+   "d1": 37,
+   "start": 393.2828750000004,
+   "lines": [
+    {
+     "text": "The days crawl by. Day twenty-nine. Day thirty-two.",
+     "start": 395.68287500000037,
+     "dur": 3.837625
+    },
+    {
+     "text": "Inside the mall, the thermometer falls to minus eleven.",
+     "start": 400.0705000000004,
+     "dur": 3.863625
+    },
+    {
+     "text": "On day thirty-five, the last battery dies.",
+     "start": 404.4841250000004,
+     "dur": 3.188375
+    },
+    {
+     "text": "Now there is only the sun, the snow... and the countdown. Five days. Four. Three.",
+     "start": 408.2225000000004,
+     "dur": 5.836041666666667
+    }
+   ],
+   "tips": [],
+   "end": 415.1085416666671
+  },
+  {
+   "id": "roof",
+   "card": "DAY 38",
+   "d0": 38,
+   "d1": 38,
+   "start": 415.1085416666671,
+   "lines": [
+    {
+     "text": "And that brings us back to day thirty-eight. Three in the morning.",
+     "start": 417.5085416666671,
+     "dur": 3.985125
+    },
+    {
+     "text": "The glass roof gives way, and snow pours down onto the camping store.",
+     "start": 422.0436666666671,
+     "dur": 4.545625
+    },
+    {
+     "text": "Rook grabs Pebble and his backpack. Not the blankets. There's no time.",
+     "start": 427.1392916666671,
+     "dur": 4.796333333333333
+    },
+    {
+     "text": "His tent is gone. His clothes are wet. The wind blows straight in. Rook doesn't wait for morning. He moves right now, into the only room without windows. The cinema.",
+     "start": 432.4856250000004,
+     "dur": 11.774208333333334
+    },
+    {
+     "text": "There, he swaps his wet clothes for dry ones from his backpack. Wind and wet clothes steal heat faster than anything.",
+     "start": 444.80983333333376,
+     "dur": 8.120458333333334
+    }
+   ],
+   "tips": [
+    [
+     4,
+     "GET OUT OF WIND AND WET CLOTHES."
+    ]
+   ],
+   "end": 453.9802916666671
+  },
+  {
+   "id": "hypo",
+   "card": "DAY 39",
+   "d0": 39,
+   "d1": 39,
+   "start": 453.9802916666671,
+   "lines": [
+    {
+     "text": "Day thirty-nine. Rook is shivering so hard his teeth hurt.",
+     "start": 456.38029166666706,
+     "dur": 4.1375
+    },
+    {
+     "text": "Then, slowly, the shivering stops. And he feels... almost warm.",
+     "start": 461.06779166666706,
+     "dur": 4.4235
+    },
+    {
+     "text": "That is the most dangerous moment of all. When the shivering stops, the body is running out of fight.",
+     "start": 466.04129166666706,
+     "dur": 6.418375
+    },
+    {
+     "text": "Pebble seems to know. She climbs onto his chest, curls up, and stays there all night. A small heater that never runs out.",
+     "start": 473.0096666666671,
+     "dur": 8.230208333333334
+    }
+   ],
+   "tips": [
+    [
+     2,
+     "WHEN SHIVERING STOPS, IT'S SERIOUS."
+    ],
+    [
+     3,
+     "SHARE BODY HEAT."
+    ]
+   ],
+   "end": 482.28987500000045
+  },
+  {
+   "id": "deadline",
+   "card": "DAY 40",
+   "d0": 40,
+   "d1": 40,
+   "start": 482.28987500000045,
+   "lines": [
+    {
+     "text": "Day forty. A deep boom rolls across the city. The river ice is breaking.",
+     "start": 484.6898750000004,
+     "dur": 5.513208333333333
+    },
+    {
+     "text": "Rook waits in the cinema. Morning. Noon. Evening.",
+     "start": 490.7530833333338,
+     "dur": 3.8504583333333335
+    },
+    {
+     "text": "Nobody comes.",
+     "start": 495.15354166666714,
+     "dur": 1.2236666666666667
+    },
+    {
+     "text": "Was the note a lie? Keep waiting in the dark... or go up to the broken roof, into the wind, and try one last time? What would you do?",
+     "start": 496.9272083333338,
+     "dur": 8.907291666666667
+    }
+   ],
+   "tips": [],
+   "end": 507.28450000000043
+  },
+  {
+   "id": "mirror",
+   "card": "DAY 41",
+   "d0": 41,
+   "d1": 41,
+   "start": 507.28450000000043,
+   "lines": [
+    {
+     "text": "At first light, Rook climbs to the roof, with one small thing from the camping store. A signal mirror.",
+     "start": 509.6845000000004,
+     "dur": 6.690791666666667
+    },
+    {
+     "text": "Then he hears it. A helicopter. Far away, over the river.",
+     "start": 516.925291666667,
+     "dur": 4.206416666666667
+    },
+    {
+     "text": "He aims the mirror between two fingers, and flashes the sunlight at it. Again and again.",
+     "start": 521.6817083333336,
+     "dur": 6.35225
+    },
+    {
+     "text": "A mirror flash can be seen from many kilometres away.",
+     "start": 528.5839583333336,
+     "dur": 3.487125
+    },
+    {
+     "text": "The helicopter turns. It's coming.",
+     "start": 532.6210833333336,
+     "dur": 2.3514583333333334
+    }
+   ],
+   "tips": [
+    [
+     3,
+     "A MIRROR FLASH CAN BE SEEN FOR MILES."
+    ]
+   ],
+   "end": 536.0225416666668
+  },
+  {
+   "id": "drop",
+   "card": null,
+   "d0": 41,
+   "d1": 41,
+   "start": 536.0225416666668,
+   "lines": [
+    {
+     "text": "But the roof is too weak to land on. So they drop a box, on a little parachute.",
+     "start": 536.6225416666668,
+     "dur": 5.071375
+    },
+    {
+     "text": "Inside: food, batteries, a warm sleeping bag, and a radio.",
+     "start": 542.2439166666668,
+     "dur": 4.636833333333334
+    },
+    {
+     "text": "A voice crackles: Roads are closed. The storm isn't over. We can reach you in nineteen days. Can you hold on?",
+     "start": 547.4307500000001,
+     "dur": 7.961625
+    },
+    {
+     "text": "Rook looks at Pebble. Pebble is already sitting inside the box.",
+     "start": 556.3423750000002,
+     "dur": 4.076
+    }
+   ],
+   "tips": [],
+   "end": 561.4683750000002
+  },
+  {
+   "id": "wait",
+   "card": "DAY 42",
+   "d0": 42,
+   "d1": 59,
+   "start": 561.4683750000002,
+   "lines": [
+    {
+     "text": "Nineteen more days. Rook keeps his routine. Day forty-five. Day fifty. Day fifty-five.",
+     "start": 563.8683750000001,
+     "dur": 6.883041666666666
+    },
+    {
+     "text": "And every night, he leaves half a can of soup on the third floor, next to the candles.",
+     "start": 571.3014166666668,
+     "dur": 5.325875
+    },
+    {
+     "text": "Every morning, the can is empty.",
+     "start": 577.1772916666667,
+     "dur": 2.329458333333333
+    }
+   ],
+   "tips": [],
+   "end": 580.5567500000001
+  },
+  {
+   "id": "rescue",
+   "card": "DAY 60",
+   "d0": 60,
+   "d1": 60,
+   "start": 580.5567500000001,
+   "lines": [
+    {
+     "text": "Day sixty. Rook wakes up to an engine. A huge snow plough is digging straight through the main doors.",
+     "start": 582.95675,
+     "dur": 6.853875
+    },
+    {
+     "text": "Sunlight floods the mall. Real, warm sunlight.",
+     "start": 590.360625,
+     "dur": 3.6485416666666666
+    },
+    {
+     "text": "But before he leaves, Rook runs up to the third floor one last time.",
+     "start": 594.5591666666667,
+     "dur": 4.551166666666667
+    },
+    {
+     "text": "Today, the can is untouched. The candles are cold. And there is a new note.",
+     "start": 599.6603333333333,
+     "dur": 5.3885
+    },
+    {
+     "text": "It says: You learned faster than I did. See you at the next one.",
+     "start": 605.5988333333332,
+     "dur": 4.1025
+    }
+   ],
+   "tips": [],
+   "end": 610.7513333333332
+  },
+  {
+   "id": "tease",
+   "card": null,
+   "d0": 60,
+   "d1": 60,
+   "start": 610.7513333333332,
+   "lines": [
+    {
+     "text": "Rook survived sixty days of ice with cardboard, trash bags, a mirror... and a cat.",
+     "start": 611.3513333333332,
+     "dur": 5.959
+    },
+    {
+     "text": "Floor first. Don't sweat. Never eat snow. Stay small. Wear wool. No fire inside. Three means help.",
+     "start": 617.8603333333331,
+     "dur": 7.999375
+    },
+    {
+     "text": "Which tip would have saved YOU? Tell me in the comments. And subscribe, to survive with Rook.",
+     "start": 626.409708333333,
+     "dur": 5.759416666666667
+    }
+   ],
+   "tips": [],
+   "end": 633.2191249999996
+  }
+ ]
+}

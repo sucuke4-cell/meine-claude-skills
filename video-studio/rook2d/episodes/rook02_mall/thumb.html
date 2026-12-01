@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body>
+<canvas id="c" width="1280" height="720" style="display:none"></canvas><canvas id="out" width="1920" height="1080"></canvas>
+<script src="../../shared/lib.js"></script><script src="../../shared/rigs2.js"></script>
+<script>const FPS=30,OUT=1.5,TAIL=2.0;</script>
+<script src="../../shared/engine.js"></script><script src="bg.js"></script><script src="scenes.js"></script>
+<script>
+function thumb(){CAM={z:1,cx:640,cy:360,sx:0,sy:0};W();bg('camping');
+ cracks(820,95,1,5);snow(1.3,160,[600,90,520,560],20,1.6);
+ tent(1060,FL,1);path([[840,FL],[900,FL-60],[1000,FL-80],[1110,FL-40],[1180,FL]],'#f4f8fb',4);
+ const tip=rook(860,FL+70,1.45,{t:0.3,armMode:'reach',arm:-1.15,expr:'scared',look:3,tilt:-0.1});glow(tip);
+ cat(1090,FL+70,1.3,{dir:-1,t:0,sit:1,sweater:true});
+ breath(860,FL+70-196*1.45,0.4,1,0,1.6);
+ lighting(0.22,[{x:tip.tx,y:tip.ty,r:380,a:.9,col:'120,255,120'},{x:820,y:80,r:420,a:.7,col:'190,220,255'},{x:880,y:430,r:340,a:.8},{x:1090,y:560,r:160,a:.6}]);
+ O.setTransform(1,0,0,1,0,0);O.fillStyle='rgba(20,60,110,.28)';O.fillRect(0,0,1920,1080);frost(0.45);
+ const T=(t,y,size,col)=>{O.font=`900 ${size}px "DejaVu Sans"`;O.textAlign='left';O.lineJoin='round';O.lineWidth=size*0.16;O.strokeStyle='#000';O.strokeText(t,70,y);O.fillStyle=col;O.fillText(t,70,y)};
+ T('TRAPPED',230,160,'#fff');T('-22°C',420,210,'#9fe3ff');T('IN A MALL',580,150,'#fff');
+ O.fillStyle='#d6231c';O.fillRect(70,640,520,110);O.lineWidth=8;O.strokeStyle='#000';O.strokeRect(70,640,520,110);O.font='900 72px "DejaVu Sans"';O.fillStyle='#fff';O.fillText('DAY 38 / 60',100,720);
+ const c=document.createElement('canvas');c.width=1280;c.height=720;c.getContext('2d').drawImage(out,0,0,1280,720);return c.toDataURL('image/png')}
+init();
+</script></body></html>

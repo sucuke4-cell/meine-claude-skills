@@ -9,3 +9,7 @@ __pycache__/
 .cl*.txt
 .pt*.txt
 partcheck.jpg
+render_*.log
+.parts.txt
+video_part_*.mp4
+tts.log

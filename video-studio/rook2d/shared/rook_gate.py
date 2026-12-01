@@ -10,7 +10,7 @@ Exit 1 lists the scenes that miss something → render.cjs refuses 'full' (overr
 import re, sys, os
 ep = sys.argv[1]; s = open(os.path.join(ep, 'scenes.js'), encoding='utf-8').read()
 parts = re.split(r'\nSC\.(\w+)\s*=\s*\{', s); names = parts[1::2]; bodies = parts[2::2]
-LIFE = r'\b(dust|rain|cat|mouse|walker|lampsDraw|catEyes|steam|smoke|drip|water|birds|flies|leaves|snow|bubbles|flame|fire|sparks|fog)\s*\(|flick|Math\.sin\(lt'
+LIFE = r'\b(dust|rain|cat|mouse|walker|lampsDraw|catEyes|steam|smoke|drip|water|birds|flies|leaves|snow|bubbles|flame|fire|sparks|fog|breath|candle|wind)\s*\(|flick|Math\.sin\(lt'
 bad = 0
 for n, b in zip(names, bodies):
     miss = []

@@ -24,6 +24,7 @@ function rookSide(X,Y,s,P){
  // near arm
  x.save();x.translate(4,-174);
  if(P.armMode==='torch'){x.rotate(P.arm);path([[0,-11],[58,-9],[62,9],[0,12]],COAT,5);path([[62,-9],[96,-13],[98,9],[64,11]],'#55555c',4);circ(98,-2,3,'#fff6c8',0);circ(64,1,10,SKIN,4)}
+ else if(P.armMode==='point'){x.rotate(P.arm);path([[0,-11],[58,-9],[62,9],[0,12]],COAT,5);circ(66,1,10,SKIN,4)}
  else if(P.armMode==='hold'){x.rotate(0.6);path([[0,-11],[44,-9],[48,9],[0,12]],COAT,5);circ(52,1,9,SKIN,4)}
  else{x.rotate(Math.PI/2-Math.sin(P.phase)*0.55*P.w+0.05);path([[0,-11],[56,-9],[60,9],[0,12]],COAT,5);circ(64,1,9,SKIN,4)}
  x.restore();
