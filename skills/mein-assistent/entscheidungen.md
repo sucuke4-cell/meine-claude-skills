@@ -5,6 +5,11 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-11-30 – Drei Meme-Videos statt einem: Karate-Katze, Bizeps-Herz, Frutiger Aero**
+- Nutzer: „mach Karate-Katze, dann Bizeps-Herz, und zum Schluss Frutiger Aero“, alle sehr lustig, human-speak für alle 3 erlaubt; Nutzer war ein paar Stunden weg → selbstständig gebaut, laufend gespeichert.
+- Folge: meme1 (Katze Mango, Mrs. Pryce, Einbrecher), meme2 (Leo, Mia, Brock), meme3 (Stadt Glossbrook, Dex, Bürgermeister, glänzender Hund). Eigene Figuren/Orte, kein Serien-Abzeichen, Look meme-town.
+- Offen: ja (Nutzer schaut die Videos noch an).
+
 **2026-11-30 – Nächstes Video: Meme-Geschichte aus aktuell viralen Memes, viel Humor; human-speak erlaubt**
 - Nutzer: im Internet schauen, welche Memes gerade viral sind, daraus eine sehr lustige Geschichte machen; Humor: viel. human-speak darf verwendet werden.
 - Auswahl (Stand 30.11.2026): Fancy-Cafe-Verwechslung (auf dem Tisch sitzen), Frutiger-Aero-Look, „The Dad???“ (muskulöser Känguru-Papa), Bizeps-Herz, „Remember November 2026“ (Eisbär aus der Zukunft, ohne fremden Song), Karate-Katze, Satzbau „In this town, everybody goes out partying except me“.
