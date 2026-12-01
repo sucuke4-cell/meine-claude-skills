@@ -10,7 +10,8 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 - Gut: kostenlos, zuverlässig, gut dokumentiert; nützlich für Takt-Analyse von Vorbild-Videos, Schnitte genau auf den Beat, Tonhöhen-Check der Erzählerstimme.
 - Schlecht: viele schwere Abhängigkeiten (numba, scikit-learn …, einige hundert MB); macht keine Videos; pitch_shift/time_stretch klingen „wie Wasser im Mikro“ (alte Lektion, story-video-studio) → nie für die Stimme benutzen.
 - Empfehlung Claude: nicht dauerhaft in setup.sh; nur bei Bedarf installieren für Analyse (Beat-Sync, Vorbild-Musik messen, Stimm-Check).
-- Offen: ja (Nutzer entscheidet).
+- Nutzer: „ja“ zum Stimm-Check → `shared/voice_check.py` gebaut (Referenz: meme1 = gleiche Erzähler-Einstellung wie dragonegg1), geeicht an meme1–3, Gegenprobe mit Flüster-Effekt erkannt. Läuft in build.sh, wenn librosa installiert ist.
+- Offen: nein.
 
 **2026-12-01 – huashu-art-motion (alchaincyf) geprüft: nicht installieren, Teile als Ideen-Quelle**
 - Was: Skill (MIT, 74 MB, fast nur Chinesisch, aktiv bis 28.11.2026) für „Kunststile, die sich bewegen“: 36 Kunststil-Rezepte mit Code (Höhle, Ägypten, Van Gogh, Monet, Pixel, Tusche …), 9 Erklärvideo-Grammatiken (u. a. „Storytime“ mit gemessenen Schnittlängen), Werkzeuge: breakdown.py (Referenzvideo zerlegen: Schnitte, Takt, Bewegungskarte), film_gate.py (erkennt Diashow-Schnitte und leere Mitte), qa.py, Musik aus Code.

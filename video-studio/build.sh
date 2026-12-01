@@ -12,6 +12,7 @@ python3 shared/code_guard.py "$EP" || { echo "CODE GUARD: fix scene.js first (se
 [ "${SKIP_GATE:-}" = "1" ] || python3 shared/skill_gate.py "$EP" || { echo "SKILL GATE: the scene does not use the skills yet (see above). Fix it, or SKIP_GATE=1 on purpose."; exit 5; }
 (cd "$EP" && python3 make_vo.py "$ROOT/voices" && python3 make_audio.py)
 python3 shared/vo_check.py "$EP"   # every line equally loud (skill: voice-emotion)
+python3 -c "import librosa" 2>/dev/null && { python3 shared/voice_check.py "$EP" 2>&1 | grep -v "Warning\|_mean\|rcount" || true; } || echo "voice_check skipped (pip install librosa to check the narrator sounds the same)"   # voice-emotion: narrator unchanged?
 python3 shared/visemes.py "$EP"   # lip-sync data (skill: lip-sync)
 ffmpeg -loglevel error -y -i "$EP/audio/mix.wav" -af loudnorm=I=-14:TP=-2.5:LRA=11 -ar 48000 "$EP/audio/final.wav"
 python3 shared/final_check.py "$EP" --wav || true   # EARLY: can every line be understood in the mix? (before the long render)
