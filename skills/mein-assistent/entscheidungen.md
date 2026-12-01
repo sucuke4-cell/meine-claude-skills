@@ -5,6 +5,12 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-01 – open-higgsfield (wide-trace) geprüft: SCHLECHT für uns – nicht benutzen**
+- Was: eine Webseite/Oberfläche (Next.js) für 38 Bild-/Video-Modelle. Sie erzeugt NICHTS selbst: jede Anfrage geht mit DEINEM „Platform-Key“ (id:secret) an die bezahlte Higgsfield-Plattform (Modelle Soul, DoP, Seedance, Kling …). „Free“ heißt nur: die Oberfläche kostet nichts – die Bilder/Videos kosten weiter Higgsfield-Credits.
+- Warnsignale: KEINE Lizenz-Datei (rechtlich darf man den Code nicht einfach benutzen), nur 1 Commit (Geschichte gelöscht), unbekannter Autor, nutzt den Markennamen „Higgsfield“, die gehostete Seite openhiggsfield.ai will, dass man seinen Bezahl-Schlüssel dort einträgt (Risiko: fremde Seite hat Zugriff auf deine Credits).
+- Empfehlung Claude: nicht benutzen, keinen Schlüssel dort eintragen. Wir haben Higgsfield schon offiziell verbunden; Regel bleibt: nur Thumbnails mit den Gratis-Credits.
+- Offen: nein (klare Empfehlung; Nutzer kann anders entscheiden).
+
 **2026-12-01 – WhisperX (m-bain) geprüft: gut, aber zu schwer für uns – wir haben den Kern schon**
 - Was: Spracherkennung mit genauen Zeitstempeln pro Wort (BSD-2, frei; letzte Änderung 21.11.2026). Baut auf faster-whisper auf (haben wir schon), plus: Wort-genaue Ausrichtung (wav2vec2), Stimmerkennung VAD, „wer spricht wann“ (pyannote).
 - Gut: sehr genaue Wort-Zeiten (perfekt getimte Untertitel), schnell auf Grafikkarte, viele Sprachen, „wer spricht“.
