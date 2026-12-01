@@ -19,6 +19,7 @@
 - NEU 2026-12-01: Skill **impact-fx** (`shared/impact_fx.js`): Anime-Treffer, Hit-Stop, Combo, Schreibmaschine, Glitch, Spotlight, Blitze, Standbild. Beim nächsten Video passende Momente damit machen.
 - NEU 2026-12-01: Skill **storytime-comedy**: Witz-Timing (Reaktions-Nahaufnahme + 0,8–1,5 s Stille), `film_gate.py` (Diashow-Check, läuft in build.sh), `breakdown.py` (Vorbild-Videos messen), Maler-Looks oil/pointillism/impression/fresco.
 - NEU 2026-12-01: **Stimm-Check** `shared/voice_check.py` (librosa): meldet, wenn der Erzähler anders klingt. Vor dem Bauen einmal `pip install librosa`.
+- NEU 2026-12-01: **genaue Untertitel** `shared/caption_align.py` (faster-whisper), läuft automatisch in build.sh.
 - Higgsfield: nur für Thumbnails neuer Videos, solange die Gratis-Credits reichen (8,5 übrig). Kein Abo.
 
 ## Als Nächstes

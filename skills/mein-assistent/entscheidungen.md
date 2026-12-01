@@ -10,7 +10,8 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 - Gut: sehr genaue Wort-Zeiten (perfekt getimte Untertitel), schnell auf Grafikkarte, viele Sprachen, „wer spricht“.
 - Schlecht: riesige Abhängigkeiten (PyTorch 2.8, transformers, pyannote … mehrere GB), für Grafikkarte gebaut (wir haben nur CPU), „wer spricht“ braucht ein Hugging-Face-Konto + Token + Zustimmung zu Modell-Bedingungen.
 - Empfehlung Claude: nicht installieren. Unsere Untertitel werden heute nur geschätzt (Wortlänge); besser mit dem schon installierten faster-whisper (word_timestamps) genau ausrichten.
-- Offen: ja (Nutzer entscheidet).
+- Nutzer: „ja gerne“ → `shared/caption_align.py` gebaut, läuft in build.sh. Test meme1: alte Schätzung bis 0,8 s daneben, neue Zeiten passen zur gemessenen Sprechpause. WhisperX NICHT installiert.
+- Offen: nein.
 
 **2026-12-01 – librosa (Python-Audio-Analyse) geprüft: gutes Werkzeug, nur bei Bedarf benutzen**
 - Was: die Standard-Bibliothek zum Analysieren von Musik und Sprache (ISC-Lizenz = frei, seit 2013, sehr aktiv: letzte Änderung 30.11.2026, viel in der Forschung genutzt). Kann: Takt/Beats und Tempo erkennen, Einsätze (Onsets) finden, Lautstärke-Verlauf, Tonhöhe (pyin), Musik/Geräusch trennen (HPSS), Spektren.
