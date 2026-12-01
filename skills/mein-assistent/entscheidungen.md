@@ -5,6 +5,10 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-01 – Higgsfield nur für Thumbnails neuer Videos, solange die Gratis-Credits reichen**
+- Nutzer: „benutze es nur für Thumbnails, nur solange wir die Credits haben“ – und die Cover von meme2/meme3 NICHT damit neu machen, Credits für künftige Videos aufheben.
+- Folge: Kein Abo, keine Videos mit Higgsfield. Pro neuem Video höchstens 1 Cover-Bild mit Nano Banana 2 (1,5 Credits, Prompt: „keep bright, saturated colors“ – der Test wurde etwas dunkler). Stand: 8,5 Credits. Sind sie leer, Cover wieder nur kostenlos.
+
 **2026-12-01 – Higgsfield (KI-Video/Bild-Plattform, per MCP verbunden) geprüft**
 - Stand: Gratis-Konto mit 10 Credits. Preise: PLUS 49 €/Monat (27 €/Monat bei Jahresabo) = 1.000 Credits; ULTRA 129 €/Monat (65 € Jahresabo) = 3.000 Credits. 3-Tage-Test: 0 €, aber Karte nötig, danach automatisch 79 € / dann 129 € pro Monat, wenn man nicht kündigt.
 - Kosten gemessen: 5-s-Clip 9:16 mit Seedance 2.5 (720p) = 35 Credits, MAGI-2 = 12,5, Grok Lite = 5. Ein 50-s-Video komplett mit Seedance ≈ 350 Credits ≈ 17 € (PLUS monatlich).
