@@ -10,7 +10,8 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 - Gut: sehr genaue Bewegungs-Rezepte (z. B. Treffer-Effekte mit Freeze-Frames, Anime-Impact-Frames, fliegende Wörter, Spotlight, Glitch, Countdown), Bild-für-Bild-Prüfung, Sounddesign-Regeln.
 - Schlecht: für Produkt-Werbung mit Screenshots gemacht, nicht für Geschichten; andere Technik (Remotion statt unser three.js); groß; Werbung für Sponsoren im README; einige Sounds ohne geprüfte Lizenz; Upload-Funktion über Fremddienst.
 - Empfehlung Claude: nicht installieren; passende Rezepte (Treffer-Effekte, Text-Effekte, Übergänge) als eigene Skills nachbauen, wie bei motion-presets (Apache-2.0 erlaubt das mit Quellenangabe). Keine Sounds übernehmen.
-- Offen: ja (Nutzer entscheidet).
+- Nutzer: „ja gerne“ → eigener Skill **impact-fx** gebaut (`shared/impact_fx.js`): Anime-Treffer, Hit-Stop, Combo-Zähler, Treffer-Zahlen, fliegende Wörter, Schreibmaschine mit Korrektur, Glitch, Spotlight, Blitze, schwarzer Moment, Standbild-Rahmen. video-shotcraft selbst NICHT installiert.
+- Offen: nein.
 
 **2026-12-01 – Aus react-native-reanimated eigenen Skill gebaut (motion-presets), ohne Installation**
 - Nutzer: „kannst du daraus eigene Skills für Animationen bauen?“ → ja. Ideen (Federn mit Masse/Härte/Dämpfung, Ausrutschen mit Reibung, 10 Auftritts-Familien, seq/delay/repeat) nachgebaut in `shared/motion_presets.js` (MIT, Herkunft vermerkt).
