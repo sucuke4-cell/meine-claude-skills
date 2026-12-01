@@ -88,3 +88,7 @@
 - 2026-12-01: FOLGE 2 „60 Days Trapped in a Frozen Shopping Mall“ FERTIG: 10:35, 16:9, -14,8 LUFS, 14 Survival-Tipps, Hintergrund-Check 7 % (ok), Stimme ≥ 8 dB über Musik. TikTok Part 1/3 (4:12), 2/3 (4:15), 3/3 (2:08). Thumbnail + Titel_und_Beschreibung.txt. Alles an den Nutzer geschickt. MP4s liegen nur in der Cloud-Sitzung (zu groß für GitHub, > 100 MB) – Nutzer muss sie herunterladen.
 - Als Nächstes: Rückmeldung des Nutzers abwarten → Kritik in den Skill, nicht neu rendern (außer er will es). Idee für Folge 3: der Zettel-Schreiber („See you at the next one“) – vorher wieder 3 Orte + Humor-Frage.
 - 2026-12-01: Nutzer wollte noch TikTok-Cover → 3 Cover (1080×1920) gemacht und geschickt (episodes/rook02_mall/covers.html, TikTok_Cover_Part_1-3_von_3.jpg). Regel im Skill: Cover künftig immer gleich mit den Teilen liefern.
+
+## 2026-12-01 – Neue Sitzung: Mogging-Video (mog1)
+- Memory + Tagebuch + Entscheidungen gelesen, offene Serien gezeigt (Rook 3, Shadow Shift 4, blaue Tür, 41 Aboard, Drachen Teil 2, Memes).
+- Nutzer will stattdessen ein sehr lustiges Video über den TikTok-Trend Mogging / Mog-Battles (human-speak erlaubt, Humor viel). Plan geschrieben: `video-studio/episodes/mog1/PLAN.md`. Warte auf OK, dann bauen.
