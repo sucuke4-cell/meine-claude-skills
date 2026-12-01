@@ -47,3 +47,4 @@
 - 2026-12-01: Stimme gewählt: am_onyx. Noch offen: Länge/Humor Video 2+3, Logos ja/nein.
 - 2026-12-01: Alles geklärt: 3 Videos à 8 min, Humor ein bisschen, Stimme am_onyx, echte Logos (Wikimedia). Nutzer schläft → Claude baut durch (1 → 2 → 3).
 - 2026-12-01 Nacht: Recherche Video 2+3 fertig, Skripte für alle 3 geschrieben, Stimme Video 1 läuft (am_onyx, Tempo 0.9). Neuer Baukasten im tech-kanal-Repo (Rex-Studio, Kassenbon, Handy, Diagramme). Logos von Wikimedia.
+- 2026-12-01 ~06:00: VIDEO 1 „The End of Free AI“ FERTIG (7:38) + 3 Thumbnails + Upload-Texte + Quellen → tech-kanal Branch `videos`, Ordner end-of-free-ai/. Video 2 rendert, Video 3 Stimme läuft. Lektion: während eines Renders nie Root/Kit ändern (render_long bündelt pro Abschnitt neu) → render_bundle.sh.
