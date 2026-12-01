@@ -3,6 +3,7 @@
 // initHUD() once; then call the setters every frame with the current time. Everything is plain HTML/CSS (sharp text, cheap).
 // All positions are in the 1080x1920 frame; keep things inside the TikTok safe zone x 90–990, y 120–1600.
 
+import { anim as animP, pick, pickDir, toCSS } from './motion_presets.js';   // sticker option anim: 'auto' | family name (skill motion-presets)
 const FONT_URL = '/node_modules/@fontsource/lilita-one/files/lilita-one-latin-400-normal.woff2'; // OFL licence, free for commercial use
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const easeOut = u => 1 - Math.pow(1 - clamp(u), 3);
@@ -89,12 +90,13 @@ export function toScreen(v, camera) { const p = v.clone().project(camera); retur
 // COMIC STICKERS on the words (measured in viral town shorts): '???', 'ZZZ', '!', '♥', '💢', '1 HOUR LATER' …
 // pos = screen px near (not over!) a face; pops in with overshoot, wiggles, leaves after dur. Never two at once.
 const stickers = {};
-export function sticker(id, text, pos, t, t0, { dur = 1.2, size = 96, color = '#ffffff', stroke = '#111', rot = -8, banner = false } = {}) {
+export function sticker(id, text, pos, t, t0, { dur = 1.2, size = 96, color = '#ffffff', stroke = '#111', rot = -8, banner = false, anim = null, dir = null, out = null } = {}) {
   let s = stickers[id]; if (!s) { s = document.createElement('div'); s.className = 'hud'; s.style.whiteSpace = 'nowrap'; document.body.appendChild(s); stickers[id] = s; }
   const u = t - t0; const on = u >= 0 && u < dur; if (!on) { s.style.opacity = 0; return; }
-  const k = Math.min(1, u / 0.18); const ob = 1 + 2.6 * Math.pow(k - 1, 3) + 1.6 * Math.pow(k - 1, 2); const out = Math.min(1, (dur - u) / 0.15);
+  const k = Math.min(1, u / 0.18); const ob = 1 + 2.6 * Math.pow(k - 1, 3) + 1.6 * Math.pow(k - 1, 2); const outK = Math.min(1, (dur - u) / 0.15);
   const zzz = text === 'ZZZ';
   s.innerHTML = zzz ? [0, 1, 2].map(i => `<span style="display:inline-block;transform:translateY(${-((u * 60 + i * 30) % 90)}px);opacity:${1 - ((u * 0.7 + i * 0.33) % 1)}">Z</span>`).join('') : text;
-  Object.assign(s.style, { left: pos.x + 'px', top: pos.y + 'px', fontSize: size + 'px', color, opacity: out, transformOrigin: '50% 50%', WebkitTextStroke: `${Math.round(size / 7)}px ${stroke}`, paintOrder: 'stroke fill',
-    transform: `translate(-50%,-50%) scale(${ob}) rotate(${rot + Math.sin(u * 14) * 4}deg)`, background: banner ? '#ffe14d' : 'none', padding: banner ? '10px 26px' : '0', border: banner ? '7px solid #111' : 'none', boxShadow: banner ? '10px 10px 0 #111' : 'none' });
+  const fade = anim ? animP(anim === 'auto' ? pick(id) : anim, t, t0, dur, 0.24, 0.16, { dir: dir || pickDir(id), out: out || 'fade' }).o : outK;
+  Object.assign(s.style, { left: pos.x + 'px', top: pos.y + 'px', fontSize: size + 'px', color, opacity: fade, transformOrigin: '50% 50%', WebkitTextStroke: `${Math.round(size / 7)}px ${stroke}`, paintOrder: 'stroke fill',
+    transform: anim ? `translate(-50%,-50%) ${toCSS(animP(anim === 'auto' ? pick(id) : anim, t, t0, dur, 0.24, 0.16, { dir: dir || pickDir(id), out: out || 'fade' }), rot + Math.sin(u * 14) * 3)}` : `translate(-50%,-50%) scale(${ob}) rotate(${rot + Math.sin(u * 14) * 4}deg)`, background: banner ? '#ffe14d' : 'none', padding: banner ? '10px 26px' : '0', border: banner ? '7px solid #111' : 'none', boxShadow: banner ? '10px 10px 0 #111' : 'none' });
 }

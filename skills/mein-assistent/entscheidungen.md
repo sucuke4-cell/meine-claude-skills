@@ -5,6 +5,10 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-01 – Aus react-native-reanimated eigenen Skill gebaut (motion-presets), ohne Installation**
+- Nutzer: „kannst du daraus eigene Skills für Animationen bauen?“ → ja. Ideen (Federn mit Masse/Härte/Dämpfung, Ausrutschen mit Reibung, 10 Auftritts-Familien, seq/delay/repeat) nachgebaut in `shared/motion_presets.js` (MIT, Herkunft vermerkt).
+- Folge: Sticker haben `anim: 'auto'` (abwechslungsreich, alte Videos unverändert); `land()` für fallende Dinge (ein normaler Federweg sank durch den Boden). Reanimated selbst bleibt NICHT installiert.
+
 **2026-12-01 – Higgsfield nur für Thumbnails neuer Videos, solange die Gratis-Credits reichen**
 - Nutzer: „benutze es nur für Thumbnails, nur solange wir die Credits haben“ – und die Cover von meme2/meme3 NICHT damit neu machen, Credits für künftige Videos aufheben.
 - Folge: Kein Abo, keine Videos mit Higgsfield. Pro neuem Video höchstens 1 Cover-Bild mit Nano Banana 2 (1,5 Credits, Prompt: „keep bright, saturated colors“ – der Test wurde etwas dunkler). Stand: 8,5 Credits. Sind sie leer, Cover wieder nur kostenlos.
