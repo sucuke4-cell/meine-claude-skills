@@ -46,3 +46,4 @@
 - 2026-12-01: Nutzer gefallen die 4 Standard-Stimmen nicht → 8 andere Kokoro-Stimmen als Proben geschickt.
 - 2026-12-01: Stimme gewählt: am_onyx. Noch offen: Länge/Humor Video 2+3, Logos ja/nein.
 - 2026-12-01: Alles geklärt: 3 Videos à 8 min, Humor ein bisschen, Stimme am_onyx, echte Logos (Wikimedia). Nutzer schläft → Claude baut durch (1 → 2 → 3).
+- 2026-12-01 Nacht: Recherche Video 2+3 fertig, Skripte für alle 3 geschrieben, Stimme Video 1 läuft (am_onyx, Tempo 0.9). Neuer Baukasten im tech-kanal-Repo (Rex-Studio, Kassenbon, Handy, Diagramme). Logos von Wikimedia.
