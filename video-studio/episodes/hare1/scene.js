@@ -76,7 +76,7 @@ bowl.position.set(0.72, SEAT, 0.12); scene.add(bowl);
 // ---------- the boy (own character: brown hair, white tee, blue shorts) ----------
 const boy = makeBlockAvatar({ seed: 31, scale: 0.16, skin: 0xf0d0b4, shirt: 'tee', color: 0xdedcd6, sleeve: 0xdedcd6, pants: 0x2a6ad0, shoes: 0xf0f0f0, hair: { style: 'swoop', color: 0x8a6a48 }, face: {} });
 boy.add(contactShadow(4)); scene.add(boy);
-const P = boy.userData.P; const handLeaf = leaf(1.1, 9); handLeaf.position.set(0, -2.15, 0.35); handLeaf.rotation.set(0.2, 0, 0.4); P.armR.add(handLeaf);
+const P = boy.userData.P; const handLeaf = leaf(1.1, 9); handLeaf.position.set(0, -2.15, 0.35); handLeaf.rotation.set(0.2, 0, 0.4); handLeaf.scale.setScalar(1 / 0.16 * 0.9); P.armL.add(handLeaf);   // armL = the arm on the hare's side (screen left)
 
 // ---------- the hare ----------
 const H = hare({ seed: 5, scale: 1.08 }); scene.add(H); const hs = contactShadow(0.5); scene.add(hs);
@@ -95,7 +95,7 @@ function poseHare(t) {
   const away = sm(29.0, 31.6, t);                                           // hops off along the seat, in front of the boy
   const groom = sm(9.1, 9.5, t) * (1 - sm(10.7, 11.2, t));
   let hx = lerp(-0.07, -0.05, toCam), hz = lerp(0.0, 0.12, toCam), yaw = 0;
-  hx = lerp(hx, 0.02, pass); yaw = lerp(0, 1.2, pass); hx = lerp(hx, 0.24, away); hz = lerp(hz, 0.2, away); yaw = lerp(yaw, 1.5, away);
+  hx = lerp(hx, 0.02, pass); yaw = lerp(0, 1.2, pass); hx = lerp(hx, 0.16, away); hz = lerp(hz, 0.26, away); yaw = lerp(yaw, 1.5, away);
   const moving = (t > 23.8 && t < 25.6) || (t > 27.2 && t < 31.6);
   const hop = moving ? Math.abs(Math.sin(t * 7)) * 0.01 * (t > 29 ? 2 : 1) : 0;
   H.position.set(hx, SEAT, hz); H.rotation.y = yaw - turn * 0.45;
@@ -111,17 +111,17 @@ window.renderAt = (t) => {
   const hx = H.position.x;
 
   // ===== BOY (sits on the right, laughs, offers cabbage, calls "Patrick!") =====
-  boy.position.set(0.33, SEAT - 2.0 * 0.16 + 0.015, -0.1); boy.rotation.y = -0.18;
+  boy.position.set(0.33, SEAT - 2.0 * 0.16 + 0.015, -0.1); boy.rotation.y = -0.45;   // turned towards the hare so the cabbage hand reaches him
   const call = calling(t), lean = sm(29.6, 30.6, t), reach = 0.35 + 0.35 * Math.max(0, Math.sin(t * 0.9)) * (t < 9 ? 1 : 0) + (t > 17 && t < 22 ? 0.25 : 0);
   const wave = t > 11.5 && t < 16.5 ? Math.sin(t * 5) * 0.35 : 0;
   const lookHare = Math.atan2(hx - boy.position.x, 1.2) - boy.rotation.y;
-  poseBlock(boy, { legL: -1.45, legR: -1.45, armRx: -0.6 - reach - lean * 0.7 + wave, armRz: -0.35 - lean * 0.3, armLx: -0.35, armLz: 0.12,
+  poseBlock(boy, { legL: -1.45, legR: -1.45, armLx: -0.6 - reach - lean * 0.7 + wave, armLz: 0.35 + lean * 0.3, armRx: -0.35, armRz: -0.12,
     headY: call ? 0.12 : clamp(lookHare, -0.7, 0.3), headX: 0.05 + Math.sin(t * 1.1) * 0.04, headZ: Math.sin(t * 0.7) * 0.06, bodyX: 0.08 + lean * 0.25 + (t % 4 < 0.6 ? 0.05 : 0), bodyY: -lean * 0.3 });
   const base = call ? 'beam' : (Math.sin(t * 0.8) > 0.2 ? 'laugh' : 'beam');
   setBlockFace(boy, call ? base + '~' + ['a', 'o', 'a', 'e'][Math.floor(t * 9) % 4] : (Math.floor(t * 3.1) % 17 === 0 ? base + '~b' : base));
 
   // ===== PHONE CAMERA ===== (wide like the original: seat at the bottom, curtain at the top)
-  let cam = V(0.1, 0.95, 1.38), look = V(0.11, 0.82, 0.0), fov = 50;
+  let cam = V(0.05, 0.95, 1.38), look = V(0.06, 0.82, 0.0), fov = 50;
   // 22–27 s: the phone goes to the hare's face (camera hangs off the head → never inside the hare); nose on the lens 25.8–27.2
   const close = sm(22.2, 24.0, t), dist = t < 24 ? 0.42 : t < 25.0 ? lerp(0.42, 0.24, sm(24, 25, t)) : lerp(0.24, 0.128, sm(25.0, 25.8, t));
   const fwd = V(Math.sin(H.rotation.y), 0, Math.cos(H.rotation.y));
@@ -129,7 +129,7 @@ window.renderAt = (t) => {
   if (t >= 27.2) ccam.copy(pinHead).add(V(0.006, 0.012, 0.128));
   cam.lerp(ccam, close); look.lerp(t < 27.2 ? headW : pinHead.clone().add(V(0, -0.01, -0.2)), close); fov = lerp(fov, 56, close);
   const nose = sm(25.4, 25.8, t) * (1 - sm(28.4, 28.9, t));   // blur stays while the hare turns past the lens (ref 27–29 s is soft fur)
-  const back2 = sm(28.8, 30.6, t); cam.lerp(V(0.12, 1.05, 1.25), back2); look.lerp(V(0.2, 0.64, 0.0), back2); fov = lerp(fov, 54, back2);
+  const back2 = sm(28.8, 30.6, t); cam.lerp(V(0.1, 1.08, 1.5), back2); look.lerp(V(0.15, 0.72, 0.0), back2); fov = lerp(fov, 54, back2);
   cam.add(shake(t, 0.005 + close * (1 - back2) * 0.003)); camera.position.copy(cam); camera.lookAt(look.add(shake(t + 7, 0.005))); camera.rotation.z += Math.sin(t * 0.9) * 0.012; camera.fov = fov; camera.updateProjectionMatrix();
   rig.update(camera, V(0, 0.7, 0), 'bright');
   // lens: phone keeps the hare sharp; when the nose touches the lens everything melts into soft fur
