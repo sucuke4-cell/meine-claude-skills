@@ -36,3 +36,6 @@ SCENES = [
        (0.2, "J", "mama", "Von meiner Mama. Wallah.")], 1.0),
  (11, [(0.3, "N", "frage", "Wer ist in eurer Gruppe der Jonas?")], 1.8),
 ]
+# pronunciation spellings for the TTS only (captions keep the real spelling from SCENES)
+SAY = {"klaeren": "Jalla. Wir klären das jetzt.", "excel": "Moment. Ich habe eine Exzel-Tabelle gemacht.", "mama": "Von meiner Mama. Walla.",
+       "genie": "Walla… der Junge ist ein Genie.", "meins": "Bruder, walla, das war meins!", "wallah": "Walla. Wal-la. Bruder. Digga. Ehren… kartoffel?"}
