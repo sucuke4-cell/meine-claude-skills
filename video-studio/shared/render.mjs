@@ -21,7 +21,7 @@ const url = `http://127.0.0.1:${server.address().port}${epUrl}/index.html`;
 
 const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 async function newPage() {
-  const p = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
+  const p = await browser.newPage({ viewport: process.env.LANDSCAPE ? { width: 1920, height: 1080 } : { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
   // glitch-guard: every worker must build IDENTICAL textures/scenes → seed Math.random the same way in every page
   await p.addInitScript(() => { let s = 0x2F6E2B1; Math.random = () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; });
   if (process.env.NOHUD) await p.addInitScript(() => { window.NOHUD = true; }); // clean stills for thumbnails (scene.js skips captions/stickers)

@@ -5,6 +5,11 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-02 – Neuer Kanal mit Schlaf-Videos: Skills gebaut, Musik nicht aus Code**
+- Nutzer will einen Schlaf-Video-Kanal nach dem Tutorial von Sanji Nai-Chien. Claude hat daraus die Skills sleep-channel + sleep-loop-studio gebaut.
+- Claude-Regeln darin: Klavier/Jazz = echte freie Tracks (nicht Code, wie im Tutorial empfohlen) wegen Nutzer-Regel vom 2026-12-01; jedes Video neue Szene (YouTube-Regel gegen massenhaft gleiche KI-Videos); Higgsfield nur nach OK wegen Kosten.
+- Offen: ja (kostenlos vs. Higgsfield, erste Nische, Kanalname).
+
 **2026-12-02 – Meme-Nachbau „Patrick der Hase“ (hare1): gleicher Ablauf, eigener Stil, ohne Ton**
 - Nutzer: das Meme genau so nachmachen, aber in unserem Stil („da wird nichts geklaut“), ohne Ton, weil er den gleichen TikTok-Sound benutzt; kein Humor.
 - Folge: eigene Figuren (Junge + neuer Hase), Ablauf und Timing 1:1 auf den Sound (Mund bei jedem Ruf). Datei ohne Tonspur; Sound muss beim Posten ab 0:00 laufen. Kein Wasserzeichen/Abspann des Originals. Offen: ja (Feedback).

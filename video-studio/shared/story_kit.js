@@ -20,7 +20,7 @@ import { E, clamp, idle, addPose, applyBlock, faceFrame, camBreath } from './mot
 import { lightRig, RIM, MOODS } from './light_kit.js';
 
 export async function setupStage(TL, opt = {}) {
-  const W = 1080, H = 1920; const renderer = setupRenderer(W, H); const scene = new THREE.Scene();
+  const W = opt.W ?? 1080, H = opt.H ?? 1920;   // landscape (sleep videos): setupStage(TL, { W: 1920, H: 1080 }) + LANDSCAPE=1 for render.mjs const renderer = setupRenderer(W, H); const scene = new THREE.Scene();
   scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.3;
   const camera = new THREE.PerspectiveCamera(55, W / H, 0.1, opt.far ?? 3000); scene.add(camera);
   const { composer, bloom, vignette } = setupComposer(renderer, scene, camera, W, H, { contrast: opt.contrast ?? 0.24, vibrance: opt.vibrance ?? 0.42 });
