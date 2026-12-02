@@ -25,3 +25,8 @@ export function frameOn(objects, o = {}) { if (o.core !== false) objects = [].co
   const cam = look.clone().addScaledVector(dir, d * Math.cos(elev)); cam.y += d * Math.sin(elev);
   return { cam, look, fov, raw: true, dist: d }; }
 export const frameShot = (objects, o = {}) => u => { const f = frameOn(objects, o); if (!f) return null; const k = (o.push ?? 0.1) * (u * u * (3 - 2 * u)); f.cam.lerp(f.look, k); return f; };
+// crew1 lesson: close-ups inside a CIRCLE of people (frameOn puts the camera outside the circle) showed only the back of the person
+// in between. clearView(C, target, avatars) hides every avatar standing between the camera and the target (within `r` m of the sight line).
+export function clearView(C, target, avatars, r = 0.7) { if (!C || !C.cam || !target) return; const seg = target.clone().sub(C.cam), L = seg.length(); seg.normalize();
+  for (const a of avatars) { if (!a || !a.visible) continue; const p = a.position.clone(); p.y = target.y; const v = p.sub(C.cam), s = v.dot(seg);
+    if (s > 0.2 && s < L - 0.5 && v.addScaledVector(seg, -s).length() < r) a.visible = false; } }

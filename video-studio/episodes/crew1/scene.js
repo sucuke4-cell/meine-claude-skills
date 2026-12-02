@@ -19,7 +19,7 @@ import { grip } from '../../shared/hand_kit.js';
 import { lookAt, flinch } from '../../shared/acting_kit.js';
 import { walk, E, clamp, lerp } from '../../shared/motion_kit.js';
 import { cuts } from '../../shared/cut_kit.js';
-import { frameOn } from '../../shared/frame_kit.js';
+import { frameOn, clearView } from '../../shared/frame_kit.js';
 import { bodyLife, talkBeats, reactTo } from '../../shared/body_kit.js';
 import { addLens, godRays } from '../../shared/lens_kit.js';
 import { endCard } from '../../shared/comeback_kit.js';
@@ -138,7 +138,7 @@ window.renderAt = function (t) {
     case 6: { // shopping montage (Bauchtasche, the same shoes) → Hakan's barber chair: "genau den gleichen Schnitt" → "Kein Problem, mein Freund." → bowl cut
       const k = vs('kaufte'), sch = vs('schnitt'), nT = vs('nicht');
       if (t < sch - 0.06) { put(jonasB, 1.0, -5.0, 0, 0); act(jonasB, 'grin', mix(bodyLife(t, 4), { armLz: 0.3, armRz: -0.3, bodyX: -0.08 }), 0.5);
-        C = t < k + 1.9 ? frameOn([jonasB.position.clone().add(v3(0, 0.9, 0)), jonasB.position.clone().add(v3(0, 1.6, 0))], { dir: 0.3, elev: 0.04, fov: 38, pad: 1.6 }) : t < k + 3.2 ? frameOn([jonasB.position.clone(), jonasB.position.clone().add(v3(0, 0.5, 0))], { dir: 0.2, elev: 0.2, fov: 38, pad: 1.8 }) : frameOn(pts(jonasB), { dir: 0.1, elev: 0.06, fov: 42, pad: 1.4 });
+        C = t < k + 1.9 ? frameOn([jonasB.position.clone().add(v3(0, 0.9, 0)), jonasB.position.clone().add(v3(0, 1.6, 0))], { dir: 0.3, elev: 0.04, fov: 38, pad: 1.6 }) : t < k + 3.2 ? frameOn([jonasB.position.clone().add(v3(0.4, 0, 0.4)), jonasB.position.clone().add(v3(-0.4, 1.1, -0.4))], { dir: 0.5, elev: 0.35, fov: 40, pad: 1.6 }) : frameOn(pts(jonasB), { dir: 0.1, elev: 0.06, fov: 42, pad: 1.4 });
         STICK('bt', '👝 BAUCHTASCHE', k + 0.6, { size: 70 }); STICK('sh', '👟 GLEICHE SCHUHE', k + 2.0, { size: 70, color: '#ffffff' }); }
       else if (t < nT - 0.08) { const J = t < vs('freund') + 1.4 ? jonasB : jonasC; put(J, -14.6, -9.6, 0.2, T.sitY(J, 0.62)); act(J, 'beam', mix(T.SIT, talkBeats(t, VO.schnitt)), 0.4); put(hakan, -13.6, -10.0, -0.6, 0);
         act(hakan, 'grin', mix(bodyLife(t, 8), talkBeats(t, VO.freund), { armRx: -1.6, elbowRx: -0.6 + Math.sin(t * 14) * 0.2 }, lookAt(hakan, headP(J))), 0.5);
@@ -183,6 +183,7 @@ window.renderAt = function (t) {
   if (!C) C = { cam: v3(0, 3, 10), look: v3(0, 1, -8), fov: 55, raw: true };
   if (window.COVER) { hideAll(); lo = { t, grain: 0.02, ca: 0.2 }; kin = null; circle(30, KC, 1.8, jonasC); laptop.visible = true; grip(jonasC, laptop, { hand: 'L', kind: 'palm', size: 1.0 }); act(jonasC, 'smug', { armLx: -1.3, elbowLx: -0.8 }, 0.1); crew.forEach(a => act(a, 'surprise', lookAt(a, headP(jonasC)), 0.1)); }
   if (window.CAMOVR) C = window.CAMOVR(t, C, v3);
+  if ((sc.id === 8 || sc.id === 9) && lo.focusOn) clearView(C, lo.focusOn, [...crew, jonasC]);   // circle close-ups: nobody's back in front of the face
   lens.set(lo); const r = T.finish(t, C, { mood, kin, kinT0: vs('frage'), HL, shake, kinColors: ['#fff', '#fff', '#fff', '#ffd24a'] }); cut.update(t); return r;
 };
 window.__THREE = THREE; window.__scene = scene; window.DURATION = TL.duration; window.READY = true;

@@ -14,14 +14,14 @@ ONLY = set(sys.argv[2].split(',')) if len(sys.argv) > 2 else None
 tts = None
 for sid, segs, tail in SCENES:
     for gap, spk, key, text in segs:
-        out = f'audio/raw_{key}.wav'
+        out = f'audio/raw_{key}.wav' if 'SEED' not in os.environ else f'audio/cand_{key}_{os.environ["SEED"]}.wav'
         if ONLY and key not in ONLY: continue
         if spk == 'N':
             if mode == '--chars-only': continue
             if tts is None:
                 from chatterbox.mtl_tts import ChatterboxMultilingualTTS
                 tts = ChatterboxMultilingualTTS.from_pretrained(device='cpu')
-            torch.manual_seed(7); wav = tts.generate(text, language_id='de', audio_prompt_path=os.path.join(V, 'narrator_ref.wav'), exaggeration=0.5, cfg_weight=0.5)
+            torch.manual_seed(int(os.environ.get('SEED', 7))); wav = tts.generate(text, language_id='de', audio_prompt_path=os.path.join(V, 'narrator_ref.wav'), exaggeration=0.5, cfg_weight=0.5)
             torchaudio.save(out + '.tmp.wav', wav, tts.sr); os.replace(out + '.tmp.wav', out)
         else:
             if mode == '--narrator-only': continue
