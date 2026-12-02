@@ -1,6 +1,6 @@
 # spin1 — spin bike dance meme (remake in our style, NO SOUND in the file)
 
-Video: `spin1.mp4` (6 s, no audio track) · Cover: `spin1_thumbnail.jpg` · own character, own gym
+Video: `spin1.mp4` (5.45 s = exactly the original footage, no audio track, no TikTok outro) · Cover: `spin1_thumbnail.jpg` · own character, own gym
 Check copy (do NOT upload): `spin1_sync_check.mp4` = same video with the original sound, only to check the moves hit the beat.
 
 ## How to post on TikTok
