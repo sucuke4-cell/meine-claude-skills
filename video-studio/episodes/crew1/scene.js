@@ -158,7 +158,7 @@ window.renderAt = function (t) {
       circle(t, KC, 1.8, jonasC); doner.visible = true;
       if (t < vs('klaeren') - 0.06) { const u = clamp((t - vs('kiosk')) / 3.5); C = { cam: v3(KC.x - 5 + u * 2, 4.5 - u, KC.z + 7 - u * 2), look: v3(KC.x, 0.9, KC.z), fov: 48, raw: true }; STICK('d1', '🌯 × 1', vs('kiosk') + 2.6, { size: 96 }); }
       else if (t < vs('bereit') - 0.06) { act(yusuf, 'determined', mix(talkBeats(t, VO.klaeren), ARMS_CROSSED), 0.5); C = cam(yusuf, { dir: 0, fov: 36, pad: 1.45 }); lo.focusOn = headP(yusuf); }
-      else { const i = Math.floor((t - vs('bereit')) / 0.45) % 4; const who = [emre, dilara, extras[0], yusuf][i]; C = cam(who, { dir: 0, fov: 30, pad: 1.35 }); lo.focusOn = headP(who); }
+      else { const i = Math.max(0, Math.floor((t - vs('bereit')) / 0.45)) % 4; const who = [emre, dilara, extras[0], yusuf][i]; C = cam(who, { dir: 0, fov: 30, pad: 1.35 }); lo.focusOn = headP(who); }
       break; }
     case 9: { // Jonas: "Moment. Ich habe eine Excel-Tabelle gemacht." → "Stille." → "…neun Komma null neun Prozent." → Dilara: "Wallah… der Junge ist ein Genie."
       circle(t, KC, 1.8, jonasC); laptop.visible = true; grip(jonasC, laptop, { hand: 'L', kind: 'palm', size: 1.0 }); act(jonasC, 'determined', mix(talkBeats(t, VO.excel), talkBeats(t, VO.prozent), { armLx: -1.3, elbowLx: -0.8 }), 0.5);

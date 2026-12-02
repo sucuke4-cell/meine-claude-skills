@@ -119,3 +119,4 @@
 - scam1 fertig gerendert und in Branch videos (8a5da7a). QA-Hinweise geprüft: 60 s = Bildschirm-Insert (Raju spricht aus dem Off, gewollt), 81 s = kurzer Dip beim Türknall (gewollt), "twenty thousand"/"No, Mummy" = Akzent-Fehlhörer von Whisper, klingt richtig.
 - Lektion: Warteschleife `while pgrep -f 'build.sh episodes/scam1'` findet sich selbst (der Suchtext steht in ihrer eigenen Kommandozeile) → hängt ewig. Stattdessen `pgrep -f '[b]uild.sh episodes/scam1'` oder auf eine .done-Datei warten.
 - crew1 läuft jetzt (Log im Scratchpad crew_build.log).
+- crew1 Render brach bei ~82 s ab: Schnitt-Zyklus-Index wurde negativ (Schnitt 0,06 s vor der Zeile). Mit Math.max(0, …) behoben, Lektion in cuts-and-camera/SKILL.md, Render mit RESUME=1 neu gestartet.
