@@ -8,5 +8,8 @@ do not sell/redistribute the track on its own. A YouTube Content-ID claim can st
 | pixabay_sub_clair_phonk_606923.mp3 | Pixabay Music #606923 "phonk" | sub_clair | 1:04 | real phonk — mog battles, stare-downs, boss entrance (mog1 v2) |
 | pixabay_ikoliks_aj_bollywood_319534.mp3 | Pixabay Music #319534 "bollywood indian hindi song background music" | ikoliks_aj | 1:58 | Bollywood — Kolkata office, finale dance (scam1) |
 | pixabay_ikoliks_aj_comedy_638517.mp3 | Pixabay Music #638517 "comedy" | ikoliks_aj | 1:05 | light comedy bed — grandma scenes, silly beats |
+| pixabay_leberch_dreaming_of_sun_piano_614717.mp3 | Pixabay Music #614717 "Dreaming of Sun" (piano) | leberch | 2:20 | calm piano — sleep channel (sleep1: played with 45 s rain-only pauses between repeats) |
 
 Added 2026-12-01 (user upload). Use via `music_track(name, dur, start)` in make_audio.py (shared/foley.py).
+
+Added 2026-12-02 (user upload): leberch piano for the sleep channel.

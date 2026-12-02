@@ -32,6 +32,7 @@ Make 2–3 variants and pick the best. Niche scene ideas: rain+fireplace attic/c
 ## Generation 3 — the sound stack (2 layers)
 1. **Ambience** (code is fine — it is texture, not a genre): `python3 shared/ambience.py bed.wav --len 120 --rain 1 --fire 0.5 [--wind 0.2] [--glass]` → loop-safe (end cross-faded into start), soft top end, no sudden loud pops.
 2. **Music**: a REAL free track with a clear licence (Pixabay Music / YouTube Audio Library — the user downloads it, it goes to `video-studio/music/` + `LIZENZEN.md`). Rain + soft piano is the proven combo; cozy jazz for café scenes; fantasy/medieval harp/lute for fantasy worlds. ⚠ The tutorial says "let Claude code the piano" — **we don't**: user rule 2026-12-01 after the code-made "phonk" (music-library). Pick tracks that start and end softly (they loop end-to-start); 2–4 different tracks per 3 h video are better than one.
+- Few tracks? Add pauses so the piano does not repeat back-to-back: `ffmpeg -i track.mp3 -af "afade=t=in:d=3,afade=t=out:st=<len-4>:d=4,apad=pad_dur=45" piano_gap.wav` → piano, 45 s rain only, piano … (sleep1).
 - Master quiet and steady: **−24 LUFS**, no peaks (people sleep with it), 8 s fade in, 20 s fade out — done by sleep_assemble.sh.
 
 ## Generation 4 — thumbnail
