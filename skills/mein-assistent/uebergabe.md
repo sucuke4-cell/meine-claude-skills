@@ -125,3 +125,8 @@
 - crew1 fertig (1:51, deutsch), in Branch videos (66613e2) und an den User geschickt. Alle 4 Videos des Batches sind damit geliefert.
 - Offene Punkte für Feedback: crew1-Erzähler „bereit…Klärung“ und „gebügelte“ leicht undeutlich; Einstellung bei 0:14 etwas voll (Emre halb verdeckt); Xatar-Song nicht drin (User kann ihn als TikTok-Sound selbst drunterlegen); ASR-Fehlhörer in meta1/tome1/scam1 klingen beim Hören richtig.
 - Nächster Schritt: auf Feedback des Users warten; alte Videos nicht neu rendern, sondern Skills verbessern.
+
+## 2026-12-02 (neue Sitzung) — Beschreibungen + Repo-Zugriff
+- Nutzer bat um die Beschreibungen für meta1, tome1, scam1, crew1 → aus Branch `videos` (`*_beschreibung.md`) gezeigt, nichts geändert.
+- Technik-Lektion: Sitzung war ohne dieses Repo gestartet → Lesen per git clone ging, push gab 403 („not in this session's authorized repository set“). add_repo ohne ausdrückliche Erlaubnis des Nutzers wird blockiert; nach „Ja, häng das Repo an“ klappte add_repo (access: push) + register_repo_root. Tipp an den Nutzer: neue Sitzungen am besten direkt mit diesem Repo starten.
+- Offen: Humor-Frage fürs nächste Video; Vorschlag: neues „In This Town…“-Video + Zusammenschnitt (compilation-maker).
