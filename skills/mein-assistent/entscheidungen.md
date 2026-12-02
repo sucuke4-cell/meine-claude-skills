@@ -5,6 +5,9 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-02 – Meme-Nachbau spin1 (Spinning-Rad-Tanz) + neuer Bewegungs-Skill dance-rig**
+- Nutzer: „mach das 1 zu 1 … ohne Sound … versuch einen neuen Skill für die Movements“. Folge: eigenes Skelett mit Gelenken + IK (rig_kit.js) statt Block-Figuren für Tanz/Sport-Memes; stumme Datei + Kontroll-Version; Sound ab 0:00 in TikTok. Offen: ja (Feedback).
+
 **2026-12-02 – Schlaf-Kanal: Name „Cozy Nights Ambience“, Dach-Kanal für alle Nischen, kostenlos, 1,5 h**
 - Nutzer: kostenlose Variante (eigener 3D-Code, kein Higgsfield), Nische Regen + Kamin, Videos 1,5 h, Lieferung über Google Drive. Dann: lieber ein Kanal für alle Nischen → Claude-Vorschlag: Dach „gemütlich einschlafen“, erst 5–8 Videos Regen + Kamin, dann Jazz/Fantasy usw. dazu, Playlist pro Nische. Name gewählt: Nr. 3 „Cozy Nights Ambience“.
 - Offen: nein (Google Drive muss der Nutzer unter claude.ai/customize/connectors verbinden, dann neue Sitzung).

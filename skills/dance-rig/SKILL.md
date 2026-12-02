@@ -1,0 +1,30 @@
+---
+name: dance-rig
+description: "Makes characters in the user's three.js videos MOVE like real people for dances, workouts and meme remakes: a jointed humanoid (rig_kit.js) with knees, elbows, a 2-part spine and head, whose feet and hands are pinned to targets (pedals, handlebar, floor, a wall, another person's hand) by analytic 2-bone IK while the hips and torso dance; beat helpers (beat, pump = pulse peaking ON the beat, phases = smooth choreography blocks, mixPose); a spin-bike prop with turning cranks; and the workflow to copy a dance from a reference video 1:1 (timestamped 8 fps contact sheet + librosa beat times → phase table). Use when a character must dance, squat, pedal standing, climb or do any move the block avatars (no knees) cannot do, and for every 'make this TikTok dance/meme 1:1' request."
+---
+
+# Dance Rig (jointed body + IK + beats)
+
+Built 2026-12-02 for **spin1** (spin-bike dance meme the user sent: "mach das 1 zu 1 … mach einen neuen Skill für die Movements"). Block avatars (avatars_block) have no knees/elbows → standing pedalling and hip pumps looked impossible.
+
+## Tools — `video-studio/shared/rig_kit.js`
+- `makeRig({ skin, shirt, glowShirt, shorts, shoes, socks, hair, band })` → `R.group` (add to scene once) + `R.pose({...})` every frame:
+  - `pelvis` (world V3), `pelvisRot [pitch, yaw, roll]` ('YXZ'; +pitch = lean forward, yaw = facing), `spine [p, y, r]` (split over 2 segments = smooth curve), `head [p, y, r]` (negative pitch = look up).
+  - `footL/footR`, `handL/handR` = world targets; `kneePole`, `elbowPole` = where knees/elbows should point (in front of the body for knees, behind/below for elbows).
+  - Limbs are capsules re-placed between joints each frame (no skinning → never breaks). Ankles stay on the targets: if a target is out of reach the limb straightens towards it (clamped), so keep pelvis heights reachable (thigh 0.45 + shin 0.45).
+- `spinBike()` → bike group; `bike.userData.crank(angle)` returns the two pedal points (bike-local) and turns the cranks; `bike.userData.bar` = handlebar centre. Convert with `bike.localToWorld()` after `bike.updateMatrixWorld(true)`.
+- Beats: `beat(t, bpm, off)` → `{i, ph}`; `pump(t, bpm, off, sharp)` 0..1 peaking exactly on each beat (hip thrusts, bounces, nods); `phases(t, [[a, b, 'name'], …], blend)` → weights; `mixPose(weights, poses)` blends numeric pose tables.
+
+## Copying a dance 1:1 from a reference video
+1. `ffmpeg -t <len> -i ref.mp4 -vf "fps=8,scale=220:-1,drawtext=…%{pts\:flt}…,tile=11x4"` → one timestamped sheet; read the big blocks (e.g. crouch 0.25–1.25, upright 1.38–2.42 …).
+2. librosa `beat_track` on the audio → BPM + first beat offset (spin1: 125 BPM, off 0.19). Put every accent ON `pump()` of that grid — the user adds the original sound in TikTok, so the beat grid must start at 0:00 like the original.
+3. Write the phase table + one pose per block (pelvis height/back, pitch, spine, head) and add beat accents on top (crouch: hips down + back on the beat; upright: hip thrust forward).
+4. Stills at one moment per block with `RAW` (effects off) first, then with the edit look. Watch the 8 fps sheet of the render against the reference sheet.
+5. Deliver silent (`-an`) + a `_sync_check.mp4` with the original audio (only for the user to check, never in the public repo).
+
+## Lessons (spin1)
+- First stills were a white blur: 2 point lights at 18/10 + bloom 0.9 + bloom threshold 0.55 + strong DOF. For neon "edit" looks: lights 2.5–4, bloom 0.35 / threshold 0.82, aperture ≤ 0.0012; glow comes from the shirt's small emissive + bloom, not from blowing out the room.
+- Crouch pitch 0.95 + spine 0.45 laid the torso flat (head hidden) → pitch 0.62–0.72 + spine 0.38–0.42 looks like a real out-of-saddle crouch.
+- Big hue turns in the per-beat colour edit turned the neon shirt pink/purple; the reference keeps the shirt yellow and only tints the frame → hue ±0.25 + RGB tint (green / blue / orange) per beat.
+- A metal mirror without an env map renders black → light-blue emissive panel instead.
+- Crank arm boxes: rotation.x = −angle (the box points along −y at angle 0).

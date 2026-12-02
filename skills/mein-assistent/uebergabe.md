@@ -155,3 +155,9 @@
 - 2026-12-02: Profilbild + Kanal-Banner gebaut (shared/sleep_brand.py): Mond-Logo (wie auf den Covern), Banner mit Titel im sicheren Bereich. Offen: Feedback zu Logo/Banner/Video 1, Cover-Wahl.
 - 2026-12-02 (spät): Ton von Video 1 neu. Nutzer: Code-Regen unrealistisch, Regen zu laut, Feuer nicht hörbar. Nutzer schickte Pixabay-Sounds mit Musik drin (Kamin+Klavier von juliush, Regen von turning_pages). Erst Spektral-Trennung (HPSS) → Nutzer: klingt wie „Handy mit Wasser drin“. Dann neue Methode shared/clean_ambience.py (echtes Hochband über ~2,6 kHz unverändert + weicher Rausch-Körper) → Hörprobe 7 „war gut“ = freigegebener Mix. 45-s-Pausen waren 18 dB zu leise → Pausen auf 8 s. Video 1 v2 (371 MiB, Naht 1,10, −24 LUFS) an den Nutzer geschickt. Offen: Feedback zu v2; Video 2 (neue Szene).
 - 2026-12-02: Nutzer: Regen „ganz wenig“ lauter → Regen 0.6 → 0.75 (+2 dB), Video 1 v3 geschickt.
+
+## 2026-12-02 (Nacht) — spin1: Spinning-Rad-Tanz-Meme nachgebaut (stumm) + neuer Skill dance-rig
+- Nutzer schickte ein 9,5-s-Meme (Typ im Neon-Tanktop tanzt stehend auf dem Spinning-Rad, Edit-Look mit Farbsprüngen + Glitzer), wollte es 1:1, ohne Ton (TikTok-Sound), und einen neuen Skill für Bewegungen. Humor: nicht gefragt (1:1-Nachbau, wie hare1).
+- Analyse: 5,45 s echtes Bild, 125 BPM (erster Schlag 0,19 s), Blöcke: tief gebeugt / aufrecht / tiefer / aufrecht mit Drehung / tief.
+- NEU: Skill **dance-rig** + shared/rig_kit.js (Skelett mit Knien/Ellbogen, 2-Knochen-IK: Füße auf Pedalen, Hände am Lenker; beat/pump/phases; spinBike). Szene episodes/spin1. Fehler unterwegs: alles weiß überstrahlt (Licht/Bloom/DOF zu stark), Oberkörper zu flach, Farbwechsel färbte Shirt pink → behoben, Lektionen im Skill.
+- FERTIG: spin1.mp4 (6 s, ohne Ton), Cover, Beschreibung → Branch videos; spin1_sync_check.mp4 nur an den Nutzer. Offen: Feedback.
