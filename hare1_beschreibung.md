@@ -11,12 +11,28 @@ Check copy (do NOT upload): `hare1_sync_check.mp4` = same video with the origina
 
 ## TikTok caption
 ```
-PATRIIIK 🐰🥬 #patrick #hare #animation #meme #fyp
+PATRIIIK 🐰🥬 He only comes for cabbage #patrick #hare #animation #meme #fyp
 ```
 
 ## YouTube Shorts title (only if you upload there too — needs the sound added in the YouTube app or a free track)
 ```
 Patrick, the Hare Who Stands Like a Human 🐰🥬
+```
+
+## YouTube description (paste as is)
+```
+"Patrik! Patrik!"
+He doesn't hop. He doesn't run. He just STANDS there. Like a tiny furry person on the sofa.
+Until someone says the magic word: cabbage. 🥬
+
+Would you trust Patrick on YOUR sofa? 👇
+
+#Patrick #Hare #Animation #Shorts
+```
+
+## Tags
+```
+patrick hare, patrick meme, hare meme, standing hare, bunny meme, animated meme, cute animals, funny animals, animation, shorts
 ```
 
 ## Comment to pin
