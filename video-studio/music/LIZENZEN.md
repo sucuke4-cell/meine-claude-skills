@@ -9,6 +9,7 @@ do not sell/redistribute the track on its own. A YouTube Content-ID claim can st
 | pixabay_ikoliks_aj_bollywood_319534.mp3 | Pixabay Music #319534 "bollywood indian hindi song background music" | ikoliks_aj | 1:58 | Bollywood — Kolkata office, finale dance (scam1) |
 | pixabay_ikoliks_aj_comedy_638517.mp3 | Pixabay Music #638517 "comedy" | ikoliks_aj | 1:05 | light comedy bed — grandma scenes, silly beats |
 | pixabay_leberch_dreaming_of_sun_piano_614717.mp3 | Pixabay Music #614717 "Dreaming of Sun" (piano) | leberch | 2:20 | calm piano — sleep channel (sleep1: played with 45 s rain-only pauses between repeats) |
+| pixabay_juliush_fireplace_piano_10454.mp3 | Pixabay #10454 "crackling fireplace and soft piano music" | juliush | 4:55 | SOURCE for real fireplace crackle: piano removed with HPSS → music/sfx/fireplace_clean_from_juliush_10454.wav (not in git, rebuild with the command in sleep-loop-studio) |
 
 Added 2026-12-01 (user upload). Use via `music_track(name, dur, start)` in make_audio.py (shared/foley.py).
 
