@@ -39,89 +39,89 @@
   {
    "id": 8,
    "start": 73.955,
-   "end": 85.975
+   "end": 86.076
   },
   {
    "id": 9,
-   "start": 85.975,
-   "end": 99.742
+   "start": 86.076,
+   "end": 97.804
   },
   {
    "id": 10,
-   "start": 99.742,
-   "end": 108.439
+   "start": 97.804,
+   "end": 106.427
   },
   {
    "id": 11,
-   "start": 108.439,
-   "end": 112.854
+   "start": 106.427,
+   "end": 110.842
   }
  ],
  "captions": [
   {
    "text": "In",
-   "start": 2.042,
-   "end": 2.24,
+   "start": 0.05,
+   "end": 0.248,
    "spk": "N"
   },
   {
    "text": "unserem",
-   "start": 2.24,
-   "end": 2.686,
+   "start": 0.248,
+   "end": 0.694,
    "spk": "N"
   },
   {
    "text": "Block",
-   "start": 2.686,
-   "end": 3.033,
+   "start": 0.694,
+   "end": 1.041,
    "spk": "N"
   },
   {
    "text": "wird",
-   "start": 3.033,
-   "end": 3.33,
+   "start": 1.041,
+   "end": 1.338,
    "spk": "N"
   },
   {
    "text": "alles",
-   "start": 3.33,
-   "end": 3.39,
+   "start": 1.338,
+   "end": 1.685,
    "spk": "N"
   },
   {
    "text": "in",
-   "start": 3.39,
-   "end": 3.45,
+   "start": 1.685,
+   "end": 1.883,
    "spk": "N"
   },
   {
    "text": "der",
-   "start": 3.45,
-   "end": 3.51,
+   "start": 1.883,
+   "end": 2.131,
    "spk": "N"
   },
   {
    "text": "Gruppe",
-   "start": 3.51,
-   "end": 3.57,
+   "start": 2.131,
+   "end": 2.527,
    "spk": "N"
   },
   {
    "text": "gekl\u00e4rt.",
-   "start": 3.57,
-   "end": 3.63,
+   "start": 2.527,
+   "end": 3.023,
    "spk": "N"
   },
   {
    "text": "Wirklich",
-   "start": 3.63,
-   "end": 3.69,
+   "start": 3.023,
+   "end": 3.518,
    "spk": "N"
   },
   {
    "text": "alles.",
-   "start": 3.69,
-   "end": 3.915,
+   "start": 3.518,
+   "end": 3.914,
    "spk": "N"
   },
   {
@@ -193,540 +193,540 @@
   {
    "text": "Bruder,",
    "start": 13.049,
-   "end": 13.529,
+   "end": 13.496,
    "spk": "E"
   },
   {
    "text": "wallah,",
-   "start": 13.529,
-   "end": 14.049,
+   "start": 13.496,
+   "end": 13.943,
    "spk": "E"
   },
   {
    "text": "das",
-   "start": 14.049,
-   "end": 14.129,
+   "start": 13.943,
+   "end": 14.192,
    "spk": "E"
   },
   {
    "text": "war",
-   "start": 14.129,
-   "end": 14.329,
+   "start": 14.192,
+   "end": 14.44,
    "spk": "E"
   },
   {
    "text": "meins!",
-   "start": 14.329,
+   "start": 14.44,
    "end": 14.838,
    "spk": "E"
   },
   {
    "text": "Digga,",
    "start": 14.938,
-   "end": 15.398,
+   "end": 15.353,
    "spk": "Y"
   },
   {
    "text": "ich",
-   "start": 15.398,
-   "end": 15.518,
+   "start": 15.353,
+   "end": 15.613,
    "spk": "Y"
   },
   {
    "text": "hab's",
-   "start": 15.518,
-   "end": 15.778,
+   "start": 15.613,
+   "end": 15.976,
    "spk": "Y"
   },
   {
    "text": "zuerst",
-   "start": 15.778,
-   "end": 16.118,
+   "start": 15.976,
+   "end": 16.392,
    "spk": "Y"
   },
   {
    "text": "gesehen!",
-   "start": 16.118,
+   "start": 16.392,
    "end": 16.911,
    "spk": "Y"
   },
   {
    "text": "Dann",
-   "start": 17.77,
-   "end": 18.457,
+   "start": 17.411,
+   "end": 18.098,
    "spk": "N"
   },
   {
    "text": "zog",
-   "start": 18.457,
-   "end": 19.029,
+   "start": 18.098,
+   "end": 18.67,
    "spk": "N"
   },
   {
    "text": "Jonas",
-   "start": 19.029,
-   "end": 19.831,
+   "start": 18.67,
+   "end": 19.472,
    "spk": "N"
   },
   {
    "text": "ein.",
-   "start": 19.831,
+   "start": 19.472,
    "end": 20.159,
    "spk": "N"
   },
   {
    "text": "Guten",
    "start": 20.359,
-   "end": 20.499,
+   "end": 20.645,
    "spk": "J"
   },
   {
    "text": "Tag.",
-   "start": 20.499,
-   "end": 20.899,
+   "start": 20.645,
+   "end": 20.891,
    "spk": "J"
   },
   {
    "text": "Ich",
-   "start": 20.899,
-   "end": 21.039,
+   "start": 20.891,
+   "end": 21.095,
    "spk": "J"
   },
   {
    "text": "bin",
-   "start": 21.039,
-   "end": 21.179,
+   "start": 21.095,
+   "end": 21.3,
    "spk": "J"
   },
   {
    "text": "Jonas.",
-   "start": 21.179,
-   "end": 21.739,
+   "start": 21.3,
+   "end": 21.627,
    "spk": "J"
   },
   {
    "text": "Ich",
-   "start": 21.739,
-   "end": 21.879,
+   "start": 21.627,
+   "end": 21.832,
    "spk": "J"
   },
   {
    "text": "habe",
-   "start": 21.879,
-   "end": 21.999,
+   "start": 21.832,
+   "end": 22.077,
    "spk": "J"
   },
   {
    "text": "Kuchen",
-   "start": 21.999,
-   "end": 22.299,
+   "start": 22.077,
+   "end": 22.405,
    "spk": "J"
   },
   {
    "text": "mitgebracht.",
-   "start": 22.299,
-   "end": 22.979,
+   "start": 22.405,
+   "end": 22.977,
    "spk": "J"
   },
   {
    "text": "Mit",
-   "start": 22.979,
-   "end": 23.059,
+   "start": 22.977,
+   "end": 23.182,
    "spk": "J"
   },
   {
    "text": "Rosinen.",
-   "start": 23.059,
+   "start": 23.182,
    "end": 23.591,
    "spk": "J"
   },
   {
    "text": "Jonas",
    "start": 24.691,
-   "end": 24.891,
+   "end": 25.011,
    "spk": "N"
   },
   {
    "text": "tr\u00e4gt",
-   "start": 24.891,
-   "end": 25.351,
+   "start": 25.011,
+   "end": 25.33,
    "spk": "N"
   },
   {
    "text": "ein",
-   "start": 25.351,
-   "end": 25.431,
+   "start": 25.33,
+   "end": 25.559,
    "spk": "N"
   },
   {
    "text": "geb\u00fcgeltes",
-   "start": 25.431,
-   "end": 25.991,
+   "start": 25.559,
+   "end": 26.107,
    "spk": "N"
   },
   {
    "text": "Hemd.",
-   "start": 25.991,
-   "end": 26.471,
+   "start": 26.107,
+   "end": 26.426,
    "spk": "N"
   },
   {
    "text": "Seinen",
-   "start": 26.471,
-   "end": 26.791,
+   "start": 26.426,
+   "end": 26.792,
    "spk": "N"
   },
   {
    "text": "Rucksack",
-   "start": 26.791,
-   "end": 27.211,
+   "start": 26.792,
+   "end": 27.248,
    "spk": "N"
   },
   {
    "text": "mit",
-   "start": 27.211,
-   "end": 27.371,
+   "start": 27.248,
+   "end": 27.477,
    "spk": "N"
   },
   {
    "text": "beiden",
-   "start": 27.371,
-   "end": 27.591,
+   "start": 27.477,
+   "end": 27.842,
    "spk": "N"
   },
   {
    "text": "Gurten.",
-   "start": 27.591,
-   "end": 28.391,
+   "start": 27.842,
+   "end": 28.253,
    "spk": "N"
   },
   {
    "text": "Und",
-   "start": 28.391,
-   "end": 28.591,
+   "start": 28.253,
+   "end": 28.482,
    "spk": "N"
   },
   {
    "text": "er",
-   "start": 28.591,
-   "end": 28.711,
+   "start": 28.482,
+   "end": 28.664,
    "spk": "N"
   },
   {
    "text": "entschuldigt",
-   "start": 28.711,
-   "end": 29.231,
+   "start": 28.664,
+   "end": 29.304,
    "spk": "N"
   },
   {
    "text": "sich",
-   "start": 29.231,
-   "end": 29.391,
+   "start": 29.304,
+   "end": 29.578,
    "spk": "N"
   },
   {
    "text": "bei",
-   "start": 29.391,
-   "end": 29.571,
+   "start": 29.578,
+   "end": 29.806,
    "spk": "N"
   },
   {
    "text": "T\u00fcren.",
-   "start": 29.571,
+   "start": 29.806,
    "end": 30.171,
    "spk": "N"
   },
   {
    "text": "Oh.",
    "start": 30.371,
-   "end": 30.431,
+   "end": 30.613,
    "spk": "J"
   },
   {
    "text": "Entschuldigung.",
-   "start": 30.431,
+   "start": 30.613,
    "end": 31.434,
    "spk": "J"
   },
   {
    "text": "Bruder\u2026",
    "start": 31.734,
-   "end": 32.274,
+   "end": 32.168,
    "spk": "D"
   },
   {
    "text": "wer",
-   "start": 32.274,
-   "end": 32.334,
+   "start": 32.168,
+   "end": 32.409,
    "spk": "D"
   },
   {
    "text": "bist",
-   "start": 32.334,
-   "end": 32.534,
+   "start": 32.409,
+   "end": 32.698,
    "spk": "D"
   },
   {
    "text": "du?",
-   "start": 32.534,
+   "start": 32.698,
    "end": 32.939,
    "spk": "D"
   },
   {
    "text": "Jonas",
    "start": 33.639,
-   "end": 33.899,
+   "end": 34.09,
    "spk": "N"
   },
   {
    "text": "wollte",
-   "start": 33.899,
-   "end": 34.219,
+   "start": 34.09,
+   "end": 34.606,
    "spk": "N"
   },
   {
    "text": "dazugeh\u00f6ren.",
-   "start": 34.219,
-   "end": 35.279,
+   "start": 34.606,
+   "end": 35.509,
    "spk": "N"
   },
   {
    "text": "Also",
-   "start": 35.279,
-   "end": 35.519,
+   "start": 35.509,
+   "end": 35.896,
    "spk": "N"
   },
   {
    "text": "hat",
-   "start": 35.519,
-   "end": 35.719,
+   "start": 35.896,
+   "end": 36.218,
    "spk": "N"
   },
   {
    "text": "er",
-   "start": 35.719,
-   "end": 35.819,
+   "start": 36.218,
+   "end": 36.476,
    "spk": "N"
   },
   {
    "text": "ge\u00fcbt.",
-   "start": 35.819,
-   "end": 36.991,
+   "start": 36.476,
+   "end": 36.992,
    "spk": "N"
   },
   {
    "text": "Wallah.",
    "start": 37.192,
-   "end": 37.712,
+   "end": 37.674,
    "spk": "J"
   },
   {
    "text": "Wal-lah.",
-   "start": 37.712,
-   "end": 38.272,
+   "start": 37.674,
+   "end": 38.209,
    "spk": "J"
   },
   {
    "text": "Bruder.",
-   "start": 38.272,
-   "end": 38.832,
+   "start": 38.209,
+   "end": 38.691,
    "spk": "J"
   },
   {
    "text": "Digga.",
-   "start": 38.832,
-   "end": 39.372,
+   "start": 38.691,
+   "end": 39.12,
    "spk": "J"
   },
   {
    "text": "Ehren\u2026",
-   "start": 39.372,
-   "end": 39.652,
+   "start": 39.12,
+   "end": 39.548,
    "spk": "J"
   },
   {
    "text": "kartoffel?",
-   "start": 39.652,
+   "start": 39.548,
    "end": 40.191,
    "spk": "J"
   },
   {
    "text": "Nein.",
    "start": 40.391,
-   "end": 41.011,
+   "end": 40.886,
    "spk": "E"
   },
   {
    "text": "Nein,",
-   "start": 41.011,
-   "end": 41.591,
+   "start": 40.886,
+   "end": 41.381,
    "spk": "E"
   },
   {
    "text": "nein,",
-   "start": 41.591,
-   "end": 41.991,
+   "start": 41.381,
+   "end": 41.876,
    "spk": "E"
   },
   {
    "text": "nein.",
-   "start": 41.991,
+   "start": 41.876,
    "end": 42.371,
    "spk": "E"
   },
   {
    "text": "Er",
-   "start": 46.171,
-   "end": 46.231,
+   "start": 42.971,
+   "end": 43.15,
    "spk": "N"
   },
   {
    "text": "kaufte",
-   "start": 46.231,
-   "end": 46.291,
+   "start": 43.15,
+   "end": 43.509,
    "spk": "N"
   },
   {
    "text": "eine",
-   "start": 46.291,
-   "end": 46.351,
+   "start": 43.509,
+   "end": 43.779,
    "spk": "N"
   },
   {
    "text": "Bauchtasche.",
-   "start": 46.351,
-   "end": 46.411,
+   "start": 43.779,
+   "end": 44.407,
    "spk": "N"
   },
   {
    "text": "Die",
-   "start": 46.411,
-   "end": 46.471,
+   "start": 44.407,
+   "end": 44.631,
    "spk": "N"
   },
   {
    "text": "gleichen",
-   "start": 46.471,
-   "end": 46.531,
+   "start": 44.631,
+   "end": 45.08,
    "spk": "N"
   },
   {
    "text": "Schuhe.",
-   "start": 46.531,
-   "end": 46.591,
+   "start": 45.08,
+   "end": 45.484,
    "spk": "N"
   },
   {
    "text": "Und",
-   "start": 46.591,
-   "end": 46.651,
+   "start": 45.484,
+   "end": 45.708,
    "spk": "N"
   },
   {
    "text": "dann",
-   "start": 46.651,
-   "end": 46.711,
+   "start": 45.708,
+   "end": 45.978,
    "spk": "N"
   },
   {
    "text": "ging",
-   "start": 46.711,
-   "end": 46.771,
+   "start": 45.978,
+   "end": 46.247,
    "spk": "N"
   },
   {
    "text": "er",
-   "start": 46.771,
-   "end": 46.831,
+   "start": 46.247,
+   "end": 46.426,
    "spk": "N"
   },
   {
    "text": "zu",
-   "start": 46.831,
-   "end": 46.891,
+   "start": 46.426,
+   "end": 46.606,
    "spk": "N"
   },
   {
    "text": "Onkel",
-   "start": 46.891,
-   "end": 46.951,
+   "start": 46.606,
+   "end": 46.92,
    "spk": "N"
   },
   {
    "text": "Hakan.",
-   "start": 46.951,
+   "start": 46.92,
    "end": 47.279,
    "spk": "N"
   },
   {
    "text": "Einmal",
    "start": 47.479,
-   "end": 47.739,
+   "end": 47.747,
    "spk": "J"
   },
   {
    "text": "genau",
-   "start": 47.739,
-   "end": 47.919,
+   "start": 47.747,
+   "end": 47.982,
    "spk": "J"
   },
   {
    "text": "den",
-   "start": 47.919,
-   "end": 48.059,
+   "start": 47.982,
+   "end": 48.15,
    "spk": "J"
   },
   {
    "text": "gleichen",
-   "start": 48.059,
-   "end": 48.279,
+   "start": 48.15,
+   "end": 48.485,
    "spk": "J"
   },
   {
    "text": "Schnitt",
-   "start": 48.279,
-   "end": 48.559,
+   "start": 48.485,
+   "end": 48.787,
    "spk": "J"
   },
   {
    "text": "wie",
-   "start": 48.559,
-   "end": 48.739,
+   "start": 48.787,
+   "end": 48.955,
    "spk": "J"
   },
   {
    "text": "Emre,",
-   "start": 48.739,
-   "end": 49.099,
+   "start": 48.955,
+   "end": 49.19,
    "spk": "J"
   },
   {
    "text": "bitte.",
-   "start": 49.099,
+   "start": 49.19,
    "end": 49.458,
    "spk": "J"
   },
   {
    "text": "Kein",
    "start": 49.658,
-   "end": 49.958,
+   "end": 50.037,
    "spk": "H"
   },
   {
    "text": "Problem,",
-   "start": 49.958,
-   "end": 50.958,
+   "start": 50.037,
+   "end": 50.667,
    "spk": "H"
   },
   {
    "text": "mein",
-   "start": 50.958,
-   "end": 51.038,
+   "start": 50.667,
+   "end": 51.045,
    "spk": "H"
   },
   {
    "text": "Freund.",
-   "start": 51.038,
+   "start": 51.045,
    "end": 51.613,
    "spk": "H"
   },
@@ -769,60 +769,60 @@
   {
    "text": "Dann",
    "start": 64.013,
-   "end": 64.213,
+   "end": 65.628,
    "spk": "N"
   },
   {
    "text": "der",
-   "start": 64.213,
-   "end": 64.373,
+   "start": 65.628,
+   "end": 66.975,
    "spk": "N"
   },
   {
    "text": "Handschlag.",
-   "start": 64.373,
+   "start": 66.975,
    "end": 70.475,
    "spk": "N"
   },
   {
    "text": "Au.",
    "start": 70.875,
-   "end": 71.455,
+   "end": 71.114,
    "spk": "J"
   },
   {
    "text": "Ich",
-   "start": 71.455,
-   "end": 71.555,
+   "start": 71.114,
+   "end": 71.352,
    "spk": "J"
   },
   {
    "text": "glaube,",
-   "start": 71.555,
-   "end": 72.135,
+   "start": 71.352,
+   "end": 71.781,
    "spk": "J"
   },
   {
    "text": "mein",
-   "start": 72.135,
-   "end": 72.275,
+   "start": 71.781,
+   "end": 72.068,
    "spk": "J"
   },
   {
    "text": "Finger",
-   "start": 72.275,
-   "end": 72.495,
+   "start": 72.068,
+   "end": 72.449,
    "spk": "J"
   },
   {
    "text": "ist",
-   "start": 72.495,
-   "end": 72.655,
+   "start": 72.449,
+   "end": 72.688,
    "spk": "J"
   },
   {
    "text": "ausgekugelt.",
-   "start": 72.655,
+   "start": 72.688,
    "end": 73.355,
    "spk": "J"
   },
@@ -906,386 +906,434 @@
   },
   {
    "text": "Yalla.",
-   "start": 81.246,
-   "end": 81.755,
+   "start": 81.235,
+   "end": 81.744,
    "spk": "Y"
   },
   {
    "text": "Wir",
-   "start": 81.755,
-   "end": 81.955,
+   "start": 81.744,
+   "end": 82.061,
    "spk": "Y"
   },
   {
    "text": "kl\u00e4ren",
-   "start": 81.955,
-   "end": 82.435,
+   "start": 82.061,
+   "end": 82.57,
    "spk": "Y"
   },
   {
    "text": "das",
-   "start": 82.435,
-   "end": 82.655,
+   "start": 82.57,
+   "end": 82.888,
    "spk": "Y"
   },
   {
    "text": "jetzt.",
-   "start": 82.655,
+   "start": 82.888,
    "end": 83.396,
    "spk": "Y"
   },
   {
    "text": "Alle",
    "start": 83.696,
-   "end": 83.916,
+   "end": 83.927,
    "spk": "N"
   },
   {
    "text": "waren",
-   "start": 83.916,
-   "end": 84.176,
+   "start": 83.927,
+   "end": 84.197,
    "spk": "N"
   },
   {
-   "text": "bereit.",
-   "start": 84.176,
-   "end": 85.175,
+   "text": "bereit",
+   "start": 84.197,
+   "end": 84.505,
+   "spk": "N"
+  },
+  {
+   "text": "f\u00fcr",
+   "start": 84.505,
+   "end": 84.698,
+   "spk": "N"
+  },
+  {
+   "text": "die",
+   "start": 84.698,
+   "end": 84.891,
+   "spk": "N"
+  },
+  {
+   "text": "Kl\u00e4rung.",
+   "start": 84.891,
+   "end": 85.276,
    "spk": "N"
   },
   {
    "text": "Moment.",
-   "start": 86.075,
-   "end": 86.615,
+   "start": 86.176,
+   "end": 86.523,
    "spk": "J"
   },
   {
    "text": "Ich",
-   "start": 86.615,
-   "end": 86.675,
+   "start": 86.523,
+   "end": 86.716,
    "spk": "J"
   },
   {
    "text": "habe",
-   "start": 86.675,
-   "end": 86.835,
+   "start": 86.716,
+   "end": 86.948,
    "spk": "J"
   },
   {
    "text": "eine",
-   "start": 86.835,
-   "end": 87.015,
+   "start": 86.948,
+   "end": 87.18,
    "spk": "J"
   },
   {
    "text": "Excel-Tabelle",
-   "start": 87.015,
-   "end": 87.595,
+   "start": 87.18,
+   "end": 87.759,
    "spk": "J"
   },
   {
    "text": "gemacht.",
-   "start": 87.595,
-   "end": 88.044,
+   "start": 87.759,
+   "end": 88.145,
    "spk": "J"
   },
   {
-   "text": "Stille.",
-   "start": 91.644,
-   "end": 92.182,
+   "text": "Und",
+   "start": 88.745,
+   "end": 88.972,
+   "spk": "N"
+  },
+  {
+   "text": "dann",
+   "start": 88.972,
+   "end": 89.245,
+   "spk": "N"
+  },
+  {
+   "text": "war",
+   "start": 89.245,
+   "end": 89.472,
+   "spk": "N"
+  },
+  {
+   "text": "es",
+   "start": 89.472,
+   "end": 89.654,
+   "spk": "N"
+  },
+  {
+   "text": "totenstill.",
+   "start": 89.654,
+   "end": 90.244,
    "spk": "N"
   },
   {
    "text": "Wenn",
-   "start": 92.482,
-   "end": 92.622,
+   "start": 90.544,
+   "end": 90.783,
    "spk": "J"
   },
   {
    "text": "wir",
-   "start": 92.622,
-   "end": 92.762,
+   "start": 90.783,
+   "end": 90.982,
    "spk": "J"
   },
   {
    "text": "den",
-   "start": 92.762,
-   "end": 92.882,
+   "start": 90.982,
+   "end": 91.181,
    "spk": "J"
   },
   {
    "text": "D\u00f6ner",
-   "start": 92.882,
-   "end": 93.242,
+   "start": 91.181,
+   "end": 91.46,
    "spk": "J"
   },
   {
    "text": "in",
-   "start": 93.242,
-   "end": 93.442,
+   "start": 91.46,
+   "end": 91.619,
    "spk": "J"
   },
   {
    "text": "elf",
-   "start": 93.442,
-   "end": 93.642,
+   "start": 91.619,
+   "end": 91.818,
    "spk": "J"
   },
   {
    "text": "Teile",
-   "start": 93.642,
-   "end": 93.962,
+   "start": 91.818,
+   "end": 92.096,
    "spk": "J"
   },
   {
    "text": "schneiden,",
-   "start": 93.962,
-   "end": 94.542,
+   "start": 92.096,
+   "end": 92.574,
    "spk": "J"
   },
   {
    "text": "kriegt",
-   "start": 94.542,
-   "end": 94.742,
+   "start": 92.574,
+   "end": 92.892,
    "spk": "J"
   },
   {
    "text": "jeder",
-   "start": 94.742,
-   "end": 94.862,
+   "start": 92.892,
+   "end": 93.171,
    "spk": "J"
   },
   {
    "text": "genau",
-   "start": 94.862,
-   "end": 95.182,
+   "start": 93.171,
+   "end": 93.45,
    "spk": "J"
   },
   {
    "text": "neun",
-   "start": 95.182,
-   "end": 95.442,
+   "start": 93.45,
+   "end": 93.688,
    "spk": "J"
   },
   {
    "text": "Komma",
-   "start": 95.442,
-   "end": 95.722,
+   "start": 93.688,
+   "end": 93.967,
    "spk": "J"
   },
   {
    "text": "null",
-   "start": 95.722,
-   "end": 95.862,
+   "start": 93.967,
+   "end": 94.206,
    "spk": "J"
   },
   {
    "text": "neun",
-   "start": 95.862,
-   "end": 96.182,
+   "start": 94.206,
+   "end": 94.444,
    "spk": "J"
   },
   {
    "text": "Prozent.",
-   "start": 96.182,
-   "end": 96.78,
+   "start": 94.444,
+   "end": 94.842,
    "spk": "J"
   },
   {
    "text": "Wallah\u2026",
-   "start": 97.28,
-   "end": 97.82,
+   "start": 95.342,
+   "end": 95.726,
    "spk": "D"
   },
   {
    "text": "der",
-   "start": 97.82,
-   "end": 97.92,
+   "start": 95.726,
+   "end": 95.939,
    "spk": "D"
   },
   {
    "text": "Junge",
-   "start": 97.92,
-   "end": 98.16,
+   "start": 95.939,
+   "end": 96.237,
    "spk": "D"
   },
   {
    "text": "ist",
-   "start": 98.16,
-   "end": 98.3,
+   "start": 96.237,
+   "end": 96.45,
    "spk": "D"
   },
   {
    "text": "ein",
-   "start": 98.3,
-   "end": 98.48,
+   "start": 96.45,
+   "end": 96.663,
    "spk": "D"
   },
   {
    "text": "Genie.",
-   "start": 98.48,
-   "end": 98.942,
+   "start": 96.663,
+   "end": 97.004,
    "spk": "D"
   },
   {
    "text": "Am",
-   "start": 99.842,
-   "end": 100.002,
+   "start": 97.904,
+   "end": 98.095,
    "spk": "N"
   },
   {
    "text": "n\u00e4chsten",
-   "start": 100.002,
-   "end": 100.242,
+   "start": 98.095,
+   "end": 98.572,
    "spk": "N"
   },
   {
    "text": "Tag",
-   "start": 100.242,
-   "end": 100.642,
+   "start": 98.572,
+   "end": 98.811,
    "spk": "N"
   },
   {
-   "text": "trug",
-   "start": 100.642,
-   "end": 101.082,
+   "text": "hatte",
+   "start": 98.811,
+   "end": 99.145,
    "spk": "N"
   },
   {
    "text": "der",
-   "start": 101.082,
-   "end": 101.222,
+   "start": 99.145,
+   "end": 99.384,
    "spk": "N"
   },
   {
    "text": "ganze",
-   "start": 101.222,
-   "end": 101.442,
+   "start": 99.384,
+   "end": 99.718,
    "spk": "N"
   },
   {
    "text": "Block",
-   "start": 101.442,
-   "end": 101.742,
+   "start": 99.718,
+   "end": 100.052,
    "spk": "N"
   },
   {
    "text": "geb\u00fcgelte",
-   "start": 101.742,
-   "end": 102.302,
+   "start": 100.052,
+   "end": 100.577,
    "spk": "N"
   },
   {
-   "text": "Hemden.",
-   "start": 102.302,
-   "end": 103.21,
+   "text": "Hemden",
+   "start": 100.577,
+   "end": 100.959,
+   "spk": "N"
+  },
+  {
+   "text": "an.",
+   "start": 100.959,
+   "end": 101.198,
    "spk": "N"
   },
   {
    "text": "Bruder,",
-   "start": 103.51,
-   "end": 104.27,
+   "start": 101.498,
+   "end": 101.972,
    "spk": "E"
   },
   {
    "text": "wo",
-   "start": 104.27,
-   "end": 104.43,
+   "start": 101.972,
+   "end": 102.183,
    "spk": "E"
   },
   {
    "text": "hast",
-   "start": 104.43,
-   "end": 104.59,
+   "start": 102.183,
+   "end": 102.499,
    "spk": "E"
   },
   {
    "text": "du",
-   "start": 104.59,
-   "end": 104.73,
+   "start": 102.499,
+   "end": 102.71,
    "spk": "E"
   },
   {
    "text": "das",
-   "start": 104.73,
-   "end": 104.87,
+   "start": 102.71,
+   "end": 102.974,
    "spk": "E"
   },
   {
    "text": "B\u00fcgeleisen",
-   "start": 104.87,
-   "end": 105.49,
+   "start": 102.974,
+   "end": 103.607,
    "spk": "E"
   },
   {
    "text": "her?",
-   "start": 105.49,
-   "end": 105.935,
+   "start": 103.607,
+   "end": 103.923,
    "spk": "E"
   },
   {
    "text": "Von",
-   "start": 106.135,
-   "end": 106.295,
+   "start": 104.123,
+   "end": 104.348,
    "spk": "J"
   },
   {
    "text": "meiner",
-   "start": 106.295,
-   "end": 106.515,
+   "start": 104.348,
+   "end": 104.708,
    "spk": "J"
   },
   {
    "text": "Mama.",
-   "start": 106.515,
-   "end": 107.035,
+   "start": 104.708,
+   "end": 105.023,
    "spk": "J"
   },
   {
    "text": "Wallah.",
-   "start": 107.035,
-   "end": 107.439,
+   "start": 105.023,
+   "end": 105.427,
    "spk": "J"
   },
   {
    "text": "Wer",
-   "start": 108.739,
-   "end": 108.979,
+   "start": 106.727,
+   "end": 107.003,
    "spk": "N"
   },
   {
    "text": "ist",
-   "start": 108.979,
-   "end": 109.219,
+   "start": 107.003,
+   "end": 107.279,
    "spk": "N"
   },
   {
    "text": "in",
-   "start": 109.219,
-   "end": 109.379,
+   "start": 107.279,
+   "end": 107.499,
    "spk": "N"
   },
   {
    "text": "eurer",
-   "start": 109.379,
-   "end": 109.619,
+   "start": 107.499,
+   "end": 107.885,
    "spk": "N"
   },
   {
    "text": "Gruppe",
-   "start": 109.619,
-   "end": 109.939,
+   "start": 107.885,
+   "end": 108.326,
    "spk": "N"
   },
   {
    "text": "der",
-   "start": 109.939,
-   "end": 110.079,
+   "start": 108.326,
+   "end": 108.601,
    "spk": "N"
   },
   {
    "text": "Jonas?",
-   "start": 110.079,
-   "end": 111.054,
+   "start": 108.601,
+   "end": 109.042,
    "spk": "N"
   }
  ],
@@ -1453,14 +1501,14 @@
   "bereit": {
    "file": "audio/bereit.wav",
    "start": 83.696,
-   "dur": 1.479,
+   "dur": 1.58,
    "spk": "N",
    "scene": 8,
-   "text": "Alle waren bereit."
+   "text": "Alle waren bereit f\u00fcr die Kl\u00e4rung."
   },
   "excel": {
    "file": "audio/excel.wav",
-   "start": 86.075,
+   "start": 86.176,
    "dur": 1.969,
    "spk": "J",
    "scene": 9,
@@ -1468,15 +1516,15 @@
   },
   "stille": {
    "file": "audio/stille.wav",
-   "start": 88.644,
-   "dur": 3.538,
+   "start": 88.745,
+   "dur": 1.5,
    "spk": "N",
    "scene": 9,
-   "text": "Stille."
+   "text": "Und dann war es totenstill."
   },
   "prozent": {
    "file": "audio/prozent.wav",
-   "start": 92.482,
+   "start": 90.544,
    "dur": 4.298,
    "spk": "J",
    "scene": 9,
@@ -1484,7 +1532,7 @@
   },
   "genie": {
    "file": "audio/genie.wav",
-   "start": 97.28,
+   "start": 95.342,
    "dur": 1.662,
    "spk": "D",
    "scene": 9,
@@ -1492,15 +1540,15 @@
   },
   "morgen": {
    "file": "audio/morgen.wav",
-   "start": 99.842,
-   "dur": 3.368,
+   "start": 97.904,
+   "dur": 3.293,
    "spk": "N",
    "scene": 10,
-   "text": "Am n\u00e4chsten Tag trug der ganze Block geb\u00fcgelte Hemden."
+   "text": "Am n\u00e4chsten Tag hatte der ganze Block geb\u00fcgelte Hemden an."
   },
   "buegel": {
    "file": "audio/buegel.wav",
-   "start": 103.51,
+   "start": 101.498,
    "dur": 2.425,
    "spk": "E",
    "scene": 10,
@@ -1508,7 +1556,7 @@
   },
   "mama": {
    "file": "audio/mama.wav",
-   "start": 106.135,
+   "start": 104.123,
    "dur": 1.304,
    "spk": "J",
    "scene": 10,
@@ -1516,12 +1564,12 @@
   },
   "frage": {
    "file": "audio/frage.wav",
-   "start": 108.739,
+   "start": 106.727,
    "dur": 2.315,
    "spk": "N",
    "scene": 11,
    "text": "Wer ist in eurer Gruppe der Jonas?"
   }
  },
- "duration": 112.854
+ "duration": 110.842
 }
