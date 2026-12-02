@@ -23,7 +23,7 @@ if '--no-asr' not in sys.argv:
         os.environ.setdefault('HF_HUB_DISABLE_XET', '1')
         pcm = subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-i', vid, '-ac', '1', '-ar', '16000', '-f', 's16le', '-'], capture_output=True).stdout
         a = np.frombuffer(pcm, np.int16).astype(np.float32) / 32768
-        segs, _ = WhisperModel('small', device='cpu', compute_type='int8').transcribe(a, language='en', word_timestamps=True)
+        segs, _ = WhisperModel('small', device='cpu', compute_type='int8').transcribe(a, language=json.load(open(os.path.join(ep, 'timeline.json'))).get('lang', 'en'), word_timestamps=True)
         words = [(w.start, w.end, re.sub(r'[^a-z0-9]', '', w.word.lower())) for s in segs for w in s.words]
         ONES = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(); TENS = 'x x twenty thirty forty fifty sixty seventy eighty ninety'.split()
         def num2w(n): n = int(n); return ONES[n] if n < 20 else TENS[n // 10] + ('' if n % 10 == 0 else ' ' + ONES[n % 10]) if n < 100 else str(n)

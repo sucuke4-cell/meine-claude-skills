@@ -16,7 +16,7 @@ except ImportError:
 import soundfile as sf
 from scipy.signal import resample_poly
 ep = sys.argv[1].rstrip('/'); P = os.path.join(ep, 'timeline.json'); TL = json.load(open(P))
-norm = lambda w: re.sub(r'[^a-z0-9]', '', w.lower())
+norm = lambda w: re.sub(r'[^a-z0-9äöüß]', '', w.lower())   # crew1 (German): keep umlauts; language comes from timeline.json 'lang'
 model = WhisperModel(os.environ.get('ALIGN_MODEL', 'small'), device='cpu', compute_type='int8')
 caps = TL['captions']; moved = []; done = 0
 for key, v in TL['vo'].items():
@@ -24,7 +24,7 @@ for key, v in TL['vo'].items():
     if not idx: continue
     y, sr = sf.read(os.path.join(ep, v['file'])); y = (y.mean(1) if y.ndim > 1 else y).astype(np.float32)
     if sr != 16000: y = resample_poly(y, 16000, sr).astype(np.float32)
-    segs, _ = model.transcribe(y, language='en', word_timestamps=True, initial_prompt=v['text'], vad_filter=False)
+    segs, _ = model.transcribe(y, language=TL.get('lang', 'en'), word_timestamps=True, initial_prompt=v['text'], vad_filter=False)
     heard = [(w.start, w.end, norm(w.word)) for s in segs for w in (s.words or []) if norm(w.word)]
     words = [caps[i]['text'] for i in idx]; script = [norm(w) for w in words]
     hn = [h[2] for h in heard]; t_start = [None] * len(script)
