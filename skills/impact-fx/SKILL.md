@@ -31,3 +31,10 @@ Call every effect **every frame** (it hides itself when inactive).
 Use at most 2 different strong effects per video (animeImpact, flyingWords, glitch); hits and flashes are fine more often. Combine with `motion-presets` (stickers) and `cuts-and-camera` (crash zoom before an anime impact).
 
 Related: `motion-presets`, `cuts-and-camera`, `vfx`, `motion-graphics-styles`, `sound-world` (a hit needs a hit sound on the same frame).
+
+## Lesson 2026-12-02 (scam1 + meta1): effects called inside ONE scene stayed on screen for the rest of the video
+freezeFrame / typewriter / glitchText layers were only hidden when the effect was called again — once the scene changed, nobody called it,
+so the last frame of the overlay stayed until the end (scam1: "STEVE #14" frame for 100 s → 3000 frames re-rendered). Fixed in the tools:
+storyTools.begin() calls window.__fxReset() every frame, so every impact_fx layer starts hidden and only effects called in that frame show.
+Still: check a contact sheet with stills AFTER every effect's scene.
+

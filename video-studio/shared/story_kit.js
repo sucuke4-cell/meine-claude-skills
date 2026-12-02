@@ -76,7 +76,7 @@ export function storyTools(stage, TL, SPEAK = {}) {
     _rc.set(camera.position, dir.normalize()); _rc.camera = camera; _rc.far = Math.min(dist * 0.35, 3); let hits = []; try { hits = _rc.intersectObjects(scene.children, true); } catch (e) { }
     const hit = hits.find(x => x.object.isMesh && x.object.visible && !x.object.userData.noGuard && !(x.object.material && x.object.material.transparent && x.object.material.opacity < 0.5));
     if (hit) { let o = hit.object, vis = true; while (o) { if (!o.visible) vis = false; o = o.parent; } if (vis) out.push(`${t.toFixed(2)}s view blocked ${hit.distance.toFixed(1)} m in front of the camera by ${hit.object.name || hit.object.parent?.name || hit.object.geometry.type}`); } };
-  tool.begin = t => { tool.T = t; stick = []; hideOverlays(); };
+  tool.begin = t => { tool.T = t; stick = []; hideOverlays(); if (typeof window !== 'undefined' && window.__fxReset) window.__fxReset(); };   // impact_fx layers hidden unless called this frame
   tool.finish = (t, C, o = {}) => {
     // safeCam only for ground-level outdoor shots: aerials (camera > 8 m above the look point) would be shoved into canopies (wolf1 lesson)
     if (o.safe !== false && !C.raw && !o.inside && C.cam.y - C.look.y < 8) C.cam = safeCam(scene, C.look, C.cam).cam;
