@@ -1,0 +1,1358 @@
+{
+ "scenes": [
+  {
+   "id": 1,
+   "start": 0.0,
+   "end": 2.139
+  },
+  {
+   "id": 2,
+   "start": 2.139,
+   "end": 5.228
+  },
+  {
+   "id": 3,
+   "start": 5.228,
+   "end": 11.029
+  },
+  {
+   "id": 4,
+   "start": 11.029,
+   "end": 15.42
+  },
+  {
+   "id": 5,
+   "start": 15.42,
+   "end": 21.691
+  },
+  {
+   "id": 6,
+   "start": 21.691,
+   "end": 31.859
+  },
+  {
+   "id": 7,
+   "start": 31.859,
+   "end": 37.741
+  },
+  {
+   "id": 8,
+   "start": 37.741,
+   "end": 41.807
+  },
+  {
+   "id": 9,
+   "start": 41.807,
+   "end": 45.779
+  },
+  {
+   "id": 10,
+   "start": 45.779,
+   "end": 49.827
+  },
+  {
+   "id": 11,
+   "start": 49.827,
+   "end": 55.273
+  },
+  {
+   "id": 12,
+   "start": 55.273,
+   "end": 62.16
+  },
+  {
+   "id": 13,
+   "start": 62.16,
+   "end": 65.645
+  }
+ ],
+ "captions": [
+  {
+   "text": "Wait.",
+   "start": 0.05,
+   "end": 0.45,
+   "spk": "J"
+  },
+  {
+   "text": "Why",
+   "start": 0.45,
+   "end": 0.65,
+   "spk": "J"
+  },
+  {
+   "text": "are",
+   "start": 0.65,
+   "end": 0.77,
+   "spk": "J"
+  },
+  {
+   "text": "there",
+   "start": 0.77,
+   "end": 0.87,
+   "spk": "J"
+  },
+  {
+   "text": "words",
+   "start": 0.87,
+   "end": 1.11,
+   "spk": "J"
+  },
+  {
+   "text": "under",
+   "start": 1.11,
+   "end": 1.39,
+   "spk": "J"
+  },
+  {
+   "text": "me?",
+   "start": 1.39,
+   "end": 1.739,
+   "spk": "J"
+  },
+  {
+   "text": "Juno",
+   "start": 2.239,
+   "end": 2.579,
+   "spk": "N"
+  },
+  {
+   "text": "was",
+   "start": 2.579,
+   "end": 2.719,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 2.719,
+   "end": 2.799,
+   "spk": "N"
+  },
+  {
+   "text": "first",
+   "start": 2.799,
+   "end": 2.999,
+   "spk": "N"
+  },
+  {
+   "text": "person",
+   "start": 2.999,
+   "end": 3.299,
+   "spk": "N"
+  },
+  {
+   "text": "in",
+   "start": 3.299,
+   "end": 3.459,
+   "spk": "N"
+  },
+  {
+   "text": "Loopwick",
+   "start": 3.459,
+   "end": 3.799,
+   "spk": "N"
+  },
+  {
+   "text": "to",
+   "start": 3.799,
+   "end": 3.999,
+   "spk": "N"
+  },
+  {
+   "text": "notice",
+   "start": 3.999,
+   "end": 4.199,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 4.199,
+   "end": 4.359,
+   "spk": "N"
+  },
+  {
+   "text": "captions.",
+   "start": 4.359,
+   "end": 4.928,
+   "spk": "N"
+  },
+  {
+   "text": "Who",
+   "start": 5.378,
+   "end": 5.538,
+   "spk": "J"
+  },
+  {
+   "text": "said",
+   "start": 5.538,
+   "end": 5.778,
+   "spk": "J"
+  },
+  {
+   "text": "that?!",
+   "start": 5.778,
+   "end": 6.32,
+   "spk": "J"
+  },
+  {
+   "text": "Said",
+   "start": 6.47,
+   "end": 6.65,
+   "spk": "N"
+  },
+  {
+   "text": "Juno,",
+   "start": 6.65,
+   "end": 7.09,
+   "spk": "N"
+  },
+  {
+   "text": "angrily.",
+   "start": 7.09,
+   "end": 7.589,
+   "spk": "N"
+  },
+  {
+   "text": "I'm",
+   "start": 7.689,
+   "end": 7.889,
+   "spk": "J"
+  },
+  {
+   "text": "NOT",
+   "start": 7.889,
+   "end": 8.049,
+   "spk": "J"
+  },
+  {
+   "text": "angry!",
+   "start": 8.049,
+   "end": 8.735,
+   "spk": "J"
+  },
+  {
+   "text": "Said",
+   "start": 9.035,
+   "end": 9.235,
+   "spk": "N"
+  },
+  {
+   "text": "Juno.",
+   "start": 9.235,
+   "end": 9.695,
+   "spk": "N"
+  },
+  {
+   "text": "Angrily.",
+   "start": 9.695,
+   "end": 10.229,
+   "spk": "N"
+  },
+  {
+   "text": "Juno!",
+   "start": 11.129,
+   "end": 11.309,
+   "spk": "D"
+  },
+  {
+   "text": "The",
+   "start": 11.309,
+   "end": 11.449,
+   "spk": "D"
+  },
+  {
+   "text": "sky",
+   "start": 11.449,
+   "end": 11.589,
+   "spk": "D"
+  },
+  {
+   "text": "has",
+   "start": 11.589,
+   "end": 11.729,
+   "spk": "D"
+  },
+  {
+   "text": "a",
+   "start": 11.729,
+   "end": 11.809,
+   "spk": "D"
+  },
+  {
+   "text": "button!",
+   "start": 11.809,
+   "end": 12.221,
+   "spk": "D"
+  },
+  {
+   "text": "It",
+   "start": 12.421,
+   "end": 12.501,
+   "spk": "N"
+  },
+  {
+   "text": "was",
+   "start": 12.501,
+   "end": 12.621,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 12.621,
+   "end": 12.741,
+   "spk": "N"
+  },
+  {
+   "text": "follow",
+   "start": 12.741,
+   "end": 12.981,
+   "spk": "N"
+  },
+  {
+   "text": "button.",
+   "start": 12.981,
+   "end": 13.641,
+   "spk": "N"
+  },
+  {
+   "text": "It",
+   "start": 13.641,
+   "end": 13.721,
+   "spk": "N"
+  },
+  {
+   "text": "wasn't",
+   "start": 13.721,
+   "end": 13.961,
+   "spk": "N"
+  },
+  {
+   "text": "supposed",
+   "start": 13.961,
+   "end": 14.021,
+   "spk": "N"
+  },
+  {
+   "text": "to",
+   "start": 14.021,
+   "end": 14.321,
+   "spk": "N"
+  },
+  {
+   "text": "be",
+   "start": 14.321,
+   "end": 14.421,
+   "spk": "N"
+  },
+  {
+   "text": "there",
+   "start": 14.421,
+   "end": 14.561,
+   "spk": "N"
+  },
+  {
+   "text": "yet.",
+   "start": 14.561,
+   "end": 14.92,
+   "spk": "N"
+  },
+  {
+   "text": "Okay.",
+   "start": 15.52,
+   "end": 16.06,
+   "spk": "J"
+  },
+  {
+   "text": "Something",
+   "start": 16.06,
+   "end": 16.24,
+   "spk": "J"
+  },
+  {
+   "text": "is",
+   "start": 16.24,
+   "end": 16.46,
+   "spk": "J"
+  },
+  {
+   "text": "wrong.",
+   "start": 16.46,
+   "end": 17.04,
+   "spk": "J"
+  },
+  {
+   "text": "That",
+   "start": 17.04,
+   "end": 17.12,
+   "spk": "J"
+  },
+  {
+   "text": "man",
+   "start": 17.12,
+   "end": 17.3,
+   "spk": "J"
+  },
+  {
+   "text": "has",
+   "start": 17.3,
+   "end": 17.52,
+   "spk": "J"
+  },
+  {
+   "text": "been",
+   "start": 17.52,
+   "end": 17.68,
+   "spk": "J"
+  },
+  {
+   "text": "waving",
+   "start": 17.68,
+   "end": 17.96,
+   "spk": "J"
+  },
+  {
+   "text": "for",
+   "start": 17.96,
+   "end": 18.18,
+   "spk": "J"
+  },
+  {
+   "text": "nine",
+   "start": 18.18,
+   "end": 18.42,
+   "spk": "J"
+  },
+  {
+   "text": "seconds.",
+   "start": 18.42,
+   "end": 19.1,
+   "spk": "J"
+  },
+  {
+   "text": "He",
+   "start": 19.4,
+   "end": 19.52,
+   "spk": "N"
+  },
+  {
+   "text": "had",
+   "start": 19.52,
+   "end": 19.6,
+   "spk": "N"
+  },
+  {
+   "text": "been",
+   "start": 19.6,
+   "end": 19.7,
+   "spk": "N"
+  },
+  {
+   "text": "waving",
+   "start": 19.7,
+   "end": 19.92,
+   "spk": "N"
+  },
+  {
+   "text": "for",
+   "start": 19.92,
+   "end": 20.14,
+   "spk": "N"
+  },
+  {
+   "text": "six",
+   "start": 20.14,
+   "end": 20.3,
+   "spk": "N"
+  },
+  {
+   "text": "videos.",
+   "start": 20.3,
+   "end": 20.891,
+   "spk": "N"
+  },
+  {
+   "text": "Good",
+   "start": 21.791,
+   "end": 21.931,
+   "spk": "P"
+  },
+  {
+   "text": "morning,",
+   "start": 21.931,
+   "end": 22.731,
+   "spk": "P"
+  },
+  {
+   "text": "Juno!",
+   "start": 22.731,
+   "end": 23.511,
+   "spk": "P"
+  },
+  {
+   "text": "Lovely",
+   "start": 23.511,
+   "end": 23.831,
+   "spk": "P"
+  },
+  {
+   "text": "day",
+   "start": 23.831,
+   "end": 24.191,
+   "spk": "P"
+  },
+  {
+   "text": "for",
+   "start": 24.191,
+   "end": 24.431,
+   "spk": "P"
+  },
+  {
+   "text": "bread!",
+   "start": 24.431,
+   "end": 25.093,
+   "spk": "P"
+  },
+  {
+   "text": "\u2026That's",
+   "start": 25.592,
+   "end": 25.992,
+   "spk": "P"
+  },
+  {
+   "text": "it.",
+   "start": 25.992,
+   "end": 26.392,
+   "spk": "P"
+  },
+  {
+   "text": "That's",
+   "start": 26.392,
+   "end": 26.652,
+   "spk": "P"
+  },
+  {
+   "text": "my",
+   "start": 26.652,
+   "end": 26.832,
+   "spk": "P"
+  },
+  {
+   "text": "only",
+   "start": 26.832,
+   "end": 27.192,
+   "spk": "P"
+  },
+  {
+   "text": "line.",
+   "start": 27.192,
+   "end": 27.916,
+   "spk": "P"
+  },
+  {
+   "text": "That's",
+   "start": 28.216,
+   "end": 28.516,
+   "spk": "J"
+  },
+  {
+   "text": "so",
+   "start": 28.516,
+   "end": 28.656,
+   "spk": "J"
+  },
+  {
+   "text": "sad.",
+   "start": 28.656,
+   "end": 29.266,
+   "spk": "J"
+  },
+  {
+   "text": "I've",
+   "start": 29.466,
+   "end": 29.726,
+   "spk": "P"
+  },
+  {
+   "text": "made",
+   "start": 29.726,
+   "end": 29.926,
+   "spk": "P"
+  },
+  {
+   "text": "peace",
+   "start": 29.926,
+   "end": 30.326,
+   "spk": "P"
+  },
+  {
+   "text": "with",
+   "start": 30.326,
+   "end": 30.646,
+   "spk": "P"
+  },
+  {
+   "text": "it.",
+   "start": 30.646,
+   "end": 31.059,
+   "spk": "P"
+  },
+  {
+   "text": "If",
+   "start": 31.959,
+   "end": 32.079,
+   "spk": "J"
+  },
+  {
+   "text": "we're",
+   "start": 32.079,
+   "end": 32.279,
+   "spk": "J"
+  },
+  {
+   "text": "inside",
+   "start": 32.279,
+   "end": 32.579,
+   "spk": "J"
+  },
+  {
+   "text": "a",
+   "start": 32.579,
+   "end": 32.719,
+   "spk": "J"
+  },
+  {
+   "text": "video\u2026",
+   "start": 32.719,
+   "end": 33.199,
+   "spk": "J"
+  },
+  {
+   "text": "then",
+   "start": 33.199,
+   "end": 33.299,
+   "spk": "J"
+  },
+  {
+   "text": "somebody",
+   "start": 33.299,
+   "end": 33.679,
+   "spk": "J"
+  },
+  {
+   "text": "is",
+   "start": 33.679,
+   "end": 33.919,
+   "spk": "J"
+  },
+  {
+   "text": "watching",
+   "start": 33.919,
+   "end": 34.199,
+   "spk": "J"
+  },
+  {
+   "text": "us.",
+   "start": 34.199,
+   "end": 34.673,
+   "spk": "J"
+  },
+  {
+   "text": "Juno",
+   "start": 34.972,
+   "end": 35.292,
+   "spk": "N"
+  },
+  {
+   "text": "looked",
+   "start": 35.292,
+   "end": 35.432,
+   "spk": "N"
+  },
+  {
+   "text": "straight",
+   "start": 35.432,
+   "end": 35.692,
+   "spk": "N"
+  },
+  {
+   "text": "at",
+   "start": 35.692,
+   "end": 35.892,
+   "spk": "N"
+  },
+  {
+   "text": "you.",
+   "start": 35.892,
+   "end": 36.173,
+   "spk": "N"
+  },
+  {
+   "text": "Hi!",
+   "start": 36.573,
+   "end": 36.94,
+   "spk": "D"
+  },
+  {
+   "text": "Every",
+   "start": 37.841,
+   "end": 38.041,
+   "spk": "N"
+  },
+  {
+   "text": "time",
+   "start": 38.041,
+   "end": 38.241,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 38.241,
+   "end": 38.381,
+   "spk": "N"
+  },
+  {
+   "text": "video",
+   "start": 38.381,
+   "end": 38.501,
+   "spk": "N"
+  },
+  {
+   "text": "cut,",
+   "start": 38.501,
+   "end": 38.961,
+   "spk": "N"
+  },
+  {
+   "text": "they",
+   "start": 38.961,
+   "end": 39.041,
+   "spk": "N"
+  },
+  {
+   "text": "got",
+   "start": 39.041,
+   "end": 39.201,
+   "spk": "N"
+  },
+  {
+   "text": "dizzy.",
+   "start": 39.201,
+   "end": 39.69,
+   "spk": "N"
+  },
+  {
+   "text": "Stop.",
+   "start": 40.29,
+   "end": 40.73,
+   "spk": "J"
+  },
+  {
+   "text": "CUTTING.",
+   "start": 40.73,
+   "end": 41.307,
+   "spk": "J"
+  },
+  {
+   "text": "Ned!",
+   "start": 41.907,
+   "end": 42.267,
+   "spk": "J"
+  },
+  {
+   "text": "Jump",
+   "start": 42.267,
+   "end": 42.507,
+   "spk": "J"
+  },
+  {
+   "text": "into",
+   "start": 42.507,
+   "end": 42.727,
+   "spk": "J"
+  },
+  {
+   "text": "the",
+   "start": 42.727,
+   "end": 42.867,
+   "spk": "J"
+  },
+  {
+   "text": "cut!",
+   "start": 42.867,
+   "end": 43.371,
+   "spk": "J"
+  },
+  {
+   "text": "They",
+   "start": 43.571,
+   "end": 43.691,
+   "spk": "N"
+  },
+  {
+   "text": "jumped.",
+   "start": 43.691,
+   "end": 44.211,
+   "spk": "N"
+  },
+  {
+   "text": "And",
+   "start": 44.211,
+   "end": 44.331,
+   "spk": "N"
+  },
+  {
+   "text": "landed",
+   "start": 44.331,
+   "end": 44.591,
+   "spk": "N"
+  },
+  {
+   "text": "in",
+   "start": 44.591,
+   "end": 44.731,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 44.731,
+   "end": 44.811,
+   "spk": "N"
+  },
+  {
+   "text": "wrong",
+   "start": 44.811,
+   "end": 44.971,
+   "spk": "N"
+  },
+  {
+   "text": "video.",
+   "start": 44.971,
+   "end": 45.48,
+   "spk": "N"
+  },
+  {
+   "text": "And",
+   "start": 45.879,
+   "end": 45.979,
+   "spk": "R"
+  },
+  {
+   "text": "now",
+   "start": 45.979,
+   "end": 46.159,
+   "spk": "R"
+  },
+  {
+   "text": "we",
+   "start": 46.159,
+   "end": 46.339,
+   "spk": "R"
+  },
+  {
+   "text": "add",
+   "start": 46.339,
+   "end": 46.539,
+   "spk": "R"
+  },
+  {
+   "text": "the",
+   "start": 46.539,
+   "end": 46.659,
+   "spk": "R"
+  },
+  {
+   "text": "butter\u2026",
+   "start": 46.659,
+   "end": 47.099,
+   "spk": "R"
+  },
+  {
+   "text": "who",
+   "start": 47.099,
+   "end": 47.219,
+   "spk": "R"
+  },
+  {
+   "text": "are",
+   "start": 47.219,
+   "end": 47.339,
+   "spk": "R"
+  },
+  {
+   "text": "you?",
+   "start": 47.339,
+   "end": 47.69,
+   "spk": "R"
+  },
+  {
+   "text": "Sorry!",
+   "start": 47.891,
+   "end": 48.431,
+   "spk": "J"
+  },
+  {
+   "text": "Wrong",
+   "start": 48.431,
+   "end": 48.591,
+   "spk": "J"
+  },
+  {
+   "text": "video!",
+   "start": 48.591,
+   "end": 49.228,
+   "spk": "J"
+  },
+  {
+   "text": "Then",
+   "start": 49.927,
+   "end": 50.087,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 50.087,
+   "end": 50.247,
+   "spk": "N"
+  },
+  {
+   "text": "edges",
+   "start": 50.247,
+   "end": 50.527,
+   "spk": "N"
+  },
+  {
+   "text": "of",
+   "start": 50.527,
+   "end": 50.727,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 50.727,
+   "end": 50.807,
+   "spk": "N"
+  },
+  {
+   "text": "world",
+   "start": 50.807,
+   "end": 51.007,
+   "spk": "N"
+  },
+  {
+   "text": "started",
+   "start": 51.007,
+   "end": 51.247,
+   "spk": "N"
+  },
+  {
+   "text": "to",
+   "start": 51.247,
+   "end": 51.447,
+   "spk": "N"
+  },
+  {
+   "text": "fade.",
+   "start": 51.447,
+   "end": 51.888,
+   "spk": "N"
+  },
+  {
+   "text": "What's",
+   "start": 52.088,
+   "end": 52.368,
+   "spk": "J"
+  },
+  {
+   "text": "happening?",
+   "start": 52.368,
+   "end": 53.104,
+   "spk": "J"
+  },
+  {
+   "text": "The",
+   "start": 53.303,
+   "end": 53.403,
+   "spk": "N"
+  },
+  {
+   "text": "video",
+   "start": 53.403,
+   "end": 53.703,
+   "spk": "N"
+  },
+  {
+   "text": "was",
+   "start": 53.703,
+   "end": 53.883,
+   "spk": "N"
+  },
+  {
+   "text": "almost",
+   "start": 53.883,
+   "end": 54.123,
+   "spk": "N"
+  },
+  {
+   "text": "over.",
+   "start": 54.123,
+   "end": 54.673,
+   "spk": "N"
+  },
+  {
+   "text": "Wait!",
+   "start": 55.373,
+   "end": 55.753,
+   "spk": "J"
+  },
+  {
+   "text": "If",
+   "start": 55.753,
+   "end": 55.813,
+   "spk": "J"
+  },
+  {
+   "text": "they",
+   "start": 55.813,
+   "end": 55.933,
+   "spk": "J"
+  },
+  {
+   "text": "comment,",
+   "start": 55.933,
+   "end": 56.393,
+   "spk": "J"
+  },
+  {
+   "text": "the",
+   "start": 56.393,
+   "end": 56.453,
+   "spk": "J"
+  },
+  {
+   "text": "story",
+   "start": 56.453,
+   "end": 56.713,
+   "spk": "J"
+  },
+  {
+   "text": "keeps",
+   "start": 56.713,
+   "end": 56.973,
+   "spk": "J"
+  },
+  {
+   "text": "going.",
+   "start": 56.973,
+   "end": 57.533,
+   "spk": "J"
+  },
+  {
+   "text": "Right?",
+   "start": 57.533,
+   "end": 57.813,
+   "spk": "J"
+  },
+  {
+   "text": "Right?!",
+   "start": 57.813,
+   "end": 58.177,
+   "spk": "J"
+  },
+  {
+   "text": "Probably.",
+   "start": 58.578,
+   "end": 59.298,
+   "spk": "N"
+  },
+  {
+   "text": "Comment",
+   "start": 59.597,
+   "end": 59.837,
+   "spk": "J"
+  },
+  {
+   "text": "something.",
+   "start": 59.837,
+   "end": 60.477,
+   "spk": "J"
+  },
+  {
+   "text": "Anything.",
+   "start": 60.477,
+   "end": 60.897,
+   "spk": "J"
+  },
+  {
+   "text": "Please.",
+   "start": 60.897,
+   "end": 61.56,
+   "spk": "J"
+  },
+  {
+   "text": "Said",
+   "start": 62.36,
+   "end": 62.56,
+   "spk": "N"
+  },
+  {
+   "text": "Juno.",
+   "start": 62.56,
+   "end": 63.04,
+   "spk": "N"
+  },
+  {
+   "text": "Not",
+   "start": 63.04,
+   "end": 63.12,
+   "spk": "N"
+  },
+  {
+   "text": "angrily.",
+   "start": 63.12,
+   "end": 63.645,
+   "spk": "N"
+  }
+ ],
+ "vo": {
+  "words": {
+   "file": "audio/words.wav",
+   "start": 0.05,
+   "dur": 1.689,
+   "spk": "J",
+   "scene": 1,
+   "text": "Wait. Why are there words under me?"
+  },
+  "first": {
+   "file": "audio/first.wav",
+   "start": 2.239,
+   "dur": 2.689,
+   "spk": "N",
+   "scene": 2,
+   "text": "Juno was the first person in Loopwick to notice the captions."
+  },
+  "who": {
+   "file": "audio/who.wav",
+   "start": 5.378,
+   "dur": 0.942,
+   "spk": "J",
+   "scene": 3,
+   "text": "Who said that?!"
+  },
+  "angrily": {
+   "file": "audio/angrily.wav",
+   "start": 6.47,
+   "dur": 1.119,
+   "spk": "N",
+   "scene": 3,
+   "text": "Said Juno, angrily."
+  },
+  "notangry": {
+   "file": "audio/notangry.wav",
+   "start": 7.689,
+   "dur": 1.046,
+   "spk": "J",
+   "scene": 3,
+   "text": "I'm NOT angry!"
+  },
+  "angrily2": {
+   "file": "audio/angrily2.wav",
+   "start": 9.035,
+   "dur": 1.194,
+   "spk": "N",
+   "scene": 3,
+   "text": "Said Juno. Angrily."
+  },
+  "button": {
+   "file": "audio/button.wav",
+   "start": 11.129,
+   "dur": 1.092,
+   "spk": "D",
+   "scene": 4,
+   "text": "Juno! The sky has a button!"
+  },
+  "follow": {
+   "file": "audio/follow.wav",
+   "start": 12.421,
+   "dur": 2.499,
+   "spk": "N",
+   "scene": 4,
+   "text": "It was the follow button. It wasn't supposed to be there yet."
+  },
+  "waving": {
+   "file": "audio/waving.wav",
+   "start": 15.52,
+   "dur": 3.58,
+   "spk": "J",
+   "scene": 5,
+   "text": "Okay. Something is wrong. That man has been waving for nine seconds."
+  },
+  "six": {
+   "file": "audio/six.wav",
+   "start": 19.4,
+   "dur": 1.491,
+   "spk": "N",
+   "scene": 5,
+   "text": "He had been waving for six videos."
+  },
+  "bread": {
+   "file": "audio/bread.wav",
+   "start": 21.791,
+   "dur": 3.302,
+   "spk": "P",
+   "scene": 6,
+   "text": "Good morning, Juno! Lovely day for bread!"
+  },
+  "only": {
+   "file": "audio/only.wav",
+   "start": 25.592,
+   "dur": 2.324,
+   "spk": "P",
+   "scene": 6,
+   "text": "\u2026That's it. That's my only line."
+  },
+  "sad": {
+   "file": "audio/sad.wav",
+   "start": 28.216,
+   "dur": 1.05,
+   "spk": "J",
+   "scene": 6,
+   "text": "That's so sad."
+  },
+  "peace": {
+   "file": "audio/peace.wav",
+   "start": 29.466,
+   "dur": 1.593,
+   "spk": "P",
+   "scene": 6,
+   "text": "I've made peace with it."
+  },
+  "watching": {
+   "file": "audio/watching.wav",
+   "start": 31.959,
+   "dur": 2.714,
+   "spk": "J",
+   "scene": 7,
+   "text": "If we're inside a video\u2026 then somebody is watching us."
+  },
+  "you": {
+   "file": "audio/you.wav",
+   "start": 34.972,
+   "dur": 1.201,
+   "spk": "N",
+   "scene": 7,
+   "text": "Juno looked straight at you."
+  },
+  "hi": {
+   "file": "audio/hi.wav",
+   "start": 36.573,
+   "dur": 0.367,
+   "spk": "D",
+   "scene": 7,
+   "text": "Hi!"
+  },
+  "dizzy": {
+   "file": "audio/dizzy.wav",
+   "start": 37.841,
+   "dur": 1.849,
+   "spk": "N",
+   "scene": 8,
+   "text": "Every time the video cut, they got dizzy."
+  },
+  "stopcut": {
+   "file": "audio/stopcut.wav",
+   "start": 40.29,
+   "dur": 1.017,
+   "spk": "J",
+   "scene": 8,
+   "text": "Stop. CUTTING."
+  },
+  "jump": {
+   "file": "audio/jump.wav",
+   "start": 41.907,
+   "dur": 1.464,
+   "spk": "J",
+   "scene": 9,
+   "text": "Ned! Jump into the cut!"
+  },
+  "wrong": {
+   "file": "audio/wrong.wav",
+   "start": 43.571,
+   "dur": 1.909,
+   "spk": "N",
+   "scene": 9,
+   "text": "They jumped. And landed in the wrong video."
+  },
+  "butter": {
+   "file": "audio/butter.wav",
+   "start": 45.879,
+   "dur": 1.811,
+   "spk": "R",
+   "scene": 10,
+   "text": "And now we add the butter\u2026 who are you?"
+  },
+  "sorry": {
+   "file": "audio/sorry.wav",
+   "start": 47.891,
+   "dur": 1.337,
+   "spk": "J",
+   "scene": 10,
+   "text": "Sorry! Wrong video!"
+  },
+  "fade": {
+   "file": "audio/fade.wav",
+   "start": 49.927,
+   "dur": 1.961,
+   "spk": "N",
+   "scene": 11,
+   "text": "Then the edges of the world started to fade."
+  },
+  "whats": {
+   "file": "audio/whats.wav",
+   "start": 52.088,
+   "dur": 1.016,
+   "spk": "J",
+   "scene": 11,
+   "text": "What's happening?"
+  },
+  "over": {
+   "file": "audio/over.wav",
+   "start": 53.303,
+   "dur": 1.37,
+   "spk": "N",
+   "scene": 11,
+   "text": "The video was almost over."
+  },
+  "comment": {
+   "file": "audio/comment.wav",
+   "start": 55.373,
+   "dur": 2.804,
+   "spk": "J",
+   "scene": 12,
+   "text": "Wait! If they comment, the story keeps going. Right? Right?!"
+  },
+  "probably": {
+   "file": "audio/probably.wav",
+   "start": 58.578,
+   "dur": 0.72,
+   "spk": "N",
+   "scene": 12,
+   "text": "Probably."
+  },
+  "please": {
+   "file": "audio/please.wav",
+   "start": 59.597,
+   "dur": 1.963,
+   "spk": "J",
+   "scene": 12,
+   "text": "Comment something. Anything. Please."
+  },
+  "notangry2": {
+   "file": "audio/notangry2.wav",
+   "start": 62.36,
+   "dur": 1.285,
+   "spk": "N",
+   "scene": 13,
+   "text": "Said Juno. Not angrily."
+  }
+ },
+ "duration": 65.645
+}

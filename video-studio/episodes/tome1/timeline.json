@@ -1,0 +1,1586 @@
+{
+ "scenes": [
+  {
+   "id": 1,
+   "start": 0.0,
+   "end": 4.594
+  },
+  {
+   "id": 2,
+   "start": 4.594,
+   "end": 11.423
+  },
+  {
+   "id": 3,
+   "start": 11.423,
+   "end": 20.713
+  },
+  {
+   "id": 4,
+   "start": 20.713,
+   "end": 24.983
+  },
+  {
+   "id": 5,
+   "start": 24.983,
+   "end": 28.879
+  },
+  {
+   "id": 6,
+   "start": 28.879,
+   "end": 35.199
+  },
+  {
+   "id": 7,
+   "start": 35.199,
+   "end": 43.132
+  },
+  {
+   "id": 8,
+   "start": 43.132,
+   "end": 50.31
+  },
+  {
+   "id": 9,
+   "start": 50.31,
+   "end": 58.208
+  },
+  {
+   "id": 10,
+   "start": 58.208,
+   "end": 64.772
+  },
+  {
+   "id": 11,
+   "start": 64.772,
+   "end": 68.147
+  },
+  {
+   "id": 12,
+   "start": 68.147,
+   "end": 74.136
+  },
+  {
+   "id": 13,
+   "start": 74.136,
+   "end": 77.368
+  }
+ ],
+ "captions": [
+  {
+   "text": "In",
+   "start": 0.05,
+   "end": 0.17,
+   "spk": "N"
+  },
+  {
+   "text": "Ashvale,",
+   "start": 0.17,
+   "end": 0.71,
+   "spk": "N"
+  },
+  {
+   "text": "on",
+   "start": 0.71,
+   "end": 0.79,
+   "spk": "N"
+  },
+  {
+   "text": "your",
+   "start": 0.79,
+   "end": 0.87,
+   "spk": "N"
+  },
+  {
+   "text": "fifteenth",
+   "start": 0.87,
+   "end": 1.19,
+   "spk": "N"
+  },
+  {
+   "text": "birthday,",
+   "start": 1.19,
+   "end": 1.97,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 1.97,
+   "end": 2.03,
+   "spk": "N"
+  },
+  {
+   "text": "spellbook",
+   "start": 2.03,
+   "end": 2.43,
+   "spk": "N"
+  },
+  {
+   "text": "flies",
+   "start": 2.43,
+   "end": 2.69,
+   "spk": "N"
+  },
+  {
+   "text": "down",
+   "start": 2.69,
+   "end": 2.95,
+   "spk": "N"
+  },
+  {
+   "text": "from",
+   "start": 2.95,
+   "end": 3.11,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 3.11,
+   "end": 3.21,
+   "spk": "N"
+  },
+  {
+   "text": "tower",
+   "start": 3.21,
+   "end": 3.51,
+   "spk": "N"
+  },
+  {
+   "text": "and",
+   "start": 3.51,
+   "end": 3.69,
+   "spk": "N"
+  },
+  {
+   "text": "chooses",
+   "start": 3.69,
+   "end": 3.93,
+   "spk": "N"
+  },
+  {
+   "text": "you.",
+   "start": 3.93,
+   "end": 4.294,
+   "spk": "N"
+  },
+  {
+   "text": "Fire.",
+   "start": 4.694,
+   "end": 5.094,
+   "spk": "N"
+  },
+  {
+   "text": "Storm.",
+   "start": 5.094,
+   "end": 5.454,
+   "spk": "N"
+  },
+  {
+   "text": "Thorns.",
+   "start": 5.454,
+   "end": 5.954,
+   "spk": "N"
+  },
+  {
+   "text": "Two",
+   "start": 5.954,
+   "end": 6.094,
+   "spk": "N"
+  },
+  {
+   "text": "hundred",
+   "start": 6.094,
+   "end": 6.274,
+   "spk": "N"
+  },
+  {
+   "text": "kids.",
+   "start": 6.274,
+   "end": 6.754,
+   "spk": "N"
+  },
+  {
+   "text": "Two",
+   "start": 6.754,
+   "end": 6.834,
+   "spk": "N"
+  },
+  {
+   "text": "hundred",
+   "start": 6.834,
+   "end": 7.014,
+   "spk": "N"
+  },
+  {
+   "text": "books.",
+   "start": 7.014,
+   "end": 7.474,
+   "spk": "N"
+  },
+  {
+   "text": "Kit",
+   "start": 7.774,
+   "end": 7.954,
+   "spk": "N"
+  },
+  {
+   "text": "got\u2026",
+   "start": 7.954,
+   "end": 8.134,
+   "spk": "N"
+  },
+  {
+   "text": "nothing.",
+   "start": 8.134,
+   "end": 8.735,
+   "spk": "N"
+  },
+  {
+   "text": "Maybe",
+   "start": 9.135,
+   "end": 9.395,
+   "spk": "K"
+  },
+  {
+   "text": "it's",
+   "start": 9.395,
+   "end": 9.675,
+   "spk": "K"
+  },
+  {
+   "text": "stuck",
+   "start": 9.675,
+   "end": 9.915,
+   "spk": "K"
+  },
+  {
+   "text": "in",
+   "start": 9.915,
+   "end": 10.135,
+   "spk": "K"
+  },
+  {
+   "text": "traffic.",
+   "start": 10.135,
+   "end": 10.823,
+   "spk": "K"
+  },
+  {
+   "text": "His",
+   "start": 11.523,
+   "end": 11.623,
+   "spk": "N"
+  },
+  {
+   "text": "best",
+   "start": 11.623,
+   "end": 11.783,
+   "spk": "N"
+  },
+  {
+   "text": "friend",
+   "start": 11.783,
+   "end": 12.043,
+   "spk": "N"
+  },
+  {
+   "text": "Rowan",
+   "start": 12.043,
+   "end": 12.363,
+   "spk": "N"
+  },
+  {
+   "text": "got",
+   "start": 12.363,
+   "end": 12.483,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 12.483,
+   "end": 12.563,
+   "spk": "N"
+  },
+  {
+   "text": "golden",
+   "start": 12.563,
+   "end": 12.783,
+   "spk": "N"
+  },
+  {
+   "text": "book",
+   "start": 12.783,
+   "end": 13.043,
+   "spk": "N"
+  },
+  {
+   "text": "with",
+   "start": 13.043,
+   "end": 13.203,
+   "spk": "N"
+  },
+  {
+   "text": "seven",
+   "start": 13.203,
+   "end": 13.403,
+   "spk": "N"
+  },
+  {
+   "text": "seals.",
+   "start": 13.403,
+   "end": 14.263,
+   "spk": "N"
+  },
+  {
+   "text": "The",
+   "start": 14.263,
+   "end": 14.383,
+   "spk": "N"
+  },
+  {
+   "text": "first",
+   "start": 14.383,
+   "end": 14.623,
+   "spk": "N"
+  },
+  {
+   "text": "in",
+   "start": 14.623,
+   "end": 14.843,
+   "spk": "N"
+  },
+  {
+   "text": "three",
+   "start": 14.843,
+   "end": 15.023,
+   "spk": "N"
+  },
+  {
+   "text": "hundred",
+   "start": 15.023,
+   "end": 15.243,
+   "spk": "N"
+  },
+  {
+   "text": "years.",
+   "start": 15.243,
+   "end": 15.783,
+   "spk": "N"
+  },
+  {
+   "text": "Kit\u2026",
+   "start": 16.083,
+   "end": 16.383,
+   "spk": "R"
+  },
+  {
+   "text": "I'm",
+   "start": 16.383,
+   "end": 16.683,
+   "spk": "R"
+  },
+  {
+   "text": "sorry.",
+   "start": 16.683,
+   "end": 17.429,
+   "spk": "R"
+  },
+  {
+   "text": "Don't",
+   "start": 17.629,
+   "end": 17.849,
+   "spk": "K"
+  },
+  {
+   "text": "be.",
+   "start": 17.849,
+   "end": 18.089,
+   "spk": "K"
+  },
+  {
+   "text": "Mine",
+   "start": 18.089,
+   "end": 18.269,
+   "spk": "K"
+  },
+  {
+   "text": "is",
+   "start": 18.269,
+   "end": 18.489,
+   "spk": "K"
+  },
+  {
+   "text": "just\u2026",
+   "start": 18.489,
+   "end": 18.969,
+   "spk": "K"
+  },
+  {
+   "text": "fashionably",
+   "start": 18.969,
+   "end": 19.449,
+   "spk": "K"
+  },
+  {
+   "text": "late.",
+   "start": 19.449,
+   "end": 19.913,
+   "spk": "K"
+  },
+  {
+   "text": "That",
+   "start": 20.813,
+   "end": 20.953,
+   "spk": "N"
+  },
+  {
+   "text": "night,",
+   "start": 20.953,
+   "end": 21.273,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 21.273,
+   "end": 21.333,
+   "spk": "N"
+  },
+  {
+   "text": "thief",
+   "start": 21.333,
+   "end": 21.573,
+   "spk": "N"
+  },
+  {
+   "text": "came",
+   "start": 21.573,
+   "end": 21.753,
+   "spk": "N"
+  },
+  {
+   "text": "for",
+   "start": 21.753,
+   "end": 21.913,
+   "spk": "N"
+  },
+  {
+   "text": "Rowan's",
+   "start": 21.913,
+   "end": 22.233,
+   "spk": "N"
+  },
+  {
+   "text": "golden",
+   "start": 22.233,
+   "end": 22.473,
+   "spk": "N"
+  },
+  {
+   "text": "book.",
+   "start": 22.473,
+   "end": 22.872,
+   "spk": "N"
+  },
+  {
+   "text": "Hand",
+   "start": 23.071,
+   "end": 23.371,
+   "spk": "T"
+  },
+  {
+   "text": "it",
+   "start": 23.371,
+   "end": 23.551,
+   "spk": "T"
+  },
+  {
+   "text": "over,",
+   "start": 23.551,
+   "end": 24.131,
+   "spk": "T"
+  },
+  {
+   "text": "kid.",
+   "start": 24.131,
+   "end": 24.683,
+   "spk": "T"
+  },
+  {
+   "text": "Hey!",
+   "start": 25.083,
+   "end": 25.323,
+   "spk": "K"
+  },
+  {
+   "text": "Put",
+   "start": 25.323,
+   "end": 25.383,
+   "spk": "K"
+  },
+  {
+   "text": "that",
+   "start": 25.383,
+   "end": 25.563,
+   "spk": "K"
+  },
+  {
+   "text": "down!",
+   "start": 25.563,
+   "end": 25.983,
+   "spk": "K"
+  },
+  {
+   "text": "I",
+   "start": 25.983,
+   "end": 26.083,
+   "spk": "K"
+  },
+  {
+   "text": "have\u2026",
+   "start": 26.083,
+   "end": 26.443,
+   "spk": "K"
+  },
+  {
+   "text": "a",
+   "start": 26.443,
+   "end": 26.503,
+   "spk": "K"
+  },
+  {
+   "text": "broom!",
+   "start": 26.503,
+   "end": 26.949,
+   "spk": "K"
+  },
+  {
+   "text": "\u2026A",
+   "start": 27.349,
+   "end": 27.489,
+   "spk": "T"
+  },
+  {
+   "text": "broom?",
+   "start": 27.489,
+   "end": 28.278,
+   "spk": "T"
+  },
+  {
+   "text": "Then",
+   "start": 28.979,
+   "end": 29.119,
+   "spk": "N"
+  },
+  {
+   "text": "something",
+   "start": 29.119,
+   "end": 29.359,
+   "spk": "N"
+  },
+  {
+   "text": "crawled",
+   "start": 29.359,
+   "end": 29.779,
+   "spk": "N"
+  },
+  {
+   "text": "out",
+   "start": 29.779,
+   "end": 29.859,
+   "spk": "N"
+  },
+  {
+   "text": "of",
+   "start": 29.859,
+   "end": 29.939,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 29.939,
+   "end": 30.039,
+   "spk": "N"
+  },
+  {
+   "text": "lowest",
+   "start": 30.039,
+   "end": 30.179,
+   "spk": "N"
+  },
+  {
+   "text": "shelf.",
+   "start": 30.179,
+   "end": 30.979,
+   "spk": "N"
+  },
+  {
+   "text": "A",
+   "start": 30.979,
+   "end": 31.039,
+   "spk": "N"
+  },
+  {
+   "text": "book",
+   "start": 31.039,
+   "end": 31.179,
+   "spk": "N"
+  },
+  {
+   "text": "with",
+   "start": 31.179,
+   "end": 31.319,
+   "spk": "N"
+  },
+  {
+   "text": "no",
+   "start": 31.319,
+   "end": 31.459,
+   "spk": "N"
+  },
+  {
+   "text": "title.",
+   "start": 31.459,
+   "end": 32.039,
+   "spk": "N"
+  },
+  {
+   "text": "And",
+   "start": 32.039,
+   "end": 32.179,
+   "spk": "N"
+  },
+  {
+   "text": "it",
+   "start": 32.179,
+   "end": 32.259,
+   "spk": "N"
+  },
+  {
+   "text": "bit",
+   "start": 32.259,
+   "end": 32.339,
+   "spk": "N"
+  },
+  {
+   "text": "him.",
+   "start": 32.339,
+   "end": 32.713,
+   "spk": "N"
+  },
+  {
+   "text": "Ow!",
+   "start": 33.012,
+   "end": 33.372,
+   "spk": "K"
+  },
+  {
+   "text": "Did",
+   "start": 33.372,
+   "end": 33.432,
+   "spk": "K"
+  },
+  {
+   "text": "a",
+   "start": 33.432,
+   "end": 33.512,
+   "spk": "K"
+  },
+  {
+   "text": "book",
+   "start": 33.512,
+   "end": 33.672,
+   "spk": "K"
+  },
+  {
+   "text": "just",
+   "start": 33.672,
+   "end": 33.912,
+   "spk": "K"
+  },
+  {
+   "text": "bite",
+   "start": 33.912,
+   "end": 34.172,
+   "spk": "K"
+  },
+  {
+   "text": "me?!",
+   "start": 34.172,
+   "end": 34.599,
+   "spk": "K"
+  },
+  {
+   "text": "The",
+   "start": 35.299,
+   "end": 35.419,
+   "spk": "N"
+  },
+  {
+   "text": "thief",
+   "start": 35.419,
+   "end": 35.599,
+   "spk": "N"
+  },
+  {
+   "text": "threw",
+   "start": 35.599,
+   "end": 35.779,
+   "spk": "N"
+  },
+  {
+   "text": "fire.",
+   "start": 35.779,
+   "end": 36.359,
+   "spk": "N"
+  },
+  {
+   "text": "It",
+   "start": 36.359,
+   "end": 36.419,
+   "spk": "N"
+  },
+  {
+   "text": "hit",
+   "start": 36.419,
+   "end": 36.539,
+   "spk": "N"
+  },
+  {
+   "text": "Kit's",
+   "start": 36.539,
+   "end": 36.799,
+   "spk": "N"
+  },
+  {
+   "text": "book.",
+   "start": 36.799,
+   "end": 37.139,
+   "spk": "N"
+  },
+  {
+   "text": "And",
+   "start": 37.139,
+   "end": 37.219,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 37.219,
+   "end": 37.279,
+   "spk": "N"
+  },
+  {
+   "text": "book\u2026",
+   "start": 37.279,
+   "end": 37.599,
+   "spk": "N"
+  },
+  {
+   "text": "ate",
+   "start": 37.599,
+   "end": 37.779,
+   "spk": "N"
+  },
+  {
+   "text": "it.",
+   "start": 37.779,
+   "end": 38.013,
+   "spk": "N"
+  },
+  {
+   "text": "That's",
+   "start": 38.913,
+   "end": 39.193,
+   "spk": "T"
+  },
+  {
+   "text": "not",
+   "start": 39.193,
+   "end": 39.373,
+   "spk": "T"
+  },
+  {
+   "text": "how",
+   "start": 39.373,
+   "end": 39.613,
+   "spk": "T"
+  },
+  {
+   "text": "books",
+   "start": 39.613,
+   "end": 39.933,
+   "spk": "T"
+  },
+  {
+   "text": "work!",
+   "start": 39.933,
+   "end": 40.646,
+   "spk": "T"
+  },
+  {
+   "text": "Apparently",
+   "start": 40.846,
+   "end": 41.346,
+   "spk": "K"
+  },
+  {
+   "text": "it",
+   "start": 41.346,
+   "end": 41.586,
+   "spk": "K"
+  },
+  {
+   "text": "is",
+   "start": 41.586,
+   "end": 41.766,
+   "spk": "K"
+  },
+  {
+   "text": "now.",
+   "start": 41.766,
+   "end": 42.333,
+   "spk": "K"
+  },
+  {
+   "text": "The",
+   "start": 43.232,
+   "end": 43.332,
+   "spk": "N"
+  },
+  {
+   "text": "book",
+   "start": 43.332,
+   "end": 43.452,
+   "spk": "N"
+  },
+  {
+   "text": "ate",
+   "start": 43.452,
+   "end": 43.612,
+   "spk": "N"
+  },
+  {
+   "text": "two",
+   "start": 43.612,
+   "end": 43.772,
+   "spk": "N"
+  },
+  {
+   "text": "more",
+   "start": 43.772,
+   "end": 43.932,
+   "spk": "N"
+  },
+  {
+   "text": "spells.",
+   "start": 43.932,
+   "end": 44.512,
+   "spk": "N"
+  },
+  {
+   "text": "Then",
+   "start": 44.512,
+   "end": 44.652,
+   "spk": "N"
+  },
+  {
+   "text": "it",
+   "start": 44.652,
+   "end": 44.752,
+   "spk": "N"
+  },
+  {
+   "text": "burped.",
+   "start": 44.752,
+   "end": 45.112,
+   "spk": "N"
+  },
+  {
+   "text": "The",
+   "start": 45.112,
+   "end": 45.172,
+   "spk": "N"
+  },
+  {
+   "text": "thief",
+   "start": 45.172,
+   "end": 45.392,
+   "spk": "N"
+  },
+  {
+   "text": "ran.",
+   "start": 45.392,
+   "end": 45.793,
+   "spk": "N"
+  },
+  {
+   "text": "Kit\u2026",
+   "start": 46.093,
+   "end": 46.393,
+   "spk": "R"
+  },
+  {
+   "text": "your",
+   "start": 46.393,
+   "end": 46.473,
+   "spk": "R"
+  },
+  {
+   "text": "book",
+   "start": 46.473,
+   "end": 46.693,
+   "spk": "R"
+  },
+  {
+   "text": "eats",
+   "start": 46.693,
+   "end": 46.893,
+   "spk": "R"
+  },
+  {
+   "text": "magic.",
+   "start": 46.893,
+   "end": 47.72,
+   "spk": "R"
+  },
+  {
+   "text": "My",
+   "start": 47.92,
+   "end": 48.08,
+   "spk": "K"
+  },
+  {
+   "text": "book",
+   "start": 48.08,
+   "end": 48.36,
+   "spk": "K"
+  },
+  {
+   "text": "has",
+   "start": 48.36,
+   "end": 48.62,
+   "spk": "K"
+  },
+  {
+   "text": "an",
+   "start": 48.62,
+   "end": 48.74,
+   "spk": "K"
+  },
+  {
+   "text": "appetite.",
+   "start": 48.74,
+   "end": 49.51,
+   "spk": "K"
+  },
+  {
+   "text": "Exam",
+   "start": 50.41,
+   "end": 50.63,
+   "spk": "N"
+  },
+  {
+   "text": "day.",
+   "start": 50.63,
+   "end": 51.11,
+   "spk": "N"
+  },
+  {
+   "text": "Every",
+   "start": 51.11,
+   "end": 51.27,
+   "spk": "N"
+  },
+  {
+   "text": "guild",
+   "start": 51.27,
+   "end": 51.47,
+   "spk": "N"
+  },
+  {
+   "text": "said",
+   "start": 51.47,
+   "end": 51.65,
+   "spk": "N"
+  },
+  {
+   "text": "no.",
+   "start": 51.65,
+   "end": 52.047,
+   "spk": "N"
+  },
+  {
+   "text": "No.",
+   "start": 52.247,
+   "end": 53.177,
+   "spk": "V"
+  },
+  {
+   "text": "No.",
+   "start": 53.328,
+   "end": 54.258,
+   "spk": "V"
+  },
+  {
+   "text": "Absolutely",
+   "start": 54.408,
+   "end": 54.948,
+   "spk": "V"
+  },
+  {
+   "text": "not.",
+   "start": 54.948,
+   "end": 55.688,
+   "spk": "V"
+  },
+  {
+   "text": "It",
+   "start": 55.688,
+   "end": 55.768,
+   "spk": "V"
+  },
+  {
+   "text": "bit",
+   "start": 55.768,
+   "end": 55.988,
+   "spk": "V"
+  },
+  {
+   "text": "the",
+   "start": 55.988,
+   "end": 56.168,
+   "spk": "V"
+  },
+  {
+   "text": "judges.",
+   "start": 56.168,
+   "end": 57.608,
+   "spk": "V"
+  },
+  {
+   "text": "A",
+   "start": 58.308,
+   "end": 58.408,
+   "spk": "B"
+  },
+  {
+   "text": "book",
+   "start": 58.408,
+   "end": 58.608,
+   "spk": "B"
+  },
+  {
+   "text": "that",
+   "start": 58.608,
+   "end": 58.848,
+   "spk": "B"
+  },
+  {
+   "text": "eats",
+   "start": 58.848,
+   "end": 59.108,
+   "spk": "B"
+  },
+  {
+   "text": "spells?",
+   "start": 59.108,
+   "end": 60.048,
+   "spk": "B"
+  },
+  {
+   "text": "We",
+   "start": 60.048,
+   "end": 60.108,
+   "spk": "B"
+  },
+  {
+   "text": "could",
+   "start": 60.108,
+   "end": 60.288,
+   "spk": "B"
+  },
+  {
+   "text": "use",
+   "start": 60.288,
+   "end": 60.448,
+   "spk": "B"
+  },
+  {
+   "text": "a",
+   "start": 60.448,
+   "end": 60.608,
+   "spk": "B"
+  },
+  {
+   "text": "book",
+   "start": 60.608,
+   "end": 60.848,
+   "spk": "B"
+  },
+  {
+   "text": "with",
+   "start": 60.848,
+   "end": 61.068,
+   "spk": "B"
+  },
+  {
+   "text": "an",
+   "start": 61.068,
+   "end": 61.168,
+   "spk": "B"
+  },
+  {
+   "text": "appetite.",
+   "start": 61.168,
+   "end": 61.936,
+   "spk": "B"
+  },
+  {
+   "text": "Welcome",
+   "start": 62.136,
+   "end": 62.436,
+   "spk": "B"
+  },
+  {
+   "text": "to",
+   "start": 62.436,
+   "end": 62.676,
+   "spk": "B"
+  },
+  {
+   "text": "the",
+   "start": 62.676,
+   "end": 62.776,
+   "spk": "B"
+  },
+  {
+   "text": "Lantern",
+   "start": 62.776,
+   "end": 63.156,
+   "spk": "B"
+  },
+  {
+   "text": "Guild,",
+   "start": 63.156,
+   "end": 63.696,
+   "spk": "B"
+  },
+  {
+   "text": "kid.",
+   "start": 63.696,
+   "end": 64.171,
+   "spk": "B"
+  },
+  {
+   "text": "First",
+   "start": 64.872,
+   "end": 65.112,
+   "spk": "R"
+  },
+  {
+   "text": "one",
+   "start": 65.112,
+   "end": 65.332,
+   "spk": "R"
+  },
+  {
+   "text": "to",
+   "start": 65.332,
+   "end": 65.432,
+   "spk": "R"
+  },
+  {
+   "text": "become",
+   "start": 65.432,
+   "end": 65.652,
+   "spk": "R"
+  },
+  {
+   "text": "Archmage?",
+   "start": 65.652,
+   "end": 66.685,
+   "spk": "R"
+  },
+  {
+   "text": "Deal.",
+   "start": 66.885,
+   "end": 67.547,
+   "spk": "K"
+  },
+  {
+   "text": "That",
+   "start": 68.247,
+   "end": 68.387,
+   "spk": "N"
+  },
+  {
+   "text": "night,",
+   "start": 68.387,
+   "end": 68.567,
+   "spk": "N"
+  },
+  {
+   "text": "Kit's",
+   "start": 68.567,
+   "end": 68.847,
+   "spk": "N"
+  },
+  {
+   "text": "book",
+   "start": 68.847,
+   "end": 68.987,
+   "spk": "N"
+  },
+  {
+   "text": "wrote",
+   "start": 68.987,
+   "end": 69.187,
+   "spk": "N"
+  },
+  {
+   "text": "its",
+   "start": 69.187,
+   "end": 69.307,
+   "spk": "N"
+  },
+  {
+   "text": "very",
+   "start": 69.307,
+   "end": 69.487,
+   "spk": "N"
+  },
+  {
+   "text": "first",
+   "start": 69.487,
+   "end": 69.727,
+   "spk": "N"
+  },
+  {
+   "text": "word.",
+   "start": 69.727,
+   "end": 70.387,
+   "spk": "N"
+  },
+  {
+   "text": "His",
+   "start": 70.387,
+   "end": 70.527,
+   "spk": "N"
+  },
+  {
+   "text": "name.",
+   "start": 70.527,
+   "end": 70.99,
+   "spk": "N"
+  },
+  {
+   "text": "And",
+   "start": 71.59,
+   "end": 71.71,
+   "spk": "N"
+  },
+  {
+   "text": "then",
+   "start": 71.71,
+   "end": 71.79,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 71.79,
+   "end": 71.87,
+   "spk": "N"
+  },
+  {
+   "text": "second",
+   "start": 71.87,
+   "end": 72.05,
+   "spk": "N"
+  },
+  {
+   "text": "word.",
+   "start": 72.05,
+   "end": 72.61,
+   "spk": "N"
+  },
+  {
+   "text": "Hungry.",
+   "start": 72.61,
+   "end": 73.136,
+   "spk": "N"
+  },
+  {
+   "text": "What",
+   "start": 74.436,
+   "end": 74.576,
+   "spk": "N"
+  },
+  {
+   "text": "would",
+   "start": 74.576,
+   "end": 74.676,
+   "spk": "N"
+  },
+  {
+   "text": "YOUR",
+   "start": 74.676,
+   "end": 74.776,
+   "spk": "N"
+  },
+  {
+   "text": "spellbook",
+   "start": 74.776,
+   "end": 75.136,
+   "spk": "N"
+  },
+  {
+   "text": "be?",
+   "start": 75.136,
+   "end": 75.568,
+   "spk": "N"
+  }
+ ],
+ "vo": {
+  "hook": {
+   "file": "audio/hook.wav",
+   "start": 0.05,
+   "dur": 4.244,
+   "spk": "N",
+   "scene": 1,
+   "text": "In Ashvale, on your fifteenth birthday, a spellbook flies down from the tower and chooses you."
+  },
+  "books": {
+   "file": "audio/books.wav",
+   "start": 4.694,
+   "dur": 2.78,
+   "spk": "N",
+   "scene": 2,
+   "text": "Fire. Storm. Thorns. Two hundred kids. Two hundred books."
+  },
+  "nothing": {
+   "file": "audio/nothing.wav",
+   "start": 7.774,
+   "dur": 0.961,
+   "spk": "N",
+   "scene": 2,
+   "text": "Kit got\u2026 nothing."
+  },
+  "traffic": {
+   "file": "audio/traffic.wav",
+   "start": 9.135,
+   "dur": 1.688,
+   "spk": "K",
+   "scene": 2,
+   "text": "Maybe it's stuck in traffic."
+  },
+  "golden": {
+   "file": "audio/golden.wav",
+   "start": 11.523,
+   "dur": 4.26,
+   "spk": "N",
+   "scene": 3,
+   "text": "His best friend Rowan got a golden book with seven seals. The first in three hundred years."
+  },
+  "sorry": {
+   "file": "audio/sorry.wav",
+   "start": 16.083,
+   "dur": 1.346,
+   "spk": "R",
+   "scene": 3,
+   "text": "Kit\u2026 I'm sorry."
+  },
+  "late": {
+   "file": "audio/late.wav",
+   "start": 17.629,
+   "dur": 2.284,
+   "spk": "K",
+   "scene": 3,
+   "text": "Don't be. Mine is just\u2026 fashionably late."
+  },
+  "night": {
+   "file": "audio/night.wav",
+   "start": 20.813,
+   "dur": 2.059,
+   "spk": "N",
+   "scene": 4,
+   "text": "That night, a thief came for Rowan's golden book."
+  },
+  "handover": {
+   "file": "audio/handover.wav",
+   "start": 23.071,
+   "dur": 1.612,
+   "spk": "T",
+   "scene": 4,
+   "text": "Hand it over, kid."
+  },
+  "broom": {
+   "file": "audio/broom.wav",
+   "start": 25.083,
+   "dur": 1.866,
+   "spk": "K",
+   "scene": 5,
+   "text": "Hey! Put that down! I have\u2026 a broom!"
+  },
+  "broomq": {
+   "file": "audio/broomq.wav",
+   "start": 27.349,
+   "dur": 0.929,
+   "spk": "T",
+   "scene": 5,
+   "text": "\u2026A broom?"
+  },
+  "shelf": {
+   "file": "audio/shelf.wav",
+   "start": 28.979,
+   "dur": 3.734,
+   "spk": "N",
+   "scene": 6,
+   "text": "Then something crawled out of the lowest shelf. A book with no title. And it bit him."
+  },
+  "bite": {
+   "file": "audio/bite.wav",
+   "start": 33.012,
+   "dur": 1.587,
+   "spk": "K",
+   "scene": 6,
+   "text": "Ow! Did a book just bite me?!"
+  },
+  "fire": {
+   "file": "audio/fire.wav",
+   "start": 35.299,
+   "dur": 2.714,
+   "spk": "N",
+   "scene": 7,
+   "text": "The thief threw fire. It hit Kit's book. And the book\u2026 ate it."
+  },
+  "notwork": {
+   "file": "audio/notwork.wav",
+   "start": 38.913,
+   "dur": 1.733,
+   "spk": "T",
+   "scene": 7,
+   "text": "That's not how books work!"
+  },
+  "isnow": {
+   "file": "audio/isnow.wav",
+   "start": 40.846,
+   "dur": 1.487,
+   "spk": "K",
+   "scene": 7,
+   "text": "Apparently it is now."
+  },
+  "ran": {
+   "file": "audio/ran.wav",
+   "start": 43.232,
+   "dur": 2.561,
+   "spk": "N",
+   "scene": 8,
+   "text": "The book ate two more spells. Then it burped. The thief ran."
+  },
+  "eats": {
+   "file": "audio/eats.wav",
+   "start": 46.093,
+   "dur": 1.627,
+   "spk": "R",
+   "scene": 8,
+   "text": "Kit\u2026 your book eats magic."
+  },
+  "appetite": {
+   "file": "audio/appetite.wav",
+   "start": 47.92,
+   "dur": 1.59,
+   "spk": "K",
+   "scene": 8,
+   "text": "My book has an appetite."
+  },
+  "exam": {
+   "file": "audio/exam.wav",
+   "start": 50.41,
+   "dur": 1.637,
+   "spk": "N",
+   "scene": 9,
+   "text": "Exam day. Every guild said no."
+  },
+  "no": {
+   "file": "audio/no.wav",
+   "start": 52.247,
+   "dur": 0.93,
+   "spk": "V",
+   "scene": 9,
+   "text": "No."
+  },
+  "no2": {
+   "file": "audio/no2.wav",
+   "start": 53.328,
+   "dur": 0.93,
+   "spk": "V",
+   "scene": 9,
+   "text": "No."
+  },
+  "notever": {
+   "file": "audio/notever.wav",
+   "start": 54.408,
+   "dur": 3.2,
+   "spk": "V",
+   "scene": 9,
+   "text": "Absolutely not. It bit the judges."
+  },
+  "brask": {
+   "file": "audio/brask.wav",
+   "start": 58.308,
+   "dur": 3.628,
+   "spk": "B",
+   "scene": 10,
+   "text": "A book that eats spells? We could use a book with an appetite."
+  },
+  "welcome": {
+   "file": "audio/welcome.wav",
+   "start": 62.136,
+   "dur": 2.035,
+   "spk": "B",
+   "scene": 10,
+   "text": "Welcome to the Lantern Guild, kid."
+  },
+  "archmage": {
+   "file": "audio/archmage.wav",
+   "start": 64.872,
+   "dur": 1.813,
+   "spk": "R",
+   "scene": 11,
+   "text": "First one to become Archmage?"
+  },
+  "deal": {
+   "file": "audio/deal.wav",
+   "start": 66.885,
+   "dur": 0.662,
+   "spk": "K",
+   "scene": 11,
+   "text": "Deal."
+  },
+  "word": {
+   "file": "audio/word.wav",
+   "start": 68.247,
+   "dur": 2.743,
+   "spk": "N",
+   "scene": 12,
+   "text": "That night, Kit's book wrote its very first word. His name."
+  },
+  "hungry": {
+   "file": "audio/hungry.wav",
+   "start": 71.59,
+   "dur": 1.546,
+   "spk": "N",
+   "scene": 12,
+   "text": "And then a second word. Hungry."
+  },
+  "question": {
+   "file": "audio/question.wav",
+   "start": 74.436,
+   "dur": 1.132,
+   "spk": "N",
+   "scene": 13,
+   "text": "What would YOUR spellbook be?"
+  }
+ },
+ "duration": 77.368
+}
