@@ -7,7 +7,7 @@
 import * as THREE from 'three';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { setupStage } from '../../shared/story_kit.js';
-import { makeRig, spinBike, pump, phases, mixPose } from '../../shared/rig_kit.js';
+import { makeRig, spinBike, pump, phases, mixPose, twerk } from '../../shared/rig_kit.js';
 import { addLens } from '../../shared/lens_kit.js';
 
 const DUR = 6.0, BPM = 125, OFF = 0.19;
@@ -34,7 +34,7 @@ const fillB = new THREE.PointLight(0xffe8c0, 2.5, 12, 1.4); fillB.position.set(-
 
 // ---------- hero bike + hero (own character: neon tank top, black shorts, white socks, red sneakers, white sweatband) ----------
 const bike = spinBike({ accent: 0xd8262a }); bike.rotation.y = -Math.PI / 2; scene.add(bike);   // front of the bike = world −x (screen left)
-const hero = makeRig({ skin: 0x7a4a30, shirt: 0xe8ff2a, glowShirt: 0.12, shorts: 0x141416, shoes: 0xd8262a, socks: 0xf4f4f4, hair: 0x120c0a, band: 0xffffff }); scene.add(hero.group);
+const hero = makeRig({ glutes: 1.35, shortsShine: true, skin: 0x7a4a30, shirt: 0xe8ff2a, glowShirt: 0.12, shorts: 0x22222c, shoes: 0xd8262a, socks: 0xf4f4f4, hair: 0x120c0a, band: 0xffffff }); scene.add(hero.group);
 // background riders (seated, pedalling, also in the gym's neon shirts) — blurred by the lens, they fill the room like the reference
 const riders = []; { const r = rng(9); const spots = [[-1.6, -2.2], [-0.1, -2.6], [1.4, -2.4], [-3.0, -1.0], [-3.2, 0.9], [2.8, -0.6]];
   spots.forEach(([x, z], i) => { const b = spinBike({ accent: [0x2a6aff, 0xd8262a, 0x3ad84a][i % 3] }); b.position.set(x, 0, z); b.rotation.y = -Math.PI / 2 + (r() - 0.5) * 0.3; scene.add(b);
@@ -79,9 +79,10 @@ window.renderAt = (t) => { const RAW = window.RAW;
   // on the beat: crouch → hips pump down + back (butt out); upright → hip thrust forward + chest pop
   const py = p.y - crouchW * pmp * 0.06 + (1 - crouchW) * pmp * 0.015, pz = p.z - crouchW * pmp * 0.05 + (1 - crouchW) * pmp * 0.05;
   const sway = Math.sin((t - OFF) * BPM / 60 * Math.PI) * 0.06;                            // side-to-side with the pedal strokes
-  const pelL = V(sway * 0.5, py, pz);
+  const tw = twerk(t, BPM, OFF, crouchW * 1.0 + (1 - crouchW) * 0.35);   // full twerk in the crouch, small hip wiggle when upright
+  const pelL = V(sway * 0.5 + tw.side * 0.035, py + tw.dy, pz + tw.dz);
   bike.updateMatrixWorld(true);
-  hero.pose({ pelvis: toW(pelL), pelvisRot: [p.pitch - (1 - crouchW) * pmp * 0.18 + crouchW * pmp * 0.1, -Math.PI / 2 + p.yaw, sway],
+  hero.pose({ pelvis: toW(pelL), pelvisRot: [p.pitch - (1 - crouchW) * pmp * 0.18 + crouchW * pmp * 0.05 + tw.pitch, -Math.PI / 2 + p.yaw + tw.yaw, sway + tw.roll], jiggle: tw.jiggle, jiggleSide: tw.side,
     spine: [p.sp + crouchW * pmp * 0.12, p.sy + sway * 0.6, -sway * 1.4], head: [p.hp + pmp * 0.12, -p.sy * 0.5, sway * 0.5],
     footL: toW(pedL), footR: toW(pedR), handL: toW(V(0.22, 1.1, 0.52)), handR: toW(V(-0.22, 1.1, 0.52)),
     kneePole: toW(V(0, 1.1, 0.9)), elbowPole: toW(V(0, 0.6 + crouchW * 0.6, -0.4)), footDir: V(-1, 0, 0) });
@@ -93,7 +94,7 @@ window.renderAt = (t) => { const RAW = window.RAW;
   const bi = Math.max(0, Math.floor((t - OFF) * BPM / 60));
   const punch = pump(t, BPM, OFF, 6) * (bi % 2 ? 0.05 : 0.02);
   const look = V(0.0, 1.05 - crouchW * 0.06, 0.0);
-  const cam = V(1.6, 1.42, 2.05).lerp(look, punch).add(shake(t, 0.035));
+  const cam = V(2.15, 1.38, 1.35).lerp(look, punch).add(shake(t, 0.035));
   camera.position.copy(cam); camera.lookAt(look.add(shake(t + 3, 0.03))); camera.rotation.z += Math.sin(t * 1.9) * 0.05 + shake(t + 9, 0.6).x * 0.05;
   camera.fov = 52 - punch * 40; camera.updateProjectionMatrix();
   light.update(camera, V(0, 1, 0), 'bright');

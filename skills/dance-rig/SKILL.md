@@ -22,6 +22,11 @@ Built 2026-12-02 for **spin1** (spin-bike dance meme the user sent: "mach das 1 
 4. Stills at one moment per block with `RAW` (effects off) first, then with the edit look. Watch the 8 fps sheet of the render against the reference sheet.
 5. Deliver silent (`-an`) + a `_sync_check.mp4` with the original audio (only for the user to check, never in the public repo).
 
+## Twerk / butt shake (spin1 v2 — user: "mit seinem Arsch wackeln, 1 zu 1")
+- Reference at 20 fps: in the crouch the hips pop back + up TWICE per beat and tip left/right every beat.
+- `twerk(t, bpm, off, k)` → offsets: `pelvis.y += dy`, `pelvis.z += dz` (back), `pitch += tw.pitch`, `roll += tw.roll`, `yaw += tw.yaw`, and `R.pose({ jiggle: tw.jiggle, jiggleSide: tw.side })`; k = 1 in the crouch, ~0.35 when upright.
+- `makeRig({ glutes: 1.35, shortsShine: true })`: two round cheeks that lag + squash (jiggle). Black matte shorts hid the shape → sheen (roughness 0.32) + camera more BEHIND the rider (spin1: cam (2.15, 1.38, 1.35) instead of the side view).
+
 ## Lessons (spin1)
 - First stills were a white blur: 2 point lights at 18/10 + bloom 0.9 + bloom threshold 0.55 + strong DOF. For neon "edit" looks: lights 2.5–4, bloom 0.35 / threshold 0.82, aperture ≤ 0.0012; glow comes from the shirt's small emissive + bloom, not from blowing out the room.
 - Crouch pitch 0.95 + spine 0.45 laid the torso flat (head hidden) → pitch 0.62–0.72 + spine 0.38–0.42 looks like a real out-of-saddle crouch.

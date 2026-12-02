@@ -28,15 +28,18 @@ function seg(m, r0, r1 = r0) { const g = new THREE.CylinderGeometry(r1, r0, 1, 1
   return grp; }
 const M = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.6, ...o });
 
+// shortsShine: true → sporty sheen on the shorts so the glute shape reads on camera (spin1)
 export function makeRig(o = {}) {
   const g = new THREE.Group(); const skin = M(o.skin ?? 0x8a5a3c, { roughness: 0.5 }), shirt = M(o.shirt ?? 0xe8ff2a, { roughness: 0.55, emissive: o.shirt ?? 0xe8ff2a, emissiveIntensity: o.glowShirt ?? 0.08 }),
-    shorts = M(o.shorts ?? 0x151518, { roughness: 0.7 }), shoe = M(o.shoes ?? 0xd8262a, { roughness: 0.45 }), sole = M(0xf4f4f4), sock = M(o.socks ?? 0xf2f2f2), hair = M(o.hair ?? 0x141010, { roughness: 0.9 }), band = M(o.band ?? 0xffffff);
+    shorts = M(o.shorts ?? 0x151518, o.shortsShine ? { roughness: 0.32, metalness: 0.15 } : { roughness: 0.7 }), shoe = M(o.shoes ?? 0xd8262a, { roughness: 0.45 }), sole = M(0xf4f4f4), sock = M(o.socks ?? 0xf2f2f2), hair = M(o.hair ?? 0x141010, { roughness: 0.9 }), band = M(o.band ?? 0xffffff);
   const L = { thigh: 0.45, shin: 0.45, upper: 0.3, fore: 0.28, hipW: 0.1, shW: 0.19, spine: 0.27, chest: 0.24, neck: 0.1 };
   const parts = { thighL: seg(shorts, 0.085, 0.065), thighR: seg(shorts, 0.085, 0.065), shinL: seg(skin, 0.055, 0.04), shinR: seg(skin, 0.055, 0.04),
     sockL: seg(sock, 0.042), sockR: seg(sock, 0.042), upperL: seg(skin, 0.05, 0.042), upperR: seg(skin, 0.05, 0.042), foreL: seg(skin, 0.04, 0.032), foreR: seg(skin, 0.04, 0.032),
     belly: seg(shirt, 0.15, 0.16), chest: seg(shirt, 0.16, 0.17), neck: seg(skin, 0.05) };
   Object.values(parts).forEach(p => g.add(p));
   const pelvisM = new THREE.Mesh(new THREE.SphereGeometry(0.15, 20, 14), shorts); pelvisM.scale.set(1.15, 0.85, 0.95); pelvisM.castShadow = true; g.add(pelvisM);
+  // glutes (spin1, 2026-12-02: the user wanted the 1:1 'butt shake'): two round cheeks behind the pelvis that lag + jiggle (p.jiggle / p.jiggleSide)
+  const glutes = [1, -1].map(sx => { const gm = new THREE.Mesh(new THREE.SphereGeometry(0.1 * (o.glutes ?? 1), 20, 14), shorts); gm.castShadow = true; g.add(gm); return { gm, sx }; });
   const head = new THREE.Group(); g.add(head); { const sk = new THREE.Mesh(new THREE.SphereGeometry(0.105, 24, 18), skin); sk.scale.set(0.95, 1.08, 1.02); sk.castShadow = true; head.add(sk);
     const hr = new THREE.Mesh(new THREE.SphereGeometry(0.108, 24, 18, 0, Math.PI * 2, 0, Math.PI * 0.5), hair); hr.scale.set(0.97, 1.0, 1.04); hr.position.y = 0.012; head.add(hr);
     const bd = new THREE.Mesh(new THREE.TorusGeometry(0.104, 0.016, 8, 32), band); bd.rotation.x = Math.PI / 2; bd.position.y = 0.035; head.add(bd);
@@ -51,6 +54,9 @@ export function makeRig(o = {}) {
     const [pp, py, pr] = p.pelvisRot ?? [0, 0, 0], [sp, sy, sr] = p.spine ?? [0, 0, 0], [hp, hy, hrr] = p.head ?? [0, 0, 0];
     const pelvisQ = new THREE.Quaternion().setFromEuler(new THREE.Euler(pp, py, pr, 'YXZ'));
     const pel = p.pelvis.clone(); pelvisM.position.copy(pel); pelvisM.quaternion.copy(pelvisQ);
+    const jg = p.jiggle ?? 0, js = p.jiggleSide ?? 0;   // jiggle: −1..1 up/down lag of the cheeks, jiggleSide: −1..1 left/right
+    glutes.forEach(({ gm, sx }) => { const k = 1 + sx * js * 0.35; gm.position.copy(pel).add(V(sx * 0.068, -0.03 + jg * 0.035 * k, -0.095 - Math.abs(jg) * 0.01).applyQuaternion(pelvisQ));
+      gm.quaternion.copy(pelvisQ); gm.scale.set(1.0 + Math.abs(jg) * 0.06, 0.95 - jg * 0.12 * k, 0.9 + Math.abs(jg) * 0.08); });
     const hipL = pel.clone().add(V(L.hipW, -0.04, 0).applyQuaternion(pelvisQ)), hipR = pel.clone().add(V(-L.hipW, -0.04, 0).applyQuaternion(pelvisQ));
     // spine: pelvis → mid → chest top, each segment rotated by half the spine bend (smooth curve)
     const q1 = pelvisQ.clone().multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(sp * 0.5, sy * 0.5, sr * 0.5, 'YXZ'))), q2 = q1.clone().multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(sp * 0.5, sy * 0.5, sr * 0.5, 'YXZ')));
@@ -82,6 +88,13 @@ const ss = (a, b, x) => { const k = Math.min(1, Math.max(0, (x - a) / (b - a)));
 export function phases(t, list, blend = 0.15) { const w = {}; let tot = 0;
   for (const [a, b, n] of list) { const k = ss(a - blend, a + blend, t) * (1 - ss(b - blend, b + blend, t)); w[n] = (w[n] || 0) + k; tot += k; }
   if (tot > 0) for (const n in w) w[n] /= tot; return w; }
+// TWERK (spin1): hips pop back/up twice per beat, tip side to side every beat; returns offsets for pelvis + glute jiggle (amount k 0..1)
+//   const tw = twerk(t, bpm, off, k);  pelvis.y += tw.dy; pelvis.z += tw.dz (bike-local back = −z); pitch += tw.pitch; roll += tw.roll; R.pose({ …, jiggle: tw.jiggle, jiggleSide: tw.side })
+export function twerk(t, bpm, off = 0, k = 1) { const x = (t - off) * bpm / 60 * 2;                    // 2 pops per beat
+  const pop = Math.pow(0.5 + 0.5 * Math.cos(x * Math.PI * 2), 2);                                          // 1 on the pop
+  const lag = Math.sin(x * Math.PI * 2 - 1.1);                                                               // cheeks follow ~0.18 cycle later
+  const side = Math.sin((t - off) * bpm / 60 * Math.PI);                                                     // left on one beat, right on the next
+  return { dy: k * (pop * 0.05 - 0.02), dz: -k * pop * 0.06, pitch: k * pop * 0.28, roll: k * side * 0.16, yaw: k * side * 0.1, jiggle: k * lag, side: k * side }; }
 export const mixPose = (w, poses) => { const out = {}; for (const n in w) { const p = poses[n]; if (!p) continue; for (const k in p) out[k] = (out[k] || 0) + p[k] * w[n]; } return out; };
 
 // ---------- spin bike (white frame, big flywheel in front, handlebar, saddle, rotating cranks + pedals) ----------
