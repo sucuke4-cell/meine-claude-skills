@@ -31,7 +31,7 @@ SCENES = [
       (0.6, "N", "stille", "Und dann war es totenstill."),
       (0.3, "J", "prozent", "Wenn wir den Döner in elf Teile schneiden, kriegt jeder genau neun Komma null neun Prozent."),
       (0.5, "D", "genie", "Wallah… der Junge ist ein Genie.")], 0.8),
- (10, [(0.1, "N", "morgen", "Am nächsten Tag trug der ganze Block gebügelte Hemden."),
+ (10, [(0.1, "N", "morgen", "Am nächsten Tag hatte der ganze Block gebügelte Hemden an."),
        (0.3, "E", "buegel", "Bruder, wo hast du das Bügeleisen her?"),
        (0.2, "J", "mama", "Von meiner Mama. Wallah.")], 1.0),
  (11, [(0.3, "N", "frage", "Wer ist in eurer Gruppe der Jonas?")], 1.8),
