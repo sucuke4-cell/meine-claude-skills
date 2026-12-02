@@ -130,3 +130,11 @@
 - Nutzer bat um die Beschreibungen für meta1, tome1, scam1, crew1 → aus Branch `videos` (`*_beschreibung.md`) gezeigt, nichts geändert.
 - Technik-Lektion: Sitzung war ohne dieses Repo gestartet → Lesen per git clone ging, push gab 403 („not in this session's authorized repository set“). add_repo ohne ausdrückliche Erlaubnis des Nutzers wird blockiert; nach „Ja, häng das Repo an“ klappte add_repo (access: push) + register_repo_root. Tipp an den Nutzer: neue Sitzungen am besten direkt mit diesem Repo starten.
 - Offen: Humor-Frage fürs nächste Video; Vorschlag: neues „In This Town…“-Video + Zusammenschnitt (compilation-maker).
+
+## 2026-12-02 — hare1: Hasen-Meme „Patrick“ nachgebaut (stumm)
+- Nutzer schickte das bekannte Meme (Junge ruft „Patrik!“, Feldhase steht aufrecht auf dem Sofa, bekommt Kohl) und wollte es GENAU so, aber in unserem Stil, OHNE Ton (er legt in TikTok den Original-Sound drunter). Humor: nein.
+- Analyse: Bild 2/s + Ton (Pausen-Messung): 8 Rufe bei 0,0 / 5,5 / 8,7 / 15,0 / 19,3 / 22,1 / 25,8 / 30,0 s; echtes Bild bis 30,9 s. Plan: episodes/hare1/PLAN.md. Vorbild-Video NICHT im Repo (fremd, Repo öffentlich).
+- Neu: shared/hare_kit.js (Feldhase, Prüfstand episodes/_haretest), Lektionen im Skill creature-craft. Szene ohne build.sh (kein Ton → kein VO-Ablauf): render.mjs direkt + ffmpeg `-an`.
+- 5 Runden Kontrollbilder: Hase orange/„Schoko-Osterhase“ → graubraun + feines Sprenkelfell + vibrance 0.12; Glupschaugen + weißes „Lächeln“ raus; Kamera landete im Hasen → Kamera hängt am Kopf; Junge zu groß; Kohl-Arm zeigte vom Hasen weg (armL statt armR).
+- FERTIG: hare1.mp4 (32 s, ohne Tonspur), Cover, Beschreibung im Branch `videos` (3a25065). Kontroll-Version mit Original-Ton (hare1_sync_check.mp4) nur an den Nutzer geschickt, nicht im Repo.
+- Offen: Rückmeldung des Nutzers (passt der Mund zu „Patrik!“?). Wichtig beim Posten: Sound ab 0:00.

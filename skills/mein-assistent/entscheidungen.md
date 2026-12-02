@@ -5,6 +5,10 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-02 – Meme-Nachbau „Patrick der Hase“ (hare1): gleicher Ablauf, eigener Stil, ohne Ton**
+- Nutzer: das Meme genau so nachmachen, aber in unserem Stil („da wird nichts geklaut“), ohne Ton, weil er den gleichen TikTok-Sound benutzt; kein Humor.
+- Folge: eigene Figuren (Junge + neuer Hase), Ablauf und Timing 1:1 auf den Sound (Mund bei jedem Ruf). Datei ohne Tonspur; Sound muss beim Posten ab 0:00 laufen. Kein Wasserzeichen/Abspann des Originals. Offen: ja (Feedback).
+
 **2026-12-02 – Deutsche Videos: gleiche Erzählerstimme, aber echtes Deutsch (Stimmen-Klon mit Chatterbox)**
 - Nutzer: Stimme „genauso wie die, die wir schon benutzen, nur auf Deutsch“ und „nicht amerikanisch“. Piper-Stimmen und Kokoro mit deutscher Lautschrift (klang amerikanisch) damit verworfen.
 - Folge: shared/german_voice.py (Chatterbox Multilingual, MIT, offline) klont den Erzähler aus voices/narrator_ref.wav. Kostenlos, aber langsam auf CPU (~10 min pro Satz neben einem Render). Offen: ja (welche der 3 Proben).
