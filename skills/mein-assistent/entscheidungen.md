@@ -305,3 +305,7 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ## 2026-12-01 Tech-Kanal Branding
 - Kanalname-Vorschlag: **Byte Receipts** (@bytereceipts), Slogan "Tech news, with receipts." Eigenes Maskottchen "Rex" (grüner Hoodie, runde Brille). Farben: Grün #76ff3a + fast Schwarz + Papierweiß. Dateien + Texte im privaten Repo tech-kanal/branding (Code: 00-setup/engine/src/brand/Brand.tsx).
+
+## 2026-12-02 — Deutsche Stimme für deutsche Videos
+- Erzähler = Chatterbox-Multilingual-Klon unserer Erzählerstimme (voices/narrator_ref.wav, exaggeration 0.5, cfg 0.5), Figuren = Piper-Stimmen. Kurze Erzählerzeilen halluzinieren → Zeilen verlängern, 2–3 Seeds rendern, mit faster-whisper (de) die beste wählen.
+- Kreis-/Gruppen-Nahaufnahmen: clearView() aus frame_kit.js blendet Figuren aus, die zwischen Kamera und Gesicht stehen.

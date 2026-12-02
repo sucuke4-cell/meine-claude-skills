@@ -120,3 +120,8 @@
 - Lektion: Warteschleife `while pgrep -f 'build.sh episodes/scam1'` findet sich selbst (der Suchtext steht in ihrer eigenen Kommandozeile) → hängt ewig. Stattdessen `pgrep -f '[b]uild.sh episodes/scam1'` oder auf eine .done-Datei warten.
 - crew1 läuft jetzt (Log im Scratchpad crew_build.log).
 - crew1 Render brach bei ~82 s ab: Schnitt-Zyklus-Index wurde negativ (Schnitt 0,06 s vor der Zeile). Mit Math.max(0, …) behoben, Lektion in cuts-and-camera/SKILL.md, Render mit RESUME=1 neu gestartet.
+
+## 2026-12-02 (morgens) — Batch komplett: meta1, tome1, scam1, crew1 geliefert
+- crew1 fertig (1:51, deutsch), in Branch videos (66613e2) und an den User geschickt. Alle 4 Videos des Batches sind damit geliefert.
+- Offene Punkte für Feedback: crew1-Erzähler „bereit…Klärung“ und „gebügelte“ leicht undeutlich; Einstellung bei 0:14 etwas voll (Emre halb verdeckt); Xatar-Song nicht drin (User kann ihn als TikTok-Sound selbst drunterlegen); ASR-Fehlhörer in meta1/tome1/scam1 klingen beim Hören richtig.
+- Nächster Schritt: auf Feedback des Users warten; alte Videos nicht neu rendern, sondern Skills verbessern.
