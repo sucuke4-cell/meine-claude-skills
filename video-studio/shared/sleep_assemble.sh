@@ -4,6 +4,7 @@
 #   loop.mp4  : seamless clip (last frame flows into the first) — checked below
 #   bed.wav   : loop-safe ambience from shared/ambience.py
 #   music.mp3 : optional REAL free track (video-studio/music, licence in LIZENZEN.md), mixed ~10 dB under the ambience, looped end-to-start (pick a track that starts + ends softly)
+# SMALL delivery (< 500 MB for 1.5 h, the chat upload limit): loop encoded 2-pass at 600k + AUDIO_BR=96k → ~0.45 GB.
 # Video is stream-copied (no re-encode per hour → fast, small CPU); audio is built once at the full length.
 set -euo pipefail
 LOOP="$1"; BED="$2"; OUT="$3"; HOURS="${4:-2}"; MUSIC="${5:-}"
@@ -26,9 +27,9 @@ ffmpeg -v error -y -stream_loop "$N" -i "$LOOP" -t "$SEC" -c copy -an "$TMP/v.mp
 if [ -n "$MUSIC" ]; then
   ffmpeg -v error -y -stream_loop -1 -i "$BED" -stream_loop -1 -i "$MUSIC" -filter_complex \
     "[0:a]volume=1.0[a];[1:a]volume=0.32,aresample=44100[m];[a][m]amix=inputs=2:normalize=0,atrim=0:$SEC,afade=t=in:d=8,afade=t=out:st=$((SEC-20)):d=20,loudnorm=I=-24:TP=-3:LRA=7" \
-    -ar 48000 -c:a aac -b:a 160k "$TMP/a.m4a"
+    -ar 48000 -c:a aac -b:a ${AUDIO_BR:-160k} "$TMP/a.m4a"
 else
-  ffmpeg -v error -y -stream_loop -1 -i "$BED" -af "atrim=0:$SEC,afade=t=in:d=8,afade=t=out:st=$((SEC-20)):d=20,loudnorm=I=-24:TP=-3:LRA=7" -ar 48000 -c:a aac -b:a 160k "$TMP/a.m4a"
+  ffmpeg -v error -y -stream_loop -1 -i "$BED" -af "atrim=0:$SEC,afade=t=in:d=8,afade=t=out:st=$((SEC-20)):d=20,loudnorm=I=-24:TP=-3:LRA=7" -ar 48000 -c:a aac -b:a ${AUDIO_BR:-160k} "$TMP/a.m4a"
 fi
 ffmpeg -v error -y -i "$TMP/v.mp4" -i "$TMP/a.m4a" -c copy -movflags +faststart -shortest "$OUT"
 rm -rf "$TMP"; echo "Done: $OUT ($HOURS h)"
