@@ -65,3 +65,13 @@ Related: `object-craft` (props and buildings), `fine-details` (hair, grade), `li
 ## Pet moves (meme1 "karate cat", 2026-11-30)
 - `beast()` (wolf/dog/fox/bear/cat) now has `userData.update(t, pos, yaw, dist, mode, k)` modes **rear** (on the hind legs, karate guard), **punch** (rear + paw jabs), **kick** (rear + one hind leg high), **loaf** (lying with folded paws, sleeping), **lick** (sit + licks a raised paw). Pass `pos` every frame in rear/punch/kick (the pitch lifts the body). Test sheet: `episodes/_cattest`.
 - Decision log: SMALL animals stay block style. A pet that must act like a person (karate, talking, flexing) = block avatar with `animal: { kind: 'cat' }` (ears, muzzle, tail; face decal still acts) at scale ~0.2; the karate poses are in `episodes/meme1/scene.js` (`KA.guard/punch/kick/sleep`). Make its tail bigger (`P.tail.scale`) when a story needs it (stepped on).
+
+## Hare / Feldhase (hare1 "Patrick" meme remake, 2026-12-02) — `shared/hare_kit.js`
+`hare({ seed, scale })` (metres, upright ≈ 0.8 m incl. ears) + every frame `h.userData.pose({ up, groom, headYaw, headPitch, chew, sniff, earL, earR, legPh, hopY, lean }, t)`. Model check scene: `episodes/_haretest`.
+What makes it read as a HARE (not a rabbit, not a chocolate Easter bunny) — learned in 4 still rounds:
+- Colour: greyish tawny `#9e8a70` with dense SHORT speckle strokes (black tips + cream flecks, 16k strokes, repeat 2×). A warm `#9a7148` base + the default grade (vibrance 0.42) looked orange/chocolate → for real animals use `setupStage(…, { vibrance: ~0.12, contrast: ~0.16 })`.
+- Ears very long (≈ 1.5× the head+neck) with a BLACK TIP cap; inner ear pink-grey with veins, no white flecks (looked like salami).
+- Eyes: big, dark brown, almost no white, sitting INSIDE the head outline on the sides (a white sclera = googly cartoon eye). Pale ring around the eye.
+- No white jaw/chin pad seen from the front — it reads as a cartoon smile. Keep the muzzle the fur colour.
+- Body tall + slim (sx 0.78), front legs long + thin (tripod meme pose: paws on the seat), big haunches + long hind feet.
+- Close-ups INTO the animal ("nose on the lens"): hang the camera off the head (`headWorld + forward * dist`, dist ≥ 0.128 m at scale 1.08) instead of moving camera and animal separately — otherwise the camera ends up inside the body. Use a pure `pose(t)` function so the camera can be pinned to the head position at a fixed time (render workers are out of order). Heavy blur there: BokehPass aperture 0.12, maxblur 0.07 (0.02/0.03 was invisible).
