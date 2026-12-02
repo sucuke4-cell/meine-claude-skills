@@ -5,6 +5,10 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-02 – Deutsche Videos: gleiche Erzählerstimme, aber echtes Deutsch (Stimmen-Klon mit Chatterbox)**
+- Nutzer: Stimme „genauso wie die, die wir schon benutzen, nur auf Deutsch“ und „nicht amerikanisch“. Piper-Stimmen und Kokoro mit deutscher Lautschrift (klang amerikanisch) damit verworfen.
+- Folge: shared/german_voice.py (Chatterbox Multilingual, MIT, offline) klont den Erzähler aus voices/narrator_ref.wav. Kostenlos, aber langsam auf CPU (~10 min pro Satz neben einem Render). Offen: ja (welche der 3 Proben).
+
 **2026-12-01 – Drei neue Ideen (meta1, crew1, tome1): erst Pläne, dann bauen; bei crew1 kein (verstecktes) Schimpfwort**
 - Nutzer will 3 weitere Videos: Figuren wissen, dass sie in einer Story sind; deutsches Video über Straßen-Slang-Clique mit dem Wort „Känäken“ (= ein deutsches Schimpfwort mit versetzten Punkten), viel „amına koyayım“ und „Wallah“, Xatar „Alles oder Nix“; Black-Clover-inspirierte Story. human-speak für alle erlaubt.
 - Claude: baut kein (verstecktes) Schimpfwort gegen eine Herkunftsgruppe und kein Dauer-„amına koyayım“ (Beleidigung; TikTok drosselt/stummschaltet). Gleiche Idee ohne das: Held passt nicht in die Clique, macht alles nach, Witz über die Situation, Clique bleibt sympathisch, „Wallah“, „Digga“ usw. ja. Xatar-Song nicht in die Datei (Urheberrecht) – kann in der TikTok-App als Sound drauf; im Video freier Deutschrap-Beat. Deutsche Stimme: Piper TTS (Kokoro hat kein Deutsch). Offen: ja (Pläne, Humor).
