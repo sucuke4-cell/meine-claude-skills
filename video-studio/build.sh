@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Build one episode: voices -> mix -> EARLY word check -> smoke test + shot guard -> frames -> MP4 -> final checks.
-# Usage: ./build.sh episodes/part2 [--skip-frames | --preview]
+# Usage: ./build.sh episodes/part2 [--skip-frames | --preview]      RESUME=1 → keep finished frames, render only the missing ones
 #   --preview  10 fps draft (≈3× faster) → out/<ep>_preview.mp4, to look at timing and shots before the full render
 # Look: episodes/<ep>/look.json  {"use": "<name>"} loads looks/<name>.json (grade, caption colours …) — skill channel-look
 set -euo pipefail
@@ -21,7 +21,7 @@ ffmpeg -loglevel error -y -i "$EP/audio/mix.wav" -af loudnorm=I=-14:TP=-2.5:LRA=
 python3 shared/final_check.py "$EP" --wav || true   # EARLY: can every line be understood in the mix? (before the long render)
 if [ "$MODE" != "--skip-frames" ]; then node shared/glitch_check.mjs "$EP" 2>&1 | grep -v "404" | tail -25 || true; fi   # smoke test + shot guard
 FPS=30; OUT="out/$NAME.mp4"; [ "$MODE" = "--preview" ] && { FPS=10; OUT="out/${NAME}_preview.mp4"; }
-if [ "$MODE" != "--skip-frames" ]; then rm -rf "$EP/frames"; WORKERS=${WORKERS:-4} node shared/render.mjs "$EP" $FPS; fi
+if [ "$MODE" != "--skip-frames" ]; then [ -n "${RESUME:-}" ] || rm -rf "$EP/frames"; WORKERS=${WORKERS:-4} node shared/render.mjs "$EP" $FPS; fi   # RESUME=1 ./build.sh … keeps finished frames (after a crash/restart)
 # grade: look.json (channel-look) → GRADE env → default (lesson alive1+wolf1: dark stories came out flat + dull)
 LOOKGRADE=$(python3 -c "import json,os,sys;p='$EP/look.json';d=json.load(open(p)) if os.path.exists(p) else {};d={**json.load(open('looks/'+d['use']+'.json')),**d} if 'use' in d else d;print(d.get('grade',''))" 2>/dev/null || true)
 GRADE="${GRADE:-${LOOKGRADE:-eq=contrast=1.14:brightness=0.025:saturation=1.16}}"
