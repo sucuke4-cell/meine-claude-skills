@@ -20,7 +20,8 @@ Built 2026-12-02 for **spin1** (spin-bike dance meme the user sent: "mach das 1 
 2. librosa `beat_track` on the audio → BPM + first beat offset (spin1: 125 BPM, off 0.19). Put every accent ON `pump()` of that grid — the user adds the original sound in TikTok, so the beat grid must start at 0:00 like the original.
 3. Write the phase table + one pose per block (pelvis height/back, pitch, spine, head) and add beat accents on top (crouch: hips down + back on the beat; upright: hip thrust forward).
 4. Stills at one moment per block with `RAW` (effects off) first, then with the edit look. Watch the 8 fps sheet of the render against the reference sheet.
-5. Deliver silent (`-an`) + a `_sync_check.mp4` with the original audio (only for the user to check, never in the public repo).
+5. End the video where the reference FOOTAGE ends (spin1: 5.45 s) — after that the original has the TikTok outro (logo + jingle); a sound version made from the reference audio must be cut there too (`-t 5.45` + 0.2 s fade), user 2026-12-02.
+6. Deliver silent (`-an`) + a `_sync_check.mp4` with the original audio (only for the user to check, never in the public repo).
 
 ## Twerk / butt shake (spin1 v2 — user: "mit seinem Arsch wackeln, 1 zu 1")
 - Reference at 20 fps: in the crouch the hips pop back + up TWICE per beat and tip left/right every beat.

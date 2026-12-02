@@ -162,3 +162,4 @@
 - NEU: Skill **dance-rig** + shared/rig_kit.js (Skelett mit Knien/Ellbogen, 2-Knochen-IK: Füße auf Pedalen, Hände am Lenker; beat/pump/phases; spinBike). Szene episodes/spin1. Fehler unterwegs: alles weiß überstrahlt (Licht/Bloom/DOF zu stark), Oberkörper zu flach, Farbwechsel färbte Shirt pink → behoben, Lektionen im Skill.
 - FERTIG: spin1.mp4 (6 s, ohne Ton), Cover, Beschreibung → Branch videos; spin1_sync_check.mp4 nur an den Nutzer. Offen: Feedback.
 - 2026-12-02: Nutzer wollte Po-Wackeln 1:1 → twerk() + Pobacken mit Nachwackeln in rig_kit, Kamera mehr von hinten; spin1 v2 + Cover in videos, geschickt. code_guard prüft jetzt auch die geteilten Kits (Kommentar-Falle 3× heute).
+- 2026-12-02: Nutzer: TikTok-Abspann-Ton am Ende weg → spin1 auf 5,45 s gekürzt (Ende des Original-Bilds), Version mit Sound (Ton bis 5,45 s, ausgeblendet) + stumm geschickt; videos aktualisiert.
