@@ -19,7 +19,7 @@ const els = {};
 // 2026-12-02 (scam1 + meta1 lesson): an effect called only inside one scene stayed on screen for the rest of the video (its layer was
 // never hidden again). storyTools.begin() now calls window.__fxReset() every frame → every layer starts hidden; active effects re-show themselves.
 if (typeof window !== 'undefined') window.__fxReset = () => { for (const k in els) { const e = els[k]; if (e && e.style) e.style.display = 'none'; } };
-function layer(id, css = '') { let e = els[id]; if (!e) { e = document.createElement('div'); e.style.cssText = 'position:absolute;inset:0;pointer-events:none;z-index:8;overflow:hidden;' + css; document.body.appendChild(e); els[id] = e; } return e; }
+function layer(id, css = '') { let e = els[id]; if (!e) { e = document.createElement('div'); e.style.cssText = 'position:absolute;inset:0;pointer-events:none;z-index:8;overflow:hidden;' + css; document.body.appendChild(e); els[id] = e; } if (typeof window !== 'undefined') e.style.visibility = window.NOHUD ? 'hidden' : 'visible'; return e; }
 function canvasLayer(id) { let c = els[id]; if (!c) { c = document.createElement('canvas'); c.dataset.fx = 1; c.width = 1080; c.height = 1920; c.style.cssText = 'position:absolute;left:0;top:0;width:1080px;height:1920px;pointer-events:none;z-index:8;'; document.body.appendChild(c); els[id] = c; } return c; }
 let GL = null; export const useCanvas = c => { GL = c; };   // pass stage.renderer.domElement once (the 3D image the impact frame inverts)
 const glCanvas = () => GL || document.querySelector('canvas:not([data-fx])');
@@ -29,7 +29,7 @@ const FONT = "'Lilita','Inter',sans-serif";
 // shotcraft recipe C: crash-zoom stop → 3 frames: invert(1) grayscale(1) contrast(1.45) + 34 thick wedges + 22 thin needles
 // (new shape every frame, inner ends faded so the centre stays readable) + red/cyan fringe; frame 4 everything is gone.
 export function animeImpact(t, t0, o = {}) {
-  const c = canvasLayer('impact'); c.dataset.fx = 1; c.style.display = 'block';   // __fxReset hides it every frame const g = c.getContext('2d'), gl = glCanvas(); const k = (t - t0) / F;
+  const c = canvasLayer('impact'); c.dataset.fx = 1; c.style.display = 'block'; const g = c.getContext('2d'), gl = glCanvas(); const k = (t - t0) / F;
   const on = k >= 0 && k < (o.frames ?? 3); g.clearRect(0, 0, 1080, 1920);
   if (gl) gl.style.filter = on ? 'invert(1) grayscale(1) contrast(1.45)' : '';
   if (!on) return false;

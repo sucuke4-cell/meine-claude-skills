@@ -51,6 +51,7 @@ export function popWord(word, t0, t, hl) {
 // speech-bubble style stat meter that floats over a character's head ("♥ 100%", "⚡ 3%", "$ 1,000").
 // pos = {x,y} screen px (project the head with camera, see story-video-studio), show = 0..1 fade/scale.
 export function meter(id, icon, text, pos, show = 1, color = '#2bd46b') {
+  if (typeof window !== 'undefined' && window.NOHUD) show = 0;   // clean stills/covers (scam1 cover lesson: meters stayed on the cover)
   let m = el.meters[id];
   if (!m) { m = document.createElement('div'); m.className = 'hud meter'; m.innerHTML = '<span class="ico"></span><span class="val"></span>'; document.body.appendChild(m); el.meters[id] = m; }
   m.style.opacity = clamp(show); m.style.left = pos.x + 'px'; m.style.top = pos.y + 'px';

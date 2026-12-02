@@ -208,7 +208,9 @@ window.renderAt = function (t) {
   }
   if (!C) C = { cam: v3(0, 3, 10), look: v3(0, 1, -8), fov: 55, raw: true };
   ns.visible = !!night && !inside; if (ns.visible) ns.userData.update(t, camera); clouds.visible = !night;
-  if (window.COVER) { hideAll(); lo = { t, grain: 0.02, ca: 0.2 }; inside = true; mood = 'night'; night = 1; put(kit, KX0, KZ0, -0.6, 0); act(kit, 'scared', { armLx: -1.4, armLz: 0.5, armRx: -0.9 }, 0.1); hungryG.visible = true; grip(kit, hungryG, { hand: 'L', kind: 'palm', size: 0.9 }); HB.top.rotation.y = -0.9; HB.bot.rotation.y = 0.9; }
+  if (window.COVER) { hideAll(); lo = { t, grain: 0.02, ca: 0.2 }; inside = false; mood = 'golden'; night = 0; put(kit, -0.8, -4.0, 0.25, 0); act(kit, 'scared', { armLx: -1.6, elbowLx: -0.6, armRx: -0.4, bodyX: -0.15 }, 0.1); hungryG.visible = true; hungryG.position.copy(kit.position).add(v3(-0.75, 1.0, 0.55)); hungryG.rotation.set(0, 0.4, 0); hungryG.scale.setScalar(1.35); HB.top.rotation.y = -1.0; HB.bot.rotation.y = 1.0;
+    put(rowan, 0.9, -4.3, -0.3, 0); act(rowan, 'surprise', { armRx: -2.0, armLx: -2.0 }, 0.1); books[1].visible = true; books[1].position.copy(rowan.position).add(v3(0, 2.1, 0.4)); goldAura.visible = true; goldAura.position.copy(books[1].position).add(v3(0, -1.1, 0)); }
+  else hungryG.scale.setScalar(1);
   if (window.CAMOVR) C = window.CAMOVR(t, C, v3);
   lens.set(lo); const r = T.finish(t, C, { mood, inside, night, kin, kinT0: vs('question'), HL, shake, kinColors: ['#fff', '#fff', '#ffd24a', '#fff', '#fff'] }); cut.update(t); return r;
 };
