@@ -75,3 +75,10 @@ What makes it read as a HARE (not a rabbit, not a chocolate Easter bunny) — le
 - No white jaw/chin pad seen from the front — it reads as a cartoon smile. Keep the muzzle the fur colour.
 - Body tall + slim (sx 0.78), front legs long + thin (tripod meme pose: paws on the seat), big haunches + long hind feet.
 - Close-ups INTO the animal ("nose on the lens"): hang the camera off the head (`headWorld + forward * dist`, dist ≥ 0.128 m at scale 1.08) instead of moving camera and animal separately — otherwise the camera ends up inside the body. Use a pure `pose(t)` function so the camera can be pinned to the head position at a fixed time (render workers are out of order). Heavy blur there: BokehPass aperture 0.12, maxblur 0.07 (0.02/0.03 was invisible).
+
+## Talking animal with HUMAN LIPS (pigeon1 "Mommy" meme, 2026-12-02) — `shared/pigeon_kit.js`
+- `pigeon({ seed })` (front-facing chubby city pigeon, iridescent neck, wing bars, tan boots) + `pose({ open, wide, smile, lashes, blink, headTilt, headNod }, t)`; `g.userData.mouth` = lips anchor for screen overlays.
+- `lips({ scale, color })` is reusable on ANY animal: extruded cupid-bow upper + full lower lip, dark mouth, teeth, tongue; `set(open, wide, smile)`.
+- Lip-sync from the REFERENCE audio: faster-whisper word timestamps + librosa RMS at 30 fps (voice.json) → mouth open only inside words, `o/u` → rounder (wide −0.7), `e/i` → wider.
+- Lessons: lips must sit ON the face surface (head radius → z), not at the head/neck seam (v1 was half inside the neck sphere); warm key light + grade turn natural lip colours orange/red → use mauve-pink 0x9c5c68; eyelids as thin feather caps read as angry brows if thick; keep the last close-up wide enough for both eyes.
+- Screen overlays (captions word by word, hearts, glitter, pink flashes) are drawn on a 2D `<canvas id="fx">` ABOVE the WebGL canvas — render.mjs screenshots the whole page, so DOM overlays are in the frames and are simpler than 3D sprites.
