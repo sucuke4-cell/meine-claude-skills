@@ -10,6 +10,7 @@ do not sell/redistribute the track on its own. A YouTube Content-ID claim can st
 | pixabay_ikoliks_aj_comedy_638517.mp3 | Pixabay Music #638517 "comedy" | ikoliks_aj | 1:05 | light comedy bed — grandma scenes, silly beats |
 | pixabay_leberch_dreaming_of_sun_piano_614717.mp3 | Pixabay Music #614717 "Dreaming of Sun" (piano) | leberch | 2:20 | calm piano — sleep channel (sleep1: played with 45 s rain-only pauses between repeats) |
 | pixabay_juliush_fireplace_piano_10454.mp3 | Pixabay #10454 "crackling fireplace and soft piano music" | juliush | 4:55 | SOURCE for real fireplace crackle: piano removed with HPSS → music/sfx/fireplace_clean_from_juliush_10454.wav (not in git, rebuild with the command in sleep-loop-studio) |
+| pixabay_turning_pages_rain_on_window_595238.mp3 | Pixabay #595238 "rain on window" | turning_pages | 0:53 | SOURCE for real rain: background music removed (HPSS + tonal-peak clipping) → music/sfx/rain_clean.wav (not in git); music was louder than the rain, a little residue possible |
 
 Added 2026-12-01 (user upload). Use via `music_track(name, dur, start)` in make_audio.py (shared/foley.py).
 
