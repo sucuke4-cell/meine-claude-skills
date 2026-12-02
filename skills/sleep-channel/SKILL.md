@@ -15,6 +15,7 @@ Source: tutorial video the user sent as 12 screen recordings on 2026-12-02 („S
 - Name: **Cozy Nights Ambience**. Umbrella channel = "fall asleep cozy", NOT one niche: rain + fireplace, cozy jazz café, fantasy worlds, snow cabin, thunderstorm, library … all allowed.
 - Order: first 5–8 videos rain + fireplace (so YouTube learns the audience), then add the other niches step by step. One playlist per niche; same cover style + font on every video so the channel is recognisable (skill channel-look).
 - Video length 1.5 h (user wish). Free path (own three.js scenes), no Higgsfield.
+- Branding (2026-12-02): `video-studio/shared/sleep_brand.py <still> out/brand` → channel_avatar.png (800×800, cream crescent moon on night blue + firelight + rain) and channel_banner.jpg (2560×1440, title + niches inside the 1546×423 safe area; banner_preview_safe.jpg shows the box). Same moon + Inter Display + amber as the covers.
 - First video: sleep1 (rainy A-frame attic, fireplace, sleeping cat, piano "Dreaming of Sun" by leberch with rain-only pauses).
 
 ## 1. Niche: the 3-signal rule (never pick by search volume alone)
