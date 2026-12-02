@@ -221,7 +221,7 @@ window.renderAt = function (t) {
     case 10: { // HOUR TWO: the chai seller pours chai for Raju — Mabel pours tea at the same moment → "Cheers, Steve." … "Cheers."
       const ch = vs('chai');
       if (t < vs('cheers') - 0.08) { rajuAtDesk(t, 'flat', { armLx: -0.4 }); stevesWork(t); put(chaiwala, RD.x - 1.15, RD.z + 1.05, Math.PI / 2 + 0.7, 0); act(chaiwala, 'beam', mix(bodyLife(t, 7), talkBeats(t, VO.chai), { armRx: -1.3, elbowRx: -0.6, armLx: -0.9, elbowLx: -1.2 }), 0.6);
-        cupC.visible = true; grip(chaiwala, cupC, { hand: 'L', kind: 'palm', size: 0.8 }); { const h = headP(raju); C = { cam: v3(h.x - 0.7, h.y + 0.25, h.z - 2.3), look: h.clone().add(v3(-0.45, -0.25, 0)), fov: 46, raw: true }; } STICK('h2', '⏱ HOUR 2', vs('hour2') + 0.05, { color: '#ffd24a', size: 90 }); }
+        cupC.visible = true; grip(chaiwala, cupC, { hand: 'L', kind: 'palm', size: 0.8 }); { const h = headP(raju); C = { cam: v3(h.x - 0.6, h.y + 0.45, h.z - 2.9), look: h.clone().add(v3(-0.6, -0.1, 0.1)), fov: 52, raw: true }; } STICK('h2', '⏱ HOUR 2', vs('hour2') + 0.05, { color: '#ffd24a', size: 90 }); }
       else if (t < vs('cheers2') - 0.08) { mabelSits(t, 'beam', { armLx: -1.5, elbowLx: -1.0 }); parrotAt(t); cupC.visible = true; grip(mabel, cupC, { hand: 'L', kind: 'palm', size: 0.8 }); C = camFront(mabel, { dir: 0.2, fov: 38, pad: 1.5, down: 1.8 }); lo.focusOn = headP(mabel); }
       else { rajuAtDesk(t, 'beam', { armLx: -1.5, elbowLx: -1.0, armRx: -0.3, elbowRx: 0 }); cupC.visible = true; grip(raju, cupC, { hand: 'L', kind: 'palm', size: 0.8 }); C = rajuCam({ dir: 0.1, fov: 34, pad: 1.45 }); lo.focusOn = headP(raju); }
       break; }
