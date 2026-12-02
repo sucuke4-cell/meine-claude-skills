@@ -11,6 +11,12 @@ Source: tutorial video the user sent as 12 screen recordings on 2026-12-02 („S
 - People press play, turn off the light and let it run all night → huge average view duration (AVD) and watch hours. Example the creator shows: "Soothing Relaxation", one video 540 M views; an 803K-view video with only 10 min average view ≈ 130,000 watch hours — **32× the 4,000 h needed for the YouTube Partner Program** (plus 1,000 subscribers).
 - RPM claim in the video: ≥ $1.50 per 1,000 views. Treat "$250/day" as marketing; a new channel earns nothing until it is in the Partner Program.
 
+## 0. The user's channel (decided 2026-12-02)
+- Name: **Cozy Nights Ambience**. Umbrella channel = "fall asleep cozy", NOT one niche: rain + fireplace, cozy jazz café, fantasy worlds, snow cabin, thunderstorm, library … all allowed.
+- Order: first 5–8 videos rain + fireplace (so YouTube learns the audience), then add the other niches step by step. One playlist per niche; same cover style + font on every video so the channel is recognisable (skill channel-look).
+- Video length 1.5 h (user wish). Free path (own three.js scenes), no Higgsfield.
+- First video: sleep1 (rainy A-frame attic, fireplace, sleeping cat, piano "Dreaming of Sun" by leberch with rain-only pauses).
+
 ## 1. Niche: the 3-signal rule (never pick by search volume alone)
 Need ALL three: **high monthly searches + low competition (score ≲ 40/100) + positive growth**.
 | Keyword (creator's data, Nov 2026) | Searches/mo | Competition | Verdict |
@@ -24,7 +30,7 @@ Need ALL three: **high monthly searches + low competition (score ≲ 40/100) + p
 | **cozy jazz** | 514 K | 24.8 | ✅ +30 % (ex: Tiny Café Jazz, 1.1 M views on one video) |
 | **rain + fireplace** ("rain on window" 338 K alone) | — | — | ✅ evergreen; fireplace +26 %, fireplace ambience +31 % |
 - **Seasonality:** autumn/winter = peak for cozy content (fireplace, cozy jazz, Halloween café: "Rainy Halloween Coffeehouse Jazz" 478 K views in < 1 month, channel started in August). Plan topics 2–4 weeks before the season (Christmas, snow, spring rain, summer night).
-- Pick ONE niche per channel so viewers + the algorithm know what the channel is (skill channel-look for the look file).
+- Pick ONE niche per channel so viewers + the algorithm know what the channel is (skill channel-look for the look file) — or, like the user's channel, an umbrella theme that starts with one niche and widens later (see 0.).
 - Research tool in the video is paid; free alternatives: YouTube search suggestions, Google Trends, looking at view counts/upload dates of the top 20 videos for a keyword.
 
 ## 2. Packaging

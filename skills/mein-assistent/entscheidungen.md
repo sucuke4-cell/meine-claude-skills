@@ -5,6 +5,10 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-02 – Schlaf-Kanal: Name „Cozy Nights Ambience“, Dach-Kanal für alle Nischen, kostenlos, 1,5 h**
+- Nutzer: kostenlose Variante (eigener 3D-Code, kein Higgsfield), Nische Regen + Kamin, Videos 1,5 h, Lieferung über Google Drive. Dann: lieber ein Kanal für alle Nischen → Claude-Vorschlag: Dach „gemütlich einschlafen“, erst 5–8 Videos Regen + Kamin, dann Jazz/Fantasy usw. dazu, Playlist pro Nische. Name gewählt: Nr. 3 „Cozy Nights Ambience“.
+- Offen: nein (Google Drive muss der Nutzer unter claude.ai/customize/connectors verbinden, dann neue Sitzung).
+
 **2026-12-02 – Neuer Kanal mit Schlaf-Videos: Skills gebaut, Musik nicht aus Code**
 - Nutzer will einen Schlaf-Video-Kanal nach dem Tutorial von Sanji Nai-Chien. Claude hat daraus die Skills sleep-channel + sleep-loop-studio gebaut.
 - Claude-Regeln darin: Klavier/Jazz = echte freie Tracks (nicht Code, wie im Tutorial empfohlen) wegen Nutzer-Regel vom 2026-12-01; jedes Video neue Szene (YouTube-Regel gegen massenhaft gleiche KI-Videos); Higgsfield nur nach OK wegen Kosten.
