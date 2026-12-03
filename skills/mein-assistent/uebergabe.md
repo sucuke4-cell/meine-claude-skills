@@ -174,3 +174,10 @@
 - Nutzer wählte 4 Story-Ideen: (1) Haustiere sprechen an Heiligabend, (2) Geschenke zeigen die Liebe, (3) eine Minute Gedanken hörbar, (4) Schneemänner werden nachts lebendig. Details: video-studio/ideas/batch-2026-12-03.md.
 - Humor-Frage für alle 4 noch OFFEN → in der neuen Sitzung zuerst fragen, dann Pläne zeigen, dann bauen.
 - Noch offenes Feedback: hare1, spin1 (v2 + gekürzt), pigeon1, Schlaf-Video 1 v3, Kanal-Logo/Banner.
+
+## 2026-12-03 — Neue Sitzung: Weihnachts-Batch (4 Story-Videos) — Pläne fertig, warten auf OK
+- Repo mit Schreibrechten angehängt, Test-Push (dry-run) ok. Memory, uebergabe.md, entscheidungen.md, ideas/batch-2026-12-03.md gelesen.
+- Humor gewählt: 1 Pets viel · 2 Gifts nein · 3 Thoughts viel · 4 Snowmen ein bisschen.
+- Pläne geschrieben (neue Städte + Figuren, Namen gegen alte Videos geprüft): episodes/pets1 (Bellmere, Toby + alter Hund Barnaby), gifts1 (Lanternby, Sadie + Preston), thoughts1 (Quillford, Dev + Otis), snow1 (Frostbury, Gus + schiefer Schneemann Wobbles) — je PLAN.md.
+- Musik: nur echte Tracks aus video-studio/music (Comedy, Dreaming of Sun, Fireplace piano). Echter Weihnachts-Track fehlt (optional: Nutzer lädt einen bei Pixabay).
+- Nutzer schläft ein paar Stunden. Bauen ERST nach seinem OK zu den Plänen. Danach Reihenfolge 1 → 2 → 3 → 4, Kontrollbilder vor jedem Komplett-Rendern, Lieferung in Branch videos (vorher git ls-remote origin videos + Fetch mit explizitem Refspec), jedes Video im Chat schicken.

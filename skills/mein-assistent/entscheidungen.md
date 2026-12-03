@@ -5,6 +5,10 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-03 – Weihnachts-Batch: Humor pro Video + Pläne (pets1, gifts1, thoughts1, snow1)**
+- Nutzer: Humor 1 viel, 2 nein, 3 viel, 4 ein bisschen. Englisch, kein Serien-Badge, neue Städte/Figuren, echte Musik-Tracks, Kontrollbilder vor dem Rendern, alte Videos nie neu rendern.
+- Claude: Städte Bellmere / Lanternby / Quillford / Frostbury; Tiere sprechen mit lips() (pigeon_kit), Schneemänner bewegen sich mit dance-rig. Bauen erst nach OK. Offen: ja (Plan-Freigabe).
+
 **2026-12-03 – Nächster Story-Batch: 4 Weihnachts-/Winter-Ideen, in neuer Sitzung bauen**
 - Nutzer: „dann 1, 2, 3 … und 4d“, alles in einer neuen Sitzung. Ideen in video-studio/ideas/batch-2026-12-03.md. Humor offen (zuerst fragen). Offen: ja.
 
