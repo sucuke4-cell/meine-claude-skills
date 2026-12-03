@@ -169,3 +169,8 @@
 - Analyse: Wortzeiten (faster-whisper) + Lautstärke pro Bild → Lippen bewegen sich zum echten Gesang; Herz alle 5 s (1,25/6,25/…), rosa Blitz danach (3,2/8,2/…), Kamera rückt näher. Werbung + Abspann NICHT übernommen, Video endet bei 30,0 s.
 - NEU: shared/pigeon_kit.js (Taube + wiederverwendbare Menschenlippen lips()), Effekte als 2D-Canvas über dem 3D-Bild; Lektionen in creature-craft. Kommentar-Falle zum 4. Mal → Hook hat sie diesmal sofort gemeldet.
 - FERTIG: pigeon1.mp4 (30 s, stumm) + Cover + Beschreibung → Branch videos; pigeon1_sync_check.mp4 nur an den Nutzer. Offen: Feedback.
+
+## 2026-12-03 — Nächster Batch gewählt (für eine NEUE Sitzung)
+- Nutzer wählte 4 Story-Ideen: (1) Haustiere sprechen an Heiligabend, (2) Geschenke zeigen die Liebe, (3) eine Minute Gedanken hörbar, (4) Schneemänner werden nachts lebendig. Details: video-studio/ideas/batch-2026-12-03.md.
+- Humor-Frage für alle 4 noch OFFEN → in der neuen Sitzung zuerst fragen, dann Pläne zeigen, dann bauen.
+- Noch offenes Feedback: hare1, spin1 (v2 + gekürzt), pigeon1, Schlaf-Video 1 v3, Kanal-Logo/Banner.

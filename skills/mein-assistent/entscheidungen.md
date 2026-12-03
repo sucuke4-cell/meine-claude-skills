@@ -5,6 +5,9 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-03 – Nächster Story-Batch: 4 Weihnachts-/Winter-Ideen, in neuer Sitzung bauen**
+- Nutzer: „dann 1, 2, 3 … und 4d“, alles in einer neuen Sitzung. Ideen in video-studio/ideas/batch-2026-12-03.md. Humor offen (zuerst fragen). Offen: ja.
+
 **2026-12-02 – Meme-Nachbau spin1 (Spinning-Rad-Tanz) + neuer Bewegungs-Skill dance-rig**
 - Nutzer: „mach das 1 zu 1 … ohne Sound … versuch einen neuen Skill für die Movements“. Folge: eigenes Skelett mit Gelenken + IK (rig_kit.js) statt Block-Figuren für Tanz/Sport-Memes; stumme Datei + Kontroll-Version; Sound ab 0:00 in TikTok. Offen: ja (Feedback).
 
