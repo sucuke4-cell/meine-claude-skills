@@ -23,3 +23,7 @@ put(hero, 2400 + R.anchors.table.x, R.anchors.table.z, 0);
 - Best framing for the reveal: behind the people, slightly to the side, so the camera sees the backs of the real people AND their faces in the glass. A missing face then reads at once. A red "?" sticker at the mirrored spot (x mirrored across the glass plane) makes it unmissable.
 - **Seats face +z → the camera must stand IN FRONT of a row** (between that row's cushion and the next row's backrest), otherwise every shot shows the back of a seat. In a cabin/cinema/bus with rows, check this first in every interior shot.
 - Separate interior sets far away (`IN = v3(3000, 0, 0)`) keep the exterior world out of frame. Close every corner without coplanar faces (end walls 0.24 narrower than the room, frame bars 0.01 thinner than the posts); glitch_check catches the rest.
+
+## Kids + room_kit furniture (gifts1 / pets1, 2026-12-03)
+- room_kit tables/chairs are scaled for ADULT avatars (kitchen table top ≈ 1.25 m). A kid (scale ≈ 0.3) sitting there disappears behind the table, and a coffee table in the middle of 'living' blocks every low shot.
+- Hide them by position (`room.group.children` with x/z of the table/chairs) and give kids a low stool / the rug / a window seat; adults an armchair. Check the first still of every sitting kid.

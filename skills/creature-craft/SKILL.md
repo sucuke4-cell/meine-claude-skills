@@ -82,3 +82,11 @@ What makes it read as a HARE (not a rabbit, not a chocolate Easter bunny) — le
 - Lip-sync from the REFERENCE audio: faster-whisper word timestamps + librosa RMS at 30 fps (voice.json) → mouth open only inside words, `o/u` → rounder (wide −0.7), `e/i` → wider.
 - Lessons: lips must sit ON the face surface (head radius → z), not at the head/neck seam (v1 was half inside the neck sphere); warm key light + grade turn natural lip colours orange/red → use mauve-pink 0x9c5c68; eyelids as thin feather caps read as angry brows if thick; keep the last close-up wide enough for both eyes.
 - Screen overlays (captions word by word, hearts, glitter, pink flashes) are drawn on a 2D `<canvas id="fx">` ABOVE the WebGL canvas — render.mjs screenshots the whole page, so DOM overlays are in the frames and are simpler than 3D sprites.
+
+## Talking PETS for stories (pets1 "Pets Can Talk… on Christmas Eve", 2026-12-03) — `shared/pet_kit.js`
+- `talkingDog({ old, cat, fat, color, collar })`, `talkingParrot()`, `talkingFish()` (in a glass bowl), `talkingHamster()` (in its wheel): block-style pets (user rule) + human lips + a face that acts.
+  Every frame: `pet.userData.pose(t, { mode: 'sit'|'stand'|'lie'|'trot', open, wide, smile, sad, angry, sleepy, blink, headX/Y/Z, wag, flap, run })`.
+- Lips from the real voice: `visMouth(stage.visemes, VO, ['key1','key2'], t)` → `{ open, wide }` (visemes.json from build.sh) — spread it into pose().
+- Sad brows = INNER ends UP. With the sign flipped the old dog looked angry in every goodbye shot — check brows on the first stills.
+- Close-ups of pets: do NOT use frameOn on a tiny face (it pads the box to ~1 m → the pet comes out small in a wide shot). Use an explicit camera on `pet.userData.mouthP()` (pets1 `petCam`: distance ≈ 2.4–2.6 × pet scale, look a bit above the lips).
+- Dark-coated dogs at night: coat ≥ 0x6a5a52 or they turn into a black hole next to bright snow.

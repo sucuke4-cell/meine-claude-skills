@@ -64,8 +64,8 @@ const tower = new THREE.Group(); tower.position.set(0, 0, -40); scene.add(tower)
   const faceT = txt(512, 512, (c, W, H) => { c.fillStyle = '#fff6dc'; c.beginPath(); c.arc(W / 2, H / 2, 240, 0, 7); c.fill(); c.lineWidth = 18; c.strokeStyle = '#3a2a1a'; c.stroke(); c.fillStyle = '#3a2a1a'; c.font = 'bold 54px Georgia'; c.textAlign = 'center'; c.textBaseline = 'middle';
     for (let i = 1; i <= 12; i++) { const a = i / 12 * Math.PI * 2; c.fillText(['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'][i - 1], W / 2 + Math.sin(a) * 190, H / 2 - Math.cos(a) * 190); } c.font = 'bold 40px Georgia'; c.fillStyle = '#c0302a'; c.fillText('PET HOUR', W / 2, H / 2 + 95); });
   const face = new THREE.Mesh(new THREE.CircleGeometry(2.1, 48), new THREE.MeshStandardMaterial({ map: faceT, emissive: 0xffe8b0, emissiveMap: faceT, emissiveIntensity: 0.55 })); face.position.set(0, 16, 2.52); tower.add(face); }
-const hand = (len, w, c) => { const g = new THREE.Group(); const m = new THREE.Mesh(new THREE.BoxGeometry(w, len, 0.06), mat(c)); m.position.y = len / 2; g.add(m); g.position.set(0, 16, 2.6); tower.add(g); return g; };
-const hourH = hand(1.2, 0.18, 0x2a1a10), minH = hand(1.8, 0.12, 0x2a1a10);
+const hand = (len, w, c, z = 2.6) => { const g = new THREE.Group(); const m = new THREE.Mesh(new THREE.BoxGeometry(w, len, 0.06), mat(c)); m.position.y = len / 2; g.add(m); g.position.set(0, 16, z); tower.add(g); return g; };
+const hourH = hand(1.2, 0.18, 0x2a1a10, 2.6), minH = hand(1.8, 0.12, 0x2a1a10, 2.68);   // different z: at midnight they overlap (z-fighting)
 const snow = fallField(2600, 70, 26, 0xffffff, 0.14, 1.1); snow.position.set(0, 0, -10);
 const glitter = motes(160, { x0: -14, x1: 14, y0: 0.3, y1: 4, z0: -16, z1: 4 }, 0xdfefff, 0.05, 4); scene.add(glitter);
 const chimneys = houses.map(h => smoke(h.localToWorld(v3(-3, 6.6, -1.5)), { height: 5 })); chimneys.forEach(s => scene.add(s));
