@@ -218,7 +218,8 @@ function addCape(body, c) { const m = M(c, { roughness: 0.85, side: THREE.Double
   const clasp = new THREE.Mesh(new THREE.SphereGeometry(0.1, 10, 8), GOLD()); clasp.position.set(0, 1.95, 0.56); body.add(clasp); }
 function addHat(head, o) {
   const k = o.hat; if (!k) return; const c = o.hatColor ?? 0x222222;
-  if (k === 'chef') { // baker's toque (dragon1): band + puffy top; head.userData.hatMat lets a scene char it (sneeze gag)
+  // baker's toque (dragon1): band + puffy top; head.userData.hatMat lets a scene char it (sneeze gag)
+  if (k === 'chef') {
     const m = M(c === 0x222222 ? 0xf8f6f0 : c, { roughness: 0.85 }); head.userData.hatMat = m; const band = new THREE.Mesh(new THREE.CylinderGeometry(0.7, 0.68, 0.42, 32), m); band.position.y = 0.8; head.add(band);
     const puff = new THREE.Group(); puff.position.y = 1.32; head.add(puff); const c0 = new THREE.Mesh(new THREE.SphereGeometry(0.5, 20, 14), m); c0.position.y = 0.1; puff.add(c0);
     for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2, b = new THREE.Mesh(new THREE.SphereGeometry(0.38, 16, 12), m); b.position.set(Math.cos(a) * 0.42, -0.02, Math.sin(a) * 0.42); puff.add(b); }

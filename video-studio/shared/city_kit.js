@@ -48,15 +48,16 @@ function blockTex(style, seed, roadFrac = 0.12) {
  * returns { group, update(t), setNight(k) }
  */
 export function makeWorld(o = {}) {
-  const S = STYLES[o.style || 'town'], seed = o.seed ?? 1, r = rng(seed);
+  // o.snow (pets1, 2026-12-03): winter town — white ground + far plane, snow on the roofs, snowy tree crowns, white hills
+  const S0 = STYLES[o.style || 'town'], S = o.snow ? { ...S0, roof: [0xf2f5fa, 0xe6ecf4, 0xdde5ef] } : S0, seed = o.seed ?? 1, r = rng(seed);
   const C = o.center || new THREE.Vector3(), R = o.radius ?? 160, B = o.block ?? 26, ST = o.street ?? 8, cell = B + ST;
   const clear = o.clear || [{ x: C.x, z: C.z, r: 30 }];
   const g = new THREE.Group(); g.name = 'world';
   // ground with the street grid (one texture = one cell, repeated)
   let n = Math.ceil(R * 2 / cell) + 2; n += n % 2; const gt = blockTex(o.style || 'town', seed, (ST / 2) / cell); gt.wrapS = gt.wrapT = THREE.RepeatWrapping; gt.repeat.set(n, n);
-  const ground = new THREE.Mesh(new THREE.PlaneGeometry(n * cell, n * cell), new THREE.MeshStandardMaterial({ map: gt, roughness: 0.92 }));
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(n * cell, n * cell), new THREE.MeshStandardMaterial({ map: gt, roughness: 0.92, color: o.snow ? 0xdfe7f2 : 0xffffff }));
   ground.rotation.x = -Math.PI / 2; ground.position.set(C.x - ST / 2 + cell / 2 - cell / 2 + ST / 2, -0.03, C.z); ground.receiveShadow = true; g.add(ground);
-  const far = new THREE.Mesh(new THREE.CircleGeometry(R * 6, 48), new THREE.MeshStandardMaterial({ color: o.style === 'city' ? 0x8a8a84 : 0x6a9a4a, roughness: 1 }));
+  const far = new THREE.Mesh(new THREE.CircleGeometry(R * 6, 48), new THREE.MeshStandardMaterial({ color: o.snow ? 0xeaf0f8 : o.style === 'city' ? 0x8a8a84 : 0x6a9a4a, roughness: 1 }));
   far.rotation.x = -Math.PI / 2; far.position.set(C.x, -0.06, C.z); g.add(far);
   // building lots: 2–6 houses per block, along the block edges
   const lots = [];
@@ -105,7 +106,7 @@ export function makeWorld(o = {}) {
     const ok = spots.filter(([x, z]) => !inClear(x, z, 2));
     const trunk = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.22, 0.3, 1, 6).translate(0, 0.5, 0), new THREE.MeshStandardMaterial({ color: 0x6a4a30, roughness: 1 }), ok.length);
     const crown = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 1), new THREE.MeshStandardMaterial({ roughness: 0.9, flatShading: true }), ok.length); trunk.castShadow = crown.castShadow = true;
-    const greens = [0x3a8a44, 0x4a9a4a, 0x2e7a3a, 0x5aa84a];
+    const greens = o.snow ? [0xe8eef6, 0xcfdccf, 0xdfe8f0, 0xb8ccbc] : [0x3a8a44, 0x4a9a4a, 0x2e7a3a, 0x5aa84a];
     ok.forEach(([x, z, s], i) => { dummy.rotation.set(0, r() * 6, 0); dummy.position.set(x, 0, z); dummy.scale.set(s, 2.6 * s, s); dummy.updateMatrix(); trunk.setMatrixAt(i, dummy.matrix); dummy.position.set(x, 3.2 * s, z); dummy.scale.set(2.0 * s, 2.2 * s, 2.0 * s); dummy.updateMatrix(); crown.setMatrixAt(i, dummy.matrix); crown.setColorAt(i, col.setHex(greens[i % 4])); });
     g.add(trunk, crown); g.userData.crown = crown;
   }
@@ -120,7 +121,7 @@ export function makeWorld(o = {}) {
   // horizon hills / mountains
   if (o.hills !== false) {
     const cnt = 26, mesh = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 16, 10), new THREE.MeshStandardMaterial({ roughness: 1, flatShading: true }), cnt);
-    for (let i = 0; i < cnt; i++) { const a = (i / cnt) * Math.PI * 2, rr = R * (2.3 + r() * 0.6); dummy.position.set(C.x + Math.cos(a) * rr, -R * 0.05, C.z + Math.sin(a) * rr); dummy.rotation.set(0, r() * 6, 0); dummy.scale.set(R * (0.5 + r() * 0.4), R * (0.18 + r() * 0.25), R * (0.4 + r() * 0.3)); dummy.updateMatrix(); mesh.setMatrixAt(i, dummy.matrix); mesh.setColorAt(i, col.setHex([0x7aa070, 0x8ab080, 0x6a9068, 0x9ab4a0][i % 4])); }
+    for (let i = 0; i < cnt; i++) { const a = (i / cnt) * Math.PI * 2, rr = R * (2.3 + r() * 0.6); dummy.position.set(C.x + Math.cos(a) * rr, -R * 0.05, C.z + Math.sin(a) * rr); dummy.rotation.set(0, r() * 6, 0); dummy.scale.set(R * (0.5 + r() * 0.4), R * (0.18 + r() * 0.25), R * (0.4 + r() * 0.3)); dummy.updateMatrix(); mesh.setMatrixAt(i, dummy.matrix); mesh.setColorAt(i, col.setHex((o.snow ? [0xdfe6ee, 0xe8eef4, 0xcfd8e2, 0xf0f4f8] : [0x7aa070, 0x8ab080, 0x6a9068, 0x9ab4a0])[i % 4])); }
     g.add(mesh);
   }
   g.userData.lots = lots;

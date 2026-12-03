@@ -1,0 +1,1433 @@
+{
+ "scenes": [
+  {
+   "id": 1,
+   "start": 0.0,
+   "end": 4.51
+  },
+  {
+   "id": 2,
+   "start": 4.51,
+   "end": 8.155
+  },
+  {
+   "id": 3,
+   "start": 8.155,
+   "end": 12.698
+  },
+  {
+   "id": 4,
+   "start": 12.698,
+   "end": 16.031
+  },
+  {
+   "id": 5,
+   "start": 16.031,
+   "end": 23.359
+  },
+  {
+   "id": 6,
+   "start": 23.359,
+   "end": 27.573
+  },
+  {
+   "id": 7,
+   "start": 27.573,
+   "end": 32.648
+  },
+  {
+   "id": 8,
+   "start": 32.648,
+   "end": 35.702
+  },
+  {
+   "id": 9,
+   "start": 35.702,
+   "end": 39.431
+  },
+  {
+   "id": 10,
+   "start": 39.431,
+   "end": 43.405
+  },
+  {
+   "id": 11,
+   "start": 43.405,
+   "end": 50.615
+  },
+  {
+   "id": 12,
+   "start": 50.615,
+   "end": 60.77
+  },
+  {
+   "id": 13,
+   "start": 60.77,
+   "end": 65.507
+  },
+  {
+   "id": 14,
+   "start": 65.507,
+   "end": 73.88
+  }
+ ],
+ "captions": [
+  {
+   "text": "Finally.",
+   "start": 0.05,
+   "end": 0.724,
+   "spk": "R"
+  },
+  {
+   "text": "In",
+   "start": 0.974,
+   "end": 1.132,
+   "spk": "N"
+  },
+  {
+   "text": "Bellmere,",
+   "start": 1.132,
+   "end": 1.566,
+   "spk": "N"
+  },
+  {
+   "text": "pets",
+   "start": 1.566,
+   "end": 1.803,
+   "spk": "N"
+  },
+  {
+   "text": "can",
+   "start": 1.803,
+   "end": 2.0,
+   "spk": "N"
+  },
+  {
+   "text": "talk.",
+   "start": 2.0,
+   "end": 2.276,
+   "spk": "N"
+  },
+  {
+   "text": "But",
+   "start": 2.276,
+   "end": 2.474,
+   "spk": "N"
+  },
+  {
+   "text": "only",
+   "start": 2.474,
+   "end": 2.71,
+   "spk": "N"
+  },
+  {
+   "text": "for",
+   "start": 2.71,
+   "end": 2.908,
+   "spk": "N"
+  },
+  {
+   "text": "one",
+   "start": 2.908,
+   "end": 3.105,
+   "spk": "N"
+  },
+  {
+   "text": "hour.",
+   "start": 3.105,
+   "end": 3.381,
+   "spk": "N"
+  },
+  {
+   "text": "On",
+   "start": 3.381,
+   "end": 3.539,
+   "spk": "N"
+  },
+  {
+   "text": "Christmas",
+   "start": 3.539,
+   "end": 3.973,
+   "spk": "N"
+  },
+  {
+   "text": "Eve.",
+   "start": 3.973,
+   "end": 4.209,
+   "spk": "N"
+  },
+  {
+   "text": "The",
+   "start": 4.609,
+   "end": 4.799,
+   "spk": "N"
+  },
+  {
+   "text": "whole",
+   "start": 4.799,
+   "end": 5.064,
+   "spk": "N"
+  },
+  {
+   "text": "town",
+   "start": 5.064,
+   "end": 5.292,
+   "spk": "N"
+  },
+  {
+   "text": "waits",
+   "start": 5.292,
+   "end": 5.557,
+   "spk": "N"
+  },
+  {
+   "text": "all",
+   "start": 5.557,
+   "end": 5.746,
+   "spk": "N"
+  },
+  {
+   "text": "year",
+   "start": 5.746,
+   "end": 5.974,
+   "spk": "N"
+  },
+  {
+   "text": "for",
+   "start": 5.974,
+   "end": 6.163,
+   "spk": "N"
+  },
+  {
+   "text": "it.",
+   "start": 6.163,
+   "end": 6.353,
+   "spk": "N"
+  },
+  {
+   "text": "People",
+   "start": 6.353,
+   "end": 6.656,
+   "spk": "N"
+  },
+  {
+   "text": "practise",
+   "start": 6.656,
+   "end": 7.035,
+   "spk": "N"
+  },
+  {
+   "text": "their",
+   "start": 7.035,
+   "end": 7.3,
+   "spk": "N"
+  },
+  {
+   "text": "questions.",
+   "start": 7.3,
+   "end": 7.755,
+   "spk": "N"
+  },
+  {
+   "text": "And",
+   "start": 8.255,
+   "end": 8.459,
+   "spk": "N"
+  },
+  {
+   "text": "nobody",
+   "start": 8.459,
+   "end": 8.785,
+   "spk": "N"
+  },
+  {
+   "text": "waited",
+   "start": 8.785,
+   "end": 9.111,
+   "spk": "N"
+  },
+  {
+   "text": "harder",
+   "start": 9.111,
+   "end": 9.437,
+   "spk": "N"
+  },
+  {
+   "text": "than",
+   "start": 9.437,
+   "end": 9.681,
+   "spk": "N"
+  },
+  {
+   "text": "Toby.",
+   "start": 9.681,
+   "end": 9.967,
+   "spk": "N"
+  },
+  {
+   "text": "Barnaby's",
+   "start": 10.167,
+   "end": 10.505,
+   "spk": "T"
+  },
+  {
+   "text": "gonna",
+   "start": 10.505,
+   "end": 10.721,
+   "spk": "T"
+  },
+  {
+   "text": "say",
+   "start": 10.721,
+   "end": 10.875,
+   "spk": "T"
+  },
+  {
+   "text": "something",
+   "start": 10.875,
+   "end": 11.213,
+   "spk": "T"
+  },
+  {
+   "text": "SO",
+   "start": 11.213,
+   "end": 11.336,
+   "spk": "T"
+  },
+  {
+   "text": "funny.",
+   "start": 11.336,
+   "end": 11.582,
+   "spk": "T"
+  },
+  {
+   "text": "I",
+   "start": 11.582,
+   "end": 11.675,
+   "spk": "T"
+  },
+  {
+   "text": "just",
+   "start": 11.675,
+   "end": 11.859,
+   "spk": "T"
+  },
+  {
+   "text": "know",
+   "start": 11.859,
+   "end": 12.044,
+   "spk": "T"
+  },
+  {
+   "text": "it.",
+   "start": 12.044,
+   "end": 12.198,
+   "spk": "T"
+  },
+  {
+   "text": "Eleven",
+   "start": 12.798,
+   "end": 13.164,
+   "spk": "N"
+  },
+  {
+   "text": "fifty-nine.",
+   "start": 13.164,
+   "end": 13.76,
+   "spk": "N"
+  },
+  {
+   "text": "Then\u2026",
+   "start": 13.76,
+   "end": 14.081,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 14.081,
+   "end": 14.31,
+   "spk": "N"
+  },
+  {
+   "text": "bell.",
+   "start": 14.31,
+   "end": 14.631,
+   "spk": "N"
+  },
+  {
+   "text": "This",
+   "start": 16.131,
+   "end": 16.493,
+   "spk": "D"
+  },
+  {
+   "text": "food",
+   "start": 16.493,
+   "end": 16.855,
+   "spk": "D"
+  },
+  {
+   "text": "is",
+   "start": 16.855,
+   "end": 17.096,
+   "spk": "D"
+  },
+  {
+   "text": "an",
+   "start": 17.096,
+   "end": 17.337,
+   "spk": "D"
+  },
+  {
+   "text": "insult.",
+   "start": 17.337,
+   "end": 17.88,
+   "spk": "D"
+  },
+  {
+   "text": "Also,",
+   "start": 18.23,
+   "end": 18.613,
+   "spk": "D"
+  },
+  {
+   "text": "I",
+   "start": 18.613,
+   "end": 18.777,
+   "spk": "D"
+  },
+  {
+   "text": "sleep",
+   "start": 18.777,
+   "end": 19.159,
+   "spk": "D"
+  },
+  {
+   "text": "on",
+   "start": 19.159,
+   "end": 19.378,
+   "spk": "D"
+  },
+  {
+   "text": "your",
+   "start": 19.378,
+   "end": 19.706,
+   "spk": "D"
+  },
+  {
+   "text": "pillow",
+   "start": 19.706,
+   "end": 20.143,
+   "spk": "D"
+  },
+  {
+   "text": "every",
+   "start": 20.143,
+   "end": 20.526,
+   "spk": "D"
+  },
+  {
+   "text": "day.",
+   "start": 20.526,
+   "end": 20.854,
+   "spk": "D"
+  },
+  {
+   "text": "With",
+   "start": 20.854,
+   "end": 21.182,
+   "spk": "D"
+  },
+  {
+   "text": "my",
+   "start": 21.182,
+   "end": 21.4,
+   "spk": "D"
+  },
+  {
+   "text": "butt.",
+   "start": 21.4,
+   "end": 21.783,
+   "spk": "D"
+  },
+  {
+   "text": "DUCHESS!",
+   "start": 21.983,
+   "end": 22.759,
+   "spk": "W"
+  },
+  {
+   "text": "GRANDPA",
+   "start": 23.459,
+   "end": 23.763,
+   "spk": "P"
+  },
+  {
+   "text": "DYES",
+   "start": 23.763,
+   "end": 23.966,
+   "spk": "P"
+  },
+  {
+   "text": "HIS",
+   "start": 23.966,
+   "end": 24.136,
+   "spk": "P"
+  },
+  {
+   "text": "MOUSTACHE!",
+   "start": 24.136,
+   "end": 24.542,
+   "spk": "P"
+  },
+  {
+   "text": "Pickles!",
+   "start": 24.692,
+   "end": 25.41,
+   "spk": "G"
+  },
+  {
+   "text": "MOM",
+   "start": 25.56,
+   "end": 25.735,
+   "spk": "P"
+  },
+  {
+   "text": "ATE",
+   "start": 25.735,
+   "end": 25.91,
+   "spk": "P"
+  },
+  {
+   "text": "SANTA'S",
+   "start": 25.91,
+   "end": 26.224,
+   "spk": "P"
+  },
+  {
+   "text": "COOKIES!",
+   "start": 26.224,
+   "end": 26.573,
+   "spk": "P"
+  },
+  {
+   "text": "I",
+   "start": 27.673,
+   "end": 27.82,
+   "spk": "F"
+  },
+  {
+   "text": "had",
+   "start": 27.82,
+   "end": 28.064,
+   "spk": "F"
+  },
+  {
+   "text": "something",
+   "start": 28.064,
+   "end": 28.601,
+   "spk": "F"
+  },
+  {
+   "text": "really",
+   "start": 28.601,
+   "end": 28.992,
+   "spk": "F"
+  },
+  {
+   "text": "important",
+   "start": 28.992,
+   "end": 29.529,
+   "spk": "F"
+  },
+  {
+   "text": "to",
+   "start": 29.529,
+   "end": 29.725,
+   "spk": "F"
+  },
+  {
+   "text": "say\u2026",
+   "start": 29.725,
+   "end": 30.018,
+   "spk": "F"
+  },
+  {
+   "text": "\u2026blub.",
+   "start": 30.618,
+   "end": 31.291,
+   "spk": "F"
+  },
+  {
+   "text": "Forgot.",
+   "start": 31.291,
+   "end": 32.048,
+   "spk": "F"
+  },
+  {
+   "text": "Three",
+   "start": 32.748,
+   "end": 32.938,
+   "spk": "H"
+  },
+  {
+   "text": "years.",
+   "start": 32.938,
+   "end": 33.156,
+   "spk": "H"
+  },
+  {
+   "text": "I've",
+   "start": 33.156,
+   "end": 33.32,
+   "spk": "H"
+  },
+  {
+   "text": "been",
+   "start": 33.32,
+   "end": 33.483,
+   "spk": "H"
+  },
+  {
+   "text": "running",
+   "start": 33.483,
+   "end": 33.728,
+   "spk": "H"
+  },
+  {
+   "text": "for",
+   "start": 33.728,
+   "end": 33.864,
+   "spk": "H"
+  },
+  {
+   "text": "three",
+   "start": 33.864,
+   "end": 34.055,
+   "spk": "H"
+  },
+  {
+   "text": "years.",
+   "start": 34.055,
+   "end": 34.273,
+   "spk": "H"
+  },
+  {
+   "text": "WHERE",
+   "start": 34.473,
+   "end": 34.664,
+   "spk": "H"
+  },
+  {
+   "text": "AM",
+   "start": 34.664,
+   "end": 34.774,
+   "spk": "H"
+  },
+  {
+   "text": "I",
+   "start": 34.774,
+   "end": 34.856,
+   "spk": "H"
+  },
+  {
+   "text": "GOING?!",
+   "start": 34.856,
+   "end": 35.102,
+   "spk": "H"
+  },
+  {
+   "text": "I",
+   "start": 35.802,
+   "end": 35.879,
+   "spk": "R"
+  },
+  {
+   "text": "love",
+   "start": 35.879,
+   "end": 36.034,
+   "spk": "R"
+  },
+  {
+   "text": "you,",
+   "start": 36.034,
+   "end": 36.188,
+   "spk": "R"
+  },
+  {
+   "text": "I",
+   "start": 36.188,
+   "end": 36.266,
+   "spk": "R"
+  },
+  {
+   "text": "love",
+   "start": 36.266,
+   "end": 36.42,
+   "spk": "R"
+  },
+  {
+   "text": "you,",
+   "start": 36.42,
+   "end": 36.575,
+   "spk": "R"
+  },
+  {
+   "text": "I",
+   "start": 36.575,
+   "end": 36.652,
+   "spk": "R"
+  },
+  {
+   "text": "love",
+   "start": 36.652,
+   "end": 36.806,
+   "spk": "R"
+  },
+  {
+   "text": "you\u2014",
+   "start": 36.806,
+   "end": 36.961,
+   "spk": "R"
+  },
+  {
+   "text": "SQUIRREL!",
+   "start": 36.961,
+   "end": 37.244,
+   "spk": "R"
+  },
+  {
+   "text": "\u2026Sorry.",
+   "start": 37.744,
+   "end": 38.152,
+   "spk": "R"
+  },
+  {
+   "text": "I",
+   "start": 38.152,
+   "end": 38.288,
+   "spk": "R"
+  },
+  {
+   "text": "love",
+   "start": 38.288,
+   "end": 38.559,
+   "spk": "R"
+  },
+  {
+   "text": "you.",
+   "start": 38.559,
+   "end": 38.831,
+   "spk": "R"
+  },
+  {
+   "text": "Okay,",
+   "start": 39.531,
+   "end": 39.743,
+   "spk": "T"
+  },
+  {
+   "text": "Barnaby.",
+   "start": 39.743,
+   "end": 40.046,
+   "spk": "T"
+  },
+  {
+   "text": "Your",
+   "start": 40.046,
+   "end": 40.227,
+   "spk": "T"
+  },
+  {
+   "text": "turn!",
+   "start": 40.227,
+   "end": 40.439,
+   "spk": "T"
+  },
+  {
+   "text": "But",
+   "start": 40.939,
+   "end": 41.132,
+   "spk": "N"
+  },
+  {
+   "text": "Barnaby",
+   "start": 41.132,
+   "end": 41.479,
+   "spk": "N"
+  },
+  {
+   "text": "didn't",
+   "start": 41.479,
+   "end": 41.788,
+   "spk": "N"
+  },
+  {
+   "text": "tell",
+   "start": 41.788,
+   "end": 42.019,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 42.019,
+   "end": 42.135,
+   "spk": "N"
+  },
+  {
+   "text": "joke.",
+   "start": 42.135,
+   "end": 42.405,
+   "spk": "N"
+  },
+  {
+   "text": "Thank",
+   "start": 43.605,
+   "end": 44.008,
+   "spk": "B"
+  },
+  {
+   "text": "you",
+   "start": 44.008,
+   "end": 44.296,
+   "spk": "B"
+  },
+  {
+   "text": "for",
+   "start": 44.296,
+   "end": 44.584,
+   "spk": "B"
+  },
+  {
+   "text": "every",
+   "start": 44.584,
+   "end": 44.987,
+   "spk": "B"
+  },
+  {
+   "text": "walk,",
+   "start": 44.987,
+   "end": 45.391,
+   "spk": "B"
+  },
+  {
+   "text": "Toby.",
+   "start": 45.391,
+   "end": 45.794,
+   "spk": "B"
+  },
+  {
+   "text": "Even",
+   "start": 45.794,
+   "end": 46.14,
+   "spk": "B"
+  },
+  {
+   "text": "the",
+   "start": 46.14,
+   "end": 46.428,
+   "spk": "B"
+  },
+  {
+   "text": "rainy",
+   "start": 46.428,
+   "end": 46.831,
+   "spk": "B"
+  },
+  {
+   "text": "ones.",
+   "start": 46.831,
+   "end": 47.234,
+   "spk": "B"
+  },
+  {
+   "text": "You",
+   "start": 47.834,
+   "end": 48.164,
+   "spk": "B"
+  },
+  {
+   "text": "were",
+   "start": 48.164,
+   "end": 48.561,
+   "spk": "B"
+  },
+  {
+   "text": "my",
+   "start": 48.561,
+   "end": 48.825,
+   "spk": "B"
+  },
+  {
+   "text": "whole",
+   "start": 48.825,
+   "end": 49.287,
+   "spk": "B"
+  },
+  {
+   "text": "world.",
+   "start": 49.287,
+   "end": 49.815,
+   "spk": "B"
+  },
+  {
+   "text": "I'm",
+   "start": 50.815,
+   "end": 51.239,
+   "spk": "B"
+  },
+  {
+   "text": "very",
+   "start": 51.239,
+   "end": 51.748,
+   "spk": "B"
+  },
+  {
+   "text": "tired",
+   "start": 51.748,
+   "end": 52.341,
+   "spk": "B"
+  },
+  {
+   "text": "now.",
+   "start": 52.341,
+   "end": 52.85,
+   "spk": "B"
+  },
+  {
+   "text": "Next",
+   "start": 53.35,
+   "end": 53.697,
+   "spk": "B"
+  },
+  {
+   "text": "Christmas\u2026",
+   "start": 53.697,
+   "end": 54.392,
+   "spk": "B"
+  },
+  {
+   "text": "I",
+   "start": 54.392,
+   "end": 54.566,
+   "spk": "B"
+  },
+  {
+   "text": "won't",
+   "start": 54.566,
+   "end": 54.971,
+   "spk": "B"
+  },
+  {
+   "text": "be",
+   "start": 54.971,
+   "end": 55.202,
+   "spk": "B"
+  },
+  {
+   "text": "here",
+   "start": 55.202,
+   "end": 55.55,
+   "spk": "B"
+  },
+  {
+   "text": "to",
+   "start": 55.55,
+   "end": 55.781,
+   "spk": "B"
+  },
+  {
+   "text": "talk.",
+   "start": 55.781,
+   "end": 56.187,
+   "spk": "B"
+  },
+  {
+   "text": "So",
+   "start": 56.987,
+   "end": 57.229,
+   "spk": "B"
+  },
+  {
+   "text": "I",
+   "start": 57.229,
+   "end": 57.41,
+   "spk": "B"
+  },
+  {
+   "text": "wanted",
+   "start": 57.41,
+   "end": 57.894,
+   "spk": "B"
+  },
+  {
+   "text": "my",
+   "start": 57.894,
+   "end": 58.136,
+   "spk": "B"
+  },
+  {
+   "text": "hour",
+   "start": 58.136,
+   "end": 58.499,
+   "spk": "B"
+  },
+  {
+   "text": "to",
+   "start": 58.499,
+   "end": 58.741,
+   "spk": "B"
+  },
+  {
+   "text": "be",
+   "start": 58.741,
+   "end": 58.983,
+   "spk": "B"
+  },
+  {
+   "text": "about",
+   "start": 58.983,
+   "end": 59.407,
+   "spk": "B"
+  },
+  {
+   "text": "you.",
+   "start": 59.407,
+   "end": 59.77,
+   "spk": "B"
+  },
+  {
+   "text": "For",
+   "start": 60.97,
+   "end": 61.137,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 61.137,
+   "end": 61.304,
+   "spk": "N"
+  },
+  {
+   "text": "rest",
+   "start": 61.304,
+   "end": 61.504,
+   "spk": "N"
+  },
+  {
+   "text": "of",
+   "start": 61.504,
+   "end": 61.638,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 61.638,
+   "end": 61.804,
+   "spk": "N"
+  },
+  {
+   "text": "hour,",
+   "start": 61.804,
+   "end": 62.038,
+   "spk": "N"
+  },
+  {
+   "text": "nobody",
+   "start": 62.038,
+   "end": 62.305,
+   "spk": "N"
+  },
+  {
+   "text": "in",
+   "start": 62.305,
+   "end": 62.439,
+   "spk": "N"
+  },
+  {
+   "text": "Bellmere",
+   "start": 62.439,
+   "end": 62.773,
+   "spk": "N"
+  },
+  {
+   "text": "said",
+   "start": 62.773,
+   "end": 62.973,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 62.973,
+   "end": 63.073,
+   "spk": "N"
+  },
+  {
+   "text": "word.",
+   "start": 63.073,
+   "end": 63.307,
+   "spk": "N"
+  },
+  {
+   "text": "Next",
+   "start": 65.707,
+   "end": 65.947,
+   "spk": "N"
+  },
+  {
+   "text": "Christmas",
+   "start": 65.947,
+   "end": 66.386,
+   "spk": "N"
+  },
+  {
+   "text": "Eve,",
+   "start": 66.386,
+   "end": 66.625,
+   "spk": "N"
+  },
+  {
+   "text": "Toby",
+   "start": 66.625,
+   "end": 66.865,
+   "spk": "N"
+  },
+  {
+   "text": "still",
+   "start": 66.865,
+   "end": 67.145,
+   "spk": "N"
+  },
+  {
+   "text": "sat",
+   "start": 67.145,
+   "end": 67.344,
+   "spk": "N"
+  },
+  {
+   "text": "by",
+   "start": 67.344,
+   "end": 67.504,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 67.504,
+   "end": 67.704,
+   "spk": "N"
+  },
+  {
+   "text": "window",
+   "start": 67.704,
+   "end": 68.023,
+   "spk": "N"
+  },
+  {
+   "text": "at",
+   "start": 68.023,
+   "end": 68.183,
+   "spk": "N"
+  },
+  {
+   "text": "midnight.",
+   "start": 68.183,
+   "end": 68.622,
+   "spk": "N"
+  },
+  {
+   "text": "Just",
+   "start": 69.022,
+   "end": 69.313,
+   "spk": "N"
+  },
+  {
+   "text": "in",
+   "start": 69.313,
+   "end": 69.507,
+   "spk": "N"
+  },
+  {
+   "text": "case.",
+   "start": 69.507,
+   "end": 69.846,
+   "spk": "N"
+  },
+  {
+   "text": "What",
+   "start": 70.546,
+   "end": 70.721,
+   "spk": "N"
+  },
+  {
+   "text": "would",
+   "start": 70.721,
+   "end": 70.924,
+   "spk": "N"
+  },
+  {
+   "text": "YOUR",
+   "start": 70.924,
+   "end": 71.098,
+   "spk": "N"
+  },
+  {
+   "text": "pet",
+   "start": 71.098,
+   "end": 71.244,
+   "spk": "N"
+  },
+  {
+   "text": "say",
+   "start": 71.244,
+   "end": 71.389,
+   "spk": "N"
+  },
+  {
+   "text": "to",
+   "start": 71.389,
+   "end": 71.505,
+   "spk": "N"
+  },
+  {
+   "text": "you?",
+   "start": 71.505,
+   "end": 71.68,
+   "spk": "N"
+  }
+ ],
+ "vo": {
+  "finally": {
+   "file": "audio/finally.wav",
+   "start": 0.05,
+   "dur": 0.674,
+   "spk": "R",
+   "scene": 1,
+   "text": "Finally."
+  },
+  "rule": {
+   "file": "audio/rule.wav",
+   "start": 0.974,
+   "dur": 3.235,
+   "spk": "N",
+   "scene": 1,
+   "text": "In Bellmere, pets can talk. But only for one hour. On Christmas Eve."
+  },
+  "wait": {
+   "file": "audio/wait.wav",
+   "start": 4.609,
+   "dur": 3.145,
+   "spk": "N",
+   "scene": 2,
+   "text": "The whole town waits all year for it. People practise their questions."
+  },
+  "toby": {
+   "file": "audio/toby.wav",
+   "start": 8.255,
+   "dur": 1.712,
+   "spk": "N",
+   "scene": 3,
+   "text": "And nobody waited harder than Toby."
+  },
+  "funny": {
+   "file": "audio/funny.wav",
+   "start": 10.167,
+   "dur": 2.031,
+   "spk": "T",
+   "scene": 3,
+   "text": "Barnaby's gonna say something SO funny. I just know it."
+  },
+  "bell": {
+   "file": "audio/bell.wav",
+   "start": 12.798,
+   "dur": 1.833,
+   "spk": "N",
+   "scene": 4,
+   "text": "Eleven fifty-nine. Then\u2026 the bell."
+  },
+  "insult": {
+   "file": "audio/insult.wav",
+   "start": 16.131,
+   "dur": 1.749,
+   "spk": "D",
+   "scene": 5,
+   "text": "This food is an insult."
+  },
+  "pillow": {
+   "file": "audio/pillow.wav",
+   "start": 18.23,
+   "dur": 3.553,
+   "spk": "D",
+   "scene": 5,
+   "text": "Also, I sleep on your pillow every day. With my butt."
+  },
+  "duchess": {
+   "file": "audio/duchess.wav",
+   "start": 21.983,
+   "dur": 0.776,
+   "spk": "W",
+   "scene": 5,
+   "text": "DUCHESS!"
+  },
+  "dyes": {
+   "file": "audio/dyes.wav",
+   "start": 23.459,
+   "dur": 1.083,
+   "spk": "P",
+   "scene": 6,
+   "text": "GRANDPA DYES HIS MOUSTACHE!"
+  },
+  "pickles": {
+   "file": "audio/pickles.wav",
+   "start": 24.692,
+   "dur": 0.719,
+   "spk": "G",
+   "scene": 6,
+   "text": "Pickles!"
+  },
+  "cookies": {
+   "file": "audio/cookies.wav",
+   "start": 25.56,
+   "dur": 1.013,
+   "spk": "P",
+   "scene": 6,
+   "text": "MOM ATE SANTA'S COOKIES!"
+  },
+  "important": {
+   "file": "audio/important.wav",
+   "start": 27.673,
+   "dur": 2.345,
+   "spk": "F",
+   "scene": 7,
+   "text": "I had something really important to say\u2026"
+  },
+  "forgot": {
+   "file": "audio/forgot.wav",
+   "start": 30.618,
+   "dur": 1.43,
+   "spk": "F",
+   "scene": 7,
+   "text": "\u2026blub. Forgot."
+  },
+  "three": {
+   "file": "audio/three.wav",
+   "start": 32.748,
+   "dur": 1.525,
+   "spk": "H",
+   "scene": 8,
+   "text": "Three years. I've been running for three years."
+  },
+  "going": {
+   "file": "audio/going.wav",
+   "start": 34.473,
+   "dur": 0.629,
+   "spk": "H",
+   "scene": 8,
+   "text": "WHERE AM I GOING?!"
+  },
+  "love": {
+   "file": "audio/love.wav",
+   "start": 35.802,
+   "dur": 1.442,
+   "spk": "R",
+   "scene": 9,
+   "text": "I love you, I love you, I love you\u2014 SQUIRREL!"
+  },
+  "sorry": {
+   "file": "audio/sorry.wav",
+   "start": 37.744,
+   "dur": 1.087,
+   "spk": "R",
+   "scene": 9,
+   "text": "\u2026Sorry. I love you."
+  },
+  "turn": {
+   "file": "audio/turn.wav",
+   "start": 39.531,
+   "dur": 0.908,
+   "spk": "T",
+   "scene": 10,
+   "text": "Okay, Barnaby. Your turn!"
+  },
+  "joke": {
+   "file": "audio/joke.wav",
+   "start": 40.939,
+   "dur": 1.466,
+   "spk": "N",
+   "scene": 10,
+   "text": "But Barnaby didn't tell a joke."
+  },
+  "walk": {
+   "file": "audio/walk.wav",
+   "start": 43.605,
+   "dur": 3.629,
+   "spk": "B",
+   "scene": 11,
+   "text": "Thank you for every walk, Toby. Even the rainy ones."
+  },
+  "world": {
+   "file": "audio/world.wav",
+   "start": 47.834,
+   "dur": 1.981,
+   "spk": "B",
+   "scene": 11,
+   "text": "You were my whole world."
+  },
+  "tired": {
+   "file": "audio/tired.wav",
+   "start": 50.815,
+   "dur": 2.034,
+   "spk": "B",
+   "scene": 12,
+   "text": "I'm very tired now."
+  },
+  "next": {
+   "file": "audio/next.wav",
+   "start": 53.35,
+   "dur": 2.837,
+   "spk": "B",
+   "scene": 12,
+   "text": "Next Christmas\u2026 I won't be here to talk."
+  },
+  "about": {
+   "file": "audio/about.wav",
+   "start": 56.987,
+   "dur": 2.783,
+   "spk": "B",
+   "scene": 12,
+   "text": "So I wanted my hour to be about you."
+  },
+  "quiet": {
+   "file": "audio/quiet.wav",
+   "start": 60.97,
+   "dur": 2.337,
+   "spk": "N",
+   "scene": 13,
+   "text": "For the rest of the hour, nobody in Bellmere said a word."
+  },
+  "window": {
+   "file": "audio/window.wav",
+   "start": 65.707,
+   "dur": 2.915,
+   "spk": "N",
+   "scene": 14,
+   "text": "Next Christmas Eve, Toby still sat by the window at midnight."
+  },
+  "case": {
+   "file": "audio/case.wav",
+   "start": 69.022,
+   "dur": 0.824,
+   "spk": "N",
+   "scene": 14,
+   "text": "Just in case."
+  },
+  "you": {
+   "file": "audio/you.wav",
+   "start": 70.546,
+   "dur": 1.133,
+   "spk": "N",
+   "scene": 14,
+   "text": "What would YOUR pet say to you?"
+  }
+ },
+ "duration": 73.88
+}

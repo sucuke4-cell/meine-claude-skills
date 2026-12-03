@@ -90,6 +90,7 @@ export function dog(color = 0xc88a4a, seed = 0, o = {}) {
   const legs = []; for (const [x, z] of [[-0.17, 0.36], [0.17, 0.36], [-0.17, -0.36], [0.17, -0.36]]) { const p = new THREE.Group(); p.position.set(x, 0.42, z); const l = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.42, 0.15), m); l.position.y = -0.21; p.add(l); g.add(p); legs.push(p); }
   const tail = new THREE.Group(); tail.position.set(0, 0.78, -0.5); const tm = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.08, 0.4), m); tm.position.z = -0.18; tail.add(tm); tail.rotation.x = o.cat ? 1.25 : 0.6; if (o.cat) tm.scale.set(0.7, 0.7, 1.4); g.add(tail);
   g.traverse(o => { if (o.isMesh) o.castShadow = true; });
+  Object.assign(g.userData, { head, body, legs, tail, ears, snout, muzzle, nose, collar, tag, furMat: m });   // pet_kit (talking pets, pets1) needs the parts
   g.userData.update = (t, pos, yaw, dist = 0, mode = 'trot') => {
     if (pos) g.position.copy(pos); if (yaw != null) g.rotation.y = yaw; const ph = dist / 0.9 * Math.PI * 2;
     if (mode === 'trot') { legs.forEach((l, i) => l.rotation.x = Math.sin(ph + (i === 0 || i === 3 ? 0 : Math.PI)) * 0.6); body.position.y = 0.62 + Math.abs(Math.cos(ph)) * 0.04; body.rotation.x = 0; head.rotation.x = Math.sin(ph * 2) * 0.05; }
