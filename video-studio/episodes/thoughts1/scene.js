@@ -182,7 +182,7 @@ window.renderAt = function (t) {
       put(dev, MX + 2.2, -1.8, -Math.PI / 2 + 0.3, T.sitY(dev, 0.0) + 0.0); act(dev, t > op + 0.4 ? 'worried' : 'scared', mix({ legL: -1.4, legR: -1.4 }, t > op + 0.4 ? lookAt(dev, headP(otis)) : { headX: 0.3 }), 0.2); dev.position.y = -0.62;
       if (t > op) bubble(1, otis, op, t, { dx: 0.7 });
       if (sc.id === 6) { C = t < vs('hid') + 2.6 ? { cam: v3(MX + 3.4, 1.4, 1.4), look: v3(MX + 2.2, 0.7, -1.8), fov: 44, raw: true } : { cam: v3(MX + 2.6, 1.3, 0.4), look: v3(MX - 4.5, 1.2, -1.8), fov: 40, raw: true }; }
-      else { const sh = [[ve('mirror') + 0.1, 'o'], [vs('first') + 0.5, 'd'], [vs('know') - 0.1, 'o'], [99, 'd']];   // every shot ≥ 0.8 s (pets1 lesson: 0.25 s inserts read as glitches) const w = (sh.find(([e]) => t < e) || [0, 'o'])[1];
+      else { const sh = [[ve('mirror') + 0.1, 'o'], [vs('first') + 0.5, 'd'], [vs('know') - 0.1, 'o'], [99, 'd']]; const w = (sh.find(([e]) => t < e) || [0, 'o'])[1];
         if (w === 'o') { C = cuCam(otis, { dir: 0.35, d: 5.2, ly: 0.2 }); lo.focusOn = headP(otis); } else { C = cuCam(dev, { dir: 0.2, d: 4.6 }); lo.focusOn = headP(dev); }
         if (t > vs('day') + 0.6 && t < vs('mirror')) STICK('d212', 'DAY 212', vs('day') + 0.8, { size: 76, color: '#ffffff', dur: 1.8 }); }
       TIMER(op, t, '#7ad8ff'); break; }

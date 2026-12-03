@@ -12,7 +12,7 @@ def comment_check(text, label):
     for i, line in enumerate(text.split('\n'), 1):
         s2 = re.sub(r"'(?:\\.|[^'\\])*'|\"(?:\\.|[^\"\\])*\"|`(?:\\.|[^`\\])*`", "''", line)
         m2 = re.search(r'(?<![:\\])//(.*)$', s2)
-        if m2 and s2[:m2.start()].strip() and re.search(r';\s*[A-Za-z_$][\w$.]*\s*(\(|=|\.)|\bscene\.add\(|\brimShade\(|\.name\s*=|,\s*[A-Za-z_$][\w$]*\s*=\s*[A-Za-z(]', m2.group(1)):
+        if m2 and s2[:m2.start()].strip() and re.search(r';\s*[A-Za-z_$][\w$.]*\s*(\(|=|\.)|\bscene\.add\(|\brimShade\(|\.name\s*=|,\s*[A-Za-z_$][\w$]*\s*=\s*[A-Za-z(]|\b(?:const|let|var)\s+[A-Za-z_$][\w$]*\s*=', m2.group(1)):
             bad.append(f'{label} line {i}: code after a // comment (will not run): {line.strip()[:110]}')
 for kit in sorted(set(re.findall(r"from\s+'\.\./\.\./shared/([\w.]+\.js)'", src))):
     kp = os.path.join(os.path.dirname(os.path.abspath(__file__)), kit)
@@ -26,7 +26,7 @@ if r.returncode: bad.append('SYNTAX: ' + (r.stderr.strip().splitlines() or ['?']
 for i, line in enumerate(src.split('\n'), 1):
     s = re.sub(r"'(?:\\.|[^'\\])*'|\"(?:\\.|[^\"\\])*\"|`(?:\\.|[^`\\])*`", "''", line)   # strip strings (URLs contain //)
     m = re.search(r'(?<![:\\])//(.*)$', s)
-    if m and s[:m.start()].strip() and re.search(r';\s*[A-Za-z_$][\w$.]*\s*(\(|=|\.)|\bscene\.add\(|\brimShade\(|\.name\s*=', m.group(1)):
+    if m and s[:m.start()].strip() and re.search(r';\s*[A-Za-z_$][\w$.]*\s*(\(|=|\.)|\bscene\.add\(|\brimShade\(|\.name\s*=|\b(?:const|let|var)\s+[A-Za-z_$][\w$]*\s*=', m.group(1)):   # thoughts1 lesson: '// … const w = (' had no ';' before it
         bad.append(f'line {i}: code after a // comment (will not run): {line.strip()[:110]}')
 for m in re.finditer(r'const\s+(\w+)\s*=\s*(\w*(?:Avatar|Dragon|dragon|Kin|Egg|lungDragon|westernDragon|cuteDragon|mk))\(', src):
     name = m.group(1)
