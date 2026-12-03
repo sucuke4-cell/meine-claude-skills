@@ -90,3 +90,4 @@ What makes it read as a HARE (not a rabbit, not a chocolate Easter bunny) — le
 - Sad brows = INNER ends UP. With the sign flipped the old dog looked angry in every goodbye shot — check brows on the first stills.
 - Close-ups of pets: do NOT use frameOn on a tiny face (it pads the box to ~1 m → the pet comes out small in a wide shot). Use an explicit camera on `pet.userData.mouthP()` (pets1 `petCam`: distance ≈ 2.4–2.6 × pet scale, look a bit above the lips).
 - Dark-coated dogs at night: coat ≥ 0x6a5a52 or they turn into a black hole next to bright snow.
+- Snow characters at night: emissive on snow ≥ 0.15 + bloom 0.45 + the camera fill light = glowing white blobs. Keep snow emissive ≈ 0.06 and night bloom ≈ 0.32 (snow1 lesson).

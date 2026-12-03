@@ -34,3 +34,8 @@ Built 2026-12-02 for **spin1** (spin-bike dance meme the user sent: "mach das 1 
 - Big hue turns in the per-beat colour edit turned the neon shirt pink/purple; the reference keeps the shirt yellow and only tints the frame → hue ±0.25 + RGB tint (green / blue / orange) per beat.
 - A metal mirror without an env map renders black → light-blue emissive panel instead.
 - Crank arm boxes: rotation.x = −angle (the box points along −y at angle 0).
+
+## Snowmen with stick arms (snow1, 2026-12-03) — `shared/snow_kit.js`
+- `snowman({ crooked, hat, scarf, monocle, shades, size })` uses `ik2` for its two-part stick arms: hands go to LOCAL targets (shovel handle, door, bell rope, wave, push-up floor) while the body hops, leans, tips over (`fall`) or melts (`melt` + puddle).
+- Push-ups for a body without legs: `lean` ≈ 2.6 tips the snowman forward and the IK hands stay on the floor targets; bounce the lean with sin(t).
+- Lumpy "handmade" snowballs: noise on x/z + (x+y) only — noise on y alone makes horizontal rings (looked like a tyre man).
