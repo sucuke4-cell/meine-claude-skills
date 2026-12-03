@@ -5,6 +5,10 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-03 – Weihnachts-Batch: Bau-Freigabe ohne Zwischenstopp (Nutzer schläft)**
+- Nutzer: „du kannst ruhig anfangen mit alles zu erstellen also bis in paar stunden“. Claude baut alle 4 nacheinander, prüft Kontrollbilder selbst, liefert jedes Video in Branch videos + Chat.
+- Claude-Entscheidungen: Musik nur aus video-studio/music (Comedy / Dreaming of Sun / Kamin-Klavier; kein echter Weihnachts-Track vorhanden), kleine Tiere bleiben Block-Stil (mit Menschenlippen), Schneemänner eigener Bausatz (snow_kit). Offen: ja (Feedback).
+
 **2026-12-03 – Weihnachts-Batch: Humor pro Video + Pläne (pets1, gifts1, thoughts1, snow1)**
 - Nutzer: Humor 1 viel, 2 nein, 3 viel, 4 ein bisschen. Englisch, kein Serien-Badge, neue Städte/Figuren, echte Musik-Tracks, Kontrollbilder vor dem Rendern, alte Videos nie neu rendern.
 - Claude: Städte Bellmere / Lanternby / Quillford / Frostbury; Tiere sprechen mit lips() (pigeon_kit), Schneemänner bewegen sich mit dance-rig. Bauen erst nach OK. Offen: ja (Plan-Freigabe).
