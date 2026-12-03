@@ -33,3 +33,4 @@ RED when one line is > 3.2 semitones or > 25 % brighter/darker than the others (
 
 ## Keep soft word onsets (gifts1 / pets1, 2026-12-03)
 - make_vo trimmed silence with `|s| > 0.01` and 25 ms pre-roll → soft starts (sh, j, f, h) were cut: "She started over twice" became "…e started", "Just in case" became "in case" (final_check heard it). Use threshold 0.004 and 100 ms pre-roll (`a[0] - 2400` at 24 kHz). New episodes copy this from gifts1/thoughts1/snow1 make_vo.py.
+- Correction (gifts1, later the same day): the "…e started" report was a FALSE alarm of final_check — Kokoro starts the wav right on the "Sh", and whisper on the isolated line and on the 2 s of the final mix both heard "She started over twice". Before changing a mix because final_check misses the first word, transcribe that line's wav and a 2 s cut of audio/final.wav. (The 0.004 / 100 ms trim is still safer and stays.)

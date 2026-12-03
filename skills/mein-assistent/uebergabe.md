@@ -192,3 +192,11 @@
 - 2026-12-03: Lektion: Satzanfänge wurden abgeschnitten (leise „Sh“/„J“ unter der Schnitt-Schwelle) → make_vo in gifts1/thoughts1/snow1 korrigiert (Schwelle 0,004, 100 ms Vorlauf), Lektion im Skill voice-emotion. gifts1-Rendern dafür neu gestartet (am Ende der Warteschlange, runner2.sh). code_guard erkennt jetzt auch „// … const x =“. Reihenfolge jetzt: thoughts1 → snow1 → gifts1.
 - 2026-12-03: **thoughts1 FERTIG** (1:10, -14,6 LUFS, Hook 9/10) → Branch videos (374cd2a) + an den Nutzer geschickt. Film-Gate rot wegen wenig schneller Bewegung (ruhige Otis-Szene, kein Bildfehler) → Lektion in storytime-comedy. snow1 rendert, danach gifts1.
 - 2026-12-03: **snow1 FERTIG** (1:08, -14,3 LUFS, Film-Gate grün) → Branch videos (ac3a347) + an den Nutzer geschickt. Hook war 4/10 → nur die ersten 4,5 s neu gerendert (Text ab Bild 0, sofortige Kopfdrehung, Zoom-Schnitt) und 0,35 s vorne abgeschnitten (Stimme sofort) — Lektion im Skill hook-lab. gifts1 rendert als letztes.
+- 2026-12-03: **gifts1 FERTIG** (1:09, -14,3 LUFS, Hook 9/10) → Branch videos (5f59735) + an den Nutzer geschickt. „She started“-Meldung war Fehlalarm (Einzelzeile + Ausschnitt aus final.wav werden richtig erkannt) → Korrektur im Skill voice-emotion. Film-Gate rot = ruhige, emotionale Geschichte (gewollt).
+
+## Stand 2026-12-03 (morgens) — Weihnachts-Batch KOMPLETT
+- Alle 4 Videos fertig, im Branch `videos` (mp4 + Cover + Beschreibung) und im Chat geschickt: pets1 (Haustiere sprechen an Heiligabend, 1:14), thoughts1 (Gedanken 1 Minute laut, 1:10), snow1 (Schneemänner, 1:08), gifts1 (Geschenke zeigen Liebe, 1:09).
+- Neue Werkzeuge: shared/pet_kit.js, shared/snow_kit.js, makeWorld({snow}), code_guard erkennt mehr Kommentar-Fallen.
+- Neue Lektionen in: creature-craft, interiors, dance-rig, cuts-and-camera, voice-emotion, storytime-comedy, hook-lab.
+- Als Nächstes: Feedback des Nutzers abwarten → Kritik in die Skills, alte Videos NICHT neu rendern. Erinnern: vor Weihnachten posten, KI-Label einschalten, claude.ai Plugins „Synchronisieren“.
+- Offen von früher: Feedback zu hare1, spin1, pigeon1, Schlaf-Video 1 v3, Kanal-Logo/Banner.
