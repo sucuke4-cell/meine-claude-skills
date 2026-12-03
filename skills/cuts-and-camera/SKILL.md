@@ -37,3 +37,6 @@ const cut = cuts(stage.renderer.domElement, [['whip', 8.2], ['flash', 13.5], ['d
 In a point-of-view shot (camera at a character's eyes), hide that character for the shot (`av.visible = false`). Otherwise the back of their own head or hair fills half the frame. The same goes for any shot where the camera sits inside or just behind a character. A close-up of A that points toward B, who stands close by, puts the camera inside B: hide B for that shot (Odell in Tamsin's "home" close-up).
 
 - Lesson (crew1, 2026-12-02): shot cycles like `[a,b,c][Math.floor((t - start)/0.45) % 4]` crash when the cut happens a few ms BEFORE `start` (cut offset −0.06): negative floor → −1 % 4 = −1 → undefined character → render dies at 75 %. Always `Math.max(0, Math.floor(...))` for cycle indices.
+
+## Reaction inserts need ≥ 0.8 s (pets1, 2026-12-03)
+- A shot list that switches speaker ↔ listener at every line boundary produced 0.25 s listener inserts; qa.py flagged them as "single-frame pops" and they feel like glitches. Merge any shot shorter than 0.8 s into its neighbour (or hold the listener for a full beat after the line).
