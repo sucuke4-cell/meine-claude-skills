@@ -10,6 +10,9 @@ import os, re, subprocess, sys, tempfile, shutil
 ep = sys.argv[1]; p = os.path.join(ep, 'scene.js'); src = open(p, encoding='utf-8').read(); bad = []
 def comment_check(text, label):
     for i, line in enumerate(text.split('\n'), 1):
+        mg = re.search(r'//(.*)$', line)                                  # GLSL inside template strings (rain_kit lesson): '// … ; vec3 x =' / 'gl_FragColor'
+        if mg and re.search(r'(;|\b)\s*(vec[234]|float|int|mat[234]|gl_FragColor|texture2D)\b[^;]*[=(]', mg.group(1)) and line.strip()[:2] != '//':
+            bad.append(f'{label} line {i}: shader code after a // comment (will not compile): {line.strip()[:110]}')
         s2 = re.sub(r"'(?:\\.|[^'\\])*'|\"(?:\\.|[^\"\\])*\"|`(?:\\.|[^`\\])*`", "''", line)
         m2 = re.search(r'(?<![:\\])//(.*)$', s2)
         if m2 and s2[:m2.start()].strip() and re.search(r';\s*[A-Za-z_$][\w$.]*\s*(\(|=|\.)|\bscene\.add\(|\brimShade\(|\.name\s*=|,\s*[A-Za-z_$][\w$]*\s*=\s*[A-Za-z(]|\b(?:const|let|var)\s+[A-Za-z_$][\w$]*\s*=', m2.group(1)):
