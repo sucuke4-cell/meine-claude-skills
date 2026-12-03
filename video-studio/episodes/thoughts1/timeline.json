@@ -3,1073 +3,1073 @@
   {
    "id": 1,
    "start": 0.0,
-   "end": 5.629
+   "end": 5.683
   },
   {
    "id": 2,
-   "start": 5.629,
-   "end": 12.128
+   "start": 5.683,
+   "end": 12.313
   },
   {
    "id": 3,
-   "start": 12.128,
-   "end": 17.033
+   "start": 12.313,
+   "end": 17.247
   },
   {
    "id": 4,
-   "start": 17.033,
-   "end": 28.368
+   "start": 17.247,
+   "end": 28.728
   },
   {
    "id": 5,
-   "start": 28.368,
-   "end": 31.895
+   "start": 28.728,
+   "end": 32.275
   },
   {
    "id": 6,
-   "start": 31.895,
-   "end": 36.16
+   "start": 32.275,
+   "end": 36.549
   },
   {
    "id": 7,
-   "start": 36.16,
-   "end": 49.741
+   "start": 36.549,
+   "end": 50.257
   },
   {
    "id": 8,
-   "start": 49.741,
-   "end": 57.984
+   "start": 50.257,
+   "end": 58.544
   },
   {
    "id": 9,
-   "start": 57.984,
-   "end": 65.339
+   "start": 58.544,
+   "end": 65.981
   },
   {
    "id": 10,
-   "start": 65.339,
-   "end": 69.271
+   "start": 65.981,
+   "end": 69.924
   }
  ],
  "captions": [
   {
    "text": "\u2026Is",
    "start": 0.05,
-   "end": 0.317,
+   "end": 0.17,
    "spk": "B"
   },
   {
    "text": "that",
-   "start": 0.317,
-   "end": 0.637,
+   "start": 0.17,
+   "end": 0.37,
    "spk": "B"
   },
   {
    "text": "his",
-   "start": 0.637,
-   "end": 0.903,
+   "start": 0.37,
+   "end": 0.51,
    "spk": "B"
   },
   {
    "text": "MOM's",
-   "start": 0.903,
-   "end": 1.277,
+   "start": 0.51,
+   "end": 1.11,
    "spk": "B"
   },
   {
    "text": "ring?",
-   "start": 1.277,
-   "end": 1.65,
+   "start": 1.11,
+   "end": 1.694,
    "spk": "B"
   },
   {
    "text": "In",
-   "start": 1.95,
-   "end": 2.098,
+   "start": 1.994,
+   "end": 2.114,
    "spk": "N"
   },
   {
    "text": "Quillford,",
-   "start": 2.098,
-   "end": 2.54,
+   "start": 2.114,
+   "end": 2.614,
    "spk": "N"
   },
   {
    "text": "everyone",
-   "start": 2.54,
-   "end": 2.908,
+   "start": 2.614,
+   "end": 2.794,
    "spk": "N"
   },
   {
    "text": "can",
-   "start": 2.908,
-   "end": 3.092,
+   "start": 2.794,
+   "end": 3.054,
    "spk": "N"
   },
   {
    "text": "hear",
-   "start": 3.092,
-   "end": 3.313,
+   "start": 3.054,
+   "end": 3.194,
    "spk": "N"
   },
   {
    "text": "your",
-   "start": 3.313,
-   "end": 3.534,
+   "start": 3.194,
+   "end": 3.314,
    "spk": "N"
   },
   {
    "text": "thoughts.",
-   "start": 3.534,
-   "end": 3.939,
+   "start": 3.314,
+   "end": 3.934,
    "spk": "N"
   },
   {
    "text": "For",
-   "start": 3.939,
-   "end": 4.124,
+   "start": 3.934,
+   "end": 4.154,
    "spk": "N"
   },
   {
    "text": "one",
-   "start": 4.124,
-   "end": 4.308,
+   "start": 4.154,
+   "end": 4.334,
    "spk": "N"
   },
   {
    "text": "random",
-   "start": 4.308,
-   "end": 4.602,
+   "start": 4.334,
+   "end": 4.614,
    "spk": "N"
   },
   {
    "text": "minute",
-   "start": 4.602,
-   "end": 4.897,
+   "start": 4.614,
+   "end": 4.834,
    "spk": "N"
   },
   {
    "text": "a",
-   "start": 4.897,
-   "end": 5.008,
+   "start": 4.834,
+   "end": 4.974,
    "spk": "N"
   },
   {
    "text": "day.",
-   "start": 5.008,
-   "end": 5.229,
+   "start": 4.974,
+   "end": 5.283,
    "spk": "N"
   },
   {
    "text": "I'm",
-   "start": 5.729,
-   "end": 5.991,
+   "start": 5.783,
+   "end": 6.003,
    "spk": "Y"
   },
   {
    "text": "not",
-   "start": 5.991,
-   "end": 6.253,
+   "start": 6.003,
+   "end": 6.183,
    "spk": "Y"
   },
   {
    "text": "wearing",
-   "start": 6.253,
-   "end": 6.724,
+   "start": 6.183,
+   "end": 6.503,
    "spk": "Y"
   },
   {
    "text": "pants",
-   "start": 6.724,
-   "end": 7.091,
+   "start": 6.503,
+   "end": 6.923,
    "spk": "Y"
   },
   {
    "text": "under",
-   "start": 7.091,
-   "end": 7.457,
+   "start": 6.923,
+   "end": 7.243,
    "spk": "Y"
   },
   {
    "text": "this",
-   "start": 7.457,
-   "end": 7.772,
+   "start": 7.243,
+   "end": 7.463,
    "spk": "Y"
   },
   {
    "text": "podium.",
-   "start": 7.772,
-   "end": 8.243,
+   "start": 7.463,
+   "end": 8.389,
    "spk": "Y"
   },
   {
    "text": "That",
-   "start": 8.743,
-   "end": 9.088,
+   "start": 8.889,
+   "end": 9.049,
    "spk": "F"
   },
   {
    "text": "burger",
-   "start": 9.088,
-   "end": 9.547,
+   "start": 9.049,
+   "end": 9.389,
    "spk": "F"
   },
   {
    "text": "fell",
-   "start": 9.547,
-   "end": 9.892,
+   "start": 9.389,
+   "end": 9.649,
    "spk": "F"
   },
   {
    "text": "on",
-   "start": 9.892,
-   "end": 10.122,
+   "start": 9.649,
+   "end": 9.849,
    "spk": "F"
   },
   {
    "text": "the",
-   "start": 10.122,
-   "end": 10.409,
+   "start": 9.849,
+   "end": 9.949,
    "spk": "F"
   },
   {
    "text": "floor.",
-   "start": 10.409,
-   "end": 10.869,
+   "start": 9.949,
+   "end": 10.609,
    "spk": "F"
   },
   {
    "text": "Twice.",
-   "start": 10.869,
-   "end": 11.328,
+   "start": 10.609,
+   "end": 11.512,
    "spk": "F"
   },
   {
    "text": "Dev",
-   "start": 12.228,
-   "end": 12.445,
+   "start": 12.413,
+   "end": 12.613,
    "spk": "N"
   },
   {
    "text": "had",
-   "start": 12.445,
-   "end": 12.662,
+   "start": 12.613,
+   "end": 12.813,
    "spk": "N"
   },
   {
    "text": "one",
-   "start": 12.662,
-   "end": 12.878,
+   "start": 12.813,
+   "end": 12.993,
    "spk": "N"
   },
   {
    "text": "rule.",
-   "start": 12.878,
-   "end": 13.182,
+   "start": 12.993,
+   "end": 13.593,
    "spk": "N"
   },
   {
    "text": "Never",
-   "start": 13.182,
-   "end": 13.486,
+   "start": 13.593,
+   "end": 13.733,
    "spk": "N"
   },
   {
    "text": "think",
-   "start": 13.486,
-   "end": 13.789,
+   "start": 13.733,
+   "end": 13.933,
    "spk": "N"
   },
   {
    "text": "about",
-   "start": 13.789,
-   "end": 14.093,
+   "start": 13.933,
+   "end": 14.113,
    "spk": "N"
   },
   {
    "text": "Ramona.",
-   "start": 14.093,
-   "end": 14.483,
+   "start": 14.113,
+   "end": 14.676,
    "spk": "N"
   },
   {
    "text": "Don't",
-   "start": 14.733,
-   "end": 14.966,
+   "start": 14.926,
+   "end": 15.186,
    "spk": "D"
   },
   {
    "text": "think",
-   "start": 14.966,
-   "end": 15.2,
+   "start": 15.186,
+   "end": 15.326,
    "spk": "D"
   },
   {
    "text": "about",
-   "start": 15.2,
-   "end": 15.433,
+   "start": 15.326,
+   "end": 15.486,
    "spk": "D"
   },
   {
    "text": "her.",
-   "start": 15.433,
-   "end": 15.633,
+   "start": 15.486,
+   "end": 15.806,
    "spk": "D"
   },
   {
    "text": "Don't",
-   "start": 15.633,
-   "end": 15.867,
+   "start": 15.806,
+   "end": 15.986,
    "spk": "D"
   },
   {
    "text": "think",
-   "start": 15.867,
-   "end": 16.1,
+   "start": 15.986,
+   "end": 16.106,
    "spk": "D"
   },
   {
    "text": "about",
-   "start": 16.1,
-   "end": 16.333,
+   "start": 16.106,
+   "end": 16.306,
    "spk": "D"
   },
   {
    "text": "her.",
-   "start": 16.333,
-   "end": 16.533,
+   "start": 16.306,
+   "end": 16.747,
    "spk": "D"
   },
   {
    "text": "Five",
-   "start": 17.133,
-   "end": 17.56,
+   "start": 17.347,
+   "end": 17.647,
    "spk": "P"
   },
   {
    "text": "minutes",
-   "start": 17.56,
-   "end": 18.199,
+   "start": 17.647,
+   "end": 17.867,
    "spk": "P"
   },
   {
    "text": "left.",
-   "start": 18.199,
-   "end": 18.696,
+   "start": 17.867,
+   "end": 18.627,
    "spk": "P"
   },
   {
    "text": "Pencils",
-   "start": 18.696,
-   "end": 19.336,
+   "start": 18.627,
+   "end": 19.047,
    "spk": "P"
   },
   {
    "text": "moving.",
-   "start": 19.336,
-   "end": 19.975,
+   "start": 19.047,
+   "end": 20.27,
    "spk": "P"
   },
   {
    "text": "What",
-   "start": 20.325,
-   "end": 20.595,
+   "start": 20.619,
+   "end": 20.759,
    "spk": "D"
   },
   {
    "text": "is",
-   "start": 20.595,
-   "end": 20.775,
+   "start": 20.759,
+   "end": 20.879,
    "spk": "D"
   },
   {
    "text": "x\u2026",
-   "start": 20.775,
-   "end": 20.955,
+   "start": 20.879,
+   "end": 21.199,
    "spk": "D"
   },
   {
    "text": "x",
-   "start": 20.955,
-   "end": 21.091,
+   "start": 21.199,
+   "end": 21.299,
    "spk": "D"
   },
   {
    "text": "is",
-   "start": 21.091,
-   "end": 21.271,
+   "start": 21.299,
+   "end": 21.459,
    "spk": "D"
   },
   {
    "text": "my",
-   "start": 21.271,
-   "end": 21.451,
+   "start": 21.459,
+   "end": 21.599,
    "spk": "D"
   },
   {
    "text": "ex\u2026",
-   "start": 21.451,
-   "end": 21.676,
+   "start": 21.599,
+   "end": 22.079,
    "spk": "D"
   },
   {
    "text": "I",
-   "start": 21.676,
-   "end": 21.811,
+   "start": 22.079,
+   "end": 22.159,
    "spk": "D"
   },
   {
    "text": "don't",
-   "start": 21.811,
-   "end": 22.126,
+   "start": 22.159,
+   "end": 22.379,
    "spk": "D"
   },
   {
    "text": "have",
-   "start": 22.126,
-   "end": 22.397,
+   "start": 22.379,
+   "end": 22.439,
    "spk": "D"
   },
   {
    "text": "an",
-   "start": 22.397,
-   "end": 22.577,
+   "start": 22.439,
+   "end": 22.539,
    "spk": "D"
   },
   {
    "text": "ex\u2026",
-   "start": 22.577,
-   "end": 22.802,
+   "start": 22.539,
+   "end": 23.116,
    "spk": "D"
   },
   {
    "text": "Ramona",
-   "start": 23.052,
-   "end": 23.484,
+   "start": 23.366,
+   "end": 23.766,
    "spk": "D"
   },
   {
    "text": "has",
-   "start": 23.484,
-   "end": 23.755,
+   "start": 23.766,
+   "end": 23.986,
    "spk": "D"
   },
   {
    "text": "really",
-   "start": 23.755,
-   "end": 24.187,
+   "start": 23.986,
+   "end": 24.246,
    "spk": "D"
   },
   {
    "text": "nice",
-   "start": 24.187,
-   "end": 24.512,
+   "start": 24.246,
+   "end": 24.506,
    "spk": "D"
   },
   {
    "text": "hair.",
-   "start": 24.512,
-   "end": 24.89,
+   "start": 24.506,
+   "end": 25.236,
    "spk": "D"
   },
   {
    "text": "Thirty",
-   "start": 25.19,
-   "end": 25.534,
+   "start": 25.537,
+   "end": 25.757,
    "spk": "N"
   },
   {
    "text": "heads",
-   "start": 25.534,
-   "end": 25.835,
+   "start": 25.757,
+   "end": 25.917,
    "spk": "N"
   },
   {
    "text": "turned.",
-   "start": 25.835,
-   "end": 26.222,
+   "start": 25.917,
+   "end": 26.537,
    "spk": "N"
   },
   {
    "text": "Including",
-   "start": 26.222,
-   "end": 26.695,
+   "start": 26.537,
+   "end": 26.817,
    "spk": "N"
   },
   {
    "text": "Ramona's.",
-   "start": 26.695,
-   "end": 27.168,
+   "start": 26.817,
+   "end": 27.529,
    "spk": "N"
   },
   {
    "text": "Stop",
-   "start": 28.418,
-   "end": 28.627,
+   "start": 28.778,
+   "end": 28.938,
    "spk": "D"
   },
   {
    "text": "thinking.",
-   "start": 28.627,
-   "end": 29.011,
+   "start": 28.938,
+   "end": 29.378,
    "spk": "D"
   },
   {
    "text": "Do",
-   "start": 29.011,
-   "end": 29.151,
+   "start": 29.378,
+   "end": 29.438,
    "spk": "D"
   },
   {
    "text": "NOT",
-   "start": 29.151,
-   "end": 29.325,
+   "start": 29.438,
+   "end": 29.518,
    "spk": "D"
   },
   {
    "text": "think",
-   "start": 29.325,
-   "end": 29.569,
+   "start": 29.518,
+   "end": 29.678,
    "spk": "D"
   },
   {
    "text": "about",
-   "start": 29.569,
-   "end": 29.813,
+   "start": 29.678,
+   "end": 29.818,
    "spk": "D"
   },
   {
    "text": "Ramona.",
-   "start": 29.813,
-   "end": 30.127,
+   "start": 29.818,
+   "end": 30.458,
    "spk": "D"
   },
   {
    "text": "Don't",
-   "start": 30.127,
-   "end": 30.371,
+   "start": 30.458,
+   "end": 30.618,
    "spk": "D"
   },
   {
    "text": "think",
-   "start": 30.371,
-   "end": 30.616,
+   "start": 30.618,
+   "end": 30.718,
    "spk": "D"
   },
   {
    "text": "about\u2014",
-   "start": 30.616,
-   "end": 30.895,
+   "start": 30.718,
+   "end": 31.274,
    "spk": "D"
   },
   {
    "text": "Dev",
-   "start": 32.095,
-   "end": 32.291,
+   "start": 32.475,
+   "end": 32.695,
    "spk": "N"
   },
   {
    "text": "hid",
-   "start": 32.291,
-   "end": 32.488,
+   "start": 32.695,
+   "end": 32.935,
    "spk": "N"
   },
   {
    "text": "in",
-   "start": 32.488,
-   "end": 32.645,
+   "start": 32.935,
+   "end": 33.115,
    "spk": "N"
   },
   {
    "text": "the",
-   "start": 32.645,
-   "end": 32.842,
+   "start": 33.115,
+   "end": 33.195,
    "spk": "N"
   },
   {
    "text": "empty",
-   "start": 32.842,
-   "end": 33.117,
+   "start": 33.195,
+   "end": 33.415,
    "spk": "N"
   },
   {
    "text": "music",
-   "start": 33.117,
-   "end": 33.393,
+   "start": 33.415,
+   "end": 33.695,
    "spk": "N"
   },
   {
    "text": "room.",
-   "start": 33.393,
-   "end": 33.668,
+   "start": 33.695,
+   "end": 34.275,
    "spk": "N"
   },
   {
    "text": "Then",
-   "start": 33.668,
-   "end": 33.904,
+   "start": 34.275,
+   "end": 34.435,
    "spk": "N"
   },
   {
    "text": "he",
-   "start": 33.904,
-   "end": 34.062,
+   "start": 34.435,
+   "end": 34.535,
    "spk": "N"
   },
   {
    "text": "heard",
-   "start": 34.062,
-   "end": 34.337,
+   "start": 34.535,
+   "end": 34.695,
    "spk": "N"
   },
   {
    "text": "someone",
-   "start": 34.337,
-   "end": 34.691,
+   "start": 34.695,
+   "end": 34.955,
    "spk": "N"
   },
   {
    "text": "else's",
-   "start": 34.691,
-   "end": 35.006,
+   "start": 34.955,
+   "end": 35.355,
    "spk": "N"
   },
   {
    "text": "minute.",
-   "start": 35.006,
-   "end": 35.36,
+   "start": 35.355,
+   "end": 35.749,
    "spk": "N"
   },
   {
    "text": "Day",
-   "start": 36.36,
-   "end": 36.628,
+   "start": 36.749,
+   "end": 36.909,
    "spk": "O"
   },
   {
    "text": "two",
-   "start": 36.628,
-   "end": 36.897,
+   "start": 36.909,
+   "end": 37.209,
    "spk": "O"
   },
   {
    "text": "hundred",
-   "start": 36.897,
-   "end": 37.38,
+   "start": 37.209,
+   "end": 37.549,
    "spk": "O"
   },
   {
    "text": "and",
-   "start": 37.38,
-   "end": 37.648,
+   "start": 37.549,
+   "end": 37.749,
    "spk": "O"
   },
   {
    "text": "twelve,",
-   "start": 37.648,
-   "end": 38.131,
+   "start": 37.749,
+   "end": 38.409,
    "spk": "O"
   },
   {
    "text": "eating",
-   "start": 38.131,
-   "end": 38.561,
+   "start": 38.409,
+   "end": 38.609,
    "spk": "O"
   },
   {
    "text": "lunch",
-   "start": 38.561,
-   "end": 38.936,
+   "start": 38.609,
+   "end": 38.949,
    "spk": "O"
   },
   {
    "text": "alone.",
-   "start": 38.936,
-   "end": 39.366,
+   "start": 38.949,
+   "end": 39.795,
    "spk": "O"
   },
   {
    "text": "I",
-   "start": 39.966,
-   "end": 40.133,
+   "start": 40.394,
+   "end": 40.554,
    "spk": "O"
   },
   {
    "text": "practise",
-   "start": 40.133,
-   "end": 40.69,
+   "start": 40.554,
+   "end": 40.914,
    "spk": "O"
   },
   {
    "text": "saying",
-   "start": 40.69,
-   "end": 41.136,
+   "start": 40.914,
+   "end": 41.254,
    "spk": "O"
   },
   {
    "text": "hi",
-   "start": 41.136,
-   "end": 41.358,
+   "start": 41.254,
+   "end": 41.674,
    "spk": "O"
   },
   {
    "text": "every",
-   "start": 41.358,
-   "end": 41.748,
+   "start": 41.674,
+   "end": 42.054,
    "spk": "O"
   },
   {
    "text": "morning.",
-   "start": 41.748,
-   "end": 42.305,
+   "start": 42.054,
+   "end": 42.874,
    "spk": "O"
   },
   {
    "text": "In",
-   "start": 42.305,
-   "end": 42.528,
+   "start": 42.874,
+   "end": 42.974,
    "spk": "O"
   },
   {
    "text": "the",
-   "start": 42.528,
-   "end": 42.807,
+   "start": 42.974,
+   "end": 43.074,
    "spk": "O"
   },
   {
    "text": "mirror.",
-   "start": 42.807,
-   "end": 43.308,
+   "start": 43.074,
+   "end": 43.779,
    "spk": "O"
   },
   {
    "text": "Maybe",
-   "start": 43.908,
-   "end": 44.321,
+   "start": 44.38,
+   "end": 44.62,
    "spk": "O"
   },
   {
    "text": "tomorrow\u2026",
-   "start": 44.321,
-   "end": 44.969,
+   "start": 44.62,
+   "end": 45.46,
    "spk": "O"
   },
   {
    "text": "someone",
-   "start": 44.969,
-   "end": 45.499,
+   "start": 45.46,
+   "end": 45.72,
    "spk": "O"
   },
   {
    "text": "says",
-   "start": 45.499,
-   "end": 45.852,
+   "start": 45.72,
+   "end": 46.06,
    "spk": "O"
   },
   {
    "text": "it",
-   "start": 45.852,
-   "end": 46.088,
+   "start": 46.06,
+   "end": 46.24,
    "spk": "O"
   },
   {
    "text": "first.",
-   "start": 46.088,
-   "end": 46.56,
+   "start": 46.24,
+   "end": 47.052,
    "spk": "O"
   },
   {
    "text": "Otis",
-   "start": 47.06,
-   "end": 47.274,
+   "start": 47.552,
+   "end": 47.892,
    "spk": "N"
   },
   {
    "text": "didn't",
-   "start": 47.274,
-   "end": 47.56,
+   "start": 47.892,
+   "end": 48.092,
    "spk": "N"
   },
   {
    "text": "know",
-   "start": 47.56,
-   "end": 47.775,
+   "start": 48.092,
+   "end": 48.212,
    "spk": "N"
   },
   {
    "text": "anyone",
-   "start": 47.775,
-   "end": 48.061,
+   "start": 48.212,
+   "end": 48.492,
    "spk": "N"
   },
   {
    "text": "could",
-   "start": 48.061,
-   "end": 48.312,
+   "start": 48.492,
+   "end": 48.772,
    "spk": "N"
   },
   {
    "text": "hear",
-   "start": 48.312,
-   "end": 48.526,
+   "start": 48.772,
+   "end": 48.932,
    "spk": "N"
   },
   {
    "text": "him.",
-   "start": 48.526,
-   "end": 48.741,
+   "start": 48.932,
+   "end": 49.257,
    "spk": "N"
   },
   {
    "text": "Hi.",
-   "start": 50.041,
-   "end": 50.605,
+   "start": 50.557,
+   "end": 51.128,
    "spk": "D"
   },
   {
    "text": "\u2026You",
-   "start": 51.205,
-   "end": 51.57,
+   "start": 51.728,
+   "end": 51.948,
    "spk": "O"
   },
   {
    "text": "heard",
-   "start": 51.57,
-   "end": 51.995,
+   "start": 51.948,
+   "end": 52.288,
    "spk": "O"
   },
   {
    "text": "all",
-   "start": 51.995,
-   "end": 52.298,
+   "start": 52.288,
+   "end": 52.588,
    "spk": "O"
   },
   {
    "text": "that?",
-   "start": 52.298,
-   "end": 52.724,
+   "start": 52.588,
+   "end": 53.257,
    "spk": "O"
   },
   {
    "text": "Yeah.",
-   "start": 53.024,
-   "end": 53.324,
+   "start": 53.557,
+   "end": 53.857,
    "spk": "D"
   },
   {
    "text": "I",
-   "start": 53.324,
-   "end": 53.453,
+   "start": 53.857,
+   "end": 53.937,
    "spk": "D"
   },
   {
    "text": "also",
-   "start": 53.453,
-   "end": 53.71,
+   "start": 53.937,
+   "end": 54.097,
    "spk": "D"
   },
   {
    "text": "told",
-   "start": 53.71,
-   "end": 53.967,
+   "start": 54.097,
+   "end": 54.337,
    "spk": "D"
   },
   {
    "text": "thirty",
-   "start": 53.967,
-   "end": 54.311,
+   "start": 54.337,
+   "end": 54.577,
    "spk": "D"
   },
   {
    "text": "people",
-   "start": 54.311,
-   "end": 54.654,
+   "start": 54.577,
+   "end": 54.857,
    "spk": "D"
   },
   {
    "text": "Ramona",
-   "start": 54.654,
-   "end": 54.997,
+   "start": 54.857,
+   "end": 55.337,
    "spk": "D"
   },
   {
    "text": "has",
-   "start": 54.997,
-   "end": 55.211,
+   "start": 55.337,
+   "end": 55.497,
    "spk": "D"
   },
   {
    "text": "nice",
-   "start": 55.211,
-   "end": 55.469,
+   "start": 55.497,
+   "end": 55.717,
    "spk": "D"
   },
   {
    "text": "hair.",
-   "start": 55.469,
-   "end": 55.769,
+   "start": 55.717,
+   "end": 56.157,
    "spk": "D"
   },
   {
    "text": "So\u2026",
-   "start": 55.769,
-   "end": 55.983,
+   "start": 56.157,
+   "end": 56.477,
    "spk": "D"
   },
   {
    "text": "we're",
-   "start": 55.983,
-   "end": 56.284,
+   "start": 56.477,
+   "end": 56.677,
    "spk": "D"
   },
   {
    "text": "even.",
-   "start": 56.284,
-   "end": 56.584,
+   "start": 56.677,
+   "end": 57.144,
    "spk": "D"
   },
   {
    "text": "The",
-   "start": 58.184,
-   "end": 58.383,
+   "start": 58.744,
+   "end": 58.864,
    "spk": "N"
   },
   {
    "text": "next",
-   "start": 58.383,
-   "end": 58.621,
+   "start": 58.864,
+   "end": 58.984,
    "spk": "N"
   },
   {
    "text": "day,",
-   "start": 58.621,
-   "end": 58.859,
+   "start": 58.984,
+   "end": 59.264,
    "spk": "N"
   },
   {
    "text": "Dev",
-   "start": 58.859,
-   "end": 59.058,
+   "start": 59.264,
+   "end": 59.444,
    "spk": "N"
   },
   {
    "text": "didn't",
-   "start": 59.058,
-   "end": 59.376,
+   "start": 59.444,
+   "end": 59.724,
    "spk": "N"
   },
   {
    "text": "eat",
-   "start": 59.376,
-   "end": 59.574,
+   "start": 59.724,
+   "end": 59.784,
    "spk": "N"
   },
   {
    "text": "lunch",
-   "start": 59.574,
-   "end": 59.852,
+   "start": 59.784,
+   "end": 60.004,
    "spk": "N"
   },
   {
    "text": "alone.",
-   "start": 59.852,
-   "end": 60.17,
+   "start": 60.004,
+   "end": 60.664,
    "spk": "N"
   },
   {
    "text": "Neither",
-   "start": 60.17,
-   "end": 60.528,
+   "start": 60.664,
+   "end": 60.904,
    "spk": "N"
   },
   {
    "text": "did",
-   "start": 60.528,
-   "end": 60.726,
+   "start": 60.904,
+   "end": 61.104,
    "spk": "N"
   },
   {
    "text": "Otis.",
-   "start": 60.726,
-   "end": 61.005,
+   "start": 61.104,
+   "end": 61.58,
    "spk": "N"
   },
   {
    "text": "Can",
-   "start": 61.305,
-   "end": 61.512,
+   "start": 61.881,
+   "end": 62.001,
    "spk": "R"
   },
   {
    "text": "I",
-   "start": 61.512,
-   "end": 61.636,
+   "start": 62.001,
+   "end": 62.121,
    "spk": "R"
   },
   {
    "text": "sit",
-   "start": 61.636,
-   "end": 61.843,
+   "start": 62.121,
+   "end": 62.321,
    "spk": "R"
   },
   {
    "text": "here?",
-   "start": 61.843,
-   "end": 62.133,
+   "start": 62.321,
+   "end": 62.732,
    "spk": "R"
   },
   {
    "text": "Best.",
-   "start": 62.733,
-   "end": 63.085,
+   "start": 63.332,
+   "end": 63.672,
    "spk": "D"
   },
   {
    "text": "Day.",
-   "start": 63.085,
-   "end": 63.387,
+   "start": 63.672,
+   "end": 63.792,
    "spk": "D"
   },
   {
    "text": "Ever.",
-   "start": 63.387,
-   "end": 63.739,
+   "start": 63.792,
+   "end": 64.381,
    "spk": "D"
   },
   {
    "text": "Which",
-   "start": 65.539,
-   "end": 65.772,
+   "start": 66.181,
+   "end": 66.341,
    "spk": "N"
   },
   {
    "text": "minute",
-   "start": 65.772,
-   "end": 66.038,
+   "start": 66.341,
+   "end": 66.561,
    "spk": "N"
   },
   {
    "text": "would",
-   "start": 66.038,
-   "end": 66.271,
+   "start": 66.561,
+   "end": 66.761,
    "spk": "N"
   },
   {
    "text": "ruin",
-   "start": 66.271,
-   "end": 66.471,
+   "start": 66.761,
+   "end": 66.981,
    "spk": "N"
   },
   {
    "text": "YOUR",
-   "start": 66.471,
-   "end": 66.671,
+   "start": 66.981,
+   "end": 67.141,
    "spk": "N"
   },
   {
    "text": "day?",
-   "start": 66.671,
-   "end": 66.871,
+   "start": 67.141,
+   "end": 67.524,
    "spk": "N"
   }
  ],
@@ -1077,187 +1077,187 @@
   "ring": {
    "file": "audio/ring.wav",
    "start": 0.05,
-   "dur": 1.6,
+   "dur": 1.644,
    "spk": "B",
    "scene": 1,
    "text": "\u2026Is that his MOM's ring?"
   },
   "rule": {
    "file": "audio/rule.wav",
-   "start": 1.95,
-   "dur": 3.279,
+   "start": 1.994,
+   "dur": 3.289,
    "spk": "N",
    "scene": 1,
    "text": "In Quillford, everyone can hear your thoughts. For one random minute a day."
   },
   "pants": {
    "file": "audio/pants.wav",
-   "start": 5.729,
-   "dur": 2.514,
+   "start": 5.783,
+   "dur": 2.606,
    "spk": "Y",
    "scene": 2,
    "text": "I'm not wearing pants under this podium."
   },
   "floor": {
    "file": "audio/floor.wav",
-   "start": 8.743,
-   "dur": 2.585,
+   "start": 8.889,
+   "dur": 2.623,
    "spk": "F",
    "scene": 2,
    "text": "That burger fell on the floor. Twice."
   },
   "onerule": {
    "file": "audio/onerule.wav",
-   "start": 12.228,
-   "dur": 2.255,
+   "start": 12.413,
+   "dur": 2.263,
    "spk": "N",
    "scene": 3,
    "text": "Dev had one rule. Never think about Ramona."
   },
   "dont": {
    "file": "audio/dont.wav",
-   "start": 14.733,
-   "dur": 1.801,
+   "start": 14.926,
+   "dur": 1.821,
    "spk": "D",
    "scene": 3,
    "text": "Don't think about her. Don't think about her."
   },
   "pencils": {
    "file": "audio/pencils.wav",
-   "start": 17.133,
-   "dur": 2.842,
+   "start": 17.347,
+   "dur": 2.923,
    "spk": "P",
    "scene": 4,
    "text": "Five minutes left. Pencils moving."
   },
   "x": {
    "file": "audio/x.wav",
-   "start": 20.325,
-   "dur": 2.477,
+   "start": 20.619,
+   "dur": 2.497,
    "spk": "D",
    "scene": 4,
    "text": "What is x\u2026 x is my ex\u2026 I don't have an ex\u2026"
   },
   "hair": {
    "file": "audio/hair.wav",
-   "start": 23.052,
-   "dur": 1.838,
+   "start": 23.366,
+   "dur": 1.87,
    "spk": "D",
    "scene": 4,
    "text": "Ramona has really nice hair."
   },
   "thirty": {
    "file": "audio/thirty.wav",
-   "start": 25.19,
-   "dur": 1.978,
+   "start": 25.537,
+   "dur": 1.992,
    "spk": "N",
    "scene": 4,
    "text": "Thirty heads turned. Including Ramona's."
   },
   "stop": {
    "file": "audio/stop.wav",
-   "start": 28.418,
-   "dur": 2.477,
+   "start": 28.778,
+   "dur": 2.496,
    "spk": "D",
    "scene": 5,
    "text": "Stop thinking. Do NOT think about Ramona. Don't think about\u2014"
   },
   "hid": {
    "file": "audio/hid.wav",
-   "start": 32.095,
-   "dur": 3.265,
+   "start": 32.475,
+   "dur": 3.274,
    "spk": "N",
    "scene": 6,
    "text": "Dev hid in the empty music room. Then he heard someone else's minute."
   },
   "day": {
    "file": "audio/day.wav",
-   "start": 36.36,
-   "dur": 3.006,
+   "start": 36.749,
+   "dur": 3.046,
    "spk": "O",
    "scene": 7,
    "text": "Day two hundred and twelve, eating lunch alone."
   },
   "mirror": {
    "file": "audio/mirror.wav",
-   "start": 39.966,
-   "dur": 3.342,
+   "start": 40.394,
+   "dur": 3.385,
    "spk": "O",
    "scene": 7,
    "text": "I practise saying hi every morning. In the mirror."
   },
   "first": {
    "file": "audio/first.wav",
-   "start": 43.908,
-   "dur": 2.651,
+   "start": 44.38,
+   "dur": 2.672,
    "spk": "O",
    "scene": 7,
    "text": "Maybe tomorrow\u2026 someone says it first."
   },
   "know": {
    "file": "audio/know.wav",
-   "start": 47.06,
-   "dur": 1.682,
+   "start": 47.552,
+   "dur": 1.705,
    "spk": "N",
    "scene": 7,
    "text": "Otis didn't know anyone could hear him."
   },
   "hi": {
    "file": "audio/hi.wav",
-   "start": 50.041,
-   "dur": 0.564,
+   "start": 50.557,
+   "dur": 0.571,
    "spk": "D",
    "scene": 8,
    "text": "Hi."
   },
   "heard": {
    "file": "audio/heard.wav",
-   "start": 51.205,
-   "dur": 1.518,
+   "start": 51.728,
+   "dur": 1.529,
    "spk": "O",
    "scene": 8,
    "text": "\u2026You heard all that?"
   },
   "even": {
    "file": "audio/even.wav",
-   "start": 53.024,
-   "dur": 3.56,
+   "start": 53.557,
+   "dur": 3.587,
    "spk": "D",
    "scene": 8,
    "text": "Yeah. I also told thirty people Ramona has nice hair. So\u2026 we're even."
   },
   "next": {
    "file": "audio/next.wav",
-   "start": 58.184,
-   "dur": 2.821,
+   "start": 58.744,
+   "dur": 2.836,
    "spk": "N",
    "scene": 9,
    "text": "The next day, Dev didn't eat lunch alone. Neither did Otis."
   },
   "sit": {
    "file": "audio/sit.wav",
-   "start": 61.305,
-   "dur": 0.829,
+   "start": 61.881,
+   "dur": 0.851,
    "spk": "R",
    "scene": 9,
    "text": "Can I sit here?"
   },
   "best": {
    "file": "audio/best.wav",
-   "start": 62.733,
-   "dur": 1.005,
+   "start": 63.332,
+   "dur": 1.049,
    "spk": "D",
    "scene": 9,
    "text": "Best. Day. Ever."
   },
   "ruin": {
    "file": "audio/ruin.wav",
-   "start": 65.539,
-   "dur": 1.332,
+   "start": 66.181,
+   "dur": 1.343,
    "spk": "N",
    "scene": 10,
    "text": "Which minute would ruin YOUR day?"
   }
  },
- "duration": 69.271
+ "duration": 69.924
 }

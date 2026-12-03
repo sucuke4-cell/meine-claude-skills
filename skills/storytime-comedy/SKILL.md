@@ -38,3 +38,6 @@ Our meme videos 2026-12-01: meme1 YELLOW (fast-motion 0.043), meme2 GREEN (0.101
 `T.finish(t, C, { sty: 'oil' | 'pointillism' | 'impression' | 'fresco', styAmt: 1 })` — oil = Van Gogh-like swirling impasto, pointillism = Seurat-like dots, impression = Monet-like dabs, fresco = Egyptian wall painting. For dreams, flashbacks, "he stepped into a painting", museum stories. Never imitate living artists, studios or channels (Ghibli, Shinkai, Kusama, Rick & Morty, Kurzgesagt …). Test sheet: `episodes/_artlooks`.
 
 Related: `story-voice`, `pace-and-polish`, `cuts-and-camera`, `impact-fx`, `motion-presets`, `video-reference-analyst`, `hook-lab`.
+
+## Quiet confession scenes still need motion (thoughts1, 2026-12-03)
+- The emotional middle (Otis's thoughts, 12 s on one seated character) made film_gate RED (fast-motion 0.000). Keep it quiet but alive: a slow push-in (~15 % over the shot), one cut to the listener ≥ 0.8 s, small body changes (look out the window, put the lunch down) every 2–3 s.
