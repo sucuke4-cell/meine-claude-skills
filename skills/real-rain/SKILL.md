@@ -17,6 +17,11 @@ description: "Makes rain in the user's three.js videos look REAL instead of thin
 4. **Splashes** `splashes({ area: {x0,x1,y,z0,z1}, count })` on the outside sill and puddles.
 5. Camera close enough that the window is ~1/3 of the frame width (sleep2: camera (−1.15, 1.42, 3.1)).
 
+## Compression (delivery ≤ 400 MiB for 1.5 h = ~600 kbit/s total)
+- Thousands of 1-px streaks that move every frame are the WORST case for video codecs: at 470 kbit/s H.264 (and even 560 kbit/s HEVC) the rain vanished into mush (sleep2 v1: 1400 + 1800 + 1500 streaks).
+- Fix that also looks MORE real: fewer, longer, clearer streaks that only shine near the lamp (near 800 / mid 700 / far 400, base 0.015–0.03, lightR 3–4). Unlit rain was invisible in the dark anyway.
+- Compare a 1:1 crop of the window HQ vs. delivery encode before assembling; HEVC (libx265, `-tag:v hvc1`, 2-pass) keeps more detail than H.264 at the same size and YouTube accepts it.
+
 ## Pitfalls
 - GLSL lives in JS template strings → `code_guard.py` now also checks shader lines for code after a `//` (a comment swallowed `vec3 lens = …` → black frame).
 - Additive rain over a bright sky washes out: keep `base` low, let the lamp (`light`, `lightR`) make the bright streaks.
