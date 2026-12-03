@@ -30,3 +30,6 @@ SCENES = [ (3, 0, [(0.15,"N","door","Something knocked.", 'mysterious'),
 ## Narrator check (2026-12-01): `shared/voice_check.py <ep>`
 Measures every narrator line with librosa (free, ISC; `pip install librosa` once — build.sh runs it automatically when librosa is there) and compares with `video-studio/voice_ref.json` (reference = meme1, same narrator settings as dragonegg1 which the user liked; renew with `--save-ref`).
 RED when one line is > 3.2 semitones or > 25 % brighter/darker than the others (a whisper/air/dark effect landed on the narrator — tested: whisper → +31…45 %, caught) or the whole episode is > 2.5 st / > 12 % brightness off the reference (wrong voice, speed or resampling). Natural intonation (±2.3 st, ±13 %) stays green. Never use librosa's pitch_shift/time_stretch on voices ("water in the microphone").
+
+## Keep soft word onsets (gifts1 / pets1, 2026-12-03)
+- make_vo trimmed silence with `|s| > 0.01` and 25 ms pre-roll → soft starts (sh, j, f, h) were cut: "She started over twice" became "…e started", "Just in case" became "in case" (final_check heard it). Use threshold 0.004 and 100 ms pre-roll (`a[0] - 2400` at 24 kHz). New episodes copy this from gifts1/thoughts1/snow1 make_vo.py.
