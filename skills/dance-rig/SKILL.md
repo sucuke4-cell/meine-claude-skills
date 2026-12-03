@@ -39,3 +39,9 @@ Built 2026-12-02 for **spin1** (spin-bike dance meme the user sent: "mach das 1 
 - `snowman({ crooked, hat, scarf, monocle, shades, size })` uses `ik2` for its two-part stick arms: hands go to LOCAL targets (shovel handle, door, bell rope, wave, push-up floor) while the body hops, leans, tips over (`fall`) or melts (`melt` + puddle).
 - Push-ups for a body without legs: `lean` ≈ 2.6 tips the snowman forward and the IK hands stay on the floor targets; bounce the lean with sin(t).
 - Lumpy "handmade" snowballs: noise on x/z + (x+y) only — noise on y alone makes horizontal rings (looked like a tyre man).
+
+## Duo selfie lip-sync remakes with BLOCK avatars (side1 "From side ta side", 2026-12-03)
+- Block avatars: `armR` sits at +x = the screen RIGHT when the avatar faces the camera (it is NOT the anatomical right). I first "mirrored" the arms and the hug arm hung down in the middle — check the first still.
+- Hands at chest/face with long nails pointing up: upper arm slightly forward (armX ≈ −0.6 … −1.0) + elbow folded strongly (elbowX ≈ −1.9 … −2.35). armX −1.25 with elbow −1 left the forearm hanging and the nails pointing down.
+- Phone-selfie framing for two people shoulder to shoulder: camera ≈ 3.3 m away, low (chest height), looking up, fov ≈ 62 → the ceiling fills the top third like a real front-camera video; characters ≈ ±0.6 m apart.
+- Mouths: vocal band (300–3400 Hz) RMS of the reference at 30 fps (voice.json) → '~a/~e/~o' face shapes, only inside the lyric windows read from the TikTok captions.

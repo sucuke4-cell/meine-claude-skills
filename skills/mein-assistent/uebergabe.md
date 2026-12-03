@@ -200,3 +200,9 @@
 - Neue Lektionen in: creature-craft, interiors, dance-rig, cuts-and-camera, voice-emotion, storytime-comedy, hook-lab.
 - Als Nächstes: Feedback des Nutzers abwarten → Kritik in die Skills, alte Videos NICHT neu rendern. Erinnern: vor Weihnachten posten, KI-Label einschalten, claude.ai Plugins „Synchronisieren“.
 - Offen von früher: Feedback zu hare1, spin1, pigeon1, Schlaf-Video 1 v3, Kanal-Logo/Banner.
+
+## 2026-12-03 (nachmittags) — side1: „From side ta side“-Duo-Meme nachgebaut (stumm)
+- Nutzer schickte ein 13,5-s-TikTok (zwei Leute Schulter an Schulter, Selfie, singen „From side to side … they make me wanna shake my body side to side“, Nagel-Gesten, LED-Decke lila/grün) und wollte es 1:1, notfalls mit TikTok-Sound.
+- Analyse: Liedzeilen aus den TikTok-Untertiteln (0–3,2 / 3,4–4,3 „Wait, hold on“ / 4,4–6 „He is real fine“ / 6–6,8 „She fine“ / 7,4–9,7 / 10–13,3), 125 BPM (erster Schlag 0,13 s), Gesangs-Lautstärke pro Bild → voice.json. Vorbild-Video NICHT im Repo.
+- Gebaut: episodes/side1 (zwei eigene Block-Figuren mit Caps, Brillen, Zöpfen, Goldketten, langen Nägeln; Wippen auf den Takt, Gesten nach den Zeilen, Mund aus der Lautstärke, Text oben „From side ta side“; keine TikTok-Oberfläche kopiert). Fehler unterwegs: Kamera zu nah, Arme links/rechts vertauscht, Nägel zeigten nach unten → Lektion in dance-rig.
+- FERTIG: side1.mp4 (13,5 s, ohne Ton) + Cover + Beschreibung → Branch videos (63d8a20); side1_sync_check.mp4 (mit Original-Ton) nur an den Nutzer. Beim Posten: Sound ab 0:00. Offen: Feedback.
