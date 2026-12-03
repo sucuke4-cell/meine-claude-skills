@@ -3,1168 +3,1168 @@
   {
    "id": 1,
    "start": 0.0,
-   "end": 4.908
+   "end": 4.953
   },
   {
    "id": 2,
-   "start": 4.908,
-   "end": 12.413
+   "start": 4.953,
+   "end": 12.486
   },
   {
    "id": 3,
-   "start": 12.413,
-   "end": 20.446
+   "start": 12.486,
+   "end": 20.698
   },
   {
    "id": 4,
-   "start": 20.446,
-   "end": 25.262
+   "start": 20.698,
+   "end": 25.539
   },
   {
    "id": 5,
-   "start": 25.262,
-   "end": 29.999
+   "start": 25.539,
+   "end": 30.283
   },
   {
    "id": 6,
-   "start": 29.999,
-   "end": 36.114
+   "start": 30.283,
+   "end": 36.406
   },
   {
    "id": 7,
-   "start": 36.114,
-   "end": 40.628
+   "start": 36.406,
+   "end": 40.929
   },
   {
    "id": 8,
-   "start": 40.628,
-   "end": 48.349
+   "start": 40.929,
+   "end": 48.662
   },
   {
    "id": 9,
-   "start": 48.349,
-   "end": 55.082
+   "start": 48.662,
+   "end": 55.409
   },
   {
    "id": 10,
-   "start": 55.082,
-   "end": 60.772
+   "start": 55.409,
+   "end": 61.153
   },
   {
    "id": 11,
-   "start": 60.772,
-   "end": 68.251
+   "start": 61.153,
+   "end": 68.644
   }
  ],
  "captions": [
   {
    "text": "In",
    "start": 0.4,
-   "end": 0.566,
+   "end": 0.52,
    "spk": "N"
   },
   {
    "text": "Frostbury,",
-   "start": 0.566,
-   "end": 1.063,
+   "start": 0.52,
+   "end": 1.24,
    "spk": "N"
   },
   {
    "text": "every",
-   "start": 1.063,
-   "end": 1.353,
+   "start": 1.24,
+   "end": 1.38,
    "spk": "N"
   },
   {
    "text": "snowman",
-   "start": 1.353,
-   "end": 1.726,
+   "start": 1.38,
+   "end": 1.78,
    "spk": "N"
   },
   {
    "text": "comes",
-   "start": 1.726,
-   "end": 2.017,
+   "start": 1.78,
+   "end": 1.96,
    "spk": "N"
   },
   {
    "text": "alive",
-   "start": 2.017,
-   "end": 2.307,
+   "start": 1.96,
+   "end": 2.3,
    "spk": "N"
   },
   {
    "text": "at",
-   "start": 2.307,
-   "end": 2.473,
+   "start": 2.3,
+   "end": 2.46,
    "spk": "N"
   },
   {
    "text": "night.",
-   "start": 2.473,
-   "end": 2.804,
+   "start": 2.46,
+   "end": 2.814,
    "spk": "N"
   },
   {
    "text": "To",
-   "start": 3.004,
-   "end": 3.141,
+   "start": 3.014,
+   "end": 3.134,
    "spk": "N"
   },
   {
    "text": "protect",
-   "start": 3.141,
-   "end": 3.448,
+   "start": 3.134,
+   "end": 3.414,
    "spk": "N"
   },
   {
    "text": "the",
-   "start": 3.448,
-   "end": 3.619,
+   "start": 3.414,
+   "end": 3.594,
    "spk": "N"
   },
   {
    "text": "family",
-   "start": 3.619,
-   "end": 3.893,
+   "start": 3.594,
+   "end": 3.854,
    "spk": "N"
   },
   {
    "text": "that",
-   "start": 3.893,
-   "end": 4.098,
+   "start": 3.854,
+   "end": 4.054,
    "spk": "N"
   },
   {
    "text": "built",
-   "start": 4.098,
-   "end": 4.337,
+   "start": 4.054,
+   "end": 4.254,
    "spk": "N"
   },
   {
    "text": "it.",
-   "start": 4.337,
-   "end": 4.508,
+   "start": 4.254,
+   "end": 4.553,
    "spk": "N"
   },
   {
    "text": "They",
-   "start": 5.008,
-   "end": 5.257,
+   "start": 5.053,
+   "end": 5.193,
    "spk": "N"
   },
   {
    "text": "shovel",
-   "start": 5.257,
-   "end": 5.589,
+   "start": 5.193,
+   "end": 5.413,
    "spk": "N"
   },
   {
    "text": "driveways.",
-   "start": 5.589,
-   "end": 6.088,
+   "start": 5.413,
+   "end": 6.193,
    "spk": "N"
   },
   {
    "text": "They",
-   "start": 6.088,
-   "end": 6.337,
+   "start": 6.193,
+   "end": 6.293,
    "spk": "N"
   },
   {
    "text": "chase",
-   "start": 6.337,
-   "end": 6.628,
+   "start": 6.293,
+   "end": 6.453,
    "spk": "N"
   },
   {
    "text": "off",
-   "start": 6.628,
-   "end": 6.836,
+   "start": 6.453,
+   "end": 6.653,
    "spk": "N"
   },
   {
    "text": "raccoons.",
-   "start": 6.836,
-   "end": 7.293,
+   "start": 6.653,
+   "end": 7.346,
    "spk": "N"
   },
   {
    "text": "Mr.",
-   "start": 7.593,
-   "end": 7.821,
+   "start": 7.646,
+   "end": 8.006,
    "spk": "N"
   },
   {
    "text": "Hollis's",
-   "start": 7.821,
-   "end": 8.277,
+   "start": 8.006,
+   "end": 8.346,
    "spk": "N"
   },
   {
    "text": "snowman",
-   "start": 8.277,
-   "end": 8.688,
+   "start": 8.346,
+   "end": 8.746,
    "spk": "N"
   },
   {
    "text": "does",
-   "start": 8.688,
-   "end": 8.962,
+   "start": 8.746,
+   "end": 8.886,
    "spk": "N"
   },
   {
    "text": "push-ups.",
-   "start": 8.962,
-   "end": 9.464,
+   "start": 8.886,
+   "end": 9.532,
    "spk": "N"
   },
   {
    "text": "And",
-   "start": 10.064,
-   "end": 10.262,
+   "start": 10.132,
+   "end": 10.252,
    "spk": "N"
   },
   {
    "text": "loses",
-   "start": 10.262,
-   "end": 10.54,
+   "start": 10.252,
+   "end": 10.452,
    "spk": "N"
   },
   {
    "text": "his",
-   "start": 10.54,
-   "end": 10.739,
+   "start": 10.452,
+   "end": 10.632,
    "spk": "N"
   },
   {
    "text": "head.",
-   "start": 10.739,
-   "end": 11.017,
+   "start": 10.632,
+   "end": 11.072,
    "spk": "N"
   },
   {
    "text": "Every",
-   "start": 11.017,
-   "end": 11.295,
+   "start": 11.072,
+   "end": 11.232,
    "spk": "N"
   },
   {
    "text": "night.",
-   "start": 11.295,
-   "end": 11.613,
+   "start": 11.232,
+   "end": 11.686,
    "spk": "N"
   },
   {
    "text": "Gus",
-   "start": 12.513,
-   "end": 12.709,
+   "start": 12.586,
+   "end": 12.646,
    "spk": "N"
   },
   {
    "text": "was",
-   "start": 12.709,
-   "end": 12.905,
+   "start": 12.646,
+   "end": 12.706,
    "spk": "N"
   },
   {
    "text": "new",
-   "start": 12.905,
-   "end": 13.101,
+   "start": 12.706,
+   "end": 12.766,
    "spk": "N"
   },
   {
    "text": "in",
-   "start": 13.101,
-   "end": 13.257,
+   "start": 12.766,
+   "end": 12.826,
    "spk": "N"
   },
   {
    "text": "town.",
-   "start": 13.257,
-   "end": 13.532,
+   "start": 12.826,
+   "end": 12.886,
    "spk": "N"
   },
   {
    "text": "He",
-   "start": 13.532,
-   "end": 13.689,
+   "start": 12.886,
+   "end": 13.046,
    "spk": "N"
   },
   {
    "text": "built",
-   "start": 13.689,
-   "end": 13.963,
+   "start": 13.046,
+   "end": 14.026,
    "spk": "N"
   },
   {
    "text": "his",
-   "start": 13.963,
-   "end": 14.159,
+   "start": 14.026,
+   "end": 14.146,
    "spk": "N"
   },
   {
    "text": "first",
-   "start": 14.159,
-   "end": 14.434,
+   "start": 14.146,
+   "end": 14.346,
    "spk": "N"
   },
   {
    "text": "snowman",
-   "start": 14.434,
-   "end": 14.786,
+   "start": 14.346,
+   "end": 14.726,
    "spk": "N"
   },
   {
    "text": "alone.",
-   "start": 14.786,
-   "end": 15.1,
+   "start": 14.726,
+   "end": 15.181,
    "spk": "N"
   },
   {
    "text": "Okay.",
-   "start": 15.4,
-   "end": 15.611,
+   "start": 15.481,
+   "end": 15.861,
    "spk": "G"
   },
   {
    "text": "You're\u2026",
-   "start": 15.611,
-   "end": 15.882,
+   "start": 15.861,
+   "end": 15.941,
    "spk": "G"
   },
   {
    "text": "a",
-   "start": 15.882,
-   "end": 15.972,
+   "start": 15.941,
+   "end": 16.001,
    "spk": "G"
   },
   {
    "text": "little",
-   "start": 15.972,
-   "end": 16.213,
+   "start": 16.001,
+   "end": 16.081,
    "spk": "G"
   },
   {
    "text": "crooked.",
-   "start": 16.213,
-   "end": 16.513,
+   "start": 16.081,
+   "end": 16.652,
    "spk": "G"
   },
   {
    "text": "Yours",
-   "start": 16.813,
-   "end": 17.072,
+   "start": 16.952,
+   "end": 17.152,
    "spk": "C"
   },
   {
    "text": "can't",
-   "start": 17.072,
-   "end": 17.331,
+   "start": 17.152,
+   "end": 17.532,
    "spk": "C"
   },
   {
    "text": "even",
-   "start": 17.331,
-   "end": 17.553,
+   "start": 17.532,
+   "end": 17.612,
    "spk": "C"
   },
   {
    "text": "stand",
-   "start": 17.553,
-   "end": 17.812,
+   "start": 17.612,
+   "end": 17.892,
    "spk": "C"
   },
   {
    "text": "up",
-   "start": 17.812,
-   "end": 17.96,
+   "start": 17.892,
+   "end": 18.072,
    "spk": "C"
   },
   {
    "text": "straight.",
-   "start": 17.96,
-   "end": 18.367,
+   "start": 18.072,
+   "end": 18.574,
    "spk": "C"
   },
   {
    "text": "He's",
-   "start": 18.667,
-   "end": 18.863,
+   "start": 18.874,
+   "end": 18.994,
    "spk": "G"
   },
   {
    "text": "leaning\u2026",
-   "start": 18.863,
-   "end": 19.189,
+   "start": 18.994,
+   "end": 19.154,
    "spk": "G"
   },
   {
    "text": "on",
-   "start": 19.189,
-   "end": 19.32,
+   "start": 19.154,
+   "end": 19.314,
    "spk": "G"
   },
   {
    "text": "purpose.",
-   "start": 19.32,
-   "end": 19.646,
+   "start": 19.314,
+   "end": 19.898,
    "spk": "G"
   },
   {
    "text": "That",
-   "start": 20.646,
-   "end": 20.855,
+   "start": 20.898,
+   "end": 21.058,
    "spk": "N"
   },
   {
    "text": "night,",
-   "start": 20.855,
-   "end": 21.135,
+   "start": 21.058,
+   "end": 21.358,
    "spk": "N"
   },
   {
    "text": "Wobbles",
-   "start": 21.135,
-   "end": 21.449,
+   "start": 21.358,
+   "end": 21.598,
    "spk": "N"
   },
   {
    "text": "woke",
-   "start": 21.449,
-   "end": 21.659,
+   "start": 21.598,
+   "end": 21.758,
    "spk": "N"
   },
   {
    "text": "up\u2026",
-   "start": 21.659,
-   "end": 21.834,
+   "start": 21.758,
+   "end": 21.958,
    "spk": "N"
   },
   {
    "text": "and",
-   "start": 21.834,
-   "end": 22.008,
+   "start": 21.958,
+   "end": 22.138,
    "spk": "N"
   },
   {
    "text": "fell",
-   "start": 22.008,
-   "end": 22.218,
+   "start": 22.138,
+   "end": 22.298,
    "spk": "N"
   },
   {
    "text": "over.",
-   "start": 22.218,
-   "end": 22.462,
+   "start": 22.298,
+   "end": 22.724,
    "spk": "N"
   },
   {
    "text": "But",
-   "start": 22.962,
-   "end": 23.142,
+   "start": 23.223,
+   "end": 23.363,
    "spk": "N"
   },
   {
    "text": "he",
-   "start": 23.142,
-   "end": 23.285,
+   "start": 23.363,
+   "end": 23.423,
    "spk": "N"
   },
   {
    "text": "sat",
-   "start": 23.285,
-   "end": 23.464,
+   "start": 23.423,
+   "end": 23.583,
    "spk": "N"
   },
   {
    "text": "on",
-   "start": 23.464,
-   "end": 23.608,
+   "start": 23.583,
+   "end": 23.743,
    "spk": "N"
   },
   {
    "text": "Gus's",
-   "start": 23.608,
-   "end": 23.859,
+   "start": 23.743,
+   "end": 24.083,
    "spk": "N"
   },
   {
    "text": "porch",
-   "start": 23.859,
-   "end": 24.109,
+   "start": 24.083,
+   "end": 24.303,
    "spk": "N"
   },
   {
    "text": "all",
-   "start": 24.109,
-   "end": 24.289,
+   "start": 24.303,
+   "end": 24.523,
    "spk": "N"
   },
   {
    "text": "night",
-   "start": 24.289,
-   "end": 24.54,
+   "start": 24.523,
+   "end": 24.703,
    "spk": "N"
   },
   {
    "text": "anyway.",
-   "start": 24.54,
-   "end": 24.862,
+   "start": 24.703,
+   "end": 25.139,
    "spk": "N"
   },
   {
    "text": "Gus",
-   "start": 25.562,
-   "end": 25.784,
+   "start": 25.839,
+   "end": 26.059,
    "spk": "N"
   },
   {
    "text": "waved",
-   "start": 25.784,
-   "end": 26.094,
+   "start": 26.059,
+   "end": 26.439,
    "spk": "N"
   },
   {
    "text": "from",
-   "start": 26.094,
-   "end": 26.36,
+   "start": 26.439,
+   "end": 26.539,
    "spk": "N"
   },
   {
    "text": "his",
-   "start": 26.36,
-   "end": 26.581,
+   "start": 26.539,
+   "end": 26.659,
    "spk": "N"
   },
   {
    "text": "window.",
-   "start": 26.581,
-   "end": 26.98,
+   "start": 26.659,
+   "end": 27.219,
    "spk": "N"
   },
   {
    "text": "Wobbles",
-   "start": 26.98,
-   "end": 27.379,
+   "start": 27.219,
+   "end": 27.559,
    "spk": "N"
   },
   {
    "text": "waved",
-   "start": 27.379,
-   "end": 27.689,
+   "start": 27.559,
+   "end": 27.899,
    "spk": "N"
   },
   {
    "text": "back.",
-   "start": 27.689,
-   "end": 27.999,
+   "start": 27.899,
+   "end": 28.283,
    "spk": "N"
   },
   {
    "text": "On",
-   "start": 30.199,
-   "end": 30.356,
+   "start": 30.483,
+   "end": 30.603,
    "spk": "N"
   },
   {
    "text": "Christmas",
-   "start": 30.356,
-   "end": 30.789,
+   "start": 30.603,
+   "end": 30.823,
    "spk": "N"
   },
   {
    "text": "Eve,",
-   "start": 30.789,
-   "end": 31.025,
+   "start": 30.823,
+   "end": 31.143,
    "spk": "N"
   },
   {
    "text": "the",
-   "start": 31.025,
-   "end": 31.221,
+   "start": 31.143,
+   "end": 31.343,
    "spk": "N"
   },
   {
    "text": "wind",
-   "start": 31.221,
-   "end": 31.457,
+   "start": 31.343,
+   "end": 31.543,
    "spk": "N"
   },
   {
    "text": "blew",
-   "start": 31.457,
-   "end": 31.693,
+   "start": 31.543,
+   "end": 31.763,
    "spk": "N"
   },
   {
    "text": "hard.",
-   "start": 31.693,
-   "end": 31.968,
+   "start": 31.763,
+   "end": 32.403,
    "spk": "N"
   },
   {
    "text": "Old",
-   "start": 31.968,
-   "end": 32.165,
+   "start": 32.403,
+   "end": 32.603,
    "spk": "N"
   },
   {
    "text": "lights",
-   "start": 32.165,
-   "end": 32.479,
+   "start": 32.603,
+   "end": 32.823,
    "spk": "N"
   },
   {
    "text": "on",
-   "start": 32.479,
-   "end": 32.637,
+   "start": 32.823,
+   "end": 32.963,
    "spk": "N"
   },
   {
    "text": "the",
-   "start": 32.637,
-   "end": 32.833,
+   "start": 32.963,
+   "end": 33.043,
    "spk": "N"
   },
   {
    "text": "twins'",
-   "start": 32.833,
-   "end": 33.148,
+   "start": 33.043,
+   "end": 33.323,
    "spk": "N"
   },
   {
    "text": "porch",
-   "start": 33.148,
-   "end": 33.423,
+   "start": 33.323,
+   "end": 33.503,
    "spk": "N"
   },
   {
    "text": "sparked.",
-   "start": 33.423,
-   "end": 33.816,
+   "start": 33.503,
+   "end": 34.104,
    "spk": "N"
   },
   {
    "text": "Everyone",
-   "start": 34.216,
-   "end": 34.674,
+   "start": 34.504,
+   "end": 34.824,
    "spk": "N"
   },
   {
    "text": "was",
-   "start": 34.674,
-   "end": 34.902,
+   "start": 34.824,
+   "end": 35.084,
    "spk": "N"
   },
   {
    "text": "asleep.",
-   "start": 34.902,
-   "end": 35.314,
+   "start": 35.084,
+   "end": 35.605,
    "spk": "N"
   },
   {
    "text": "Every",
-   "start": 36.314,
-   "end": 36.58,
+   "start": 36.606,
+   "end": 36.806,
    "spk": "N"
   },
   {
    "text": "snowman",
-   "start": 36.58,
-   "end": 36.921,
+   "start": 36.806,
+   "end": 37.186,
    "spk": "N"
   },
   {
    "text": "on",
-   "start": 36.921,
-   "end": 37.073,
+   "start": 37.186,
+   "end": 37.286,
    "spk": "N"
   },
   {
    "text": "the",
-   "start": 37.073,
-   "end": 37.263,
+   "start": 37.286,
+   "end": 37.366,
    "spk": "N"
   },
   {
    "text": "street",
-   "start": 37.263,
-   "end": 37.567,
+   "start": 37.366,
+   "end": 37.526,
    "spk": "N"
   },
   {
    "text": "woke",
-   "start": 37.567,
-   "end": 37.795,
+   "start": 37.526,
+   "end": 37.726,
    "spk": "N"
   },
   {
    "text": "up.",
-   "start": 37.795,
-   "end": 37.985,
+   "start": 37.726,
+   "end": 38.166,
    "spk": "N"
   },
   {
    "text": "But",
-   "start": 37.985,
-   "end": 38.175,
+   "start": 38.166,
+   "end": 38.366,
    "spk": "N"
   },
   {
    "text": "snowmen",
-   "start": 38.175,
-   "end": 38.516,
+   "start": 38.366,
+   "end": 38.726,
    "spk": "N"
   },
   {
    "text": "can't",
-   "start": 38.516,
-   "end": 38.782,
+   "start": 38.726,
+   "end": 39.006,
    "spk": "N"
   },
   {
    "text": "go",
-   "start": 38.782,
-   "end": 38.934,
+   "start": 39.006,
+   "end": 39.066,
    "spk": "N"
   },
   {
    "text": "near",
-   "start": 38.934,
-   "end": 39.162,
+   "start": 39.066,
+   "end": 39.226,
    "spk": "N"
   },
   {
    "text": "fire.",
-   "start": 39.162,
-   "end": 39.428,
+   "start": 39.226,
+   "end": 39.729,
    "spk": "N"
   },
   {
    "text": "Wobbles",
-   "start": 41.028,
-   "end": 41.429,
+   "start": 41.329,
+   "end": 41.729,
    "spk": "N"
   },
   {
    "text": "didn't",
-   "start": 41.429,
-   "end": 41.786,
+   "start": 41.729,
+   "end": 41.969,
    "spk": "N"
   },
   {
    "text": "stop.",
-   "start": 41.786,
-   "end": 42.098,
+   "start": 41.969,
+   "end": 42.4,
    "spk": "N"
   },
   {
    "text": "He",
-   "start": 42.398,
-   "end": 42.553,
+   "start": 42.7,
+   "end": 42.82,
    "spk": "N"
   },
   {
    "text": "banged",
-   "start": 42.553,
-   "end": 42.862,
+   "start": 42.82,
+   "end": 43.16,
    "spk": "N"
   },
   {
    "text": "on",
-   "start": 42.862,
-   "end": 43.017,
+   "start": 43.16,
+   "end": 43.22,
    "spk": "N"
   },
   {
    "text": "every",
-   "start": 43.017,
-   "end": 43.288,
+   "start": 43.22,
+   "end": 43.36,
    "spk": "N"
   },
   {
    "text": "door.",
-   "start": 43.288,
-   "end": 43.559,
+   "start": 43.36,
+   "end": 43.94,
    "spk": "N"
   },
   {
    "text": "He",
-   "start": 43.559,
-   "end": 43.714,
+   "start": 43.94,
+   "end": 44.02,
    "spk": "N"
   },
   {
    "text": "rang",
-   "start": 43.714,
-   "end": 43.946,
+   "start": 44.02,
+   "end": 44.18,
    "spk": "N"
   },
   {
    "text": "the",
-   "start": 43.946,
-   "end": 44.14,
+   "start": 44.18,
+   "end": 44.32,
    "spk": "N"
   },
   {
    "text": "fire",
-   "start": 44.14,
-   "end": 44.372,
+   "start": 44.32,
+   "end": 44.54,
    "spk": "N"
   },
   {
    "text": "bell.",
-   "start": 44.372,
-   "end": 44.643,
+   "start": 44.54,
+   "end": 44.948,
    "spk": "N"
   },
   {
    "text": "Then",
-   "start": 45.143,
-   "end": 45.352,
+   "start": 45.448,
+   "end": 45.608,
    "spk": "N"
   },
   {
    "text": "he",
-   "start": 45.352,
-   "end": 45.492,
+   "start": 45.608,
+   "end": 45.688,
    "spk": "N"
   },
   {
    "text": "threw",
-   "start": 45.492,
-   "end": 45.736,
+   "start": 45.688,
+   "end": 45.868,
    "spk": "N"
   },
   {
    "text": "himself",
-   "start": 45.736,
-   "end": 46.05,
+   "start": 45.868,
+   "end": 46.168,
    "spk": "N"
   },
   {
    "text": "onto",
-   "start": 46.05,
-   "end": 46.26,
+   "start": 46.168,
+   "end": 46.388,
    "spk": "N"
   },
   {
    "text": "the",
-   "start": 46.26,
-   "end": 46.434,
+   "start": 46.388,
+   "end": 46.508,
    "spk": "N"
   },
   {
    "text": "flames.",
-   "start": 46.434,
-   "end": 46.749,
+   "start": 46.508,
+   "end": 47.062,
    "spk": "N"
   },
   {
    "text": "When",
-   "start": 48.649,
-   "end": 48.87,
+   "start": 48.962,
+   "end": 49.082,
    "spk": "N"
   },
   {
    "text": "the",
-   "start": 48.87,
-   "end": 49.054,
+   "start": 49.082,
+   "end": 49.142,
    "spk": "N"
   },
   {
    "text": "fire",
-   "start": 49.054,
-   "end": 49.275,
+   "start": 49.142,
+   "end": 49.322,
    "spk": "N"
   },
   {
    "text": "truck",
-   "start": 49.275,
-   "end": 49.533,
+   "start": 49.322,
+   "end": 49.562,
    "spk": "N"
   },
   {
    "text": "came,",
-   "start": 49.533,
-   "end": 49.791,
+   "start": 49.562,
+   "end": 50.042,
    "spk": "N"
   },
   {
    "text": "the",
-   "start": 49.791,
-   "end": 49.975,
+   "start": 50.042,
+   "end": 50.162,
    "spk": "N"
   },
   {
    "text": "fire",
-   "start": 49.975,
-   "end": 50.196,
+   "start": 50.162,
+   "end": 50.422,
    "spk": "N"
   },
   {
    "text": "was",
-   "start": 50.196,
-   "end": 50.38,
+   "start": 50.422,
+   "end": 50.602,
    "spk": "N"
   },
   {
    "text": "already",
-   "start": 50.38,
-   "end": 50.712,
+   "start": 50.602,
+   "end": 50.822,
    "spk": "N"
   },
   {
    "text": "out.",
-   "start": 50.712,
-   "end": 50.933,
+   "start": 50.822,
+   "end": 51.255,
    "spk": "N"
   },
   {
    "text": "All",
-   "start": 51.533,
-   "end": 51.714,
+   "start": 51.856,
+   "end": 52.016,
    "spk": "N"
   },
   {
    "text": "that",
-   "start": 51.714,
-   "end": 51.931,
+   "start": 52.016,
+   "end": 52.136,
    "spk": "N"
   },
   {
    "text": "was",
-   "start": 51.931,
-   "end": 52.111,
+   "start": 52.136,
+   "end": 52.236,
    "spk": "N"
   },
   {
    "text": "left",
-   "start": 52.111,
-   "end": 52.328,
+   "start": 52.236,
+   "end": 52.456,
    "spk": "N"
   },
   {
    "text": "was",
-   "start": 52.328,
-   "end": 52.509,
+   "start": 52.456,
+   "end": 52.596,
    "spk": "N"
   },
   {
    "text": "a",
-   "start": 52.509,
-   "end": 52.617,
+   "start": 52.596,
+   "end": 52.696,
    "spk": "N"
   },
   {
    "text": "bucket.",
-   "start": 52.617,
-   "end": 52.942,
+   "start": 52.696,
+   "end": 53.156,
    "spk": "N"
   },
   {
    "text": "And",
-   "start": 52.942,
-   "end": 53.123,
+   "start": 53.156,
+   "end": 53.356,
    "spk": "N"
   },
   {
    "text": "a",
-   "start": 53.123,
-   "end": 53.231,
+   "start": 53.356,
+   "end": 53.416,
    "spk": "N"
   },
   {
    "text": "crooked",
-   "start": 53.231,
-   "end": 53.557,
+   "start": 53.416,
+   "end": 53.596,
    "spk": "N"
   },
   {
    "text": "carrot.",
-   "start": 53.557,
-   "end": 53.882,
+   "start": 53.596,
+   "end": 54.21,
    "spk": "N"
   },
   {
    "text": "He",
-   "start": 55.382,
-   "end": 55.608,
+   "start": 55.709,
+   "end": 56.029,
    "spk": "C"
   },
   {
    "text": "saved",
-   "start": 55.608,
-   "end": 56.004,
+   "start": 56.029,
+   "end": 56.309,
    "spk": "C"
   },
   {
    "text": "our",
-   "start": 56.004,
-   "end": 56.287,
+   "start": 56.309,
+   "end": 56.509,
    "spk": "C"
   },
   {
    "text": "house.",
-   "start": 56.287,
-   "end": 56.739,
+   "start": 56.509,
+   "end": 57.112,
    "spk": "C"
   },
   {
    "text": "He",
-   "start": 57.239,
-   "end": 57.415,
+   "start": 57.612,
+   "end": 57.892,
    "spk": "M"
   },
   {
    "text": "wasn't",
-   "start": 57.415,
-   "end": 57.767,
+   "start": 57.892,
+   "end": 58.212,
    "spk": "M"
   },
   {
    "text": "crooked.",
-   "start": 57.767,
-   "end": 58.208,
+   "start": 58.212,
+   "end": 58.732,
    "spk": "M"
   },
   {
    "text": "He",
-   "start": 58.208,
-   "end": 58.384,
+   "start": 58.732,
+   "end": 58.812,
    "spk": "M"
   },
   {
    "text": "was",
-   "start": 58.384,
-   "end": 58.604,
+   "start": 58.812,
+   "end": 58.932,
    "spk": "M"
   },
   {
    "text": "leaning",
-   "start": 58.604,
-   "end": 59.0,
+   "start": 58.932,
+   "end": 59.132,
    "spk": "M"
   },
   {
    "text": "toward",
-   "start": 59.0,
-   "end": 59.352,
+   "start": 59.132,
+   "end": 59.552,
    "spk": "M"
   },
   {
    "text": "us.",
-   "start": 59.352,
-   "end": 59.572,
+   "start": 59.552,
+   "end": 59.953,
    "spk": "M"
   },
   {
    "text": "The",
-   "start": 61.072,
-   "end": 61.264,
+   "start": 61.453,
+   "end": 61.553,
    "spk": "N"
   },
   {
    "text": "next",
-   "start": 61.264,
-   "end": 61.494,
+   "start": 61.553,
+   "end": 61.693,
    "spk": "N"
   },
   {
    "text": "morning,",
-   "start": 61.494,
-   "end": 61.877,
+   "start": 61.693,
+   "end": 62.253,
    "spk": "N"
   },
   {
    "text": "every",
-   "start": 61.877,
-   "end": 62.145,
+   "start": 62.253,
+   "end": 62.413,
    "spk": "N"
   },
   {
    "text": "kid",
-   "start": 62.145,
-   "end": 62.337,
+   "start": 62.413,
+   "end": 62.653,
    "spk": "N"
   },
   {
    "text": "on",
-   "start": 62.337,
-   "end": 62.49,
+   "start": 62.653,
+   "end": 62.793,
    "spk": "N"
   },
   {
    "text": "Pinecone",
-   "start": 62.49,
-   "end": 62.874,
+   "start": 62.793,
+   "end": 63.233,
    "spk": "N"
   },
   {
    "text": "Lane",
-   "start": 62.874,
-   "end": 63.104,
+   "start": 63.233,
+   "end": 63.473,
    "spk": "N"
   },
   {
    "text": "built",
-   "start": 63.104,
-   "end": 63.372,
+   "start": 63.473,
+   "end": 63.713,
    "spk": "N"
   },
   {
    "text": "a",
-   "start": 63.372,
-   "end": 63.487,
+   "start": 63.713,
+   "end": 63.813,
    "spk": "N"
   },
   {
    "text": "crooked",
-   "start": 63.487,
-   "end": 63.832,
+   "start": 63.813,
+   "end": 63.993,
    "spk": "N"
   },
   {
    "text": "snowman.",
-   "start": 63.832,
-   "end": 64.216,
+   "start": 63.993,
+   "end": 64.606,
    "spk": "N"
   },
   {
    "text": "What",
-   "start": 64.616,
-   "end": 64.797,
+   "start": 65.007,
+   "end": 65.167,
    "spk": "N"
   },
   {
    "text": "would",
-   "start": 64.797,
-   "end": 65.007,
+   "start": 65.167,
+   "end": 65.247,
    "spk": "N"
   },
   {
    "text": "YOUR",
-   "start": 65.007,
-   "end": 65.188,
+   "start": 65.247,
+   "end": 65.347,
    "spk": "N"
   },
   {
    "text": "snowman",
-   "start": 65.188,
-   "end": 65.459,
+   "start": 65.347,
+   "end": 65.727,
    "spk": "N"
   },
   {
    "text": "look",
-   "start": 65.459,
-   "end": 65.64,
+   "start": 65.727,
+   "end": 65.907,
    "spk": "N"
   },
   {
    "text": "like?",
-   "start": 65.64,
-   "end": 65.851,
+   "start": 65.907,
+   "end": 66.244,
    "spk": "N"
   }
  ],
@@ -1172,195 +1172,195 @@
   "alive": {
    "file": "audio/alive.wav",
    "start": 0.4,
-   "dur": 2.404,
+   "dur": 2.414,
    "spk": "N",
    "scene": 1,
    "text": "In Frostbury, every snowman comes alive at night."
   },
   "protect": {
    "file": "audio/protect.wav",
-   "start": 3.004,
-   "dur": 1.503,
+   "start": 3.014,
+   "dur": 1.539,
    "spk": "N",
    "scene": 1,
    "text": "To protect the family that built it."
   },
   "shovel": {
    "file": "audio/shovel.wav",
-   "start": 5.008,
-   "dur": 2.285,
+   "start": 5.053,
+   "dur": 2.293,
    "spk": "N",
    "scene": 2,
    "text": "They shovel driveways. They chase off raccoons."
   },
   "pushups": {
    "file": "audio/pushups.wav",
-   "start": 7.593,
-   "dur": 1.871,
+   "start": 7.646,
+   "dur": 1.886,
    "spk": "N",
    "scene": 2,
    "text": "Mr. Hollis's snowman does push-ups."
   },
   "head": {
    "file": "audio/head.wav",
-   "start": 10.064,
-   "dur": 1.549,
+   "start": 10.132,
+   "dur": 1.554,
    "spk": "N",
    "scene": 2,
    "text": "And loses his head. Every night."
   },
   "new": {
    "file": "audio/new.wav",
-   "start": 12.513,
-   "dur": 2.588,
+   "start": 12.586,
+   "dur": 2.595,
    "spk": "N",
    "scene": 3,
    "text": "Gus was new in town. He built his first snowman alone."
   },
   "crooked": {
    "file": "audio/crooked.wav",
-   "start": 15.4,
-   "dur": 1.113,
+   "start": 15.481,
+   "dur": 1.171,
    "spk": "G",
    "scene": 3,
    "text": "Okay. You're\u2026 a little crooked."
   },
   "straight": {
    "file": "audio/straight.wav",
-   "start": 16.813,
-   "dur": 1.554,
+   "start": 16.952,
+   "dur": 1.622,
    "spk": "C",
    "scene": 3,
    "text": "Yours can't even stand up straight."
   },
   "purpose": {
    "file": "audio/purpose.wav",
-   "start": 18.667,
-   "dur": 0.979,
+   "start": 18.874,
+   "dur": 1.024,
    "spk": "G",
    "scene": 3,
    "text": "He's leaning\u2026 on purpose."
   },
   "woke": {
    "file": "audio/woke.wav",
-   "start": 20.646,
-   "dur": 1.817,
+   "start": 20.898,
+   "dur": 1.826,
    "spk": "N",
    "scene": 4,
    "text": "That night, Wobbles woke up\u2026 and fell over."
   },
   "porch": {
    "file": "audio/porch.wav",
-   "start": 22.962,
-   "dur": 1.9,
+   "start": 23.223,
+   "dur": 1.916,
    "spk": "N",
    "scene": 4,
    "text": "But he sat on Gus's porch all night anyway."
   },
   "wave": {
    "file": "audio/wave.wav",
-   "start": 25.562,
-   "dur": 2.437,
+   "start": 25.839,
+   "dur": 2.444,
    "spk": "N",
    "scene": 5,
    "text": "Gus waved from his window. Wobbles waved back."
   },
   "wind": {
    "file": "audio/wind.wav",
-   "start": 30.199,
-   "dur": 3.617,
+   "start": 30.483,
+   "dur": 3.621,
    "spk": "N",
    "scene": 6,
    "text": "On Christmas Eve, the wind blew hard. Old lights on the twins' porch sparked."
   },
   "asleep": {
    "file": "audio/asleep.wav",
-   "start": 34.216,
-   "dur": 1.098,
+   "start": 34.504,
+   "dur": 1.101,
    "spk": "N",
    "scene": 6,
    "text": "Everyone was asleep."
   },
   "every": {
    "file": "audio/every.wav",
-   "start": 36.314,
-   "dur": 3.114,
+   "start": 36.606,
+   "dur": 3.123,
    "spk": "N",
    "scene": 7,
    "text": "Every snowman on the street woke up. But snowmen can't go near fire."
   },
   "didnt": {
    "file": "audio/didnt.wav",
-   "start": 41.028,
-   "dur": 1.07,
+   "start": 41.329,
+   "dur": 1.071,
    "spk": "N",
    "scene": 8,
    "text": "Wobbles didn't stop."
   },
   "doors": {
    "file": "audio/doors.wav",
-   "start": 42.398,
-   "dur": 2.245,
+   "start": 42.7,
+   "dur": 2.248,
    "spk": "N",
    "scene": 8,
    "text": "He banged on every door. He rang the fire bell."
   },
   "threw": {
    "file": "audio/threw.wav",
-   "start": 45.143,
-   "dur": 1.606,
+   "start": 45.448,
+   "dur": 1.614,
    "spk": "N",
    "scene": 8,
    "text": "Then he threw himself onto the flames."
   },
   "truck": {
    "file": "audio/truck.wav",
-   "start": 48.649,
-   "dur": 2.284,
+   "start": 48.962,
+   "dur": 2.293,
    "spk": "N",
    "scene": 9,
    "text": "When the fire truck came, the fire was already out."
   },
   "left": {
    "file": "audio/left.wav",
-   "start": 51.533,
-   "dur": 2.349,
+   "start": 51.856,
+   "dur": 2.354,
    "spk": "N",
    "scene": 9,
    "text": "All that was left was a bucket. And a crooked carrot."
   },
   "saved": {
    "file": "audio/saved.wav",
-   "start": 55.382,
-   "dur": 1.357,
+   "start": 55.709,
+   "dur": 1.403,
    "spk": "C",
    "scene": 10,
    "text": "He saved our house."
   },
   "leaning": {
    "file": "audio/leaning.wav",
-   "start": 57.239,
-   "dur": 2.333,
+   "start": 57.612,
+   "dur": 2.341,
    "spk": "M",
    "scene": 10,
    "text": "He wasn't crooked. He was leaning toward us."
   },
   "morning": {
    "file": "audio/morning.wav",
-   "start": 61.072,
-   "dur": 3.144,
+   "start": 61.453,
+   "dur": 3.153,
    "spk": "N",
    "scene": 11,
    "text": "The next morning, every kid on Pinecone Lane built a crooked snowman."
   },
   "you": {
    "file": "audio/you.wav",
-   "start": 64.616,
-   "dur": 1.235,
+   "start": 65.007,
+   "dur": 1.237,
    "spk": "N",
    "scene": 11,
    "text": "What would YOUR snowman look like?"
   }
  },
- "duration": 68.251
+ "duration": 68.644
 }

@@ -33,3 +33,8 @@ python3 shared/hook_check.py episodes/<ep> out/<ep>.mp4     # score /10 + fixes;
 Test: write **2 hook variants** per video (ship-gate already asks for 3 hook lines); if a video stalls under 50 % watched, re-cut only the first 3 s with the other hook and repost the idea later.
 
 Related: `ship-gate`, `story-shorts-playbook`, `short-form`, `performance-loop`, `comeback-engine`.
+
+## Rescue a weak hook without a full re-render (snow1, 2026-12-03)
+- snow1 scored 4/10: voice at 0.40 s, no text on frame 0, a still snowman, no cut by 2 s. Fix used: render only `RANGE="0-4.5"` again (head turns at once, a `T.S(..., { anim: 'none' })` rule line from frame 0, a zoomBlur cut at ~1.5 s) and re-encode with `trim=start=0.35` + `atrim=start=0.35` → the voice now starts at 0.05 s. hook_check reads the timeline, so it still reports the old voice start after a trim — check the MP4 itself.
+- Better: never start a story with a gap before the first line (first gap ≤ 0.05) and run `--preview` + hook_check before the full render.
+- Use `anim: 'none'` (or a straight pop) for the frame-0 rule text: an 'auto' entrance can start rotated/small on frame 0.

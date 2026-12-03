@@ -112,7 +112,7 @@ const lens = addLens(stage);
 const end = endCard({ t0: vs('you') + 0.3, teaser: 'Describe YOUR snowman in the comments ⛄', cta: 'FOLLOW', share: 'Send this to someone who always stays' });
 const T = storyTools(stage, TL, { G: [gus], C: [cosmo], M: [marlow] }); const { put, act, headP, topP } = T;
 const HL = roleHL({ gold: /wobbles|gus/i, key: /snowman|snowmen|night/i, red: /fire|flames|crooked|asleep|fell/i, green: /saved|toward|protect/i });
-const CUTS = [['whip', vs('shovel') - 0.08], ['whip', vs('pushups') - 0.08], ['zoomBlur', vs('head') + 0.8], ['dip', vs('new') - 0.2, { half: 0.25 }], ['whip', vs('straight') - 0.06], ['zoomBlur', vs('purpose') - 0.06],
+const CUTS = [['zoomBlur', 1.85], ['whip', vs('shovel') - 0.08], ['whip', vs('pushups') - 0.08], ['zoomBlur', vs('head') + 0.8], ['dip', vs('new') - 0.2, { half: 0.25 }], ['whip', vs('straight') - 0.06], ['zoomBlur', vs('purpose') - 0.06],
   ['dip', vs('woke') - 0.2, { half: 0.25 }], ['whip', vs('porch') - 0.08], ['whip', vs('wave') - 0.08], ['dip', vs('wind') - 0.2, { half: 0.25 }], ['zoomBlur', vs('asleep') - 0.06], ['whip', vs('every') - 0.08],
   ['zoomBlur', vs('didnt') - 0.06], ['whip', vs('doors') - 0.08], ['whip', vs('doors') + 1.6], ['whip', vs('threw') - 0.08], ['flash', vs('threw') + 1.6, { half: 0.12 }], ['dip', vs('truck') - 0.2, { half: 0.25 }],
   ['whip', vs('saved') - 0.08], ['dip', vs('morning') - 0.2, { half: 0.3 }]];
@@ -136,8 +136,10 @@ window.renderAt = function (t) {
   const lane = (alive = 0) => { sm(frost, FX, FZ, 0.1, { alive, smile: 0.4 }, t); sm(gym, -14, -5.8, 0.2, { alive }, t); sm(shades, 16, -5.8, -0.2, { alive }, t); sm(tiny, 18.6, -5.4, -0.3, { alive }, t); };
   switch (sc.id) {
     case 1: { // HOOK: night, a snowman turns his head to the lens → wide over the lane
-      lane(0); const turn = clamp((t - 0.5) / 0.6); sm(frost, FX, FZ, 0.1, { alive: 1, headY: lerp(-0.9, 0, E.out(turn)), smile: 0.3, eyes: t > 1.3 && t < 1.42 ? 0.15 : 1 }, t);
-      if (t < vs('protect') - 0.08) { C = snowCam(frost, { dir: 0.0, d: 3.6, h: 0.15, ly: -0.4 }); lo.focusOn = frost.userData.headP(); }
+      lane(0); const turn = clamp((t - 0.36) / 0.45);    sm(frost, FX, FZ, 0.1, { alive: 1, headY: lerp(-0.9, 0, E.out(turn)), smile: 0.3, eyes: t > 1.3 && t < 1.42 ? 0.15 : 1 }, t);
+      // hook-lab fix (snow1): big text on the first frame, the head turns at once, a zoom cut at ~1.5 s (the video is trimmed by 0.35 s)
+      T.S('hook', '⛄ THEY WAKE UP AT NIGHT', null, 0.3, { x: 540, y: 330, size: 76, color: '#ffffff', dur: 2.2, rot: 0, anim: 'none' });
+      if (t < vs('protect') - 0.08) { C = snowCam(frost, { dir: 0.0, d: t < 1.85 ? 3.8 : 2.5, h: 0.15, ly: t < 1.85 ? -0.45 : -0.2 }); lo.focusOn = frost.userData.headP(); }
       else { const u = clamp((t - vs('protect')) / 2.5); C = { cam: v3(lerp(2, -2, u), lerp(2.2, 4.5, u), lerp(6, 11, u)), look: v3(2, 1.6, -9), fov: 50, raw: true }; }
       break; }
     case 2: { // montage: shovelling · chasing a raccoon · Mr. Hollis's snowman does push-ups… and loses his head

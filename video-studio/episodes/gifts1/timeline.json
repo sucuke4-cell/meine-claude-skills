@@ -3,1138 +3,1138 @@
   {
    "id": 1,
    "start": 0.0,
-   "end": 4.165
+   "end": 4.199
   },
   {
    "id": 2,
-   "start": 4.165,
-   "end": 8.389
+   "start": 4.199,
+   "end": 8.428
   },
   {
    "id": 3,
-   "start": 8.389,
-   "end": 14.417
+   "start": 8.428,
+   "end": 14.474
   },
   {
    "id": 4,
-   "start": 14.417,
-   "end": 17.977
+   "start": 14.474,
+   "end": 18.041
   },
   {
    "id": 5,
-   "start": 17.977,
-   "end": 27.855
+   "start": 18.041,
+   "end": 28.035
   },
   {
    "id": 6,
-   "start": 27.855,
-   "end": 36.229
+   "start": 28.035,
+   "end": 36.49
   },
   {
    "id": 7,
-   "start": 36.229,
-   "end": 44.768
+   "start": 36.49,
+   "end": 45.07
   },
   {
    "id": 8,
-   "start": 44.768,
-   "end": 48.184
+   "start": 45.07,
+   "end": 48.492
   },
   {
    "id": 9,
-   "start": 48.184,
-   "end": 54.413
+   "start": 48.492,
+   "end": 54.8
   },
   {
    "id": 10,
-   "start": 54.413,
-   "end": 61.186
+   "start": 54.8,
+   "end": 61.585
   },
   {
    "id": 11,
-   "start": 61.186,
-   "end": 68.517
+   "start": 61.585,
+   "end": 68.924
   }
  ],
  "captions": [
   {
    "text": "In",
    "start": 0.05,
-   "end": 0.17,
+   "end": 0.19,
    "spk": "N"
   },
   {
    "text": "Lanternby,",
-   "start": 0.17,
-   "end": 0.91,
+   "start": 0.19,
+   "end": 0.93,
    "spk": "N"
   },
   {
    "text": "every",
-   "start": 0.91,
-   "end": 1.07,
+   "start": 0.93,
+   "end": 1.09,
    "spk": "N"
   },
   {
    "text": "gift",
-   "start": 1.07,
-   "end": 1.27,
+   "start": 1.09,
+   "end": 1.29,
    "spk": "N"
   },
   {
    "text": "shows",
-   "start": 1.27,
-   "end": 1.51,
+   "start": 1.29,
+   "end": 1.53,
    "spk": "N"
   },
   {
    "text": "a",
-   "start": 1.51,
-   "end": 1.65,
+   "start": 1.53,
+   "end": 1.67,
    "spk": "N"
   },
   {
    "text": "number.",
-   "start": 1.65,
-   "end": 2.004,
+   "start": 1.67,
+   "end": 2.026,
    "spk": "N"
   },
   {
    "text": "Not",
-   "start": 2.304,
-   "end": 2.464,
+   "start": 2.326,
+   "end": 2.486,
    "spk": "N"
   },
   {
    "text": "the",
-   "start": 2.464,
-   "end": 2.564,
+   "start": 2.486,
+   "end": 2.606,
    "spk": "N"
   },
   {
    "text": "price.",
-   "start": 2.564,
-   "end": 2.984,
+   "start": 2.606,
+   "end": 3.026,
    "spk": "N"
   },
   {
    "text": "The",
-   "start": 2.984,
-   "end": 3.064,
+   "start": 3.026,
+   "end": 3.086,
    "spk": "N"
   },
   {
    "text": "love",
-   "start": 3.064,
-   "end": 3.204,
+   "start": 3.086,
+   "end": 3.226,
    "spk": "N"
   },
   {
    "text": "it",
-   "start": 3.204,
-   "end": 3.304,
+   "start": 3.226,
+   "end": 3.346,
    "spk": "N"
   },
   {
    "text": "took.",
-   "start": 3.304,
-   "end": 3.665,
+   "start": 3.346,
+   "end": 3.699,
    "spk": "N"
   },
   {
    "text": "Flowers",
-   "start": 4.265,
-   "end": 4.565,
+   "start": 4.299,
+   "end": 4.599,
    "spk": "N"
   },
   {
    "text": "from",
-   "start": 4.565,
-   "end": 4.745,
+   "start": 4.599,
+   "end": 4.779,
    "spk": "N"
   },
   {
    "text": "a",
-   "start": 4.745,
-   "end": 4.845,
+   "start": 4.779,
+   "end": 4.879,
    "spk": "N"
   },
   {
    "text": "gas",
-   "start": 4.845,
-   "end": 5.005,
+   "start": 4.879,
+   "end": 5.039,
    "spk": "N"
   },
   {
    "text": "station.",
-   "start": 5.005,
-   "end": 5.565,
+   "start": 5.039,
+   "end": 5.619,
    "spk": "N"
   },
   {
    "text": "One.",
-   "start": 5.565,
-   "end": 6.011,
+   "start": 5.619,
+   "end": 6.049,
    "spk": "N"
   },
   {
    "text": "Grandma's",
-   "start": 6.311,
-   "end": 6.791,
+   "start": 6.35,
+   "end": 6.83,
    "spk": "N"
   },
   {
    "text": "soup.",
-   "start": 6.791,
-   "end": 7.171,
+   "start": 6.83,
+   "end": 7.21,
    "spk": "N"
   },
   {
    "text": "Eight",
-   "start": 7.171,
-   "end": 7.311,
+   "start": 7.21,
+   "end": 7.35,
    "spk": "N"
   },
   {
    "text": "hundred.",
-   "start": 7.311,
-   "end": 7.79,
+   "start": 7.35,
+   "end": 7.829,
    "spk": "N"
   },
   {
    "text": "At",
-   "start": 8.489,
-   "end": 8.609,
+   "start": 8.528,
+   "end": 8.648,
    "spk": "N"
   },
   {
    "text": "school,",
-   "start": 8.609,
-   "end": 8.929,
+   "start": 8.648,
+   "end": 8.968,
    "spk": "N"
   },
   {
    "text": "it",
-   "start": 8.929,
-   "end": 9.009,
+   "start": 8.968,
+   "end": 9.028,
    "spk": "N"
   },
   {
    "text": "was",
-   "start": 9.009,
-   "end": 9.069,
+   "start": 9.028,
+   "end": 9.128,
    "spk": "N"
   },
   {
    "text": "Secret",
-   "start": 9.069,
-   "end": 9.329,
+   "start": 9.128,
+   "end": 9.368,
    "spk": "N"
   },
   {
    "text": "Santa",
-   "start": 9.329,
-   "end": 9.609,
+   "start": 9.368,
+   "end": 9.648,
    "spk": "N"
   },
   {
    "text": "week.",
-   "start": 9.609,
-   "end": 10.066,
+   "start": 9.648,
+   "end": 10.112,
    "spk": "N"
   },
   {
    "text": "Sadie",
-   "start": 10.266,
-   "end": 10.566,
+   "start": 10.312,
+   "end": 10.612,
    "spk": "N"
   },
   {
    "text": "drew",
-   "start": 10.566,
-   "end": 10.686,
+   "start": 10.612,
+   "end": 10.732,
    "spk": "N"
   },
   {
    "text": "the",
-   "start": 10.686,
-   "end": 10.786,
+   "start": 10.732,
+   "end": 10.832,
    "spk": "N"
   },
   {
    "text": "one",
-   "start": 10.786,
-   "end": 10.926,
+   "start": 10.832,
+   "end": 10.972,
    "spk": "N"
   },
   {
    "text": "name",
-   "start": 10.926,
-   "end": 11.146,
+   "start": 10.972,
+   "end": 11.192,
    "spk": "N"
   },
   {
    "text": "nobody",
-   "start": 11.146,
-   "end": 11.466,
+   "start": 11.192,
+   "end": 11.512,
    "spk": "N"
   },
   {
    "text": "wanted.",
-   "start": 11.466,
-   "end": 12.016,
+   "start": 11.512,
+   "end": 12.062,
    "spk": "N"
   },
   {
    "text": "Preston?",
-   "start": 12.266,
-   "end": 12.866,
+   "start": 12.312,
+   "end": 12.912,
    "spk": "K"
   },
   {
    "text": "What",
-   "start": 12.866,
-   "end": 12.946,
+   "start": 12.912,
+   "end": 13.012,
    "spk": "K"
   },
   {
    "text": "can",
-   "start": 12.946,
-   "end": 13.106,
+   "start": 13.012,
+   "end": 13.172,
    "spk": "K"
   },
   {
    "text": "SHE",
-   "start": 13.106,
-   "end": 13.246,
+   "start": 13.172,
+   "end": 13.292,
    "spk": "K"
   },
   {
    "text": "give",
-   "start": 13.246,
-   "end": 13.446,
+   "start": 13.292,
+   "end": 13.492,
    "spk": "K"
   },
   {
    "text": "HIM?",
-   "start": 13.446,
-   "end": 13.817,
+   "start": 13.492,
+   "end": 13.874,
    "spk": "K"
   },
   {
    "text": "Preston",
-   "start": 14.517,
-   "end": 14.857,
+   "start": 14.574,
+   "end": 14.914,
    "spk": "N"
   },
   {
    "text": "had",
-   "start": 14.857,
-   "end": 14.997,
+   "start": 14.914,
+   "end": 15.054,
    "spk": "N"
   },
   {
    "text": "everything.",
-   "start": 14.997,
-   "end": 15.677,
+   "start": 15.054,
+   "end": 15.814,
    "spk": "N"
   },
   {
    "text": "Sadie",
-   "start": 15.677,
-   "end": 16.037,
+   "start": 15.814,
+   "end": 16.094,
    "spk": "N"
   },
   {
    "text": "had",
-   "start": 16.037,
-   "end": 16.137,
+   "start": 16.094,
+   "end": 16.194,
    "spk": "N"
   },
   {
    "text": "nothing",
-   "start": 16.137,
-   "end": 16.277,
+   "start": 16.194,
+   "end": 16.354,
    "spk": "N"
   },
   {
    "text": "to",
-   "start": 16.277,
-   "end": 16.517,
+   "start": 16.354,
+   "end": 16.594,
    "spk": "N"
   },
   {
    "text": "buy",
-   "start": 16.517,
-   "end": 16.677,
+   "start": 16.594,
+   "end": 16.754,
    "spk": "N"
   },
   {
    "text": "anything",
-   "start": 16.677,
-   "end": 16.957,
+   "start": 16.754,
+   "end": 16.994,
    "spk": "N"
   },
   {
    "text": "with.",
-   "start": 16.957,
-   "end": 17.377,
+   "start": 16.994,
+   "end": 17.441,
    "spk": "N"
   },
   {
    "text": "So",
-   "start": 18.077,
-   "end": 18.197,
+   "start": 18.141,
+   "end": 18.281,
    "spk": "N"
   },
   {
    "text": "every",
-   "start": 18.197,
-   "end": 18.377,
+   "start": 18.281,
+   "end": 18.461,
    "spk": "N"
   },
   {
    "text": "night",
-   "start": 18.377,
-   "end": 18.557,
+   "start": 18.461,
+   "end": 18.641,
    "spk": "N"
   },
   {
    "text": "for",
-   "start": 18.557,
-   "end": 18.697,
+   "start": 18.641,
+   "end": 18.781,
    "spk": "N"
   },
   {
    "text": "three",
-   "start": 18.697,
-   "end": 18.877,
+   "start": 18.781,
+   "end": 18.961,
    "spk": "N"
   },
   {
    "text": "weeks,",
-   "start": 18.877,
-   "end": 19.377,
+   "start": 18.961,
+   "end": 19.481,
    "spk": "N"
   },
   {
    "text": "she",
-   "start": 19.377,
-   "end": 19.497,
+   "start": 19.481,
+   "end": 19.581,
    "spk": "N"
   },
   {
    "text": "unpicked",
-   "start": 19.497,
-   "end": 19.817,
+   "start": 19.581,
+   "end": 19.901,
    "spk": "N"
   },
   {
    "text": "her",
-   "start": 19.817,
-   "end": 19.917,
+   "start": 19.901,
+   "end": 19.981,
    "spk": "N"
   },
   {
    "text": "mom's",
-   "start": 19.917,
-   "end": 20.277,
+   "start": 19.981,
+   "end": 20.361,
    "spk": "N"
   },
   {
    "text": "old",
-   "start": 20.277,
-   "end": 20.437,
+   "start": 20.361,
+   "end": 20.521,
    "spk": "N"
   },
   {
    "text": "red",
-   "start": 20.437,
-   "end": 20.617,
+   "start": 20.521,
+   "end": 20.681,
    "spk": "N"
   },
   {
    "text": "scarf\u2026",
-   "start": 20.617,
-   "end": 21.217,
+   "start": 20.681,
+   "end": 21.301,
    "spk": "N"
   },
   {
    "text": "and",
-   "start": 21.217,
-   "end": 21.317,
+   "start": 21.301,
+   "end": 21.381,
    "spk": "N"
   },
   {
    "text": "knitted.",
-   "start": 21.317,
-   "end": 21.688,
+   "start": 21.381,
+   "end": 21.762,
    "spk": "N"
   },
   {
    "text": "Sadie,",
-   "start": 22.088,
-   "end": 22.728,
+   "start": 22.162,
+   "end": 22.822,
    "spk": "M"
   },
   {
    "text": "love.",
-   "start": 22.728,
-   "end": 23.468,
+   "start": 22.822,
+   "end": 23.562,
    "spk": "M"
   },
   {
    "text": "Go",
-   "start": 23.468,
-   "end": 23.528,
+   "start": 23.562,
+   "end": 23.642,
    "spk": "M"
   },
   {
    "text": "to",
-   "start": 23.528,
-   "end": 23.648,
+   "start": 23.642,
+   "end": 23.762,
    "spk": "M"
   },
   {
    "text": "bed.",
-   "start": 23.648,
-   "end": 24.209,
+   "start": 23.762,
+   "end": 24.334,
    "spk": "M"
   },
   {
    "text": "Almost",
-   "start": 24.509,
-   "end": 24.869,
+   "start": 24.634,
+   "end": 25.014,
    "spk": "S"
   },
   {
    "text": "done.",
-   "start": 24.869,
-   "end": 25.525,
+   "start": 25.014,
+   "end": 25.703,
    "spk": "S"
   },
   {
    "text": "She",
-   "start": 25.925,
-   "end": 26.045,
+   "start": 26.103,
+   "end": 26.223,
    "spk": "N"
   },
   {
    "text": "started",
-   "start": 26.045,
-   "end": 26.285,
+   "start": 26.223,
+   "end": 26.483,
    "spk": "N"
   },
   {
    "text": "over",
-   "start": 26.285,
-   "end": 26.465,
+   "start": 26.483,
+   "end": 26.643,
    "spk": "N"
   },
   {
    "text": "twice.",
-   "start": 26.465,
-   "end": 27.055,
+   "start": 26.643,
+   "end": 27.235,
    "spk": "N"
   },
   {
    "text": "On",
-   "start": 27.955,
-   "end": 28.095,
-   "spk": "N"
-  },
-  {
-   "text": "gift",
-   "start": 28.095,
+   "start": 28.135,
    "end": 28.295,
    "spk": "N"
   },
   {
-   "text": "day,",
+   "text": "gift",
    "start": 28.295,
-   "end": 28.615,
+   "end": 28.495,
+   "spk": "N"
+  },
+  {
+   "text": "day,",
+   "start": 28.495,
+   "end": 28.815,
    "spk": "N"
   },
   {
    "text": "Preston's",
-   "start": 28.615,
-   "end": 28.975,
-   "spk": "N"
-  },
-  {
-   "text": "present",
-   "start": 28.975,
+   "start": 28.815,
    "end": 29.155,
    "spk": "N"
   },
   {
-   "text": "came",
+   "text": "present",
    "start": 29.155,
-   "end": 29.355,
+   "end": 29.335,
+   "spk": "N"
+  },
+  {
+   "text": "came",
+   "start": 29.335,
+   "end": 29.535,
    "spk": "N"
   },
   {
    "text": "by",
-   "start": 29.355,
-   "end": 29.515,
+   "start": 29.535,
+   "end": 29.715,
    "spk": "N"
   },
   {
    "text": "courier.",
-   "start": 29.515,
-   "end": 30.115,
+   "start": 29.715,
+   "end": 30.295,
    "spk": "N"
   },
   {
    "text": "From",
-   "start": 30.115,
-   "end": 30.335,
+   "start": 30.295,
+   "end": 30.535,
    "spk": "N"
   },
   {
    "text": "his",
-   "start": 30.335,
-   "end": 30.475,
+   "start": 30.535,
+   "end": 30.655,
    "spk": "N"
   },
   {
    "text": "dad.",
-   "start": 30.475,
-   "end": 30.95,
+   "start": 30.655,
+   "end": 31.137,
    "spk": "N"
   },
   {
    "text": "The",
-   "start": 31.25,
-   "end": 31.37,
+   "start": 31.437,
+   "end": 31.557,
    "spk": "N"
   },
   {
    "text": "newest",
-   "start": 31.37,
-   "end": 31.57,
+   "start": 31.557,
+   "end": 31.757,
    "spk": "N"
   },
   {
    "text": "phone.",
-   "start": 31.57,
-   "end": 32.11,
+   "start": 31.757,
+   "end": 32.297,
    "spk": "N"
   },
   {
    "text": "The",
-   "start": 32.11,
-   "end": 32.19,
+   "start": 32.297,
+   "end": 32.377,
    "spk": "N"
   },
   {
    "text": "number",
-   "start": 32.19,
-   "end": 32.35,
+   "start": 32.377,
+   "end": 32.537,
    "spk": "N"
   },
   {
    "text": "said\u2026",
-   "start": 32.35,
-   "end": 32.729,
+   "start": 32.537,
+   "end": 32.916,
    "spk": "N"
   },
   {
    "text": "three.",
-   "start": 33.329,
-   "end": 33.882,
+   "start": 33.516,
+   "end": 34.074,
    "spk": "N"
   },
   {
    "text": "Whatever.",
-   "start": 34.282,
-   "end": 34.782,
+   "start": 34.474,
+   "end": 35.014,
    "spk": "P"
   },
   {
    "text": "It's",
-   "start": 34.782,
-   "end": 34.902,
+   "start": 35.014,
+   "end": 35.134,
    "spk": "P"
   },
   {
    "text": "fine.",
-   "start": 34.902,
-   "end": 35.429,
+   "start": 35.134,
+   "end": 35.691,
    "spk": "P"
   },
   {
    "text": "Then",
-   "start": 36.329,
-   "end": 36.489,
+   "start": 36.59,
+   "end": 36.75,
    "spk": "N"
   },
   {
    "text": "Sadie",
-   "start": 36.489,
-   "end": 36.809,
+   "start": 36.75,
+   "end": 37.07,
    "spk": "N"
   },
   {
    "text": "handed",
-   "start": 36.809,
-   "end": 37.029,
+   "start": 37.07,
+   "end": 37.31,
    "spk": "N"
   },
   {
    "text": "him",
-   "start": 37.029,
-   "end": 37.229,
+   "start": 37.31,
+   "end": 37.49,
    "spk": "N"
   },
   {
    "text": "something",
-   "start": 37.229,
-   "end": 37.469,
+   "start": 37.49,
+   "end": 37.73,
    "spk": "N"
   },
   {
    "text": "wrapped",
-   "start": 37.469,
-   "end": 37.789,
+   "start": 37.73,
+   "end": 38.07,
    "spk": "N"
   },
   {
    "text": "in",
-   "start": 37.789,
-   "end": 37.989,
+   "start": 38.07,
+   "end": 38.27,
    "spk": "N"
   },
   {
    "text": "newspaper.",
-   "start": 37.989,
-   "end": 38.619,
+   "start": 38.27,
+   "end": 38.883,
    "spk": "N"
   },
   {
    "text": "Is",
-   "start": 38.918,
-   "end": 39.078,
+   "start": 39.184,
+   "end": 39.384,
    "spk": "K"
   },
   {
    "text": "that\u2026",
-   "start": 39.078,
-   "end": 39.338,
+   "start": 39.384,
+   "end": 39.624,
    "spk": "K"
   },
   {
    "text": "a",
-   "start": 39.338,
-   "end": 39.558,
+   "start": 39.624,
+   "end": 39.844,
    "spk": "K"
   },
   {
    "text": "sock?",
-   "start": 39.558,
-   "end": 40.188,
+   "start": 39.844,
+   "end": 40.483,
    "spk": "K"
   },
   {
    "text": "Then",
-   "start": 40.788,
-   "end": 40.928,
+   "start": 41.082,
+   "end": 41.242,
    "spk": "N"
   },
   {
    "text": "the",
-   "start": 40.928,
-   "end": 41.068,
+   "start": 41.242,
+   "end": 41.362,
    "spk": "N"
   },
   {
    "text": "number",
-   "start": 41.068,
-   "end": 41.248,
+   "start": 41.362,
+   "end": 41.542,
    "spk": "N"
   },
   {
    "text": "started",
-   "start": 41.248,
-   "end": 41.528,
+   "start": 41.542,
+   "end": 41.842,
    "spk": "N"
   },
   {
    "text": "to",
-   "start": 41.528,
-   "end": 41.668,
+   "start": 41.842,
+   "end": 41.982,
    "spk": "N"
   },
   {
    "text": "climb.",
-   "start": 41.668,
-   "end": 42.168,
+   "start": 41.982,
+   "end": 42.47,
    "spk": "N"
   },
   {
    "text": "Nine",
-   "start": 44.968,
-   "end": 45.148,
+   "start": 45.27,
+   "end": 45.45,
    "spk": "N"
   },
   {
    "text": "thousand,",
-   "start": 45.148,
-   "end": 45.528,
+   "start": 45.45,
+   "end": 46.09,
    "spk": "N"
   },
   {
    "text": "nine",
-   "start": 45.528,
-   "end": 45.888,
+   "start": 46.09,
+   "end": 46.21,
    "spk": "N"
   },
   {
    "text": "hundred",
-   "start": 45.888,
-   "end": 46.208,
+   "start": 46.21,
+   "end": 46.51,
    "spk": "N"
   },
   {
    "text": "and",
-   "start": 46.208,
-   "end": 46.388,
+   "start": 46.51,
+   "end": 46.69,
    "spk": "N"
   },
   {
    "text": "ninety-nine.",
-   "start": 46.388,
-   "end": 46.985,
+   "start": 46.69,
+   "end": 47.292,
    "spk": "N"
   },
   {
    "text": "Nobody's",
-   "start": 48.384,
-   "end": 49.224,
+   "start": 48.692,
+   "end": 49.592,
    "spk": "P"
   },
   {
    "text": "ever\u2026",
-   "start": 49.224,
-   "end": 49.484,
+   "start": 49.592,
+   "end": 49.872,
    "spk": "P"
   },
   {
    "text": "made",
-   "start": 49.484,
-   "end": 50.044,
+   "start": 49.872,
+   "end": 50.432,
    "spk": "P"
   },
   {
    "text": "me",
-   "start": 50.044,
-   "end": 50.224,
+   "start": 50.432,
+   "end": 50.592,
    "spk": "P"
   },
   {
    "text": "something",
-   "start": 50.224,
-   "end": 50.484,
+   "start": 50.592,
+   "end": 50.852,
    "spk": "P"
   },
   {
    "text": "before.",
-   "start": 50.484,
-   "end": 51.295,
+   "start": 50.852,
+   "end": 51.676,
    "spk": "P"
   },
   {
    "text": "It",
-   "start": 51.896,
-   "end": 51.996,
+   "start": 52.277,
+   "end": 52.377,
    "spk": "N"
   },
   {
    "text": "was",
-   "start": 51.996,
-   "end": 52.096,
+   "start": 52.377,
+   "end": 52.477,
    "spk": "N"
   },
   {
    "text": "crooked.",
-   "start": 52.096,
-   "end": 52.576,
+   "start": 52.477,
+   "end": 52.977,
    "spk": "N"
   },
   {
    "text": "He",
-   "start": 52.576,
-   "end": 52.636,
+   "start": 52.977,
+   "end": 53.037,
    "spk": "N"
   },
   {
    "text": "didn't",
-   "start": 52.636,
-   "end": 52.876,
+   "start": 53.037,
+   "end": 53.257,
    "spk": "N"
   },
   {
    "text": "take",
-   "start": 52.876,
-   "end": 52.996,
+   "start": 53.257,
+   "end": 53.397,
    "spk": "N"
   },
   {
    "text": "it",
-   "start": 52.996,
-   "end": 53.076,
+   "start": 53.397,
+   "end": 53.477,
    "spk": "N"
   },
   {
    "text": "off.",
-   "start": 53.076,
-   "end": 53.413,
+   "start": 53.477,
+   "end": 53.801,
    "spk": "N"
   },
   {
    "text": "That",
-   "start": 54.513,
-   "end": 54.673,
+   "start": 54.9,
+   "end": 55.06,
    "spk": "N"
   },
   {
    "text": "night,",
-   "start": 54.673,
-   "end": 54.833,
+   "start": 55.06,
+   "end": 55.26,
    "spk": "N"
   },
   {
    "text": "Preston",
-   "start": 54.833,
-   "end": 55.193,
+   "start": 55.26,
+   "end": 55.58,
    "spk": "N"
   },
   {
    "text": "left",
-   "start": 55.193,
-   "end": 55.293,
+   "start": 55.58,
+   "end": 55.68,
    "spk": "N"
   },
   {
    "text": "the",
-   "start": 55.293,
-   "end": 55.453,
+   "start": 55.68,
+   "end": 55.82,
    "spk": "N"
   },
   {
    "text": "phone",
-   "start": 55.453,
-   "end": 55.673,
+   "start": 55.82,
+   "end": 56.06,
    "spk": "N"
   },
   {
    "text": "on",
-   "start": 55.673,
-   "end": 55.793,
+   "start": 56.06,
+   "end": 56.18,
    "spk": "N"
   },
   {
    "text": "his",
-   "start": 55.793,
-   "end": 55.913,
+   "start": 56.18,
+   "end": 56.3,
    "spk": "N"
   },
   {
    "text": "dad's",
-   "start": 55.913,
-   "end": 56.253,
+   "start": 56.3,
+   "end": 56.64,
    "spk": "N"
   },
   {
    "text": "desk.",
-   "start": 56.253,
-   "end": 56.853,
+   "start": 56.64,
+   "end": 57.26,
    "spk": "N"
   },
   {
    "text": "With",
-   "start": 56.853,
-   "end": 56.973,
+   "start": 57.26,
+   "end": 57.36,
    "spk": "N"
   },
   {
    "text": "a",
-   "start": 56.973,
-   "end": 57.073,
+   "start": 57.36,
+   "end": 57.46,
    "spk": "N"
   },
   {
    "text": "note.",
-   "start": 57.073,
-   "end": 57.451,
+   "start": 57.46,
+   "end": 57.842,
    "spk": "N"
   },
   {
    "text": "His",
-   "start": 58.05,
-   "end": 58.17,
+   "start": 58.442,
+   "end": 58.562,
    "spk": "N"
   },
   {
    "text": "dad",
-   "start": 58.17,
-   "end": 58.39,
+   "start": 58.562,
+   "end": 58.782,
    "spk": "N"
   },
   {
    "text": "read",
-   "start": 58.39,
-   "end": 58.61,
+   "start": 58.782,
+   "end": 59.002,
    "spk": "N"
   },
   {
    "text": "it\u2026",
-   "start": 58.61,
-   "end": 58.83,
+   "start": 59.002,
+   "end": 59.222,
    "spk": "N"
   },
   {
    "text": "and",
-   "start": 58.83,
-   "end": 59.05,
+   "start": 59.222,
+   "end": 59.442,
    "spk": "N"
   },
   {
    "text": "put",
-   "start": 59.05,
-   "end": 59.15,
+   "start": 59.442,
+   "end": 59.542,
    "spk": "N"
   },
   {
    "text": "his",
-   "start": 59.15,
-   "end": 59.25,
+   "start": 59.542,
+   "end": 59.662,
    "spk": "N"
   },
   {
    "text": "own",
-   "start": 59.25,
-   "end": 59.43,
+   "start": 59.662,
+   "end": 59.842,
    "spk": "N"
   },
   {
    "text": "phone",
-   "start": 59.43,
-   "end": 59.69,
+   "start": 59.842,
+   "end": 60.102,
    "spk": "N"
   },
   {
    "text": "down.",
-   "start": 59.69,
-   "end": 60.186,
+   "start": 60.102,
+   "end": 60.584,
    "spk": "N"
   },
   {
    "text": "On",
-   "start": 61.386,
-   "end": 61.526,
+   "start": 61.785,
+   "end": 61.925,
    "spk": "N"
   },
   {
    "text": "Christmas",
-   "start": 61.526,
-   "end": 61.706,
+   "start": 61.925,
+   "end": 62.125,
    "spk": "N"
   },
   {
    "text": "morning,",
-   "start": 61.706,
-   "end": 62.506,
+   "start": 62.125,
+   "end": 62.905,
    "spk": "N"
   },
   {
    "text": "there",
-   "start": 62.506,
-   "end": 62.566,
+   "start": 62.905,
+   "end": 62.985,
    "spk": "N"
   },
   {
    "text": "was",
-   "start": 62.566,
-   "end": 62.646,
+   "start": 62.985,
+   "end": 63.065,
    "spk": "N"
   },
   {
    "text": "a",
-   "start": 62.646,
-   "end": 62.726,
+   "start": 63.065,
+   "end": 63.125,
    "spk": "N"
   },
   {
    "text": "small",
-   "start": 62.726,
-   "end": 62.946,
+   "start": 63.125,
+   "end": 63.345,
    "spk": "N"
   },
   {
    "text": "box",
-   "start": 62.946,
-   "end": 63.266,
+   "start": 63.345,
+   "end": 63.665,
    "spk": "N"
   },
   {
    "text": "at",
-   "start": 63.266,
-   "end": 63.406,
+   "start": 63.665,
+   "end": 63.825,
    "spk": "N"
   },
   {
    "text": "Sadie's",
-   "start": 63.406,
-   "end": 63.766,
+   "start": 63.825,
+   "end": 64.185,
    "spk": "N"
   },
   {
    "text": "door.",
-   "start": 63.766,
-   "end": 64.172,
+   "start": 64.185,
+   "end": 64.576,
    "spk": "N"
   },
   {
    "text": "What's",
-   "start": 64.672,
-   "end": 64.892,
+   "start": 65.076,
+   "end": 65.316,
    "spk": "N"
   },
   {
    "text": "the",
-   "start": 64.892,
-   "end": 64.992,
+   "start": 65.316,
+   "end": 65.396,
    "spk": "N"
   },
   {
    "text": "best",
-   "start": 64.992,
-   "end": 65.172,
+   "start": 65.396,
+   "end": 65.576,
    "spk": "N"
   },
   {
    "text": "gift",
-   "start": 65.172,
-   "end": 65.392,
+   "start": 65.576,
+   "end": 65.796,
    "spk": "N"
   },
   {
    "text": "YOU",
-   "start": 65.392,
-   "end": 65.572,
+   "start": 65.796,
+   "end": 65.976,
    "spk": "N"
   },
   {
    "text": "ever",
-   "start": 65.572,
-   "end": 65.692,
+   "start": 65.976,
+   "end": 66.096,
    "spk": "N"
   },
   {
    "text": "got?",
-   "start": 65.692,
-   "end": 66.117,
+   "start": 66.096,
+   "end": 66.524,
    "spk": "N"
   }
  ],
@@ -1142,30 +1142,30 @@
   "number": {
    "file": "audio/number.wav",
    "start": 0.05,
-   "dur": 1.954,
+   "dur": 1.976,
    "spk": "N",
    "scene": 1,
    "text": "In Lanternby, every gift shows a number."
   },
   "notprice": {
    "file": "audio/notprice.wav",
-   "start": 2.304,
-   "dur": 1.361,
+   "start": 2.326,
+   "dur": 1.373,
    "spk": "N",
    "scene": 1,
    "text": "Not the price. The love it took."
   },
   "flowers": {
    "file": "audio/flowers.wav",
-   "start": 4.265,
-   "dur": 1.746,
+   "start": 4.299,
+   "dur": 1.75,
    "spk": "N",
    "scene": 2,
    "text": "Flowers from a gas station. One."
   },
   "soup": {
    "file": "audio/soup.wav",
-   "start": 6.311,
+   "start": 6.35,
    "dur": 1.479,
    "spk": "N",
    "scene": 2,
@@ -1173,15 +1173,15 @@
   },
   "santa": {
    "file": "audio/santa.wav",
-   "start": 8.489,
-   "dur": 1.577,
+   "start": 8.528,
+   "dur": 1.584,
    "spk": "N",
    "scene": 3,
    "text": "At school, it was Secret Santa week."
   },
   "drew": {
    "file": "audio/drew.wav",
-   "start": 10.266,
+   "start": 10.312,
    "dur": 1.75,
    "spk": "N",
    "scene": 3,
@@ -1189,63 +1189,63 @@
   },
   "what": {
    "file": "audio/what.wav",
-   "start": 12.266,
-   "dur": 1.551,
+   "start": 12.312,
+   "dur": 1.562,
    "spk": "K",
    "scene": 3,
    "text": "Preston? What can SHE give HIM?"
   },
   "everything": {
    "file": "audio/everything.wav",
-   "start": 14.517,
-   "dur": 2.86,
+   "start": 14.574,
+   "dur": 2.867,
    "spk": "N",
    "scene": 4,
    "text": "Preston had everything. Sadie had nothing to buy anything with."
   },
   "nights": {
    "file": "audio/nights.wav",
-   "start": 18.077,
-   "dur": 3.611,
+   "start": 18.141,
+   "dur": 3.621,
    "spk": "N",
    "scene": 5,
    "text": "So every night for three weeks, she unpicked her mom's old red scarf\u2026 and knitted."
   },
   "bed": {
    "file": "audio/bed.wav",
-   "start": 22.088,
-   "dur": 2.121,
+   "start": 22.162,
+   "dur": 2.172,
    "spk": "M",
    "scene": 5,
    "text": "Sadie, love. Go to bed."
   },
   "almost": {
    "file": "audio/almost.wav",
-   "start": 24.509,
-   "dur": 1.016,
+   "start": 24.634,
+   "dur": 1.069,
    "spk": "S",
    "scene": 5,
    "text": "Almost done."
   },
   "twice": {
    "file": "audio/twice.wav",
-   "start": 25.925,
-   "dur": 1.13,
+   "start": 26.103,
+   "dur": 1.132,
    "spk": "N",
    "scene": 5,
    "text": "She started over twice."
   },
   "courier": {
    "file": "audio/courier.wav",
-   "start": 27.955,
-   "dur": 2.995,
+   "start": 28.135,
+   "dur": 3.002,
    "spk": "N",
    "scene": 6,
    "text": "On gift day, Preston's present came by courier. From his dad."
   },
   "phone": {
    "file": "audio/phone.wav",
-   "start": 31.25,
+   "start": 31.437,
    "dur": 1.479,
    "spk": "N",
    "scene": 6,
@@ -1253,100 +1253,100 @@
   },
   "three": {
    "file": "audio/three.wav",
-   "start": 33.329,
-   "dur": 0.553,
+   "start": 33.516,
+   "dur": 0.558,
    "spk": "N",
    "scene": 6,
    "text": "three."
   },
   "whatever": {
    "file": "audio/whatever.wav",
-   "start": 34.282,
-   "dur": 1.147,
+   "start": 34.474,
+   "dur": 1.217,
    "spk": "P",
    "scene": 6,
    "text": "Whatever. It's fine."
   },
   "newspaper": {
    "file": "audio/newspaper.wav",
-   "start": 36.329,
-   "dur": 2.29,
+   "start": 36.59,
+   "dur": 2.293,
    "spk": "N",
    "scene": 7,
    "text": "Then Sadie handed him something wrapped in newspaper."
   },
   "sock": {
    "file": "audio/sock.wav",
-   "start": 38.918,
-   "dur": 1.27,
+   "start": 39.184,
+   "dur": 1.299,
    "spk": "K",
    "scene": 7,
    "text": "Is that\u2026 a sock?"
   },
   "climb": {
    "file": "audio/climb.wav",
-   "start": 40.788,
-   "dur": 1.38,
+   "start": 41.082,
+   "dur": 1.388,
    "spk": "N",
    "scene": 7,
    "text": "Then the number started to climb."
   },
   "nines": {
    "file": "audio/nines.wav",
-   "start": 44.968,
-   "dur": 2.017,
+   "start": 45.27,
+   "dur": 2.022,
    "spk": "N",
    "scene": 8,
    "text": "Nine thousand, nine hundred and ninety-nine."
   },
   "nobody": {
    "file": "audio/nobody.wav",
-   "start": 48.384,
-   "dur": 2.911,
+   "start": 48.692,
+   "dur": 2.984,
    "spk": "P",
    "scene": 9,
    "text": "Nobody's ever\u2026 made me something before."
   },
   "crooked": {
    "file": "audio/crooked.wav",
-   "start": 51.896,
-   "dur": 1.517,
+   "start": 52.277,
+   "dur": 1.524,
    "spk": "N",
    "scene": 9,
    "text": "It was crooked. He didn't take it off."
   },
   "note": {
    "file": "audio/note.wav",
-   "start": 54.513,
-   "dur": 2.938,
+   "start": 54.9,
+   "dur": 2.942,
    "spk": "N",
    "scene": 10,
    "text": "That night, Preston left the phone on his dad's desk. With a note."
   },
   "read": {
    "file": "audio/read.wav",
-   "start": 58.05,
-   "dur": 2.136,
+   "start": 58.442,
+   "dur": 2.142,
    "spk": "N",
    "scene": 10,
    "text": "His dad read it\u2026 and put his own phone down."
   },
   "morning": {
    "file": "audio/morning.wav",
-   "start": 61.386,
-   "dur": 2.786,
+   "start": 61.785,
+   "dur": 2.791,
    "spk": "N",
    "scene": 11,
    "text": "On Christmas morning, there was a small box at Sadie's door."
   },
   "best": {
    "file": "audio/best.wav",
-   "start": 64.672,
-   "dur": 1.445,
+   "start": 65.076,
+   "dur": 1.448,
    "spk": "N",
    "scene": 11,
    "text": "What's the best gift YOU ever got?"
   }
  },
- "duration": 68.517
+ "duration": 68.924
 }
