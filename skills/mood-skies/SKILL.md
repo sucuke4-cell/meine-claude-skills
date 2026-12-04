@@ -29,3 +29,8 @@ Root cause found with `pick.mjs`: the green wall behind the witch's hut was (1) 
 - [ ] `contrast_check.py` on the preview: every scene ≥ 110; "no highlights" → lighter sky / lit windows / moon.
 
 Related: `creature-craft` (readable darkness, bright_check.py), `object-craft`, `big-worlds`, `living-worlds`, `fine-details`.
+
+## Northern lights (penguin1, 2026-12-04)
+`aurora({ center, radius: 200–300, height: 140, colors: [0x3affa0, 0x8a5aff] })` from sky_kit, `.userData.update(t)`. Needs an OPEN sky: keep
+mountains far (z −400+) and low (h ≤ 80) or they fill the frame as dark walls. Night snow must be darkened (0x7a88a8) or the night lift
+turns it white.

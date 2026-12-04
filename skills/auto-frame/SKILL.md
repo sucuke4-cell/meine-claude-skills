@@ -30,3 +30,7 @@ node shared/model_check.mjs creature_kit.js westernDragon '{"color":11022380,"ag
 Fails on syntax errors, on code after an inline `//` comment (`… ; // note scene.add(x)`), and on avatars/creatures that are created but never added. Rule for me: never put a `//` comment into the middle of a line during replacements — use `/* … */`.
 
 Related: `glitch-guard`, `cuts-and-camera`, `story-shorts-playbook`.
+
+## 9:16 line-ups (trend batch 2026-12-04)
+Portrait width is only ~0.55 × the height: a row of 5 characters needs ~2× the distance you think (mars1: 2.4 m → 4.6 m). Seated couples:
+frame on the midpoint of their HEADS (`headP`), not on the seat (kisscam1: faces ended at the bottom edge).

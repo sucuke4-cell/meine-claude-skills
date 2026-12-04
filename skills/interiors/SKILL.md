@@ -27,3 +27,10 @@ put(hero, 2400 + R.anchors.table.x, R.anchors.table.z, 0);
 ## Kids + room_kit furniture (gifts1 / pets1, 2026-12-03)
 - room_kit tables/chairs are scaled for ADULT avatars (kitchen table top ≈ 1.25 m). A kid (scale ≈ 0.3) sitting there disappears behind the table, and a coffee table in the middle of 'living' blocks every low shot.
 - Hide them by position (`room.group.children` with x/z of the table/chairs) and give kids a low stool / the rug / a window seat; adults an armchair. Check the first still of every sitting kid.
+
+## Lessons from the trend batch (2026-12-04)
+- No transparent MeshPhysical glass panes in front of a window shot: it reflects the sky and washes the whole bay white (pink1). Use no pane.
+- Mullions/bars right in front of where a character stands = a bar across the face. Keep only the outer frame, place people between bars.
+- A screen that shows a live picture (jumbotron, TV, phone): second PerspectiveCamera → `WebGLRenderTarget` → screen `MeshBasicMaterial({ map:
+  RT.texture, toneMapped:false })`; hide the screen while rendering the RT. Turn the screen face towards the camera (kisscam1: a side face stayed black).
+- Arena / hall wides in 9:16: shoot from high in one stand towards the far stand, not from court level (court level = black void above).

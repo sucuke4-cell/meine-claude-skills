@@ -102,3 +102,13 @@ What makes it read as a HARE (not a rabbit, not a chocolate Easter bunny) — le
 - Compare side by side with the reference at the SAME times (strip of 12 frames, reference on top, ours below) before rendering — that showed every gap at once.
 - Cat ≠ block human: legs scaled to 0.5 (and lower the avatar), a flattened fur belly sphere, fur-strand canvas texture on all fur materials, whiskers, a segmented tail.
 - Meme gestures are rarely symmetric: one arm wide with spread fingers while the other stays bent; "thinking" = hunch forward (bodyX ≈ 0.3) + paw over the mouth; the ending turn ≈ 0.85 rad with the near arm swung far out.
+
+## New kits from the trend batch (2026-12-04)
+- **penguin_kit.js** `penguin({ seed, scale, tie, scarf, hat:'cap'|'headband', glasses })` — round body with a white belly that sits IN FRONT of the
+  body (belly z ≥ body front + 0.04, else it z-fights / hides), face patch, eyes with lids (`lid` 0..1 = deadpan), hinged beak (`open` from
+  `visMouth()`), flippers, feet. `pose(t, {waddle, slide, sit, lookUp, turnHead, flapL/R, brow, bob})`. Forward = +z: a walker with
+  rotation π walks to −z, so put the camera AHEAD of it (−z side) or you film its back (penguin1: half the first stills were backs).
+- **Monkeys**: `makeBlockAvatar({ skin: FACE colour, animal:{ kind:'monkey', fur, inner, light }, shirt:'fur', chest, hands })` — fur cap around a
+  light face, side ears, curled tail. `shirt:'fur'` = plain fur torso (no zip), `hands` = palm colour on the forearm band. Hide shoe laces.
+- Small characters (kids, babies, monkeys at scale 0.15–0.25) in a big set: shrink the set, not the camera skill — rocks/hay/props must be in
+  THEIR scale, and they sit on the ground (`y = −1.75 × scale` with legs −1.5), not on 3 m rocks (punch1 v1: invisible).

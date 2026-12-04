@@ -41,3 +41,7 @@ Related: `story-voice`, `pace-and-polish`, `cuts-and-camera`, `impact-fx`, `moti
 
 ## Quiet confession scenes still need motion (thoughts1, 2026-12-03)
 - The emotional middle (Otis's thoughts, 12 s on one seated character) made film_gate RED (fast-motion 0.000). Keep it quiet but alive: a slow push-in (~15 % over the shot), one cut to the listener ≥ 0.8 s, small body changes (look out the window, put the lunch down) every 2–3 s.
+
+## The zoom-out reveal (mars1, 2026-12-04)
+Everything that gives the twist away (house, fence, lawn) goes into ONE group that is hidden until the reveal; a fake far terrain in the fake
+material fills the horizon. Keep cameras low and close until the line "then the camera zoomed out", then one long pull-back crane.
