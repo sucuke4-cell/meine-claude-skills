@@ -219,7 +219,9 @@
 - Geliefert: Video (382 MiB) + 3 Cover im Chat; Cover + Titel/Beschreibung/Tags/Kommentar im Drive-Ordner. Playlist „Rain & Fireplace“.
 - Lektion: beim Ersetzen mehrzeiliger Ausdrücke (Textur über 2 Zeilen) die Folgezeile mit ersetzen; code_guard fand den Syntaxfehler.
 
-## 2026-12-04 — Video 3 v2: mehr Weihnachtsstimmung (Nutzerin: „da fehlt noch die Weihnachtsstimmung, da muss viel mehr rein“)
+## 2026-12-04 — Video 3 v2: mehr Weihnachtsstimmung (Nutzer: „da fehlt noch die Weihnachtsstimmung, da muss viel mehr rein“)
 - Neu in sleep3/scene.js: Lichterketten (4× unter den Deckenbalken, um das Fenster, Kaminsims, Bücherregal; jede Birne funkelt loop-sicher), Türkranz mit roter Schleife über dem Kamin, Kerzen + 2 Laternen auf dem Fensterbrett, Weihnachtsstern-Pflanze, Couchtisch mit Adventskranz (4 brennende Kerzen), Plätzchenteller, rote Tasse Kakao mit Dampf, Weihnachtsmütze für die Katze, wärmeres Licht.
 - Ton: rain_synth + leises Kaminknistern (fire_clean 0.4) im Bed, Musik wie v1.
 - Neue Cover a/b/c aus dem v2-Bild.
+- Musik v2: Weihnachts-Piano von atlasaudio (Pixabay #636516, vom Nutzer geschickt) → music_xmas.wav = Xmas-Piano 2× + Dreaming of Sun 1× (je 4 s Fade-in, 7 s Fade-out, 8 s Pause). Mix AMB_VOL 0.8, MUSIC_VOL 1.0, −24,3 LUFS, Naht 1,55.
+- Geliefert 2026-12-04: out/Cozy_Nights_Ambience_Video3_Rainy_Christmas_Eve_v2.mp4 (384 MiB) + 3 Cover im Chat; im Drive „Video 3 v2 – Cover A/B/C“ + „Video 3 v2 – Titel & Beschreibung“ (neuer Musik-Credit). Text auch in video-studio/episodes/sleep3/beschreibung.md.

@@ -341,4 +341,4 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 - Kreis-/Gruppen-Nahaufnahmen: clearView() aus frame_kit.js blendet Figuren aus, die zwischen Kamera und Gesicht stehen.
 
 ## 2026-12-04 — Themen-Videos (Weihnachten usw.) brauchen VIEL Deko
-- Ein Baum + Geschenke + Strümpfe reichte der Nutzerin nicht. Regel: bei Themen-Videos das Thema in JEDE Bildzone bringen (Decke: Lichterketten, Fenster: Kerzen/Laternen, Wand/Kamin: Kranz, Vordergrund: Adventskranz/Kakao/Plätzchen, Story-Anker: Katze mit Mütze). Steht jetzt in sleep-loop-studio.
+- Ein Baum + Geschenke + Strümpfe reichte dem Nutzer nicht. Regel: bei Themen-Videos das Thema in JEDE Bildzone bringen (Decke: Lichterketten, Fenster: Kerzen/Laternen, Wand/Kamin: Kranz, Vordergrund: Adventskranz/Kakao/Plätzchen, Story-Anker: Katze mit Mütze). Steht jetzt in sleep-loop-studio.
