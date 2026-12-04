@@ -92,3 +92,25 @@ export function treeWall(o = {}) {
   if (o.night) g.traverse(c => { if (c.isMesh && c.material && c.material.color) { c.material = c.material.clone(); c.material.color.multiplyScalar(1 - o.night * 0.4); } });
   return g;
 }
+
+// aurora(o) — northern lights (penguin1, 2026-12-04): N curtains of additive light that ripple and fold slowly.
+//   aurora({ center, radius, height, colors:[0x3affa0,0x8a5aff], strength }) → Group; .userData.update(t)
+//   Put it far (radius 150–400) behind the subject, at night (nightSky), fog OFF on its material (fog would grey it out).
+export function aurora(o = {}) {
+  const g = new THREE.Group(), C = o.center || new THREE.Vector3(), R = o.radius ?? 260, H = o.height ?? 110, cols = (o.colors || [0x3affa0, 0x8a5aff]).map(c => new THREE.Color(c));
+  const mats = [];
+  for (let i = 0; i < (o.count ?? 4); i++) {
+    const geo = new THREE.PlaneGeometry(R * 1.6, H, 120, 1);
+    const m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, fog: false,
+      uniforms: { t: { value: 0 }, c1: { value: cols[0] }, c2: { value: cols[1 % cols.length] }, k: { value: o.strength ?? 0.8 }, seed: { value: i * 3.7 } },
+      vertexShader: `uniform float t, seed; varying vec2 vUv; void main(){ vUv = uv; vec3 p = position; p.z += sin(p.x * 0.018 + t * 0.25 + seed) * 22.0 + sin(p.x * 0.05 - t * 0.4 + seed * 2.0) * 7.0; gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0); }`,
+      fragmentShader: `uniform float t, k, seed; uniform vec3 c1, c2; varying vec2 vUv;
+        float n(float x){ return sin(x) * 0.5 + 0.5; }
+        void main(){ float rays = n(vUv.x * 90.0 + t * 0.6 + seed) * 0.55 + n(vUv.x * 37.0 - t * 0.35 + seed * 2.0) * 0.45; float band = smoothstep(0.0, 0.18, vUv.y) * (1.0 - smoothstep(0.35, 1.0, vUv.y));
+          float edge = smoothstep(0.0, 0.12, vUv.x) * (1.0 - smoothstep(0.88, 1.0, vUv.x)); vec3 c = mix(c1, c2, smoothstep(0.25, 0.95, vUv.y));
+          gl_FragColor = vec4(c * band * edge * (0.35 + rays * 0.9) * k * (0.75 + 0.25 * sin(t * 0.5 + seed)), 1.0); }` });
+    const p = new THREE.Mesh(geo, m); const a = -0.35 + i * 0.22; p.position.set(C.x + Math.sin(a) * R, C.y + H * 0.5 + 40 + i * 8, C.z - Math.cos(a) * R); p.lookAt(C.x, p.position.y, C.z); p.frustumCulled = false; p.renderOrder = -5; g.add(p); mats.push(m);
+  }
+  g.userData.update = t => mats.forEach(m => { m.uniforms.t.value = t; });
+  return g;
+}

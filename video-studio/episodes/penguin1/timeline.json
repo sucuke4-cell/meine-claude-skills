@@ -1,0 +1,748 @@
+{
+ "scenes": [
+  {
+   "id": 1,
+   "start": 0.0,
+   "end": 2.336
+  },
+  {
+   "id": 2,
+   "start": 2.336,
+   "end": 5.486
+  },
+  {
+   "id": 3,
+   "start": 5.486,
+   "end": 8.469
+  },
+  {
+   "id": 4,
+   "start": 8.469,
+   "end": 11.189
+  },
+  {
+   "id": 5,
+   "start": 11.189,
+   "end": 13.589
+  },
+  {
+   "id": 6,
+   "start": 13.589,
+   "end": 16.365
+  },
+  {
+   "id": 7,
+   "start": 16.365,
+   "end": 19.044
+  },
+  {
+   "id": 8,
+   "start": 19.044,
+   "end": 21.036
+  },
+  {
+   "id": 9,
+   "start": 21.036,
+   "end": 25.236
+  },
+  {
+   "id": 10,
+   "start": 25.236,
+   "end": 27.866
+  },
+  {
+   "id": 11,
+   "start": 27.866,
+   "end": 31.629
+  },
+  {
+   "id": 12,
+   "start": 31.629,
+   "end": 35.616
+  },
+  {
+   "id": 13,
+   "start": 35.616,
+   "end": 39.197
+  }
+ ],
+ "captions": [
+  {
+   "text": "In",
+   "start": 0.05,
+   "end": 0.221,
+   "spk": "N"
+  },
+  {
+   "text": "Iceholm,",
+   "start": 0.221,
+   "end": 0.65,
+   "spk": "N"
+  },
+  {
+   "text": "every",
+   "start": 0.65,
+   "end": 0.95,
+   "spk": "N"
+  },
+  {
+   "text": "penguin",
+   "start": 0.95,
+   "end": 1.336,
+   "spk": "N"
+  },
+  {
+   "text": "has",
+   "start": 1.336,
+   "end": 1.55,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 1.55,
+   "end": 1.679,
+   "spk": "N"
+  },
+  {
+   "text": "job.",
+   "start": 1.679,
+   "end": 1.936,
+   "spk": "N"
+  },
+  {
+   "text": "Fish",
+   "start": 2.436,
+   "end": 2.683,
+   "spk": "N"
+  },
+  {
+   "text": "counting.",
+   "start": 2.683,
+   "end": 3.135,
+   "spk": "N"
+  },
+  {
+   "text": "Ice",
+   "start": 3.135,
+   "end": 3.341,
+   "spk": "N"
+  },
+  {
+   "text": "polishing.",
+   "start": 3.341,
+   "end": 3.834,
+   "spk": "N"
+  },
+  {
+   "text": "Very",
+   "start": 3.834,
+   "end": 4.081,
+   "spk": "N"
+  },
+  {
+   "text": "important",
+   "start": 4.081,
+   "end": 4.533,
+   "spk": "N"
+  },
+  {
+   "text": "meetings.",
+   "start": 4.533,
+   "end": 4.986,
+   "spk": "N"
+  },
+  {
+   "text": "Ozzie",
+   "start": 5.586,
+   "end": 5.828,
+   "spk": "N"
+  },
+  {
+   "text": "had",
+   "start": 5.828,
+   "end": 6.0,
+   "spk": "N"
+  },
+  {
+   "text": "stamped",
+   "start": 6.0,
+   "end": 6.311,
+   "spk": "N"
+  },
+  {
+   "text": "fish",
+   "start": 6.311,
+   "end": 6.518,
+   "spk": "N"
+  },
+  {
+   "text": "at",
+   "start": 6.518,
+   "end": 6.657,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 6.657,
+   "end": 6.829,
+   "spk": "N"
+  },
+  {
+   "text": "fish",
+   "start": 6.829,
+   "end": 7.037,
+   "spk": "N"
+  },
+  {
+   "text": "office",
+   "start": 7.037,
+   "end": 7.313,
+   "spk": "N"
+  },
+  {
+   "text": "for",
+   "start": 7.313,
+   "end": 7.486,
+   "spk": "N"
+  },
+  {
+   "text": "nine",
+   "start": 7.486,
+   "end": 7.693,
+   "spk": "N"
+  },
+  {
+   "text": "years.",
+   "start": 7.693,
+   "end": 7.969,
+   "spk": "N"
+  },
+  {
+   "text": "Then",
+   "start": 8.569,
+   "end": 8.804,
+   "spk": "N"
+  },
+  {
+   "text": "one",
+   "start": 8.804,
+   "end": 8.999,
+   "spk": "N"
+  },
+  {
+   "text": "Tuesday",
+   "start": 8.999,
+   "end": 9.351,
+   "spk": "N"
+  },
+  {
+   "text": "morning\u2026",
+   "start": 9.351,
+   "end": 9.742,
+   "spk": "N"
+  },
+  {
+   "text": "he",
+   "start": 9.742,
+   "end": 9.899,
+   "spk": "N"
+  },
+  {
+   "text": "stopped.",
+   "start": 9.899,
+   "end": 10.289,
+   "spk": "N"
+  },
+  {
+   "text": "And",
+   "start": 11.389,
+   "end": 11.563,
+   "spk": "N"
+  },
+  {
+   "text": "he",
+   "start": 11.563,
+   "end": 11.702,
+   "spk": "N"
+  },
+  {
+   "text": "turned",
+   "start": 11.702,
+   "end": 11.98,
+   "spk": "N"
+  },
+  {
+   "text": "towards",
+   "start": 11.98,
+   "end": 12.293,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 12.293,
+   "end": 12.466,
+   "spk": "N"
+  },
+  {
+   "text": "mountains.",
+   "start": 12.466,
+   "end": 12.883,
+   "spk": "N"
+  },
+  {
+   "text": "Ozzie!",
+   "start": 13.689,
+   "end": 14.138,
+   "spk": "B"
+  },
+  {
+   "text": "The",
+   "start": 14.138,
+   "end": 14.419,
+   "spk": "B"
+  },
+  {
+   "text": "meeting",
+   "start": 14.419,
+   "end": 14.924,
+   "spk": "B"
+  },
+  {
+   "text": "is",
+   "start": 14.924,
+   "end": 15.148,
+   "spk": "B"
+  },
+  {
+   "text": "at",
+   "start": 15.148,
+   "end": 15.373,
+   "spk": "B"
+  },
+  {
+   "text": "nine!",
+   "start": 15.373,
+   "end": 15.765,
+   "spk": "B"
+  },
+  {
+   "text": "Ozzie,",
+   "start": 16.465,
+   "end": 16.809,
+   "spk": "M"
+  },
+  {
+   "text": "sweetie!",
+   "start": 16.809,
+   "end": 17.239,
+   "spk": "M"
+  },
+  {
+   "text": "At",
+   "start": 17.239,
+   "end": 17.411,
+   "spk": "M"
+  },
+  {
+   "text": "least",
+   "start": 17.411,
+   "end": 17.712,
+   "spk": "M"
+  },
+  {
+   "text": "wear",
+   "start": 17.712,
+   "end": 17.97,
+   "spk": "M"
+  },
+  {
+   "text": "a",
+   "start": 17.97,
+   "end": 18.1,
+   "spk": "M"
+  },
+  {
+   "text": "scarf!",
+   "start": 18.1,
+   "end": 18.444,
+   "spk": "M"
+  },
+  {
+   "text": "Bro!",
+   "start": 19.144,
+   "end": 19.303,
+   "spk": "C"
+  },
+  {
+   "text": "You're",
+   "start": 19.303,
+   "end": 19.515,
+   "spk": "C"
+  },
+  {
+   "text": "giving",
+   "start": 19.515,
+   "end": 19.727,
+   "spk": "C"
+  },
+  {
+   "text": "up",
+   "start": 19.727,
+   "end": 19.833,
+   "spk": "C"
+  },
+  {
+   "text": "on",
+   "start": 19.833,
+   "end": 19.939,
+   "spk": "C"
+  },
+  {
+   "text": "your",
+   "start": 19.939,
+   "end": 20.098,
+   "spk": "C"
+  },
+  {
+   "text": "dreams!",
+   "start": 20.098,
+   "end": 20.336,
+   "spk": "C"
+  },
+  {
+   "text": "He",
+   "start": 21.236,
+   "end": 21.362,
+   "spk": "N"
+  },
+  {
+   "text": "walked",
+   "start": 21.362,
+   "end": 21.615,
+   "spk": "N"
+  },
+  {
+   "text": "through",
+   "start": 21.615,
+   "end": 21.899,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 21.899,
+   "end": 22.056,
+   "spk": "N"
+  },
+  {
+   "text": "storm.",
+   "start": 22.056,
+   "end": 22.309,
+   "spk": "N"
+  },
+  {
+   "text": "Through",
+   "start": 22.309,
+   "end": 22.593,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 22.593,
+   "end": 22.75,
+   "spk": "N"
+  },
+  {
+   "text": "night.",
+   "start": 22.75,
+   "end": 23.003,
+   "spk": "N"
+  },
+  {
+   "text": "Through",
+   "start": 23.003,
+   "end": 23.287,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 23.287,
+   "end": 23.444,
+   "spk": "N"
+  },
+  {
+   "text": "snow.",
+   "start": 23.444,
+   "end": 23.665,
+   "spk": "N"
+  },
+  {
+   "text": "And",
+   "start": 25.436,
+   "end": 25.613,
+   "spk": "N"
+  },
+  {
+   "text": "behind",
+   "start": 25.613,
+   "end": 25.897,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 25.897,
+   "end": 26.074,
+   "spk": "N"
+  },
+  {
+   "text": "mountains\u2026",
+   "start": 26.074,
+   "end": 26.499,
+   "spk": "N"
+  },
+  {
+   "text": "he",
+   "start": 26.499,
+   "end": 26.64,
+   "spk": "N"
+  },
+  {
+   "text": "found",
+   "start": 26.64,
+   "end": 26.888,
+   "spk": "N"
+  },
+  {
+   "text": "it.",
+   "start": 26.888,
+   "end": 27.066,
+   "spk": "N"
+  },
+  {
+   "text": "Nothing.",
+   "start": 28.166,
+   "end": 28.577,
+   "spk": "N"
+  },
+  {
+   "text": "Just",
+   "start": 28.577,
+   "end": 28.824,
+   "spk": "N"
+  },
+  {
+   "text": "silence.",
+   "start": 28.824,
+   "end": 29.235,
+   "spk": "N"
+  },
+  {
+   "text": "And",
+   "start": 29.235,
+   "end": 29.441,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 29.441,
+   "end": 29.647,
+   "spk": "N"
+  },
+  {
+   "text": "northern",
+   "start": 29.647,
+   "end": 30.058,
+   "spk": "N"
+  },
+  {
+   "text": "lights.",
+   "start": 30.058,
+   "end": 30.429,
+   "spk": "N"
+  },
+  {
+   "text": "The",
+   "start": 31.829,
+   "end": 32.005,
+   "spk": "N"
+  },
+  {
+   "text": "next",
+   "start": 32.005,
+   "end": 32.217,
+   "spk": "N"
+  },
+  {
+   "text": "morning,",
+   "start": 32.217,
+   "end": 32.57,
+   "spk": "N"
+  },
+  {
+   "text": "there",
+   "start": 32.57,
+   "end": 32.817,
+   "spk": "N"
+  },
+  {
+   "text": "were",
+   "start": 32.817,
+   "end": 33.028,
+   "spk": "N"
+  },
+  {
+   "text": "two",
+   "start": 33.028,
+   "end": 33.205,
+   "spk": "N"
+  },
+  {
+   "text": "penguins.",
+   "start": 33.205,
+   "end": 33.593,
+   "spk": "N"
+  },
+  {
+   "text": "Then",
+   "start": 33.593,
+   "end": 33.805,
+   "spk": "N"
+  },
+  {
+   "text": "ten.",
+   "start": 33.805,
+   "end": 34.016,
+   "spk": "N"
+  },
+  {
+   "text": "Would",
+   "start": 35.816,
+   "end": 36.091,
+   "spk": "N"
+  },
+  {
+   "text": "YOU",
+   "start": 36.091,
+   "end": 36.287,
+   "spk": "N"
+  },
+  {
+   "text": "walk",
+   "start": 36.287,
+   "end": 36.522,
+   "spk": "N"
+  },
+  {
+   "text": "away?",
+   "start": 36.522,
+   "end": 36.797,
+   "spk": "N"
+  }
+ ],
+ "vo": {
+  "every": {
+   "file": "audio/every.wav",
+   "start": 0.05,
+   "dur": 1.886,
+   "spk": "N",
+   "scene": 1,
+   "text": "In Iceholm, every penguin has a job."
+  },
+  "jobs": {
+   "file": "audio/jobs.wav",
+   "start": 2.436,
+   "dur": 2.55,
+   "spk": "N",
+   "scene": 2,
+   "text": "Fish counting. Ice polishing. Very important meetings."
+  },
+  "nine": {
+   "file": "audio/nine.wav",
+   "start": 5.586,
+   "dur": 2.384,
+   "spk": "N",
+   "scene": 3,
+   "text": "Ozzie had stamped fish at the fish office for nine years."
+  },
+  "stopped": {
+   "file": "audio/stopped.wav",
+   "start": 8.569,
+   "dur": 1.72,
+   "spk": "N",
+   "scene": 4,
+   "text": "Then one Tuesday morning\u2026 he stopped."
+  },
+  "turned": {
+   "file": "audio/turned.wav",
+   "start": 11.389,
+   "dur": 1.494,
+   "spk": "N",
+   "scene": 5,
+   "text": "And he turned towards the mountains."
+  },
+  "meeting": {
+   "file": "audio/meeting.wav",
+   "start": 13.689,
+   "dur": 2.076,
+   "spk": "B",
+   "scene": 6,
+   "text": "Ozzie! The meeting is at nine!"
+  },
+  "scarf": {
+   "file": "audio/scarf.wav",
+   "start": 16.465,
+   "dur": 1.978,
+   "spk": "M",
+   "scene": 7,
+   "text": "Ozzie, sweetie! At least wear a scarf!"
+  },
+  "dreams": {
+   "file": "audio/dreams.wav",
+   "start": 19.144,
+   "dur": 1.193,
+   "spk": "C",
+   "scene": 8,
+   "text": "Bro! You're giving up on your dreams!"
+  },
+  "storm": {
+   "file": "audio/storm.wav",
+   "start": 21.236,
+   "dur": 2.429,
+   "spk": "N",
+   "scene": 9,
+   "text": "He walked through the storm. Through the night. Through the snow."
+  },
+  "behind": {
+   "file": "audio/behind.wav",
+   "start": 25.436,
+   "dur": 1.629,
+   "spk": "N",
+   "scene": 10,
+   "text": "And behind the mountains\u2026 he found it."
+  },
+  "nothing": {
+   "file": "audio/nothing.wav",
+   "start": 28.166,
+   "dur": 2.263,
+   "spk": "N",
+   "scene": 11,
+   "text": "Nothing. Just silence. And the northern lights."
+  },
+  "next": {
+   "file": "audio/next.wav",
+   "start": 31.829,
+   "dur": 2.188,
+   "spk": "N",
+   "scene": 12,
+   "text": "The next morning, there were two penguins. Then ten."
+  },
+  "you": {
+   "file": "audio/you.wav",
+   "start": 35.816,
+   "dur": 0.981,
+   "spk": "N",
+   "scene": 13,
+   "text": "Would YOU walk away?"
+  }
+ },
+ "duration": 39.197
+}
