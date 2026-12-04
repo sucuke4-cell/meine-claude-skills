@@ -40,3 +40,24 @@ Schon gepostete Videos einfach streichen, die anderen rücken nach.
 | Do | 17.12. | 18:30 | gifts1 🎄 |
 | Mi | 23.12. | 18:30 | pets1 🎄 |
 Lücken dazwischen: mit neuen Videos füllen (Vorschlag an den Nutzer offen).
+
+## Update 2026-12-05 — mit den 7 Trend-Storys + cat1 + gut1 (ab Samstag)
+Wenn chad2 noch nicht online ist: einfach heute (Fr/Sa) zusätzlich posten.
+
+| Tag | Datum | Uhrzeit | Video | Hinweis |
+|---|---|---|---|---|
+| Sa | 05.12. | 19:00 | party1 – Everybody Parties… Except Me | Huss-Trend, Samstagabend = Party-Thema |
+| So | 06.12. | 10:00 | cat1 – Black Cat Clapping | 🔊 TikTok-Sound ab 0:00 |
+| Mo | 07.12. | 18:30 | penguin1 – Except Ozzie | „Montags-Stimmung“ |
+| Di | 08.12. | 18:30 | thoughts1 – Gedanken laut | |
+| Mi | 09.12. | 18:30 | kisscam1 – The Kiss Cam Never Misses | |
+| Do | 10.12. | 18:30 | gut1 – Gut genug | 🔊 TikTok-Sound ab 0:00 |
+| Fr | 11.12. | 18:00 | snow1 – Schneemänner | 🎄 |
+| Sa | 12.12. | 19:00 | agent1 – The Cleaning Lady Won | |
+| So | 13.12. | 10:00 | punch1 – Except Tilly | emotional, Sonntag passt |
+| Mo | 14.12. | 18:30 | pink1 – Mine Turned Pink | 🎄 früh genug vor Weihnachten zum Wachsen |
+| Di | 15.12. | 18:30 | mars1 – The Mars Incident | |
+| Mi | 16.12. | – | Pause: Kommentare beantworten | |
+| Do | 17.12. | 18:30 | gifts1 – Geschenke zeigen Liebe | 🎄 |
+| So | 20.12. | 10:00 | optional: Weihnachts-Zusammenschnitt für YouTube | |
+| Mi | 23.12. | 18:30 | pets1 – Haustiere an Heiligabend | 🎄 |

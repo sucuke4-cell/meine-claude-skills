@@ -257,3 +257,4 @@
 - 2026-12-04: **kisscam1 FERTIG** → Branch videos + Chat.
 - 2026-12-04: **agent1 FERTIG** → Branch videos + Chat.
 - 2026-12-04: **mars1 FERTIG** → Branch videos + Chat. **Alle 7 Trend-Storys geliefert** (party1, pink1, penguin1, punch1, kisscam1, agent1, mars1). Offen: Posting-Plan um die 7 neuen Videos ergänzen (auf Wunsch).
+- 2026-12-05: Posting-Plan um die 7 Trend-Storys + cat1 + gut1 ergänzt (05.–23.12.). Nutzer-Wunsch: Beschreibungen (TikTok + YouTube) + Cover IMMER im Chat anzeigen.
