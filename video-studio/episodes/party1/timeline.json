@@ -23,691 +23,709 @@
   {
    "id": 5,
    "start": 14.893,
-   "end": 18.179
+   "end": 18.448
   },
   {
    "id": 6,
-   "start": 18.179,
-   "end": 22.038
+   "start": 18.448,
+   "end": 22.307
   },
   {
    "id": 7,
-   "start": 22.038,
-   "end": 28.406
+   "start": 22.307,
+   "end": 28.795
   },
   {
    "id": 8,
-   "start": 28.406,
-   "end": 32.3
+   "start": 28.795,
+   "end": 32.665
   },
   {
    "id": 9,
-   "start": 32.3,
-   "end": 36.347
+   "start": 32.665,
+   "end": 36.712
   },
   {
    "id": 10,
-   "start": 36.347,
-   "end": 38.819
+   "start": 36.712,
+   "end": 39.184
   },
   {
    "id": 11,
-   "start": 38.819,
-   "end": 44.292
+   "start": 39.184,
+   "end": 44.657
   },
   {
    "id": 12,
-   "start": 44.292,
-   "end": 48.25
+   "start": 44.657,
+   "end": 48.615
   }
  ],
  "captions": [
   {
    "text": "In",
    "start": 0.05,
-   "end": 0.21,
+   "end": 0.17,
    "spk": "N"
   },
   {
    "text": "Glowmont,",
-   "start": 0.21,
-   "end": 0.651,
+   "start": 0.17,
+   "end": 0.63,
    "spk": "N"
   },
   {
    "text": "everybody",
-   "start": 0.651,
-   "end": 1.092,
+   "start": 0.63,
+   "end": 0.85,
    "spk": "N"
   },
   {
    "text": "goes",
-   "start": 1.092,
-   "end": 1.333,
+   "start": 0.85,
+   "end": 1.11,
    "spk": "N"
   },
   {
    "text": "out",
-   "start": 1.333,
-   "end": 1.534,
+   "start": 1.11,
+   "end": 1.27,
    "spk": "N"
   },
   {
    "text": "partying.",
-   "start": 1.534,
-   "end": 1.975,
+   "start": 1.27,
+   "end": 1.95,
    "spk": "N"
   },
   {
    "text": "Every.",
-   "start": 1.975,
-   "end": 2.295,
+   "start": 1.95,
+   "end": 2.25,
    "spk": "N"
   },
   {
    "text": "Single.",
-   "start": 2.295,
-   "end": 2.656,
+   "start": 2.25,
+   "end": 2.63,
    "spk": "N"
   },
   {
    "text": "Night.",
-   "start": 2.656,
+   "start": 2.63,
    "end": 2.977,
    "spk": "N"
   },
   {
    "text": "Grandma",
    "start": 3.377,
-   "end": 3.758,
+   "end": 3.617,
    "spk": "N"
   },
   {
    "text": "parties.",
-   "start": 3.758,
-   "end": 4.181,
+   "start": 3.617,
+   "end": 4.257,
    "spk": "N"
   },
   {
    "text": "The",
-   "start": 4.181,
-   "end": 4.393,
+   "start": 4.257,
+   "end": 4.357,
    "spk": "N"
   },
   {
    "text": "mayor",
-   "start": 4.393,
-   "end": 4.689,
+   "start": 4.357,
+   "end": 4.517,
    "spk": "N"
   },
   {
    "text": "parties.",
-   "start": 4.689,
+   "start": 4.517,
    "end": 5.112,
    "spk": "N"
   },
   {
    "text": "Even",
    "start": 5.362,
-   "end": 5.61,
+   "end": 5.562,
    "spk": "N"
   },
   {
    "text": "the",
-   "start": 5.61,
-   "end": 5.816,
+   "start": 5.562,
+   "end": 5.682,
    "spk": "N"
   },
   {
    "text": "police",
-   "start": 5.816,
-   "end": 6.146,
+   "start": 5.682,
+   "end": 5.882,
    "spk": "N"
   },
   {
    "text": "dog",
-   "start": 6.146,
-   "end": 6.352,
+   "start": 5.882,
+   "end": 6.162,
    "spk": "N"
   },
   {
    "text": "parties.",
-   "start": 6.352,
+   "start": 6.162,
    "end": 6.765,
    "spk": "N"
   },
   {
    "text": "Everybody\u2026",
    "start": 7.465,
-   "end": 8.034,
+   "end": 7.865,
    "spk": "N"
   },
   {
    "text": "except",
-   "start": 8.034,
-   "end": 8.413,
+   "start": 7.865,
+   "end": 8.245,
    "spk": "N"
   },
   {
    "text": "Benny.",
-   "start": 8.413,
+   "start": 8.245,
    "end": 8.793,
    "spk": "N"
   },
   {
    "text": "Huss.",
    "start": 9.093,
-   "end": 9.41,
+   "end": 9.393,
    "spk": "B"
   },
   {
    "text": "Huss.",
-   "start": 9.41,
-   "end": 9.728,
+   "start": 9.393,
+   "end": 9.613,
    "spk": "B"
   },
   {
    "text": "Huss.",
-   "start": 9.728,
+   "start": 9.613,
    "end": 10.046,
    "spk": "B"
   },
   {
    "text": "In",
    "start": 10.546,
-   "end": 10.711,
+   "end": 10.646,
    "spk": "B"
   },
   {
    "text": "this",
-   "start": 10.711,
-   "end": 10.958,
+   "start": 10.646,
+   "end": 10.786,
    "spk": "B"
   },
   {
    "text": "town,",
-   "start": 10.958,
-   "end": 11.246,
+   "start": 10.786,
+   "end": 11.146,
    "spk": "B"
   },
   {
    "text": "everybody",
-   "start": 11.246,
-   "end": 11.699,
+   "start": 11.146,
+   "end": 11.406,
    "spk": "B"
   },
   {
    "text": "goes",
-   "start": 11.699,
-   "end": 11.946,
+   "start": 11.406,
+   "end": 11.726,
    "spk": "B"
   },
   {
    "text": "out",
-   "start": 11.946,
-   "end": 12.152,
+   "start": 11.726,
+   "end": 11.886,
    "spk": "B"
   },
   {
    "text": "partying\u2026",
-   "start": 12.152,
-   "end": 12.605,
+   "start": 11.886,
+   "end": 12.466,
    "spk": "B"
   },
   {
    "text": "except",
-   "start": 12.605,
-   "end": 12.935,
+   "start": 12.466,
+   "end": 12.686,
    "spk": "B"
   },
   {
    "text": "me.",
-   "start": 12.935,
-   "end": 13.14,
+   "start": 12.686,
+   "end": 13.141,
    "spk": "B"
   },
   {
    "text": "Huss.",
    "start": 13.441,
-   "end": 13.758,
+   "end": 13.741,
    "spk": "B"
   },
   {
    "text": "Huss.",
-   "start": 13.758,
-   "end": 14.076,
+   "start": 13.741,
+   "end": 13.961,
    "spk": "B"
   },
   {
    "text": "Huss.",
-   "start": 14.076,
-   "end": 14.393,
+   "start": 13.961,
+   "end": 14.394,
    "spk": "B"
   },
   {
    "text": "Bro!",
    "start": 14.993,
-   "end": 15.18,
+   "end": 15.293,
    "spk": "T"
   },
   {
    "text": "Come",
-   "start": 15.18,
-   "end": 15.366,
+   "start": 15.293,
+   "end": 15.353,
    "spk": "T"
   },
   {
    "text": "out!",
-   "start": 15.366,
-   "end": 15.553,
+   "start": 15.353,
+   "end": 15.593,
    "spk": "T"
   },
   {
    "text": "It's",
-   "start": 15.553,
-   "end": 15.739,
+   "start": 15.593,
+   "end": 15.673,
    "spk": "T"
   },
   {
    "text": "foam",
-   "start": 15.739,
-   "end": 15.925,
+   "start": 15.673,
+   "end": 15.813,
    "spk": "T"
   },
   {
    "text": "night!",
-   "start": 15.925,
-   "end": 16.174,
+   "start": 15.813,
+   "end": 16.173,
    "spk": "T"
   },
   {
-   "text": "Can't.",
+   "text": "No.",
    "start": 16.474,
-   "end": 16.766,
+   "end": 16.734,
    "spk": "B"
   },
   {
-   "text": "Practice.",
-   "start": 16.766,
-   "end": 17.168,
+   "text": "I",
+   "start": 16.734,
+   "end": 16.794,
+   "spk": "B"
+  },
+  {
+   "text": "have",
+   "start": 16.794,
+   "end": 16.854,
+   "spk": "B"
+  },
+  {
+   "text": "practice.",
+   "start": 16.854,
+   "end": 17.334,
    "spk": "B"
   },
   {
    "text": "Huss,",
-   "start": 17.168,
-   "end": 17.423,
+   "start": 17.334,
+   "end": 17.574,
    "spk": "B"
   },
   {
    "text": "huss.",
-   "start": 17.423,
-   "end": 17.679,
+   "start": 17.574,
+   "end": 17.949,
    "spk": "B"
   },
   {
    "text": "Three",
-   "start": 18.279,
-   "end": 18.541,
+   "start": 18.548,
+   "end": 18.728,
    "spk": "N"
   },
   {
    "text": "hundred",
-   "start": 18.541,
-   "end": 18.878,
+   "start": 18.728,
+   "end": 18.928,
    "spk": "N"
   },
   {
    "text": "nights.",
-   "start": 18.878,
-   "end": 19.215,
+   "start": 18.928,
+   "end": 19.528,
    "spk": "N"
   },
   {
    "text": "Three",
-   "start": 19.215,
-   "end": 19.477,
+   "start": 19.528,
+   "end": 19.668,
    "spk": "N"
   },
   {
    "text": "hundred",
-   "start": 19.477,
-   "end": 19.815,
+   "start": 19.668,
+   "end": 19.888,
    "spk": "N"
   },
   {
    "text": "parties.",
-   "start": 19.815,
-   "end": 20.189,
+   "start": 19.888,
+   "end": 20.548,
    "spk": "N"
   },
   {
    "text": "Benny",
-   "start": 20.189,
-   "end": 20.451,
+   "start": 20.548,
+   "end": 20.768,
    "spk": "N"
   },
   {
    "text": "missed",
-   "start": 20.451,
-   "end": 20.751,
+   "start": 20.768,
+   "end": 21.008,
    "spk": "N"
   },
   {
    "text": "every",
-   "start": 20.751,
-   "end": 21.013,
+   "start": 21.008,
+   "end": 21.208,
    "spk": "N"
   },
   {
    "text": "single",
-   "start": 21.013,
-   "end": 21.313,
+   "start": 21.208,
+   "end": 21.468,
    "spk": "N"
   },
   {
    "text": "one.",
-   "start": 21.313,
-   "end": 21.538,
+   "start": 21.468,
+   "end": 21.807,
    "spk": "N"
   },
   {
    "text": "Then",
-   "start": 22.138,
-   "end": 22.375,
+   "start": 22.407,
+   "end": 22.567,
    "spk": "N"
   },
   {
    "text": "came",
-   "start": 22.375,
-   "end": 22.612,
+   "start": 22.567,
+   "end": 22.747,
    "spk": "N"
   },
   {
    "text": "the",
-   "start": 22.612,
-   "end": 22.81,
+   "start": 22.747,
+   "end": 22.907,
    "spk": "N"
   },
   {
    "text": "big",
-   "start": 22.81,
-   "end": 23.008,
+   "start": 22.907,
+   "end": 23.047,
    "spk": "N"
   },
   {
    "text": "game.",
-   "start": 23.008,
-   "end": 23.284,
+   "start": 23.047,
+   "end": 23.554,
    "spk": "N"
   },
   {
-   "text": "Where's\u2026",
-   "start": 23.584,
-   "end": 24.478,
+   "text": "Where\u2026",
+   "start": 23.854,
+   "end": 24.354,
    "spk": "C"
   },
   {
-   "text": "the\u2026",
-   "start": 24.478,
-   "end": 25.015,
+   "text": "is\u2026",
+   "start": 24.354,
+   "end": 25.114,
    "spk": "C"
   },
   {
-   "text": "ball\u2026",
-   "start": 25.015,
-   "end": 25.64,
+   "text": "the",
+   "start": 25.114,
+   "end": 25.254,
+   "spk": "C"
+  },
+  {
+   "text": "ball?",
+   "start": 25.254,
+   "end": 26.03,
    "spk": "C"
   },
   {
    "text": "The",
-   "start": 26.04,
-   "end": 26.224,
+   "start": 26.43,
+   "end": 26.53,
    "spk": "N"
   },
   {
    "text": "whole",
-   "start": 26.224,
-   "end": 26.482,
+   "start": 26.53,
+   "end": 26.69,
    "spk": "N"
   },
   {
    "text": "team",
-   "start": 26.482,
-   "end": 26.702,
+   "start": 26.69,
+   "end": 26.91,
    "spk": "N"
   },
   {
    "text": "had",
-   "start": 26.702,
-   "end": 26.886,
+   "start": 26.91,
+   "end": 27.03,
    "spk": "N"
   },
   {
    "text": "partied",
-   "start": 26.886,
-   "end": 27.217,
+   "start": 27.03,
+   "end": 27.43,
    "spk": "N"
   },
   {
    "text": "till",
-   "start": 27.217,
-   "end": 27.438,
+   "start": 27.43,
+   "end": 27.57,
    "spk": "N"
   },
   {
    "text": "sunrise.",
-   "start": 27.438,
-   "end": 27.806,
+   "start": 27.57,
+   "end": 28.195,
    "spk": "N"
   },
   {
-   "text": "Glowmont,",
-   "start": 28.506,
-   "end": 29.137,
+   "text": "Glowmont!",
+   "start": 28.895,
+   "end": 29.495,
    "spk": "R"
   },
   {
-   "text": "where",
-   "start": 29.137,
-   "end": 29.54,
+   "text": "Where.",
+   "start": 29.495,
+   "end": 29.775,
    "spk": "R"
   },
   {
-   "text": "are",
-   "start": 29.54,
-   "end": 29.827,
+   "text": "Are.",
+   "start": 29.775,
+   "end": 30.055,
    "spk": "R"
   },
   {
-   "text": "your",
-   "start": 29.827,
-   "end": 30.171,
+   "text": "Your.",
+   "start": 30.055,
+   "end": 30.335,
    "spk": "R"
   },
   {
-   "text": "players?",
-   "start": 30.171,
-   "end": 30.746,
+   "text": "Players?",
+   "start": 30.335,
+   "end": 31.111,
    "spk": "R"
   },
   {
    "text": "Right",
-   "start": 31.046,
-   "end": 31.297,
+   "start": 31.411,
+   "end": 31.551,
    "spk": "B"
   },
   {
    "text": "here.",
-   "start": 31.297,
-   "end": 31.549,
+   "start": 31.551,
+   "end": 31.771,
    "spk": "B"
   },
   {
    "text": "Huss.",
-   "start": 31.549,
-   "end": 31.8,
+   "start": 31.771,
+   "end": 32.165,
    "spk": "B"
   },
   {
    "text": "Five",
-   "start": 32.5,
-   "end": 32.806,
+   "start": 32.865,
+   "end": 33.165,
    "spk": "N"
   },
   {
    "text": "against",
-   "start": 32.806,
-   "end": 33.265,
+   "start": 33.165,
+   "end": 33.405,
    "spk": "N"
   },
   {
    "text": "one.",
-   "start": 33.265,
-   "end": 33.571,
+   "start": 33.405,
+   "end": 33.936,
    "spk": "N"
   },
   {
    "text": "HUSS!",
-   "start": 33.971,
-   "end": 34.23,
+   "start": 34.336,
+   "end": 34.616,
    "spk": "B"
   },
   {
    "text": "HUSS!",
-   "start": 34.23,
-   "end": 34.489,
+   "start": 34.616,
+   "end": 34.776,
    "spk": "B"
   },
   {
    "text": "HUSS!",
-   "start": 34.489,
-   "end": 34.747,
+   "start": 34.776,
+   "end": 35.112,
    "spk": "B"
   },
   {
    "text": "Benny",
-   "start": 36.547,
-   "end": 36.904,
+   "start": 36.912,
+   "end": 37.112,
    "spk": "N"
   },
   {
    "text": "won.",
-   "start": 36.904,
-   "end": 37.21,
+   "start": 37.112,
+   "end": 37.472,
    "spk": "N"
   },
   {
    "text": "Alone.",
-   "start": 37.21,
-   "end": 37.619,
+   "start": 37.472,
+   "end": 37.983,
    "spk": "N"
   },
   {
    "text": "That",
-   "start": 39.019,
-   "end": 39.225,
+   "start": 39.384,
+   "end": 39.544,
    "spk": "N"
   },
   {
    "text": "night,",
-   "start": 39.225,
-   "end": 39.501,
+   "start": 39.544,
+   "end": 39.904,
    "spk": "N"
   },
   {
    "text": "for",
-   "start": 39.501,
-   "end": 39.673,
+   "start": 39.904,
+   "end": 39.964,
    "spk": "N"
   },
   {
    "text": "the",
-   "start": 39.673,
-   "end": 39.845,
+   "start": 39.964,
+   "end": 40.024,
    "spk": "N"
   },
   {
    "text": "first",
-   "start": 39.845,
-   "end": 40.087,
+   "start": 40.024,
+   "end": 40.164,
    "spk": "N"
   },
   {
    "text": "time",
-   "start": 40.087,
-   "end": 40.293,
+   "start": 40.164,
+   "end": 40.424,
    "spk": "N"
   },
   {
    "text": "ever,",
-   "start": 40.293,
-   "end": 40.535,
+   "start": 40.424,
+   "end": 40.924,
    "spk": "N"
   },
   {
    "text": "Benny",
-   "start": 40.535,
-   "end": 40.776,
+   "start": 40.924,
+   "end": 41.084,
    "spk": "N"
   },
   {
    "text": "went",
-   "start": 40.776,
-   "end": 40.982,
+   "start": 41.084,
+   "end": 41.284,
    "spk": "N"
   },
   {
    "text": "to",
-   "start": 40.982,
-   "end": 41.12,
+   "start": 41.284,
+   "end": 41.404,
    "spk": "N"
   },
   {
    "text": "the",
-   "start": 41.12,
-   "end": 41.293,
+   "start": 41.404,
+   "end": 41.464,
    "spk": "N"
   },
   {
    "text": "party.",
-   "start": 41.293,
-   "end": 41.568,
+   "start": 41.464,
+   "end": 41.934,
    "spk": "N"
   },
   {
    "text": "\u2026Seriously?",
-   "start": 42.568,
-   "end": 43.292,
+   "start": 42.933,
+   "end": 43.657,
    "spk": "B"
   },
   {
    "text": "Would",
-   "start": 44.492,
-   "end": 44.763,
+   "start": 44.857,
+   "end": 44.997,
    "spk": "N"
   },
   {
    "text": "YOU",
-   "start": 44.763,
-   "end": 44.957,
+   "start": 44.997,
+   "end": 45.097,
    "spk": "N"
   },
   {
    "text": "party\u2026",
-   "start": 44.957,
-   "end": 45.268,
+   "start": 45.097,
+   "end": 45.537,
    "spk": "N"
   },
   {
    "text": "or",
-   "start": 45.268,
-   "end": 45.423,
+   "start": 45.537,
+   "end": 45.617,
    "spk": "N"
   },
   {
    "text": "practise?",
-   "start": 45.423,
-   "end": 45.85,
+   "start": 45.617,
+   "end": 46.215,
    "spk": "N"
   }
  ],
@@ -779,14 +797,14 @@
   "cant": {
    "file": "audio/cant.wav",
    "start": 16.474,
-   "dur": 1.205,
+   "dur": 1.475,
    "spk": "B",
    "scene": 5,
-   "text": "Can't. Practice. Huss, huss."
+   "text": "No. I have practice. Huss, huss."
   },
   "nights": {
    "file": "audio/nights.wav",
-   "start": 18.279,
+   "start": 18.548,
    "dur": 3.259,
    "spk": "N",
    "scene": 6,
@@ -794,7 +812,7 @@
   },
   "game": {
    "file": "audio/game.wav",
-   "start": 22.138,
+   "start": 22.407,
    "dur": 1.147,
    "spk": "N",
    "scene": 7,
@@ -802,15 +820,15 @@
   },
   "ball": {
    "file": "audio/ball.wav",
-   "start": 23.584,
-   "dur": 2.056,
+   "start": 23.854,
+   "dur": 2.176,
    "spk": "C",
    "scene": 7,
-   "text": "Where's\u2026 the\u2026 ball\u2026"
+   "text": "Where\u2026 is\u2026 the ball?"
   },
   "asleep": {
    "file": "audio/asleep.wav",
-   "start": 26.04,
+   "start": 26.43,
    "dur": 1.765,
    "spk": "N",
    "scene": 7,
@@ -818,15 +836,15 @@
   },
   "players": {
    "file": "audio/players.wav",
-   "start": 28.506,
-   "dur": 2.24,
+   "start": 28.895,
+   "dur": 2.216,
    "spk": "R",
    "scene": 8,
-   "text": "Glowmont, where are your players?"
+   "text": "Glowmont! Where. Are. Your. Players?"
   },
   "here": {
    "file": "audio/here.wav",
-   "start": 31.046,
+   "start": 31.411,
    "dur": 0.754,
    "spk": "B",
    "scene": 8,
@@ -834,7 +852,7 @@
   },
   "five": {
    "file": "audio/five.wav",
-   "start": 32.5,
+   "start": 32.865,
    "dur": 1.071,
    "spk": "N",
    "scene": 9,
@@ -842,7 +860,7 @@
   },
   "huss3": {
    "file": "audio/huss3.wav",
-   "start": 33.971,
+   "start": 34.336,
    "dur": 0.776,
    "spk": "B",
    "scene": 9,
@@ -850,7 +868,7 @@
   },
   "won": {
    "file": "audio/won.wav",
-   "start": 36.547,
+   "start": 36.912,
    "dur": 1.071,
    "spk": "N",
    "scene": 10,
@@ -858,7 +876,7 @@
   },
   "first": {
    "file": "audio/first.wav",
-   "start": 39.019,
+   "start": 39.384,
    "dur": 2.55,
    "spk": "N",
    "scene": 11,
@@ -866,7 +884,7 @@
   },
   "seriously": {
    "file": "audio/seriously.wav",
-   "start": 42.568,
+   "start": 42.933,
    "dur": 0.724,
    "spk": "B",
    "scene": 11,
@@ -874,12 +892,12 @@
   },
   "you": {
    "file": "audio/you.wav",
-   "start": 44.492,
+   "start": 44.857,
    "dur": 1.358,
    "spk": "N",
    "scene": 12,
    "text": "Would YOU party\u2026 or practise?"
   }
  },
- "duration": 48.25
+ "duration": 48.615
 }
