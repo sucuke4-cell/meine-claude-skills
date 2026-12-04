@@ -253,3 +253,4 @@
 - 2026-12-04: **pink1 FERTIG** → Branch videos + Chat.
 - 2026-12-04 ~20:50 UTC: Container-Neustart hat die Render-Kette abgebrochen → neu gestartet als ein Skript (chain_all.sh im Scratchpad: penguin1 → punch1 → kisscam1 → agent1 → mars1, überspringt fertige). Falls wieder abgebrochen: Skript neu anlegen und starten.
 - 2026-12-04: **penguin1 FERTIG** → Branch videos + Chat.
+- 2026-12-04: **punch1 FERTIG** → Branch videos + Chat (Cover-Lektion: Gesicht nie unter den Titel-Zeilen — Still mit Gesicht in der Bildmitte wählen).
