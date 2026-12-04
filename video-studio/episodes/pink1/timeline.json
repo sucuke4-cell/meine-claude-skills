@@ -65,529 +65,529 @@
   {
    "text": "In",
    "start": 0.05,
-   "end": 0.196,
+   "end": 0.17,
    "spk": "N"
   },
   {
    "text": "Lumenbrook,",
-   "start": 0.196,
-   "end": 0.67,
+   "start": 0.17,
+   "end": 0.77,
    "spk": "N"
   },
   {
    "text": "Christmas",
-   "start": 0.67,
-   "end": 1.072,
+   "start": 0.77,
+   "end": 0.95,
    "spk": "N"
   },
   {
    "text": "trees",
-   "start": 1.072,
-   "end": 1.327,
+   "start": 0.95,
+   "end": 1.43,
    "spk": "N"
   },
   {
    "text": "change",
-   "start": 1.327,
-   "end": 1.619,
+   "start": 1.43,
+   "end": 1.63,
    "spk": "N"
   },
   {
    "text": "colour",
-   "start": 1.619,
-   "end": 1.911,
+   "start": 1.63,
+   "end": 1.95,
    "spk": "N"
   },
   {
    "text": "with",
-   "start": 1.911,
+   "start": 1.95,
    "end": 2.13,
    "spk": "N"
   },
   {
    "text": "your",
    "start": 2.13,
-   "end": 2.349,
+   "end": 2.21,
    "spk": "N"
   },
   {
    "text": "feelings.",
-   "start": 2.349,
+   "start": 2.21,
    "end": 2.751,
    "spk": "N"
   },
   {
    "text": "Gold",
    "start": 3.151,
-   "end": 3.424,
+   "end": 3.371,
    "spk": "N"
   },
   {
    "text": "means",
-   "start": 3.424,
-   "end": 3.744,
+   "start": 3.371,
+   "end": 3.591,
    "spk": "N"
   },
   {
    "text": "happy.",
-   "start": 3.744,
-   "end": 4.109,
+   "start": 3.591,
+   "end": 4.171,
    "spk": "N"
   },
   {
    "text": "Blue",
-   "start": 4.109,
-   "end": 4.383,
+   "start": 4.171,
+   "end": 4.331,
    "spk": "N"
   },
   {
    "text": "means",
-   "start": 4.383,
-   "end": 4.702,
+   "start": 4.331,
+   "end": 4.511,
    "spk": "N"
   },
   {
    "text": "sad.",
-   "start": 4.702,
-   "end": 4.976,
+   "start": 4.511,
+   "end": 4.977,
    "spk": "N"
   },
   {
    "text": "Red",
    "start": 5.226,
-   "end": 5.441,
+   "end": 5.386,
    "spk": "N"
   },
   {
    "text": "means\u2026",
-   "start": 5.441,
-   "end": 5.786,
+   "start": 5.386,
+   "end": 5.906,
    "spk": "N"
   },
   {
    "text": "Mr.",
-   "start": 5.786,
-   "end": 6.001,
+   "start": 5.906,
+   "end": 6.306,
    "spk": "N"
   },
   {
    "text": "Peck",
-   "start": 6.001,
-   "end": 6.259,
+   "start": 6.306,
+   "end": 6.546,
    "spk": "N"
   },
   {
    "text": "burned",
-   "start": 6.259,
-   "end": 6.603,
+   "start": 6.546,
+   "end": 6.706,
    "spk": "N"
   },
   {
    "text": "the",
-   "start": 6.603,
-   "end": 6.818,
+   "start": 6.706,
+   "end": 6.886,
    "spk": "N"
   },
   {
    "text": "cookies",
-   "start": 6.818,
-   "end": 7.205,
+   "start": 6.886,
+   "end": 7.066,
    "spk": "N"
   },
   {
    "text": "again.",
-   "start": 7.205,
-   "end": 7.55,
+   "start": 7.066,
+   "end": 7.549,
    "spk": "N"
   },
   {
    "text": "They're\u2026",
    "start": 7.75,
-   "end": 8.415,
+   "end": 8.19,
    "spk": "D"
   },
   {
    "text": "crispy.",
-   "start": 8.415,
-   "end": 9.014,
+   "start": 8.19,
+   "end": 9.015,
    "spk": "D"
   },
   {
    "text": "Lia's",
    "start": 9.614,
-   "end": 9.92,
+   "end": 9.974,
    "spk": "N"
   },
   {
    "text": "tree",
-   "start": 9.92,
-   "end": 10.182,
+   "start": 9.974,
+   "end": 10.094,
    "spk": "N"
   },
   {
    "text": "had",
-   "start": 10.182,
-   "end": 10.4,
+   "start": 10.094,
+   "end": 10.194,
    "spk": "N"
   },
   {
    "text": "always",
-   "start": 10.4,
-   "end": 10.749,
+   "start": 10.194,
+   "end": 10.394,
    "spk": "N"
   },
   {
    "text": "been",
-   "start": 10.749,
-   "end": 11.011,
+   "start": 10.394,
+   "end": 10.594,
    "spk": "N"
   },
   {
    "text": "gold.",
-   "start": 11.011,
-   "end": 11.317,
+   "start": 10.594,
+   "end": 11.154,
    "spk": "N"
   },
   {
    "text": "Until",
-   "start": 11.317,
-   "end": 11.622,
+   "start": 11.154,
+   "end": 11.394,
    "spk": "N"
   },
   {
    "text": "Tuesday.",
-   "start": 11.622,
-   "end": 12.059,
+   "start": 11.394,
+   "end": 12.058,
    "spk": "N"
   },
   {
    "text": "Pink?",
-   "start": 12.759,
-   "end": 13.122,
+   "start": 13.079,
+   "end": 13.442,
    "spk": "L"
   },
   {
    "text": "PINK?!",
-   "start": 13.122,
-   "end": 13.536,
+   "start": 13.442,
+   "end": 13.537,
    "spk": "L"
   },
   {
    "text": "Pink",
    "start": 14.659,
-   "end": 14.91,
+   "end": 14.799,
    "spk": "N"
   },
   {
    "text": "means",
-   "start": 14.91,
-   "end": 15.204,
+   "start": 14.799,
+   "end": 15.059,
    "spk": "N"
   },
   {
    "text": "only",
-   "start": 15.204,
-   "end": 15.456,
+   "start": 15.059,
+   "end": 15.359,
    "spk": "N"
   },
   {
    "text": "one",
-   "start": 15.456,
-   "end": 15.666,
+   "start": 15.359,
+   "end": 15.559,
    "spk": "N"
   },
   {
    "text": "thing.",
-   "start": 15.666,
-   "end": 16.001,
+   "start": 15.559,
+   "end": 16.002,
    "spk": "N"
   },
   {
    "text": "Lia's",
    "start": 16.251,
-   "end": 16.557,
+   "end": 16.531,
    "spk": "M"
   },
   {
    "text": "in",
-   "start": 16.557,
-   "end": 16.732,
+   "start": 16.531,
+   "end": 16.651,
    "spk": "M"
   },
   {
    "text": "LOOOVE!",
-   "start": 16.732,
-   "end": 17.126,
+   "start": 16.651,
+   "end": 17.125,
    "spk": "M"
   },
   {
    "text": "And",
    "start": 17.726,
-   "end": 17.873,
+   "end": 17.866,
    "spk": "N"
   },
   {
    "text": "the",
-   "start": 17.873,
-   "end": 18.02,
+   "start": 17.866,
+   "end": 17.946,
    "spk": "N"
   },
   {
    "text": "whole",
-   "start": 18.02,
-   "end": 18.226,
+   "start": 17.946,
+   "end": 18.066,
    "spk": "N"
   },
   {
    "text": "street",
-   "start": 18.226,
-   "end": 18.462,
+   "start": 18.066,
+   "end": 18.306,
    "spk": "N"
   },
   {
    "text": "could",
-   "start": 18.462,
-   "end": 18.668,
+   "start": 18.306,
+   "end": 18.506,
    "spk": "N"
   },
   {
    "text": "see",
-   "start": 18.668,
-   "end": 18.815,
+   "start": 18.506,
+   "end": 18.726,
    "spk": "N"
   },
   {
    "text": "it.",
-   "start": 18.815,
+   "start": 18.726,
    "end": 18.963,
    "spk": "N"
   },
   {
    "text": "Okay.",
    "start": 19.563,
-   "end": 19.854,
+   "end": 20.003,
    "spk": "L"
   },
   {
    "text": "Hide",
-   "start": 19.854,
-   "end": 20.104,
+   "start": 20.003,
+   "end": 20.123,
    "spk": "L"
   },
   {
    "text": "it.",
-   "start": 20.104,
-   "end": 20.312,
+   "start": 20.123,
+   "end": 20.343,
    "spk": "L"
   },
   {
    "text": "Hide",
-   "start": 20.312,
-   "end": 20.562,
+   "start": 20.343,
+   "end": 20.443,
    "spk": "L"
   },
   {
    "text": "it!",
-   "start": 20.562,
+   "start": 20.443,
    "end": 20.77,
    "spk": "L"
   },
   {
    "text": "The",
    "start": 22.363,
-   "end": 22.531,
+   "end": 22.483,
    "spk": "N"
   },
   {
    "text": "more",
-   "start": 22.531,
-   "end": 22.732,
+   "start": 22.483,
+   "end": 22.663,
    "spk": "N"
   },
   {
    "text": "she",
-   "start": 22.732,
-   "end": 22.9,
+   "start": 22.663,
+   "end": 22.803,
    "spk": "N"
   },
   {
    "text": "tried",
-   "start": 22.9,
-   "end": 23.136,
+   "start": 22.803,
+   "end": 22.983,
    "spk": "N"
   },
   {
    "text": "to",
-   "start": 23.136,
-   "end": 23.27,
+   "start": 22.983,
+   "end": 23.103,
    "spk": "N"
   },
   {
    "text": "hide",
-   "start": 23.27,
-   "end": 23.472,
+   "start": 23.103,
+   "end": 23.243,
    "spk": "N"
   },
   {
    "text": "it\u2026",
-   "start": 23.472,
-   "end": 23.64,
+   "start": 23.243,
+   "end": 23.603,
    "spk": "N"
   },
   {
    "text": "the",
-   "start": 23.64,
-   "end": 23.808,
+   "start": 23.603,
+   "end": 23.703,
    "spk": "N"
   },
   {
    "text": "brighter",
-   "start": 23.808,
-   "end": 24.144,
+   "start": 23.703,
+   "end": 23.923,
    "spk": "N"
   },
   {
    "text": "it",
-   "start": 24.144,
-   "end": 24.278,
+   "start": 23.923,
+   "end": 24.103,
    "spk": "N"
   },
   {
    "text": "glowed.",
-   "start": 24.278,
+   "start": 24.103,
    "end": 24.581,
    "spk": "N"
   },
   {
    "text": "Is",
    "start": 25.763,
-   "end": 25.97,
+   "end": 25.903,
    "spk": "M"
   },
   {
    "text": "it",
-   "start": 25.97,
-   "end": 26.177,
+   "start": 25.903,
+   "end": 26.023,
    "spk": "M"
   },
   {
    "text": "Noah?",
-   "start": 26.177,
-   "end": 26.54,
+   "start": 26.023,
+   "end": 26.541,
    "spk": "M"
   },
   {
    "text": "NO!",
    "start": 26.74,
-   "end": 27.202,
+   "end": 27.201,
    "spk": "L"
   },
   {
    "text": "Then",
    "start": 28.302,
-   "end": 28.496,
+   "end": 28.462,
    "spk": "N"
   },
   {
    "text": "she",
-   "start": 28.496,
-   "end": 28.658,
+   "start": 28.462,
+   "end": 28.602,
    "spk": "N"
   },
   {
    "text": "looked",
-   "start": 28.658,
-   "end": 28.917,
+   "start": 28.602,
+   "end": 28.762,
    "spk": "N"
   },
   {
    "text": "across",
-   "start": 28.917,
-   "end": 29.176,
+   "start": 28.762,
+   "end": 29.002,
    "spk": "N"
   },
   {
    "text": "the",
-   "start": 29.176,
-   "end": 29.338,
+   "start": 29.002,
+   "end": 29.202,
    "spk": "N"
   },
   {
    "text": "street.",
-   "start": 29.338,
-   "end": 29.629,
+   "start": 29.202,
+   "end": 29.63,
    "spk": "N"
   },
   {
    "text": "Noah's",
    "start": 30.902,
-   "end": 31.237,
+   "end": 31.262,
    "spk": "N"
   },
   {
    "text": "tree\u2026",
-   "start": 31.237,
-   "end": 31.531,
+   "start": 31.262,
+   "end": 31.462,
    "spk": "N"
   },
   {
    "text": "was",
-   "start": 31.531,
-   "end": 31.741,
+   "start": 31.462,
+   "end": 31.582,
    "spk": "N"
   },
   {
    "text": "pink",
-   "start": 31.741,
-   "end": 31.993,
+   "start": 31.582,
+   "end": 31.762,
    "spk": "N"
   },
   {
    "text": "too.",
-   "start": 31.993,
+   "start": 31.762,
    "end": 32.245,
    "spk": "N"
   },
   {
    "text": "\u2026Hi.",
    "start": 32.845,
-   "end": 33.426,
+   "end": 33.427,
    "spk": "O"
   },
   {
    "text": "What",
    "start": 35.026,
-   "end": 35.229,
+   "end": 35.186,
    "spk": "N"
   },
   {
    "text": "colour",
-   "start": 35.229,
-   "end": 35.499,
+   "start": 35.186,
+   "end": 35.446,
    "spk": "N"
   },
   {
    "text": "would",
-   "start": 35.499,
-   "end": 35.735,
+   "start": 35.446,
+   "end": 35.626,
    "spk": "N"
   },
   {
    "text": "YOUR",
-   "start": 35.735,
-   "end": 35.938,
+   "start": 35.626,
+   "end": 35.726,
    "spk": "N"
   },
   {
    "text": "tree",
-   "start": 35.938,
-   "end": 36.14,
+   "start": 35.726,
+   "end": 35.966,
    "spk": "N"
   },
   {
    "text": "be?",
-   "start": 36.14,
-   "end": 36.309,
+   "start": 35.966,
+   "end": 36.308,
    "spk": "N"
   }
  ],
