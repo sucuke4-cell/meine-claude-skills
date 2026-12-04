@@ -251,3 +251,4 @@
 - Render-Kette (abgekoppelt, nacheinander): pink1 → penguin1 → punch1 → kisscam1 → agent1 → mars1 (je Folge wartet auf "QUEUE DONE <vorherige>" in render.log). Danach je: fertiges MP4 prüfen, Cover (NOHUD-Still + thumbnail.mjs), Branch videos, im Chat schicken.
 - 2026-12-04: Nutzer: Katze soll den Zuschauern die Hand geben, nicht nach links → cat1 v3: Katze bleibt frontal, rechte Pfote nach vorne in die Kamera (Handschlag-Bewegung). Neu gerendert (stumm), Branch videos ersetzt, Sync-Kopie nur im Chat. Lektion in dance-rig.
 - 2026-12-04: **pink1 FERTIG** → Branch videos + Chat.
+- 2026-12-04 ~20:50 UTC: Container-Neustart hat die Render-Kette abgebrochen → neu gestartet als ein Skript (chain_all.sh im Scratchpad: penguin1 → punch1 → kisscam1 → agent1 → mars1, überspringt fertige). Falls wieder abgebrochen: Skript neu anlegen und starten.
