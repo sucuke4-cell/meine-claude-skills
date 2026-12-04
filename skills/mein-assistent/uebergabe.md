@@ -256,3 +256,4 @@
 - 2026-12-04: **punch1 FERTIG** → Branch videos + Chat (Cover-Lektion: Gesicht nie unter den Titel-Zeilen — Still mit Gesicht in der Bildmitte wählen).
 - 2026-12-04: **kisscam1 FERTIG** → Branch videos + Chat.
 - 2026-12-04: **agent1 FERTIG** → Branch videos + Chat.
+- 2026-12-04: **mars1 FERTIG** → Branch videos + Chat. **Alle 7 Trend-Storys geliefert** (party1, pink1, penguin1, punch1, kisscam1, agent1, mars1). Offen: Posting-Plan um die 7 neuen Videos ergänzen (auf Wunsch).
