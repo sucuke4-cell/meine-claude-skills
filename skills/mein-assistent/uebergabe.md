@@ -232,3 +232,4 @@
 - Ehrliche Grenze: Gesichter wirken wie Knete/Skulptur, nicht wie Foto. Angebot an den Nutzer: KI-Fotos-Version, wenn gewünscht.
 - FERTIG: chad1.mp4 (8 s, ohne Ton) + Beschreibung → Branch videos; chad1_sync_check.mp4 (mit Original-Ton) nur an den Nutzer.
 - 2026-12-04: Nutzer: „mach es nochmal aber einfach wie immer in unseren Style“ → **chad2** im Block-Stil: neues Shirt `bare` in avatars_block (oben ohne, Brust/Sixpack gezeichnet), 3D-Brust-/Schulterplatten, 3D-Block-Bart, gleicher S/W-Edit mit allen 16 Schnitten + rosa Ende. FERTIG: chad2.mp4 (8 s, stumm) + Beschreibung → Branch videos, Sync-Check nur im Chat. Lektion in fine-details.
+- 2026-12-04: Nutzer fragte nach der besten TikTok-Uhrzeit → Studien 2026 verglichen (werktags 18–21 Uhr, Fr 18 Uhr, So vormittags; eigene Daten in TikTok Studio wichtiger). Posting-Plan bis 23.12. erstellt: video-studio/posting-plan-2026-12.md (Memes zuerst, Weihnachts-Videos 15.–23.12., pets1 am 23.12.).
