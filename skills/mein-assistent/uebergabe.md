@@ -236,3 +236,8 @@
 - 2026-12-04: Nutzer hat alle älteren Videos schon gepostet, offen nur chad2 + pets1/gifts1/thoughts1/snow1 → Plan: chad2 04.12. 18:00, thoughts1 08.12., snow1 11.12., gifts1 17.12., pets1 23.12. (posting-plan-2026-12.md). Angebot: Lücken mit neuen Videos füllen.
 - 2026-12-04: Trend-Recherche (Memes der letzten Monate) → video-studio/ideas/trends-2026-12.md, 7 Vorschläge an den Nutzer (Top: Huss Huss Huss / „In this town everybody goes out partying except me“). Auswahl offen; vor Story-Skripten Humor-Frage.
 - 2026-12-04: Nutzer will alle Trends. Claude: 4 Meme-Nachbauten (Huss Huss Huss, Black Cat Clapping, Snow Leopard, Du bist gut genug → Original-Videos nötig) + 6 Storys (Nihilist Penguin, Punch Monkey, Kiss-Cam, Agenten-Casting, Mars Incident, Pinksmas). Echte-Personen-Memes nur als eigene Figuren-Version (Entscheidung). Wartet auf Videos + Humor-Antworten.
+
+## 2026-12-04 — Trend-Batch: cat1 („Black Cat Clapping“) FERTIG
+- Nutzer schickte Original-Videos (Katze Green-Screen, „Gut genug“-Musikvideo); Schneeleopard raus; Huss Huss Huss = eigene Story; Humor entscheidet Claude; human-speak erlaubt.
+- cat1: stehende Block-Katze (animal:'cat'), Menschenhände mit Fingern/Daumen, Grinse-Lippen (pigeon_kit), große gelbe Augen, Küche mit Futternapf. Fehler unterwegs: Katze zu dunkel/zu nah, Deko-Augen unsichtbar auf dunklem Fell, Klatsch-Hände vor dem Gesicht, Schnürsenkel an den Beinen. FERTIG: cat1.mp4 (6,4 s, stumm) + Cover + Beschreibung → Branch videos.
+- Als Nächstes: „Gut genug“-Nachbau (eigene Block-Figur statt Sänger), dann Pläne für 7 Storys (Huss-Story, Pinguin, Affe, Kiss-Cam, Agenten-Casting, Mars Incident, Pinksmas).
