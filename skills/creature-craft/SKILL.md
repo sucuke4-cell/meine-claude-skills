@@ -97,3 +97,8 @@ What makes it read as a HARE (not a rabbit, not a chocolate Easter bunny) — le
 - Tuning that worked: isolation 80, subtract 70 (three's default 12 blends ~2.8 r → one sausage); limbs = many balls along a line, spacing ≈ 0.45 r (single balls = beads); a separate finer volume for the head (res 72, half 0.17 m); eye sockets/mouth = negative balls.
 - Limits: faces stay "clay/sculpture" — fine for stylised edits, NOT photoreal. For a real photo look (e.g. B&W "gigachad" edits) the user must choose AI images (credits) — ask, don't promise.
 - Portrait framing: the visible WIDTH is 9/16 of the height → a face close-up needs ≈ 1.1 m at fov 30 (0.6 m showed only the nose). Lights in this rig: SpotLight intensities ≈ 5–9 (50–90 blew everything out).
+
+## Standing block cat for meme remakes (cat1 v2, 2026-12-04, user: "more details, not fully 1:1")
+- Compare side by side with the reference at the SAME times (strip of 12 frames, reference on top, ours below) before rendering — that showed every gap at once.
+- Cat ≠ block human: legs scaled to 0.5 (and lower the avatar), a flattened fur belly sphere, fur-strand canvas texture on all fur materials, whiskers, a segmented tail.
+- Meme gestures are rarely symmetric: one arm wide with spread fingers while the other stays bent; "thinking" = hunch forward (bodyX ≈ 0.3) + paw over the mouth; the ending turn ≈ 0.85 rad with the near arm swung far out.
