@@ -1,0 +1,543 @@
+{
+ "scenes": [
+  {
+   "id": 1,
+   "start": 0.0,
+   "end": 3.322
+  },
+  {
+   "id": 2,
+   "start": 3.322,
+   "end": 6.682
+  },
+  {
+   "id": 3,
+   "start": 6.682,
+   "end": 9.849
+  },
+  {
+   "id": 4,
+   "start": 9.849,
+   "end": 12.635
+  },
+  {
+   "id": 5,
+   "start": 12.635,
+   "end": 14.273
+  },
+  {
+   "id": 6,
+   "start": 14.273,
+   "end": 17.067
+  },
+  {
+   "id": 7,
+   "start": 17.067,
+   "end": 19.667
+  },
+  {
+   "id": 8,
+   "start": 19.667,
+   "end": 21.947
+  },
+  {
+   "id": 9,
+   "start": 21.947,
+   "end": 24.582
+  },
+  {
+   "id": 10,
+   "start": 24.582,
+   "end": 26.174
+  },
+  {
+   "id": 11,
+   "start": 26.174,
+   "end": 30.013
+  },
+  {
+   "id": 12,
+   "start": 30.013,
+   "end": 33.593
+  }
+ ],
+ "captions": [
+  {
+   "text": "In",
+   "start": 0.05,
+   "end": 0.217,
+   "spk": "N"
+  },
+  {
+   "text": "Marigold,",
+   "start": 0.217,
+   "end": 0.678,
+   "spk": "N"
+  },
+  {
+   "text": "everyone",
+   "start": 0.678,
+   "end": 1.097,
+   "spk": "N"
+  },
+  {
+   "text": "auditions",
+   "start": 1.097,
+   "end": 1.557,
+   "spk": "N"
+  },
+  {
+   "text": "to",
+   "start": 1.557,
+   "end": 1.724,
+   "spk": "N"
+  },
+  {
+   "text": "be",
+   "start": 1.724,
+   "end": 1.892,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 1.892,
+   "end": 2.101,
+   "spk": "N"
+  },
+  {
+   "text": "next",
+   "start": 2.101,
+   "end": 2.352,
+   "spk": "N"
+  },
+  {
+   "text": "secret",
+   "start": 2.352,
+   "end": 2.687,
+   "spk": "N"
+  },
+  {
+   "text": "agent.",
+   "start": 2.687,
+   "end": 3.022,
+   "spk": "N"
+  },
+  {
+   "text": "Test",
+   "start": 3.422,
+   "end": 3.665,
+   "spk": "N"
+  },
+  {
+   "text": "one:",
+   "start": 3.665,
+   "end": 3.908,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 3.908,
+   "end": 4.11,
+   "spk": "N"
+  },
+  {
+   "text": "slow-motion",
+   "start": 4.11,
+   "end": 4.637,
+   "spk": "N"
+  },
+  {
+   "text": "entrance.",
+   "start": 4.637,
+   "end": 5.082,
+   "spk": "N"
+  },
+  {
+   "text": "Test",
+   "start": 6.782,
+   "end": 7.027,
+   "spk": "N"
+  },
+  {
+   "text": "two:",
+   "start": 7.027,
+   "end": 7.272,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 7.272,
+   "end": 7.477,
+   "spk": "N"
+  },
+  {
+   "text": "laser",
+   "start": 7.477,
+   "end": 7.763,
+   "spk": "N"
+  },
+  {
+   "text": "maze.",
+   "start": 7.763,
+   "end": 8.049,
+   "spk": "N"
+  },
+  {
+   "text": "Test",
+   "start": 9.949,
+   "end": 10.2,
+   "spk": "N"
+  },
+  {
+   "text": "three:",
+   "start": 10.2,
+   "end": 10.534,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 10.534,
+   "end": 10.743,
+   "spk": "N"
+  },
+  {
+   "text": "safe.",
+   "start": 10.743,
+   "end": 11.035,
+   "spk": "N"
+  },
+  {
+   "text": "Next!",
+   "start": 12.735,
+   "end": 13.254,
+   "spk": "D"
+  },
+  {
+   "text": "NEXT!",
+   "start": 13.254,
+   "end": 13.773,
+   "spk": "D"
+  },
+  {
+   "text": "Nobody",
+   "start": 14.373,
+   "end": 14.72,
+   "spk": "N"
+  },
+  {
+   "text": "noticed",
+   "start": 14.72,
+   "end": 15.109,
+   "spk": "N"
+  },
+  {
+   "text": "Mrs.",
+   "start": 15.109,
+   "end": 15.369,
+   "spk": "N"
+  },
+  {
+   "text": "Tilda,",
+   "start": 15.369,
+   "end": 15.715,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 15.715,
+   "end": 15.931,
+   "spk": "N"
+  },
+  {
+   "text": "cleaning",
+   "start": 15.931,
+   "end": 16.364,
+   "spk": "N"
+  },
+  {
+   "text": "lady.",
+   "start": 16.364,
+   "end": 16.667,
+   "spk": "N"
+  },
+  {
+   "text": "She",
+   "start": 17.167,
+   "end": 17.33,
+   "spk": "N"
+  },
+  {
+   "text": "mopped",
+   "start": 17.33,
+   "end": 17.591,
+   "spk": "N"
+  },
+  {
+   "text": "right",
+   "start": 17.591,
+   "end": 17.819,
+   "spk": "N"
+  },
+  {
+   "text": "through",
+   "start": 17.819,
+   "end": 18.113,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 18.113,
+   "end": 18.276,
+   "spk": "N"
+  },
+  {
+   "text": "lasers.",
+   "start": 18.276,
+   "end": 18.57,
+   "spk": "N"
+  },
+  {
+   "text": "She",
+   "start": 19.767,
+   "end": 19.938,
+   "spk": "N"
+  },
+  {
+   "text": "caught",
+   "start": 19.938,
+   "end": 20.212,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 20.212,
+   "end": 20.315,
+   "spk": "N"
+  },
+  {
+   "text": "falling",
+   "start": 20.315,
+   "end": 20.623,
+   "spk": "N"
+  },
+  {
+   "text": "coffee",
+   "start": 20.623,
+   "end": 20.897,
+   "spk": "N"
+  },
+  {
+   "text": "without",
+   "start": 20.897,
+   "end": 21.205,
+   "spk": "N"
+  },
+  {
+   "text": "looking.",
+   "start": 21.205,
+   "end": 21.547,
+   "spk": "N"
+  },
+  {
+   "text": "And",
+   "start": 22.047,
+   "end": 22.232,
+   "spk": "N"
+  },
+  {
+   "text": "while",
+   "start": 22.232,
+   "end": 22.49,
+   "spk": "N"
+  },
+  {
+   "text": "dusting\u2026",
+   "start": 22.49,
+   "end": 22.859,
+   "spk": "N"
+  },
+  {
+   "text": "she",
+   "start": 22.859,
+   "end": 23.044,
+   "spk": "N"
+  },
+  {
+   "text": "opened",
+   "start": 23.044,
+   "end": 23.339,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 23.339,
+   "end": 23.524,
+   "spk": "N"
+  },
+  {
+   "text": "safe.",
+   "start": 23.524,
+   "end": 23.782,
+   "spk": "N"
+  },
+  {
+   "text": "Who\u2026",
+   "start": 24.682,
+   "end": 25.032,
+   "spk": "D"
+  },
+  {
+   "text": "are",
+   "start": 25.032,
+   "end": 25.324,
+   "spk": "D"
+  },
+  {
+   "text": "you?",
+   "start": 25.324,
+   "end": 25.674,
+   "spk": "D"
+  },
+  {
+   "text": "Agent",
+   "start": 26.374,
+   "end": 26.864,
+   "spk": "M"
+  },
+  {
+   "text": "Double-O-One.",
+   "start": 26.864,
+   "end": 27.913,
+   "spk": "M"
+  },
+  {
+   "text": "Retired.",
+   "start": 27.913,
+   "end": 28.613,
+   "spk": "M"
+  },
+  {
+   "text": "Who",
+   "start": 30.213,
+   "end": 30.417,
+   "spk": "N"
+  },
+  {
+   "text": "would",
+   "start": 30.417,
+   "end": 30.703,
+   "spk": "N"
+  },
+  {
+   "text": "YOU",
+   "start": 30.703,
+   "end": 30.907,
+   "spk": "N"
+  },
+  {
+   "text": "cast?",
+   "start": 30.907,
+   "end": 31.193,
+   "spk": "N"
+  }
+ ],
+ "vo": {
+  "every": {
+   "file": "audio/every.wav",
+   "start": 0.05,
+   "dur": 2.972,
+   "spk": "N",
+   "scene": 1,
+   "text": "In Marigold, everyone auditions to be the next secret agent."
+  },
+  "test1": {
+   "file": "audio/test1.wav",
+   "start": 3.422,
+   "dur": 1.66,
+   "spk": "N",
+   "scene": 2,
+   "text": "Test one: the slow-motion entrance."
+  },
+  "test2": {
+   "file": "audio/test2.wav",
+   "start": 6.782,
+   "dur": 1.267,
+   "spk": "N",
+   "scene": 3,
+   "text": "Test two: the laser maze."
+  },
+  "test3": {
+   "file": "audio/test3.wav",
+   "start": 9.949,
+   "dur": 1.086,
+   "spk": "N",
+   "scene": 4,
+   "text": "Test three: the safe."
+  },
+  "next": {
+   "file": "audio/next.wav",
+   "start": 12.735,
+   "dur": 1.038,
+   "spk": "D",
+   "scene": 5,
+   "text": "Next! NEXT!"
+  },
+  "nobody": {
+   "file": "audio/nobody.wav",
+   "start": 14.373,
+   "dur": 2.293,
+   "spk": "N",
+   "scene": 6,
+   "text": "Nobody noticed Mrs. Tilda, the cleaning lady."
+  },
+  "mopped": {
+   "file": "audio/mopped.wav",
+   "start": 17.167,
+   "dur": 1.403,
+   "spk": "N",
+   "scene": 7,
+   "text": "She mopped right through the lasers."
+  },
+  "coffee": {
+   "file": "audio/coffee.wav",
+   "start": 19.767,
+   "dur": 1.78,
+   "spk": "N",
+   "scene": 8,
+   "text": "She caught a falling coffee without looking."
+  },
+  "safe": {
+   "file": "audio/safe.wav",
+   "start": 22.047,
+   "dur": 1.735,
+   "spk": "N",
+   "scene": 9,
+   "text": "And while dusting\u2026 she opened the safe."
+  },
+  "who": {
+   "file": "audio/who.wav",
+   "start": 24.682,
+   "dur": 0.992,
+   "spk": "D",
+   "scene": 10,
+   "text": "Who\u2026 are you?"
+  },
+  "retired": {
+   "file": "audio/retired.wav",
+   "start": 26.374,
+   "dur": 2.239,
+   "spk": "M",
+   "scene": 11,
+   "text": "Agent Double-O-One. Retired."
+  },
+  "you": {
+   "file": "audio/you.wav",
+   "start": 30.213,
+   "dur": 0.981,
+   "spk": "N",
+   "scene": 12,
+   "text": "Who would YOU cast?"
+  }
+ },
+ "duration": 33.593
+}
