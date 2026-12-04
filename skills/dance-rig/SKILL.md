@@ -50,3 +50,8 @@ Built 2026-12-02 for **spin1** (spin-bike dance meme the user sent: "mach das 1 
 A paw/hand held out TO THE VIEWER = body stays square to the camera (no turn), `armRx ≈ −1.9` (forward AND up towards a camera that looks down),
 `armRz` slightly negative for the right arm (positive swung it out to the side), elbow straight, a small up-down shake (`sin(t·9)·0.08`).
 Check from the real camera: from above a forward arm is foreshortened — the open hand must face the lens.
+
+## Meme remakes: overlays from the reference (bru1, 2026-12-05)
+Do NOT copy the reference's text box / emoji caption into the remake by default — the user found the "ay bru 😭😭😭" box ugly and had it
+removed. Copy the picture (framing, people, timing, black bars), leave the creator's caption and the TikTok end screen out; ask only if
+the text IS the joke.
