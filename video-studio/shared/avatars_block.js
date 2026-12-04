@@ -58,6 +58,10 @@ const SHIRTS = {
   puffer: (o) => ({ front: tex(256, 256, (g, w, h) => { fabric(g, w, h, o.color, false); for (let y = 30; y < h; y += 42) { g.fillStyle = 'rgba(0,0,0,0.18)'; g.fillRect(0, y, w, 5); g.fillStyle = 'rgba(255,255,255,0.12)'; g.fillRect(0, y - 16, w, 10); }
       g.fillStyle = '#f4f4f4'; g.fillRect(w * 0.47, 0, w * 0.06, h); g.fillStyle = '#aaa'; for (let y = 6; y < h; y += 12) g.fillRect(w * 0.49, y, w * 0.02, 5); g.fillStyle = '#f4f4f4'; g.fillRect(0, 0, w, 16); g.fillRect(0, h - 16, w, 16); }),
     back: tex(256, 256, (g, w, h) => { fabric(g, w, h, o.color, false); for (let y = 30; y < h; y += 42) { g.fillStyle = 'rgba(0,0,0,0.18)'; g.fillRect(0, y, w, 5); } g.fillStyle = '#f4f4f4'; g.fillRect(0, 0, w, 16); g.fillRect(0, h - 16, w, 16); }) }),
+  // plain fur body for animal characters (punch1, 2026-12-04): fur strokes, no zip/collar/hem. Use with animal:{kind:'monkey'}, hands: dark palm colour.
+  fur: (o) => { const furry = (g, w, h) => { fabric(g, w, h, o.color, false); let sd = 7; const r = () => { sd = (sd * 9301 + 49297) % 233280; return sd / 233280; };
+      for (let i = 0; i < 1400; i++) { const x = r() * w, y = r() * h; g.strokeStyle = r() < 0.5 ? 'rgba(255,255,255,0.07)' : 'rgba(0,0,0,0.12)'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(x, y); g.lineTo(x + (r() - 0.5) * 3, y + 6 + r() * 6); g.stroke(); } };
+    return { front: tex(256, 256, (g, w, h) => { furry(g, w, h); if (o.chest != null) { g.fillStyle = hex(o.chest); g.beginPath(); g.ellipse(w / 2, h * 0.58, w * 0.3, h * 0.36, 0, 0, 7); g.fill(); } }), back: tex(256, 256, furry) }; },
   // simple tee / hoodie with stripe
   // shirtless bodybuilder (chad2, 2026-12-04): skin-coloured torso with drawn pecs, six-pack, obliques and a sweat sheen; back = shoulder blades + spine.
   // Use with color: skin, sleeve: skin, muscles: 1.5, muscleColor: skin. o.cut 0..1 = how deep the muscle lines are.
@@ -75,7 +79,7 @@ const SHIRTS = {
   tee: (o) => ({ front: tex(256, 256, (g, w, h) => { fabric(g, w, h, o.color); g.fillStyle = hex(shade(o.color, 0.8)); g.beginPath(); g.arc(w / 2, 0, w * 0.18, 0, Math.PI); g.fill(); if (o.stripe != null) { g.fillStyle = hex(o.stripe); g.fillRect(0, h * 0.45, w, 26); } if (o.logo) { g.fillStyle = hex(o.logo); g.beginPath(); g.arc(w / 2, h * 0.3, 22, 0, 7); g.fill(); } }),
     back: tex(256, 256, (g, w, h) => { fabric(g, w, h, o.color); if (o.stripe != null) { g.fillStyle = hex(o.stripe); g.fillRect(0, h * 0.45, w, 26); } }) }),
 };
-function sleeveTex(o) { return tex(128, 256, (g, w, h) => { fabric(g, w, h, o.sleeve ?? o.color); if (o.cuff != null) { g.fillStyle = hex(o.cuff); g.fillRect(0, h * 0.62, w, 14); } g.fillStyle = hex(o.skin); g.fillRect(0, h * 0.68, w, h * 0.32); g.fillStyle = 'rgba(0,0,0,0.08)'; g.fillRect(0, h * 0.68, w, 4); if (o.gloves != null) { g.fillStyle = hex(o.gloves); g.fillRect(0, h * 0.68, w, h * 0.32); } }); }
+function sleeveTex(o) { return tex(128, 256, (g, w, h) => { fabric(g, w, h, o.sleeve ?? o.color); if (o.cuff != null) { g.fillStyle = hex(o.cuff); g.fillRect(0, h * 0.62, w, 14); } g.fillStyle = hex(o.hands ?? o.skin); g.fillRect(0, h * 0.68, w, h * 0.32); g.fillStyle = 'rgba(0,0,0,0.08)'; g.fillRect(0, h * 0.68, w, 4); if (o.gloves != null) { g.fillStyle = hex(o.gloves); g.fillRect(0, h * 0.68, w, h * 0.32); } }); }
 function legTex(o) { return tex(128, 256, (g, w, h) => { fabric(g, w, h, o.pants); if (o.pantsStripe != null) { g.fillStyle = hex(o.pantsStripe); g.fillRect(w * 0.82, 0, w * 0.1, h * 0.8); } g.fillStyle = 'rgba(0,0,0,0.15)'; g.fillRect(w * 0.15, h * 0.35, w * 0.3, 3); g.fillStyle = hex(o.shoes ?? 0x2a2a2a); g.fillRect(0, h * 0.8, w, h * 0.2); g.fillStyle = 'rgba(255,255,255,0.25)'; g.fillRect(0, h * 0.8, w, 4); if (o.boots) { g.fillStyle = hex(o.shoes ?? 0x4a3020); g.fillRect(0, h * 0.62, w, h * 0.38); g.fillStyle = 'rgba(0,0,0,0.3)'; for (let y = h * 0.66; y < h * 0.8; y += 10) g.fillRect(w * 0.3, y, w * 0.4, 2); } }); }
 
 // ---------------- faces ----------------
@@ -140,7 +144,7 @@ export function makeBlockAvatar(o) {
   const body = new THREE.Group(); hip.add(body); P.body = body;
   const torso = new THREE.Mesh(rbox(2, 2, 1, 0.1), torsoMats); torso.position.y = 1.0; torso.castShadow = torso.receiveShadow = true; body.add(torso);
   // arms
-  const armM = M(0xffffff, { map: sleeveTex(o) }); const armMats = [armM, armM, M(o.sleeve ?? o.color), M(o.gloves ?? o.skin), armM, armM];
+  const armM = M(0xffffff, { map: sleeveTex(o) }); const armMats = [armM, armM, M(o.sleeve ?? o.color), M(o.gloves ?? o.hands ?? o.skin), armM, armM];
   for (const s of [-1, 1]) { const pivot = new THREE.Group(); pivot.position.set(1.5 * s, 1.85, 0); body.add(pivot); const side = s < 0 ? 'L' : 'R';
     if (!o.elbows) { const arm = new THREE.Mesh(rbox(0.96, 2, 0.96, 0.12), armMats); arm.position.y = -0.85; arm.castShadow = true; pivot.add(arm); }
     else { // o.elbows (meme2 "bicep heart", 2026-11-30): upper arm + forearm with an elbow joint → flexing, real waves, hands on hips.
@@ -202,7 +206,7 @@ function addEarsAndSoles(P, o) {
     const toe = new THREE.Mesh(rbox(0.9, 0.22, 0.2, 0.06), M(shade(shoeC, 1.25), { roughness: 0.5 })); toe.position.set(0, -1.8, 0.52); L.add(toe);
     for (let k = 0; k < 3; k++) { const lace = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.035, 0.02), M(0xf4f4f4)); lace.position.set(0, -1.52 - k * 0.09, 0.505); L.add(lace); } }
 }
-// ---------- fable animals: o.animal = { kind: 'wolf'|'fox'|'cat'|'bear'|'rabbit'|'dog'|'mouse', inner, light, tail }  (skin = fur colour)
+// ---------- fable animals: o.animal = { kind: 'wolf'|'fox'|'cat'|'bear'|'rabbit'|'dog'|'mouse'|'monkey', inner, light, tail, fur (monkey: skin = face colour) }  (skin = fur colour)
 // keeps the block body + the face decal (eyes/brows/mouth still act), adds ears, a muzzle with nose, cheek fluff and a tail
 function addAnimal(P, o) {
   const a = o.animal, kind = a.kind || 'wolf', fur = M(o.skin, { roughness: 0.9 }), inner = M(a.inner ?? 0xf0c8c8, { roughness: 0.8 }), nose = M(0x1a1414, { roughness: 0.25 });
@@ -214,6 +218,14 @@ function addAnimal(P, o) {
       const ie = new THREE.Mesh(new THREE.ConeGeometry(w * 0.6, h * 0.7, 4), inner); ie.position.set(0, h * 0.36, 0.07); ie.rotation.y = Math.PI / 4; ie.scale.z = 0.3; g.add(ie); }));
   } else if (kind === 'bear' || kind === 'mouse') {
     const r = kind === 'mouse' ? 0.3 : 0.2; P.ears = [-1, 1].map(s => ear(0.45 * s, 0.6, -0.1, 0, g => { const e = new THREE.Mesh(new THREE.SphereGeometry(r, 16, 12), fur); e.scale.z = 0.5; g.add(e); const ie = new THREE.Mesh(new THREE.SphereGeometry(r * 0.6, 12, 8), inner); ie.scale.z = 0.3; ie.position.z = r * 0.3; g.add(ie); }));
+  } else if (kind === 'monkey') {
+    // punch1 (2026-12-04): skin = the light FACE colour, a.fur = fur colour. A fur cap (top, back, sides + a widow's peak) frames the light
+    // heart-shaped face, round ears stick out at the sides (pink inside), the tail is long and curls at the end.
+    const FUR = M(a.fur ?? 0x6a4a2e, { roughness: 0.92 });
+    const cap = (w, h, d, x, y, z) => { const m = new THREE.Mesh(rbox(w, h, d, 0.06), FUR); m.position.set(x, y, z); H.add(m); return m; };
+    cap(1.3, 0.3, 1.28, 0, 0.5, -0.02); cap(1.3, 1.24, 0.24, 0, 0, -0.55); for (const sx of [-1, 1]) cap(0.18, 1.06, 1.1, 0.6 * sx, 0.04, -0.06);
+    const peak = new THREE.Mesh(new THREE.ConeGeometry(0.24, 0.3, 3), FUR); peak.rotation.z = Math.PI; peak.position.set(0, 0.36, 0.6); peak.scale.z = 0.25; H.add(peak);
+    P.ears = [-1, 1].map(s => ear(0.74 * s, 0.02, -0.02, 0, g => { const e = new THREE.Mesh(new THREE.SphereGeometry(0.24, 16, 12), FUR); e.scale.set(0.5, 1, 0.9); g.add(e); const ie = new THREE.Mesh(new THREE.SphereGeometry(0.15, 12, 10), inner); ie.scale.set(0.35, 1, 0.8); ie.position.x = 0.06 * s; g.add(ie); }));
   } else if (kind === 'rabbit') {
     P.ears = [-1, 1].map(s => ear(0.22 * s, 0.6, -0.1, -0.1 * s, g => { const e = new THREE.Mesh(new THREE.CapsuleGeometry(0.13, 0.75, 4, 10), fur); e.position.y = 0.48; e.scale.z = 0.55; g.add(e); const ie = new THREE.Mesh(new THREE.CapsuleGeometry(0.07, 0.6, 4, 8), inner); ie.position.set(0, 0.48, 0.06); ie.scale.z = 0.4; g.add(ie); }));
   }
@@ -223,6 +235,8 @@ function addAnimal(P, o) {
   const nz = new THREE.Mesh(new THREE.SphereGeometry(0.075, 14, 10), nose); nz.scale.set(1.3, 0.85, 0.9); nz.position.set(0, 0.04, 0.57 + md + 0.02); H.add(nz);
   for (const sx of [-1, 1]) { const ch = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.3, 4), light); ch.position.set(0.66 * sx, -0.32, 0.22); ch.rotation.z = sx * Math.PI / 2.2; ch.scale.z = 0.5; H.add(ch); }
   if (a.tail !== false) { const tg = new THREE.Group(); tg.position.set(0, 0.1, -0.5); P.hip.add(tg); const tl = kind === 'rabbit' || kind === 'bear' ? 0.2 : 1.0;
+    const tf = kind === 'monkey' ? M(a.fur ?? 0x6a4a2e, { roughness: 0.92 }) : fur;
+    if (kind === 'monkey') { let par = tg; for (let i = 0; i < 7; i++) { const sg = new THREE.Group(); sg.position.set(0, i ? 0.34 : 0, 0); sg.rotation.x = i ? (i < 4 ? 0.12 : -0.55) : -1.9; par.add(sg); const m = new THREE.Mesh(new THREE.CapsuleGeometry(0.11, 0.26, 4, 8), tf); m.position.y = 0.17; sg.add(m); par = sg; } P.tail = tg; return; }
     const t1 = new THREE.Mesh(new THREE.CapsuleGeometry(kind === 'rabbit' ? 0.22 : 0.2, tl, 4, 10), fur); t1.position.set(0, -tl * 0.3, -tl * 0.45); t1.rotation.x = -0.9; tg.add(t1);
     if (kind === 'fox' || kind === 'wolf') { const tip = new THREE.Mesh(new THREE.SphereGeometry(0.2, 12, 10), light); tip.position.set(0, -tl * 0.62, -tl * 0.92); tg.add(tip); } P.tail = tg; }
 }

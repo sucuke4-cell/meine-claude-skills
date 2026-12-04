@@ -1,0 +1,884 @@
+{
+ "scenes": [
+  {
+   "id": 1,
+   "start": 0.0,
+   "end": 2.789
+  },
+  {
+   "id": 2,
+   "start": 2.789,
+   "end": 5.388
+  },
+  {
+   "id": 3,
+   "start": 5.388,
+   "end": 9.39
+  },
+  {
+   "id": 4,
+   "start": 9.39,
+   "end": 12.79
+  },
+  {
+   "id": 5,
+   "start": 12.79,
+   "end": 17.475
+  },
+  {
+   "id": 6,
+   "start": 17.475,
+   "end": 20.806
+  },
+  {
+   "id": 7,
+   "start": 20.806,
+   "end": 26.482
+  },
+  {
+   "id": 8,
+   "start": 26.482,
+   "end": 28.751
+  },
+  {
+   "id": 9,
+   "start": 28.751,
+   "end": 31.951
+  },
+  {
+   "id": 10,
+   "start": 31.951,
+   "end": 35.312
+  },
+  {
+   "id": 11,
+   "start": 35.312,
+   "end": 38.828
+  },
+  {
+   "id": 12,
+   "start": 38.828,
+   "end": 42.216
+  },
+  {
+   "id": 13,
+   "start": 42.216,
+   "end": 46.298
+  }
+ ],
+ "captions": [
+  {
+   "text": "In",
+   "start": 0.05,
+   "end": 0.214,
+   "spk": "N"
+  },
+  {
+   "text": "Monkey",
+   "start": 0.214,
+   "end": 0.542,
+   "spk": "N"
+  },
+  {
+   "text": "Hollow,",
+   "start": 0.542,
+   "end": 0.912,
+   "spk": "N"
+  },
+  {
+   "text": "every",
+   "start": 0.912,
+   "end": 1.199,
+   "spk": "N"
+  },
+  {
+   "text": "baby",
+   "start": 1.199,
+   "end": 1.445,
+   "spk": "N"
+  },
+  {
+   "text": "monkey",
+   "start": 1.445,
+   "end": 1.773,
+   "spk": "N"
+  },
+  {
+   "text": "gets",
+   "start": 1.773,
+   "end": 2.019,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 2.019,
+   "end": 2.142,
+   "spk": "N"
+  },
+  {
+   "text": "hug.",
+   "start": 2.142,
+   "end": 2.389,
+   "spk": "N"
+  },
+  {
+   "text": "Every",
+   "start": 2.989,
+   "end": 3.362,
+   "spk": "N"
+  },
+  {
+   "text": "baby\u2026",
+   "start": 3.362,
+   "end": 3.735,
+   "spk": "N"
+  },
+  {
+   "text": "except",
+   "start": 3.735,
+   "end": 4.161,
+   "spk": "N"
+  },
+  {
+   "text": "Tilly.",
+   "start": 4.161,
+   "end": 4.588,
+   "spk": "N"
+  },
+  {
+   "text": "Her",
+   "start": 5.488,
+   "end": 5.651,
+   "spk": "N"
+  },
+  {
+   "text": "mom",
+   "start": 5.651,
+   "end": 5.814,
+   "spk": "N"
+  },
+  {
+   "text": "left",
+   "start": 5.814,
+   "end": 6.009,
+   "spk": "N"
+  },
+  {
+   "text": "when",
+   "start": 6.009,
+   "end": 6.205,
+   "spk": "N"
+  },
+  {
+   "text": "she",
+   "start": 6.205,
+   "end": 6.368,
+   "spk": "N"
+  },
+  {
+   "text": "was",
+   "start": 6.368,
+   "end": 6.531,
+   "spk": "N"
+  },
+  {
+   "text": "two",
+   "start": 6.531,
+   "end": 6.694,
+   "spk": "N"
+  },
+  {
+   "text": "weeks",
+   "start": 6.694,
+   "end": 6.922,
+   "spk": "N"
+  },
+  {
+   "text": "old.",
+   "start": 6.922,
+   "end": 7.117,
+   "spk": "N"
+  },
+  {
+   "text": "All",
+   "start": 7.417,
+   "end": 7.613,
+   "spk": "N"
+  },
+  {
+   "text": "she",
+   "start": 7.613,
+   "end": 7.81,
+   "spk": "N"
+  },
+  {
+   "text": "had",
+   "start": 7.81,
+   "end": 8.006,
+   "spk": "N"
+  },
+  {
+   "text": "was",
+   "start": 8.006,
+   "end": 8.202,
+   "spk": "N"
+  },
+  {
+   "text": "Mister",
+   "start": 8.202,
+   "end": 8.516,
+   "spk": "N"
+  },
+  {
+   "text": "Bobo.",
+   "start": 8.516,
+   "end": 8.79,
+   "spk": "N"
+  },
+  {
+   "text": "Every",
+   "start": 9.49,
+   "end": 9.736,
+   "spk": "N"
+  },
+  {
+   "text": "day,",
+   "start": 9.736,
+   "end": 9.947,
+   "spk": "N"
+  },
+  {
+   "text": "she",
+   "start": 9.947,
+   "end": 10.122,
+   "spk": "N"
+  },
+  {
+   "text": "tried",
+   "start": 10.122,
+   "end": 10.368,
+   "spk": "N"
+  },
+  {
+   "text": "to",
+   "start": 10.368,
+   "end": 10.508,
+   "spk": "N"
+  },
+  {
+   "text": "join",
+   "start": 10.508,
+   "end": 10.719,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 10.719,
+   "end": 10.894,
+   "spk": "N"
+  },
+  {
+   "text": "others.",
+   "start": 10.894,
+   "end": 11.21,
+   "spk": "N"
+  },
+  {
+   "text": "And",
+   "start": 12.99,
+   "end": 13.2,
+   "spk": "N"
+  },
+  {
+   "text": "every",
+   "start": 13.2,
+   "end": 13.494,
+   "spk": "N"
+  },
+  {
+   "text": "night,",
+   "start": 13.494,
+   "end": 13.83,
+   "spk": "N"
+  },
+  {
+   "text": "she",
+   "start": 13.83,
+   "end": 14.04,
+   "spk": "N"
+  },
+  {
+   "text": "hugged",
+   "start": 14.04,
+   "end": 14.376,
+   "spk": "N"
+  },
+  {
+   "text": "Mister",
+   "start": 14.376,
+   "end": 14.712,
+   "spk": "N"
+  },
+  {
+   "text": "Bobo\u2026",
+   "start": 14.712,
+   "end": 15.006,
+   "spk": "N"
+  },
+  {
+   "text": "and",
+   "start": 15.006,
+   "end": 15.216,
+   "spk": "N"
+  },
+  {
+   "text": "pretended",
+   "start": 15.216,
+   "end": 15.678,
+   "spk": "N"
+  },
+  {
+   "text": "he",
+   "start": 15.678,
+   "end": 15.846,
+   "spk": "N"
+  },
+  {
+   "text": "hugged",
+   "start": 15.846,
+   "end": 16.181,
+   "spk": "N"
+  },
+  {
+   "text": "back.",
+   "start": 16.181,
+   "end": 16.475,
+   "spk": "N"
+  },
+  {
+   "text": "Then",
+   "start": 17.675,
+   "end": 17.913,
+   "spk": "N"
+  },
+  {
+   "text": "one",
+   "start": 17.913,
+   "end": 18.111,
+   "spk": "N"
+  },
+  {
+   "text": "morning,",
+   "start": 18.111,
+   "end": 18.506,
+   "spk": "N"
+  },
+  {
+   "text": "old",
+   "start": 18.506,
+   "end": 18.704,
+   "spk": "N"
+  },
+  {
+   "text": "Grandpa",
+   "start": 18.704,
+   "end": 19.061,
+   "spk": "N"
+  },
+  {
+   "text": "Rufus",
+   "start": 19.061,
+   "end": 19.338,
+   "spk": "N"
+  },
+  {
+   "text": "sat",
+   "start": 19.338,
+   "end": 19.535,
+   "spk": "N"
+  },
+  {
+   "text": "down",
+   "start": 19.535,
+   "end": 19.773,
+   "spk": "N"
+  },
+  {
+   "text": "next",
+   "start": 19.773,
+   "end": 20.01,
+   "spk": "N"
+  },
+  {
+   "text": "to",
+   "start": 20.01,
+   "end": 20.169,
+   "spk": "N"
+  },
+  {
+   "text": "her.",
+   "start": 20.169,
+   "end": 20.406,
+   "spk": "N"
+  },
+  {
+   "text": "That's",
+   "start": 20.906,
+   "end": 21.476,
+   "spk": "G"
+  },
+  {
+   "text": "a",
+   "start": 21.476,
+   "end": 21.69,
+   "spk": "G"
+  },
+  {
+   "text": "fine",
+   "start": 21.69,
+   "end": 22.118,
+   "spk": "G"
+  },
+  {
+   "text": "friend",
+   "start": 22.118,
+   "end": 22.688,
+   "spk": "G"
+  },
+  {
+   "text": "you've",
+   "start": 22.688,
+   "end": 23.258,
+   "spk": "G"
+  },
+  {
+   "text": "got",
+   "start": 23.258,
+   "end": 23.615,
+   "spk": "G"
+  },
+  {
+   "text": "there.",
+   "start": 23.615,
+   "end": 24.185,
+   "spk": "G"
+  },
+  {
+   "text": "He's\u2026",
+   "start": 24.585,
+   "end": 24.998,
+   "spk": "T"
+  },
+  {
+   "text": "Mister",
+   "start": 24.998,
+   "end": 25.469,
+   "spk": "T"
+  },
+  {
+   "text": "Bobo.",
+   "start": 25.469,
+   "end": 25.882,
+   "spk": "T"
+  },
+  {
+   "text": "He",
+   "start": 26.582,
+   "end": 26.728,
+   "spk": "N"
+  },
+  {
+   "text": "didn't",
+   "start": 26.728,
+   "end": 27.019,
+   "spk": "N"
+  },
+  {
+   "text": "say",
+   "start": 27.019,
+   "end": 27.202,
+   "spk": "N"
+  },
+  {
+   "text": "much.",
+   "start": 27.202,
+   "end": 27.457,
+   "spk": "N"
+  },
+  {
+   "text": "He",
+   "start": 27.457,
+   "end": 27.603,
+   "spk": "N"
+  },
+  {
+   "text": "just",
+   "start": 27.603,
+   "end": 27.822,
+   "spk": "N"
+  },
+  {
+   "text": "stayed.",
+   "start": 27.822,
+   "end": 28.151,
+   "spk": "N"
+  },
+  {
+   "text": "The",
+   "start": 28.851,
+   "end": 29.029,
+   "spk": "N"
+  },
+  {
+   "text": "next",
+   "start": 29.029,
+   "end": 29.243,
+   "spk": "N"
+  },
+  {
+   "text": "day,",
+   "start": 29.243,
+   "end": 29.457,
+   "spk": "N"
+  },
+  {
+   "text": "he",
+   "start": 29.457,
+   "end": 29.6,
+   "spk": "N"
+  },
+  {
+   "text": "stayed",
+   "start": 29.6,
+   "end": 29.885,
+   "spk": "N"
+  },
+  {
+   "text": "again.",
+   "start": 29.885,
+   "end": 30.17,
+   "spk": "N"
+  },
+  {
+   "text": "And",
+   "start": 30.17,
+   "end": 30.348,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 30.348,
+   "end": 30.527,
+   "spk": "N"
+  },
+  {
+   "text": "day",
+   "start": 30.527,
+   "end": 30.705,
+   "spk": "N"
+  },
+  {
+   "text": "after",
+   "start": 30.705,
+   "end": 30.955,
+   "spk": "N"
+  },
+  {
+   "text": "that.",
+   "start": 30.955,
+   "end": 31.204,
+   "spk": "N"
+  },
+  {
+   "text": "Until",
+   "start": 32.151,
+   "end": 32.425,
+   "spk": "N"
+  },
+  {
+   "text": "one",
+   "start": 32.425,
+   "end": 32.621,
+   "spk": "N"
+  },
+  {
+   "text": "day,",
+   "start": 32.621,
+   "end": 32.857,
+   "spk": "N"
+  },
+  {
+   "text": "Tilly",
+   "start": 32.857,
+   "end": 33.131,
+   "spk": "N"
+  },
+  {
+   "text": "wasn't",
+   "start": 33.131,
+   "end": 33.445,
+   "spk": "N"
+  },
+  {
+   "text": "alone",
+   "start": 33.445,
+   "end": 33.72,
+   "spk": "N"
+  },
+  {
+   "text": "anymore.",
+   "start": 33.72,
+   "end": 34.112,
+   "spk": "N"
+  },
+  {
+   "text": "Years",
+   "start": 35.512,
+   "end": 35.809,
+   "spk": "N"
+  },
+  {
+   "text": "later,",
+   "start": 35.809,
+   "end": 36.148,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 36.148,
+   "end": 36.276,
+   "spk": "N"
+  },
+  {
+   "text": "new",
+   "start": 36.276,
+   "end": 36.488,
+   "spk": "N"
+  },
+  {
+   "text": "baby",
+   "start": 36.488,
+   "end": 36.743,
+   "spk": "N"
+  },
+  {
+   "text": "came",
+   "start": 36.743,
+   "end": 36.997,
+   "spk": "N"
+  },
+  {
+   "text": "to",
+   "start": 36.997,
+   "end": 37.167,
+   "spk": "N"
+  },
+  {
+   "text": "Monkey",
+   "start": 37.167,
+   "end": 37.506,
+   "spk": "N"
+  },
+  {
+   "text": "Hollow.",
+   "start": 37.506,
+   "end": 37.888,
+   "spk": "N"
+  },
+  {
+   "text": "Alone.",
+   "start": 37.888,
+   "end": 38.228,
+   "spk": "N"
+  },
+  {
+   "text": "Tilly",
+   "start": 39.028,
+   "end": 39.29,
+   "spk": "N"
+  },
+  {
+   "text": "knew",
+   "start": 39.29,
+   "end": 39.515,
+   "spk": "N"
+  },
+  {
+   "text": "exactly",
+   "start": 39.515,
+   "end": 39.853,
+   "spk": "N"
+  },
+  {
+   "text": "what",
+   "start": 39.853,
+   "end": 40.078,
+   "spk": "N"
+  },
+  {
+   "text": "to",
+   "start": 40.078,
+   "end": 40.228,
+   "spk": "N"
+  },
+  {
+   "text": "do.",
+   "start": 40.228,
+   "end": 40.416,
+   "spk": "N"
+  },
+  {
+   "text": "Who",
+   "start": 42.416,
+   "end": 42.623,
+   "spk": "N"
+  },
+  {
+   "text": "was",
+   "start": 42.623,
+   "end": 42.829,
+   "spk": "N"
+  },
+  {
+   "text": "YOUR",
+   "start": 42.829,
+   "end": 43.078,
+   "spk": "N"
+  },
+  {
+   "text": "Mister",
+   "start": 43.078,
+   "end": 43.409,
+   "spk": "N"
+  },
+  {
+   "text": "Bobo?",
+   "start": 43.409,
+   "end": 43.698,
+   "spk": "N"
+  }
+ ],
+ "vo": {
+  "every": {
+   "file": "audio/every.wav",
+   "start": 0.05,
+   "dur": 2.339,
+   "spk": "N",
+   "scene": 1,
+   "text": "In Monkey Hollow, every baby monkey gets a hug."
+  },
+  "except": {
+   "file": "audio/except.wav",
+   "start": 2.989,
+   "dur": 1.599,
+   "spk": "N",
+   "scene": 2,
+   "text": "Every baby\u2026 except Tilly."
+  },
+  "mom": {
+   "file": "audio/mom.wav",
+   "start": 5.488,
+   "dur": 1.629,
+   "spk": "N",
+   "scene": 3,
+   "text": "Her mom left when she was two weeks old."
+  },
+  "bobo": {
+   "file": "audio/bobo.wav",
+   "start": 7.417,
+   "dur": 1.373,
+   "spk": "N",
+   "scene": 3,
+   "text": "All she had was Mister Bobo."
+  },
+  "tried": {
+   "file": "audio/tried.wav",
+   "start": 9.49,
+   "dur": 1.72,
+   "spk": "N",
+   "scene": 4,
+   "text": "Every day, she tried to join the others."
+  },
+  "night": {
+   "file": "audio/night.wav",
+   "start": 12.99,
+   "dur": 3.485,
+   "spk": "N",
+   "scene": 5,
+   "text": "And every night, she hugged Mister Bobo\u2026 and pretended he hugged back."
+  },
+  "grandpa": {
+   "file": "audio/grandpa.wav",
+   "start": 17.675,
+   "dur": 2.731,
+   "spk": "N",
+   "scene": 6,
+   "text": "Then one morning, old Grandpa Rufus sat down next to her."
+  },
+  "friend": {
+   "file": "audio/friend.wav",
+   "start": 20.906,
+   "dur": 3.279,
+   "spk": "G",
+   "scene": 7,
+   "text": "That's a fine friend you've got there."
+  },
+  "name": {
+   "file": "audio/name.wav",
+   "start": 24.585,
+   "dur": 1.296,
+   "spk": "T",
+   "scene": 7,
+   "text": "He's\u2026 Mister Bobo."
+  },
+  "stayed": {
+   "file": "audio/stayed.wav",
+   "start": 26.582,
+   "dur": 1.569,
+   "spk": "N",
+   "scene": 8,
+   "text": "He didn't say much. He just stayed."
+  },
+  "again": {
+   "file": "audio/again.wav",
+   "start": 28.851,
+   "dur": 2.354,
+   "spk": "N",
+   "scene": 9,
+   "text": "The next day, he stayed again. And the day after that."
+  },
+  "alone": {
+   "file": "audio/alone.wav",
+   "start": 32.151,
+   "dur": 1.961,
+   "spk": "N",
+   "scene": 10,
+   "text": "Until one day, Tilly wasn't alone anymore."
+  },
+  "years": {
+   "file": "audio/years.wav",
+   "start": 35.512,
+   "dur": 2.716,
+   "spk": "N",
+   "scene": 11,
+   "text": "Years later, a new baby came to Monkey Hollow. Alone."
+  },
+  "knew": {
+   "file": "audio/knew.wav",
+   "start": 39.028,
+   "dur": 1.388,
+   "spk": "N",
+   "scene": 12,
+   "text": "Tilly knew exactly what to do."
+  },
+  "you": {
+   "file": "audio/you.wav",
+   "start": 42.416,
+   "dur": 1.282,
+   "spk": "N",
+   "scene": 13,
+   "text": "Who was YOUR Mister Bobo?"
+  }
+ },
+ "duration": 46.298
+}
