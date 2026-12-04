@@ -17,6 +17,12 @@ description: "Makes rain in the user's three.js videos look REAL instead of thin
 4. **Splashes** `splashes({ area: {x0,x1,y,z0,z1}, count })` on the outside sill and puddles.
 5. Camera close enough that the window is ~1/3 of the frame width (sleep2: camera (−1.15, 1.42, 3.1)).
 
+## Rain SOUND — `video-studio/shared/rain_synth.py` (2026-12-04)
+- User: the rain "sounded overdone/artificial". Cause: the low "body" in clean_ambience.py was smooth filtered noise = TV hiss. Real rain is GRAINY: thousands of single drops.
+- Physics (NASA rain acoustics, Minnaert): each drop on water = impact click + a bubble tone (damped sine, small bubble = high pitch, pitch rises slightly). Indoors behind glass: mid/high taps rounded by the glazing (LP ~5–6 kHz), single clear ticks on the window, a distant wash, slow gust swells.
+- rain_synth.py layers: wash (2–4k micro-impacts/s × short noise grains, LP 5.5k) · window ticks (65/s, 2.5–6 kHz, 1–3 ms) · puddle plinks (13/s Minnaert chirps 1.2–4 kHz) · eave drips (~1/s, 500–1100 Hz) · gusts (23/41/67 s swells) · small cabin reverb. Loop-safe (6 s cross-fade). 60 s render ≈ 10 s.
+- Spectrum check (60 s): 100–500 Hz ≈ 500–2000 Hz ≥ 2–5 kHz, > 5 kHz −20 dB (indoor, warm). Let the user choose by ear: pure synth vs synth + a little of a real recording (HP 2.5 kHz).
+
 ## Compression (delivery ≤ 400 MiB for 1.5 h = ~600 kbit/s total)
 - Thousands of 1-px streaks that move every frame are the WORST case for video codecs: at 470 kbit/s H.264 (and even 560 kbit/s HEVC) the rain vanished into mush (sleep2 v1: 1400 + 1800 + 1500 streaks).
 - Fix that also looks MORE real: fewer, longer, clearer streaks that only shine near the lamp (near 800 / mid 700 / far 400, base 0.015–0.03, lightR 3–4). Unlit rain was invisible in the dark anyway.
