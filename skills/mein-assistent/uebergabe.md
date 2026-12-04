@@ -226,3 +226,8 @@
 - Musik v2: Weihnachts-Piano von atlasaudio (Pixabay #636516, vom Nutzer geschickt) → music_xmas.wav = Xmas-Piano 2× + Dreaming of Sun 1× (je 4 s Fade-in, 7 s Fade-out, 8 s Pause). Mix AMB_VOL 0.8, MUSIC_VOL 1.0, −24,3 LUFS, Naht 1,55.
 - Geliefert 2026-12-04: out/Cozy_Nights_Ambience_Video3_Rainy_Christmas_Eve_v2.mp4 (384 MiB) + 3 Cover im Chat; im Drive „Video 3 v2 – Cover A/B/C“ + „Video 3 v2 – Titel & Beschreibung“ (neuer Musik-Credit). Text auch in video-studio/episodes/sleep3/beschreibung.md.
 - 2026-12-04 v3 (Nutzer: „Musik leiser, damit der Regen besser raussticht“): nur neu zusammengebaut, Bild gleich. Mix AMB_VOL 1.0 (vorher 0.8), MUSIC_VOL 0.55 (vorher 1.0) → Musik ca. 7 dB leiser im Verhältnis zum Regen, −24,2 LUFS. Datei out/Cozy_Nights_Ambience_Video3_Rainy_Christmas_Eve_v3.mp4 + Hörprobe im Chat.
+## 2026-12-04 — chad1: Schwarz-Weiß-„Gigachad“-Edit nachgebaut (stumm)
+- Nutzer schickte einen 8-s-Edit (fotorealistische S/W-Bilder eines Muskel-Bart-Manns, harte Schnitte auf den Beat, Wisch-Blur, Blitze, ab 6,2 s rosa getönt) und wollte ihn 1:1 „genauso gut“. Claude: echter Foto-Look nur mit KI-Bildern (Credits) → Nutzer wählte **kostenlos 3D-Stil**.
+- NEU shared/chad_kit.js: eigener Bodybuilder aus Marching-Cubes-Metaballs (glatte Haut, Brust/Sixpack/V-Form, Bart/Haare als eigene Hüllen). Schnittliste per Szenen-Erkennung (16 Schnitte), Edit mit CSS-S/W, rosa Duoton, Blitzen, Bewegungsunschärfe. Lektionen in creature-craft.
+- Ehrliche Grenze: Gesichter wirken wie Knete/Skulptur, nicht wie Foto. Angebot an den Nutzer: KI-Fotos-Version, wenn gewünscht.
+- FERTIG: chad1.mp4 (8 s, ohne Ton) + Beschreibung → Branch videos; chad1_sync_check.mp4 (mit Original-Ton) nur an den Nutzer.

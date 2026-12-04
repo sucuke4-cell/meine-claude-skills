@@ -91,3 +91,9 @@ What makes it read as a HARE (not a rabbit, not a chocolate Easter bunny) — le
 - Close-ups of pets: do NOT use frameOn on a tiny face (it pads the box to ~1 m → the pet comes out small in a wide shot). Use an explicit camera on `pet.userData.mouthP()` (pets1 `petCam`: distance ≈ 2.4–2.6 × pet scale, look a bit above the lips).
 - Dark-coated dogs at night: coat ≥ 0x6a5a52 or they turn into a black hole next to bright snow.
 - Snow characters at night: emissive on snow ≥ 0.15 + bloom 0.45 + the camera fill light = glowing white blobs. Keep snow emissive ≈ 0.06 and night bloom ≈ 0.32 (snow1 lesson).
+
+## Smooth sculpted humans with MARCHING CUBES (chad1, 2026-12-04) — `shared/chad_kit.js`
+- Separate spheres per muscle look like a lumpy action figure. `MarchingCubes` metaballs melt them into one skin: torso with pecs, abs, lats and V-taper reads well even close up.
+- Tuning that worked: isolation 80, subtract 70 (three's default 12 blends ~2.8 r → one sausage); limbs = many balls along a line, spacing ≈ 0.45 r (single balls = beads); a separate finer volume for the head (res 72, half 0.17 m); eye sockets/mouth = negative balls.
+- Limits: faces stay "clay/sculpture" — fine for stylised edits, NOT photoreal. For a real photo look (e.g. B&W "gigachad" edits) the user must choose AI images (credits) — ask, don't promise.
+- Portrait framing: the visible WIDTH is 9/16 of the height → a face close-up needs ≈ 1.1 m at fov 30 (0.6 m showed only the nose). Lights in this rig: SpotLight intensities ≈ 5–9 (50–90 blew everything out).
