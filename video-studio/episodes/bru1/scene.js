@@ -81,7 +81,7 @@ window.renderAt = function (t) {
   put(curly, 0.85, -1.15, -0.15); poseBlock(curly, { headY: -0.25 + Math.sin(t * 0.7) * 0.05, headX: 0.05, armLz: 0.1, armRz: -0.1 });
   setBlockFace(curly, t < 4 ? 'flat' : t < 12.8 ? 'sideeye' : 'grin');
   // cap girl: walks in from the left 5.3–6.6, looks around, looks at him, then pulls the cap down laughing (11.6 →)
-  const walk = sm(5.3, 6.6, t); capGirl.visible = t > 5.2; put(capGirl, -2.2 + walk * 1.25, -0.85, 0.5 - walk * 0.3);
+  const walk = sm(5.3, 6.6, t); capGirl.visible = t > 5.2; put(capGirl, -2.0 + walk * 1.42, -0.7, 0.5 - walk * 0.25);
   const cover = sm(11.4, 12.0, t);
   poseBlock(capGirl, { legL: walk < 1 ? Math.sin(t * 8) * 0.4 : 0, legR: walk < 1 ? -Math.sin(t * 8) * 0.4 : 0, headY: t < 9.5 ? Math.sin(t * 1.4) * 0.5 : 0.35 * (1 - cover), headX: cover * 0.45,
     armRx: -2.3 * cover, elbowRx: -1.2 * cover, armRz: 0.25 * cover, armLz: 0.1 });
