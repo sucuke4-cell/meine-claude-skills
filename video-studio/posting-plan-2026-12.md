@@ -30,3 +30,13 @@ Schon gepostete Videos einfach streichen, die anderen rücken nach.
 - KI-Label einschalten. Kommentar anpinnen. In der ersten Stunde auf Kommentare antworten.
 - Am Laptop auf tiktok.com bis zu 10 Tage im Voraus planen.
 - Nach 2 Wochen in TikTok Studio → Analysen → Follower prüfen, wann deine Follower aktiv sind, und die Uhrzeiten anpassen.
+
+## Update 2026-12-04 (Nutzer: alles schon gepostet außer chad2 + den 4 Weihnachts-Storys)
+| Tag | Datum | Uhrzeit | Video |
+|---|---|---|---|
+| Fr | 04.12. | 18:00 | chad2 (🔊 TikTok-Sound ab 0:00) |
+| Di | 08.12. | 18:30 | thoughts1 |
+| Fr | 11.12. | 18:00 | snow1 🎄 |
+| Do | 17.12. | 18:30 | gifts1 🎄 |
+| Mi | 23.12. | 18:30 | pets1 🎄 |
+Lücken dazwischen: mit neuen Videos füllen (Vorschlag an den Nutzer offen).
