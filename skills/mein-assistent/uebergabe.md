@@ -255,3 +255,4 @@
 - 2026-12-04: **penguin1 FERTIG** → Branch videos + Chat.
 - 2026-12-04: **punch1 FERTIG** → Branch videos + Chat (Cover-Lektion: Gesicht nie unter den Titel-Zeilen — Still mit Gesicht in der Bildmitte wählen).
 - 2026-12-04: **kisscam1 FERTIG** → Branch videos + Chat.
+- 2026-12-04: **agent1 FERTIG** → Branch videos + Chat.
