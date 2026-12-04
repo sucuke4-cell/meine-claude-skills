@@ -45,3 +45,8 @@ Built 2026-12-02 for **spin1** (spin-bike dance meme the user sent: "mach das 1 
 - Hands at chest/face with long nails pointing up: upper arm slightly forward (armX ≈ −0.6 … −1.0) + elbow folded strongly (elbowX ≈ −1.9 … −2.35). armX −1.25 with elbow −1 left the forearm hanging and the nails pointing down.
 - Phone-selfie framing for two people shoulder to shoulder: camera ≈ 3.3 m away, low (chest height), looking up, fov ≈ 62 → the ceiling fills the top third like a real front-camera video; characters ≈ ±0.6 m apart.
 - Mouths: vocal band (300–3400 Hz) RMS of the reference at 30 fps (voice.json) → '~a/~e/~o' face shapes, only inside the lyric windows read from the TikTok captions.
+
+## "Give the viewer the hand" (cat1 v3, 2026-12-04)
+A paw/hand held out TO THE VIEWER = body stays square to the camera (no turn), `armRx ≈ −1.9` (forward AND up towards a camera that looks down),
+`armRz` slightly negative for the right arm (positive swung it out to the side), elbow straight, a small up-down shake (`sin(t·9)·0.08`).
+Check from the real camera: from above a forward arm is foreshortened — the open hand must face the lens.

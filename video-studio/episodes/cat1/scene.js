@@ -58,13 +58,14 @@ const OPEN = t => ({ armLx: -0.35, armLz: -1.25, elbowLz: -0.15, armRx: -0.45, a
 const WAVE = t => ({ armLx: -0.2, armLz: -2.25, elbowLz: -0.5 + Math.sin(t * 14) * 0.25, armRx: -0.7, armRz: -0.3, elbowRx: -1.3, headZ: 0.1 });
 // hunched forward, eyes up, screen-right paw over the mouth, the other paw low in front
 const THINK = t => ({ bodyX: 0.32, headX: -0.18 + Math.sin(t * 2.2) * 0.04, headY: Math.sin(t * 1.4) * 0.3, armRx: -1.25, armRz: -0.42, elbowRx: -2.05, elbowRz: -0.5, armLx: -0.55, armLz: 0.15, elbowLx: -0.9, elbowLz: 0.35 });
-// turns to the screen-left and swings the near arm far out and down
-const REACH = t => ({ bodyZ: 0.14, bodyX: 0.1, armLx: -0.55 - Math.sin(t * 2.5) * 0.15, armLz: -1.05, elbowLx: -0.1, armRx: -0.6, elbowRx: -1.6, armRz: 0.15, headY: -0.35, headZ: -0.1 });
+// (user 2026-12-04: "give the viewers the hand, not to the left") — faces the camera and holds the right paw out INTO the lens like a
+// handshake, with a small up-down shake; head looks up at the viewer
+const REACH = t => ({ bodyX: 0.18, armRx: -1.9 + Math.sin(t * 9) * 0.08, armRz: -0.25, elbowRx: 0, armLx: -0.3, armLz: 0.12, elbowLx: -0.6, headX: -0.18, headY: 0, headZ: 0.06 });
 window.renderAt = function (t) {
   const w = phases(t, [[0, 0.37, 'clap'], [0.37, 0.8, 'open'], [0.8, 1.3, 'clap'], [1.3, 1.6, 'open'], [1.6, 2.05, 'clap'], [2.05, 2.4, 'wave'], [2.4, 4.95, 'think'], [4.95, 9, 'reach']], 0.08);
   const p = mixPose(w, { clap: CLAP(t), open: OPEN(t), wave: WAVE(t), think: THINK(t), reach: REACH(t) });
   const bob = Math.sin(t * 7) * 0.02 * (t < 2.4 ? 1 : 0.4);
-  cat.position.set(0, bob - (1 - LEG) * 2.0 * 0.36, 0); cat.rotation.set(0, -sm(4.95, 5.6, t) * 0.85, 0); poseBlock(cat, { ...p, bodyX: -0.05 + (p.bodyX || 0), legL: -0.25, legR: -0.25 });
+  cat.position.set(0, bob - (1 - LEG) * 2.0 * 0.36, 0); cat.rotation.set(0, 0, 0); poseBlock(cat, { ...p, bodyX: -0.05 + (p.bodyX || 0), legL: -0.25, legR: -0.25 });
   tailSeg.forEach((g2, i) => { g2.rotation.z = Math.sin(t * 2.6 - i * 0.6) * 0.18; g2.rotation.x = 0.12; });
   const thumbsK = 0, spread = (w.open || 0) + (w.wave || 0) + (w.reach || 0); for (const sd of ['L', 'R']) { const h = hands[sd]; h.thumb.rotation.z = (sd === 'L' ? 1 : -1) * (0.3 + thumbsK * 2.6); h.fingers.forEach((f, i) => { f.scale.y = 1 - (w.think || 0) * 0.3; f.rotation.z = (i - 1.5) * 0.22 * spread; }); }
   const grin = t < 2.38; L.group.visible = grin; L.set(0.62 + Math.abs(Math.sin(t * 6)) * 0.06, 0.9, 1);
