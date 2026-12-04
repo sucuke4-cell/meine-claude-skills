@@ -61,8 +61,8 @@ const mic = new THREE.Group(); { const steel = M(0x2a2a2e, { metalness: 0.7, rou
 mic.position.set(0.2, 1.4, 0.45); mic.rotation.x = -0.35; scene.add(mic);
 // ---------- layout overlays: black bars + caption box ----------
 const ov = document.createElement('div'); ov.style.cssText = 'position:absolute;inset:0;pointer-events:none';
-ov.innerHTML = `<div style="position:absolute;left:0;right:0;top:0;height:390px;background:#000"></div><div style="position:absolute;left:0;right:0;bottom:0;height:330px;background:#000"></div>
-<div style="position:absolute;top:315px;left:112px;right:112px;height:150px;background:#fff;border-radius:22px;display:flex;align-items:center;justify-content:center;font:92px Georgia,'Times New Roman',serif;color:#111;letter-spacing:1px">ay bru&nbsp;😭😭😭</div>`;
+ov.innerHTML = `<div style="position:absolute;left:0;right:0;top:0;height:390px;background:#000"></div><div style="position:absolute;left:0;right:0;bottom:0;height:330px;background:#000"></div>`;   // caption box "ay bru 😭😭😭" removed on request (user 2026-12-05: looked bad)
+
 document.body.appendChild(ov);
 const talking = t => (t > 1.1 && t < 5.7) || (t > 9.6 && t < 15.7);
 const put = (a, x, z, ry = 0) => { a.position.set(x, 0, z); a.rotation.set(0, ry, 0); };
