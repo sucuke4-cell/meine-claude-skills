@@ -339,3 +339,6 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 ## 2026-12-02 — Deutsche Stimme für deutsche Videos
 - Erzähler = Chatterbox-Multilingual-Klon unserer Erzählerstimme (voices/narrator_ref.wav, exaggeration 0.5, cfg 0.5), Figuren = Piper-Stimmen. Kurze Erzählerzeilen halluzinieren → Zeilen verlängern, 2–3 Seeds rendern, mit faster-whisper (de) die beste wählen.
 - Kreis-/Gruppen-Nahaufnahmen: clearView() aus frame_kit.js blendet Figuren aus, die zwischen Kamera und Gesicht stehen.
+
+## 2026-12-04 — Themen-Videos (Weihnachten usw.) brauchen VIEL Deko
+- Ein Baum + Geschenke + Strümpfe reichte der Nutzerin nicht. Regel: bei Themen-Videos das Thema in JEDE Bildzone bringen (Decke: Lichterketten, Fenster: Kerzen/Laternen, Wand/Kamin: Kranz, Vordergrund: Adventskranz/Kakao/Plätzchen, Story-Anker: Katze mit Mütze). Steht jetzt in sleep-loop-studio.

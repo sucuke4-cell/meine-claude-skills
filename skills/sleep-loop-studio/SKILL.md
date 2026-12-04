@@ -21,6 +21,7 @@ Make 2–3 variants and pick the best. Niche scene ideas: rain+fireplace attic/c
 - Episode folder `episodes/sleep_<name>/`; landscape: `setupStage(TL, { W: 1920, H: 1080, vibrance: 0.15 })`, own `index.html` with `body { width: 1920px; height: 1080px }`, render with `LANDSCAPE=1 node shared/render.mjs episodes/sleep_<name> 30`.
 - Build the room with skills **interiors** (room_kit, furniture), **fine-details** (wood, fabric, textures), **threejs-lighting** (firelight point light + cold window fill), **mood-skies** (night/rain sky behind the window), **creature-craft** (sleeping cat: `beast({kind:'cat'})` loaf pose), **cinematic-lens** (light grain, soft DOF on the foreground).
 - No camera moves, no cuts, no captions, no badge, no sticker.
+- **Theme videos (Christmas, Halloween, autumn …): put the theme into EVERY zone of the frame** — ceiling (fairy lights under the beams, each bulb twinkling with `pwave(t, n, off)`), window (candles, lanterns, a plant on the sill), wall/fireplace (wreath with bow, stockings), foreground table (advent wreath, cocoa with steam, cookies), story anchor dressed up (cat with Santa hat). sleep3 v1 had only tree + presents + stockings → user: "da fehlt noch die Weihnachtsstimmung, da muss viel mehr rein" (2026-12-04). Code: sleep3/scene.js `fairyLine()`, `candle2()`.
 
 ## Generation 2 — the live loop (seamless)
 - Camera **locked**. Only micro elements move: raindrops sliding down the glass, fire flicker, steam from the mug, a breathing cat, a candle, slow fog outside.

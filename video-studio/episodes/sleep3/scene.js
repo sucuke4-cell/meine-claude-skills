@@ -106,7 +106,51 @@ const treeGlow = new THREE.PointLight(0xffc070, 2.2, 4, 1.5); treeGlow.position.
 { const mx = RW - 0.72, mz = -0.9; const knit = [0xb82020, 0x2a6a3a, 0xb82020];
   for (let i = 0; i < 3; i++) { const st = new THREE.Group(); box(0.05, 0.32, 0.16, M(knit[i], { roughness: 1 }), 0, -0.16, 0, st); box(0.05, 0.1, 0.24, M(knit[i], { roughness: 1 }), 0, -0.33, 0.05, st); box(0.06, 0.08, 0.18, M(0xf4f0e8, { roughness: 1 }), 0, 0, 0, st); st.position.set(mx, 1.5, mz + (i - 1) * 0.42); scene.add(st); }
   for (let i = 0; i < 14; i++) { const gb = new THREE.Mesh(new THREE.SphereGeometry(0.06, 8, 6), M(0x1e5a32, { roughness: 1 })); gb.position.set(mx + 0.05, 1.6 - Math.sin(i / 13 * Math.PI) * 0.1, mz - 0.85 + i * 0.13); scene.add(gb); } }
-const moodNight = { key: 0x8aa0c8, keyI: 0.45, fill: 0x3a4a6a, fillI: 0.22, rim: 0x9ab0d8, rimI: 0.7, hemiSky: 0x3a4658, hemiGround: 0x1a120c, hemiI: 0.32, edge: 0x9ab0d8, edgeI: 0.3 };
+// ---------- MORE CHRISTMAS (user 2026-12-04: "da fehlt noch die Weihnachtsstimmung, da muss viel mehr rein") ----------
+// fairy lights: warm bulbs hanging in a sag between two points, each twinkles loop-safe (pwave, integer cycles)
+const fairy = []; const fr = rng(41);
+function fairyLine(A, B, n, sag = 0.12, cols = [0xffd890, 0xffc070, 0xfff0c0]) { for (let i = 0; i <= n; i++) { const k = i / n; const p = A.clone().lerp(B, k); p.y -= Math.sin(k * Math.PI) * sag;
+    const c = new THREE.Color(cols[i % cols.length]); const m = new THREE.Mesh(new THREE.SphereGeometry(0.014, 8, 6), new THREE.MeshBasicMaterial({ color: c.clone() })); m.position.copy(p); scene.add(m); fairy.push({ m, c, n: 1 + Math.floor(fr() * 3), off: fr() }); }
+  const wire = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(Array.from({ length: 9 }, (_, i) => { const k = i / 8; const p = A.clone().lerp(B, k); p.y -= Math.sin(k * Math.PI) * sag; return p; })), 24, 0.003, 4), M(0x1a2a18)); scene.add(wire); }
+for (let i = 0; i < 4; i++) { const z = BZ + 0.6 + i * 1.3; fairyLine(V(-RW + 0.2, H - 0.2, z), V(RW - 0.2, H - 0.2, z), 46, 0.22); }                 // under the ceiling beams
+fairyLine(V(WX0 - 0.1, WY1 + 0.12, BZ + 0.08), V(WX1 + 0.1, WY1 + 0.12, BZ + 0.08), 30, 0.1);                                                      // over the window
+for (const [x0, x1] of [[WX0 - 0.1, WX0 - 0.1], [WX1 + 0.1, WX1 + 0.1]]) fairyLine(V(x0, WY1 + 0.1, BZ + 0.08), V(x1, WY0 - 0.05, BZ + 0.08), 18, 0.0);
+fairyLine(V(RW - 0.66, 1.62, -1.75), V(RW - 0.66, 1.62, -0.05), 22, 0.08, [0xffd890, 0xff8a6a, 0x9ad0ff, 0xfff0c0]);                                // mantel garland
+fairyLine(V(-RW + 0.25, 2.28, -2.4), V(-RW + 0.25, 2.28, -1.2), 14, 0.05);                                                                          // bookshelf top
+const fairyGlow = new THREE.PointLight(0xffd8a0, 1.0, 6, 1.6); fairyGlow.position.set(0, H - 0.4, -0.5); scene.add(fairyGlow);
+// wreath with a red bow on the chimney breast
+{ const wr = new THREE.Group(); const ring = new THREE.Mesh(new THREE.TorusGeometry(0.28, 0.08, 10, 30), M(0x1e5a32, { roughness: 1 })); wr.add(ring);
+  const rb2 = rng(5); for (let i = 0; i < 12; i++) { const a2 = i / 12 * 6.283; const b = new THREE.Mesh(new THREE.SphereGeometry(0.03, 8, 6), M(i % 3 ? 0xc82a2a : 0xd8a830, { roughness: 0.3, metalness: 0.4 })); b.position.set(Math.cos(a2) * 0.28, Math.sin(a2) * 0.28, 0.07); wr.add(b); }
+  const red = M(0xc81e2a, { roughness: 0.5 }); for (const s2 of [-1, 1]) { const l = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.1, 0.03), red); l.position.set(s2 * 0.09, -0.3, 0.09); l.rotation.z = s2 * 0.4; wr.add(l); const t2 = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.2, 0.02), red); t2.position.set(s2 * 0.05, -0.43, 0.08); t2.rotation.z = s2 * 0.25; wr.add(t2); }
+  wr.position.set(RW - 0.6, 2.15, -0.9); wr.rotation.y = -Math.PI / 2; scene.add(wr); }
+// candles + lanterns on the window sill (flickering, loop-safe)
+const flameTex2 = tex(32, 64, (g) => { const gr = g.createRadialGradient(16, 44, 1, 16, 36, 28); gr.addColorStop(0, 'rgba(255,255,230,1)'); gr.addColorStop(0.4, 'rgba(255,200,90,.9)'); gr.addColorStop(1, 'rgba(255,120,20,0)'); g.fillStyle = gr; g.beginPath(); g.ellipse(16, 36, 10, 26, 0, 0, 7); g.fill(); });
+const candles = []; function candle2(x, y, z, h, lantern) { const c = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.038, h, 14), M(0xf2e8d4, { roughness: 0.6 })); c.position.set(x, y + h / 2, z); scene.add(c);
+  const f = new THREE.Sprite(new THREE.SpriteMaterial({ map: flameTex2, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false })); f.position.set(x, y + h + 0.04, z); f.scale.set(0.035, 0.08, 1); scene.add(f);
+  const L = new THREE.PointLight(0xffb060, 0.6, 2.5, 1.8); L.position.set(x, y + h + 0.06, z); scene.add(L);
+  if (lantern) { const fr2 = M(0x2a2a2a, { metalness: 0.6, roughness: 0.4 }); for (const dx of [-1, 1]) for (const dz of [-1, 1]) box(0.012, h + 0.14, 0.012, fr2, x + dx * 0.07, y + (h + 0.14) / 2, z + dz * 0.07); box(0.17, 0.02, 0.17, fr2, x, y + h + 0.15, z); box(0.17, 0.02, 0.17, fr2, x, y + 0.01, z);
+    const gl = new THREE.Mesh(new THREE.BoxGeometry(0.14, h + 0.12, 0.14), new THREE.MeshStandardMaterial({ color: 0xfff0d0, transparent: true, opacity: 0.15, roughness: 0.1 })); gl.position.set(x, y + (h + 0.14) / 2, z); scene.add(gl); }
+  candles.push({ f, L, seed: candles.length * 7 + 3 }); }
+const sillY = WY0 - 0.11, sillZ = BZ + 0.16; candle2(WX0 + 0.25, sillY, sillZ, 0.16, true); candle2(WX0 + 0.55, sillY, sillZ, 0.1, false); candle2(WX1 - 0.25, sillY, sillZ, 0.2, true); candle2(WX1 - 0.5, sillY, sillZ, 0.12, false);
+// poinsettia (red Christmas star plant) on the sill middle
+{ const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.07, 0.12, 14), M(0xc8a030, { metalness: 0.5, roughness: 0.3 })); const px = (WX0 + WX1) / 2; pot.position.set(px, sillY + 0.06, sillZ); scene.add(pot);
+  for (let i = 0; i < 14; i++) { const a2 = i / 14 * 6.283 + (i % 2) * 0.2; const leaf = new THREE.Mesh(new THREE.SphereGeometry(0.05, 8, 6), M(i < 10 ? 0xc0141e : 0x1e5a2a, { roughness: 0.7 })); leaf.scale.set(1.8, 0.25, 0.7); leaf.position.set(px + Math.cos(a2) * 0.08, sillY + 0.16 + (i % 3) * 0.015, sillZ + Math.sin(a2) * 0.08); leaf.rotation.y = -a2; scene.add(leaf); } }
+// coffee table: advent wreath (4 lit candles), cookies, mug of cocoa with steam
+{ const tbl = new THREE.Group(); const wood2 = M(0x5a3820, { roughness: 0.6 }); box(0.9, 0.05, 0.55, wood2, 0, 0.42, 0, tbl); for (const [dx, dz] of [[-0.38, -0.22], [0.38, -0.22], [-0.38, 0.22], [0.38, 0.22]]) box(0.05, 0.42, 0.05, wood2, dx, 0.21, dz, tbl);
+  tbl.position.set(-1.15, 0, 0.35); tbl.rotation.y = 0.25; scene.add(tbl); }
+{ const cx = -1.3, cz = 0.3, ty = 0.445; const ring = new THREE.Mesh(new THREE.TorusGeometry(0.17, 0.05, 8, 24), M(0x1e5a32, { roughness: 1 })); ring.rotation.x = Math.PI / 2; ring.position.set(cx, ty + 0.03, cz); scene.add(ring);
+  for (let i = 0; i < 4; i++) { const a2 = i / 4 * 6.283 + 0.4; candle2(cx + Math.cos(a2) * 0.17, ty + 0.03, cz + Math.sin(a2) * 0.17, 0.12 + (3 - i) * 0.02, false); candles[candles.length - 1].f.scale.multiplyScalar(0.8); }
+  const plate = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.1, 0.015, 20), M(0xf4f0e8)); plate.position.set(-0.85, ty + 0.01, 0.42); scene.add(plate);
+  for (let i = 0; i < 5; i++) { const ck = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.012, 12), M(0xb87a3a)); ck.position.set(-0.85 + Math.cos(i * 1.3) * 0.05, ty + 0.025 + i * 0.006, 0.42 + Math.sin(i * 1.3) * 0.05); scene.add(ck); }
+  const mug = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.04, 0.1, 16), M(0xc82a2a, { roughness: 0.4 })); mug.position.set(-0.95, ty + 0.05, 0.18); scene.add(mug); }
+const steamTex = tex(64, 64, (g) => { const gr = g.createRadialGradient(32, 32, 1, 32, 32, 30); gr.addColorStop(0, 'rgba(255,255,255,.5)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); });
+const steam = Array.from({ length: 6 }, () => { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: steamTex, transparent: true, depthWrite: false })); scene.add(sp); return sp; });
+// Santa hat for the sleeping cat
+{ const hat = new THREE.Group(); const cone = new THREE.Mesh(new THREE.ConeGeometry(0.17, 0.42, 16), M(0xc81e2a, { roughness: 0.8 })); cone.position.y = 0.21; cone.rotation.z = -0.35; hat.add(cone);
+  const brim = new THREE.Mesh(new THREE.TorusGeometry(0.16, 0.05, 8, 20), M(0xf6f2ea, { roughness: 1 })); brim.rotation.x = Math.PI / 2; hat.add(brim);
+  const pom = new THREE.Mesh(new THREE.SphereGeometry(0.06, 10, 8), M(0xf6f2ea, { roughness: 1 })); pom.position.set(0.17, 0.38, 0); hat.add(pom);
+  hat.position.set(0, 0.25, 0.0); hat.rotation.set(-0.2, 0, 0.25); dogHead.add(hat); }
+const moodNight = { key: 0x8aa0c8, keyI: 0.45, fill: 0x3a4a6a, fillI: 0.22, rim: 0x9ab0d8, rimI: 0.7, hemiSky: 0x4a4440, hemiGround: 0x22170c, hemiI: 0.36, edge: 0x9ab0d8, edgeI: 0.3 };
 const winL = new THREE.SpotLight(0x8aa4c8, 9, 12, 0.9, 0.8, 1.2); winL.position.set(0, 3.5, -5); winL.target.position.set(0, 0, 1); scene.add(winL, winL.target);
 
 camera.fov = 52; camera.near = 0.05; camera.updateProjectionMatrix();
@@ -114,6 +158,9 @@ window.renderAt = (t) => {
   const u = ph(t);
   [rainNear, rainMid, rainFar, sillOut, puddles].forEach(r => r.userData.update(u));
   lightsT.forEach(L => { const k = 0.55 + 0.45 * Math.max(0, pwave(t, L.n, L.off)); L.m.material.color.copy(L.col).multiplyScalar(0.4 + k * 1.4); }); treeGlow.intensity = 2.0 + 0.3 * pwave(t, 2);
+  fairy.forEach(F => { const k = 0.6 + 0.4 * pwave(t, F.n, F.off); F.m.material.color.copy(F.c).multiplyScalar(0.5 + k * 1.3); });
+  candles.forEach(c => { const fl = flicker(t, c.seed); c.f.scale.y = 0.08 * (0.85 + 0.2 * pnoise(t, c.seed + 2, 9, 2)) * (c.f.scale.x / 0.035); c.L.intensity = 0.6 * fl; });
+  steam.forEach((sp, i) => { const q = (ph(t) * 4 + i / 6) % 1; sp.position.set(-0.95 + Math.sin(q * 6 + i) * 0.03, 0.56 + q * 0.35, 0.18); sp.scale.setScalar(0.05 + q * 0.12); sp.material.opacity = Math.sin(q * Math.PI) * 0.35; });
   fireL.intensity = 9 * flicker(t, 3); ember.intensity = 2 * flicker(t, 8);
   flames.forEach(s => { const i = s.userData.i, n = pnoise(t, 10 + i, 5 + i, 3); const hgt = 0.42 + 0.14 * n + (i % 3 === 1 ? 0.14 : 0); s.position.copy(fireBase).add(V(-0.02, hgt * 0.5, ((i % 5) - 2) * 0.085)); s.scale.set(0.26 + 0.06 * pnoise(t, 30 + i, 7, 2), hgt, 1); s.material.opacity = 0.75 + 0.25 * pnoise(t, 50 + i, 9, 2); });
   dog.userData.pose(0, { mode: 'lie', sleepy: 1, wag: 0 }); const br = breathe(t, 5);   // pose(0): pet_kit's own sin(t) idle is not loop-safe → breathing from loop_kit instead

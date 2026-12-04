@@ -218,3 +218,8 @@
 - Wohnzimmer (warmer Putz), Weihnachtsbaum mit funkelnden Lichtern (loop-sicher), Geschenke, Strümpfe + Girlande am Kamin, Block-Katze schläft auf dem Teppich, Regen + Laterne draußen (real-rain). Ton: rain_synth.py (seed 11) + „Dreaming of Sun“ (leberch) mit 8-s-Pausen.
 - Geliefert: Video (382 MiB) + 3 Cover im Chat; Cover + Titel/Beschreibung/Tags/Kommentar im Drive-Ordner. Playlist „Rain & Fireplace“.
 - Lektion: beim Ersetzen mehrzeiliger Ausdrücke (Textur über 2 Zeilen) die Folgezeile mit ersetzen; code_guard fand den Syntaxfehler.
+
+## 2026-12-04 — Video 3 v2: mehr Weihnachtsstimmung (Nutzerin: „da fehlt noch die Weihnachtsstimmung, da muss viel mehr rein“)
+- Neu in sleep3/scene.js: Lichterketten (4× unter den Deckenbalken, um das Fenster, Kaminsims, Bücherregal; jede Birne funkelt loop-sicher), Türkranz mit roter Schleife über dem Kamin, Kerzen + 2 Laternen auf dem Fensterbrett, Weihnachtsstern-Pflanze, Couchtisch mit Adventskranz (4 brennende Kerzen), Plätzchenteller, rote Tasse Kakao mit Dampf, Weihnachtsmütze für die Katze, wärmeres Licht.
+- Ton: rain_synth + leises Kaminknistern (fire_clean 0.4) im Bed, Musik wie v1.
+- Neue Cover a/b/c aus dem v2-Bild.
