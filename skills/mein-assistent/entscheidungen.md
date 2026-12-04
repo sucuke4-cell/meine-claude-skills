@@ -5,6 +5,9 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-04 – Schlaf-Kanal: Regen-Ton kommt ab jetzt aus rain_synth.py (selbst gebaut, physikalisch)**
+- Nutzer fand den bereinigten Pixabay-Regen „übertönt“; neuer, aus einzelnen Tropfen gebauter Regen: „wow, gefällt mir wirklich sehr“. Folge: Standard für alle Schlaf-Videos (Skill real-rain). Offen: nein.
+
 **2026-12-03 – Weihnachts-Batch: Bau-Freigabe ohne Zwischenstopp (Nutzer schläft)**
 - Nutzer: „du kannst ruhig anfangen mit alles zu erstellen also bis in paar stunden“. Claude baut alle 4 nacheinander, prüft Kontrollbilder selbst, liefert jedes Video in Branch videos + Chat.
 - Claude-Entscheidungen: Musik nur aus video-studio/music (Comedy / Dreaming of Sun / Kamin-Klavier; kein echter Weihnachts-Track vorhanden), kleine Tiere bleiben Block-Stil (mit Menschenlippen), Schneemänner eigener Bausatz (snow_kit). Offen: ja (Feedback).
