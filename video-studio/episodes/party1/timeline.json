@@ -1,0 +1,885 @@
+{
+ "scenes": [
+  {
+   "id": 1,
+   "start": 0.0,
+   "end": 3.277
+  },
+  {
+   "id": 2,
+   "start": 3.277,
+   "end": 7.365
+  },
+  {
+   "id": 3,
+   "start": 7.365,
+   "end": 10.446
+  },
+  {
+   "id": 4,
+   "start": 10.446,
+   "end": 14.893
+  },
+  {
+   "id": 5,
+   "start": 14.893,
+   "end": 18.179
+  },
+  {
+   "id": 6,
+   "start": 18.179,
+   "end": 22.038
+  },
+  {
+   "id": 7,
+   "start": 22.038,
+   "end": 28.406
+  },
+  {
+   "id": 8,
+   "start": 28.406,
+   "end": 32.3
+  },
+  {
+   "id": 9,
+   "start": 32.3,
+   "end": 36.347
+  },
+  {
+   "id": 10,
+   "start": 36.347,
+   "end": 38.819
+  },
+  {
+   "id": 11,
+   "start": 38.819,
+   "end": 44.292
+  },
+  {
+   "id": 12,
+   "start": 44.292,
+   "end": 48.25
+  }
+ ],
+ "captions": [
+  {
+   "text": "In",
+   "start": 0.05,
+   "end": 0.21,
+   "spk": "N"
+  },
+  {
+   "text": "Glowmont,",
+   "start": 0.21,
+   "end": 0.651,
+   "spk": "N"
+  },
+  {
+   "text": "everybody",
+   "start": 0.651,
+   "end": 1.092,
+   "spk": "N"
+  },
+  {
+   "text": "goes",
+   "start": 1.092,
+   "end": 1.333,
+   "spk": "N"
+  },
+  {
+   "text": "out",
+   "start": 1.333,
+   "end": 1.534,
+   "spk": "N"
+  },
+  {
+   "text": "partying.",
+   "start": 1.534,
+   "end": 1.975,
+   "spk": "N"
+  },
+  {
+   "text": "Every.",
+   "start": 1.975,
+   "end": 2.295,
+   "spk": "N"
+  },
+  {
+   "text": "Single.",
+   "start": 2.295,
+   "end": 2.656,
+   "spk": "N"
+  },
+  {
+   "text": "Night.",
+   "start": 2.656,
+   "end": 2.977,
+   "spk": "N"
+  },
+  {
+   "text": "Grandma",
+   "start": 3.377,
+   "end": 3.758,
+   "spk": "N"
+  },
+  {
+   "text": "parties.",
+   "start": 3.758,
+   "end": 4.181,
+   "spk": "N"
+  },
+  {
+   "text": "The",
+   "start": 4.181,
+   "end": 4.393,
+   "spk": "N"
+  },
+  {
+   "text": "mayor",
+   "start": 4.393,
+   "end": 4.689,
+   "spk": "N"
+  },
+  {
+   "text": "parties.",
+   "start": 4.689,
+   "end": 5.112,
+   "spk": "N"
+  },
+  {
+   "text": "Even",
+   "start": 5.362,
+   "end": 5.61,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 5.61,
+   "end": 5.816,
+   "spk": "N"
+  },
+  {
+   "text": "police",
+   "start": 5.816,
+   "end": 6.146,
+   "spk": "N"
+  },
+  {
+   "text": "dog",
+   "start": 6.146,
+   "end": 6.352,
+   "spk": "N"
+  },
+  {
+   "text": "parties.",
+   "start": 6.352,
+   "end": 6.765,
+   "spk": "N"
+  },
+  {
+   "text": "Everybody\u2026",
+   "start": 7.465,
+   "end": 8.034,
+   "spk": "N"
+  },
+  {
+   "text": "except",
+   "start": 8.034,
+   "end": 8.413,
+   "spk": "N"
+  },
+  {
+   "text": "Benny.",
+   "start": 8.413,
+   "end": 8.793,
+   "spk": "N"
+  },
+  {
+   "text": "Huss.",
+   "start": 9.093,
+   "end": 9.41,
+   "spk": "B"
+  },
+  {
+   "text": "Huss.",
+   "start": 9.41,
+   "end": 9.728,
+   "spk": "B"
+  },
+  {
+   "text": "Huss.",
+   "start": 9.728,
+   "end": 10.046,
+   "spk": "B"
+  },
+  {
+   "text": "In",
+   "start": 10.546,
+   "end": 10.711,
+   "spk": "B"
+  },
+  {
+   "text": "this",
+   "start": 10.711,
+   "end": 10.958,
+   "spk": "B"
+  },
+  {
+   "text": "town,",
+   "start": 10.958,
+   "end": 11.246,
+   "spk": "B"
+  },
+  {
+   "text": "everybody",
+   "start": 11.246,
+   "end": 11.699,
+   "spk": "B"
+  },
+  {
+   "text": "goes",
+   "start": 11.699,
+   "end": 11.946,
+   "spk": "B"
+  },
+  {
+   "text": "out",
+   "start": 11.946,
+   "end": 12.152,
+   "spk": "B"
+  },
+  {
+   "text": "partying\u2026",
+   "start": 12.152,
+   "end": 12.605,
+   "spk": "B"
+  },
+  {
+   "text": "except",
+   "start": 12.605,
+   "end": 12.935,
+   "spk": "B"
+  },
+  {
+   "text": "me.",
+   "start": 12.935,
+   "end": 13.14,
+   "spk": "B"
+  },
+  {
+   "text": "Huss.",
+   "start": 13.441,
+   "end": 13.758,
+   "spk": "B"
+  },
+  {
+   "text": "Huss.",
+   "start": 13.758,
+   "end": 14.076,
+   "spk": "B"
+  },
+  {
+   "text": "Huss.",
+   "start": 14.076,
+   "end": 14.393,
+   "spk": "B"
+  },
+  {
+   "text": "Bro!",
+   "start": 14.993,
+   "end": 15.18,
+   "spk": "T"
+  },
+  {
+   "text": "Come",
+   "start": 15.18,
+   "end": 15.366,
+   "spk": "T"
+  },
+  {
+   "text": "out!",
+   "start": 15.366,
+   "end": 15.553,
+   "spk": "T"
+  },
+  {
+   "text": "It's",
+   "start": 15.553,
+   "end": 15.739,
+   "spk": "T"
+  },
+  {
+   "text": "foam",
+   "start": 15.739,
+   "end": 15.925,
+   "spk": "T"
+  },
+  {
+   "text": "night!",
+   "start": 15.925,
+   "end": 16.174,
+   "spk": "T"
+  },
+  {
+   "text": "Can't.",
+   "start": 16.474,
+   "end": 16.766,
+   "spk": "B"
+  },
+  {
+   "text": "Practice.",
+   "start": 16.766,
+   "end": 17.168,
+   "spk": "B"
+  },
+  {
+   "text": "Huss,",
+   "start": 17.168,
+   "end": 17.423,
+   "spk": "B"
+  },
+  {
+   "text": "huss.",
+   "start": 17.423,
+   "end": 17.679,
+   "spk": "B"
+  },
+  {
+   "text": "Three",
+   "start": 18.279,
+   "end": 18.541,
+   "spk": "N"
+  },
+  {
+   "text": "hundred",
+   "start": 18.541,
+   "end": 18.878,
+   "spk": "N"
+  },
+  {
+   "text": "nights.",
+   "start": 18.878,
+   "end": 19.215,
+   "spk": "N"
+  },
+  {
+   "text": "Three",
+   "start": 19.215,
+   "end": 19.477,
+   "spk": "N"
+  },
+  {
+   "text": "hundred",
+   "start": 19.477,
+   "end": 19.815,
+   "spk": "N"
+  },
+  {
+   "text": "parties.",
+   "start": 19.815,
+   "end": 20.189,
+   "spk": "N"
+  },
+  {
+   "text": "Benny",
+   "start": 20.189,
+   "end": 20.451,
+   "spk": "N"
+  },
+  {
+   "text": "missed",
+   "start": 20.451,
+   "end": 20.751,
+   "spk": "N"
+  },
+  {
+   "text": "every",
+   "start": 20.751,
+   "end": 21.013,
+   "spk": "N"
+  },
+  {
+   "text": "single",
+   "start": 21.013,
+   "end": 21.313,
+   "spk": "N"
+  },
+  {
+   "text": "one.",
+   "start": 21.313,
+   "end": 21.538,
+   "spk": "N"
+  },
+  {
+   "text": "Then",
+   "start": 22.138,
+   "end": 22.375,
+   "spk": "N"
+  },
+  {
+   "text": "came",
+   "start": 22.375,
+   "end": 22.612,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 22.612,
+   "end": 22.81,
+   "spk": "N"
+  },
+  {
+   "text": "big",
+   "start": 22.81,
+   "end": 23.008,
+   "spk": "N"
+  },
+  {
+   "text": "game.",
+   "start": 23.008,
+   "end": 23.284,
+   "spk": "N"
+  },
+  {
+   "text": "Where's\u2026",
+   "start": 23.584,
+   "end": 24.478,
+   "spk": "C"
+  },
+  {
+   "text": "the\u2026",
+   "start": 24.478,
+   "end": 25.015,
+   "spk": "C"
+  },
+  {
+   "text": "ball\u2026",
+   "start": 25.015,
+   "end": 25.64,
+   "spk": "C"
+  },
+  {
+   "text": "The",
+   "start": 26.04,
+   "end": 26.224,
+   "spk": "N"
+  },
+  {
+   "text": "whole",
+   "start": 26.224,
+   "end": 26.482,
+   "spk": "N"
+  },
+  {
+   "text": "team",
+   "start": 26.482,
+   "end": 26.702,
+   "spk": "N"
+  },
+  {
+   "text": "had",
+   "start": 26.702,
+   "end": 26.886,
+   "spk": "N"
+  },
+  {
+   "text": "partied",
+   "start": 26.886,
+   "end": 27.217,
+   "spk": "N"
+  },
+  {
+   "text": "till",
+   "start": 27.217,
+   "end": 27.438,
+   "spk": "N"
+  },
+  {
+   "text": "sunrise.",
+   "start": 27.438,
+   "end": 27.806,
+   "spk": "N"
+  },
+  {
+   "text": "Glowmont,",
+   "start": 28.506,
+   "end": 29.137,
+   "spk": "R"
+  },
+  {
+   "text": "where",
+   "start": 29.137,
+   "end": 29.54,
+   "spk": "R"
+  },
+  {
+   "text": "are",
+   "start": 29.54,
+   "end": 29.827,
+   "spk": "R"
+  },
+  {
+   "text": "your",
+   "start": 29.827,
+   "end": 30.171,
+   "spk": "R"
+  },
+  {
+   "text": "players?",
+   "start": 30.171,
+   "end": 30.746,
+   "spk": "R"
+  },
+  {
+   "text": "Right",
+   "start": 31.046,
+   "end": 31.297,
+   "spk": "B"
+  },
+  {
+   "text": "here.",
+   "start": 31.297,
+   "end": 31.549,
+   "spk": "B"
+  },
+  {
+   "text": "Huss.",
+   "start": 31.549,
+   "end": 31.8,
+   "spk": "B"
+  },
+  {
+   "text": "Five",
+   "start": 32.5,
+   "end": 32.806,
+   "spk": "N"
+  },
+  {
+   "text": "against",
+   "start": 32.806,
+   "end": 33.265,
+   "spk": "N"
+  },
+  {
+   "text": "one.",
+   "start": 33.265,
+   "end": 33.571,
+   "spk": "N"
+  },
+  {
+   "text": "HUSS!",
+   "start": 33.971,
+   "end": 34.23,
+   "spk": "B"
+  },
+  {
+   "text": "HUSS!",
+   "start": 34.23,
+   "end": 34.489,
+   "spk": "B"
+  },
+  {
+   "text": "HUSS!",
+   "start": 34.489,
+   "end": 34.747,
+   "spk": "B"
+  },
+  {
+   "text": "Benny",
+   "start": 36.547,
+   "end": 36.904,
+   "spk": "N"
+  },
+  {
+   "text": "won.",
+   "start": 36.904,
+   "end": 37.21,
+   "spk": "N"
+  },
+  {
+   "text": "Alone.",
+   "start": 37.21,
+   "end": 37.619,
+   "spk": "N"
+  },
+  {
+   "text": "That",
+   "start": 39.019,
+   "end": 39.225,
+   "spk": "N"
+  },
+  {
+   "text": "night,",
+   "start": 39.225,
+   "end": 39.501,
+   "spk": "N"
+  },
+  {
+   "text": "for",
+   "start": 39.501,
+   "end": 39.673,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 39.673,
+   "end": 39.845,
+   "spk": "N"
+  },
+  {
+   "text": "first",
+   "start": 39.845,
+   "end": 40.087,
+   "spk": "N"
+  },
+  {
+   "text": "time",
+   "start": 40.087,
+   "end": 40.293,
+   "spk": "N"
+  },
+  {
+   "text": "ever,",
+   "start": 40.293,
+   "end": 40.535,
+   "spk": "N"
+  },
+  {
+   "text": "Benny",
+   "start": 40.535,
+   "end": 40.776,
+   "spk": "N"
+  },
+  {
+   "text": "went",
+   "start": 40.776,
+   "end": 40.982,
+   "spk": "N"
+  },
+  {
+   "text": "to",
+   "start": 40.982,
+   "end": 41.12,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 41.12,
+   "end": 41.293,
+   "spk": "N"
+  },
+  {
+   "text": "party.",
+   "start": 41.293,
+   "end": 41.568,
+   "spk": "N"
+  },
+  {
+   "text": "\u2026Seriously?",
+   "start": 42.568,
+   "end": 43.292,
+   "spk": "B"
+  },
+  {
+   "text": "Would",
+   "start": 44.492,
+   "end": 44.763,
+   "spk": "N"
+  },
+  {
+   "text": "YOU",
+   "start": 44.763,
+   "end": 44.957,
+   "spk": "N"
+  },
+  {
+   "text": "party\u2026",
+   "start": 44.957,
+   "end": 45.268,
+   "spk": "N"
+  },
+  {
+   "text": "or",
+   "start": 45.268,
+   "end": 45.423,
+   "spk": "N"
+  },
+  {
+   "text": "practise?",
+   "start": 45.423,
+   "end": 45.85,
+   "spk": "N"
+  }
+ ],
+ "vo": {
+  "every": {
+   "file": "audio/every.wav",
+   "start": 0.05,
+   "dur": 2.927,
+   "spk": "N",
+   "scene": 1,
+   "text": "In Glowmont, everybody goes out partying. Every. Single. Night."
+  },
+  "grandma": {
+   "file": "audio/grandma.wav",
+   "start": 3.377,
+   "dur": 1.735,
+   "spk": "N",
+   "scene": 2,
+   "text": "Grandma parties. The mayor parties."
+  },
+  "dog": {
+   "file": "audio/dog.wav",
+   "start": 5.362,
+   "dur": 1.403,
+   "spk": "N",
+   "scene": 2,
+   "text": "Even the police dog parties."
+  },
+  "except": {
+   "file": "audio/except.wav",
+   "start": 7.465,
+   "dur": 1.328,
+   "spk": "N",
+   "scene": 3,
+   "text": "Everybody\u2026 except Benny."
+  },
+  "huss1": {
+   "file": "audio/huss1.wav",
+   "start": 9.093,
+   "dur": 0.953,
+   "spk": "B",
+   "scene": 3,
+   "text": "Huss. Huss. Huss."
+  },
+  "meme": {
+   "file": "audio/meme.wav",
+   "start": 10.546,
+   "dur": 2.595,
+   "spk": "B",
+   "scene": 4,
+   "text": "In this town, everybody goes out partying\u2026 except me."
+  },
+  "huss2": {
+   "file": "audio/huss2.wav",
+   "start": 13.441,
+   "dur": 0.953,
+   "spk": "B",
+   "scene": 4,
+   "text": "Huss. Huss. Huss."
+  },
+  "bro": {
+   "file": "audio/bro.wav",
+   "start": 14.993,
+   "dur": 1.18,
+   "spk": "T",
+   "scene": 5,
+   "text": "Bro! Come out! It's foam night!"
+  },
+  "cant": {
+   "file": "audio/cant.wav",
+   "start": 16.474,
+   "dur": 1.205,
+   "spk": "B",
+   "scene": 5,
+   "text": "Can't. Practice. Huss, huss."
+  },
+  "nights": {
+   "file": "audio/nights.wav",
+   "start": 18.279,
+   "dur": 3.259,
+   "spk": "N",
+   "scene": 6,
+   "text": "Three hundred nights. Three hundred parties. Benny missed every single one."
+  },
+  "game": {
+   "file": "audio/game.wav",
+   "start": 22.138,
+   "dur": 1.147,
+   "spk": "N",
+   "scene": 7,
+   "text": "Then came the big game."
+  },
+  "ball": {
+   "file": "audio/ball.wav",
+   "start": 23.584,
+   "dur": 2.056,
+   "spk": "C",
+   "scene": 7,
+   "text": "Where's\u2026 the\u2026 ball\u2026"
+  },
+  "asleep": {
+   "file": "audio/asleep.wav",
+   "start": 26.04,
+   "dur": 1.765,
+   "spk": "N",
+   "scene": 7,
+   "text": "The whole team had partied till sunrise."
+  },
+  "players": {
+   "file": "audio/players.wav",
+   "start": 28.506,
+   "dur": 2.24,
+   "spk": "R",
+   "scene": 8,
+   "text": "Glowmont, where are your players?"
+  },
+  "here": {
+   "file": "audio/here.wav",
+   "start": 31.046,
+   "dur": 0.754,
+   "spk": "B",
+   "scene": 8,
+   "text": "Right here. Huss."
+  },
+  "five": {
+   "file": "audio/five.wav",
+   "start": 32.5,
+   "dur": 1.071,
+   "spk": "N",
+   "scene": 9,
+   "text": "Five against one."
+  },
+  "huss3": {
+   "file": "audio/huss3.wav",
+   "start": 33.971,
+   "dur": 0.776,
+   "spk": "B",
+   "scene": 9,
+   "text": "HUSS! HUSS! HUSS!"
+  },
+  "won": {
+   "file": "audio/won.wav",
+   "start": 36.547,
+   "dur": 1.071,
+   "spk": "N",
+   "scene": 10,
+   "text": "Benny won. Alone."
+  },
+  "first": {
+   "file": "audio/first.wav",
+   "start": 39.019,
+   "dur": 2.55,
+   "spk": "N",
+   "scene": 11,
+   "text": "That night, for the first time ever, Benny went to the party."
+  },
+  "seriously": {
+   "file": "audio/seriously.wav",
+   "start": 42.568,
+   "dur": 0.724,
+   "spk": "B",
+   "scene": 11,
+   "text": "\u2026Seriously?"
+  },
+  "you": {
+   "file": "audio/you.wav",
+   "start": 44.492,
+   "dur": 1.358,
+   "spk": "N",
+   "scene": 12,
+   "text": "Would YOU party\u2026 or practise?"
+  }
+ },
+ "duration": 48.25
+}

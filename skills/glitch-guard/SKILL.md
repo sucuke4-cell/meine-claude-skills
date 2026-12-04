@@ -109,3 +109,12 @@ Lesson (shop1, 2026-11-30): hiding a prop in one shot (`umb.visible = false` so 
 
 ## Skill gate + background check (2026-11-30)
 build.sh: `skill_gate.py` before anything renders (exit 5 when skills are missing) and `background_check.py` on the final mp4. Both exist because the user saw empty backgrounds and a cluttered scene even though the skills to prevent that were installed.
+
+## Black rectangle for 1–2 frames = a NaN pixel blown up by bloom (party1, 2026-12-04)
+- Symptom: a sharp, screen-aligned BLACK block (often a quarter of the frame) on one or two frames, then gone. Not a mesh, not a sticker.
+- Cause: one pixel turned NaN/Inf in the scene render (here: hair `MeshPhysicalMaterial` with sheen, seen at a grazing angle in SwiftShader).
+  The bloom mip chain averages it → NaN spreads to a whole tile → black rectangle.
+- Fix (now built in): `setupComposer` in world_kit.js runs a NaN guard pass right after RenderPass (NaN/Inf → 0, HDR capped at 64) before bloom/DOF.
+  Every episode gets it automatically. If a black block still shows up, the composer of that episode is custom — add the same pass.
+- How to find the culprit fast: render the frame with groups hidden (`X.visible=false`), then swap each mesh's material for a MeshBasicMaterial
+  one by one and measure the brightness of the black area (scratch script, ~2 min). Do not guess.

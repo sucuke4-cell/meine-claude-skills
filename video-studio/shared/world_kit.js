@@ -34,6 +34,11 @@ export function setupRenderer(W, H) {
 export function setupComposer(renderer, scene, camera, W, H, opt = {}) {
   const composer = new EffectComposer(renderer);
   composer.addPass(new RenderPass(scene, camera));
+  // NaN guard (party1 lesson): one NaN/Inf pixel (hair sheen at a grazing angle in SwiftShader) is spread by the bloom mip chain into a
+  // BLACK RECTANGLE covering a quarter of the frame for 1-2 frames. Replace NaN/Inf with 0 and cap HDR before any blur pass sees it.
+  composer.addPass(new ShaderPass({ uniforms: { tDiffuse: { value: null } }, vertexShader: `varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
+    fragmentShader: `uniform sampler2D tDiffuse; varying vec2 vUv; void main(){ vec4 c = texture2D(tDiffuse, vUv); bvec4 bad = isnan(c); bvec4 inf = isinf(c);
+      c = vec4(bad.r || inf.r ? 0.0 : c.r, bad.g || inf.g ? 0.0 : c.g, bad.b || inf.b ? 0.0 : c.b, bad.a || inf.a ? 1.0 : c.a); gl_FragColor = vec4(clamp(c.rgb, 0.0, 64.0), c.a); }` }));
   let gtao = null, bokeh = null;
   if (opt.ao) { gtao = new GTAOPass(scene, camera, W, H); gtao.blendIntensity = opt.ao; composer.addPass(gtao); }
   if (opt.dof) { bokeh = new BokehPass(scene, camera, { focus: 6, aperture: 0.002, maxblur: 0.006 }); composer.addPass(bokeh); }
