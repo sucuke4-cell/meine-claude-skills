@@ -213,3 +213,8 @@
 - Fixes: creature_kit beast 'loaf' (Beine blieben in der Luft), code_guard prüft jetzt auch Shader-Zeilen (Kommentar-Falle in GLSL → schwarzes Bild).
 - Geliefert: Video 2 (383 MiB) + 3 Cover + Hörprobe im Chat; Cover + Beschreibung im Drive-Ordner. Angebot: HQ-Version in 4 Teilen, falls Regen schärfer gewünscht. Offen: Feedback.
 - 2026-12-04: Nutzer: Regen-Ton klang „übertönt“/künstlich → Recherche (NASA-Regenakustik, Minnaert-Blasen) → NEU shared/rain_synth.py (körnige Tropfen statt Rauschen, Scheiben-Ticks, Pfützen-Plinks, Rinnen-Tropfen, Böen, Raumklang). Nutzer: „wow, gefällt mir wirklich sehr“ → Video 2 v2 mit neuem Regen (AMB 0.8 unter juliush-Klavier) geschickt. Ab jetzt Standard-Regen-Ton für alle Schlaf-Videos.
+
+## 2026-12-04 — Cozy Nights Ambience: Video 3 (sleep3, „Rainy Christmas Eve“) FERTIG
+- Wohnzimmer (warmer Putz), Weihnachtsbaum mit funkelnden Lichtern (loop-sicher), Geschenke, Strümpfe + Girlande am Kamin, Block-Katze schläft auf dem Teppich, Regen + Laterne draußen (real-rain). Ton: rain_synth.py (seed 11) + „Dreaming of Sun“ (leberch) mit 8-s-Pausen.
+- Geliefert: Video (382 MiB) + 3 Cover im Chat; Cover + Titel/Beschreibung/Tags/Kommentar im Drive-Ordner. Playlist „Rain & Fireplace“.
+- Lektion: beim Ersetzen mehrzeiliger Ausdrücke (Textur über 2 Zeilen) die Folgezeile mit ersetzen; code_guard fand den Syntaxfehler.
