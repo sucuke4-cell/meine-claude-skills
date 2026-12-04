@@ -5,6 +5,11 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-04 – Alle Trend-Ideen machen; Memes über echte Personen nur als eigene Figuren-Version**
+- Nutzer: „mach bitte alle und auch die, die du extra nicht vorgeschlagen hast, weil es ist ja alles in unserem Stil“.
+- Claude: echte Personen bleiben auch im Block-Stil erkennbar → keine Affären-/Spionage-/Missbrauchs-Memes über echte Menschen (Verleumdung, Plattform-Sperre). Stattdessen gleiches Format mit eigenen Figuren: Kiss-Cam-Story, Agenten-Casting („next Bond“), „The Mars Incident“ (statt Jupiter Incident). Jensen-Huang- und Epstein-Memes ganz weggelassen.
+- Offen: ja (Original-Videos für 4 Meme-Nachbauten, Humor für 6 Storys, Reihenfolge).
+
 **2026-12-04 – Schlaf-Kanal: Regen-Ton kommt ab jetzt aus rain_synth.py (selbst gebaut, physikalisch)**
 - Nutzer fand den bereinigten Pixabay-Regen „übertönt“; neuer, aus einzelnen Tropfen gebauter Regen: „wow, gefällt mir wirklich sehr“. Folge: Standard für alle Schlaf-Videos (Skill real-rain). Offen: nein.
 
