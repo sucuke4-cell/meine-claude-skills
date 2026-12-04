@@ -342,3 +342,6 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ## 2026-12-04 — Themen-Videos (Weihnachten usw.) brauchen VIEL Deko
 - Ein Baum + Geschenke + Strümpfe reichte dem Nutzer nicht. Regel: bei Themen-Videos das Thema in JEDE Bildzone bringen (Decke: Lichterketten, Fenster: Kerzen/Laternen, Wand/Kamin: Kranz, Vordergrund: Adventskranz/Kakao/Plätzchen, Story-Anker: Katze mit Mütze). Steht jetzt in sleep-loop-studio.
+
+## 2026-12-04 — Regen soll über der Musik liegen
+- Nutzer: Musik leiser, damit der Regen raussticht. Neuer Start-Mix für Regen-Videos mit rain_synth: AMB_VOL 1.0, MUSIC_VOL 0.55 (Regen vorne, Piano dahinter). Steht in sleep-loop-studio.

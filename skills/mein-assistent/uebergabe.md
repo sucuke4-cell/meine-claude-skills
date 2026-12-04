@@ -225,3 +225,4 @@
 - Neue Cover a/b/c aus dem v2-Bild.
 - Musik v2: Weihnachts-Piano von atlasaudio (Pixabay #636516, vom Nutzer geschickt) → music_xmas.wav = Xmas-Piano 2× + Dreaming of Sun 1× (je 4 s Fade-in, 7 s Fade-out, 8 s Pause). Mix AMB_VOL 0.8, MUSIC_VOL 1.0, −24,3 LUFS, Naht 1,55.
 - Geliefert 2026-12-04: out/Cozy_Nights_Ambience_Video3_Rainy_Christmas_Eve_v2.mp4 (384 MiB) + 3 Cover im Chat; im Drive „Video 3 v2 – Cover A/B/C“ + „Video 3 v2 – Titel & Beschreibung“ (neuer Musik-Credit). Text auch in video-studio/episodes/sleep3/beschreibung.md.
+- 2026-12-04 v3 (Nutzer: „Musik leiser, damit der Regen besser raussticht“): nur neu zusammengebaut, Bild gleich. Mix AMB_VOL 1.0 (vorher 0.8), MUSIC_VOL 0.55 (vorher 1.0) → Musik ca. 7 dB leiser im Verhältnis zum Regen, −24,2 LUFS. Datei out/Cozy_Nights_Ambience_Video3_Rainy_Christmas_Eve_v3.mp4 + Hörprobe im Chat.
