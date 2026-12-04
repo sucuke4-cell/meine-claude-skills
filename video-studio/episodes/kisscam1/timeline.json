@@ -1,0 +1,793 @@
+{
+ "scenes": [
+  {
+   "id": 1,
+   "start": 0.0,
+   "end": 2.251
+  },
+  {
+   "id": 2,
+   "start": 2.251,
+   "end": 5.506
+  },
+  {
+   "id": 3,
+   "start": 5.506,
+   "end": 8.049
+  },
+  {
+   "id": 4,
+   "start": 8.049,
+   "end": 9.772
+  },
+  {
+   "id": 5,
+   "start": 9.772,
+   "end": 11.733
+  },
+  {
+   "id": 6,
+   "start": 11.733,
+   "end": 17.004
+  },
+  {
+   "id": 7,
+   "start": 17.004,
+   "end": 20.059
+  },
+  {
+   "id": 8,
+   "start": 20.059,
+   "end": 22.031
+  },
+  {
+   "id": 9,
+   "start": 22.031,
+   "end": 25.877
+  },
+  {
+   "id": 10,
+   "start": 25.877,
+   "end": 30.017
+  },
+  {
+   "id": 11,
+   "start": 30.017,
+   "end": 33.68
+  },
+  {
+   "id": 12,
+   "start": 33.68,
+   "end": 37.593
+  }
+ ],
+ "captions": [
+  {
+   "text": "In",
+   "start": 0.05,
+   "end": 0.205,
+   "spk": "N"
+  },
+  {
+   "text": "Silverport,",
+   "start": 0.205,
+   "end": 0.71,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 0.71,
+   "end": 0.904,
+   "spk": "N"
+  },
+  {
+   "text": "kiss",
+   "start": 0.904,
+   "end": 1.136,
+   "spk": "N"
+  },
+  {
+   "text": "cam",
+   "start": 1.136,
+   "end": 1.33,
+   "spk": "N"
+  },
+  {
+   "text": "never",
+   "start": 1.33,
+   "end": 1.602,
+   "spk": "N"
+  },
+  {
+   "text": "misses.",
+   "start": 1.602,
+   "end": 1.951,
+   "spk": "N"
+  },
+  {
+   "text": "It",
+   "start": 2.351,
+   "end": 2.514,
+   "spk": "N"
+  },
+  {
+   "text": "found",
+   "start": 2.514,
+   "end": 2.8,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 2.8,
+   "end": 3.005,
+   "spk": "N"
+  },
+  {
+   "text": "referees.",
+   "start": 3.005,
+   "end": 3.454,
+   "spk": "N"
+  },
+  {
+   "text": "It",
+   "start": 3.454,
+   "end": 3.617,
+   "spk": "N"
+  },
+  {
+   "text": "found",
+   "start": 3.617,
+   "end": 3.903,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 3.903,
+   "end": 4.026,
+   "spk": "N"
+  },
+  {
+   "text": "man",
+   "start": 4.026,
+   "end": 4.23,
+   "spk": "N"
+  },
+  {
+   "text": "and",
+   "start": 4.23,
+   "end": 4.434,
+   "spk": "N"
+  },
+  {
+   "text": "his",
+   "start": 4.434,
+   "end": 4.639,
+   "spk": "N"
+  },
+  {
+   "text": "nachos.",
+   "start": 4.639,
+   "end": 5.006,
+   "spk": "N"
+  },
+  {
+   "text": "So",
+   "start": 5.606,
+   "end": 5.742,
+   "spk": "N"
+  },
+  {
+   "text": "when",
+   "start": 5.742,
+   "end": 5.946,
+   "spk": "N"
+  },
+  {
+   "text": "Gary",
+   "start": 5.946,
+   "end": 6.15,
+   "spk": "N"
+  },
+  {
+   "text": "sat",
+   "start": 6.15,
+   "end": 6.321,
+   "spk": "N"
+  },
+  {
+   "text": "down",
+   "start": 6.321,
+   "end": 6.525,
+   "spk": "N"
+  },
+  {
+   "text": "for",
+   "start": 6.525,
+   "end": 6.695,
+   "spk": "N"
+  },
+  {
+   "text": "his",
+   "start": 6.695,
+   "end": 6.865,
+   "spk": "N"
+  },
+  {
+   "text": "first",
+   "start": 6.865,
+   "end": 7.103,
+   "spk": "N"
+  },
+  {
+   "text": "date",
+   "start": 7.103,
+   "end": 7.307,
+   "spk": "N"
+  },
+  {
+   "text": "with",
+   "start": 7.307,
+   "end": 7.511,
+   "spk": "N"
+  },
+  {
+   "text": "Noor\u2026",
+   "start": 7.511,
+   "end": 7.749,
+   "spk": "N"
+  },
+  {
+   "text": "Please.",
+   "start": 8.149,
+   "end": 8.645,
+   "spk": "G"
+  },
+  {
+   "text": "Not",
+   "start": 8.645,
+   "end": 8.921,
+   "spk": "G"
+  },
+  {
+   "text": "tonight.",
+   "start": 8.921,
+   "end": 9.472,
+   "spk": "G"
+  },
+  {
+   "text": "It's",
+   "start": 9.872,
+   "end": 10.212,
+   "spk": "A"
+  },
+  {
+   "text": "KISS",
+   "start": 10.212,
+   "end": 10.553,
+   "spk": "A"
+  },
+  {
+   "text": "CAM",
+   "start": 10.553,
+   "end": 10.836,
+   "spk": "A"
+  },
+  {
+   "text": "time!",
+   "start": 10.836,
+   "end": 11.233,
+   "spk": "A"
+  },
+  {
+   "text": "Gary",
+   "start": 11.833,
+   "end": 12.141,
+   "spk": "N"
+  },
+  {
+   "text": "ducked.",
+   "start": 12.141,
+   "end": 12.603,
+   "spk": "N"
+  },
+  {
+   "text": "He",
+   "start": 13.203,
+   "end": 13.372,
+   "spk": "N"
+  },
+  {
+   "text": "hid",
+   "start": 13.372,
+   "end": 13.584,
+   "spk": "N"
+  },
+  {
+   "text": "behind",
+   "start": 13.584,
+   "end": 13.923,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 13.923,
+   "end": 14.134,
+   "spk": "N"
+  },
+  {
+   "text": "nachos.",
+   "start": 14.134,
+   "end": 14.515,
+   "spk": "N"
+  },
+  {
+   "text": "He",
+   "start": 15.115,
+   "end": 15.274,
+   "spk": "N"
+  },
+  {
+   "text": "put",
+   "start": 15.274,
+   "end": 15.472,
+   "spk": "N"
+  },
+  {
+   "text": "on",
+   "start": 15.472,
+   "end": 15.631,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 15.631,
+   "end": 15.829,
+   "spk": "N"
+  },
+  {
+   "text": "mascot's",
+   "start": 15.829,
+   "end": 16.226,
+   "spk": "N"
+  },
+  {
+   "text": "head.",
+   "start": 16.226,
+   "end": 16.504,
+   "spk": "N"
+  },
+  {
+   "text": "It",
+   "start": 17.104,
+   "end": 17.257,
+   "spk": "N"
+  },
+  {
+   "text": "followed",
+   "start": 17.257,
+   "end": 17.642,
+   "spk": "N"
+  },
+  {
+   "text": "him",
+   "start": 17.642,
+   "end": 17.835,
+   "spk": "N"
+  },
+  {
+   "text": "to",
+   "start": 17.835,
+   "end": 17.989,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 17.989,
+   "end": 18.181,
+   "spk": "N"
+  },
+  {
+   "text": "toilet",
+   "start": 18.181,
+   "end": 18.489,
+   "spk": "N"
+  },
+  {
+   "text": "line.",
+   "start": 18.489,
+   "end": 18.758,
+   "spk": "N"
+  },
+  {
+   "text": "To",
+   "start": 18.758,
+   "end": 18.912,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 18.912,
+   "end": 19.105,
+   "spk": "N"
+  },
+  {
+   "text": "hot-dog",
+   "start": 19.105,
+   "end": 19.451,
+   "spk": "N"
+  },
+  {
+   "text": "stand.",
+   "start": 19.451,
+   "end": 19.759,
+   "spk": "N"
+  },
+  {
+   "text": "How",
+   "start": 20.159,
+   "end": 20.386,
+   "spk": "G"
+  },
+  {
+   "text": "is",
+   "start": 20.386,
+   "end": 20.568,
+   "spk": "G"
+  },
+  {
+   "text": "it",
+   "start": 20.568,
+   "end": 20.75,
+   "spk": "G"
+  },
+  {
+   "text": "DOING",
+   "start": 20.75,
+   "end": 21.068,
+   "spk": "G"
+  },
+  {
+   "text": "this?!",
+   "start": 21.068,
+   "end": 21.431,
+   "spk": "G"
+  },
+  {
+   "text": "Finally,",
+   "start": 22.231,
+   "end": 22.629,
+   "spk": "N"
+  },
+  {
+   "text": "Gary",
+   "start": 22.629,
+   "end": 22.868,
+   "spk": "N"
+  },
+  {
+   "text": "gave",
+   "start": 22.868,
+   "end": 23.107,
+   "spk": "N"
+  },
+  {
+   "text": "up.",
+   "start": 23.107,
+   "end": 23.306,
+   "spk": "N"
+  },
+  {
+   "text": "He",
+   "start": 23.306,
+   "end": 23.465,
+   "spk": "N"
+  },
+  {
+   "text": "closed",
+   "start": 23.465,
+   "end": 23.783,
+   "spk": "N"
+  },
+  {
+   "text": "his",
+   "start": 23.783,
+   "end": 23.982,
+   "spk": "N"
+  },
+  {
+   "text": "eyes\u2026",
+   "start": 23.982,
+   "end": 24.261,
+   "spk": "N"
+  },
+  {
+   "text": "and",
+   "start": 24.261,
+   "end": 24.46,
+   "spk": "N"
+  },
+  {
+   "text": "leaned",
+   "start": 24.46,
+   "end": 24.778,
+   "spk": "N"
+  },
+  {
+   "text": "in.",
+   "start": 24.778,
+   "end": 24.977,
+   "spk": "N"
+  },
+  {
+   "text": "And",
+   "start": 25.977,
+   "end": 26.168,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 26.168,
+   "end": 26.36,
+   "spk": "N"
+  },
+  {
+   "text": "kiss",
+   "start": 26.36,
+   "end": 26.589,
+   "spk": "N"
+  },
+  {
+   "text": "cam",
+   "start": 26.589,
+   "end": 26.781,
+   "spk": "N"
+  },
+  {
+   "text": "cut",
+   "start": 26.781,
+   "end": 26.972,
+   "spk": "N"
+  },
+  {
+   "text": "to\u2026",
+   "start": 26.972,
+   "end": 27.163,
+   "spk": "N"
+  },
+  {
+   "text": "his",
+   "start": 27.163,
+   "end": 27.355,
+   "spk": "N"
+  },
+  {
+   "text": "grandma.",
+   "start": 27.355,
+   "end": 27.737,
+   "spk": "N"
+  },
+  {
+   "text": "Kissing",
+   "start": 27.737,
+   "end": 28.082,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 28.082,
+   "end": 28.273,
+   "spk": "N"
+  },
+  {
+   "text": "mascot.",
+   "start": 28.273,
+   "end": 28.617,
+   "spk": "N"
+  },
+  {
+   "text": "Well,",
+   "start": 30.217,
+   "end": 30.521,
+   "spk": "O"
+  },
+  {
+   "text": "I'm",
+   "start": 30.521,
+   "end": 30.737,
+   "spk": "O"
+  },
+  {
+   "text": "not",
+   "start": 30.737,
+   "end": 30.954,
+   "spk": "O"
+  },
+  {
+   "text": "waiting",
+   "start": 30.954,
+   "end": 31.344,
+   "spk": "O"
+  },
+  {
+   "text": "for",
+   "start": 31.344,
+   "end": 31.56,
+   "spk": "O"
+  },
+  {
+   "text": "a",
+   "start": 31.56,
+   "end": 31.69,
+   "spk": "O"
+  },
+  {
+   "text": "camera.",
+   "start": 31.69,
+   "end": 32.08,
+   "spk": "O"
+  },
+  {
+   "text": "What",
+   "start": 33.88,
+   "end": 34.063,
+   "spk": "N"
+  },
+  {
+   "text": "would",
+   "start": 34.063,
+   "end": 34.277,
+   "spk": "N"
+  },
+  {
+   "text": "YOU",
+   "start": 34.277,
+   "end": 34.43,
+   "spk": "N"
+  },
+  {
+   "text": "do",
+   "start": 34.43,
+   "end": 34.552,
+   "spk": "N"
+  },
+  {
+   "text": "on",
+   "start": 34.552,
+   "end": 34.674,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 34.674,
+   "end": 34.826,
+   "spk": "N"
+  },
+  {
+   "text": "kiss",
+   "start": 34.826,
+   "end": 35.01,
+   "spk": "N"
+  },
+  {
+   "text": "cam?",
+   "start": 35.01,
+   "end": 35.193,
+   "spk": "N"
+  }
+ ],
+ "vo": {
+  "every": {
+   "file": "audio/every.wav",
+   "start": 0.05,
+   "dur": 1.901,
+   "spk": "N",
+   "scene": 1,
+   "text": "In Silverport, the kiss cam never misses."
+  },
+  "found": {
+   "file": "audio/found.wav",
+   "start": 2.351,
+   "dur": 2.655,
+   "spk": "N",
+   "scene": 2,
+   "text": "It found the referees. It found a man and his nachos."
+  },
+  "date": {
+   "file": "audio/date.wav",
+   "start": 5.606,
+   "dur": 2.142,
+   "spk": "N",
+   "scene": 3,
+   "text": "So when Gary sat down for his first date with Noor\u2026"
+  },
+  "please": {
+   "file": "audio/please.wav",
+   "start": 8.149,
+   "dur": 1.323,
+   "spk": "G",
+   "scene": 4,
+   "text": "Please. Not tonight."
+  },
+  "kisscam": {
+   "file": "audio/kisscam.wav",
+   "start": 9.872,
+   "dur": 1.361,
+   "spk": "A",
+   "scene": 5,
+   "text": "It's KISS CAM time!"
+  },
+  "ducked": {
+   "file": "audio/ducked.wav",
+   "start": 11.833,
+   "dur": 0.769,
+   "spk": "N",
+   "scene": 6,
+   "text": "Gary ducked."
+  },
+  "nachos": {
+   "file": "audio/nachos.wav",
+   "start": 13.203,
+   "dur": 1.313,
+   "spk": "N",
+   "scene": 6,
+   "text": "He hid behind the nachos."
+  },
+  "mascot": {
+   "file": "audio/mascot.wav",
+   "start": 15.115,
+   "dur": 1.388,
+   "spk": "N",
+   "scene": 6,
+   "text": "He put on the mascot's head."
+  },
+  "followed": {
+   "file": "audio/followed.wav",
+   "start": 17.104,
+   "dur": 2.655,
+   "spk": "N",
+   "scene": 7,
+   "text": "It followed him to the toilet line. To the hot-dog stand."
+  },
+  "how": {
+   "file": "audio/how.wav",
+   "start": 20.159,
+   "dur": 1.272,
+   "spk": "G",
+   "scene": 8,
+   "text": "How is it DOING this?!"
+  },
+  "gaveup": {
+   "file": "audio/gaveup.wav",
+   "start": 22.231,
+   "dur": 2.746,
+   "spk": "N",
+   "scene": 9,
+   "text": "Finally, Gary gave up. He closed his eyes\u2026 and leaned in."
+  },
+  "grandma": {
+   "file": "audio/grandma.wav",
+   "start": 25.977,
+   "dur": 2.64,
+   "spk": "N",
+   "scene": 10,
+   "text": "And the kiss cam cut to\u2026 his grandma. Kissing the mascot."
+  },
+  "waiting": {
+   "file": "audio/waiting.wav",
+   "start": 30.217,
+   "dur": 1.863,
+   "spk": "O",
+   "scene": 11,
+   "text": "Well, I'm not waiting for a camera."
+  },
+  "you": {
+   "file": "audio/you.wav",
+   "start": 33.88,
+   "dur": 1.313,
+   "spk": "N",
+   "scene": 12,
+   "text": "What would YOU do on the kiss cam?"
+  }
+ },
+ "duration": 37.593
+}
