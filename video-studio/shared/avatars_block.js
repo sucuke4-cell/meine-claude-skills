@@ -59,6 +59,19 @@ const SHIRTS = {
       g.fillStyle = '#f4f4f4'; g.fillRect(w * 0.47, 0, w * 0.06, h); g.fillStyle = '#aaa'; for (let y = 6; y < h; y += 12) g.fillRect(w * 0.49, y, w * 0.02, 5); g.fillStyle = '#f4f4f4'; g.fillRect(0, 0, w, 16); g.fillRect(0, h - 16, w, 16); }),
     back: tex(256, 256, (g, w, h) => { fabric(g, w, h, o.color, false); for (let y = 30; y < h; y += 42) { g.fillStyle = 'rgba(0,0,0,0.18)'; g.fillRect(0, y, w, 5); } g.fillStyle = '#f4f4f4'; g.fillRect(0, 0, w, 16); g.fillRect(0, h - 16, w, 16); }) }),
   // simple tee / hoodie with stripe
+  // shirtless bodybuilder (chad2, 2026-12-04): skin-coloured torso with drawn pecs, six-pack, obliques and a sweat sheen; back = shoulder blades + spine.
+  // Use with color: skin, sleeve: skin, muscles: 1.5, muscleColor: skin. o.cut 0..1 = how deep the muscle lines are.
+  bare: (o) => { const sk = o.skin, dk = hex(shade(sk, 0.62)), md = hex(shade(sk, 0.8)), hl = hex(shade(sk, 1.22)), k = o.cut ?? 1;
+    const base = (g, w, h) => { g.fillStyle = hex(sk); g.fillRect(0, 0, w, h); const R = _srng((sk & 0xffff) + 5); for (let i = 0; i < 1200; i++) { g.fillStyle = `rgba(0,0,0,${R() * 0.04})`; g.fillRect(R() * w, R() * h, 2, 2); } };
+    return { front: tex(256, 256, (g, w, h) => { base(g, w, h); g.lineCap = 'round';
+        for (const sd of [-1, 1]) { const cx = w / 2 + sd * w * 0.22; const gr = g.createRadialGradient(cx - sd * 8, h * 0.2, 6, cx, h * 0.24, w * 0.24); gr.addColorStop(0, hl); gr.addColorStop(0.7, hex(sk)); gr.addColorStop(1, md); g.fillStyle = gr; g.beginPath(); g.ellipse(cx, h * 0.24, w * 0.23, h * 0.16, 0, 0, 7); g.fill();
+          g.strokeStyle = dk; g.lineWidth = 7 * k; g.beginPath(); g.ellipse(cx, h * 0.25, w * 0.23, h * 0.16, 0, 0.15 * Math.PI, 0.85 * Math.PI); g.stroke(); }   // pec shadows underneath
+        g.strokeStyle = dk; g.lineWidth = 5 * k; g.beginPath(); g.moveTo(w / 2, h * 0.1); g.lineTo(w / 2, h * 0.95); g.stroke();                                   // linea alba
+        for (let r = 0; r < 3; r++) for (const sd of [-1, 1]) { const x = w / 2 + sd * w * 0.105, y = h * (0.5 + r * 0.14); const gr = g.createRadialGradient(x - sd * 4, y - 6, 2, x, y, w * 0.11); gr.addColorStop(0, hl); gr.addColorStop(1, md); g.fillStyle = gr;
+          g.beginPath(); g.roundRect(x - w * 0.085, y - h * 0.055, w * 0.17, h * 0.11, 14); g.fill(); g.strokeStyle = dk; g.lineWidth = 4 * k; g.stroke(); }                // six-pack
+        for (const sd of [-1, 1]) { g.strokeStyle = md; g.lineWidth = 6 * k; g.beginPath(); g.moveTo(w / 2 + sd * w * 0.3, h * 0.45); g.quadraticCurveTo(w / 2 + sd * w * 0.26, h * 0.78, w / 2 + sd * w * 0.14, h * 0.98); g.stroke(); } }),   // obliques / V-lines
+      back: tex(256, 256, (g, w, h) => { base(g, w, h); g.strokeStyle = dk; g.lineWidth = 5 * k; g.beginPath(); g.moveTo(w / 2, 0); g.lineTo(w / 2, h); g.stroke();
+        for (const sd of [-1, 1]) { g.strokeStyle = md; g.lineWidth = 7 * k; g.beginPath(); g.ellipse(w / 2 + sd * w * 0.22, h * 0.3, w * 0.16, h * 0.2, 0, 0, 7); g.stroke(); } }) }; },
   tee: (o) => ({ front: tex(256, 256, (g, w, h) => { fabric(g, w, h, o.color); g.fillStyle = hex(shade(o.color, 0.8)); g.beginPath(); g.arc(w / 2, 0, w * 0.18, 0, Math.PI); g.fill(); if (o.stripe != null) { g.fillStyle = hex(o.stripe); g.fillRect(0, h * 0.45, w, 26); } if (o.logo) { g.fillStyle = hex(o.logo); g.beginPath(); g.arc(w / 2, h * 0.3, 22, 0, 7); g.fill(); } }),
     back: tex(256, 256, (g, w, h) => { fabric(g, w, h, o.color); if (o.stripe != null) { g.fillStyle = hex(o.stripe); g.fillRect(0, h * 0.45, w, 26); } }) }),
 };

@@ -47,3 +47,8 @@ Demo: `video-studio/episodes/_detailtest/scene.js` (old vs new hair, 8 hair styl
 
 ## Lesson meme1 (2026-11-30): grass tufts hide small characters
 - `grassTufts` blades are ~0.4 m tall: with a pet-sized hero (block cat, scale 0.2) and a low camera they covered the face in every shot. Put tufts only along walls/fences/the sidewalk edge, never on the open lawn between the camera and a small character.
+
+## Shirtless block bodybuilder (chad2, 2026-12-04)
+- `makeBlockAvatar({ shirt: 'bare', color: skin, sleeve: skin, muscles: 1.5, muscleColor: skin })` = drawn pecs, six-pack, obliques, back lines. Add 3D pec plates + delts + traps (RoundedBox, glossy skin) for relief under hard light — but no 3D ab plates on top of the drawn abs (doubled six-pack).
+- A face-decal beard disappears under a hard top/side key in B&W: build the beard as dark 3D blocks (jaw strips + chin/jaw block below the mouth).
+- Block materials are matte: the same B&W edit needed ≈ 3.5× the light of the glossy marching-cubes chad (chad1), plus hemi 0.35–0.6.
