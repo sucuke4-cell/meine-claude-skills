@@ -1,0 +1,578 @@
+{
+ "scenes": [
+  {
+   "id": 1,
+   "start": 0.0,
+   "end": 2.228
+  },
+  {
+   "id": 2,
+   "start": 2.228,
+   "end": 5.157
+  },
+  {
+   "id": 3,
+   "start": 5.157,
+   "end": 7.853
+  },
+  {
+   "id": 4,
+   "start": 7.853,
+   "end": 10.156
+  },
+  {
+   "id": 5,
+   "start": 10.156,
+   "end": 12.96
+  },
+  {
+   "id": 6,
+   "start": 12.96,
+   "end": 15.378
+  },
+  {
+   "id": 7,
+   "start": 15.378,
+   "end": 17.855
+  },
+  {
+   "id": 8,
+   "start": 17.855,
+   "end": 19.98
+  },
+  {
+   "id": 9,
+   "start": 19.98,
+   "end": 22.38
+  },
+  {
+   "id": 10,
+   "start": 22.38,
+   "end": 26.254
+  },
+  {
+   "id": 11,
+   "start": 26.254,
+   "end": 30.227
+  }
+ ],
+ "captions": [
+  {
+   "text": "What's",
+   "start": 0.05,
+   "end": 0.345,
+   "spk": "V"
+  },
+  {
+   "text": "up,",
+   "start": 0.345,
+   "end": 0.529,
+   "spk": "V"
+  },
+  {
+   "text": "Vexers!",
+   "start": 0.529,
+   "end": 0.86,
+   "spk": "V"
+  },
+  {
+   "text": "We",
+   "start": 0.86,
+   "end": 1.007,
+   "spk": "V"
+  },
+  {
+   "text": "are",
+   "start": 1.007,
+   "end": 1.192,
+   "spk": "V"
+  },
+  {
+   "text": "LIVE\u2026",
+   "start": 1.192,
+   "end": 1.449,
+   "spk": "V"
+  },
+  {
+   "text": "from",
+   "start": 1.449,
+   "end": 1.67,
+   "spk": "V"
+  },
+  {
+   "text": "MARS!",
+   "start": 1.67,
+   "end": 1.928,
+   "spk": "V"
+  },
+  {
+   "text": "Five",
+   "start": 2.328,
+   "end": 2.632,
+   "spk": "N"
+  },
+  {
+   "text": "influencers.",
+   "start": 2.632,
+   "end": 3.34,
+   "spk": "N"
+  },
+  {
+   "text": "One",
+   "start": 3.34,
+   "end": 3.593,
+   "spk": "N"
+  },
+  {
+   "text": "rocket.",
+   "start": 3.593,
+   "end": 4.049,
+   "spk": "N"
+  },
+  {
+   "text": "Zero",
+   "start": 4.049,
+   "end": 4.352,
+   "spk": "N"
+  },
+  {
+   "text": "plans.",
+   "start": 4.352,
+   "end": 4.757,
+   "spk": "N"
+  },
+  {
+   "text": "First,",
+   "start": 5.257,
+   "end": 5.523,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 5.523,
+   "end": 5.689,
+   "spk": "N"
+  },
+  {
+   "text": "ring",
+   "start": 5.689,
+   "end": 5.889,
+   "spk": "N"
+  },
+  {
+   "text": "light",
+   "start": 5.889,
+   "end": 6.122,
+   "spk": "N"
+  },
+  {
+   "text": "got",
+   "start": 6.122,
+   "end": 6.288,
+   "spk": "N"
+  },
+  {
+   "text": "stuck",
+   "start": 6.288,
+   "end": 6.521,
+   "spk": "N"
+  },
+  {
+   "text": "in",
+   "start": 6.521,
+   "end": 6.654,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 6.654,
+   "end": 6.82,
+   "spk": "N"
+  },
+  {
+   "text": "door.",
+   "start": 6.82,
+   "end": 7.052,
+   "spk": "N"
+  },
+  {
+   "text": "Then",
+   "start": 7.952,
+   "end": 8.174,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 8.174,
+   "end": 8.359,
+   "spk": "N"
+  },
+  {
+   "text": "wind",
+   "start": 8.359,
+   "end": 8.58,
+   "spk": "N"
+  },
+  {
+   "text": "stole",
+   "start": 8.58,
+   "end": 8.839,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 8.839,
+   "end": 9.023,
+   "spk": "N"
+  },
+  {
+   "text": "snacks.",
+   "start": 9.023,
+   "end": 9.356,
+   "spk": "N"
+  },
+  {
+   "text": "Then",
+   "start": 10.256,
+   "end": 10.505,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 10.505,
+   "end": 10.63,
+   "spk": "N"
+  },
+  {
+   "text": "sandstorm",
+   "start": 10.63,
+   "end": 11.087,
+   "spk": "N"
+  },
+  {
+   "text": "deleted",
+   "start": 11.087,
+   "end": 11.462,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 11.462,
+   "end": 11.669,
+   "spk": "N"
+  },
+  {
+   "text": "wifi.",
+   "start": 11.669,
+   "end": 11.96,
+   "spk": "N"
+  },
+  {
+   "text": "Guys\u2026",
+   "start": 13.06,
+   "end": 13.315,
+   "spk": "K"
+  },
+  {
+   "text": "something",
+   "start": 13.315,
+   "end": 13.715,
+   "spk": "K"
+  },
+  {
+   "text": "just",
+   "start": 13.715,
+   "end": 13.933,
+   "spk": "K"
+  },
+  {
+   "text": "took",
+   "start": 13.933,
+   "end": 14.151,
+   "spk": "K"
+  },
+  {
+   "text": "my",
+   "start": 14.151,
+   "end": 14.296,
+   "spk": "K"
+  },
+  {
+   "text": "selfie",
+   "start": 14.296,
+   "end": 14.587,
+   "spk": "K"
+  },
+  {
+   "text": "stick.",
+   "start": 14.587,
+   "end": 14.878,
+   "spk": "K"
+  },
+  {
+   "text": "And",
+   "start": 15.478,
+   "end": 15.674,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 15.674,
+   "end": 15.87,
+   "spk": "N"
+  },
+  {
+   "text": "alien",
+   "start": 15.87,
+   "end": 16.145,
+   "spk": "N"
+  },
+  {
+   "text": "went",
+   "start": 16.145,
+   "end": 16.38,
+   "spk": "N"
+  },
+  {
+   "text": "live.",
+   "start": 16.38,
+   "end": 16.655,
+   "spk": "N"
+  },
+  {
+   "text": "He",
+   "start": 17.955,
+   "end": 18.113,
+   "spk": "V"
+  },
+  {
+   "text": "has",
+   "start": 18.113,
+   "end": 18.311,
+   "spk": "V"
+  },
+  {
+   "text": "MORE",
+   "start": 18.311,
+   "end": 18.548,
+   "spk": "V"
+  },
+  {
+   "text": "viewers",
+   "start": 18.548,
+   "end": 18.905,
+   "spk": "V"
+  },
+  {
+   "text": "than",
+   "start": 18.905,
+   "end": 19.142,
+   "spk": "V"
+  },
+  {
+   "text": "us?!",
+   "start": 19.142,
+   "end": 19.38,
+   "spk": "V"
+  },
+  {
+   "text": "Then",
+   "start": 20.08,
+   "end": 20.304,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 20.304,
+   "end": 20.492,
+   "spk": "N"
+  },
+  {
+   "text": "camera",
+   "start": 20.492,
+   "end": 20.792,
+   "spk": "N"
+  },
+  {
+   "text": "zoomed",
+   "start": 20.792,
+   "end": 21.092,
+   "spk": "N"
+  },
+  {
+   "text": "out\u2026",
+   "start": 21.092,
+   "end": 21.317,
+   "spk": "N"
+  },
+  {
+   "text": "Kids!",
+   "start": 22.48,
+   "end": 22.857,
+   "spk": "G"
+  },
+  {
+   "text": "Dinner's",
+   "start": 22.857,
+   "end": 23.397,
+   "spk": "G"
+  },
+  {
+   "text": "ready!",
+   "start": 23.397,
+   "end": 23.829,
+   "spk": "G"
+  },
+  {
+   "text": "And",
+   "start": 23.829,
+   "end": 24.098,
+   "spk": "G"
+  },
+  {
+   "text": "bring",
+   "start": 24.098,
+   "end": 24.476,
+   "spk": "G"
+  },
+  {
+   "text": "Milo!",
+   "start": 24.476,
+   "end": 24.854,
+   "spk": "G"
+  },
+  {
+   "text": "Would",
+   "start": 26.454,
+   "end": 26.7,
+   "spk": "N"
+  },
+  {
+   "text": "YOU",
+   "start": 26.7,
+   "end": 26.876,
+   "spk": "N"
+  },
+  {
+   "text": "go",
+   "start": 26.876,
+   "end": 27.017,
+   "spk": "N"
+  },
+  {
+   "text": "to",
+   "start": 27.017,
+   "end": 27.158,
+   "spk": "N"
+  },
+  {
+   "text": "Mars",
+   "start": 27.158,
+   "end": 27.369,
+   "spk": "N"
+  },
+  {
+   "text": "for",
+   "start": 27.369,
+   "end": 27.545,
+   "spk": "N"
+  },
+  {
+   "text": "views?",
+   "start": 27.545,
+   "end": 27.827,
+   "spk": "N"
+  }
+ ],
+ "vo": {
+  "live": {
+   "file": "audio/live.wav",
+   "start": 0.05,
+   "dur": 1.878,
+   "spk": "V",
+   "scene": 1,
+   "text": "What's up, Vexers! We are LIVE\u2026 from MARS!"
+  },
+  "five": {
+   "file": "audio/five.wav",
+   "start": 2.328,
+   "dur": 2.429,
+   "spk": "N",
+   "scene": 2,
+   "text": "Five influencers. One rocket. Zero plans."
+  },
+  "ring": {
+   "file": "audio/ring.wav",
+   "start": 5.257,
+   "dur": 1.795,
+   "spk": "N",
+   "scene": 3,
+   "text": "First, the ring light got stuck in the door."
+  },
+  "snacks": {
+   "file": "audio/snacks.wav",
+   "start": 7.952,
+   "dur": 1.403,
+   "spk": "N",
+   "scene": 4,
+   "text": "Then the wind stole the snacks."
+  },
+  "storm": {
+   "file": "audio/storm.wav",
+   "start": 10.256,
+   "dur": 1.705,
+   "spk": "N",
+   "scene": 5,
+   "text": "Then a sandstorm deleted the wifi."
+  },
+  "stole": {
+   "file": "audio/stole.wav",
+   "start": 13.06,
+   "dur": 1.817,
+   "spk": "K",
+   "scene": 6,
+   "text": "Guys\u2026 something just took my selfie stick."
+  },
+  "alien": {
+   "file": "audio/alien.wav",
+   "start": 15.478,
+   "dur": 1.177,
+   "spk": "N",
+   "scene": 7,
+   "text": "And the alien went live."
+  },
+  "more": {
+   "file": "audio/more.wav",
+   "start": 17.955,
+   "dur": 1.425,
+   "spk": "V",
+   "scene": 8,
+   "text": "He has MORE viewers than us?!"
+  },
+  "zoom": {
+   "file": "audio/zoom.wav",
+   "start": 20.08,
+   "dur": 1.237,
+   "spk": "N",
+   "scene": 9,
+   "text": "Then the camera zoomed out\u2026"
+  },
+  "dinner": {
+   "file": "audio/dinner.wav",
+   "start": 22.48,
+   "dur": 2.374,
+   "spk": "G",
+   "scene": 10,
+   "text": "Kids! Dinner's ready! And bring Milo!"
+  },
+  "you": {
+   "file": "audio/you.wav",
+   "start": 26.454,
+   "dur": 1.373,
+   "spk": "N",
+   "scene": 11,
+   "text": "Would YOU go to Mars for views?"
+  }
+ },
+ "duration": 30.227
+}
