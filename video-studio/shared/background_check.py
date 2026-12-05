@@ -22,3 +22,7 @@ if len(sys.argv) > 2 and bad:
     tl = json.load(open(sys.argv[2])); sc = lambda t: next((s['id'] for s in tl['scenes'] if s['start'] <= t < s['end']), 'end')
     cnt = collections.Counter(sc(i) for i, _ in bad); tot = collections.Counter(sc(i) for i in range(len(fr)))
     print("  per scene:", ", ".join(f"{k} {cnt[k]}/{tot[k]}" for k in tot if cnt[k]))
+    # day cards (first 2 s of a scene with a card) and the tail are black on purpose -> real result without them
+    card = lambda i: any(s.get('card') and s['start'] <= i < s['start']+2.0 for s in tl['scenes']) or i >= tl['total']
+    real = [i for i, _ in bad if not card(i)]; n = sum(1 for i in range(len(fr)) if not card(i))
+    print(f"  without day cards/tail: {len(real)}/{n} ({len(real)/max(1,n):.0%}) ->", "OK" if len(real)/max(1,n) <= 0.15 else "FIX NEEDED")
