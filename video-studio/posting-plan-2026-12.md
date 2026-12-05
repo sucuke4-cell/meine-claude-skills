@@ -87,3 +87,12 @@ Wenn chad2 noch nicht online ist: einfach heute zusätzlich posten (🔊 TikTok-
 | Mi | 23.12. | 18:30 | pets1 – Haustiere an Heiligabend | 🎄 |
 
 Rook Survives (eigener Kanal, läuft extra): Folge 3 = YouTube lang + TikTok Part 1/3–3/3 an 3 Tagen hintereinander, Termin sobald fertig.
+
+### Rook Survives Folge 3 – „60 Days Stranded on a Lighthouse Island“ (eigener Kanal, Vorschlag)
+| Tag | Datum | Uhrzeit | Was |
+|---|---|---|---|
+| So | 06.12. | 17:00 | YouTube: ganzes Video (9:15) + Thumbnail |
+| Mo | 07.12. | 19:00 | TikTok Part 1/3 (4:37) |
+| Di | 08.12. | 19:00 | TikTok Part 2/3 (2:06) |
+| Mi | 09.12. | 19:00 | TikTok Part 3/3 (2:32) |
+Dateien: Branch videos `rook03_*` (Hauptvideo nur im Chat, zu groß für GitHub).
