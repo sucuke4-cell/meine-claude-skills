@@ -26,7 +26,7 @@ node shared/render.cjs episodes/<ep> full       # 5. video_only.mp4 (runs the ga
 bash shared/render_par.sh episodes/<ep> 4       # 5b. FASTER: same, but 4 frame ranges at once (4 CPU cores ≈ 1 h for 10 min)
 python3 episodes/<ep>/sound.py                  # 6. mix.wav with level guard (prints auto-fixed windows)
 ffmpeg -i video_only.mp4 -i mix.wav -af loudnorm=I=-14:TP=-1.5 -c:v copy -c:a aac ...   # 7. final
-python3 ../shared/background_check.py <final.mp4>  # 8. no empty/flat backgrounds (FAIL > 15 % flat seconds)
+python3 ../shared/background_check.py <final.mp4> episodes/<ep>/timeline.json  # 8. no empty/flat backgrounds (FAIL > 15 % flat seconds)
 python3 shared/parts.py episodes/<ep> <final.mp4>   # 8. TikTok: the WHOLE story as Part 1/3, 2/3, 3/3 (cuts in parts.json at cliffhangers)
 python3 shared/clips.py episodes/<ep> <final.mp4>   #    optional extra highlight clips (clips.json)
 node shared/covers.cjs episodes/<ep> <ThumbName>    # 9. TikTok covers (covers.html: window.COVERS) + Thumbnail_<ThumbName>.png (thumb.html: thumb())
@@ -97,6 +97,8 @@ The user: "it's a survival account – he must really SURVIVE. Until now the day
   - `window.TIP_ICON` per episode (ep.3 ⚓) – tipCard shows it instead of ❄.
   - audio_kit v4 sea sounds: `surf` (wave swells), `splash`, `gull`, `horn`, `thunder`, `cough` (engine).
   - Sea episode: BED surf everywhere pushes the guard to 170 fixes → `m.MUS*=0.5; m.SFX*=0.7; m.BED*=0.75` (137 fixes, median −4.7 dB, voice stays clear).
+  - **Sea + sky = "empty" backgrounds:** first full render had 43 % flat seconds (background_check) – smooth gradient sky and open water. Fix BEFORE the full render: outlined + shaded clouds `cloudsL`, `farIslands` on the horizon, `sunRays`, `stars`, ripple texture in `water()` (default 130 dashes), window sky layers (`lampSky_<mood>`) + gulls behind glass. Measure test frames with peek + the check's formula (top 5–55 %, flat < 2.5) – target < 0.70 per frame.
+  - render_par.sh: never name your own log `render_*.log` in the episode folder (the script greps those, set -e aborted the join). Use `render_par.txt`.
 
 ## Mandatory skill pass (user feedback 2026-11-30)
 The user noticed that skills were skipped (empty backgrounds, lifeless scenes). Before writing scenes.js, go through: painted background per scene, ≥ 2 kinds of life (dust, rain, cat, mouse, walker, flicker, catEyes, steam…), Rook's expression + blinks/look, ≥ 2 shots per scene, lighting mood. `rook_gate.py` enforces it and `render.cjs full` refuses to render without it. Never use SKIP_GATE=1 for a new episode.

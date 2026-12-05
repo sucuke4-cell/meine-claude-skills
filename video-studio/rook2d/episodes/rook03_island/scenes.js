@@ -23,6 +23,7 @@ function water(t,y0,o={}){const x0=o.x0??-60,x1=o.x1??1340,amp=o.amp??6,sp=o.sp?
  const yb=o.y1??800;x.beginPath();x.moveTo(x0,yb);for(let xx=x0;xx<=x1;xx+=14)x.lineTo(xx,waveY(xx,t,y0,amp,sp));x.lineTo(x1,yb);x.closePath();
  const g=x.createLinearGradient(0,y0-amp,0,Math.max(y0+200,720));g.addColorStop(0,col);g.addColorStop(1,col2);x.fillStyle=g;x.fill();
  x.beginPath();for(let xx=x0;xx<=x1;xx+=14){const yy=waveY(xx,t,y0,amp,sp);xx===x0?x.moveTo(xx,yy):x.lineTo(xx,yy)}x.lineWidth=o.lw??4;x.strokeStyle=o.foam??'rgba(235,248,255,.75)';x.stroke();
+ if(o.ripples!==0){const n=o.ripples??130,yb2=Math.min(yb,720);for(let k=0;k<n;k++){const u=Math.pow(hash(k*3+1),1.3),ry=y0+10+u*(yb2-y0-14),rw=14+u*60,rx=x0+((hash(k*3+2)*(x1-x0)+t*(8+u*14)*sp)%(x1-x0));x.fillStyle=k%3?'rgba(255,255,255,.22)':'rgba(0,20,40,.25)';x.fillRect(rx,ry,rw,2+u*2)}} // ripple texture (background_check)
  for(let k=0;k<(o.glints??0);k++){const gx=x0+hash(k)*(x1-x0),gy=y0+8+hash(k+3)*120,a=0.5+0.5*Math.sin(t*3+k);x.fillStyle=`rgba(255,250,220,${a*0.8})`;x.fillRect(gx,gy,10+hash(k+1)*14,3)}}
 function surf(t,y,x0,x1,str=1){for(let k=0;k<10;k++){const ph=((t*0.5+k*0.1)%1);const xx=x0+hash(k)*(x1-x0);x.fillStyle=`rgba(255,255,255,${(1-ph)*0.6*str})`;x.beginPath();x.ellipse(xx,y-ph*10,18+ph*30,4,0,0,7);x.fill()}}
 function birds(t,n=4,area=[0,60,1280,200]){x.lineWidth=3;x.strokeStyle='#2b2f35';for(let k=0;k<n;k++){const bx=area[0]+((hash(k)*area[2]+t*(30+hash(k+2)*25))%(area[2]+80))-40,by=area[1]+hash(k+5)*area[3]+Math.sin(t*1.5+k)*8,f=Math.sin(t*7+k*2)*6;
@@ -51,7 +52,7 @@ function rocksSet(lt){bg('rocksDay');water(lt,392,{y1:720,amp:4,sp:0.6,col:'rgba
 function nightRocksSet(lt){bg('rocksNight');water(lt,560,{y1:720,amp:5,sp:0.8,col:'rgba(28,55,80,.92)',col2:'rgba(10,20,32,.96)'});bg('rocksNightFG');surf(lt,600,400,1280,0.7)}
 function lampSet(lt,mood='night'){bg('lampRoom');const M={night:['rgba(18,34,51,.9)','rgba(11,21,32,.95)',3,0.6,0],day:['rgba(70,130,170,.9)','rgba(40,90,120,.95)',5,0.9,10],dusk:['rgba(120,80,90,.88)','rgba(40,30,50,.95)',3,0.6,6],storm:['rgba(25,50,70,.95)','rgba(11,21,32,.97)',16,1.6,0]}[mood];
  if(mood==='day'){x.fillStyle='rgba(150,200,235,.9)';x.fillRect(0,40,1280,330)}if(mood==='dusk'){x.fillStyle='rgba(240,140,90,.55)';x.fillRect(0,40,1280,330)}
- water(lt,mood==='storm'?330:380,{x0:0,x1:1280,y1:560,col:M[0],col2:M[1],amp:M[2],sp:M[3],glints:M[4]});bg('lampRoomFG')}
+ bg('lampSky_'+mood);if(mood!=='storm')birds(lt,mood==='night'?0:3,[0,80,1280,180]);water(lt,mood==='storm'?330:380,{x0:0,x1:1280,y1:560,col:M[0],col2:M[1],amp:M[2],sp:M[3],glints:M[4]});bg('lampRoomFG')}
 
 /* ---------- props ---------- */
 function ferry(X,Y,s=1,tilt=0,t=0){x.save();x.translate(X,Y);x.rotate(tilt);x.scale(s,s);

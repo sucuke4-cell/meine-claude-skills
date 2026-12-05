@@ -266,3 +266,5 @@
 ## 2026-12-05 — Posting-Plan komplett + Rook Survives Folge 3 gestartet
 - Posting-Plan: bru1 (Mi 16.12. 18:30) und dove1 (Fr 18.12. 18:00) eingetragen; frei: 19.12. (Pause), 21./22.12.
 - Rook Folge 3: Nutzer wählt Ort 1 „60 Days Stranded on a Lighthouse Island“ (Gullrock Island), Humor ein bisschen (Claude). Plan: video-studio/rook2d/episodes/rook03_island/PLAN.md. Bau gestartet.
+- 2026-12-05 (später): Rook Folge 3 gebaut: Stills geprüft (Blitz-Flash zu lang → kurzes Flackern; Label unter Tipp-Karte), sound.py mit neuen Meer-Sounds (audio_kit v4: surf, splash, gull, horn, thunder, cough; Donner synchron zu den Blitzen), 3 TikTok-Cover + Thumbnail (neues Werkzeug shared/covers.cjs), Titel_und_Beschreibung.txt, parts.json (Schnitte 277,2 s / 403,0 s).
+- Erster Voll-Render: Hintergrund-Check 43 % „leer“ (Himmel + Meer glatt) → Wolken mit Umriss/Schatten, ferne Inseln, Sonnenstrahlen, Sterne, Wellen-Kräusel, Fensterhimmel im Lampenraum. Zweiter Voll-Render läuft. render_par.sh-Fehler (Log-Name) behoben. Lektionen in rook-2d-studio.

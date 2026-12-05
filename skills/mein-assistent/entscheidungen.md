@@ -5,6 +5,9 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-05 – Rook Folge 3: Meer-Hintergründe bekommen Pflicht-Details**
+- Claude: Hintergrund-Check fand 43 % leere Sekunden (glatter Himmel/Meer) → vor Auslieferung neu gerendert mit Wolken, Inseln, Kräuseln. Regel im Skill rook-2d-studio. TikTok-Teile an Cliffhangern („the room gets brighter“, vor der Flut). Offen: ja (Feedback des Nutzers).
+
 **2026-12-05 – Rook Folge 3: „60 Days Stranded on a Lighthouse Island“, Humor ein bisschen**
 - Nutzer: „1 passt, kannst gerne anfangen; Fehler sofort beheben und Skills dafür erstellen“. Humor wählt Claude: ein bisschen (nur Pebble, Katze vs. Wasser). 8 Survival-Tipps zu Meer/Sonne/Gezeiten. Plan: episodes/rook03_island/PLAN.md. Offen: ja (Feedback).
 

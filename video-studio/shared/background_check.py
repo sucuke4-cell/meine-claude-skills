@@ -16,3 +16,9 @@ share = len(bad) / max(1, len(fr))
 print(f"BACKGROUND {vid}: {len(bad)}/{len(fr)} seconds with an empty-looking background ({share:.0%})")
 if bad: print("  seconds:", ", ".join(f"{i}s ({f:.0%} flat)" for i, f in bad[:20]))
 print("  RESULT:", "FIX NEEDED — add set dressing / life / sky detail behind the action (mood-skies, big-worlds, living-worlds)" if share > 0.15 else "OK")
+# optional: python3 background_check.py <video.mp4> <timeline.json>  -> flat seconds per scene (find WHICH sets need detail, ep.3 2026-12-05)
+if len(sys.argv) > 2 and bad:
+    import json, collections
+    tl = json.load(open(sys.argv[2])); sc = lambda t: next((s['id'] for s in tl['scenes'] if s['start'] <= t < s['end']), 'end')
+    cnt = collections.Counter(sc(i) for i, _ in bad); tot = collections.Counter(sc(i) for i in range(len(fr)))
+    print("  per scene:", ", ".join(f"{k} {cnt[k]}/{tot[k]}" for k in tot if cnt[k]))
