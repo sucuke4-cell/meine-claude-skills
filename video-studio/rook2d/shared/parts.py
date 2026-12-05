@@ -12,10 +12,11 @@ for i in range(n):
     tf = []
     for k, t in enumerate(texts):
         p = os.path.join(ep, f'.pt{k}.txt'); open(p, 'w').write(t); tf.append(p)
+    fs = [min(80, int(980/(0.72*max(1, len(t))))) for t in texts[:2]]  # fit long title lines into 1080 px (ep.3 'ON A LIGHTHOUSE ISLAND' was cut off)
     end_on = f"gte(t\\,{d-5:.2f})"
     vf = (f"[0:v]split[a][b];[a]scale=-2:1920,crop=1080:1920,boxblur=30:2,eq=brightness=-0.25[bg];[b]scale=1080:-2[fg];[bg][fg]overlay=0:(H-h)/2-40,"
-          f"drawtext=fontfile={F}:textfile={tf[0]}:fontsize=80:fontcolor=white:borderw=8:bordercolor=black:x=(w-tw)/2:y=300,"
-          f"drawtext=fontfile={F}:textfile={tf[1]}:fontsize=80:fontcolor=0xFFD23F:borderw=8:bordercolor=black:x=(w-tw)/2:y=400,"
+          f"drawtext=fontfile={F}:textfile={tf[0]}:fontsize={fs[0]}:fontcolor=white:borderw=8:bordercolor=black:x=(w-tw)/2:y=300,"
+          f"drawtext=fontfile={F}:textfile={tf[1]}:fontsize={fs[1]}:fontcolor=0xFFD23F:borderw=8:bordercolor=black:x=(w-tw)/2:y=400,"
           f"drawtext=fontfile={F}:textfile={tf[2]}:fontsize=54:fontcolor=white:box=1:boxcolor=0xD6231C:boxborderw=18:x=(w-tw)/2:y=540,"
           f"drawtext=fontfile={F}:textfile={tf[3]}:fontsize=60:fontcolor=white:borderw=7:bordercolor=black:x=(w-tw)/2:y=1480:enable='{end_on if not last else 1}'[v]")
     out = os.path.join(ep, f'TikTok_Part_{i+1}_von_{n}.mp4')

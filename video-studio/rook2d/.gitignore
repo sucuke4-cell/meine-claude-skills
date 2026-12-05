@@ -14,3 +14,4 @@ render_*.log
 video_part_*.mp4
 tts.log
 render_par.txt
+parts_log.txt

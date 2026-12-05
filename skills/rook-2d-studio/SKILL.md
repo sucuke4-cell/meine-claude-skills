@@ -99,6 +99,7 @@ The user: "it's a survival account – he must really SURVIVE. Until now the day
   - Sea episode: BED surf everywhere pushes the guard to 170 fixes → `m.MUS*=0.5; m.SFX*=0.7; m.BED*=0.75` (137 fixes, median −4.7 dB, voice stays clear).
   - **Sea + sky = "empty" backgrounds:** first full render had 43 % flat seconds (background_check) – smooth gradient sky and open water. Fix BEFORE the full render: outlined + shaded clouds `cloudsL`, `farIslands` on the horizon, `sunRays`, `stars`, ripple texture in `water()` (default 130 dashes), window sky layers (`lampSky_<mood>`) + gulls behind glass. Measure test frames with peek + the check's formula (top 5–55 %, flat < 2.5) – target < 0.70 per frame.
   - render_par.sh: never name your own log `render_*.log` in the episode folder (the script greps those, set -e aborted the join). Use `render_par.txt`.
+  - TikTok parts: a long title line ("ON A LIGHTHOUSE ISLAND", 22 chars) was cut off at fontsize 80 → parts.py now fits each title line into ~980 px. Always look at one frame of each part before delivering.
 
 ## Mandatory skill pass (user feedback 2026-11-30)
 The user noticed that skills were skipped (empty backgrounds, lifeless scenes). Before writing scenes.js, go through: painted background per scene, ≥ 2 kinds of life (dust, rain, cat, mouse, walker, flicker, catEyes, steam…), Rook's expression + blinks/look, ≥ 2 shots per scene, lighting mood. `rook_gate.py` enforces it and `render.cjs full` refuses to render without it. Never use SKIP_GATE=1 for a new episode.
