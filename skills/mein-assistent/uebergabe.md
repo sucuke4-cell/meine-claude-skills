@@ -262,3 +262,7 @@
 - 2026-12-05: bru1 v2: schwarze Ränder weg (Nutzer-Wunsch), volles 9:16, engere Kamera + erhöhte hintere Zuschauerreihe. Branch videos ersetzt.
 - 2026-12-05: **dove1 FERTIG** („300 view jail“-Edit: 6 Schock-Reaktionen mit eigenen Block-Figuren statt Filmszenen, dann Taube aus pigeon1 als Foto mit allen Effekten: Überbelichtung, Zoom-Blur, Kontrast-Stöße, blaue Energie, Rahmen, Endlos-Tunnel; 17,7 s stumm, ohne Balken/TikTok-Endscreen) → Branch videos + Chat + Sync-Kopie. Lektion: kein Inline-Kommentar mitten in eine Code-Zeile (code_guard fing es).
 - 2026-12-05: Start-Prompt für neue Sitzungen gespeichert: skills/mein-assistent/start-prompt.md.
+
+## 2026-12-05 — Posting-Plan komplett + Rook Survives Folge 3 gestartet
+- Posting-Plan: bru1 (Mi 16.12. 18:30) und dove1 (Fr 18.12. 18:00) eingetragen; frei: 19.12. (Pause), 21./22.12.
+- Rook Folge 3: Nutzer wählt Ort 1 „60 Days Stranded on a Lighthouse Island“ (Gullrock Island), Humor ein bisschen (Claude). Plan: video-studio/rook2d/episodes/rook03_island/PLAN.md. Bau gestartet.

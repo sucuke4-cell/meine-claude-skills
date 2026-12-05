@@ -5,6 +5,9 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-05 – Rook Folge 3: „60 Days Stranded on a Lighthouse Island“, Humor ein bisschen**
+- Nutzer: „1 passt, kannst gerne anfangen; Fehler sofort beheben und Skills dafür erstellen“. Humor wählt Claude: ein bisschen (nur Pebble, Katze vs. Wasser). 8 Survival-Tipps zu Meer/Sonne/Gezeiten. Plan: episodes/rook03_island/PLAN.md. Offen: ja (Feedback).
+
 **2026-12-04 – Alle Trend-Ideen machen; Memes über echte Personen nur als eigene Figuren-Version**
 - Nutzer: „mach bitte alle und auch die, die du extra nicht vorgeschlagen hast, weil es ist ja alles in unserem Stil“.
 - Claude: echte Personen bleiben auch im Block-Stil erkennbar → keine Affären-/Spionage-/Missbrauchs-Memes über echte Menschen (Verleumdung, Plattform-Sperre). Stattdessen gleiches Format mit eigenen Figuren: Kiss-Cam-Story, Agenten-Casting („next Bond“), „The Mars Incident“ (statt Jupiter Incident). Jensen-Huang- und Epstein-Memes ganz weggelassen.
