@@ -52,6 +52,9 @@ const greyMan = mk({ seed: 1003, scale: 0.42, skin: 0xe8c8a8, shirt: 'tee', colo
 const curly = mk({ seed: 1004, scale: 0.39, skin: 0x8a5a3a, shirt: 'puffer', color: 0xf0ece6, sleeve: 0xf0ece6, pants: 0x2a2a3a, hair: { style: 'long', color: 0x6a3a1e }, lashes: true });
 const capGirl = mk({ seed: 1005, scale: 0.38, skin: 0xe0b890, shirt: 'jacket', color: 0x1e1e26, sleeve: 0x1e1e26, pants: 0x2a3a5a, hair: { style: 'long', color: 0x1a1210 }, hat: 'cap', hatColor: 0x6a4a3e, glasses: 'sunglasses', lashes: true });
 const back = [0, 1, 2, 3, 4, 5].map(i => mk({ seed: 1010 + i, scale: 0.4 + (i % 3) * 0.02, skin: [0xc8946a, 0xf0d0b8, 0x8a5a3a, 0xe0b890, 0xc8946a, 0xf2d0b0][i], shirt: 'tee', color: [0x2a2a3a, 0x3a5a8a, 0x1a1a1a, 0x6a6a72, 0x8a2a2a, 0x2a3a2a][i], sleeve: [0x2a2a3a, 0x3a5a8a, 0x1a1a1a, 0x6a6a72, 0x8a2a2a, 0x2a3a2a][i], pants: 0x2a2a3a, hair: { style: ['slick', 'curly', 'swoop', 'pixie', 'slick', 'curly'][i], color: 0x1a1210 } }));
+// raised back row (they stand on a step) so the top of the full 9:16 frame is faces, not empty wall (bars removed 2026-12-05)
+const step = new THREE.Mesh(new THREE.BoxGeometry(8, 0.5, 1.6), M(0x8a8680)); step.position.set(0, 0.25, -3.4); scene.add(step);
+const top = [0, 1, 2, 3, 4, 5, 6].map(i => mk({ seed: 1030 + i, scale: 0.4 + (i % 3) * 0.02, skin: [0xf2d0b0, 0x8a5a3a, 0xc8946a, 0xe0b890, 0x6a4a32, 0xf0d0b8, 0xc8946a][i], shirt: 'tee', color: [0xd8a83a, 0x2a2a3a, 0x8a3a5a, 0x3a6a4a, 0xe8e4dc, 0x3a3a8a, 0x5a5a5a][i], sleeve: [0xd8a83a, 0x2a2a3a, 0x8a3a5a, 0x3a6a4a, 0xe8e4dc, 0x3a3a8a, 0x5a5a5a][i], pants: 0x2a2a3a, hair: { style: ['curly', 'slick', 'long', 'swoop', 'pixie', 'bun', 'slick'][i], color: [0x1a1210, 0x1a1210, 0x6a3a1e, 0x2a1a10, 0x1a1210, 0xd8b060, 0x3a2a1a][i] }, hat: i === 4 ? 'beanie' : undefined, hatColor: 0x2a2a2a }));
 const phone = rb(0.07, 0.14, 0.012, 0.01, M(0x111111, { roughness: 0.3 })); scene.add(phone);
 // microphone on a stand, in front of him, head at mouth level, angled towards him
 const mic = new THREE.Group(); { const steel = M(0x2a2a2e, { metalness: 0.7, roughness: 0.35 }); const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 1.7, 8), steel); pole.position.y = -0.85; mic.add(pole);
@@ -61,7 +64,7 @@ const mic = new THREE.Group(); { const steel = M(0x2a2a2e, { metalness: 0.7, rou
 mic.position.set(0.2, 1.4, 0.45); mic.rotation.x = -0.35; scene.add(mic);
 // ---------- layout overlays: black bars + caption box ----------
 const ov = document.createElement('div'); ov.style.cssText = 'position:absolute;inset:0;pointer-events:none';
-ov.innerHTML = `<div style="position:absolute;left:0;right:0;top:0;height:390px;background:#000"></div><div style="position:absolute;left:0;right:0;bottom:0;height:330px;background:#000"></div>`;   // caption box "ay bru 😭😭😭" removed on request (user 2026-12-05: looked bad)
+ov.innerHTML = '';   // black bars + caption box removed on request (user 2026-12-05) → full 9:16 picture
 
 document.body.appendChild(ov);
 const talking = t => (t > 1.1 && t < 5.7) || (t > 9.6 && t < 15.7);
@@ -88,8 +91,9 @@ window.renderAt = function (t) {
   setBlockFace(capGirl, t < 9.5 ? 'confused' : cover > 0.5 ? 'laugh' : 'surprise');
   // the people further back
   back.forEach((b, i) => { put(b, -1.8 + i * 0.75, -2.3 - (i % 2) * 0.6, (i % 2 ? -0.2 : 0.2)); poseBlock(b, { headX: i % 3 === 0 ? 0.3 : 0, headY: Math.sin(t * 0.5 + i) * 0.2, armRx: i % 3 === 0 ? -1.0 : 0, elbowRx: i % 3 === 0 ? -1.1 : 0 }); setBlockFace(b, ['flat', 'bored', 'surprise', 'flat', 'smug', 'bored'][i]); });
+  top.forEach((b, i) => { b.position.set(-1.65 + i * 0.55, 0.5, -3.3 - (i % 2) * 0.25); b.rotation.set(0, (i - 3) * -0.06, 0); poseBlock(b, { headY: Math.sin(t * 0.6 + i * 1.7) * 0.25, headX: i % 3 === 1 ? 0.25 : 0, armRx: i % 3 === 1 ? -1.0 : 0, elbowRx: i % 3 === 1 ? -1.1 : 0 }); setBlockFace(b, ['flat', 'bored', 'surprise', 'smug', 'flat', 'grin', 'bored'][i]); });
   // static phone-camera framing (chest-up, slightly from the right), tiny handheld drift
-  const cam = V(0.14 + Math.sin(t * 0.8) * 0.01, 1.62 + Math.sin(t * 1.1) * 0.006, 3.7), look = V(0.04, 1.62, 0); camera.fov = 42; camera.updateProjectionMatrix(); camera.position.copy(cam); camera.lookAt(look);
+  const cam = V(0.1 + Math.sin(t * 0.8) * 0.01, 1.8 + Math.sin(t * 1.1) * 0.006, 3.0), look = V(0.04, 1.7, 0); camera.fov = 36; camera.updateProjectionMatrix(); camera.position.copy(cam); camera.lookAt(look);
   rig.update(camera, look, 'bright'); lens.set({ focusOn: V(0, 1.75, 0.2), aperture: 0.003, maxblur: 0.009, grain: 0.03, ca: 0.15, t });
   composer.render();
 };
