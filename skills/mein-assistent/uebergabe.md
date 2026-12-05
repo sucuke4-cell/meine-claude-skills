@@ -259,3 +259,4 @@
 - 2026-12-04: **mars1 FERTIG** → Branch videos + Chat. **Alle 7 Trend-Storys geliefert** (party1, pink1, penguin1, punch1, kisscam1, agent1, mars1). Offen: Posting-Plan um die 7 neuen Videos ergänzen (auf Wunsch).
 - 2026-12-05: Posting-Plan um die 7 Trend-Storys + cat1 + gut1 ergänzt (05.–23.12.). Nutzer-Wunsch: Beschreibungen (TikTok + YouTube) + Cover IMMER im Chat anzeigen.
 - 2026-12-05: **bru1 FERTIG** („ay bru“-Campus-Debatte nachgebaut, eigene Block-Figuren, 16,8 s stumm, ohne Textbox auf Nutzer-Wunsch, ohne TikTok-Endscreen) → Branch videos + Chat + Sync-Kopie. Lektion: Text-Overlays des Originals nicht übernehmen (dance-rig).
+- 2026-12-05: bru1 v2: schwarze Ränder weg (Nutzer-Wunsch), volles 9:16, engere Kamera + erhöhte hintere Zuschauerreihe. Branch videos ersetzt.

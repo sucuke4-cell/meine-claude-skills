@@ -55,3 +55,5 @@ Check from the real camera: from above a forward arm is foreshortened — the op
 Do NOT copy the reference's text box / emoji caption into the remake by default — the user found the "ay bru 😭😭😭" box ugly and had it
 removed. Copy the picture (framing, people, timing, black bars), leave the creator's caption and the TikTok end screen out; ask only if
 the text IS the joke.
+Also leave out the reference's black letterbox bars: the user wants the full 9:16 picture (bru1). Re-frame for portrait: tighter FOV
+(head + chest, shoulders may be cut at the sides) and fill the top with a raised back row of people instead of empty wall.
