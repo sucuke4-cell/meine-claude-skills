@@ -56,7 +56,7 @@ const SHOTS = [
 // ---------- caption (same text all the way) + the 2D photo layer ----------
 const ov = document.createElement('div'); ov.style.cssText = 'position:absolute;inset:0;pointer-events:none';
 const pc = document.createElement('canvas'); pc.width = 1080; pc.height = 1920; pc.style.cssText = 'position:absolute;inset:0;display:none'; ov.appendChild(pc);
-const cap = document.createElement('div'); cap.style.cssText = "position:absolute;left:90px;right:90px;top:1010px;text-align:center;color:#fff;font:700 66px 'Inter','Helvetica Neue',Arial,sans-serif;line-height:1.18;text-shadow:0 0 6px rgba(0,0,0,.85),0 3px 10px rgba(0,0,0,.7)";
+const cap = document.createElement('div'); if (window.NOHUD) cap.style.display = 'none'; cap.style.cssText += "position:absolute;left:90px;right:90px;top:1010px;text-align:center;color:#fff;font:700 66px 'Inter','Helvetica Neue',Arial,sans-serif;line-height:1.18;text-shadow:0 0 6px rgba(0,0,0,.85),0 3px 10px rgba(0,0,0,.7)";
 cap.innerHTML = 'Anything to get out of<br>300 view jail'; ov.appendChild(cap); document.body.appendChild(ov);
 const g = pc.getContext('2d');
 const photo = new Image(); photo.src = './pigeon_photo.jpg'; await new Promise(r => { photo.onload = r; photo.onerror = r; });
