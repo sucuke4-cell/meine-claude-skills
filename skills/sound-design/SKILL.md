@@ -25,6 +25,14 @@ VOICE COMP:     3:1 ratio, 1-5ms attack, 10-20ms release
 TARGET LUFS:    -14 LUFS (YouTube/TikTok/IG) | -16 LUFS (podcasts)
 ```
 
+## Water and rain must be built from single drops (user 2026-12-05)
+The user heard it in Rook 03: "the rain makes lots of weird noises, the water sounds strange". Cause: rain, water, surf and drips were **smoothed / filtered noise** (moving average = metallic comb filter, visible as horizontal stripes in a spectrogram) with a 2 Hz volume wobble, and the "drip" was a 1900 -> 0 Hz falling chirp (sounds like a laser).
+Rules:
+- Never make water, rain, waves or drips from plain filtered noise. Use the drop + bubble model: many single impacts (Poisson impulses x several different tiny band-passed bursts - one fixed burst gives every drop the same colour = stripes) + bubble "plinks" (Minnaert: damped sine whose pitch RISES while it decays).
+- Tools: Rook 2D -> `rook2d/shared/audio_kit.py` v6 (`rain`, `water`, `surf`, `splash`, `drip`, numpy only). 3D stories -> `video-studio/shared/foley.py` `rain_loop` / `water_lap` now call the same code. Sleep videos -> `shared/rain_synth.py` or real recordings (skill real-rain).
+- Waves: each wave swells (low roar), then breaks into foam fizz with a SOFT attack (~0.6 s) - an instant foam start sounds like a switch.
+- Check it without ears: `ffmpeg -i x.wav -lavfi showspectrumpic=s=900x300:legend=0:scale=log spec.png` - water must look like a soft, even cloud, never stripes or regular pulses.
+
 ## Audio Ducking Levels
 
 | Element | Peak Level | Notes |

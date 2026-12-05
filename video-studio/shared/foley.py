@@ -63,8 +63,17 @@ def fire_loop(d, seed=13):
     r = _r(seed); s = lp(r.standard_normal(int(d * SR)), 600) * 0.15
     for k in range(int(d * 14)): c = bp(r.standard_normal(int(0.03 * SR)), 1500, 7000) * env(0.03, 0.0005, 90) * (0.3 + r.random() * 0.7); j = int(r.random() * (len(s) - len(c))); s[j:j + len(c)] += c
     return s * 0.7
-def rain_loop(d, heavy=0.6, seed=14): r = _r(seed); return bp(r.standard_normal(int(d * SR)), 1500, 9000) * 0.18 * heavy + lp(r.standard_normal(int(d * SR)), 400) * 0.08 * heavy
-def water_lap(d, seed=15): t = _t(d); return lp(_r(seed).standard_normal(len(t)), 700) * (0.35 + 0.65 * np.sin(t * 1.4) ** 4) * 0.4
+def _water_kit(seed):
+    """2026-12-05 user: rain/water "makes weird noises". Filtered noise = hiss with a metallic comb. Now built from single drops +
+    bubble plinks (rook2d/shared/audio_kit.py v6, same physics as rain_synth.py). Same SR (48 kHz), same loudness as before."""
+    import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'rook2d', 'shared'))
+    import audio_kit; return audio_kit, np.random.default_rng(seed)
+def rain_loop(d, heavy=0.6, seed=14):
+    ak, r = _water_kit(seed); m = ak.Mix(d+0.1); m.rng = r; m.rain(0, d, 1.0, inten=0.5+0.8*heavy); x = m.BED[:int(d*SR)]
+    return x/(np.sqrt(np.mean(x**2))+1e-12)*0.10*heavy
+def water_lap(d, seed=15):
+    ak, r = _water_kit(seed); m = ak.Mix(d+0.1); m.rng = r; m.surf(0, d, 1.0, period=3.2); x = m.BED[:int(d*SR)]
+    return x/(np.sqrt(np.mean(x**2))+1e-12)*0.042
 def crowd(d, mood='happy', seed=16):
     r = _r(seed); t = _t(d); s = np.zeros(len(t))
     for v in range(10): f0 = 140 + r.random() * 160; ph = 2 * np.pi * np.cumsum(f0 * (1 + 0.08 * np.sin(t * (3 + r.random() * 4) + v))) / SR; s += bp(np.sign(np.sin(ph)) * 0.2, 300, 2500) * (0.5 + 0.5 * np.sin(t * (2 + r.random() * 3) + v * 2)) ** 2

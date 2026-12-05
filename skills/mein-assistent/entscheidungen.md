@@ -363,3 +363,6 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ## 2026-12-05 — Rook 03 wird neu gemacht (v2) statt nur Skills zu verbessern
 - Ausdrücklicher Nutzer-Wunsch („mach die folge neu“), deshalb Ausnahme von „alte Videos nicht neu rendern“. v2 ist länger (11:53 statt 9:15), weil jede Technik Schritt für Schritt gezeigt wird – Tiefe vor Kürze, wie der Nutzer wollte. Dosen nur als Warnbeispiel (20 Jahre alt → wegwerfen), Essen kommt realistisch aus dem Meer.
+
+## 2026-12-05 — Wasser-/Regensound neu gebaut (Physik statt Rauschen)
+- Nutzer fand Regen/Wasser in Rook 03 komisch. Ursache: gefiltertes Rauschen (metallischer Kammfilter) + Lautstärke-Wackeln + Tropfen als fallender Pieps. Neu: viele Einzeltropfen + Blasen-Plinks (wie rain_synth.py). Gilt für Rook 2D (audio_kit) und 3D-Storys (foley.py). Nur für künftige Videos, Folge 3 bleibt wie sie ist.

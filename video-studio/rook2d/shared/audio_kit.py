@@ -1,4 +1,4 @@
-"""Free procedural sound for Rook Survives (no samples, no hiss).
+"""Free procedural sound for Rook Survives (v6: water/rain/surf/splash/drip rebuilt from single drops + bubbles) (no samples, no hiss).
 Three buses: MUS (music), SFX (actions), BED (ambience: rain, water, rumble).
 Mixing rules (sound-design skill + user feedback 2026-11-30 "water too loud"):
   voice = reference; music ~18-20 dB under the voice; SFX >= 6 dB under the voice;
@@ -66,9 +66,6 @@ class Mix:
     def steps(self, t0, d, rate=0.36, v=0.22):
         t = t0
         while t < t0+d: self.step(t, v*(0.85+0.3*self.rng.random())); t += rate
-    def drip(self, t0, v=0.12):
-        t = self.tt(0.08); s = np.sin(2*np.pi*(1900-11000*t)*t)*np.minimum(1, t/0.001)*np.exp(-t/0.02)
-        for dl, g in [(0, 1), (0.17, 0.3), (0.34, 0.1)]: self.add('SFX', t0+dl, s, v*g)
     def buzz(self, t0, d, v=0.03):
         t = self.tt(d); s = np.sign(np.sin(2*np.pi*100*t))*0.25+np.sin(2*np.pi*200*t)*0.4
         gate = np.where(np.sin(2*np.pi*7*t+np.sin(2*np.pi*3.1*t)*3) > -0.2, 1, 0.15); self.add('BED', t0, s*gate, v)
@@ -79,10 +76,81 @@ class Mix:
     def rumble(self, t0, d, v=0.06, f=42):
         t = self.tt(d); s = np.sin(2*np.pi*f*t+np.sin(2*np.pi*0.7*t)*2)+0.5*np.sin(2*np.pi*f*1.5*t)+self.noise(len(t), 0.004)*2
         self.add('BED', t0, s*np.minimum(1, t/0.8)*np.minimum(1, (d-t)/0.8), v)
+    # ---------- WATER v6 (2026-12-05, user: "rain makes weird noises, water sounds strange") ----------
+    # Old versions were smoothed noise with a 2 Hz wobble (sounded like a hissing fan) and a 1900->0 Hz chirp drip (sounded like a laser).
+    # Real water = MANY single events: drop impacts (grains of band-passed noise) + bubble "plinks" (Minnaert: damped sine whose
+    # pitch RISES while it decays). Same physics as video-studio/shared/rain_synth.py (skill real-rain). Every layer is
+    # normalised to RMS 0.6 (= the old noise() level), so existing v values in sound.py keep their loudness.
+    def _flt(self, x, lo=None, hi=None, o=2):
+        """zero-phase Butterworth-shaped filter in the frequency domain (numpy only, no scipy)"""
+        X = np.fft.rfft(x); f = np.fft.rfftfreq(len(x), 1/SR); g = np.ones_like(f)
+        if hi: g /= np.sqrt(1+(f/hi)**(4*o))
+        if lo: g /= np.sqrt(1+(lo/np.maximum(f, 1e-3))**(4*o))
+        return np.fft.irfft(X*g, len(x))
+    def _conv(self, a, k):
+        """same-length FFT convolution (replaces scipy fftconvolve)"""
+        L = len(a)+len(k)-1; N = 1 << (L-1).bit_length(); y = np.fft.irfft(np.fft.rfft(a, N)*np.fft.rfft(k, N), N)[:L]
+        s_ = (len(k)-1)//2; return y[s_:s_+len(a)]
+    def _rms(self, x, r=0.6): return x/(np.sqrt(np.mean(x**2))+1e-12)*r
+    def _grains(self, n, rate, lo, hi, L, kinds=6):
+        """dense drop impacts: Poisson impulses (lognormal amp) convolved with tiny band-passed noise bursts.
+        Several different bursts (kinds) - one fixed burst gives every drop the same colour = audible comb/stripes."""
+        rate = np.broadcast_to(rate, (n,))/kinds; m = int(L*SR)+64; out = np.zeros(n)
+        for _ in range(kinds):
+            hits = self.rng.random(n) < np.clip(rate/SR, 0, 1); tr = np.zeros(n); k = hits.sum()
+            tr[hits] = self.rng.lognormal(0, 0.7, k)*self.rng.choice([-1, 1], k)
+            Lk = int(m*self.rng.uniform(0.6, 1.4)); kern = self._flt(self.rng.standard_normal(Lk), lo, hi)*np.exp(-np.linspace(0, 7, Lk))
+            out += self._conv(tr, kern)
+        return out
+    def _plink(self, f0, tau, rise):
+        m = int(tau*6*SR); t = np.arange(m)/SR; f = f0*(1+rise*t/(tau*6)); ph = 2*np.pi*np.cumsum(f)/SR
+        return np.sin(ph)*np.exp(-t/tau)*np.minimum(1, t*SR/20)
+    def _plinks(self, n, rate, flo, fhi, tlo, thi, rlo=0.1, rhi=0.2):
+        out = np.zeros(n); i = 0
+        while True:
+            i += int(self.rng.exponential(SR/max(1e-3, rate)))
+            if i >= n: break
+            s_ = self._plink(self.rng.uniform(flo, fhi), self.rng.uniform(tlo, thi), self.rng.uniform(rlo, rhi))*self.rng.lognormal(0, 0.55)
+            e = min(n, i+len(s_)); out[i:e] += s_[:e-i]
+        return out
+    def _fade(self, x, a=1.5):
+        t = np.arange(len(x))/SR; d = len(x)/SR; return x*np.minimum(1, t/a)*np.minimum(1, (d-t)/a)
+    def rain(self, t0, d, v=0.02, inten=1.0):
+        """outdoor rain: 3 grain sizes of drop impacts (warm, LP 5.5k) + a few puddle plinks; breathes with slow gusts (BED)"""
+        n = int(d*SR); t = np.arange(n)/SR; g = 1+0.12*np.sin(2*np.pi*t/23+self.rng.uniform(0, 6))+0.08*np.sin(2*np.pi*t/41)
+        w = sum(self._grains(n, g*inten*r_, lo, hi, L)*a for (lo, hi, L, r_, a) in
+                [(700, 3500, 0.004, 1400, 1.0), (1500, 6000, 0.002, 1800, 0.7), (300, 1500, 0.006, 600, 0.9)])
+        w = self._flt(self._flt(w, 120, None), None, 5500)
+        p = self._flt(self._plinks(n, 10*inten, 1200, 3800, 0.004, 0.012), None, 3500)
+        self.add('BED', t0, self._fade(self._rms(self._rms(w, 1)+self._rms(p, 1)*0.16)), v)
     def water(self, t0, d, v=0.03):
-        t = self.tt(d); s = self.noise(len(t), 0.03); s *= 0.7+0.3*np.sin(2*np.pi*2*t)
-        self.add('BED', t0, s*np.minimum(1, t/1.5)*np.minimum(1, (d-t)/1.5), v)
-    def rain(self, t0, d, v=0.02): self.water(t0, d, v)
+        """moving / rushing water (flood, stream, water around legs): low dense churn + gurgling low bubbles, no wobble (BED)"""
+        n = int(d*SR)
+        w = self._grains(n, 900, 200, 1800, 0.008)+0.5*self._grains(n, 1500, 900, 4000, 0.003)
+        w = self._flt(w, 80, 4500)
+        p = self._flt(self._plinks(n, 18, 300, 1100, 0.008, 0.025, 0.15, 0.35), None, 2500)
+        self.add('BED', t0, self._fade(self._rms(self._rms(w, 1)+self._rms(p, 1)*0.35)), v)
+    def surf(self, t0, d, v=0.02, period=6.5):
+        """sea waves: each wave swells (low roar, filter opens) then breaks into foam fizz that hisses away; irregular timing (BED)"""
+        n = int(d*SR); body = self._flt(self.rng.standard_normal(n), 60, 900); foam = self._flt(self._grains(n, 2500, 1500, 7000, 0.002), 300, 6000)
+        envb = np.zeros(n); envf = np.zeros(n); tt_ = 0.0
+        while tt_ < d:
+            per = period*self.rng.uniform(0.75, 1.3); a = self.rng.uniform(0.6, 1.0); i0 = int(tt_*SR); m = int(per*SR); x = np.arange(m)/m
+            eb = np.where(x < 0.4, (x/0.4)**2, np.exp(-(x-0.4)*5))*a; ef = np.clip((x-0.30)/0.10, 0, 1)**2*np.exp(-np.maximum(0, x-0.40)*6)*a
+            e = min(n, i0+m); envb[i0:e] += eb[:e-i0]; envf[i0:e] += ef[:e-i0]; tt_ += per
+        sig = self._rms(body, 1)*(0.25+envb)+self._rms(foam, 1)*0.55*envf
+        self.add('BED', t0, self._fade(self._rms(sig), 2), v)
+    def splash(self, t0, v=0.1, d=0.9):
+        """object into water: short burst of big drops + a cluster of bubble plinks + low thump (SFX)"""
+        n = int(d*SR); t = np.arange(n)/SR
+        burst = self._grains(n, 6000*np.exp(-t*9), 300, 3000, 0.006)
+        bub = self._plinks(n, 30, 400, 1600, 0.01, 0.04, 0.2, 0.4)*np.exp(-t*3)
+        self.add('SFX', t0, self._rms(self._rms(burst, 1)+self._rms(bub, 1)*0.4, 0.6)*np.minimum(1, t/0.005), v)
+        self.add('SFX', t0, self.thump(70, 0.4, v*0.8))
+    def drip(self, t0, v=0.12):
+        """single water drop: Minnaert plink 600-1100 Hz, pitch rising (was a laser-like falling chirp)"""
+        s_ = self._plink(self.rng.uniform(600, 1100), self.rng.uniform(0.018, 0.035), self.rng.uniform(0.12, 0.25))
+        self.add('SFX', t0, s_/np.max(np.abs(s_)), v*0.8)
     def meow(self, t0, v=0.2):
         d = 0.7; t = self.tt(d); f = 520+380*np.sin(np.pi*t/d)**0.7-150*(t/d); ph = 2*np.cumsum(np.pi*f)/SR
         self.add('SFX', t0, (np.sin(ph)+0.5*np.sin(2*ph)+0.25*np.sin(3*ph))*(1+0.15*np.sin(2*np.pi*28*t))*np.sin(np.pi*t/d)**0.6, v)
@@ -142,13 +210,6 @@ class Mix:
         t = self.tt(d); gate = (self.rng.random(len(t)//2400+2) > 0.5).repeat(2400)[:len(t)]
         self.add('BED', t0, self.noise(len(t), 0.3)*(0.3+0.7*gate)*np.minimum(1, t/0.2)*np.minimum(1, (d-t)/0.2), v)
     # ---------- v4 (ep.3, 2026-12-05): sea sounds, all quiet beds / soft SFX ----------
-    def surf(self, t0, d, v=0.02, period=6.5):
-        """gentle breaking waves: low-passed noise that swells and falls every ~period s (BED)"""
-        t = self.tt(d); ph = (t/period) % 1; sw = np.where(ph < 0.35, ph/0.35, np.exp(-(ph-0.35)*4))**1.5
-        s = self.noise(len(t), 0.012)*(0.25+sw)
-        self.add('BED', t0, s*np.minimum(1, t/2)*np.minimum(1, (d-t)/2), v)
-    def splash(self, t0, v=0.1, d=0.9):
-        t = self.tt(d); self.add('SFX', t0, self.noise(len(t), 0.08)*np.exp(-t*5)*np.minimum(1, t/0.01), v); self.add('SFX', t0, self.thump(70, 0.4, v*0.8))
     def gull(self, t0, v=0.03):
         for k in range(3):
             d = 0.28; t = self.tt(d); f = 1500-500*t/d+80*np.sin(2*np.pi*30*t); ph = 2*np.pi*np.cumsum(f)/SR
