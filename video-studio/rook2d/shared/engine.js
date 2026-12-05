@@ -253,6 +253,8 @@ function icon(ty,X,Y,s=1,ctx=O,keep=false){const k=x;x=ctx;x.save();if(!keep)x.s
  if(ty==='water'){path([[-12,-26],[12,-26],[14,24],[-14,24]],'#7fc8f8',4);path([[-6,-36],[6,-36],[6,-26],[-6,-26]],'#2e86de',4);path([[-14,0],[14,0],[14,10],[-14,10]],'#fff',0)}
  if(ty==='crisps'){path([[-20,-28],[20,-28],[16,28],[-16,28]],'#f1c40f',4);circ(0,0,9,'#e67e22',3)}
  if(ty==='choc'){path([[-26,-14],[26,-14],[26,14],[-26,14]],'#6b3e1f',4);path([[-8,-14],[26,-14],[26,14],[-8,14]],'#c0392b',4)}
+ if(ty==='fish'){x.save();x.rotate(-0.5);path([[-24,0],[-8,-12],[12,-10],[20,0],[12,10],[-8,12]],'#9fb3c2',4);path([[20,0],[32,-12],[32,12]],'#7f95a6',4);circ(-12,-3,3,'#000',0);x.restore()}
+ if(ty==='bar'){x.save();x.rotate(-0.4);path([[-26,-10],[26,-10],[26,10],[-26,10]],'#d35400',4);path([[-10,-10],[10,-10],[10,10],[-10,10]],'#f5d76e',3);x.restore()}
  if(ty==='can'){path([[-16,-22],[16,-22],[16,22],[-16,22]],'#b8bec6',4);path([[-16,-10],[16,-10],[16,12],[-16,12]],'#c0392b',3);txt('BEANS',0,6,8,'#fff')}
  if(ty==='bat'){path([[-12,-24],[12,-24],[12,24],[-12,24]],'#2c3e50',4);path([[-5,-30],[5,-30],[5,-24],[-5,-24]],'#999',3);path([[-12,0],[12,0],[12,24],[-12,24]],'#27ae60',0);path([[-12,-24],[12,-24],[12,24],[-12,24]],null,4)}
  if(ty==='temp'){path([[-7,-30],[7,-30],[7,10],[-7,10]],'#eef6ff',4);circ(0,18,12,'#5dade2',4);path([[-3,-6],[3,-6],[3,12],[-3,12]],'#5dade2',0)}
@@ -266,8 +268,8 @@ function icon(ty,X,Y,s=1,ctx=O,keep=false){const k=x;x=ctx;x.save();if(!keep)x.s
 function wrapTxt(t,maxW){const w=t.split(' ');const out=[];let cur='';for(const s of w){const tr=cur?cur+' '+s:s;if(O.measureText(tr).width>maxW&&cur){out.push(cur);cur=s}else cur=tr}if(cur)out.push(cur);return out}
 // how-to panel (user 2026-12-05: show HOW it is really done): left side, numbered steps appear one by one.
 // howTo('MAKE A FIRE',['TINDER: DRY GRASS','KINDLING: THIN STICKS','FUEL: THICK WOOD'],ltl,[0,2.5,5]) – times = when each step appears (s); done steps get a tick
-function howTo(title,steps,k,times){O.setTransform(1,0,0,1,0,0);const a=clamp(k/0.35,0,1);if(a<=0)return;times=times||steps.map((_,i)=>i*2.2);
- O.save();O.globalAlpha=a;const W=760,X=50,Y=210;O.font='900 30px "DejaVu Sans"';
+function howTo(title,steps,k,times,kOut=99,side='left'){O.setTransform(1,0,0,1,0,0);const a=clamp(Math.min(k/0.35,kOut/0.35),0,1);if(a<=0)return;times=times||steps.map((_,i)=>i*2.2);
+ O.save();O.globalAlpha=a;const W=760,X=side==='right'?1110:50,Y=210;O.font='900 30px "DejaVu Sans"';
  const vis=steps.map((st,i)=>({i,lines:wrapTxt(st,W-120)})).filter(o=>k>=times[o.i]);const shown=vis.length;
  const h=70+vis.reduce((n,o)=>n+o.lines.length*40+18,0);
  O.fillStyle='rgba(12,22,30,.9)';O.beginPath();O.roundRect(X,Y,W,Math.max(h,90),22);O.fill();O.lineWidth=6;O.strokeStyle='#ffd23f';O.stroke();
@@ -285,6 +287,9 @@ function tipCard(text,k,kOut){// k: seconds since shown, kOut: seconds until hid
  O.fillStyle='#ffd23f';O.beginPath();O.roundRect(X+24,Y-26,330,52,14);O.fill();O.lineWidth=5;O.strokeStyle='#000';O.stroke();
  O.fillStyle='#000';O.font='900 32px "DejaVu Sans"';O.textAlign='left';O.fillText((window.TIP_ICON||'❄')+' SURVIVAL TIP',X+44,Y+11);
  O.font='900 40px "DejaVu Sans"';O.fillStyle='#fff';lines.forEach((l,i)=>O.fillText(l,X+34,Y+82+i*50));O.restore()}
+// steps panels from script.py survival['steps'] = [(line_from, line_to, title, [steps])]: steps appear evenly over the lines
+function stepsFor(sc,t){if(!sc.steps)return;for(const [l0,l1,title,st,side] of sc.steps){const a=sc.lines[l0],b=sc.lines[l1];if(!a||!b)continue;const t0=a.start+0.2,t1=b.start+b.dur+0.8;if(t<t0||t>=t1)continue;
+ const span=Math.max(1,(t1-t0-1.2));howTo(title,st,t-t0,st.map((_,i)=>0.3+i*span/st.length),t1-t,side||'left')}}  /* side: 'left' (default) or 'right' when no tip card shows */
 function tipsFor(sc,t){if(!sc.tips)return;for(const [li,text] of sc.tips){const l=sc.lines[li];if(!l)continue;const t0=l.start+0.3,t1=Math.max(l.start+l.dur+1.0,t0+5.0);if(t>=t0&&t<t1)tipCard(text,t-t0,t1-t)}}
 function snow(t,n=90,area=[0,0,1280,720],wind=40,size=1,col='rgba(255,255,255,.85)'){O.save();O.beginPath();O.rect(...area);O.clip();O.fillStyle=col;
  for(let k=0;k<n;k++){const sp=40+hash(k+9)*60,py=area[1]+((hash(k+7)*area[3]+t*sp)%area[3]),px=area[0]+(((hash(k)*area[2]+t*wind*(0.6+hash(k+2))+Math.sin(t*1.3+k)*8)%area[2])+area[2])%area[2];
@@ -300,7 +305,7 @@ function candle(X,Y,t,s=1,lit=true,seed=0){x.save();x.translate(X,Y);x.scale(s,s
  x.restore()}
 function daysBadge(n,label='DAYS LEFT'){O.setTransform(1,0,0,1,0,0);O.fillStyle='rgba(200,30,30,.88)';O.beginPath();O.roundRect(1570,40,310,96,16);O.fill();O.lineWidth=5;O.strokeStyle='#000';O.stroke();
  O.font='900 62px "DejaVu Sans"';O.textAlign='center';O.fillStyle='#fff';O.fillText(String(n),1650,112);const [a,...b]=label.split(' ');O.font='900 28px "DejaVu Sans"';O.textAlign='left';O.fillText(a,1712,80);O.fillText(b.join(' '),1712,116)}
-function hud(h,lt){if(!h)return;O.setTransform(1,0,0,1,0,0);const items=[['water',h.water],['can',h.food]];if(h.bat!=null)items.push(['bat',h.bat]);if(h.temp!=null)items.push(['temp',h.temp]);
+function hud(h,lt){if(!h)return;O.setTransform(1,0,0,1,0,0);const items=[['water',h.water],[h.foodIcon||'can',h.food]]; /* foodIcon: 'fish'/'bar' (ep.3: no cans in an old lighthouse) */if(h.bat!=null)items.push(['bat',h.bat]);if(h.temp!=null)items.push(['temp',h.temp]);
  const w=190+items.length*175;O.fillStyle='rgba(0,0,0,.55)';O.beginPath();O.roundRect(30,30,w,96,18);O.fill();
  O.font='900 40px "DejaVu Sans"';O.textAlign='left';O.fillStyle='#ffd23f';O.fillText('DAY '+h.day,52,92);
  items.forEach(([ty,v],k)=>{const ix=270+k*175;icon(ty,ix,78,0.9);let col='#fff';if(h.low&&ty==='bat'&&Math.floor(lt*3)%2)col='#ff4d4d';if(h.loss!=null&&h.loss<1.5&&Math.floor(h.loss*6)%2)col='#ff4d4d';
@@ -338,7 +343,7 @@ function frame(i){const t=i/FPS;window.T_=t;O.setTransform(1,0,0,1,0,0);O.global
  if(S.choice)choice(S.choice(li,ltl));
  captions(sc,t);
  if(S.post)S.post(lt,li,ltl,ln);
- tipsFor(sc,t);
+ stepsFor(sc,t);tipsFor(sc,t);
  // fades
  if(sc.card&&lt<2.4){O.fillStyle=`rgba(0,0,0,${1-ease((lt-2.0)/0.4)})`;O.fillRect(0,0,1920,1080)}
  if(!sc.card&&lt<0.4){O.fillStyle=`rgba(0,0,0,${1-lt/0.4})`;O.fillRect(0,0,1920,1080)}
@@ -353,7 +358,7 @@ function walker(lt,t0,t1,a,b,Y,s,o={}){const tr=travel(lt,t0,t1,a,b);const after
  if(lt<t0&&o.startFront!==false&&o.preFront)return {tip:rook(a,Y,s,Object.assign({t:lt},o.front||{})),x:a,moving:false};
  if(tr.moving||after<0.18||o.stayside)return {tip:rookSide(tr.x,Y,s,Object.assign({t:lt,phase:tr.phase,w:tr.w,dir:tr.dir},o.side||{})),x:tr.x,moving:tr.moving};
  return {tip:rook(tr.x,Y,s,Object.assign({t:lt,hop:after<0.3?-3:0},o.front||{})),x:tr.x,moving:false}}
-function dayFlip(day,k,y=200){O.setTransform(1,0,0,1,0,0);const sc=1+0.25*Math.max(0,1-k/0.25);O.save();O.translate(960,y);O.scale(sc,sc);
+function dayFlip(day,k,y=200,X=960){O.setTransform(1,0,0,1,0,0);const sc=1+0.25*Math.max(0,1-k/0.25);O.save();O.translate(X,y);O.scale(sc,sc);
  O.font='900 120px "DejaVu Sans"';O.textAlign='center';O.lineJoin='round';O.lineWidth=16;O.strokeStyle='#000';O.strokeText('DAY '+day,0,0);O.fillStyle='#ffd23f';O.fillText('DAY '+day,0,0);O.restore()}
 function montageDay(ltl,dur,list){const n=list.length;const k=Math.min(n-1,Math.floor(ltl/dur*n));return {day:list[k],k:ltl-k*dur/n}}
 function bench(X,Y){path([[X-150,Y-60],[X+150,Y-60],[X+150,Y-40],[X-150,Y-40]],'#8b6a45');line(X-130,Y-40,X-130,Y,6);line(X+130,Y-40,X+130,Y,6);path([[X-150,Y-110],[X+150,Y-110],[X+150,Y-92],[X-150,Y-92]],'#8b6a45');line(X-120,Y-92,X-120,Y-60,5);line(X+120,Y-92,X+120,Y-60,5)}

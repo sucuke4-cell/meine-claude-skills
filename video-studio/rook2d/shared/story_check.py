@@ -32,6 +32,7 @@ if getattr(m,'SURVIVAL',False):
         hit=[l for l in row[5] if SUP.search(l)]
         if hit and not sv.get('realism'): print('[FIX]',row[0],'mentions supplies but has no survival["realism"] (where from? how old? still edible?):',hit[0][:60]);ok=False
         st=sv.get('steps',[])
+        if st and isinstance(st[0],(tuple,list)): st=[x for pn in st for x in pn[3]]  # panels: (line_from, line_to, title, [steps]) -> howTo()
         if st and len(st)<3: print('[WARN]',row[0],'how-to with fewer than 3 steps')
         if len(st)>=3: deep+=1
     print('scenes with step-by-step how-to:',deep)

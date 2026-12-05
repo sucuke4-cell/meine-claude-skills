@@ -13,7 +13,7 @@ def pad(sec):
 for row in m.S:
     sid,card,d0,d1,why,lines=row[:6]
     sc={'id':sid,'card':card,'d0':d0,'d1':d1,'start':t,'lines':[]}
-    if len(row)>6: sc['tips']=row[6].get('tips',[])
+    if len(row)>6: sc['tips']=row[6].get('tips',[]); sc['steps']=[st for st in row[6].get('steps',[]) if isinstance(st,(tuple,list)) and len(st) in (4,5)]  # howTo panels (ep.3 v2)
     pad(CARD if card else 0.6)
     for ln in lines:
         a,sr=k.create(ln,voice=VOICE,speed=SPEED,lang='en-gb')

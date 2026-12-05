@@ -118,6 +118,16 @@ class Mix:
     def whistle(self, t0, v=0.06, d=0.45):
         t = self.tt(d); f = 2600+60*np.sin(2*np.pi*28*t); ph = 2*np.pi*np.cumsum(f)/SR
         self.add('SFX', t0, np.sin(ph)*np.minimum(1, t/0.02)*np.minimum(1, (d-t)/0.05), v)
+    def crackle(self, t0, d, v=0.05, rate=6.0):
+        """campfire bed: soft low roar + random wood pops (v5, ep.3 v2: fire on screen must be audible)"""
+        t = self.tt(d); fade = np.minimum(1, t/1.0)*np.minimum(1, (d-t)/1.0)
+        self.add('BED', t0, self.noise(len(t), 0.01)*fade*0.5, v)
+        n = int(d*rate)
+        for k in range(n):
+            tk = t0+self.rng.random()*d; self.click(tk, v*(0.3+self.rng.random()*0.7))
+    def boil(self, t0, d, v=0.04):
+        """rolling boil: dense small bubbles (drip clicks, high) over a soft hiss"""
+        for k in range(int(d*14)): self.drip(t0+self.rng.random()*d, v*(0.3+self.rng.random()*0.5))
     def crack(self, t0, v=0.12):
         for k in range(6): self.click(t0+k*0.05+self.rng.random()*0.03, v*(1-k*0.1))
         self.add('SFX', t0, self.piano(2093, 0.6, 1), v*0.25)

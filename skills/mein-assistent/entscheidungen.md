@@ -360,3 +360,6 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ## 2026-12-04 — Regen soll über der Musik liegen
 - Nutzer: Musik leiser, damit der Regen raussticht. Neuer Start-Mix für Regen-Videos mit rain_synth: AMB_VOL 1.0, MUSIC_VOL 0.55 (Regen vorne, Piano dahinter). Steht in sleep-loop-studio.
+
+## 2026-12-05 — Rook 03 wird neu gemacht (v2) statt nur Skills zu verbessern
+- Ausdrücklicher Nutzer-Wunsch („mach die folge neu“), deshalb Ausnahme von „alte Videos nicht neu rendern“. v2 ist länger (11:53 statt 9:15), weil jede Technik Schritt für Schritt gezeigt wird – Tiefe vor Kürze, wie der Nutzer wollte. Dosen nur als Warnbeispiel (20 Jahre alt → wegwerfen), Essen kommt realistisch aus dem Meer.
