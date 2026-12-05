@@ -261,3 +261,4 @@
 - 2026-12-05: **bru1 FERTIG** („ay bru“-Campus-Debatte nachgebaut, eigene Block-Figuren, 16,8 s stumm, ohne Textbox auf Nutzer-Wunsch, ohne TikTok-Endscreen) → Branch videos + Chat + Sync-Kopie. Lektion: Text-Overlays des Originals nicht übernehmen (dance-rig).
 - 2026-12-05: bru1 v2: schwarze Ränder weg (Nutzer-Wunsch), volles 9:16, engere Kamera + erhöhte hintere Zuschauerreihe. Branch videos ersetzt.
 - 2026-12-05: **dove1 FERTIG** („300 view jail“-Edit: 6 Schock-Reaktionen mit eigenen Block-Figuren statt Filmszenen, dann Taube aus pigeon1 als Foto mit allen Effekten: Überbelichtung, Zoom-Blur, Kontrast-Stöße, blaue Energie, Rahmen, Endlos-Tunnel; 17,7 s stumm, ohne Balken/TikTok-Endscreen) → Branch videos + Chat + Sync-Kopie. Lektion: kein Inline-Kommentar mitten in eine Code-Zeile (code_guard fing es).
+- 2026-12-05: Start-Prompt für neue Sitzungen gespeichert: skills/mein-assistent/start-prompt.md.
