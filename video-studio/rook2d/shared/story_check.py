@@ -24,6 +24,18 @@ if getattr(m,'SURVIVAL',False):
             if li>=len(row[5]): print('[FIX]',row[0],'tip points to missing line',li);ok=False
             if len(txt.split())>9: print('[WARN]',row[0],'tip card too long:',txt)
     print('survival tip cards:',tips)
+    # Realism + how-to depth (user 2026-12-05): supplies need a believable source; >= 3 scenes with real step-by-step how-to
+    import re
+    SUP=re.compile(r"\b(cans|canned|tins|tin of|can of|supplies|rations?|storeroom|food store)\b",re.I);deep=0
+    for row in S:
+        sv=row[6] if len(row)>6 else {}
+        hit=[l for l in row[5] if SUP.search(l)]
+        if hit and not sv.get('realism'): print('[FIX]',row[0],'mentions supplies but has no survival["realism"] (where from? how old? still edible?):',hit[0][:60]);ok=False
+        st=sv.get('steps',[])
+        if st and len(st)<3: print('[WARN]',row[0],'how-to with fewer than 3 steps')
+        if len(st)>=3: deep+=1
+    print('scenes with step-by-step how-to:',deep)
+    if deep<3: print('[FIX] want >= 3 scenes with survival["steps"] (>= 3 concrete steps: materials + technique)');ok=False
     if not 6<=tips<=14: print('[FIX] want 6-14 SURVIVAL TIP cards per episode');ok=False
 last=S[-1][5][-1]
 if '?' not in last or 'you' not in last.lower(): print('[FIX] last line should be a question to YOU');ok=False

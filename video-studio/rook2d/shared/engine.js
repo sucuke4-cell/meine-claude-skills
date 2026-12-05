@@ -264,6 +264,20 @@ function icon(ty,X,Y,s=1,ctx=O,keep=false){const k=x;x=ctx;x.save();if(!keep)x.s
  x.restore();x=k}
 /* ---- v3 helpers (ep.2, reusable): survival tip card, snow, breath, frost, candles, days badge ---- */
 function wrapTxt(t,maxW){const w=t.split(' ');const out=[];let cur='';for(const s of w){const tr=cur?cur+' '+s:s;if(O.measureText(tr).width>maxW&&cur){out.push(cur);cur=s}else cur=tr}if(cur)out.push(cur);return out}
+// how-to panel (user 2026-12-05: show HOW it is really done): left side, numbered steps appear one by one.
+// howTo('MAKE A FIRE',['TINDER: DRY GRASS','KINDLING: THIN STICKS','FUEL: THICK WOOD'],ltl,[0,2.5,5]) – times = when each step appears (s); done steps get a tick
+function howTo(title,steps,k,times){O.setTransform(1,0,0,1,0,0);const a=clamp(k/0.35,0,1);if(a<=0)return;times=times||steps.map((_,i)=>i*2.2);
+ O.save();O.globalAlpha=a;const W=760,X=50,Y=210;O.font='900 30px "DejaVu Sans"';
+ const vis=steps.map((st,i)=>({i,lines:wrapTxt(st,W-120)})).filter(o=>k>=times[o.i]);const shown=vis.length;
+ const h=70+vis.reduce((n,o)=>n+o.lines.length*40+18,0);
+ O.fillStyle='rgba(12,22,30,.9)';O.beginPath();O.roundRect(X,Y,W,Math.max(h,90),22);O.fill();O.lineWidth=6;O.strokeStyle='#ffd23f';O.stroke();
+ const head='HOW TO: '+title;const tw=O.measureText(head).width;
+ O.fillStyle='#ffd23f';O.beginPath();O.roundRect(X+24,Y-26,tw+40,52,14);O.fill();O.lineWidth=5;O.strokeStyle='#000';O.stroke();
+ O.fillStyle='#000';O.textAlign='left';O.fillText(head,X+44,Y+11);
+ let yy=Y+76;vis.forEach(({i,lines},n)=>{const ka=clamp((k-times[i])/0.3,0,1),done=n<shown-1;O.globalAlpha=a*ka;
+  O.fillStyle=done?'#27ae60':'#ffd23f';O.beginPath();O.arc(X+50,yy-11,20,0,7);O.fill();O.fillStyle='#000';O.font='900 24px "DejaVu Sans"';O.textAlign='center';O.fillText(done?'✓':String(i+1),X+50,yy-2);
+  O.textAlign='left';O.fillStyle=done?'rgba(255,255,255,.65)':'#fff';O.font='900 30px "DejaVu Sans"';lines.forEach((l,m)=>O.fillText(l,X+86,yy+m*40));yy+=lines.length*40+18});
+ O.restore()}
 function tipCard(text,k,kOut){// k: seconds since shown, kOut: seconds until hidden
  O.setTransform(1,0,0,1,0,0);const a=clamp(Math.min(k/0.35,kOut/0.35),0,1);if(a<=0)return;const sl=(1-ease(Math.min(1,k/0.45)))*500;
  O.save();O.globalAlpha=a;O.translate(sl,0);O.font='900 40px "DejaVu Sans"';const lines=wrapTxt(text,600);const h=86+lines.length*50,X=1170,Y=150,W=700;

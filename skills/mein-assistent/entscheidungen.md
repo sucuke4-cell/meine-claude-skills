@@ -5,6 +5,10 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-05 – Rook: mehr echte Anleitung, nur realistische Vorräte**
+- Nutzer nach Folge 3 („Video ist gut geworden“): bei Feuer usw. viel genauer zeigen, WIE man es wirklich macht (was man braucht, welche Techniken). Dosen nur, wenn es Sinn ergibt, dass welche da sind und sie noch gut sind – nach 20 Jahren Leerstand wäre nichts mehr essbar. Ziel: Inhalt und Tipps sollen wirklich realistisch sein.
+- Folge: Skill rook-2d-studio Abschnitt „Realistic supplies + real how-to depth“; story_check verlangt `realism` für Vorräte und ≥ 3 Szenen mit Schritt-für-Schritt (`steps`); neues `howTo()`-Panel. Lieber 4–6 Fähigkeiten tief als 9 kurz. Offen: nein.
+
 **2026-12-05 – Rook Folge 3: Meer-Hintergründe bekommen Pflicht-Details**
 - Claude: Hintergrund-Check fand 43 % leere Sekunden (glatter Himmel/Meer) → vor Auslieferung neu gerendert mit Wolken, Inseln, Kräuseln. Regel im Skill rook-2d-studio. TikTok-Teile an Cliffhangern („the room gets brighter“, vor der Flut). Offen: ja (Feedback des Nutzers).
 
