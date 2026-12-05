@@ -1,2 +1,0 @@
-ROOK GATE episodes/rook03_island: 18/18 scenes OK
-  RESULT: OK
