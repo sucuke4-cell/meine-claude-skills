@@ -78,7 +78,7 @@ window.renderAt = (t) => {
   BURST.forEach(b0 => { const k = (t - b0) / 0.5; if (k < 0 || k > 1) return; const r = rng(Math.round(b0 * 100)); for (let i = 0; i < 70; i++) { const a = r() * Math.PI * 2, d = (30 + r() * 260) * Math.pow(k, 0.6); sparkle(mx + Math.cos(a) * d, my + Math.sin(a) * d * 0.8, 2 + r() * 5, (1 - k) * 0.95); if (i % 4 === 0) miniHeart(mx + Math.cos(a) * d * 1.1, my + Math.sin(a) * d, 10 + r() * 12, (1 - k) * 0.8); } });
   // heart over the mouth: lip-outline swoosh → glowing pink heart that pulses (1.85 s), white core flash on its first beat
   const hs = 280 * (dist < 1 ? 1.25 : 1);
-  HEARTS.forEach(h0 => { const k = t - h0; if (k < 0 || k > 1.9) return; const grow = sm(0, 0.35, k), fade = 1 - sm(1.6, 1.9, k), pulse = 1 + 0.05 * Math.sin(k * 14);
+  if (!window.NOHUD) HEARTS.forEach(h0 => { const k = t - h0; if (k < 0 || k > 1.9) return; const grow = sm(0, 0.35, k), fade = 1 - sm(1.6, 1.9, k), pulse = 1 + 0.05 * Math.sin(k * 14);
     if (k < 0.3) { g.save(); g.strokeStyle = 'rgba(255,240,250,.95)'; g.lineWidth = 10; g.shadowColor = '#ff9ae0'; g.shadowBlur = 25; for (const s2 of [-1, 1]) { g.beginPath(); g.moveTo(mx, my + 10); g.quadraticCurveTo(mx + s2 * hs * 0.5 * (k / 0.3 + 0.3), my - 40, mx + s2 * hs * 0.75 * (k / 0.3 + 0.2), my - 70 * (k / 0.3)); g.stroke(); } g.restore(); }
     const s = hs * (0.4 + 0.6 * grow) * pulse; g.save(); g.globalAlpha = fade * grow; const cy = my + s * 0.15;
     g.shadowColor = 'rgba(255,90,220,1)'; g.shadowBlur = 60; const gr = g.createRadialGradient(mx, cy, s * 0.1, mx, cy, s * 1.3); const core = clamp(1 - Math.abs(k - 0.75) * 2.5);
@@ -86,9 +86,9 @@ window.renderAt = (t) => {
     g.lineWidth = 10; g.strokeStyle = 'rgba(255,220,250,.95)'; g.stroke(); g.restore(); });
   // caption: current word (word-by-word like the reference), held until the next word
   let cw = null; for (let i = 0; i < W.length; i++) { const [a, , w] = W[i]; const nx = W[i + 1] ? W[i + 1][0] : a + 1.2; if (t >= a && t < Math.min(nx, a + 1.6)) cw = w; }
-  if (cw) { const word = cw.replace(/[^A-Za-z']/g, '').toUpperCase(); const pop = 1; caption(word, 540, Math.min(1500, Math.max(700, my + (dist < 1 ? 230 : 330))), (word.length > 8 ? 96 : 118) * pop); }
+  if (cw && !window.NOHUD) { const word = cw.replace(/[^A-Za-z']/g, '').toUpperCase(); const pop = 1; caption(word, 540, Math.min(1500, Math.max(700, my + (dist < 1 ? 230 : 330))), (word.length > 8 ? 96 : 118) * pop); }
   // pink sparkle flash after each heart (whole frame washes pink + white glitter)
-  FLASH.forEach(f0 => { const k = (t - f0) / 0.6; if (k < 0 || k > 1) return; const a = Math.sin(k * Math.PI); g.save(); g.globalAlpha = a * 0.78; const gr = g.createRadialGradient(540, 960, 50, 540, 960, 1200); gr.addColorStop(0, '#fff4fc'); gr.addColorStop(0.5, '#f8b8ea'); gr.addColorStop(1, '#e890d8'); g.fillStyle = gr; g.fillRect(0, 0, 1080, 1920); g.restore();
+  if (!window.NOHUD) FLASH.forEach(f0 => { const k = (t - f0) / 0.6; if (k < 0 || k > 1) return; const a = Math.sin(k * Math.PI); g.save(); g.globalAlpha = a * 0.78; const gr = g.createRadialGradient(540, 960, 50, 540, 960, 1200); gr.addColorStop(0, '#fff4fc'); gr.addColorStop(0.5, '#f8b8ea'); gr.addColorStop(1, '#e890d8'); g.fillStyle = gr; g.fillRect(0, 0, 1080, 1920); g.restore();
     const r = rng(Math.round(f0 * 10)); for (let i = 0; i < 60; i++) sparkle(r() * 1080, r() * 1920, 3 + r() * 6, a); });
 };
 window.DURATION = DUR; window.READY = true;
