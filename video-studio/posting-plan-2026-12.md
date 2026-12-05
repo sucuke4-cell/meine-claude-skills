@@ -61,3 +61,29 @@ Wenn chad2 noch nicht online ist: einfach heute (Fr/Sa) zusätzlich posten.
 | Do | 17.12. | 18:30 | gifts1 – Geschenke zeigen Liebe | 🎄 |
 | So | 20.12. | 10:00 | optional: Weihnachts-Zusammenschnitt für YouTube | |
 | Mi | 23.12. | 18:30 | pets1 – Haustiere an Heiligabend | 🎄 |
+
+## Update 2026-12-05 (2) — bru1 + dove1 dazu (komplette Liste, gilt ab jetzt)
+Wenn chad2 noch nicht online ist: einfach heute zusätzlich posten (🔊 TikTok-Sound ab 0:00).
+
+| Tag | Datum | Uhrzeit | Video | Hinweis |
+|---|---|---|---|---|
+| Sa | 05.12. | 19:00 | party1 – Everybody Parties… Except Me | |
+| So | 06.12. | 10:00 | cat1 – Black Cat Clapping | 🔊 TikTok-Sound ab 0:00 |
+| Mo | 07.12. | 18:30 | penguin1 – Except Ozzie | |
+| Di | 08.12. | 18:30 | thoughts1 – Gedanken laut | |
+| Mi | 09.12. | 18:30 | kisscam1 – The Kiss Cam Never Misses | |
+| Do | 10.12. | 18:30 | gut1 – Gut genug | 🔊 TikTok-Sound ab 0:00 |
+| Fr | 11.12. | 18:00 | snow1 – Schneemänner | 🎄 |
+| Sa | 12.12. | 19:00 | agent1 – The Cleaning Lady Won | |
+| So | 13.12. | 10:00 | punch1 – Except Tilly | |
+| Mo | 14.12. | 18:30 | pink1 – Mine Turned Pink | 🎄 |
+| Di | 15.12. | 18:30 | mars1 – The Mars Incident | |
+| Mi | 16.12. | 18:30 | bru1 – „ay bru“-Campus-Debatte | 🔊 TikTok-Sound ab 0:00 |
+| Do | 17.12. | 18:30 | gifts1 – Geschenke zeigen Liebe | 🎄 |
+| Fr | 18.12. | 18:00 | dove1 – „300 view jail“-Taube | 🔊 TikTok-Sound ab 0:00 |
+| Sa | 19.12. | – | Pause: Kommentare beantworten | |
+| So | 20.12. | 10:00 | optional: Weihnachts-Zusammenschnitt für YouTube | |
+| Mo–Di | 21.–22.12. | – | frei (für neue Videos) | |
+| Mi | 23.12. | 18:30 | pets1 – Haustiere an Heiligabend | 🎄 |
+
+Rook Survives (eigener Kanal, läuft extra): Folge 3 = YouTube lang + TikTok Part 1/3–3/3 an 3 Tagen hintereinander, Termin sobald fertig.
