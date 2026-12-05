@@ -1,10 +1,13 @@
-// node shared/render.cjs <episode> stills|full [part nparts]   (serve video-studio/rook2d on :8770 first)
+// node shared/render.cjs <episode> stills|full [part nparts]   (no server needed: files are served from disk via page.route)
 // parallel: bash shared/render_par.sh <episode> 4  (renders 4 frame ranges at once, then joins them)
 const {chromium}=require('playwright');const {spawn}=require('child_process');const fs=require('fs');const path=require('path');
 const [ep,mode,partS,npS]=process.argv.slice(2);const part=partS==null?null:+partS,np=npS==null?1:+npS;
 if(mode==='full'&&!process.env.SKIP_GATE&&!(part>0)){try{require('child_process').execFileSync('python3',[path.join(__dirname,'rook_gate.py'),ep],{stdio:'inherit'})}catch(e){console.error('ROOK GATE failed: fix the scenes (SKIP_GATE=1 only for old episodes)');process.exit(5)}}const dir=path.resolve(ep);const url=`http://localhost:8770/${ep}/film.html`;
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1920,height:1080}});
  const errs=[];p.on('pageerror',e=>errs.push(e.message));
+ // no web server needed: answer every localhost:8770 request straight from disk (2026-12-05)
+ const ROOT=path.resolve(__dirname,'..');const MIME={'.html':'text/html','.js':'application/javascript','.json':'application/json','.png':'image/png','.jpg':'image/jpeg'};
+ await p.route('http://localhost:8770/**',r=>{const f=path.join(ROOT,decodeURIComponent(new URL(r.request().url()).pathname));if(!f.startsWith(ROOT)||!fs.existsSync(f))return r.fulfill({status:404,body:''});r.fulfill({status:200,contentType:MIME[path.extname(f)]||'application/octet-stream',body:fs.readFileSync(f)})});
  await p.goto(url);await p.waitForFunction('window.READY');const total=await p.evaluate(()=>window.TOTAL);
  const grab=i=>p.evaluate(i=>{frame(i);return document.getElementById('out').toDataURL('image/jpeg',0.92)},i);
  if(mode==='stills'){const tl=JSON.parse(fs.readFileSync(path.join(dir,'timeline.json')));fs.mkdirSync(path.join(dir,'stills'),{recursive:true});let k=0;

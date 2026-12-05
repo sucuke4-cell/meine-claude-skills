@@ -269,7 +269,7 @@ function tipCard(text,k,kOut){// k: seconds since shown, kOut: seconds until hid
  O.save();O.globalAlpha=a;O.translate(sl,0);O.font='900 40px "DejaVu Sans"';const lines=wrapTxt(text,600);const h=86+lines.length*50,X=1170,Y=150,W=700;
  O.fillStyle='rgba(10,40,48,.92)';O.beginPath();O.roundRect(X,Y,W,h,22);O.fill();O.lineWidth=6;O.strokeStyle='#7fe0d0';O.stroke();
  O.fillStyle='#ffd23f';O.beginPath();O.roundRect(X+24,Y-26,330,52,14);O.fill();O.lineWidth=5;O.strokeStyle='#000';O.stroke();
- O.fillStyle='#000';O.font='900 32px "DejaVu Sans"';O.textAlign='left';O.fillText('❄ SURVIVAL TIP',X+44,Y+11);
+ O.fillStyle='#000';O.font='900 32px "DejaVu Sans"';O.textAlign='left';O.fillText((window.TIP_ICON||'❄')+' SURVIVAL TIP',X+44,Y+11);
  O.font='900 40px "DejaVu Sans"';O.fillStyle='#fff';lines.forEach((l,i)=>O.fillText(l,X+34,Y+82+i*50));O.restore()}
 function tipsFor(sc,t){if(!sc.tips)return;for(const [li,text] of sc.tips){const l=sc.lines[li];if(!l)continue;const t0=l.start+0.3,t1=Math.max(l.start+l.dur+1.0,t0+5.0);if(t>=t0&&t<t1)tipCard(text,t-t0,t1-t)}}
 function snow(t,n=90,area=[0,0,1280,720],wind=40,size=1,col='rgba(255,255,255,.85)'){O.save();O.beginPath();O.rect(...area);O.clip();O.fillStyle=col;
@@ -292,10 +292,10 @@ function hud(h,lt){if(!h)return;O.setTransform(1,0,0,1,0,0);const items=[['water
  items.forEach(([ty,v],k)=>{const ix=270+k*175;icon(ty,ix,78,0.9);let col='#fff';if(h.low&&ty==='bat'&&Math.floor(lt*3)%2)col='#ff4d4d';if(h.loss!=null&&h.loss<1.5&&Math.floor(h.loss*6)%2)col='#ff4d4d';
   if(ty==='temp'&&typeof v==='number'&&v<0)col='#9fd8ff';O.font='900 40px "DejaVu Sans"';O.fillStyle=col;O.textAlign='left';O.fillText(ty==='temp'?(v>0?'+':'')+v+'°':'×'+v,ix+26,92)})}
 function choice(c){if(!c)return;O.setTransform(1,0,0,1,0,0);const n=c.opts.length,w=420,gap=40,tot=n*w+(n-1)*gap;
- c.opts.forEach((o,k)=>{const a=clamp((c.k-k*0.25)/0.3,0,1);if(a<=0)return;const X=960-tot/2+k*(w+gap),Y=300+(1-a)*40;O.globalAlpha=a;
+ c.opts.forEach((o,k)=>{const a=clamp((c.k-k*0.25)/0.3,0,1);if(a<=0)return;const X=960-tot/2+k*(w+gap),Y=(c.y??300)+(1-a)*40;O.globalAlpha=a;
   O.fillStyle=['#2e86de','#e67e22','#27ae60'][k];O.beginPath();O.roundRect(X,Y,w,110,22);O.fill();O.lineWidth=7;O.strokeStyle='#000';O.stroke();
   O.fillStyle='#fff';let fs=50;O.font=`900 ${fs}px "DejaVu Sans"`;while(O.measureText(o).width>w-36&&fs>26){fs-=2;O.font=`900 ${fs}px "DejaVu Sans"`}O.textAlign='center';O.fillText(o,X+w/2,Y+55+fs*0.36);O.globalAlpha=1});
- O.font='900 46px "DejaVu Sans"';O.textAlign='center';O.lineWidth=10;O.strokeStyle='#000';O.strokeText('COMMENT YOUR ANSWER ↓',960,270);O.fillStyle='#ffd23f';O.fillText('COMMENT YOUR ANSWER ↓',960,270)}
+ O.font='900 46px "DejaVu Sans"';O.textAlign='center';O.lineWidth=10;O.strokeStyle='#000';const ty=(c.y??300)-30;O.strokeText('COMMENT YOUR ANSWER ↓',960,ty);O.fillStyle='#ffd23f';O.fillText('COMMENT YOUR ANSWER ↓',960,ty)}
 function dayCard(card,k){O.setTransform(1,0,0,1,0,0);O.fillStyle='#050505';O.fillRect(0,0,1920,1080);
  const e=ease(k/0.35);const sc=lerp(1.35,1,e);O.save();O.translate(960,520);O.scale(sc,sc);O.globalAlpha=e;O.textAlign='right';O.font='900 190px "DejaVu Sans"';O.fillStyle='#fff';O.fillText(card,120,0);
  O.textAlign='left';O.fillStyle='#d6231c';O.font='900 110px "DejaVu Sans"';O.fillText('/ 60',150,0);O.restore();O.globalAlpha=1;

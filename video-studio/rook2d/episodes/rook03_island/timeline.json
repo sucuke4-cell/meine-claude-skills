@@ -1,0 +1,658 @@
+{
+ "total": 552.7416250000002,
+ "scenes": [
+  {
+   "id": "cold",
+   "card": "DAY 44",
+   "d0": 44,
+   "d1": 44,
+   "start": 0.0,
+   "lines": [
+    {
+     "text": "Day forty-four. Two in the morning. The storm has been screaming for three days.",
+     "start": 2.4,
+     "dur": 5.424666666666667
+    },
+    {
+     "text": "Rook is asleep at the bottom of an old lighthouse. Then he hears it. A roar, coming from the sea.",
+     "start": 8.374666666666668,
+     "dur": 6.568791666666667
+    },
+    {
+     "text": "A wave smashes the door open. Cold water pours in. His food. His blankets. His radio. And Pebble.",
+     "start": 15.493458333333336,
+     "dur": 7.824291666666666
+    },
+    {
+     "text": "Water is rising fast. Where would you go?",
+     "start": 23.867750000000004,
+     "dur": 3.0044583333333335
+    },
+    {
+     "text": "But to understand how he got here, we have to go back. To day one.",
+     "start": 27.822208333333336,
+     "dur": 4.44225
+    }
+   ],
+   "tips": [],
+   "end": 33.314458333333334
+  },
+  {
+   "id": "wreck",
+   "card": "DAY 1",
+   "d0": 1,
+   "d1": 1,
+   "start": 33.314458333333334,
+   "lines": [
+    {
+     "text": "Rook and Pebble are on a tiny ferry to the mainland, when the storm comes early.",
+     "start": 35.71445833333333,
+     "dur": 4.999708333333333
+    },
+    {
+     "text": "The engine coughs. And dies. A wave hits the side. And the boat goes over.",
+     "start": 41.26416666666666,
+     "dur": 5.8380833333333335
+    },
+    {
+     "text": "The water is freezing. And cold water makes you gasp, and panic. The first minute is the most dangerous one.",
+     "start": 47.652249999999995,
+     "dur": 7.819791666666666
+    },
+    {
+     "text": "So Rook does the smartest thing. Nothing. He leans back, spreads his arms, and floats. He lets the shock pass.",
+     "start": 56.02204166666666,
+     "dur": 7.521
+    },
+    {
+     "text": "Then he swims. Slowly. Towards the only light he can see.",
+     "start": 64.09304166666666,
+     "dur": 4.286416666666667
+    }
+   ],
+   "tips": [
+    [
+     3,
+     "COLD WATER? FLOAT ON YOUR BACK FIRST."
+    ]
+   ],
+   "end": 69.42945833333333
+  },
+  {
+   "id": "shore",
+   "card": null,
+   "d0": 1,
+   "d1": 1,
+   "start": 69.42945833333333,
+   "lines": [
+    {
+     "text": "He crawls onto black rocks. Pebble climbs out of the backpack, soaked and furious.",
+     "start": 70.02945833333332,
+     "dur": 5.679291666666667
+    },
+    {
+     "text": "The light belongs to an old lighthouse. Gullrock Island. Nobody has lived here for twenty years.",
+     "start": 76.25874999999999,
+     "dur": 6.51375
+    },
+    {
+     "text": "The door is open. Inside it is dry, and out of the wind. Tonight, that's all that matters.",
+     "start": 83.32249999999999,
+     "dur": 6.428375
+    },
+    {
+     "text": "Stay in the lighthouse and wait for help... or explore the island in the dark? What would you do?",
+     "start": 90.30087499999999,
+     "dur": 6.0825
+    }
+   ],
+   "tips": [],
+   "end": 97.83337499999999
+  },
+  {
+   "id": "water",
+   "card": "DAY 2",
+   "d0": 2,
+   "d1": 2,
+   "start": 97.83337499999999,
+   "lines": [
+    {
+     "text": "Morning. The storm is gone. And Rook is so thirsty, his head hurts.",
+     "start": 100.233375,
+     "dur": 4.696666666666666
+    },
+    {
+     "text": "Water everywhere. But every drop of it is salty. And seawater is a trap.",
+     "start": 105.48004166666666,
+     "dur": 5.287708333333334
+    },
+    {
+     "text": "Your body needs even more water to get rid of all that salt. Drink it, and you get thirstier. Much thirstier.",
+     "start": 111.31774999999999,
+     "dur": 7.254791666666667
+    },
+    {
+     "text": "So Rook stretches an old sail between the rocks, and puts every bucket he can find underneath.",
+     "start": 119.12254166666665,
+     "dur": 5.878125
+    },
+    {
+     "text": "That night, it rains. He throws the first water away, it only washes the salt off the sail. Then the buckets fill up.",
+     "start": 125.55066666666664,
+     "dur": 8.30625
+    },
+    {
+     "text": "Pebble finds the only dry spot on the island. Right in the middle of the sail.",
+     "start": 134.40691666666666,
+     "dur": 5.514291666666667
+    }
+   ],
+   "tips": [
+    [
+     2,
+     "NEVER DRINK SEAWATER. IT MAKES YOU THIRSTIER."
+    ]
+   ],
+   "end": 140.97120833333335
+  },
+  {
+   "id": "food",
+   "card": "DAY 3",
+   "d0": 3,
+   "d1": 3,
+   "start": 140.97120833333335,
+   "lines": [
+    {
+     "text": "Day three. In the storeroom, Rook finds old supplies. Thirty cans of beans and peaches.",
+     "start": 143.37120833333336,
+     "dur": 6.419208333333334
+    },
+    {
+     "text": "Half a can a day. That's sixty days, if nothing goes wrong.",
+     "start": 150.3404166666667,
+     "dur": 4.085458333333333
+    },
+    {
+     "text": "But the sea is full of food. He bends a nail into a hook, and ties it to a fishing line.",
+     "start": 154.97587500000003,
+     "dur": 5.89475
+    },
+    {
+     "text": "Two hours later... a fish. He cooks it until the meat is white, and falls apart. Raw fish can carry worms and germs.",
+     "start": 161.42062500000003,
+     "dur": 8.744
+    },
+    {
+     "text": "Pebble supervises. Very closely.",
+     "start": 170.71462500000004,
+     "dur": 2.519625
+    }
+   ],
+   "tips": [
+    [
+     3,
+     "COOK FISH ALL THE WAY THROUGH."
+    ]
+   ],
+   "end": 174.28425000000004
+  },
+  {
+   "id": "sun",
+   "card": "DAY 4",
+   "d0": 4,
+   "d1": 4,
+   "start": 174.28425000000004,
+   "lines": [
+    {
+     "text": "Day four is sunny. So Rook works outside all day. No hat. No shade. Just the wind, and the sea.",
+     "start": 176.68425000000005,
+     "dur": 7.343333333333334
+    },
+    {
+     "text": "The wind keeps him cool. So he doesn't notice what the sun is doing to him.",
+     "start": 184.5775833333334,
+     "dur": 4.883791666666666
+    },
+    {
+     "text": "By evening, his skin is burning red. His head is pounding. He feels sick.",
+     "start": 190.01137500000007,
+     "dur": 4.995666666666667
+    },
+    {
+     "text": "Sunburn pulls water out of your body. And the sea reflects the sun, so you burn even faster.",
+     "start": 195.55704166666675,
+     "dur": 6.611125
+    },
+    {
+     "text": "From now on, he works in the morning and the evening. And at noon, he stays in the shade.",
+     "start": 202.71816666666675,
+     "dur": 5.939
+    }
+   ],
+   "tips": [
+    [
+     3,
+     "SUNBURN DRIES YOU OUT. COVER UP."
+    ]
+   ],
+   "end": 209.70716666666675
+  },
+  {
+   "id": "routine",
+   "card": "DAY 5",
+   "d0": 5,
+   "d1": 14,
+   "start": 209.70716666666675,
+   "lines": [
+    {
+     "text": "So Rook builds a routine. Every morning, he checks the buckets.",
+     "start": 212.10716666666676,
+     "dur": 4.233291666666666
+    },
+    {
+     "text": "Every noon, he sits in the shade and fixes the fishing line.",
+     "start": 216.89045833333344,
+     "dur": 4.212041666666667
+    },
+    {
+     "text": "Every evening, he scratches a line on the lighthouse wall. Day eight. Day ten. Day fourteen.",
+     "start": 221.65250000000012,
+     "dur": 6.237666666666667
+    },
+    {
+     "text": "A routine sounds boring. But it keeps panic away, and it keeps you doing the things that keep you alive.",
+     "start": 228.44016666666678,
+     "dur": 6.773375
+    },
+    {
+     "text": "Pebble has a routine too. Every time a wave comes in, Pebble runs away. Every single time.",
+     "start": 235.76354166666678,
+     "dur": 6.903125
+    }
+   ],
+   "tips": [
+    [
+     3,
+     "A ROUTINE KEEPS PANIC AWAY."
+    ]
+   ],
+   "end": 243.71666666666678
+  },
+  {
+   "id": "signal",
+   "card": "DAY 15",
+   "d0": 15,
+   "d1": 15,
+   "start": 243.71666666666678,
+   "lines": [
+    {
+     "text": "Day fifteen. A ship. Far out on the horizon.",
+     "start": 246.1166666666668,
+     "dur": 3.5364583333333335
+    },
+    {
+     "text": "Rook is ready. On the beach he lights a fire, and throws wet seaweed on it. Thick white smoke rises into the sky.",
+     "start": 250.20312500000014,
+     "dur": 8.410833333333333
+    },
+    {
+     "text": "Smoke can be seen by day. Fire can be seen at night. But never light it inside, and never near your shelter.",
+     "start": 259.1639583333335,
+     "dur": 7.374625
+    },
+    {
+     "text": "The ship keeps going. It doesn't stop. And then it's gone.",
+     "start": 267.0885833333335,
+     "dur": 3.708
+    }
+   ],
+   "tips": [
+    [
+     2,
+     "SMOKE BY DAY. FIRE BY NIGHT."
+    ]
+   ],
+   "end": 271.8465833333335
+  },
+  {
+   "id": "lamp",
+   "card": null,
+   "d0": 16,
+   "d1": 16,
+   "start": 271.8465833333335,
+   "lines": [
+    {
+     "text": "That night, Rook can't sleep. And then, the room gets brighter.",
+     "start": 272.44658333333354,
+     "dur": 4.302291666666667
+    },
+    {
+     "text": "High above him, the big lamp of the lighthouse turns on. By itself. The lamp that has been dead for twenty years.",
+     "start": 277.29887500000024,
+     "dur": 7.961125
+    },
+    {
+     "text": "Rook climbs the stairs. One hundred and twelve steps. His heart is pounding.",
+     "start": 285.81000000000023,
+     "dur": 5.221333333333333
+    },
+    {
+     "text": "The lamp room is empty. But on the glass, there's a note. In handwriting he has seen before.",
+     "start": 291.5813333333336,
+     "dur": 6.255333333333334
+    },
+    {
+     "text": "It says: The ferry comes when the lamp turns green. Day forty-five.",
+     "start": 298.38666666666694,
+     "dur": 4.886916666666667
+    },
+    {
+     "text": "The same writer as in Hollow Street, and in the frozen mall. Who is it? And how did they get here?",
+     "start": 303.8235833333336,
+     "dur": 6.45125
+    }
+   ],
+   "tips": [],
+   "end": 311.7248333333336
+  },
+  {
+   "id": "cut",
+   "card": "DAY 20",
+   "d0": 17,
+   "d1": 20,
+   "start": 311.7248333333336,
+   "lines": [
+    {
+     "text": "Twenty-nine days left. Rook keeps fishing on the rocks every day.",
+     "start": 314.1248333333336,
+     "dur": 4.232916666666667
+    },
+    {
+     "text": "On day twenty, he slips. A sharp rock cuts deep into his foot.",
+     "start": 318.90775000000025,
+     "dur": 4.654541666666667
+    },
+    {
+     "text": "Out here, a small cut can become a big problem. Dirt and seawater can make it infected.",
+     "start": 324.1122916666669,
+     "dur": 6.214583333333334
+    },
+    {
+     "text": "So he rinses it with clean rain water, and covers it with a clean cloth. Every day he checks it. Red, hot, or swollen means trouble.",
+     "start": 330.87687500000027,
+     "dur": 9.775791666666667
+    },
+    {
+     "text": "Pebble is the nurse. A very bad nurse.",
+     "start": 341.20266666666697,
+     "dur": 2.719125
+    }
+   ],
+   "tips": [
+    [
+     3,
+     "CLEAN A CUT. KEEP IT COVERED."
+    ]
+   ],
+   "end": 344.971791666667
+  },
+  {
+   "id": "tide",
+   "card": "DAY 26",
+   "d0": 21,
+   "d1": 26,
+   "start": 344.971791666667,
+   "lines": [
+    {
+     "text": "Day twenty-six. The tide is low, and a long sandbar appears. Rook walks out to look for crabs.",
+     "start": 347.371791666667,
+     "dur": 7.33075
+    },
+    {
+     "text": "He doesn't watch the water. And the sea comes back. Fast. From both sides.",
+     "start": 355.252541666667,
+     "dur": 5.109333333333334
+    },
+    {
+     "text": "On flat sand, the tide can come in faster than you can walk. And it comes back twice a day.",
+     "start": 360.91187500000035,
+     "dur": 6.403375
+    },
+    {
+     "text": "He runs. Water to his knees. Then to his waist. He makes it to the rocks, just in time.",
+     "start": 367.86525000000034,
+     "dur": 6.196
+    },
+    {
+     "text": "From now on, he marks the high water line every day. And he never goes out without knowing when the sea comes back.",
+     "start": 374.6112500000004,
+     "dur": 7.425708333333334
+    }
+   ],
+   "tips": [
+    [
+     2,
+     "KNOW THE TIDES. WATER COMES BACK FAST."
+    ]
+   ],
+   "end": 383.0869583333337
+  },
+  {
+   "id": "countdown",
+   "card": "DAY 27",
+   "d0": 27,
+   "d1": 43,
+   "start": 383.0869583333337,
+   "lines": [
+    {
+     "text": "The days get colder. The storms get longer. Day thirty. Day thirty-five. Day forty.",
+     "start": 385.4869583333337,
+     "dur": 6.4625
+    },
+    {
+     "text": "The cans are going down. The last battery is weak.",
+     "start": 392.4994583333337,
+     "dur": 3.55375
+    },
+    {
+     "text": "Only five days until the lamp turns green. Rook counts every single one.",
+     "start": 396.60320833333367,
+     "dur": 5.480666666666667
+    }
+   ],
+   "tips": [],
+   "end": 403.13387500000033
+  },
+  {
+   "id": "flood",
+   "card": "DAY 44",
+   "d0": 44,
+   "d1": 44,
+   "start": 403.13387500000033,
+   "lines": [
+    {
+     "text": "Day forty-four. Two in the morning. The wave.",
+     "start": 405.5338750000003,
+     "dur": 3.1377916666666668
+    },
+    {
+     "text": "Water rushes through the door. Rook doesn't run outside. Outside is the sea.",
+     "start": 409.221666666667,
+     "dur": 5.5575833333333335
+    },
+    {
+     "text": "He grabs Pebble, the radio and the last cans... and runs up. Up the stairs. All one hundred and twelve.",
+     "start": 415.32925000000034,
+     "dur": 7.451041666666667
+    },
+    {
+     "text": "In a flood, go up, not out. Moving water is stronger than it looks. Even knee-deep water can knock you over.",
+     "start": 423.330291666667,
+     "dur": 7.19625
+    },
+    {
+     "text": "From the lamp room, he watches the sea swallow the island.",
+     "start": 431.076541666667,
+     "dur": 3.5828333333333333
+    }
+   ],
+   "tips": [
+    [
+     3,
+     "IN A FLOOD, GO UP. NOT OUT."
+    ]
+   ],
+   "end": 435.70937500000036
+  },
+  {
+   "id": "deadline",
+   "card": "DAY 45",
+   "d0": 45,
+   "d1": 45,
+   "start": 435.70937500000036,
+   "lines": [
+    {
+     "text": "Day forty-five. The storm is over. And at sunset, the lamp clicks on. Green.",
+     "start": 438.10937500000034,
+     "dur": 5.874208333333334
+    },
+    {
+     "text": "Rook waits on the rocks. He waits all night.",
+     "start": 444.5335833333337,
+     "dur": 2.965125
+    },
+    {
+     "text": "No ferry. No light on the sea. Nothing.",
+     "start": 448.0487083333337,
+     "dur": 3.134
+    },
+    {
+     "text": "Was the note a lie? Keep waiting... or do something about it? What would you do?",
+     "start": 451.73270833333373,
+     "dur": 5.219375
+    }
+   ],
+   "tips": [],
+   "end": 458.40208333333374
+  },
+  {
+   "id": "radio",
+   "card": "DAY 46",
+   "d0": 46,
+   "d1": 46,
+   "start": 458.40208333333374,
+   "lines": [
+    {
+     "text": "Rook doesn't wait. He takes apart the old radio, and connects it to the big battery that powers the lamp.",
+     "start": 460.8020833333337,
+     "dur": 7.074916666666667
+    },
+    {
+     "text": "It crackles. Then a voice. A fisherman on the mainland.",
+     "start": 468.4270000000004,
+     "dur": 3.7760833333333332
+    },
+    {
+     "text": "The voice says: We see your light. But the sea is too rough. Fourteen days. Can you hold on?",
+     "start": 472.7530833333338,
+     "dur": 5.975625
+    },
+    {
+     "text": "Fourteen days. Rook looks at Pebble. Pebble is asleep on the radio.",
+     "start": 479.67870833333376,
+     "dur": 4.933125
+    }
+   ],
+   "tips": [],
+   "end": 485.6618333333338
+  },
+  {
+   "id": "wait",
+   "card": "DAY 47",
+   "d0": 47,
+   "d1": 59,
+   "start": 485.6618333333338,
+   "lines": [
+    {
+     "text": "Fourteen more days. Rook keeps his routine. Day fifty. Day fifty-five.",
+     "start": 488.06183333333377,
+     "dur": 5.576458333333333
+    },
+    {
+     "text": "And every night, he leaves a fish on the top step, next to the lamp.",
+     "start": 494.1882916666671,
+     "dur": 4.320125
+    },
+    {
+     "text": "Every morning, the fish is gone.",
+     "start": 499.05841666666714,
+     "dur": 2.13875
+    }
+   ],
+   "tips": [],
+   "end": 502.24716666666717
+  },
+  {
+   "id": "rescue",
+   "card": "DAY 60",
+   "d0": 60,
+   "d1": 60,
+   "start": 502.24716666666717,
+   "lines": [
+    {
+     "text": "Day sixty. A horn. A red fishing boat is coming around the rocks.",
+     "start": 504.64716666666715,
+     "dur": 5.027958333333333
+    },
+    {
+     "text": "Rook and Pebble are going home. Pebble is not happy about the boat.",
+     "start": 510.2251250000005,
+     "dur": 4.43875
+    },
+    {
+     "text": "But before he leaves, Rook climbs the stairs one last time.",
+     "start": 515.2138750000005,
+     "dur": 3.865125
+    },
+    {
+     "text": "Today, the fish is still there. And there is a new note on the glass.",
+     "start": 519.6290000000005,
+     "dur": 4.476833333333333
+    },
+    {
+     "text": "It says: You keep following my lights. Good. Next time, I will need YOU.",
+     "start": 524.6558333333338,
+     "dur": 4.8995
+    }
+   ],
+   "tips": [],
+   "end": 530.6053333333338
+  },
+  {
+   "id": "tease",
+   "card": null,
+   "d0": 60,
+   "d1": 60,
+   "start": 530.6053333333338,
+   "lines": [
+    {
+     "text": "Rook survived sixty days on a rock in the sea, with a sail, a nail, a fishing line... and a cat.",
+     "start": 531.2053333333338,
+     "dur": 6.829541666666667
+    },
+    {
+     "text": "Float first. Never drink seawater. Cook your fish. Cover up. Know the tides. Go up, not out.",
+     "start": 538.5848750000004,
+     "dur": 6.7973333333333334
+    },
+    {
+     "text": "Which tip would have saved YOU? Tell me in the comments. And subscribe, to survive with Rook.",
+     "start": 545.9322083333336,
+     "dur": 5.759416666666667
+    }
+   ],
+   "tips": [],
+   "end": 552.7416250000002
+  }
+ ]
+}

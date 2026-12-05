@@ -131,6 +131,27 @@ class Mix:
     def radio(self, t0, d, v=0.03):
         t = self.tt(d); gate = (self.rng.random(len(t)//2400+2) > 0.5).repeat(2400)[:len(t)]
         self.add('BED', t0, self.noise(len(t), 0.3)*(0.3+0.7*gate)*np.minimum(1, t/0.2)*np.minimum(1, (d-t)/0.2), v)
+    # ---------- v4 (ep.3, 2026-12-05): sea sounds, all quiet beds / soft SFX ----------
+    def surf(self, t0, d, v=0.02, period=6.5):
+        """gentle breaking waves: low-passed noise that swells and falls every ~period s (BED)"""
+        t = self.tt(d); ph = (t/period) % 1; sw = np.where(ph < 0.35, ph/0.35, np.exp(-(ph-0.35)*4))**1.5
+        s = self.noise(len(t), 0.012)*(0.25+sw)
+        self.add('BED', t0, s*np.minimum(1, t/2)*np.minimum(1, (d-t)/2), v)
+    def splash(self, t0, v=0.1, d=0.9):
+        t = self.tt(d); self.add('SFX', t0, self.noise(len(t), 0.08)*np.exp(-t*5)*np.minimum(1, t/0.01), v); self.add('SFX', t0, self.thump(70, 0.4, v*0.8))
+    def gull(self, t0, v=0.03):
+        for k in range(3):
+            d = 0.28; t = self.tt(d); f = 1500-500*t/d+80*np.sin(2*np.pi*30*t); ph = 2*np.pi*np.cumsum(f)/SR
+            self.add('BED', t0+k*0.34, (np.sin(ph)+0.3*np.sin(2*ph))*np.sin(np.pi*t/d), v*(1-k*0.2))
+    def horn(self, t0, d=2.2, v=0.12, f=98):
+        """ship / boat horn: two detuned low saws, soft attack (SFX)"""
+        t = self.tt(d); ph = 2*np.pi*f*t; s = (np.sin(ph)+0.5*np.sin(2*ph)+0.33*np.sin(3*ph)+0.6*np.sin(ph*1.006))
+        self.add('SFX', t0, s*np.minimum(1, t/0.15)*np.minimum(1, (d-t)/0.4)*0.4, v)
+    def thunder(self, t0, v=0.1):
+        d = 3.0; t = self.tt(d); self.add('BED', t0, self.noise(len(t), 0.003)*np.exp(-t*1.2)*np.minimum(1, t/0.05)*3, v); self.add('SFX', t0, self.thump(34, 1.6, v*1.5))
+    def cough(self, t0, n=3, v=0.12):
+        """engine coughing: irregular low bursts"""
+        for k in range(n): self.add('SFX', t0+k*0.45+self.rng.random()*0.15, self.thump(60+self.rng.random()*20, 0.25, v))
     def card(self, t0): self.add('SFX', t0, self.thump(48, 1.2, 0.45)); self.whoosh(t0+1.6, 0.1, 0.8)
 
 def finalize(m, narration_path, out_path, limit_db=-6.0):

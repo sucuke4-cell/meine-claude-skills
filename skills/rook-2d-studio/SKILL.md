@@ -19,8 +19,8 @@ Everything is free: HTML canvas + Playwright Chromium + ffmpeg + kokoro-onnx. Ne
 pip install kokoro-onnx soundfile          # once; model files go to .models/ (see below)
 python3 shared/story_check.py episodes/<ep>     # 1. logic of the days  -> must say STORY OK
 python3 shared/tts.py episodes/<ep>             # 2. narration.wav + timeline.json
-python3 -m http.server 8770 &                   # 3. serve the folder
-node shared/render.cjs episodes/<ep> stills     # 4. 2 stills per line -> LOOK at contact sheets, fix
+node shared/render.cjs episodes/<ep> stills     # 3. (no web server needed: render.cjs serves files via page.route)
+                                                #    4. 2 stills per line -> LOOK at contact sheets, fix
 python3 shared/rook_gate.py episodes/<ep>       # 4b. SKILL GATE: every scene has background, ≥2 life kinds, expr + eyes, ≥2 shots, lighting
 node shared/render.cjs episodes/<ep> full       # 5. video_only.mp4 (runs the gate first, exit 5 if it fails; prints page errors + facing warnings)
 bash shared/render_par.sh episodes/<ep> 4       # 5b. FASTER: same, but 4 frame ranges at once (4 CPU cores ≈ 1 h for 10 min)
@@ -29,6 +29,7 @@ ffmpeg -i video_only.mp4 -i mix.wav -af loudnorm=I=-14:TP=-1.5 -c:v copy -c:a aa
 python3 ../shared/background_check.py <final.mp4>  # 8. no empty/flat backgrounds (FAIL > 15 % flat seconds)
 python3 shared/parts.py episodes/<ep> <final.mp4>   # 8. TikTok: the WHOLE story as Part 1/3, 2/3, 3/3 (cuts in parts.json at cliffhangers)
 python3 shared/clips.py episodes/<ep> <final.mp4>   #    optional extra highlight clips (clips.json)
+node shared/covers.cjs episodes/<ep> <ThumbName>    # 9. TikTok covers (covers.html: window.COVERS) + Thumbnail_<ThumbName>.png (thumb.html: thumb())
 ```
 Model files: download `kokoro-v1.0.onnx` and `voices-v1.0.bin` from github.com/thewh1teagle/kokoro-onnx releases (model-files-v1.0) into `video-studio/rook2d/.models/` (git-ignored).
 
@@ -86,6 +87,16 @@ The user: "it's a survival account – he must really SURVIVE. Until now the day
   - **TikTok covers** (one per part, 1080×1920): `episodes/<ep>/covers.html` – scene drawn at CAM z=1.0, centre 608 px of the 16:9 frame scaled up; Rook's head at ~45–50 % height, 3 short lines + red PART n/N label in the top half (never over the face), nothing important in the bottom 450 px / right 140 px (TikTok buttons). Pre-fill the canvas with the wall/sky colour, else a black band shows above the world. Always deliver covers together with the parts.
   - Survival tips must be correct AND safe; state the danger (CO, never rub frostbite, eating snow cools you) and add "In a real emergency, call your local emergency number" to the description.
 
+- 2026-12-05 ep.3 (Lighthouse Island) – found in the stills and fixed before the full render:
+  - **No web server:** `python3 -m http.server &` / `setsid nohup` get blocked in the cloud session → render.cjs and covers.cjs answer every `localhost:8770` request from disk with `page.route`. Never start a server.
+  - **Layered sets for water:** an animated sea drawn over a cached background covered sand, rocks and the lamp-room floor → split every sea location into `bg` (sky + far stuff) → animated `water(...)` (with `y1` bottom) → `bgFG` (sand/rocks/floor/frames) and wrap it in a `<name>Set(lt)` helper. rook_gate counts `xxxSet(lt)` as background + life.
+  - **Caption zone:** world y > ~620 (z = 1) lies under the captions. Lying bodies need a raised cot (bed top − 48) or y ≈ 556 on rocks; feet stay above the caption band.
+  - **Choice boxes over faces:** engine `choice()` takes `y` (default 300) → use `y:200` when Rook stands centre. Labels never in the top-right tip-card area (ep.3 "FASTER THAN YOU WALK" was half hidden → moved under it).
+  - **Climbs:** `rookBack({mode:'climb'})` Y from 700 → 440 and the camera cy from 560 → 300 as a function of ltl, else he leaves the frame.
+  - **Lightning:** a flash held for 1/3 s turns whole stills milky white → `lightning()` must be a short decaying flicker (~0.07 s). sound.py syncs `thunder()` to the same hash.
+  - `window.TIP_ICON` per episode (ep.3 ⚓) – tipCard shows it instead of ❄.
+  - audio_kit v4 sea sounds: `surf` (wave swells), `splash`, `gull`, `horn`, `thunder`, `cough` (engine).
+  - Sea episode: BED surf everywhere pushes the guard to 170 fixes → `m.MUS*=0.5; m.SFX*=0.7; m.BED*=0.75` (137 fixes, median −4.7 dB, voice stays clear).
 
 ## Mandatory skill pass (user feedback 2026-11-30)
 The user noticed that skills were skipped (empty backgrounds, lifeless scenes). Before writing scenes.js, go through: painted background per scene, ≥ 2 kinds of life (dust, rain, cat, mouse, walker, flicker, catEyes, steam…), Rook's expression + blinks/look, ≥ 2 shots per scene, lighting mood. `rook_gate.py` enforces it and `render.cjs full` refuses to render without it. Never use SKIP_GATE=1 for a new episode.

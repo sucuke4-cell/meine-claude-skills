@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body>
+<canvas id="c" width="1280" height="720" style="display:none"></canvas><canvas id="out" width="1920" height="1080"></canvas>
+<script src="../../shared/lib.js"></script><script src="../../shared/rigs2.js"></script>
+<script>const FPS=30,OUT=1.5,TAIL=2.0;</script>
+<script src="../../shared/engine.js"></script><script src="bg.js"></script><script src="scenes.js"></script>
+<script>
+// YouTube thumbnail 1280x720: text left, Rook + green lighthouse right (face never under the text).
+function thumb(){CAM={z:1,cx:640,cy:360,sx:0,sy:0};const lt=1.3;W();nightRocksSet(lt);
+ const tip=rook(800,630,1.45,{t:lt,armMode:'up',expr:'scared',look:4});cat(660,630,1.2,{dir:1,t:lt,sit:1,grump:true});
+ rain(lt,0,0,1280,720,70,'rgba(170,200,230,.35)');
+ lighting(0.38,[{x:1000,y:200,r:420,a:.95,col:'120,255,140'},{x:800,y:420,r:320,a:.7}]);
+ const sx=(1000-CAM.cx)*CAM.z*OUT+960,sy=(197-CAM.cy)*CAM.z*OUT+540;lamp(sx,sy,0.5,'120,255,140',1);
+ O.setTransform(1,0,0,1,0,0);const gr=O.createLinearGradient(0,0,1000,0);gr.addColorStop(0,'rgba(5,12,25,.75)');gr.addColorStop(1,'rgba(5,12,25,0)');O.fillStyle=gr;O.fillRect(0,0,1100,1080);
+ const T=(t,y,size,col)=>{O.font=`900 ${size}px "DejaVu Sans"`;O.textAlign='left';O.lineJoin='round';O.lineWidth=size*0.16;O.strokeStyle='#000';O.strokeText(t,70,y);O.fillStyle=col;O.fillText(t,70,y)};
+ T('STRANDED',230,150,'#fff');T('60 DAYS',420,200,'#FFD23F');T('ON A ROCK',580,140,'#fff');
+ O.fillStyle='#d6231c';O.fillRect(70,640,560,110);O.lineWidth=8;O.strokeStyle='#000';O.strokeRect(70,640,560,110);O.font='900 72px "DejaVu Sans"';O.fillStyle='#fff';O.fillText('DAY 44 / 60',100,720);
+ const c=document.createElement('canvas');c.width=1280;c.height=720;c.getContext('2d').drawImage(out,0,0,1280,720);return c.toDataURL('image/png')}
+init();
+</script></body></html>
