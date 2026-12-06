@@ -366,3 +366,8 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ## 2026-12-05 — Wasser-/Regensound neu gebaut (Physik statt Rauschen)
 - Nutzer fand Regen/Wasser in Rook 03 komisch. Ursache: gefiltertes Rauschen (metallischer Kammfilter) + Lautstärke-Wackeln + Tropfen als fallender Pieps. Neu: viele Einzeltropfen + Blasen-Plinks (wie rain_synth.py). Gilt für Rook 2D (audio_kit) und 3D-Storys (foley.py). Nur für künftige Videos, Folge 3 bleibt wie sie ist.
+
+## 2026-12-06 — Horror ohne Musik, Geräusche mit earshot
+- Kein passender echter Grusel-Track in video-studio/music → Nutzer entschied: scare1 OHNE Musik. Der Grusel kommt aus Stille, Wind, Grillen, Herzschlag und einer Totenstille vor dem letzten Schreck.
+- Nutzer: „earshot überall“ → earshot (MIT, aus CC0-Aufnahmen gelernt) ab jetzt für alle Soundeffekte; foley.py nur noch für UI-Sounds (pop, boing, chime). Pro Folge ein gen_sfx.sh, die wav-Dateien kommen nicht ins Repo.
+- Flüstern nur bei Zeilen mit 3+ Wörtern; einzelne Zahlwörter ängstlich sprechen (sonst unverständlich).
