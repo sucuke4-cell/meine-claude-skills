@@ -279,3 +279,5 @@
 - Nutzer will eine Horror-Story im „In This Town“-Format (kein Humor, kein Blut, Twist + Frage). 3 Ideen gezeigt; Nutzer wählte Nr. 3 (Vogelscheuchen).
 - Kein Grusel-Track in video-studio/music → Nutzer gefragt: ohne Musik oder Track schicken (offen).
 - NEU shared/scarecrow_kit.js (scarecrow: Sackkopf mit Knopf-/X-Augen + genähtem Mund, Strohhut, Flicken-Hemd oder Mantel, Stroh, leerer Pfahl mit Mütze; cornfield: instanziertes Maisfeld). Referenzbild aller Figuren + Modelle: episodes/scare1_ref/scare1_reference.jpg. Szenenplan: episodes/scare1/PLAN.md → wartet auf OK.
+- 2026-12-06: Nutzer-OK für den scare1-Plan, OHNE Musik. make_vo.py geschrieben (Erzähler + Jonah/Ruth/Amos/Mrs. Pell, Flüster-Zeilen gelevelt). Nutzer hat den Bau angehalten und gefragt, wie man earshot aktiviert. Stand: Auto-Modus blockiert die Installation → Modus „Accept edits“ und dann installieren, oder Plugin über claude.ai-Marketplace. scare1 geht weiter, sobald der Nutzer das sagt.
+- 2026-12-06: ammo.js und earshot geprüft: ammo.js gut, aber für uns nicht nötig (für Physik eher Rapier); earshot gut und passend (922 Sounds, CC0-gelernt, MIT), aber erst testen.
