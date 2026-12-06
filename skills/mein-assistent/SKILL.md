@@ -64,6 +64,9 @@ Lies **`entscheidungen.md`** (in diesem Skill-Ordner) am Anfang jeder Sitzung bz
 | Mystery / Twist / Thriller | `mystery-twist` |
 | Abenteuer / Action / Survival | `adventure-stakes` |
 | „In This Town“ / What if / Fantasy / Sci-Fi | `wonder-whatif` |
+| Jedes Video/Projekt wie ein Film planen (Treatment, Sound, Rhythmus, Kamera, Review) | `film-director` |
+| Musik aus echten Orchester-Aufnahmen komponieren (nur nach OK des Nutzers) | `orchestra-score` |
+| Neue Projekte/Kanäle mit einem der 99 Film-Stile (Lemo-Opuscar) | `opuscar-styles` |
 | Story prüfen bevor gebaut wird, Geschichten wirken gleich/schwach | `story-doctor` (story_check.py) |
 | Nutzer schickt TikTok-/YouTube-Statistiken, „warum lief das gut/schlecht?“ | `performance-loop` (analytics_log.py) |
 | Stimmen klingen flach/gleich, Gefühl in der Stimme | `voice-emotion` (voice_fx.py, 5. Feld pro Zeile) |

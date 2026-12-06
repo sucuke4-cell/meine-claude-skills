@@ -18,6 +18,8 @@ Lesson that created this skill (scare1, 2026-12-06): the user stopped watching b
 | 'In This Town' / what if / fantasy / sci-fi | `wonder-whatif` | one rule, its limit/price, deepen not widen, twist from the rule |
 Most of the user's stories mix two (wonder + heart, wonder + horror, wonder + comedy): use both skills; story_plan_check.py then checks both genres.
 
+Next to STORY.json write TREATMENT.md (skill **film-director**: three candidate structures, benchmark, shot list with reasons, sound table).
+
 ## Order of work (never skip)
 1. **Ending image first.** Write the last 5 seconds: one image + one line. Everything else exists to make that image hit. [littlehouseofhorrors guide]
 2. **Premise in one sentence:** "In <town>, <rule>, because <cost>. <Hero> must <break it> to <get what they want>." If you need two sentences, the idea is two ideas.
