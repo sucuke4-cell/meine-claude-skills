@@ -36,10 +36,10 @@ w = load("walk"); add(w, vs("walk") + 0.1, 0.35); add(variant(w, 1), vs("walk") 
 add(load("door"), ve("never") + 0.15, 0.55)
 # counting nights: the clock
 ck = load("clock")
-for a, b in [(SC[5]["start"], SC[5]["end"]), (SC[6]["start"], SC[6]["end"]), (SC[7]["start"], vs("eight") + 0.3)]:
+for a, b in [(SC[5]["start"], SC[5]["end"]), (SC[6]["start"], SC[6]["end"]), (SC[7]["start"], ve("eight") - 0.15)]:
     t = a
     while t < b: add(ck, t, 0.32); t += len(ck) / SR
-add(load("boom"), vs("eight") + 0.35, 0.8)                 # crash zoom on the yellow coat
+add(load("boom"), ve("eight") - 0.1, 0.8)                 # crash zoom on the yellow coat
 hb = load("heart"); t = vs("coat") + 0.2
 while t < SILENT - 0.3: add(hb, t, 0.55); t += len(hb) / SR - 0.05
 add(load("run"), SC[8]["start"] + 0.5, 0.6); add(variant(load("run"), 2), SC[8]["start"] + 0.5 + 5.2, 0.4)

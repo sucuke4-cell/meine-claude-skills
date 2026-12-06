@@ -25,6 +25,7 @@ import { grip } from '../../shared/hand_kit.js';
 import { scarecrow, cornfield } from '../../shared/scarecrow_kit.js';
 import { setupStage, storyTools, roleHL } from '../../shared/story_kit.js';
 const VO = TL.vo; const vs = k => VO[k].start, ve = k => VO[k].start + VO[k].dur; const SCN = id => TL.scenes.find(s => s.id === id);
+const EIGHT0 = ve('eight') - 0.45;   // the word 'eight' sits at the end of 'That makes eight.'
 const stage = await setupStage(TL, { far: 4000 }); const { scene, camera } = stage;
 const sky = makeSky(0x0c1632, 0x3a4a78, 3000); scene.add(sky); stage.sky = sky;
 const dawnSky = makeSky(0x6a7a96, 0xc8ccd4, 3000); scene.add(dawnSky);
@@ -100,7 +101,7 @@ const T = storyTools(stage, TL, { J: [jonah], R: [ruth], A: [amos], P: [pell] })
 const HL = roleHL({ gold: /grandpa|jonah/i, key: /scarecrow|count|rule|field/i, red: /never|nine|ten|coat|six|seven|eight/i });
 const s = id => SCN(id).start;
 const CUTS = [['dip', s(2) - 0.05, { half: 0.18 }], ['dip', s(3) - 0.1, { half: 0.22 }], ['dip', s(4) - 0.1, { half: 0.22 }], ['dip', s(5) - 0.15, { half: 0.3 }],
-  ['dip', s(6) - 0.15, { half: 0.3 }], ['dip', s(7) - 0.15, { half: 0.3 }], ['zoomBlur', vs('eight') + 0.3], ['whip', s(8) - 0.06], ['dip', s(9) - 0.1, { half: 0.2 }],
+  ['dip', s(6) - 0.15, { half: 0.3 }], ['dip', s(7) - 0.15, { half: 0.3 }], ['zoomBlur', EIGHT0 + 0.3], ['whip', s(8) - 0.06], ['dip', s(9) - 0.1, { half: 0.2 }],
   ['zoomBlur', vs('nine') + 0.7], ['dip', s(11) - 0.2, { half: 0.45 }]];
 const cut = cuts(stage.renderer.domElement, CUTS);
 // ---------- helpers ----------
@@ -152,10 +153,10 @@ window.renderAt = function (t) {
       S7.visible = k >= 6; S8.visible = k >= 7;
       if (k === 5) { const n0 = vs('six'); [0, 1, 2].forEach(i => NUM('n' + i, String(i + 1), SC[i], sc.start + 0.6 + i * 0.4, { size: 60 })); [3, 4, 5].forEach(i => NUM('n' + i, String(i + 1), SC[i], n0 + (i - 3) * 0.32)); }
       if (k === 6) { SC.forEach((x, i) => NUM('m' + i, String(i + 1), x, sc.start + 0.3 + i * 0.12, { size: 54 })); NUM('m7', '7?', S7, vs('seven') + 0.3, { color: '#ff6a5a', size: 84 }); }
-      if (k === 7) { SC.forEach((x, i) => NUM('k' + i, String(i + 1), x, sc.start + 0.3 + i * 0.1, { size: 50 })); NUM('k6', '7', S7, sc.start + 1.0, { size: 50 }); if (t < vs('eight') + 0.3) NUM('k8', '8', S8, vs('eight'), { color: '#ff6a5a', size: 96 }); }
-      const scared = k === 7 && t > vs('eight') + 0.3;
-      act(jonah, scared ? 'scared' : 'worried', mix(bodyLife(t, 201, { calm: 1 }), lookAt(jonah, k === 7 ? scHead(S8) : k === 6 ? scHead(S7) : scHead(SC[3])), scared ? mix(flinch(t, vs('eight') + 0.35), shiver(t, 0.6)) : {}, k < 7 || !scared ? { armRx: -0.5, elbowRx: -1.4 } : {}), 0.3);
-      if (k === 7 && t > vs('eight') + 0.3 && t < vs('coat') - 0.5) { C = crashZoom(scCam(S8, { dir: 0.1, d: 3.6, h: 0.1, ly: -0.6, fov: 44 }), t, vs('eight') + 0.3, 0.3); lo.focusOn = scHead(S8); }
+      if (k === 7) { SC.forEach((x, i) => NUM('k' + i, String(i + 1), x, sc.start + 0.3 + i * 0.1, { size: 50 })); NUM('k6', '7', S7, sc.start + 1.0, { size: 50 }); if (t < EIGHT0 + 0.3) NUM('k8', '8', S8, EIGHT0, { color: '#ff6a5a', size: 96 }); }
+      const scared = k === 7 && t > EIGHT0 + 0.3;
+      act(jonah, scared ? 'scared' : 'worried', mix(bodyLife(t, 201, { calm: 1 }), lookAt(jonah, k === 7 ? scHead(S8) : k === 6 ? scHead(S7) : scHead(SC[3])), scared ? mix(flinch(t, EIGHT0 + 0.35), shiver(t, 0.6)) : {}, k < 7 || !scared ? { armRx: -0.5, elbowRx: -1.4 } : {}), 0.3);
+      if (k === 7 && t > EIGHT0 + 0.3 && t < vs('coat') - 0.5) { C = crashZoom(scCam(S8, { dir: 0.1, d: 3.6, h: 0.1, ly: -0.6, fov: 44 }), t, EIGHT0 + 0.3, 0.3); lo.focusOn = scHead(S8); }
       else if (k === 7 && t >= vs('coat') - 0.5) { C = cuCam(jonah, { dir: 0.0, d: 4.6 }); lo.focusOn = headP(jonah); }
       else { const dz = k === 6 ? clamp((t - sc.start) / (sc.end - sc.start)) : 0; C = { ...POV, cam: POV.cam.clone().add(v3(0, 0, -dz * 0.8)), fov: POV.fov - dz * 4 }; lo.focusOn = scHead(k === 6 ? S7 : SC[2]); }
       break; }

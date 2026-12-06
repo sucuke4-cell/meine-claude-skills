@@ -33,628 +33,640 @@
   {
    "id": 7,
    "start": 28.33,
-   "end": 33.552
+   "end": 33.727
   },
   {
    "id": 8,
-   "start": 33.552,
-   "end": 37.752
+   "start": 33.727,
+   "end": 37.927
   },
   {
    "id": 9,
-   "start": 37.752,
-   "end": 42.352
+   "start": 37.927,
+   "end": 42.527
   },
   {
    "id": 10,
-   "start": 42.352,
-   "end": 47.31
+   "start": 42.527,
+   "end": 47.802
   },
   {
    "id": 11,
-   "start": 47.31,
-   "end": 56.132
+   "start": 47.802,
+   "end": 57.025
   }
  ],
  "captions": [
   {
    "text": "In",
    "start": 0.35,
-   "end": 0.47,
+   "end": 0.485,
    "spk": "N"
   },
   {
    "text": "this",
-   "start": 0.47,
-   "end": 0.63,
+   "start": 0.485,
+   "end": 0.688,
    "spk": "N"
   },
   {
    "text": "town,",
-   "start": 0.63,
-   "end": 1.03,
+   "start": 0.688,
+   "end": 0.925,
    "spk": "N"
   },
   {
    "text": "you",
-   "start": 1.03,
-   "end": 1.09,
+   "start": 0.925,
+   "end": 1.094,
    "spk": "N"
   },
   {
    "text": "never",
-   "start": 1.09,
-   "end": 1.23,
+   "start": 1.094,
+   "end": 1.33,
    "spk": "N"
   },
   {
    "text": "count",
-   "start": 1.23,
-   "end": 1.43,
+   "start": 1.33,
+   "end": 1.567,
    "spk": "N"
   },
   {
    "text": "the",
-   "start": 1.43,
-   "end": 1.57,
+   "start": 1.567,
+   "end": 1.736,
    "spk": "N"
   },
   {
    "text": "scarecrows.",
-   "start": 1.57,
+   "start": 1.736,
    "end": 2.176,
    "spk": "N"
   },
   {
    "text": "Nobody",
    "start": 2.776,
-   "end": 3.096,
+   "end": 3.09,
    "spk": "N"
   },
   {
    "text": "in",
-   "start": 3.096,
-   "end": 3.276,
+   "start": 3.09,
+   "end": 3.247,
    "spk": "N"
   },
   {
    "text": "Wickerby",
-   "start": 3.276,
-   "end": 3.636,
+   "start": 3.247,
+   "end": 3.64,
    "spk": "N"
   },
   {
    "text": "knows",
-   "start": 3.636,
-   "end": 3.976,
+   "start": 3.64,
+   "end": 3.915,
    "spk": "N"
   },
   {
    "text": "how",
-   "start": 3.976,
-   "end": 4.156,
+   "start": 3.915,
+   "end": 4.111,
    "spk": "N"
   },
   {
    "text": "many",
-   "start": 4.156,
-   "end": 4.316,
+   "start": 4.111,
+   "end": 4.347,
    "spk": "N"
   },
   {
    "text": "there",
-   "start": 4.316,
-   "end": 4.496,
+   "start": 4.347,
+   "end": 4.622,
    "spk": "N"
   },
   {
    "text": "are.",
-   "start": 4.496,
+   "start": 4.622,
    "end": 4.858,
    "spk": "N"
   },
   {
    "text": "And",
    "start": 5.108,
-   "end": 5.248,
+   "end": 5.375,
    "spk": "N"
   },
   {
    "text": "nobody",
-   "start": 5.248,
-   "end": 5.528,
+   "start": 5.375,
+   "end": 5.804,
    "spk": "N"
   },
   {
    "text": "asks.",
-   "start": 5.528,
+   "start": 5.804,
    "end": 6.179,
    "spk": "N"
   },
   {
    "text": "Eyes",
    "start": 6.979,
-   "end": 7.559,
+   "end": 7.456,
    "spk": "P"
   },
   {
    "text": "on",
-   "start": 7.559,
-   "end": 7.859,
+   "start": 7.456,
+   "end": 7.774,
    "spk": "P"
   },
   {
    "text": "the",
-   "start": 7.859,
-   "end": 8.019,
+   "start": 7.774,
+   "end": 8.172,
    "spk": "P"
   },
   {
    "text": "road,",
-   "start": 8.019,
-   "end": 8.539,
+   "start": 8.172,
+   "end": 8.728,
    "spk": "P"
   },
   {
    "text": "Jonah.",
-   "start": 8.539,
-   "end": 9.479,
+   "start": 8.728,
+   "end": 9.365,
    "spk": "P"
   },
   {
    "text": "Never",
-   "start": 9.479,
-   "end": 9.879,
+   "start": 9.365,
+   "end": 9.921,
    "spk": "P"
   },
   {
    "text": "on",
-   "start": 9.879,
-   "end": 10.179,
+   "start": 9.921,
+   "end": 10.24,
    "spk": "P"
   },
   {
    "text": "the",
-   "start": 10.179,
-   "end": 10.359,
+   "start": 10.24,
+   "end": 10.637,
    "spk": "P"
   },
   {
    "text": "field.",
-   "start": 10.359,
-   "end": 11.274,
+   "start": 10.637,
+   "end": 11.273,
    "spk": "P"
   },
   {
    "text": "Ha.",
    "start": 11.623,
-   "end": 12.043,
+   "end": 11.872,
    "spk": "A"
   },
   {
    "text": "It's",
-   "start": 12.043,
-   "end": 12.183,
+   "start": 11.872,
+   "end": 12.169,
    "spk": "A"
   },
   {
    "text": "just",
-   "start": 12.183,
-   "end": 12.303,
+   "start": 12.169,
+   "end": 12.467,
    "spk": "A"
   },
   {
    "text": "straw,",
-   "start": 12.303,
-   "end": 12.763,
+   "start": 12.467,
+   "end": 12.864,
    "spk": "A"
   },
   {
    "text": "kid.",
-   "start": 12.763,
+   "start": 12.864,
    "end": 13.162,
    "spk": "A"
   },
   {
    "text": "Then",
    "start": 13.962,
-   "end": 14.122,
+   "end": 14.183,
    "spk": "N"
   },
   {
    "text": "Grandpa",
-   "start": 14.122,
-   "end": 14.422,
+   "start": 14.183,
+   "end": 14.514,
    "spk": "N"
   },
   {
    "text": "went",
-   "start": 14.422,
-   "end": 14.722,
+   "start": 14.514,
+   "end": 14.735,
    "spk": "N"
   },
   {
    "text": "for",
-   "start": 14.722,
-   "end": 14.862,
+   "start": 14.735,
+   "end": 14.919,
    "spk": "N"
   },
   {
    "text": "a",
-   "start": 14.862,
-   "end": 14.962,
+   "start": 14.919,
+   "end": 15.03,
    "spk": "N"
   },
   {
    "text": "walk",
-   "start": 14.962,
-   "end": 15.142,
+   "start": 15.03,
+   "end": 15.25,
    "spk": "N"
   },
   {
    "text": "in",
-   "start": 15.142,
-   "end": 15.282,
+   "start": 15.25,
+   "end": 15.398,
    "spk": "N"
   },
   {
    "text": "the",
-   "start": 15.282,
-   "end": 15.362,
+   "start": 15.398,
+   "end": 15.582,
    "spk": "N"
   },
   {
    "text": "fog.",
-   "start": 15.362,
+   "start": 15.582,
    "end": 15.803,
    "spk": "N"
   },
   {
    "text": "He's",
    "start": 16.153,
-   "end": 16.593,
+   "end": 16.588,
    "spk": "R"
   },
   {
    "text": "just",
-   "start": 16.593,
-   "end": 16.833,
+   "start": 16.588,
+   "end": 17.023,
    "spk": "R"
   },
   {
    "text": "out",
-   "start": 16.833,
-   "end": 17.213,
+   "start": 17.023,
+   "end": 17.385,
    "spk": "R"
   },
   {
    "text": "walking,",
-   "start": 17.213,
-   "end": 18.213,
+   "start": 17.385,
+   "end": 18.11,
    "spk": "R"
   },
   {
    "text": "honey.",
-   "start": 18.213,
+   "start": 18.11,
    "end": 18.691,
    "spk": "R"
   },
   {
    "text": "He",
    "start": 19.09,
-   "end": 19.23,
+   "end": 19.259,
    "spk": "N"
   },
   {
    "text": "never",
-   "start": 19.23,
-   "end": 19.43,
+   "start": 19.259,
+   "end": 19.554,
    "spk": "N"
   },
   {
    "text": "came",
-   "start": 19.43,
-   "end": 19.63,
+   "start": 19.554,
+   "end": 19.807,
    "spk": "N"
   },
   {
    "text": "back.",
-   "start": 19.63,
+   "start": 19.807,
    "end": 20.101,
    "spk": "N"
   },
   {
    "text": "That",
    "start": 21.201,
-   "end": 21.361,
+   "end": 21.414,
    "spk": "N"
   },
   {
    "text": "night,",
-   "start": 21.361,
-   "end": 21.681,
+   "start": 21.414,
+   "end": 21.698,
    "spk": "N"
   },
   {
    "text": "Jonah",
-   "start": 21.681,
-   "end": 21.861,
+   "start": 21.698,
+   "end": 21.946,
    "spk": "N"
   },
   {
    "text": "broke",
-   "start": 21.861,
-   "end": 22.081,
+   "start": 21.946,
+   "end": 22.194,
    "spk": "N"
   },
   {
    "text": "the",
-   "start": 22.081,
-   "end": 22.241,
+   "start": 22.194,
+   "end": 22.371,
    "spk": "N"
   },
   {
    "text": "rule.",
-   "start": 22.241,
-   "end": 22.619,
+   "start": 22.371,
+   "end": 22.62,
    "spk": "N"
   },
   {
    "text": "Four.",
    "start": 23.12,
-   "end": 23.36,
+   "end": 23.455,
    "spk": "J"
   },
   {
    "text": "Five.",
-   "start": 23.36,
-   "end": 23.64,
+   "start": 23.455,
+   "end": 23.79,
    "spk": "J"
   },
   {
    "text": "Six.",
-   "start": 23.64,
+   "start": 23.79,
    "end": 24.077,
    "spk": "J"
   },
   {
    "text": "The",
    "start": 25.277,
-   "end": 25.397,
+   "end": 25.483,
    "spk": "N"
   },
   {
    "text": "next",
-   "start": 25.397,
-   "end": 25.577,
+   "start": 25.483,
+   "end": 25.731,
    "spk": "N"
   },
   {
    "text": "night.",
-   "start": 25.577,
-   "end": 26.062,
+   "start": 25.731,
+   "end": 26.061,
    "spk": "N"
   },
   {
    "text": "Six.",
    "start": 26.661,
-   "end": 26.901,
+   "end": 26.948,
    "spk": "J"
   },
   {
    "text": "Seven?",
-   "start": 26.901,
-   "end": 27.329,
+   "start": 26.948,
+   "end": 27.33,
    "spk": "J"
   },
   {
    "text": "The",
    "start": 28.53,
-   "end": 28.67,
+   "end": 28.721,
    "spk": "N"
   },
   {
    "text": "night",
-   "start": 28.67,
-   "end": 28.85,
+   "start": 28.721,
+   "end": 28.989,
    "spk": "N"
   },
   {
    "text": "after",
-   "start": 28.85,
-   "end": 29.11,
+   "start": 28.989,
+   "end": 29.257,
    "spk": "N"
   },
   {
    "text": "that.",
-   "start": 29.11,
+   "start": 29.257,
    "end": 29.526,
    "spk": "N"
   },
   {
-   "text": "Eight.",
+   "text": "That",
    "start": 30.026,
-   "end": 30.487,
+   "end": 30.207,
+   "spk": "J"
+  },
+  {
+   "text": "makes",
+   "start": 30.207,
+   "end": 30.419,
+   "spk": "J"
+  },
+  {
+   "text": "eight.",
+   "start": 30.419,
+   "end": 30.661,
    "spk": "J"
   },
   {
    "text": "That's",
-   "start": 31.786,
-   "end": 31.926,
+   "start": 31.961,
+   "end": 32.228,
    "spk": "J"
   },
   {
    "text": "Grandpa's",
-   "start": 31.926,
-   "end": 32.266,
+   "start": 32.228,
+   "end": 32.594,
    "spk": "J"
   },
   {
    "text": "coat.",
-   "start": 32.266,
-   "end": 32.652,
+   "start": 32.594,
+   "end": 32.827,
    "spk": "J"
   },
   {
    "text": "So",
-   "start": 33.752,
-   "end": 33.912,
+   "start": 33.927,
+   "end": 34.076,
    "spk": "N"
   },
   {
    "text": "Jonah",
-   "start": 33.912,
-   "end": 34.152,
+   "start": 34.076,
+   "end": 34.337,
    "spk": "N"
   },
   {
    "text": "went",
-   "start": 34.152,
-   "end": 34.372,
+   "start": 34.337,
+   "end": 34.561,
    "spk": "N"
   },
   {
    "text": "into",
-   "start": 34.372,
-   "end": 34.532,
+   "start": 34.561,
+   "end": 34.785,
    "spk": "N"
   },
   {
    "text": "the",
-   "start": 34.532,
-   "end": 34.612,
+   "start": 34.785,
+   "end": 34.972,
    "spk": "N"
   },
   {
    "text": "field.",
-   "start": 34.612,
-   "end": 35.095,
+   "start": 34.972,
+   "end": 35.27,
    "spk": "N"
   },
   {
    "text": "Grandpa?",
-   "start": 38.952,
-   "end": 39.629,
+   "start": 39.127,
+   "end": 39.805,
    "spk": "J"
   },
   {
    "text": "Seven.",
-   "start": 42.752,
-   "end": 43.072,
+   "start": 42.927,
+   "end": 43.453,
    "spk": "J"
   },
   {
    "text": "Eight.",
-   "start": 43.072,
-   "end": 43.486,
+   "start": 43.453,
+   "end": 43.978,
    "spk": "J"
   },
   {
    "text": "Nine.",
-   "start": 44.486,
-   "end": 44.91,
+   "start": 44.978,
+   "end": 45.402,
    "spk": "J"
   },
   {
    "text": "The",
-   "start": 47.61,
-   "end": 47.71,
+   "start": 48.102,
+   "end": 48.278,
    "spk": "N"
   },
   {
    "text": "next",
-   "start": 47.71,
-   "end": 47.85,
+   "start": 48.278,
+   "end": 48.488,
    "spk": "N"
   },
   {
    "text": "morning,",
-   "start": 47.85,
-   "end": 48.31,
+   "start": 48.488,
+   "end": 48.839,
    "spk": "N"
   },
   {
    "text": "his",
-   "start": 48.31,
-   "end": 48.37,
+   "start": 48.839,
+   "end": 49.015,
    "spk": "N"
   },
   {
    "text": "mom",
-   "start": 48.37,
-   "end": 48.63,
+   "start": 49.015,
+   "end": 49.191,
    "spk": "N"
   },
   {
    "text": "stood",
-   "start": 48.63,
-   "end": 48.85,
+   "start": 49.191,
+   "end": 49.436,
    "spk": "N"
   },
   {
    "text": "on",
-   "start": 48.85,
-   "end": 48.99,
+   "start": 49.436,
+   "end": 49.577,
    "spk": "N"
   },
   {
    "text": "the",
-   "start": 48.99,
-   "end": 49.07,
+   "start": 49.577,
+   "end": 49.752,
    "spk": "N"
   },
   {
    "text": "porch.",
-   "start": 49.07,
-   "end": 49.541,
+   "start": 49.752,
+   "end": 50.033,
    "spk": "N"
   },
   {
    "text": "Eight.",
-   "start": 50.041,
-   "end": 50.381,
+   "start": 50.533,
+   "end": 51.253,
    "spk": "R"
   },
   {
    "text": "Nine.",
-   "start": 50.381,
-   "end": 50.941,
+   "start": 51.253,
+   "end": 51.883,
    "spk": "R"
   },
   {
    "text": "Ten.",
-   "start": 50.941,
-   "end": 51.53,
+   "start": 51.883,
+   "end": 52.423,
    "spk": "R"
   },
   {
    "text": "How",
-   "start": 52.43,
-   "end": 52.59,
+   "start": 53.323,
+   "end": 53.513,
    "spk": "N"
   },
   {
    "text": "many",
-   "start": 52.59,
-   "end": 52.75,
+   "start": 53.513,
+   "end": 53.741,
    "spk": "N"
   },
   {
    "text": "did",
-   "start": 52.75,
-   "end": 52.91,
+   "start": 53.741,
+   "end": 53.931,
    "spk": "N"
   },
   {
    "text": "YOU",
-   "start": 52.91,
-   "end": 53.01,
+   "start": 53.931,
+   "end": 54.121,
    "spk": "N"
   },
   {
    "text": "count?",
-   "start": 53.01,
-   "end": 53.531,
+   "start": 54.121,
+   "end": 54.425,
    "spk": "N"
   }
  ],
@@ -766,14 +778,14 @@
   "eight": {
    "file": "audio/eight.wav",
    "start": 30.026,
-   "dur": 0.461,
+   "dur": 0.636,
    "spk": "J",
    "scene": 7,
-   "text": "Eight."
+   "text": "That makes eight."
   },
   "coat": {
    "file": "audio/coat.wav",
-   "start": 31.786,
+   "start": 31.961,
    "dur": 0.866,
    "spk": "J",
    "scene": 7,
@@ -781,7 +793,7 @@
   },
   "field": {
    "file": "audio/field.wav",
-   "start": 33.752,
+   "start": 33.927,
    "dur": 1.343,
    "spk": "N",
    "scene": 8,
@@ -789,7 +801,7 @@
   },
   "grandpa": {
    "file": "audio/grandpa.wav",
-   "start": 38.952,
+   "start": 39.127,
    "dur": 0.677,
    "spk": "J",
    "scene": 9,
@@ -797,15 +809,15 @@
   },
   "count": {
    "file": "audio/count.wav",
-   "start": 42.752,
-   "dur": 0.734,
+   "start": 42.927,
+   "dur": 1.051,
    "spk": "J",
    "scene": 10,
    "text": "Seven. Eight."
   },
   "nine": {
    "file": "audio/nine.wav",
-   "start": 44.486,
+   "start": 44.978,
    "dur": 0.424,
    "spk": "J",
    "scene": 10,
@@ -813,7 +825,7 @@
   },
   "morning": {
    "file": "audio/morning.wav",
-   "start": 47.61,
+   "start": 48.102,
    "dur": 1.931,
    "spk": "N",
    "scene": 11,
@@ -821,20 +833,20 @@
   },
   "ten": {
    "file": "audio/ten.wav",
-   "start": 50.041,
-   "dur": 1.489,
+   "start": 50.533,
+   "dur": 1.89,
    "spk": "R",
    "scene": 11,
    "text": "Eight. Nine. Ten."
   },
   "you": {
    "file": "audio/you.wav",
-   "start": 52.43,
+   "start": 53.323,
    "dur": 1.101,
    "spk": "N",
    "scene": 11,
    "text": "How many did YOU count?"
   }
  },
- "duration": 56.132
+ "duration": 57.025
 }

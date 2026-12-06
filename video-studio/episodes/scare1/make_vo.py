@@ -32,14 +32,14 @@ SCENES = [
  (6, 0, [(0.2,"N","next","The next night."),
          (0.6,"J","seven","Six. Seven?","scared")],1.0),
  (7, 0, [(0.2,"N","after","The night after that."),
-         (0.5,"J","eight","Eight.","scared"),
+         (0.5,"J","eight","That makes eight.","scared"),
          (1.3,"J","coat","That's Grandpa's coat.","scared")],0.9),
  (8, 4.2, [(0.2,"N","field","So Jonah went into the field.")],0.4),
  (9, 4.6, [(1.2,"J","grandpa","Grandpa?","whisper")],1.6),
- (10, 0, [(0.4,"J","count","Seven. Eight.","whisper"),
+ (10, 0, [(0.4,"J","count","Seven. Eight.","mysterious"),
           (1.0,"J","nine","Nine.","scared")],2.4),
  (11, 0, [(0.3,"N","morning","The next morning, his mom stood on the porch."),
-          (0.5,"R","ten","Eight. Nine. Ten.","whisper"),
+          (0.5,"R","ten","Eight. Nine. Ten.","mysterious"),
           (0.9,"N","you","How many did YOU count?")],2.6),
 ]
 def polish(s, sr):
