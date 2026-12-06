@@ -37,7 +37,7 @@ SCENES = [
  (8, 4.2, [(0.2,"N","field","So Jonah went into the field.")],0.4),
  (9, 4.6, [(1.2,"J","grandpa","Grandpa?","whisper")],1.6),
  (10, 0, [(0.4,"J","count","Seven. Eight.","whisper"),
-          (1.0,"J","nine","Nine.","whisper")],2.4),
+          (1.0,"J","nine","Nine.","scared")],2.4),
  (11, 0, [(0.3,"N","morning","The next morning, his mom stood on the porch."),
           (0.5,"R","ten","Eight. Nine. Ten.","whisper"),
           (0.9,"N","you","How many did YOU count?")],2.6),

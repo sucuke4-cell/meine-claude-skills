@@ -55,4 +55,4 @@ for k, v in VO.items():
     if s.ndim > 1: s = s.mean(axis=1)
     if sr != SR: s = np.interp(np.arange(0, len(s), sr / SR), np.arange(len(s)), s)
     i = int(v["start"] * SR); j = min(n, i + len(s)); voice[i:j] += s[: j - i]
-finish_mix(mix, voice, "audio/mix.wav", SR, last_word_end=ve("you") + 1.6)
+finish_mix(mix, voice, "audio/mix.wav", SR, bed_db=-18.0, last_word_end=ve("you") + 1.6)

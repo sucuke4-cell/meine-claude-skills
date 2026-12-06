@@ -32,7 +32,8 @@ const ns = nightSky({ seed: 21, moonAz: 0.15, moonEl: 0.3, moonSize: 0.9 }); sce
 scene.fog = new THREE.Fog(0x4a5a80, 16, 110);
 // ---------- the farm ----------
 const ground = new THREE.Mesh(new THREE.PlaneGeometry(500, 500), new THREE.MeshStandardMaterial({ color: 0x4a4a32, roughness: 1 })); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; ground.userData.noBlock = true; scene.add(ground);
-const roadTex = canvasTex(256, 256, (c, W, H) => { c.fillStyle = '#6a5a42'; c.fillRect(0, 0, W, H); for (let i = 0; i < 1600; i++) { c.fillStyle = `rgba(${Math.random() < 0.5 ? '30,22,12' : '160,140,110'},${0.05 + Math.random() * 0.12})`; c.fillRect(Math.random() * W, Math.random() * H, 2 + Math.random() * 4, 1 + Math.random() * 3); } });
+let _rs = 7; const rr = () => ((_rs = (_rs * 16807) % 2147483647) / 2147483647);
+const roadTex = canvasTex(256, 256, (c, W, H) => { c.fillStyle = '#6a5a42'; c.fillRect(0, 0, W, H); for (let i = 0; i < 1600; i++) { c.fillStyle = `rgba(${rr() < 0.5 ? '30,22,12' : '160,140,110'},${0.05 + rr() * 0.12})`; c.fillRect(rr() * W, rr() * H, 2 + rr() * 4, 1 + rr() * 3); } });
 roadTex.wrapS = roadTex.wrapT = THREE.RepeatWrapping; roadTex.repeat.set(30, 1);
 const road = new THREE.Mesh(new THREE.PlaneGeometry(200, 3.2), new THREE.MeshStandardMaterial({ color: 0xffffff, map: roadTex, roughness: 1 })); road.rotation.x = -Math.PI / 2; road.position.set(0, 0.01, 0); road.userData.noBlock = true; road.name = 'ok:road'; scene.add(road);
 const PATHX = -4;   // the path into the field (to scarecrow #8)
@@ -40,7 +41,7 @@ const path = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 14), new THREE.MeshStan
 scene.add(cornfield({ x0: -60, x1: 60, z0: -80, z1: -9.6, path: { x: PATHX, w: 0.9 }, clear: [{ x: PATHX, z: -12.5, r: 3.4 }], seed: 4 }));
 scene.add(horizonRing({ center: v3(0, 0, -20), radius: 260, kind: 'forest', color: 0x1a2a2a, fogColor: 0x3a4a6a, seed: 5 }));
 for (const [x, z] of [[-26, -70], [-20, -76], [24, -72], [31, -66], [-30, 14], [26, 18], [18, 8]]) { const t = treePine(Math.abs(x * 7 + z), 1.6); t.position.set(x, 0, z); scene.add(t); }
-for (const x of [-15, -11, -7, 1, 5, 9, 13]) { const f = fence(4); f.position.set(x, 0, -8); scene.add(f); }
+for (const x of [-15, -11, -7, 1, 5, 9, 13]) { const f = fence(3.85); f.position.set(x, 0, -8); scene.add(f); }
 // dry grass tufts everywhere outside the road
 { let s = 7; const R = () => (s = (s * 16807) % 2147483647) / 2147483647; const N = 6000; const im = new THREE.InstancedMesh(new THREE.ConeGeometry(0.022, 0.28, 3), new THREE.MeshStandardMaterial({ color: 0x8a7a4a, roughness: 1 }), N); const m4 = new THREE.Matrix4(), q = new THREE.Quaternion();
   for (let i = 0; i < N; i++) { const x = (R() - 0.5) * 50, z = -9 + R() * 22; if (Math.abs(z) < 1.8 || (z > 2.6 && z < 7.5 && Math.abs(x + 6) < 5)) continue; q.setFromEuler(new THREE.Euler((R() - 0.5) * 0.6, 0, (R() - 0.5) * 0.6)); const k = 0.5 + R() * 0.8; m4.compose(v3(x, 0.14 * k, z), q, v3(k, k, k)); im.setMatrixAt(i, m4); }
