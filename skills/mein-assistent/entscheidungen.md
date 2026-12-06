@@ -379,3 +379,4 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ## 2026-12-06 — Lemo-Opuscar als Zusatz-Werkzeug
 - Nutzer: installieren, Hörtest, beste Skills übernehmen (auch damit Claude sich allgemein verbessert). Übernommen nur als eigene Formulierungen (Docs sind CC BY-NC; nie wörtlich ins öffentliche Repo / Creator Pack). Orchester-Musik erst nach Nutzer-OK zum Hörtest einsetzen.
+- 2026-12-06: Orchester-Musik aus echten Aufnahmen ist erlaubt („du darfst mit Musik“). earshot + Lemo-Opuscar werden in jeder Sitzung automatisch installiert (Setup-Skript der Default-Umgebung, Ersatz tools/setup_video_tools.sh) — ausdrücklicher Nutzerwunsch.

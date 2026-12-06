@@ -8,7 +8,7 @@ description: "Knows when and how to use the Lemo-Opuscar library (99 film styles
 ## What it is
 A library of 99 film styles for Claude (github.com/lemomo-ai/lemo-opuscar). Each style has `styles/<slug>/STYLE.md` (look, motion, sound palette, native moves, engine) and a demo film; shared tools render canvas/WebGL/three.js pages frame by frame with Playwright, Kokoro voice, sample-based music. Same technology as our video-studio, different focus (stylised 16:9 films, explainers, brand films).
 
-## Install (done 2026-12-06 in this container; repeat in a new one)
+## Install (automatic: Default environment setup script / tools/setup_video_tools.sh; manual steps below)
 ```bash
 git clone --depth 1 --filter=blob:none --sparse https://github.com/lemomo-ai/lemo-opuscar.git ~/lemo-opuscar
 cd ~/lemo-opuscar && git sparse-checkout set --no-cone '/*' '!/styles/*/demo/' '!/styleboard/' '!/docs/readme/'

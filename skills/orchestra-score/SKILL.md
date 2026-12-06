@@ -1,13 +1,14 @@
 ---
 name: orchestra-score
-description: "Writes original music from REAL orchestra recordings (CC0 VSCO 2 CE samples via the MIT sampler of Lemo-Opuscar, wrapped in video-studio/shared/orchestra.py): strings, solo violin, cello, double bass, woodwinds, brass, timpani, gong, percussion — scored as events (time, instrument, pitch, duration, velocity, pan) and locked to the story beats. Recipes for horror (low drone + creeping high tremolo + heartbeat timpani + silence + stinger), heart (string pad + solo melody + pizzicato bass), adventure (spiccato ostinato + brass motif + build to a hit), plus mixing rules (low end, voice 10 dB above music). Use when a video needs music and no fitting real track exists in video-studio/music — BUT ONLY after the user has approved this kind of music (rule: genre music only from real tracks; the 2026-12-06 listening test is pending)."
+description: "Writes original music from REAL orchestra recordings (CC0 VSCO 2 CE samples via the MIT sampler of Lemo-Opuscar, wrapped in video-studio/shared/orchestra.py): strings, solo violin, cello, double bass, woodwinds, brass, timpani, gong, percussion — scored as events (time, instrument, pitch, duration, velocity, pan) and locked to the story beats. Recipes for horror (low drone + creeping high tremolo + heartbeat timpani + silence + stinger), heart (string pad + solo melody + pizzicato bass), adventure (spiccato ostinato + brass motif + build to a hit), plus mixing rules (low end, voice 10 dB above music). Use when a video needs music and no fitting real track exists in video-studio/music — approved by the user on 2026-12-06."
 ---
 
 # Orchestra Score
 
-**Status:** installed 2026-12-06 for a listening test (out/hoertest_orchester.m4a: horror, heart, adventure). The user's rule is "genre music only from real tracks" — use this ONLY if the user approves it after the test. Record the decision in entscheidungen.md.
+**Status:** APPROVED by the user on 2026-12-06 after the listening test (out/hoertest_orchester.m4a: horror, heart, adventure): "du darfst mit Musik". Real-recording orchestra scores are allowed; pure numpy-synth genre imitations stay forbidden.
 
 ## Setup (new container)
+The Default environment's setup script installs it in every new session (user request). Check `~/lemo-opuscar/core/audio/instruments/vsco2ce`; if missing run `bash tools/setup_video_tools.sh` (skills repo). Manual steps:
 ```bash
 git clone --depth 1 --filter=blob:none --sparse https://github.com/lemomo-ai/lemo-opuscar.git ~/lemo-opuscar
 cd ~/lemo-opuscar && python3 -m venv .venv && .venv/bin/pip install -q -r requirements.txt && sh tools/fetch.sh instruments vsco2ce

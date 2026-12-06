@@ -157,7 +157,7 @@ Rules:
 ## earshot (since 2026-12-06: used for ALL effects, the user's decision)
 
 earshot (MIT, github.com/Leonxlnx/earshot; designs learned from CC0/public-domain recordings) makes far more natural effects than the hand-built `foley.py` synths: crows, wind in trees, crickets, footsteps on leaves/grass, door shuts, creaks, heartbeats, drones.
-- Install (not on PyPI under that name): `python3 -m venv $VENV && $VENV/bin/pip install git+https://github.com/Leonxlnx/earshot.git`
+- Installed automatically in every session at `~/earshot-venv/bin/earshot` (Default environment setup script; fallback `bash tools/setup_video_tools.sh`). Manual install (not on PyPI under that name): `python3 -m venv $VENV && $VENV/bin/pip install git+https://github.com/Leonxlnx/earshot.git`
 - Make a sound: `earshot make "<words>" --sound crow/caw --dur 2 --events 3 -o sfx/crow1.wav`
 - Per episode keep a `gen_sfx.sh` (env `EARSHOT` = path of the binary) that writes `sfx/*.wav`; `sfx/` is gitignored and rebuilt from the script. Example: episodes/scare1/gen_sfx.sh.
 - In make_audio.py load each file, mono, resample to `SR`, normalise to RMS 0.1, then set the level per use (beds 0.02–0.05, hits 0.08–0.15). foley.py stays for UI sounds (pop, boing, chime).

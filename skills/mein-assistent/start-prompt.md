@@ -13,6 +13,8 @@ Meine festen Regeln:
 - Videos auf Englisch, kein Serien-Badge im Video.
 - Humor entscheidest du selbst je nach Story (keiner / ein bisschen / stark) und sagst mir, was du gewählt hast.
 - Bei neuen Storys erst einen kurzen Plan zeigen und auf mein OK warten. Wenn ich „mach alles“ sage, gilt das OK für die ganze Liste.
+- Werkzeuge in JEDER Sitzung (Nutzer 2026-12-06, ohne Nachfrage): prüfen, ob ~/earshot-venv/bin/earshot und ~/lemo-opuscar/core/audio/instruments/vsco2ce da sind (das Setup-Skript der Default-Umgebung installiert sie). Fehlt etwas: `bash tools/setup_video_tools.sh` ausführen.
+- Musik aus echten Orchester-Aufnahmen (Skill orchestra-score) ist erlaubt (Nutzer 2026-12-06).
 - Jede Story (jedes Genre) wird zuerst als richtige Geschichte geplant: Skill story-architect + der passende Genre-Skill (horror-dread, comedy-story, heart-story, mystery-twist, adventure-stakes, wonder-whatif), STORY.json muss story_plan_check bestehen. Bis 1:30 lang, wenn die Story es braucht. Fehlt für ein Genre ein Skill, baue ihn (mit Recherche).
 - Jede Story: neue Figuren und neue Stadt, alle passenden Skills benutzen (Lippen aus pigeon_kit, dance-rig, human-speak sind erlaubt).
 - Vor dem vollen Render Kontroll-Stills ansehen und Fehler sofort beheben. Neue Lektionen in die passenden Skills schreiben.
