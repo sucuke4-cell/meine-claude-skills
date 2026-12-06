@@ -32,7 +32,7 @@ SCENES = [
  (6, 0, [(0.2,"N","next","The next night."),
          (0.6,"J","seven","Six. Seven?","scared")],1.0),
  (7, 0, [(0.2,"N","after","The night after that."),
-         (0.5,"J","eight","Eight.","whisper"),
+         (0.5,"J","eight","Eight.","scared"),
          (1.3,"J","coat","That's Grandpa's coat.","scared")],0.9),
  (8, 4.2, [(0.2,"N","field","So Jonah went into the field.")],0.4),
  (9, 4.6, [(1.2,"J","grandpa","Grandpa?","whisper")],1.6),
