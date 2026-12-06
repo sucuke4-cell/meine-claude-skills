@@ -112,3 +112,6 @@ What makes it read as a HARE (not a rabbit, not a chocolate Easter bunny) — le
   light face, side ears, curled tail. `shirt:'fur'` = plain fur torso (no zip), `hands` = palm colour on the forearm band. Hide shoe laces.
 - Small characters (kids, babies, monkeys at scale 0.15–0.25) in a big set: shrink the set, not the camera skill — rocks/hay/props must be in
   THEIR scale, and they sit on the ground (`y = −1.75 × scale` with legs −1.5), not on 3 m rocks (punch1 v1: invisible).
+
+## Scarecrows (scarecrow_kit.js, scare1 2026-12-06)
+`scarecrow({H, coat, hat, beanie, empty, tilt, glow, eyes})` — post + crossbar, burlap sack head with a canvas face (button or X eyes, stitched mouth), plaid shirt or coat, straw tufts, rope ties. `g.userData.update(t, lookPos, k)` sways and turns the head toward `lookPos` (k = 0..1) — heads that slowly follow the hero are the creepiest effect and need no violence. `cornfield({x0,x1,z0,z1,path,clear,seed})` makes instanced corn with a walking path and clearings. Hats/beanies added to block avatars have no reference: find them by exact material colour to hide them.

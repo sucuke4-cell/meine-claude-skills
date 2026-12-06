@@ -29,3 +29,9 @@ Related: `glitch-guard`, `cuts-and-camera`, `lip-sync`, `interiors`.
 
 ## View guard (kappa1 lesson, 2026-11-30)
 Every frame of the smoke test also casts a ray from the camera toward the look point. If something visible sits in the first 35 % of the way (max 3 m), it reports "view blocked … by …". A tree wall placed right at the river bank had turned three close-ups black. Keep tree walls and big set dressing ≥ 15 units away from where the cameras stand.
+
+## Lessons scare1 (2026-12-06)
+- A 9:16 frame is only ~27° wide (fov 48 vertical). A POV from a porch sees a narrow cone: place every object that must be counted inside that cone (check with a still), not spread across a wide field.
+- Porch posts and rails between camera and actor ruin close-ups: put the camera on the open side, in front of the rail, and check the line camera→head against every post.
+- Orbits and close-ups around props (scarecrows) can end INSIDE the prop: pick.mjs on a bad still names the mesh at the centre; move the angle, don't shrink the prop.
+- A cuCam `dir` that shows the back of the head: turn the actor's look target toward the camera instead of fighting the angle.

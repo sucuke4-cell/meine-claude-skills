@@ -1,0 +1,840 @@
+{
+ "scenes": [
+  {
+   "id": 1,
+   "start": 0.0,
+   "end": 2.676
+  },
+  {
+   "id": 2,
+   "start": 2.676,
+   "end": 6.779
+  },
+  {
+   "id": 3,
+   "start": 6.779,
+   "end": 13.762
+  },
+  {
+   "id": 4,
+   "start": 13.762,
+   "end": 21.001
+  },
+  {
+   "id": 5,
+   "start": 21.001,
+   "end": 25.077
+  },
+  {
+   "id": 6,
+   "start": 25.077,
+   "end": 28.33
+  },
+  {
+   "id": 7,
+   "start": 28.33,
+   "end": 33.552
+  },
+  {
+   "id": 8,
+   "start": 33.552,
+   "end": 37.752
+  },
+  {
+   "id": 9,
+   "start": 37.752,
+   "end": 42.352
+  },
+  {
+   "id": 10,
+   "start": 42.352,
+   "end": 47.449
+  },
+  {
+   "id": 11,
+   "start": 47.449,
+   "end": 56.271
+  }
+ ],
+ "captions": [
+  {
+   "text": "In",
+   "start": 0.35,
+   "end": 0.485,
+   "spk": "N"
+  },
+  {
+   "text": "this",
+   "start": 0.485,
+   "end": 0.688,
+   "spk": "N"
+  },
+  {
+   "text": "town,",
+   "start": 0.688,
+   "end": 0.925,
+   "spk": "N"
+  },
+  {
+   "text": "you",
+   "start": 0.925,
+   "end": 1.094,
+   "spk": "N"
+  },
+  {
+   "text": "never",
+   "start": 1.094,
+   "end": 1.33,
+   "spk": "N"
+  },
+  {
+   "text": "count",
+   "start": 1.33,
+   "end": 1.567,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 1.567,
+   "end": 1.736,
+   "spk": "N"
+  },
+  {
+   "text": "scarecrows.",
+   "start": 1.736,
+   "end": 2.176,
+   "spk": "N"
+  },
+  {
+   "text": "Nobody",
+   "start": 2.776,
+   "end": 3.09,
+   "spk": "N"
+  },
+  {
+   "text": "in",
+   "start": 3.09,
+   "end": 3.247,
+   "spk": "N"
+  },
+  {
+   "text": "Wickerby",
+   "start": 3.247,
+   "end": 3.64,
+   "spk": "N"
+  },
+  {
+   "text": "knows",
+   "start": 3.64,
+   "end": 3.915,
+   "spk": "N"
+  },
+  {
+   "text": "how",
+   "start": 3.915,
+   "end": 4.111,
+   "spk": "N"
+  },
+  {
+   "text": "many",
+   "start": 4.111,
+   "end": 4.347,
+   "spk": "N"
+  },
+  {
+   "text": "there",
+   "start": 4.347,
+   "end": 4.622,
+   "spk": "N"
+  },
+  {
+   "text": "are.",
+   "start": 4.622,
+   "end": 4.858,
+   "spk": "N"
+  },
+  {
+   "text": "And",
+   "start": 5.108,
+   "end": 5.375,
+   "spk": "N"
+  },
+  {
+   "text": "nobody",
+   "start": 5.375,
+   "end": 5.804,
+   "spk": "N"
+  },
+  {
+   "text": "asks.",
+   "start": 5.804,
+   "end": 6.179,
+   "spk": "N"
+  },
+  {
+   "text": "Eyes",
+   "start": 6.979,
+   "end": 7.456,
+   "spk": "P"
+  },
+  {
+   "text": "on",
+   "start": 7.456,
+   "end": 7.774,
+   "spk": "P"
+  },
+  {
+   "text": "the",
+   "start": 7.774,
+   "end": 8.172,
+   "spk": "P"
+  },
+  {
+   "text": "road,",
+   "start": 8.172,
+   "end": 8.728,
+   "spk": "P"
+  },
+  {
+   "text": "Jonah.",
+   "start": 8.728,
+   "end": 9.365,
+   "spk": "P"
+  },
+  {
+   "text": "Never",
+   "start": 9.365,
+   "end": 9.921,
+   "spk": "P"
+  },
+  {
+   "text": "on",
+   "start": 9.921,
+   "end": 10.24,
+   "spk": "P"
+  },
+  {
+   "text": "the",
+   "start": 10.24,
+   "end": 10.637,
+   "spk": "P"
+  },
+  {
+   "text": "field.",
+   "start": 10.637,
+   "end": 11.273,
+   "spk": "P"
+  },
+  {
+   "text": "Ha.",
+   "start": 11.623,
+   "end": 11.872,
+   "spk": "A"
+  },
+  {
+   "text": "It's",
+   "start": 11.872,
+   "end": 12.169,
+   "spk": "A"
+  },
+  {
+   "text": "just",
+   "start": 12.169,
+   "end": 12.467,
+   "spk": "A"
+  },
+  {
+   "text": "straw,",
+   "start": 12.467,
+   "end": 12.864,
+   "spk": "A"
+  },
+  {
+   "text": "kid.",
+   "start": 12.864,
+   "end": 13.162,
+   "spk": "A"
+  },
+  {
+   "text": "Then",
+   "start": 13.962,
+   "end": 14.183,
+   "spk": "N"
+  },
+  {
+   "text": "Grandpa",
+   "start": 14.183,
+   "end": 14.514,
+   "spk": "N"
+  },
+  {
+   "text": "went",
+   "start": 14.514,
+   "end": 14.735,
+   "spk": "N"
+  },
+  {
+   "text": "for",
+   "start": 14.735,
+   "end": 14.919,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 14.919,
+   "end": 15.03,
+   "spk": "N"
+  },
+  {
+   "text": "walk",
+   "start": 15.03,
+   "end": 15.25,
+   "spk": "N"
+  },
+  {
+   "text": "in",
+   "start": 15.25,
+   "end": 15.398,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 15.398,
+   "end": 15.582,
+   "spk": "N"
+  },
+  {
+   "text": "fog.",
+   "start": 15.582,
+   "end": 15.803,
+   "spk": "N"
+  },
+  {
+   "text": "He's",
+   "start": 16.153,
+   "end": 16.588,
+   "spk": "R"
+  },
+  {
+   "text": "just",
+   "start": 16.588,
+   "end": 17.023,
+   "spk": "R"
+  },
+  {
+   "text": "out",
+   "start": 17.023,
+   "end": 17.385,
+   "spk": "R"
+  },
+  {
+   "text": "walking,",
+   "start": 17.385,
+   "end": 18.11,
+   "spk": "R"
+  },
+  {
+   "text": "honey.",
+   "start": 18.11,
+   "end": 18.691,
+   "spk": "R"
+  },
+  {
+   "text": "He",
+   "start": 19.09,
+   "end": 19.259,
+   "spk": "N"
+  },
+  {
+   "text": "never",
+   "start": 19.259,
+   "end": 19.554,
+   "spk": "N"
+  },
+  {
+   "text": "came",
+   "start": 19.554,
+   "end": 19.807,
+   "spk": "N"
+  },
+  {
+   "text": "back.",
+   "start": 19.807,
+   "end": 20.101,
+   "spk": "N"
+  },
+  {
+   "text": "That",
+   "start": 21.201,
+   "end": 21.414,
+   "spk": "N"
+  },
+  {
+   "text": "night,",
+   "start": 21.414,
+   "end": 21.698,
+   "spk": "N"
+  },
+  {
+   "text": "Jonah",
+   "start": 21.698,
+   "end": 21.946,
+   "spk": "N"
+  },
+  {
+   "text": "broke",
+   "start": 21.946,
+   "end": 22.194,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 22.194,
+   "end": 22.371,
+   "spk": "N"
+  },
+  {
+   "text": "rule.",
+   "start": 22.371,
+   "end": 22.62,
+   "spk": "N"
+  },
+  {
+   "text": "Four.",
+   "start": 23.12,
+   "end": 23.455,
+   "spk": "J"
+  },
+  {
+   "text": "Five.",
+   "start": 23.455,
+   "end": 23.79,
+   "spk": "J"
+  },
+  {
+   "text": "Six.",
+   "start": 23.79,
+   "end": 24.077,
+   "spk": "J"
+  },
+  {
+   "text": "The",
+   "start": 25.277,
+   "end": 25.483,
+   "spk": "N"
+  },
+  {
+   "text": "next",
+   "start": 25.483,
+   "end": 25.731,
+   "spk": "N"
+  },
+  {
+   "text": "night.",
+   "start": 25.731,
+   "end": 26.061,
+   "spk": "N"
+  },
+  {
+   "text": "Six.",
+   "start": 26.661,
+   "end": 26.948,
+   "spk": "J"
+  },
+  {
+   "text": "Seven?",
+   "start": 26.948,
+   "end": 27.33,
+   "spk": "J"
+  },
+  {
+   "text": "The",
+   "start": 28.53,
+   "end": 28.721,
+   "spk": "N"
+  },
+  {
+   "text": "night",
+   "start": 28.721,
+   "end": 28.989,
+   "spk": "N"
+  },
+  {
+   "text": "after",
+   "start": 28.989,
+   "end": 29.257,
+   "spk": "N"
+  },
+  {
+   "text": "that.",
+   "start": 29.257,
+   "end": 29.526,
+   "spk": "N"
+  },
+  {
+   "text": "Eight.",
+   "start": 30.026,
+   "end": 30.486,
+   "spk": "J"
+  },
+  {
+   "text": "That's",
+   "start": 31.786,
+   "end": 32.053,
+   "spk": "J"
+  },
+  {
+   "text": "Grandpa's",
+   "start": 32.053,
+   "end": 32.419,
+   "spk": "J"
+  },
+  {
+   "text": "coat.",
+   "start": 32.419,
+   "end": 32.652,
+   "spk": "J"
+  },
+  {
+   "text": "So",
+   "start": 33.752,
+   "end": 33.901,
+   "spk": "N"
+  },
+  {
+   "text": "Jonah",
+   "start": 33.901,
+   "end": 34.163,
+   "spk": "N"
+  },
+  {
+   "text": "went",
+   "start": 34.163,
+   "end": 34.386,
+   "spk": "N"
+  },
+  {
+   "text": "into",
+   "start": 34.386,
+   "end": 34.61,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 34.61,
+   "end": 34.797,
+   "spk": "N"
+  },
+  {
+   "text": "field.",
+   "start": 34.797,
+   "end": 35.095,
+   "spk": "N"
+  },
+  {
+   "text": "Grandpa?",
+   "start": 38.952,
+   "end": 39.63,
+   "spk": "J"
+  },
+  {
+   "text": "Seven.",
+   "start": 42.752,
+   "end": 43.119,
+   "spk": "J"
+  },
+  {
+   "text": "Eight.",
+   "start": 43.119,
+   "end": 43.486,
+   "spk": "J"
+  },
+  {
+   "text": "Nine.",
+   "start": 44.486,
+   "end": 45.049,
+   "spk": "J"
+  },
+  {
+   "text": "The",
+   "start": 47.749,
+   "end": 47.925,
+   "spk": "N"
+  },
+  {
+   "text": "next",
+   "start": 47.925,
+   "end": 48.136,
+   "spk": "N"
+  },
+  {
+   "text": "morning,",
+   "start": 48.136,
+   "end": 48.487,
+   "spk": "N"
+  },
+  {
+   "text": "his",
+   "start": 48.487,
+   "end": 48.662,
+   "spk": "N"
+  },
+  {
+   "text": "mom",
+   "start": 48.662,
+   "end": 48.838,
+   "spk": "N"
+  },
+  {
+   "text": "stood",
+   "start": 48.838,
+   "end": 49.084,
+   "spk": "N"
+  },
+  {
+   "text": "on",
+   "start": 49.084,
+   "end": 49.224,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 49.224,
+   "end": 49.4,
+   "spk": "N"
+  },
+  {
+   "text": "porch.",
+   "start": 49.4,
+   "end": 49.68,
+   "spk": "N"
+  },
+  {
+   "text": "Eight.",
+   "start": 50.18,
+   "end": 50.748,
+   "spk": "R"
+  },
+  {
+   "text": "Nine.",
+   "start": 50.748,
+   "end": 51.244,
+   "spk": "R"
+  },
+  {
+   "text": "Ten.",
+   "start": 51.244,
+   "end": 51.67,
+   "spk": "R"
+  },
+  {
+   "text": "How",
+   "start": 52.57,
+   "end": 52.76,
+   "spk": "N"
+  },
+  {
+   "text": "many",
+   "start": 52.76,
+   "end": 52.988,
+   "spk": "N"
+  },
+  {
+   "text": "did",
+   "start": 52.988,
+   "end": 53.177,
+   "spk": "N"
+  },
+  {
+   "text": "YOU",
+   "start": 53.177,
+   "end": 53.367,
+   "spk": "N"
+  },
+  {
+   "text": "count?",
+   "start": 53.367,
+   "end": 53.671,
+   "spk": "N"
+  }
+ ],
+ "vo": {
+  "rule": {
+   "file": "audio/rule.wav",
+   "start": 0.35,
+   "dur": 1.826,
+   "spk": "N",
+   "scene": 1,
+   "text": "In this town, you never count the scarecrows."
+  },
+  "nobody": {
+   "file": "audio/nobody.wav",
+   "start": 2.776,
+   "dur": 2.082,
+   "spk": "N",
+   "scene": 2,
+   "text": "Nobody in Wickerby knows how many there are."
+  },
+  "asks": {
+   "file": "audio/asks.wav",
+   "start": 5.108,
+   "dur": 1.071,
+   "spk": "N",
+   "scene": 2,
+   "text": "And nobody asks."
+  },
+  "eyes": {
+   "file": "audio/eyes.wav",
+   "start": 6.979,
+   "dur": 4.295,
+   "spk": "P",
+   "scene": 3,
+   "text": "Eyes on the road, Jonah. Never on the field."
+  },
+  "straw": {
+   "file": "audio/straw.wav",
+   "start": 11.623,
+   "dur": 1.539,
+   "spk": "A",
+   "scene": 3,
+   "text": "Ha. It's just straw, kid."
+  },
+  "walk": {
+   "file": "audio/walk.wav",
+   "start": 13.962,
+   "dur": 1.841,
+   "spk": "N",
+   "scene": 4,
+   "text": "Then Grandpa went for a walk in the fog."
+  },
+  "honey": {
+   "file": "audio/honey.wav",
+   "start": 16.153,
+   "dur": 2.538,
+   "spk": "R",
+   "scene": 4,
+   "text": "He's just out walking, honey."
+  },
+  "never": {
+   "file": "audio/never.wav",
+   "start": 19.09,
+   "dur": 1.011,
+   "spk": "N",
+   "scene": 4,
+   "text": "He never came back."
+  },
+  "broke": {
+   "file": "audio/broke.wav",
+   "start": 21.201,
+   "dur": 1.418,
+   "spk": "N",
+   "scene": 5,
+   "text": "That night, Jonah broke the rule."
+  },
+  "six": {
+   "file": "audio/six.wav",
+   "start": 23.12,
+   "dur": 0.957,
+   "spk": "J",
+   "scene": 5,
+   "text": "Four. Five. Six."
+  },
+  "next": {
+   "file": "audio/next.wav",
+   "start": 25.277,
+   "dur": 0.785,
+   "spk": "N",
+   "scene": 6,
+   "text": "The next night."
+  },
+  "seven": {
+   "file": "audio/seven.wav",
+   "start": 26.661,
+   "dur": 0.668,
+   "spk": "J",
+   "scene": 6,
+   "text": "Six. Seven?"
+  },
+  "after": {
+   "file": "audio/after.wav",
+   "start": 28.53,
+   "dur": 0.996,
+   "spk": "N",
+   "scene": 7,
+   "text": "The night after that."
+  },
+  "eight": {
+   "file": "audio/eight.wav",
+   "start": 30.026,
+   "dur": 0.461,
+   "spk": "J",
+   "scene": 7,
+   "text": "Eight."
+  },
+  "coat": {
+   "file": "audio/coat.wav",
+   "start": 31.786,
+   "dur": 0.866,
+   "spk": "J",
+   "scene": 7,
+   "text": "That's Grandpa's coat."
+  },
+  "field": {
+   "file": "audio/field.wav",
+   "start": 33.752,
+   "dur": 1.343,
+   "spk": "N",
+   "scene": 8,
+   "text": "So Jonah went into the field."
+  },
+  "grandpa": {
+   "file": "audio/grandpa.wav",
+   "start": 38.952,
+   "dur": 0.677,
+   "spk": "J",
+   "scene": 9,
+   "text": "Grandpa?"
+  },
+  "count": {
+   "file": "audio/count.wav",
+   "start": 42.752,
+   "dur": 0.734,
+   "spk": "J",
+   "scene": 10,
+   "text": "Seven. Eight."
+  },
+  "nine": {
+   "file": "audio/nine.wav",
+   "start": 44.486,
+   "dur": 0.563,
+   "spk": "J",
+   "scene": 10,
+   "text": "Nine."
+  },
+  "morning": {
+   "file": "audio/morning.wav",
+   "start": 47.749,
+   "dur": 1.931,
+   "spk": "N",
+   "scene": 11,
+   "text": "The next morning, his mom stood on the porch."
+  },
+  "ten": {
+   "file": "audio/ten.wav",
+   "start": 50.18,
+   "dur": 1.489,
+   "spk": "R",
+   "scene": 11,
+   "text": "Eight. Nine. Ten."
+  },
+  "you": {
+   "file": "audio/you.wav",
+   "start": 52.57,
+   "dur": 1.101,
+   "spk": "N",
+   "scene": 11,
+   "text": "How many did YOU count?"
+  }
+ },
+ "duration": 56.271
+}
