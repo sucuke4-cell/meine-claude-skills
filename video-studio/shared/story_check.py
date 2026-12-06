@@ -21,7 +21,7 @@ if len(h.split()) > 18: fix(0.5, f"hook has {len(h.split())} words — keep it �
 # 2 length + pace
 D = TL['duration']
 LONG = '--long' in sys.argv   # a whole multi-beat story in one video (e.g. a series told as one part): 55–150 s is fine
-lo, hi = (55, 150) if LONG else (28, 55)
+lo, hi = (55, 150) if LONG else (28, 95) if os.path.exists(os.path.join(sys.argv[1], 'STORY.json')) else (28, 55)   # story-architect: up to 90 s with a planned story
 if D < lo or D > hi: fix(1, f"duration {D:.0f} s — aim for {'60–120' if LONG else '30–50'} s" + ("" if LONG else " (whole story in one video? run with --long)"))
 else: good(f"duration {D:.0f} s")
 wpm = len(full.split()) / (D / 60)

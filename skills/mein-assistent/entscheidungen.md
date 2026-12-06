@@ -371,3 +371,7 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 - Kein passender echter Grusel-Track in video-studio/music → Nutzer entschied: scare1 OHNE Musik. Der Grusel kommt aus Stille, Wind, Grillen, Herzschlag und einer Totenstille vor dem letzten Schreck.
 - Nutzer: „earshot überall“ → earshot (MIT, aus CC0-Aufnahmen gelernt) ab jetzt für alle Soundeffekte; foley.py nur noch für UI-Sounds (pop, boing, chime). Pro Folge ein gen_sfx.sh, die wav-Dateien kommen nicht ins Repo.
 - Flüstern nur bei Zeilen mit 3+ Wörtern; einzelne Zahlwörter ängstlich sprechen (sonst unverständlich).
+
+## 2026-12-06 — Story zuerst, dann Bilder (nach scare1-Feedback)
+- Jede neue Story bekommt vor dem Skript ein STORY.json (Skill story-architect), build.sh bricht ab, wenn story_plan_check Fehler findet. Länge bis 90 s erlaubt, wenn die Story es braucht (Nutzer). Max. ein neues Ereignis pro ~8 s, mind. 3 stille Momente, Bindung vor dem Verlust, Kosten der Regel in den ersten 15 s.
+- Stimmen ohne künstliches Rauschen/Zittern (Nutzer hörte „komische Geräusche“).

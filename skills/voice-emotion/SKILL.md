@@ -37,3 +37,6 @@ RED when one line is > 3.2 semitones or > 25 % brighter/darker than the others (
 
 ## Lesson scare1 (2026-12-06): one-word whispers vanish
 A whispered single word ("Eight.", "Nine.") was heard as "Thanks" / nothing, even alone and at −19 dB. Whisper only lines of 3+ words; say single counted words `scared` (soft, still voiced). Check one line alone with faster-whisper before the full build if a line is short and whispered.
+
+## 2026-12-06: no synthetic noise in voices (user: "the voice makes weird noises" in scare1)
+voice_fx no longer adds breath noise (whisper), a 9 Hz amplitude tremble (scared) or air hiss (sad/tired/mysterious). Those sounded like static and robot warble. Use `hushed` (= `whisper` now: slower, quieter, darker, less chest) and `scared` (a little faster and higher, no wobble). Show fear with short lines and pauses in the script instead. The old effects stay as `old_whisper` / `old_scared` and should not be used. Kid voices: keep the pitch shift moderate (rs 1000/1150 ≈ +2.4 st); 1000/1250 made Jonah sound sped-up and thin.

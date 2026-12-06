@@ -10,6 +10,7 @@ mkdir -p "$EP/audio" out
 for f in make_vo.py make_audio.py scene.js index.html; do [ -f "$EP/$f" ] || { echo "MISSING $EP/$f — write it before building"; exit 3; }; done   # kappa1 lesson: a missing make_audio.py was found only after the start
 python3 shared/code_guard.py "$EP" || { echo "CODE GUARD: fix scene.js first (see above)"; exit 6; }   # auto-frame skill: syntax, code after // comments, objects never added
 [ "${SKIP_GATE:-}" = "1" ] || python3 shared/skill_gate.py "$EP" || { echo "SKILL GATE: the scene does not use the skills yet (see above). Fix it, or SKIP_GATE=1 on purpose."; exit 5; }
+[ -f "$EP/STORY.json" ] && { python3 shared/story_plan_check.py "$EP" || { echo "STORY PLAN: fix STORY.json first (skill story-architect)"; exit 7; }; }
 (cd "$EP" && python3 make_vo.py "$ROOT/voices")
 python3 -c "import json,sys;bad=[k for k in json.load(open('$EP/timeline.json'))['vo'] if k in ('mix','final')];sys.exit('VO KEY CLASH: rename line key(s) %s in make_vo.py — audio/<key>.wav would overwrite audio/mix.wav or audio/final.wav (mog1 lesson)' % bad if bad else 0)"
 (cd "$EP" && python3 make_audio.py)

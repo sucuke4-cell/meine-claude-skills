@@ -14,17 +14,23 @@ What each does (all deterministic):
 import numpy as np
 from scipy.signal import butter, sosfilt, resample_poly
 EMO = {
+  # 2026-12-06 (scare1, user: "the voice makes weird noises"): no synthetic noise any more — the 9 Hz tremble, the
+  # breath-noise whisper and the air hiss sounded like static/robot warble. Emotion now = tempo, a small pitch shift,
+  # tone colour (dark/bright) and pauses only. The old effects stay available as 'old_whisper' / 'old_scared'.
   'neutral':    dict(speed=1.00, pitch=0.0, gain=1.0),
   'happy':      dict(speed=1.06, pitch=1.0, gain=1.05, bright=0.3),
   'excited':    dict(speed=1.14, pitch=1.6, gain=1.12, bright=0.4),
-  'sad':        dict(speed=0.88, pitch=-1.0, gain=0.85, air=0.05, dark=0.3, lead=0.15),
-  'scared':     dict(speed=1.12, pitch=0.8, gain=0.9, tremble=0.18, air=0.05),
-  'whisper':    dict(speed=0.94, pitch=0.0, gain=0.75, whisper=0.4),   # 0.85 made the words vanish (aboard_full): keep the voice, add breath
+  'sad':        dict(speed=0.88, pitch=-1.0, gain=0.85, dark=0.3, lead=0.15),
+  'scared':     dict(speed=1.04, pitch=0.6, gain=0.9, dark=0.1),
+  'hushed':     dict(speed=0.92, pitch=0.0, gain=0.8, dark=0.35, thin=1),          # quiet, close, intimate — the clean "whisper"
+  'whisper':    dict(speed=0.92, pitch=0.0, gain=0.8, dark=0.35, thin=1),          # = hushed (old noise whisper removed)
   'angry':      dict(speed=1.05, pitch=-0.6, gain=1.2, grit=0.35, bright=0.2),
   'shout':      dict(speed=1.04, pitch=1.2, gain=1.35, grit=0.5, bright=0.4),
-  'tired':      dict(speed=0.84, pitch=-1.3, gain=0.85, air=0.06, dark=0.4),
-  'mysterious': dict(speed=0.9, pitch=-1.5, gain=0.92, air=0.04, dark=0.25, lead=0.2),
+  'tired':      dict(speed=0.84, pitch=-1.3, gain=0.85, dark=0.4),
+  'mysterious': dict(speed=0.9, pitch=-1.5, gain=0.92, dark=0.25, lead=0.2),
   'sarcastic':  dict(speed=0.93, pitch=-0.4, gain=1.0),
+  'old_whisper': dict(speed=0.94, pitch=0.0, gain=0.75, whisper=0.4),
+  'old_scared':  dict(speed=1.12, pitch=0.8, gain=0.9, tremble=0.18, air=0.05),
 }
 def _bp(x, sr, lo, hi): return sosfilt(butter(2, [lo, hi], 'band', fs=sr, output='sos'), x)
 def _env(x, sr, ms=12):
@@ -41,6 +47,7 @@ def perform(s, sr, emo='neutral', seed=7):
     if e.get('grit'): g = 1 + e['grit'] * 6; s = np.tanh(s * g) / np.tanh(g) * np.max(np.abs(s))
     if e.get('bright'): s = s + _bp(s, sr, 2500, 7500) * e['bright']
     if e.get('dark'): s = s - _bp(s, sr, 3000, 9000) * e['dark']
+    if e.get('thin'): s = sosfilt(butter(2, 180, 'high', fs=sr, output='sos'), s)   # less chest = sounds closer/quieter, without noise
     s = s * e.get('gain', 1.0); pk = np.max(np.abs(s)) + 1e-9
     if pk > 0.98: s = s * 0.98 / pk
     if e.get('lead'): s = np.concatenate([np.zeros(int(sr * e['lead'])), s])

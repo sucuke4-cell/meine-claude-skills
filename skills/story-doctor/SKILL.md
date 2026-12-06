@@ -1,6 +1,6 @@
 ---
 name: story-doctor
-description: "Checks every story script BEFORE the scene is built (shared/story_check.py): hook ≤ 4 s with a strange rule or stakes, 30–50 s length, ≤ 3 names, at least 3 escalation beats, a twist in the last third, an emotional payoff, a final question to YOU — and compares hook, moral and ending question with all earlier episodes so a series never repeats itself. Gives a score /10 and concrete rewrites. Use after make_vo.py for every new episode, and when the user says stories feel the same, boring or weak."
+description: "Checks every story script BEFORE the scene is built (shared/story_check.py): hook ≤ 4 s with a strange rule or stakes, 30–50 s length (story-architect allows up to 90 s when the story needs it), ≤ 3 names, at least 3 escalation beats, a twist in the last third, an emotional payoff, a final question to YOU — and compares hook, moral and ending question with all earlier episodes so a series never repeats itself. Gives a score /10 and concrete rewrites. Use after make_vo.py for every new episode, and when the user says stories feel the same, boring or weak."
 ---
 
 # Story Doctor
