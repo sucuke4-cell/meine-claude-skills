@@ -274,3 +274,8 @@
 - 2026-12-05: **Rook 03 v2 FERTIG** (11:55, 0 Render-Fehler, Hintergrund 12 % ohne Day-Cards). TikTok 4:06 / 2:40 / 5:09, Cover 2+3 an neue Schnitte angepasst (Cans / Lampe), Texte neu (16 Skills mit Schritten). Branch videos rook03_* ersetzt, alles im Chat. Hauptvideo nur im Chat (213 MB).
 - 2026-12-05: Nutzer: Regen/Wasser klingt komisch → audio_kit v6: rain/water/surf/splash/drip neu aus Einzeltropfen + Blasen-Plinks (kein gefiltertes Rauschen/Kammfilter, kein Laser-Tropfen), foley.py rain_loop/water_lap nutzen dasselbe. Hörvergleich alt/neu im Chat. Regel in sound-design + rook-2d-studio. Alte Videos nicht neu gerendert.
 - 2026-12-05: Nutzer: neue Wassersounds „passt perfekt“ → Rook 03 v2 mit audio_kit v6 neu abgemischt (nur Ton, Bild unverändert, -14,8 LUFS), TikTok-Teile neu, Branch videos rook03_part1–3 ersetzt, alles im Chat.
+
+## 2026-12-06 — Horror-Story scare1 (Wickerby, "you never count the scarecrows")
+- Nutzer will eine Horror-Story im „In This Town“-Format (kein Humor, kein Blut, Twist + Frage). 3 Ideen gezeigt; Nutzer wählte Nr. 3 (Vogelscheuchen).
+- Kein Grusel-Track in video-studio/music → Nutzer gefragt: ohne Musik oder Track schicken (offen).
+- NEU shared/scarecrow_kit.js (scarecrow: Sackkopf mit Knopf-/X-Augen + genähtem Mund, Strohhut, Flicken-Hemd oder Mantel, Stroh, leerer Pfahl mit Mütze; cornfield: instanziertes Maisfeld). Referenzbild aller Figuren + Modelle: episodes/scare1_ref/scare1_reference.jpg. Szenenplan: episodes/scare1/PLAN.md → wartet auf OK.
