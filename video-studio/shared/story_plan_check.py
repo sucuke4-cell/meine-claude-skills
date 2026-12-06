@@ -40,18 +40,50 @@ if B:
     need(sum(1 for s in silent if s >= 1.5) >= 3, 'fewer than 3 held silent moments of ≥ 1.5 s')
     roles = [b.get('role') for b in B]; idx = lambda r: roles.index(r) if r in roles else None
     c, bo, inc, tw = idx('cost'), idx('bond'), idx('inciting'), idx('twist') if 'twist' in roles else idx('climax')
-    need(c is not None and B[c]['t'] <= 18, 'the cost of breaking the rule is not shown in the first ~15 s (no dread)')
-    need(bo is not None and inc is not None and bo < inc, 'the bond must be on screen BEFORE the inciting event')
+    st = next((i for i, r in enumerate(roles) if r in ('cost', 'stakes', 'clock', 'game')), None)
+    need(st is not None and B[st]['t'] <= 20, 'no stakes / cost / clock / game in the first ~18 s — the viewer must know what is at stake')
+    (soft if str(S.get('genre')) in ('comedy', "['comedy']") else need)(bo is not None and inc is not None and bo < inc, 'the bond must be on screen BEFORE the inciting event')
     need(tw is not None and B[tw]['t'] >= total * 0.6, 'twist/climax not in the last 40 %')
     soft('valley' in roles, 'no "valley" beat (false calm)')
     P = S.get('plants', [])
-    need(1 <= len(P) <= 3, f'{len(P)} plants (want 1–3)')
+    mx = 5 if 'mystery' in str(S.get('genre')) else 3
+    need(1 <= len(P) <= mx, f'{len(P)} plants (want 1–{mx})')
     for p in P: need(p['beat'] < p['payoff_beat'], f'plant "{p["what"]}" pays off before it is planted')
     soft(any(p['payoff_beat'] >= len(B) - 3 for p in P), 'the twist does not pay off a plant')
     names = S.get('names', [])
     soft(len(names) <= 3, f'{len(names)} named characters (≤ 3)')
 
-print(f'STORY PLAN {ep}')
+G = S.get('genre', []); G = [G] if isinstance(G, str) else G
+need(G and all(g in ('horror', 'comedy', 'heart', 'mystery', 'adventure', 'wonder') for g in G), 'genre missing/unknown (horror, comedy, heart, mystery, adventure, wonder — a list is fine, e.g. ["wonder", "heart"])')
+if B:
+    roles = [b.get('role') for b in B]; n = lambda r: roles.count(r)
+    late = lambda r: any(b.get('role') == r and b['t'] >= total * 0.6 for b in B)
+    if 'horror' in G:   # skill horror-dread
+        c = idx('cost'); need(c is not None and B[c]['t'] <= 18, 'horror: the cost of breaking the rule must be known in the first ~15 s (dread, bomb under the table)')
+        need('valley' in roles, 'horror: needs a false-calm "valley" before the last scare')
+    if 'comedy' in G:   # skill comedy-story
+        need(str(S.get('game', '')).strip(), 'comedy: name the ONE comic game in "game"')
+        need(n('heighten') >= 3, f'comedy: {n("heighten")} heighten beats (need ≥ 3, each bigger)')
+        soft('rest' in roles, 'comedy: no "rest" beat before the topper')
+        need('topper' in roles or 'twist' in roles, 'comedy: needs a "topper" (final reversal)')
+    if 'heart' in G:    # skill heart-story
+        need(str(S.get('feeling', '')).strip(), 'heart: name the ONE feeling in "feeling"')
+        need('low' in roles or 'valley' in roles, 'heart: needs a low point')
+        need('choice' in roles, 'heart: the hero must make a CHOICE (role "choice")')
+    if 'mystery' in G:  # skill mystery-twist
+        need(sum(1 for p in S.get('plants', []) if p.get('clue')) >= 3, 'mystery: needs ≥ 3 clue plants ("clue": true)')
+        need(str(S.get('reveal', '')).strip() and late('reveal'), 'mystery: "reveal" text + a role "reveal" beat in the last 40 %')
+    if 'adventure' in G:  # skill adventure-stakes
+        need(str(S.get('stakes', '')).strip(), 'adventure: write the stakes in "stakes"')
+        ck = idx('clock'); need(ck is not None and B[ck]['t'] <= 20, 'adventure: a ticking clock (role "clock") by 20 s')
+        tries = [b for b in B if b.get('role') == 'try']; need(len(tries) >= 2 and any(b.get('fails') for b in tries), 'adventure: ≥ 2 "try" beats, at least one fails')
+        need('reversal' in roles, 'adventure: needs a "reversal" before the final push')
+    if 'wonder' in G:   # skill wonder-whatif
+        need(str(S.get('rule', '')).strip(), 'wonder: write the one rule in "rule"')
+        c = idx('cost'); need(c is not None and B[c]['t'] <= 18, 'wonder: show the price / limit of the rule early (role "cost")')
+        soft('wonder' in roles, 'wonder: no held "wonder" beat (the beautiful moment)')
+
+print(f'STORY PLAN {ep}  genre: {"+".join(G) if G else "?"}')
 for m in bad: print('  ✗', m)
 for m in warn: print('  !', m)
 print('RESULT:', 'OK' if not bad else f'{len(bad)} problem(s) — fix the plan before writing make_vo.py')

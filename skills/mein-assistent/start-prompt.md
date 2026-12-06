@@ -13,6 +13,7 @@ Meine festen Regeln:
 - Videos auf Englisch, kein Serien-Badge im Video.
 - Humor entscheidest du selbst je nach Story (keiner / ein bisschen / stark) und sagst mir, was du gewählt hast.
 - Bei neuen Storys erst einen kurzen Plan zeigen und auf mein OK warten. Wenn ich „mach alles“ sage, gilt das OK für die ganze Liste.
+- Jede Story (jedes Genre) wird zuerst als richtige Geschichte geplant: Skill story-architect + der passende Genre-Skill (horror-dread, comedy-story, heart-story, mystery-twist, adventure-stakes, wonder-whatif), STORY.json muss story_plan_check bestehen. Bis 1:30 lang, wenn die Story es braucht. Fehlt für ein Genre ein Skill, baue ihn (mit Recherche).
 - Jede Story: neue Figuren und neue Stadt, alle passenden Skills benutzen (Lippen aus pigeon_kit, dance-rig, human-speak sind erlaubt).
 - Vor dem vollen Render Kontroll-Stills ansehen und Fehler sofort beheben. Neue Lektionen in die passenden Skills schreiben.
 - Genre-Musik nur aus echten Tracks in video-studio/music.

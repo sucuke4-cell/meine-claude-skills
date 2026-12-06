@@ -7,6 +7,17 @@ description: "Designs the STORY before any script or scene exists, so the user's
 
 Lesson that created this skill (scare1, 2026-12-06): the user stopped watching because "too much happens at once, no real story, no tension". scare1 had 11 scenes in 56 s (one every 5 s), Grandpa vanished in 7 s before we cared about him, the narrator *announced* everything ("That night, Jonah broke the rule"), the viewer never knew what counting DOES, and the twist (a beanie on a post, Mom counts ten) needed explaining. The pictures were fine; the story was a summary, not a story.
 
+## Genre skills (ALWAYS load the matching one(s); write them in STORY.json "genre")
+| genre | skill | the genre's engine |
+|---|---|---|
+| horror / creepy | `horror-dread` | known danger (dread), evidence not monster, silence, false calm |
+| comedy / humor | `comedy-story` (+ `storytime-comedy` timing) | one comic game, heightened 3–5×, rest, topper |
+| emotional / wholesome / sad | `heart-story` | one feeling, bond ritual, low point, the hero's choice, payoff |
+| mystery / thriller / twist | `mystery-twist` | reveal first, 3 fair clues, 1 red herring, reframing reveal |
+| adventure / action / survival | `adventure-stakes` | stakes, ticking clock, try–fail, reversal, set piece |
+| 'In This Town' / what if / fantasy / sci-fi | `wonder-whatif` | one rule, its limit/price, deepen not widen, twist from the rule |
+Most of the user's stories mix two (wonder + heart, wonder + horror, wonder + comedy): use both skills; story_plan_check.py then checks both genres.
+
 ## Order of work (never skip)
 1. **Ending image first.** Write the last 5 seconds: one image + one line. Everything else exists to make that image hit. [littlehouseofhorrors guide]
 2. **Premise in one sentence:** "In <town>, <rule>, because <cost>. <Hero> must <break it> to <get what they want>." If you need two sentences, the idea is two ideas.
@@ -36,7 +47,7 @@ Lesson that created this skill (scare1, 2026-12-06): the user stopped watching b
 
 ## STORY.json (write it before make_vo.py)
 ```json
-{"premise": "...", "ending_image": "...", "hero": {"name": "", "want": "", "wound": ""}, "bond": "...",
+{"genre": ["wonder", "heart"], "premise": "...", "ending_image": "...", "hero": {"name": "", "want": "", "wound": ""}, "bond": "...",
  "plants": [{"what": "", "beat": 2, "payoff_beat": 8}],
  "beats": [{"t": 0, "dur": 4, "what": "...", "link": "hook", "tension": 4, "voice_s": 2.5, "silent_s": 0}]}
 ```

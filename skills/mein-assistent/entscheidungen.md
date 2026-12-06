@@ -375,3 +375,4 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 ## 2026-12-06 — Story zuerst, dann Bilder (nach scare1-Feedback)
 - Jede neue Story bekommt vor dem Skript ein STORY.json (Skill story-architect), build.sh bricht ab, wenn story_plan_check Fehler findet. Länge bis 90 s erlaubt, wenn die Story es braucht (Nutzer). Max. ein neues Ereignis pro ~8 s, mind. 3 stille Momente, Bindung vor dem Verlust, Kosten der Regel in den ersten 15 s.
 - Stimmen ohne künstliches Rauschen/Zittern (Nutzer hörte „komische Geräusche“).
+- Gilt für ALLE Genres (Nutzer 2026-12-06): story-architect + passender Genre-Skill für jede Story; fehlt ein Genre, wird ein Skill mit Recherche gebaut.

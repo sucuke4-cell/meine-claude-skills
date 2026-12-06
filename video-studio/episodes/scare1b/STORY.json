@@ -1,21 +1,149 @@
-{"premise": "In Wickerby you never count the scarecrows, because whoever counts them becomes the next one. Jonah counts them anyway to find his missing grandpa.",
+{
+ "genre": [
+  "horror",
+  "wonder"
+ ],
+ "rule": "Whoever counts the scarecrows becomes the next one.",
+ "premise": "In Wickerby you never count the scarecrows, because whoever counts them becomes the next one. Jonah counts them anyway to find his missing grandpa.",
  "ending_image": "Morning: Mom at the window counts the field, and a small new scarecrow with Jonah's red beanie stands next to Grandpa's yellow scarf.",
- "hero": {"name": "Jonah", "want": "find Grandpa", "wound": "always the scared one; Grandpa is the only one who makes him feel brave"},
+ "hero": {
+  "name": "Jonah",
+  "want": "find Grandpa",
+  "wound": "always the scared one; Grandpa is the only one who makes him feel brave"
+ },
  "bond": "Grandpa gives Jonah his old pocket watch: 'It ticks louder when you're scared. That's how you know you're being brave.' Then taps it three times, his habit.",
- "names": ["Jonah", "Grandpa", "Mom"],
- "plants": [{"what": "Grandpa's three taps", "beat": 2, "payoff_beat": 8},
-            {"what": "the watch ticks louder when scared (and stops at the end)", "beat": 2, "payoff_beat": 9},
-            {"what": "Grandpa's yellow scarf", "beat": 1, "payoff_beat": 7}],
+ "names": [
+  "Jonah",
+  "Grandpa",
+  "Mom"
+ ],
+ "plants": [
+  {
+   "what": "Grandpa's three taps",
+   "beat": 2,
+   "payoff_beat": 8
+  },
+  {
+   "what": "the watch ticks louder when scared (and stops at the end)",
+   "beat": 2,
+   "payoff_beat": 9
+  },
+  {
+   "what": "Grandpa's yellow scarf",
+   "beat": 1,
+   "payoff_beat": 7
+  }
+ ],
  "beats": [
-  {"t": 0,  "dur": 5,  "role": "hook",       "link": "hook",      "tension": 5, "voice_s": 2.6, "silent_s": 1.8, "what": "Fog, a scarecrow head slowly turns to the lens. Text NEVER COUNT THEM. N: In Wickerby, you never count the scarecrows."},
-  {"t": 5,  "dur": 10, "role": "cost",       "link": "therefore", "tension": 5, "voice_s": 5.0, "silent_s": 2.0, "what": "Porch at dusk, Grandpa (yellow scarf) whittles. Jonah: Why can't we count them? Grandpa stops. Pause. Grandpa: Because every one of them... was somebody who counted."},
-  {"t": 15, "dur": 10, "role": "bond",       "link": "but",       "tension": 2, "voice_s": 6.0, "silent_s": 1.0, "what": "Grandpa laughs it off, gives Jonah his pocket watch: It ticks louder when you're scared. That's how you know you're being brave. Taps it three times. Jonah smiles."},
-  {"t": 25, "dur": 11, "role": "inciting",   "link": "but",       "tension": 6, "voice_s": 3.0, "silent_s": 3.5, "what": "Night. The back door creaks. From his window Jonah sees Grandpa's lantern walk into the corn and the fog. Jonah: Grandpa? The lantern goes out."},
-  {"t": 36, "dur": 8,  "role": "escalation", "link": "therefore", "tension": 6, "voice_s": 5.0, "silent_s": 1.5, "what": "Morning. Mom on the phone, pale: He'll turn up, honey. Jonah at the window, the watch in his hand: I have to count them."},
-  {"t": 44, "dur": 8,  "role": "escalation", "link": "therefore", "tension": 6, "voice_s": 4.0, "silent_s": 1.0, "what": "Night, window POV, the watch ticking. Jonah, quietly: One. Two. Three. Four. Five. Six. Numbers over the heads."},
-  {"t": 52, "dur": 5,  "role": "valley",     "link": "but",       "tension": 3, "voice_s": 1.5, "silent_s": 3.0, "what": "Nothing moves. He breathes out: Six. Just six. Pulls the curtain. Crickets. False calm."},
-  {"t": 57, "dur": 9,  "role": "escalation", "link": "but",       "tension": 8, "voice_s": 1.5, "silent_s": 3.0, "what": "The watch ticks louder. He peeks again (same shot, third pass closer): ...seven. A new one at the fence, wearing Grandpa's yellow scarf, head turned to the house."},
-  {"t": 66, "dur": 10, "role": "climax",     "link": "therefore", "tension": 9, "voice_s": 2.5, "silent_s": 4.0, "what": "The ticking stops. Crickets stop. Silence. Tap. Tap. Tap. on the glass: Grandpa's three taps. A straw hand at the window, the yellow scarf. Muffled Grandpa: Don't... count... me."},
-  {"t": 76, "dur": 8,  "role": "twist",      "link": "but",       "tension": 9, "voice_s": 1.5, "silent_s": 2.5, "what": "Too late: Jonah looks down. Straw pokes out of his sleeve. The watch has stopped. He whispers: ...seven. (He counted Grandpa, and now he is becoming one.)"},
-  {"t": 84, "dur": 6,  "role": "ending",     "link": "therefore", "tension": 8, "voice_s": 4.0, "silent_s": 1.5, "what": "Next morning, Mom at the window counts: ...seven. Eight? A small new scarecrow with a red beanie stands next to the yellow scarf. N: How many did YOU count?"}
- ]}
+  {
+   "t": 0,
+   "dur": 5,
+   "role": "hook",
+   "link": "hook",
+   "tension": 5,
+   "voice_s": 2.6,
+   "silent_s": 1.8,
+   "what": "Fog, a scarecrow head slowly turns to the lens. Text NEVER COUNT THEM. N: In Wickerby, you never count the scarecrows."
+  },
+  {
+   "t": 5,
+   "dur": 10,
+   "role": "cost",
+   "link": "therefore",
+   "tension": 5,
+   "voice_s": 5.0,
+   "silent_s": 2.0,
+   "what": "Porch at dusk, Grandpa (yellow scarf) whittles. Jonah: Why can't we count them? Grandpa stops. Pause. Grandpa: Because every one of them... was somebody who counted."
+  },
+  {
+   "t": 15,
+   "dur": 10,
+   "role": "bond",
+   "link": "but",
+   "tension": 2,
+   "voice_s": 6.0,
+   "silent_s": 1.0,
+   "what": "Grandpa laughs it off, gives Jonah his pocket watch: It ticks louder when you're scared. That's how you know you're being brave. Taps it three times. Jonah smiles."
+  },
+  {
+   "t": 25,
+   "dur": 11,
+   "role": "inciting",
+   "link": "but",
+   "tension": 6,
+   "voice_s": 3.0,
+   "silent_s": 3.5,
+   "what": "Night. The back door creaks. From his window Jonah sees Grandpa's lantern walk into the corn and the fog. Jonah: Grandpa? The lantern goes out."
+  },
+  {
+   "t": 36,
+   "dur": 8,
+   "role": "escalation",
+   "link": "therefore",
+   "tension": 6,
+   "voice_s": 5.0,
+   "silent_s": 1.5,
+   "what": "Morning. Mom on the phone, pale: He'll turn up, honey. Jonah at the window, the watch in his hand: I have to count them."
+  },
+  {
+   "t": 44,
+   "dur": 8,
+   "role": "escalation",
+   "link": "therefore",
+   "tension": 6,
+   "voice_s": 4.0,
+   "silent_s": 1.0,
+   "what": "Night, window POV, the watch ticking. Jonah, quietly: One. Two. Three. Four. Five. Six. Numbers over the heads."
+  },
+  {
+   "t": 52,
+   "dur": 5,
+   "role": "valley",
+   "link": "but",
+   "tension": 3,
+   "voice_s": 1.5,
+   "silent_s": 3.0,
+   "what": "Nothing moves. He breathes out: Six. Just six. Pulls the curtain. Crickets. False calm."
+  },
+  {
+   "t": 57,
+   "dur": 9,
+   "role": "escalation",
+   "link": "but",
+   "tension": 8,
+   "voice_s": 1.5,
+   "silent_s": 3.0,
+   "what": "The watch ticks louder. He peeks again (same shot, third pass closer): ...seven. A new one at the fence, wearing Grandpa's yellow scarf, head turned to the house."
+  },
+  {
+   "t": 66,
+   "dur": 10,
+   "role": "climax",
+   "link": "therefore",
+   "tension": 9,
+   "voice_s": 2.5,
+   "silent_s": 4.0,
+   "what": "The ticking stops. Crickets stop. Silence. Tap. Tap. Tap. on the glass: Grandpa's three taps. A straw hand at the window, the yellow scarf. Muffled Grandpa: Don't... count... me."
+  },
+  {
+   "t": 76,
+   "dur": 8,
+   "role": "twist",
+   "link": "but",
+   "tension": 9,
+   "voice_s": 1.5,
+   "silent_s": 2.5,
+   "what": "Too late: Jonah looks down. Straw pokes out of his sleeve. The watch has stopped. He whispers: ...seven. (He counted Grandpa, and now he is becoming one.)"
+  },
+  {
+   "t": 84,
+   "dur": 6,
+   "role": "ending",
+   "link": "therefore",
+   "tension": 8,
+   "voice_s": 4.0,
+   "silent_s": 1.5,
+   "what": "Next morning, Mom at the window counts: ...seven. Eight? A small new scarecrow with a red beanie stands next to the yellow scarf. N: How many did YOU count?"
+  }
+ ]
+}

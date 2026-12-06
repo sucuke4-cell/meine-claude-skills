@@ -59,6 +59,11 @@ Lies **`entscheidungen.md`** (in diesem Skill-Ordner) am Anfang jeder Sitzung bz
 | Figur hält/trägt/wirft/gibt etwas | `hand-props` (hand_kit.js) |
 | Story planen BEVOR ein Skript entsteht (Spannung, echte Geschichte, Bindung, Twist) | `story-architect` (STORY.json + story_plan_check.py) |
 | Horror/Grusel wirklich gruselig machen (Dread, Stille, Beweise statt Monster) | `horror-dread` |
+| Comedy-Story (ein Witz-Muster, steigern, Pointe) | `comedy-story` |
+| Gefühl / Wholesome / traurig | `heart-story` |
+| Mystery / Twist / Thriller | `mystery-twist` |
+| Abenteuer / Action / Survival | `adventure-stakes` |
+| „In This Town“ / What if / Fantasy / Sci-Fi | `wonder-whatif` |
 | Story prüfen bevor gebaut wird, Geschichten wirken gleich/schwach | `story-doctor` (story_check.py) |
 | Nutzer schickt TikTok-/YouTube-Statistiken, „warum lief das gut/schlecht?“ | `performance-loop` (analytics_log.py) |
 | Stimmen klingen flach/gleich, Gefühl in der Stimme | `voice-emotion` (voice_fx.py, 5. Feld pro Zeile) |
