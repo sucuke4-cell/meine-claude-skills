@@ -133,7 +133,7 @@
    "tension": 9,
    "voice_s": 1.5,
    "silent_s": 2.5,
-   "what": "Too late: Jonah looks down. Straw pokes out of his sleeve. The watch has stopped. He whispers: ...seven. (He counted Grandpa, and now he is becoming one.)"
+   "what": "Too late: Jonah looks down. Straw pokes out of his sleeve. The watch has stopped. He whispers: I already did. (He counted Grandpa as number seven, and now he is becoming one.)"
   },
   {
    "t": 84,
@@ -143,7 +143,7 @@
    "tension": 8,
    "voice_s": 4.0,
    "silent_s": 1.5,
-   "what": "Next morning, Mom at the window counts: ...seven. Eight? A small new scarecrow with a red beanie stands next to the yellow scarf. N: How many did YOU count?"
+   "what": "Next morning, Mom at Jonah's window counts: Seven... Eight? A small new scarecrow with a red beanie stands next to the yellow scarf. N: How many did YOU count?"
   }
  ]
 }

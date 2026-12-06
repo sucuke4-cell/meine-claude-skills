@@ -1,0 +1,724 @@
+{
+ "scenes": [
+  {
+   "id": 1,
+   "start": 0.0,
+   "end": 5.0
+  },
+  {
+   "id": 2,
+   "start": 5.0,
+   "end": 15.431
+  },
+  {
+   "id": 3,
+   "start": 15.431,
+   "end": 25.431
+  },
+  {
+   "id": 4,
+   "start": 25.431,
+   "end": 36.431
+  },
+  {
+   "id": 5,
+   "start": 36.431,
+   "end": 44.431
+  },
+  {
+   "id": 6,
+   "start": 44.431,
+   "end": 52.431
+  },
+  {
+   "id": 7,
+   "start": 52.431,
+   "end": 57.431
+  },
+  {
+   "id": 8,
+   "start": 57.431,
+   "end": 66.431
+  },
+  {
+   "id": 9,
+   "start": 66.431,
+   "end": 76.431
+  },
+  {
+   "id": 10,
+   "start": 76.431,
+   "end": 84.431
+  },
+  {
+   "id": 11,
+   "start": 84.431,
+   "end": 90.805
+  }
+ ],
+ "captions": [
+  {
+   "text": "In",
+   "start": 0.35,
+   "end": 0.493,
+   "spk": "N"
+  },
+  {
+   "text": "Wickerby\u2026",
+   "start": 0.493,
+   "end": 0.885,
+   "spk": "N"
+  },
+  {
+   "text": "you",
+   "start": 0.885,
+   "end": 1.064,
+   "spk": "N"
+  },
+  {
+   "text": "never",
+   "start": 1.064,
+   "end": 1.314,
+   "spk": "N"
+  },
+  {
+   "text": "count",
+   "start": 1.314,
+   "end": 1.563,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 1.563,
+   "end": 1.742,
+   "spk": "N"
+  },
+  {
+   "text": "scarecrows.",
+   "start": 1.742,
+   "end": 2.206,
+   "spk": "N"
+  },
+  {
+   "text": "Grandpa?",
+   "start": 5.9,
+   "end": 6.27,
+   "spk": "J"
+  },
+  {
+   "text": "Why",
+   "start": 6.27,
+   "end": 6.455,
+   "spk": "J"
+  },
+  {
+   "text": "can't",
+   "start": 6.455,
+   "end": 6.714,
+   "spk": "J"
+  },
+  {
+   "text": "we",
+   "start": 6.714,
+   "end": 6.862,
+   "spk": "J"
+  },
+  {
+   "text": "count",
+   "start": 6.862,
+   "end": 7.121,
+   "spk": "J"
+  },
+  {
+   "text": "them?",
+   "start": 7.121,
+   "end": 7.38,
+   "spk": "J"
+  },
+  {
+   "text": "Because",
+   "start": 9.28,
+   "end": 10.002,
+   "spk": "A"
+  },
+  {
+   "text": "every",
+   "start": 10.002,
+   "end": 10.563,
+   "spk": "A"
+  },
+  {
+   "text": "one",
+   "start": 10.563,
+   "end": 10.964,
+   "spk": "A"
+  },
+  {
+   "text": "of",
+   "start": 10.964,
+   "end": 11.284,
+   "spk": "A"
+  },
+  {
+   "text": "them\u2026",
+   "start": 11.284,
+   "end": 11.845,
+   "spk": "A"
+  },
+  {
+   "text": "was",
+   "start": 12.295,
+   "end": 12.718,
+   "spk": "A"
+  },
+  {
+   "text": "somebody",
+   "start": 12.718,
+   "end": 13.563,
+   "spk": "A"
+  },
+  {
+   "text": "who",
+   "start": 13.563,
+   "end": 13.986,
+   "spk": "A"
+  },
+  {
+   "text": "counted.",
+   "start": 13.986,
+   "end": 14.831,
+   "spk": "A"
+  },
+  {
+   "text": "Hey.",
+   "start": 16.331,
+   "end": 16.641,
+   "spk": "A"
+  },
+  {
+   "text": "Here.",
+   "start": 16.641,
+   "end": 17.002,
+   "spk": "A"
+  },
+  {
+   "text": "Take",
+   "start": 17.002,
+   "end": 17.311,
+   "spk": "A"
+  },
+  {
+   "text": "my",
+   "start": 17.311,
+   "end": 17.517,
+   "spk": "A"
+  },
+  {
+   "text": "watch.",
+   "start": 17.517,
+   "end": 17.93,
+   "spk": "A"
+  },
+  {
+   "text": "It",
+   "start": 18.43,
+   "end": 18.616,
+   "spk": "A"
+  },
+  {
+   "text": "ticks",
+   "start": 18.616,
+   "end": 18.941,
+   "spk": "A"
+  },
+  {
+   "text": "louder",
+   "start": 18.941,
+   "end": 19.312,
+   "spk": "A"
+  },
+  {
+   "text": "when",
+   "start": 19.312,
+   "end": 19.59,
+   "spk": "A"
+  },
+  {
+   "text": "you're",
+   "start": 19.59,
+   "end": 19.962,
+   "spk": "A"
+  },
+  {
+   "text": "scared.",
+   "start": 19.962,
+   "end": 20.379,
+   "spk": "A"
+  },
+  {
+   "text": "That's",
+   "start": 20.629,
+   "end": 21.0,
+   "spk": "A"
+  },
+  {
+   "text": "how",
+   "start": 21.0,
+   "end": 21.232,
+   "spk": "A"
+  },
+  {
+   "text": "you",
+   "start": 21.232,
+   "end": 21.464,
+   "spk": "A"
+  },
+  {
+   "text": "know",
+   "start": 21.464,
+   "end": 21.742,
+   "spk": "A"
+  },
+  {
+   "text": "you're",
+   "start": 21.742,
+   "end": 22.112,
+   "spk": "A"
+  },
+  {
+   "text": "being",
+   "start": 22.112,
+   "end": 22.437,
+   "spk": "A"
+  },
+  {
+   "text": "brave.",
+   "start": 22.437,
+   "end": 22.808,
+   "spk": "A"
+  },
+  {
+   "text": "Grandpa?",
+   "start": 30.631,
+   "end": 31.37,
+   "spk": "J"
+  },
+  {
+   "text": "He'll",
+   "start": 36.931,
+   "end": 37.515,
+   "spk": "R"
+  },
+  {
+   "text": "turn",
+   "start": 37.515,
+   "end": 38.015,
+   "spk": "R"
+  },
+  {
+   "text": "up,",
+   "start": 38.015,
+   "end": 38.432,
+   "spk": "R"
+  },
+  {
+   "text": "honey.",
+   "start": 38.432,
+   "end": 39.1,
+   "spk": "R"
+  },
+  {
+   "text": "He",
+   "start": 39.1,
+   "end": 39.433,
+   "spk": "R"
+  },
+  {
+   "text": "always",
+   "start": 39.433,
+   "end": 40.1,
+   "spk": "R"
+  },
+  {
+   "text": "does.",
+   "start": 40.1,
+   "end": 40.684,
+   "spk": "R"
+  },
+  {
+   "text": "Then",
+   "start": 41.784,
+   "end": 41.982,
+   "spk": "J"
+  },
+  {
+   "text": "I",
+   "start": 41.982,
+   "end": 42.081,
+   "spk": "J"
+  },
+  {
+   "text": "have",
+   "start": 42.081,
+   "end": 42.278,
+   "spk": "J"
+  },
+  {
+   "text": "to",
+   "start": 42.278,
+   "end": 42.41,
+   "spk": "J"
+  },
+  {
+   "text": "count",
+   "start": 42.41,
+   "end": 42.64,
+   "spk": "J"
+  },
+  {
+   "text": "them.",
+   "start": 42.64,
+   "end": 42.871,
+   "spk": "J"
+  },
+  {
+   "text": "One.",
+   "start": 45.331,
+   "end": 45.851,
+   "spk": "J"
+  },
+  {
+   "text": "Two.",
+   "start": 46.401,
+   "end": 46.976,
+   "spk": "J"
+  },
+  {
+   "text": "Three.",
+   "start": 47.526,
+   "end": 48.119,
+   "spk": "J"
+  },
+  {
+   "text": "Four.",
+   "start": 48.719,
+   "end": 49.276,
+   "spk": "J"
+  },
+  {
+   "text": "Five.",
+   "start": 49.776,
+   "end": 50.37,
+   "spk": "J"
+  },
+  {
+   "text": "Six.",
+   "start": 50.87,
+   "end": 51.408,
+   "spk": "J"
+  },
+  {
+   "text": "Six.",
+   "start": 53.431,
+   "end": 53.803,
+   "spk": "J"
+  },
+  {
+   "text": "Just",
+   "start": 53.803,
+   "end": 54.175,
+   "spk": "J"
+  },
+  {
+   "text": "six.",
+   "start": 54.175,
+   "end": 54.547,
+   "spk": "J"
+  },
+  {
+   "text": "That's\u2026",
+   "start": 62.031,
+   "end": 62.479,
+   "spk": "J"
+  },
+  {
+   "text": "seven.",
+   "start": 62.479,
+   "end": 62.877,
+   "spk": "J"
+  },
+  {
+   "text": "Don't\u2026",
+   "start": 72.031,
+   "end": 72.967,
+   "spk": "A"
+  },
+  {
+   "text": "count\u2026",
+   "start": 73.417,
+   "end": 74.381,
+   "spk": "A"
+  },
+  {
+   "text": "me.",
+   "start": 74.781,
+   "end": 75.627,
+   "spk": "A"
+  },
+  {
+   "text": "I",
+   "start": 79.831,
+   "end": 79.978,
+   "spk": "J"
+  },
+  {
+   "text": "already",
+   "start": 79.978,
+   "end": 80.418,
+   "spk": "J"
+  },
+  {
+   "text": "did.",
+   "start": 80.418,
+   "end": 80.712,
+   "spk": "J"
+  },
+  {
+   "text": "Seven\u2026",
+   "start": 84.831,
+   "end": 85.617,
+   "spk": "R"
+  },
+  {
+   "text": "Eight?",
+   "start": 85.617,
+   "end": 86.404,
+   "spk": "R"
+  },
+  {
+   "text": "How",
+   "start": 87.304,
+   "end": 87.493,
+   "spk": "N"
+  },
+  {
+   "text": "many",
+   "start": 87.493,
+   "end": 87.721,
+   "spk": "N"
+  },
+  {
+   "text": "did",
+   "start": 87.721,
+   "end": 87.911,
+   "spk": "N"
+  },
+  {
+   "text": "YOU",
+   "start": 87.911,
+   "end": 88.101,
+   "spk": "N"
+  },
+  {
+   "text": "count?",
+   "start": 88.101,
+   "end": 88.405,
+   "spk": "N"
+  }
+ ],
+ "vo": {
+  "rule": {
+   "file": "audio/rule.wav",
+   "start": 0.35,
+   "dur": 1.856,
+   "spk": "N",
+   "scene": 1,
+   "text": "In Wickerby... you never count the scarecrows."
+  },
+  "why": {
+   "file": "audio/why.wav",
+   "start": 5.9,
+   "dur": 1.48,
+   "spk": "J",
+   "scene": 2,
+   "text": "Grandpa? Why can't we count them?"
+  },
+  "because": {
+   "file": "audio/because.wav",
+   "start": 9.28,
+   "dur": 2.565,
+   "spk": "A",
+   "scene": 2,
+   "text": "Because every one of them..."
+  },
+  "was": {
+   "file": "audio/was.wav",
+   "start": 12.295,
+   "dur": 2.536,
+   "spk": "A",
+   "scene": 2,
+   "text": "was somebody who counted."
+  },
+  "hey": {
+   "file": "audio/hey.wav",
+   "start": 16.331,
+   "dur": 1.599,
+   "spk": "A",
+   "scene": 3,
+   "text": "Hey. Here. Take my watch."
+  },
+  "ticks": {
+   "file": "audio/ticks.wav",
+   "start": 18.43,
+   "dur": 1.949,
+   "spk": "A",
+   "scene": 3,
+   "text": "It ticks louder when you're scared."
+  },
+  "brave": {
+   "file": "audio/brave.wav",
+   "start": 20.629,
+   "dur": 2.179,
+   "spk": "A",
+   "scene": 3,
+   "text": "That's how you know you're being brave."
+  },
+  "grandpa": {
+   "file": "audio/grandpa.wav",
+   "start": 30.631,
+   "dur": 0.739,
+   "spk": "J",
+   "scene": 4,
+   "text": "Grandpa?"
+  },
+  "turnup": {
+   "file": "audio/turnup.wav",
+   "start": 36.931,
+   "dur": 3.753,
+   "spk": "R",
+   "scene": 5,
+   "text": "He'll turn up, honey. He always does."
+  },
+  "then": {
+   "file": "audio/then.wav",
+   "start": 41.784,
+   "dur": 1.087,
+   "spk": "J",
+   "scene": 5,
+   "text": "Then I have to count them."
+  },
+  "n1": {
+   "file": "audio/n1.wav",
+   "start": 45.331,
+   "dur": 0.519,
+   "spk": "J",
+   "scene": 6,
+   "text": "One."
+  },
+  "n2": {
+   "file": "audio/n2.wav",
+   "start": 46.401,
+   "dur": 0.575,
+   "spk": "J",
+   "scene": 6,
+   "text": "Two."
+  },
+  "n3": {
+   "file": "audio/n3.wav",
+   "start": 47.526,
+   "dur": 0.594,
+   "spk": "J",
+   "scene": 6,
+   "text": "Three."
+  },
+  "n4": {
+   "file": "audio/n4.wav",
+   "start": 48.719,
+   "dur": 0.557,
+   "spk": "J",
+   "scene": 6,
+   "text": "Four."
+  },
+  "n5": {
+   "file": "audio/n5.wav",
+   "start": 49.776,
+   "dur": 0.594,
+   "spk": "J",
+   "scene": 6,
+   "text": "Five."
+  },
+  "n6": {
+   "file": "audio/n6.wav",
+   "start": 50.87,
+   "dur": 0.538,
+   "spk": "J",
+   "scene": 6,
+   "text": "Six."
+  },
+  "just": {
+   "file": "audio/just.wav",
+   "start": 53.431,
+   "dur": 1.116,
+   "spk": "J",
+   "scene": 7,
+   "text": "Six. Just six."
+  },
+  "seven": {
+   "file": "audio/seven.wav",
+   "start": 62.031,
+   "dur": 0.846,
+   "spk": "J",
+   "scene": 8,
+   "text": "That's... seven."
+  },
+  "dont": {
+   "file": "audio/dont.wav",
+   "start": 72.031,
+   "dur": 0.936,
+   "spk": "A",
+   "scene": 9,
+   "text": "Don't..."
+  },
+  "countme": {
+   "file": "audio/countme.wav",
+   "start": 73.417,
+   "dur": 0.964,
+   "spk": "A",
+   "scene": 9,
+   "text": "count..."
+  },
+  "me": {
+   "file": "audio/me.wav",
+   "start": 74.781,
+   "dur": 0.846,
+   "spk": "A",
+   "scene": 9,
+   "text": "me."
+  },
+  "already": {
+   "file": "audio/already.wav",
+   "start": 79.831,
+   "dur": 0.881,
+   "spk": "J",
+   "scene": 10,
+   "text": "I already did."
+  },
+  "eight": {
+   "file": "audio/eight.wav",
+   "start": 84.831,
+   "dur": 1.572,
+   "spk": "R",
+   "scene": 11,
+   "text": "Seven... Eight?"
+  },
+  "you": {
+   "file": "audio/you.wav",
+   "start": 87.304,
+   "dur": 1.101,
+   "spk": "N",
+   "scene": 11,
+   "text": "How many did YOU count?"
+  }
+ },
+ "duration": 90.805
+}
