@@ -179,13 +179,13 @@ watchSec(bigWatch, 0);
 window.renderAt = function (t) {
   T.begin(t); hideAll(); end.update(t);
   const sc = TL.scenes.find(x => t >= x.start && t < x.end) || TL.scenes[TL.scenes.length - 1];
-  let ins0 = false, C, mood = 'night', night = 1, lo = { t, grain: 0.05, ca: 0.3 }, sky0 = 'night', inside = false, curtOpen = 1, lamp0 = 0;
+  let hookLift = false, ins0 = false, C, mood = 'night', night = 1, lo = { t, grain: 0.05, ca: 0.3 }, sky0 = 'night', inside = false, curtOpen = 1, lamp0 = 0;
   const S7at = (p, ry) => { S7.visible = true; S7.position.copy(p); S7.rotation.y = ry; };
   switch (sc.id) {
     case 1: { // HOOK — low in a corn row, a scarecrow against the night sky; its head turns to us in the first second
       HOOK.visible = true; const u = clamp((t - 0.45) / 0.9); HOOK.userData.update(t, camera.position.clone(), E.inOut(u)); HOOK.userData.U.head.rotation.y += (1 - E.inOut(u)) * -1.0;
-      T.S('hook', 'NEVER COUNT THEM.', null, 0.1, { x: 540, y: 330, size: 96, color: '#ffffff', dur: 4.8, rot: 0, anim: 'none' });
-      const h = scHead(HOOK); C = { cam: h.clone().add(v3(-0.6, lerp(-1.75, -1.45, E.inOut(clamp(t / 5))), lerp(3.6, 2.7, E.inOut(clamp(t / 5))))), look: h.clone().add(v3(0, 0.15, 0)), fov: 44, raw: true }; lo.focusOn = h;
+      T.S('hook', 'NEVER COUNT THEM.', null, -0.1, { x: 540, y: 330, size: 96, color: '#ffffff', dur: 4.8, rot: 0, anim: 'none' });
+      const h = scHead(HOOK), pu = E.out(clamp(t / 1.5)) * 0.75 + E.inOut(clamp(t / 5)) * 0.25; C = { cam: h.clone().add(v3(lerp(-0.9, -0.5, pu), lerp(1.9, -1.45, pu), lerp(3.0, 2.6, pu))), look: h.clone().add(v3(0, lerp(-0.6, 0.15, pu), 0)), fov: 44, raw: true }; lo.focusOn = h; hookLift = true;
       break; }
     case 2: case 3: { // DUSK on the porch: Grandpa whittles in his rocking chair, Jonah on the steps
       mood = 'whisper'; night = 0; sky0 = 'dusk';
@@ -301,6 +301,6 @@ window.renderAt = function (t) {
   if (!C) C = { cam: v3(0, 3, 10), look: v3(0, 2, -10), fov: 50, raw: true };
   if (window.COVER) { hideAll(); S7at(v3(WCX + 0.35, 0, WZ - 1.15), 0); put(jonah, JWIN.x + 0.15, JWIN.z, Math.PI); act(jonah, 'scared', lookAt(jonah, v3(WCX + 0.3, 2.2, WZ)), 0); curtains(0.85); C = throughGlass({ d: 2.6, x: 0.9, h: 0.25 }); }
   if (window.CAMOVR) C = window.CAMOVR(t, C, v3);
-  lensFx.set(lo); const r = T.finish(t, C, { mood, night, HL, inside, bloom: ins0 ? 0.15 : 0.32, camFill: ins0 ? 0 : inside ? 6 : undefined, ...(ins0 ? { lift: 1.0, liftGamma: 1.0 } : {}), ...(dawn ? { lift: 1.35, liftGamma: 0.85 } : {}) }); cut.update(t); return r;
+  lensFx.set(lo); const r = T.finish(t, C, { mood, night, HL, inside, bloom: ins0 ? 0.15 : 0.32, camFill: ins0 ? 0 : inside ? 6 : undefined, ...(ins0 ? { lift: 1.0, liftGamma: 1.0 } : {}), ...(hookLift ? { lift: 1.55, liftGamma: 0.72, camFill: 26 } : {}), ...(dawn ? { lift: 1.35, liftGamma: 0.85 } : {}) }); cut.update(t); return r;
 };
 window.__THREE = THREE; window.__scene = scene; window.DURATION = TL.duration; window.READY = true;

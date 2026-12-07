@@ -59,44 +59,44 @@
  "captions": [
   {
    "text": "In",
-   "start": 0.35,
-   "end": 0.49,
+   "start": 0.15,
+   "end": 0.29,
    "spk": "N"
   },
   {
    "text": "Wickerby\u2026",
-   "start": 0.49,
-   "end": 1.05,
+   "start": 0.29,
+   "end": 0.85,
    "spk": "N"
   },
   {
    "text": "you",
-   "start": 1.05,
-   "end": 1.13,
+   "start": 0.85,
+   "end": 0.93,
    "spk": "N"
   },
   {
    "text": "never",
-   "start": 1.13,
-   "end": 1.27,
+   "start": 0.93,
+   "end": 1.07,
    "spk": "N"
   },
   {
    "text": "count",
-   "start": 1.27,
-   "end": 1.47,
+   "start": 1.07,
+   "end": 1.27,
    "spk": "N"
   },
   {
    "text": "the",
-   "start": 1.47,
-   "end": 1.59,
+   "start": 1.27,
+   "end": 1.39,
    "spk": "N"
   },
   {
    "text": "scarecrows.",
-   "start": 1.59,
-   "end": 2.206,
+   "start": 1.39,
+   "end": 2.006,
    "spk": "N"
   },
   {
@@ -529,7 +529,7 @@
  "vo": {
   "rule": {
    "file": "audio/rule.wav",
-   "start": 0.35,
+   "start": 0.15,
    "dur": 1.856,
    "spk": "N",
    "scene": 1,

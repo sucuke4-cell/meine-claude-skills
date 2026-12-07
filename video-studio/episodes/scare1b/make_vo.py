@@ -19,7 +19,7 @@ TWIN = None
 MUFFLE = {"dont", "countme", "me"}   # behind the window glass
 # scene = STORY.json beat (min length = beat duration)
 SCENES = [
- (1, 5.0, [(0.35,"N","rule","In Wickerby... you never count the scarecrows.")],0.5),
+ (1, 5.0, [(0.15,"N","rule","In Wickerby... you never count the scarecrows.")],0.5),
  (2, 10.0, [(0.9,"J","why","Grandpa? Why can't we count them?"),
            (1.9,"A","because","Because every one of them...","mysterious"),
            (0.45,"A","was","was somebody who counted.","mysterious")],0.6),
