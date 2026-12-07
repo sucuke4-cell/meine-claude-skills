@@ -60,240 +60,240 @@
   {
    "text": "In",
    "start": 0.35,
-   "end": 0.493,
+   "end": 0.49,
    "spk": "N"
   },
   {
    "text": "Wickerby\u2026",
-   "start": 0.493,
-   "end": 0.885,
+   "start": 0.49,
+   "end": 1.05,
    "spk": "N"
   },
   {
    "text": "you",
-   "start": 0.885,
-   "end": 1.064,
+   "start": 1.05,
+   "end": 1.13,
    "spk": "N"
   },
   {
    "text": "never",
-   "start": 1.064,
-   "end": 1.314,
+   "start": 1.13,
+   "end": 1.27,
    "spk": "N"
   },
   {
    "text": "count",
-   "start": 1.314,
-   "end": 1.563,
+   "start": 1.27,
+   "end": 1.47,
    "spk": "N"
   },
   {
    "text": "the",
-   "start": 1.563,
-   "end": 1.742,
+   "start": 1.47,
+   "end": 1.59,
    "spk": "N"
   },
   {
    "text": "scarecrows.",
-   "start": 1.742,
+   "start": 1.59,
    "end": 2.206,
    "spk": "N"
   },
   {
    "text": "Grandpa?",
    "start": 5.9,
-   "end": 6.27,
+   "end": 6.36,
    "spk": "J"
   },
   {
    "text": "Why",
-   "start": 6.27,
-   "end": 6.455,
+   "start": 6.36,
+   "end": 6.44,
    "spk": "J"
   },
   {
    "text": "can't",
-   "start": 6.455,
-   "end": 6.714,
+   "start": 6.44,
+   "end": 6.66,
    "spk": "J"
   },
   {
    "text": "we",
-   "start": 6.714,
-   "end": 6.862,
+   "start": 6.66,
+   "end": 6.72,
    "spk": "J"
   },
   {
    "text": "count",
-   "start": 6.862,
-   "end": 7.121,
+   "start": 6.72,
+   "end": 6.92,
    "spk": "J"
   },
   {
    "text": "them?",
-   "start": 7.121,
+   "start": 6.92,
    "end": 7.38,
    "spk": "J"
   },
   {
    "text": "Because",
    "start": 9.28,
-   "end": 10.002,
+   "end": 9.96,
    "spk": "A"
   },
   {
    "text": "every",
-   "start": 10.002,
-   "end": 10.563,
+   "start": 9.96,
+   "end": 10.68,
    "spk": "A"
   },
   {
    "text": "one",
-   "start": 10.563,
-   "end": 10.964,
+   "start": 10.68,
+   "end": 11.06,
    "spk": "A"
   },
   {
    "text": "of",
-   "start": 10.964,
-   "end": 11.284,
+   "start": 11.06,
+   "end": 11.24,
    "spk": "A"
   },
   {
    "text": "them\u2026",
-   "start": 11.284,
+   "start": 11.24,
    "end": 11.845,
    "spk": "A"
   },
   {
    "text": "was",
    "start": 12.295,
-   "end": 12.718,
+   "end": 12.815,
    "spk": "A"
   },
   {
    "text": "somebody",
-   "start": 12.718,
-   "end": 13.563,
+   "start": 12.815,
+   "end": 13.515,
    "spk": "A"
   },
   {
    "text": "who",
-   "start": 13.563,
-   "end": 13.986,
+   "start": 13.515,
+   "end": 13.915,
    "spk": "A"
   },
   {
    "text": "counted.",
-   "start": 13.986,
+   "start": 13.915,
    "end": 14.831,
    "spk": "A"
   },
   {
    "text": "Hey.",
    "start": 16.331,
-   "end": 16.641,
+   "end": 16.751,
    "spk": "A"
   },
   {
    "text": "Here.",
-   "start": 16.641,
-   "end": 17.002,
+   "start": 16.751,
+   "end": 16.931,
    "spk": "A"
   },
   {
    "text": "Take",
-   "start": 17.002,
-   "end": 17.311,
+   "start": 16.931,
+   "end": 17.051,
    "spk": "A"
   },
   {
    "text": "my",
-   "start": 17.311,
-   "end": 17.517,
+   "start": 17.051,
+   "end": 17.271,
    "spk": "A"
   },
   {
    "text": "watch.",
-   "start": 17.517,
+   "start": 17.271,
    "end": 17.93,
    "spk": "A"
   },
   {
    "text": "It",
    "start": 18.43,
-   "end": 18.616,
+   "end": 18.67,
    "spk": "A"
   },
   {
    "text": "ticks",
-   "start": 18.616,
-   "end": 18.941,
+   "start": 18.67,
+   "end": 18.91,
    "spk": "A"
   },
   {
    "text": "louder",
-   "start": 18.941,
-   "end": 19.312,
+   "start": 18.91,
+   "end": 19.27,
    "spk": "A"
   },
   {
    "text": "when",
-   "start": 19.312,
-   "end": 19.59,
+   "start": 19.27,
+   "end": 19.53,
    "spk": "A"
   },
   {
    "text": "you're",
-   "start": 19.59,
-   "end": 19.962,
+   "start": 19.53,
+   "end": 19.65,
    "spk": "A"
   },
   {
    "text": "scared.",
-   "start": 19.962,
+   "start": 19.65,
    "end": 20.379,
    "spk": "A"
   },
   {
    "text": "That's",
    "start": 20.629,
-   "end": 21.0,
+   "end": 21.009,
    "spk": "A"
   },
   {
    "text": "how",
-   "start": 21.0,
-   "end": 21.232,
+   "start": 21.009,
+   "end": 21.149,
    "spk": "A"
   },
   {
    "text": "you",
-   "start": 21.232,
-   "end": 21.464,
+   "start": 21.149,
+   "end": 21.329,
    "spk": "A"
   },
   {
    "text": "know",
-   "start": 21.464,
-   "end": 21.742,
+   "start": 21.329,
+   "end": 21.549,
    "spk": "A"
   },
   {
    "text": "you're",
-   "start": 21.742,
-   "end": 22.112,
+   "start": 21.549,
+   "end": 21.789,
    "spk": "A"
   },
   {
    "text": "being",
-   "start": 22.112,
-   "end": 22.437,
+   "start": 21.789,
+   "end": 21.989,
    "spk": "A"
   },
   {
    "text": "brave.",
-   "start": 22.437,
+   "start": 21.989,
    "end": 22.808,
    "spk": "A"
   },
@@ -306,85 +306,85 @@
   {
    "text": "He'll",
    "start": 36.931,
-   "end": 37.515,
+   "end": 37.331,
    "spk": "R"
   },
   {
    "text": "turn",
-   "start": 37.515,
-   "end": 38.015,
+   "start": 37.331,
+   "end": 37.591,
    "spk": "R"
   },
   {
    "text": "up,",
-   "start": 38.015,
-   "end": 38.432,
+   "start": 37.591,
+   "end": 38.011,
    "spk": "R"
   },
   {
    "text": "honey.",
-   "start": 38.432,
-   "end": 39.1,
+   "start": 38.011,
+   "end": 39.431,
    "spk": "R"
   },
   {
    "text": "He",
-   "start": 39.1,
-   "end": 39.433,
+   "start": 39.431,
+   "end": 39.531,
    "spk": "R"
   },
   {
    "text": "always",
-   "start": 39.433,
-   "end": 40.1,
+   "start": 39.531,
+   "end": 39.911,
    "spk": "R"
   },
   {
    "text": "does.",
-   "start": 40.1,
+   "start": 39.911,
    "end": 40.684,
    "spk": "R"
   },
   {
    "text": "Then",
    "start": 41.784,
-   "end": 41.982,
+   "end": 41.904,
    "spk": "J"
   },
   {
    "text": "I",
-   "start": 41.982,
-   "end": 42.081,
+   "start": 41.904,
+   "end": 41.984,
    "spk": "J"
   },
   {
    "text": "have",
-   "start": 42.081,
-   "end": 42.278,
+   "start": 41.984,
+   "end": 42.084,
    "spk": "J"
   },
   {
    "text": "to",
-   "start": 42.278,
-   "end": 42.41,
+   "start": 42.084,
+   "end": 42.164,
    "spk": "J"
   },
   {
    "text": "count",
-   "start": 42.41,
-   "end": 42.64,
+   "start": 42.164,
+   "end": 42.324,
    "spk": "J"
   },
   {
    "text": "them.",
-   "start": 42.64,
+   "start": 42.324,
    "end": 42.871,
    "spk": "J"
   },
   {
    "text": "One.",
    "start": 45.331,
-   "end": 45.851,
+   "end": 45.85,
    "spk": "J"
   },
   {
@@ -396,7 +396,7 @@
   {
    "text": "Three.",
    "start": 47.526,
-   "end": 48.119,
+   "end": 48.12,
    "spk": "J"
   },
   {
@@ -419,31 +419,31 @@
   },
   {
    "text": "Six.",
-   "start": 53.431,
-   "end": 53.803,
+   "start": 53.871,
+   "end": 53.931,
    "spk": "J"
   },
   {
    "text": "Just",
-   "start": 53.803,
-   "end": 54.175,
+   "start": 53.931,
+   "end": 53.991,
    "spk": "J"
   },
   {
    "text": "six.",
-   "start": 54.175,
+   "start": 53.991,
    "end": 54.547,
    "spk": "J"
   },
   {
    "text": "That's\u2026",
    "start": 62.031,
-   "end": 62.479,
+   "end": 62.331,
    "spk": "J"
   },
   {
    "text": "seven.",
-   "start": 62.479,
+   "start": 62.331,
    "end": 62.877,
    "spk": "J"
   },
@@ -468,60 +468,60 @@
   {
    "text": "I",
    "start": 79.831,
-   "end": 79.978,
+   "end": 79.951,
    "spk": "J"
   },
   {
    "text": "already",
-   "start": 79.978,
-   "end": 80.418,
+   "start": 79.951,
+   "end": 80.111,
    "spk": "J"
   },
   {
    "text": "did.",
-   "start": 80.418,
+   "start": 80.111,
    "end": 80.712,
    "spk": "J"
   },
   {
    "text": "Seven\u2026",
    "start": 84.831,
-   "end": 85.617,
+   "end": 85.751,
    "spk": "R"
   },
   {
    "text": "Eight?",
-   "start": 85.617,
-   "end": 86.404,
+   "start": 85.751,
+   "end": 86.403,
    "spk": "R"
   },
   {
    "text": "How",
    "start": 87.304,
-   "end": 87.493,
+   "end": 87.464,
    "spk": "N"
   },
   {
    "text": "many",
-   "start": 87.493,
-   "end": 87.721,
+   "start": 87.464,
+   "end": 87.624,
    "spk": "N"
   },
   {
    "text": "did",
-   "start": 87.721,
-   "end": 87.911,
+   "start": 87.624,
+   "end": 87.784,
    "spk": "N"
   },
   {
    "text": "YOU",
-   "start": 87.911,
-   "end": 88.101,
+   "start": 87.784,
+   "end": 87.884,
    "spk": "N"
   },
   {
    "text": "count?",
-   "start": 88.101,
+   "start": 87.884,
    "end": 88.405,
    "spk": "N"
   }
