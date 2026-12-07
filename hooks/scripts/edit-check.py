@@ -5,13 +5,14 @@ crowd never ran) — found only later. Now every change is checked at once:
   .js / .mjs → node --check (syntax) + "code after a // comment" scan     .py → py_compile     .sh → bash -n
 Edit/Write: the edited file. Bash: only when the command looks like it edits files (sed -i, python writing a file, cat >, tee …),
 then every uncommitted .js/.py/.sh file in that git repo (max 40). Silent when everything is fine; on a problem it exits 2 so Claude
-sees the message and fixes it before going on."""
+sees the message and fixes it before going on.
+SKILL.md (2026-12-07): the description may not contain <tags> like <ep> — claude.ai's marketplace sync warns and strips them."""
 import json, os, re, shutil, subprocess, sys, tempfile
 try: ev = json.load(sys.stdin)
 except Exception: sys.exit(0)
 tool, inp = ev.get('tool_name', ''), ev.get('tool_input', {}) or {}
 cwd = ev.get('cwd') or os.getcwd()
-CODE = ('.js', '.mjs', '.py', '.sh')
+CODE = ('.js', '.mjs', '.py', '.sh', 'SKILL.md')
 files = []
 if tool in ('Edit', 'Write', 'MultiEdit'):
     f = inp.get('file_path', '')
@@ -43,6 +44,10 @@ for f in files:
     elif f.endswith('.py'):
         r = subprocess.run([sys.executable, '-m', 'py_compile', f], capture_output=True, text=True)
         if r.returncode: problems.append(f'{f}: PYTHON ' + r.stderr.strip().splitlines()[-1][:300])
+    elif f.endswith('SKILL.md'):
+        m = re.match(r'---\n(.*?)\n---', open(f, encoding='utf-8', errors='ignore').read(), re.S)
+        d = re.search(r'^description:(.*?)(?=^\w[\w-]*:|\Z)', m.group(1), re.S | re.M) if m else None
+        if d and re.search(r'<[A-Za-z/!][^>]*>', d.group(1)): problems.append(f'{f}: SKILL description contains an XML-like tag {re.search(r"<[A-Za-z/!][^>]*>", d.group(1)).group(0)} — claude.ai sync warns ("cannot contain XML tags"); write it without angle brackets (e.g. EP instead of <ep>)')
     elif f.endswith('.sh'):
         r = subprocess.run(['bash', '-n', f], capture_output=True, text=True)
         if r.returncode: problems.append(f'{f}: BASH ' + r.stderr.strip()[:300])
