@@ -58,3 +58,9 @@ Soft area lights plus a low-intensity HDRI read more real than bright ambient li
 
 ## 10. Rights
 References teach grammar only. No existing characters, brands, logos, melodies or shots unless the user owns them. Credits list every third-party asset with source and licence.
+
+## 11. Lessons (scare1b, 2026-12-07)
+- **Insert stage:** for close-ups of small objects (a watch, a letter, a key) build a big copy far away from the set (own palm/table, own lights) and cut to it. Turn the camera fill and bloom down there (`camFill: 0`, low bloom, lift 1.0), or the close object blows out to white.
+- **Repeated frame:** one locked window/door frame that returns 3× (each time a bit closer, one thing different) builds dread better than new locations.
+- **Reverse through glass:** film the hero from where the threat will stand (outside the window). Keep curtains/frames out of the face (curtain open ≥ 0.8).
+- **Two-shot on a porch:** check posts/pillars between the camera and the midpoint of the two people; remove the prop or move the camera.

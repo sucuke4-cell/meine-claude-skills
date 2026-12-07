@@ -29,3 +29,5 @@ handOver(t, tSwap, letter, avA, avB, { kind: 'pinch' });
 
 ## grip() makes the prop visible (shop1 lesson, 2026-11-30)
 `grip()` always sets `prop.visible = true`. To hide a held prop in a shot (a close-up where it would block the face), set `prop.visible = false` **after** the grip call, not before. Build props in real metres (a trash bag has a 0.2 m radius, not 0.35): grip scales them by HAND × avatar scale.
+
+- scare1b (2026-12-07): a pocket watch built with radius 0.5 came out as a 1 m disc in the hand — grip() scales props to the character from REAL metres. Build hand props at real size (watch ≈ 0.1 m wide) or wrap them in a group with an inner scale; never set the scale of the gripped object itself (grip overwrites it).
