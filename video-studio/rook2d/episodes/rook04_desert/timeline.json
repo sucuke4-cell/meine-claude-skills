@@ -1,0 +1,973 @@
+{
+ "total": 887.3166249999986,
+ "scenes": [
+  {
+   "id": "cold",
+   "card": "DAY 45",
+   "d0": 45,
+   "d1": 45,
+   "start": 0.0,
+   "lines": [
+    {
+     "text": "Day forty-five. Noon. The sky in the south turns brown.",
+     "start": 2.4,
+     "dur": 4.484875
+    },
+    {
+     "text": "A wall of dust, as high as a mountain, rolls towards an old ghost town. And towards Rook.",
+     "start": 7.434874999999999,
+     "dur": 6.698958333333334
+    },
+    {
+     "text": "He pulls his scarf over his mouth, grabs Pebble, and crawls under the floor of an old saloon. Then the world goes dark.",
+     "start": 14.683833333333332,
+     "dur": 8.284083333333333
+    },
+    {
+     "text": "Far away, on a mountain, a tiny light keeps flashing. Now Rook knows what it means. And time is running out.",
+     "start": 23.517916666666668,
+     "dur": 7.757833333333333
+    },
+    {
+     "text": "But to understand how he got here, we have to go back. To day one.",
+     "start": 31.825750000000003,
+     "dur": 4.44225
+    }
+   ],
+   "tips": [],
+   "steps": [],
+   "end": 37.318
+  },
+  {
+   "id": "map",
+   "card": "DAY 1",
+   "d0": 1,
+   "d1": 1,
+   "start": 37.318,
+   "lines": [
+    {
+     "text": "Day one. An envelope at Rook's door. No stamp. Just a map, and handwriting he knows.",
+     "start": 39.717999999999996,
+     "dur": 5.968416666666666
+    },
+    {
+     "text": "The writer from Hollow Street, the frozen mall and the lighthouse. The note says: Copperbell. Wait for me there.",
+     "start": 46.236416666666656,
+     "dur": 7.316625
+    },
+    {
+     "text": "So Rook borrows an old jeep and drives into the desert. He tells nobody where he is going. That is his first mistake.",
+     "start": 54.103041666666655,
+     "dur": 8.5625
+    },
+    {
+     "text": "Eighty kilometres from the nearest road, the engine hisses. Steam pours out. The radiator has cracked.",
+     "start": 63.21554166666665,
+     "dur": 7.207916666666667
+    },
+    {
+     "text": "No signal. Nobody knows he is here. Before any trip into the wild, tell someone where you go, and when you'll be back.",
+     "start": 70.97345833333331,
+     "dur": 8.110875
+    }
+   ],
+   "tips": [
+    [
+     4,
+     "ALWAYS TELL SOMEONE YOUR ROUTE."
+    ]
+   ],
+   "steps": [],
+   "end": 80.13433333333332
+  },
+  {
+   "id": "arrive",
+   "card": null,
+   "d0": 1,
+   "d1": 1,
+   "start": 80.13433333333332,
+   "lines": [
+    {
+     "text": "Two in the afternoon. Forty-four degrees. In the distance: old roofs. A ghost town.",
+     "start": 80.73433333333331,
+     "dur": 6.182833333333333
+    },
+    {
+     "text": "The rule is: stay with your car. It's much easier to find than a person. Unless real shelter is close, and you can see it.",
+     "start": 87.46716666666664,
+     "dur": 8.190208333333333
+    },
+    {
+     "text": "Stay with the jeep, or walk to the town? What would you do?",
+     "start": 96.20737499999997,
+     "dur": 3.8314583333333334
+    },
+    {
+     "text": "Rook waits in the jeep's shade until sunset. He leaves a note on the seat, and a big arrow of rocks pointing to the town.",
+     "start": 100.9888333333333,
+     "dur": 8.35
+    },
+    {
+     "text": "Then he walks, in the cool evening. Two bottles of water, four cereal bars, a knife, a lighter, a first aid kit. And from the jeep: a rope, a cup, and a plastic tarp.",
+     "start": 109.8888333333333,
+     "dur": 12.308375
+    }
+   ],
+   "tips": [
+    [
+     1,
+     "STAY WITH YOUR CAR, UNLESS SHELTER IS CLOSE."
+    ]
+   ],
+   "steps": [],
+   "end": 123.24720833333329
+  },
+  {
+   "id": "well",
+   "card": "DAY 2",
+   "d0": 2,
+   "d1": 2,
+   "start": 123.24720833333329,
+   "lines": [
+    {
+     "text": "Day two. Copperbell. A mining town, empty for a hundred years. A saloon, a church with a bell, a dry water tower. And in the square, an old well.",
+     "start": 125.6472083333333,
+     "dur": 10.925625
+    },
+    {
+     "text": "Rook drops a stone. Two seconds later... a splash. There is water down there.",
+     "start": 137.12283333333332,
+     "dur": 5.508375
+    },
+    {
+     "text": "He ties the rope to an old bucket. The water comes up brown. Old wells can be full of germs.",
+     "start": 143.18120833333333,
+     "dur": 6.5023333333333335
+    },
+    {
+     "text": "He lets it stand, until the mud sinks. He pours it through his shirt, to catch the dirt. Then he boils it in an old iron pot. One full minute. A cloth takes out dirt. Only boiling kills germs.",
+     "start": 150.23354166666667,
+     "dur": 13.996833333333333
+    },
+    {
+     "text": "Then he ties a knot in the rope, right at the water line. Is the water going down?",
+     "start": 164.78037500000002,
+     "dur": 5.688958333333333
+    },
+    {
+     "text": "Pebble has decided that the desert is the biggest litter box in the world.",
+     "start": 171.41933333333336,
+     "dur": 5.014375
+    }
+   ],
+   "tips": [],
+   "steps": [
+    [
+     3,
+     3,
+     "SAFE WELL WATER",
+     [
+      "LET IT STAND: MUD SINKS",
+      "POUR IT THROUGH A CLOTH",
+      "BOIL IT ONE FULL MINUTE",
+      "CLOTH = DIRT. BOILING = GERMS"
+     ]
+    ]
+   ],
+   "end": 177.48370833333337
+  },
+  {
+   "id": "heat",
+   "card": "DAY 3",
+   "d0": 3,
+   "d1": 3,
+   "start": 177.48370833333337,
+   "lines": [
+    {
+     "text": "Day three. Rook has a plan. Eighty kilometres to the road. Maybe two days, walking fast.",
+     "start": 179.88370833333337,
+     "dur": 6.741375
+    },
+    {
+     "text": "He leaves at ten. By noon, he feels the ground burning through his shoes. No shade. Anywhere.",
+     "start": 187.1750833333334,
+     "dur": 6.681916666666667
+    },
+    {
+     "text": "His head is pounding. He feels dizzy and sick, pale and wet. That's heat exhaustion. Keep going, and it can turn into heat stroke. And heat stroke kills.",
+     "start": 194.40700000000007,
+     "dur": 10.712541666666667
+    },
+    {
+     "text": "Rook turns back. In the shadow of a rock, he lays a wet scarf on his neck, and takes small sips. He waits there until sunset.",
+     "start": 205.66954166666676,
+     "dur": 9.06825
+    },
+    {
+     "text": "In the desert, you work at dawn and dusk, and rest at noon. And the strange part: don't save your water. Save your sweat.",
+     "start": 215.28779166666678,
+     "dur": 8.362916666666667
+    },
+    {
+     "text": "A walker here needs more than four litres a day. Rook can carry two. Walking out is impossible.",
+     "start": 224.20070833333347,
+     "dur": 6.696375
+    }
+   ],
+   "tips": [
+    [
+     4,
+     "HEAT: REST AT NOON. SAVE SWEAT, NOT WATER."
+    ]
+   ],
+   "steps": [
+    [
+     3,
+     3,
+     "HEAT EXHAUSTION",
+     [
+      "STOP. GET INTO SHADE",
+      "WET CLOTH ON NECK AND HEAD",
+      "SMALL SIPS OF WATER",
+      "WAIT FOR THE EVENING"
+     ]
+    ]
+   ],
+   "end": 231.94708333333347
+  },
+  {
+   "id": "boots",
+   "card": "DAY 4",
+   "d0": 4,
+   "d1": 4,
+   "start": 231.94708333333347,
+   "lines": [
+    {
+     "text": "Day four. Rook reaches for his boot. And Pebble hisses. Her fur stands up.",
+     "start": 234.34708333333347,
+     "dur": 5.39675
+    },
+    {
+     "text": "Rook turns the boot over and shakes it. Out drops a scorpion.",
+     "start": 240.29383333333348,
+     "dur": 4.559583333333333
+    },
+    {
+     "text": "Scorpions love dark, warm places. Like shoes. Shake out your shoes and clothes every morning.",
+     "start": 245.40341666666683,
+     "dur": 6.889
+    },
+    {
+     "text": "Pebble gets an extra bite of cereal bar. She earned it.",
+     "start": 252.84241666666685,
+     "dur": 3.6740416666666667
+    }
+   ],
+   "tips": [
+    [
+     2,
+     "SHAKE OUT YOUR SHOES EVERY MORNING."
+    ]
+   ],
+   "steps": [],
+   "end": 257.5664583333335
+  },
+  {
+   "id": "saloon",
+   "card": "DAY 5",
+   "d0": 5,
+   "d1": 5,
+   "start": 257.5664583333335,
+   "lines": [
+    {
+     "text": "Day five. A real camp. Outside town there's a dry riverbed. Soft, flat sand. Perfect. Or so it seems.",
+     "start": 259.9664583333335,
+     "dur": 8.683375
+    },
+    {
+     "text": "A storm far away can send a wall of water down a dry riverbed in minutes. Even under a blue sky.",
+     "start": 269.1998333333335,
+     "dur": 7.4074583333333335
+    },
+    {
+     "text": "So he chooses the old saloon. Thick stone walls keep the heat out by day, and in at night. He checks every corner for snakes and scorpions.",
+     "start": 277.1572916666669,
+     "dur": 9.541208333333334
+    },
+    {
+     "text": "Desert nights are cold. He sleeps on old curtains, off the cold floor. Pebble sleeps on Rook.",
+     "start": 287.2485000000002,
+     "dur": 6.85075
+    }
+   ],
+   "tips": [
+    [
+     1,
+     "NEVER CAMP IN A DRY RIVERBED."
+    ]
+   ],
+   "steps": [],
+   "end": 295.1492500000002
+  },
+  {
+   "id": "cache",
+   "card": "DAY 6",
+   "d0": 6,
+   "d1": 6,
+   "start": 295.1492500000002,
+   "lines": [
+    {
+     "text": "Day six. Behind the church: a new metal box. Not a speck of rust. Someone put it here. Recently.",
+     "start": 297.5492500000002,
+     "dur": 7.328791666666667
+    },
+    {
+     "text": "Inside: six energy bars, a box of matches, a small mirror, and a note. Dated day six. In the handwriting he knows.",
+     "start": 305.4280416666669,
+     "dur": 9.046541666666666
+    },
+    {
+     "text": "It says: Water is gold. Don't waste a drop.",
+     "start": 315.02458333333357,
+     "dur": 3.4235
+    },
+    {
+     "text": "So the writer was here. Rook looks around. Nobody. Only the church bell, swinging in the wind.",
+     "start": 318.99808333333357,
+     "dur": 6.6262083333333335
+    }
+   ],
+   "tips": [],
+   "steps": [],
+   "end": 326.67429166666693
+  },
+  {
+   "id": "still",
+   "card": "DAY 7",
+   "d0": 7,
+   "d1": 8,
+   "start": 326.67429166666693,
+   "lines": [
+    {
+     "text": "Day seven. The knot is now a hand above the water. Rook does the math: if it keeps dropping, the well is dry by day fifty. He needs a second source.",
+     "start": 329.0742916666669,
+     "dur": 10.897541666666667
+    },
+    {
+     "text": "A solar still. He digs a hole, as deep as his arm. His cup in the middle. Around it, chopped green leaves.",
+     "start": 340.5218333333336,
+     "dur": 7.623
+    },
+    {
+     "text": "The tarp goes on top, edges sealed with sand, a small stone above the cup. The sun pulls water out of the ground and the leaves. It runs down the plastic, into the cup.",
+     "start": 348.6948333333336,
+     "dur": 12.248166666666666
+    },
+    {
+     "text": "Day eight. Rook lifts the tarp. The cup holds... a few sips. That's all.",
+     "start": 361.4930000000003,
+     "dur": 4.974625
+    },
+    {
+     "text": "A solar still makes very little water. Often less than half a litre a day. And digging costs sweat. Worth it? What do you think?",
+     "start": 367.0176250000003,
+     "dur": 9.07425
+    }
+   ],
+   "tips": [
+    [
+     4,
+     "A SOLAR STILL GIVES ONLY A FEW SIPS."
+    ]
+   ],
+   "steps": [
+    [
+     1,
+     2,
+     "SOLAR STILL",
+     [
+      "DIG A HOLE, ARM DEEP",
+      "CUP IN THE MIDDLE",
+      "GREEN LEAVES AROUND IT",
+      "PLASTIC ON TOP, EDGES SEALED",
+      "SMALL STONE ABOVE THE CUP"
+     ]
+    ]
+   ],
+   "end": 377.5418750000003
+  },
+  {
+   "id": "cactus",
+   "card": "DAY 9",
+   "d0": 9,
+   "d1": 14,
+   "start": 377.5418750000003,
+   "lines": [
+    {
+     "text": "Day nine. The cereal bars are gone. Rook rations the energy bars. Half a bar a day.",
+     "start": 379.94187500000027,
+     "dur": 6.458875
+    },
+    {
+     "text": "But the desert has food, if you know what you're looking at. Prickly pear cactus. The red fruits are sweet, and safe.",
+     "start": 386.95075000000026,
+     "dur": 7.500708333333334
+    },
+    {
+     "text": "But they're covered in spines as thin as hair. So Rook picks them with two sticks, rolls them through the fire to burn the spines off, and peels them.",
+     "start": 395.0014583333336,
+     "dur": 9.6015
+    },
+    {
+     "text": "Mesquite trees have long, dry pods. He picks them from the tree, not the ground, and grinds them into a sweet flour.",
+     "start": 405.1529583333336,
+     "dur": 8.230458333333333
+    },
+    {
+     "text": "Only eat plants you know one hundred percent. One mistake can make you very sick.",
+     "start": 413.9334166666669,
+     "dur": 5.762625
+    },
+    {
+     "text": "By day fourteen, his fingers are red and sticky. Pebble refuses cactus. Pebble catches her own lizards.",
+     "start": 420.24604166666694,
+     "dur": 7.3914583333333335
+    }
+   ],
+   "tips": [
+    [
+     4,
+     "ONLY EAT PLANTS YOU KNOW 100%."
+    ]
+   ],
+   "steps": [
+    [
+     2,
+     3,
+     "DESERT FOOD",
+     [
+      "PICK WITH TWO STICKS",
+      "ROLL THROUGH THE FIRE: SPINES BURN",
+      "PEEL, EAT THE INSIDE",
+      "MESQUITE PODS: FROM THE TREE",
+      "GRIND INTO FLOUR"
+     ]
+    ]
+   ],
+   "end": 428.6875000000003
+  },
+  {
+   "id": "routine",
+   "card": "DAY 15",
+   "d0": 15,
+   "d1": 19,
+   "start": 428.6875000000003,
+   "lines": [
+    {
+     "text": "Then a routine. Every dawn: water, boiling, and the knot.",
+     "start": 431.08750000000026,
+     "dur": 4.109375
+    },
+    {
+     "text": "Every evening, a signal fire on the square, far from the wooden houses. Fire at night. Smoke by day.",
+     "start": 435.7468750000003,
+     "dur": 7.395416666666667
+    },
+    {
+     "text": "Day fifteen. Day seventeen. Day nineteen. Every week, the water drops by one hand.",
+     "start": 443.69229166666696,
+     "dur": 6.340791666666667
+    },
+    {
+     "text": "Every knot is a week gone. Day fifty is coming.",
+     "start": 450.58308333333366,
+     "dur": 3.486
+    }
+   ],
+   "tips": [
+    [
+     2,
+     "SIGNAL: FIRE BY NIGHT, SMOKE BY DAY."
+    ]
+   ],
+   "steps": [],
+   "end": 455.11908333333366
+  },
+  {
+   "id": "flash",
+   "card": null,
+   "d0": 19,
+   "d1": 19,
+   "start": 455.11908333333366,
+   "lines": [
+    {
+     "text": "That evening, far away on top of the mesa, a light. It flashes once... and again.",
+     "start": 455.7190833333337,
+     "dur": 5.800208333333333
+    },
+    {
+     "text": "A mirror, catching the last sunlight. Every evening, at the same minute.",
+     "start": 462.069291666667,
+     "dur": 4.63525
+    },
+    {
+     "text": "Rook smiles. In the subway, he followed the lights. On the island too. Now the writer is showing the way again.",
+     "start": 467.254541666667,
+     "dur": 7.694958333333333
+    },
+    {
+     "text": "Follow the light tomorrow... or wait, like the note said? What would you do?",
+     "start": 475.49950000000035,
+     "dur": 4.654041666666667
+    }
+   ],
+   "tips": [],
+   "steps": [],
+   "end": 481.603541666667
+  },
+  {
+   "id": "try2",
+   "card": "DAY 20",
+   "d0": 20,
+   "d1": 20,
+   "start": 481.603541666667,
+   "lines": [
+    {
+     "text": "Day twenty. Rook can't wait. At nine, he walks towards the mesa. Eight kilometres. How hard can it be?",
+     "start": 484.003541666667,
+     "dur": 7.572208333333333
+    },
+    {
+     "text": "But in the desert, distance lies. The mesa never gets closer. By eleven, the dizziness is back.",
+     "start": 492.5257500000003,
+     "dur": 6.743333333333333
+    },
+    {
+     "text": "The mesa disappears behind a hill. He follows his own footprints back to town. The same mistake. Twice.",
+     "start": 499.81908333333365,
+     "dur": 7.4366666666666665
+    },
+    {
+     "text": "This time, he learns. When the light flashes that evening, he lays a line of stones pointing straight at it. Stones still show the way at night.",
+     "start": 507.80575000000033,
+     "dur": 9.813208333333334
+    },
+    {
+     "text": "And he makes a promise. The note said wait. So he will wait.",
+     "start": 518.1689583333336,
+     "dur": 3.958833333333333
+    }
+   ],
+   "tips": [
+    [
+     3,
+     "MARK THE WAY WITH STONES. WALK AT NIGHT."
+    ]
+   ],
+   "steps": [],
+   "end": 523.177791666667
+  },
+  {
+   "id": "thief",
+   "card": "DAY 21",
+   "d0": 21,
+   "d1": 23,
+   "start": 523.177791666667,
+   "lines": [
+    {
+     "text": "Day twenty-one. Rook's spoon is gone. Day twenty-two: a sock. Day twenty-three: the cap of his lighter.",
+     "start": 525.5777916666669,
+     "dur": 7.582416666666667
+    },
+    {
+     "text": "Nobody comes into the saloon. Or does someone? Is the writer watching him?",
+     "start": 533.7102083333335,
+     "dur": 5.128833333333334
+    },
+    {
+     "text": "That night, he hears soft steps on the floor. He turns around. Nothing. From now on, he sleeps with his knife in his pocket.",
+     "start": 539.7890416666669,
+     "dur": 8.331333333333333
+    }
+   ],
+   "tips": [],
+   "steps": [],
+   "end": 549.1703750000001
+  },
+  {
+   "id": "smaller",
+   "card": "DAY 24",
+   "d0": 24,
+   "d1": 28,
+   "start": 549.1703750000001,
+   "lines": [
+    {
+     "text": "Day twenty-four. A new box behind the church. But this time, only three bars. And no note.",
+     "start": 551.5703750000001,
+     "dur": 6.788
+    },
+    {
+     "text": "Next to it, footprints in the sand. One foot steps normally. The other one drags.",
+     "start": 558.9083750000001,
+     "dur": 5.83725
+    },
+    {
+     "text": "Day twenty-eight. Another box. One single bar. And a note, in shaky letters: Keep the fire going.",
+     "start": 565.2956250000001,
+     "dur": 7.3300833333333335
+    },
+    {
+     "text": "After that, the boxes stop.",
+     "start": 573.1757083333333,
+     "dur": 1.9235416666666667
+    }
+   ],
+   "tips": [],
+   "steps": [],
+   "end": 576.1492499999999
+  },
+  {
+   "id": "countdown",
+   "card": "DAY 30",
+   "d0": 29,
+   "d1": 43,
+   "start": 576.1492499999999,
+   "lines": [
+    {
+     "text": "Day thirty. Day thirty-five. Day forty. No more boxes. Just cactus fruit, mesquite flour, and the last half bar.",
+     "start": 578.5492499999999,
+     "dur": 8.72875
+    },
+    {
+     "text": "He gets thinner. And every morning, the knot is higher above the water.",
+     "start": 587.8279999999999,
+     "dur": 4.414208333333334
+    },
+    {
+     "text": "Day thirty-eight. He climbs the church tower to look for the writer. On the top step: a rattlesnake.",
+     "start": 592.7922083333332,
+     "dur": 6.981583333333333
+    },
+    {
+     "text": "Rook doesn't run, and doesn't hit it. He steps back, slowly. Most bites happen when people try to kill or catch a snake.",
+     "start": 600.3237916666665,
+     "dur": 8.334375
+    },
+    {
+     "text": "And every evening, the light keeps flashing. But since day thirty, the flashes look different. Rook doesn't notice. Did you?",
+     "start": 609.2081666666664,
+     "dur": 8.05
+    }
+   ],
+   "tips": [
+    [
+     3,
+     "SNAKE? BACK AWAY SLOWLY."
+    ]
+   ],
+   "steps": [],
+   "end": 618.7081666666664
+  },
+  {
+   "id": "sos",
+   "card": "DAY 44",
+   "d0": 44,
+   "d1": 44,
+   "start": 618.7081666666664,
+   "lines": [
+    {
+     "text": "Day forty-four. The bucket comes up half empty. The well is almost dry.",
+     "start": 621.1081666666664,
+     "dur": 5.3380833333333335
+    },
+    {
+     "text": "He can't wait any longer. Tomorrow night, he will walk to the mesa. Note or no note.",
+     "start": 626.9962499999997,
+     "dur": 5.876833333333333
+    },
+    {
+     "text": "At sunset, he sits by his stones and watches the mesa. And for the first time, he counts.",
+     "start": 633.423083333333,
+     "dur": 6.50975
+    },
+    {
+     "text": "Three short. Three long. Three short.",
+     "start": 640.482833333333,
+     "dur": 2.7255416666666665
+    },
+    {
+     "text": "S. O. S.",
+     "start": 643.7583749999997,
+     "dur": 1.4359166666666667
+    },
+    {
+     "text": "The writer isn't showing the way. The writer is calling for help. For two weeks, the light has been screaming. And Rook didn't see it.",
+     "start": 645.7442916666663,
+     "dur": 8.266
+    }
+   ],
+   "tips": [
+    [
+     3,
+     "SOS: 3 SHORT, 3 LONG, 3 SHORT."
+    ]
+   ],
+   "steps": [],
+   "end": 655.0602916666662
+  },
+  {
+   "id": "storm",
+   "card": "DAY 45",
+   "d0": 45,
+   "d1": 45,
+   "start": 655.0602916666662,
+   "lines": [
+    {
+     "text": "Day forty-five. Rook is ready. Two bottles of boiled water. Cactus fruit. The first aid kit. The mirror.",
+     "start": 657.4602916666662,
+     "dur": 8.093708333333334
+    },
+    {
+     "text": "And then the sky in the south turns brown. The dust storm.",
+     "start": 666.1039999999995,
+     "dur": 4.086916666666666
+    },
+    {
+     "text": "Under the saloon floor, with Pebble. Wet scarf over his mouth. Eyes shut. Never walk in a dust storm. You can't see, and you can't breathe.",
+     "start": 670.7409166666661,
+     "dur": 9.911125
+    },
+    {
+     "text": "In the dark, his hand touches something soft. His sock. And his spoon. And the cap of his lighter.",
+     "start": 681.202041666666,
+     "dur": 6.8522083333333335
+    },
+    {
+     "text": "Pebble's secret treasure. The thief was never the writer.",
+     "start": 688.6042499999993,
+     "dur": 3.6630833333333332
+    },
+    {
+     "text": "Two hours later, the storm is gone. Rook doesn't wait a minute.",
+     "start": 692.8173333333326,
+     "dur": 4.362833333333334
+    }
+   ],
+   "tips": [
+    [
+     2,
+     "DUST STORM: COVER MOUTH, SHUT EYES, STAY PUT."
+    ]
+   ],
+   "steps": [],
+   "end": 698.2301666666659
+  },
+  {
+   "id": "trek",
+   "card": null,
+   "d0": 45,
+   "d1": 46,
+   "start": 698.2301666666659,
+   "lines": [
+    {
+     "text": "That night, Rook follows his stones into the dark. Above him, more stars than he's ever seen.",
+     "start": 698.830166666666,
+     "dur": 6.268458333333333
+    },
+    {
+     "text": "When the stones end, he finds the Big Dipper, and follows its two front stars to the North Star. The mesa is just to the right.",
+     "start": 705.6486249999992,
+     "dur": 8.66425
+    },
+    {
+     "text": "At four in the morning, at the top of the mesa: an old mine. Inside, on the ground, someone in a long coat and a wide hat, a scarf over the face. Next to an empty bottle.",
+     "start": 714.8628749999992,
+     "dur": 12.167583333333333
+    },
+    {
+     "text": "The writer. Finally.",
+     "start": 727.5804583333326,
+     "dur": 1.5647916666666666
+    }
+   ],
+   "tips": [],
+   "steps": [
+    [
+     1,
+     1,
+     "FIND NORTH AT NIGHT",
+     [
+      "FIND THE BIG DIPPER",
+      "TAKE ITS TWO FRONT STARS",
+      "GO UP FIVE TIMES THAT GAP",
+      "THAT BRIGHT STAR = NORTH"
+     ]
+    ]
+   ],
+   "end": 730.1952499999992
+  },
+  {
+   "id": "splint",
+   "card": "DAY 46",
+   "d0": 46,
+   "d1": 46,
+   "start": 730.1952499999992,
+   "lines": [
+    {
+     "text": "The writer is alive. Weak, dried out, and one ankle is badly swollen. Maybe broken.",
+     "start": 732.5952499999992,
+     "dur": 6.538583333333333
+    },
+    {
+     "text": "First, water. Small sips. Not the whole bottle at once.",
+     "start": 739.6838333333325,
+     "dur": 4.026708333333334
+    },
+    {
+     "text": "Then the splint. He doesn't straighten the ankle. He pads it with the socks Pebble stole. Two boards from the mine, one on each side, from knee to past the foot. Tied above and below the ankle. Firm, not too tight.",
+     "start": 744.2605416666657,
+     "dur": 14.714375
+    },
+    {
+     "text": "Then he checks the toes. Warm? Pink? Can the writer feel them? Yes. Good.",
+     "start": 759.5249166666657,
+     "dur": 5.316375
+    },
+    {
+     "text": "The writer whispers just four words. Plane. Every third day.",
+     "start": 765.3912916666657,
+     "dur": 4.5275
+    }
+   ],
+   "tips": [],
+   "steps": [
+    [
+     2,
+     3,
+     "SPLINT AN ANKLE",
+     [
+      "DON'T STRAIGHTEN IT",
+      "PAD IT: SOCKS OR CLOTH",
+      "TWO BOARDS: KNEE TO PAST THE FOOT",
+      "TIE ABOVE AND BELOW. NOT TOO TIGHT",
+      "CHECK THE TOES: WARM? PINK?"
+     ]
+    ]
+   ],
+   "end": 770.9687916666657
+  },
+  {
+   "id": "mirror",
+   "card": "DAY 48",
+   "d0": 47,
+   "d1": 59,
+   "start": 770.9687916666657,
+   "lines": [
+    {
+     "text": "So they wait at the mine. There's an old rain tank inside. Rook boils the water. And every third day at noon, he waits on the edge of the mesa with the mirror.",
+     "start": 773.3687916666656,
+     "dur": 10.926875
+    },
+    {
+     "text": "Day forty-eight. A plane. Rook flashes. But the sun is behind him, and the light goes nowhere. The plane flies on.",
+     "start": 784.8456666666656,
+     "dur": 8.563666666666666
+    },
+    {
+     "text": "He learns. Mirror just under his eye. Other arm out, two fingers in a V around the plane. He tilts the mirror until the light spot is on his fingers. Then he wiggles it.",
+     "start": 793.9593333333322,
+     "dur": 11.403625
+    },
+    {
+     "text": "Day fifty-one. Clouds. Day fifty-four. Too far. Day fifty-seven. Nothing. A mirror flash can be seen more than ten kilometres away. But only if someone is looking.",
+     "start": 805.9129583333322,
+     "dur": 12.2495
+    }
+   ],
+   "tips": [],
+   "steps": [
+    [
+     2,
+     2,
+     "SIGNAL MIRROR",
+     [
+      "MIRROR JUST UNDER YOUR EYE",
+      "V WITH TWO FINGERS AROUND THE PLANE",
+      "LIGHT SPOT ON YOUR FINGERS",
+      "WIGGLE IT: FLASH, FLASH"
+     ]
+    ]
+   ],
+   "end": 819.2124583333322
+  },
+  {
+   "id": "rescue",
+   "card": "DAY 60",
+   "d0": 60,
+   "d1": 60,
+   "start": 819.2124583333322,
+   "lines": [
+    {
+     "text": "Day sixty. Noon. The plane. Rook aims. Flash. Flash. Flash.",
+     "start": 821.6124583333321,
+     "dur": 4.847375
+    },
+    {
+     "text": "The plane turns. It flies low over the mesa, and rocks its wings. Left. Right. That means: we see you.",
+     "start": 827.0098333333322,
+     "dur": 7.785333333333333
+    },
+    {
+     "text": "Two hours later, a helicopter lands on the mesa. Pebble is not happy about the helicopter.",
+     "start": 835.3451666666655,
+     "dur": 6.272083333333334
+    },
+    {
+     "text": "As they lift the writer in, the writer presses an old notebook into Rook's hand. Hollow Street. The frozen mall. The lighthouse. And many more pages.",
+     "start": 842.1672499999987,
+     "dur": 10.341625
+    },
+    {
+     "text": "On the first page, it says: I didn't bring you here to survive. I brought you here to find the others.",
+     "start": 853.0588749999987,
+     "dur": 6.3825
+    }
+   ],
+   "tips": [
+    [
+     1,
+     "PLANE ROCKS ITS WINGS = WE SEE YOU."
+    ]
+   ],
+   "steps": [],
+   "end": 860.4913749999987
+  },
+  {
+   "id": "tease",
+   "card": null,
+   "d0": 60,
+   "d1": 60,
+   "start": 860.4913749999987,
+   "lines": [
+    {
+     "text": "Rook survived sixty days in a ghost town, with a well, a tarp, a mirror... and a cat with a secret treasure.",
+     "start": 861.0913749999987,
+     "dur": 7.731458333333333
+    },
+    {
+     "text": "Tell someone your route. Save sweat, not water. Never camp in a dry riverbed. Shake out your shoes. And always count the flashes.",
+     "start": 869.372833333332,
+     "dur": 9.136375
+    },
+    {
+     "text": "Who are the others? And which tip would have saved YOU? Tell me in the comments. And subscribe, to survive with Rook.",
+     "start": 879.059208333332,
+     "dur": 7.207416666666667
+    }
+   ],
+   "tips": [],
+   "steps": [],
+   "end": 887.3166249999986
+  }
+ ]
+}
