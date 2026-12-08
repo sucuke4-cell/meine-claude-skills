@@ -40,3 +40,9 @@ A whispered single word ("Eight.", "Nine.") was heard as "Thanks" / nothing, eve
 
 ## 2026-12-06: no synthetic noise in voices (user: "the voice makes weird noises" in scare1)
 voice_fx no longer adds breath noise (whisper), a 9 Hz amplitude tremble (scared) or air hiss (sad/tired/mysterious). Those sounded like static and robot warble. Use `hushed` (= `whisper` now: slower, quieter, darker, less chest) and `scared` (a little faster and higher, no wobble). Show fear with short lines and pauses in the script instead. The old effects stay as `old_whisper` / `old_scared` and should not be used. Kid voices: keep the pitch shift moderate (rs 1000/1150 ≈ +2.4 st); 1000/1250 made Jonah sound sped-up and thin.
+
+## VOICE LOCK for characters (scare1b, user 2026-12-08: "beim Opa hat sich die Stimme jedes Mal geändert")
+Cause: per-line emotions shifted Grandpa's pitch (mysterious −1.5 st, happy +1 st) and the `hushed` thin filter removed his chest → three different men.
+- `perform(s, sr, emo)` now has `same_voice=True` by default: pitch shift capped at ±0.3 st, no `thin`, dark/bright ≤ 0.15. Emotion comes from tempo, loudness, pauses and the WORDS. Use `same_voice=False` only for a deliberate change (possession, a voice behind glass, a transformed character) and say so in the plan.
+- One Kokoro voice + one speed + one pitch per character for the whole episode (and the series: character-bible). Never pick a different base voice for "the scared version".
+- Backup check after make_vo.py: `python3 shared/character_voice_check.py episodes/EP` (pitch per line within 3 st and brightness within 25 % of that character's median).

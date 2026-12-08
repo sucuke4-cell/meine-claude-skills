@@ -47,3 +47,12 @@ Turning heads, something closer each time, a knock from inside, a familiar voice
 ## 9. Voices in horror
 - No synthetic whisper noise, tremble or breath hiss (sounded like "weird noises" to the user). Fear = slower, shorter lines, pauses, and the clean `hushed` / `scared` modes in voice_fx (see voice-emotion).
 - Leave space around lines: horror narration is slower than comedy (narrator speed 0.9–0.95, gaps 0.5–1.2 s).
+
+## 10. Lessons scare1b (user feedback 2026-12-08) — clarity and "what happens next?"
+The user had to watch scare1b several times to understand it, and felt no tension: "nothing made me wonder what happens next". Wind ran under the whole video and Grandpa's voice changed every line.
+- **Understand on the first watch.** Show the rule's consequence on screen early (`rule_shown`, by ~30 s): we SEE what happens to someone who counts. Do not hide the core logic in one whispered line. Write `retell` (≤ 3 plain sentences a first-time viewer could say); if it needs "wait, so…", the plot is too hidden.
+- **The viewer must always be guessing.** Every beat ends on one open question (`question`) and pays an earlier one off (`answered_in`). Classic engines: a countdown the viewer can count along with; the viewer knows the danger before the hero (`anticipation`, Hitchcock's bomb); a choice where both options are bad; a rule that is about to be broken by accident.
+- **Build it like a short film:** act 1 setup ≤ 30 % (who, rule, cost, bond), act 2 rising complications where each answer opens a worse question, act 3 climax + twist + final image. Target ~90 s, up to 2 min when the story needs it.
+- **Escalate with information, not only with louder scares:** each act-2 beat should change what the viewer believes (new clue, a rule detail, a lie exposed).
+- Ambience beds only while their source is on screen — `mixdown.ambience_check()` fails a bed audible > 35 % of the runtime. Silence is the horror bed.
+- Character voices stay locked (voice-emotion → VOICE LOCK).

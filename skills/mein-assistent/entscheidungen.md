@@ -389,3 +389,9 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 - Länge 15 min statt geplant 11–12 min (nach Kürzung behalten, damit alle How-To-Schritte drin bleiben) – dem Nutzer mitteilen.
 - Kontrollbilder müssen vor dem Voll-Render „QA warnings 0“ zeigen (neue automatische Prüfung in render.cjs).
 - 2026-12-08: Nutzer: Wind-Geräusch nur, wenn wirklich Wind zu sehen ist – ein Wind-Teppich über das ganze Video stört. Regel für alle Videos: Atmo (Wind, Regen, Grillen, Feuer, Meer) nur, solange die Quelle sichtbar/genannt ist; ruhige Szenen ohne Teppich (sound-design + rook-2d-studio).
+
+## 2026-12-08 — Horror/Storys: verständlich, spannend, wie ein Kurzfilm (Feedback scare1b)
+- Storys bis 2 min erlaubt, Ziel meist ~1:30. Aufbau als Kurzfilm in 3 Akten.
+- Zuschauer muss die Story beim ERSTEN Schauen verstehen (Regel und ihre Folge sichtbar zeigen) und nach jedem Beat rätseln, was als Nächstes passiert (offene Frage pro Beat, wird später beantwortet).
+- Figuren behalten EINE Stimme (Voice Lock); Emotion nur über Tempo, Lautstärke, Pausen.
+- Atmo (Wind usw.) nur, wo die Quelle zu sehen ist — jetzt automatisch geprüft.

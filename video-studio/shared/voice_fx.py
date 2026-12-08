@@ -35,8 +35,18 @@ EMO = {
 def _bp(x, sr, lo, hi): return sosfilt(butter(2, [lo, hi], 'band', fs=sr, output='sos'), x)
 def _env(x, sr, ms=12):
     n = max(1, int(sr * ms / 1000)); k = np.ones(n) / n; return np.convolve(np.abs(x), k, 'same')
-def perform(s, sr, emo='neutral', seed=7):
-    e = EMO.get(emo or 'neutral', EMO['neutral']); rng = np.random.default_rng(seed); s = s.astype(np.float64)
+# 2026-12-08 (scare1b, user: "Opas Stimme hat sich jedes Mal geändert"): mysterious −1.5 st, happy +1 st, hushed thin/dark
+# made ONE character sound like three people. same_voice=True (default) = VOICE LOCK: pitch shift max ±0.3 st, no 'thin',
+# dark/bright max 0.15. Emotion then comes from tempo, loudness and pauses — the person stays recognisable.
+# Check every episode with: python3 shared/character_voice_check.py episodes/EP (backup check; the lock is the real fix).
+VOICE_LOCK = dict(pitch=0.3, tone=0.15)
+def perform(s, sr, emo='neutral', seed=7, same_voice=True):
+    e = dict(EMO.get(emo or 'neutral', EMO['neutral'])); rng = np.random.default_rng(seed); s = s.astype(np.float64)
+    if same_voice:
+        if e.get('pitch'): e['pitch'] = max(-VOICE_LOCK['pitch'], min(VOICE_LOCK['pitch'], e['pitch']))
+        e.pop('thin', None)
+        for k in ('dark', 'bright'):
+            if e.get(k): e[k] = min(e[k], VOICE_LOCK['tone'])
     if e.get('pitch'):  # resample: up = higher + shorter; the tempo shift is small at ±1.5 st and fits the emotion
         r = 2 ** (e['pitch'] / 12); a, b = 1000, int(round(1000 * r)); s = resample_poly(s, a, b)
     if e.get('whisper'):

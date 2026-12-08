@@ -64,3 +64,11 @@ Next to STORY.json write TREATMENT.md (skill **film-director**: three candidate 
 - Too many names/places: ≤ 3 named characters, ≤ 3 locations.
 
 Sources: thelittlehouseofhorrors.com short-form scare guide; screenweaver.ai short film for TikTok/Shorts; dabblewriter suspense in horror; crimereads (Christopher Golden on dread); sudowrite horror guide; Writer's Digest (King suspense: hint, callback, payoff); Kenn Adams' story spine (NPR 2026); rule of three (nofilmschool, Wikipedia); Hitchcock/Truffaut bomb theory.
+
+## Clarity + curiosity (user feedback on scare1b, 2026-12-08) — checked by story_plan_check
+- `retell`: ≤ 3 sentences, how a first-time viewer would retell it. Must be possible after ONE watch.
+- `rule_shown`: beat index where the world rule's consequence is SHOWN (Shorts: by ~30 s).
+- every beat except the last: `question` (what the viewer now wonders) + `answered_in` (later beat that answers it; max one stays open for the ending). ≥ 3 different questions.
+- every beat: `act` 1/2/3 — short-film structure; act 1 ≤ 30 % of the runtime, act 3 ≥ 15 %.
+- horror also needs `anticipation` (what the viewer knows/fears before the hero).
+- Length: Shorts 45–125 s, target ~90 s (user: up to 2 min, usually 1:30).
