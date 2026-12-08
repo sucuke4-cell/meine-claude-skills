@@ -306,8 +306,8 @@ SC.countdown={shots:[C_(1.2,420,440),C_(1.5,WELLX,430,true),C_(1.2,640,420,true)
   else if(li===1){townSet(lt,'day',{tumble:false});rook(WELLX+120,BY+20,S,{t:lt,expr:'sad',look:-4,blink:blinkAt(lt,1)});scarf(WELLX+120,BY+20,S)}
   else if(li<=3){towerSet(lt);const back=li===3?pk(ltl,0.5,dur('countdown',3)-0.5):0;snake(800,BY+10,lt,1.1,1);
    rook(600-back*120,BY,S,{t:lt,expr:li===2&&ltl<1.5?'calm':'scared',look:4,blink:blinkAt(lt,2)});scarf(600-back*120,BY,S)}
-  else{townSet(lt,'dusk',{flash:1,sos:1});fire(980,BY+20,lt,1.0);rook(860,BY+20,S,{t:lt,expr:'sad',look:-5,blink:blinkAt(lt,3)});scarf(860,BY+20,S)}
-  lighting(li===4?0.62:1.0,li===4?[{x:980,y:520,r:420,a:.7,col:'255,170,80'},{x:FLASH[0],y:FLASH[1],r:120,a:.8}]:[])},
+  else{townSet(lt,'dusk',{flash:1,sos:1});fire(720,BY+20,lt,1.0);rook(580,BY+20,S,{t:lt,expr:'sad',look:5,blink:blinkAt(lt,3)});scarf(580,BY+20,S)}
+  lighting(li===4?0.62:1.0,li===4?[{x:700,y:520,r:420,a:.7,col:'255,170,80'},{x:FLASH[0],y:FLASH[1],r:120,a:.8}]:[])},
  post(lt,li,ltl){if(li===0){const md=montageDay(ltl,dur('countdown',0),[30,35,40]);dayFlip(md.day,md.k,190)}if(li===2&&ltl>1.5)label('RATTLE!',1250,300,1,'#d6231c','#fff',46);
   if(li===4&&ltl>dur('countdown',4)-1.8)label('DID YOU NOTICE?',960,250,pk(ltl,dur('countdown',4)-1.8,dur('countdown',4)-1.5),'#ffd23f','#000',56)},
  hud:(li)=>H([30,38,38,38,43][li]||30,{dusk:li===4})};

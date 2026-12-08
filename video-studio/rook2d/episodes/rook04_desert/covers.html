@@ -1,0 +1,24 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body>
+<canvas id="c" width="1280" height="720" style="display:none"></canvas><canvas id="out" width="1920" height="1080"></canvas>
+<script src="../../shared/lib.js"></script><script src="../../shared/rigs2.js"></script>
+<script>const FPS=30,OUT=1.5,TAIL=2.0;</script>
+<script src="../../shared/engine.js"></script><script src="../../shared/life.js"></script><script src="bg.js"></script><script src="scenes.js"></script>
+<script>
+// TikTok covers 1080x1920: centre 608 px of the 16:9 frame scaled up. Text top (250-800 px), face BELOW the text, nothing in bottom 450 px / right 140 px.
+window.COVERS=[[1,['STRANDED','60 DAYS','GHOST TOWN'],['#fff','#FFD23F','#fff']],[2,['A LIGHT','FLASHES','EVERY NIGHT'],['#fff','#FFD23F','#fff']],[3,['A WALL','OF DUST','5 DAYS WATER'],['#fff','#FFD23F','#fff']]];
+function scene(n){O.setTransform(1,0,0,1,0,0);O.fillStyle='#1a0f08';O.fillRect(0,0,1920,1080);const lt=1.3;
+ if(n===1){CAM={z:1.0,cx:760,cy:290,sx:0,sy:0};W();townSet(lt,'day',{tumble:true});rook(760,BY,S,{t:lt,expr:'worried',look:-3});scarf(760,BY,S);cat(870,BY,S*0.85,{dir:-1,t:lt,sit:1,grump:true});lighting(1.0)}
+ if(n===2){CAM={z:1.0,cx:680,cy:290,sx:0,sy:0};W();townSet(lt,'dusk',{flash:1});mirrorFlash(FLASH[0],FLASH[1],1,0.9);rook(600,BY,S,{t:lt,expr:'surprised',look:4});scarf(600,BY,S);cat(500,BY,S*0.85,{dir:1,t:lt,sit:1});lighting(0.9)}
+ if(n===3){CAM={z:1.0,cx:760,cy:290,sx:0,sy:0};W();townSet(lt,'storm');dustWall(lt,0.72);rook(840,BY,S,{t:lt,expr:'scared',look:-5});scarf(840,BY,S,true);cat(950,BY,S*0.85,{dir:-1,t:lt,sit:1,grump:true});lighting(1.0);brownout(0.25)}
+}
+function cover(n,lines,cols){scene(n);
+ const c=document.createElement('canvas');c.width=1080;c.height=1920;const g=c.getContext('2d');
+ const cw=1080*1080/1920; g.drawImage(out,960-cw/2,0,cw,1080,0,0,1080,1920);
+ const gr=g.createLinearGradient(0,0,0,1000);gr.addColorStop(0,'rgba(25,12,5,.88)');gr.addColorStop(1,'rgba(25,12,5,0)');g.fillStyle=gr;g.fillRect(0,0,1080,950);
+ const T=(t,y,size,col)=>{g.font=`900 ${size}px "DejaVu Sans"`;g.textAlign='center';g.lineJoin='round';let s=size;while(g.measureText(t).width>900&&s>40){s-=4;g.font=`900 ${s}px "DejaVu Sans"`}g.lineWidth=s*0.17;g.strokeStyle='#000';g.strokeText(t,500,y);g.fillStyle=col;g.fillText(t,500,y)};
+ let y=380;lines.forEach((t,i)=>{T(t,y,[110,140,110][i]||100,cols[i]);y+=[135,150,135][i]||130});
+ g.fillStyle='#d6231c';g.fillRect(500-190,y-40,380,100);g.lineWidth=8;g.strokeStyle='#000';g.strokeRect(500-190,y-40,380,100);g.font='900 64px "DejaVu Sans"';g.fillStyle='#fff';g.textAlign='center';g.fillText(`PART ${n}/3`,500,y+33);
+ g.font='900 34px "DejaVu Sans"';g.fillStyle='rgba(255,255,255,.9)';g.fillText('60 DAYS · DESERT GHOST TOWN',500,260);
+ return c.toDataURL('image/jpeg',0.92)}
+init();
+</script></body></html>

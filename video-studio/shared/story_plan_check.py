@@ -3,6 +3,7 @@ Usage: python3 shared/story_plan_check.py episodes/<ep>
 Beat fields: t, dur, what, link (hook|but|therefore), tension 1-10, voice_s, silent_s, role
 roles: hook, cost, bond, normal, inciting, escalation, valley, climax, twist, ending
 Long format (Rook Survives, 6–18 min): add "format": "long" — beats are scenes; time limits scale with the runtime.
+A beat may carry extra roles: "also": ["clock"] (only when the scene really does that job on screen).
 Lesson scare1 (2026-12-06): 11 scenes in 56 s, no bond before the loss, no known cost, no silence → "no tension, too much at once"."""
 import json, os, sys
 
@@ -11,6 +12,13 @@ S = json.load(open(os.path.join(ep, 'STORY.json')))
 B = S.get('beats', [])
 LONG = S.get('format') == 'long'   # rook04 (2026-12-08): long survival episodes use the same story rules, scaled
 bad, warn = [], []
+class Roles(list):
+    """rook04 (2026-12-08): in a long episode one scene can carry two jobs (cold open = hook + clock,
+    SOS scene = reversal + reveal). A beat may list extra roles in "also": [...]; checks see all of them."""
+    def __contains__(self, r): return any(r in x for x in self)
+    def index(self, r): return next(i for i, x in enumerate(self) if r in x)
+    def count(self, r): return sum(1 for x in self if r in x)
+RO = lambda b: {b.get('role')} | set(b.get('also', []))
 def need(c, msg): (None if c else bad.append(msg))
 def soft(c, msg): (None if c else warn.append(msg))
 
@@ -41,9 +49,9 @@ if B:
     voice = sum(b.get('voice_s', 0) for b in B); silent = [b.get('silent_s', 0) for b in B]
     need(voice / total <= (0.85 if LONG else 0.6), f'voice fills {voice / total:.0%} of the runtime (max ' + ('85' if LONG else '60') + ' %) — let pictures and sound work')
     need(sum(1 for s in silent if s >= 1.5) >= 3, 'fewer than 3 held silent moments of ≥ 1.5 s')
-    roles = [b.get('role') for b in B]; idx = lambda r: roles.index(r) if r in roles else None
+    roles = Roles(RO(b) for b in B); idx = lambda r: roles.index(r) if r in roles else None
     c, bo, inc, tw = idx('cost'), idx('bond'), idx('inciting'), idx('twist') if 'twist' in roles else idx('climax')
-    st = next((i for i, r in enumerate(roles) if r in ('cost', 'stakes', 'clock', 'game')), None)
+    st = next((i for i, r in enumerate(roles) if r & {'cost', 'stakes', 'clock', 'game'}), None)
     need(st is not None and B[st]['t'] <= E(20), 'no stakes / cost / clock / game in the first ~18 s — the viewer must know what is at stake')
     (soft if str(S.get('genre')) in ('comedy', "['comedy']") else need)(bo is not None and inc is not None and bo < inc, 'the bond must be on screen BEFORE the inciting event')
     need(tw is not None and B[tw]['t'] >= total * 0.6, 'twist/climax not in the last 40 %')
@@ -59,8 +67,8 @@ if B:
 G = S.get('genre', []); G = [G] if isinstance(G, str) else G
 need(G and all(g in ('horror', 'comedy', 'heart', 'mystery', 'adventure', 'wonder') for g in G), 'genre missing/unknown (horror, comedy, heart, mystery, adventure, wonder — a list is fine, e.g. ["wonder", "heart"])')
 if B:
-    roles = [b.get('role') for b in B]; n = lambda r: roles.count(r)
-    late = lambda r: any(b.get('role') == r and b['t'] >= total * 0.6 for b in B)
+    roles = Roles(RO(b) for b in B); n = lambda r: roles.count(r)
+    late = lambda r: any(r in RO(b) and b['t'] >= total * 0.6 for b in B)
     if 'horror' in G:   # skill horror-dread
         c = idx('cost'); need(c is not None and B[c]['t'] <= E(18), 'horror: the cost of breaking the rule must be known in the first ~15 s (dread, bomb under the table)')
         need('valley' in roles, 'horror: needs a false-calm "valley" before the last scare')
@@ -79,7 +87,7 @@ if B:
     if 'adventure' in G:  # skill adventure-stakes
         need(str(S.get('stakes', '')).strip(), 'adventure: write the stakes in "stakes"')
         ck = idx('clock'); need(ck is not None and B[ck]['t'] <= (total * 0.3 if LONG else 20), 'adventure: a ticking clock (role "clock") by 20 s (long: first 30 %)')
-        tries = [b for b in B if b.get('role') == 'try']; need(len(tries) >= 2 and any(b.get('fails') for b in tries), 'adventure: ≥ 2 "try" beats, at least one fails')
+        tries = [b for b in B if 'try' in RO(b)]; need(len(tries) >= 2 and any(b.get('fails') for b in tries), 'adventure: ≥ 2 "try" beats, at least one fails')
         need('reversal' in roles, 'adventure: needs a "reversal" before the final push')
     if 'wonder' in G:   # skill wonder-whatif
         need(str(S.get('rule', '')).strip(), 'wonder: write the one rule in "rule"')

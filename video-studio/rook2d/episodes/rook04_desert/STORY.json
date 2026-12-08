@@ -1,0 +1,293 @@
+{
+ "genre": [
+  "adventure",
+  "mystery"
+ ],
+ "format": "long",
+ "premise": "A missing writer lures Rook to a desert ghost town with one note: wait for me there. Rook survives 60 days and learns the light on the mesa was a cry for help.",
+ "stakes": "Water in the well runs out by day fifty and the road is 80 km away; if Rook guesses wrong he dies of heat, and so does the hidden writer.",
+ "reveal": "The flashes were SOS all along, and the thief was Pebble, not the writer.",
+ "ending_image": "Sunset at the mine, the helicopter leaving, Rook with the notebook: who are the others?",
+ "hero": {
+  "name": "Rook",
+  "want": "find the missing writer and get home alive",
+  "wound": "too impatient: he walks off before he thinks, and has to learn to wait and count"
+ },
+ "bond": "The letter from the writer he admires, and Pebble the cat who warns him of the scorpion.",
+ "names": [
+  "Rook",
+  "Pebble"
+ ],
+ "plants": [
+  {
+   "what": "the boxes with supplies get smaller",
+   "beat": 7,
+   "payoff_beat": 18,
+   "clue": true
+  },
+  {
+   "what": "footprints that drag one foot",
+   "beat": 14,
+   "payoff_beat": 18,
+   "clue": true
+  },
+  {
+   "what": "the flash pattern changes",
+   "beat": 11,
+   "payoff_beat": 16,
+   "clue": true
+  },
+  {
+   "what": "the mirror in the first box",
+   "beat": 7,
+   "payoff_beat": 20
+  },
+  {
+   "what": "stolen socks and spoon",
+   "beat": 13,
+   "payoff_beat": 17,
+   "clue": true
+  }
+ ],
+ "beats": [
+  {
+   "t": 0.0,
+   "dur": 38.918,
+   "role": "hook",
+   "link": "hook",
+   "tension": 6,
+   "voice_s": 30.07,
+   "silent_s": 1.6,
+   "what": "Day 45: a wall of dust rolls at Rook, a light flashes from a mesa — then rewind. Badge: 5 DAYS WATER on day 45 = the clock.",
+   "also": [
+    "stakes",
+    "clock"
+   ]
+  },
+  {
+   "t": 38.918,
+   "dur": 42.816,
+   "role": "bond",
+   "link": "therefore",
+   "tension": 3,
+   "voice_s": 37.17,
+   "silent_s": 0.0,
+   "what": "Day 1: a letter from the missing writer: \"Copperbell. Wait for me there.\" Rook drives alone, tells nobody, the jeep breaks down."
+  },
+  {
+   "t": 81.734,
+   "dur": 43.113,
+   "role": "inciting",
+   "link": "therefore",
+   "tension": 5,
+   "voice_s": 38.86,
+   "silent_s": 0.0,
+   "what": "No signal, 44 °C. Stay with the jeep or walk? He waits in the shade and walks to the ghost town in the cool evening."
+  },
+  {
+   "t": 124.847,
+   "dur": 54.237,
+   "role": "escalation",
+   "link": "but",
+   "tension": 4,
+   "voice_s": 47.64,
+   "silent_s": 0.0,
+   "what": "The town is empty, but the old well has water: let it settle, filter, boil one minute. A knot marks the water line."
+  },
+  {
+   "t": 179.084,
+   "dur": 54.463,
+   "role": "try",
+   "link": "therefore",
+   "tension": 6,
+   "voice_s": 48.26,
+   "silent_s": 0.0,
+   "what": "Rook tries to walk the 80 km to the road at ten in the morning and gets heat exhaustion. He turns back.",
+   "fails": true
+  },
+  {
+   "t": 233.547,
+   "dur": 25.619,
+   "role": "escalation",
+   "link": "but",
+   "tension": 5,
+   "voice_s": 20.52,
+   "silent_s": 0.0,
+   "what": "A scorpion in his boot. Pebble hisses first. Shake out your shoes."
+  },
+  {
+   "t": 259.166,
+   "dur": 37.583,
+   "role": "escalation",
+   "link": "therefore",
+   "tension": 4,
+   "voice_s": 32.48,
+   "silent_s": 0.0,
+   "what": "Not the riverbed (flash floods): he sleeps in the thick-walled saloon."
+  },
+  {
+   "t": 296.749,
+   "dur": 31.525,
+   "role": "escalation",
+   "link": "but",
+   "tension": 6,
+   "voice_s": 26.43,
+   "silent_s": 0.0,
+   "what": "Behind the church: a fresh box with energy bars, matches, a mirror and a note: WATER IS GOLD. The writer was here."
+  },
+  {
+   "t": 328.274,
+   "dur": 52.368,
+   "role": "clock",
+   "link": "but",
+   "tension": 7,
+   "voice_s": 43.32,
+   "silent_s": 1.5,
+   "what": "Day 7: the knot shows the well dropping, dry by day fifty. He builds a solar still: only a few sips."
+  },
+  {
+   "t": 380.642,
+   "dur": 51.146,
+   "role": "escalation",
+   "link": "therefore",
+   "tension": 5,
+   "voice_s": 44.95,
+   "silent_s": 0.0,
+   "what": "Food runs out: prickly pear with sticks and fire, mesquite flour. Only eat plants you know."
+  },
+  {
+   "t": 431.788,
+   "dur": 26.432,
+   "role": "valley",
+   "link": "therefore",
+   "tension": 3,
+   "voice_s": 21.33,
+   "silent_s": 0.0,
+   "what": "A routine: boil, knot, signal fire every evening. Calm weeks. Every knot is a week gone."
+  },
+  {
+   "t": 458.22,
+   "dur": 26.484,
+   "role": "escalation",
+   "link": "but",
+   "tension": 7,
+   "voice_s": 22.78,
+   "silent_s": 0.0,
+   "what": "Day 19: a light flashes once every evening from the far mesa. Follow it, or wait like the note said?"
+  },
+  {
+   "t": 484.704,
+   "dur": 41.574,
+   "role": "try",
+   "link": "but",
+   "tension": 7,
+   "voice_s": 35.52,
+   "silent_s": 0.0,
+   "what": "He walks to the mesa and fails again: it never gets closer. Footprints back to town. He learns: stone markers, walk at night.",
+   "fails": true
+  },
+  {
+   "t": 526.278,
+   "dur": 25.993,
+   "role": "red_herring",
+   "link": "but",
+   "tension": 6,
+   "voice_s": 21.04,
+   "silent_s": 0.0,
+   "what": "Things vanish: a spoon, a sock, a lighter cap. Is the writer watching him?"
+  },
+  {
+   "t": 552.271,
+   "dur": 26.979,
+   "role": "escalation",
+   "link": "therefore",
+   "tension": 7,
+   "voice_s": 21.88,
+   "silent_s": 0.0,
+   "what": "New boxes get smaller, the footprints drag one foot. KEEP THE FIRE GOING, in shaky letters. Then the boxes stop."
+  },
+  {
+   "t": 579.25,
+   "dur": 42.559,
+   "role": "valley",
+   "link": "but",
+   "tension": 5,
+   "voice_s": 36.51,
+   "silent_s": 0.0,
+   "what": "Day 30 to 43: thinner, the knot higher, a rattlesnake on the church steps. The flashes look different."
+  },
+  {
+   "t": 621.809,
+   "dur": 42.252,
+   "role": "reversal",
+   "link": "therefore",
+   "tension": 9,
+   "voice_s": 24.25,
+   "silent_s": 2.6,
+   "what": "Day 44: he finally counts the flashes. Three short, three long, three short. SOS. The writer is not guiding him, the writer is screaming.",
+   "also": [
+    "reveal"
+   ]
+  },
+  {
+   "t": 664.061,
+   "dur": 43.17,
+   "role": "escalation",
+   "link": "but",
+   "tension": 8,
+   "voice_s": 36.97,
+   "silent_s": 0.0,
+   "what": "Day 45: the dust wall. Under the saloon floor, scarf over his mouth, he finds the stolen things: Pebble was the thief."
+  },
+  {
+   "t": 707.231,
+   "dur": 35.765,
+   "role": "climax",
+   "link": "therefore",
+   "tension": 8,
+   "voice_s": 24.87,
+   "silent_s": 2.2,
+   "what": "Night trek by the North Star along his stone line. At the top of the mesa: the writer, alive, ankle broken."
+  },
+  {
+   "t": 742.996,
+   "dur": 40.774,
+   "role": "climax",
+   "link": "therefore",
+   "tension": 7,
+   "voice_s": 35.12,
+   "silent_s": 0.0,
+   "what": "Small sips of water, a splint from boards and socks. Plane every third day."
+  },
+  {
+   "t": 783.77,
+   "dur": 48.244,
+   "role": "climax",
+   "link": "therefore",
+   "tension": 9,
+   "voice_s": 43.14,
+   "silent_s": 0.0,
+   "what": "Days of failed mirror signals until he learns to aim. Day 60 the plane rocks its wings: we see you."
+  },
+  {
+   "t": 832.014,
+   "dur": 43.079,
+   "role": "twist",
+   "link": "therefore",
+   "tension": 8,
+   "voice_s": 33.83,
+   "silent_s": 1.8,
+   "what": "The helicopter. In the notebook: I did not bring you here to survive. I brought you here to find the others."
+  },
+  {
+   "t": 875.093,
+   "dur": 26.825,
+   "role": "ending",
+   "link": "therefore",
+   "tension": 6,
+   "voice_s": 24.08,
+   "silent_s": 0.0,
+   "what": "Tips recap and the question: who are the others?"
+  }
+ ]
+}

@@ -18,4 +18,4 @@ if(mode==='full'&&!process.env.SKIP_GATE&&!(part>0)){try{require('child_process'
   for(let i=i0;i<i1;i++){const d=await grab(i);if(!ff.stdin.write(Buffer.from(d.split(',')[1],'base64')))await new Promise(r=>ff.stdin.once('drain',r));if(i%900===0)console.log('frame',i,'/',N,'part',part)}
   ff.stdin.end();await new Promise(r=>ff.on('close',r))}
  const qa=await p.evaluate(()=>window.QA);const uniq=[...new Set(qa.map(q=>q.replace(/t=[\d.]+/,'')))];
- console.log('PAGE ERRORS',errs.length,errs.slice(0,5));console.log('QA (facing) warnings',qa.length,qa.slice(0,8));await b.close()})();
+ console.log('PAGE ERRORS',errs.length,errs.slice(0,5));console.log('QA warnings',qa.length,'unique',uniq.length);uniq.slice(0,40).forEach(q=>console.log('  QA',q));await b.close()})();

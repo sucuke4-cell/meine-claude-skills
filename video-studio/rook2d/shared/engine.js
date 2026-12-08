@@ -140,6 +140,8 @@ cache('outside',()=>{
 /* ================= ROOK (rig) ================= */
 function rook(X,Y,s,P){
  if(P&&P.w>0.05&&!P.lie)window.QA&&QA.push('FRONT rig used while walking at t='+(window.T_||0).toFixed(1));
+ if(window.HEADS&&typeof CAM!=='undefined'){const m=x.getTransform(),lie=P&&P.lie,wx=lie?X-232*s:X,wy=lie?Y-10:Y-(244-((P&&P.sit)?(P.drop??70):0))*s;  // ep4: framing QA
+  HEADS.push({x:m.a*wx+m.c*wy+m.e,y:m.b*wx+m.d*wy+m.f,r:60*s*Math.abs(m.a)})}
  P=Object.assign({t:0,phase:0,w:0,arm:0,armMode:'down',expr:'calm',look:0,tilt:0,blink:false,sit:0,drop:70,spread:1,lie:0,dir:1,hop:0,arm2:null},P);
  const breath=Math.sin(P.t*2.4)*1.6;
  const bob=-Math.abs(Math.sin(P.phase))*6*P.w+breath*(1-P.lie)-P.hop;
@@ -282,7 +284,7 @@ function howTo(title,steps,k,times,kOut=99,side='left'){O.setTransform(1,0,0,1,0
  O.restore()}
 function tipCard(text,k,kOut){// k: seconds since shown, kOut: seconds until hidden
  O.setTransform(1,0,0,1,0,0);const a=clamp(Math.min(k/0.35,kOut/0.35),0,1);if(a<=0)return;const sl=(1-ease(Math.min(1,k/0.45)))*500;
- O.save();O.globalAlpha=a;O.translate(sl,0);O.font='900 40px "DejaVu Sans"';const lines=wrapTxt(text,600);const h=86+lines.length*50,X=1170,Y=150,W=700;
+ O.save();O.globalAlpha=a;O.translate(sl,0);O.font='900 40px "DejaVu Sans"';const lines=wrapTxt(text,600);const h=86+lines.length*50,X=1170,Y=150,W=700;if(a>0.6&&sl<50)window.TIPBOX={X:X-20,Y:Y-30,W:W+40,H:h+50};
  O.fillStyle='rgba(10,40,48,.92)';O.beginPath();O.roundRect(X,Y,W,h,22);O.fill();O.lineWidth=6;O.strokeStyle='#7fe0d0';O.stroke();
  O.fillStyle='#ffd23f';O.beginPath();O.roundRect(X+24,Y-26,330,52,14);O.fill();O.lineWidth=5;O.strokeStyle='#000';O.stroke();
  O.fillStyle='#000';O.font='900 32px "DejaVu Sans"';O.textAlign='left';O.fillText((window.TIP_ICON||'❄')+' SURVIVAL TIP',X+44,Y+11);
@@ -330,13 +332,13 @@ let TL=null;
 window.QA=[];async function init(){TL=await (await fetch('timeline.json')).json();window.TOTAL=TL.total+TAIL;window.READY=true}
 function camFor(S,sc,lt,li,ltl,ln){const get=(k,lx)=>{const s=S.shots[clamp(k,0,S.shots.length-1)];const r=typeof s==='function'?s(lx):s;if(!r){window.QA&&QA.push('shot function returned nothing: '+sc.id+' line '+k);return {z:1,cx:640,cy:360}}return r};
  const k=Math.max(0,li);const cur=get(k,ltl);if(li<=0||cur.cut)return cur;const prev=get(k-1,ln(k)-ln(k-1));const e=ease(ltl/0.9);return {z:lerp(prev.z,cur.z,e),cx:lerp(prev.cx,cur.cx,e),cy:lerp(prev.cy,cur.cy,e)}}
-function frame(i){const t=i/FPS;window.T_=t;O.setTransform(1,0,0,1,0,0);O.globalAlpha=1;O.globalCompositeOperation='source-over';O.fillStyle='#000';O.fillRect(0,0,1920,1080);
+function frame(i){const t=i/FPS;window.T_=t;window.HEADS=[];window.TIPBOX=null;O.setTransform(1,0,0,1,0,0);O.globalAlpha=1;O.globalCompositeOperation='source-over';O.fillStyle='#000';O.fillRect(0,0,1920,1080);
  let sc=TL.scenes.find(s=>t>=s.start&&t<s.end)||TL.scenes[TL.scenes.length-1];const S=SC[sc.id];const lt=t-sc.start;
  const ln=k=>sc.lines[clamp(k,0,sc.lines.length-1)].start-sc.start;
  let li=-1;sc.lines.forEach((l,k)=>{if(t>=l.start-0.15)li=k});const ltl=li>=0?t-sc.lines[li].start:lt;
  if(sc.card&&lt<2.0){dayCard(sc.card,lt);return}
  const c=camFor(S,sc,lt,li,ltl,ln);const drift=1+0.012*Math.sin(t*0.4);CAM={z:Math.max(1,c.z*drift),cx:c.cx+Math.sin(t*0.3)*4,cy:c.cy+Math.cos(t*0.25)*3,sx:0,sy:0};{const hw=640/CAM.z,hh=360/CAM.z;CAM.cx=clamp(CAM.cx,hw,1280-hw);CAM.cy=clamp(CAM.cy,hh,720-hh)}
- S.draw(lt,li,ltl,ln);
+ S.draw(lt,Math.max(0,li),li>=0?ltl:t-sc.lines[0].start,ln);   // ep4: before the first line (li=-1) scenes drew their 'else' branch for ~0.4 s
  O.setTransform(1,0,0,1,0,0);O.globalAlpha=1;
  const v=O.createRadialGradient(960,560,350,960,560,1250);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.6)');O.fillStyle=v;O.fillRect(0,0,1920,1080);
  if(S.hud)hud(S.hud(li,ltl),t);
@@ -348,8 +350,14 @@ function frame(i){const t=i/FPS;window.T_=t;O.setTransform(1,0,0,1,0,0);O.global
  if(sc.card&&lt<2.4){O.fillStyle=`rgba(0,0,0,${1-ease((lt-2.0)/0.4)})`;O.fillRect(0,0,1920,1080)}
  if(!sc.card&&lt<0.4){O.fillStyle=`rgba(0,0,0,${1-lt/0.4})`;O.fillRect(0,0,1920,1080)}
  const toEnd=sc.end-t;if(toEnd<0.3&&sc.id!=='tease'){O.fillStyle=`rgba(0,0,0,${1-toEnd/0.3})`;O.fillRect(0,0,1920,1080)}
+ frameQA(sc,Math.max(0,li));
  if(t>TL.total+TAIL-0.8){O.fillStyle=`rgba(0,0,0,${(t-(TL.total+TAIL-0.8))/0.8})`;O.fillRect(0,0,1920,1080)}
 }
+// ep4 (2026-12-08): stills review kept finding the tip card on Rook's face and heads cut at the frame edge → check it every frame
+function frameQA(sc,li){if(!window.QA)return;const tag=sc.id+' line '+li;
+ for(const h of HEADS){if(h.r<12)continue;
+  const cut=(h.x-h.r*0.6<0&&h.x+h.r*0.5>0)||(h.x+h.r*0.6>1920&&h.x-h.r*0.5<1920)||(h.y-h.r*0.6<0&&h.y+h.r*0.5>0);if(cut)QA.push('HEAD out of frame: '+tag+' t='+window.T_.toFixed(1));
+  const b=window.TIPBOX;if(b&&h.x+h.r>b.X&&h.x-h.r<b.X+b.W&&h.y+h.r>b.Y&&h.y-h.r<b.Y+b.H)QA.push('TIP CARD over the head: '+tag+' t='+window.T_.toFixed(1))}}
 window.frame=frame;
 
 /* ===== v2 helpers (side/back rigs, montage) ===== */
