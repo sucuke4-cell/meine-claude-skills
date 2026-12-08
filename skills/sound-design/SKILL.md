@@ -154,6 +154,9 @@ Rules:
 6. No white-noise hiss beds (the user dislikes them); use band-passed, quiet ambiences.
 7. Check the mix on a phone speaker if possible.
 
+## Ambience beds only when visible (user feedback 2026-12-08, Rook ep.4)
+A wind bed running under almost the whole 15-min video became annoying ("only wind sounds the whole video"). Rule for every video: an ambience bed (wind, rain, crickets, fire, surf) plays ONLY while its source is visible or named – storm, blowing sand, swaying trees, a burning fire, night for crickets. Calm scenes get no bed at all; music and action sounds carry them. Vary beds between scenes; never loop one bed for minutes.
+
 ## earshot (since 2026-12-06: used for ALL effects, the user's decision)
 
 earshot (MIT, github.com/Leonxlnx/earshot; designs learned from CC0/public-domain recordings) makes far more natural effects than the hand-built `foley.py` synths: crows, wind in trees, crickets, footsteps on leaves/grass, door shuts, creaks, heartbeats, drones.

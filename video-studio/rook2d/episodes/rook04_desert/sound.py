@@ -35,14 +35,14 @@ for s in TL['scenes']:
         t0 = s['lines'][li]['start'] + 0.3; m.add('SFX', t0, m.piano(1318.5, 1.2, 1), 0.035); m.add('SFX', t0 + 0.12, m.piano(1760, 1.2, 1), 0.03)
 
 # ---------- beds (ambience) ----------
-DAY = ['map', 'arrive', 'well', 'heat', 'boots', 'cache', 'still', 'cactus', 'routine', 'try2', 'smaller', 'countdown', 'mirror', 'rescue', 'tease']
-for s in DAY: bed('wind', S0(s), D(s), 0.22)
-bed('wind', 0, L('cold', 1), 0.25); bed('gale', L('cold', 1), L('cold', 3) - L('cold', 1), 0.55); bed('gale', L('cold', 3), SE('cold') - L('cold', 3), 0.35)
-bed('wind', S0('saloon'), L('saloon', 3) - S0('saloon'), 0.2); bed('crickets', L('saloon', 3), SE('saloon') - L('saloon', 3), 0.3)
-bed('wind', S0('flash'), D('flash'), 0.16); bed('crickets', L('flash', 0), D('flash'), 0.18)
-bed('crickets', S0('thief'), D('thief'), 0.25); bed('wind', S0('sos'), D('sos'), 0.18); bed('crickets', L('sos', 2), SE('sos') - L('sos', 2), 0.16)
-bed('wind', S0('storm'), L('storm', 1) - S0('storm'), 0.2); bed('gale', L('storm', 1), L('storm', 5) - L('storm', 1), 0.5); bed('wind', L('storm', 5), SE('storm') - L('storm', 5), 0.2)
-bed('crickets', S0('trek'), L('trek', 2) - S0('trek'), 0.3); bed('wind', L('trek', 2), SE('trek') - L('trek', 2), 0.18); bed('wind', S0('splint'), D('splint'), 0.12)
+# User 2026-12-08: wind ONLY where wind is visible (dust storm, sand blowing under the floor, the bell "swinging in the wind").
+# A wind bed under the whole video became annoying. Calm desert days get no ambience bed: music + action sounds carry them.
+bed('wind', 0, L('cold', 1), 0.22); bed('gale', L('cold', 1), L('cold', 3) - L('cold', 1), 0.55); bed('gale', L('cold', 3), SE('cold') - L('cold', 3), 0.35)
+bed('wind', L('cache', 3) + 2.5, 6, 0.25)                                            # "the church bell, swinging in the wind"
+bed('gale', L('storm', 1), L('storm', 5) - L('storm', 1), 0.5)                      # the dust storm (incl. under the floor)
+bed('crickets', L('saloon', 3), SE('saloon') - L('saloon', 3), 0.3); bed('crickets', L('flash', 0), D('flash'), 0.18)
+bed('crickets', S0('thief'), D('thief'), 0.25); bed('crickets', L('sos', 2), SE('sos') - L('sos', 2), 0.16)
+bed('crickets', S0('trek'), L('trek', 2) - S0('trek'), 0.3)
 # fire where a fire is on screen
 bed('fire', L('well', 3) + 6, 8, 0.25); bed('fire', L('cactus', 2) + 2, 8, 0.25); bed('fire', L('routine', 0), D('routine') - 4, 0.25)
 bed('fire', L('sos', 2), SE('sos') - L('sos', 2), 0.18); bed('fire', L('trek', 3) - 2, 3.5, 0.2); bed('fire', S0('splint'), D('splint'), 0.15)

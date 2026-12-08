@@ -388,3 +388,4 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 - Nutzer wählte Ort 2 (Wüsten-Geisterstadt) mit etwas Humor; Plan bestätigt, Claude baut allein fertig, behebt Fehler selbst und verbessert die Skills.
 - Länge 15 min statt geplant 11–12 min (nach Kürzung behalten, damit alle How-To-Schritte drin bleiben) – dem Nutzer mitteilen.
 - Kontrollbilder müssen vor dem Voll-Render „QA warnings 0“ zeigen (neue automatische Prüfung in render.cjs).
+- 2026-12-08: Nutzer: Wind-Geräusch nur, wenn wirklich Wind zu sehen ist – ein Wind-Teppich über das ganze Video stört. Regel für alle Videos: Atmo (Wind, Regen, Grillen, Feuer, Meer) nur, solange die Quelle sichtbar/genannt ist; ruhige Szenen ohne Teppich (sound-design + rook-2d-studio).

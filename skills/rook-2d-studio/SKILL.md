@@ -48,6 +48,7 @@ Model files: download `kokoro-v1.0.onnx` and `voices-v1.0.bin` from github.com/t
 2. **Days must make sense:** every jump of more than 1 day needs a visible reason: routine montage ("Every morning…"), `dayFlip()` counter, tally marks growing, HUD supplies falling. Urgent events get an immediate reaction (Pebble runs → Rook follows the same night, NOT 6 days later). `story_check.py` enforces this.
 3. **Numbers must add up:** food/water/battery in the HUD must match the narration (24 cans, half a can per day → ~48 days; flood leaves 4 cans…). Change the HUD whenever the story changes the supplies.
 4. **Sound under the voice:** voice is the reference; music ≈ 18–20 dB under it; SFX ≥ 6 dB under it; water / rain / rumble are quiet beds (BED bus, 0.015–0.03). `audio_kit.finalize()` measures every 0.5 s and lowers music/SFX/beds automatically (prints how many windows it fixed). If one scene shows many fixes, lower its cue levels in `sound.py` instead of relying on the guard.
+5a. **Ambience only when it is on screen (user 2026-12-08, ep.4):** no wind/weather bed under whole scenes "for atmosphere" – a wind bed for 15 min got annoying. Wind only in storms, blowing sand, or when the narration names it; crickets only at night; fire only when a fire burns. Calm scenes get NO bed: music + action sounds carry them.
 5. **No hiss:** only low-passed noise (`movavg`), never raw white noise.
 6. Captions: ≤ 6 words per chunk, never a single orphan word, white with black outline at the bottom; HUD top-left, choice boxes top-centre.
 
