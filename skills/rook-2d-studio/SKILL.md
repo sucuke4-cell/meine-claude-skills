@@ -22,6 +22,7 @@ python3 shared/tts.py episodes/<ep>             # 2. narration.wav + timeline.js
 node shared/render.cjs episodes/<ep> stills     # 3. (no web server needed: render.cjs serves files via page.route)
                                                 #    4. 2 stills per line -> LOOK at contact sheets, fix
 python3 shared/rook_gate.py episodes/<ep>       # 4b. (+ stills must print 'QA warnings 0')
+python3 ../shared/background_check.py episodes/<ep>/stills   # 4c. ≤ 15 % flat stills BEFORE the full render
                                                 #     SKILL GATE: every scene has background, ≥2 life kinds, expr + eyes, ≥2 shots, lighting
 node shared/render.cjs episodes/<ep> full       # 5. video_only.mp4 (runs the gate first, exit 5 if it fails; prints page errors + facing warnings)
 bash shared/render_par.sh episodes/<ep> 4       # 5b. FASTER: same, but 4 frame ranges at once (4 CPU cores ≈ 1 h for 10 min)
@@ -126,6 +127,7 @@ The user on ep.3: "Go much more into detail on HOW you really do things – e.g.
   - **Inserts on details** (footprints, a box): leave Rook out of the zoomed shot, else his head is cut off at the top.
   - **story_plan_check long format**: STORY.json is generated from timeline.json (one beat per scene, voice_s = line durations − holds). A scene may carry extra jobs with `"also": ["clock"]` (cold open with a "5 DAYS WATER" badge = hook + stakes + clock; SOS scene = reversal + reveal).
   - **Sound with earshot + orchestra**: `gen_sfx.sh` (earshot, ~2 min) → `sfx/*.wav` (git-ignored); sound.py loads them into the audio_kit Mix buses (BED/SFX) and renders the orchestra into MUS. The score normalised to RMS 0.1 must go in at ×0.35 (×1.6 gave 567 guard fixes, ×0.35 + `SFX*=0.55; BED*=0.4` → 120, median −4 dB). The first score with instruments like guitar/harmonica downloads FreePats (416 MB) automatically – credit FreePats in the description.
+  - **Background check on the STILLS, before the full render:** `python3 ../shared/background_check.py episodes/<ep>/stills` (works on a folder now) – ep.4 lost a 35-min render because the smooth desert sky was 45 % "flat". Fix that worked: per-mood sky texture layers drawn in `sky()` (outlined cirrus streaks, a cloud bank on the horizon, more outlined clouds, distant birds; night = Milky Way band with dust lanes + bigger stars with glints; storm = wavy dust streaks) → 51 % → 11 %. Target ≤ 15 % on the stills, then render.
   - A container restart kills a detached render: after a restart check `pgrep -f render.cjs` and restart `render_par.sh` (parts are rebuilt from scratch).
 
 ## Mandatory skill pass (user feedback 2026-11-30)
