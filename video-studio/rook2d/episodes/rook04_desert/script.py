@@ -11,7 +11,7 @@ S = [
 "Day forty-five. Noon. The sky in the south turns brown.",
 "A wall of dust, as high as a mountain, rolls towards an old ghost town. And towards Rook.",
 "He pulls his scarf over his mouth, grabs Pebble, and crawls under the floor of an old saloon. Then the world goes dark.",
-"Far away, on a mountain, a tiny light keeps flashing. Now Rook knows what it means. And time is running out.",
+"Far away, on a mountain, a tiny light keeps flashing. Now Rook knows what it means. And time is running out.||1.6",
 "But to understand how he got here, we have to go back. To day one."],
  {'task': 'shelter from a dust storm', 'tips': []}),
 ("map", "DAY 1", 1, 1, "start", [
@@ -48,7 +48,7 @@ S = [
 "In the desert, you work at dawn and dusk, and rest at noon. And the strange part: don't save your water. Save your sweat.",
 "A walker here needs more than four litres a day. Rook can carry two. Walking out is impossible."],
  {'task': 'recognise heat exhaustion, cool down, learn the desert work rhythm', 'tips': [(4, 'HEAT: REST AT NOON. SAVE SWEAT, NOT WATER.')],
-  'steps': [(3, 3, 'HEAT EXHAUSTION', ['STOP. GET INTO SHADE', 'WET CLOTH ON NECK AND HEAD', 'SMALL SIPS OF WATER', 'WAIT FOR THE EVENING'])]}),
+  'steps': [(3, 3, 'HEAT EXHAUSTION', ['STOP. GET INTO SHADE', 'WET CLOTH ON NECK AND HEAD', 'SMALL SIPS OF WATER', 'WAIT FOR THE EVENING'], 'right')]}),
 ("boots", "DAY 4", 4, 4, "next morning", [
 "Day four. Rook reaches for his boot. And Pebble hisses. Her fur stands up.",
 "Rook turns the boot over and shakes it. Out drops a scorpion.",
@@ -73,7 +73,7 @@ S = [
 "Day seven. The knot is now a hand above the water. Rook does the math: if it keeps dropping, the well is dry by day fifty. He needs a second source.",
 "A solar still. He digs a hole, as deep as his arm. His cup in the middle. Around it, chopped green leaves.",
 "The tarp goes on top, edges sealed with sand, a small stone above the cup. The sun pulls water out of the ground and the leaves. It runs down the plastic, into the cup.",
-"Day eight. Rook lifts the tarp. The cup holds... a few sips. That's all.",
+"Day eight. Rook lifts the tarp. The cup holds... a few sips. That's all.||1.5",
 "A solar still makes very little water. Often less than half a litre a day. And digging costs sweat. Worth it? What do you think?"],
  {'task': 'build a solar still and judge it honestly', 'tips': [(4, 'A SOLAR STILL GIVES ONLY A FEW SIPS.')],
   'steps': [(1, 2, 'SOLAR STILL', ['DIG A HOLE, ARM DEEP', 'CUP IN THE MIDDLE', 'GREEN LEAVES AROUND IT', 'PLASTIC ON TOP, EDGES SEALED', 'SMALL STONE ABOVE THE CUP'])],
@@ -93,7 +93,7 @@ S = [
 "Every evening, a signal fire on the square, far from the wooden houses. Fire at night. Smoke by day.",
 "Day fifteen. Day seventeen. Day nineteen. Every week, the water drops by one hand.",
 "Every knot is a week gone. Day fifty is coming."],
- {'task': 'daily routine: water, rest at noon, signal fire every night', 'tips': [(2, 'SIGNAL: FIRE BY NIGHT, SMOKE BY DAY.')],
+ {'task': 'daily routine: water, rest at noon, signal fire every night', 'tips': [(1, 'SIGNAL: FIRE BY NIGHT, SMOKE BY DAY.')],
   'realism': 'fire wood = dry planks of the ghost town (dry wood lasts a century)'}),
 ("flash", None, 19, 19, "same night", [
 "That evening, far away on top of the mesa, a light. It flashes once... and again.",
@@ -131,9 +131,9 @@ S = [
 ("sos", "DAY 44", 44, 44, "the well runs low", [
 "Day forty-four. The bucket comes up half empty. The well is almost dry.",
 "He can't wait any longer. Tomorrow night, he will walk to the mesa. Note or no note.",
-"At sunset, he sits by his stones and watches the mesa. And for the first time, he counts.",
-"Three short. Three long. Three short.",
-"S. O. S.",
+"At sunset, he sits by his stones and watches the mesa. And for the first time, he counts.||1.5",
+"Three short. Three long. Three short.||2.6",
+"S. O. S.||1.8",
 "The writer isn't showing the way. The writer is calling for help. For two weeks, the light has been screaming. And Rook didn't see it."],
  {'task': 'read the signal: SOS', 'tips': [(3, 'SOS: 3 SHORT, 3 LONG, 3 SHORT.')]}),
 ("storm", "DAY 45", 45, 45, "back to the cold open", [
@@ -145,10 +145,10 @@ S = [
 "Two hours later, the storm is gone. Rook doesn't wait a minute."],
  {'task': 'wait out the dust storm the right way', 'tips': [(2, 'DUST STORM: COVER MOUTH, SHUT EYES, STAY PUT.')]}),
 ("trek", None, 45, 46, "same night, the walk takes the night", [
-"That night, Rook follows his stones into the dark. Above him, more stars than he's ever seen.",
+"That night, Rook follows his stones into the dark. Above him, more stars than he's ever seen.||2.2",
 "When the stones end, he finds the Big Dipper, and follows its two front stars to the North Star. The mesa is just to the right.",
 "At four in the morning, at the top of the mesa: an old mine. Inside, on the ground, someone in a long coat and a wide hat, a scarf over the face. Next to an empty bottle.",
-"The writer. Finally."],
+"The writer. Finally.||1.6"],
  {'task': 'navigate at night by stones and the North Star', 'tips': [],
   'steps': [(1, 1, 'FIND NORTH AT NIGHT', ['FIND THE BIG DIPPER', 'TAKE ITS TWO FRONT STARS', 'GO UP FIVE TIMES THAT GAP', 'THAT BRIGHT STAR = NORTH'])]}),
 ("splint", "DAY 46", 46, 46, "same morning", [
@@ -170,7 +170,7 @@ S = [
   'realism': 'mirror from the first box; rain tank in the mine; plane = a mail plane on a regular route'}),
 ("rescue", "DAY 60", 60, 60, "every third day ends on day 60", [
 "Day sixty. Noon. The plane. Rook aims. Flash. Flash. Flash.",
-"The plane turns. It flies low over the mesa, and rocks its wings. Left. Right. That means: we see you.",
+"The plane turns. It flies low over the mesa, and rocks its wings. Left. Right. That means: we see you.||1.8",
 "Two hours later, a helicopter lands on the mesa. Pebble is not happy about the helicopter.",
 "As they lift the writer in, the writer presses an old notebook into Rook's hand. Hollow Street. The frozen mall. The lighthouse. And many more pages.",
 "On the first page, it says: I didn't bring you here to survive. I brought you here to find the others."],
