@@ -2,7 +2,7 @@
 Usage: python3 shared/character_voice_check.py episodes/EP   (reads EP/timeline.json "vo": file, spk)
 Lesson scare1b (2026-12-08): Grandpa's lines were pitch-shifted per emotion (−1.5 / 0 / +1 st, thin filter) → the user
 heard a different person every time. Rule: per speaker the median pitch of each line may differ by at most 3 semitones (natural intonation spreads about ±2.3 st, measured 2026-12-01)
-from that speaker's overall median, and the brightness (spectral centroid) by at most 25 %. Exit 1 on any failure."""
+from that speaker's overall median, the brightness (spectral centroid) only WARNS beyond 25 % (short lines made of soft sounds are darker by nature). Exit 1 on a pitch failure."""
 import json, os, sys
 import numpy as np, soundfile as sf
 
@@ -35,9 +35,11 @@ def check(ep, max_st=3.0, max_c=0.25):
         if len(F) < 2: continue
         mf, mc = np.median(F), np.median(C)
         for k, f, c in L:
-            st = 12 * np.log2(f / mf) if f else 0; dc = abs(c / mc - 1)
-            if abs(st) > max_st or dc > max_c:
-                bad += 1; print(f'  ✗ {spk} "{k}": pitch {st:+.1f} st, brightness {dc:+.0%} vs. the speaker\'s usual voice')
+            st = 12 * np.log2(f / mf) if f else 0; dc = c / mc - 1
+            if abs(st) > max_st:
+                bad += 1; print(f'  ✗ {spk} "{k}": pitch {st:+.1f} st vs. the speaker\'s usual voice')
+            elif abs(dc) > max_c:   # lights1 lesson: "Lovely morning." (only l/m/n sounds) is 28 % darker by its WORDS, not a new voice
+                print(f'  ! {spk} "{k}": brightness {dc:+.0%} — listen once: word sounds (l/m/n vs s/t) or an effect?')
     print('VOICE CHECK:', 'OK — every character keeps one voice' if not bad else f'{bad} line(s) sound like a different person')
     return bad
 

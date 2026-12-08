@@ -1,0 +1,958 @@
+{
+ "scenes": [
+  {
+   "id": 1,
+   "start": 0.0,
+   "end": 5.0
+  },
+  {
+   "id": 2,
+   "start": 5.0,
+   "end": 15.0
+  },
+  {
+   "id": 3,
+   "start": 15.0,
+   "end": 26.0
+  },
+  {
+   "id": 4,
+   "start": 26.0,
+   "end": 35.0
+  },
+  {
+   "id": 5,
+   "start": 35.0,
+   "end": 44.0
+  },
+  {
+   "id": 6,
+   "start": 44.0,
+   "end": 54.242
+  },
+  {
+   "id": 7,
+   "start": 54.242,
+   "end": 63.242
+  },
+  {
+   "id": 8,
+   "start": 63.242,
+   "end": 71.242
+  },
+  {
+   "id": 9,
+   "start": 71.242,
+   "end": 81.242
+  },
+  {
+   "id": 10,
+   "start": 81.242,
+   "end": 89.242
+  },
+  {
+   "id": 11,
+   "start": 89.242,
+   "end": 96.242
+  }
+ ],
+ "captions": [
+  {
+   "text": "In",
+   "start": 0.25,
+   "end": 0.411,
+   "spk": "N"
+  },
+  {
+   "text": "Larkmoor,",
+   "start": 0.411,
+   "end": 0.852,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 0.852,
+   "end": 1.053,
+   "spk": "N"
+  },
+  {
+   "text": "porch",
+   "start": 1.053,
+   "end": 1.334,
+   "spk": "N"
+  },
+  {
+   "text": "lights",
+   "start": 1.334,
+   "end": 1.656,
+   "spk": "N"
+  },
+  {
+   "text": "go",
+   "start": 1.656,
+   "end": 1.816,
+   "spk": "N"
+  },
+  {
+   "text": "out\u2026",
+   "start": 1.816,
+   "end": 2.057,
+   "spk": "N"
+  },
+  {
+   "text": "one",
+   "start": 2.057,
+   "end": 2.258,
+   "spk": "N"
+  },
+  {
+   "text": "house",
+   "start": 2.258,
+   "end": 2.539,
+   "spk": "N"
+  },
+  {
+   "text": "at",
+   "start": 2.539,
+   "end": 2.7,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 2.7,
+   "end": 2.82,
+   "spk": "N"
+  },
+  {
+   "text": "time.",
+   "start": 2.82,
+   "end": 3.102,
+   "spk": "N"
+  },
+  {
+   "text": "And",
+   "start": 5.8,
+   "end": 5.988,
+   "spk": "N"
+  },
+  {
+   "text": "whoever's",
+   "start": 5.988,
+   "end": 6.4,
+   "spk": "N"
+  },
+  {
+   "text": "light",
+   "start": 6.4,
+   "end": 6.663,
+   "spk": "N"
+  },
+  {
+   "text": "goes",
+   "start": 6.663,
+   "end": 6.888,
+   "spk": "N"
+  },
+  {
+   "text": "out\u2026",
+   "start": 6.888,
+   "end": 7.113,
+   "spk": "N"
+  },
+  {
+   "text": "wakes",
+   "start": 7.713,
+   "end": 8.002,
+   "spk": "N"
+  },
+  {
+   "text": "up",
+   "start": 8.002,
+   "end": 8.167,
+   "spk": "N"
+  },
+  {
+   "text": "different.",
+   "start": 8.167,
+   "end": 8.663,
+   "spk": "N"
+  },
+  {
+   "text": "Lovely",
+   "start": 10.063,
+   "end": 10.563,
+   "spk": "O"
+  },
+  {
+   "text": "morning,",
+   "start": 10.563,
+   "end": 11.189,
+   "spk": "O"
+  },
+  {
+   "text": "Nell.",
+   "start": 11.189,
+   "end": 11.626,
+   "spk": "O"
+  },
+  {
+   "text": "Nine\u2026",
+   "start": 15.5,
+   "end": 15.89,
+   "spk": "L"
+  },
+  {
+   "text": "eleven\u2026",
+   "start": 15.89,
+   "end": 16.393,
+   "spk": "L"
+  },
+  {
+   "text": "then",
+   "start": 16.393,
+   "end": 16.727,
+   "spk": "L"
+  },
+  {
+   "text": "us.",
+   "start": 16.727,
+   "end": 17.006,
+   "spk": "L"
+  },
+  {
+   "text": "Three",
+   "start": 17.406,
+   "end": 17.695,
+   "spk": "N"
+  },
+  {
+   "text": "houses",
+   "start": 17.695,
+   "end": 18.026,
+   "spk": "N"
+  },
+  {
+   "text": "left.",
+   "start": 18.026,
+   "end": 18.315,
+   "spk": "N"
+  },
+  {
+   "text": "Three",
+   "start": 18.315,
+   "end": 18.604,
+   "spk": "N"
+  },
+  {
+   "text": "nights.",
+   "start": 18.604,
+   "end": 18.975,
+   "spk": "N"
+  },
+  {
+   "text": "Light's",
+   "start": 19.775,
+   "end": 20.316,
+   "spk": "D"
+  },
+  {
+   "text": "on,",
+   "start": 20.316,
+   "end": 20.616,
+   "spk": "D"
+  },
+  {
+   "text": "bug.",
+   "start": 20.616,
+   "end": 20.977,
+   "spk": "D"
+  },
+  {
+   "text": "Nothing's",
+   "start": 21.227,
+   "end": 21.844,
+   "spk": "L"
+  },
+  {
+   "text": "wrong.",
+   "start": 21.844,
+   "end": 22.293,
+   "spk": "L"
+  },
+  {
+   "text": "Night",
+   "start": 26.3,
+   "end": 26.682,
+   "spk": "N"
+  },
+  {
+   "text": "one.",
+   "start": 26.682,
+   "end": 27.009,
+   "spk": "N"
+  },
+  {
+   "text": "Someone's",
+   "start": 29.209,
+   "end": 29.761,
+   "spk": "L"
+  },
+  {
+   "text": "on",
+   "start": 29.761,
+   "end": 29.962,
+   "spk": "L"
+  },
+  {
+   "text": "their",
+   "start": 29.962,
+   "end": 30.313,
+   "spk": "L"
+  },
+  {
+   "text": "porch\u2026",
+   "start": 30.313,
+   "end": 30.714,
+   "spk": "L"
+  },
+  {
+   "text": "It's",
+   "start": 36.6,
+   "end": 36.905,
+   "spk": "L"
+  },
+  {
+   "text": "not",
+   "start": 36.905,
+   "end": 37.159,
+   "spk": "L"
+  },
+  {
+   "text": "burned",
+   "start": 37.159,
+   "end": 37.566,
+   "spk": "L"
+  },
+  {
+   "text": "out.",
+   "start": 37.566,
+   "end": 37.872,
+   "spk": "L"
+  },
+  {
+   "text": "Somebody",
+   "start": 38.272,
+   "end": 38.793,
+   "spk": "L"
+  },
+  {
+   "text": "unscrewed",
+   "start": 38.793,
+   "end": 39.366,
+   "spk": "L"
+  },
+  {
+   "text": "it.",
+   "start": 39.366,
+   "end": 39.627,
+   "spk": "L"
+  },
+  {
+   "text": "Night",
+   "start": 44.3,
+   "end": 44.698,
+   "spk": "N"
+  },
+  {
+   "text": "two.",
+   "start": 44.698,
+   "end": 45.039,
+   "spk": "N"
+  },
+  {
+   "text": "It's",
+   "start": 46.239,
+   "end": 46.546,
+   "spk": "L"
+  },
+  {
+   "text": "them.",
+   "start": 46.546,
+   "end": 46.903,
+   "spk": "L"
+  },
+  {
+   "text": "The",
+   "start": 46.903,
+   "end": 47.158,
+   "spk": "L"
+  },
+  {
+   "text": "changed",
+   "start": 47.158,
+   "end": 47.617,
+   "spk": "L"
+  },
+  {
+   "text": "ones.",
+   "start": 47.617,
+   "end": 47.975,
+   "spk": "L"
+  },
+  {
+   "text": "The",
+   "start": 48.475,
+   "end": 48.777,
+   "spk": "D"
+  },
+  {
+   "text": "old",
+   "start": 48.777,
+   "end": 49.079,
+   "spk": "D"
+  },
+  {
+   "text": "man",
+   "start": 49.079,
+   "end": 49.381,
+   "spk": "D"
+  },
+  {
+   "text": "at",
+   "start": 49.381,
+   "end": 49.622,
+   "spk": "D"
+  },
+  {
+   "text": "eleven",
+   "start": 49.622,
+   "end": 50.105,
+   "spk": "D"
+  },
+  {
+   "text": "lives",
+   "start": 50.105,
+   "end": 50.528,
+   "spk": "D"
+  },
+  {
+   "text": "alone.",
+   "start": 50.528,
+   "end": 51.011,
+   "spk": "D"
+  },
+  {
+   "text": "I'll",
+   "start": 51.011,
+   "end": 51.373,
+   "spk": "D"
+  },
+  {
+   "text": "check",
+   "start": 51.373,
+   "end": 51.796,
+   "spk": "D"
+  },
+  {
+   "text": "on",
+   "start": 51.796,
+   "end": 52.038,
+   "spk": "D"
+  },
+  {
+   "text": "him.",
+   "start": 52.038,
+   "end": 52.4,
+   "spk": "D"
+  },
+  {
+   "text": "Dad,",
+   "start": 52.7,
+   "end": 53.104,
+   "spk": "L"
+  },
+  {
+   "text": "don't!",
+   "start": 53.104,
+   "end": 53.642,
+   "spk": "L"
+  },
+  {
+   "text": "Just",
+   "start": 56.442,
+   "end": 56.783,
+   "spk": "D"
+  },
+  {
+   "text": "a",
+   "start": 56.783,
+   "end": 56.954,
+   "spk": "D"
+  },
+  {
+   "text": "loose",
+   "start": 56.954,
+   "end": 57.352,
+   "spk": "D"
+  },
+  {
+   "text": "bulb,",
+   "start": 57.352,
+   "end": 57.751,
+   "spk": "D"
+  },
+  {
+   "text": "bug.",
+   "start": 57.751,
+   "end": 58.092,
+   "spk": "D"
+  },
+  {
+   "text": "That",
+   "start": 60.492,
+   "end": 60.725,
+   "spk": "N"
+  },
+  {
+   "text": "night\u2026",
+   "start": 60.725,
+   "end": 61.036,
+   "spk": "N"
+  },
+  {
+   "text": "Dad",
+   "start": 61.036,
+   "end": 61.23,
+   "spk": "N"
+  },
+  {
+   "text": "didn't",
+   "start": 61.23,
+   "end": 61.541,
+   "spk": "N"
+  },
+  {
+   "text": "hum.",
+   "start": 61.541,
+   "end": 61.774,
+   "spk": "N"
+  },
+  {
+   "text": "Day",
+   "start": 63.642,
+   "end": 63.852,
+   "spk": "N"
+  },
+  {
+   "text": "three.",
+   "start": 63.852,
+   "end": 64.187,
+   "spk": "N"
+  },
+  {
+   "text": "One",
+   "start": 64.187,
+   "end": 64.397,
+   "spk": "N"
+  },
+  {
+   "text": "house",
+   "start": 64.397,
+   "end": 64.691,
+   "spk": "N"
+  },
+  {
+   "text": "left.",
+   "start": 64.691,
+   "end": 64.985,
+   "spk": "N"
+  },
+  {
+   "text": "Tape.",
+   "start": 65.385,
+   "end": 65.723,
+   "spk": "L"
+  },
+  {
+   "text": "Spare",
+   "start": 65.723,
+   "end": 66.062,
+   "spk": "L"
+  },
+  {
+   "text": "bulbs.",
+   "start": 66.062,
+   "end": 66.45,
+   "spk": "L"
+  },
+  {
+   "text": "Flashlight.",
+   "start": 66.45,
+   "end": 67.079,
+   "spk": "L"
+  },
+  {
+   "text": "We'll",
+   "start": 67.579,
+   "end": 67.955,
+   "spk": "D"
+  },
+  {
+   "text": "keep",
+   "start": 67.955,
+   "end": 68.278,
+   "spk": "D"
+  },
+  {
+   "text": "it",
+   "start": 68.278,
+   "end": 68.493,
+   "spk": "D"
+  },
+  {
+   "text": "on.",
+   "start": 68.493,
+   "end": 68.762,
+   "spk": "D"
+  },
+  {
+   "text": "Together.",
+   "start": 68.762,
+   "end": 69.353,
+   "spk": "D"
+  },
+  {
+   "text": "Midnight.",
+   "start": 71.642,
+   "end": 72.291,
+   "spk": "N"
+  },
+  {
+   "text": "Why",
+   "start": 77.091,
+   "end": 77.345,
+   "spk": "L"
+  },
+  {
+   "text": "are",
+   "start": 77.345,
+   "end": 77.599,
+   "spk": "L"
+  },
+  {
+   "text": "they",
+   "start": 77.599,
+   "end": 77.904,
+   "spk": "L"
+  },
+  {
+   "text": "just\u2026",
+   "start": 77.904,
+   "end": 78.26,
+   "spk": "L"
+  },
+  {
+   "text": "waiting?",
+   "start": 78.26,
+   "end": 78.768,
+   "spk": "L"
+  },
+  {
+   "text": "Light's",
+   "start": 82.842,
+   "end": 83.452,
+   "spk": "D"
+  },
+  {
+   "text": "off,",
+   "start": 83.452,
+   "end": 83.859,
+   "spk": "D"
+  },
+  {
+   "text": "bug.",
+   "start": 83.859,
+   "end": 84.266,
+   "spk": "D"
+  },
+  {
+   "text": "Nothing's",
+   "start": 84.866,
+   "end": 85.624,
+   "spk": "D"
+  },
+  {
+   "text": "wrong.",
+   "start": 85.624,
+   "end": 86.175,
+   "spk": "D"
+  },
+  {
+   "text": "Lovely",
+   "start": 90.242,
+   "end": 90.691,
+   "spk": "L"
+  },
+  {
+   "text": "morning.",
+   "start": 90.691,
+   "end": 91.251,
+   "spk": "L"
+  },
+  {
+   "text": "Is",
+   "start": 92.451,
+   "end": 92.594,
+   "spk": "N"
+  },
+  {
+   "text": "YOUR",
+   "start": 92.594,
+   "end": 92.808,
+   "spk": "N"
+  },
+  {
+   "text": "porch",
+   "start": 92.808,
+   "end": 93.057,
+   "spk": "N"
+  },
+  {
+   "text": "light",
+   "start": 93.057,
+   "end": 93.306,
+   "spk": "N"
+  },
+  {
+   "text": "still",
+   "start": 93.306,
+   "end": 93.556,
+   "spk": "N"
+  },
+  {
+   "text": "on?",
+   "start": 93.556,
+   "end": 93.734,
+   "spk": "N"
+  }
+ ],
+ "vo": {
+  "rule": {
+   "file": "audio/rule.wav",
+   "start": 0.25,
+   "dur": 2.852,
+   "spk": "N",
+   "scene": 1,
+   "text": "In Larkmoor, the porch lights go out... one house at a time."
+  },
+  "whoever": {
+   "file": "audio/whoever.wav",
+   "start": 5.8,
+   "dur": 1.313,
+   "spk": "N",
+   "scene": 2,
+   "text": "And whoever's light goes out..."
+  },
+  "wakes": {
+   "file": "audio/wakes.wav",
+   "start": 7.713,
+   "dur": 0.951,
+   "spk": "N",
+   "scene": 2,
+   "text": "wakes up different."
+  },
+  "lovely": {
+   "file": "audio/lovely.wav",
+   "start": 10.063,
+   "dur": 1.563,
+   "spk": "O",
+   "scene": 2,
+   "text": "Lovely morning, Nell."
+  },
+  "count": {
+   "file": "audio/count.wav",
+   "start": 15.5,
+   "dur": 1.506,
+   "spk": "L",
+   "scene": 3,
+   "text": "Nine... eleven... then us."
+  },
+  "three": {
+   "file": "audio/three.wav",
+   "start": 17.406,
+   "dur": 1.569,
+   "spk": "N",
+   "scene": 3,
+   "text": "Three houses left. Three nights."
+  },
+  "lighton": {
+   "file": "audio/lighton.wav",
+   "start": 19.775,
+   "dur": 1.201,
+   "spk": "D",
+   "scene": 3,
+   "text": "Light's on, bug."
+  },
+  "nothing": {
+   "file": "audio/nothing.wav",
+   "start": 21.227,
+   "dur": 1.067,
+   "spk": "L",
+   "scene": 3,
+   "text": "Nothing's wrong."
+  },
+  "night1": {
+   "file": "audio/night1.wav",
+   "start": 26.3,
+   "dur": 0.709,
+   "spk": "N",
+   "scene": 4,
+   "text": "Night one."
+  },
+  "someone": {
+   "file": "audio/someone.wav",
+   "start": 29.209,
+   "dur": 1.505,
+   "spk": "L",
+   "scene": 4,
+   "text": "Someone's on their porch..."
+  },
+  "notburned": {
+   "file": "audio/notburned.wav",
+   "start": 36.6,
+   "dur": 1.272,
+   "spk": "L",
+   "scene": 5,
+   "text": "It's not burned out."
+  },
+  "unscrewed": {
+   "file": "audio/unscrewed.wav",
+   "start": 38.272,
+   "dur": 1.355,
+   "spk": "L",
+   "scene": 5,
+   "text": "Somebody unscrewed it."
+  },
+  "night2": {
+   "file": "audio/night2.wav",
+   "start": 44.3,
+   "dur": 0.739,
+   "spk": "N",
+   "scene": 6,
+   "text": "Night two."
+  },
+  "them": {
+   "file": "audio/them.wav",
+   "start": 46.239,
+   "dur": 1.735,
+   "spk": "L",
+   "scene": 6,
+   "text": "It's them. The changed ones."
+  },
+  "alone": {
+   "file": "audio/alone.wav",
+   "start": 48.475,
+   "dur": 3.925,
+   "spk": "D",
+   "scene": 6,
+   "text": "The old man at eleven lives alone. I'll check on him."
+  },
+  "dont": {
+   "file": "audio/dont.wav",
+   "start": 52.7,
+   "dur": 0.942,
+   "spk": "L",
+   "scene": 6,
+   "text": "Dad, don't!"
+  },
+  "loose": {
+   "file": "audio/loose.wav",
+   "start": 56.442,
+   "dur": 1.65,
+   "spk": "D",
+   "scene": 7,
+   "text": "Just a loose bulb, bug."
+  },
+  "didnt": {
+   "file": "audio/didnt.wav",
+   "start": 60.492,
+   "dur": 1.282,
+   "spk": "N",
+   "scene": 7,
+   "text": "That night... Dad didn't hum."
+  },
+  "day3": {
+   "file": "audio/day3.wav",
+   "start": 63.642,
+   "dur": 1.343,
+   "spk": "N",
+   "scene": 8,
+   "text": "Day three. One house left."
+  },
+  "tape": {
+   "file": "audio/tape.wav",
+   "start": 65.385,
+   "dur": 1.694,
+   "spk": "L",
+   "scene": 8,
+   "text": "Tape. Spare bulbs. Flashlight."
+  },
+  "together": {
+   "file": "audio/together.wav",
+   "start": 67.579,
+   "dur": 1.774,
+   "spk": "D",
+   "scene": 8,
+   "text": "We'll keep it on. Together."
+  },
+  "midnight": {
+   "file": "audio/midnight.wav",
+   "start": 71.642,
+   "dur": 0.649,
+   "spk": "N",
+   "scene": 9,
+   "text": "Midnight."
+  },
+  "waiting": {
+   "file": "audio/waiting.wav",
+   "start": 77.091,
+   "dur": 1.678,
+   "spk": "L",
+   "scene": 9,
+   "text": "Why are they just... waiting?"
+  },
+  "lightoff": {
+   "file": "audio/lightoff.wav",
+   "start": 82.842,
+   "dur": 1.424,
+   "spk": "D",
+   "scene": 10,
+   "text": "Light's off, bug."
+  },
+  "nothingwrong": {
+   "file": "audio/nothingwrong.wav",
+   "start": 84.866,
+   "dur": 1.309,
+   "spk": "D",
+   "scene": 10,
+   "text": "Nothing's wrong."
+  },
+  "lovely2": {
+   "file": "audio/lovely2.wav",
+   "start": 90.242,
+   "dur": 1.01,
+   "spk": "L",
+   "scene": 11,
+   "text": "Lovely morning."
+  },
+  "yours": {
+   "file": "audio/yours.wav",
+   "start": 92.451,
+   "dur": 1.282,
+   "spk": "N",
+   "scene": 11,
+   "text": "Is YOUR porch light still on?"
+  }
+ },
+ "duration": 96.242
+}
