@@ -1,4 +1,4 @@
-# Start-Prompt für eine neue Sitzung (Stand 2026-12-05)
+# Start-Prompt für eine neue Sitzung (Stand 2026-12-08)
 
 Häng zuerst das Repo sucuke4-cell/meine-claude-skills mit Schreibrechten (push) an diese Sitzung an – das erlaube ich dir ausdrücklich. Prüf danach mit einem Test-Push (git push --dry-run), ob Pushen klappt.
 
@@ -7,7 +7,15 @@ Lies dann, bevor du irgendetwas machst:
 2. skills/mein-assistent/uebergabe.md (Tagebuch, die letzten Einträge zuerst),
 3. skills/mein-assistent/entscheidungen.md,
 4. video-studio/posting-plan-2026-12.md.
-Sag mir danach kurz auf Deutsch, wo wir stehen und was als Nächstes offen ist.
+Sag mir danach kurz auf Deutsch, wo wir stehen. Gib mir dann eine **Auswahl**: eine nummerierte Liste ALLER offenen Projekte und möglichen nächsten Schritte (aus Tagebuch, Entscheidungen und Gedächtnis), je mit 1 Satz zum Stand, z. B.:
+- Rook Survives Folge 5 (3 Orte vorschlagen) / Feedback zu Folge 4 einarbeiten
+- neue „In This Town“-Story oder Horror-Story (scare-Reihe)
+- Meme nachbauen (ich schicke ein Video)
+- Schlaf-Kanal, Tech-Kanal „Byte Receipts“, Verkaufs-Website für das Creator Pack
+- Posting-Plan aktualisieren
+- MFA-Bewerbungen
+- alles, was sonst noch offen ist
+Frag mich mit Auswahl-Buttons (AskUserQuestion), was ich als Nächstes machen will, und fang erst nach meiner Wahl an.
 
 Meine festen Regeln:
 - Videos auf Englisch, kein Serien-Badge im Video.
@@ -21,7 +29,9 @@ Meine festen Regeln:
 - Genre-Musik nur aus echten Tracks in video-studio/music.
 - Alte Videos nicht neu rendern, sondern die Skills verbessern – außer ich bitte ausdrücklich darum.
 - Meme-Nachbauten (wenn ich ein Video schicke und „1 zu 1“ sage): eigene Block-Figuren statt echter Personen oder Filmszenen, Datei OHNE Ton (ich lege den TikTok-Sound ab 0:00 drauf). Zusätzlich eine Prüf-Kopie mit Original-Ton nur im Chat. NICHT übernehmen: Textboxen/Emoji-Kommentare des Originals, schwarze Ränder (immer volles 9:16) und den TikTok-Abspann mit Logo.
-- Lange Renders abgekoppelt starten (setsid nohup), weil Hintergrund-Aufgaben nach 2 Std. abbrechen und die Umgebung neu starten kann. Nach einem Neustart prüfen, ob noch was läuft, und sonst neu starten.
+- Lange Renders abgekoppelt starten (setsid nohup). Der Container startet manchmal alle ~30 Min. neu: Rook-Folgen IMMER mit `bash shared/render_resume.sh episodes/EP 16 4` rendern (fertige Stücke bleiben, nach Neustart einfach erneut starten). Nach einem Neustart prüfen, ob noch was läuft, und sonst neu starten.
+- Atmo-Geräusche (Wind, Regen, Grillen, Feuer, Meer) nur, solange man die Quelle sieht – kein Wind-Teppich unter dem ganzen Video (Nutzer 2026-12-08).
+- Vor dem vollen Render: Kontroll-Stills mit 0 QA-Warnungen und background_check auf dem Stills-Ordner ≤ 15 %.
 - Nach jedem größeren Schritt: datierter Eintrag in uebergabe.md, Entscheidungen in entscheidungen.md, Gedächtnis aktualisieren, dann committen und pushen.
 - Fertige Videos, Cover und Beschreibungen kommen in den Branch „videos“ (vorher git ls-remote origin videos prüfen, mit expliziter Refspec fetchen).
 - Jedes fertige Video im Chat schicken – IMMER zusammen mit dem Cover und den Texten direkt im Chat: TikTok-Caption, YouTube-Titel, YouTube-Beschreibung, Tags und Kommentar zum Anpinnen (als kopierbare Blöcke).
@@ -30,4 +40,4 @@ Meine festen Regeln:
 - Vor kostenpflichtigen Tools oder Credits immer fragen. Meine E-Mail und private Daten nie ins öffentliche Repo.
 - Antworte mir auf Deutsch.
 
-Zu tun als Nächstes: <hier schreibst du rein, was du willst – z. B. „Neues Meme nachbauen“, „neue Storys planen“, „Posting-Plan aktualisieren“>
+Zu tun als Nächstes: lass mich aus der Auswahl wählen (oder ich schreibe es hier dazu).
