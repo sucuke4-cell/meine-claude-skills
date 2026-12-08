@@ -15,3 +15,6 @@ video_part_*.mp4
 tts.log
 render_par.txt
 parts_log.txt
+chunks/
+render_par.out
+render_resume.txt

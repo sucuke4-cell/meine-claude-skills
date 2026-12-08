@@ -25,7 +25,7 @@ python3 shared/rook_gate.py episodes/<ep>       # 4b. (+ stills must print 'QA w
 python3 ../shared/background_check.py episodes/<ep>/stills   # 4c. ≤ 15 % flat stills BEFORE the full render
                                                 #     SKILL GATE: every scene has background, ≥2 life kinds, expr + eyes, ≥2 shots, lighting
 node shared/render.cjs episodes/<ep> full       # 5. video_only.mp4 (runs the gate first, exit 5 if it fails; prints page errors + facing warnings)
-bash shared/render_par.sh episodes/<ep> 4       # 5b. FASTER: same, but 4 frame ranges at once (4 CPU cores ≈ 1 h for 10 min)
+bash shared/render_resume.sh episodes/<ep> 16 4  # 5b. USE THIS: 16 chunks, 4 at once, survives container restarts (re-run = resume)
 python3 episodes/<ep>/sound.py                  # 6. mix.wav with level guard (prints auto-fixed windows)
 ffmpeg -i video_only.mp4 -i mix.wav -af loudnorm=I=-14:TP=-1.5 -c:v copy -c:a aac ...   # 7. final
 python3 ../shared/background_check.py <final.mp4> episodes/<ep>/timeline.json  # 8. no empty/flat backgrounds (FAIL > 15 % flat seconds)
@@ -128,7 +128,7 @@ The user on ep.3: "Go much more into detail on HOW you really do things – e.g.
   - **story_plan_check long format**: STORY.json is generated from timeline.json (one beat per scene, voice_s = line durations − holds). A scene may carry extra jobs with `"also": ["clock"]` (cold open with a "5 DAYS WATER" badge = hook + stakes + clock; SOS scene = reversal + reveal).
   - **Sound with earshot + orchestra**: `gen_sfx.sh` (earshot, ~2 min) → `sfx/*.wav` (git-ignored); sound.py loads them into the audio_kit Mix buses (BED/SFX) and renders the orchestra into MUS. The score normalised to RMS 0.1 must go in at ×0.35 (×1.6 gave 567 guard fixes, ×0.35 + `SFX*=0.55; BED*=0.4` → 120, median −4 dB). The first score with instruments like guitar/harmonica downloads FreePats (416 MB) automatically – credit FreePats in the description.
   - **Background check on the STILLS, before the full render:** `python3 ../shared/background_check.py episodes/<ep>/stills` (works on a folder now) – ep.4 lost a 35-min render because the smooth desert sky was 45 % "flat". Fix that worked: per-mood sky texture layers drawn in `sky()` (outlined cirrus streaks, a cloud bank on the horizon, more outlined clouds, distant birds; night = Milky Way band with dust lanes + bigger stars with glints; storm = wavy dust streaks) → 51 % → 11 %. Target ≤ 15 % on the stills, then render.
-  - A container restart kills a detached render: after a restart check `pgrep -f render.cjs` and restart `render_par.sh` (parts are rebuilt from scratch).
+  - **The cloud container restarts every ~30 min on long nights** and kills a detached render (ep.4 lost two 35-min runs). Use **`bash shared/render_resume.sh episodes/<ep> 16 4`** for every full render: 16 chunks, 4 at a time, each finished chunk is kept (`chunks/k.done`); after a restart just start the same command again – only missing chunks are rendered, then everything is joined into video_only.mp4.
 
 ## Mandatory skill pass (user feedback 2026-11-30)
 The user noticed that skills were skipped (empty backgrounds, lifeless scenes). Before writing scenes.js, go through: painted background per scene, ≥ 2 kinds of life (dust, rain, cat, mouse, walker, flicker, catEyes, steam…), Rook's expression + blinks/look, ≥ 2 shots per scene, lighting mood. `rook_gate.py` enforces it and `render.cjs full` refuses to render without it. Never use SKIP_GATE=1 for a new episode.
