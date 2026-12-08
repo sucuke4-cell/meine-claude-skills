@@ -167,3 +167,8 @@ earshot (MIT, github.com/Leonxlnx/earshot; designs learned from CC0/public-domai
 - Per episode keep a `gen_sfx.sh` (env `EARSHOT` = path of the binary) that writes `sfx/*.wav`; `sfx/` is gitignored and rebuilt from the script. Example: episodes/scare1/gen_sfx.sh.
 - In make_audio.py load each file, mono, resample to `SR`, normalise to RMS 0.1, then set the level per use (beds 0.02–0.05, hits 0.08–0.15). foley.py stays for UI sounds (pop, boing, chime).
 - Horror (scare1): no music at all; wind + crickets bed, a low drone only in regions, a clock tick over the counting nights, heartbeat from the reveal line, and **total silence** (bed cut to zero) for ~2 s right before the last scare. The silence is the loudest moment.
+
+## Hum / whistle / any code-made "human" sound: let earshot LISTEN first (lights1, 2026-12-08)
+- A synthesized closed-mouth hum (harmonics + nasal formant + vibrato) was heard by `earshot describe` as "an error buzz / chiptune"; Kokoro "hmm hmm hmm" was heard as plain speech. Both would have been the "weird voice noises" the user hates.
+- Fix that worked: a character WHISTLES the tune on the real VSCO 2 CE **ocarina** samples (orchestra.py, `inst='ocarina'`) → AudioSet "Whistle 0.58 / Whistling". A "wrong" version = a tritone in place of a bright note and no return to the tonic.
+- Rule: before using any code-made vocal-ish sound, run `~/earshot-venv/bin/earshot describe FILE.wav` (listen extra: torch + transformers + librosa in the earshot venv) and keep it only if the top AudioSet tag is what the story says it is.

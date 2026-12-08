@@ -510,31 +510,31 @@
   {
    "text": "That",
    "start": 60.492,
-   "end": 60.725,
+   "end": 60.71,
    "spk": "N"
   },
   {
    "text": "night\u2026",
-   "start": 60.725,
-   "end": 61.036,
+   "start": 60.71,
+   "end": 61.0,
    "spk": "N"
   },
   {
    "text": "Dad",
-   "start": 61.036,
-   "end": 61.23,
+   "start": 61.0,
+   "end": 61.182,
    "spk": "N"
   },
   {
    "text": "didn't",
-   "start": 61.23,
-   "end": 61.541,
+   "start": 61.182,
+   "end": 61.472,
    "spk": "N"
   },
   {
-   "text": "hum.",
-   "start": 61.541,
-   "end": 61.774,
+   "text": "whistle.",
+   "start": 61.472,
+   "end": 61.835,
    "spk": "N"
   },
   {
@@ -876,10 +876,10 @@
   "didnt": {
    "file": "audio/didnt.wav",
    "start": 60.492,
-   "dur": 1.282,
+   "dur": 1.343,
    "spk": "N",
    "scene": 7,
-   "text": "That night... Dad didn't hum."
+   "text": "That night... Dad didn't whistle."
   },
   "day3": {
    "file": "audio/day3.wav",

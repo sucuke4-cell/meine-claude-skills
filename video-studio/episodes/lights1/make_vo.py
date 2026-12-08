@@ -3,7 +3,7 @@ Plan: STORY.json (story-architect + horror-dread, passes story_plan_check incl. 
 Cast (new): Nell (11), Dad, Mrs. Ober (no. 7). VOICE LOCK (user 2026-12-08, scare1b): every character keeps ONE voice —
 perform() runs with same_voice=True (pitch ±0.3 st max); emotion = tempo, loudness, pauses. The changed people talk calm and slow.
 Narrator am_adam 0.82 +6 st (unchanged). Clarity (user: "had to watch several times"): the narrator states the countdown facts
-("Three houses left. Three nights.", "Night one.", "That night, Dad didn't hum.") so the logic is clear on the first watch."""
+("Three houses left. Three nights.", "Night one.", "That night, Dad didn't whistle.") so the logic is clear on the first watch."""
 import json, sys, os
 import numpy as np
 import soundfile as sf
@@ -25,7 +25,7 @@ SCENES = [
  (3, 11.0, [(0.5, "L", "count", "Nine... eleven... then us.", "scared"),
             (0.4, "N", "three", "Three houses left. Three nights."),
             (0.8, "D", "lighton", "Light's on, bug.", "happy"),
-            (0.25, "L", "nothing", "Nothing's wrong.")], 2.6),          # the tail = Dad's hum going upstairs (make_audio)
+            (0.25, "L", "nothing", "Nothing's wrong.")], 2.6),          # the tail = Dad's whistle going upstairs (make_audio)
  (4, 9.0, [(0.3, "N", "night1", "Night one."),
            (2.2, "L", "someone", "Someone's on their porch...", "hushed")], 3.0),
  (5, 9.0, [(1.6, "L", "notburned", "It's not burned out.", "scared"),
@@ -35,14 +35,14 @@ SCENES = [
             (0.5, "D", "alone", "The old man at eleven lives alone. I'll check on him."),
             (0.3, "L", "dont", "Dad, don't!", "scared")], 0.6),
  (7, 9.0, [(2.2, "D", "loose", "Just a loose bulb, bug.", "happy"),
-           (2.4, "N", "didnt", "That night... Dad didn't hum.")], 1.4),
+           (2.4, "N", "didnt", "That night... Dad didn't whistle.")], 1.4),
  (8, 8.0, [(0.4, "N", "day3", "Day three. One house left."),
            (0.4, "L", "tape", "Tape. Spare bulbs. Flashlight."),
            (0.5, "D", "together", "We'll keep it on. Together.", "happy")], 0.8),
  (9, 10.0, [(0.4, "N", "midnight", "Midnight."),
             (4.8, "L", "waiting", "Why are they just... waiting?", "hushed")], 1.6),
  (10, 8.0, [(1.6, "D", "lightoff", "Light's off, bug.", "hushed"),
-            (0.6, "D", "nothingwrong", "Nothing's wrong.", "hushed")], 3.0),   # click, black, the wrong hum (make_audio)
+            (0.6, "D", "nothingwrong", "Nothing's wrong.", "hushed")], 3.0),   # click, black, the wrong whistle (make_audio)
  (11, 7.0, [(1.0, "L", "lovely2", "Lovely morning."),
             (1.2, "N", "yours", "Is YOUR porch light still on?")], 2.2),
 ]
