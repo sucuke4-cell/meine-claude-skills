@@ -7,6 +7,7 @@ function sky(mood,t=0,o={}){const c=SKY[mood]||SKY.day;const g=x.createLinearGra
  if(mood==='day'||mood==='dawn'){const sx=o.sunX??1050,sy=o.sunY??110;const sg=x.createRadialGradient(sx,sy,10,sx,sy,360);sg.addColorStop(0,'rgba(255,253,230,1)');sg.addColorStop(0.12,'rgba(255,245,200,.85)');sg.addColorStop(1,'rgba(255,245,200,0)');x.fillStyle=sg;x.fillRect(sx-360,sy-360,720,720);circ(sx,sy,34,'#fffbe6',0)}
  if(mood==='dusk'){const sg=x.createRadialGradient(o.sunX??260,470,10,o.sunX??260,470,420);sg.addColorStop(0,'rgba(255,220,140,.95)');sg.addColorStop(1,'rgba(255,200,120,0)');x.fillStyle=sg;x.fillRect(-200,50,1000,700);circ(o.sunX??260,478,40,'#ffd27a',0)}
  if(mood==='night'||mood==='dusk'){x.drawImage(BG['dz_stars'],0,0,1280,720)}
+ x.drawImage(BG[{day:'dz_skyTexDay',dawn:'dz_skyTexDay',dusk:'dz_skyTexDusk',night:'dz_skyTexNight',storm:'dz_skyTexStorm'}[mood]||'dz_skyTexDay'],0,0,1280,720);
  if(mood==='night'&&o.dipper){bigDipper(o.dipper[0],o.dipper[1],o.dipK??1,t)}
  if(mood!=='night'&&mood!=='storm')x.drawImage(BG[mood==='dusk'?'dz_cloudsDusk':'dz_clouds'],((t*6)%1280),0,1280,720),x.drawImage(BG[mood==='dusk'?'dz_cloudsDusk':'dz_clouds'],((t*6)%1280)-1280,0,1280,720);
  if(mood==='night')for(let k=0;k<30;k++){const a=0.4+0.6*Math.abs(Math.sin(t*1.7+k*3.1));circ(hash(k+50)*1280,hash(k+90)*380,1.6,`rgba(255,255,255,${a})`,0)}}
@@ -19,6 +20,19 @@ cache('dz_stars',()=>{for(let k=0;k<260;k++){const r=0.6+R()*1.5;circ(R()*1280,R
 function cloudsD(n,y0,y1,fill,edge,shade){for(let k=0;k<n;k++){const cx=R()*1280,cy=y0+R()*(y1-y0),w=60+R()*120;const parts=[];for(let j=0;j<4;j++)parts.push([cx+(j-1.5)*w*0.42,cy-(j===1||j===2?w*0.12:0),w*(j===1||j===2?0.3:0.22)]);
  parts.forEach(([a,b,r])=>{x.beginPath();x.arc(a,b,r,0,7);x.lineWidth=4;x.strokeStyle=edge;x.stroke()});parts.forEach(([a,b,r])=>{x.beginPath();x.arc(a,b,r,0,7);x.fillStyle=fill;x.fill()});
  x.fillStyle=shade;x.beginPath();x.ellipse(cx,cy+w*0.1,w*0.8,w*0.08,0,0,7);x.fill()}}
+/* ep4 v2: sky texture layers (background_check found 45 % flat seconds: smooth gradient skies) */
+function cirrus(n,y0,y1,fill,edge){for(let k=0;k<n;k++){const cx=R()*1380-50,cy=y0+R()*(y1-y0),w=80+R()*220,h=4+R()*7;x.save();x.translate(cx,cy);x.rotate(-0.06+R()*0.12);
+ x.beginPath();x.ellipse(0,0,w,h,0,0,7);x.fillStyle=fill;x.fill();x.lineWidth=2;x.strokeStyle=edge;x.stroke();x.beginPath();x.moveTo(-w*0.7,h*0.2);x.lineTo(w*0.6,h*0.4);x.lineWidth=1.5;x.stroke();x.restore()}}
+function cloudBank(y,fill,edge,shade){let xx=-60;while(xx<1340){const r=24+R()*34;x.beginPath();x.arc(xx,y-R()*16,r,Math.PI,0);x.fillStyle=fill;x.fill();x.lineWidth=3;x.strokeStyle=edge;x.stroke();xx+=r*1.3}
+ x.fillStyle=fill;x.fillRect(-60,y-4,1400,60);x.fillStyle=shade;for(let k=0;k<14;k++)x.fillRect(R()*1280,y+6+R()*30,60+R()*120,3)}
+function birdsV(n,y0,y1,col){for(let k=0;k<n;k++){const bx=R()*1280,by=y0+R()*(y1-y0),w=5+R()*5;x.beginPath();x.moveTo(bx-w,by-w*0.5);x.quadraticCurveTo(bx-w*0.4,by-w*0.6,bx,by);x.quadraticCurveTo(bx+w*0.4,by-w*0.6,bx+w,by-w*0.5);x.lineWidth=2;x.strokeStyle=col;x.stroke()}}
+cache('dz_skyTexDay',()=>{sd=13;cirrus(46,20,300,'rgba(255,255,255,.38)','rgba(110,150,190,.45)');cloudBank(430,'rgba(250,244,230,.9)','rgba(150,160,180,.7)','rgba(200,190,175,.8)');cloudsD(9,90,330,'rgba(255,255,255,.9)','rgba(120,150,180,.55)','rgba(170,190,215,.6)');birdsV(9,120,300,'rgba(60,60,70,.7)')});
+cache('dz_skyTexDusk',()=>{sd=14;cirrus(42,20,320,'rgba(255,190,150,.35)','rgba(110,50,80,.45)');cloudBank(440,'rgba(240,140,110,.85)','rgba(110,50,70,.7)','rgba(160,80,90,.8)');birdsV(8,140,320,'rgba(40,20,30,.75)')});
+cache('dz_skyTexNight',()=>{sd=15;for(let k=0;k<1400;k++){const u=R(),v=(R()+R()+R())/3-0.5;circ(u*1400-60,60+u*340+v*170,0.5+R()*1.1,`rgba(220,228,255,${0.25+R()*0.5})`,0)}
+ for(let k=0;k<26;k++){const u=R();ell(u*1400-60,60+u*340+(R()-0.5)*40,30+R()*60,6+R()*10,'rgba(10,12,30,.45)',0)}
+ for(let k=0;k<90;k++){const sx=R()*1280,sy=R()*440,r=1.2+R()*1.8;circ(sx,sy,r,'#fff',0);if(r>2.4){line(sx-7,sy,sx+7,sy,1,'rgba(255,255,255,.7)');line(sx,sy-7,sx,sy+7,1,'rgba(255,255,255,.7)')}}
+ cirrus(10,300,430,'rgba(60,70,110,.35)','rgba(140,150,200,.35)')});
+cache('dz_skyTexStorm',()=>{sd=16;for(let k=0;k<170;k++){const yy=R()*480,xx=R()*1280,w=120+R()*400;x.beginPath();x.moveTo(xx-w,yy);for(let j=0;j<=8;j++)x.lineTo(xx-w+j*w/4,yy+Math.sin(j*1.3+k)*6);x.lineWidth=2+R()*4;x.strokeStyle=R()<0.5?'rgba(80,45,20,.45)':'rgba(225,175,115,.4)';x.stroke()}});
 cache('dz_clouds',()=>{sd=5;cloudsD(6,60,230,'rgba(255,255,255,.92)','rgba(120,150,180,.5)','rgba(170,190,215,.6)')});
 cache('dz_cloudsDusk',()=>{sd=8;cloudsD(5,70,250,'rgba(255,170,150,.85)','rgba(90,50,90,.5)','rgba(150,80,110,.6)')});
 /* ---------- terrain helpers (cache ctx) ---------- */
