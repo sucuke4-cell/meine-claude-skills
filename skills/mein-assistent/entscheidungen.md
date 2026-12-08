@@ -383,3 +383,8 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ## 2026-12-07 — Skill-Beschreibungen ohne spitze Klammern
 - claude.ai-Marketplace warnt bei `<…>` in der description eines SKILL.md und speichert sie ohne Klammern. Regel: Platzhalter als EP / NAME schreiben, nie `<ep>`. Der PostToolUse-Hook edit-check.py prüft das automatisch.
+
+## 2026-12-08 — Rook Folge 4 (Wüste)
+- Nutzer wählte Ort 2 (Wüsten-Geisterstadt) mit etwas Humor; Plan bestätigt, Claude baut allein fertig, behebt Fehler selbst und verbessert die Skills.
+- Länge 15 min statt geplant 11–12 min (nach Kürzung behalten, damit alle How-To-Schritte drin bleiben) – dem Nutzer mitteilen.
+- Kontrollbilder müssen vor dem Voll-Render „QA warnings 0“ zeigen (neue automatische Prüfung in render.cjs).

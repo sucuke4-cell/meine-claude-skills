@@ -21,7 +21,8 @@ python3 shared/story_check.py episodes/<ep>     # 1. logic of the days  -> must 
 python3 shared/tts.py episodes/<ep>             # 2. narration.wav + timeline.json
 node shared/render.cjs episodes/<ep> stills     # 3. (no web server needed: render.cjs serves files via page.route)
                                                 #    4. 2 stills per line -> LOOK at contact sheets, fix
-python3 shared/rook_gate.py episodes/<ep>       # 4b. SKILL GATE: every scene has background, ≥2 life kinds, expr + eyes, ≥2 shots, lighting
+python3 shared/rook_gate.py episodes/<ep>       # 4b. (+ stills must print 'QA warnings 0')
+                                                #     SKILL GATE: every scene has background, ≥2 life kinds, expr + eyes, ≥2 shots, lighting
 node shared/render.cjs episodes/<ep> full       # 5. video_only.mp4 (runs the gate first, exit 5 if it fails; prints page errors + facing warnings)
 bash shared/render_par.sh episodes/<ep> 4       # 5b. FASTER: same, but 4 frame ranges at once (4 CPU cores ≈ 1 h for 10 min)
 python3 episodes/<ep>/sound.py                  # 6. mix.wav with level guard (prints auto-fixed windows)
@@ -113,6 +114,19 @@ The user on ep.3: "Go much more into detail on HOW you really do things – e.g.
   - **Sea + sky = "empty" backgrounds:** first full render had 43 % flat seconds (background_check) – smooth gradient sky and open water. Fix BEFORE the full render: outlined + shaded clouds `cloudsL`, `farIslands` on the horizon, `sunRays`, `stars`, ripple texture in `water()` (default 130 dashes), window sky layers (`lampSky_<mood>`) + gulls behind glass. Measure test frames with peek + the check's formula (top 5–55 %, flat < 2.5) – target < 0.70 per frame.
   - render_par.sh: never name your own log `render_*.log` in the episode folder (the script greps those, set -e aborted the join). Use `render_par.txt`.
   - TikTok parts: a long title line ("ON A LIGHTHOUSE ISLAND", 22 chars) was cut off at fontsize 80 → parts.py now fits each title line into ~980 px. Always look at one frame of each part before delivering.
+
+- 2026-12-08 ep.4 (Desert Ghost Town) – lessons, most of them now enforced by tools:
+  - **Automatic framing QA (engine `frameQA`)**: every frame records Rook's head on screen (`HEADS`) and the visible tip card (`TIPBOX`). `render.cjs` prints `QA TIP CARD over the head: <scene> line n` and `QA HEAD out of frame` (half cut at an edge; fully outside is fine during camera moves). Target: **0 QA warnings in `stills` before the full render.** Tip card = screen x 1170–1870, y 120–390 → Rook's head at screen x < 1050 on tip lines.
+  - **li = −1 bug (fixed in the engine)**: for ~0.4 s before the first line of a scene, `draw()` got li = −1 and drew its `else` branch (wrong set, Rook off screen). The engine now passes `max(0, li)` and a negative ltl.
+  - **Held silences in the narration**: write `"text||1.8"` in script.py → tts.py adds 1.8 s of silence after the line (stored as `hold`). Use ≥ 3 for story_plan_check.
+  - **`shared/sync_meta.py episodes/<ep>`**: copies changed `tips`/`steps` from script.py into timeline.json WITHOUT re-running TTS (refuses if a line's text changed). Tip/step indices shift when you cut lines – re-check them.
+  - **`shared/life.js`**: birds, smoke, fire, drip, bubbles, sparks, flash moved out of ep.3 scenes.js – load it in film/covers/thumb.html after engine.js.
+  - **Props drawn upright on a lying Rook** (scarf over the face): never call a standing-pose prop on `lie:1`; rotate it (`scarfLie`: translate to the feet, rotate −90°). Lying Rook: head is ~232·s LEFT of X → keep X ≥ 520 at z 1.3, and y ≈ 585 on a floor so the body stays above the caption band.
+  - **bigNote** (handwritten notes): box sized to the lines, text 92 px (74 px for 3+ lines) – 62 px looked tiny in a huge box.
+  - **Inserts on details** (footprints, a box): leave Rook out of the zoomed shot, else his head is cut off at the top.
+  - **story_plan_check long format**: STORY.json is generated from timeline.json (one beat per scene, voice_s = line durations − holds). A scene may carry extra jobs with `"also": ["clock"]` (cold open with a "5 DAYS WATER" badge = hook + stakes + clock; SOS scene = reversal + reveal).
+  - **Sound with earshot + orchestra**: `gen_sfx.sh` (earshot, ~2 min) → `sfx/*.wav` (git-ignored); sound.py loads them into the audio_kit Mix buses (BED/SFX) and renders the orchestra into MUS. The score normalised to RMS 0.1 must go in at ×0.35 (×1.6 gave 567 guard fixes, ×0.35 + `SFX*=0.55; BED*=0.4` → 120, median −4 dB). The first score with instruments like guitar/harmonica downloads FreePats (416 MB) automatically – credit FreePats in the description.
+  - A container restart kills a detached render: after a restart check `pgrep -f render.cjs` and restart `render_par.sh` (parts are rebuilt from scratch).
 
 ## Mandatory skill pass (user feedback 2026-11-30)
 The user noticed that skills were skipped (empty backgrounds, lifeless scenes). Before writing scenes.js, go through: painted background per scene, ≥ 2 kinds of life (dust, rain, cat, mouse, walker, flicker, catEyes, steam…), Rook's expression + blinks/look, ≥ 2 shots per scene, lighting mood. `rook_gate.py` enforces it and `render.cjs full` refuses to render without it. Never use SKIP_GATE=1 for a new episode.
