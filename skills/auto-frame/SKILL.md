@@ -34,3 +34,19 @@ Related: `glitch-guard`, `cuts-and-camera`, `story-shorts-playbook`.
 ## 9:16 line-ups (trend batch 2026-12-04)
 Portrait width is only ~0.55 × the height: a row of 5 characters needs ~2× the distance you think (mars1: 2.4 m → 4.6 m). Seated couples:
 frame on the midpoint of their HEADS (`headP`), not on the seat (kisscam1: faces ended at the bottom edge).
+
+## Angles, not guesses (lights1, 2026-12-09)
+Horizontal field of view in 9:16 = `2·atan(tan(fov/2)·0.5625)` → fov 40 ≈ 23°, fov 50 ≈ 29°, fov 60 ≈ 36°. Before placing a two-person shot,
+compute the angle between the two heads as seen from the camera: if it is more than ~70 % of that number, one of them is cut off
+(lights1 scene 5: Nell and the neighbour were 39° apart → empty wall in the middle, nobody in frame). Fix by putting them in DEPTH
+(one near, one far, nearly on one line, ~10° apart) instead of side by side, or by moving the camera back and widening the lens.
+Same rule for "character + something behind them" (the flickering porch light of no. 15): first compute where the target projects
+(`pos.project(camera)`), then make sure no post or wall stands on that line (pick.mjs).
+- Over-the-shoulder on a small character with big hair = a wall of hair. For "what she sees" use a TRUE POV (camera just in front of
+  her eyes) and hide her for that shot — the shot guard then no longer complains that the speaker is off-screen.
+- A camera that stands inside a tree crown, wall or another person is blocked: shot guard reports "view blocked 0.x m in front of the
+  camera". Move it, or hide the object if it is entirely behind the lens.
+- Overhead/drone shots from 70–90 m: point-light glows must be ~5× bigger there (sprite scale 7 instead of 1.3), or the "map of lights"
+  is unreadable.
+- glitch_check's z-fight audit uses world bounding boxes: identical houses rotated around a circle can be reported as z-fighting with
+  their neighbours. Give each copy a tiny height offset (num·2 mm).
