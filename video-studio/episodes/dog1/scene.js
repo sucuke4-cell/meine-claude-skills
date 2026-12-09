@@ -204,7 +204,7 @@ window.renderAt = function (t) {
         act(mira, t > vs('hey') - 0.2 ? 'beam' : 'happy', mix(run2 < 1 ? run(run2 * 10, 1.0, 0.8) : bodyLife(t, 401), talkBeats(t, VO.hey), lookAt(mira, run2 < 1 ? dogHead() : t < ST.TAP2[1] + 0.2 ? postL.position.clone().add(v3(0, 0.6, 0)) : dogHead()), tapK ? { armRx: -1.35 - tapBob, elbowRx: -0.5 } : {}), 0.5);
         const dU = clamp((t - ST.TAP2[1]) / 0.6), dP = GATE_SPOT.clone().lerp(v3(-0.3, 0, -4.5), E.inOut(dU)); putDog(dP.x, dP.z, facing(dP, mp)); dog.userData.pose(t, { sit: t < ST.PAW2 + 1.2 && (dU <= 0 || dU >= 1) ? 1 : 0, walk: dU > 0 && dU < 1 ? 0.7 : 0, wag: run2 > 0.2 ? 1.0 : 0.3, look: [0, 0.25], brows: 'happy', tongue: run2 > 0.6, earUp: 0.4 });
         if (t > ST.PAW2 && t < ST.PAW2 + 1.3) paw(0, Math.min(1, (t - ST.PAW2) / 0.25));
-        if (t < ST.TAP2[1] + 0.15) C2 = t < ST.TAP2[0] - 0.4 ? K(v3(2.9, 1.45, -0.4), v3(-0.4, 1.0, -9), 46) : K(v3(-3.8, 1.55, -1.7), v3(-1.25, 1.1, GZ + 0.2), 42);   // wide on the run, then the insert on the taps
+        if (t < ST.TAP2[1] + 0.15) C2 = t < Math.min(ST.TAP2[0] - 0.4, vs('hey') - 0.1) ? K(v3(2.9, 1.45, -0.4), v3(-0.4, 1.0, -9), 46) : K(v3(-3.8, 1.55, -1.7), v3(-1.25, 1.1, GZ + 0.2), 42);   // wide on the run, then the insert on the taps
         else { C2 = K(v3(1.9, 0.95, -1.5), v3(-0.7, 0.55, -4.9), 50); lo.focusOn = dogHead(); }   // the paw on her shoe, low
         if (t > ST.PAW2 + 0.4) { leashLoop.visible = false; leashClip.visible = false; setLeash(handP(), collarP(), 0.25); }
         if (t > ST.TAP2[0] - 0.4 && t < ST.TAP2[1] + 0.15) lo.focusOn = postL.position.clone().add(v3(0, 0.0, 0.3));
