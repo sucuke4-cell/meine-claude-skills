@@ -326,3 +326,9 @@
 - Ton: earshot hat keine Schulglocke (→ Röhrenglocken aus VSCO) und kein Hecheln (gab Bellen → menschliches Keuchen hochgepitcht). Atmo nur, solange die Quelle im Bild ist (Kinder, Vögel, Enten, Wind).
 - Stills in ~8 Runden: Hund zu groß (0,82), alles orange (Stimmung bright, Himmel heller, Sättigung 1,1), Hügel einer zweiten makeWorld-Stadt hinter dem Teich (→ 3 km Abstand), Kameras blockiert von Armen/Pfosten/Hund im Vordergrund (Klopf-Insert, Pfote, Samstags-Tap, Party). shared/pick.mjs hängt (Math.random nicht gesät) → eigenes Debug-Skript mit gesätem Zufall.
 - Voll-Render gestartet: `setsid nohup ./build.sh episodes/dog1 > out/dog1_build.log` (nach Neustart mit RESUME=1 erneut). Nächstes: Checks, Cover, Texte, Branch videos, Chat.
+
+## 2026-12-09 — dog1 FERTIG
+- Zweiter Voll-Render mit FLOAT-Drift (jede feste Kamera schwenkt langsam um ihren Blickpunkt): Film-Gate von ROT 0,006 auf **GRÜN 0,129** (geschätzt hatte ich nur ×1,3 → 0,058; die Drift bringt mehr als gedacht).
+- Checks: QA OK (97,0 s), Hintergrund 2 % leer, Hook 7,5/10 (Stimme ab 0,9 s, kein Text bei 0,2 s), −14,2 LUFS / −1,8 dBTP, WORDS OK (23 Zeilen), Schnittstreifen sauber. Render 4555 s für 2909 Frames.
+- Branch videos: dog1.mp4, dog1_thumbnail.jpg, dog1_beschreibung.md (Commit d8613de). Im Chat mit Cover und Texten geschickt.
+- Offen/merken: z-fighting in der fernen Stadt (makeWorld x≈2988) meldet der Audit jedes Mal; unsichtbar, ignoriert.
