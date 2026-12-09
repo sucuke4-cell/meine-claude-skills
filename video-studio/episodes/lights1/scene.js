@@ -368,7 +368,7 @@ window.renderAt = function (t) {
   const inLit = sc.id === 3 || sc.id === 6 || sc.id === 7 || inside; roomLight.intensity = (nite || dusk) && inLit ? 5 : 1.5; lampLight.intensity = (nite || dusk) ? 3 : 0.5;
   flock.visible = grey || dayS; fogM.visible = nite && !overhead; updateAll([fogM, ...chim, flock], t);
   if (!C2) C2 = { cam: v3(0, 3, 10), look: v3(0, 2, -10), fov: 50, raw: true };
-  if (window.COVER) { hideAll(); const p = hw(H13, -1.9, 0.3, 0.75); put(nell, p.x, p.z, H13.rot); act(nell, 'scared', lookAt(nell, v3(0, 1.5, -10)), 0); const d2 = hw(H13, -2.3, 0.3, 0.25); put(dad, d2.x, d2.z, H13.rot, 0.3); act(dad, 'beam', { armRx: -2.9, elbowRx: -0.35 }, 0); setLamp(H13, true, t, { tape: true }); C2 = { cam: hw(H13, -1.4, 1.2, 3.6), look: headP(nell).lerp(headP(dad), 0.5), fov: 42, raw: true }; }
+  if (window.COVER) { hideAll(); const p = hw(H13, -1.9, 0.3, 0.75); put(nell, p.x, p.z, H13.rot); act(nell, 'scared', lookAt(nell, v3(0, 1.5, -10)), 0); const d2 = hw(H13, -1.35, 0.3, 0.3); put(dad, d2.x, d2.z, H13.rot, 0.3); act(dad, 'beam', { armRx: -2.9, elbowRx: -0.35 }, 0); setLamp(H13, true, t, { tape: true }); C2 = { cam: hw(H13, -1.4, 1.2, 3.6), look: headP(nell).lerp(headP(dad), 0.5), fov: 42, raw: true }; }
   if (window.CAMOVR) C2 = window.CAMOVR(t, C2, v3);
   lensFx.set(lo);
   const r = T.finish(t, C2, { mood, night, HL, inside, bloom: ins ? 0.12 : overhead ? 0.55 : bloom, camFill: ins ? 0 : inside ? 6 : undefined, ...(lift || {}), ...(grey ? { lift: 1.3, liftGamma: 0.86 } : {}), ...(ins ? { lift: 1.0, liftGamma: 1.0 } : {}) });

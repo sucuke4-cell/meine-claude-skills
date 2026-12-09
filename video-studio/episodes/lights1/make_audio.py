@@ -49,7 +49,7 @@ def region(a, b, fade=0.05):
     k = max(1, int(fade * SR)); return np.convolve(m, np.ones(k) / k, 'same')
 # ---------------- beds: only with a visible source ----------------
 crick_g = (region(0, e(1), 0.4) + region(*ST["OVH4"], 0.3) + region(*ST["POV4"], 0.3) + region(*ST["OVH6"], 0.3) + region(*ST["POV6"], 0.3) + region(s(9), ST["BACK9"][0], 0.5)) * 0.28
-rain_g = region(s(2), e(2), 0.35) * 0.55
+rain_g = region(s(2), e(2), 0.35) * 0.55 * (1 - 0.65 * region(TL["vo"]["lovely"]["start"] - 0.2, TL["vo"]["lovely"]["start"] + TL["vo"]["lovely"]["dur"] + 0.1, 0.25))   # rain dips under Ober's line ("Nell" was heard as "snows")
 mix += load("crickets", D) * crick_g + load("rain", D) * rain_g
 ambience_check({"crickets": crick_g, "rain": rain_g}, SR)
 # ---------------- foley ----------------
