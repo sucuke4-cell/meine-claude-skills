@@ -256,3 +256,6 @@ The japan stories (kappa1/shop1/kumo1) were built with a new kit and forgot the 
 
 ## Stopping a running build (dog1 2026-12-09)
 `setsid nohup ./build.sh …` starts its own process group. `pkill -f build.sh` leaves its children (make_audio.py, render.mjs) running as orphans, so a restarted build then competes with them for CPU and the same output files. Stop it with `kill -- -$(ps -o pgid= -p <build pid>)`, then check with `pgrep -fa "make_audio|make_vo|render.mjs"` that nothing is left before restarting.
+
+## Film gate and quiet / sad stories (dog1 2026-12-09)
+The film gate counts a frame pair as "fast" only below the cut threshold max(8, 3·median+2). A film with mostly locked-off shots has a tiny median, so its real moves (running, walking) are classed as cuts and the score drops to ~0 (dog1: 0.006 RED). Fix without making a sad film jumpy: let every fixed camera FLOAT slowly around its look point (orbit ±0.16 rad over ~12 s + 10 % slow push in/out, see dog1 scene.js "FLOAT"). It raised the motion about 30 % and keeps all framing. Plan this from the start for slow genres, and estimate before re-rendering: scale the measured frame differences and recompute the gate formula.
