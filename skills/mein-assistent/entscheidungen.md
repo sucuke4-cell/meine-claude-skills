@@ -395,3 +395,6 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 - Zuschauer muss die Story beim ERSTEN Schauen verstehen (Regel und ihre Folge sichtbar zeigen) und nach jedem Beat rätseln, was als Nächstes passiert (offene Frage pro Beat, wird später beantwortet).
 - Figuren behalten EINE Stimme (Voice Lock); Emotion nur über Tempo, Lautstärke, Pausen.
 - Atmo (Wind usw.) nur, wo die Quelle zu sehen ist — jetzt automatisch geprüft.
+
+## 2026-12-09 — lights1: Pfeifen statt Brummen
+- Dads Erkennungszeichen ist ein gepfiffenes Lied (echte Okarina-Samples), weil jedes synthetische Brummen wie ein Fehlerton klang. In der letzten Nacht pfeift er es falsch (andere Töne, kein Schluss) = der Hinweis, dass er nicht mehr er selbst ist.
