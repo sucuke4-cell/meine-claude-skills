@@ -88,7 +88,7 @@ const bsign = signboard('BAKERY', '#f2d08a', 2.2); bsign.position.set(14, 3.6, -
 const awn = canvasTex(64, 16, (c, W, H) => { for (let x = 0; x < W; x += 8) { c.fillStyle = (x / 8) % 2 ? '#f4ecd8' : '#c8503a'; c.fillRect(x, 0, 8, H); } });
 box(5.6, 0.08, 1.3, M(0xffffff, { map: awn }), 14, 2.65, -6.4).rotation.x = 0.25;
 for (let i = 0; i < 4; i++) { const b = bread(0.3); b.position.set(12.6 + i * 0.9, 1.0, -6.85); scene.add(b); }
-box(4.2, 0.9, 0.5, M(0x7a4a2a), 14, 0.45, -6.75).name = 'ok:sill';
+box(4.2, 0.9, 0.5, M(0x7a4a2a), 14, 0.45, -6.73).name = 'ok:sill';
 // ---------- the duck pond + the wooden bridge ----------
 const PC = v3(33, 0, -12.5);
 const pond = new THREE.Mesh(new THREE.CircleGeometry(6, 48), new THREE.MeshStandardMaterial({ color: 0x3a7a8a, roughness: 0.12, metalness: 0.35 })); pond.rotation.x = -Math.PI / 2; pond.position.set(PC.x, 0.03, PC.z); pond.name = 'ok:pond'; scene.add(pond);
@@ -104,7 +104,7 @@ for (let i = 0; i < 4; i++) { const d = new THREE.Group(); const wht = i % 2 ? M
 // ---------- Grandpa's house (porch, door, bench) ----------
 const HX = -18, HZF = -10.5;   // house centre x, front wall z
 const house = building({ w: 8, h: 5.4, d: 7, wallColor: 0xdcc8a0, roofColor: 0x5a3a2a, roofKind: 'gable', wall: 'siding', windowRows: 2, windowCols: 2, lit: 0.1, doorSide: 0, chimney: true, seed: 12 }); house.position.set(HX, 0, HZF - 3.5); scene.add(house);
-box(6.4, 0.3, 1.9, woodM, HX, 0.15, HZF + 0.95).name = 'ok:porch'; box(1.6, 0.15, 0.45, woodM, HX, 0.075, HZF + 2.12).name = 'ok:step';
+box(6.4, 0.3, 1.9, woodM, HX, 0.15, HZF + 0.97).name = 'ok:porch'; box(1.6, 0.15, 0.45, woodM, HX, 0.075, HZF + 2.12).name = 'ok:step';
 box(6.8, 0.14, 2.2, M(0x5a3a2a), HX, 2.9, HZF + 1.0); const POSTX = [HX - 3.0, HX + 3.0]; for (const px of POSTX) box(0.16, 2.6, 0.16, M(0xf0e8d8), px, 1.6, HZF + 1.8).name = 'porchPost';
 box(1.1, 2.2, 0.1, M(0x3a5a4a, { roughness: 0.6 }), HX, 1.4, HZF + 0.03).name = 'frontDoor';
 const pbench = bench(1.7); pbench.position.set(HX + 2.0, 0.3, HZF + 0.45); scene.add(pbench);
@@ -123,7 +123,7 @@ const flyer = new THREE.Mesh(new THREE.PlaneGeometry(0.3, 0.42), M(0xffffff, { m
 const pcar = car(0x6a8ab0, 3); pcar.position.set(HX + 1, 0, -1.8); scene.add(pcar);
 for (const [x, y, z] of [[HX + 0.6, 2.0, -1.8], [HX + 1.4, 2.0, -1.8]]) { const b = box(0.7, 0.35, 0.6, M(0xc89a62), x, y, z); b.name = 'ok:roofbox'; pcar.attach(b); }
 // ---------- life ----------
-const flock = birds(6, v3(8, 16, -20), { seed: 3 }); scene.add(flock);
+const flock = birds(6, v3(8, 16, -20), 14, 3); scene.add(flock);
 const dust = motes(60, { x0: -6, x1: 40, y0: 0.4, y1: 3, z0: -6, z1: -2 }, 0xfff0c8, 0.03, 4); scene.add(dust);
 const fall = leaves(70, { x0: -5, x1: 5, y0: 0, y1: 4.5, z0: -6, z1: 1 }, [0xd8902a, 0xc8602a, 0xe8b040], 6); scene.add(fall);
 // ================= THE NIGHT ROOM (far away, its own set) =================
@@ -229,7 +229,7 @@ window.renderAt = function (t) {
       put(mom, HX - 2.3, HZF + 1.4, Math.PI * 0.85, 0.3); const tap = t < ST.TAPE3 + 1.6; act(mom, 'flat', mix(bodyLife(t, 404, { calm: 1 }), tap ? { armRx: -0.9 + Math.sin(t * 9) * 0.15, elbowRx: -0.8, armLx: -0.8, elbowLx: -0.7, bodyX: 0.25 } : lookAt(mom, headP(mira))), 0.3);
       if (tap) { tapeRoll.visible = true; grip(mom, tapeRoll, { hand: 'R', kind: 'fist' }); }
       if (t > ST.FIVE3) T.S('five', '5 WALKS LEFT', null, ST.FIVE3, { x: 540, y: 330, size: 92, color: '#ff4a3a', dur: 4.5, rot: 0, anim: 'auto' });
-      if (t < vs('saturday')) { C2 = K(v3(HX + 2.9, 1.35, HZF + 5.0), v3(HX + 1.0, 0.85, HZF + 1.2), 44); }
+      if (t < vs('saturday')) { C2 = K(v3(HX + 0.9, 1.55, HZF + 5.8), v3(HX + 0.8, 1.1, HZF + 1.2), 56); }
       else if (t < vs('change') - 0.3) { C2 = K(v3(HX + 1.45, 0.65, HZF + 3.0), v3(HX + 0.7, 0.5, HZF + 1.1), 38); lo.focusOn = dogHead(); }   // Biscuit, unaware
       else { const h = headP(mira); C2 = K(h.clone().add(v3(0.55, 0.05, -1.6)), h.clone().add(v3(0, -0.12, 0)), 36); lo.focusOn = h; }
       break; }
@@ -246,7 +246,7 @@ window.renderAt = function (t) {
         const u = clamp((t - ST.GATE4[0]) / (ST.ARRIVE4 - ST.GATE4[0])), dx = lerp(-7, GATE_SPOT.x - 1.6, E.out(u));
         putDog(dx, GATE_SPOT.z + 0.2, Math.PI / 2); walkDog(t, u < 1 ? 0.7 : 0, { speed: 0.6, wag: 0.5, tongue: true, brows: 'worried', tired: 1 });
         if (u >= 1) dog.userData.pose(t, { wag: 0.5, tongue: true, brows: 'sad', tired: 1, breathe: 3, look: [-0.5, 0.2] });
-        C2 = t < ST.GATE4[0] + 1.3 ? gateShot(0.3) : K(v3(3.6, 1.05, -2.9), v3(-3.0, 0.75, -4.4), 42); lo.focusOn = t < ST.GATE4[0] + 1.3 ? v3(-1.4, 1.0, GZ) : dogHead();
+        C2 = t < ST.GATE4[0] + 1.3 ? gateShot(0.3) : K(v3(4.4, 1.5, -2.0), v3(-2.0, 1.1, -4.6), 46); lo.focusOn = t < ST.GATE4[0] + 1.3 ? v3(-1.4, 1.0, GZ) : dogHead();
       }
       break; }
     case 5: { // WED - the party flyer, the empty spot, Biscuit late again
@@ -256,7 +256,7 @@ window.renderAt = function (t) {
       put(mira, GATE_SPOT.x - 0.5, GATE_SPOT.z - 0.3, t < ST.LOOK5 ? Math.PI / 2 : -Math.PI / 2); act(mira, t > ST.LOOK5 ? 'worried' : 'surprise', mix(bodyLife(t, 401, { calm: 1 }), talkBeats(t, VO.atfour), lookAt(mira, t < ST.LOOK5 ? headP(friend) : t < ST.ARRIVE5 ? v3(-9, 0.6, -4.2) : dogHead())), 0.4);
       if (t > ST.LOOK5) T.S('fri', 'FRIDAY AT 4:00', null, ST.LOOK5, { x: 540, y: 420, size: 76, color: '#ff4a3a', dur: 3.2, rot: 0, anim: 'auto' });
       if (t > ST.ARRIVE5 - 1.6) { const u = clamp((t - ST.ARRIVE5 + 1.6) / 2.6); putDog(lerp(-10, -5.5, u), GATE_SPOT.z + 0.1, Math.PI / 2); walkDog(t, 0.6, { speed: 0.5, wag: 0.3, tongue: true, brows: 'worried', tired: 1 }); }
-      if (t < ST.LOOK5) C2 = K(v3(1.1, 1.3, 1.3), headP(mira).lerp(headP(friend), 0.5).add(v3(0, -0.35, 0)), 40);
+      if (t < Math.max(ST.LOOK5, ve('haveto') + 0.1)) C2 = K(v3(1.1, 1.3, 1.3), headP(mira).lerp(headP(friend), 0.5).add(v3(0, -0.35, 0)), 40);
       else if (t < ST.ARRIVE5 - 1.6) { C2 = K(headP(mira).add(v3(-1.0, 0.0, 1.7)), headP(mira).add(v3(0, -0.15, 0)), 38); lo.focusOn = headP(mira); }
       else { C2 = K(v3(1.6, 1.4, -1.2), v3(-6, 0.6, -4.4), 44); lo.focusOn = dogHead(); }
       break; }
@@ -271,9 +271,9 @@ window.renderAt = function (t) {
       } else { // home: Biscuit at the door, the leash in his mouth. Grandpa on the step.
         putDog(HX + 0.3, HZF + 0.75, 0.2, 0.3); dog.userData.pose(t, { lie: 1, headDown: 0.4, wag: 0.12, brows: 'sad', sleepy: 0.6, tired: 1, look: [0, -0.05] });
         const mp = dog.userData.muzzle.getWorldPosition(v3(0, 0, 0)); leashLive.visible = true; setLeash(mp.clone().add(v3(0.04, -0.06, 0.08)), mp.clone().add(v3(0.5, -0.3, 0.2)), 0.08);
-        put(hal, HX + 1.5, HZF + 2.1, Math.PI * 1.15, T.sitY(hal, 0.3)); act(hal, 'sad', mix(T.SIT, bodyLife(t, 402, { calm: 1 }), talkBeats(t, VO.tried), lookAt(hal, t < vs('tried') + 1.2 ? headP(mira) : dogHead())), 0.3);
+        put(hal, HX + 1.5, HZF + 2.1, -1.2, T.sitY(hal, 0.3)); act(hal, 'sad', mix(T.SIT, bodyLife(t, 402, { calm: 1 }), talkBeats(t, VO.tried), lookAt(hal, t < vs('tried') + 1.2 ? headP(mira) : dogHead())), 0.3);
         const u = clamp((t - ST.HOME6[0]) / 1.2); put(mira, HX - 1.4, lerp(HZF + 6, HZF + 2.6, E.out(u)), Math.PI - 0.4); act(mira, 'sad', mix(u < 1 ? walk(u * 8, 0.9, 0.8) : bodyLife(t, 401, { calm: 1 }), lookAt(mira, dogHead())), 0.3);
-        C2 = t < vs('tried') + 1.5 ? K(v3(HX + 0.6, 1.3, HZF + 5.6), v3(HX + 0.2, 0.6, HZF + 1.0), 44) : K(v3(HX + 0.5, 0.7, HZF + 2.7), v3(HX + 0.3, 0.5, HZF + 0.8), 36); lo.focusOn = dogHead();
+        C2 = t < ve('tried') + 0.1 ? K(v3(HX - 1.0, 1.35, HZF + 5.2), v3(HX + 0.9, 0.75, HZF + 1.6), 52) : K(v3(HX + 0.5, 0.7, HZF + 2.7), v3(HX + 0.3, 0.5, HZF + 0.8), 36); lo.focusOn = dogHead();
       }
       break; }
     case 7: { // VALLEY - night, the floor beside him, the phone turned over, his paw on her shoe
@@ -298,7 +298,7 @@ window.renderAt = function (t) {
         putDog(HX + 0.3, HZF + 0.75, 0.2, 0.3); const up = t > ST.CLIP8 + 0.3; dog.userData.pose(t, { lie: up ? 0.4 : 1, sit: up ? 0.6 : 0, wag: up ? 0.9 : 0.2, brows: up ? 'happy' : 'sad', look: [0.2, 0.25], earUp: up ? 0.4 : 0 });
         put(mira, HX + 0.15, HZF + 1.75, Math.PI, T.sitY(mira, 0.3)); act(mira, 'sad', mix(T.SIT, bodyLife(t, 401, { calm: 1 }), talkBeats(t, VO.comeyou), lookAt(mira, dogHead()), { armRx: -1.0, elbowRx: -0.6 }), 0.3);
         if (t > ST.CLIP8) setLeash(handP(), collarP(), 0.2);
-        C2 = t < ST.CLIP8 + 0.5 ? K(v3(HX + 1.6, 0.8, HZF + 1.5), collarP(), 34) : K(v3(HX + 2.7, 0.95, HZF + 1.4), headP(mira).lerp(dogHead(), 0.5).add(v3(0, -0.1, 0)), 40); lo.focusOn = t < ST.CLIP8 + 0.5 ? collarP() : headP(mira);
+        C2 = t < Math.min(ST.CLIP8 + 0.5, vs('comeyou')) ? K(v3(HX + 1.6, 0.8, HZF + 1.5), collarP(), 34) : K(v3(HX + 2.7, 0.95, HZF + 1.4), headP(mira).lerp(dogHead(), 0.5).add(v3(0, -0.1, 0)), 40); lo.focusOn = t < Math.min(ST.CLIP8 + 0.5, vs('comeyou')) ? collarP() : headP(mira);
       }
       break; }
     case 9: { // CLIMAX - the last long way at sunset. He gives the crust back. The friends follow with balloons.
