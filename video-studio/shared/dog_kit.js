@@ -5,7 +5,7 @@
 //   d.userData.pose(t, { sit, lie, walk, wag, tilt, look: [yaw, pitch], brows: 'sad'|'happy'|'worried'|'flat', tongue, earUp, breathe, tired })
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-let ROUND = false;   // blocky by default (user 2026-12-09 wants a blocky dog), pass round true for the soft look
+let ROUND = true;   // soft rounded look by default, pass blocky true for hard edges
 const rb = (w, h, d, r) => { const m = Math.min(w, h, d); return new RoundedBoxGeometry(w, h, d, ROUND ? 4 : 2, ROUND ? (r ?? m * 0.35) : Math.min(r ?? 1, m * 0.1)); };
 const shade = (c, k) => { const col = new THREE.Color(c); col.multiplyScalar(k); return col; };
 function furTex(base, seed = 3) { const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'); let s = seed;
@@ -15,7 +15,7 @@ function furTex(base, seed = 3) { const c = document.createElement('canvas'); c.
     g.lineWidth = 1 + R() * 1.6; const x = R() * 256, y = R() * 256, a = Math.PI / 2 + (R() - 0.5) * 0.7, l = 5 + R() * 9; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); g.stroke(); }
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; }
 export function makeDog(o = {}) {
-  ROUND = !!o.round;
+  ROUND = !o.blocky;
   const col = o.color ?? 0xd9b27e, old = o.old ?? true, seed = o.seed ?? 7;
   const fur = new THREE.MeshStandardMaterial({ color: 0xffffff, map: furTex(col, seed), roughness: 0.9 });
   const furD = new THREE.MeshStandardMaterial({ color: 0xffffff, map: furTex(shade(col, 0.78).getHex(), seed + 1), roughness: 0.9 });   // ears, darker
