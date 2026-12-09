@@ -56,3 +56,8 @@ The user had to watch scare1b several times to understand it, and felt no tensio
 - **Escalate with information, not only with louder scares:** each act-2 beat should change what the viewer believes (new clue, a rule detail, a lie exposed).
 - Ambience beds only while their source is on screen — `mixdown.ambience_check()` fails a bed audible > 35 % of the runtime. Silence is the horror bed.
 - Character voices stay locked (voice-emotion → VOICE LOCK).
+
+### lights1 lesson (2026-12-09): no long black screens
+A 2.6 s hard black after the twist ("click" → black, wrong whistle over it) failed film_gate (RED: empty flat frames, frozen span) and qa
+(118 near-black frames). Keep the sound beat, but give the eye something that tells the story: lights1 cut to the signature overhead
+ring with no. 13 now dark (only 15 and 17 still burning), slightly tinted. Dips to black between scenes: half ≤ 0.2 s.

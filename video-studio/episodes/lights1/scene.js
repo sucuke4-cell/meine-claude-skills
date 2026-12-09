@@ -186,7 +186,7 @@ const lensFx = addLens(stage);
 const end = endCard({ t0: vs('yours') + 1.3, teaser: 'Which house number are YOU? 👇', cta: 'FOLLOW', share: 'Send this to someone who never turns their porch light on' });
 const T = storyTools(stage, TL, { L: [nell], D: [dad], O: [ober] }); const { put, act, headP } = T;
 const HL = roleHL({ gold: /nell|dad|bug/i, key: /light|porch|house|night|whistle/i, red: /different|unscrewed|changed|off|didn't|three|one house left/i });
-const CUTS = [['dip', s(4) - 0.2, { half: 0.35 }], ['dip', s(5) - 0.2, { half: 0.3 }], ['dip', s(6) - 0.2, { half: 0.3 }], ['dip', s(8) - 0.2, { half: 0.35 }], ['dip', s(9) - 0.2, { half: 0.35 }], ['flash', ST.CLICK7 - 0.02, { half: 0.06 }], ['dip', s(11) - 0.05, { half: 0.3 }]];
+const CUTS = [['dip', s(4) - 0.2, { half: 0.15 }], ['dip', s(5) - 0.2, { half: 0.18 }], ['dip', s(6) - 0.2, { half: 0.18 }], ['dip', s(8) - 0.2, { half: 0.2 }], ['dip', s(9) - 0.2, { half: 0.18 }], ['flash', ST.CLICK7 - 0.02, { half: 0.06 }], ['dip', s(11) - 0.05, { half: 0.18 }]];
 const cut = cuts(stage.renderer.domElement, CUTS);
 const tint = document.getElementById('tint');
 // ---------- helpers ----------
@@ -214,10 +214,10 @@ window.renderAt = function (t) {
   const lampOpt = {};   // per-house overrides (turn / out / tape)
   switch (sc.id) {
     case 1: { // HOOK — overhead: the ring of porch lights, one dark arc, no. 7 clicks off
-      overhead = true; C2 = OVH(clamp(t / 5));
-      T.S('hook', 'ONE HOUSE AT A TIME', null, 0.0, { x: 540, y: 300, size: 92, color: '#ffffff', dur: 4.8, rot: 0, anim: 'none' });
+      overhead = true; C2 = OVH(clamp(t / 5)); { const k = 1 - E.out(clamp(t / 1.4)); C2.cam.y += k * 70; C2.fov += k * 10; }   // hook-lab: big drop from the sky in the first 1.4 s
+      T.S('hook', 'EVERY NIGHT, ONE HOUSE GOES DARK', null, 0.0, { x: 540, y: 300, size: 78, color: '#ffffff', dur: 4.8, rot: 0, anim: 'none' });
       label('n7', '7', H7, ST.CLICK7 - 0.3, { color: '#ff4a3a', size: 80, up: 3 }); label('n13', '13', H13, 0.6, { size: 64, up: 3 });
-      lift = { lift: 1.45, liftGamma: 0.8, camFill: 0 }; break; }
+      lift = { lift: 1.75, liftGamma: 0.74, camFill: 0 }; break; }
     case 2: { // COST — grey rain: Mrs. Ober waters DEAD flowers, turns: too-wide smile → Nell steps back on the pavement
       mood = 'whisper'; night = 0; sky0 = 'grey'; rain.visible = true;
       const op = hw(H7, -1.4, 0, 2.35); put(ober, op.x, op.z, H7.rot + Math.PI); can.visible = true;
@@ -345,7 +345,8 @@ window.renderAt = function (t) {
       else if (t < ST.SQ13[0] - 0.1) { C2 = cuCam(dad, { dir: -0.45, d: 2.8, h: -0.3, ly: -0.3 }); lo.focusOn = headP(dad); }
       else if (t < ST.CLICK13) { ins = true; const lw = lampW(H13); C2 = { cam: hw(H13, -2.2, 1.95, 1.3), look: lw, fov: 28, raw: true }; lo.focusOn = lw;
         insHand.visible = true; dad.visible = false; insHand.position.copy(hw(H13, -2.35 + 0.02, 2.02, 0.32)); insHand.rotation.set(0.5, H13.rot + 0.4, unscrew(t, ...ST.SQ13) * 2.5); }
-      else { tint.style.opacity = 1; C2 = { cam: hw(H13, -2.0, 2.05, 0.8), look: lampW(H13), fov: 34, raw: true }; }
+      else { // after the click: no black screen (film gate) — the ring from above, now 13 is dark too; only 15 and 17 still burn. The wrong whistle plays over it.
+        hideAll(); overhead = true; ins = false; C2 = OVH(clamp((t - ST.CLICK13) / 2.7), 82, 76); tint.style.opacity = 0.3; label('d13', '13', H13, ST.CLICK13 + 0.4, { color: '#ff4a3a', size: 80, up: 3, dur: 3 }); lift = { lift: 1.4, liftGamma: 0.8, camFill: 0 }; }
       break; }
     case 11: { // MORNING — Nell waters the dead flowers, turns with a too-wide smile; behind her no. 15's light flickers
       mood = 'whisper'; night = 0; sky0 = 'grey';

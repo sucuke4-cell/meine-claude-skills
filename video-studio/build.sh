@@ -18,7 +18,7 @@ python3 shared/caption_align.py "$EP" 2>&1 | grep -v Warning || true   # caption
 python3 shared/vo_check.py "$EP"   # every line equally loud (skill: voice-emotion)
 python3 -c "import librosa" 2>/dev/null && { python3 shared/voice_check.py "$EP" 2>&1 | grep -v "Warning\|_mean\|rcount" || true; } || echo "voice_check skipped (pip install librosa to check the narrator sounds the same)"   # voice-emotion: narrator unchanged?
 python3 shared/visemes.py "$EP"   # lip-sync data (skill: lip-sync)
-ffmpeg -loglevel error -y -i "$EP/audio/mix.wav" -af "acompressor=threshold=-26dB:ratio=2.5:attack=15:release=250:makeup=2,loudnorm=I=-14.5:TP=-2.2:LRA=9" -ar 48000 "$EP/audio/final.wav"   # scare1b lesson: quiet stories with long silences ended at -17 LUFS with loudnorm alone
+ffmpeg -loglevel error -y -i "$EP/audio/mix.wav" -af "acompressor=threshold=-26dB:ratio=2.5:attack=15:release=250:makeup=2,loudnorm=I=-14.5:TP=-2.2:LRA=9,alimiter=limit=0.63:level=false:attack=1:release=60" -ar 48000 "$EP/audio/final.wav"   # scare1b lesson: quiet stories · lights1 lesson: AAC added +2 dB true peak (-2.2 → -0.1) on the bulb burst → limiter at -4 dBFS after loudnorm with long silences ended at -17 LUFS with loudnorm alone
 python3 shared/final_check.py "$EP" --wav || true   # EARLY: can every line be understood in the mix? (before the long render)
 if [ "$MODE" != "--skip-frames" ]; then node shared/glitch_check.mjs "$EP" 2>&1 | grep -v "404" | tail -25 || true; fi   # smoke test + shot guard
 FPS=30; OUT="out/$NAME.mp4"; [ "$MODE" = "--preview" ] && { FPS=10; OUT="out/${NAME}_preview.mp4"; }
