@@ -37,7 +37,7 @@ export function sign(lines, w, h, bg = '#2a4a8a', fg = '#ffffff', font = 'bold 1
     if (border) { g.strokeStyle = border; g.lineWidth = 18; g.strokeRect(14, 14, W - 28, H - 28); }
     g.fillStyle = fg; g.font = font; g.textAlign = 'center'; g.textBaseline = 'middle';
     const L = Array.isArray(lines) ? lines : [lines];
-    L.forEach((t, i) => g.fillText(t, W / 2, H * (i + 0.5) / L.length));
+    L.forEach((t, i) => g.fillText(t, W / 2, H * (i + 0.5) / L.length, W - 70)); // maxWidth: long names are squeezed instead of cut off (dog1 "LLOWMERE SCHO")
   });
   return new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat(0xffffff, { map: tex, roughness: 0.6 }));
 }

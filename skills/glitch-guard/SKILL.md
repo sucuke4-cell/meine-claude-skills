@@ -91,6 +91,7 @@ Before using a new building, Blender prop or effect in a video, render a **3-ang
 - `night = 1` (env dimming) on top of `mood: 'night'` makes faces black; for a readable night use `night = 0` + mood night + a soft coloured fill light near the faces.
 - Characters "in a window" of a solid tower must stand in FRONT of the wall surface (radius + 0.1), else the wall and the dark window plane hide them.
 - `shared/pick.mjs <ep> <t> x,y` tells which mesh is under a screen point (needs `window.__THREE = THREE` in scene.js) — use it instead of guessing what blocks a shot. If it times out (READY never comes), the scene uses Math.random at build time: seed Math.random in the page exactly like render.mjs does (dog1 2026-12-09).
+- Text on signs: read every sign in the stills letter by letter. interior_kit `sign()` used to cut long names off at both ends (dog1: "LLOWMERE SCHO" in every gate shot); it now squeezes text to fit (fillText maxWidth). Own canvas signs need the same maxWidth.
 - Two `makeWorld()` calls in one scene: the second world's horizon hills reach R·2.3–2.9 out and show up behind the first set (dog1: a green hill behind the pond). Keep separate worlds ≥ 3 km apart. makeWorld returns `{group, update, setNight}` — add `.group`, not the object.
 
 **Skill-file lesson (marketplace warning, 2026-11-29):** a SKILL.md `description` longer than 1024 characters makes the marketplace show "1 mit Warnungen" (move-library had 1087). Keep every description ≤ 900 characters; put lists into the body.

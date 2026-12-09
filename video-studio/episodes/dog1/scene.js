@@ -364,7 +364,7 @@ window.renderAt = function (t) {
   porchBal.forEach(b => b.visible = sc.id === 8 || sc.id === 9);
   updateAll([dust, flock, fall, chim, bunt, ...rip], t);
   if (!C2) C2 = K(v3(0, 3, 10), v3(0, 2, -10), 50);
-  if (window.COVER) { hideAll(); setClock(4, 0); putDog(GATE_SPOT.x, GATE_SPOT.z, Math.PI * 0.85); dog.userData.pose(1.2, { sit: 1, wag: 0.2, look: [0.35, 0.2], brows: 'worried' }); C2 = K(v3(1.7, 0.9, -1.6), v3(0.2, 1.3, GZ), 44); lo.focusOn = dogHead(); }
+  if (window.COVER) { hideAll(); setClock(4, 0); putDog(GATE_SPOT.x, GATE_SPOT.z, 0.25); dog.userData.pose(1.2, { sit: 1, wag: 0.2, look: [0, 0.25], brows: 'sad', tired: 1 }); C2 = K(v3(1.0, 0.75, -2.7), v3(0.45, 0.62, GZ), 50); lo.focusOn = dogHead(); }
   if (window.CAMOVR) C2 = window.CAMOVR(t, C2, v3);
   lensFx.set(lo);
   const r = T.finish(t, C2, { mood, night, HL, inside, bloom: sky === 'sunset' ? 0.5 : bloom, ...(lift || {}) });

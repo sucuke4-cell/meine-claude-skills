@@ -25,6 +25,7 @@ async function newPage() {
   // glitch-guard: every worker must build IDENTICAL textures/scenes → seed Math.random the same way in every page
   await p.addInitScript(() => { let s = 0x2F6E2B1; Math.random = () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; });
   if (process.env.NOHUD) await p.addInitScript(() => { window.NOHUD = true; }); // clean stills for thumbnails (scene.js skips captions/stickers)
+  if (process.env.COVER) await p.addInitScript(() => { window.COVER = true; }); // cover pose (scene.js window.COVER)
   p.on('pageerror', e => console.error('PAGE ERROR', e.message));
   p.on('console', m => { if (m.type() === 'error') console.error('CONSOLE', m.text()); });
   await p.goto(url); await p.waitForFunction(() => window.READY === true, null, { timeout: 60000 });
