@@ -246,7 +246,7 @@ window.renderAt = function (t) {
         const u = clamp((t - ST.GATE4[0]) / (ST.ARRIVE4 - ST.GATE4[0])), dx = lerp(-7, GATE_SPOT.x - 1.6, E.out(u));
         putDog(dx, GATE_SPOT.z + 0.2, Math.PI / 2); walkDog(t, u < 1 ? 0.7 : 0, { speed: 0.6, wag: 0.5, tongue: true, brows: 'worried', tired: 1 });
         if (u >= 1) dog.userData.pose(t, { wag: 0.5, tongue: true, brows: 'sad', tired: 1, breathe: 3, look: [-0.5, 0.2] });
-        C2 = t < ST.GATE4[0] + 1.3 ? gateShot(0.3) : K(v3(4.4, 1.5, -2.0), v3(-2.0, 1.1, -4.6), 46); lo.focusOn = t < ST.GATE4[0] + 1.3 ? v3(-1.4, 1.0, GZ) : dogHead();
+        C2 = t < ST.GATE4[0] + 1.3 ? gateShot(0.3) : K(v3(4.4, 1.5, -2.0), v3(-1.4, 1.1, -4.6), 46); lo.focusOn = t < ST.GATE4[0] + 1.3 ? v3(-1.4, 1.0, GZ) : dogHead();
       }
       break; }
     case 5: { // WED - the party flyer, the empty spot, Biscuit late again
@@ -367,6 +367,8 @@ window.renderAt = function (t) {
   if (window.COVER) { hideAll(); setClock(4, 0); putDog(GATE_SPOT.x, GATE_SPOT.z, 0.25); dog.userData.pose(1.2, { sit: 1, wag: 0.2, look: [0, 0.25], brows: 'sad', tired: 1 }); C2 = K(v3(1.0, 0.75, -2.7), v3(0.45, 0.62, GZ), 50); lo.focusOn = dogHead(); }
   if (window.CAMOVR) C2 = window.CAMOVR(t, C2, v3);
   lensFx.set(lo);
+  // FLOAT: every locked-off shot drifts slowly around its look point (a calm handheld feel). dog1 film-gate lesson: static shots read as a slideshow
+  if (C2 && C2.raw && !window.COVER) { const off = C2.cam.clone().sub(C2.look), d0 = off.length(), a = Math.sin(t * 0.55) * 0.1 + Math.sin(t * 0.29 + 1) * 0.06; off.applyAxisAngle(v3(0, 1, 0), a); off.multiplyScalar(1 - 0.1 * Math.sin(t * 0.4)); C2 = { ...C2, cam: C2.look.clone().add(off).add(v3(0, Math.sin(t * 0.37) * 0.04 * Math.min(1, d0 / 3), 0)) }; }
   const r = T.finish(t, C2, { mood, night, HL, inside, bloom: sky === 'sunset' ? 0.5 : bloom, ...(lift || {}) });
   cut.update(t); return r;
 };
