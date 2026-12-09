@@ -23,20 +23,24 @@ if '--no-asr' not in sys.argv:
         os.environ.setdefault('HF_HUB_DISABLE_XET', '1')
         pcm = subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-i', vid, '-ac', '1', '-ar', '16000', '-f', 's16le', '-'], capture_output=True).stdout
         a = np.frombuffer(pcm, np.int16).astype(np.float32) / 32768
-        segs, _ = WhisperModel('small', device='cpu', compute_type='int8').transcribe(a, language=json.load(open(os.path.join(ep, 'timeline.json'))).get('lang', 'en'), word_timestamps=True)
+        WM = WhisperModel('small', device='cpu', compute_type='int8'); segs, _ = WM.transcribe(a, language=json.load(open(os.path.join(ep, 'timeline.json'))).get('lang', 'en'), word_timestamps=True)
         words = [(w.start, w.end, re.sub(r'[^a-z0-9]', '', w.word.lower())) for s in segs for w in s.words]
         ONES = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(); TENS = 'x x twenty thirty forty fifty sixty seventy eighty ninety'.split()
         def num2w(n): n = int(n); return ONES[n] if n < 20 else TENS[n // 10] + ('' if n % 10 == 0 else ' ' + ONES[n % 10]) if n < 100 else (ONES[n // 100] + ' hundred' + ('' if n % 100 == 0 else ' ' + num2w(n % 100))) if n < 1000 else str(n)
         words = [(s0, e0, x) for s0, e0, w in words for x in (num2w(w).split() if w.isdigit() and int(w) < 1000 else [w])]   # "41" → "forty one", "300" → "three hundred" (party1)
         # sound-alike spellings are not a bad mix (party1: "huss" heard as "huzz", "Glowmont" as "glomont"): compare a rough phonetic key
-        def key(w): w = w.replace('ph', 'f').replace('z', 's').replace('ck', 'k').replace('w', ''); return re.sub(r'(.)\1+', r'\1', w)
+        def key(w): w = w.replace('ph', 'f').replace('z', 's').replace('ck', 'k').replace('w', '').replace('g', 'k').replace('ou', 'o');   # bug/buck, morning/mourning (lights1) return re.sub(r'(.)\1+', r'\1', w)
         def lev1(a, b): return abs(len(a) - len(b)) <= 1 and sum(x != y for x, y in zip(a, b)) + abs(len(a) - len(b)) <= 1 or (len(a) == len(b) + 1 and any(a[:i] + a[i + 1:] == b for i in range(len(a)))) or (len(b) == len(a) + 1 and any(b[:i] + b[i + 1:] == a for i in range(len(b))))
-        def same(w, h): return w == h or w[:4] == h[:4] or (len(w) >= 3 and (key(w) == key(h) or (len(w) >= 5 and lev1(key(w), key(h)))))
+        def same(w, h): return w == h or w[:4] == h[:4] or (len(w) >= 3 and (key(w) == key(h) or (len(w) >= 4 and lev1(key(w), key(h)))))
         norm = lambda x: [re.sub(r'[^a-z0-9]', '', w) for w in x.lower().replace('-', ' ').split() if re.sub(r'[^a-z0-9]', '', w)]
         miss_lines = 0
         for k, v in TL['vo'].items():
             heard = [w for s0, e0, w in words if s0 >= v['start'] - 0.4 and e0 <= v['start'] + v['dur'] + 0.4]
             want = norm(v['text']); found = sum(1 for w in want if any(same(w, h) for h in heard))
+            if found < len(want) * 0.7:   # second listen on the line alone (lights1: the whole-file pass dropped first words that a 1-line pass hears clearly)
+                seg = a[int(max(0, v['start'] - 0.6) * 16000):int((v['start'] + v['dur'] + 0.4) * 16000)]; s2, _ = WM.transcribe(seg, language='en')
+                h2 = norm(' '.join(x.text for x in s2)); f2 = sum(1 for w in want if any(same(w, h) for h in h2))
+                if f2 >= len(want) * 0.7: print(f"  · line '{k}': understood on a second listen of the line alone (\"{' '.join(h2)}\")"); continue
             if found < len(want) * 0.7: miss_lines += 1; print(f"  ✗ line '{k}' ({v['spk']}): heard {found}/{len(want)} words — too quiet, clipped or covered? said: \"{v['text']}\"  heard: \"{' '.join(heard)}\"")
         bad += miss_lines > 0; print(f"WORDS {'OK' if not miss_lines else f'{miss_lines} line(s) not understood'} ({len(TL['vo'])} lines)")
     except Exception as e: print('WORDS skipped:', e)

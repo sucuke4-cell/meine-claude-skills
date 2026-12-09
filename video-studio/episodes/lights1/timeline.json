@@ -60,102 +60,102 @@
   {
    "text": "In",
    "start": 0.25,
-   "end": 0.411,
+   "end": 0.39,
    "spk": "N"
   },
   {
    "text": "Larkmoor,",
-   "start": 0.411,
-   "end": 0.852,
+   "start": 0.39,
+   "end": 0.87,
    "spk": "N"
   },
   {
    "text": "the",
-   "start": 0.852,
-   "end": 1.053,
+   "start": 0.87,
+   "end": 0.93,
    "spk": "N"
   },
   {
    "text": "porch",
-   "start": 1.053,
-   "end": 1.334,
+   "start": 0.93,
+   "end": 1.09,
    "spk": "N"
   },
   {
    "text": "lights",
-   "start": 1.334,
-   "end": 1.656,
+   "start": 1.09,
+   "end": 1.35,
    "spk": "N"
   },
   {
    "text": "go",
-   "start": 1.656,
-   "end": 1.816,
+   "start": 1.35,
+   "end": 1.53,
    "spk": "N"
   },
   {
    "text": "out\u2026",
-   "start": 1.816,
-   "end": 2.057,
+   "start": 1.53,
+   "end": 2.05,
    "spk": "N"
   },
   {
    "text": "one",
-   "start": 2.057,
-   "end": 2.258,
+   "start": 2.05,
+   "end": 2.23,
    "spk": "N"
   },
   {
    "text": "house",
-   "start": 2.258,
-   "end": 2.539,
+   "start": 2.23,
+   "end": 2.45,
    "spk": "N"
   },
   {
    "text": "at",
-   "start": 2.539,
-   "end": 2.7,
+   "start": 2.45,
+   "end": 2.61,
    "spk": "N"
   },
   {
    "text": "a",
-   "start": 2.7,
-   "end": 2.82,
+   "start": 2.61,
+   "end": 2.67,
    "spk": "N"
   },
   {
    "text": "time.",
-   "start": 2.82,
+   "start": 2.67,
    "end": 3.102,
    "spk": "N"
   },
   {
    "text": "And",
    "start": 5.8,
-   "end": 5.988,
+   "end": 5.94,
    "spk": "N"
   },
   {
    "text": "whoever's",
-   "start": 5.988,
-   "end": 6.4,
+   "start": 5.94,
+   "end": 6.32,
    "spk": "N"
   },
   {
    "text": "light",
-   "start": 6.4,
-   "end": 6.663,
+   "start": 6.32,
+   "end": 6.5,
    "spk": "N"
   },
   {
    "text": "goes",
-   "start": 6.663,
-   "end": 6.888,
+   "start": 6.5,
+   "end": 6.7,
    "spk": "N"
   },
   {
    "text": "out\u2026",
-   "start": 6.888,
+   "start": 6.7,
    "end": 7.113,
    "spk": "N"
   },
@@ -180,444 +180,444 @@
   {
    "text": "Lovely",
    "start": 10.063,
-   "end": 10.563,
+   "end": 10.463,
    "spk": "O"
   },
   {
    "text": "morning,",
-   "start": 10.563,
-   "end": 11.189,
+   "start": 10.463,
+   "end": 11.063,
    "spk": "O"
   },
   {
    "text": "Nell.",
-   "start": 11.189,
+   "start": 11.063,
    "end": 11.626,
    "spk": "O"
   },
   {
    "text": "Nine\u2026",
    "start": 15.5,
-   "end": 15.89,
+   "end": 16.0,
    "spk": "L"
   },
   {
    "text": "eleven\u2026",
-   "start": 15.89,
-   "end": 16.393,
+   "start": 16.0,
+   "end": 16.24,
    "spk": "L"
   },
   {
    "text": "then",
-   "start": 16.393,
-   "end": 16.727,
+   "start": 16.24,
+   "end": 16.62,
    "spk": "L"
   },
   {
    "text": "us.",
-   "start": 16.727,
+   "start": 16.62,
    "end": 17.006,
    "spk": "L"
   },
   {
    "text": "Three",
    "start": 17.406,
-   "end": 17.695,
+   "end": 17.586,
    "spk": "N"
   },
   {
    "text": "houses",
-   "start": 17.695,
-   "end": 18.026,
+   "start": 17.586,
+   "end": 17.846,
    "spk": "N"
   },
   {
    "text": "left.",
-   "start": 18.026,
-   "end": 18.315,
+   "start": 17.846,
+   "end": 18.386,
    "spk": "N"
   },
   {
    "text": "Three",
-   "start": 18.315,
-   "end": 18.604,
+   "start": 18.386,
+   "end": 18.506,
    "spk": "N"
   },
   {
    "text": "nights.",
-   "start": 18.604,
+   "start": 18.506,
    "end": 18.975,
    "spk": "N"
   },
   {
    "text": "Light's",
    "start": 19.775,
-   "end": 20.316,
+   "end": 20.255,
    "spk": "D"
   },
   {
    "text": "on,",
-   "start": 20.316,
-   "end": 20.616,
+   "start": 20.255,
+   "end": 20.475,
    "spk": "D"
   },
   {
    "text": "bug.",
-   "start": 20.616,
-   "end": 20.977,
+   "start": 20.475,
+   "end": 20.976,
    "spk": "D"
   },
   {
    "text": "Nothing's",
    "start": 21.227,
-   "end": 21.844,
+   "end": 21.747,
    "spk": "L"
   },
   {
    "text": "wrong.",
-   "start": 21.844,
-   "end": 22.293,
+   "start": 21.747,
+   "end": 22.294,
    "spk": "L"
   },
   {
    "text": "Night",
    "start": 26.3,
-   "end": 26.682,
+   "end": 26.54,
    "spk": "N"
   },
   {
    "text": "one.",
-   "start": 26.682,
+   "start": 26.54,
    "end": 27.009,
    "spk": "N"
   },
   {
    "text": "Someone's",
    "start": 29.209,
-   "end": 29.761,
+   "end": 29.769,
    "spk": "L"
   },
   {
    "text": "on",
-   "start": 29.761,
-   "end": 29.962,
+   "start": 29.769,
+   "end": 29.889,
    "spk": "L"
   },
   {
    "text": "their",
-   "start": 29.962,
-   "end": 30.313,
+   "start": 29.889,
+   "end": 30.029,
    "spk": "L"
   },
   {
    "text": "porch\u2026",
-   "start": 30.313,
+   "start": 30.029,
    "end": 30.714,
    "spk": "L"
   },
   {
    "text": "It's",
    "start": 36.6,
-   "end": 36.905,
+   "end": 36.88,
    "spk": "L"
   },
   {
    "text": "not",
-   "start": 36.905,
-   "end": 37.159,
+   "start": 36.88,
+   "end": 37.04,
    "spk": "L"
   },
   {
    "text": "burned",
-   "start": 37.159,
-   "end": 37.566,
+   "start": 37.04,
+   "end": 37.34,
    "spk": "L"
   },
   {
    "text": "out.",
-   "start": 37.566,
+   "start": 37.34,
    "end": 37.872,
    "spk": "L"
   },
   {
    "text": "Somebody",
    "start": 38.272,
-   "end": 38.793,
+   "end": 38.672,
    "spk": "L"
   },
   {
    "text": "unscrewed",
-   "start": 38.793,
-   "end": 39.366,
+   "start": 38.672,
+   "end": 39.352,
    "spk": "L"
   },
   {
    "text": "it.",
-   "start": 39.366,
+   "start": 39.352,
    "end": 39.627,
    "spk": "L"
   },
   {
    "text": "Night",
    "start": 44.3,
-   "end": 44.698,
+   "end": 44.52,
    "spk": "N"
   },
   {
    "text": "two.",
-   "start": 44.698,
+   "start": 44.52,
    "end": 45.039,
    "spk": "N"
   },
   {
    "text": "It's",
    "start": 46.239,
-   "end": 46.546,
+   "end": 46.499,
    "spk": "L"
   },
   {
    "text": "them.",
-   "start": 46.546,
-   "end": 46.903,
+   "start": 46.499,
+   "end": 46.839,
    "spk": "L"
   },
   {
    "text": "The",
-   "start": 46.903,
-   "end": 47.158,
+   "start": 46.839,
+   "end": 46.919,
    "spk": "L"
   },
   {
    "text": "changed",
-   "start": 47.158,
-   "end": 47.617,
+   "start": 46.919,
+   "end": 47.279,
    "spk": "L"
   },
   {
    "text": "ones.",
-   "start": 47.617,
-   "end": 47.975,
+   "start": 47.279,
+   "end": 47.974,
    "spk": "L"
   },
   {
    "text": "The",
    "start": 48.475,
-   "end": 48.777,
+   "end": 48.635,
    "spk": "D"
   },
   {
    "text": "old",
-   "start": 48.777,
-   "end": 49.079,
+   "start": 48.635,
+   "end": 48.875,
    "spk": "D"
   },
   {
    "text": "man",
-   "start": 49.079,
-   "end": 49.381,
+   "start": 48.875,
+   "end": 49.195,
    "spk": "D"
   },
   {
    "text": "at",
-   "start": 49.381,
-   "end": 49.622,
+   "start": 49.195,
+   "end": 49.475,
    "spk": "D"
   },
   {
    "text": "eleven",
-   "start": 49.622,
-   "end": 50.105,
+   "start": 49.475,
+   "end": 49.815,
    "spk": "D"
   },
   {
    "text": "lives",
-   "start": 50.105,
-   "end": 50.528,
+   "start": 49.815,
+   "end": 50.255,
    "spk": "D"
   },
   {
    "text": "alone.",
-   "start": 50.528,
-   "end": 51.011,
+   "start": 50.255,
+   "end": 51.115,
    "spk": "D"
   },
   {
    "text": "I'll",
-   "start": 51.011,
-   "end": 51.373,
+   "start": 51.115,
+   "end": 51.455,
    "spk": "D"
   },
   {
    "text": "check",
-   "start": 51.373,
-   "end": 51.796,
+   "start": 51.455,
+   "end": 51.695,
    "spk": "D"
   },
   {
    "text": "on",
-   "start": 51.796,
-   "end": 52.038,
+   "start": 51.695,
+   "end": 52.015,
    "spk": "D"
   },
   {
    "text": "him.",
-   "start": 52.038,
+   "start": 52.015,
    "end": 52.4,
    "spk": "D"
   },
   {
    "text": "Dad,",
    "start": 52.7,
-   "end": 53.104,
+   "end": 53.24,
    "spk": "L"
   },
   {
    "text": "don't!",
-   "start": 53.104,
+   "start": 53.24,
    "end": 53.642,
    "spk": "L"
   },
   {
    "text": "Just",
    "start": 56.442,
-   "end": 56.783,
+   "end": 56.662,
    "spk": "D"
   },
   {
    "text": "a",
-   "start": 56.783,
-   "end": 56.954,
+   "start": 56.662,
+   "end": 56.842,
    "spk": "D"
   },
   {
    "text": "loose",
-   "start": 56.954,
-   "end": 57.352,
+   "start": 56.842,
+   "end": 57.082,
    "spk": "D"
   },
   {
    "text": "bulb,",
-   "start": 57.352,
-   "end": 57.751,
+   "start": 57.082,
+   "end": 57.502,
    "spk": "D"
   },
   {
    "text": "bug.",
-   "start": 57.751,
+   "start": 57.502,
    "end": 58.092,
    "spk": "D"
   },
   {
    "text": "That",
    "start": 60.492,
-   "end": 60.71,
+   "end": 60.652,
    "spk": "N"
   },
   {
    "text": "night\u2026",
-   "start": 60.71,
-   "end": 61.0,
+   "start": 60.652,
+   "end": 61.032,
    "spk": "N"
   },
   {
    "text": "Dad",
-   "start": 61.0,
-   "end": 61.182,
+   "start": 61.032,
+   "end": 61.172,
    "spk": "N"
   },
   {
    "text": "didn't",
-   "start": 61.182,
-   "end": 61.472,
+   "start": 61.172,
+   "end": 61.432,
    "spk": "N"
   },
   {
    "text": "whistle.",
-   "start": 61.472,
+   "start": 61.432,
    "end": 61.835,
    "spk": "N"
   },
   {
    "text": "Day",
    "start": 63.642,
-   "end": 63.852,
+   "end": 63.802,
    "spk": "N"
   },
   {
    "text": "three.",
-   "start": 63.852,
-   "end": 64.187,
+   "start": 63.802,
+   "end": 64.222,
    "spk": "N"
   },
   {
    "text": "One",
-   "start": 64.187,
-   "end": 64.397,
+   "start": 64.222,
+   "end": 64.342,
    "spk": "N"
   },
   {
    "text": "house",
-   "start": 64.397,
-   "end": 64.691,
+   "start": 64.342,
+   "end": 64.542,
    "spk": "N"
   },
   {
    "text": "left.",
-   "start": 64.691,
+   "start": 64.542,
    "end": 64.985,
    "spk": "N"
   },
   {
    "text": "Tape.",
    "start": 65.385,
-   "end": 65.723,
+   "end": 65.685,
    "spk": "L"
   },
   {
    "text": "Spare",
-   "start": 65.723,
-   "end": 66.062,
+   "start": 65.685,
+   "end": 65.945,
    "spk": "L"
   },
   {
    "text": "bulbs.",
-   "start": 66.062,
-   "end": 66.45,
+   "start": 65.945,
+   "end": 66.345,
    "spk": "L"
   },
   {
    "text": "Flashlight.",
-   "start": 66.45,
+   "start": 66.345,
    "end": 67.079,
    "spk": "L"
   },
   {
    "text": "We'll",
    "start": 67.579,
-   "end": 67.955,
+   "end": 67.839,
    "spk": "D"
   },
   {
    "text": "keep",
-   "start": 67.955,
-   "end": 68.278,
+   "start": 67.839,
+   "end": 67.999,
    "spk": "D"
   },
   {
    "text": "it",
-   "start": 68.278,
-   "end": 68.493,
+   "start": 67.999,
+   "end": 68.219,
    "spk": "D"
   },
   {
    "text": "on.",
-   "start": 68.493,
-   "end": 68.762,
+   "start": 68.219,
+   "end": 68.679,
    "spk": "D"
   },
   {
    "text": "Together.",
-   "start": 68.762,
+   "start": 68.679,
    "end": 69.353,
    "spk": "D"
   },
@@ -630,109 +630,109 @@
   {
    "text": "Why",
    "start": 77.091,
-   "end": 77.345,
+   "end": 77.331,
    "spk": "L"
   },
   {
    "text": "are",
-   "start": 77.345,
-   "end": 77.599,
+   "start": 77.331,
+   "end": 77.491,
    "spk": "L"
   },
   {
    "text": "they",
-   "start": 77.599,
-   "end": 77.904,
+   "start": 77.491,
+   "end": 77.611,
    "spk": "L"
   },
   {
    "text": "just\u2026",
-   "start": 77.904,
-   "end": 78.26,
+   "start": 77.611,
+   "end": 78.151,
    "spk": "L"
   },
   {
    "text": "waiting?",
-   "start": 78.26,
-   "end": 78.768,
+   "start": 78.151,
+   "end": 78.769,
    "spk": "L"
   },
   {
    "text": "Light's",
    "start": 82.842,
-   "end": 83.452,
+   "end": 83.402,
    "spk": "D"
   },
   {
    "text": "off,",
-   "start": 83.452,
-   "end": 83.859,
+   "start": 83.402,
+   "end": 83.662,
    "spk": "D"
   },
   {
    "text": "bug.",
-   "start": 83.859,
+   "start": 83.662,
    "end": 84.266,
    "spk": "D"
   },
   {
    "text": "Nothing's",
    "start": 84.866,
-   "end": 85.624,
+   "end": 85.486,
    "spk": "D"
   },
   {
    "text": "wrong.",
-   "start": 85.624,
+   "start": 85.486,
    "end": 86.175,
    "spk": "D"
   },
   {
    "text": "Lovely",
    "start": 90.242,
-   "end": 90.691,
+   "end": 90.602,
    "spk": "L"
   },
   {
    "text": "morning.",
-   "start": 90.691,
-   "end": 91.251,
+   "start": 90.602,
+   "end": 91.252,
    "spk": "L"
   },
   {
    "text": "Is",
    "start": 92.451,
-   "end": 92.594,
+   "end": 92.571,
    "spk": "N"
   },
   {
    "text": "YOUR",
-   "start": 92.594,
-   "end": 92.808,
+   "start": 92.571,
+   "end": 92.651,
    "spk": "N"
   },
   {
    "text": "porch",
-   "start": 92.808,
-   "end": 93.057,
+   "start": 92.651,
+   "end": 92.851,
    "spk": "N"
   },
   {
    "text": "light",
-   "start": 93.057,
-   "end": 93.306,
+   "start": 92.851,
+   "end": 93.111,
    "spk": "N"
   },
   {
    "text": "still",
-   "start": 93.306,
-   "end": 93.556,
+   "start": 93.111,
+   "end": 93.331,
    "spk": "N"
   },
   {
    "text": "on?",
-   "start": 93.556,
-   "end": 93.734,
+   "start": 93.331,
+   "end": 93.733,
    "spk": "N"
   }
  ],

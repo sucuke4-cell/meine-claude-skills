@@ -5,7 +5,7 @@
 // Each entry: [kind, centre time (the cut happens here), opts]. Put the scene switch exactly at that time; the effect hides it.
 //   whip      fast sideways motion blur + slide (location change, "meanwhile")
 //   flash     white flash (magic, memory, reveal, impact)
-//   dip       dip to black (time passes, sad beat, chapter)
+//   dip       dip to black (time passes, sad beat, chapter) · {max: 0.7} keeps it from going fully black (dark night scenes → qa near-black)
 //   iris      circle closes and opens (cartoon / storybook ending, focus on one thing)
 //   zoomBlur  radial punch-in blur (sudden realisation, scare)
 //   glitch    RGB split + jitter (tech, dream, curse breaking)
@@ -27,7 +27,7 @@ export function cuts(canvas, list) {
     for (const [kind, tc, o = {}] of list) { const d = t - tc, half = o.half ?? (kind === 'dip' ? 0.35 : kind === 'iris' ? 0.45 : 0.18); if (Math.abs(d) > half) continue; const u = 1 - Math.abs(d) / half; // 0 → 1 at the cut → 0
       if (kind === 'whip') { blur = Math.max(blur, u * 28); tx += (o.dir ?? 1) * (d < 0 ? -1 : 1) * -u * 220; }
       else if (kind === 'flash') { L.flash.style.opacity = Math.pow(u, 1.5); }
-      else if (kind === 'dip') { L.dip.style.opacity = Math.min(1, u * 1.15); }
+      else if (kind === 'dip') { L.dip.style.opacity = Math.min(o.max ?? 1, u * 1.15); }   // o.max < 1: a dip that never goes fully black (qa near-black frames, lights1)
       else if (kind === 'iris') { const r = (1 - u) * 1300; L.iris.style.opacity = 1; L.iris.style.background = `radial-gradient(circle at ${o.x ?? 50}% ${o.y ?? 45}%, transparent ${r}px, #000 ${r + 2}px)`; }
       else if (kind === 'zoomBlur') { blur = Math.max(blur, u * 12); scale = Math.max(scale, 1 + u * 0.18); }
       else if (kind === 'glitch') { hue = u * 35; tx += Math.sin(t * 173) * u * 30; L.glitch.style.opacity = u * 0.6; L.glitch.style.background = `linear-gradient(90deg, rgba(255,0,80,.35) ${(t * 997) % 100}%, transparent 0, transparent ${((t * 997) % 100) + 6}%, rgba(0,255,220,.35) 0)`; }

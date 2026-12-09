@@ -186,7 +186,7 @@ const lensFx = addLens(stage);
 const end = endCard({ t0: vs('yours') + 1.3, teaser: 'Which house number are YOU? 👇', cta: 'FOLLOW', share: 'Send this to someone who never turns their porch light on' });
 const T = storyTools(stage, TL, { L: [nell], D: [dad], O: [ober] }); const { put, act, headP } = T;
 const HL = roleHL({ gold: /nell|dad|bug/i, key: /light|porch|house|night|whistle/i, red: /different|unscrewed|changed|off|didn't|three|one house left/i });
-const CUTS = [['dip', s(4) - 0.2, { half: 0.15 }], ['dip', s(5) - 0.2, { half: 0.18 }], ['dip', s(6) - 0.2, { half: 0.18 }], ['dip', s(8) - 0.2, { half: 0.2 }], ['dip', s(9) - 0.2, { half: 0.18 }], ['flash', ST.CLICK7 - 0.02, { half: 0.06 }], ['dip', s(11) - 0.05, { half: 0.18 }]];
+const CUTS = [['zoomBlur', s(4), { half: 0.2 }], ['dip', s(5) - 0.2, { half: 0.18, max: 0.72 }], ['dip', s(6) - 0.2, { half: 0.18, max: 0.72 }], ['dip', s(8) - 0.2, { half: 0.2, max: 0.72 }], ['dip', s(9) - 0.2, { half: 0.18, max: 0.72 }], ['flash', ST.CLICK7 - 0.02, { half: 0.06 }], ['dip', s(11) - 0.05, { half: 0.18, max: 0.72 }]];
 const cut = cuts(stage.renderer.domElement, CUTS);
 const tint = document.getElementById('tint');
 // ---------- helpers ----------
@@ -215,7 +215,7 @@ window.renderAt = function (t) {
   switch (sc.id) {
     case 1: { // HOOK — overhead: the ring of porch lights, one dark arc, no. 7 clicks off
       overhead = true; C2 = OVH(clamp(t / 5)); { const k = 1 - E.out(clamp(t / 1.4)); C2.cam.y += k * 70; C2.fov += k * 10; }   // hook-lab: big drop from the sky in the first 1.4 s
-      T.S('hook', 'EVERY NIGHT, ONE HOUSE GOES DARK', null, 0.0, { x: 540, y: 300, size: 78, color: '#ffffff', dur: 4.8, rot: 0, anim: 'none' });
+      T.S('hook', 'EVERY NIGHT,', null, 0.0, { x: 540, y: 250, size: 84, color: '#ffffff', dur: 4.8, rot: 0, anim: 'none' }); T.S('hook2', 'ONE HOUSE GOES DARK', null, 0.0, { x: 540, y: 350, size: 84, color: '#ffd24a', dur: 4.8, rot: 0, anim: 'none' });   // two lines: one line of 30 letters was cut off at both edges
       label('n7', '7', H7, ST.CLICK7 - 0.3, { color: '#ff4a3a', size: 80, up: 3 }); label('n13', '13', H13, 0.6, { size: 64, up: 3 });
       lift = { lift: 1.75, liftGamma: 0.74, camFill: 0 }; break; }
     case 2: { // COST — grey rain: Mrs. Ober waters DEAD flowers, turns: too-wide smile → Nell steps back on the pavement
@@ -354,7 +354,7 @@ window.renderAt = function (t) {
       can2.visible = true; grip(nell, can2, { hand: 'R', kind: 'fist', size: 1.0, rot: [turn ? 0 : 0.6, 0, 0] });
       act(nell, turn ? 'beam' : 'flat', mix(bodyLife(t, 301, { calm: 1 }), { armRx: turn ? -0.5 : -1.0, elbowRx: -0.4 }, turn ? {} : { headX: 0.35 }), 0.1);
       const f = ST.FLICK15; const on15 = !((t > f[0] && t < f[0] + 0.12) || (t > f[1] && t < f[2]) || (t > f[3] && t < f[3] + 0.5)); lampOpt[15] = { on: on15, glow15: true };
-      T.S('q', 'IS YOUR PORCH LIGHT STILL ON?', null, vs('yours') - 0.1, { x: 540, y: 330, size: 78, color: '#ffffff', dur: 6, rot: 0, anim: 'auto' });
+      T.S('q', 'IS YOUR PORCH LIGHT', null, vs('yours') - 0.1, { x: 540, y: 290, size: 80, color: '#ffffff', dur: 6, rot: 0, anim: 'auto' }); T.S('q2', 'STILL ON?', null, vs('yours') + 0.1, { x: 540, y: 390, size: 96, color: '#ff4a3a', dur: 6, rot: 0, anim: 'auto' });
       if (t < vs('lovely2') - 0.7) { C2 = { cam: hw(H13, 1.6, 1.4, 4.2), look: hw(H13, 0.6, 0.8, 1.6), fov: 42, raw: true }; lo.focusOn = headP(nell); }
       else if (t < ve('lovely2') + 0.2) { C2 = cuCam(nell, { dir: 0.0, d: 3.8 }); lo.focusOn = headP(nell); }
       else { const u = E.inOut(clamp((t - ve('lovely2') - 0.2) / 4)); C2 = { cam: v3(lerp(-5.2, -5.6, u), 2.6, lerp(-0.35, -0.4, u)), look: headP(nell).lerp(lampW(H15), 0.3), fov: 46, raw: true }; lo.focusOn = headP(nell); }   // high camera: no. 15's lamp sits just above Nell's head

@@ -150,10 +150,13 @@ mix += mus * 1.1
 mix *= 1 - region(ST["CLICK13"] + 0.05, ST["HUM2"][0] - 0.05, 0.02) * 0.9   # black: only the hum is left
 open("music_credits.txt", "w").write("\n".join(map(str, S.credits(sorted({x[1] if isinstance(x, tuple) else x['inst'] for x in ev})))))
 voice = np.zeros(n)
+BOOST = {"lightoff": 1.6, "lovely": 1.35}   # final_check: "Light's" (hushed) and "Nell" (in the rain) were not understood
+for kk in BOOST: mix *= 1 - region(VO[kk]["start"] - 0.1, VO[kk]["start"] + VO[kk]["dur"] + 0.1, 0.15) * 0.45
 for k, v in VO.items():
     x, sr = sf.read(v["file"])
     if x.ndim > 1: x = x.mean(axis=1)
     if sr != SR: x = np.interp(np.arange(0, len(x), sr / SR), np.arange(len(x)), x)
+    x = x * BOOST.get(k, 1.0)
     i = int(v["start"] * SR); j = min(n, i + len(x)); voice[i:j] += x[: j - i]
 voice += humbus * (np.sqrt(np.mean(voice[np.abs(voice) > 0.01] ** 2)) / (np.sqrt(np.mean(humbus[np.abs(humbus) > 0.01] ** 2)) + 1e-9)) * 0.55   # the whistle sits a bit under speech level
 finish_mix(mix, voice, "audio/mix.wav", SR, bed_db=-14.0, last_word_end=ve("yours") + 2.0)
