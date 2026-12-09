@@ -71,8 +71,8 @@ for (const [num, ang] of NUMS) {
   const H = { num, phi, g, rot: phi + Math.PI };
   if (num !== 13) {
     const b = building({ w: 7, h: 5, d: 7, wallColor: COLORS[num], roofColor: 0x3a2a2a, roofKind: 'gable', wall: 'siding', windowRows: 2, windowCols: 2, lit: num < 7 ? 0.1 : 0.6, doorSide: 1, chimney: num % 4 === 1, seed: num * 7 });
-    b.position.z = -3.5; g.add(b); H.winMats = b.userData.windowMats;
-    const wood = M(0x6a4a32); box(3.6, 0.3, 2.0, wood, 1.54, 0.15, 1.0, g); box(3.9, 0.14, 2.3, M(0x3a2a2a), 1.54, 3.05, 1.1, g);
+    b.position.z = -3.5; b.position.y = num * 0.002; g.add(b);   // tiny height offset per house: no two bases share a plane (z-fight audit) H.winMats = b.userData.windowMats;
+    const wood = M(0x6a4a32); box(3.6, 0.28, 1.98, wood, 1.54, 0.14, 1.01, g); box(3.9, 0.14, 2.3, M(0x3a2a2a), 1.54, 3.05, 1.1, g);
     for (const px of [-0.2, 3.28]) box(0.16, 2.75, 0.16, M(0xe8e0d0), px, 1.6, 2.0, g);
     box(3.6, 0.12, 0.08, M(0xe8e0d0), 1.54, 0.95, 2.0, g).name = 'ok:rail';
     const plate = new THREE.Mesh(new THREE.PlaneGeometry(0.5, 0.31), M(0xffffff, { map: numTex(num), roughness: 0.7 })); plate.position.set(2.45, 2.15, 0.03); g.add(plate);
@@ -96,7 +96,7 @@ const front = new THREE.Group(); N13.add(front);
 box(-HW / 2 - DX0 + HW, 0, 0, wallM, 0, 0, 0, front).visible = false;
 box(DX0 + HW / 2, H0, 0.22, wallM, (-HW / 2 + DX0) / 2, H0 / 2, 0, front); box(WX0 - DX1, H0, 0.22, wallM, (DX1 + WX0) / 2, H0 / 2, 0, front); box(HW / 2 - WX1, H0, 0.22, wallM, (WX1 + HW / 2) / 2, H0 / 2, 0, front);
 box(DX1 - DX0, H0 - DY1, 0.22, wallM, (DX0 + DX1) / 2, (H0 + DY1) / 2, 0, front); box(WX1 - WX0, WY0, 0.22, wallM, (WX0 + WX1) / 2, WY0 / 2, 0, front); box(WX1 - WX0, H0 - WY1, 0.22, wallM, (WX0 + WX1) / 2, (H0 + WY1) / 2, 0, front);
-box(HW, H1 - H0, 0.22, wallM, 0, (H0 + H1) / 2, 0, front);
+box(HW - 0.02, H1 - H0 - 0.01, 0.22, wallM, 0, (H0 + H1) / 2 - 0.005, 0, front);
 for (const x of [-3.5, 0, 3.5]) { const w = box(1.1, 1.2, 0.05, M(0xffd090, { emissive: 0xffa040, emissiveIntensity: 0.8 }), x, H0 + 1.4, 0.12, front); w.userData.lit = true; box(1.3, 0.1, 0.12, trimM, x, H0 + 0.75, 0.14, front); }
 // window trim, one high cross bar (faces stay free), glass
 box(WX1 - WX0 + 0.3, 0.14, 0.4, trimM, (WX0 + WX1) / 2, WY0 - 0.05, 0.05, front); box(WX1 - WX0 + 0.3, 0.14, 0.3, trimM, (WX0 + WX1) / 2, WY1 + 0.05, 0, front);
@@ -109,7 +109,7 @@ const door = box(DX1 - DX0, DY1, 0.08, M(0x5a2e2a, { roughness: 0.6 }), -(DX1 - 
 const knob = new THREE.Mesh(new THREE.SphereGeometry(0.045, 8, 6), M(0xd4af37, { metalness: 0.7, roughness: 0.3 })); knob.position.set(-(DX1 - DX0) + 0.14, 1.0, 0.07); doorPivot.add(knob);
 box(DX1 - DX0 + 0.3, 0.14, 0.3, trimM, (DX0 + DX1) / 2, DY1 + 0.07, 0, front);
 // side + back walls, roof (gable along x)
-box(0.22, H1, DEP, wallM, -HW / 2, H1 / 2, -DEP / 2, N13); box(0.22, H1, DEP, wallM, HW / 2, H1 / 2, -DEP / 2, N13); box(HW, H1, 0.22, wallM, 0, H1 / 2, -DEP, N13);
+box(0.22, H1 - 0.06, DEP, wallM, -HW / 2, (H1 - 0.06) / 2, -DEP / 2, N13); box(0.22, H1 - 0.06, DEP, wallM, HW / 2, (H1 - 0.06) / 2, -DEP / 2, N13); box(HW - 0.1, H1 - 0.04, 0.22, wallM, 0, (H1 - 0.04) / 2, -DEP, N13);
 { const rh = 2.6, half = DEP / 2 + 0.4; const tri = new THREE.Shape(); tri.moveTo(-half, 0); tri.lineTo(half, 0); tri.lineTo(0, rh); tri.closePath();
   const pg = new THREE.ExtrudeGeometry(tri, { depth: HW + 0.6, bevelEnabled: false }); pg.translate(0, 0, -(HW + 0.6) / 2); pg.rotateY(Math.PI / 2); const roof = new THREE.Mesh(pg, roofM); roof.position.set(0, H1, -DEP / 2); roof.castShadow = true; N13.add(roof); }
 // porch: deck, steps, roof, posts, rail, the lamp beside the door, the number
@@ -134,12 +134,11 @@ wp.wrapS = wp.wrapT = THREE.RepeatWrapping; wp.repeat.set(4, 2); const wpM = M(0
 const floor = new THREE.Mesh(new THREE.PlaneGeometry(HW - 0.4, DEP - 0.3), M(0xffffff, { map: woodTex(0x7a5a3a, 5) })); floor.rotation.x = -Math.PI / 2; floor.position.set(0, 0.02, -DEP / 2); floor.receiveShadow = true; room.add(floor);
 box(0.06, H0, DEP - 0.3, wpM, -HW / 2 + 0.15, H0 / 2, -DEP / 2, room); box(0.06, H0, DEP - 0.3, wpM, HW / 2 - 0.15, H0 / 2, -DEP / 2, room); box(HW - 0.4, H0, 0.06, wpM, 0, H0 / 2, -DEP + 0.15, room);
 box(HW - 3.0, 0.15, DEP - 0.3, M(0x4a4044), 1.3, H0, -DEP / 2, room);   // ceiling (open above the stairs)
-{ const inner = M(0xffffff, { map: wp }); box(DX0 + HW / 2, H0, 0.04, inner, (-HW / 2 + DX0) / 2, H0 / 2, -0.13, room); box(WX0 - DX1, H0, 0.04, inner, (DX1 + WX0) / 2, H0 / 2, -0.13, room); box(HW / 2 - WX1, H0, 0.04, inner, (WX1 + HW / 2) / 2, H0 / 2, -0.13, room);
-  box(WX1 - WX0, WY0, 0.04, inner, (WX0 + WX1) / 2, WY0 / 2, -0.13, room); box(WX1 - WX0, H0 - WY1, 0.04, inner, (WX0 + WX1) / 2, (H0 + WY1) / 2, -0.13, room); box(DX1 - DX0, H0 - DY1, 0.04, inner, (DX0 + DX1) / 2, (H0 + DY1) / 2, -0.13, room); }
+{ const inner = M(0xffffff, { map: wp }); box(DX0 + HW / 2, H0, 0.04, inner, (-HW / 2 + DX0) / 2, H0 / 2, -0.14, room); box(WX0 - DX1, H0, 0.04, inner, (DX1 + WX0) / 2, H0 / 2, -0.14, room); box(HW / 2 - WX1, H0, 0.04, inner, (WX1 + HW / 2) / 2, H0 / 2, -0.14, room);
+  box(WX1 - WX0, WY0, 0.04, inner, (WX0 + WX1) / 2, WY0 / 2, -0.14, room); box(WX1 - WX0, H0 - WY1, 0.04, inner, (WX0 + WX1) / 2, (H0 + WY1) / 2, -0.14, room); box(DX1 - DX0, H0 - DY1, 0.04, inner, (DX0 + DX1) / 2, (H0 + DY1) / 2, -0.14, room); }
 // stairs along the left inner wall (local x -4.9), rising away from the door
 const STX = -4.9; for (let i = 0; i < 12; i++) box(1.3, 0.27 * (i + 1), 0.4, M(0x6a4a2e), STX, 0.135 * (i + 1), -1.6 - i * 0.4, room).name = 'ok:stair';
-box(0.06, 1.0, 5.0, M(0x4a3020), STX + 0.68, 2.2, -3.8, room).rotation.x = -0.6;
-const sofa = new THREE.Group(); room.add(sofa); { const sm = M(0x6a3a3a, { roughness: 1 }); box(2.4, 0.5, 0.9, sm, 0, 0.35, 0, sofa); box(2.4, 0.7, 0.25, sm, 0, 0.8, -0.35, sofa); for (const x of [-1.15, 1.15]) box(0.25, 0.65, 0.9, sm, x, 0.55, 0, sofa); } sofa.position.set(2.6, 0, -4.6);
+const sofa = new THREE.Group(); room.add(sofa); { const sm = M(0x6a3a3a, { roughness: 1 }); box(2.2, 0.5, 0.9, sm, 0, 0.35, 0, sofa); box(2.4, 0.7, 0.25, sm, 0, 0.8, -0.35, sofa); for (const x of [-1.15, 1.15]) box(0.25, 0.65, 0.94, sm, x, 0.55, 0.01, sofa); } sofa.position.set(2.6, 0, -4.6);
 const lampR = nightLamp(); lampR.position.set(4.6, 0, -4.8); room.add(lampR); const shelfR = shelf(); shelfR.position.set(0.4, 0, -7.0); room.add(shelfR);
 const rugR = rug(0x4a5a7a); rugR.position.set(1.8, 0.03, -3.6); rugR.scale.setScalar(1.6); room.add(rugR);
 const frameM = M(0x3a2a1a); for (const [x, y] of [[-1.2, 1.9], [0.4, 2.1]]) { box(0.6, 0.45, 0.04, frameM, x, y, -DEP + 0.2, room); box(0.48, 0.33, 0.01, M(0xc8b088, { emissive: 0x302010, emissiveIntensity: 0.2 }), x, y, -DEP + 0.23, room); }
@@ -197,7 +196,7 @@ const cuCam = (av, o = {}) => { const h = headP(av), k = av.scale.x / 0.4, yaw =
 const OVH = (k = 0, h0 = 84, h1 = 74) => ({ cam: v3(C.x, lerp(h0, h1, E.inOut(k)), C.z + 9), look: C.clone().add(v3(0, 0, -0.5)), fov: 52, raw: true });
 const JWIN = hw(H13, 2.6, 0, -0.55);   // Nell at the window (inside), facing out
 const povAt = (target, o = {}) => { const h = headP(nell); const fwd = hw(H13, 0, 0, 0.32).sub(hw(H13, 0, 0, 0));   // true POV: just in front of her eyes, no hair in frame
-  const cam = h.clone().add(fwd).add(v3(0, o.h ?? 0.05, 0)); return { cam, look: target.clone(), fov: o.fov ?? 52, raw: true }; };
+  const cam = h.clone().add(fwd).add(v3(0, o.h ?? 0.05, 0)); nell.visible = false; return { cam, look: target.clone(), fov: o.fov ?? 52, raw: true }; };
 const facing = (from, to) => Math.atan2(to.x - from.x, to.z - from.z);
 const label = (id, text, H, t0, o = {}) => T.S(id, text, lampW(H).add(v3(0, o.up ?? 4, 0)), t0, { size: o.size ?? 70, color: o.color ?? '#ffffff', dur: o.dur ?? 9, rot: 0, anim: 'auto' });
 function setLamp(H, on, t, o = {}) {
@@ -206,7 +205,7 @@ function setLamp(H, on, t, o = {}) {
 // light state of every porch over the story
 const lit = (num, t) => { if (num <= 5) return false; if (num === 7) return t < ST.CLICK7; if (num === 9) return t < ST.CLICK9; if (num === 11) return t < ST.CLICK11;
   if (num === 13) return (t >= ST.SWITCH && t < ST.CLICK13) || t < s(2); return true; };
-const hideAll = () => { CAST.forEach(a => { a.visible = false; }); [can, can2, torch, tapeRoll, ghost, pourDrops, rain, insHand].forEach(o => o.visible = false); torch.userData.spot.intensity = 0; };
+const hideAll = () => { CAST.forEach(a => { a.visible = false; }); [can, can2, torch, tapeRoll, ghost, pourDrops, rain, insHand].forEach(o => o.visible = false); oak.visible = true; torch.userData.spot.intensity = 0; };
 const unscrew = (t, a, b) => clamp((t - a) / Math.max(0.1, b - a));
 window.renderAt = function (t) {
   T.begin(t); hideAll(); end.update(t); tint.style.opacity = 0;
@@ -273,7 +272,7 @@ window.renderAt = function (t) {
       const reach = t > ve('unscrewed') - 0.3 && t < ST.INS5[1] + 0.2;
       act(nell, t > vs('unscrewed') ? 'scared' : 'worried', mix(bodyLife(t, 301, { calm: 1 }), talkBeats(t, t < vs('unscrewed') ? VO.notburned : VO.unscrewed), lookAt(nell, t < ST.INS5[1] ? lampW(H9) : headP(man9)), reach ? { armRx: -2.7, elbowRx: -0.5 } : {}), 0.3);
       if (t < ST.YARD5[1]) { const cp = hw(H9, -3.6, 1.8, 9.0); C2 = { cam: cp, look: headP(man9).add(v3(0, -0.3, 0)), fov: 40, raw: true }; lo.focusOn = headP(man9); }
-      else if (t < ST.INS5[0]) { const cp = hw(H9, 2.6, 1.6, 2.6); C2 = { cam: cp, look: headP(nell).lerp(lampW(H9), 0.4), fov: 42, raw: true }; lo.focusOn = headP(nell); }
+      else if (t < ST.INS5[0]) { const cp = hw(H9, 2.6, 1.6, 2.6); C2 = { cam: cp, look: headP(nell).lerp(lampW(H9), 0.4).add(v3(0, -0.45, 0)), fov: 42, raw: true }; lo.focusOn = headP(nell); }
       else if (t < ST.INS5[1]) { ins = true; const lw = lampW(H9); const cp = hw(H9, -0.25, 1.85, 1.15); C2 = { cam: cp, look: lw.clone().add(v3(0, -0.02, 0)), fov: 30, raw: true }; lo.focusOn = lw; }
       else { const cp = hw(H9, -0.6, 1.9, 8.0); C2 = { cam: cp, look: headP(nell).lerp(headP(man9), 0.5).add(v3(0, -0.3, 0)), fov: 50, raw: true }; lo.focusOn = headP(nell); }
       break; }
@@ -291,8 +290,8 @@ window.renderAt = function (t) {
         act(nell, t > vs('dont') - 0.1 ? 'scared' : 'worried', mix(bodyLife(t, 301, { calm: 1 }), talkBeats(t, VO.dont), lookAt(nell, headP(dad)), t > vs('dont') ? { armRx: -1.3, elbowRx: -0.3 } : {}), 0.4);
         doorPivot.rotation.y = -1.4 * E.inOut(clamp((t - ST.DOOROUT) / 0.5)) * (1 - E.inOut(clamp((t - ST.DOOROUT - 1.0) / 0.3)));
         if (t < vs('dont') - 0.2) { const bk = np.clone().sub(dp).setY(0).normalize(), sd = v3(-bk.z, 0, bk.x); C2 = { cam: np.clone().addScaledVector(bk, 1.6).addScaledVector(sd, 0.75).add(v3(0, 1.75, 0)), look: headP(dad).add(v3(0, -0.35, 0)), fov: 42, raw: true }; lo.focusOn = headP(dad); }
-        else if (t < ST.DOOROUT - 0.1) { C2 = cuCam(nell, { dir: -0.3, d: 4.0 }); lo.focusOn = headP(nell); }
-        else { C2 = { cam: hw(H13, DX0 - 2.0, 1.4, -4.2), look: hw(H13, DX0 + 0.3, 1.2, -0.2), fov: 44, raw: true }; lo.focusOn = hw(H13, DX0 + 0.3, 1.2, -0.2); } }
+        else if (t < ST.DOOROUT - 0.1) { const bk = dp.clone().sub(np).setY(0).normalize(), sd = v3(-bk.z, 0, bk.x); C2 = { cam: dp.clone().lerp(np, 0.5).addScaledVector(sd, -2.4).add(v3(0, 1.45, 0)), look: headP(nell).add(v3(0, -0.25, 0)), fov: 40, raw: true }; lo.focusOn = headP(nell); }
+        else { C2 = { cam: hw(H13, DX0 + 1.4, 1.5, -3.9), look: hw(H13, DX0 + 0.3, 1.2, -0.2), fov: 44, raw: true }; lo.focusOn = hw(H13, DX0 + 0.3, 1.2, -0.2); } }
       break; }
     case 7: { // THE RETURN — long hold on the door; Dad comes back smiling; walks upstairs in SILENCE; his reflection smiles too wide
       inside = true;
@@ -319,8 +318,8 @@ window.renderAt = function (t) {
       act(nell, t > vs('together') ? 'smile' : 'determined', mix(bodyLife(t, 301, { calm: 1 }), talkBeats(t, VO.tape), lookAt(nell, t > vs('together') ? headP(dad) : lampW(H13)), { armLx: -1.1, elbowLx: -1.1 }), 0.4);
       T.S('day3', 'DAY 3 · ONE HOUSE LEFT', null, s(8) + 0.2, { x: 540, y: 300, size: 72, color: '#ffd24a', dur: 3.0, rot: 0, anim: 'none' });
       if (t < vs('tape') - 0.2) { C2 = { cam: hw(H13, -0.2, 1.7, 6.2), look: hw(H13, -2.0, 1.5, 0.8), fov: 44, raw: true }; lo.focusOn = headP(dad); }
-      else if (t < ST.TAPE - 0.1) { C2 = cuCam(nell, { dir: 0.1, d: 4.0 }); lo.focusOn = headP(nell); }
-      else if (t < ST.TAPE + 0.9) { ins = true; const lw = lampW(H13); C2 = { cam: hw(H13, -2.0, 2.0, 0.75), look: lw, fov: 34, raw: true }; lo.focusOn = lw; }
+      else if (t < ST.TAPE - 0.1) { C2 = cuCam(nell, { dir: 1.0, d: 4.0 }); lo.focusOn = headP(nell); }
+      else if (t < Math.min(ST.TAPE + 0.9, vs('together') - 0.1)) { ins = true; const lw = lampW(H13); C2 = { cam: hw(H13, -2.0, 2.0, 0.75), look: lw, fov: 34, raw: true }; lo.focusOn = lw; }
       else { const mid = np.clone().lerp(dp, 0.5); C2 = { cam: hw(H13, -1.6, 1.5, 4.4), look: mid.add(v3(0, 1.35, 0)), fov: 40, raw: true }; lo.focusOn = headP(dad); }
       break; }
     case 9: { // NIGHT 3 — overhead (only 13 + 15 + 17 lit) → from the lawn: the changed neighbours stop at the lawn edge and WAIT
@@ -332,8 +331,8 @@ window.renderAt = function (t) {
       const walkU = clamp((t - ST.LAWN9[0]) / (ST.LAWN9[1] - ST.LAWN9[0] - 0.4));
       [[ober, -3.2, 303], [man9, 0.2, 304], [man11, 3.4, 305]].forEach(([av, x, sd], i) => { const p = hw(H13, x, 0, lerp(13.5, 7.6, E.out(walkU))); put(av, p.x, p.z, H13.rot + Math.PI); act(av, 'beam', mix(walkU < 1 ? walk(walkU * 6 + i, 0.9, 0.6) : bodyLife(t, sd, { calm: 1 }), lookAt(av, headP(nell))), 0.1); });
       act(nell, t > ST.LAWN9[0] + 1 ? 'scared' : 'worried', mix(T.SIT, bodyLife(t, 301, { calm: 1 }), talkBeats(t, VO.waiting), lookAt(nell, headP(man9)), { armRx: -1.3, elbowRx: -0.5 }, shiver(t, 0.3)), 0.3);
-      if (t < ST.LAWN9[1]) { const u = E.inOut(clamp((t - ST.LAWN9[0]) / 3.3)); C2 = { cam: hw(H13, lerp(1.4, 1.0, u), 1.6, lerp(17, 15), 0), look: hw(H13, -0.8, 1.3, 1.0), fov: 44, raw: true }; C2.cam = hw(H13, lerp(0.2, 0, u), lerp(2.6, 2.3, u), lerp(21.0, 19.0, u)); C2.look = hw(H13, -0.5, 1.3, 4.5); C2.fov = 60; lo.focusOn = headP(man9); }
-      else if (t < ST.BACK9[0]) { C2 = cuCam(nell, { dir: 0.15, d: 4.6, ly: -0.3 }); lo.focusOn = headP(nell); }
+      if (t < ST.LAWN9[1]) { const u = E.inOut(clamp((t - ST.LAWN9[0]) / 3.3)); C2 = { cam: hw(H13, lerp(1.4, 1.0, u), 1.6, lerp(17, 15), 0), look: hw(H13, -0.8, 1.3, 1.0), fov: 44, raw: true }; C2.cam = hw(H13, lerp(0.2, 0, u), lerp(2.6, 2.3, u), lerp(21.0, 19.0, u)); C2.look = hw(H13, -0.5, 1.3, 4.5); C2.fov = 60; oak.visible = false;   /* the camera stands in the oak's canopy: it is behind the lens anyway */ lo.focusOn = headP(man9); }
+      else if (t < ST.BACK9[0]) { C2 = cuCam(nell, { dir: 0.15, d: 4.6, h: 0.5, ly: -0.3 }); lo.focusOn = headP(nell); }
       else { const u = E.inOut(clamp((t - ST.BACK9[0]) / 2.2)); C2 = { cam: hw(H13, 1.6, 0.9, lerp(6.4, 5.4, u)), look: hw(H13, -1.0, 1.7, 0.6), fov: 44, raw: true }; lo.focusOn = headP(dad); }
       break; }
     case 10: { // TWIST — a hand reaches past Nell from behind: Dad. He peels off the tape. "Light's off, bug." squeak, click, BLACK.
@@ -345,7 +344,7 @@ window.renderAt = function (t) {
       if (t < vs('lightoff') - 0.2) { C2 = { cam: hw(H13, -1.4, 1.3, 3.8), look: headP(nell).lerp(headP(dad), 0.55), fov: 42, raw: true }; lo.focusOn = headP(nell); }
       else if (t < ST.SQ13[0] - 0.1) { C2 = cuCam(dad, { dir: -0.45, d: 2.8, h: -0.3, ly: -0.3 }); lo.focusOn = headP(dad); }
       else if (t < ST.CLICK13) { ins = true; const lw = lampW(H13); C2 = { cam: hw(H13, -2.2, 1.95, 1.3), look: lw, fov: 28, raw: true }; lo.focusOn = lw;
-        insHand.visible = true; insHand.position.copy(hw(H13, -2.35 + 0.02, 2.02, 0.32)); insHand.rotation.set(0.5, H13.rot + 0.4, unscrew(t, ...ST.SQ13) * 2.5); }
+        insHand.visible = true; dad.visible = false; insHand.position.copy(hw(H13, -2.35 + 0.02, 2.02, 0.32)); insHand.rotation.set(0.5, H13.rot + 0.4, unscrew(t, ...ST.SQ13) * 2.5); }
       else { tint.style.opacity = 1; C2 = { cam: hw(H13, -2.0, 2.05, 0.8), look: lampW(H13), fov: 34, raw: true }; }
       break; }
     case 11: { // MORNING — Nell waters the dead flowers, turns with a too-wide smile; behind her no. 15's light flickers
