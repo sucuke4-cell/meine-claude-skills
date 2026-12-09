@@ -1,0 +1,26 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style>
+<script type="importmap">{ "imports": { "three": "/node_modules/three/build/three.module.js", "three/addons/": "/node_modules/three/examples/jsm/" } }</script></head>
+<body><script type="module">
+import * as THREE from 'three';
+import { makeDog } from '../../shared/dog_kit.js';
+const W = 1080, H = 1920; const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); r.setSize(W, H); r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap;
+r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.1; r.outputColorSpace = THREE.SRGBColorSpace; document.body.appendChild(r.domElement);
+const sc = new THREE.Scene(); sc.background = new THREE.Color(0xf2c48e); sc.fog = new THREE.Fog(0xf2c48e, 6, 22);
+const cam = new THREE.PerspectiveCamera(40, W / H, 0.05, 100);
+sc.add(new THREE.HemisphereLight(0xffe8c8, 0x5a6a3a, 1.2));
+const sun = new THREE.DirectionalLight(0xffd8a0, 3.2); sun.position.set(-3, 4, 3); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.camera.left = sun.shadow.camera.bottom = -3; sun.shadow.camera.right = sun.shadow.camera.top = 3; sc.add(sun);
+const rim = new THREE.DirectionalLight(0xffb070, 2.0); rim.position.set(2, 2, -3); sc.add(rim);
+const g = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), new THREE.MeshStandardMaterial({ color: 0x6a8a3a, roughness: 1 })); g.rotation.x = -Math.PI / 2; g.receiveShadow = true; sc.add(g);
+// school gate post + red leash on the hook (the story's image)
+const post = new THREE.Mesh(new THREE.BoxGeometry(0.16, 1.4, 0.16), new THREE.MeshStandardMaterial({ color: 0x3a3a40, metalness: 0.6, roughness: 0.4 })); post.position.set(-0.55, 0.7, -0.2); post.castShadow = true; sc.add(post);
+for (let i = 0; i < 6; i++) { const b = new THREE.Mesh(new THREE.BoxGeometry(0.04, 1.2, 0.04), post.material); b.position.set(-0.75 - i * 0.18, 0.6, -0.2); sc.add(b); }
+const rail = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.05, 0.05), post.material); rail.position.set(-1.2, 1.1, -0.2); sc.add(rail);
+const leash = new THREE.Mesh(new THREE.TorusGeometry(0.09, 0.012, 6, 20), new THREE.MeshStandardMaterial({ color: 0xc0302a })); leash.position.set(-0.55, 0.98, -0.1); leash.scale.y = 2.2; sc.add(leash);
+const dog = makeDog({ name: 'Biscuit', old: true }); sc.add(dog);
+window.shot = (k) => { const t = 1.3;
+  if (k === 0) { dog.position.set(0, 0, 0); dog.rotation.y = 0.55; dog.userData.pose(t, { brows: 'worried', look: [0.15, 0.05], wag: 0.2, breathe: 1 }); cam.position.set(1.6, 0.9, 3.0); cam.lookAt(0, 0.5, 0); }
+  if (k === 1) { dog.position.set(0, 0, 0); dog.rotation.y = -0.45; dog.userData.pose(t, { walk: 0.8, wag: 0.8, tongue: true, brows: 'happy', earUp: 0.2 }); cam.position.set(3.6, 0.8, 2.0); cam.lookAt(0, 0.5, 0); }
+  if (k === 2) { dog.position.set(0, 0, 0); dog.rotation.y = 0.25; dog.userData.pose(t, { brows: 'sad', look: [0.1, 0.05], wag: 0, headDown: 0.2 }); const h = dog.userData.headP(); cam.position.set(h.x + 0.35, h.y + 0.05, h.z + 1.3); cam.lookAt(h.x, h.y - 0.08, h.z); }
+  r.render(sc, cam); };
+window.READY = true;
+</script></body></html>
