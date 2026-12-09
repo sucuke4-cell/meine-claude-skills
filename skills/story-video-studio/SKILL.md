@@ -253,3 +253,6 @@ The japan stories (kappa1/shop1/kumo1) were built with a new kit and forgot the 
 - **Covers:** `thumbnail_free.mjs` now takes `bottomSize` / `bottomTop` — long bottom lines wrapped and were cut off (keep the bottom line short or set 100 px).
 - **VO key clash (found 2026-12-01 when re-mixing mog1):** a voice line keyed `final` wrote `audio/final.wav` — the same file build.sh uses for the loud-normalised master, so the line was overwritten. build.sh now stops on VO keys `mix` / `final`; name such lines `finalround` etc.
 - **Real music (mog1 v2):** the user rejected the code-made phonk; real Pixabay tracks are in `video-studio/music/` (LIZENZEN.md) and load with `foley.music_track(name, D, offset)`. Swapping the music of a finished video needs no re-render: re-run make_audio, loudnorm, then `ffmpeg -i old.mp4 -i final.wav -map 0:v -map 1:a -c:v copy`.
+
+## Stopping a running build (dog1 2026-12-09)
+`setsid nohup ./build.sh …` starts its own process group. `pkill -f build.sh` leaves its children (make_audio.py, render.mjs) running as orphans, so a restarted build then competes with them for CPU and the same output files. Stop it with `kill -- -$(ps -o pgid= -p <build pid>)`, then check with `pgrep -fa "make_audio|make_vo|render.mjs"` that nothing is left before restarting.
