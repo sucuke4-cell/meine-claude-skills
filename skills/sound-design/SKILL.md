@@ -172,3 +172,7 @@ earshot (MIT, github.com/Leonxlnx/earshot; designs learned from CC0/public-domai
 - A synthesized closed-mouth hum (harmonics + nasal formant + vibrato) was heard by `earshot describe` as "an error buzz / chiptune"; Kokoro "hmm hmm hmm" was heard as plain speech. Both would have been the "weird voice noises" the user hates.
 - Fix that worked: a character WHISTLES the tune on the real VSCO 2 CE **ocarina** samples (orchestra.py, `inst='ocarina'`) → AudioSet "Whistle 0.58 / Whistling". A "wrong" version = a tritone in place of a bright note and no return to the tonic.
 - Rule: before using any code-made vocal-ish sound, run `~/earshot-venv/bin/earshot describe FILE.wav` (listen extra: torch + transformers + librosa in the earshot venv) and keep it only if the top AudioSet tag is what the story says it is.
+
+
+## earshot gaps (2026-12-09)
+earshot has no school bell (gives a bicycle bell) and no dog panting (gives a bark). School bell → tubular bells from VSCO in make_audio; panting → a human run-pant pitched ×1.35. Listen to every earshot result (describe) before mixing.
