@@ -398,3 +398,5 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ## 2026-12-09 — lights1: Pfeifen statt Brummen
 - Dads Erkennungszeichen ist ein gepfiffenes Lied (echte Okarina-Samples), weil jedes synthetische Brummen wie ein Fehlerton klang. In der letzten Nacht pfeift er es falsch (andere Töne, kein Schluss) = der Hinweis, dass er nicht mehr er selbst ist.
+
+- 2026-12-09 dog1: Biscuit (dog_kit.js) blockig statt rund – Nutzerin/Nutzer fand die Block-Version besser. Standard in dog_kit ist jetzt blockig, `round: true` für weich.
