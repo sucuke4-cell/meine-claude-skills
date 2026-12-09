@@ -1,0 +1,186 @@
+{
+ "genre": [
+  "heart"
+ ],
+ "feeling": "bittersweet love: the last days of a habit you thought would last forever",
+ "rule": "In Willowmere, Biscuit has waited at the school gate at four o'clock every school day for nine years.",
+ "premise": "Every day at four, old dog Biscuit waits for Mira at the school gate. This summer Mira moves to the city, Biscuit is too old to come, and she has five days left of their walk home.",
+ "retell": "Old dog Biscuit has waited for Mira at the school gate every day for nine years, but she is moving away and he has to stay with Grandpa. In her last week he gets slower, and on her last day her friends throw a goodbye party at four o'clock. She skips it to walk him home the long way one last time, and months later his leash hangs alone on the gate.",
+ "hero": {
+  "name": "Mira",
+  "want": "keep every day the same until she leaves, so the goodbye doesn't hurt",
+  "wound": "she hates goodbyes since her dad left; she pretends things aren't ending"
+ },
+ "bond": "At the gate Mira taps the post twice, Biscuit puts his paw on her shoe, and they walk home the long way: past the bakery (one crust, half each) and the duck pond.",
+ "names": [
+  "Mira",
+  "Biscuit",
+  "Grandpa Hal"
+ ],
+ "rule_shown": 1,
+ "plants": [
+  {
+   "what": "two taps on the gate post",
+   "beat": 1,
+   "payoff_beat": 10
+  },
+  {
+   "what": "the bakery crust, half each",
+   "beat": 1,
+   "payoff_beat": 8
+  },
+  {
+   "what": "Biscuit's red leash hangs on the gate hook while he waits",
+   "beat": 0,
+   "payoff_beat": 10
+  }
+ ],
+ "beats": [
+  {
+   "t": 0,
+   "dur": 6,
+   "act": 1,
+   "role": "hook",
+   "link": "hook",
+   "tension": 4,
+   "voice_s": 4.0,
+   "silent_s": 1.0,
+   "what": "3:59 on the school clock. An old golden dog sits alone at the school gate, his red leash hanging on the gate hook, staring at the door. The bell rings. N: Every school day at four, for nine years, Biscuit waited at this gate.",
+   "question": "Who is he waiting for?",
+   "answered_in": 1
+  },
+  {
+   "t": 6,
+   "dur": 11,
+   "act": 1,
+   "role": "bond",
+   "link": "therefore",
+   "tension": 3,
+   "voice_s": 4.0,
+   "silent_s": 4.0,
+   "what": "Kids pour out. Mira (16) runs to him, taps the post twice, his paw goes on her shoe. Wordless walk home the long way: the bakery (one crust, half each), the duck pond, golden light.",
+   "question": "What could break a habit this sweet?",
+   "answered_in": 2
+  },
+  {
+   "t": 17,
+   "dur": 10,
+   "act": 1,
+   "role": "inciting",
+   "also": [
+    "clock",
+    "cost"
+   ],
+   "link": "but",
+   "tension": 5,
+   "voice_s": 6.0,
+   "silent_s": 1.0,
+   "what": "Home: moving boxes everywhere. Mom tapes one shut. Grandpa Hal on the porch: Biscuit stays with him, the vet says he's too old for the city. N: Mira was moving on Saturday. Five more walks. Mira: Then we don't change anything.",
+   "question": "Can Mira keep the last five days perfect?",
+   "answered_in": 5
+  },
+  {
+   "t": 27,
+   "dur": 9,
+   "act": 2,
+   "role": "escalation",
+   "link": "but",
+   "tension": 5,
+   "voice_s": 3.0,
+   "silent_s": 3.0,
+   "what": "Monday: Biscuit stops to rest on the bridge; Mira pretends to watch the ducks. Tuesday: he arrives at the gate two minutes late, panting. N: Every day, the long way got a little longer.",
+   "question": "Is Biscuit getting worse?",
+   "answered_in": 4
+  },
+  {
+   "t": 36,
+   "dur": 9,
+   "act": 2,
+   "role": "escalation",
+   "link": "therefore",
+   "tension": 6,
+   "voice_s": 3.5,
+   "silent_s": 2.0,
+   "what": "Wednesday. Her best friend runs up: a goodbye party for Mira, Friday at four, everybody's coming! Mira looks at the gate: Biscuit is not there yet. Friend: You HAVE to come.",
+   "question": "Party or gate?",
+   "answered_in": 7
+  },
+  {
+   "t": 45,
+   "dur": 10,
+   "act": 2,
+   "role": "low",
+   "link": "but",
+   "tension": 8,
+   "voice_s": 3.0,
+   "silent_s": 3.0,
+   "what": "Thursday, 4:00. The bell. The gate is EMPTY. Only the red leash isn't there either. Mira runs home: Biscuit lies by the front door with the leash in his mouth, too tired to stand. Grandpa: He tried. He waits because it's his job.",
+   "question": "Will Biscuit ever walk to the gate again?",
+   "answered_in": 7
+  },
+  {
+   "t": 55,
+   "dur": 7,
+   "act": 2,
+   "role": "valley",
+   "link": "therefore",
+   "tension": 6,
+   "voice_s": 2.5,
+   "silent_s": 2.5,
+   "what": "Night. Mira lies on the floor next to Biscuit, phone lighting up with party messages. She turns it face down. Mira (whisper): I'm not ready. Biscuit puts his paw on her shoe.",
+   "question": "What will she choose on Friday?",
+   "answered_in": 7
+  },
+  {
+   "t": 62,
+   "dur": 9,
+   "act": 3,
+   "role": "choice",
+   "link": "therefore",
+   "tension": 7,
+   "voice_s": 3.0,
+   "silent_s": 3.0,
+   "what": "Friday, 3:55. Party balloons at her friend's house, everyone waiting. Mira walks the other way, home, clips the leash on: You don't have to wait today. I'll come to YOU. Slowly they walk to the gate.",
+   "question": "Can they make the long way one last time?",
+   "answered_in": 8
+  },
+  {
+   "t": 71,
+   "dur": 10,
+   "act": 3,
+   "role": "climax",
+   "link": "therefore",
+   "tension": 8,
+   "voice_s": 1.5,
+   "silent_s": 7.0,
+   "what": "Wordless: the last long way, very slow. The bakery (one crust, half each; Biscuit only sniffs his half and gives it back). The duck pond at sunset. Her friends appear with the balloons and silently walk behind them.",
+   "question": "How do they say goodbye?",
+   "answered_in": 9
+  },
+  {
+   "t": 81,
+   "dur": 6,
+   "act": 3,
+   "role": "twist",
+   "link": "but",
+   "tension": 9,
+   "voice_s": 2.5,
+   "silent_s": 1.5,
+   "what": "Saturday morning, the car is packed. Mira kneels: taps the porch post twice. Biscuit lifts his paw onto her shoe one last time. Mira: Your move now, Biscuit. Wait for Grandpa.",
+   "question": "What happens to Biscuit after she's gone?",
+   "answered_in": 10
+  },
+  {
+   "t": 87,
+   "dur": 7,
+   "act": 3,
+   "role": "ending",
+   "link": "therefore",
+   "tension": 5,
+   "voice_s": 3.0,
+   "silent_s": 2.5,
+   "what": "Months later, autumn. 4:00, the school gate: only the red leash hangs on the hook, a bakery crust on the post. In the city, Mira walks out of her new school and taps the gate post twice. N: Who waited for YOU?"
+  }
+ ],
+ "ending_image": "Autumn, 4 o'clock: the empty school gate, only Biscuit's red leash on the hook and half a bakery crust on the post — cut to Mira in the city tapping a strange gate post twice."
+}
