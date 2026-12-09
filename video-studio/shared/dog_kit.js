@@ -5,7 +5,8 @@
 //   d.userData.pose(t, { sit, lie, walk, wag, tilt, look: [yaw, pitch], brows: 'sad'|'happy'|'worried'|'flat', tongue, earUp, breathe, tired })
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-const rb = (w, h, d, r) => new RoundedBoxGeometry(w, h, d, 4, r ?? Math.min(w, h, d) * 0.35);
+let ROUND = false;   // blocky by default (user 2026-12-09 wants a blocky dog), pass round true for the soft look
+const rb = (w, h, d, r) => { const m = Math.min(w, h, d); return new RoundedBoxGeometry(w, h, d, ROUND ? 4 : 2, ROUND ? (r ?? m * 0.35) : Math.min(r ?? 1, m * 0.1)); };
 const shade = (c, k) => { const col = new THREE.Color(c); col.multiplyScalar(k); return col; };
 function furTex(base, seed = 3) { const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'); let s = seed;
   const R = () => ((s = (s * 16807) % 2147483647) / 2147483647); const b = new THREE.Color(base);
@@ -14,6 +15,7 @@ function furTex(base, seed = 3) { const c = document.createElement('canvas'); c.
     g.lineWidth = 1 + R() * 1.6; const x = R() * 256, y = R() * 256, a = Math.PI / 2 + (R() - 0.5) * 0.7, l = 5 + R() * 9; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); g.stroke(); }
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; }
 export function makeDog(o = {}) {
+  ROUND = !!o.round;
   const col = o.color ?? 0xd9b27e, old = o.old ?? true, seed = o.seed ?? 7;
   const fur = new THREE.MeshStandardMaterial({ color: 0xffffff, map: furTex(col, seed), roughness: 0.9 });
   const furD = new THREE.MeshStandardMaterial({ color: 0xffffff, map: furTex(shade(col, 0.78).getHex(), seed + 1), roughness: 0.9 });   // ears, darker
@@ -33,8 +35,8 @@ export function makeDog(o = {}) {
   mesh(rb(0.36, 0.1, 0.55, 0.05), light, [0, -0.16, 0.02], torso);                   // belly feathering
   const neck = grp([0, 0.1, 0.34], torso); neck.rotation.x = -0.55;
   mesh(rb(0.3, 0.26, 0.28, 0.12), fur, [0, 0.1, 0], neck);
-  const collar = mesh(new THREE.TorusGeometry(0.16, 0.026, 8, 24), red, [0, 0.07, 0], neck, [Math.PI / 2, 0, 0]);
-  const tag = mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.008, 14), gold, [0, 0.03, 0.18], neck, [Math.PI / 2 - 0.5, 0, 0]);
+  const collar = mesh(new THREE.TorusGeometry(ROUND ? 0.16 : 0.2, ROUND ? 0.026 : 0.032, ROUND ? 8 : 4, ROUND ? 24 : 4), red, [0, 0.07, 0], neck, [Math.PI / 2, 0, ROUND ? 0 : Math.PI / 4]);
+  const tag = mesh((ROUND ? new THREE.CylinderGeometry(0.03, 0.03, 0.008, 14) : new THREE.BoxGeometry(0.055, 0.008, 0.055)), gold, [0, 0.03, 0.18], neck, [Math.PI / 2 - 0.5, 0, 0]);
   const head = grp([0, 0.22, 0.04], neck); head.rotation.x = 0.55;                // undo neck tilt → head level
   const skull = grp([0, 0, 0], head);
   mesh(rb(0.36, 0.32, 0.33, 0.14), fur, [0, 0.07, 0.04], skull);
@@ -44,8 +46,8 @@ export function makeDog(o = {}) {
   const tongue = mesh(rb(0.07, 0.02, 0.09, 0.01), pink, [0, -0.085, 0.31], skull, [0.5, 0, 0]); tongue.visible = false;
   if (old) for (const x of [-0.09, 0.09]) mesh(rb(0.09, 0.07, 0.02, 0.02), light, [x, 0.12, 0.205], skull);   // grey around the eyes
   const eyes = [], brows = [];
-  for (const x of [-0.08, 0.08]) { const e = mesh(new THREE.SphereGeometry(0.04, 16, 12), eyeM, [x, 0.11, 0.215], skull); e.scale.z = 0.6; eyes.push(e);
-    mesh(new THREE.SphereGeometry(0.011, 8, 6), white, [x + 0.013, 0.127, 0.238], skull);
+  for (const x of [-0.08, 0.08]) { const e = mesh(ROUND ? new THREE.SphereGeometry(0.04, 16, 12) : new THREE.BoxGeometry(0.075, 0.08, 0.06), eyeM, [x, 0.11, 0.215], skull); e.scale.z = 0.6; eyes.push(e);
+    mesh(ROUND ? new THREE.SphereGeometry(0.011, 8, 6) : new THREE.BoxGeometry(0.022, 0.022, 0.01), white, [x + 0.013, 0.127, 0.238], skull);
     const lid = mesh(rb(0.09, 0.045, 0.03, 0.012), fur, [x, 0.15, 0.222], skull); lid.scale.y = 0.01; e.userData.lid = lid;
     brows.push(mesh(rb(0.075, 0.018, 0.02, 0.006), furD, [x, 0.17, 0.222], skull)); }
   const ears = [];
