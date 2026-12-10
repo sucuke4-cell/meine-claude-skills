@@ -1,4 +1,4 @@
-# Start-Prompt für eine neue Sitzung (Stand 2026-12-08)
+# Start-Prompt für eine neue Sitzung (Stand 2026-12-10)
 
 Häng zuerst das Repo sucuke4-cell/meine-claude-skills mit Schreibrechten (push) an diese Sitzung an – das erlaube ich dir ausdrücklich. Prüf danach mit einem Test-Push (git push --dry-run), ob Pushen klappt.
 
@@ -31,7 +31,7 @@ Meine festen Regeln:
 - Meme-Nachbauten (wenn ich ein Video schicke und „1 zu 1“ sage): eigene Block-Figuren statt echter Personen oder Filmszenen, Datei OHNE Ton (ich lege den TikTok-Sound ab 0:00 drauf). Zusätzlich eine Prüf-Kopie mit Original-Ton nur im Chat. NICHT übernehmen: Textboxen/Emoji-Kommentare des Originals, schwarze Ränder (immer volles 9:16) und den TikTok-Abspann mit Logo.
 - Lange Renders abgekoppelt starten (setsid nohup). Der Container startet manchmal alle ~30 Min. neu: Rook-Folgen IMMER mit `bash shared/render_resume.sh episodes/EP 16 4` rendern (fertige Stücke bleiben, nach Neustart einfach erneut starten). Nach einem Neustart prüfen, ob noch was läuft, und sonst neu starten.
 - Atmo-Geräusche (Wind, Regen, Grillen, Feuer, Meer) nur, solange man die Quelle sieht – kein Wind-Teppich unter dem ganzen Video (Nutzer 2026-12-08).
-- Vor dem vollen Render: Kontroll-Stills mit 0 QA-Warnungen und background_check auf dem Stills-Ordner ≤ 15 %.
+- Vor dem vollen Render: Kontroll-Stills mit 0 QA-Warnungen und background_check auf dem Stills-Ordner ≤ 15 %. Bei ruhigen/traurigen Storys feste Kameras von Anfang an leicht schweben lassen (FLOAT, sonst wird das Film-Gate rot).
 - Nach jedem größeren Schritt: datierter Eintrag in uebergabe.md, Entscheidungen in entscheidungen.md, Gedächtnis aktualisieren, dann committen und pushen.
 - Fertige Videos, Cover und Beschreibungen kommen in den Branch „videos“ (vorher git ls-remote origin videos prüfen, mit expliziter Refspec fetchen).
 - Jedes fertige Video im Chat schicken – IMMER zusammen mit dem Cover und den Texten direkt im Chat: TikTok-Caption, YouTube-Titel, YouTube-Beschreibung, Tags und Kommentar zum Anpinnen (als kopierbare Blöcke).
