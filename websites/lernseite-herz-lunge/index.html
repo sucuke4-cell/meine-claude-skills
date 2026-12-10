@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Herz, Gefäße und Lunge</title>
+<meta name="claude:search" content="Lernseite für die MFA-Ausbildung zu Herz, Gefäßen und Lunge: KHK, Herzinfarkt, Herzinsuffizienz, Varikosis, Thrombose und Embolie, Lungen-Anatomie und Lungenfunktion. Jedes Thema mit Erklärung, Schaubild, Merke-Kästen, Quiz und Karteikarten, dazu ein gemischter Probetest. Sieht aus wie eine anatomische Schautafel in Rot, Blau und Rosa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Source+Sans+3:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+/* VOICE everyday learning: clear, calm, exam-focused
+   IDEA an anatomical wall chart (Schautafel) from the classroom, numbered parts that open each topic
+   PICTURE large schematic of lungs, heart with coronaries and a leg vein with clot and embolus path
+   COLOUR white ground, arterial red leads, venous blue supports, lung rose marks breathing topics
+   TYPE Archivo 800 titles + Source Sans 3 text
+   LAYOUT laptop: chart left, title and numbered topic list right; phone: title, chart, list */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#140c0f);--ink:light-dark(#1b1416,#f4ecee);--mut:light-dark(#5d5155,#bfb0b5);--line:light-dark(#eadfe2,#33262b);--card:light-dark(#fbf7f8,#1d1317);--red:light-dark(#c8102e,#ff5c73);--blue:light-dark(#1f48c9,#86a8ff);--rose:light-dark(#b8365f,#ff8fb3);--yel:#f2c230;--lung:light-dark(#f6b8c8,#7a3049);--lung2:light-dark(#ee9fb4,#93405d);--good:light-dark(#137a3e,#5fd68e);--bad:light-dark(#b3261e,#ff7a70)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(36px,5.4vw,56px);font-weight:800}
+h2{font-size:clamp(30px,4vw,44px);font-weight:800}
+h3{font-size:19px;font-weight:600;letter-spacing:0;line-height:1.2}
+p{margin:0 0 .8em}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--bg)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.chart{background:color-mix(in srgb,var(--red) 6%,var(--bg));border-radius:20px;padding:12px}
+.chart svg{display:block;width:100%;height:auto;max-height:640px}
+.chart a circle{transition:r .15s}
+.chart a:hover circle,.chart a:focus circle{r:17}
+.lede{font-size:19px;color:var(--mut);margin:16px 0 22px;max-width:36em}
+.toc{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.toc a{display:flex;align-items:center;gap:14px;text-decoration:none;padding:10px 14px;border-radius:12px;background:var(--card);border:1px solid var(--line);min-height:48px}
+.toc a:hover,.toc a:focus-visible{border-color:var(--c)}
+.num{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#fff;font:600 15px Archivo,sans-serif}
+.toc b{font-weight:700}
+.toc small{display:block;color:var(--mut);font-size:14px}
+.cta{display:inline-flex;margin-top:18px;padding:12px 20px;border-radius:12px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:700;min-height:48px;align-items:center}
+nav.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-block:1px solid var(--line)}
+nav.bar .scroll{display:flex;gap:6px;padding:8px max(5vw,16px);overflow-x:auto;max-width:1240px;margin:0 auto}
+nav.bar a{flex:none;text-decoration:none;padding:8px 12px;border-radius:999px;font-size:15px;font-weight:700;border:1px solid var(--line);white-space:nowrap}
+nav.bar a:hover{border-color:var(--ink)}
+.topic{border-top:10px solid var(--c)}
+.thead{display:flex;gap:16px;align-items:flex-start;margin-bottom:18px}
+.thead .num{width:46px;height:46px;font-size:22px;margin-top:2px}
+.kurz{font-size:19px;max-width:46em;margin:0 0 22px}
+.kurz b{color:var(--c)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.fig{background:color-mix(in srgb,var(--c) 7%,var(--bg));border-radius:16px;padding:16px;grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:center}
+.fig svg{width:100%;height:auto;display:block;max-height:380px}
+.fig svg text{font-family:"Source Sans 3",sans-serif;fill:var(--ink)}
+.fig .cap{font-size:16px}
+.fig .cap h3{margin-bottom:8px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.box h3{margin-bottom:10px;color:var(--c)}
+.box ul{margin:0;padding-left:1.15em}
+.box li{margin:.25em 0}
+.box li::marker{color:var(--c)}
+.merke{grid-column:1/-1;background:color-mix(in srgb,var(--c) 12%,var(--bg));border-left:6px solid var(--c);border-radius:0 16px 16px 0;padding:16px 20px}
+.merke h3{margin-bottom:8px}
+.merke ul{margin:0;padding-left:1.15em}
+.alarm{background:color-mix(in srgb,var(--bad) 10%,var(--bg));border-color:color-mix(in srgb,var(--bad) 45%,var(--bg))}
+.alarm h3{color:var(--bad)}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:Archivo,sans-serif;font-weight:600}
+.tw{overflow-x:auto}
+.nyha{display:grid;gap:8px;margin-top:6px}
+.nyha>div{display:grid;grid-template-columns:5em minmax(0,1fr);gap:10px;align-items:center}
+.nyha b{white-space:nowrap}
+.nyha span{height:12px;border-radius:6px;background:var(--c)}
+.nyha p{margin:2px 0 0;font-size:15px}
+.learn{margin-top:26px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px}
+.learn h3{margin-bottom:12px}
+.q{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px;background:var(--bg)}
+.q p{font-weight:700;margin-bottom:10px}
+.opts{display:grid;gap:6px}
+.opt{font:inherit;font-size:16px;text-align:left;padding:10px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:44px}
+.opt:hover:not(:disabled){border-color:var(--c)}
+.opt:focus-visible,.fc:focus-visible,.btn:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--good);background:color-mix(in srgb,var(--good) 14%,var(--bg))}
+.opt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--bg))}
+.why{display:none;margin:10px 0 0;font-size:15px;color:var(--mut)}
+.q.done .why{display:block}
+.score{font-weight:700;margin:6px 0 0}
+.cards{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.fc{flex:0 0 86%;scroll-snap-align:start;min-height:190px;border-radius:16px;border:2px solid var(--c);background:var(--bg);color:var(--ink);font:inherit;padding:18px;text-align:left;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.fc .f{font:600 21px/1.2 Archivo,sans-serif}
+.fc .b{display:none;font-size:16px}
+.fc.flip{background:color-mix(in srgb,var(--c) 10%,var(--bg))}
+.fc.flip .f{font-size:15px;color:var(--mut)}
+.fc.flip .b{display:block}
+.fc small{color:var(--mut);font-size:13px}
+.cnav{display:flex;gap:8px;margin-top:8px;align-items:center}
+.btn{font:inherit;font-weight:700;font-size:15px;padding:10px 16px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:44px}
+.btn.main{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cnav span{color:var(--mut);font-size:14px;margin-left:auto}
+#test{border-top:10px solid var(--ink);background:var(--card)}
+#test .tq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:20px}
+#test .q small{display:block;color:var(--mut);font-size:13px;margin-bottom:4px}
+.result{margin-top:18px;padding:18px 20px;border-radius:16px;background:var(--bg);border:2px solid var(--ink);display:none}
+.result.show{display:block}
+.result b{font:800 clamp(30px,4vw,44px) Archivo,sans-serif}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:15px}
+@media (max-width:900px){.hero .wrap,.learn{grid-template-columns:minmax(0,1fr)}.fig{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){.grid,#test .tq{grid-template-columns:minmax(0,1fr)}.fc{flex-basis:88%}.lede,.kurz{font-size:17px}th,td{padding:6px 4px;font-size:14px}}
+@media (min-width:901px){.fc{flex-basis:70%}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.chart .emb{animation:none!important}}
+.emb{stroke-dasharray:7 7;animation:flow 1.6s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-28}}
+</style>
+</head>
+<body>
+<header class="band hero">
+ <div class="wrap">
+  <div class="chart" id="chart" aria-label="Schautafel: Lunge, Herz mit Herzkranzgefäßen und Beinvene. Die Zahlen führen zu den Themen."></div>
+  <div>
+   <h1>Herz, Gefäße und Lunge</h1>
+   <p class="lede">Lernseite für die Klassenarbeit: sieben Themen, jedes mit Erklärung, Schaubild, Merke-Kasten, Quiz und Karteikarten. Am Ende wartet ein gemischter Probetest.</p>
+   <ol class="toc" id="toc"></ol>
+   <a class="cta" href="#test">Zum Probetest</a>
+  </div>
+ </div>
+</header>
+<nav class="bar" aria-label="Themen"><div class="scroll" id="navbar"></div></nav>
+<main id="topics"></main>
+<section class="band" id="test">
+ <div class="wrap">
+  <h2>Probetest: alle Themen gemischt</h2>
+  <p class="kurz" style="margin-top:14px">12 zufällige Fragen aus allen Themen. Jede Frage zählt sofort. Mit „Neuer Test“ bekommst du andere Fragen.</p>
+  <button class="btn main" id="newtest" type="button">Neuer Test</button>
+  <div class="tq" id="tq"></div>
+  <div class="result" id="result" aria-live="polite"></div>
+ </div>
+</section>
+<footer class="band">
+ <div class="wrap">
+  <p>Lernhilfe für die MFA-Ausbildung nach üblichem Lehrbuchwissen. Sie ersetzt nicht den Unterricht: Was in der Klassenarbeit drankommt, richtet sich nach euren Unterlagen. Zahlenwerte sind Richtwerte für Erwachsene.</p>
+  <p>Notruf in Deutschland: <b>112</b></p>
+ </div>
+</footer>
+<script>
+{
+const C={r:'var(--red)',b:'var(--blue)',p:'var(--rose)'};
+
+/* ---------- Figures ---------- */
+const lungPaths=`<path d="M200,120 C170,104 118,110 94,150 C70,196 60,262 62,322 C110,338 166,332 206,316 C211,250 209,180 200,120 Z" fill="var(--lung)" stroke="var(--rose)" stroke-width="3"/>
+<path d="M260,120 C290,104 342,110 366,150 C390,196 400,262 398,322 C362,336 334,334 312,328 C300,304 282,292 262,288 C257,230 255,170 260,120 Z" fill="var(--lung)" stroke="var(--rose)" stroke-width="3"/>`;
+const trachea=`<rect x="216" y="22" width="28" height="94" rx="8" fill="var(--lung2)" stroke="var(--rose)" stroke-width="3"/>
+${[40,56,72,88,104].map(y=>`<line x1="218" y1="${y}" x2="242" y2="${y}" stroke="var(--rose)" stroke-width="2"/>`).join('')}
+<path d="M224,114 C214,132 196,140 168,156 M236,114 C246,132 264,140 292,156" fill="none" stroke="var(--rose)" stroke-width="9" stroke-linecap="round"/>
+<path d="M168,156 L140,180 M168,156 L150,205 M292,156 L322,182 M292,156 L310,210" stroke="var(--rose)" stroke-width="4" stroke-linecap="round"/>`;
+
+const heroSVG=()=>{
+ const mk=(n,x,y,id,c)=>`<a href="#${id}" aria-label="Thema ${n}"><circle cx="${x}" cy="${y}" r="14" fill="${c}" stroke="#fff" stroke-width="3"/><text x="${x}" y="${y+5}" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="15" fill="#fff">${n}</text></a>`;
+ return `<svg viewBox="40 10 390 540" role="img" aria-hidden="false">
+ <title>Schautafel Herz, Gefäße und Lunge</title>
+ ${lungPaths}
+ <path d="M200,170 C170,190 130,195 80,200 M110,255 C150,235 185,225 204,226" fill="none" stroke="var(--rose)" stroke-width="2" stroke-dasharray="5 5"/>
+ <path d="M262,180 C300,215 350,245 396,262" fill="none" stroke="var(--rose)" stroke-width="2" stroke-dasharray="5 5"/>
+ ${trachea}
+ <path d="M248,268 C244,236 274,226 300,240" fill="none" stroke="var(--red)" stroke-width="13" stroke-linecap="round"/>
+ <path d="M255,384 C213,362 184,330 189,294 C193,266 222,254 246,270 C263,249 302,252 314,282 C327,320 296,358 255,384 Z" fill="var(--red)"/>
+ <path d="M240,276 C231,302 237,334 252,364 M262,273 C282,292 295,316 290,343" fill="none" stroke="#ffd7de" stroke-width="3.5" stroke-linecap="round"/>
+ <ellipse cx="236" cy="302" rx="5" ry="8" fill="var(--yel)"/>
+ <path d="M258,382 L258,535" stroke="var(--blue)" stroke-width="16" stroke-linecap="round"/>
+ ${[420,452,512].map(y=>`<path d="M251,${y+5} L258,${y-4} L265,${y+5}" fill="none" stroke="#fff" stroke-width="2.5"/>`).join('')}
+ <ellipse cx="258" cy="485" rx="5" ry="15" fill="#3d0a16"/>
+ <path d="M262,402 C312,410 286,432 312,444 C338,456 296,474 322,488 C344,500 306,512 326,530" fill="none" stroke="var(--blue)" stroke-width="7" stroke-linecap="round"/>
+ <path class="emb" d="M250,478 C180,450 132,390 128,300" fill="none" stroke="var(--blue)" stroke-width="3"/>
+ <path d="M121,312 L128,296 L136,311" fill="none" stroke="var(--blue)" stroke-width="3"/>
+ ${mk(1,282,292,'khk','var(--red)')}${mk(2,214,312,'infarkt','var(--red)')}${mk(3,262,360,'insuffizienz','var(--red)')}
+ ${mk(4,350,470,'varikosis','var(--blue)')}${mk(5,226,500,'thrombose','var(--blue)')}${mk(6,120,240,'lunge','var(--rose)')}${mk(7,272,52,'lungenfunktion','var(--rose)')}
+ </svg>`;
+};
+
+const figKHK=`<svg viewBox="0 0 360 160" role="img" aria-label="Querschnitt einer Herzkranzarterie: gesund, verengt, verschlossen">
+${[[60,'gesund',0],[180,'Stenose (KHK)',1],[300,'Verschluss (Infarkt)',2]].map(([x,l,s])=>`<circle cx="${x}" cy="66" r="48" fill="#f3b6c0" stroke="var(--red)" stroke-width="3"/>
+${s?`<circle cx="${x}" cy="66" r="36" fill="var(--yel)"/><circle cx="${x+10}" cy="74" r="${s==1?15:15}" fill="${s==1?'var(--red)':'#3d0a16'}"/>`:`<circle cx="${x}" cy="66" r="36" fill="var(--red)"/>`}
+<text x="${x}" y="140" text-anchor="middle" font-size="14" font-weight="700">${l}</text>`).join('')}
+</svg>`;
+
+const figEKG=`<svg viewBox="0 0 360 140" role="img" aria-label="EKG: normale Kurve und Kurve mit ST-Hebung">
+<defs><pattern id="pp" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10,0 L0,0 0,10" fill="none" stroke="var(--lung)" stroke-width="1"/></pattern></defs>
+<rect x="0" y="10" width="360" height="100" fill="url(#pp)" opacity=".8"/>
+<path d="M8,80 L28,80 Q34,70 40,80 L50,80 L54,88 L60,30 L66,98 L70,80 L84,80 Q96,62 108,80 L172,80" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M188,80 L208,80 Q214,70 220,80 L230,80 L234,88 L240,30 L246,66 C252,56 262,54 270,56 Q282,52 292,80 L352,80" fill="none" stroke="var(--red)" stroke-width="3" stroke-linejoin="round"/>
+<text x="90" y="132" text-anchor="middle" font-size="14" font-weight="700">normal</text>
+<text x="270" y="132" text-anchor="middle" font-size="14" font-weight="700">ST-Hebung (STEMI)</text>
+</svg>`;
+
+const figVar=`<svg viewBox="0 0 340 250" role="img" aria-label="Vene mit schließenden Klappen und Krampfader mit undichten Klappen">
+<rect x="60" y="20" width="36" height="190" rx="10" fill="color-mix(in srgb,var(--blue) 18%,var(--bg))" stroke="var(--blue)" stroke-width="3"/>
+${[60,115,170].map(y=>`<path d="M62,${y+10} L78,${y-8} L94,${y+10}" fill="none" stroke="var(--blue)" stroke-width="3"/>`).join('')}
+<path d="M36,170 L36,60 M28,72 L36,58 L44,72" fill="none" stroke="var(--good)" stroke-width="3"/>
+<path d="M226,20 C206,60 260,80 230,115 C204,150 262,170 232,210 L282,210 C312,170 254,150 280,115 C310,80 256,60 276,20 Z" fill="color-mix(in srgb,var(--blue) 18%,var(--bg))" stroke="var(--blue)" stroke-width="3"/>
+${[[60,236],[115,240],[170,238]].map(([y,x])=>`<path d="M${x-22},${y+8} L${x-8},${y-2} M${x+30},${y+8} L${x+16},${y-2}" stroke="var(--blue)" stroke-width="3"/>`).join('')}
+<path d="M318,60 L318,170 M310,158 L318,172 L326,158" fill="none" stroke="var(--bad)" stroke-width="3"/>
+<text x="78" y="236" text-anchor="middle" font-size="14" font-weight="700">gesunde Vene</text>
+<text x="256" y="236" text-anchor="middle" font-size="14" font-weight="700">Krampfader</text>
+</svg>`;
+
+const figVirchow=`<svg viewBox="0 0 340 250" role="img" aria-label="Virchow-Trias als Dreieck">
+<polygon points="170,40 50,190 290,190" fill="color-mix(in srgb,var(--blue) 14%,var(--bg))" stroke="var(--blue)" stroke-width="3"/>
+<ellipse cx="170" cy="138" rx="30" ry="18" fill="#3d0a16"/>
+<text x="170" y="174" text-anchor="middle" font-size="13" font-weight="700">Thrombus</text>
+<text x="170" y="26" text-anchor="middle" font-size="14" font-weight="700">1 Gefäßwandschaden</text>
+<text x="10" y="214" font-size="14" font-weight="700"><tspan x="10">2 Verlangsamter</tspan><tspan x="10" dy="17">Blutfluss (Stase)</tspan></text>
+<text x="330" y="214" text-anchor="end" font-size="14" font-weight="700"><tspan x="330">3 Erhöhte</tspan><tspan x="330" dy="17">Gerinnbarkeit</tspan></text>
+</svg>`;
+
+const figLunge=`<svg viewBox="40 10 390 370" role="img" aria-label="Lunge mit Lappen, Luftröhre und Zwerchfell">
+${lungPaths}
+<path d="M200,170 C170,190 130,195 80,200 M110,255 C150,235 185,225 204,226" fill="none" stroke="var(--rose)" stroke-width="2.5"/>
+<path d="M262,180 C300,215 350,245 396,262" fill="none" stroke="var(--rose)" stroke-width="2.5"/>
+${trachea}
+<path d="M56,345 C120,312 200,318 230,330 C262,318 340,312 404,345" fill="none" stroke="var(--red)" stroke-width="5"/>
+<g font-size="13" font-weight="700" text-anchor="middle">
+<text x="146" y="166">Oberlappen</text><text x="150" y="222">Mittellappen</text><text x="138" y="292">Unterlappen</text>
+<text x="322" y="188">Oberlappen</text><text x="352" y="298">Unterlappen</text>
+<text x="286" y="34" text-anchor="start">Trachea</text><text x="230" y="368">Zwerchfell</text><text x="282" y="318">Herzbucht</text>
+<text x="128" y="96">rechte Lunge</text><text x="334" y="96">linke Lunge</text>
+</g>
+</svg>`;
+
+const figSpiro=(()=>{
+ const y=v=>250-v*36.67, L=(a,b,x,t)=>`<path d="M${x-5},${y(a)} L${x},${y(a)} L${x},${y(b)} L${x-5},${y(b)}" fill="none" stroke="var(--rose)" stroke-width="2"/><text x="${x+6}" y="${(y(a)+y(b))/2+5}" font-size="13" font-weight="700">${t}</text>`;
+ return `<svg viewBox="0 0 520 280" role="img" aria-label="Spirogramm mit Lungenvolumina">
+ ${[0,1,2,3,4,5,6].map(v=>`<line x1="40" x2="330" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="30" y="${y(v)+5}" text-anchor="end" font-size="12">${v}</text>`).join('')}
+ <text x="10" y="270" font-size="12">Liter</text>
+ <path d="M40,149 C47,140 53,140 60,149 S73,158 80,149 S93,140 100,149 S113,158 120,149 S133,140 140,149 S150,158 160,158 C175,158 178,30 190,30 C202,30 210,206 225,206 C240,206 245,149 255,149 S268,140 275,149 S288,158 295,149 S308,140 315,149" fill="none" stroke="var(--rose)" stroke-width="3"/>
+ ${L(3,6,345,'IRV ≈ 3 l')}${L(2.5,3,345,'AZV 0,5 l')}${L(1.2,2.5,345,'ERV ≈ 1,3 l')}${L(0,1.2,345,'RV ≈ 1,2 l')}
+ ${L(1.2,6,450,'VK')}${L(0,6,490,'TLK')}
+ </svg>`;
+})();
+
+const figInsuff=`<div class="tw"><table class="stack"><thead><tr><th>Linksherz-Insuffizienz</th><th>Rechtsherz-Insuffizienz</th></tr></thead><tbody>
+<tr><td data-l="Links">Rückstau in die <b>Lunge</b></td><td data-l="Rechts">Rückstau in den <b>Körper</b></td></tr>
+<tr><td data-l="Links">Atemnot (Dyspnoe), erst bei Belastung, später in Ruhe</td><td data-l="Rechts">Ödeme an Knöcheln und Unterschenkeln</td></tr>
+<tr><td data-l="Links">Orthopnoe: Atemnot im Liegen, schläft mit mehreren Kissen</td><td data-l="Rechts">Gestaute Halsvenen, Gewichtszunahme</td></tr>
+<tr><td data-l="Links">Nächtlicher Husten (Asthma cardiale)</td><td data-l="Rechts">Stauungsleber, Appetitlosigkeit (Stauungsgastritis)</td></tr>
+<tr><td data-l="Links">Lungenödem: Brodeln, schaumiger Auswurf (Notfall)</td><td data-l="Rechts">Nykturie, Aszites (Bauchwasser)</td></tr>
+</tbody></table></div>`;
+const nyha=`<div class="nyha">${[['I',25,'Keine Beschwerden bei normaler Alltagsbelastung'],['II',50,'Beschwerden bei stärkerer Belastung (z. B. Treppe, 2 Etagen)'],['III',75,'Beschwerden schon bei leichter Belastung'],['IV',100,'Beschwerden in Ruhe, bettlägerig']].map(([s,w,t])=>`<div><b>NYHA ${s}</b><div><span style="display:block;width:${w}%"></span><p>${t}</p></div></div>`).join('')}</div>`;
+
+/* ---------- Content ---------- */
+const T=[
+{id:'khk',c:C.r,t:'KHK – koronare Herzkrankheit',s:'Engstellen in den Herzkranzgefäßen',
+kurz:'Bei der KHK sind die <b>Herzkranzgefäße (Koronararterien)</b> durch <b>Arteriosklerose</b> verengt. Der Herzmuskel bekommt dann besonders bei Belastung zu wenig Sauerstoff (Missverhältnis zwischen Sauerstoffbedarf und -angebot = Ischämie).',
+fig:[figKHK,'<h3>Vom Plaque zum Verschluss</h3><p>Fett, Kalk und Bindegewebe lagern sich in der Gefäßwand ab (Plaque). Ist das Gefäß um etwa 70 % verengt, kommt es bei Belastung zu Schmerzen. Reißt der Plaque auf, bildet sich ein Gerinnsel, und das Gefäß kann ganz verschließen: dann ist es ein Herzinfarkt.</p><p>Herzkranzgefäße: <b>rechte</b> (RCA) und <b>linke</b> Koronararterie mit RIVA (LAD) und RCX.</p>'],
+blocks:[
+['Risikofaktoren',['<b>Beeinflussbar:</b> Rauchen, Bluthochdruck, Diabetes mellitus, hohes LDL-Cholesterin, Übergewicht, Bewegungsmangel, Stress','<b>Nicht beeinflussbar:</b> Alter, männliches Geschlecht, familiäre Belastung']],
+['Leitsymptom: Angina pectoris',['Druck, Enge oder Brennen hinter dem Brustbein','Ausstrahlung in linken Arm, Hals, Unterkiefer, Rücken oder Oberbauch','Auslöser: Belastung, Kälte, Stress, üppiges Essen','<b>Stabile</b> AP: bessert sich in Ruhe oder mit Nitrospray in wenigen Minuten','<b>Instabile</b> AP: neu, zunehmend oder in Ruhe → Notfall (akutes Koronarsyndrom)']],
+['Diagnostik',['Anamnese, Blutdruck, Puls','Ruhe-EKG (oft unauffällig), Belastungs-EKG (Ergometrie), Langzeit-EKG','Labor: Blutfette, Blutzucker, HbA1c','Echokardiografie, Stress-Echo, Kardio-CT','<b>Herzkatheter (Koronarangiografie)</b> = Goldstandard']],
+['Therapie',['Risikofaktoren abbauen: Rauchstopp, Bewegung, Ernährung, Blutdruck und Zucker einstellen','Medikamente: ASS (Thrombozytenaggregationshemmer), Statine, Betablocker, ACE-Hemmer, Nitrate (Nitrospray im Anfall)','PTCA mit <b>Stent</b> (Ballon weitet die Engstelle)','<b>Bypass-Operation</b> bei vielen Engstellen']],
+['Aufgaben der MFA',['12-Kanal-EKG schreiben, Elektroden richtig anlegen','Belastungs-EKG vorbereiten und Patient beobachten, Notfallkoffer und Defi bereit','Blut abnehmen, Vitalzeichen messen','Patienten bei Brustschmerz sofort zum Arzt, nie warten lassen']]
+],
+merke:['Angina pectoris heißt wörtlich „Brustenge“: Das Herz meldet Sauerstoffmangel.','Nitrospray nicht bei systolischem Blutdruck unter 90 mmHg und nicht nach Potenzmitteln (PDE-5-Hemmer) geben.'],
+quiz:[
+['Was ist die Hauptursache der KHK?',['Arteriosklerose der Herzkranzgefäße','Entzündung des Herzbeutels','Schwäche der Beinvenen','Zu niedriger Blutdruck'],0,'Ablagerungen (Plaques) verengen die Koronararterien.'],
+['Wie heißt das Leitsymptom der KHK?',['Beinödeme','Angina pectoris','Husten mit Auswurf','Wadenkrampf'],1,'Angina pectoris = anfallsartige Brustenge bei Sauerstoffmangel des Herzmuskels.'],
+['Welches Medikament hilft im Angina-pectoris-Anfall schnell?',['Marcumar','Ein Antibiotikum','Nitrospray','Ein Diuretikum'],2,'Nitrate erweitern die Gefäße und entlasten das Herz, Wirkung nach 1–2 Minuten.'],
+['Welche Untersuchung ist der Goldstandard, um Engstellen zu finden?',['Ruhe-EKG','Herzkatheter (Koronarangiografie)','Spirometrie','Duplexsonografie der Beine'],1,'Im Herzkatheter sieht man die Koronararterien mit Kontrastmittel direkt.'],
+['Welcher Risikofaktor ist NICHT beeinflussbar?',['Rauchen','Bluthochdruck','Familiäre Belastung','Übergewicht'],2,'Gene, Alter und Geschlecht kann man nicht ändern.']],
+cards:[['KHK','Verengung der Herzkranzgefäße durch Arteriosklerose → Sauerstoffmangel des Herzmuskels.'],['Angina pectoris','Brustenge: Druck/Brennen hinter dem Brustbein, Ausstrahlung linker Arm, Hals, Kiefer. Auslöser Belastung, Kälte, Stress.'],['Stabile vs. instabile AP','Stabil: belastungsabhängig, bessert in Ruhe/mit Nitro. Instabil: neu, zunehmend oder in Ruhe → Notfall.'],['Stent','Kleines Gitterröhrchen, das nach der Ballonaufweitung (PTCA) die Engstelle offen hält.'],['Ergometrie','Belastungs-EKG auf dem Fahrrad oder Laufband; zeigt Durchblutungsstörungen unter Belastung.']]},
+
+{id:'infarkt',c:C.r,t:'Herzinfarkt',s:'Myokardinfarkt: ein Herzkranzgefäß ist verschlossen',
+kurz:'Beim <b>Herzinfarkt (Myokardinfarkt)</b> wird eine Koronararterie plötzlich <b>verschlossen</b>, meist durch ein Gerinnsel auf einem aufgerissenen Plaque. Der Herzmuskel dahinter bekommt keinen Sauerstoff mehr und <b>stirbt ab (Nekrose)</b>. Jede Minute zählt.',
+fig:[figEKG,'<h3>EKG: STEMI und NSTEMI</h3><p><b>STEMI</b>: Infarkt mit ST-Hebung im EKG, meist kompletter Verschluss. <b>NSTEMI</b>: Infarkt ohne ST-Hebung, wird über die Laborwerte (Troponin) erkannt.</p><p>Darum bei Brustschmerz sofort ein <b>12-Kanal-EKG</b> schreiben.</p>'],
+blocks:[
+['Symptome',['Starker, anhaltender Brustschmerz (länger als 20 Minuten), Vernichtungsschmerz, Todesangst','Ausstrahlung wie bei Angina pectoris','<b>Keine</b> Besserung durch Ruhe oder Nitrospray','Kaltschweißigkeit, Blässe, Atemnot, Übelkeit, Erbrechen','Frauen, Ältere und Diabetiker: oft untypisch (Oberbauch, Rücken, Übelkeit, Schwäche)','Diabetiker: „stummer“ Infarkt durch Nervenschäden (Neuropathie)']],
+['Diagnostik',['12-Kanal-EKG (ST-Hebung?)','Labor: <b>Troponin</b> T/I (wichtigster Wert, steigt nach ca. 3 h), CK und CK-MB, Myoglobin (früh)','Echokardiografie','Herzkatheter mit sofortiger Behandlung']],
+['Therapie',['Schnellstmöglich <b>Herzkatheter</b>: Gefäß öffnen (PCI) und Stent setzen','Ggf. Lyse (Gerinnsel medikamentös auflösen)','Danach: ASS + zweiter Plättchenhemmer, Statin, Betablocker, ACE-Hemmer','Reha, Risikofaktoren abbauen']],
+['Komplikationen',['<b>Herzrhythmusstörungen</b>, vor allem Kammerflimmern (häufigste Todesursache in den ersten Stunden)','Herzinsuffizienz, kardiogener Schock','Herzwandaneurysma, Herzwandriss','Herzbeutelentzündung (Perikarditis)']]
+],
+alarm:['Erstmaßnahmen in der Praxis',['Notruf <b>112</b> veranlassen, Arzt sofort holen','Oberkörper hoch lagern (Herzbettlage), beengende Kleidung öffnen','Patient beruhigen, nicht allein lassen, nicht laufen lassen','Puls, Blutdruck, Atmung und SpO₂ überwachen; 12-Kanal-EKG','Venösen Zugang und Medikamente nach ärztlicher Anordnung vorbereiten (z. B. ASS, Heparin, Nitro, Schmerzmittel)','Sauerstoff nach Anordnung (bei SpO₂ unter 90 %)','Defibrillator bereitstellen, bei Kreislaufstillstand reanimieren','<b>Keine i.m.-Injektionen</b> (Blutungsgefahr bei Lyse, verfälscht die CK)']],
+merke:['„Time is muscle“: Je schneller das Gefäß offen ist, desto mehr Herzmuskel überlebt.','Troponin ist der wichtigste Laborwert beim Herzinfarkt.'],
+quiz:[
+['Was passiert beim Herzinfarkt?',['Eine Herzklappe reißt','Eine Koronararterie wird verschlossen und Herzmuskel stirbt ab','Eine Lungenarterie wird verstopft','Das Herz schlägt zu langsam'],1,'Verschluss eines Herzkranzgefäßes → Nekrose des Herzmuskels.'],
+['Welcher Laborwert ist beim Herzinfarkt am wichtigsten?',['D-Dimere','NT-proBNP','Troponin','HbA1c'],2,'Troponin wird frei, wenn Herzmuskelzellen untergehen.'],
+['Was darf man bei Infarktverdacht NICHT machen?',['Oberkörper hoch lagern','Notruf 112','Eine i.m.-Injektion geben','Beengende Kleidung öffnen'],2,'i.m.-Spritzen können bei einer Lyse bluten und verfälschen die CK.'],
+['Was ist die häufigste Todesursache in den ersten Stunden nach dem Infarkt?',['Kammerflimmern','Krampfadern','Lungenentzündung','Beinvenenthrombose'],0,'Darum Defibrillator bereithalten und Patient überwachen.'],
+['Warum haben Diabetiker oft einen „stummen“ Infarkt?',['Zucker schützt das Herz','Nervenschäden dämpfen den Schmerz','Sie haben einen niedrigeren Blutdruck','Ihr Herz ist größer'],1,'Diabetische Neuropathie: Schmerzsignale kommen schwächer an.']],
+cards:[['Myokardinfarkt','Verschluss einer Koronararterie → Absterben von Herzmuskelgewebe.'],['STEMI / NSTEMI','STEMI: mit ST-Hebung im EKG. NSTEMI: ohne ST-Hebung, Nachweis über Troponin.'],['Infarktzeichen','Brustschmerz > 20 min, Todesangst, Kaltschweiß, Blässe, Atemnot, Übelkeit, kein Nitro-Effekt.'],['Herzbettlage','Oberkörper hoch, Beine tief: entlastet das Herz.'],['Keine i.m.-Spritze','Weil eine Lyse folgen kann (Blutung) und die CK verfälscht wird.']]},
+
+{id:'insuffizienz',c:C.r,t:'Herzinsuffizienz',s:'Herzschwäche: das Herz pumpt zu wenig',
+kurz:'Bei der <b>Herzinsuffizienz</b> kann das Herz nicht mehr genug Blut pumpen, um den Körper ausreichend mit Sauerstoff zu versorgen. Je nachdem, welche Herzhälfte schwach ist, <b>staut sich das Blut zurück</b>: links in die Lunge, rechts in den Körper.',
+fig:[figInsuff,'<h3>Schweregrade nach NYHA</h3>'+nyha],
+blocks:[
+['Ursachen',['<b>KHK</b> und Herzinfarkt','<b>Bluthochdruck</b> (häufigste Ursachen zusammen mit der KHK)','Herzklappenfehler','Herzmuskelentzündung (Myokarditis), Kardiomyopathie','Herzrhythmusstörungen, Alkohol']],
+['Diagnostik',['Anamnese, Abhören von Herz und Lunge, Ödeme ansehen','EKG, Röntgen-Thorax','<b>Echokardiografie</b>: Pumpleistung (Ejektionsfraktion)','Labor: <b>BNP / NT-proBNP</b> (erhöht bei Herzschwäche)']],
+['Therapie',['Ursache behandeln (z. B. Blutdruck einstellen)','ACE-Hemmer bzw. Sartane, Betablocker, Spironolacton, SGLT2-Hemmer','<b>Diuretika</b> gegen Wassereinlagerungen','Herzschrittmacher oder ICD (Defibrillator) in schweren Fällen']],
+['Aufgaben der MFA und Patientenschulung',['Gewicht, Blutdruck, Puls kontrollieren, Ödeme beobachten','Patient soll sich <b>täglich morgens wiegen</b>: mehr als 1 kg an einem Tag oder 2 kg in 3 Tagen → Arzt','Trinkmenge nach ärztlicher Anweisung, salzarm essen','Angepasste Bewegung, Impfungen (Grippe, Pneumokokken)']]
+],
+merke:['<b>L</b>inks → <b>L</b>unge (Atemnot). Rechts → Rest des Körpers (Beine, Bauch, Hals).','Globalinsuffizienz = beide Herzhälften sind betroffen.'],
+quiz:[
+['Was ist das Leitsymptom der Linksherzinsuffizienz?',['Atemnot','Knöchelödeme','Gestaute Halsvenen','Aszites'],0,'Das Blut staut sich in die Lunge zurück.'],
+['Was ist typisch für die Rechtsherzinsuffizienz?',['Schaumiger Auswurf','Ödeme an den Knöcheln','Asthma cardiale','Orthopnoe'],1,'Rückstau in den Körperkreislauf → Wasser in den Beinen.'],
+['Was bedeutet NYHA III?',['Keine Beschwerden','Beschwerden nur bei starker Belastung','Beschwerden schon bei leichter Belastung','Beschwerden in Ruhe'],2,'I keine, II stärkere Belastung, III leichte Belastung, IV in Ruhe.'],
+['Warum sollen Patienten mit Herzinsuffizienz sich täglich wiegen?',['Um Kalorien zu zählen','Um Wassereinlagerungen früh zu erkennen','Um den Blutzucker zu prüfen','Um Muskelaufbau zu sehen'],1,'Schnelle Gewichtszunahme zeigt Wasser im Körper.'],
+['Welcher Laborwert ist bei Herzinsuffizienz erhöht?',['D-Dimere','NT-proBNP','CRP','HbA1c'],1,'BNP wird von den gedehnten Herzkammern ausgeschüttet.']],
+cards:[['Herzinsuffizienz','Das Herz pumpt zu wenig Blut für den Bedarf des Körpers.'],['Orthopnoe','Atemnot im Liegen; Patient schläft mit erhöhtem Oberkörper. Zeichen der Linksherzinsuffizienz.'],['Nykturie','Nächtliches Wasserlassen: Ödeme werden im Liegen ausgeschwemmt.'],['NYHA I–IV','I keine Beschwerden, II bei stärkerer, III bei leichter Belastung, IV in Ruhe.'],['Lungenödem','Wasser in den Lungenbläschen: Brodeln, schaumiger Auswurf, schwere Atemnot → Notfall.']]},
+
+{id:'varikosis',c:C.b,t:'Varikosis',s:'Krampfadern an den Beinen',
+kurz:'<b>Varizen (Krampfadern)</b> sind erweiterte, geschlängelte <b>oberflächliche Beinvenen</b>. Die <b>Venenklappen schließen nicht mehr</b>, das Blut fließt zurück und versackt in den Beinen.',
+fig:[figVar,'<h3>Venenklappen und Muskelpumpe</h3><p>Beim Gehen drücken die Wadenmuskeln die Venen zusammen (<b>Muskelpumpe</b>). Die Venenklappen wirken wie Ventile und lassen das Blut nur Richtung Herz fließen.</p><p>Bei der Krampfader ist die Vene so weit, dass die Klappen nicht mehr schließen: Das Blut fließt zurück (Reflux).</p>'],
+blocks:[
+['Formen und Ursachen',['<b>Primäre</b> Varikosis (häufigste): angeborene Bindegewebsschwäche','<b>Sekundäre</b> Varikosis: z. B. nach einer tiefen Beinvenenthrombose','Arten: Stammvarizen (V. saphena magna/parva), Seitenastvarizen, retikuläre Varizen, Besenreiser']],
+['Risikofaktoren',['Familiäre Veranlagung, weibliches Geschlecht, Schwangerschaft','Viel Stehen oder Sitzen im Beruf, Bewegungsmangel','Übergewicht, höheres Alter']],
+['Symptome',['Sichtbare, geschlängelte Venen','Schwere, müde Beine, Spannungsgefühl','Schwellung am Abend (Knöchelödeme), Juckreiz','Nächtliche Wadenkrämpfe','Besser beim Hochlegen und Gehen']],
+['Komplikationen',['Chronisch-venöse Insuffizienz: braune Hautverfärbung, Ekzem','<b>Ulcus cruris venosum</b> (offenes Bein), oft am Innenknöchel','Oberflächliche Venenentzündung (Thrombophlebitis), Thrombose','Varizenblutung']],
+['Diagnostik',['Ansehen und Abtasten im Stehen','<b>Duplexsonografie</b> (Ultraschall) = Goldstandard']],
+['Therapie',['<b>Kompressionsstrümpfe</b> (morgens vor dem Aufstehen anziehen)','Bewegung, Beine hochlegen, Venengymnastik','Verödung (Sklerotherapie), Laser oder Radiowelle von innen','Operation (Stripping)']]
+],
+merke:['<b>„Sitzen und Stehen ist schlecht, lieber Laufen und Liegen.“</b> (SS-LL-Regel)','Kompressionsstrümpfe morgens anziehen, solange die Beine noch nicht geschwollen sind.'],
+quiz:[
+['Was ist die Ursache von Krampfadern?',['Verengte Arterien','Venenklappen schließen nicht mehr','Ein Gerinnsel in der Lunge','Zu wenig Blut im Körper'],1,'Das Blut fließt zurück und erweitert die Vene.'],
+['Wann zieht man Kompressionsstrümpfe an?',['Abends vor dem Schlafen','Morgens vor dem Aufstehen','Mittags nach dem Duschen','Nur nachts'],1,'Morgens sind die Beine noch nicht geschwollen.'],
+['Welche Spätfolge ist gefürchtet?',['Ulcus cruris venosum','Herzinfarkt','Asthma','Lungenfibrose'],0,'Das „offene Bein“ entsteht durch dauerhaften Blutstau.'],
+['Welche Untersuchung ist Goldstandard bei Krampfadern?',['Spirometrie','EKG','Duplexsonografie','Röntgen-Thorax'],2,'Der Ultraschall zeigt Venen, Klappen und Rückfluss.'],
+['Welche Merkregel passt zur Varikosis?',['Sitzen und Stehen ist schlecht, lieber Laufen und Liegen','Viel sitzen schont die Venen','Beine immer tief lagern','Warme Bäder helfen am meisten'],0,'Laufen aktiviert die Muskelpumpe, Liegen mit hohen Beinen entlastet.']],
+cards:[['Varikosis','Erweiterte, geschlängelte oberflächliche Beinvenen mit undichten Venenklappen.'],['Muskelpumpe','Wadenmuskeln drücken beim Gehen die Venen aus; Klappen verhindern den Rückfluss.'],['Ulcus cruris venosum','„Offenes Bein“, Geschwür meist am Innenknöchel durch chronischen Venenstau.'],['SS-LL-Regel','Sitzen und Stehen ist schlecht, lieber Laufen und Liegen.'],['Primär / sekundär','Primär: Bindegewebsschwäche. Sekundär: Folge einer Thrombose.']]},
+
+{id:'thrombose',c:C.b,t:'Thrombose und Embolie',s:'Blutgerinnsel und was passiert, wenn es wandert',
+kurz:'Eine <b>Thrombose</b> ist ein Blutgerinnsel (<b>Thrombus</b>) in einem Blutgefäß, meist in den <b>tiefen Bein- und Beckenvenen</b> (TVT, Phlebothrombose). Löst sich das Gerinnsel und wird mit dem Blut fortgeschwemmt, heißt es <b>Embolus</b>. Es verschließt dann an anderer Stelle ein Gefäß: Das ist die <b>Embolie</b>.',
+fig:[figVirchow,'<h3>Virchow-Trias</h3><p>Drei Faktoren begünstigen eine Thrombose:</p><ol><li><b>Gefäßwandschaden</b> (Verletzung, OP, Entzündung)</li><li><b>Verlangsamter Blutfluss</b> (Bettlägerigkeit, Gips, lange Reisen, Varizen)</li><li><b>Erhöhte Gerinnbarkeit</b> (Pille plus Rauchen, Schwangerschaft, Krebs, Flüssigkeitsmangel)</li></ol>'],
+blocks:[
+['Risikofaktoren',['Immobilität: Bettruhe, Gips, lange Flug- oder Busreisen','Operationen, Verletzungen','Schwangerschaft und Wochenbett, „Pille“ (besonders mit Rauchen)','Krebs, Übergewicht, höheres Alter, Flüssigkeitsmangel','Frühere Thrombose, angeborene Gerinnungsstörung (z. B. Faktor-V-Leiden)']],
+['Symptome der tiefen Beinvenenthrombose',['<b>Einseitige</b> Schwellung des Beins','Schwere- und Spannungsgefühl, Schmerzen in Wade oder Fußsohle','Überwärmung, glänzende, bläulich verfärbte Haut','Druckschmerz: Payr-Zeichen (Fußsohle), Meyer-Zeichen (Wade), Homans-Zeichen (Fuß beugen)','Kann auch fast ohne Beschwerden verlaufen']],
+['Diagnostik',['Wells-Score (Wahrscheinlichkeit einschätzen)','Labor: <b>D-Dimere</b> (negativ → Thrombose unwahrscheinlich)','<b>Kompressionssonografie</b> (Ultraschall)']],
+['Therapie',['<b>Antikoagulation</b>: Heparin (z. B. niedermolekular s.c.), dann Tabletten wie Rivaroxaban oder Apixaban oder Phenprocoumon (Marcumar, Kontrolle über INR)','Kompressionstherapie','Mobilisation nach ärztlicher Anweisung']],
+['Thromboseprophylaxe',['Frühe Mobilisation nach OP, Fußgymnastik','Ausreichend trinken','Medizinische Thromboseprophylaxestrümpfe','Heparin-Spritzen (s.c.) bei Risiko']],
+['Embolie: wohin wandert das Gerinnsel?',['<b>Venös</b> (aus Bein/Becken) → rechtes Herz → <b>Lungenembolie</b>','<b>Arteriell</b> (meist aus dem linken Herzen, z. B. bei Vorhofflimmern) → <b>Schlaganfall</b> oder Verschluss einer Arm- oder Beinarterie','Akuter Arterienverschluss am Bein: 6 P nach Pratt (Pain, Paleness, Paresthesia, Pulselessness, Paralysis, Prostration)']]
+],
+alarm:['Lungenembolie: Notfall',['Zeichen: <b>plötzliche Atemnot</b>, schnelle Atmung, atemabhängiger Brustschmerz, Herzrasen, Husten (evtl. blutig), Angst, Zyanose, Schock','Notruf <b>112</b>, Arzt sofort holen','Oberkörper hoch lagern, Patient nicht aufstehen lassen, beruhigen','Vitalzeichen überwachen, Sauerstoff und Zugang nach ärztlicher Anordnung','Bei Thromboseverdacht: Bein nicht massieren, keine Wärme, Patient nicht herumlaufen lassen, bis der Arzt entschieden hat']],
+merke:['Thrombus = Gerinnsel, das festsitzt. Embolus = Gerinnsel, das wandert.','Aus den Beinvenen geht es in die <b>Lunge</b>, aus dem linken Herzen ins <b>Gehirn</b> oder in die Beine.'],
+quiz:[
+['Was gehört NICHT zur Virchow-Trias?',['Gefäßwandschaden','Verlangsamter Blutfluss','Erhöhte Gerinnbarkeit','Hoher Blutzucker'],3,'Die drei Faktoren: Wand, Fluss, Gerinnung.'],
+['Was ist ein typisches Zeichen einer tiefen Beinvenenthrombose?',['Beidseitige Knöchelödeme am Abend','Einseitig geschwollenes, schmerzendes, warmes Bein','Kalte, blasse Hand','Juckende Besenreiser'],1,'Die TVT betrifft meist nur ein Bein.'],
+['Woher kommt der Embolus bei einer Lungenembolie meistens?',['Aus den tiefen Bein- oder Beckenvenen','Aus dem linken Vorhof','Aus der Halsschlagader','Aus der Lunge selbst'],0,'Über die Hohlvene und das rechte Herz gelangt er in die Lungenarterie.'],
+['Welcher Laborwert macht eine Thrombose unwahrscheinlich, wenn er negativ ist?',['Troponin','D-Dimere','NT-proBNP','Leukozyten'],1,'D-Dimere entstehen beim Abbau von Gerinnseln.'],
+['Was hilft zur Thromboseprophylaxe?',['Lange Bettruhe','Wenig trinken','Frühe Mobilisation und genug trinken','Beine fest abbinden'],2,'Bewegung hält das Blut in Fluss, Trinken verhindert eingedicktes Blut.']],
+cards:[['Thrombose','Blutgerinnsel in einem Gefäß, meist in den tiefen Bein- und Beckenvenen.'],['Embolie','Verschleppung eines Gerinnsels mit dem Blutstrom → Gefäßverschluss an anderer Stelle.'],['Virchow-Trias','Gefäßwandschaden, verlangsamter Blutfluss, erhöhte Gerinnbarkeit.'],['D-Dimere','Abbauprodukt von Gerinnseln. Negativ → Thrombose/Lungenembolie unwahrscheinlich.'],['Lungenembolie','Plötzliche Atemnot, Brustschmerz, Herzrasen, Angst → Notruf 112.'],['Thrombophlebitis','Entzündung einer oberflächlichen Vene: Rötung, tastbarer, schmerzhafter Strang.']]},
+
+{id:'lunge',c:C.p,t:'Lunge: Anatomie',s:'Aufbau der Atemwege und der Lunge',
+kurz:'Die Atemwege leiten, wärmen, befeuchten und reinigen die Luft. Der <b>Gasaustausch</b> findet erst ganz am Ende statt: in den <b>Lungenbläschen (Alveolen)</b>.',
+fig:[figLunge,'<h3>Rechts 3, links 2</h3><p>Die <b>rechte Lunge</b> hat <b>3 Lappen</b> (Ober-, Mittel-, Unterlappen), die <b>linke</b> nur <b>2</b>, weil links das Herz Platz braucht (Herzbucht). Die Lappen teilen sich in Segmente (rechts 10, links meist 9).</p><p>Die <b>Trachea</b> (Luftröhre, 10–12 cm, 16–20 hufeisenförmige Knorpelspangen) teilt sich an der <b>Bifurkation</b> in den rechten und linken Hauptbronchus.</p>'],
+blocks:[
+['Obere und untere Atemwege',['<b>Obere:</b> Nase, Nasennebenhöhlen, Rachen (Pharynx)','<b>Untere:</b> Kehlkopf (Larynx), Luftröhre (Trachea), Bronchien, Bronchiolen, Alveolen','Der Kehldeckel (Epiglottis) verschließt beim Schlucken die Luftröhre']],
+['Bronchialbaum',['Hauptbronchien → Lappenbronchien → Segmentbronchien → Bronchiolen → Alveolargänge → <b>Alveolen</b>','Ca. 300 Millionen Alveolen mit etwa 100 m² Oberfläche','Der <b>rechte Hauptbronchus</b> ist steiler und weiter → Fremdkörper landen meist rechts']],
+['Gasaustausch',['Durch <b>Diffusion</b>: Sauerstoff aus den Alveolen ins Blut, Kohlendioxid aus dem Blut in die Alveolen','Sehr dünne Blut-Luft-Schranke','<b>Surfactant</b> verhindert, dass die Alveolen zusammenfallen']],
+['Pleura (Brustfell)',['<b>Lungenfell</b> (Pleura visceralis) überzieht die Lunge, <b>Rippenfell</b> (Pleura parietalis) kleidet den Brustkorb aus','Dazwischen der Pleuraspalt mit etwas Flüssigkeit und Unterdruck: Die Lunge folgt so den Bewegungen des Brustkorbs','<b>Pneumothorax</b>: Luft im Pleuraspalt → Lunge fällt zusammen']],
+['Atemmuskulatur',['<b>Zwerchfell</b> = wichtigster Einatemmuskel','Äußere Zwischenrippenmuskeln heben die Rippen','Ausatmung in Ruhe passiv','Atemhilfsmuskulatur bei Atemnot (z. B. Kutschersitz, Arme aufstützen)']],
+['Schutz und Kreislauf',['Flimmerepithel mit Becherzellen transportiert Schleim und Staub nach oben (Selbstreinigung); Rauchen zerstört die Flimmerhärchen','Lungenarterien bringen sauerstoffarmes Blut vom rechten Herzen zur Lunge','Lungenvenen bringen sauerstoffreiches Blut zum linken Vorhof']]
+],
+merke:['Rechts 3 Lappen, links 2: Links wohnt das Herz.','Lungen<b>arterien</b> führen sauerstoff<b>armes</b> Blut, Lungen<b>venen</b> sauerstoff<b>reiches</b>. Arterie heißt nur: weg vom Herzen.'],
+quiz:[
+['Wie viele Lappen hat die rechte Lunge?',['2','3','4','5'],1,'Ober-, Mittel- und Unterlappen.'],
+['Wo findet der Gasaustausch statt?',['In der Trachea','In den Hauptbronchien','In den Alveolen','Im Pleuraspalt'],2,'Nur in den Lungenbläschen ist die Wand dünn genug.'],
+['Welches ist der wichtigste Einatemmuskel?',['Zwerchfell','Bauchmuskeln','Großer Brustmuskel','Bizeps'],0,'Das Zwerchfell zieht sich zusammen, flacht ab und vergrößert den Brustraum.'],
+['Warum landen Fremdkörper meist im rechten Hauptbronchus?',['Er ist steiler und weiter','Er ist enger','Er hat keine Knorpelspangen','Links liegt die Speiseröhre davor'],0,'Er setzt die Luftröhre fast gerade fort.'],
+['Was ist ein Pneumothorax?',['Entzündung der Lunge','Luft im Pleuraspalt, die Lunge fällt zusammen','Wasser in den Alveolen','Verengung der Bronchien'],1,'Der Unterdruck im Pleuraspalt geht verloren.']],
+cards:[['Alveolen','Lungenbläschen, ca. 300 Mio., ca. 100 m² Oberfläche; Ort des Gasaustauschs.'],['Bifurkation','Teilung der Luftröhre in rechten und linken Hauptbronchus.'],['Pleura','Lungenfell (visceralis) + Rippenfell (parietalis), dazwischen der Pleuraspalt.'],['Surfactant','Oberflächenaktive Substanz, verhindert das Zusammenfallen der Alveolen.'],['Diffusion','Gase wandern vom Ort hoher zum Ort niedriger Konzentration: O₂ ins Blut, CO₂ hinaus.']]},
+
+{id:'lungenfunktion',c:C.p,t:'Lungenfunktion',s:'Atemvolumina und Spirometrie',
+kurz:'Mit der <b>Spirometrie</b> (kleine Lungenfunktionsprüfung) misst man, wie viel Luft jemand ein- und ausatmen kann und wie schnell. So erkennt man, ob die Atemwege verengt sind (<b>obstruktiv</b>) oder die Lunge sich nicht richtig ausdehnt (<b>restriktiv</b>).',
+fig:[figSpiro,'<h3>Lungenvolumina (Erwachsene, Richtwerte)</h3><div class="tw"><table><tbody><tr><td><b>AZV</b> Atemzugvolumen</td><td>ca. 0,5 l</td></tr><tr><td><b>IRV</b> inspiratorisches Reservevolumen</td><td>ca. 2,5–3 l</td></tr><tr><td><b>ERV</b> exspiratorisches Reservevolumen</td><td>ca. 1–1,5 l</td></tr><tr><td><b>RV</b> Residualvolumen (bleibt immer drin)</td><td>ca. 1,2–1,5 l</td></tr><tr><td><b>VK</b> Vitalkapazität = AZV + IRV + ERV</td><td>ca. 4,5–5 l</td></tr><tr><td><b>TLK</b> Totalkapazität = VK + RV</td><td>ca. 6 l</td></tr></tbody></table></div>'],
+blocks:[
+['Wichtige Werte',['Atemfrequenz in Ruhe: Erwachsene <b>12–18/min</b>, Neugeborene ca. 40–50/min','<b>Atemminutenvolumen</b> = AZV × Atemfrequenz ≈ 0,5 l × 15 = 7,5 l/min','Totraum (Luft, die nicht am Gasaustausch teilnimmt): ca. 150 ml','Sauerstoffsättigung (SpO₂) gesund ca. 95–99 %']],
+['Spirometrie-Werte',['<b>FEV1</b> (Einsekundenkapazität): Luft, die in der 1. Sekunde mit voller Kraft ausgeatmet wird','<b>Tiffeneau-Index</b> = FEV1 ÷ VK, normal über ca. 70 %','<b>PEF</b> (Peak Flow): höchste Ausatemgeschwindigkeit, Selbstkontrolle bei Asthma','Das <b>Residualvolumen</b> kann die Spirometrie nicht messen (dafür Bodyplethysmografie)']],
+['Obstruktiv oder restriktiv?',['<b>Obstruktiv</b> (Atemwege verengt, z. B. Asthma, COPD): FEV1 und Tiffeneau-Index erniedrigt','Bronchospasmolysetest: nach einem Spray wieder messen; bessert es sich deutlich, spricht das für Asthma','<b>Restriktiv</b> (Lunge dehnt sich schlecht, z. B. Lungenfibrose, Pleuraerguss, starke Skoliose): Vitalkapazität erniedrigt, Tiffeneau-Index normal']],
+['Weitere Untersuchungen',['Große Lungenfunktion: Bodyplethysmografie (Atemwegswiderstand, Residualvolumen)','Pulsoxymetrie, Blutgasanalyse','Röntgen-Thorax, Peak-Flow-Tagebuch, Allergietest']],
+['Spirometrie: Aufgaben der MFA',['Gerät kalibrieren, Einmal-Mundstück mit Filter (Hygiene)','Alter, Größe, Gewicht und Geschlecht eingeben (Sollwerte)','Vorher: nicht rauchen, keine schwere Mahlzeit, enge Kleidung lockern, Medikamente nach ärztlicher Absprache','Aufrecht sitzen, <b>Nasenklemme</b>, Mundstück fest mit den Lippen umschließen','Erst ruhig atmen, dann maximal einatmen und so <b>schnell und kräftig wie möglich</b> ausatmen; laut anfeuern','Mindestens 3 Versuche, der beste zählt']]
+],
+merke:['Vitalkapazität: <b>V</b>iel <b>K</b>raft rein und raus = AZV + IRV + ERV.','Obstruktiv: <b>O</b>hne Tempo raus (FEV1 ↓). Restriktiv: <b>R</b>aum fehlt (VK ↓).'],
+quiz:[
+['Wie hoch ist die normale Atemfrequenz eines Erwachsenen in Ruhe?',['4–6/min','12–18/min','30–40/min','60–80/min'],1,'Bei Neugeborenen ist sie mit ca. 40–50/min deutlich höher.'],
+['Wie groß ist das Atemzugvolumen ungefähr?',['0,05 l','0,5 l','2,5 l','5 l'],1,'Ein normaler, ruhiger Atemzug ≈ 500 ml.'],
+['Woraus besteht die Vitalkapazität?',['AZV + RV','AZV + IRV + ERV','TLK + RV','IRV + RV'],1,'Alles, was man maximal ein- und wieder ausatmen kann.'],
+['Was ist bei einer obstruktiven Störung (z. B. Asthma) typisch?',['FEV1 und Tiffeneau-Index erniedrigt','Nur die Körpergröße ist anders','Tiffeneau-Index erhöht','Atemfrequenz immer unter 10'],0,'Die engen Atemwege bremsen die schnelle Ausatmung.'],
+['Was kann die Spirometrie NICHT messen?',['Vitalkapazität','FEV1','Residualvolumen','Atemzugvolumen'],2,'Das Residualvolumen bleibt immer in der Lunge, es wird nie ausgeatmet.']],
+cards:[['FEV1','Einsekundenkapazität: Volumen, das in der ersten Sekunde forciert ausgeatmet wird.'],['Tiffeneau-Index','FEV1 ÷ Vitalkapazität; normal über ca. 70 %, erniedrigt bei Obstruktion.'],['Residualvolumen','Luft, die nach maximaler Ausatmung in der Lunge bleibt (ca. 1,2–1,5 l).'],['Obstruktion','Verengte Atemwege (Asthma, COPD): FEV1 und Tiffeneau ↓.'],['Restriktion','Lunge dehnt sich schlecht aus (z. B. Fibrose): Vitalkapazität ↓, Tiffeneau normal.'],['Atemminutenvolumen','AZV × Atemfrequenz ≈ 7,5 l/min in Ruhe.']]}
+];
+
+/* ---------- Render ---------- */
+const Q=[];
+const qHTML=(q,key,label)=>{const i=Q.push(q)-1;return `<div class="q" data-i="${i}" data-k="${key}">${label?`<small>${label}</small>`:''}<p>${q[0]}</p><div class="opts">${q[1].map((o,j)=>`<button class="opt" type="button" data-j="${j}">${o}</button>`).join('')}</div><p class="why">${q[3]}</p></div>`};
+
+document.getElementById('chart').innerHTML=heroSVG();
+document.getElementById('toc').innerHTML=T.map((t,i)=>`<li><a href="#${t.id}" style="--c:${t.c}"><span class="num">${i+1}</span><span><b>${t.t}</b><small>${t.s}</small></span></a></li>`).join('');
+document.getElementById('navbar').innerHTML=T.map(t=>`<a href="#${t.id}">${t.t.replace(' – koronare Herzkrankheit','').replace('Lunge: ','')}</a>`).join('')+'<a href="#test">Probetest</a>';
+
+document.getElementById('topics').innerHTML=T.map((t,n)=>`<section class="band topic" id="${t.id}" style="--c:${t.c}"><div class="wrap">
+<div class="thead"><span class="num">${n+1}</span><div><h2>${t.t}</h2></div></div>
+<p class="kurz">${t.kurz}</p>
+<div class="grid">
+<div class="fig"><div>${t.fig[0]}</div><div class="cap">${t.fig[1]}</div></div>
+${t.alarm?`<div class="box alarm" style="grid-column:1/-1"><h3>${t.alarm[0]}</h3><ul>${t.alarm[1].map(x=>`<li>${x}</li>`).join('')}</ul></div>`:''}
+${t.blocks.map(b=>`<div class="box"><h3>${b[0]}</h3><ul>${b[1].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}
+<div class="merke"><h3>Merke</h3><ul>${t.merke.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+</div>
+<div class="learn">
+<div><h3>Quiz: ${t.t}</h3>${t.quiz.map(q=>qHTML(q,t.id)).join('')}<p class="score" id="sc-${t.id}" aria-live="polite"></p></div>
+<div><h3>Karteikarten</h3><div class="cards" id="cards-${t.id}">${t.cards.map(([f,b],i)=>`<button class="fc" type="button" aria-pressed="false"><span class="f">${f}</span><span class="b">${b}</span><small>Karte ${i+1} von ${t.cards.length} · Antippen zum Umdrehen</small></button>`).join('')}</div>
+<div class="cnav"><button class="btn" type="button" data-cards="${t.id}" data-d="-1" aria-label="Vorherige Karte">←</button><button class="btn" type="button" data-cards="${t.id}" data-d="1" aria-label="Nächste Karte">→</button><span>Erst selbst überlegen, dann umdrehen.</span></div></div>
+</div></div></section>`).join('');
+
+/* odd box count → last box spans full width */
+document.querySelectorAll('.topic .grid').forEach(g=>{const b=g.querySelectorAll(':scope>.box:not(.alarm)');if(b.length%2)b[b.length-1].style.gridColumn='1/-1'});
+
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+function score(key){
+ const box=key==='test'?document.getElementById('tq'):document.getElementById(key);
+ const qs=[...box.querySelectorAll('.q')],done=qs.filter(q=>q.classList.contains('done')),ok=done.filter(q=>q.dataset.r==='1').length;
+ if(key==='test'){
+  if(done.length===qs.length){const best=Math.max(ok,+store.get('hl-best')||0);store.set('hl-best',best);
+   const r=document.getElementById('result');r.className='result show';
+   r.innerHTML=`<b>${ok} von ${qs.length}</b><p>${ok>=11?'Super, du bist gut vorbereitet!':ok>=8?'Gut! Schau dir die falschen Fragen noch mal an.':'Lies die Themen mit den falschen Antworten noch einmal und mach dann einen neuen Test.'}</p><p>Dein bestes Ergebnis auf diesem Gerät: ${best} von ${qs.length}</p>`;}
+ } else document.getElementById('sc-'+key).textContent=`${ok} von ${qs.length} richtig`+(done.length<qs.length?` (${qs.length-done.length} offen)`:'');
+}
+
+document.addEventListener('click',e=>{
+ const o=e.target.closest('.opt');
+ if(o){const q=o.closest('.q');if(q.classList.contains('done'))return;const d=Q[+q.dataset.i],j=+o.dataset.j;
+  q.querySelectorAll('.opt').forEach((b,k)=>{b.disabled=true;if(k===d[2])b.classList.add('ok')});
+  if(j!==d[2])o.classList.add('no');q.dataset.r=j===d[2]?'1':'0';q.classList.add('done');score(q.dataset.k);return;}
+ const f=e.target.closest('.fc');
+ if(f){f.classList.toggle('flip');f.setAttribute('aria-pressed',f.classList.contains('flip'));return;}
+ const nb=e.target.closest('[data-cards]');
+ if(nb){const row=document.getElementById('cards-'+nb.dataset.cards),w=row.firstElementChild.getBoundingClientRect().width+12;row.scrollBy({left:w*+nb.dataset.d,behavior:'smooth'});}
+});
+document.querySelectorAll('.cards').forEach(row=>row.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();row.scrollBy({left:(e.key==='ArrowRight'?1:-1)*(row.firstElementChild.getBoundingClientRect().width+12),behavior:'smooth'})}}));
+
+function newTest(){
+ const all=[];T.forEach(t=>t.quiz.forEach(q=>all.push([q,t.t])));
+ for(let i=all.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[all[i],all[j]]=[all[j],all[i]]}
+ document.getElementById('tq').innerHTML=all.slice(0,12).map(([q,l],i)=>qHTML(q,'test',`Frage ${i+1} · ${l}`)).join('');
+ const r=document.getElementById('result');r.className='result';r.innerHTML='';
+}
+document.getElementById('newtest').addEventListener('click',newTest);
+newTest();
+}
+</script>
+</body>
+</html>

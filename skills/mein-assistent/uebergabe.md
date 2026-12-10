@@ -332,3 +332,10 @@
 - Checks: QA OK (97,0 s), Hintergrund 2 % leer, Hook 7,5/10 (Stimme ab 0,9 s, kein Text bei 0,2 s), −14,2 LUFS / −1,8 dBTP, WORDS OK (23 Zeilen), Schnittstreifen sauber. Render 4555 s für 2909 Frames.
 - Branch videos: dog1.mp4, dog1_thumbnail.jpg, dog1_beschreibung.md (Commit d8613de). Im Chat mit Cover und Texten geschickt.
 - Offen/merken: z-fighting in der fernen Stadt (makeWorld x≈2988) meldet der Audit jedes Mal; unsichtbar, ignoriert.
+
+## 2026-12-10 — Lern-Website „Herz, Gefäße und Lunge“ (für die MFA-Klasse)
+- Neue Sitzung: Repo angehängt, Push-Test ok, earshot + VSCO 2 CE da. Posting-Plan: scare1b, lights1, dog1, Rook 4 fehlen noch im Plan (offen).
+- Nutzer wollte statt Video eine Website, die nichts mit den Videos zu tun hat: Lernseite für die Lehrerin/Klasse (Klassenarbeit) zu KHK, Herzinfarkt, Herzinsuffizienz, Varikosis, Thrombose/Embolie, Lunge-Anatomie, Lungenfunktion. Plan gezeigt → „mach alles“, keine Unterrichtsunterlagen (Lehrbuchwissen MFA-Niveau).
+- Gebaut: websites/lernseite-herz-lunge/index.html (eine Datei, Deutsch): Schautafel-Grafik mit nummerierten Themen, pro Thema Erklärung, Schaubild (Arterien-Querschnitt, EKG mit ST-Hebung, Links/Rechts-Tabelle + NYHA, Venenklappen, Virchow-Trias, Lungenlappen, Spirogramm), Kästen, Notfall-Kästen (Infarkt, Lungenembolie), Merke, 5 Quizfragen + 5–6 Karteikarten je Thema, Probetest mit 12 Zufallsfragen. Mit Playwright geprüft (0 Fehler, kein seitliches Scrollen bei 390 px).
+- Online als Claude-Artifact (privat, Nutzer kann es über „Teilen“ öffentlich machen): https://claude.ai/artifact/GBkJ85Y7Mjs8YLg7CFVkx4. Alternative: GitHub Pages / Netlify Drop (Skill webseite-online).
+- Nächstes: Feedback des Nutzers/der Lehrerin; bei Fotos der Unterrichtsunterlagen Inhalte anpassen.
