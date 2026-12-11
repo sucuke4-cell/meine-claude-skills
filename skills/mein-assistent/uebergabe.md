@@ -339,3 +339,8 @@
 - Gebaut: websites/lernseite-herz-lunge/index.html (eine Datei, Deutsch): Schautafel-Grafik mit nummerierten Themen, pro Thema Erklärung, Schaubild (Arterien-Querschnitt, EKG mit ST-Hebung, Links/Rechts-Tabelle + NYHA, Venenklappen, Virchow-Trias, Lungenlappen, Spirogramm), Kästen, Notfall-Kästen (Infarkt, Lungenembolie), Merke, 5 Quizfragen + 5–6 Karteikarten je Thema, Probetest mit 12 Zufallsfragen. Mit Playwright geprüft (0 Fehler, kein seitliches Scrollen bei 390 px).
 - Online als Claude-Artifact (privat, Nutzer kann es über „Teilen“ öffentlich machen): https://claude.ai/artifact/GBkJ85Y7Mjs8YLg7CFVkx4. Alternative: GitHub Pages / Netlify Drop (Skill webseite-online).
 - Nächstes: Feedback des Nutzers/der Lehrerin; bei Fotos der Unterrichtsunterlagen Inhalte anpassen.
+
+## 2026-12-11 — Tech-Folge 4 "AI Found a Crack in the Internet's Lock" FERTIG
+- Stufen 1–10 durch (Thema KI gegen Verschlüsselung, 8 min, Stimme am_fenrir 0,9). Video 8:22, 3 Thumbnails, Upload-Texte, Quellen, TikTok-Clip (55 s) und 3 TikTok-Teile, alles im privaten Repo im Branch für fertige Videos.
+- Gelernt: Nahaufnahme mit starkem Zoom schneidet Text auf dem Bildschirm ab → normale Nahaufnahme nehmen. Szenen, die mit leeren Icons starten, zeigen die Icons besser von Anfang an gedimmt und lassen sie beim Wort aufleuchten.
+- Behauptungen nur mit Quelle; Unbestätigtes steht im Video ausdrücklich als "reported / not confirmed".
