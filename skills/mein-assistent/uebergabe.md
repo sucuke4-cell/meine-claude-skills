@@ -344,3 +344,8 @@
 - Stufen 1–10 durch (Thema KI gegen Verschlüsselung, 8 min, Stimme am_fenrir 0,9). Video 8:22, 3 Thumbnails, Upload-Texte, Quellen, TikTok-Clip (55 s) und 3 TikTok-Teile, alles im privaten Repo im Branch für fertige Videos.
 - Gelernt: Nahaufnahme mit starkem Zoom schneidet Text auf dem Bildschirm ab → normale Nahaufnahme nehmen. Szenen, die mit leeren Icons starten, zeigen die Icons besser von Anfang an gedimmt und lassen sie beim Wort aufleuchten.
 - Behauptungen nur mit Quelle; Unbestätigtes steht im Video ausdrücklich als "reported / not confirmed".
+
+## 2026-12-12 — Roblox-Story fries1 "Fry Friday in Saltwick" FERTIG
+- Trend "Viernes de papa frita" (nur das Format, eigene Story/Figuren): In Saltwick muss jeder tanzen, wenn das Lied läuft – außer Milo (Kühlschrank, Statue, Teppich). Twist: Oma Rosa saß die ganze Zeit im Kühlschrank. Englisch, viel Humor, 1:46.
+- Originalsound des Nutzers liegt NUR außerhalb des Repos (/home/user/song-privat, env FRY_SONG). Video mit dem Lied deshalb NICHT auf den öffentlichen Branch videos gepusht, nur im Chat geschickt. Nutzer-Hinweis: Auf TikTok ggf. Originalsound in der App wählen, YouTube kann stummschalten/claimen.
+- Gelernt: Lied-Slots in make_vo ohne Datei → 5 Shared-Tools überspringen jetzt Einträge ohne 'file'. Das Lied clippte (True Peak +1,1 dB) → nachträglich Limiter + loudnorm und Ton neu gemuxt (kein Neu-Render). Cover besser mit cover_shot.mjs (ohne Untertitel) als mit Video-Frame.
