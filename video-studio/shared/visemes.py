@@ -11,6 +11,7 @@ import soundfile as sf
 EP = sys.argv[1]; TL = json.load(open(os.path.join(EP, 'timeline.json'))); FPS = 30
 out = {}
 for key, v in TL['vo'].items():
+    if not v.get('file'): continue                      # song / music slots (fries1) have no voice file
     f = os.path.join(EP, v['file'])
     if not os.path.exists(f): continue
     s, sr = sf.read(f); s = s if s.ndim == 1 else s.mean(axis=1); hop = sr // FPS; n = int(np.ceil(len(s) / hop))

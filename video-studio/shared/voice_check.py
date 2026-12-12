@@ -27,6 +27,7 @@ if not lines: sys.exit(f'voice_check: no lines for speaker {spk}')
 st = lambda f: 12 * np.log2(f / 440.0) + 69   # Hz → MIDI semitones
 rows = []
 for key, v in lines:
+    if not v.get('file'): continue                      # song / music slots (fries1) have no voice file
     y, sr = sf.read(os.path.join(ep, v['file'])); y = y.mean(1) if y.ndim > 1 else y; y = y.astype(np.float32)
     f0, voiced, _ = librosa.pyin(y, fmin=70, fmax=600, sr=sr, frame_length=2048)
     f0 = f0[voiced & ~np.isnan(f0)]

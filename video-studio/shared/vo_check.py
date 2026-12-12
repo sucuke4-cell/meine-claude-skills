@@ -5,6 +5,7 @@ import json, os, sys
 import numpy as np, soundfile as sf
 ep = sys.argv[1]; tl = json.load(open(os.path.join(ep, 'timeline.json'))); rows = []
 for k, v in tl['vo'].items():
+    if not v.get('file'): continue                      # song / music slots (fries1) have no voice file
     s, sr = sf.read(os.path.join(ep, v['file'])); s = s.mean(1) if s.ndim > 1 else s
     vv = s[np.abs(s) > 0.02 * (np.max(np.abs(s)) + 1e-9)]; rows.append((k, v['spk'], 20 * np.log10(np.sqrt(np.mean(vv ** 2)) + 1e-9)))
 med = float(np.median([r[2] for r in rows])); bad = [(k, spk, d) for k, spk, d in rows if d < med - 3]

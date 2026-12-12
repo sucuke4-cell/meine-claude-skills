@@ -22,6 +22,7 @@ caps = TL['captions']; moved = []; done = 0
 for key, v in TL['vo'].items():
     idx = [i for i, c in enumerate(caps) if c['spk'] == v['spk'] and c['start'] >= v['start'] - 0.01 and c['start'] < v['start'] + v['dur'] + 0.01]
     if not idx: continue
+    if not v.get('file'): continue                      # song / music slots (fries1) have no voice file
     y, sr = sf.read(os.path.join(ep, v['file'])); y = (y.mean(1) if y.ndim > 1 else y).astype(np.float32)
     if sr != 16000: y = resample_poly(y, 16000, sr).astype(np.float32)
     segs, _ = model.transcribe(y, language=TL.get('lang', 'en'), word_timestamps=True, initial_prompt=v['text'], vad_filter=False)

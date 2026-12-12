@@ -26,6 +26,7 @@ def check(ep, max_st=3.0, max_c=0.25):
     T = json.load(open(os.path.join(ep, 'timeline.json'))); by = {}
     for k, v in T.get('vo', {}).items():
         if v.get('spk') == 'N': continue                      # the narrator is fixed anyway
+        if not v.get('file'): continue                      # song / music slots (fries1) have no voice file
         p = os.path.join(ep, v['file'])
         if not os.path.exists(p): continue
         x, sr = sf.read(p); by.setdefault(v['spk'], []).append((k, f0_median(x, sr), centroid(x, sr)))
