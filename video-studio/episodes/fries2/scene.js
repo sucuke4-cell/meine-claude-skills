@@ -123,7 +123,9 @@ const signs = [[3.6, -3.4, -0.35], [-4.2, -2.6, 0.35], [8.6, -6.4, -0.7]].map(([
 const SKN = makeSky(0x0a1430, 0x2a3a6a, 3000); scene.add(SKN); const ns = nightSky({ seed: 5, moonAz: 0.3, moonEl: 0.35 }); scene.add(ns);
 
 // ================= CLASSROOM (x 3000) =================
-const CLX = 3000; const classR = buildRoom('classroom', { w: 12, d: 10, seed: 12 }); classR.group.position.set(CLX, 0, 0); scene.add(classR.group);
+const CLX = 3000; const classR = buildRoom('classroom', { w: 12, d: 10, seed: 12, wall: 0xffe6a8 }); classR.group.position.set(CLX, 0, 0); scene.add(classR.group);
+{ const L = new THREE.PointLight(0xfff2dc, 3.0, 16, 1.4); L.position.set(CLX, 4.4, -1.5); scene.add(L); const L2 = new THREE.PointLight(0xdcecff, 1.6, 12, 1.4); L2.position.set(CLX + 3, 3.6, -4); scene.add(L2);
+  [[-4.2, 0x5ac8ff, 'ABC'], [4.4, 0xff8ab8, '1 2 3']].forEach(([x, c, w]) => { const p = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 1.1), new THREE.MeshBasicMaterial({ map: txt(320, 220, (g, W, H) => { g.fillStyle = '#' + c.toString(16).padStart(6, '0'); g.fillRect(0, 0, W, H); g.fillStyle = '#fff'; g.font = 'bold 80px Arial'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(w, W / 2, H / 2); }) })); p.position.set(CLX + x, 3.0, -4.92); scene.add(p); }); }
 const boardTxt = new THREE.Mesh(new THREE.PlaneGeometry(4.2, 1.6), new THREE.MeshBasicMaterial({ transparent: true, map: txt(840, 320, (g, W, H) => { g.clearRect(0, 0, W, H); g.fillStyle = '#f4f4ec'; g.font = 'bold 92px Arial'; g.textAlign = 'center'; g.fillText('MATH TEST', W / 2, 120); g.font = '62px Arial'; g.fillText('12 × 7 = ?    NO TALKING!', W / 2, 240); }) }));
 boardTxt.position.set(CLX, 2.5, -4.88); scene.add(boardTxt);
 const SEATS = [[-2.8, 0.3], [0, 0.3], [2.8, 0.3], [-2.8, 2.9], [0, 2.9], [2.8, 2.9]];   /* chairs (students face -z, the board); Milo = seat 1 */
@@ -203,7 +205,7 @@ const lens = addLens(stage);
 const end = endCard({ t0: ve('q') - 0.1, teaser: 'Comment where YOU would dance 👇', cta: 'FOLLOW', share: 'Tag the friend who can\'t stop dancing' });
 const T = storyTools(stage, TL, { M: [milo], R: [rosa], B: [bea], T: [teacher], D: [dentist], P: [officiant] }); const { put, act, headP } = T;
 const HL = roleHL({ gold: /milo|grandma/i, key: /danc\w*|song|papas?|fritas?|viernes|tres|stop/i, red: /once|worse|worst|banned|nothing|purpose|job|back/i, green: /happy|loved|effort|more/i });
-const CUTS = [['zoomBlur', ST.JUMP1 - 0.04], ['dip', vs('ring') - 0.25, { half: 0.2 }], ['whip', vs('truck') - 0.06], ['whip', vs('humming') - 0.06], ['zoomBlur', vs('why') - 0.08], ['dip', vs('test') - 0.25, { half: 0.22 }], ['zoomBlur', ST.HUM3 + 0.9],
+const CUTS = [['zoomBlur', 1.5], ['zoomBlur', ST.JUMP1 - 0.04], ['dip', vs('ring') - 0.25, { half: 0.2 }], ['whip', vs('truck') - 0.06], ['whip', vs('humming') - 0.06], ['zoomBlur', vs('why') - 0.08], ['dip', vs('test') - 0.25, { half: 0.22 }], ['zoomBlur', ST.HUM3 + 0.9],
   ['dip', vs('dentist') - 0.25, { half: 0.22 }], ['whip', ST.ESC4 - 0.06], ['dip', vs('wedding') - 0.25, { half: 0.22 }], ['zoomBlur', vs('song5') + 0.6], ['whip', ST.RINGS5 - 0.05], ['zoomBlur', vs('ido') - 0.1], ['dip', vs('ban') - 0.2, { half: 0.2 }],
   ['dip', ST.NIGHT6, { half: 0.25 }], ['dip', TL.scenes[6].start, { half: 0.25 }], ['dip', TL.scenes[7].start, { half: 0.22 }], ['whip', vs('caught') - 0.1], ['zoomBlur', ST.PLAY9 - 0.95], ['whip', vs('song10') + 0.05]];
 const cut = cuts(stage.renderer.domElement, CUTS);
@@ -253,7 +255,7 @@ window.renderAt = function (t) {
     case 1: { // HOOK: silent classroom → the song → Milo jumps on his desk and dances
       where = 'class'; inside = true; deskPapers.forEach(p => p.visible = true); put(teacher, CLX + 3.4, -3.2, -0.25, 0);
       if (t < ST.JUMP1) { classAt(t, 'calm'); act(milo, 'flat', mix(T.SIT, { armLx: -1.2, armRx: -1.2, elbowLx: -0.6, elbowRx: -0.6, headX: 0.25 }, talkBeats(t, VO.hook)), 0.2); act(teacher, 'stern', mix({ armLx: -1.9, armRx: -1.9, elbowLx: -1.6, elbowRx: -1.6 }, bodyLife(t, 30)), 0.2);
-        const k = E.inOut(clamp(t / ST.JUMP1)); C = K(v3(CLX + 0.3, 2.35, -2.5 + k * 0.6), v3(CLX, 1.95, 0.3), 50 - k * 8); STICK('quiet', '🤫 TOTAL SILENCE', 0.4, { size: 60, color: '#ffffff', dur: 2.0, y: 330, rot: 0 }); }
+        const k = E.inOut(clamp(t / ST.JUMP1)); C = t < 1.5 ? K(v3(CLX - 0.9, 2.5, -2.6), v3(CLX, 1.95, 0.3), 50) : K(v3(CLX + 0.3, 2.35, -2.5 + k * 0.6), v3(CLX, 1.95, 0.3), 46 - k * 6); STICK('quiet', '🤫 TOTAL SILENCE', 0.4, { size: 60, color: '#ffffff', dur: 2.0, y: 330, rot: 0 }); }
       else { classAt(t, 'shock', true); const j = clamp((t - ST.JUMP1) / 0.35); put(milo, CLX, lerp(0.3, -0.45, E.out(j)), Math.PI + Math.sin(t * 2) * 0.4, lerp(T.sitY(milo, 0.8), 1.3, E.out(j)) + Math.sin(j * Math.PI) * 0.4);
         act(milo, t < ST.JUMP1 + 1.4 ? 'shock' : 'beam', j < 1 ? { armLz: -2.4, armRz: 2.4, legL: -0.8, legR: -0.8 } : DANCE(t, 1), 0.6); act(teacher, 'shock', { armLz: -0.4, armRz: 0.4, armLx: -0.6 }, 0.1); milo.rotation.y = Math.PI + Math.sin(t * 2) * 0.5;
         if (t < ST.JUMP1 + 1.6) C = K(v3(CLX + 0.3, 2.6, -3.4), v3(CLX, 2.0, -0.4), 50); else if (t < ST.JUMP1 + 3.0) C = K(v3(CLX - 2.6, 1.4, -3.0), v3(CLX, 2.1, -0.3), 44); else C = cuCam(teacher, { dir: -0.3, d: 3.6, ly: -0.4 });
@@ -323,7 +325,7 @@ window.renderAt = function (t) {
         if (t < ST.SIGN6 + 1.6) C = cuCam(bea, { dir: 0.1, d: 5.6, ly: -0.2 }); else C = K(v3(1.6, 3.6, 4.4), v3(1.0, 1.4, -6), 52);
         STICK('bn', '🚫 BANNED!', vs('ban') + 0.4, { size: 92, color: '#ff4a3a', dur: 1.5 }); }
       else { mood = 'night'; sky = 'night'; lo.grain = 0.05; put(milo, -3.6, -11.4, 0.25, 0); const sng = t < ve('song6') + 0.2;
-        act(milo, sng ? 'sleepy' : t > vs('purpose') + 1.2 ? 'suspicious' : 'worried', sng ? mix(TIRED(t, 2), DANCE(t * 0.6, 0)) : { headY: Math.sin(t * 1.6) * 0.5 }, 0.3);
+        act(milo, sng ? 'sleepy' : t > vs('purpose') + 1.2 ? 'suspicious' : 'worried', sng ? DANCE(t * 0.7, 0) : { headY: Math.sin(t * 1.6) * 0.5 }, 0.3);
         if (t < vs('purpose') + 1.0) C = K(v3(-2.6, 2.2, -7.6), v3(-3.6, 1.6, -11.6), 46); else C = cuCam(milo, { dir: 0, d: 4.6, ly: -0.45 });
         STICK('nt', '🌙 3:00 AM', ST.NIGHT6 + 0.2, { size: 64, color: '#bfe2ff', dur: 1.8, y: 330, rot: 0 }); if (t > vs('purpose') + 1.4) STICK('who', '🕵️ WHO?!', vs('purpose') + 1.5, { size: 86, color: '#ffd24a', dur: 1.4, x: 740, y: 420 }); }
       break; }
@@ -368,6 +370,7 @@ window.renderAt = function (t) {
       break; }
   }
   // places
+  if (where === 'class') { lift = lift ?? 0.8; camFill = camFill ?? 1.5; }
   const out = where === 'square'; SK.day.visible = out && sky === 'day'; SK.gold.visible = out && sky === 'gold'; SKN.visible = ns.visible = out && sky === 'night'; stage.sky = out ? (sky === 'night' ? SKN : SK[sky]) : null; sunG.visible = out && sky !== 'night';
   if (ns.visible) ns.userData.update(t, camera); scene.fog.far = out ? 420 : 4000;
   if (where === 'square') updateAll(squareLife, t); else if (where === 'class') updateAll(classLife, t); else if (where === 'dent') updateAll(dentLife, t); else { updateAll(kitchenLife, t); kitchen.update(t); }
