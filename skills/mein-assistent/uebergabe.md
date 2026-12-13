@@ -349,3 +349,9 @@
 - Trend "Viernes de papa frita" (nur das Format, eigene Story/Figuren): In Saltwick muss jeder tanzen, wenn das Lied läuft – außer Milo (Kühlschrank, Statue, Teppich). Twist: Oma Rosa saß die ganze Zeit im Kühlschrank. Englisch, viel Humor, 1:46.
 - Originalsound des Nutzers liegt NUR außerhalb des Repos (/home/user/song-privat, env FRY_SONG). Video mit dem Lied deshalb NICHT auf den öffentlichen Branch videos gepusht, nur im Chat geschickt. Nutzer-Hinweis: Auf TikTok ggf. Originalsound in der App wählen, YouTube kann stummschalten/claimen.
 - Gelernt: Lied-Slots in make_vo ohne Datei → 5 Shared-Tools überspringen jetzt Einträge ohne 'file'. Das Lied clippte (True Peak +1,1 dB) → nachträglich Limiter + loudnorm und Ton neu gemuxt (kein Neu-Render). Cover besser mit cover_shot.mjs (ohne Untertitel) als mit Video-Frame.
+
+## 2026-12-13 – fries2 "Now Milo Can't STOP Dancing" (Teil 2 von fries1) fertig
+- Teil 1 ging viral → Teil 2 mit gleichem Sound: Milo muss jetzt bei JEDEM Abspielen tanzen (Mathetest, Zahnarzt, Hochzeit der Bürgermeisterin), Twist: Oma Rosa spielt es heimlich ab ("MILO DANCE MIX ♥" im Kühlschrank).
+- 103 s, 3097 Frames in 68 min. QA: −14,2 LUFS, True Peak −2,5 dB (kein Limiter nötig). 27 fast schwarze Frames = gewollte Abblenden (Nacht → Veranda, dunkle Küche vor dem Kühlschrank). film_gate wieder OOM gekillt.
+- Cover: cover_shot.mjs (Klassenzimmer-Tisch-Tanz) + thumbnail_free "HE DANCED ONCE…" / "NOW HE CAN'T STOP 🕺" (bottomSize 96, bottomTop 1560 – sonst abgeschnitten).
+- Video + Cover nur im Chat geschickt (Lied nicht im Repo / nicht auf Branch videos).
