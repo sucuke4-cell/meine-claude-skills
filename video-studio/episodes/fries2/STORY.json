@@ -1,0 +1,183 @@
+{
+ "genre": [
+  "comedy"
+ ],
+ "feeling": "silly joy and embarrassment: the boy who refused to dance now can't stop",
+ "rule": "Since Fry Friday, Milo's body dances whenever he hears the fry song, wherever he is.",
+ "premise": "Last Friday Milo finally danced once. Now he starts dancing every time he hears the fry song, at the worst possible moments.",
+ "retell": "Milo now dances whenever the fry song plays: in the math test, in the dentist's chair and at Mayor Bea's wedding, where the rings fly into the fryer. Bea bans the song, but it keeps playing. Milo finds Grandma Rosa's old radio hidden in her fridge: she played it on purpose because he looked so happy, and Milo asks for one more time.",
+ "game": "Every time the song plays, Milo starts dancing in a more embarrassing place, and the damage gets bigger.",
+ "hero": {
+  "name": "Milo",
+  "want": "to stop dancing in public and get his normal, cool life back",
+  "wound": "stubborn and proud; he hates being laughed at since the cake"
+ },
+ "bond": "Grandma Rosa and Milo eat fries on her porch steps every Friday; she always saves him the crispiest one.",
+ "names": [
+  "Milo",
+  "Grandma Rosa",
+  "Mayor Bea"
+ ],
+ "rule_shown": 0,
+ "ending_image": "Grandma Rosa presses play on the old radio and the whole square dances, Mayor Bea with her ring back on her finger.",
+ "plants": [
+  {
+   "what": "a faint hum from Grandma's fridge in the kitchen shot and Grandma humming the melody on the porch",
+   "beat": 6,
+   "payoff_beat": 7
+  },
+  {
+   "what": "the bubbling fryer at the fry stand, seen in the montage when Milo dances past it",
+   "beat": 1,
+   "payoff_beat": 4
+  }
+ ],
+ "beats": [
+  {
+   "t": 0,
+   "dur": 10,
+   "act": 1,
+   "role": "hook",
+   "link": "hook",
+   "tension": 6,
+   "voice_s": 4,
+   "silent_s": 5,
+   "what": "Quiet classroom. N: Last Friday, Milo danced ONCE. Now... he can't STOP. The song plays and Milo jumps onto his desk and dances.",
+   "question": "Why can't he stop?",
+   "answered_in": 1
+  },
+  {
+   "t": 10,
+   "dur": 8,
+   "act": 1,
+   "role": "game",
+   "also": [
+    "stakes"
+   ],
+   "link": "therefore",
+   "tension": 5,
+   "voice_s": 6,
+   "silent_s": 1,
+   "what": "Montage: a ringtone, the ice-cream truck, someone humming - every time, Milo's body dances. M: Why ME?! One hit is at the fry stand: he wobbles past the bubbling fryer.",
+   "question": "Where will it hit next?",
+   "answered_in": 2
+  },
+  {
+   "t": 18,
+   "dur": 10,
+   "act": 2,
+   "role": "heighten",
+   "link": "therefore",
+   "tension": 6,
+   "voice_s": 4,
+   "silent_s": 5,
+   "what": "Math test, total silence. A kid hums the song. Milo dances, the test papers fly. Teacher, deadpan: A plus for effort.",
+   "question": "Can it get worse?",
+   "answered_in": 3
+  },
+  {
+   "t": 28,
+   "dur": 10,
+   "act": 2,
+   "role": "heighten",
+   "link": "but",
+   "tension": 7,
+   "voice_s": 4,
+   "silent_s": 5,
+   "what": "Dentist. The drill buzzes the melody. Milo dances out of the chair; the dentist chases him with the drill.",
+   "question": "What is the worst place it could happen?",
+   "answered_in": 4
+  },
+  {
+   "t": 38,
+   "dur": 13,
+   "act": 2,
+   "role": "heighten",
+   "link": "therefore",
+   "tension": 8,
+   "voice_s": 5,
+   "silent_s": 6,
+   "what": "Mayor Bea's wedding in the square, Milo carries the rings. At 'Do you...' the song plays, Milo dances, the rings fly into the fryer. Bea: I DO want those rings back!",
+   "question": "What will the mayor do?",
+   "answered_in": 5,
+   "also": [
+    "escalation"
+   ]
+  },
+  {
+   "t": 51,
+   "dur": 10,
+   "act": 2,
+   "role": "escalation",
+   "also": [
+    "clock"
+   ],
+   "link": "therefore",
+   "tension": 7,
+   "voice_s": 6,
+   "silent_s": 3,
+   "what": "Bea bans the song: NO PAPAS ZONE signs. But it still plays, every night. N: Someone in Saltwick is playing it... on PURPOSE.",
+   "question": "Who is playing it?",
+   "answered_in": 7
+  },
+  {
+   "t": 61,
+   "dur": 10,
+   "act": 2,
+   "role": "rest",
+   "also": [
+    "bond",
+    "valley"
+   ],
+   "link": "but",
+   "tension": 4,
+   "voice_s": 5,
+   "silent_s": 4,
+   "what": "Quiet evening on Grandma's porch with fries. Rosa hums and smiles: Maybe it's not so bad, kid. Then Milo hears it: Grandma... why is your fridge humming?",
+   "question": "What is in the fridge?",
+   "answered_in": 7
+  },
+  {
+   "t": 71,
+   "dur": 12,
+   "act": 3,
+   "role": "twist",
+   "also": [
+    "climax"
+   ],
+   "link": "therefore",
+   "tension": 9,
+   "voice_s": 5,
+   "silent_s": 5,
+   "what": "Milo opens the fridge: Grandma's old radio playing the song, a note MILO DANCE MIX. Rosa, caught: You just looked... SO happy.",
+   "question": "Will Milo be angry?",
+   "answered_in": 8
+  },
+  {
+   "t": 83,
+   "dur": 9,
+   "act": 3,
+   "role": "climax",
+   "link": "but",
+   "tension": 8,
+   "voice_s": 2,
+   "silent_s": 6,
+   "what": "Long silent look. Milo: ...One more time? Rosa presses play.",
+   "question": "Will they dance?",
+   "answered_in": 9
+  },
+  {
+   "t": 92,
+   "dur": 10,
+   "act": 3,
+   "role": "ending",
+   "link": "therefore",
+   "tension": 6,
+   "voice_s": 3,
+   "silent_s": 7,
+   "what": "The whole square dances, Bea with her ring back on her finger; confetti on TRES. N: Where would YOU start dancing?",
+   "question": "Where would you start dancing?",
+   "answered_in": null
+  }
+ ]
+}
