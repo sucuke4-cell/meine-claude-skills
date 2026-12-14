@@ -1,0 +1,29 @@
+{
+ "genre": ["comedy"],
+ "feeling": "silly surprise and warmth: the strict mayor who banned dancing is secretly the best dancer in town",
+ "rule": "In Saltwick the fry song is banned by Mayor Bea, and dancing is not allowed.",
+ "premise": "Mayor Bea banned the fry song. One night Milo catches her dancing to it alone in the square, and she does everything to keep it secret.",
+ "retell": "Milo catches the strict Mayor Bea secretly dancing to the banned fry song at 3 AM. She bribes him, hides in the fry stand and dances in a fake mustache to keep it secret, until she admits that kids laughed at her dancing when she was little. Milo and Grandma Rosa get her to a dance battle in the square, Bea wins and brings Fry Friday back.",
+ "game": "Every time the banned song plays, strict Mayor Bea can't help dancing, and her cover-ups get more ridiculous.",
+ "hero": {"name": "Milo", "want": "to find out why the mayor banned the song and get Fry Friday back", "wound": "he knows how it feels to be laughed at for dancing"},
+ "bond": "Milo was laughed at for dancing too, so he understands Bea better than anyone.",
+ "names": ["Milo", "Grandma Rosa", "Mayor Bea"],
+ "rule_shown": 1,
+ "ending_image": "Bea rips down the NO PAPAS ZONE sign and the whole square dances with her in the middle.",
+ "plants": [
+  {"what": "while a kid hums the song, Bea's foot taps along under the podium", "beat": 1, "payoff_beat": 2},
+  {"what": "Grandma Rosa's old radio with the MILO DANCE MIX note on the porch", "beat": 6, "payoff_beat": 8}
+ ],
+ "beats": [
+  {"t": 0, "dur": 9, "act": 1, "role": "hook", "link": "hook", "tension": 6, "voice_s": 4, "silent_s": 4, "what": "3 AM, empty square, the banned song plays and a shadow dances perfectly. N: In Saltwick, this song is BANNED. So who is dancing to it at 3 AM?", "question": "Who is the secret dancer?", "answered_in": 2},
+  {"t": 9, "dur": 9, "act": 1, "role": "game", "also": ["stakes"], "link": "therefore", "tension": 5, "voice_s": 6, "silent_s": 2, "what": "Day. Mayor Bea points at the NO PAPAS ZONE signs. A kid hums, Bea gives him a fine, but her foot taps along. N: Mayor Bea HATES this song.", "question": "Does she really hate it?", "answered_in": 2},
+  {"t": 18, "dur": 10, "act": 2, "role": "inciting", "link": "but", "tension": 7, "voice_s": 5, "silent_s": 4, "what": "Milo takes out the trash at night and sees Bea in her bathrobe moonwalking to the song. Freeze. Bea: You saw NOTHING.", "question": "What will she do to keep it secret?", "answered_in": 3},
+  {"t": 28, "dur": 8, "act": 2, "role": "heighten", "link": "therefore", "tension": 6, "voice_s": 5, "silent_s": 2, "what": "Bea bribes Milo with a mountain of fries: Free fries. FOREVER. Milo: I'll think about it.", "question": "Will her secret stay safe?", "answered_in": 4},
+  {"t": 36, "dur": 9, "act": 2, "role": "heighten", "link": "but", "tension": 7, "voice_s": 4, "silent_s": 4, "what": "The ice-cream truck plays the song. Bea twitches and hides in the fry stand, and the whole stand starts dancing.", "question": "Can she hide it in public?", "answered_in": 5},
+  {"t": 45, "dur": 11, "act": 2, "role": "heighten", "also": ["escalation"], "link": "but", "tension": 8, "voice_s": 6, "silent_s": 4, "what": "Bea's speech on stage: someone hums, she dances in a fake mustache. Crowd: Mayor Bea? Bea: Who? Never heard of her.", "question": "Why does she hide it so hard?", "answered_in": 6},
+  {"t": 56, "dur": 13, "act": 2, "role": "rest", "also": ["bond", "valley"], "link": "therefore", "tension": 4, "voice_s": 8, "silent_s": 4, "what": "Dusk at the fountain. Bea alone; Milo sits down. Flashback: little Bea dances at the school fair and everyone laughs. Bea: So I made sure nobody would ever laugh again.", "question": "Can Milo help her?", "answered_in": 7},
+  {"t": 69, "dur": 9, "act": 3, "role": "twist", "link": "but", "tension": 7, "voice_s": 6, "silent_s": 2, "what": "Milo: They didn't laugh at you. You were just too GOOD for them. Grandma Rosa brings the old radio: MILO DANCE MIX.", "question": "Will Bea dance in public?", "answered_in": 8},
+  {"t": 78, "dur": 11, "act": 3, "role": "climax", "link": "therefore", "tension": 9, "voice_s": 3, "silent_s": 8, "what": "Dance battle in the square: Milo against Bea. Bea is incredible; the crowd goes wild. N: Milo LOST. Badly.", "question": "What will Bea do now?", "answered_in": 9},
+  {"t": 89, "dur": 9, "act": 3, "role": "ending", "link": "therefore", "tension": 6, "voice_s": 4, "silent_s": 5, "what": "Bea rips down the NO PAPAS ZONE sign: Fry Friday is BACK! The whole square dances. N: Who is the secret dancer in YOUR family?", "question": "Who is the secret dancer in your family?", "answered_in": null}
+ ]
+}

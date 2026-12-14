@@ -1,0 +1,1642 @@
+{
+ "scenes": [
+  {
+   "id": 1,
+   "start": 0.0,
+   "end": 8.677
+  },
+  {
+   "id": 2,
+   "start": 8.677,
+   "end": 17.538
+  },
+  {
+   "id": 3,
+   "start": 17.538,
+   "end": 27.744
+  },
+  {
+   "id": 4,
+   "start": 27.744,
+   "end": 34.744
+  },
+  {
+   "id": 5,
+   "start": 34.744,
+   "end": 43.166
+  },
+  {
+   "id": 6,
+   "start": 43.166,
+   "end": 57.582
+  },
+  {
+   "id": 7,
+   "start": 57.582,
+   "end": 71.43
+  },
+  {
+   "id": 8,
+   "start": 71.43,
+   "end": 80.43
+  },
+  {
+   "id": 9,
+   "start": 80.43,
+   "end": 92.112
+  },
+  {
+   "id": 10,
+   "start": 92.112,
+   "end": 106.234
+  }
+ ],
+ "captions": [
+  {
+   "text": "In",
+   "start": 0.05,
+   "end": 0.17,
+   "spk": "N"
+  },
+  {
+   "text": "Saltwick,",
+   "start": 0.17,
+   "end": 0.65,
+   "spk": "N"
+  },
+  {
+   "text": "you",
+   "start": 0.65,
+   "end": 0.71,
+   "spk": "N"
+  },
+  {
+   "text": "can",
+   "start": 0.71,
+   "end": 0.83,
+   "spk": "N"
+  },
+  {
+   "text": "NEVER",
+   "start": 0.83,
+   "end": 1.01,
+   "spk": "N"
+  },
+  {
+   "text": "dance",
+   "start": 1.01,
+   "end": 1.23,
+   "spk": "N"
+  },
+  {
+   "text": "to",
+   "start": 1.23,
+   "end": 1.39,
+   "spk": "N"
+  },
+  {
+   "text": "this",
+   "start": 1.39,
+   "end": 1.47,
+   "spk": "N"
+  },
+  {
+   "text": "song.",
+   "start": 1.47,
+   "end": 1.845,
+   "spk": "N"
+  },
+  {
+   "text": "VIERNES",
+   "start": 1.995,
+   "end": 2.375,
+   "spk": "SONG"
+  },
+  {
+   "text": "DE PAPA",
+   "start": 2.375,
+   "end": 2.775,
+   "spk": "SONG"
+  },
+  {
+   "text": "FRITA",
+   "start": 2.775,
+   "end": 3.395,
+   "spk": "SONG"
+  },
+  {
+   "text": "PAPAS",
+   "start": 3.395,
+   "end": 3.635,
+   "spk": "SONG"
+  },
+  {
+   "text": "FRITAS",
+   "start": 3.635,
+   "end": 4.115,
+   "spk": "SONG"
+  },
+  {
+   "text": "BIEN",
+   "start": 4.115,
+   "end": 4.215,
+   "spk": "SONG"
+  },
+  {
+   "text": "SALADITAS",
+   "start": 4.215,
+   "end": 5.795,
+   "spk": "SONG"
+  },
+  {
+   "text": "So",
+   "start": 5.995,
+   "end": 6.155,
+   "spk": "N"
+  },
+  {
+   "text": "who",
+   "start": 6.155,
+   "end": 6.255,
+   "spk": "N"
+  },
+  {
+   "text": "is",
+   "start": 6.255,
+   "end": 6.355,
+   "spk": "N"
+  },
+  {
+   "text": "dancing",
+   "start": 6.355,
+   "end": 6.535,
+   "spk": "N"
+  },
+  {
+   "text": "to",
+   "start": 6.535,
+   "end": 6.835,
+   "spk": "N"
+  },
+  {
+   "text": "it\u2026",
+   "start": 6.835,
+   "end": 7.195,
+   "spk": "N"
+  },
+  {
+   "text": "at",
+   "start": 7.195,
+   "end": 7.275,
+   "spk": "N"
+  },
+  {
+   "text": "3",
+   "start": 7.275,
+   "end": 7.475,
+   "spk": "N"
+  },
+  {
+   "text": "AM?",
+   "start": 7.475,
+   "end": 8.077,
+   "spk": "N"
+  },
+  {
+   "text": "Dancing",
+   "start": 8.877,
+   "end": 9.337,
+   "spk": "B"
+  },
+  {
+   "text": "is",
+   "start": 9.337,
+   "end": 9.717,
+   "spk": "B"
+  },
+  {
+   "text": "NOT",
+   "start": 9.717,
+   "end": 9.917,
+   "spk": "B"
+  },
+  {
+   "text": "allowed.",
+   "start": 9.917,
+   "end": 11.057,
+   "spk": "B"
+  },
+  {
+   "text": "Not",
+   "start": 11.057,
+   "end": 11.477,
+   "spk": "B"
+  },
+  {
+   "text": "even",
+   "start": 11.477,
+   "end": 11.677,
+   "spk": "B"
+  },
+  {
+   "text": "a",
+   "start": 11.677,
+   "end": 11.857,
+   "spk": "B"
+  },
+  {
+   "text": "little.",
+   "start": 11.857,
+   "end": 12.284,
+   "spk": "B"
+  },
+  {
+   "text": "VIERNES",
+   "start": 12.585,
+   "end": 12.965,
+   "spk": "SONG"
+  },
+  {
+   "text": "DE PAPA",
+   "start": 12.965,
+   "end": 13.365,
+   "spk": "SONG"
+  },
+  {
+   "text": "FRITA",
+   "start": 13.365,
+   "end": 13.985,
+   "spk": "SONG"
+  },
+  {
+   "text": "PAPAS",
+   "start": 13.985,
+   "end": 14.185,
+   "spk": "SONG"
+  },
+  {
+   "text": "That's",
+   "start": 14.485,
+   "end": 14.805,
+   "spk": "B"
+  },
+  {
+   "text": "a",
+   "start": 14.805,
+   "end": 14.865,
+   "spk": "B"
+  },
+  {
+   "text": "FINE.",
+   "start": 14.865,
+   "end": 15.546,
+   "spk": "B"
+  },
+  {
+   "text": "Mayor",
+   "start": 15.846,
+   "end": 16.066,
+   "spk": "N"
+  },
+  {
+   "text": "Bea",
+   "start": 16.066,
+   "end": 16.226,
+   "spk": "N"
+  },
+  {
+   "text": "HATES",
+   "start": 16.226,
+   "end": 16.526,
+   "spk": "N"
+  },
+  {
+   "text": "this",
+   "start": 16.526,
+   "end": 16.626,
+   "spk": "N"
+  },
+  {
+   "text": "song.",
+   "start": 16.626,
+   "end": 17.038,
+   "spk": "N"
+  },
+  {
+   "text": "But",
+   "start": 17.738,
+   "end": 17.838,
+   "spk": "N"
+  },
+  {
+   "text": "that",
+   "start": 17.838,
+   "end": 18.018,
+   "spk": "N"
+  },
+  {
+   "text": "night,",
+   "start": 18.018,
+   "end": 18.378,
+   "spk": "N"
+  },
+  {
+   "text": "Milo",
+   "start": 18.378,
+   "end": 18.658,
+   "spk": "N"
+  },
+  {
+   "text": "took",
+   "start": 18.658,
+   "end": 18.778,
+   "spk": "N"
+  },
+  {
+   "text": "out",
+   "start": 18.778,
+   "end": 18.878,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 18.878,
+   "end": 18.978,
+   "spk": "N"
+  },
+  {
+   "text": "trash.",
+   "start": 18.978,
+   "end": 19.458,
+   "spk": "N"
+  },
+  {
+   "text": "VIERNES",
+   "start": 19.658,
+   "end": 20.038,
+   "spk": "SONG"
+  },
+  {
+   "text": "DE PAPA",
+   "start": 20.038,
+   "end": 20.438,
+   "spk": "SONG"
+  },
+  {
+   "text": "FRITA",
+   "start": 20.438,
+   "end": 21.058,
+   "spk": "SONG"
+  },
+  {
+   "text": "PAPAS",
+   "start": 21.058,
+   "end": 21.298,
+   "spk": "SONG"
+  },
+  {
+   "text": "FRITAS",
+   "start": 21.298,
+   "end": 21.778,
+   "spk": "SONG"
+  },
+  {
+   "text": "BIEN",
+   "start": 21.778,
+   "end": 21.878,
+   "spk": "SONG"
+  },
+  {
+   "text": "SALADITAS",
+   "start": 21.878,
+   "end": 23.498,
+   "spk": "SONG"
+  },
+  {
+   "text": "PAPAS",
+   "start": 23.498,
+   "end": 23.658,
+   "spk": "SONG"
+  },
+  {
+   "text": "\u2026",
+   "start": 24.158,
+   "end": 24.218,
+   "spk": "M"
+  },
+  {
+   "text": "Mayor",
+   "start": 24.218,
+   "end": 24.438,
+   "spk": "M"
+  },
+  {
+   "text": "Bea?",
+   "start": 24.438,
+   "end": 24.887,
+   "spk": "M"
+  },
+  {
+   "text": "\u2026",
+   "start": 25.587,
+   "end": 25.647,
+   "spk": "B"
+  },
+  {
+   "text": "You",
+   "start": 25.647,
+   "end": 25.767,
+   "spk": "B"
+  },
+  {
+   "text": "saw",
+   "start": 25.767,
+   "end": 26.007,
+   "spk": "B"
+  },
+  {
+   "text": "NOTHING.",
+   "start": 26.007,
+   "end": 26.744,
+   "spk": "B"
+  },
+  {
+   "text": "The",
+   "start": 27.944,
+   "end": 28.084,
+   "spk": "N"
+  },
+  {
+   "text": "next",
+   "start": 28.084,
+   "end": 28.264,
+   "spk": "N"
+  },
+  {
+   "text": "day\u2026",
+   "start": 28.264,
+   "end": 28.759,
+   "spk": "N"
+  },
+  {
+   "text": "Free",
+   "start": 28.958,
+   "end": 29.178,
+   "spk": "B"
+  },
+  {
+   "text": "fries.",
+   "start": 29.178,
+   "end": 30.058,
+   "spk": "B"
+  },
+  {
+   "text": "FOREVER.",
+   "start": 30.058,
+   "end": 30.762,
+   "spk": "B"
+  },
+  {
+   "text": "\u2026",
+   "start": 31.562,
+   "end": 31.622,
+   "spk": "M"
+  },
+  {
+   "text": "I'll",
+   "start": 31.622,
+   "end": 31.742,
+   "spk": "M"
+  },
+  {
+   "text": "think",
+   "start": 31.742,
+   "end": 31.862,
+   "spk": "M"
+  },
+  {
+   "text": "about",
+   "start": 31.862,
+   "end": 32.102,
+   "spk": "M"
+  },
+  {
+   "text": "it.",
+   "start": 32.102,
+   "end": 32.538,
+   "spk": "M"
+  },
+  {
+   "text": "Then",
+   "start": 34.944,
+   "end": 35.084,
+   "spk": "N"
+  },
+  {
+   "text": "it",
+   "start": 35.084,
+   "end": 35.184,
+   "spk": "N"
+  },
+  {
+   "text": "got",
+   "start": 35.184,
+   "end": 35.264,
+   "spk": "N"
+  },
+  {
+   "text": "WORSE.",
+   "start": 35.264,
+   "end": 35.824,
+   "spk": "N"
+  },
+  {
+   "text": "The",
+   "start": 35.824,
+   "end": 35.924,
+   "spk": "N"
+  },
+  {
+   "text": "song",
+   "start": 35.924,
+   "end": 36.164,
+   "spk": "N"
+  },
+  {
+   "text": "was",
+   "start": 36.164,
+   "end": 36.324,
+   "spk": "N"
+  },
+  {
+   "text": "EVERYWHERE.",
+   "start": 36.324,
+   "end": 36.89,
+   "spk": "N"
+  },
+  {
+   "text": "VIERNES",
+   "start": 37.09,
+   "end": 37.47,
+   "spk": "SONG"
+  },
+  {
+   "text": "DE PAPA",
+   "start": 37.47,
+   "end": 37.87,
+   "spk": "SONG"
+  },
+  {
+   "text": "FRITA",
+   "start": 37.87,
+   "end": 38.49,
+   "spk": "SONG"
+  },
+  {
+   "text": "PAPAS",
+   "start": 38.49,
+   "end": 38.73,
+   "spk": "SONG"
+  },
+  {
+   "text": "FRITAS",
+   "start": 38.73,
+   "end": 39.21,
+   "spk": "SONG"
+  },
+  {
+   "text": "BIEN",
+   "start": 39.21,
+   "end": 39.31,
+   "spk": "SONG"
+  },
+  {
+   "text": "SALADITAS",
+   "start": 39.31,
+   "end": 40.49,
+   "spk": "SONG"
+  },
+  {
+   "text": "\u2026",
+   "start": 40.99,
+   "end": 41.05,
+   "spk": "M"
+  },
+  {
+   "text": "Is",
+   "start": 41.05,
+   "end": 41.11,
+   "spk": "M"
+  },
+  {
+   "text": "the",
+   "start": 41.11,
+   "end": 41.21,
+   "spk": "M"
+  },
+  {
+   "text": "fry",
+   "start": 41.21,
+   "end": 41.37,
+   "spk": "M"
+  },
+  {
+   "text": "stand",
+   "start": 41.37,
+   "end": 41.59,
+   "spk": "M"
+  },
+  {
+   "text": "dancing?",
+   "start": 41.59,
+   "end": 42.266,
+   "spk": "M"
+  },
+  {
+   "text": "And",
+   "start": 43.366,
+   "end": 43.506,
+   "spk": "N"
+  },
+  {
+   "text": "then\u2026",
+   "start": 43.506,
+   "end": 43.786,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 43.786,
+   "end": 43.846,
+   "spk": "N"
+  },
+  {
+   "text": "WORST",
+   "start": 43.846,
+   "end": 44.066,
+   "spk": "N"
+  },
+  {
+   "text": "place",
+   "start": 44.066,
+   "end": 44.206,
+   "spk": "N"
+  },
+  {
+   "text": "of",
+   "start": 44.206,
+   "end": 44.366,
+   "spk": "N"
+  },
+  {
+   "text": "all.",
+   "start": 44.366,
+   "end": 44.786,
+   "spk": "N"
+  },
+  {
+   "text": "Her",
+   "start": 44.786,
+   "end": 44.866,
+   "spk": "N"
+  },
+  {
+   "text": "big",
+   "start": 44.866,
+   "end": 45.006,
+   "spk": "N"
+  },
+  {
+   "text": "speech.",
+   "start": 45.006,
+   "end": 45.524,
+   "spk": "N"
+  },
+  {
+   "text": "Citizens",
+   "start": 45.724,
+   "end": 46.084,
+   "spk": "B"
+  },
+  {
+   "text": "of",
+   "start": 46.084,
+   "end": 46.484,
+   "spk": "B"
+  },
+  {
+   "text": "Saltwick!",
+   "start": 46.484,
+   "end": 47.704,
+   "spk": "B"
+  },
+  {
+   "text": "Rules",
+   "start": 47.704,
+   "end": 48.344,
+   "spk": "B"
+  },
+  {
+   "text": "are",
+   "start": 48.344,
+   "end": 48.784,
+   "spk": "B"
+  },
+  {
+   "text": "RULES!",
+   "start": 48.784,
+   "end": 49.5,
+   "spk": "B"
+  },
+  {
+   "text": "VIERNES",
+   "start": 49.7,
+   "end": 50.08,
+   "spk": "SONG"
+  },
+  {
+   "text": "DE PAPA",
+   "start": 50.08,
+   "end": 50.48,
+   "spk": "SONG"
+  },
+  {
+   "text": "FRITA",
+   "start": 50.48,
+   "end": 51.1,
+   "spk": "SONG"
+  },
+  {
+   "text": "PAPAS",
+   "start": 51.1,
+   "end": 51.34,
+   "spk": "SONG"
+  },
+  {
+   "text": "FRITAS",
+   "start": 51.34,
+   "end": 51.82,
+   "spk": "SONG"
+  },
+  {
+   "text": "BIEN",
+   "start": 51.82,
+   "end": 51.92,
+   "spk": "SONG"
+  },
+  {
+   "text": "SALADITAS",
+   "start": 51.92,
+   "end": 53.3,
+   "spk": "SONG"
+  },
+  {
+   "text": "\u2026",
+   "start": 53.6,
+   "end": 53.66,
+   "spk": "C"
+  },
+  {
+   "text": "Mayor",
+   "start": 53.66,
+   "end": 54.06,
+   "spk": "C"
+  },
+  {
+   "text": "Bea?",
+   "start": 54.06,
+   "end": 54.589,
+   "spk": "C"
+  },
+  {
+   "text": "Who?",
+   "start": 54.989,
+   "end": 55.229,
+   "spk": "B"
+  },
+  {
+   "text": "Never",
+   "start": 55.229,
+   "end": 55.709,
+   "spk": "B"
+  },
+  {
+   "text": "heard",
+   "start": 55.709,
+   "end": 55.989,
+   "spk": "B"
+  },
+  {
+   "text": "of",
+   "start": 55.989,
+   "end": 56.149,
+   "spk": "B"
+  },
+  {
+   "text": "her.",
+   "start": 56.149,
+   "end": 56.482,
+   "spk": "B"
+  },
+  {
+   "text": "When",
+   "start": 58.782,
+   "end": 58.942,
+   "spk": "B"
+  },
+  {
+   "text": "I",
+   "start": 58.942,
+   "end": 59.082,
+   "spk": "B"
+  },
+  {
+   "text": "was",
+   "start": 59.082,
+   "end": 59.262,
+   "spk": "B"
+  },
+  {
+   "text": "your",
+   "start": 59.262,
+   "end": 59.422,
+   "spk": "B"
+  },
+  {
+   "text": "age,",
+   "start": 59.422,
+   "end": 60.582,
+   "spk": "B"
+  },
+  {
+   "text": "I",
+   "start": 60.582,
+   "end": 61.022,
+   "spk": "B"
+  },
+  {
+   "text": "danced",
+   "start": 61.022,
+   "end": 61.462,
+   "spk": "B"
+  },
+  {
+   "text": "at",
+   "start": 61.462,
+   "end": 61.742,
+   "spk": "B"
+  },
+  {
+   "text": "the",
+   "start": 61.742,
+   "end": 61.862,
+   "spk": "B"
+  },
+  {
+   "text": "school",
+   "start": 61.862,
+   "end": 62.082,
+   "spk": "B"
+  },
+  {
+   "text": "fair.",
+   "start": 62.082,
+   "end": 62.707,
+   "spk": "B"
+  },
+  {
+   "text": "Everyone",
+   "start": 64.307,
+   "end": 64.807,
+   "spk": "B"
+  },
+  {
+   "text": "laughed.",
+   "start": 64.807,
+   "end": 66.107,
+   "spk": "B"
+  },
+  {
+   "text": "So",
+   "start": 66.107,
+   "end": 66.447,
+   "spk": "B"
+  },
+  {
+   "text": "I",
+   "start": 66.447,
+   "end": 66.607,
+   "spk": "B"
+  },
+  {
+   "text": "made",
+   "start": 66.607,
+   "end": 66.827,
+   "spk": "B"
+  },
+  {
+   "text": "sure\u2026",
+   "start": 66.827,
+   "end": 68.107,
+   "spk": "B"
+  },
+  {
+   "text": "nobody",
+   "start": 68.107,
+   "end": 68.607,
+   "spk": "B"
+  },
+  {
+   "text": "would",
+   "start": 68.607,
+   "end": 69.007,
+   "spk": "B"
+  },
+  {
+   "text": "ever",
+   "start": 69.007,
+   "end": 69.267,
+   "spk": "B"
+  },
+  {
+   "text": "laugh",
+   "start": 69.267,
+   "end": 69.627,
+   "spk": "B"
+  },
+  {
+   "text": "again.",
+   "start": 69.627,
+   "end": 70.23,
+   "spk": "B"
+  },
+  {
+   "text": "They",
+   "start": 72.03,
+   "end": 72.13,
+   "spk": "M"
+  },
+  {
+   "text": "didn't",
+   "start": 72.13,
+   "end": 72.31,
+   "spk": "M"
+  },
+  {
+   "text": "laugh",
+   "start": 72.31,
+   "end": 72.49,
+   "spk": "M"
+  },
+  {
+   "text": "at",
+   "start": 72.49,
+   "end": 72.67,
+   "spk": "M"
+  },
+  {
+   "text": "you.",
+   "start": 72.67,
+   "end": 72.87,
+   "spk": "M"
+  },
+  {
+   "text": "You",
+   "start": 72.87,
+   "end": 72.95,
+   "spk": "M"
+  },
+  {
+   "text": "were",
+   "start": 72.95,
+   "end": 73.05,
+   "spk": "M"
+  },
+  {
+   "text": "just\u2026",
+   "start": 73.05,
+   "end": 73.23,
+   "spk": "M"
+  },
+  {
+   "text": "too",
+   "start": 73.23,
+   "end": 73.61,
+   "spk": "M"
+  },
+  {
+   "text": "GOOD",
+   "start": 73.61,
+   "end": 73.77,
+   "spk": "M"
+  },
+  {
+   "text": "for",
+   "start": 73.77,
+   "end": 73.95,
+   "spk": "M"
+  },
+  {
+   "text": "them.",
+   "start": 73.95,
+   "end": 74.505,
+   "spk": "M"
+  },
+  {
+   "text": "And",
+   "start": 75.105,
+   "end": 75.305,
+   "spk": "R"
+  },
+  {
+   "text": "I",
+   "start": 75.305,
+   "end": 75.525,
+   "spk": "R"
+  },
+  {
+   "text": "still",
+   "start": 75.525,
+   "end": 75.925,
+   "spk": "R"
+  },
+  {
+   "text": "have",
+   "start": 75.925,
+   "end": 76.345,
+   "spk": "R"
+  },
+  {
+   "text": "THIS.",
+   "start": 76.345,
+   "end": 77.106,
+   "spk": "R"
+  },
+  {
+   "text": "Fry",
+   "start": 80.63,
+   "end": 80.85,
+   "spk": "N"
+  },
+  {
+   "text": "Friday.",
+   "start": 80.85,
+   "end": 81.49,
+   "spk": "N"
+  },
+  {
+   "text": "One",
+   "start": 81.49,
+   "end": 81.63,
+   "spk": "N"
+  },
+  {
+   "text": "dance",
+   "start": 81.63,
+   "end": 81.85,
+   "spk": "N"
+  },
+  {
+   "text": "battle.",
+   "start": 81.85,
+   "end": 82.305,
+   "spk": "N"
+  },
+  {
+   "text": "VIERNES",
+   "start": 82.505,
+   "end": 82.885,
+   "spk": "SONG"
+  },
+  {
+   "text": "DE PAPA",
+   "start": 82.885,
+   "end": 83.285,
+   "spk": "SONG"
+  },
+  {
+   "text": "FRITA",
+   "start": 83.285,
+   "end": 83.905,
+   "spk": "SONG"
+  },
+  {
+   "text": "PAPAS",
+   "start": 83.905,
+   "end": 84.145,
+   "spk": "SONG"
+  },
+  {
+   "text": "FRITAS",
+   "start": 84.145,
+   "end": 84.625,
+   "spk": "SONG"
+  },
+  {
+   "text": "BIEN",
+   "start": 84.625,
+   "end": 84.725,
+   "spk": "SONG"
+  },
+  {
+   "text": "SALADITAS",
+   "start": 84.725,
+   "end": 86.345,
+   "spk": "SONG"
+  },
+  {
+   "text": "PAPAS",
+   "start": 86.345,
+   "end": 86.785,
+   "spk": "SONG"
+  },
+  {
+   "text": "FRITAS",
+   "start": 86.785,
+   "end": 87.345,
+   "spk": "SONG"
+  },
+  {
+   "text": "PAPAS",
+   "start": 87.345,
+   "end": 87.805,
+   "spk": "SONG"
+  },
+  {
+   "text": "FRITAS",
+   "start": 87.805,
+   "end": 88.225,
+   "spk": "SONG"
+  },
+  {
+   "text": "UNA",
+   "start": 88.225,
+   "end": 88.665,
+   "spk": "SONG"
+  },
+  {
+   "text": "DOS",
+   "start": 88.665,
+   "end": 88.905,
+   "spk": "SONG"
+  },
+  {
+   "text": "TRES!",
+   "start": 88.905,
+   "end": 89.165,
+   "spk": "SONG"
+  },
+  {
+   "text": "PAPAS FRITAS",
+   "start": 89.165,
+   "end": 89.655,
+   "spk": "SONG"
+  },
+  {
+   "text": "Milo",
+   "start": 89.905,
+   "end": 90.245,
+   "spk": "N"
+  },
+  {
+   "text": "LOST.",
+   "start": 90.245,
+   "end": 90.645,
+   "spk": "N"
+  },
+  {
+   "text": "Badly.",
+   "start": 90.645,
+   "end": 91.112,
+   "spk": "N"
+  },
+  {
+   "text": "Fry",
+   "start": 92.912,
+   "end": 93.172,
+   "spk": "B"
+  },
+  {
+   "text": "Friday",
+   "start": 93.172,
+   "end": 93.552,
+   "spk": "B"
+  },
+  {
+   "text": "is",
+   "start": 93.552,
+   "end": 93.852,
+   "spk": "B"
+  },
+  {
+   "text": "BACK!",
+   "start": 93.852,
+   "end": 94.338,
+   "spk": "B"
+  },
+  {
+   "text": "VIERNES",
+   "start": 94.438,
+   "end": 94.818,
+   "spk": "SONG"
+  },
+  {
+   "text": "DE PAPA",
+   "start": 94.818,
+   "end": 95.218,
+   "spk": "SONG"
+  },
+  {
+   "text": "FRITA",
+   "start": 95.218,
+   "end": 95.838,
+   "spk": "SONG"
+  },
+  {
+   "text": "PAPAS",
+   "start": 95.838,
+   "end": 96.078,
+   "spk": "SONG"
+  },
+  {
+   "text": "FRITAS",
+   "start": 96.078,
+   "end": 96.558,
+   "spk": "SONG"
+  },
+  {
+   "text": "BIEN",
+   "start": 96.558,
+   "end": 96.658,
+   "spk": "SONG"
+  },
+  {
+   "text": "SALADITAS",
+   "start": 96.658,
+   "end": 98.278,
+   "spk": "SONG"
+  },
+  {
+   "text": "PAPAS",
+   "start": 98.278,
+   "end": 98.718,
+   "spk": "SONG"
+  },
+  {
+   "text": "FRITAS",
+   "start": 98.718,
+   "end": 99.278,
+   "spk": "SONG"
+  },
+  {
+   "text": "PAPAS",
+   "start": 99.278,
+   "end": 99.738,
+   "spk": "SONG"
+  },
+  {
+   "text": "FRITAS",
+   "start": 99.738,
+   "end": 100.158,
+   "spk": "SONG"
+  },
+  {
+   "text": "UNA",
+   "start": 100.158,
+   "end": 100.598,
+   "spk": "SONG"
+  },
+  {
+   "text": "DOS",
+   "start": 100.598,
+   "end": 100.838,
+   "spk": "SONG"
+  },
+  {
+   "text": "TRES!",
+   "start": 100.838,
+   "end": 101.098,
+   "spk": "SONG"
+  },
+  {
+   "text": "PAPAS FRITAS",
+   "start": 101.098,
+   "end": 101.588,
+   "spk": "SONG"
+  },
+  {
+   "text": "Who",
+   "start": 102.038,
+   "end": 102.198,
+   "spk": "N"
+  },
+  {
+   "text": "is",
+   "start": 102.198,
+   "end": 102.378,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 102.378,
+   "end": 102.498,
+   "spk": "N"
+  },
+  {
+   "text": "secret",
+   "start": 102.498,
+   "end": 102.758,
+   "spk": "N"
+  },
+  {
+   "text": "dancer",
+   "start": 102.758,
+   "end": 103.098,
+   "spk": "N"
+  },
+  {
+   "text": "in",
+   "start": 103.098,
+   "end": 103.278,
+   "spk": "N"
+  },
+  {
+   "text": "YOUR",
+   "start": 103.278,
+   "end": 103.338,
+   "spk": "N"
+  },
+  {
+   "text": "family?",
+   "start": 103.338,
+   "end": 103.833,
+   "spk": "N"
+  }
+ ],
+ "vo": {
+  "hook": {
+   "file": "audio/hook.wav",
+   "start": 0.05,
+   "dur": 1.795,
+   "spk": "N",
+   "scene": 1,
+   "text": "In Saltwick, you can NEVER dance to this song."
+  },
+  "song1": {
+   "file": null,
+   "start": 1.995,
+   "dur": 3.8,
+   "spk": "SONG",
+   "scene": 1,
+   "text": "\u266a",
+   "full": 7.2
+  },
+  "hook2": {
+   "file": "audio/hook2.wav",
+   "start": 5.995,
+   "dur": 2.082,
+   "spk": "N",
+   "scene": 1,
+   "text": "So who is dancing to it... at 3 AM?"
+  },
+  "ban": {
+   "file": "audio/ban.wav",
+   "start": 8.877,
+   "dur": 3.407,
+   "spk": "B",
+   "scene": 2,
+   "text": "Dancing is NOT allowed. Not even a little."
+  },
+  "s2": {
+   "file": null,
+   "start": 12.585,
+   "dur": 1.6,
+   "spk": "SONG",
+   "scene": 2,
+   "text": "\u266a",
+   "full": 7.2
+  },
+  "fine": {
+   "file": "audio/fine.wav",
+   "start": 14.485,
+   "dur": 1.061,
+   "spk": "B",
+   "scene": 2,
+   "text": "That's a FINE."
+  },
+  "hates": {
+   "file": "audio/hates.wav",
+   "start": 15.846,
+   "dur": 1.192,
+   "spk": "N",
+   "scene": 2,
+   "text": "Mayor Bea HATES this song."
+  },
+  "trash": {
+   "file": "audio/trash.wav",
+   "start": 17.738,
+   "dur": 1.72,
+   "spk": "N",
+   "scene": 3,
+   "text": "But that night, Milo took out the trash."
+  },
+  "song3": {
+   "file": null,
+   "start": 19.658,
+   "dur": 4.0,
+   "spk": "SONG",
+   "scene": 3,
+   "text": "\u266a",
+   "full": 7.2
+  },
+  "mayor": {
+   "file": "audio/mayor.wav",
+   "start": 24.158,
+   "dur": 0.729,
+   "spk": "M",
+   "scene": 3,
+   "text": "...Mayor Bea?"
+  },
+  "nothing": {
+   "file": "audio/nothing.wav",
+   "start": 25.587,
+   "dur": 1.157,
+   "spk": "B",
+   "scene": 3,
+   "text": "...You saw NOTHING."
+  },
+  "next": {
+   "file": "audio/next.wav",
+   "start": 27.944,
+   "dur": 0.815,
+   "spk": "N",
+   "scene": 4,
+   "text": "The next day..."
+  },
+  "free": {
+   "file": "audio/free.wav",
+   "start": 28.958,
+   "dur": 1.804,
+   "spk": "B",
+   "scene": 4,
+   "text": "Free fries. FOREVER."
+  },
+  "think": {
+   "file": "audio/think.wav",
+   "start": 31.562,
+   "dur": 0.976,
+   "spk": "M",
+   "scene": 4,
+   "text": "...I'll think about it."
+  },
+  "everywhere": {
+   "file": "audio/everywhere.wav",
+   "start": 34.944,
+   "dur": 1.946,
+   "spk": "N",
+   "scene": 5,
+   "text": "Then it got WORSE. The song was EVERYWHERE."
+  },
+  "s5": {
+   "file": null,
+   "start": 37.09,
+   "dur": 3.4,
+   "spk": "SONG",
+   "scene": 5,
+   "text": "\u266a",
+   "full": 7.2
+  },
+  "stand": {
+   "file": "audio/stand.wav",
+   "start": 40.99,
+   "dur": 1.276,
+   "spk": "M",
+   "scene": 5,
+   "text": "...Is the fry stand dancing?"
+  },
+  "worst": {
+   "file": "audio/worst.wav",
+   "start": 43.366,
+   "dur": 2.158,
+   "spk": "N",
+   "scene": 6,
+   "text": "And then... the WORST place of all. Her big speech."
+  },
+  "speech": {
+   "file": "audio/speech.wav",
+   "start": 45.724,
+   "dur": 3.776,
+   "spk": "B",
+   "scene": 6,
+   "text": "Citizens of Saltwick! Rules are RULES!"
+  },
+  "song6": {
+   "file": null,
+   "start": 49.7,
+   "dur": 3.6,
+   "spk": "SONG",
+   "scene": 6,
+   "text": "\u266a",
+   "full": 7.2
+  },
+  "isthat": {
+   "file": "audio/isthat.wav",
+   "start": 53.6,
+   "dur": 0.989,
+   "spk": "C",
+   "scene": 6,
+   "text": "...Mayor Bea?"
+  },
+  "who": {
+   "file": "audio/who.wav",
+   "start": 54.989,
+   "dur": 1.493,
+   "spk": "B",
+   "scene": 6,
+   "text": "Who? Never heard of her."
+  },
+  "when": {
+   "file": "audio/when.wav",
+   "start": 58.782,
+   "dur": 3.925,
+   "spk": "B",
+   "scene": 7,
+   "text": "When I was your age, I danced at the school fair."
+  },
+  "laughed": {
+   "file": "audio/laughed.wav",
+   "start": 64.307,
+   "dur": 5.923,
+   "spk": "B",
+   "scene": 7,
+   "text": "Everyone laughed. So I made sure... nobody would ever laugh again."
+  },
+  "good": {
+   "file": "audio/good.wav",
+   "start": 72.03,
+   "dur": 2.475,
+   "spk": "M",
+   "scene": 8,
+   "text": "They didn't laugh at you. You were just... too GOOD for them."
+  },
+  "radio": {
+   "file": "audio/radio.wav",
+   "start": 75.105,
+   "dur": 2.001,
+   "spk": "R",
+   "scene": 8,
+   "text": "And I still have THIS."
+  },
+  "battle": {
+   "file": "audio/battle.wav",
+   "start": 80.63,
+   "dur": 1.675,
+   "spk": "N",
+   "scene": 9,
+   "text": "Fry Friday. One dance battle."
+  },
+  "song9": {
+   "file": null,
+   "start": 82.505,
+   "dur": 7.2,
+   "spk": "SONG",
+   "scene": 9,
+   "text": "\u266a",
+   "full": 7.2
+  },
+  "lost": {
+   "file": "audio/lost.wav",
+   "start": 89.905,
+   "dur": 1.207,
+   "spk": "N",
+   "scene": 9,
+   "text": "Milo LOST. Badly."
+  },
+  "back": {
+   "file": "audio/back.wav",
+   "start": 92.912,
+   "dur": 1.426,
+   "spk": "B",
+   "scene": 10,
+   "text": "Fry Friday is BACK!"
+  },
+  "song10": {
+   "file": null,
+   "start": 94.438,
+   "dur": 7.2,
+   "spk": "SONG",
+   "scene": 10,
+   "text": "\u266a",
+   "full": 7.2
+  },
+  "q": {
+   "file": "audio/q.wav",
+   "start": 102.038,
+   "dur": 1.795,
+   "spk": "N",
+   "scene": 10,
+   "text": "Who is the secret dancer in YOUR family?"
+  }
+ },
+ "duration": 106.234
+}
