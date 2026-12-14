@@ -15,10 +15,10 @@ vs = lambda k: VO[k]["start"]; ve = lambda k: VO[k]["start"] + VO[k]["dur"]; s =
 # ---------------- story + shot times ----------------
 ST = {}
 ST["DANCE1"] = vs("song1"); ST["HUM2"] = vs("s2"); ST["TAP2"] = vs("s2") + 0.3; ST["FINE2"] = vs("fine") - 0.15
-ST["LID3"] = vs("trash") + 1.2; ST["SONG3"] = vs("song3"); ST["FREEZE3"] = ve("song3")
+ST["LID3"] = ve("trash") - 0.3; ST["SONG3"] = vs("song3"); ST["FREEZE3"] = ve("song3")
 ST["PILE4"] = vs("free") - 0.45
-ST["VAN5"] = vs("s5"); ST["HIDE5"] = vs("s5") + 0.8; ST["STAND5"] = vs("s5") + 1.5
-ST["HUM6"] = vs("song6"); ST["DISG6"] = vs("song6") + 0.9
+ST["VAN5"] = vs("s5"); ST["HIDE5"] = vs("s5") + 1.2; ST["STAND5"] = vs("s5") + 1.9
+ST["HUM6"] = vs("song6"); ST["DISG6"] = vs("song6") + 2.3
 ST["FLASH7"] = ve("when") + 0.15; ST["FLASHEND7"] = vs("laughed") + 1.5
 ST["RADIO8"] = vs("radio") - 0.5
 ST["MILO9"] = vs("song9"); ST["BEA9"] = vs("song9") + 2.9; ST["WIN9"] = ve("song9") - 0.2
@@ -67,7 +67,7 @@ mix += music_track("pixabay_leberch_dreaming_of_sun_piano_614717", D, offset=4.0
 add(load("squeak"), ST["DANCE1"] + 1.2, 0.2); add(variant(load("squeak"), 2), ST["DANCE1"] + 2.6, 0.2)
 add(load("ding"), ST["FINE2"], 0.4); add(load("whistle"), ST["FINE2"] - 0.5, 0.35)
 add(load("trashlid"), ST["LID3"], 0.4); add(load("squeak"), ST["SONG3"] + 1.5, 0.25); add(load("scratch"), ST["FREEZE3"], 0.35)
-add(load("thud"), ST["PILE4"], 0.45); add(load("crunch"), vs("think") - 0.5, 0.3)
+add(load("thud"), ST["PILE4"], 0.45); add(load("crunch"), ve("deal") + 0.2, 0.3)
 add(load("whoosh"), ST["HIDE5"], 0.35); add(load("thud"), ST["HIDE5"] + 0.3, 0.3); add(load("boing"), ST["STAND5"], 0.2)
 add(load("crowdgasp"), vs("isthat") - 0.3, 0.35); add(load("whoosh"), ST["DISG6"], 0.3); add(load("crowdlaugh"), ve("who") + 0.2, 0.3)
 add(load("kidslaugh"), ST["FLASH7"] + 0.5, 0.35); add(load("crowdlaugh"), ST["FLASH7"] + 0.6, 0.25)
