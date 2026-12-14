@@ -199,7 +199,7 @@ window.renderAt = function (t) {
       const on = t > ST.DANCE1 - 0.1 && t < ve('song1') + 0.3; act(beaRobe, 'beam', on ? PRO(t, 0) : mix(MOON(t), { armLz: -0.3, armRz: 0.3 }), 0.6);
       if (t < 1.5) C = K(v3(-1.0, 1.6, -5.4), v3(-1.4, 1.5, -11.0), 46);
       else if (t < ST.DANCE1 + 2.0) C = K(v3(0.2, 3.6, -4.2), v3(-1.4, 1.2, -11.4), 52);
-      else if (t < vs('hook2') - 0.05) C = K(v3(-0.4, 0.5, -8.4), v3(dx, 0.6, -11.2), 44);
+      else if (t < vs('hook2') - 0.05) C = K(v3(-0.6, 1.1, -6.2), v3(dx, 1.1, -11.2), 50);
       else C = K(v3(-1.2 + Math.sin(t) * 0.3, 2.0, -6.8 + (t - vs('hook2')) * 0.35), v3(-1.4, 1.6, -11.2), 46);
       STICK('ban1', '🚫 BANNED SONG', 0.3, { size: 64, color: '#ff4a3a', dur: 1.8, y: 330, rot: 0 }); STICK('am', '🌙 3:00 AM', ST.DANCE1 + 0.3, { size: 64, color: '#bfe2ff', dur: 1.6, y: 330, rot: 0 });
       if (t > vs('hook2') + 0.5) STICK('who1', '❓ WHO?!', vs('hook2') + 0.6, { size: 92, color: '#ffd24a', dur: 1.6 });
@@ -227,7 +227,7 @@ window.renderAt = function (t) {
       if (t < ST.SONG3 + 0.6) C = K(v3(-6.2, 1.7, -9.6), v3(-7.6, 1.1, -13.2), 44);
       else if (t < ST.FREEZE3 - 0.05) { C = K(v3(-8.4, 2.5, -11.4), v3(bx, 1.4, -11.2), 44); STICK('mw', '🕺 MOONWALK?!', ST.SONG3 + 1.6, { size: 70, color: '#ffd24a', dur: 1.6 }); }
       else if (t < vs('mayor') - 0.1) { C = K(v3(bx - 3.0, 1.6, -10.4), v3(bx, 1.7, -11.2), 40); STICK('frz', '⏸️', ST.FREEZE3 + 0.1, { size: 120, dur: 1.0, x: 760, y: 420 }); }
-      else if (t < vs('nothing') - 0.1) C = cuCam(milo, { dir: 0, d: 4.4, ly: -0.5 });
+      else if (t < vs('nothing') - 0.1) C = cuCam(milo, { dir: -0.5, d: 4.4, ly: -0.5 });
       else C = cuCam(beaRobe, { dir: 0, d: 4.4, ly: -0.3, h: 0.1 });
       break; }
     case 4: { // the bribe: a mountain of fries → "Free fries. FOREVER." → deadpan "…I'll think about it."

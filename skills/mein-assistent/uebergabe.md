@@ -355,3 +355,9 @@
 - 103 s, 3097 Frames in 68 min. QA: −14,2 LUFS, True Peak −2,5 dB (kein Limiter nötig). 27 fast schwarze Frames = gewollte Abblenden (Nacht → Veranda, dunkle Küche vor dem Kühlschrank). film_gate wieder OOM gekillt.
 - Cover: cover_shot.mjs (Klassenzimmer-Tisch-Tanz) + thumbnail_free "HE DANCED ONCE…" / "NOW HE CAN'T STOP 🕺" (bottomSize 96, bottomTop 1560 – sonst abgeschnitten).
 - Video + Cover nur im Chat geschickt (Lied nicht im Repo / nicht auf Branch videos).
+
+## 2026-12-14 – fries3 "The Mayor Who Banned the Song… Secretly Dances to It" fertig
+- 3. Saltwick-Story, gleicher Sound: Bürgermeisterin Bea verbietet das Lied, Milo erwischt sie um 3 Uhr beim Moonwalk im Bademantel; Verkleidung mit Schnurrbart, Rückblende Schulfest (Sepia), Tanzbattle "Milo LOST. Badly.", Fry Friday is BACK.
+- 106 s, 3188 Frames in 57 min. −14,1 LUFS, True Peak −2,1 dB. 31 fast schwarze Frames = gewollte Abblenden an Szenenwechseln.
+- 1-fps-Kontrolle fand 2 Fehler: Szene 1 Kamera zu tief/nah (nur Beine) und Milos Nahaufnahme in Szene 3 mit weißem Pfosten/Schild davor (dir 0 → −0.5). Nur 3–7 s und 22,5–26,5 s per RANGE neu gerendert + neu kodiert.
+- Video + Cover nur im Chat (Lied nicht im Repo).
