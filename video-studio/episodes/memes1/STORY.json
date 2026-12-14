@@ -1,0 +1,186 @@
+{
+ "genre": [
+  "comedy"
+ ],
+ "feeling": "silly underdog joy: the one boring kid in a town of memes becomes the biggest meme of all",
+ "rule": "In Lolbury everyone is a meme, and your meme appears above your head on your 13th birthday.",
+ "premise": "Benny is the only person in Lolbury without a meme. He has five days before the Meme Parade to become one.",
+ "retell": "I'm Benny, the only kid in Lolbury without a meme. I studied the town's best memes and copied three of them, and every try failed. Alone at the fry truck on parade day, the fry song played, I danced, and I became the Papa Frita meme the whole town copies.",
+ "game": "Benny copies a famous meme to get one of his own, and every copy goes more wrong than the last.",
+ "hero": {
+  "name": "Benny",
+  "want": "to get his own meme before the Meme Parade on Friday",
+  "wound": "everyone calls me Default because nothing appeared on my birthday"
+ },
+ "bond": "Lena at the fry truck is the only one who smiles at Benny; she waves at him in the birthday scene.",
+ "names": [
+  "Benny",
+  "Fred",
+  "Mister Gains",
+  "Nina",
+  "Rex",
+  "Granny Mae",
+  "Kai",
+  "Zed",
+  "Lena"
+ ],
+ "rule_shown": 1,
+ "ending_image": "The whole town dances Benny's papa frita dance in the street while Fred's cafe is still on fire behind them.",
+ "plants": [
+  {
+   "what": "Fred's cafe is always on fire and he says it's fine",
+   "beat": 1,
+   "payoff_beat": 8
+  },
+  {
+   "what": "Lena's radio stands on the fry truck counter",
+   "beat": 6,
+   "payoff_beat": 7
+  }
+ ],
+ "beats": [
+  {
+   "t": 0,
+   "dur": 7,
+   "act": 1,
+   "role": "hook",
+   "link": "hook",
+   "tension": 7,
+   "voice_s": 3,
+   "silent_s": 2,
+   "what": "Fast meme montage in Lolbury. N: In Lolbury, EVERYONE is a meme. Well... everyone except Benny. And on Friday, only memes can join the Meme Parade.",
+   "question": "Will Benny get a meme by Friday?",
+   "answered_in": 7,
+   "also": [
+    "stakes"
+   ]
+  },
+  {
+   "t": 7,
+   "dur": 10,
+   "act": 1,
+   "role": "inciting",
+   "link": "but",
+   "tension": 6,
+   "voice_s": 11,
+   "silent_s": 4,
+   "what": "Benny blows out 13 candles, waits... 404 MEME NOT FOUND. Kids call him Default.",
+   "question": "How will Benny get a meme?",
+   "answered_in": 1
+  },
+  {
+   "t": 17,
+   "dur": 32,
+   "act": 2,
+   "role": "game",
+   "link": "therefore",
+   "tension": 4,
+   "voice_s": 22,
+   "silent_s": 8,
+   "what": "So Benny studies the best memes: Fred sips coffee in his burning cafe (this is fine), Mister Gains and the green arrow (stonks), Nina the NPC streamer, Rex's sigma slow-mo walk, Granny Mae's side eye, Kai mewing, Zed's galaxy brain.",
+   "question": "Which meme will Benny copy?",
+   "answered_in": 3
+  },
+  {
+   "t": 49,
+   "dur": 9,
+   "act": 2,
+   "role": "heighten",
+   "link": "therefore",
+   "tension": 6,
+   "voice_s": 3,
+   "silent_s": 6,
+   "what": "Day one: Benny copies this is fine in Fred's cafe; his toast catches fire, he panics, Fred calmly sprays him with foam. N: It was NOT fine.",
+   "question": "Will the next try work?",
+   "answered_in": 4
+  },
+  {
+   "t": 58,
+   "dur": 8,
+   "act": 2,
+   "role": "heighten",
+   "link": "but",
+   "tension": 7,
+   "voice_s": 2,
+   "silent_s": 5,
+   "what": "Day two: Benny holds up a paper STONKS arrow; it flops down. Mister Gains: NOT STONKS. N: His arrow went... down.",
+   "question": "Will the third try work?",
+   "answered_in": 5
+  },
+  {
+   "t": 66,
+   "dur": 11,
+   "act": 2,
+   "role": "heighten",
+   "also": [
+    "escalation"
+   ],
+   "link": "but",
+   "tension": 8,
+   "voice_s": 3,
+   "silent_s": 6,
+   "what": "Day three: Benny does the sigma walk in slow motion with sunglasses and walks into a lamp post. Granny Mae's side eye. N: Granny Mae saw EVERYTHING.",
+   "question": "Is it over for Benny?",
+   "answered_in": 6
+  },
+  {
+   "t": 77,
+   "dur": 12,
+   "act": 2,
+   "role": "rest",
+   "also": [
+    "bond",
+    "valley"
+   ],
+   "link": "therefore",
+   "tension": 3,
+   "voice_s": 8,
+   "silent_s": 4,
+   "what": "Friday: the parade marches past. Benny sits alone at the fry truck. Lena gives him free fries and turns on her radio.",
+   "question": "What will the radio play?",
+   "answered_in": 7
+  },
+  {
+   "t": 89,
+   "dur": 10,
+   "act": 3,
+   "role": "twist",
+   "link": "but",
+   "tension": 9,
+   "voice_s": 2,
+   "silent_s": 8,
+   "what": "The fry song plays. Benny's foot taps, then he dances with the fries. Phones come up, his meme tag loads: PAPA FRITA. N: Benny's meme had finally LOADED.",
+   "question": "What will the town do?",
+   "answered_in": 8
+  },
+  {
+   "t": 99,
+   "dur": 13,
+   "act": 3,
+   "role": "climax",
+   "also": [
+    "topper"
+   ],
+   "link": "therefore",
+   "tension": 9,
+   "voice_s": 5,
+   "silent_s": 8,
+   "what": "Every meme drops its meme and copies Benny's dance: Fred puts down the coffee, the stonks arrow becomes a fry, Nina dances. N: Even Fred danced. His cafe is still on fire.",
+   "question": "Which meme are you?",
+   "answered_in": 9
+  },
+  {
+   "t": 112,
+   "dur": 6,
+   "act": 3,
+   "role": "ending",
+   "link": "therefore",
+   "tension": 5,
+   "voice_s": 2,
+   "silent_s": 4,
+   "what": "Wide shot, the whole street dances. N: If YOU were a meme... which one would you be?",
+   "question": "Which meme would you be?",
+   "answered_in": null
+  }
+ ]
+}

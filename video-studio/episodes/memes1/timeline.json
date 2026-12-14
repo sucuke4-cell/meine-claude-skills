@@ -1,0 +1,1817 @@
+{
+ "scenes": [
+  {
+   "id": 1,
+   "start": 0.0,
+   "end": 7.131
+  },
+  {
+   "id": 2,
+   "start": 7.131,
+   "end": 17.131
+  },
+  {
+   "id": 3,
+   "start": 17.131,
+   "end": 49.302
+  },
+  {
+   "id": 4,
+   "start": 49.302,
+   "end": 58.302
+  },
+  {
+   "id": 5,
+   "start": 58.302,
+   "end": 66.302
+  },
+  {
+   "id": 6,
+   "start": 66.302,
+   "end": 76.532
+  },
+  {
+   "id": 7,
+   "start": 76.532,
+   "end": 88.532
+  },
+  {
+   "id": 8,
+   "start": 88.532,
+   "end": 98.612
+  },
+  {
+   "id": 9,
+   "start": 98.612,
+   "end": 112.144
+  },
+  {
+   "id": 10,
+   "start": 112.144,
+   "end": 118.144
+  }
+ ],
+ "captions": [
+  {
+   "text": "In",
+   "start": 0.05,
+   "end": 0.215,
+   "spk": "N"
+  },
+  {
+   "text": "Lolbury,",
+   "start": 0.215,
+   "end": 0.628,
+   "spk": "N"
+  },
+  {
+   "text": "EVERYONE",
+   "start": 0.628,
+   "end": 1.041,
+   "spk": "N"
+  },
+  {
+   "text": "is",
+   "start": 1.041,
+   "end": 1.206,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 1.206,
+   "end": 1.33,
+   "spk": "N"
+  },
+  {
+   "text": "meme.",
+   "start": 1.33,
+   "end": 1.619,
+   "spk": "N"
+  },
+  {
+   "text": "Everyone\u2026",
+   "start": 2.319,
+   "end": 2.865,
+   "spk": "N"
+  },
+  {
+   "text": "except",
+   "start": 2.865,
+   "end": 3.263,
+   "spk": "N"
+  },
+  {
+   "text": "me.",
+   "start": 3.263,
+   "end": 3.511,
+   "spk": "N"
+  },
+  {
+   "text": "And",
+   "start": 4.011,
+   "end": 4.214,
+   "spk": "N"
+  },
+  {
+   "text": "on",
+   "start": 4.214,
+   "end": 4.377,
+   "spk": "N"
+  },
+  {
+   "text": "Friday,",
+   "start": 4.377,
+   "end": 4.742,
+   "spk": "N"
+  },
+  {
+   "text": "only",
+   "start": 4.742,
+   "end": 4.986,
+   "spk": "N"
+  },
+  {
+   "text": "memes",
+   "start": 4.986,
+   "end": 5.271,
+   "spk": "N"
+  },
+  {
+   "text": "can",
+   "start": 5.271,
+   "end": 5.474,
+   "spk": "N"
+  },
+  {
+   "text": "join",
+   "start": 5.474,
+   "end": 5.718,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 5.718,
+   "end": 5.921,
+   "spk": "N"
+  },
+  {
+   "text": "Meme",
+   "start": 5.921,
+   "end": 6.165,
+   "spk": "N"
+  },
+  {
+   "text": "Parade.",
+   "start": 6.165,
+   "end": 6.531,
+   "spk": "N"
+  },
+  {
+   "text": "Your",
+   "start": 7.431,
+   "end": 7.662,
+   "spk": "N"
+  },
+  {
+   "text": "meme",
+   "start": 7.662,
+   "end": 7.893,
+   "spk": "N"
+  },
+  {
+   "text": "appears",
+   "start": 7.893,
+   "end": 8.241,
+   "spk": "N"
+  },
+  {
+   "text": "on",
+   "start": 8.241,
+   "end": 8.395,
+   "spk": "N"
+  },
+  {
+   "text": "your",
+   "start": 8.395,
+   "end": 8.626,
+   "spk": "N"
+  },
+  {
+   "text": "thirteenth",
+   "start": 8.626,
+   "end": 9.089,
+   "spk": "N"
+  },
+  {
+   "text": "birthday.",
+   "start": 9.089,
+   "end": 9.514,
+   "spk": "N"
+  },
+  {
+   "text": "I",
+   "start": 9.514,
+   "end": 9.629,
+   "spk": "N"
+  },
+  {
+   "text": "turned",
+   "start": 9.629,
+   "end": 9.938,
+   "spk": "N"
+  },
+  {
+   "text": "thirteen",
+   "start": 9.938,
+   "end": 10.324,
+   "spk": "N"
+  },
+  {
+   "text": "last",
+   "start": 10.324,
+   "end": 10.555,
+   "spk": "N"
+  },
+  {
+   "text": "week.",
+   "start": 10.555,
+   "end": 10.825,
+   "spk": "N"
+  },
+  {
+   "text": "Nothing.",
+   "start": 12.925,
+   "end": 13.529,
+   "spk": "N"
+  },
+  {
+   "text": "Now",
+   "start": 14.129,
+   "end": 14.367,
+   "spk": "N"
+  },
+  {
+   "text": "everyone",
+   "start": 14.367,
+   "end": 14.844,
+   "spk": "N"
+  },
+  {
+   "text": "calls",
+   "start": 14.844,
+   "end": 15.178,
+   "spk": "N"
+  },
+  {
+   "text": "me\u2026",
+   "start": 15.178,
+   "end": 15.417,
+   "spk": "N"
+  },
+  {
+   "text": "Default.",
+   "start": 15.417,
+   "end": 15.894,
+   "spk": "N"
+  },
+  {
+   "text": "So",
+   "start": 17.431,
+   "end": 17.582,
+   "spk": "N"
+  },
+  {
+   "text": "I",
+   "start": 17.582,
+   "end": 17.696,
+   "spk": "N"
+  },
+  {
+   "text": "studied",
+   "start": 17.696,
+   "end": 18.037,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 18.037,
+   "end": 18.226,
+   "spk": "N"
+  },
+  {
+   "text": "best",
+   "start": 18.226,
+   "end": 18.454,
+   "spk": "N"
+  },
+  {
+   "text": "memes",
+   "start": 18.454,
+   "end": 18.719,
+   "spk": "N"
+  },
+  {
+   "text": "in",
+   "start": 18.719,
+   "end": 18.87,
+   "spk": "N"
+  },
+  {
+   "text": "town.",
+   "start": 18.87,
+   "end": 19.135,
+   "spk": "N"
+  },
+  {
+   "text": "Fred's",
+   "start": 19.485,
+   "end": 19.793,
+   "spk": "N"
+  },
+  {
+   "text": "cafe",
+   "start": 19.793,
+   "end": 20.023,
+   "spk": "N"
+  },
+  {
+   "text": "has",
+   "start": 20.023,
+   "end": 20.216,
+   "spk": "N"
+  },
+  {
+   "text": "been",
+   "start": 20.216,
+   "end": 20.446,
+   "spk": "N"
+  },
+  {
+   "text": "on",
+   "start": 20.446,
+   "end": 20.6,
+   "spk": "N"
+  },
+  {
+   "text": "fire",
+   "start": 20.6,
+   "end": 20.831,
+   "spk": "N"
+  },
+  {
+   "text": "for",
+   "start": 20.831,
+   "end": 21.023,
+   "spk": "N"
+  },
+  {
+   "text": "six",
+   "start": 21.023,
+   "end": 21.215,
+   "spk": "N"
+  },
+  {
+   "text": "years.",
+   "start": 21.215,
+   "end": 21.522,
+   "spk": "N"
+  },
+  {
+   "text": "THIS",
+   "start": 21.672,
+   "end": 21.972,
+   "spk": "SONG"
+  },
+  {
+   "text": "IS",
+   "start": 21.972,
+   "end": 22.072,
+   "spk": "SONG"
+  },
+  {
+   "text": "FINE.",
+   "start": 22.072,
+   "end": 23.072,
+   "spk": "SONG"
+  },
+  {
+   "text": "EVERYTHING",
+   "start": 23.072,
+   "end": 23.572,
+   "spk": "SONG"
+  },
+  {
+   "text": "IS",
+   "start": 23.572,
+   "end": 23.972,
+   "spk": "SONG"
+  },
+  {
+   "text": "FINE.",
+   "start": 23.972,
+   "end": 24.872,
+   "spk": "SONG"
+  },
+  {
+   "text": "Mister",
+   "start": 25.222,
+   "end": 25.568,
+   "spk": "N"
+  },
+  {
+   "text": "Gains",
+   "start": 25.568,
+   "end": 25.871,
+   "spk": "N"
+  },
+  {
+   "text": "only",
+   "start": 25.871,
+   "end": 26.131,
+   "spk": "N"
+  },
+  {
+   "text": "goes",
+   "start": 26.131,
+   "end": 26.391,
+   "spk": "N"
+  },
+  {
+   "text": "one",
+   "start": 26.391,
+   "end": 26.607,
+   "spk": "N"
+  },
+  {
+   "text": "way.",
+   "start": 26.607,
+   "end": 26.867,
+   "spk": "N"
+  },
+  {
+   "text": "STONKS",
+   "start": 26.967,
+   "end": 28.037,
+   "spk": "SONG"
+  },
+  {
+   "text": "Nina",
+   "start": 28.387,
+   "end": 28.662,
+   "spk": "N"
+  },
+  {
+   "text": "streams",
+   "start": 28.662,
+   "end": 29.074,
+   "spk": "N"
+  },
+  {
+   "text": "all",
+   "start": 29.074,
+   "end": 29.304,
+   "spk": "N"
+  },
+  {
+   "text": "day.",
+   "start": 29.304,
+   "end": 29.579,
+   "spk": "N"
+  },
+  {
+   "text": "ICE",
+   "start": 29.829,
+   "end": 30.429,
+   "spk": "SONG"
+  },
+  {
+   "text": "CREAM",
+   "start": 30.429,
+   "end": 30.729,
+   "spk": "SONG"
+  },
+  {
+   "text": "SO",
+   "start": 30.729,
+   "end": 30.829,
+   "spk": "SONG"
+  },
+  {
+   "text": "GOOD!",
+   "start": 30.829,
+   "end": 31.279,
+   "spk": "SONG"
+  },
+  {
+   "text": "Rex",
+   "start": 31.629,
+   "end": 31.843,
+   "spk": "N"
+  },
+  {
+   "text": "only",
+   "start": 31.843,
+   "end": 32.1,
+   "spk": "N"
+  },
+  {
+   "text": "walks",
+   "start": 32.1,
+   "end": 32.399,
+   "spk": "N"
+  },
+  {
+   "text": "in",
+   "start": 32.399,
+   "end": 32.571,
+   "spk": "N"
+  },
+  {
+   "text": "slow",
+   "start": 32.571,
+   "end": 32.828,
+   "spk": "N"
+  },
+  {
+   "text": "motion.",
+   "start": 32.828,
+   "end": 33.213,
+   "spk": "N"
+  },
+  {
+   "text": "Granny",
+   "start": 36.513,
+   "end": 36.904,
+   "spk": "N"
+  },
+  {
+   "text": "Mae",
+   "start": 36.904,
+   "end": 37.149,
+   "spk": "N"
+  },
+  {
+   "text": "judges",
+   "start": 37.149,
+   "end": 37.54,
+   "spk": "N"
+  },
+  {
+   "text": "everybody.",
+   "start": 37.54,
+   "end": 38.127,
+   "spk": "N"
+  },
+  {
+   "text": "BOMBASTIC",
+   "start": 38.227,
+   "end": 39.427,
+   "spk": "SONG"
+  },
+  {
+   "text": "SIDE",
+   "start": 39.427,
+   "end": 39.827,
+   "spk": "SONG"
+  },
+  {
+   "text": "EYE",
+   "start": 39.827,
+   "end": 40.377,
+   "spk": "SONG"
+  },
+  {
+   "text": "Kai",
+   "start": 40.727,
+   "end": 40.899,
+   "spk": "N"
+  },
+  {
+   "text": "hasn't",
+   "start": 40.899,
+   "end": 41.173,
+   "spk": "N"
+  },
+  {
+   "text": "opened",
+   "start": 41.173,
+   "end": 41.448,
+   "spk": "N"
+  },
+  {
+   "text": "his",
+   "start": 41.448,
+   "end": 41.619,
+   "spk": "N"
+  },
+  {
+   "text": "mouth",
+   "start": 41.619,
+   "end": 41.859,
+   "spk": "N"
+  },
+  {
+   "text": "since",
+   "start": 41.859,
+   "end": 42.1,
+   "spk": "N"
+  },
+  {
+   "text": "twenty",
+   "start": 42.1,
+   "end": 42.374,
+   "spk": "N"
+  },
+  {
+   "text": "twenty-four.",
+   "start": 42.374,
+   "end": 42.855,
+   "spk": "N"
+  },
+  {
+   "text": "BYE",
+   "start": 43.155,
+   "end": 44.555,
+   "spk": "SONG"
+  },
+  {
+   "text": "BYE!",
+   "start": 44.555,
+   "end": 45.855,
+   "spk": "SONG"
+  },
+  {
+   "text": "And",
+   "start": 46.205,
+   "end": 46.402,
+   "spk": "N"
+  },
+  {
+   "text": "when",
+   "start": 46.402,
+   "end": 46.64,
+   "spk": "N"
+  },
+  {
+   "text": "little",
+   "start": 46.64,
+   "end": 46.956,
+   "spk": "N"
+  },
+  {
+   "text": "Zed",
+   "start": 46.956,
+   "end": 47.154,
+   "spk": "N"
+  },
+  {
+   "text": "thinks\u2026",
+   "start": 47.154,
+   "end": 47.51,
+   "spk": "N"
+  },
+  {
+   "text": "his",
+   "start": 47.51,
+   "end": 47.708,
+   "spk": "N"
+  },
+  {
+   "text": "brain",
+   "start": 47.708,
+   "end": 47.985,
+   "spk": "N"
+  },
+  {
+   "text": "GLOWS.",
+   "start": 47.985,
+   "end": 48.302,
+   "spk": "N"
+  },
+  {
+   "text": "Day",
+   "start": 49.602,
+   "end": 49.83,
+   "spk": "N"
+  },
+  {
+   "text": "one.",
+   "start": 49.83,
+   "end": 50.104,
+   "spk": "N"
+  },
+  {
+   "text": "I",
+   "start": 50.104,
+   "end": 50.241,
+   "spk": "N"
+  },
+  {
+   "text": "tried\u2026",
+   "start": 50.241,
+   "end": 50.606,
+   "spk": "N"
+  },
+  {
+   "text": "this",
+   "start": 50.606,
+   "end": 50.88,
+   "spk": "N"
+  },
+  {
+   "text": "is",
+   "start": 50.88,
+   "end": 51.062,
+   "spk": "N"
+  },
+  {
+   "text": "fine.",
+   "start": 51.062,
+   "end": 51.382,
+   "spk": "N"
+  },
+  {
+   "text": "It",
+   "start": 54.382,
+   "end": 54.569,
+   "spk": "N"
+  },
+  {
+   "text": "was",
+   "start": 54.569,
+   "end": 54.802,
+   "spk": "N"
+  },
+  {
+   "text": "NOT",
+   "start": 54.802,
+   "end": 55.036,
+   "spk": "N"
+  },
+  {
+   "text": "fine.",
+   "start": 55.036,
+   "end": 55.363,
+   "spk": "N"
+  },
+  {
+   "text": "Day",
+   "start": 58.602,
+   "end": 58.917,
+   "spk": "N"
+  },
+  {
+   "text": "two.",
+   "start": 58.917,
+   "end": 59.296,
+   "spk": "N"
+  },
+  {
+   "text": "STONKS",
+   "start": 59.446,
+   "end": 60.516,
+   "spk": "SONG"
+  },
+  {
+   "text": "My",
+   "start": 62.216,
+   "end": 62.438,
+   "spk": "N"
+  },
+  {
+   "text": "arrow",
+   "start": 62.438,
+   "end": 62.826,
+   "spk": "N"
+  },
+  {
+   "text": "went\u2026",
+   "start": 62.826,
+   "end": 63.215,
+   "spk": "N"
+  },
+  {
+   "text": "down.",
+   "start": 63.215,
+   "end": 63.604,
+   "spk": "N"
+  },
+  {
+   "text": "Day",
+   "start": 66.602,
+   "end": 66.811,
+   "spk": "N"
+  },
+  {
+   "text": "three.",
+   "start": 66.811,
+   "end": 67.147,
+   "spk": "N"
+  },
+  {
+   "text": "The",
+   "start": 67.147,
+   "end": 67.357,
+   "spk": "N"
+  },
+  {
+   "text": "sigma",
+   "start": 67.357,
+   "end": 67.651,
+   "spk": "N"
+  },
+  {
+   "text": "walk.",
+   "start": 67.651,
+   "end": 67.944,
+   "spk": "N"
+  },
+  {
+   "text": "BOMBASTIC",
+   "start": 71.944,
+   "end": 73.144,
+   "spk": "SONG"
+  },
+  {
+   "text": "SIDE",
+   "start": 73.144,
+   "end": 73.544,
+   "spk": "SONG"
+  },
+  {
+   "text": "EYE",
+   "start": 73.544,
+   "end": 74.094,
+   "spk": "SONG"
+  },
+  {
+   "text": "Granny",
+   "start": 74.394,
+   "end": 74.714,
+   "spk": "N"
+  },
+  {
+   "text": "Mae",
+   "start": 74.714,
+   "end": 74.913,
+   "spk": "N"
+  },
+  {
+   "text": "saw",
+   "start": 74.913,
+   "end": 75.113,
+   "spk": "N"
+  },
+  {
+   "text": "EVERYTHING.",
+   "start": 75.113,
+   "end": 75.632,
+   "spk": "N"
+  },
+  {
+   "text": "On",
+   "start": 76.932,
+   "end": 77.09,
+   "spk": "N"
+  },
+  {
+   "text": "Friday,",
+   "start": 77.09,
+   "end": 77.446,
+   "spk": "N"
+  },
+  {
+   "text": "every",
+   "start": 77.446,
+   "end": 77.723,
+   "spk": "N"
+  },
+  {
+   "text": "meme",
+   "start": 77.723,
+   "end": 77.96,
+   "spk": "N"
+  },
+  {
+   "text": "in",
+   "start": 77.96,
+   "end": 78.118,
+   "spk": "N"
+  },
+  {
+   "text": "Lolbury",
+   "start": 78.118,
+   "end": 78.474,
+   "spk": "N"
+  },
+  {
+   "text": "marched",
+   "start": 78.474,
+   "end": 78.83,
+   "spk": "N"
+  },
+  {
+   "text": "in",
+   "start": 78.83,
+   "end": 78.988,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 78.988,
+   "end": 79.186,
+   "spk": "N"
+  },
+  {
+   "text": "parade.",
+   "start": 79.186,
+   "end": 79.542,
+   "spk": "N"
+  },
+  {
+   "text": "I",
+   "start": 80.142,
+   "end": 80.291,
+   "spk": "N"
+  },
+  {
+   "text": "sat",
+   "start": 80.291,
+   "end": 80.539,
+   "spk": "N"
+  },
+  {
+   "text": "alone",
+   "start": 80.539,
+   "end": 80.886,
+   "spk": "N"
+  },
+  {
+   "text": "at",
+   "start": 80.886,
+   "end": 81.085,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 81.085,
+   "end": 81.333,
+   "spk": "N"
+  },
+  {
+   "text": "fry",
+   "start": 81.333,
+   "end": 81.581,
+   "spk": "N"
+  },
+  {
+   "text": "truck.",
+   "start": 81.581,
+   "end": 81.979,
+   "spk": "N"
+  },
+  {
+   "text": "No",
+   "start": 81.979,
+   "end": 82.177,
+   "spk": "N"
+  },
+  {
+   "text": "meme.",
+   "start": 82.177,
+   "end": 82.525,
+   "spk": "N"
+  },
+  {
+   "text": "No",
+   "start": 82.525,
+   "end": 82.723,
+   "spk": "N"
+  },
+  {
+   "text": "costume.",
+   "start": 82.723,
+   "end": 83.22,
+   "spk": "N"
+  },
+  {
+   "text": "Then",
+   "start": 84.82,
+   "end": 85.061,
+   "spk": "N"
+  },
+  {
+   "text": "Lena",
+   "start": 85.061,
+   "end": 85.302,
+   "spk": "N"
+  },
+  {
+   "text": "gave",
+   "start": 85.302,
+   "end": 85.544,
+   "spk": "N"
+  },
+  {
+   "text": "me",
+   "start": 85.544,
+   "end": 85.705,
+   "spk": "N"
+  },
+  {
+   "text": "free",
+   "start": 85.705,
+   "end": 85.946,
+   "spk": "N"
+  },
+  {
+   "text": "fries\u2026",
+   "start": 85.946,
+   "end": 86.268,
+   "spk": "N"
+  },
+  {
+   "text": "and",
+   "start": 86.268,
+   "end": 86.469,
+   "spk": "N"
+  },
+  {
+   "text": "turned",
+   "start": 86.469,
+   "end": 86.791,
+   "spk": "N"
+  },
+  {
+   "text": "on",
+   "start": 86.791,
+   "end": 86.952,
+   "spk": "N"
+  },
+  {
+   "text": "her",
+   "start": 86.952,
+   "end": 87.153,
+   "spk": "N"
+  },
+  {
+   "text": "radio.",
+   "start": 87.153,
+   "end": 87.475,
+   "spk": "N"
+  },
+  {
+   "text": "VIERNES",
+   "start": 88.732,
+   "end": 89.112,
+   "spk": "SONG"
+  },
+  {
+   "text": "DE PAPA",
+   "start": 89.112,
+   "end": 89.512,
+   "spk": "SONG"
+  },
+  {
+   "text": "FRITA",
+   "start": 89.512,
+   "end": 90.132,
+   "spk": "SONG"
+  },
+  {
+   "text": "PAPAS",
+   "start": 90.132,
+   "end": 90.372,
+   "spk": "SONG"
+  },
+  {
+   "text": "FRITAS",
+   "start": 90.372,
+   "end": 90.852,
+   "spk": "SONG"
+  },
+  {
+   "text": "BIEN",
+   "start": 90.852,
+   "end": 90.952,
+   "spk": "SONG"
+  },
+  {
+   "text": "SALADITAS",
+   "start": 90.952,
+   "end": 92.572,
+   "spk": "SONG"
+  },
+  {
+   "text": "PAPAS",
+   "start": 92.572,
+   "end": 93.012,
+   "spk": "SONG"
+  },
+  {
+   "text": "FRITAS",
+   "start": 93.012,
+   "end": 93.572,
+   "spk": "SONG"
+  },
+  {
+   "text": "PAPAS",
+   "start": 93.572,
+   "end": 94.032,
+   "spk": "SONG"
+  },
+  {
+   "text": "FRITAS",
+   "start": 94.032,
+   "end": 94.452,
+   "spk": "SONG"
+  },
+  {
+   "text": "UNA",
+   "start": 94.452,
+   "end": 94.892,
+   "spk": "SONG"
+  },
+  {
+   "text": "DOS",
+   "start": 94.892,
+   "end": 95.132,
+   "spk": "SONG"
+  },
+  {
+   "text": "TRES!",
+   "start": 95.132,
+   "end": 95.392,
+   "spk": "SONG"
+  },
+  {
+   "text": "PAPAS FRITAS",
+   "start": 95.392,
+   "end": 95.882,
+   "spk": "SONG"
+  },
+  {
+   "text": "And",
+   "start": 96.232,
+   "end": 96.425,
+   "spk": "N"
+  },
+  {
+   "text": "this",
+   "start": 96.425,
+   "end": 96.657,
+   "spk": "N"
+  },
+  {
+   "text": "time\u2026",
+   "start": 96.657,
+   "end": 96.928,
+   "spk": "N"
+  },
+  {
+   "text": "MY",
+   "start": 96.928,
+   "end": 97.083,
+   "spk": "N"
+  },
+  {
+   "text": "meme",
+   "start": 97.083,
+   "end": 97.315,
+   "spk": "N"
+  },
+  {
+   "text": "finally",
+   "start": 97.315,
+   "end": 97.664,
+   "spk": "N"
+  },
+  {
+   "text": "loaded.",
+   "start": 97.664,
+   "end": 98.012,
+   "spk": "N"
+  },
+  {
+   "text": "The",
+   "start": 98.912,
+   "end": 99.09,
+   "spk": "N"
+  },
+  {
+   "text": "whole",
+   "start": 99.09,
+   "end": 99.34,
+   "spk": "N"
+  },
+  {
+   "text": "town",
+   "start": 99.34,
+   "end": 99.554,
+   "spk": "N"
+  },
+  {
+   "text": "stopped",
+   "start": 99.554,
+   "end": 99.875,
+   "spk": "N"
+  },
+  {
+   "text": "being",
+   "start": 99.875,
+   "end": 100.125,
+   "spk": "N"
+  },
+  {
+   "text": "their",
+   "start": 100.125,
+   "end": 100.375,
+   "spk": "N"
+  },
+  {
+   "text": "meme\u2026",
+   "start": 100.375,
+   "end": 100.625,
+   "spk": "N"
+  },
+  {
+   "text": "to",
+   "start": 100.625,
+   "end": 100.767,
+   "spk": "N"
+  },
+  {
+   "text": "be",
+   "start": 100.767,
+   "end": 100.91,
+   "spk": "N"
+  },
+  {
+   "text": "MINE.",
+   "start": 100.91,
+   "end": 101.16,
+   "spk": "N"
+  },
+  {
+   "text": "VIERNES",
+   "start": 101.36,
+   "end": 101.74,
+   "spk": "SONG"
+  },
+  {
+   "text": "DE PAPA",
+   "start": 101.74,
+   "end": 102.14,
+   "spk": "SONG"
+  },
+  {
+   "text": "FRITA",
+   "start": 102.14,
+   "end": 102.76,
+   "spk": "SONG"
+  },
+  {
+   "text": "PAPAS",
+   "start": 102.76,
+   "end": 103.0,
+   "spk": "SONG"
+  },
+  {
+   "text": "FRITAS",
+   "start": 103.0,
+   "end": 103.48,
+   "spk": "SONG"
+  },
+  {
+   "text": "BIEN",
+   "start": 103.48,
+   "end": 103.58,
+   "spk": "SONG"
+  },
+  {
+   "text": "SALADITAS",
+   "start": 103.58,
+   "end": 105.2,
+   "spk": "SONG"
+  },
+  {
+   "text": "PAPAS",
+   "start": 105.2,
+   "end": 105.64,
+   "spk": "SONG"
+  },
+  {
+   "text": "FRITAS",
+   "start": 105.64,
+   "end": 106.2,
+   "spk": "SONG"
+  },
+  {
+   "text": "PAPAS",
+   "start": 106.2,
+   "end": 106.66,
+   "spk": "SONG"
+  },
+  {
+   "text": "FRITAS",
+   "start": 106.66,
+   "end": 107.08,
+   "spk": "SONG"
+  },
+  {
+   "text": "UNA",
+   "start": 107.08,
+   "end": 107.52,
+   "spk": "SONG"
+  },
+  {
+   "text": "DOS",
+   "start": 107.52,
+   "end": 107.76,
+   "spk": "SONG"
+  },
+  {
+   "text": "TRES!",
+   "start": 107.76,
+   "end": 108.02,
+   "spk": "SONG"
+  },
+  {
+   "text": "PAPAS FRITAS",
+   "start": 108.02,
+   "end": 108.51,
+   "spk": "SONG"
+  },
+  {
+   "text": "Even",
+   "start": 108.86,
+   "end": 109.125,
+   "spk": "N"
+  },
+  {
+   "text": "Fred",
+   "start": 109.125,
+   "end": 109.39,
+   "spk": "N"
+  },
+  {
+   "text": "danced.",
+   "start": 109.39,
+   "end": 109.787,
+   "spk": "N"
+  },
+  {
+   "text": "His",
+   "start": 109.787,
+   "end": 110.008,
+   "spk": "N"
+  },
+  {
+   "text": "cafe",
+   "start": 110.008,
+   "end": 110.273,
+   "spk": "N"
+  },
+  {
+   "text": "is",
+   "start": 110.273,
+   "end": 110.449,
+   "spk": "N"
+  },
+  {
+   "text": "still",
+   "start": 110.449,
+   "end": 110.758,
+   "spk": "N"
+  },
+  {
+   "text": "on",
+   "start": 110.758,
+   "end": 110.935,
+   "spk": "N"
+  },
+  {
+   "text": "fire.",
+   "start": 110.935,
+   "end": 111.244,
+   "spk": "N"
+  },
+  {
+   "text": "If",
+   "start": 112.444,
+   "end": 112.581,
+   "spk": "N"
+  },
+  {
+   "text": "YOU",
+   "start": 112.581,
+   "end": 112.753,
+   "spk": "N"
+  },
+  {
+   "text": "were",
+   "start": 112.753,
+   "end": 112.959,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 112.959,
+   "end": 113.062,
+   "spk": "N"
+  },
+  {
+   "text": "meme\u2026",
+   "start": 113.062,
+   "end": 113.303,
+   "spk": "N"
+  },
+  {
+   "text": "which",
+   "start": 113.303,
+   "end": 113.543,
+   "spk": "N"
+  },
+  {
+   "text": "one",
+   "start": 113.543,
+   "end": 113.715,
+   "spk": "N"
+  },
+  {
+   "text": "would",
+   "start": 113.715,
+   "end": 113.956,
+   "spk": "N"
+  },
+  {
+   "text": "you",
+   "start": 113.956,
+   "end": 114.128,
+   "spk": "N"
+  },
+  {
+   "text": "be?",
+   "start": 114.128,
+   "end": 114.3,
+   "spk": "N"
+  }
+ ],
+ "vo": {
+  "hook": {
+   "file": "audio/hook.wav",
+   "start": 0.05,
+   "dur": 1.569,
+   "spk": "N",
+   "scene": 1,
+   "text": "In Lolbury, EVERYONE is a meme."
+  },
+  "hook2": {
+   "file": "audio/hook2.wav",
+   "start": 2.319,
+   "dur": 1.192,
+   "spk": "N",
+   "scene": 1,
+   "text": "Everyone... except me."
+  },
+  "parade": {
+   "file": "audio/parade.wav",
+   "start": 4.011,
+   "dur": 2.52,
+   "spk": "N",
+   "scene": 1,
+   "text": "And on Friday, only memes can join the Meme Parade."
+  },
+  "bday": {
+   "file": "audio/bday.wav",
+   "start": 7.431,
+   "dur": 3.395,
+   "spk": "N",
+   "scene": 2,
+   "text": "Your meme appears on your thirteenth birthday. I turned thirteen last week."
+  },
+  "err2": {
+   "file": null,
+   "start": 11.425,
+   "dur": 1.3,
+   "spk": "CLIP",
+   "scene": 2,
+   "text": "error",
+   "clip": [
+    "/home/user/meme-sounds-privat/computer-error-windows.mp3",
+    0.1
+   ]
+  },
+  "nothing": {
+   "file": "audio/nothing.wav",
+   "start": 12.925,
+   "dur": 0.604,
+   "spk": "N",
+   "scene": 2,
+   "text": "Nothing."
+  },
+  "default": {
+   "file": "audio/default.wav",
+   "start": 14.129,
+   "dur": 1.765,
+   "spk": "N",
+   "scene": 2,
+   "text": "Now everyone calls me... Default."
+  },
+  "study": {
+   "file": "audio/study.wav",
+   "start": 17.431,
+   "dur": 1.705,
+   "spk": "N",
+   "scene": 3,
+   "text": "So I studied the best memes in town."
+  },
+  "fred": {
+   "file": "audio/fred.wav",
+   "start": 19.485,
+   "dur": 2.037,
+   "spk": "N",
+   "scene": 3,
+   "text": "Fred's cafe has been on fire for six years."
+  },
+  "c_fine": {
+   "file": null,
+   "start": 21.672,
+   "dur": 3.2,
+   "spk": "CLIP",
+   "scene": 3,
+   "text": "fine",
+   "clip": [
+    "/home/user/meme-sounds-privat/this-is-fine-everythings-fine.mp3",
+    0.0
+   ]
+  },
+  "gains": {
+   "file": "audio/gains.wav",
+   "start": 25.222,
+   "dur": 1.645,
+   "spk": "N",
+   "scene": 3,
+   "text": "Mister Gains only goes one way."
+  },
+  "c_stonks": {
+   "file": null,
+   "start": 26.967,
+   "dur": 1.07,
+   "spk": "CLIP",
+   "scene": 3,
+   "text": "stonks",
+   "clip": [
+    "/home/user/meme-sounds-privat/stonks_jlBhTbJ.mp3",
+    0.0
+   ]
+  },
+  "nina": {
+   "file": "audio/nina.wav",
+   "start": 28.387,
+   "dur": 1.192,
+   "spk": "N",
+   "scene": 3,
+   "text": "Nina streams all day."
+  },
+  "c_ice": {
+   "file": null,
+   "start": 29.679,
+   "dur": 1.6,
+   "spk": "CLIP",
+   "scene": 3,
+   "text": "icecream",
+   "clip": [
+    "/home/user/meme-sounds-privat/pinkydoll-icecream.mp3",
+    0.55
+   ]
+  },
+  "rex": {
+   "file": "audio/rex.wav",
+   "start": 31.629,
+   "dur": 1.584,
+   "spk": "N",
+   "scene": 3,
+   "text": "Rex only walks in slow motion."
+  },
+  "c_sigma": {
+   "file": null,
+   "start": 33.313,
+   "dur": 3.0,
+   "spk": "CLIP",
+   "scene": 3,
+   "text": "sigma",
+   "clip": [
+    "/home/user/meme-sounds-privat/sigma-walk_GMWAnXD.mp3",
+    0.0
+   ]
+  },
+  "mae": {
+   "file": "audio/mae.wav",
+   "start": 36.513,
+   "dur": 1.614,
+   "spk": "N",
+   "scene": 3,
+   "text": "Granny Mae judges everybody."
+  },
+  "c_side": {
+   "file": null,
+   "start": 38.227,
+   "dur": 2.15,
+   "spk": "CLIP",
+   "scene": 3,
+   "text": "sideeye",
+   "clip": [
+    "/home/user/meme-sounds-privat/bombastic-side-eye.mp3",
+    0.0
+   ]
+  },
+  "kai": {
+   "file": "audio/kai.wav",
+   "start": 40.727,
+   "dur": 2.127,
+   "spk": "N",
+   "scene": 3,
+   "text": "Kai hasn't opened his mouth since twenty twenty-four."
+  },
+  "c_mew": {
+   "file": null,
+   "start": 42.955,
+   "dur": 2.9,
+   "spk": "CLIP",
+   "scene": 3,
+   "text": "mewing",
+   "clip": [
+    "/home/user/meme-sounds-privat/bye-bye-im-mewing.mp3",
+    3.7
+   ]
+  },
+  "zed": {
+   "file": "audio/zed.wav",
+   "start": 46.205,
+   "dur": 2.097,
+   "spk": "N",
+   "scene": 3,
+   "text": "And when little Zed thinks... his brain GLOWS."
+  },
+  "day1": {
+   "file": "audio/day1.wav",
+   "start": 49.602,
+   "dur": 1.78,
+   "spk": "N",
+   "scene": 4,
+   "text": "Day one. I tried... this is fine."
+  },
+  "notfine": {
+   "file": "audio/notfine.wav",
+   "start": 54.382,
+   "dur": 0.981,
+   "spk": "N",
+   "scene": 4,
+   "text": "It was NOT fine."
+  },
+  "day2": {
+   "file": "audio/day2.wav",
+   "start": 58.602,
+   "dur": 0.694,
+   "spk": "N",
+   "scene": 5,
+   "text": "Day two."
+  },
+  "c_stonks2": {
+   "file": null,
+   "start": 59.446,
+   "dur": 1.07,
+   "spk": "CLIP",
+   "scene": 5,
+   "text": "stonks",
+   "clip": [
+    "/home/user/meme-sounds-privat/stonks_jlBhTbJ.mp3",
+    0.0
+   ]
+  },
+  "down": {
+   "file": "audio/down.wav",
+   "start": 62.216,
+   "dur": 1.388,
+   "spk": "N",
+   "scene": 5,
+   "text": "My arrow went... down."
+  },
+  "day3": {
+   "file": "audio/day3.wav",
+   "start": 66.602,
+   "dur": 1.343,
+   "spk": "N",
+   "scene": 6,
+   "text": "Day three. The sigma walk."
+  },
+  "c_sigma2": {
+   "file": null,
+   "start": 68.044,
+   "dur": 3.0,
+   "spk": "CLIP",
+   "scene": 6,
+   "text": "sigma",
+   "clip": [
+    "/home/user/meme-sounds-privat/sigma-walk_GMWAnXD.mp3",
+    0.0
+   ]
+  },
+  "c_side2": {
+   "file": null,
+   "start": 71.944,
+   "dur": 2.15,
+   "spk": "CLIP",
+   "scene": 6,
+   "text": "sideeye",
+   "clip": [
+    "/home/user/meme-sounds-privat/bombastic-side-eye.mp3",
+    0.0
+   ]
+  },
+  "saw": {
+   "file": "audio/saw.wav",
+   "start": 74.394,
+   "dur": 1.237,
+   "spk": "N",
+   "scene": 6,
+   "text": "Granny Mae saw EVERYTHING."
+  },
+  "friday": {
+   "file": "audio/friday.wav",
+   "start": 76.932,
+   "dur": 2.61,
+   "spk": "N",
+   "scene": 7,
+   "text": "On Friday, every meme in Lolbury marched in the parade."
+  },
+  "alone": {
+   "file": "audio/alone.wav",
+   "start": 80.142,
+   "dur": 3.078,
+   "spk": "N",
+   "scene": 7,
+   "text": "I sat alone at the fry truck. No meme. No costume."
+  },
+  "lena": {
+   "file": "audio/lena.wav",
+   "start": 84.82,
+   "dur": 2.655,
+   "spk": "N",
+   "scene": 7,
+   "text": "Then Lena gave me free fries... and turned on her radio."
+  },
+  "song8": {
+   "file": null,
+   "start": 88.732,
+   "dur": 7.2,
+   "spk": "SONG",
+   "scene": 8,
+   "text": "\u266a",
+   "full": 7.2
+  },
+  "loaded": {
+   "file": "audio/loaded.wav",
+   "start": 96.232,
+   "dur": 1.78,
+   "spk": "N",
+   "scene": 8,
+   "text": "And this time... MY meme finally loaded."
+  },
+  "stop": {
+   "file": "audio/stop.wav",
+   "start": 98.912,
+   "dur": 2.248,
+   "spk": "N",
+   "scene": 9,
+   "text": "The whole town stopped being their meme... to be MINE."
+  },
+  "song9": {
+   "file": null,
+   "start": 101.36,
+   "dur": 7.2,
+   "spk": "SONG",
+   "scene": 9,
+   "text": "\u266a",
+   "full": 7.2
+  },
+  "still": {
+   "file": "audio/still.wav",
+   "start": 108.86,
+   "dur": 2.384,
+   "spk": "N",
+   "scene": 9,
+   "text": "Even Fred danced. His cafe is still on fire."
+  },
+  "q": {
+   "file": "audio/q.wav",
+   "start": 112.444,
+   "dur": 1.856,
+   "spk": "N",
+   "scene": 10,
+   "text": "If YOU were a meme... which one would you be?"
+  }
+ },
+ "duration": 118.144
+}
