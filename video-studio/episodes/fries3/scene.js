@@ -329,7 +329,7 @@ window.renderAt = function (t) {
   if (mood === 'night') camFill = 6; else if (mood === 'golden') camFill = 3;
   if (!C) C = K(v3(0, 3, 10), v3(0, 2, -10), 50);
   if (window.COVER) { hideAll(); sky = 'day'; SK.day.visible = true; SK.gold.visible = false; SKN.visible = ns.visible = false; stage.sky = SK.day; sunG.visible = true; signs.forEach(s => s.visible = true); podium.visible = mic.visible = true; podium.position.set(-1.5, 0, -11.6); mic.position.set(-2.3, 1.4, -11.3);
-    placeBea(beaDisg, -1.5, -11.6, 0, 1.4); act(beaDisg, 'beam', PRO(0.3, 0), 0.6); crowdAt(1, 'freeze', { face: [-1.5, -11.6] }); C = K(v3(-0.9, 2.4, -6.6), v3(-1.5, 2.5, -11.6), 48); mood = 'bright'; sty = undefined; }
+    placeBea(beaDisg, -1.5, -11.6, 0, 1.4); act(beaDisg, 'beam', PRO(0.3, 0), 0.6); crowdAt(1, 'freeze', { face: [-1.5, -11.6], skip: [crowd[3], crowd[1]] }); C = K(v3(-0.9, 2.4, -6.6), v3(-1.5, 2.5, -11.6), 48); mood = 'bright'; sty = undefined; }
   if (window.CAMOVR) C = window.CAMOVR(t, C, v3);
   lens.set(lo); const res = T.finish(t, C, { mood, inside: false, night: 0, HL, shake, bloom: 0.3, sty, styAmt, camFill }); cut.update(t); return res;
 };
