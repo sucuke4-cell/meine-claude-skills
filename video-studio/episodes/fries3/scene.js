@@ -206,7 +206,7 @@ window.renderAt = function (t) {
       break; }
     case 2: { // the ban (day): "Dancing is NOT allowed." → a kid hums → her foot taps (plant) → "That's a FINE." → "Mayor Bea HATES this song."
       signs.forEach(s => s.visible = true); podium.visible = mic.visible = true; podium.position.set(-1.5, 0, -11.6); mic.position.set(-2.3, 1.4, -11.3);
-      placeBea(bea, -1.5, -11.6, 0, 1.4); crowdAt(t, 'watch', { face: [-1.5, -11.6], skip: [toddler] }); put(toddler, 0.4, -7.6, -0.3, 0);
+      placeBea(bea, -1.5, -11.6, 0, 1.4); crowdAt(t, 'watch', { face: [-1.5, -11.6], skip: [toddler, crowd[3]] }); put(toddler, 0.4, -7.6, -0.3, 0);
       const hum = t > ST.HUM2 && t < ve('s2') + 0.1, tap = t > ST.TAP2 && t < ve('s2') + 0.3;
       act(toddler, hum ? 'happy' : t > vs('fine') ? 'sad' : 'flat', hum ? { headZ: Math.sin(t * 6) * 0.2, bodyZ: Math.sin(t * 3) * 0.1 } : bodyLife(t, 22), 0.4);
       act(bea, t > vs('fine') - 0.3 ? 'angry' : hum ? 'suspicious' : 'stern', mix(talkBeats(t, VO.ban), talkBeats(t, VO.fine), t < vs('s2') || t > vs('fine') - 0.3 ? POINT : CROSS, tap ? { legR: Math.max(0, Math.sin(t * 14)) * -0.35 } : {}), 0.3);
@@ -214,7 +214,7 @@ window.renderAt = function (t) {
       else if (t < ST.TAP2 + 0.1) { C = cuCam(toddler, { dir: 0.1, d: 6.4, ly: -0.6, h: 0.5 }); STICK('hm', '♪ hmm-hmm ♪', ST.HUM2 + 0.1, { size: 60, color: '#ffffff', dur: 1.2, x: 700 }); }
       else if (t < vs('fine') - 0.05) { C = K(v3(-1.2, 1.9, -8.8), v3(-1.5, 1.7, -11.6), 40); STICK('tap', '👀 tap tap', ST.TAP2 + 0.25, { size: 62, color: '#ffffff', dur: 1.2, x: 700, y: 560 }); }
       else if (t < vs('hates') - 0.05) { C = cuCam(bea, { dir: 0.15, d: 5.0, ly: -0.25 }); STICK('fn', '🧾 FINE: $5', vs('fine') + 0.3, { size: 80, color: '#ff4a3a', dur: 1.3 }); }
-      else { C = K(v3(-0.2, 2.6, -6.2), v3(-1.5, 2.4, -11.6), 46); STICK('ht', '😤', vs('hates') + 0.4, { size: 120, dur: 1.2, x: 760, y: 420 }); }
+      else { C = K(v3(-0.2, 3.4, -6.0), v3(-1.5, 2.4, -11.6), 46); STICK('ht', '😤', vs('hates') + 0.4, { size: 120, dur: 1.2, x: 760, y: 420 }); }
       break; }
     case 3: { // 3 AM again: Milo takes out the trash → the song → it's MAYOR BEA, moonwalking in her bathrobe → freeze → "You saw NOTHING."
       mood = 'night'; sky = 'night'; lo.grain = 0.05; signs.forEach(s => s.visible = true); speaker.visible = true; speaker.position.set(-2.4, 0, -11.6); speaker.rotation.y = 0.9;
@@ -242,53 +242,53 @@ window.renderAt = function (t) {
       else { C = cuCam(milo, { dir: -0.2, d: 4.6, ly: -0.45 }); STICK('th', '🤔', vs('think') + 0.9, { size: 120, dur: 1.2, x: 760, y: 430 }); }
       break; }
     case 5: { // "Then it got WORSE": the ice-cream truck plays it → Bea twitches, dives into the fry stand → the stand dances
-      signs.forEach(s => s.visible = true); van.visible = true; crowdAt(t, 'calm', { skip: [cop, baker, toddler, crowd[3], crowd[4], crowd[5]] }); put(baker, 8.2, -9.6, -0.9, 0); act(baker, t > ST.STAND5 ? 'confused' : 'flat', bodyLife(t, 21), 0.3);
+      signs.forEach(s => s.visible = true); van.visible = true; crowdAt(t, 'calm', { skip: [cop, baker, toddler, crowd[3], crowd[4], crowd[5], crowd[9], crowd[10]] }); put(baker, 8.2, -9.6, -0.9, 0); act(baker, t > ST.STAND5 ? 'confused' : 'flat', bodyLife(t, 21), 0.3);
       const dive = clamp((t - ST.HIDE5) / 0.45), hidden = t > ST.HIDE5 + 0.45, twitch = t > ST.VAN5 + 0.15;
       if (!hidden) { placeBea(bea, lerp(2.6, 5.6, E.in(dive)), lerp(-6.6, -9.8, E.in(dive)), dive > 0 ? 2.6 : -0.3, Math.sin(dive * Math.PI) * 0.8); bea.rotation.x = dive * 0.9;
         act(bea, twitch ? 'scared' : 'stern', twitch ? (dive > 0 ? { armLx: -2.6, armRx: -2.6 } : mix(BAD(t * 1.3), { legL: 0, legR: 0 })) : bodyLife(t, 41), 0.6); }
       if (t > ST.STAND5) { const d = t - ST.STAND5; fryStand.rotation.z = Math.sin(d * 9) * 0.06; fryStand.position.y = Math.abs(Math.sin(d * 9)) * 0.18; fryStand.rotation.y = -0.35 + Math.sin(d * 4.5) * 0.12; }
       put(milo, 2.2, -5.0, -0.9, 0); act(milo, t > vs('stand') - 0.3 ? 'confused' : t > ST.STAND5 ? 'surprise' : 'flat', mix(talkBeats(t, VO.stand), t > ST.STAND5 + 0.4 ? POINT : {}), 0.3);
-      if (t < ST.VAN5 + 0.1) { C = K(v3(-3.4, 2.2, 1.6), v3(-5.6, 1.6, -4.2), 46); STICK('w5', '📈 WORSE', vs('everywhere') + 0.2, { size: 70, color: '#ff4a3a', dur: 1.2 }); }
-      else if (t < ST.HIDE5 + 0.5) { C = K(v3(4.4, 2.0, -3.2), v3(3.6, 1.5, -8.0), 46); STICK('tw', '⚡ twitch', ST.VAN5 + 0.3, { size: 62, color: '#ffffff', dur: 1.0, x: 700, y: 560 }); }
+      if (t < ST.VAN5 + 0.1) { C = K(v3(-10.4, 2.4, 2.2), v3(-6.6, 1.6, -4.0), 46); STICK('w5', '📈 WORSE', vs('everywhere') + 0.2, { size: 70, color: '#ff4a3a', dur: 1.2 }); }
+      else if (t < ST.HIDE5 + 0.5) { C = K(v3(1.4, 2.1, -2.2), v3(3.6, 1.5, -7.8), 48); STICK('tw', '⚡ twitch', ST.VAN5 + 0.3, { size: 62, color: '#ffffff', dur: 1.0, x: 700, y: 560 }); }
       else if (t < vs('stand') - 0.1) { C = K(v3(4.4, 2.3, -5.2), v3(6.2, 2.0, -10.5), 48); STICK('st', '🍟💃', ST.STAND5 + 0.2, { size: 110, dur: 1.4, x: 760, y: 420 }); }
       else C = cuCam(milo, { dir: 0.2, d: 4.4, ly: -0.5 });
       break; }
     case 6: { // the WORST place: her speech → someone hums → she dances in a fake mustache → "...Mayor Bea?" "Who? Never heard of her."
       signs.forEach(s => s.visible = true); podium.visible = mic.visible = true; podium.position.set(-1.5, 0, -11.6); mic.position.set(-2.3, 1.4, -11.3);
       const disg = t > ST.DISG6; const B = disg ? beaDisg : bea; placeBea(B, -1.5, -11.6, 0, 1.4); const song = t > ST.HUM6 && t < ve('song6') + 0.3;
-      crowdAt(t, disg ? 'freeze' : 'watch', { face: [-1.5, -11.6], skip: [baker] }); put(baker, 0.8, -7.4, -0.3, 0); act(baker, t > vs('isthat') - 0.3 ? 'suspicious' : disg ? 'shock' : 'flat', mix(talkBeats(t, VO.isthat), bodyLife(t, 21)), 0.3);
+      crowdAt(t, disg ? 'freeze' : 'watch', { face: [-1.5, -11.6], skip: [baker, crowd[3]] }); put(baker, 0.8, -7.4, -0.3, 0); act(baker, t > vs('isthat') - 0.3 ? 'suspicious' : disg ? 'shock' : 'flat', mix(talkBeats(t, VO.isthat), bodyLife(t, 21)), 0.3);
       if (!disg) act(bea, t > ST.HUM6 + 0.2 ? 'scared' : 'angry', t > ST.HUM6 + 0.2 ? mix(BAD(t * 1.4), { legL: 0, legR: 0 }) : mix(talkBeats(t, VO.speech), POINT), 0.6);
       else act(beaDisg, t > vs('who') - 0.3 ? 'smug' : 'beam', song ? PRO(t, 2) : mix(talkBeats(t, VO.who), CROSS), 0.6);
       if (song && crowd[0].visible) { act(crowd[0], 'happy', { headZ: Math.sin(t * 6) * 0.2 }, 0.4); }
       if (t < vs('speech') - 0.05) { C = K(v3(1.8, 3.6, 4.4), v3(-1.0, 1.6, -7.0), 52); STICK('ws', '😱 THE WORST', vs('worst') + 0.6, { size: 70, color: '#ff4a3a', dur: 1.3 }); }
       else if (t < ST.HUM6 + 0.3) C = cuCam(bea, { dir: 0.1, d: 5.4, ly: -0.2 });
       else if (t < ST.DISG6 - 0.05) { C = cuCam(crowd[0], { dir: 3.1, d: 5.6, ly: -0.5, h: 0.4 }); STICK('hm6', '♪ hmm-hmm ♪', ST.HUM6 + 0.35, { size: 60, color: '#ffffff', dur: 1.2, x: 700 }); }
-      else if (t < vs('isthat') - 0.1) { C = K(v3(-0.4, 2.4, -7.2), v3(-1.5, 2.6, -11.6), 46); STICK('ds', '🥸', ST.DISG6 + 0.3, { size: 130, dur: 1.4, x: 780, y: 420 }); }
+      else if (t < vs('isthat') - 0.1) { C = K(v3(-0.4, 3.1, -7.4), v3(-1.5, 2.6, -11.6), 46); STICK('ds', '🥸', ST.DISG6 + 0.3, { size: 130, dur: 1.4, x: 780, y: 420 }); }
       else if (t < vs('who') - 0.1) C = cuCam(baker, { dir: 0.1, d: 4.4, ly: -0.4 });
       else C = cuCam(beaDisg, { dir: 0.1, d: 5.0, ly: -0.25 });
       break; }
     case 7: { // golden dusk at the fountain: Bea alone, Milo sits down → the school fair (sepia flashback) → "So I made sure… nobody would ever laugh again."
       mood = 'golden'; sky = 'gold'; signs.forEach(s => s.visible = true); const flash = t > ST.FLASH7 && t < ST.FLASHEND7;
       if (flash) { sty = 'sepia'; styAmt = 1; lo.grain = 0.08; put(kidBea, 0.5, -7.4, 0.2, 0); act(kidBea, 'beam', PRO(t, 0), 0.6);
-        kids.forEach((k, i) => { const a = -1.2 + i * 0.6; put(k, 0.5 + Math.sin(a) * 2.3, -7.4 - Math.cos(a) * 1.6 + 1.6, Math.atan2(-Math.sin(a), Math.cos(a) - 1) + Math.PI, 0); k.rotation.y = Math.atan2(0.5 - k.position.x, -7.4 - k.position.z);
+        kids.forEach((k, i) => { const a = -1.2 + i * 0.6; put(k, 0.5 + Math.sin(a) * 2.2, -7.4 - Math.cos(a) * 1.8, 0, 0); k.rotation.y = Math.atan2(0.5 - k.position.x, -7.4 - k.position.z);
           act(k, 'laugh', mix(i % 2 ? POINT : { armLz: -0.3, armRz: 0.3 }, { bodyX: 0.25 + Math.abs(Math.sin(t * 9 + i)) * 0.15 }), 0.5); });
         if (t > ST.FLASH7 + 1.6) act(kidBea, 'sad', { headX: 0.25, armLz: -0.2, armRz: 0.2 }, 0.1);
         C = K(v3(0.5, 1.3, -3.6), v3(0.5, 0.9, -7.4), 46); STICK('yr', '📸 SCHOOL FAIR', ST.FLASH7 + 0.2, { size: 60, color: '#fff2d0', dur: 2.2, y: 330, rot: 0 }); }
       else { const seat = T.sitY(bea, 0.6); placeBea(bea, -1.9, -13.05, 0.15, seat); const come = clamp((t - sc.start) / 1.4); put(milo, lerp(1.4, -0.75, come), -12.95, come < 1 ? -1.4 : -0.15, come < 1 ? 0 : T.sitY(milo, 0.6));
         act(bea, t > vs('laughed') ? 'sad' : 'worried', mix(T.SIT, talkBeats(t, VO.when), talkBeats(t, VO.laughed), { headX: 0.12, armLx: -0.5, armRx: -0.5, elbowLx: -0.8, elbowRx: -0.8 }), 0.2);
         act(milo, 'worried', come < 1 ? { legL: Math.sin(t * 8) * 0.4, legR: -Math.sin(t * 8) * 0.4 } : mix(T.SIT, lookAt(milo, headP(bea), { maxX: 0.12 })), 0.2);
-        if (t < vs('when') - 0.1) C = K(v3(-0.6, 1.6, -8.4), v3(-1.3, 1.1, -13.0), 42);
+        if (t < vs('when') - 0.1) C = K(v3(1.6, 2.6, -7.8), v3(-1.0, 1.3, -13.0), 46);
         else if (t < ST.FLASH7) C = cuCam(bea, { dir: 0.2, d: 4.6, ly: -0.45 });
         else C = cuCam(bea, { dir: 0.15, d: 4.0, ly: -0.45 }); }
       break; }
     case 8: { // "They didn't laugh at you. You were just… too GOOD for them." → Grandma Rosa brings the old radio: "And I still have THIS."
       mood = 'golden'; sky = 'gold'; signs.forEach(s => s.visible = true); const seat = T.sitY(bea, 0.6); placeBea(bea, -1.9, -13.05, 0.15, seat); put(milo, -0.75, -12.95, -0.15, T.sitY(milo, 0.6));
       act(milo, 'smile', mix(T.SIT, talkBeats(t, VO.good)), 0.3); act(bea, t > ve('good') ? 'smile' : 'sad', mix(T.SIT, { headX: t > ve('good') ? 0 : 0.12 }, lookAt(bea, headP(milo), { maxX: 0.12 })), 0.2);
-      const rc = clamp((t - (vs('radio') - 1.6)) / 1.3); put(rosa, lerp(-4.6, -2.8, E.out(rc)), lerp(-10.6, -11.6, E.out(rc)), 2.4, 0); act(rosa, 'happy', mix(talkBeats(t, VO.radio), { armRx: -1.5, armLx: -1.5, elbowRx: -0.6, elbowLx: -0.6 }, rc < 1 ? { legL: Math.sin(t * 7) * 0.3, legR: -Math.sin(t * 7) * 0.3 } : {}), 0.3);
-      radio.visible = true; grip(rosa, radio, { hand: 'R', size: 1.3 });
+      const rc = clamp((t - (vs('radio') - 1.6)) / 1.3); put(rosa, lerp(-6.2, -3.5, E.out(rc)), lerp(-11.8, -12.3, E.out(rc)), rc < 1 ? 1.5 : 0.35, 0); act(rosa, 'happy', mix(talkBeats(t, VO.radio), { armRx: -0.8, armLx: -0.8, elbowRx: -0.9, elbowLx: -0.9 }, rc < 1 ? { legL: Math.sin(t * 7) * 0.3, legR: -Math.sin(t * 7) * 0.3 } : {}), 0.3);
+      radio.visible = true; grip(rosa, radio, { hand: 'R', size: 1.0 });
       if (t < ve('good') + 0.3) C = cuCam(milo, { dir: 0.25, d: 4.4, ly: -0.5 });
       else if (t < vs('radio') - 0.1) C = cuCam(bea, { dir: 0.2, d: 4.2, ly: -0.45 });
-      else { C = cuCam(rosa, { dir: 0.1, d: 4.8, ly: -0.65 }); STICK('rd', '📻 "MILO DANCE MIX ♥"', ST.RADIO8 + 0.6, { size: 60, color: '#ffd24a', dur: 1.8 }); }
+      else { C = cuCam(rosa, { dir: 0, d: 4.8, ly: -0.65 }); STICK('rd', '📻 "MILO DANCE MIX ♥"', ST.RADIO8 + 0.6, { size: 60, color: '#ffd24a', dur: 1.8 }); }
       break; }
     case 9: { // the dance battle: Milo first (bad) → Bea (incredible) → the crowd explodes → "Milo LOST. Badly."
       signs.forEach(s => s.visible = true); crowdAt(t, t > ST.BEA9 + 0.6 ? 'cheer' : 'watch', { ring: [0.5, -7.6], r: 5.0, face: [0.5, -7.6] }); dancePup(t, 3.2, -4.6, -0.6, t > ST.WIN9 ? 1 : 0);
