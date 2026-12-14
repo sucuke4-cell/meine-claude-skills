@@ -324,7 +324,7 @@ window.renderAt = function (t) {
       break; }
     case 8: { // "They didn't laugh at you. You were just… too GOOD for them." → Grandma Rosa walks up with the old radio: "Then show them again!"
       mood = 'golden'; sky = 'gold'; signs.forEach(s => s.visible = true); placeBea(bea, -1.9, -13.05, 0.15, T.sitY(bea, 0.6)); put(milo, -0.75, -12.95, -0.15, T.sitY(milo, 0.6));
-      act(milo, 'smile', mix(T.SIT, talkBeats(t, VO.good), lookAt(milo, headP(bea), { maxX: 0.12 })), 0.3); act(bea, t > ve('good') ? 'smile' : 'sad', mix(T.SIT, { headX: t > ve('good') ? 0 : 0.12 }, t > vs('radio') - 0.4 ? lookAt(bea, headP(rosa), { maxX: 0.12 }) : lookAt(bea, headP(milo), { maxX: 0.12 })), 0.2);
+      act(milo, 'smile', mix(T.SIT, talkBeats(t, VO.good), lookAt(milo, headP(bea), { maxX: 0.12 })), 0.3); act(bea, t > ve('good') ? 'smile' : 'sad', mix(T.SIT, { headX: t > ve('good') ? 0 : 0.12 }, t > ve('radio') + 0.4 ? {} : t > vs('radio') - 0.4 ? lookAt(bea, headP(rosa), { maxX: 0.12 }) : lookAt(bea, headP(milo), { maxX: 0.12 })), 0.2);
       const wr = GO(rosa, t, vs('good') + 0.6, vs('radio') - vs('good') - 0.75, [-6.6, -11.6], [-3.5, -12.3], 0.35, vs('radio') - 0.15);
       act(rosa, 'happy', mix(talkBeats(t, VO.radio), wr.pose, { armRx: -0.8, elbowRx: -0.9 }, t > vs('radio') ? { armLz: -1.6, headX: -0.1 } : {}), 0.3);
       radio.visible = true; grip(rosa, radio, { hand: 'R', size: 1.0 });
