@@ -156,7 +156,7 @@ const bennyShades = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.3, 0.1), mat(0x1
 const MEMES = [fred, gains, nina, rex, mae, kai, zed];
 const ALL = [benny, ...MEMES, lena, ...crowd];
 // meme tags above every head (the town rule) — Benny has none until scene 8
-const tagTex = (text, bg, fg) => txt(640, 140, (g, W, H) => { g.fillStyle = bg; g.beginPath(); g.roundRect(6, 6, W - 12, H - 12, 60); g.fill(); g.strokeStyle = '#ffffff'; g.lineWidth = 8; g.stroke(); g.fillStyle = fg; g.font = 'bold 74px Arial'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text, W / 2, H / 2 + 4); });
+const tagTex = (text, bg, fg) => txt(640, 140, (g, W, H) => { g.fillStyle = bg; g.beginPath(); g.roundRect(6, 6, W - 12, H - 12, 60); g.fill(); g.strokeStyle = '#ffffff'; g.lineWidth = 8; g.stroke(); g.fillStyle = fg; g.font = 'bold 74px Arial'; { const w = g.measureText(text).width, fs = Math.floor(74 * Math.min(1, (W - 70) / w)); g.font = `bold ${fs}px Arial`; } g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text, W / 2, H / 2 + 4); });
 const mkTag = (text, bg = '#1a1a2a', fg = '#ffffff') => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tagTex(text, bg, fg), transparent: true, depthWrite: false })); s.scale.set(1.0, 0.22, 1); s.userData.noGuard = true; s.userData.noBlock = true; scene.add(s); return s; };
 const TAGS = new Map([[fred, mkTag('☕ THIS IS FINE', '#d84a1a')], [gains, mkTag('📈 STONKS', '#1a7a3a')], [nina, mkTag('🍦 NPC', '#d83a9a')], [rex, mkTag('🗿 SIGMA', '#2a2a30')], [mae, mkTag('👀 SIDE EYE', '#6a3ab8')],
   [kai, mkTag('🤫 MEWING', '#2a4a8a')], [zed, mkTag('🧠 GALAXY BRAIN', '#5a2ad8')], [lena, mkTag('💛 WHOLESOME', '#d8a01a')]]);
@@ -333,7 +333,7 @@ window.renderAt = function (t) {
       else if (t < vs('lena') - 0.05) C = CUM(t, vs('alone') + 1.5, vs('lena'), benny, { dir: 0.35, d: 4.8, ly: -0.4 }, 4.2);                                             // sad, slow push
       else if (t < ST.FRIES7 + 0.7) C = K(v3(7.8, 1.7, -3.6), v3(10.0, 1.4, -6.4), 46);                                                                                    // Lena hands him fries
       else if (t < ST.RADIO7 - 0.05) C = cuCam(lena, { dir: 0.25, d: 4.6, ly: -0.4 });
-      else { C = K(v3(9.4, 2.15, -7.9), v3(10.24, 1.4, -6.9), 34); lena.visible = false; }                                                                                                         // insert: the radio
+      else { C = K(v3(8.7, 1.75, -6.6), v3(10.24, 1.5, -6.9), 40); lena.visible = false; }                                                                                                         // insert: the radio
       break; }
     case 8: { // the song: foot tap → Benny dances with the fries → everyone films → his tag LOADS: PAPA FRITA
       lenaPose(t, t > ST.DANCE8 ? 'laugh' : 'smile', t > ST.DANCE8 ? DANCE(t, 1) : {}); const up = t > ST.DANCE8;
@@ -344,8 +344,8 @@ window.renderAt = function (t) {
       if (zed.visible) brainAt(zed, t, 0.6); fredSit(t, 'surprise');
       if (t > ST.TAG8) benTag(fryTag, t, (t - ST.TAG8) / 0.3);
       const ld = clamp((t - ST.PHONES8 - 0.6) / (ST.TAG8 - ST.PHONES8 - 0.6));
-      if (t < vs('song8') + 0.6) { C = K(v3(9.4, 2.15, -7.9), v3(10.24, 1.4, -6.9), 32); lena.visible = false; STICK('nt', '♪ ♫', vs('song8') + 0.1, { size: 110, color: '#ffffff', dur: 0.9, x: 760, y: 520 }); } // the radio plays
-      else if (t < ST.DANCE8 - 0.05) C = K(v3(8.4, 0.5, -4.0), v3(9.1, 0.3, -5.4), 40);                                                                                  // insert: the foot taps
+      if (t < vs('song8') + 0.6) { C = K(v3(8.7, 1.75, -6.6), v3(10.24, 1.5, -6.9), 40); lena.visible = false; STICK('nt', '♪ ♫', vs('song8') + 0.1, { size: 110, color: '#ffffff', dur: 0.9, x: 760, y: 520 }); } // the radio plays
+      else if (t < ST.DANCE8 - 0.05) C = K(v3(7.85, 1.0, -3.44), v3(9.3, 0.7, -5.6), 46);                                                                                  // insert: the foot taps
       else if (t < ST.DANCE8 + 1.0) C = cuCam(benny, { dir: 0.1, d: 5.4, ly: -0.1 });
       else if (t < ST.PHONES8 - 0.05) C = KM(t, ST.DANCE8 + 1.0, ST.PHONES8, v3(5.6, 2.2, -0.8), v3(5.2, 2.0, -1.4), v3(8.2, 1.2, -4.6), v3(8.2, 1.2, -4.6), 50);       // dancing in the street
       else if (t < ST.PHONES8 + 1.4) C = K(v3(9.9, 2.3, -3.0), v3(4.0, 1.1, -6.6), 50);                                                                                  // everyone films
@@ -366,7 +366,7 @@ window.renderAt = function (t) {
       else if (t < vs('song9') + 0.05) C = cuCam(gains, { dir: -0.2, d: 5.0, ly: -0.2 });
       else if (t < vs('song9') + 1.9) C = KM(t, vs('song9'), vs('song9') + 1.9, v3(-4.0, 6.4, 0.0), v3(-2.6, 5.2, -1.0), v3(0.4, 0.8, -7.6), v3(0.4, 0.9, -7.6), 52); // crane over the dancing street
       else if (t < vs('song9') + 3.3) C = cuCam(benny, { dir: 0.15, d: 5.6, ly: 0.0 });
-      else if (t < vs('song9') + 4.6) { C = cuCam(kai, { dir: 0.1, d: 5.0, ly: -0.2 }); STICK('mo2', 'HE OPENED HIS MOUTH 😮', vs('song9') + 3.4, { size: 60, color: '#ffffff', dur: 1.1, y: 380, rot: 0 }); }
+      else if (t < vs('song9') + 4.6) { C = cuCam(kai, { dir: 0.1, d: 5.0, ly: -0.2 }); crowd.forEach(a => { a.visible = false; TAGS.get(a).visible = false; }); [fred, gains, nina, rex, zed, mae].forEach(a => { a.visible = false; TAGS.get(a).visible = false; }); bigFry.visible = false; STICK('mo2', 'HE OPENED HIS MOUTH 😮', vs('song9') + 3.4, { size: 60, color: '#ffffff', dur: 1.1, y: 380, rot: 0 }); }
       else if (t < ST.TRES9 - 0.1) C = K(v3(0.6, 1.2, -7.4), v3(-1.8, 1.2, -10.2), 46);                                                                                 // Zed + Granny dancing
       else if (t < vs('still') - 0.05) C = K(v3(2.8, 4.2, 2.8), v3(0.4, 1.2, -7.4), 52);
       else { C = K(v3(-5.6, 1.5, -5.6), v3(-4.6, 1.9, -12.0), 48); crowd[0].visible = crowd[1].visible = false; }                                                                                                         // Fred dances... the cafe is STILL burning behind him
@@ -387,7 +387,7 @@ window.renderAt = function (t) {
   if (confetti.visible) { confetti.userData.update(t); const p = confetti.geometry.attributes.position; for (let i = 0; i < p.count; i++) { const d = t - ST.TRES9; p.setY(i, Math.max(0.05, 3 + hash(i) * 5 + d * 2.4 - d * d * 1.3 - hash(i + 9) * d * 1.4)); } p.needsUpdate = true; }
   if (zedAura.visible) zedAura.userData.update(t);
   flashes(t, [ST.TRES9, ST.TAG8]);
-  if (window.COVER) { hideAll(); fredSit(1, 'beam'); put(benny, -7.6, -12.6, -0.3, 0); act(benny, 'beam', FRITA(0.35), 0.8); fries.visible = true; grip(benny, fries, { hand: 'R', size: 1.0 }); benTag(fryTag, 1, 1); TAGS.get(fred).visible = true; showTags(1); C = K(v3(-7.4, 1.8, -8.6), v3(-8.2, 1.6, -13.2), 50); }
+  if (window.COVER && !window.COVER_RAW) { hideAll(); fredSit(1, 'beam'); put(benny, -7.6, -12.6, -0.3, 0); act(benny, 'beam', FRITA(0.35), 0.8); fries.visible = true; grip(benny, fries, { hand: 'R', size: 1.0 }); benTag(fryTag, 1, 1); TAGS.get(fred).visible = true; showTags(1); C = K(v3(-7.4, 1.8, -8.6), v3(-8.2, 1.6, -13.2), 50); }
   if (window.CAMOVR) C = window.CAMOVR(t, C, v3);
   if (!C) C = K(v3(0, 3, 10), v3(0, 2, -10), 50);
   lens.set(lo); const res = T.finish(t, C, { mood, inside: false, night: 0, HL, shake, bloom: 0.3, sty, styAmt, camFill }); cut.update(t); return res;

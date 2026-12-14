@@ -5,6 +5,7 @@ const types = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'applic
 const srv = http.createServer((q, r) => { const f = path.join(root, decodeURIComponent(q.url.split('?')[0])); fs.readFile(f, (e, d) => { if (e) { r.writeHead(404); r.end(); return; } r.writeHead(200, { 'content-type': types[path.extname(f)] || 'application/octet-stream' }); r.end(d); }); }).listen(0);
 const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }); const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
 await p.addInitScript(() => { let s = 0x2F6E2B1; Math.random = () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; window.NOHUD = true; window.COVER = true; });
+if (process.env.COVER_RAW) await p.addInitScript(() => { window.COVER_RAW = true; });
 p.on('pageerror', e => console.log('ERR', e.message));
 await p.goto(`http://127.0.0.1:${srv.address().port}/episodes/${process.argv[3] || 'dragonegg1'}/index.html`); await p.waitForFunction(() => window.READY === true, null, { timeout: 60000 });
 for (const [t, cam, look, fov, out] of JSON.parse(process.argv[2])) {
