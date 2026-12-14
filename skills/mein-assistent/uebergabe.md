@@ -368,3 +368,9 @@
 - Laufen mit GO() (Schritte nach zurückgelegter Strecke, kein Rutschen), 5–9 Einstellungen pro Szene. 114 s, 3430 Frames in 58 min.
 - 1-fps-Kontrolle: Beas Gesicht 3× verdeckt (hinter dem Pommesberg beim "Keep my secret", Seitenansicht dir 0.9 = nur Haare, Kopf zu Milo gedreht + nach unten = nur Pony). Lösung: Nahaufnahmen ±0.2–0.3 und Kamera auf Augenhöhe (h −0.05), kein lookAt während eigener Nahaufnahme. RANGE-Neurender + True Peak per loudnorm TP −1.8.
 - Video + Cover nur im Chat (Lied nicht im Repo).
+
+## 2026-12-14 memes1 "In This Town, EVERYONE Is a Meme… Except Me" fertig
+- Lolbury: Benny (keine Stimme, Erzähler = Benny in Ich-Form, am_adam), 8 Meme-Figuren (this is fine, stonks, NPC, sigma, side eye, mewing, galaxy brain, wholesome), Ende: Benny wird PAPA FRITA.
+- Echte Meme-Sounds + Song liegen nur in /home/user/meme-sounds-privat bzw. außerhalb des Repos; mp4 nur im Chat.
+- 1-fps-Review fand: Radio-Nahaufnahme zu nah, Fuß-Insert zeigte nur einen Hocker, Arm vor Kai, 404-Schild abgeschnitten (Text zu breit für die Textur) → tagTex passt Schriftgröße jetzt automatisch an. Voll neu gerendert.
+- cover_shot.mjs: COVER_RAW=1 rendert die normale Timeline (ohne window.COVER-Layout) mit eigener Kamera, gut für scharfe Cover ohne DOF.
