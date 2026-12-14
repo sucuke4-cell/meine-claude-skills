@@ -361,3 +361,10 @@
 - 106 s, 3188 Frames in 57 min. −14,1 LUFS, True Peak −2,1 dB. 31 fast schwarze Frames = gewollte Abblenden an Szenenwechseln.
 - 1-fps-Kontrolle fand 2 Fehler: Szene 1 Kamera zu tief/nah (nur Beine) und Milos Nahaufnahme in Szene 3 mit weißem Pfosten/Schild davor (dir 0 → −0.5). Nur 3–7 s und 22,5–26,5 s per RANGE neu gerendert + neu kodiert.
 - Video + Cover nur im Chat (Lied nicht im Repo).
+
+## 2026-12-14 – fries3 v2 (Neufassung nach Feedback) fertig
+- Feedback: Bea flüsterte (af_nicole), Figuren rutschten, zu wenige Kamerawinkel, Themenwechsel zu schnell / Figuren nicht verständlich.
+- Stimme: 6 Proben geschickt, Nutzer wählte Nr. 3 = af_sarah (Tempo 1.12). Skript klarer: jede Figur wird vorgestellt ("This is Mayor Bea. She made the rule." / "This is Milo."), jede Szene hat einen Übergangssatz (next morning, that evening, on Friday).
+- Laufen mit GO() (Schritte nach zurückgelegter Strecke, kein Rutschen), 5–9 Einstellungen pro Szene. 114 s, 3430 Frames in 58 min.
+- 1-fps-Kontrolle: Beas Gesicht 3× verdeckt (hinter dem Pommesberg beim "Keep my secret", Seitenansicht dir 0.9 = nur Haare, Kopf zu Milo gedreht + nach unten = nur Pony). Lösung: Nahaufnahmen ±0.2–0.3 und Kamera auf Augenhöhe (h −0.05), kein lookAt während eigener Nahaufnahme. RANGE-Neurender + True Peak per loudnorm TP −1.8.
+- Video + Cover nur im Chat (Lied nicht im Repo).

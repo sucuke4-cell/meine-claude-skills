@@ -257,8 +257,8 @@ window.renderAt = function (t) {
       const eat = t > ve('deal') + 0.1; act(milo, t > vs('deal') - 0.3 ? 'flat' : t > ST.PILE4 ? 'surprise' : 'suspicious', mix(talkBeats(t, VO.deal), lookAt(milo, headP(bea), { maxX: 0.12 }), eat ? { armRx: -2.0, elbowRx: -1.6 } : { armRx: -1.1, elbowRx: -1.0 }), 0.2);
       fry.visible = t > vs('deal') - 0.6; if (fry.visible) grip(milo, fry, { hand: 'R', size: 0.9 });
       if (t < ST.PILE4 - 0.45) { C = K(v3(-3.8, 3.4, 1.8), v3(0.6, 1.2, -5.2), 50); STICK('nx', '🌞 NEXT MORNING', sc.start + 0.2, { size: 60, color: '#ffffff', dur: 1.4, y: 330, rot: 0 }); }
-      else if (t < vs('free') + 1.0) C = K(v3(1.6, 1.8, -2.6), v3(-1.0, 1.15, -4.6), 46);                                                                   // the fries drop in front of Milo
-      else if (t < ve('free') + 0.2) { C = cuCam(bea, { dir: 0.9, d: 5.0, ly: -0.3 }); STICK('ff', '🍟 = ♾️', vs('free') + 1.4, { size: 96, color: '#ffd24a', dur: 1.4 }); }
+      else if (t < vs('free') - 0.05) C = K(v3(1.6, 1.8, -2.6), v3(-1.0, 1.15, -4.6), 46);                                                                   // the fries drop in front of Milo
+      else if (t < ve('free') + 0.2) { C = cuCam(bea, { dir: 0.25, d: 5.0, ly: -0.3, h: 0 }); STICK('ff', '🍟 = ♾️', vs('free') + 1.4, { size: 96, color: '#ffd24a', dur: 1.4 }); }
       else if (t < vs('deal') - 0.1) C = K(v3(1.3, 2.4, -6.6), v3(-1.0, 1.4, -3.6), 44);                                                                     // over Bea's shoulder: Milo thinks
       else if (t < ve('deal') + 0.5) { C = cuCam(milo, { dir: 0.6, d: 4.6, ly: -0.45 }); STICK('dl', '🤝', vs('deal') + 0.3, { size: 120, dur: 1.2, x: 760, y: 430 }); }
       else C = K(v3(2.0, 2.2, -1.2), v3(-0.3, 1.4, -4.4), 48);                                                                                                 // side two-shot, he munches
@@ -312,7 +312,7 @@ window.renderAt = function (t) {
       else { const seat = 0.6; placeBea(bea, -1.9, -13.05, 0.15, T.sitY(bea, seat)); const arrive = ve('dusk') - 0.2;
         const wm = GO(milo, t, sc.start + 0.2, arrive - sc.start - 0.6, [0.9, -11.3], [-0.75, -12.75], -0.15, arrive - 0.4); const sk = clamp((t - arrive) / 0.45), sE = E.inOut(sk);
         if (sk > 0) { milo.position.y = lerp(0, T.sitY(milo, seat), sE); milo.position.z = lerp(-12.75, -12.95, sE); }
-        act(bea, t > vs('laughed') ? 'sad' : t > vs('why') ? 'worried' : 'sad', mix(T.SIT, talkBeats(t, VO.when), talkBeats(t, VO.laughed), { headX: 0.12, armLx: -0.5, armRx: -0.5, elbowLx: -0.8, elbowRx: -0.8 }, t > vs('why') ? lookAt(bea, headP(milo), { maxX: 0.12 }) : {}), 0.2);
+        act(bea, t > vs('laughed') ? 'sad' : t > vs('why') ? 'worried' : 'sad', mix(T.SIT, talkBeats(t, VO.when), talkBeats(t, VO.laughed), { headX: t > ST.FLASHEND7 ? 0 : 0.12, armLx: -0.5, armRx: -0.5, elbowLx: -0.8, elbowRx: -0.8 }, t > vs('why') && t < ST.FLASH7 ? lookAt(bea, headP(milo), { maxX: 0.12 }) : {}), 0.2);
         act(milo, 'worried', mix(wm.pose, scl(T.SIT, sE), talkBeats(t, VO.why), sk > 0 ? lookAt(milo, headP(bea), { maxX: 0.12 }) : {}), 0.2);
         const mp = milo.position;
         if (t < sc.start + 1.6) C = K(v3(3.8, 3.6, -4.6), v3(-0.8, 1.2, -12.6), 48);                                                                         // wide golden: Bea alone at the fountain
@@ -320,7 +320,7 @@ window.renderAt = function (t) {
         else if (t < vs('why') - 0.05) C = K(v3(-1.3, 1.6, -9.4), v3(-1.3, 1.2, -13.0), 44);                                                               // the two of them, front
         else if (t < ve('why') + 0.3) C = cuCam(milo, { dir: -0.35, d: 4.6, ly: -0.45 });
         else if (t < ST.FLASH7) C = KM(t, ve('why') + 0.3, ST.FLASH7, ...cuPair(bea, { dir: 0.35, d: 4.8, ly: -0.45 }, 4.2));
-        else C = cuCam(bea, { dir: 0.15, d: 4.0, ly: -0.45 }); }
+        else C = cuCam(bea, { dir: 0.2, d: 4.4, ly: -0.4, h: -0.05 }); }
       break; }
     case 8: { // "They didn't laugh at you. You were just… too GOOD for them." → Grandma Rosa walks up with the old radio: "Then show them again!"
       mood = 'golden'; sky = 'gold'; signs.forEach(s => s.visible = true); placeBea(bea, -1.9, -13.05, 0.15, T.sitY(bea, 0.6)); put(milo, -0.75, -12.95, -0.15, T.sitY(milo, 0.6));
@@ -332,7 +332,7 @@ window.renderAt = function (t) {
       else if (t < ve('good') + 0.05) C = cuCam(milo, { dir: -0.3, d: 4.4, ly: -0.5 });
       else if (t < vs('radio') + 0.3) C = K(v3(-2.2, 2.0, -7.8), v3(-3.0, 1.1, -12.6), 50);                                                               // Rosa walks in, Bea smiles
       else if (t < ve('radio') + 0.4) { C = cuCam(rosa, { dir: 0, d: 4.8, ly: -0.65 }); STICK('rd', '📻 "MILO DANCE MIX ♥"', vs('radio') + 0.4, { size: 60, color: '#ffd24a', dur: 1.8 }); }
-      else if (t < ve('radio') + 2.0) C = cuCam(bea, { dir: -0.3, d: 4.2, ly: -0.45 });                                                                  // Bea looks at the radio, smiles
+      else if (t < ve('radio') + 2.0) C = cuCam(bea, { dir: 0.3, d: 4.4, ly: -0.4, h: -0.05 });                                                                  // Bea looks at the radio, smiles
       else C = K(v3(-2.4, 1.8, -7.6), v3(-2.2, 1.0, -12.8), 54);                                                                                            // all three
       break; }
     case 9: { // the dance battle: Milo first (bad) → Bea (incredible) → the crowd explodes → "Milo LOST. Badly."

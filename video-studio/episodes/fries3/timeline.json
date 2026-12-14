@@ -55,54 +55,54 @@
   {
    "text": "In",
    "start": 0.05,
-   "end": 0.178,
+   "end": 0.17,
    "spk": "N"
   },
   {
    "text": "Saltwick,",
-   "start": 0.178,
-   "end": 0.531,
+   "start": 0.17,
+   "end": 0.65,
    "spk": "N"
   },
   {
    "text": "you",
-   "start": 0.531,
-   "end": 0.691,
+   "start": 0.65,
+   "end": 0.71,
    "spk": "N"
   },
   {
    "text": "can",
-   "start": 0.691,
-   "end": 0.852,
+   "start": 0.71,
+   "end": 0.83,
    "spk": "N"
   },
   {
    "text": "NEVER",
-   "start": 0.852,
-   "end": 1.076,
+   "start": 0.83,
+   "end": 1.01,
    "spk": "N"
   },
   {
    "text": "dance",
-   "start": 1.076,
-   "end": 1.3,
+   "start": 1.01,
+   "end": 1.23,
    "spk": "N"
   },
   {
    "text": "to",
-   "start": 1.3,
-   "end": 1.429,
+   "start": 1.23,
+   "end": 1.39,
    "spk": "N"
   },
   {
    "text": "this",
-   "start": 1.429,
-   "end": 1.621,
+   "start": 1.39,
+   "end": 1.47,
    "spk": "N"
   },
   {
    "text": "song.",
-   "start": 1.621,
+   "start": 1.47,
    "end": 1.845,
    "spk": "N"
   },
@@ -151,156 +151,156 @@
   {
    "text": "So",
    "start": 6.095,
-   "end": 6.286,
+   "end": 6.275,
    "spk": "N"
   },
   {
    "text": "why",
-   "start": 6.286,
-   "end": 6.524,
+   "start": 6.275,
+   "end": 6.455,
    "spk": "N"
   },
   {
    "text": "is",
-   "start": 6.524,
-   "end": 6.714,
+   "start": 6.455,
+   "end": 6.575,
    "spk": "N"
   },
   {
    "text": "someone",
-   "start": 6.714,
-   "end": 7.142,
+   "start": 6.575,
+   "end": 6.795,
    "spk": "N"
   },
   {
    "text": "dancing",
-   "start": 7.142,
-   "end": 7.571,
+   "start": 6.795,
+   "end": 7.035,
    "spk": "N"
   },
   {
    "text": "to",
-   "start": 7.571,
-   "end": 7.761,
+   "start": 7.035,
+   "end": 7.315,
    "spk": "N"
   },
   {
    "text": "it\u2026",
-   "start": 7.761,
-   "end": 7.999,
+   "start": 7.315,
+   "end": 7.655,
    "spk": "N"
   },
   {
    "text": "at",
-   "start": 7.999,
-   "end": 8.189,
+   "start": 7.655,
+   "end": 7.795,
    "spk": "N"
   },
   {
    "text": "3",
-   "start": 8.189,
-   "end": 8.332,
+   "start": 7.795,
+   "end": 7.995,
    "spk": "N"
   },
   {
    "text": "AM?",
-   "start": 8.332,
-   "end": 8.57,
+   "start": 7.995,
+   "end": 8.569,
    "spk": "N"
   },
   {
    "text": "This",
    "start": 9.77,
-   "end": 9.994,
+   "end": 9.93,
    "spk": "N"
   },
   {
    "text": "is",
-   "start": 9.994,
-   "end": 10.144,
+   "start": 9.93,
+   "end": 10.03,
    "spk": "N"
   },
   {
    "text": "Mayor",
-   "start": 10.144,
-   "end": 10.405,
+   "start": 10.03,
+   "end": 10.21,
    "spk": "N"
   },
   {
    "text": "Bea.",
-   "start": 10.405,
-   "end": 10.63,
+   "start": 10.21,
+   "end": 10.75,
    "spk": "N"
   },
   {
    "text": "She",
-   "start": 10.63,
-   "end": 10.817,
+   "start": 10.75,
+   "end": 10.87,
    "spk": "N"
   },
   {
    "text": "made",
-   "start": 10.817,
-   "end": 11.041,
+   "start": 10.87,
+   "end": 10.99,
    "spk": "N"
   },
   {
    "text": "the",
-   "start": 11.041,
-   "end": 11.228,
+   "start": 10.99,
+   "end": 11.11,
    "spk": "N"
   },
   {
    "text": "rule.",
-   "start": 11.228,
+   "start": 11.11,
    "end": 11.49,
    "spk": "N"
   },
   {
    "text": "Dancing",
    "start": 11.79,
-   "end": 12.188,
+   "end": 12.11,
    "spk": "B"
   },
   {
    "text": "is",
-   "start": 12.188,
-   "end": 12.365,
+   "start": 12.11,
+   "end": 12.35,
    "spk": "B"
   },
   {
    "text": "NOT",
-   "start": 12.365,
-   "end": 12.586,
+   "start": 12.35,
+   "end": 12.55,
    "spk": "B"
   },
   {
    "text": "allowed!",
-   "start": 12.586,
-   "end": 13.029,
-   "spk": "B"
-  },
-  {
-   "text": "Not",
-   "start": 13.029,
+   "start": 12.55,
    "end": 13.25,
    "spk": "B"
   },
   {
-   "text": "even",
+   "text": "Not",
    "start": 13.25,
-   "end": 13.516,
+   "end": 13.43,
+   "spk": "B"
+  },
+  {
+   "text": "even",
+   "start": 13.43,
+   "end": 13.57,
    "spk": "B"
   },
   {
    "text": "a",
-   "start": 13.516,
-   "end": 13.648,
+   "start": 13.57,
+   "end": 13.71,
    "spk": "B"
   },
   {
    "text": "little.",
-   "start": 13.648,
+   "start": 13.71,
    "end": 14.047,
    "spk": "B"
   },
@@ -337,126 +337,126 @@
   {
    "text": "Hey!",
    "start": 16.747,
-   "end": 17.007,
+   "end": 17.047,
    "spk": "B"
   },
   {
    "text": "That's",
-   "start": 17.007,
-   "end": 17.354,
+   "start": 17.047,
+   "end": 17.227,
    "spk": "B"
   },
   {
    "text": "a",
-   "start": 17.354,
-   "end": 17.485,
+   "start": 17.227,
+   "end": 17.287,
    "spk": "B"
   },
   {
    "text": "FINE.",
-   "start": 17.485,
-   "end": 17.788,
+   "start": 17.287,
+   "end": 17.789,
    "spk": "B"
   },
   {
    "text": "Bea",
    "start": 18.189,
-   "end": 18.385,
+   "end": 18.369,
    "spk": "N"
   },
   {
    "text": "HATES",
-   "start": 18.385,
-   "end": 18.661,
+   "start": 18.369,
+   "end": 18.569,
    "spk": "N"
   },
   {
    "text": "this",
-   "start": 18.661,
-   "end": 18.897,
+   "start": 18.569,
+   "end": 18.729,
    "spk": "N"
   },
   {
    "text": "song\u2026",
-   "start": 18.897,
-   "end": 19.173,
+   "start": 18.729,
+   "end": 19.009,
    "spk": "N"
   },
   {
    "text": "or",
-   "start": 19.173,
-   "end": 19.33,
+   "start": 19.009,
+   "end": 19.289,
    "spk": "N"
   },
   {
    "text": "does",
-   "start": 19.33,
-   "end": 19.567,
+   "start": 19.289,
+   "end": 19.429,
    "spk": "N"
   },
   {
    "text": "she?",
-   "start": 19.567,
+   "start": 19.429,
    "end": 19.803,
    "spk": "N"
   },
   {
    "text": "This",
    "start": 21.003,
-   "end": 21.219,
+   "end": 21.163,
    "spk": "N"
   },
   {
    "text": "is",
-   "start": 21.219,
-   "end": 21.363,
+   "start": 21.163,
+   "end": 21.283,
    "spk": "N"
   },
   {
    "text": "Milo.",
-   "start": 21.363,
-   "end": 21.616,
+   "start": 21.283,
+   "end": 21.923,
    "spk": "N"
   },
   {
    "text": "That",
-   "start": 21.616,
-   "end": 21.832,
+   "start": 21.923,
+   "end": 22.083,
    "spk": "N"
   },
   {
    "text": "night,",
-   "start": 21.832,
-   "end": 22.121,
+   "start": 22.083,
+   "end": 22.303,
    "spk": "N"
   },
   {
    "text": "he",
-   "start": 22.121,
-   "end": 22.265,
+   "start": 22.303,
+   "end": 22.363,
    "spk": "N"
   },
   {
    "text": "took",
-   "start": 22.265,
-   "end": 22.481,
+   "start": 22.363,
+   "end": 22.503,
    "spk": "N"
   },
   {
    "text": "out",
-   "start": 22.481,
-   "end": 22.661,
+   "start": 22.503,
+   "end": 22.583,
    "spk": "N"
   },
   {
    "text": "the",
-   "start": 22.661,
-   "end": 22.842,
+   "start": 22.583,
+   "end": 22.683,
    "spk": "N"
   },
   {
    "text": "trash.",
-   "start": 22.842,
+   "start": 22.683,
    "end": 23.13,
    "spk": "N"
   },
@@ -511,235 +511,235 @@
   {
    "text": "\u2026",
    "start": 27.93,
-   "end": 28.066,
+   "end": 27.99,
    "spk": "M"
   },
   {
    "text": "Mayor",
-   "start": 28.066,
-   "end": 28.383,
+   "start": 27.99,
+   "end": 28.21,
    "spk": "M"
   },
   {
    "text": "Bea?!",
-   "start": 28.383,
+   "start": 28.21,
    "end": 28.7,
    "spk": "M"
   },
   {
    "text": "You",
    "start": 29.4,
-   "end": 29.622,
+   "end": 29.52,
    "spk": "B"
   },
   {
    "text": "saw",
-   "start": 29.622,
-   "end": 29.845,
+   "start": 29.52,
+   "end": 29.7,
    "spk": "B"
   },
   {
    "text": "NOTHING.",
-   "start": 29.845,
+   "start": 29.7,
    "end": 30.29,
    "spk": "B"
   },
   {
    "text": "The",
    "start": 31.69,
-   "end": 31.867,
+   "end": 31.81,
    "spk": "N"
   },
   {
    "text": "next",
-   "start": 31.867,
-   "end": 32.079,
+   "start": 31.81,
+   "end": 31.93,
    "spk": "N"
   },
   {
    "text": "morning,",
-   "start": 32.079,
-   "end": 32.433,
+   "start": 31.93,
+   "end": 32.45,
    "spk": "N"
   },
   {
    "text": "Bea",
-   "start": 32.433,
-   "end": 32.61,
+   "start": 32.45,
+   "end": 32.55,
    "spk": "N"
   },
   {
    "text": "had",
-   "start": 32.61,
-   "end": 32.787,
+   "start": 32.55,
+   "end": 32.71,
    "spk": "N"
   },
   {
    "text": "a",
-   "start": 32.787,
-   "end": 32.893,
+   "start": 32.71,
+   "end": 32.77,
    "spk": "N"
   },
   {
    "text": "deal",
-   "start": 32.893,
-   "end": 33.106,
+   "start": 32.77,
+   "end": 32.89,
    "spk": "N"
   },
   {
    "text": "for",
-   "start": 33.106,
-   "end": 33.283,
+   "start": 32.89,
+   "end": 33.03,
    "spk": "N"
   },
   {
    "text": "Milo.",
-   "start": 33.283,
-   "end": 33.53,
+   "start": 33.03,
+   "end": 33.531,
    "spk": "N"
   },
   {
    "text": "Keep",
    "start": 33.83,
-   "end": 34.123,
+   "end": 33.97,
    "spk": "B"
   },
   {
    "text": "my",
-   "start": 34.123,
-   "end": 34.319,
+   "start": 33.97,
+   "end": 34.13,
    "spk": "B"
   },
   {
    "text": "secret\u2026",
-   "start": 34.319,
-   "end": 34.758,
+   "start": 34.13,
+   "end": 34.79,
    "spk": "B"
   },
   {
    "text": "and",
-   "start": 34.758,
-   "end": 35.002,
+   "start": 34.79,
+   "end": 34.85,
    "spk": "B"
   },
   {
    "text": "you",
-   "start": 35.002,
-   "end": 35.246,
+   "start": 34.85,
+   "end": 34.95,
    "spk": "B"
   },
   {
    "text": "get",
-   "start": 35.246,
-   "end": 35.49,
+   "start": 34.95,
+   "end": 35.09,
    "spk": "B"
   },
   {
    "text": "free",
-   "start": 35.49,
-   "end": 35.783,
+   "start": 35.09,
+   "end": 35.29,
    "spk": "B"
   },
   {
    "text": "fries.",
-   "start": 35.783,
-   "end": 36.174,
+   "start": 35.29,
+   "end": 36.09,
    "spk": "B"
   },
   {
    "text": "FOREVER.",
-   "start": 36.174,
+   "start": 36.09,
    "end": 36.662,
    "spk": "B"
   },
   {
    "text": "\u2026",
    "start": 37.562,
-   "end": 37.736,
+   "end": 37.622,
    "spk": "M"
   },
   {
    "text": "Deal.",
-   "start": 37.736,
+   "start": 37.622,
    "end": 38.141,
    "spk": "M"
   },
   {
    "text": "But",
    "start": 39.69,
-   "end": 39.868,
+   "end": 39.81,
    "spk": "N"
   },
   {
    "text": "Bea",
-   "start": 39.868,
-   "end": 40.045,
+   "start": 39.81,
+   "end": 39.91,
    "spk": "N"
   },
   {
    "text": "couldn't",
-   "start": 40.045,
-   "end": 40.401,
+   "start": 39.91,
+   "end": 40.17,
    "spk": "N"
   },
   {
    "text": "stop.",
-   "start": 40.401,
-   "end": 40.65,
+   "start": 40.17,
+   "end": 40.77,
    "spk": "N"
   },
   {
    "text": "Every",
-   "start": 40.65,
-   "end": 40.899,
+   "start": 40.77,
+   "end": 40.93,
    "spk": "N"
   },
   {
    "text": "time",
-   "start": 40.899,
-   "end": 41.113,
+   "start": 40.93,
+   "end": 41.15,
    "spk": "N"
   },
   {
    "text": "the",
-   "start": 41.113,
-   "end": 41.291,
+   "start": 41.15,
+   "end": 41.27,
    "spk": "N"
   },
   {
    "text": "song",
-   "start": 41.291,
-   "end": 41.504,
+   "start": 41.27,
+   "end": 41.45,
    "spk": "N"
   },
   {
    "text": "played,",
-   "start": 41.504,
-   "end": 41.824,
+   "start": 41.45,
+   "end": 41.79,
    "spk": "N"
   },
   {
    "text": "she",
-   "start": 41.824,
-   "end": 42.002,
+   "start": 41.79,
+   "end": 41.91,
    "spk": "N"
   },
   {
    "text": "had",
-   "start": 42.002,
-   "end": 42.18,
+   "start": 41.91,
+   "end": 42.01,
    "spk": "N"
   },
   {
    "text": "to",
-   "start": 42.18,
-   "end": 42.322,
+   "start": 42.01,
+   "end": 42.13,
    "spk": "N"
   },
   {
    "text": "hide.",
-   "start": 42.322,
-   "end": 42.571,
+   "start": 42.13,
+   "end": 42.572,
    "spk": "N"
   },
   {
@@ -787,132 +787,132 @@
   {
    "text": "Is",
    "start": 46.971,
-   "end": 47.141,
+   "end": 47.071,
    "spk": "M"
   },
   {
    "text": "the",
-   "start": 47.141,
-   "end": 47.354,
+   "start": 47.071,
+   "end": 47.151,
    "spk": "M"
   },
   {
    "text": "fry",
-   "start": 47.354,
-   "end": 47.566,
+   "start": 47.151,
+   "end": 47.311,
    "spk": "M"
   },
   {
    "text": "stand\u2026",
-   "start": 47.566,
-   "end": 47.906,
+   "start": 47.311,
+   "end": 47.731,
    "spk": "M"
   },
   {
    "text": "dancing?",
-   "start": 47.906,
+   "start": 47.731,
    "end": 48.331,
    "spk": "M"
   },
   {
    "text": "Then",
    "start": 49.731,
-   "end": 49.953,
+   "end": 49.891,
    "spk": "N"
   },
   {
    "text": "came",
-   "start": 49.953,
-   "end": 50.174,
+   "start": 49.891,
+   "end": 50.091,
    "spk": "N"
   },
   {
    "text": "her",
-   "start": 50.174,
-   "end": 50.359,
+   "start": 50.091,
+   "end": 50.211,
    "spk": "N"
   },
   {
    "text": "big",
-   "start": 50.359,
-   "end": 50.543,
+   "start": 50.211,
+   "end": 50.371,
    "spk": "N"
   },
   {
    "text": "speech,",
-   "start": 50.543,
-   "end": 50.875,
+   "start": 50.371,
+   "end": 50.971,
    "spk": "N"
   },
   {
    "text": "in",
-   "start": 50.875,
-   "end": 51.023,
+   "start": 50.971,
+   "end": 51.131,
    "spk": "N"
   },
   {
    "text": "front",
-   "start": 51.023,
-   "end": 51.281,
+   "start": 51.131,
+   "end": 51.271,
    "spk": "N"
   },
   {
    "text": "of",
-   "start": 51.281,
-   "end": 51.429,
+   "start": 51.271,
+   "end": 51.371,
    "spk": "N"
   },
   {
    "text": "the",
-   "start": 51.429,
-   "end": 51.613,
+   "start": 51.371,
+   "end": 51.431,
    "spk": "N"
   },
   {
    "text": "whole",
-   "start": 51.613,
-   "end": 51.872,
+   "start": 51.431,
+   "end": 51.551,
    "spk": "N"
   },
   {
    "text": "town.",
-   "start": 51.872,
+   "start": 51.551,
    "end": 52.13,
    "spk": "N"
   },
   {
    "text": "Citizens",
    "start": 52.43,
-   "end": 52.922,
+   "end": 52.71,
    "spk": "B"
   },
   {
    "text": "of",
-   "start": 52.922,
-   "end": 53.119,
+   "start": 52.71,
+   "end": 52.95,
    "spk": "B"
   },
   {
    "text": "Saltwick!",
-   "start": 53.119,
-   "end": 53.66,
+   "start": 52.95,
+   "end": 53.67,
    "spk": "B"
   },
   {
    "text": "Rules",
-   "start": 53.66,
-   "end": 54.004,
+   "start": 53.67,
+   "end": 53.85,
    "spk": "B"
   },
   {
    "text": "are",
-   "start": 54.004,
-   "end": 54.25,
+   "start": 53.85,
+   "end": 54.09,
    "spk": "B"
   },
   {
    "text": "RULES!",
-   "start": 54.25,
+   "start": 54.09,
    "end": 54.644,
    "spk": "B"
   },
@@ -967,433 +967,433 @@
   {
    "text": "Mayor",
    "start": 59.444,
-   "end": 59.842,
+   "end": 59.764,
    "spk": "C"
   },
   {
    "text": "Bea\u2026",
-   "start": 59.842,
-   "end": 60.184,
+   "start": 59.764,
+   "end": 60.404,
    "spk": "C"
   },
   {
    "text": "you're",
-   "start": 60.184,
-   "end": 60.64,
+   "start": 60.404,
+   "end": 60.504,
    "spk": "C"
   },
   {
    "text": "DANCING!",
-   "start": 60.64,
+   "start": 60.504,
    "end": 61.21,
    "spk": "C"
   },
   {
    "text": "Who?",
    "start": 61.71,
-   "end": 61.936,
+   "end": 61.89,
    "spk": "B"
   },
   {
    "text": "Never",
-   "start": 61.936,
-   "end": 62.2,
+   "start": 61.89,
+   "end": 62.19,
    "spk": "B"
   },
   {
    "text": "heard",
-   "start": 62.2,
-   "end": 62.463,
+   "start": 62.19,
+   "end": 62.43,
    "spk": "B"
   },
   {
    "text": "of",
-   "start": 62.463,
-   "end": 62.614,
+   "start": 62.43,
+   "end": 62.53,
    "spk": "B"
   },
   {
    "text": "her.",
-   "start": 62.614,
-   "end": 62.84,
+   "start": 62.53,
+   "end": 62.841,
    "spk": "B"
   },
   {
    "text": "That",
    "start": 64.44,
-   "end": 64.65,
+   "end": 64.6,
    "spk": "N"
   },
   {
    "text": "evening,",
-   "start": 64.65,
-   "end": 64.999,
+   "start": 64.6,
+   "end": 65.08,
    "spk": "N"
   },
   {
    "text": "Milo",
-   "start": 64.999,
-   "end": 65.209,
+   "start": 65.08,
+   "end": 65.34,
    "spk": "N"
   },
   {
    "text": "found",
-   "start": 65.209,
-   "end": 65.453,
+   "start": 65.34,
+   "end": 65.52,
    "spk": "N"
   },
   {
    "text": "Bea",
-   "start": 65.453,
-   "end": 65.628,
+   "start": 65.52,
+   "end": 65.7,
    "spk": "N"
   },
   {
    "text": "at",
-   "start": 65.628,
-   "end": 65.767,
+   "start": 65.7,
+   "end": 65.8,
    "spk": "N"
   },
   {
    "text": "the",
-   "start": 65.767,
-   "end": 65.942,
+   "start": 65.8,
+   "end": 65.86,
    "spk": "N"
   },
   {
    "text": "fountain.",
-   "start": 65.942,
+   "start": 65.86,
    "end": 66.326,
    "spk": "N"
   },
   {
    "text": "Why",
    "start": 66.726,
-   "end": 66.9,
+   "end": 66.826,
    "spk": "M"
   },
   {
    "text": "did",
-   "start": 66.9,
-   "end": 67.074,
+   "start": 66.826,
+   "end": 66.946,
    "spk": "M"
   },
   {
    "text": "you",
-   "start": 67.074,
-   "end": 67.248,
+   "start": 66.946,
+   "end": 67.046,
    "spk": "M"
   },
   {
    "text": "ban",
-   "start": 67.248,
-   "end": 67.422,
+   "start": 67.046,
+   "end": 67.206,
    "spk": "M"
   },
   {
    "text": "the",
-   "start": 67.422,
-   "end": 67.596,
+   "start": 67.206,
+   "end": 67.346,
    "spk": "M"
   },
   {
    "text": "song?",
-   "start": 67.596,
-   "end": 67.84,
+   "start": 67.346,
+   "end": 67.839,
    "spk": "M"
   },
   {
    "text": "When",
    "start": 68.44,
-   "end": 68.67,
+   "end": 68.56,
    "spk": "B"
   },
   {
    "text": "I",
-   "start": 68.67,
-   "end": 68.786,
+   "start": 68.56,
+   "end": 68.66,
    "spk": "B"
   },
   {
    "text": "was",
-   "start": 68.786,
-   "end": 68.978,
+   "start": 68.66,
+   "end": 68.76,
    "spk": "B"
   },
   {
    "text": "your",
-   "start": 68.978,
-   "end": 69.209,
+   "start": 68.76,
+   "end": 68.86,
    "spk": "B"
   },
   {
    "text": "age,",
-   "start": 69.209,
-   "end": 69.44,
+   "start": 68.86,
+   "end": 69.46,
    "spk": "B"
   },
   {
    "text": "I",
-   "start": 69.44,
-   "end": 69.555,
+   "start": 69.46,
+   "end": 69.58,
    "spk": "B"
   },
   {
    "text": "danced",
-   "start": 69.555,
-   "end": 69.863,
+   "start": 69.58,
+   "end": 69.84,
    "spk": "B"
   },
   {
    "text": "at",
-   "start": 69.863,
-   "end": 70.017,
+   "start": 69.84,
+   "end": 70.02,
    "spk": "B"
   },
   {
    "text": "the",
-   "start": 70.017,
-   "end": 70.209,
+   "start": 70.02,
+   "end": 70.12,
    "spk": "B"
   },
   {
    "text": "school",
-   "start": 70.209,
-   "end": 70.517,
+   "start": 70.12,
+   "end": 70.3,
    "spk": "B"
   },
   {
    "text": "fair.",
-   "start": 70.517,
-   "end": 70.786,
+   "start": 70.3,
+   "end": 70.787,
    "spk": "B"
   },
   {
    "text": "Everyone",
    "start": 72.586,
-   "end": 73.123,
+   "end": 73.026,
    "spk": "B"
   },
   {
    "text": "laughed.",
-   "start": 73.123,
-   "end": 73.659,
+   "start": 73.026,
+   "end": 73.726,
    "spk": "B"
   },
   {
    "text": "So",
-   "start": 73.659,
-   "end": 73.874,
+   "start": 73.726,
+   "end": 73.826,
    "spk": "B"
   },
   {
    "text": "I",
-   "start": 73.874,
-   "end": 74.035,
+   "start": 73.826,
+   "end": 73.946,
    "spk": "B"
   },
   {
    "text": "made",
-   "start": 74.035,
-   "end": 74.357,
+   "start": 73.946,
+   "end": 74.126,
    "spk": "B"
   },
   {
    "text": "sure\u2026",
-   "start": 74.357,
-   "end": 74.733,
+   "start": 74.126,
+   "end": 74.966,
    "spk": "B"
   },
   {
    "text": "nobody",
-   "start": 74.733,
-   "end": 75.162,
+   "start": 74.966,
+   "end": 75.306,
    "spk": "B"
   },
   {
    "text": "would",
-   "start": 75.162,
-   "end": 75.537,
+   "start": 75.306,
+   "end": 75.606,
    "spk": "B"
   },
   {
    "text": "ever",
-   "start": 75.537,
-   "end": 75.859,
+   "start": 75.606,
+   "end": 75.786,
    "spk": "B"
   },
   {
    "text": "dance",
-   "start": 75.859,
-   "end": 76.235,
+   "start": 75.786,
+   "end": 76.106,
    "spk": "B"
   },
   {
    "text": "again.",
-   "start": 76.235,
+   "start": 76.106,
    "end": 76.664,
    "spk": "B"
   },
   {
    "text": "They",
    "start": 78.464,
-   "end": 78.663,
+   "end": 78.544,
    "spk": "M"
   },
   {
    "text": "didn't",
-   "start": 78.663,
-   "end": 78.927,
+   "start": 78.544,
+   "end": 78.724,
    "spk": "M"
   },
   {
    "text": "laugh",
-   "start": 78.927,
-   "end": 79.158,
+   "start": 78.724,
+   "end": 78.904,
    "spk": "M"
   },
   {
    "text": "at",
-   "start": 79.158,
-   "end": 79.29,
+   "start": 78.904,
+   "end": 79.084,
    "spk": "M"
   },
   {
    "text": "you.",
-   "start": 79.29,
-   "end": 79.488,
+   "start": 79.084,
+   "end": 79.284,
    "spk": "M"
   },
   {
    "text": "You",
-   "start": 79.488,
-   "end": 79.654,
+   "start": 79.284,
+   "end": 79.364,
    "spk": "M"
   },
   {
    "text": "were",
-   "start": 79.654,
-   "end": 79.852,
+   "start": 79.364,
+   "end": 79.464,
    "spk": "M"
   },
   {
    "text": "just\u2026",
-   "start": 79.852,
-   "end": 80.083,
+   "start": 79.464,
+   "end": 79.624,
    "spk": "M"
   },
   {
    "text": "too",
-   "start": 80.083,
-   "end": 80.248,
+   "start": 79.624,
+   "end": 80.004,
    "spk": "M"
   },
   {
    "text": "GOOD",
-   "start": 80.248,
-   "end": 80.446,
+   "start": 80.004,
+   "end": 80.164,
    "spk": "M"
   },
   {
    "text": "for",
-   "start": 80.446,
-   "end": 80.612,
+   "start": 80.164,
+   "end": 80.344,
    "spk": "M"
   },
   {
    "text": "them.",
-   "start": 80.612,
-   "end": 80.843,
+   "start": 80.344,
+   "end": 80.842,
    "spk": "M"
   },
   {
    "text": "Then",
    "start": 81.443,
-   "end": 81.853,
+   "end": 81.723,
    "spk": "R"
   },
   {
    "text": "show",
-   "start": 81.853,
-   "end": 82.264,
+   "start": 81.723,
+   "end": 82.143,
    "spk": "R"
   },
   {
    "text": "them",
-   "start": 82.264,
-   "end": 82.674,
+   "start": 82.143,
+   "end": 82.403,
    "spk": "R"
   },
   {
    "text": "again!",
-   "start": 82.674,
+   "start": 82.403,
    "end": 83.222,
    "spk": "R"
   },
   {
    "text": "So",
    "start": 87.164,
-   "end": 87.316,
+   "end": 87.324,
    "spk": "N"
   },
   {
    "text": "on",
-   "start": 87.316,
-   "end": 87.468,
+   "start": 87.324,
+   "end": 87.444,
    "spk": "N"
   },
   {
    "text": "Friday,",
-   "start": 87.468,
-   "end": 87.809,
+   "start": 87.444,
+   "end": 88.084,
    "spk": "N"
   },
   {
    "text": "Milo",
-   "start": 87.809,
-   "end": 88.037,
+   "start": 88.084,
+   "end": 88.304,
    "spk": "N"
   },
   {
    "text": "challenged",
-   "start": 88.037,
-   "end": 88.492,
+   "start": 88.304,
+   "end": 88.564,
    "spk": "N"
   },
   {
    "text": "the",
-   "start": 88.492,
-   "end": 88.682,
+   "start": 88.564,
+   "end": 88.784,
    "spk": "N"
   },
   {
    "text": "mayor",
-   "start": 88.682,
-   "end": 88.947,
+   "start": 88.784,
+   "end": 88.924,
    "spk": "N"
   },
   {
    "text": "to",
-   "start": 88.947,
-   "end": 89.099,
+   "start": 88.924,
+   "end": 89.084,
    "spk": "N"
   },
   {
    "text": "a",
-   "start": 89.099,
-   "end": 89.213,
+   "start": 89.084,
+   "end": 89.184,
    "spk": "N"
   },
   {
    "text": "dance",
-   "start": 89.213,
-   "end": 89.478,
+   "start": 89.184,
+   "end": 89.404,
    "spk": "N"
   },
   {
    "text": "battle.",
-   "start": 89.478,
-   "end": 89.82,
+   "start": 89.404,
+   "end": 89.819,
    "spk": "N"
   },
   {
@@ -1489,43 +1489,43 @@
   {
    "text": "Milo",
    "start": 97.62,
-   "end": 97.965,
+   "end": 97.96,
    "spk": "N"
   },
   {
    "text": "LOST.",
-   "start": 97.965,
-   "end": 98.367,
+   "start": 97.96,
+   "end": 98.36,
    "spk": "N"
   },
   {
    "text": "Badly.",
-   "start": 98.367,
+   "start": 98.36,
    "end": 98.827,
    "spk": "N"
   },
   {
    "text": "Fry",
    "start": 100.727,
-   "end": 100.958,
+   "end": 100.907,
    "spk": "B"
   },
   {
    "text": "Friday",
-   "start": 100.958,
-   "end": 101.329,
+   "start": 100.907,
+   "end": 101.167,
    "spk": "B"
   },
   {
    "text": "is",
-   "start": 101.329,
-   "end": 101.514,
+   "start": 101.167,
+   "end": 101.407,
    "spk": "B"
   },
   {
    "text": "BACK!",
-   "start": 101.514,
-   "end": 101.838,
+   "start": 101.407,
+   "end": 101.839,
    "spk": "B"
   },
   {
@@ -1621,54 +1621,54 @@
   {
    "text": "Who",
    "start": 109.538,
-   "end": 109.737,
+   "end": 109.698,
    "spk": "N"
   },
   {
    "text": "in",
-   "start": 109.737,
-   "end": 109.896,
+   "start": 109.698,
+   "end": 109.858,
    "spk": "N"
   },
   {
    "text": "YOUR",
-   "start": 109.896,
-   "end": 110.134,
+   "start": 109.858,
+   "end": 109.938,
    "spk": "N"
   },
   {
    "text": "family",
-   "start": 110.134,
-   "end": 110.452,
+   "start": 109.938,
+   "end": 110.198,
    "spk": "N"
   },
   {
    "text": "dances",
-   "start": 110.452,
-   "end": 110.77,
+   "start": 110.198,
+   "end": 110.618,
    "spk": "N"
   },
   {
    "text": "when",
-   "start": 110.77,
-   "end": 111.009,
+   "start": 110.618,
+   "end": 110.898,
    "spk": "N"
   },
   {
    "text": "nobody",
-   "start": 111.009,
-   "end": 111.326,
+   "start": 110.898,
+   "end": 111.198,
    "spk": "N"
   },
   {
    "text": "is",
-   "start": 111.326,
-   "end": 111.485,
+   "start": 111.198,
+   "end": 111.378,
    "spk": "N"
   },
   {
    "text": "watching?",
-   "start": 111.485,
+   "start": 111.378,
    "end": 111.922,
    "spk": "N"
   }
