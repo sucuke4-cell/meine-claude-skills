@@ -1,0 +1,171 @@
+{
+ "genre": [
+  "heart"
+ ],
+ "humor": "light",
+ "feeling": "warm bittersweet: sad days are part of what makes the good ones feel good",
+ "rule": "In Fernhollow, a bad day follows you as a little grey rain cloud over your head, and Mr. Grimsby's shop buys bad days for coins.",
+ "premise": "Mia (12) discovers she can sell every bad day to the Bad Day Buyer. She sells them all, until the world loses its colour and she can't comfort Grandpa on his worst day.",
+ "retell": "Mia sells every bad day she has to grumpy shopkeeper Grimsby, until her whole world turns grey and she can't feel anything when Grandpa Ollie has his worst day. She spends all her coins to buy her bad days back, and Grimsby shows her his own dusty jar from when he was twelve, the reason he never smiles. He gives her days back for free, and she shares burnt pancakes with Grandpa as the colour returns.",
+ "hero": {
+  "name": "Mia",
+  "want": "never feel a bad day again",
+  "wound": "she hates being embarrassed and runs from every sad feeling"
+ },
+ "bond": "On every bad day Grandpa Ollie makes burnt pancakes and says: bad days make the good ones taste better.",
+ "names": [
+  "Mia",
+  "Grandpa Ollie",
+  "Mr. Grimsby"
+ ],
+ "rule_shown": 1,
+ "plants": [
+  {
+   "what": "Grandpa's burnt pancakes ritual",
+   "beat": 2,
+   "payoff_beat": 8
+  },
+  {
+   "what": "Mr. Grimsby never smiles",
+   "beat": 1,
+   "payoff_beat": 7
+  },
+  {
+   "what": "the man who sold all his Tuesdays",
+   "beat": 3,
+   "payoff_beat": 4
+  }
+ ],
+ "beats": [
+  {
+   "t": 0,
+   "dur": 7,
+   "act": 1,
+   "role": "hook",
+   "link": "hook",
+   "tension": 5,
+   "voice_s": 5.0,
+   "silent_s": 1.0,
+   "what": "Mia slips at the town fountain and falls in, right in front of the boy she likes. A little grey rain cloud pops up over her head and rains on her. N: In Fernhollow, a bad day follows you around as a little rain cloud.",
+   "question": "Can she get rid of it?",
+   "answered_in": 1,
+   "also": [
+    "stakes"
+   ]
+  },
+  {
+   "t": 7,
+   "dur": 14,
+   "act": 1,
+   "role": "rule",
+   "also": [],
+   "link": "therefore",
+   "tension": 4,
+   "voice_s": 8.0,
+   "silent_s": 2.0,
+   "what": "The Bad Day Buyer shop: shelves full of jars with little clouds. Grumpy Mr. Grimsby (never smiles) sniffs the cloud like fine wine: Vintage. Five coins. The cloud is sucked into a jar, coins clink, the sun comes out on Mia.",
+   "question": "Is selling a bad day really free?",
+   "answered_in": 4
+  },
+  {
+   "t": 21,
+   "dur": 10,
+   "act": 2,
+   "role": "bond",
+   "link": "but",
+   "tension": 3,
+   "voice_s": 6.0,
+   "silent_s": 2.0,
+   "what": "Grandpa Ollie's kitchen: he has burnt pancakes ready, his rule: bad days make the good ones taste better. Mia: I sold it. Grandpa's smile freezes.",
+   "question": "Why is Grandpa worried?",
+   "answered_in": 5
+  },
+  {
+   "t": 31,
+   "dur": 13,
+   "act": 2,
+   "role": "escalation",
+   "link": "therefore",
+   "tension": 5,
+   "voice_s": 9.0,
+   "silent_s": 1.5,
+   "what": "Montage, light humor: stepped on a Lego - one coin. Forgot homework - Grimsby: weak, half a coin. A man next to her sells every Tuesday he has. Mia's piggy bank fills up, she smiles all the time.",
+   "question": "What will it cost her?",
+   "answered_in": 4,
+   "also": [
+    "inciting",
+    "valley"
+   ]
+  },
+  {
+   "t": 44,
+   "dur": 13,
+   "act": 2,
+   "role": "cost",
+   "also": [
+    "escalation"
+   ],
+   "link": "but",
+   "tension": 6,
+   "voice_s": 7.0,
+   "silent_s": 3.0,
+   "what": "The world slowly turns grey around Mia. Her birthday cake, the balloons: grey. She smiles flat. N: Her birthday felt like a Tuesday, and she had sold all of those. Grandpa's pancakes taste like nothing.",
+   "question": "Can she get the colour back?",
+   "answered_in": 8
+  },
+  {
+   "t": 57,
+   "dur": 12,
+   "act": 2,
+   "role": "low",
+   "link": "but",
+   "tension": 8,
+   "voice_s": 5.0,
+   "silent_s": 4.0,
+   "what": "Grandpa gets a letter: his old bakery is closing. A BIG dark cloud over him. Mia sits next to him and wants to help, but she can't remember how sad feels. Wordless: she opens her mouth, closes it. She has nothing to give.",
+   "question": "What will Mia do?",
+   "answered_in": 6
+  },
+  {
+   "t": 69,
+   "dur": 8,
+   "act": 3,
+   "role": "choice",
+   "link": "therefore",
+   "tension": 8,
+   "voice_s": 5.0,
+   "silent_s": 1.5,
+   "what": "Mia smashes her piggy bank and runs through the street to the shop with every coin. Slams them on the counter: I want them back. All of them.",
+   "question": "Will Grimsby sell them back?",
+   "answered_in": 7
+  },
+  {
+   "t": 77,
+   "dur": 11,
+   "act": 3,
+   "role": "twist",
+   "link": "but",
+   "tension": 9,
+   "voice_s": 8.0,
+   "silent_s": 1.5,
+   "what": "Grimsby takes one dusty jar from the top shelf: GRIMSBY, AGE 12. He sold every bad day he ever had - that's why he can't smile. He pushes her jars and her coins back. Free.",
+   "question": "Can Mia feel again?",
+   "answered_in": 8
+  },
+  {
+   "t": 88,
+   "dur": 10,
+   "act": 3,
+   "role": "ending",
+   "also": [
+    "climax"
+   ],
+   "link": "therefore",
+   "tension": 5,
+   "voice_s": 5.0,
+   "silent_s": 3.0,
+   "what": "Grandpa's kitchen: Mia opens the jars, little clouds rain on her, she cries, then hugs Grandpa under his cloud. Burnt pancakes. The colour floods back. N: They tasted burnt, and perfect. Would YOU sell your worst day?"
+  }
+ ],
+ "ending_image": "Mia and Grandpa at the kitchen table under two small rain clouds, laughing over burnt pancakes as the colour floods back into the room."
+}

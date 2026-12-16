@@ -1,0 +1,1530 @@
+{
+ "scenes": [
+  {
+   "id": 1,
+   "start": 0.0,
+   "end": 6.5
+  },
+  {
+   "id": 2,
+   "start": 6.5,
+   "end": 18.0
+  },
+  {
+   "id": 3,
+   "start": 18.0,
+   "end": 27.5
+  },
+  {
+   "id": 4,
+   "start": 27.5,
+   "end": 38.0
+  },
+  {
+   "id": 5,
+   "start": 38.0,
+   "end": 48.5
+  },
+  {
+   "id": 6,
+   "start": 48.5,
+   "end": 58.237
+  },
+  {
+   "id": 7,
+   "start": 58.237,
+   "end": 65.737
+  },
+  {
+   "id": 8,
+   "start": 65.737,
+   "end": 75.737
+  },
+  {
+   "id": 9,
+   "start": 75.737,
+   "end": 88.8
+  }
+ ],
+ "captions": [
+  {
+   "text": "In",
+   "start": 1.3,
+   "end": 1.42,
+   "spk": "N"
+  },
+  {
+   "text": "this",
+   "start": 1.42,
+   "end": 1.56,
+   "spk": "N"
+  },
+  {
+   "text": "town,",
+   "start": 1.56,
+   "end": 2.02,
+   "spk": "N"
+  },
+  {
+   "text": "EVERY",
+   "start": 2.02,
+   "end": 2.14,
+   "spk": "N"
+  },
+  {
+   "text": "bad",
+   "start": 2.14,
+   "end": 2.36,
+   "spk": "N"
+  },
+  {
+   "text": "day",
+   "start": 2.36,
+   "end": 2.56,
+   "spk": "N"
+  },
+  {
+   "text": "follows",
+   "start": 2.56,
+   "end": 2.84,
+   "spk": "N"
+  },
+  {
+   "text": "you",
+   "start": 2.84,
+   "end": 3.04,
+   "spk": "N"
+  },
+  {
+   "text": "around\u2026",
+   "start": 3.04,
+   "end": 3.503,
+   "spk": "N"
+  },
+  {
+   "text": "as",
+   "start": 3.703,
+   "end": 3.859,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 3.859,
+   "end": 3.976,
+   "spk": "N"
+  },
+  {
+   "text": "little",
+   "start": 3.976,
+   "end": 4.288,
+   "spk": "N"
+  },
+  {
+   "text": "rain",
+   "start": 4.288,
+   "end": 4.522,
+   "spk": "N"
+  },
+  {
+   "text": "cloud.",
+   "start": 4.522,
+   "end": 4.834,
+   "spk": "N"
+  },
+  {
+   "text": "But",
+   "start": 6.8,
+   "end": 6.88,
+   "spk": "N"
+  },
+  {
+   "text": "there's",
+   "start": 6.88,
+   "end": 7.04,
+   "spk": "N"
+  },
+  {
+   "text": "ONE",
+   "start": 7.04,
+   "end": 7.16,
+   "spk": "N"
+  },
+  {
+   "text": "shop",
+   "start": 7.16,
+   "end": 7.4,
+   "spk": "N"
+  },
+  {
+   "text": "in",
+   "start": 7.4,
+   "end": 7.58,
+   "spk": "N"
+  },
+  {
+   "text": "town",
+   "start": 7.58,
+   "end": 7.8,
+   "spk": "N"
+  },
+  {
+   "text": "that",
+   "start": 7.8,
+   "end": 8.0,
+   "spk": "N"
+  },
+  {
+   "text": "buys",
+   "start": 8.0,
+   "end": 8.18,
+   "spk": "N"
+  },
+  {
+   "text": "them.",
+   "start": 8.18,
+   "end": 8.52,
+   "spk": "N"
+  },
+  {
+   "text": "Mr.",
+   "start": 9.02,
+   "end": 9.44,
+   "spk": "N"
+  },
+  {
+   "text": "Grimsby",
+   "start": 9.44,
+   "end": 9.78,
+   "spk": "N"
+  },
+  {
+   "text": "sniffed",
+   "start": 9.78,
+   "end": 10.16,
+   "spk": "N"
+  },
+  {
+   "text": "Mia's",
+   "start": 10.16,
+   "end": 10.32,
+   "spk": "N"
+  },
+  {
+   "text": "cloud",
+   "start": 10.32,
+   "end": 10.58,
+   "spk": "N"
+  },
+  {
+   "text": "like",
+   "start": 10.58,
+   "end": 10.74,
+   "spk": "N"
+  },
+  {
+   "text": "fine",
+   "start": 10.74,
+   "end": 11.0,
+   "spk": "N"
+  },
+  {
+   "text": "wine.",
+   "start": 11.0,
+   "end": 11.494,
+   "spk": "N"
+  },
+  {
+   "text": "Fell",
+   "start": 11.994,
+   "end": 12.174,
+   "spk": "N"
+  },
+  {
+   "text": "in",
+   "start": 12.174,
+   "end": 12.274,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 12.274,
+   "end": 12.334,
+   "spk": "N"
+  },
+  {
+   "text": "fountain.",
+   "start": 12.334,
+   "end": 12.874,
+   "spk": "N"
+  },
+  {
+   "text": "In",
+   "start": 12.874,
+   "end": 12.934,
+   "spk": "N"
+  },
+  {
+   "text": "front",
+   "start": 12.934,
+   "end": 13.014,
+   "spk": "N"
+  },
+  {
+   "text": "of",
+   "start": 13.014,
+   "end": 13.094,
+   "spk": "N"
+  },
+  {
+   "text": "your",
+   "start": 13.094,
+   "end": 13.154,
+   "spk": "N"
+  },
+  {
+   "text": "crush.",
+   "start": 13.154,
+   "end": 13.754,
+   "spk": "N"
+  },
+  {
+   "text": "Vintage.",
+   "start": 13.754,
+   "end": 14.378,
+   "spk": "N"
+  },
+  {
+   "text": "Five",
+   "start": 14.678,
+   "end": 14.918,
+   "spk": "N"
+  },
+  {
+   "text": "coins.",
+   "start": 14.918,
+   "end": 15.538,
+   "spk": "N"
+  },
+  {
+   "text": "On",
+   "start": 18.4,
+   "end": 18.5,
+   "spk": "N"
+  },
+  {
+   "text": "bad",
+   "start": 18.5,
+   "end": 18.7,
+   "spk": "N"
+  },
+  {
+   "text": "days,",
+   "start": 18.7,
+   "end": 19.2,
+   "spk": "N"
+  },
+  {
+   "text": "Grandpa",
+   "start": 19.2,
+   "end": 19.42,
+   "spk": "N"
+  },
+  {
+   "text": "always",
+   "start": 19.42,
+   "end": 19.76,
+   "spk": "N"
+  },
+  {
+   "text": "made",
+   "start": 19.76,
+   "end": 19.96,
+   "spk": "N"
+  },
+  {
+   "text": "burnt",
+   "start": 19.96,
+   "end": 20.18,
+   "spk": "N"
+  },
+  {
+   "text": "pancakes.",
+   "start": 20.18,
+   "end": 20.814,
+   "spk": "N"
+  },
+  {
+   "text": "Bad",
+   "start": 21.114,
+   "end": 21.294,
+   "spk": "N"
+  },
+  {
+   "text": "days",
+   "start": 21.294,
+   "end": 21.554,
+   "spk": "N"
+  },
+  {
+   "text": "make",
+   "start": 21.554,
+   "end": 21.774,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 21.774,
+   "end": 21.874,
+   "spk": "N"
+  },
+  {
+   "text": "good",
+   "start": 21.874,
+   "end": 21.994,
+   "spk": "N"
+  },
+  {
+   "text": "ones",
+   "start": 21.994,
+   "end": 22.114,
+   "spk": "N"
+  },
+  {
+   "text": "taste",
+   "start": 22.114,
+   "end": 22.394,
+   "spk": "N"
+  },
+  {
+   "text": "better.",
+   "start": 22.394,
+   "end": 22.819,
+   "spk": "N"
+  },
+  {
+   "text": "Today,",
+   "start": 23.419,
+   "end": 23.799,
+   "spk": "N"
+  },
+  {
+   "text": "Mia",
+   "start": 23.799,
+   "end": 23.879,
+   "spk": "N"
+  },
+  {
+   "text": "had",
+   "start": 23.879,
+   "end": 24.019,
+   "spk": "N"
+  },
+  {
+   "text": "already",
+   "start": 24.019,
+   "end": 24.199,
+   "spk": "N"
+  },
+  {
+   "text": "sold",
+   "start": 24.199,
+   "end": 24.439,
+   "spk": "N"
+  },
+  {
+   "text": "hers.",
+   "start": 24.439,
+   "end": 24.958,
+   "spk": "N"
+  },
+  {
+   "text": "So",
+   "start": 27.8,
+   "end": 27.94,
+   "spk": "N"
+  },
+  {
+   "text": "she",
+   "start": 27.94,
+   "end": 28.04,
+   "spk": "N"
+  },
+  {
+   "text": "sold",
+   "start": 28.04,
+   "end": 28.22,
+   "spk": "N"
+  },
+  {
+   "text": "them",
+   "start": 28.22,
+   "end": 28.38,
+   "spk": "N"
+  },
+  {
+   "text": "all.",
+   "start": 28.38,
+   "end": 28.72,
+   "spk": "N"
+  },
+  {
+   "text": "Stepped",
+   "start": 28.72,
+   "end": 28.94,
+   "spk": "N"
+  },
+  {
+   "text": "on",
+   "start": 28.94,
+   "end": 29.02,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 29.02,
+   "end": 29.1,
+   "spk": "N"
+  },
+  {
+   "text": "Lego?",
+   "start": 29.1,
+   "end": 29.44,
+   "spk": "N"
+  },
+  {
+   "text": "One",
+   "start": 29.44,
+   "end": 29.64,
+   "spk": "N"
+  },
+  {
+   "text": "coin.",
+   "start": 29.64,
+   "end": 30.139,
+   "spk": "N"
+  },
+  {
+   "text": "Forgot",
+   "start": 30.439,
+   "end": 30.699,
+   "spk": "N"
+  },
+  {
+   "text": "her",
+   "start": 30.699,
+   "end": 30.819,
+   "spk": "N"
+  },
+  {
+   "text": "homework?",
+   "start": 30.819,
+   "end": 31.319,
+   "spk": "N"
+  },
+  {
+   "text": "Weak.",
+   "start": 31.319,
+   "end": 31.679,
+   "spk": "N"
+  },
+  {
+   "text": "Half",
+   "start": 31.679,
+   "end": 31.779,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 31.779,
+   "end": 31.879,
+   "spk": "N"
+  },
+  {
+   "text": "coin.",
+   "start": 31.879,
+   "end": 32.355,
+   "spk": "N"
+  },
+  {
+   "text": "The",
+   "start": 32.755,
+   "end": 32.835,
+   "spk": "N"
+  },
+  {
+   "text": "man",
+   "start": 32.835,
+   "end": 32.995,
+   "spk": "N"
+  },
+  {
+   "text": "next",
+   "start": 32.995,
+   "end": 33.175,
+   "spk": "N"
+  },
+  {
+   "text": "to",
+   "start": 33.175,
+   "end": 33.335,
+   "spk": "N"
+  },
+  {
+   "text": "her",
+   "start": 33.335,
+   "end": 33.435,
+   "spk": "N"
+  },
+  {
+   "text": "sold",
+   "start": 33.435,
+   "end": 33.755,
+   "spk": "N"
+  },
+  {
+   "text": "every",
+   "start": 33.755,
+   "end": 34.035,
+   "spk": "N"
+  },
+  {
+   "text": "Tuesday",
+   "start": 34.035,
+   "end": 34.315,
+   "spk": "N"
+  },
+  {
+   "text": "he",
+   "start": 34.315,
+   "end": 34.555,
+   "spk": "N"
+  },
+  {
+   "text": "had.",
+   "start": 34.555,
+   "end": 34.897,
+   "spk": "N"
+  },
+  {
+   "text": "Mia",
+   "start": 38.5,
+   "end": 38.7,
+   "spk": "N"
+  },
+  {
+   "text": "never",
+   "start": 38.7,
+   "end": 38.96,
+   "spk": "N"
+  },
+  {
+   "text": "had",
+   "start": 38.96,
+   "end": 39.14,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 39.14,
+   "end": 39.22,
+   "spk": "N"
+  },
+  {
+   "text": "bad",
+   "start": 39.22,
+   "end": 39.42,
+   "spk": "N"
+  },
+  {
+   "text": "day",
+   "start": 39.42,
+   "end": 39.64,
+   "spk": "N"
+  },
+  {
+   "text": "again.",
+   "start": 39.64,
+   "end": 40.024,
+   "spk": "N"
+  },
+  {
+   "text": "Slowly\u2026",
+   "start": 41.224,
+   "end": 41.864,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 41.864,
+   "end": 41.944,
+   "spk": "N"
+  },
+  {
+   "text": "good",
+   "start": 41.944,
+   "end": 42.064,
+   "spk": "N"
+  },
+  {
+   "text": "days",
+   "start": 42.064,
+   "end": 42.304,
+   "spk": "N"
+  },
+  {
+   "text": "got",
+   "start": 42.304,
+   "end": 42.544,
+   "spk": "N"
+  },
+  {
+   "text": "quieter.",
+   "start": 42.544,
+   "end": 43.17,
+   "spk": "N"
+  },
+  {
+   "text": "Her",
+   "start": 43.97,
+   "end": 44.09,
+   "spk": "N"
+  },
+  {
+   "text": "birthday",
+   "start": 44.09,
+   "end": 44.33,
+   "spk": "N"
+  },
+  {
+   "text": "felt",
+   "start": 44.33,
+   "end": 44.59,
+   "spk": "N"
+  },
+  {
+   "text": "like",
+   "start": 44.59,
+   "end": 44.73,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 44.73,
+   "end": 44.81,
+   "spk": "N"
+  },
+  {
+   "text": "Tuesday.",
+   "start": 44.81,
+   "end": 45.51,
+   "spk": "N"
+  },
+  {
+   "text": "And",
+   "start": 45.51,
+   "end": 45.65,
+   "spk": "N"
+  },
+  {
+   "text": "she",
+   "start": 45.65,
+   "end": 45.77,
+   "spk": "N"
+  },
+  {
+   "text": "had",
+   "start": 45.77,
+   "end": 45.85,
+   "spk": "N"
+  },
+  {
+   "text": "sold",
+   "start": 45.85,
+   "end": 46.05,
+   "spk": "N"
+  },
+  {
+   "text": "all",
+   "start": 46.05,
+   "end": 46.29,
+   "spk": "N"
+  },
+  {
+   "text": "of",
+   "start": 46.29,
+   "end": 46.41,
+   "spk": "N"
+  },
+  {
+   "text": "those.",
+   "start": 46.41,
+   "end": 46.957,
+   "spk": "N"
+  },
+  {
+   "text": "Then",
+   "start": 48.9,
+   "end": 49.06,
+   "spk": "N"
+  },
+  {
+   "text": "Grandpa",
+   "start": 49.06,
+   "end": 49.34,
+   "spk": "N"
+  },
+  {
+   "text": "had",
+   "start": 49.34,
+   "end": 49.62,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 49.62,
+   "end": 49.7,
+   "spk": "N"
+  },
+  {
+   "text": "REALLY",
+   "start": 49.7,
+   "end": 49.88,
+   "spk": "N"
+  },
+  {
+   "text": "bad",
+   "start": 49.88,
+   "end": 50.14,
+   "spk": "N"
+  },
+  {
+   "text": "day.",
+   "start": 50.14,
+   "end": 50.575,
+   "spk": "N"
+  },
+  {
+   "text": "Mia",
+   "start": 51.975,
+   "end": 52.195,
+   "spk": "N"
+  },
+  {
+   "text": "wanted",
+   "start": 52.195,
+   "end": 52.455,
+   "spk": "N"
+  },
+  {
+   "text": "to",
+   "start": 52.455,
+   "end": 52.635,
+   "spk": "N"
+  },
+  {
+   "text": "help.",
+   "start": 52.635,
+   "end": 53.135,
+   "spk": "N"
+  },
+  {
+   "text": "But",
+   "start": 53.135,
+   "end": 53.275,
+   "spk": "N"
+  },
+  {
+   "text": "she",
+   "start": 53.275,
+   "end": 53.395,
+   "spk": "N"
+  },
+  {
+   "text": "had",
+   "start": 53.395,
+   "end": 53.455,
+   "spk": "N"
+  },
+  {
+   "text": "forgotten",
+   "start": 53.455,
+   "end": 53.815,
+   "spk": "N"
+  },
+  {
+   "text": "how",
+   "start": 53.815,
+   "end": 54.075,
+   "spk": "N"
+  },
+  {
+   "text": "sad",
+   "start": 54.075,
+   "end": 54.395,
+   "spk": "N"
+  },
+  {
+   "text": "feels.",
+   "start": 54.395,
+   "end": 55.038,
+   "spk": "N"
+  },
+  {
+   "text": "So",
+   "start": 58.637,
+   "end": 58.757,
+   "spk": "N"
+  },
+  {
+   "text": "she",
+   "start": 58.757,
+   "end": 58.857,
+   "spk": "N"
+  },
+  {
+   "text": "ran",
+   "start": 58.857,
+   "end": 59.017,
+   "spk": "N"
+  },
+  {
+   "text": "back",
+   "start": 59.017,
+   "end": 59.217,
+   "spk": "N"
+  },
+  {
+   "text": "with",
+   "start": 59.217,
+   "end": 59.397,
+   "spk": "N"
+  },
+  {
+   "text": "every",
+   "start": 59.397,
+   "end": 59.597,
+   "spk": "N"
+  },
+  {
+   "text": "coin",
+   "start": 59.597,
+   "end": 59.857,
+   "spk": "N"
+  },
+  {
+   "text": "she",
+   "start": 59.857,
+   "end": 60.037,
+   "spk": "N"
+  },
+  {
+   "text": "had.",
+   "start": 60.037,
+   "end": 60.387,
+   "spk": "N"
+  },
+  {
+   "text": "I",
+   "start": 60.688,
+   "end": 60.828,
+   "spk": "N"
+  },
+  {
+   "text": "want",
+   "start": 60.828,
+   "end": 60.968,
+   "spk": "N"
+  },
+  {
+   "text": "them",
+   "start": 60.968,
+   "end": 61.088,
+   "spk": "N"
+  },
+  {
+   "text": "back.",
+   "start": 61.088,
+   "end": 61.488,
+   "spk": "N"
+  },
+  {
+   "text": "All",
+   "start": 61.488,
+   "end": 61.608,
+   "spk": "N"
+  },
+  {
+   "text": "of",
+   "start": 61.608,
+   "end": 61.728,
+   "spk": "N"
+  },
+  {
+   "text": "them.",
+   "start": 61.728,
+   "end": 62.001,
+   "spk": "N"
+  },
+  {
+   "text": "Mr.",
+   "start": 66.237,
+   "end": 66.577,
+   "spk": "N"
+  },
+  {
+   "text": "Grimsby",
+   "start": 66.577,
+   "end": 66.917,
+   "spk": "N"
+  },
+  {
+   "text": "took",
+   "start": 66.917,
+   "end": 67.057,
+   "spk": "N"
+  },
+  {
+   "text": "down",
+   "start": 67.057,
+   "end": 67.237,
+   "spk": "N"
+  },
+  {
+   "text": "one",
+   "start": 67.237,
+   "end": 67.417,
+   "spk": "N"
+  },
+  {
+   "text": "dusty",
+   "start": 67.417,
+   "end": 67.677,
+   "spk": "N"
+  },
+  {
+   "text": "jar.",
+   "start": 67.677,
+   "end": 68.277,
+   "spk": "N"
+  },
+  {
+   "text": "His",
+   "start": 68.277,
+   "end": 68.417,
+   "spk": "N"
+  },
+  {
+   "text": "own.",
+   "start": 68.417,
+   "end": 68.862,
+   "spk": "N"
+  },
+  {
+   "text": "He",
+   "start": 69.163,
+   "end": 69.263,
+   "spk": "N"
+  },
+  {
+   "text": "sold",
+   "start": 69.263,
+   "end": 69.463,
+   "spk": "N"
+  },
+  {
+   "text": "every",
+   "start": 69.463,
+   "end": 69.723,
+   "spk": "N"
+  },
+  {
+   "text": "bad",
+   "start": 69.723,
+   "end": 69.943,
+   "spk": "N"
+  },
+  {
+   "text": "day",
+   "start": 69.943,
+   "end": 70.163,
+   "spk": "N"
+  },
+  {
+   "text": "he",
+   "start": 70.163,
+   "end": 70.303,
+   "spk": "N"
+  },
+  {
+   "text": "had",
+   "start": 70.303,
+   "end": 70.483,
+   "spk": "N"
+  },
+  {
+   "text": "when",
+   "start": 70.483,
+   "end": 70.623,
+   "spk": "N"
+  },
+  {
+   "text": "he",
+   "start": 70.623,
+   "end": 70.703,
+   "spk": "N"
+  },
+  {
+   "text": "was",
+   "start": 70.703,
+   "end": 70.783,
+   "spk": "N"
+  },
+  {
+   "text": "twelve.",
+   "start": 70.783,
+   "end": 71.26,
+   "spk": "N"
+  },
+  {
+   "text": "That's",
+   "start": 71.56,
+   "end": 71.82,
+   "spk": "N"
+  },
+  {
+   "text": "why",
+   "start": 71.82,
+   "end": 71.96,
+   "spk": "N"
+  },
+  {
+   "text": "he",
+   "start": 71.96,
+   "end": 72.06,
+   "spk": "N"
+  },
+  {
+   "text": "can't",
+   "start": 72.06,
+   "end": 72.34,
+   "spk": "N"
+  },
+  {
+   "text": "smile",
+   "start": 72.34,
+   "end": 72.6,
+   "spk": "N"
+  },
+  {
+   "text": "anymore.",
+   "start": 72.6,
+   "end": 73.205,
+   "spk": "N"
+  },
+  {
+   "text": "Take",
+   "start": 73.804,
+   "end": 74.024,
+   "spk": "N"
+  },
+  {
+   "text": "them.",
+   "start": 74.024,
+   "end": 74.284,
+   "spk": "N"
+  },
+  {
+   "text": "Free.",
+   "start": 74.284,
+   "end": 74.709,
+   "spk": "N"
+  },
+  {
+   "text": "The",
+   "start": 77.337,
+   "end": 77.437,
+   "spk": "N"
+  },
+  {
+   "text": "pancakes",
+   "start": 77.437,
+   "end": 77.677,
+   "spk": "N"
+  },
+  {
+   "text": "tasted",
+   "start": 77.677,
+   "end": 78.177,
+   "spk": "N"
+  },
+  {
+   "text": "burnt\u2026",
+   "start": 78.177,
+   "end": 78.665,
+   "spk": "N"
+  },
+  {
+   "text": "and",
+   "start": 78.965,
+   "end": 79.125,
+   "spk": "N"
+  },
+  {
+   "text": "perfect.",
+   "start": 79.125,
+   "end": 79.734,
+   "spk": "N"
+  },
+  {
+   "text": "She",
+   "start": 80.135,
+   "end": 80.275,
+   "spk": "N"
+  },
+  {
+   "text": "cried.",
+   "start": 80.275,
+   "end": 80.735,
+   "spk": "N"
+  },
+  {
+   "text": "Then",
+   "start": 80.735,
+   "end": 80.795,
+   "spk": "N"
+  },
+  {
+   "text": "laughed.",
+   "start": 80.795,
+   "end": 81.435,
+   "spk": "N"
+  },
+  {
+   "text": "She",
+   "start": 81.435,
+   "end": 81.615,
+   "spk": "N"
+  },
+  {
+   "text": "felt",
+   "start": 81.615,
+   "end": 81.755,
+   "spk": "N"
+  },
+  {
+   "text": "EVERYTHING",
+   "start": 81.755,
+   "end": 82.115,
+   "spk": "N"
+  },
+  {
+   "text": "again,",
+   "start": 82.115,
+   "end": 82.435,
+   "spk": "N"
+  },
+  {
+   "text": "and",
+   "start": 82.435,
+   "end": 82.495,
+   "spk": "N"
+  },
+  {
+   "text": "it",
+   "start": 82.495,
+   "end": 82.575,
+   "spk": "N"
+  },
+  {
+   "text": "felt",
+   "start": 82.575,
+   "end": 82.715,
+   "spk": "N"
+  },
+  {
+   "text": "like",
+   "start": 82.715,
+   "end": 82.915,
+   "spk": "N"
+  },
+  {
+   "text": "love.",
+   "start": 82.915,
+   "end": 83.379,
+   "spk": "N"
+  },
+  {
+   "text": "Be",
+   "start": 84.178,
+   "end": 84.318,
+   "spk": "N"
+  },
+  {
+   "text": "honest\u2026",
+   "start": 84.318,
+   "end": 84.838,
+   "spk": "N"
+  },
+  {
+   "text": "which",
+   "start": 84.838,
+   "end": 84.978,
+   "spk": "N"
+  },
+  {
+   "text": "bad",
+   "start": 84.978,
+   "end": 85.198,
+   "spk": "N"
+  },
+  {
+   "text": "day",
+   "start": 85.198,
+   "end": 85.378,
+   "spk": "N"
+  },
+  {
+   "text": "would",
+   "start": 85.378,
+   "end": 85.478,
+   "spk": "N"
+  },
+  {
+   "text": "YOU",
+   "start": 85.478,
+   "end": 85.558,
+   "spk": "N"
+  },
+  {
+   "text": "sell",
+   "start": 85.558,
+   "end": 85.718,
+   "spk": "N"
+  },
+  {
+   "text": "first?",
+   "start": 85.718,
+   "end": 86.2,
+   "spk": "N"
+  }
+ ],
+ "vo": {
+  "hook": {
+   "file": "audio/hook.wav",
+   "start": 1.3,
+   "dur": 2.203,
+   "spk": "N",
+   "scene": 1,
+   "text": "In this town, EVERY bad day follows you around..."
+  },
+  "cloud": {
+   "file": "audio/cloud.wav",
+   "start": 3.703,
+   "dur": 1.132,
+   "spk": "N",
+   "scene": 1,
+   "text": "as a little rain cloud."
+  },
+  "shop": {
+   "file": "audio/shop.wav",
+   "start": 6.8,
+   "dur": 1.72,
+   "spk": "N",
+   "scene": 2,
+   "text": "But there's ONE shop in town that buys them."
+  },
+  "sniff": {
+   "file": "audio/sniff.wav",
+   "start": 9.02,
+   "dur": 2.474,
+   "spk": "N",
+   "scene": 2,
+   "text": "Mr. Grimsby sniffed Mia's cloud like fine wine."
+  },
+  "vintage": {
+   "file": "audio/vintage.wav",
+   "start": 11.994,
+   "dur": 2.384,
+   "spk": "N",
+   "scene": 2,
+   "text": "Fell in a fountain. In front of your crush. Vintage."
+  },
+  "five": {
+   "file": "audio/five.wav",
+   "start": 14.678,
+   "dur": 0.86,
+   "spk": "N",
+   "scene": 2,
+   "text": "Five coins."
+  },
+  "grandpa": {
+   "file": "audio/grandpa.wav",
+   "start": 18.4,
+   "dur": 2.414,
+   "spk": "N",
+   "scene": 3,
+   "text": "On bad days, Grandpa always made burnt pancakes."
+  },
+  "taste": {
+   "file": "audio/taste.wav",
+   "start": 21.114,
+   "dur": 1.705,
+   "spk": "N",
+   "scene": 3,
+   "text": "Bad days make the good ones taste better."
+  },
+  "sold": {
+   "file": "audio/sold.wav",
+   "start": 23.419,
+   "dur": 1.539,
+   "spk": "N",
+   "scene": 3,
+   "text": "Today, Mia had already sold hers."
+  },
+  "lego": {
+   "file": "audio/lego.wav",
+   "start": 27.8,
+   "dur": 2.339,
+   "spk": "N",
+   "scene": 4,
+   "text": "So she sold them all. Stepped on a Lego? One coin."
+  },
+  "homework": {
+   "file": "audio/homework.wav",
+   "start": 30.439,
+   "dur": 1.916,
+   "spk": "N",
+   "scene": 4,
+   "text": "Forgot her homework? Weak. Half a coin."
+  },
+  "tuesdays": {
+   "file": "audio/tuesdays.wav",
+   "start": 32.755,
+   "dur": 2.142,
+   "spk": "N",
+   "scene": 4,
+   "text": "The man next to her sold every Tuesday he had."
+  },
+  "never": {
+   "file": "audio/never.wav",
+   "start": 38.5,
+   "dur": 1.524,
+   "spk": "N",
+   "scene": 5,
+   "text": "Mia never had a bad day again."
+  },
+  "quiet": {
+   "file": "audio/quiet.wav",
+   "start": 41.224,
+   "dur": 1.946,
+   "spk": "N",
+   "scene": 5,
+   "text": "Slowly... the good days got quieter."
+  },
+  "bday": {
+   "file": "audio/bday.wav",
+   "start": 43.97,
+   "dur": 2.987,
+   "spk": "N",
+   "scene": 5,
+   "text": "Her birthday felt like a Tuesday. And she had sold all of those."
+  },
+  "letter": {
+   "file": "audio/letter.wav",
+   "start": 48.9,
+   "dur": 1.675,
+   "spk": "N",
+   "scene": 6,
+   "text": "Then Grandpa had a REALLY bad day."
+  },
+  "forgot": {
+   "file": "audio/forgot.wav",
+   "start": 51.975,
+   "dur": 3.063,
+   "spk": "N",
+   "scene": 6,
+   "text": "Mia wanted to help. But she had forgotten how sad feels."
+  },
+  "coins": {
+   "file": "audio/coins.wav",
+   "start": 58.637,
+   "dur": 1.75,
+   "spk": "N",
+   "scene": 7,
+   "text": "So she ran back with every coin she had."
+  },
+  "back": {
+   "file": "audio/back.wav",
+   "start": 60.688,
+   "dur": 1.313,
+   "spk": "N",
+   "scene": 7,
+   "text": "I want them back. All of them."
+  },
+  "jar": {
+   "file": "audio/jar.wav",
+   "start": 66.237,
+   "dur": 2.625,
+   "spk": "N",
+   "scene": 8,
+   "text": "Mr. Grimsby took down one dusty jar. His own."
+  },
+  "twelve": {
+   "file": "audio/twelve.wav",
+   "start": 69.163,
+   "dur": 2.097,
+   "spk": "N",
+   "scene": 8,
+   "text": "He sold every bad day he had when he was twelve."
+  },
+  "smile": {
+   "file": "audio/smile.wav",
+   "start": 71.56,
+   "dur": 1.645,
+   "spk": "N",
+   "scene": 8,
+   "text": "That's why he can't smile anymore."
+  },
+  "free": {
+   "file": "audio/free.wav",
+   "start": 73.804,
+   "dur": 0.905,
+   "spk": "N",
+   "scene": 8,
+   "text": "Take them. Free."
+  },
+  "burnt": {
+   "file": "audio/burnt.wav",
+   "start": 77.337,
+   "dur": 1.328,
+   "spk": "N",
+   "scene": 9,
+   "text": "The pancakes tasted burnt..."
+  },
+  "perfect": {
+   "file": "audio/perfect.wav",
+   "start": 78.965,
+   "dur": 0.769,
+   "spk": "N",
+   "scene": 9,
+   "text": "and perfect."
+  },
+  "felt": {
+   "file": "audio/felt.wav",
+   "start": 80.135,
+   "dur": 3.244,
+   "spk": "N",
+   "scene": 9,
+   "text": "She cried. Then laughed. She felt EVERYTHING again, and it felt like love."
+  },
+  "q": {
+   "file": "audio/q.wav",
+   "start": 84.178,
+   "dur": 2.022,
+   "spk": "N",
+   "scene": 9,
+   "text": "Be honest... which bad day would YOU sell first?"
+  }
+ },
+ "duration": 88.8
+}
