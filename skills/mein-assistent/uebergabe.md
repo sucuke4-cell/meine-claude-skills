@@ -374,3 +374,9 @@
 - Echte Meme-Sounds + Song liegen nur in /home/user/meme-sounds-privat bzw. außerhalb des Repos; mp4 nur im Chat.
 - 1-fps-Review fand: Radio-Nahaufnahme zu nah, Fuß-Insert zeigte nur einen Hocker, Arm vor Kai, 404-Schild abgeschnitten (Text zu breit für die Textur) → tagTex passt Schriftgröße jetzt automatisch an. Voll neu gerendert.
 - cover_shot.mjs: COVER_RAW=1 rendert die normale Timeline (ohne window.COVER-Layout) mit eigener Kamera, gut für scharfe Cover ohne DOF.
+
+## 2026-12-16 baddays1 "In This Town, You Can SELL Your Bad Days…" fertig
+- Herz-Story, wenig Humor: Mia verkauft jeden schlechten Tag (Regenwolke) an Mr. Grimsby, verliert dadurch auch die guten Gefühle (Bild wird grau), will sie zurück; Twist: Grimsbys eigenes Glas „GRIMSBY, 12“. Ende: verbrannte Pfannkuchen mit Opa, Farbe kommt zurück.
+- Erzähler am_adam (+6 Halbtöne), eigene Orchester-Musik, earshot-SFX. 89 s, −14.2 LUFS. mp4 nur im Chat.
+- Graustufen über ein div um das Canvas (CSS saturate), weil cut_kit canvas.style.filter benutzt.
+- Lehren: label() kürzt den Text jetzt auf die Breite (fillText maxWidth), sonst war das Ladenschild abgeschnitten; lookAt drehte Opas Kopf weg von Mia → in Nahaufnahmen den Körper zur Zielperson drehen statt lookAt; Etikett-Insert so framen, dass die Untertitel (y ≈ 1150) nicht über dem Etikett liegen.

@@ -365,7 +365,7 @@ window.renderAt = function (t) {
       if (t > ST.PUSH8 + 0.5) STICK('free', 'FREE.', ST.PUSH8 + 0.5, { dur: 1.4, y: 430, color: '#7dffa8', rot: 0 });
       if (t < ST.SLIDE8 + 1.1) C = K(v3(SH.x + 2.4, 1.4, SH.z - 0.9), v3(DJ0.x + 0.1, 1.85, DJ0.z + 0.6), 56);                          // low: he reaches for the top shelf
       else if (t < ST.LABEL8[0]) C = K(v3(SH.x + 1.4, 1.6, SH.z + 0.6), v3(SH.x - 0.3, 1.2, SH.z - 0.9), 44);                           // the jar on the counter
-      else if (t < ST.TRY8) { C = KM(t, ST.LABEL8[0], ST.TRY8, v3(SH.x - 0.3, 1.5, SH.z + 0.75), v3(SH.x - 0.32, 1.45, SH.z + 0.5), v3(SH.x - 0.35, CTOP + 0.2, SH.z - 0.65), v3(SH.x - 0.35, CTOP + 0.2, SH.z - 0.65), 36); lo.focusOn = dusty.position; }   // insert: the dusty jar
+      else if (t < ST.TRY8) { C = KM(t, ST.LABEL8[0], ST.TRY8, v3(SH.x - 0.3, 1.64, SH.z + 0.75), v3(SH.x - 0.32, 1.59, SH.z + 0.5), v3(SH.x - 0.35, CTOP + 0.35, SH.z - 0.65), v3(SH.x - 0.35, CTOP + 0.35, SH.z - 0.65), 36); lo.focusOn = dusty.position; }   // insert: the dusty jar
       else if (t < ST.PUSH8) { C = CUM(t, ST.TRY8, ST.PUSH8, grim, 0, 1.6, 1.3); lo.focusOn = headP(grim); front = 'shop'; }             // he tries to smile. can't.
       else if (t < ST.PUSH8 + 1.3) C = K(v3(SH.x + 1.8, 1.6, SH.z + 1.0), v3(SH.x + 0.4, 1.1, SH.z - 0.4), 44);                         // he pushes everything back
       else { C = CUM(t, ST.PUSH8 + 1.3, e(8), mia, Math.PI + 0.3, 1.6, 1.35); lo.focusOn = headP(mia); front = 'shop'; }                 // Mia, moved
