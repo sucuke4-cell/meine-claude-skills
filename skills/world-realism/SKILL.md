@@ -42,3 +42,15 @@ Override any preset part: `buildWorld(scene, 'duskHill', { override: { sky: {...
 4. The camera fill (`camFill`) of night moods washes out close-ups: camFill ≤ 2 for faces at ≤ 3 m.
 5. Grass blades ≥ 0.02 wide look like paper strips at the lens: blade 0.012, clumps 0.5–1.1 scale.
 6. Before using a new world in a video: render the 4-shot test (wide low, aerial, front medium, over-the-shoulder) and SEND it to the user first (user rule: show designs first, wait for OK).
+
+## 6. Clothes per genre (user rule 2026-12-17)
+Worn/dirty clothes (`makeAnimeAvatar` `wear` 0.5–0.8) ONLY for dark anime monster/fantasy/survival stories. Every other genre gets its own style:
+| Genre | Clothes | `wear` |
+|---|---|---|
+| Monster / dark fantasy / survival | vests, torn sleeves, patches, dirt | 0.6–0.8 |
+| Comedy / meme | clean, bright, bold colours, fun accessories | 0–0.1 |
+| Mystery / Krimi | coats, scarves, muted browns/greys, uniforms | 0.1–0.2 |
+| Heart / wholesome | soft knits, warm pastels, school clothes | 0–0.15 |
+| Horror (everyday) | plain normal clothes, pyjamas, rain jackets | 0.2–0.3 |
+| Adventure / action | jackets, boots, backpacks, belts | 0.3–0.5 |
+Write the chosen style next to each character in STORY.json before building.
