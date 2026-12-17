@@ -1,0 +1,119 @@
+// armor_kit.js — power-fantasy look for block avatars (2026-12-17). OWN designs inspired by the "dark hunter" genre look, not a copy of any character.
+//   shadowArmor(av, o)  black plate armour with glowing energy cracks, spiked pauldrons, high collar, clawed gauntlets, torn cape, smoke tendrils
+//   powerAura(av, o)    rising flame wisps + sparks + a coloured light around a character
+//   gate(o)             a hovering portal (swirling energy disc + ring + ground glow)
+//   shadowSoldier(o)    a black silhouette soldier with glowing eyes that can RISE out of the ground (riseAt(t, t0))
+// Every builder with animation has userData.update(t).
+import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { rng } from './world_kit.js';
+import { makeBlockAvatar, setBlockFace } from './avatars_block.js';
+
+const C = c => new THREE.Color(c);
+const css = c => '#' + C(c).getHexString();
+const rbox = (w, h, d, r = 0.06) => new RoundedBoxGeometry(w, h, d, 3, r);
+
+// glowing crack texture: jagged branching lines on black (used as emissiveMap → only the cracks glow + bloom)
+function crackTex(seed = 1, n = 6, w = 256, h = 256) { const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'); x.fillStyle = '#000'; x.fillRect(0, 0, w, h);
+  const r = rng(seed); x.lineCap = 'round'; x.lineJoin = 'round';
+  const bolt = (px, py, ang, len, width, depth) => { for (const [lw, a] of [[width * 4, 0.18], [width * 2, 0.4], [width, 1]]) { x.strokeStyle = `rgba(255,255,255,${a})`; x.lineWidth = lw; x.beginPath(); x.moveTo(px, py);
+      let qx = px, qy = py, r2 = rng(seed * 31 + depth * 7 + Math.floor(px)); for (let s = 0; s < 8; s++) { ang += (r2() - 0.5) * 0.9; qx += Math.cos(ang) * len / 8; qy += Math.sin(ang) * len / 8; x.lineTo(qx, qy); } x.stroke(); }
+    if (depth < 2) for (let b = 0; b < 2; b++) bolt(px + Math.cos(ang) * len * (0.3 + r() * 0.4), py + Math.sin(ang) * len * (0.3 + r() * 0.4), ang + (r() - 0.5) * 2, len * 0.5, width * 0.6, depth + 1); };
+  for (let i = 0; i < n; i++) bolt(w * (0.2 + r() * 0.6), h * (0.15 + r() * 0.7), r() * 6.28, w * (0.35 + r() * 0.3), 3 + r() * 2, 0);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; }
+// main chest sigil: a crescent split by a jagged bolt (own emblem)
+function sigilTex() { const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d'); x.fillStyle = '#000'; x.fillRect(0, 0, 256, 256);
+  for (const [lw, a] of [[26, 0.15], [12, 0.45], [5, 1]]) { x.strokeStyle = `rgba(255,255,255,${a})`; x.lineWidth = lw; x.beginPath(); x.arc(128, 120, 62, 0.6, Math.PI * 2 - 0.6); x.stroke();
+    x.beginPath(); x.moveTo(150, 30); x.lineTo(118, 100); x.lineTo(146, 118); x.lineTo(104, 220); x.stroke(); }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; }
+// torn cape alpha
+function capeTex(seed = 3) { const c = document.createElement('canvas'); c.width = 128; c.height = 256; const x = c.getContext('2d'); const r = rng(seed); x.fillStyle = '#fff'; x.beginPath(); x.moveTo(0, 0); x.lineTo(128, 0);
+  let px = 128; while (px > 0) { const nx = Math.max(0, px - 8 - r() * 14); x.lineTo(px - (px - nx) / 2, 170 + r() * 86); x.lineTo(nx, 150 + r() * 60); px = nx; } x.closePath(); x.fill(); return new THREE.CanvasTexture(c); }
+
+export function shadowArmor(av, o = {}) {
+  const P = av.userData.P, glow = C(o.glow ?? 0x9a4aff), g = { parts: [] };
+  const plate = (seed, k = 1) => new THREE.MeshStandardMaterial({ color: o.metal ?? 0x0e0c16, metalness: 0.75, roughness: 0.32, emissive: glow, emissiveMap: crackTex(seed, 4 + seed % 3), emissiveIntensity: (o.crack ?? 2.2) * k });
+  const dark = new THREE.MeshStandardMaterial({ color: o.metal ?? 0x0e0c16, metalness: 0.7, roughness: 0.38 });
+  const add = (par, geo, m, x, y, z, rx = 0, ry = 0, rz = 0) => { const mesh = new THREE.Mesh(geo, m); mesh.position.set(x, y, z); mesh.rotation.set(rx, ry, rz); mesh.castShadow = true; par.add(mesh); g.parts.push(mesh); return mesh; };
+  // torso: chest plate + sigil + ab plates + belt + high collar
+  add(P.body, rbox(2.16, 1.15, 1.14, 0.12), plate(1), 0, 1.45, 0);
+  const sig = new THREE.MeshStandardMaterial({ color: 0x0e0c16, metalness: 0.75, roughness: 0.3, emissive: glow, emissiveMap: sigilTex(), emissiveIntensity: 3, transparent: false });
+  add(P.body, new THREE.PlaneGeometry(0.8, 0.8), sig, 0, 1.45, 0.58);
+  for (let i = 0; i < 3; i++) add(P.body, rbox(1.7 - i * 0.08, 0.26, 1.08, 0.05), i === 1 ? plate(5, 0.7) : dark, 0, 0.78 - i * 0.28, 0);
+  add(P.body, rbox(2.12, 0.18, 1.12, 0.04), dark, 0, 0.06, 0);
+  add(P.body, rbox(1.5, 0.42, 1.1, 0.1), dark, 0, 2.18, -0.02, -0.12);   // collar
+  for (const s of [-1, 1]) add(P.body, new THREE.ConeGeometry(0.16, 0.7, 5), dark, s * 0.62, 2.4, -0.25, -0.5, 0, s * -0.35);
+  // pauldrons with three curved spikes, forearm plates, clawed hands
+  for (const [side, arm] of [[-1, P.armL], [1, P.armR]]) {
+    add(arm, rbox(1.22, 0.62, 1.2, 0.2), plate(7 + side, 0.8), side * 0.08, 0.05, 0, 0, 0, side * 0.25);
+    for (let k = 0; k < 3; k++) add(arm, new THREE.ConeGeometry(0.13 - k * 0.02, 0.85 - k * 0.15, 5), dark, side * (0.3 + k * 0.18), 0.45 - k * 0.06, -0.15 + k * 0.12, 0.1, 0, side * (-0.75 - k * 0.15));
+    add(arm, rbox(1.04, 0.9, 1.04, 0.1), plate(11 + side), 0, -1.35, 0);
+    for (let k = 0; k < 4; k++) add(arm, new THREE.ConeGeometry(0.07, 0.42, 4), dark, -0.3 + k * 0.2, -2.0, 0.32, Math.PI + 0.25, 0, 0);
+  }
+  for (const [side, leg] of [[-1, P.legL], [1, P.legR]]) { add(leg, rbox(1.06, 1.0, 1.06, 0.08), plate(21 + side), 0, -1.35, 0); add(leg, new THREE.ConeGeometry(0.12, 0.38, 5), dark, 0, -0.75, 0.55, Math.PI / 2, 0, 0); add(leg, rbox(1.04, 0.42, 1.04, 0.08), dark, 0, -0.62, 0); }
+  // torn cape: segmented so it can sway
+  if (o.cape !== false) { const cm = new THREE.MeshStandardMaterial({ color: o.capeColor ?? 0x0a0810, roughness: 0.85, alphaMap: capeTex(), transparent: true, alphaTest: 0.4, side: THREE.DoubleSide });
+    const geo = new THREE.PlaneGeometry(2.2, 3.6, 8, 12); geo.translate(0, -1.8, 0); const cape = add(P.body, geo, cm, 0, 2.05, -0.62, 0.08); const base = geo.attributes.position.array.slice();
+    g.cape = { mesh: cape, base }; }
+  // smoke tendrils rising behind the shoulders (dark tubes with glowing edge)
+  const tendrils = [];
+  if (o.tendrils !== false) { const tm = new THREE.MeshStandardMaterial({ color: 0x07060c, roughness: 0.6, emissive: glow, emissiveIntensity: 0.6 });
+    const r = rng(o.seed ?? 4); for (let i = 0; i < 6; i++) { const s = i % 2 ? 1 : -1, pts = []; let px = s * (0.7 + r() * 0.4), py = 2.0, pz = -0.5;
+      for (let k = 0; k < 6; k++) { pts.push(new THREE.Vector3(px, py, pz)); px += s * (0.25 + r() * 0.35); py += 0.45 + r() * 0.35; pz -= 0.1 + r() * 0.2; }
+      const tube = add(P.body, new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 24, 0.09, 6), tm, 0, 0, 0); tube.userData.ph = r() * 6; tube.userData.s = s; tendrils.push(tube); } }
+  av.userData.armor = g;
+  av.userData.armorUpdate = t => { tendrils.forEach(tb => { tb.rotation.z = tb.userData.s * 0.08 * Math.sin(t * 1.3 + tb.userData.ph); tb.rotation.x = 0.06 * Math.sin(t * 0.9 + tb.userData.ph); });
+    if (g.cape) { const a = g.cape.mesh.geometry.attributes.position; for (let i = 0; i < a.count; i++) { const by = g.cape.base[i * 3 + 1], bx = g.cape.base[i * 3], d = -by / 3.6;
+        a.setZ(i, -d * d * (0.5 + 0.25 * Math.sin(t * 2.1 + bx * 1.7 + by)) ); a.setX(i, bx + d * 0.08 * Math.sin(t * 1.7 + by * 2)); } a.needsUpdate = true; } };
+  return g;
+}
+
+// power aura: flame wisps that rise around the body + a coloured point light
+let _wisp; function wispTex() { if (_wisp) return _wisp; const c = document.createElement('canvas'); c.width = 64; c.height = 128; const x = c.getContext('2d');
+  const gr = x.createRadialGradient(32, 90, 2, 32, 80, 60); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.25, 'rgba(255,255,255,0.55)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+  x.fillStyle = gr; x.beginPath(); x.moveTo(32, 0); x.quadraticCurveTo(64, 70, 32, 128); x.quadraticCurveTo(0, 70, 32, 0); x.fill(); _wisp = new THREE.CanvasTexture(c); return _wisp; }
+export function powerAura(av, o = {}) { const g = new THREE.Group(); g.name = 'powerAura'; const r = rng(o.seed ?? 8), N = o.count ?? 60, col = C(o.color ?? 0x9a4aff);
+  const ws = []; for (let i = 0; i < N; i++) { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: wispTex(), color: col, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, fog: false }));
+    sp.userData = { a: r() * 6.28, rad: 0.25 + r() * 0.35, ph: r(), sp: 0.7 + r() * 0.8, y0: r() * 0.5 }; g.add(sp); ws.push(sp); }
+  const light = new THREE.PointLight(col, o.light ?? 8, 6, 1.6); g.add(light);
+  g.userData.update = t => { av.updateWorldMatrix(true, false); const s = av.scale.x, base = av.getWorldPosition(new THREE.Vector3()), H = 5.0 * s * (o.height ?? 1);
+    light.position.copy(base).add(new THREE.Vector3(0, H * 0.5, 0.4 * s));
+    ws.forEach(w => { const u = (t * w.userData.sp * 0.6 + w.userData.ph) % 1, d = w.userData; const rad = d.rad * (1 - u * 0.4);
+      w.position.set(base.x + Math.cos(d.a + t * 0.5) * rad, base.y + (d.y0 + u) * H, base.z + Math.sin(d.a + t * 0.5) * rad * 0.6);
+      const k = (o.size ?? 0.5) * (1 - u * 0.6); w.scale.set(k * 0.6, k * 1.4, 1); w.material.opacity = (o.strength ?? 0.5) * Math.sin(u * Math.PI); }); };
+  return g; }
+
+// hovering gate / portal
+export function gate(o = {}) { const g = new THREE.Group(); g.name = 'gate'; const R = o.radius ?? 3, A = C(o.color ?? 0x3a8aff), B = C(o.core ?? 0xe8f4ff);
+  const U = { uTime: { value: 0 }, uA: { value: A }, uB: { value: B } };
+  const disc = new THREE.Mesh(new THREE.CircleGeometry(R, 64), new THREE.ShaderMaterial({ uniforms: U, transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending,
+    vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+    fragmentShader: `uniform float uTime; uniform vec3 uA, uB; varying vec2 vUv;
+      float h(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+      float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.0-2.0*f); return mix(mix(h(i), h(i+vec2(1,0)), f.x), mix(h(i+vec2(0,1)), h(i+vec2(1,1)), f.x), f.y); }
+      void main(){ vec2 p = vUv - 0.5; float r = length(p) * 2.0, a = atan(p.y, p.x);
+        float sw = n(vec2(a * 3.0 + r * 6.0 - uTime * 2.0, r * 4.0 - uTime)) * 0.6 + n(vec2(a * 6.0 - r * 9.0 + uTime * 3.0, r * 8.0)) * 0.4;
+        float core = smoothstep(0.55, 0.0, r), edge = smoothstep(1.0, 0.86, r) * smoothstep(0.7, 0.95, r);
+        vec3 col = mix(uA * 0.6, uB, core * 0.8) * (0.35 + sw * 0.9) + uB * edge * 1.4;
+        float al = smoothstep(1.0, 0.92, r) * (0.55 + sw * 0.45);
+        gl_FragColor = vec4(col * al, al); }` }));
+  g.add(disc); const ring = new THREE.Mesh(new THREE.TorusGeometry(R * 1.01, R * 0.025, 8, 96), new THREE.MeshBasicMaterial({ color: B, fog: false })); g.add(ring);
+  const light = new THREE.PointLight(A, o.light ?? 30, R * 6, 1.5); light.position.z = 1; g.add(light);
+  g.userData.update = t => { U.uTime.value = t; ring.scale.setScalar(1 + 0.01 * Math.sin(t * 5)); }; return g; }
+
+// shadow soldier: pure black block figure with a purple rim, glowing eyes; riseAt sinks/raises it out of the ground with smoke
+export function shadowSoldier(o = {}) { const av = makeBlockAvatar({ seed: o.seed ?? 1, skin: 0x08070c, shirt: 'tee', color: 0x08070c, sleeve: 0x08070c, pants: 0x08070c, shoes: 0x08070c,
+    hair: { style: o.hair ?? 'slick', color: 0x08070c }, face: { anime: true, iris: 0x1a0a2a, glow: o.eyes ?? 0x9a6aff, glowStyle: 'halo' }, scale: o.scale ?? 0.3 });
+  av.traverse(m => { if (m.isMesh) { m.material = Array.isArray(m.material) ? m.material.map(x => x.map ? x : dk(x, o)) : (m.material.map ? m.material : dk(m.material, o)); } });
+  setBlockFace(av, o.expr ?? 'stern'); if ((o.hair ?? 'spiky') === 'spiky') spikyHair(av, { color: 0x08070c, seed: o.seed });
+  av.userData.riseAt = (t, t0, y = 0, dur = 1.2) => { const u = Math.min(1, Math.max(0, (t - t0) / dur)), e = 1 - Math.pow(1 - u, 3); av.position.y = y - (1 - e) * 6 * av.scale.x; av.visible = t >= t0 - 0.05; return e; };
+  return av; }
+function dk(m, o) { return new THREE.MeshStandardMaterial({ color: 0x08070c, roughness: 0.6, emissive: C(o.rim ?? 0x4a1a8a), emissiveIntensity: 0.55 }); }
+
+// spiky anime hair: a layer of tapered spikes on top of a base hair style (slick works best). Bangs fall over the forehead in 5 sharp tips.
+export function spikyHair(av, o = {}) { const H = av.userData.P.head, m = new THREE.MeshStandardMaterial({ color: o.color ?? 0x14101a, roughness: 0.55, metalness: 0.05 }), r = rng(o.seed ?? 6);
+  const spike = (x, y, z, len, rad, rx, rz) => { const c = new THREE.Mesh(new THREE.ConeGeometry(rad, len, 5), m); c.position.set(x, y, z); c.rotation.set(rx, 0, rz); c.castShadow = true; H.add(c); };
+  for (let i = 0; i < 16; i++) { const a = (i / 16) * Math.PI * 2, x = Math.cos(a) * 0.48, z = Math.sin(a) * 0.45 - 0.08; if (z > 0.3) continue;
+    spike(x, 0.62, z, 0.55 + r() * 0.3, 0.17, -z * 1.6 - 0.2, -x * 1.6); }
+  for (let i = 0; i < 6; i++) spike(-0.28 + i * 0.12 + (r() - 0.5) * 0.04, 0.6, -0.15 + r() * 0.2, 0.6 + r() * 0.25, 0.16, -0.5 - r() * 0.3, (r() - 0.5) * 0.5);
+  for (let i = 0; i < 5; i++) { const x = -0.44 + i * 0.22; spike(x, 0.42, 0.56, 0.42 + (i % 2) * 0.12, 0.13, Math.PI - 0.35, x * 0.5); } }

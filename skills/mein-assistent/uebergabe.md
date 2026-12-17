@@ -396,3 +396,10 @@
 - Neu: shared/realism_kit.js (Wolkenhimmel-Shader, Bergketten mit Luftperspektive, Hügel-Gelände, Gras mit Wind, Felsen, Nebelschwaden, Glut, brennende Stadt, Spiegelboden, Leuchtaugen; Presets duskHill / nightVillage / void) + Skill skills/world-realism.
 - Testszenen: episodes/_animetest (Figurenblatt), episodes/_worldtest (3 Welten × 4 Shots). Bilder an den Nutzer geschickt, warte auf Feedback + Wahl Konzept A/B/C.
 - Lehren: orange Haut kam vom roten Kamera-Fülllicht (edge) → neutral weiß + hellere Hauttöne; Rauch als flache Flächen = dunkle Flecken im Himmel → Rauchsäulen über Feuern.
+
+## 2026-12-17 Solo-Leveling-Genre: Analyse + eigener Power-Look (Vorschau)
+- Nutzer will Ideen/Skills aus dem Manhwa-Genre (Solo Leveling als Vorbild), eigene Rüstung im Stil seines Fotos, und immer zuerst Vorschau sehen.
+- Keine Piraterie-Seiten gelesen (kostenlos nur erste Kapitel bei Tappytoon/Kakao); Analyse aus öffentlichen Infos → creator-pack/07-reference-dark-hunter-manhwa.md (Techniken, 3 eigene Ideen: Level ZERO, Gate nur für Schwache, Monster kniet nicht).
+- Neu: shared/armor_kit.js (shadowArmor mit leuchtenden Rissen + eigenem Emblem, powerAura, gate, shadowSoldier, spikyHair), Skill skills/power-rise, Testszene episodes/_powertest (inkl. SYSTEM-Fenster #sys).
+- Gewählt vorher: Strahlen-Aura + blaue Gruselaugen = Standard. Fix: Code hinter // in glowEyes (code_guard fand es).
+- Warte auf Feedback zu Rüstung/Effekten + Wahl der Idee.
