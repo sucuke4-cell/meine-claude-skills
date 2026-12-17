@@ -389,3 +389,10 @@
 ## 2026-12-17 Analyse virales Referenzvideo (Anime-Roblox-Monster-Story, 3 min)
 - Ergebnis in video-studio/creator-pack/06-reference-anime-monster-story.md: 100 Shots, Ø 1.8 s, 69 % ruhige Bilder, Ich-Erzähler, 1 weißes Wort als Untertitel, rot/blau-Palette, Anime-Gesichter mit Tränen, 25 s Verwandlung ohne Worte, Cliffhanger (Serie).
 - Nächster Schritt: Nutzer wählt eines von 3 eigenen Konzepten; dafür braucht das Avatar-Kit ein Anime-Gesichts-Set (große Augen, Glanzpunkte, Tränen, leuchtende Augenfarbe).
+
+## 2026-12-17 Anime-Realismus: Figuren + Welten (Vorschau, noch NICHT in Videos benutzt)
+- Nutzer-Wunsch: Figuren mit mehr Realität wie im Referenzvideo, Geschichten max. 2 min, Skill für World Building, und IMMER zuerst Bilder schicken, bevor es eingesetzt wird.
+- Neu: shared/anime_face.js (Anime-Augen, 29 Ausdrücke, Tränen, Leuchtaugen, Falten, Wimpern, Bart), shared/avatars_anime.js (makeAnimeAvatar + abgenutzte Kleidung), Weste in avatars_block.js, Moods duskred + void in light_kit.js.
+- Neu: shared/realism_kit.js (Wolkenhimmel-Shader, Bergketten mit Luftperspektive, Hügel-Gelände, Gras mit Wind, Felsen, Nebelschwaden, Glut, brennende Stadt, Spiegelboden, Leuchtaugen; Presets duskHill / nightVillage / void) + Skill skills/world-realism.
+- Testszenen: episodes/_animetest (Figurenblatt), episodes/_worldtest (3 Welten × 4 Shots). Bilder an den Nutzer geschickt, warte auf Feedback + Wahl Konzept A/B/C.
+- Lehren: orange Haut kam vom roten Kamera-Fülllicht (edge) → neutral weiß + hellere Hauttöne; Rauch als flache Flächen = dunkle Flecken im Himmel → Rauchsäulen über Feuern.

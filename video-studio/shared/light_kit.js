@@ -9,6 +9,9 @@ import * as THREE from 'three';
 import { canvasTex } from './world_kit.js';
 
 export const MOODS = {
+  // anime-realism reference moods (2026-12-17): blood-red dusk sky with neutral faces; dark blue void
+  duskred: { key: 0xfff4ec, keyI: 2.0, fill: 0x9aa4c0, fillI: 0.6, rim: 0xff5a40, rimI: 2.2, hemiSky: 0xa0a0a8, hemiGround: 0x2a2424, hemiI: 0.5, edge: 0xfff0ea, edgeI: 0.7 },
+  void: { key: 0xc0ccff, keyI: 1.5, fill: 0x2a3a7a, fillI: 0.6, rim: 0x4a7aff, rimI: 3.4, hemiSky: 0x1a2448, hemiGround: 0x05060c, hemiI: 0.55, edge: 0x6a9aff, edgeI: 0.9 },
   bright: { key: 0xfff0d8, keyI: 2.6, fill: 0xd8e8ff, fillI: 0.7, rim: 0xffffff, rimI: 2.2, hemiSky: 0xd8ecff, hemiGround: 0x50604a, hemiI: 1.1, edge: 0xfff6e0, edgeI: 0.55 },
   golden: { key: 0xffc080, keyI: 2.8, fill: 0x8aa0ff, fillI: 0.5, rim: 0xffd29a, rimI: 3.0, hemiSky: 0xffe0c0, hemiGround: 0x6a4a30, hemiI: 0.9, edge: 0xffc27a, edgeI: 0.7 },
   whisper: { key: 0xffe2c0, keyI: 1.6, fill: 0x5a6a9a, fillI: 0.35, rim: 0x9ab4ff, rimI: 2.4, hemiSky: 0x8090b0, hemiGround: 0x2a2a3a, hemiI: 0.6, edge: 0xa8c0ff, edgeI: 0.6 },

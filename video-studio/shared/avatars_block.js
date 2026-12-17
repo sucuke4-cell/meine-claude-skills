@@ -3,6 +3,7 @@
 import * as THREE from 'three';
 const _srng = (seed) => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 import { buildHair } from './detail_kit.js';
+import { drawAnimeFace } from './anime_face.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
 export const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -76,17 +77,27 @@ const SHIRTS = {
         for (const sd of [-1, 1]) { g.strokeStyle = md; g.lineWidth = 6 * k; g.beginPath(); g.moveTo(w / 2 + sd * w * 0.3, h * 0.45); g.quadraticCurveTo(w / 2 + sd * w * 0.26, h * 0.78, w / 2 + sd * w * 0.14, h * 0.98); g.stroke(); } }),   // obliques / V-lines
       back: tex(256, 256, (g, w, h) => { base(g, w, h); g.strokeStyle = dk; g.lineWidth = 5 * k; g.beginPath(); g.moveTo(w / 2, 0); g.lineTo(w / 2, h); g.stroke();
         for (const sd of [-1, 1]) { g.strokeStyle = md; g.lineWidth = 7 * k; g.beginPath(); g.ellipse(w / 2 + sd * w * 0.22, h * 0.3, w * 0.16, h * 0.2, 0, 0, 7); g.stroke(); } }) }; },
+  // vest over a shirt (anime cast, 2026-12-17): o.inner = shirt colour, o.color = vest; stitched edges, a pocket, a patch
+  vest: (o) => { const inn = o.inner ?? 0xc8c4bc; const stitch = (g, x0, y0, x1, y1) => { g.strokeStyle = 'rgba(255,240,210,0.45)'; g.setLineDash([7, 6]); g.lineWidth = 2.5; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke(); g.setLineDash([]); };
+    return { front: tex(256, 256, (g, w, h) => { fabric(g, w, h, inn, false); g.fillStyle = hex(shade(inn, 0.85)); g.beginPath(); g.arc(w / 2, 0, w * 0.16, 0, Math.PI); g.fill();
+        for (const sd of [-1, 1]) { const x0 = sd < 0 ? 0 : w * 0.64, x1 = sd < 0 ? w * 0.36 : w; g.fillStyle = hex(o.color); g.beginPath(); g.moveTo(x0, 0); g.lineTo(x1, 0); g.lineTo(sd < 0 ? w * 0.4 : w * 0.6, h); g.lineTo(x0, h); g.fill();
+          stitch(g, sd < 0 ? w * 0.345 : w * 0.655, 4, sd < 0 ? w * 0.385 : w * 0.615, h - 4); g.fillStyle = 'rgba(0,0,0,0.18)'; g.fillRect(sd < 0 ? w * 0.355 : w * 0.62, 0, w * 0.025, h); }
+        g.fillStyle = hex(shade(o.color, 0.85)); g.fillRect(w * 0.06, h * 0.56, w * 0.24, h * 0.22); stitch(g, w * 0.07, h * 0.57, w * 0.29, h * 0.57); stitch(g, w * 0.07, h * 0.77, w * 0.29, h * 0.77); g.fillStyle = 'rgba(0,0,0,0.25)'; g.fillRect(w * 0.06, h * 0.56, w * 0.24, 4);
+        g.fillStyle = hex(shade(o.color, 0.7)); g.fillRect(w * 0.74, h * 0.3, w * 0.13, w * 0.13); stitch(g, w * 0.74, h * 0.3, w * 0.87, h * 0.3); stitch(g, w * 0.74, h * 0.3 + w * 0.13, w * 0.87, h * 0.3 + w * 0.13);
+        g.strokeStyle = 'rgba(0,0,0,0.25)'; g.lineWidth = 2; g.beginPath(); g.moveTo(w * 0.83, h * 0.5); g.lineTo(w * 0.9, h * 0.56); g.moveTo(w * 0.9, h * 0.5); g.lineTo(w * 0.83, h * 0.56); g.stroke(); }),
+      back: tex(256, 256, (g, w, h) => { fabric(g, w, h, o.color); stitch(g, w / 2, 0, w / 2, h); }) }; },
   tee: (o) => ({ front: tex(256, 256, (g, w, h) => { fabric(g, w, h, o.color); g.fillStyle = hex(shade(o.color, 0.8)); g.beginPath(); g.arc(w / 2, 0, w * 0.18, 0, Math.PI); g.fill(); if (o.stripe != null) { g.fillStyle = hex(o.stripe); g.fillRect(0, h * 0.45, w, 26); } if (o.logo) { g.fillStyle = hex(o.logo); g.beginPath(); g.arc(w / 2, h * 0.3, 22, 0, 7); g.fill(); } }),
     back: tex(256, 256, (g, w, h) => { fabric(g, w, h, o.color); if (o.stripe != null) { g.fillStyle = hex(o.stripe); g.fillRect(0, h * 0.45, w, 26); } }) }),
 };
-function sleeveTex(o) { return tex(128, 256, (g, w, h) => { fabric(g, w, h, o.sleeve ?? o.color); if (o.cuff != null) { g.fillStyle = hex(o.cuff); g.fillRect(0, h * 0.62, w, 14); } g.fillStyle = hex(o.hands ?? o.skin); g.fillRect(0, h * 0.68, w, h * 0.32); g.fillStyle = 'rgba(0,0,0,0.08)'; g.fillRect(0, h * 0.68, w, 4); if (o.gloves != null) { g.fillStyle = hex(o.gloves); g.fillRect(0, h * 0.68, w, h * 0.32); } }); }
+function sleeveTex(o) { const sl = o.sleeveLen ?? 0.68; return tex(128, 256, (g, w, h) => { fabric(g, w, h, o.sleeve ?? o.color); if (o.cuff != null) { g.fillStyle = hex(o.cuff); g.fillRect(0, h * (sl - 0.06), w, 14); } g.fillStyle = hex(o.hands ?? o.skin); g.fillRect(0, h * sl, w, h * (1 - sl)); g.fillStyle = 'rgba(0,0,0,0.08)'; g.fillRect(0, h * sl, w, 4); if (o.gloves != null) { g.fillStyle = hex(o.gloves); g.fillRect(0, h * 0.68, w, h * 0.32); } }); }   // o.sleeveLen: 0.35 = short sleeves (anime cast, 2026-12-17)
 function legTex(o) { return tex(128, 256, (g, w, h) => { fabric(g, w, h, o.pants); if (o.pantsStripe != null) { g.fillStyle = hex(o.pantsStripe); g.fillRect(w * 0.82, 0, w * 0.1, h * 0.8); } g.fillStyle = 'rgba(0,0,0,0.15)'; g.fillRect(w * 0.15, h * 0.35, w * 0.3, 3); g.fillStyle = hex(o.shoes ?? 0x2a2a2a); g.fillRect(0, h * 0.8, w, h * 0.2); g.fillStyle = 'rgba(255,255,255,0.25)'; g.fillRect(0, h * 0.8, w, 4); if (o.boots) { g.fillStyle = hex(o.shoes ?? 0x4a3020); g.fillRect(0, h * 0.62, w, h * 0.38); g.fillStyle = 'rgba(0,0,0,0.3)'; for (let y = h * 0.66; y < h * 0.8; y += 10) g.fillRect(w * 0.3, y, w * 0.4, 2); } }); }
 
 // ---------------- faces ----------------
 const faceCache = new Map();
 function faceTex(skin, exprIn, o) {
   const [expr, talk] = exprIn.split('~'); const blink = talk === 'b';
-  const key = [skin, exprIn, o.beard, o.mustache, o.brows, o.lashes, o.freckles, o.blush].join('|'); if (faceCache.has(key)) return faceCache.get(key);
+  const key = [skin, exprIn, o.beard, o.mustache, o.brows, o.lashes, o.freckles, o.blush, o.anime, o.iris, o.age, o.tears, o.glow, o.stubble].join('|'); if (faceCache.has(key)) return faceCache.get(key);
+  if (o.anime) { const ta = tex(512, 512, (g, w, h) => drawAnimeFace(g, w, h, skin, expr, talk, blink, o)); faceCache.set(key, ta); return ta; }   // anime faces (anime_face.js, 2026-12-17)
   const t = tex(256, 256, (g, w, h) => {
     g.fillStyle = hex(skin); g.fillRect(0, 0, w, h); g.fillStyle = 'rgba(0,0,0,0.05)'; g.fillRect(0, h * 0.86, w, h * 0.14);
     const ink = '#1a1414'; g.fillStyle = ink; g.strokeStyle = ink; g.lineCap = 'round';
