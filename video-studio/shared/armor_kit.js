@@ -158,3 +158,58 @@ export function spikyHair(av, o = {}) { const H = av.userData.P.head, m = new TH
     spike(x, 0.62, z, 0.55 + r() * 0.3, 0.17, -z * 1.6 - 0.2, -x * 1.6); }
   for (let i = 0; i < 6; i++) spike(-0.28 + i * 0.12 + (r() - 0.5) * 0.04, 0.6, -0.15 + r() * 0.2, 0.6 + r() * 0.25, 0.16, -0.5 - r() * 0.3, (r() - 0.5) * 0.5);
   for (let i = 0; i < 5; i++) { const x = -0.44 + i * 0.22; spike(x, 0.42, 0.56, 0.42 + (i % 2) * 0.12, 0.13, Math.PI - 0.35, x * 0.5); } }
+
+// ---------- SHADOW CAGE: what the monster traps someone in (3 own styles, 2026-12-17) ----------
+// shadowCage({ style: 'thorns' | 'hand' | 'runes', color, radius, height }) → Group with userData.update(t)
+const limb = (pts, r0, r1, mat, par, joints = true) => { for (let i = 0; i < pts.length - 1; i++) { const a = pts[i], b = pts[i + 1], d = b.clone().sub(a), L = d.length();
+    const ra = r0 + (r1 - r0) * i / (pts.length - 1), rb = r0 + (r1 - r0) * (i + 1) / (pts.length - 1);
+    const s = new THREE.Mesh(new THREE.CylinderGeometry(rb, ra, L * 1.02, 8), mat); s.position.copy(a).addScaledVector(d, 0.5); s.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize()); s.castShadow = true; par.add(s);
+    if (joints && i > 0) { const j = new THREE.Mesh(new THREE.SphereGeometry(ra * 1.08, 10, 8), mat); j.position.copy(a); par.add(j); } } };
+function runeTex(seed = 4, w = 1024, h = 64) { const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'); x.fillStyle = '#000'; x.fillRect(0, 0, w, h); const r = rng(seed);
+  x.strokeStyle = '#fff'; x.lineWidth = 4; x.lineCap = 'round'; x.shadowColor = '#fff'; x.shadowBlur = 8;
+  for (let i = 0; i < 28; i++) { const cx = i * (w / 28) + 18; x.beginPath(); for (let k = 0; k < 4; k++) { const px = cx + (r() - 0.5) * 22, py = 10 + r() * 44; k ? x.lineTo(px, py) : x.moveTo(px, py); } x.stroke(); }
+  x.fillStyle = '#fff'; x.fillRect(0, 2, w, 3); x.fillRect(0, h - 5, w, 3); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; return t; }
+export function shadowCage(o = {}) { const g = new THREE.Group(); g.name = 'shadowCage'; const st = o.style ?? 'thorns', R = o.radius ?? 1.0, H = o.height ?? 2.8, col = C(o.color ?? 0x8a3aff), r = rng(o.seed ?? 9);
+  const dark = new THREE.MeshStandardMaterial({ color: 0x0a0812, roughness: 0.45, metalness: 0.2, emissive: col, emissiveMap: crackTex(o.seed ?? 9, 3), emissiveIntensity: 1.1 });
+  const glow = new THREE.MeshBasicMaterial({ color: col.clone().lerp(C(0xffffff), 0.35), fog: false });
+  const live = [];
+  // ground: glowing seal circle under every style
+  const seal = new THREE.Mesh(new THREE.RingGeometry(R * 1.05, R * 1.5, 64), new THREE.MeshBasicMaterial({ map: runeTex(o.seed ?? 4), color: col, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }));
+  seal.rotation.x = -Math.PI / 2; seal.position.y = 0.02; g.add(seal); live.push(t => { seal.rotation.z = t * 0.25; seal.material.opacity = 0.7 + 0.3 * Math.sin(t * 2.2); });
+  if (st === 'thorns') {   // twisting black thorn vines growing up and knotting together above the head
+    const N = o.bars ?? 9;
+    for (let i = 0; i < N; i++) { const a0 = i / N * Math.PI * 2, pts = []; for (let k = 0; k <= 10; k++) { const u = k / 10, a = a0 + u * 0.9, rad = R * (1 + 0.25 * Math.sin(u * Math.PI)) * (1 - Math.pow(u, 3) * 0.92);
+        pts.push(new THREE.Vector3(Math.cos(a) * rad, u * H, Math.sin(a) * rad)); }
+      limb(pts, 0.085, 0.03, dark, g, false);
+      for (let k = 1; k < 9; k++) { if (r() < 0.35) continue; const p = pts[k], out = new THREE.Vector3(p.x, 0, p.z).normalize(); const th = new THREE.Mesh(new THREE.ConeGeometry(0.03, 0.18, 5), dark);
+        th.position.copy(p).addScaledVector(out, 0.06); th.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), out.clone().add(new THREE.Vector3(0, 0.6 - r(), 0)).normalize()); g.add(th); } }
+    const knot = new THREE.Mesh(new THREE.IcosahedronGeometry(0.16, 0), dark); knot.position.y = H; g.add(knot);
+    const gem = new THREE.Mesh(new THREE.OctahedronGeometry(0.11), glow); gem.position.y = H + 0.28; g.add(gem); live.push(t => { gem.rotation.y = t * 1.4; gem.position.y = H + 0.28 + 0.05 * Math.sin(t * 2); });
+  }
+  if (st === 'hand') {   // a giant shadow hand rising out of the ground, fingers closing around her like bars
+    const wrist = new THREE.Mesh(new THREE.CylinderGeometry(R * 1.05, R * 1.25, 0.35, 16), dark); wrist.position.y = 0.12; g.add(wrist);
+    const F = [[0, 1.0], [0.95, 1.08], [1.9, 1.04], [2.85, 0.92], [4.4, 0.8]];   // [angle, length factor], the last = thumb
+    const fingers = F.map(([a0, lf], i) => { const f = new THREE.Group(); f.rotation.y = -a0; g.add(f); const pts = []; const L = H * 1.05 * lf;
+      for (let k = 0; k <= 6; k++) { const u = k / 6, bend = Math.pow(u, 2.2) * (i === 4 ? 0.95 : 1.05); pts.push(new THREE.Vector3(R * (1.05 - bend * 0.95), 0.2 + Math.sin(u * 1.35) * L * 0.78, 0)); }
+      limb(pts, i === 4 ? 0.15 : 0.13, 0.055, dark, f);
+      const claw = new THREE.Mesh(new THREE.ConeGeometry(0.06, 0.32, 6), glow); const p = pts[6], q = pts[5]; claw.position.copy(p).addScaledVector(p.clone().sub(q).normalize(), 0.12);
+      claw.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), p.clone().sub(q).normalize()); f.add(claw); return f; });
+    live.push(t => fingers.forEach((f, i) => { f.rotation.z = 0.03 * Math.sin(t * 1.6 + i); }));
+  }
+  if (st === 'runes') {   // a floating glass-like orb of shadow light, held by rotating rune rings and chains to the ground
+    const U = { uC: { value: col }, uT: { value: 0 } };
+    const orb = new THREE.Mesh(new THREE.SphereGeometry(R * 1.05, 48, 32), new THREE.ShaderMaterial({ uniforms: U, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
+      vertexShader: 'varying vec3 vN; varying vec3 vV; varying vec3 vP; void main(){ vec4 w = modelViewMatrix * vec4(position,1.0); vN = normalize(normalMatrix * normal); vV = normalize(-w.xyz); vP = position; gl_Position = projectionMatrix * w; }',
+      fragmentShader: 'uniform vec3 uC; uniform float uT; varying vec3 vN; varying vec3 vV; varying vec3 vP; void main(){ float f = pow(1.0 - abs(dot(vN, vV)), 2.5); float hex = step(0.92, fract(vP.y * 6.0 + uT * 0.3)) * 0.25; gl_FragColor = vec4(uC * (f * 1.6 + hex + 0.04), 1.0); }' }));
+    orb.position.y = R * 1.2; g.add(orb);
+    const rt = runeTex(o.seed ?? 5); const rings = [0, 1, 2].map(i => { const m = new THREE.Mesh(new THREE.CylinderGeometry(R * (1.2 + i * 0.08), R * (1.2 + i * 0.08), 0.14, 64, 1, true),
+        new THREE.MeshBasicMaterial({ map: rt, color: col.clone().lerp(C(0xffffff), 0.3), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: false }));
+      m.position.y = R * 1.2; m.rotation.set(i * 0.9 + 0.3, 0, i * 0.7); g.add(m); return m; });
+    const linkG = new THREE.TorusGeometry(0.07, 0.022, 6, 12);
+    for (let c = 0; c < 4; c++) { const a = c / 4 * Math.PI * 2 + 0.4, A = new THREE.Vector3(Math.cos(a) * R * 1.9, 0.02, Math.sin(a) * R * 1.9), B = new THREE.Vector3(Math.cos(a) * R * 0.8, R * 0.75, Math.sin(a) * R * 0.8);
+      const n = 14; for (let k = 0; k < n; k++) { const l = new THREE.Mesh(linkG, dark); l.position.lerpVectors(A, B, k / (n - 1)); l.lookAt(B); l.rotateZ(k % 2 ? Math.PI / 2 : 0); g.add(l); } }
+    live.push(t => { U.uT.value = t; rings.forEach((m, i) => m.rotation.y = t * (0.4 + i * 0.25) * (i % 2 ? -1 : 1)); orb.scale.setScalar(1 + 0.015 * Math.sin(t * 2.5)); });
+  }
+  const light = new THREE.PointLight(col, o.light ?? 7, 6, 1.5); light.position.y = H * 0.55; g.add(light);
+  live.push(t => { dark.emissiveIntensity = 0.9 + 0.35 * Math.sin(t * 2.1); light.intensity = (o.light ?? 7) * (0.85 + 0.15 * Math.sin(t * 2.1)); });
+  g.userData.update = t => live.forEach(f => f(t)); return g; }
