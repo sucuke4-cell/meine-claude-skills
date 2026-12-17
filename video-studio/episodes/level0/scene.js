@@ -10,7 +10,7 @@ import { addLens } from '../../shared/lens_kit.js';
 import { buildWorld, glowEyes, rocks, embers, fogCards } from '../../shared/realism_kit.js';
 import { timberHouse, lantern, TEX } from '../../shared/prop_kit.js';
 import { banner, chandelier } from '../../shared/room_kit.js';
-import { gate, shadowCage, shadowArmor, powerAura } from '../../shared/armor_kit.js';
+import { gate, shadowCage, shadowArmor, powerAura, redKnight } from '../../shared/armor_kit.js';
 import { beast } from '../../shared/creature_kit.js';
 const stage = await setupStage(TL, { mood: 'night' }); const { scene, camera } = stage;
 const T = storyTools(stage, TL, {}); const lens = addLens(stage, {});
@@ -90,7 +90,7 @@ const hall = new THREE.Group(); hall.name = 'HALL'; hall.position.set(300, 0, 0)
 const lau = new THREE.Group(); lau.name = 'LAUNDRO'; lau.position.set(-300, 0, 0); scene.add(lau);
 const machines = [];
 { const W = 10, D = 7, H = 3.4; const tile = canvasTex(256, 256, (g, w, h) => { for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) { g.fillStyle = (x + y) % 2 ? '#8a9098' : '#5a6270'; g.fillRect(x * 32, y * 32, 32, 32); } }); tile.wrapS = tile.wrapT = THREE.RepeatWrapping; tile.repeat.set(3, 2);
-  const fl = new THREE.Mesh(new THREE.PlaneGeometry(W, D), new THREE.MeshStandardMaterial({ map: tile, roughness: 0.35 })); fl.rotation.x = -Math.PI / 2; fl.receiveShadow = true; lau.add(fl);
+  const fl = new THREE.Mesh(new THREE.PlaneGeometry(W, D), new THREE.MeshStandardMaterial({ map: tile, roughness: 0.92, envMapIntensity: 0.15 })); fl.rotation.x = -Math.PI / 2; fl.receiveShadow = true; lau.add(fl);
   const walls = new THREE.Mesh(new THREE.BoxGeometry(W, H, D), [0, 1, 2, 3, 4, 5].map(i => M([0x7a8a90, 0x7a8a90, 0xffffff, 0x9aa0a0, 0x6a7a80, 0x6a7a80][i], { side: THREE.BackSide, roughness: 0.9 })));
   walls.position.y = H / 2; walls.material[2].color.set(0xb8c0c4); walls.material[4].visible = false; lau.add(walls);
   box(W, 0.9, 0.05, M(0x3a7a8a), 0, 0.45, -D / 2 + 0.03, lau);   // tiled stripe
@@ -111,12 +111,14 @@ const machines = [];
   const neon = label('OPEN 24H', 1.6, 0.4, { color: '#ff7ab8', glow: '#ff2a8a' }); neon.position.set(3.4, 2.4, -D / 2 + 0.04); lau.add(neon);
   for (let i = 0; i < 3; i++) box(0.5, 0.45, 0.5, M(0x4a5a6a), -0.6 + i * 0.55, 0.23, 1.2, lau);   // plastic chairs
 }
-const gate9 = gate({ radius: 0.27, color: 0x6a2aff, core: 0x1a0030, light: 6 }); gate9.position.set(-300 + 4.2, 0.52, -3.5 + 0.44); scene.add(gate9);
+const gate9 = gate({ radius: 0.27, color: 0x6a2aff, core: 0x1a0030, ring: 0xd8b8ff, light: 6 }); gate9.position.set(-300 + 4.2, 0.52, -3.5 + 0.44); scene.add(gate9);
 
 // ---------------- DUNGEON (x 600): inside the gate ----------------
 const W_DUN = await buildWorld(scene, 'void', { at: [600, 0], flat: 30, override: { mirror: false, terrain: { colA: 0x221a2c, colB: 0x2e2438, colDirt: 0x16101c, height: 4 }, mountains: { color: 0x07030e, horizon: 0x3a1a5a, haze: 0.6 }, sky: { top: 0x030108, mid: 0x12061e, horizon: 0x3a1a5a, sun: 0x9a6aff, sunDir: [0, 0.12, -1], sunSize: 0, cloudLit: 0x4a2a7a, cloudShade: 0x05020a, cover: 0.5, stars: 0.3 },
-  fog: [0x0e0618, 0.02], fogCards: { color: 0x9a7aff, opacity: 0.18, y: 0.3 }, embers: { color: 0xb08aff, size: 6, rise: 0.3 } } });
+  fog: [0x0e0618, 0.02], fogCards: null, embers: { color: 0xb08aff, size: 6, rise: 0.3 } } });
 const dun = new THREE.Group(); dun.name = 'DUNGEON'; W_DUN.group.add(dun);
+{ const ft = TEX.stoneWall(0x4a4058, 17, 14, 14); const fl = new THREE.Mesh(new THREE.PlaneGeometry(56, 56), new THREE.MeshStandardMaterial({ map: ft, roughness: 0.95, envMapIntensity: 0.1, polygonOffset: true, polygonOffsetFactor: -2 }));
+  fl.rotation.x = -Math.PI / 2; fl.position.set(0, 0.02, -10); fl.receiveShadow = true; dun.add(fl); }   /* real stone-slab dungeon floor (user: floor looked buggy) */
 { const stm = new THREE.MeshStandardMaterial({ map: TEX.stoneWall(0x4a4458, 31, 1, 3), roughness: 0.95 });
   for (let i = 0; i < 10; i++) { const s = i % 2 ? 1 : -1, z = 4 - Math.floor(i / 2) * 7, h = 6 + (i * 37 % 7); const p = new THREE.Mesh(new THREE.CylinderGeometry(0.8, 1.0, h, 10), stm); p.position.set(s * (6 + (i % 3)), h / 2, z); p.rotation.z = s * (i % 3 === 1 ? 0.12 : 0); p.castShadow = true; dun.add(p);
     const cap = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.5, 2.4), stm); cap.position.set(p.position.x, h, z); dun.add(cap); }
@@ -152,6 +154,6 @@ function flyAt(t) { const i = Math.min(FLY.length - 1, Math.floor(t / 5)), F = F
   lens.set({ t });
   const mood = F.set === 'town' || F.set === 'lau' ? 'night' : F.set === 'dun' ? 'void' : 'bright';
   return T.finish(t, C, { mood, night: F.set === 'town', inside: F.set === 'hall' || F.set === 'lau', camFill: F.set === 'dun' ? 9 : undefined }); };
-const BEATS_AT = 20; await import('./beats.js').then(m => m.setupBeats({ THREE, scene, camera, stage, T, lens, rowan, lia, darius, crowd, mop, hall, lau, gate9, dun, cage, beastEyes, W_TOWN, W_DUN, showSet, placeCast, poseBlock, setBlockFace, walkBlock, makeAnimeAvatar, shadowArmor, powerAura, gate, beast, glowEyes }));
+const BEATS_AT = 20; const BEATS_LEN = await import('./beats.js').then(m => m.setupBeats({ redKnight, THREE, scene, camera, stage, T, lens, rowan, lia, darius, crowd, mop, hall, lau, gate9, dun, cage, beastEyes, W_TOWN, W_DUN, showSet, placeCast, poseBlock, setBlockFace, walkBlock, makeAnimeAvatar, shadowArmor, powerAura, gate, beast, glowEyes }));
 window.renderAt = function (t) { if (t < BEATS_AT) { T.begin(t); return flyAt(t); } return window.beatAt(t - BEATS_AT, t); };
-window.__scene = scene; window.DURATION = BEATS_AT + 36; window.READY = true;
+window.__scene = scene; window.DURATION = BEATS_AT + BEATS_LEN; window.READY = true;

@@ -138,7 +138,7 @@ export function gate(o = {}) { const g = new THREE.Group(); g.name = 'gate'; con
         vec3 col = mix(uA * 0.6, uB, core * 0.8) * (0.35 + sw * 0.9) + uB * edge * 1.4;
         float al = smoothstep(1.0, 0.92, r) * (0.55 + sw * 0.45);
         gl_FragColor = vec4(col * al, al); }` }));
-  g.add(disc); const ring = new THREE.Mesh(new THREE.TorusGeometry(R * 1.01, R * 0.025, 8, 96), new THREE.MeshBasicMaterial({ color: B, fog: false })); g.add(ring);
+  g.add(disc); const ring = new THREE.Mesh(new THREE.TorusGeometry(R * 1.01, R * 0.025, 8, 96), new THREE.MeshBasicMaterial({ color: o.ring ?? B, fog: false })); g.add(ring);
   const light = new THREE.PointLight(A, o.light ?? 30, R * 6, 1.5); light.position.z = 1; g.add(light);
   g.userData.update = t => { U.uTime.value = t; ring.scale.setScalar(1 + 0.01 * Math.sin(t * 5)); }; return g; }
 
@@ -213,3 +213,57 @@ export function shadowCage(o = {}) { const g = new THREE.Group(); g.name = 'shad
   const light = new THREE.PointLight(col, o.light ?? 7, 6, 1.5); light.position.y = H * 0.55; g.add(light);
   live.push(t => { dark.emissiveIntensity = 0.9 + 0.35 * Math.sin(t * 2.1); light.intensity = (o.light ?? 7) * (0.85 + 0.15 * Math.sin(t * 2.1)); });
   g.userData.update = t => live.forEach(f => f(t)); return g; }
+
+// ---------- RED KNIGHT: a dungeon boss in blood-red plate with a greatsword (own design, 2026-12-17) ----------
+// redKnight({ scale, seed }) → block avatar with helmet (glowing T-visor, horns, crest), pauldrons, chest plate, gauntlets, greaves, torn cape and a greatsword in the right hand.
+// userData: sword (Group on the right hand, blade along -y = continues the arm), blade, visor material, setShadow(k) = turns red → shadow black/purple (k 0..1), update(t)
+export function redKnight(o = {}) {
+  const av = makeBlockAvatar({ seed: o.seed ?? 77, skin: 0x2a1a1a, shirt: 'tee', color: 0x3a0a0e, sleeve: 0x3a0a0e, pants: 0x2a080a, shoes: 0x1a0a0a, hair: { style: 'slick', color: 0x1a0a0a }, scale: o.scale ?? 0.42 });
+  const P = av.userData.P, r = rng(o.seed ?? 77);
+  const red = new THREE.MeshStandardMaterial({ color: 0x8a0e14, metalness: 0.75, roughness: 0.3, emissive: 0xff2a1a, emissiveMap: crackTex(41, 3), emissiveIntensity: 0.9 });
+  const dred = new THREE.MeshStandardMaterial({ color: 0x3a060a, metalness: 0.7, roughness: 0.4 });
+  const gold = new THREE.MeshStandardMaterial({ color: 0xc8922a, metalness: 0.9, roughness: 0.28 });
+  const visor = new THREE.MeshBasicMaterial({ color: 0xff3a2a, fog: false });
+  const add = (par, geo, m, x, y, z, rx = 0, ry = 0, rz = 0) => { const mesh = new THREE.Mesh(geo, m); mesh.position.set(x, y, z); mesh.rotation.set(rx, ry, rz); mesh.castShadow = true; par.add(mesh); return mesh; };
+  // helmet (covers the whole block head)
+  P.head.traverse(m => { if (m.isMesh) m.visible = false; });
+  add(P.head, rbox(1.4, 1.42, 1.38, 0.22), red, 0, 0.0, 0);
+  add(P.head, rbox(1.46, 0.16, 1.44, 0.05), gold, 0, 0.18, 0);                       // brow band
+  add(P.head, new THREE.BoxGeometry(1.0, 0.11, 0.05), visor, 0, 0.05, 0.7);           // T-visor: eye slit
+  add(P.head, new THREE.BoxGeometry(0.12, 0.62, 0.05), visor, 0, -0.26, 0.7);         //          nose/mouth slit
+  add(P.head, rbox(0.18, 1.1, 0.16, 0.05), gold, 0, 0.1, 0.66);                       // nose guard ridge (behind the slit edge)
+  for (const s of [-1, 1]) { const horn = new THREE.Group(); horn.position.set(s * 0.66, 0.35, 0); horn.rotation.z = -s * 0.9; P.head.add(horn); let par = horn;
+    for (let i = 0; i < 4; i++) { const seg = add(par, new THREE.CylinderGeometry(0.13 - i * 0.03, 0.16 - i * 0.03, 0.42, 8), i ? dred : gold, 0, 0.21, 0); const nx = new THREE.Group(); nx.position.y = 0.4; nx.rotation.z = s * 0.38; par.add(nx); par = nx; }
+    add(par, new THREE.ConeGeometry(0.05, 0.3, 8), gold, 0, 0.12, 0); }
+  for (let i = 0; i < 7; i++) add(P.head, new THREE.BoxGeometry(0.08, 0.5 + r() * 0.2, 0.22), dred, 0, 0.9, 0.45 - i * 0.17, -0.3 - i * 0.12);   // crest
+  // torso
+  add(P.body, rbox(2.2, 1.3, 1.18, 0.14), red, 0, 1.4, 0);
+  add(P.body, new THREE.CylinderGeometry(0.34, 0.34, 0.05, 6), gold, 0, 1.45, 0.6, Math.PI / 2);   // chest emblem
+  for (let i = 0; i < 3; i++) add(P.body, rbox(1.9 - i * 0.1, 0.24, 1.12, 0.05), i === 1 ? gold : dred, 0, 0.62 - i * 0.24, 0);
+  add(P.body, rbox(1.4, 0.36, 1.16, 0.1), red, 0, 2.15, -0.02);                        // gorget
+  for (let i = 0; i < 5; i++) add(P.body, rbox(0.42, 0.8, 0.12, 0.04), i % 2 ? dred : red, -0.84 + i * 0.42, -0.3, 0.52, 0.12);   // tassets
+  // pauldrons + gauntlets
+  for (const [arm, s] of [[P.armL, -1], [P.armR, 1]]) {
+    add(arm, rbox(1.25, 0.55, 1.3, 0.2), red, s * 0.12, 0.12, 0, 0, 0, s * 0.25); add(arm, rbox(1.3, 0.12, 1.36, 0.04), gold, s * 0.12, -0.12, 0, 0, 0, s * 0.25);
+    for (let k = 0; k < 3; k++) add(arm, new THREE.ConeGeometry(0.09, 0.4, 6), dred, s * (0.2 + k * 0.05), 0.52, -0.3 + k * 0.3, 0, 0, -s * 0.4);
+    add(arm, rbox(1.08, 0.7, 1.08, 0.08), red, 0, -1.45, 0); add(arm, rbox(1.12, 0.1, 1.12, 0.03), gold, 0, -1.1, 0);
+    add(arm, rbox(0.9, 0.36, 0.9, 0.1), dred, 0, -1.95, 0); }
+  // greaves
+  for (const leg of [P.legL, P.legR]) { add(leg, rbox(1.06, 0.9, 1.1, 0.1), red, 0, -1.1, 0.02); add(leg, rbox(0.7, 0.5, 0.3, 0.1), gold, 0, -0.55, 0.52); }
+  // cape
+  const cape = new THREE.Mesh(new THREE.PlaneGeometry(2.1, 3.6, 6, 10), new THREE.MeshStandardMaterial({ color: 0x5a060c, roughness: 0.85, side: THREE.DoubleSide, alphaMap: capeTex(9), transparent: true, alphaTest: 0.5 }));
+  cape.position.set(0, 0.5, -0.62); P.body.add(cape); const cp = cape.geometry.attributes.position, base = cp.array.slice();
+  // greatsword in the right hand (blade continues the arm along -y)
+  const sword = new THREE.Group(); sword.position.set(0, -2.0, 0); P.armR.add(sword);
+  add(sword, new THREE.CylinderGeometry(0.09, 0.09, 0.7, 8), dred, 0, 0.1, 0);                  // grip
+  add(sword, new THREE.SphereGeometry(0.15, 10, 8), gold, 0, 0.5, 0);                          // pommel
+  add(sword, rbox(1.4, 0.16, 0.24, 0.05), gold, 0, -0.28, 0);                                   // crossguard
+  const bladeM = new THREE.MeshStandardMaterial({ color: 0x5a5a62, metalness: 0.95, roughness: 0.18, emissive: 0xff2a1a, emissiveMap: crackTex(55, 2), emissiveIntensity: 0.6 });
+  const blade = add(sword, new THREE.BoxGeometry(0.34, 4.2, 0.07), bladeM, 0, -2.45, 0);
+  add(sword, new THREE.ConeGeometry(0.17, 0.5, 4), bladeM, 0, -4.8, 0, Math.PI, Math.PI / 4).scale.z = 0.25;
+  add(sword, new THREE.BoxGeometry(0.06, 3.9, 0.08), new THREE.MeshBasicMaterial({ color: 0xff4a2a, fog: false }), 0, -2.4, 0);   // glowing fuller line
+  const RED = [red, dred], from = RED.map(m => m.color.clone()), toC = C(0x0e0c16), glowTo = C(0x9a4aff);
+  av.userData.sword = sword; av.userData.blade = blade; av.userData.visor = visor;
+  av.userData.setShadow = k => { RED.forEach((m, i) => m.color.copy(from[i]).lerp(toC, k)); red.emissive.set(0xff2a1a).lerp(glowTo, k); visor.color.set(0xff3a2a).lerp(C(0xc89aff), k); gold.color.set(0xc8922a).lerp(C(0x2a2236), k); };
+  av.userData.update = t => { for (let i = 0; i < cp.count; i++) { const y = base[i * 3 + 1], d = (1.8 - y) / 3.6; cp.array[i * 3 + 2] = base[i * 3 + 2] - d * d * 0.5 + Math.sin(t * 2.4 + base[i * 3] * 1.7 + y) * 0.08 * d; } cp.needsUpdate = true; };
+  return av; }
