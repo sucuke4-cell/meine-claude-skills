@@ -134,7 +134,7 @@ export async function setupBeats(K) {
       const H = 5.4 * 0.3 + 0.15, h = ez(u / 4) * H; above.constant = -h; below.constant = h; ring.visible = u < 4.1; ring.position.set(600, h, -3.2); ring.scale.setScalar(1 + 0.1 * Math.sin(t * 20));
       rowan.visible = u < 4.05; aura.visible = u > 3.6; rowanA.userData.armorUpdate(t); if (aura.visible) aura.userData.update(t);
       C = u < 4.4 ? { cam: L(V(601.2, 0.45, -0.8), V(600.5, 0.6, -0.6), u / 4.4), look: V(600, 0.9 + h * 0.3, -3.2), fov: 48 } : { ...faceCam(rowanA, 0.15, 1.8 - (u - 4.4) * 0.15), fov: 38 };
-      mood = 'void'; opt = { camFill: u > 4.4 ? 2.5 : 6, bloom: 0.6, lift: 1.55, liftGamma: 0.75 };
+      mood = 'void'; opt = u > 4.4 ? { camFill: 0.8, bloom: 0.6, lift: 1.3, liftGamma: 0.82 } : { camFill: 6, bloom: 0.6, lift: 1.55, liftGamma: 0.75 };
     }
     if (b === 4) {   // ---- EPIC FIGHT vs the Red Knight (12 s)
       const HITS = [2.15, 8.2], ua = hitTime(u, HITS, { hold: 0.12 });   // hit-stop on the two big clashes
@@ -271,12 +271,13 @@ export async function setupBeats(K) {
         else if (u < 6.6) C = { cam: V(606.0, 1.2, -4.9), look: V(600, 1.0, -5.0), fov: 54 };
         else { const h = head(rowan); C = { cam: h.clone().add(V(0.25, 1.25, 0.45)), look: h, fov: 44 }; }
       } else {
-        if (u > 0.3 && u < 5.9) showSys('accept', ez((u - 0.3) / 0.3) * (1 - ez((u - 5.6) / 0.3)), '230px');
+        if (u > 0.3 && u < 5.9) showSys('accept', ez((u - 0.3) / 0.3) * (1 - ez((u - 5.6) / 0.3)), '1290px');
         if (u < 6.2) { const h = head(rowan); C = { cam: h.clone().add(V(0.2, 1.4 - u * 0.06, 0.4)), look: h, fov: 44 }; }
         else C = { cam: V(601.2, 0.5, -0.6), look: V(600, 1.1, -3.4), fov: 50 };
       }
       let sh = 0; shakeT.forEach(h => { const d = u - h; if (d >= 0 && d < 0.4) sh = Math.max(sh, (1 - d / 0.4) * 0.07); }); C.cam.add(V(Math.sin(t * 71) * sh, Math.sin(t * 53 + 1) * sh, 0));
-      flashes(u, flashT); mood = 'void'; opt = { camFill: 8, lift: 1.7, liftGamma: 0.72 };
+      const faceShot = (b === 'hit' && u >= 6.6) || (b === 'accept' && u < 6.2);   /* face close-ups: little fill, or the face blows out white */
+      flashes(u, flashT); mood = 'void'; opt = faceShot ? { camFill: 1.2, lift: 1.35, liftGamma: 0.8 } : { camFill: 8, lift: 1.7, liftGamma: 0.72 };
     }
     if (b === 5) {   // ---- walk-out through a gate in the street, carrying Lia; Darius watches
       streetGate.visible = true; rowanA.visible = true; aura.visible = true; rowanA.userData.armorUpdate(t); aura.userData.update(t);
