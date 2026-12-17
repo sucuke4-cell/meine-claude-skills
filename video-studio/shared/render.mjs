@@ -41,6 +41,7 @@ const jobs = only ? only.map((t, i) => ({ t, file: `still_${String(t).replace('.
 let next = 0, done = 0; const t0 = Date.now();
 await Promise.all(Array.from({ length: Math.min(WORKERS, jobs.length) }, async () => {
   const p = await newPage();
+  if (jobs.length) await p.evaluate(t => window.renderAt(t), jobs[0].t);   /* warm-up (2026-12-17): the FIRST frame of every worker came out brighter (lights/shadows not settled) -> a 1-frame flash on the floor every few seconds */
   while (next < jobs.length) {
     const j = jobs[next++];
     await p.evaluate(t => window.renderAt(t), j.t);

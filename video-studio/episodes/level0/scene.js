@@ -69,7 +69,7 @@ const hallF = new THREE.Group(); hallF.position.set(0, 0, -44); town.add(hallF);
 const hall = new THREE.Group(); hall.name = 'HALL'; hall.position.set(300, 0, 0); scene.add(hall);
 { const W = 16, D = 22, H = 8; const fl = new THREE.Mesh(new THREE.PlaneGeometry(W, D), new THREE.MeshStandardMaterial({ map: TEX.stoneWall(0x8a8690, 3, 6, 8), roughness: 0.6, metalness: 0.1 })); fl.rotation.x = -Math.PI / 2; fl.receiveShadow = true; hall.add(fl);
   const walls = new THREE.Mesh(new THREE.BoxGeometry(W, H, D), [0, 1, 2, 3, 4, 5].map(i => new THREE.MeshStandardMaterial({ map: TEX.stoneWall(0x7a7684, 11 + i, 4, 2), roughness: 0.95, side: THREE.BackSide })));
-  walls.position.y = H / 2; walls.material[2].color.set(0x4a4654); walls.material[4].visible = false; hall.add(walls);   /* +y ceiling darker, +z wall open for the camera */
+  walls.position.y = H / 2; walls.material[2].color.set(0x4a4654); walls.material[4].visible = false; walls.material[3].visible = false; /* -y face sat on the floor → z-fighting flicker */ hall.add(walls);   /* +y ceiling darker, +z wall open for the camera */
   for (const x of [-5.5, 5.5]) for (let z = -8; z <= 6; z += 4.6) { const c = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.46, H, 16), M(0xa8a4b0)); c.position.set(x, H / 2, z); c.castShadow = true; hall.add(c); }
   const stg = box(9, 0.6, 4, new THREE.MeshStandardMaterial({ map: TEX.stoneWall(0x6a6674, 21, 3, 1) }), 0, 0.3, -8.5, hall);
   for (let i = 0; i < 2; i++) box(4, 0.3, 0.5, M(0x6a6674), 0, 0.15 + i * 0.3, -6.2 + (1 - i) * 0.5, hall);
@@ -90,9 +90,9 @@ const hall = new THREE.Group(); hall.name = 'HALL'; hall.position.set(300, 0, 0)
 const lau = new THREE.Group(); lau.name = 'LAUNDRO'; lau.position.set(-300, 0, 0); scene.add(lau);
 const machines = [];
 { const W = 10, D = 7, H = 3.4; const tile = canvasTex(256, 256, (g, w, h) => { for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) { g.fillStyle = (x + y) % 2 ? '#8a9098' : '#5a6270'; g.fillRect(x * 32, y * 32, 32, 32); } }); tile.wrapS = tile.wrapT = THREE.RepeatWrapping; tile.repeat.set(3, 2);
-  const fl = new THREE.Mesh(new THREE.PlaneGeometry(W, D), new THREE.MeshStandardMaterial({ map: tile, roughness: 0.92, envMapIntensity: 0.15 })); fl.rotation.x = -Math.PI / 2; fl.receiveShadow = true; lau.add(fl);
+  const fl = new THREE.Mesh(new THREE.PlaneGeometry(W, D), new THREE.MeshStandardMaterial({ map: tile, roughness: 0.92, envMapIntensity: 0.15 })); fl.rotation.x = -Math.PI / 2; fl.receiveShadow = false; lau.add(fl);   /* no shadow: the 28 m-high key light + ceiling made the floor flip between lit and shadowed (user saw flicker) */
   const walls = new THREE.Mesh(new THREE.BoxGeometry(W, H, D), [0, 1, 2, 3, 4, 5].map(i => M([0x7a8a90, 0x7a8a90, 0xffffff, 0x9aa0a0, 0x6a7a80, 0x6a7a80][i], { side: THREE.BackSide, roughness: 0.9 })));
-  walls.position.y = H / 2; walls.material[2].color.set(0xb8c0c4); walls.material[4].visible = false; lau.add(walls);
+  walls.position.y = H / 2; walls.material[2].color.set(0xb8c0c4); walls.material[4].visible = false; walls.material[3].visible = false; /* -y face sat on the floor → z-fighting flicker */ lau.add(walls);
   box(W, 0.9, 0.05, M(0x3a7a8a), 0, 0.45, -D / 2 + 0.03, lau);   // tiled stripe
   for (let i = 0; i < 9; i++) { const m = new THREE.Group(); m.position.set(-4.2 + i * 1.05, 0, -D / 2 + 0.5); lau.add(m); machines.push(m);
     box(0.95, 1.05, 0.8, M(0xc8ccd0, { roughness: 0.4, metalness: 0.2 }), 0, 0.525, 0, m); box(0.95, 0.16, 0.06, M(0x8a9aa8), 0, 0.97, 0.41, m);
@@ -156,4 +156,4 @@ function flyAt(t) { const i = Math.min(FLY.length - 1, Math.floor(t / 5)), F = F
   return T.finish(t, C, { mood, night: F.set === 'town', inside: F.set === 'hall' || F.set === 'lau', camFill: F.set === 'dun' ? 9 : undefined }); };
 const BEATS_AT = 20; const BEATS_LEN = await import('./beats.js').then(m => m.setupBeats({ redKnight, THREE, scene, camera, stage, T, lens, rowan, lia, darius, crowd, mop, hall, lau, gate9, dun, cage, beastEyes, W_TOWN, W_DUN, showSet, placeCast, poseBlock, setBlockFace, walkBlock, makeAnimeAvatar, shadowArmor, powerAura, gate, beast, glowEyes }));
 window.renderAt = function (t) { if (t < BEATS_AT) { T.begin(t); return flyAt(t); } return window.beatAt(t - BEATS_AT, t); };
-window.__scene = scene; window.DURATION = BEATS_AT + BEATS_LEN; window.READY = true;
+window.__THREE = THREE; window.__scene = scene; window.DURATION = BEATS_AT + BEATS_LEN; window.READY = true;

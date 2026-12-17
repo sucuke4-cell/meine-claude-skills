@@ -61,7 +61,7 @@ export async function setupBeats(K) {
     accept: '<div class="h">NOTICE</div><div class="t">LEVEL 0 IS NOT THE WEAKEST.<br>IT IS THE <span class="w">FIRST</span>.</div><div class="s">Accept? &nbsp; [ YES ] &nbsp; [ NO ]</div>',
     boss: '<div class="h">BOSS</div><div class="t">THE <span class="w">RED KNIGHT</span></div><div class="s">Level 61</div>',
     lv1: '<div class="h">LEVEL UP</div><div class="t">LEVEL 0 → <span class="w">1</span></div><div class="s">Next gate: 6 days</div>' };
-  const showSys = (k, a) => { sys.innerHTML = k ? SYS[k] : ''; sys.style.opacity = k ? a : 0; sys.style.transform = `translateX(-50%) scale(${0.9 + 0.1 * a})`; };
+  const showSys = (k, a) => { sys.style.top = k === 'lock' ? '1180px' : '520px'; sys.innerHTML = k ? SYS[k] : ''; sys.style.opacity = k ? a : 0; sys.style.transform = `translateX(-50%) scale(${0.9 + 0.1 * a})`; };
   const wpos = (obj, x = 0, y = 0, z = 0) => { obj.updateMatrixWorld(true); return obj.localToWorld(V(x, y, z)); };
   const head = av => wpos(av.userData.P.head);
   const faceCam = (av, yaw = 0, d = 1.25, up = 0) => { const h = head(av); return { cam: h.clone().add(V(Math.sin(av.rotation.y + yaw) * d, up, Math.cos(av.rotation.y + yaw) * d)), look: h }; };
@@ -89,11 +89,14 @@ export async function setupBeats(K) {
     }
     if (b === 1) {   // ---- 3:07: machine 9's door glows, a portal grows OUT of the door into the open room and swallows Lia
       const glow = ez((u - 0.2) / 0.8); door9M.emissive.set(0x7a3aff); door9M.emissiveIntensity = glow * (2 + Math.sin(t * 30) * 0.6);
-      const g = ez((u - 1.0) / 1.4), GP = L(V(-295.8, 0.52, -3.06), V(-297.0, 1.3, -1.55), g); gate9.position.copy(GP); gate9.scale.setScalar(1 + g * 3.6); gate9.rotation.y = -0.75 * g;
+      const mv = ez((u - 0.9) / 0.8), g = ez((u - 1.6) / 1.0), GP = mv < 0.5 ? L(V(-295.8, 0.52, -2.45), V(-295.9, 0.9, -1.9), mv * 2) : L(V(-295.9, 0.9, -1.9), V(-297.0, 1.3, -1.55), mv * 2 - 1); gate9.position.copy(GP); gate9.scale.setScalar(1 + g * 3.6); gate9.rotation.y = -0.75 * mv;   /* first float OUT of the door, then grow (it cut through the machine) */
       streaks.forEach((s, i) => { if (u < 1.6) return; const ph = (u * 0.9 + hash(i)) % 1, ang = hash(i + 3) * 6.28 + u * 3, rad = (1 - ph) * 2.6 + 0.2;
         s.visible = true; s.position.set(GP.x + Math.cos(ang) * rad * 0.9, GP.y + Math.sin(ang) * rad * 0.7, GP.z + (1 - ph) * 1.2); s.scale.setScalar(0.05 + ph * 0.08); s.material.opacity = ph * 0.9; });
       const pull = ez((u - 2.6) / 1.5);
-      lia.position.copy(L(V(-298.6, 0, -0.5), GP, pull)); lia.position.y += Math.sin(pull * Math.PI) * 0.5; lia.rotation.set(0, 0.6 + pull * 5, -pull * 0.8); lia.scale.setScalar(0.22 * (1 - 0.92 * pull)); lia.visible = pull < 0.97;
+      /* v3: Lia stays VISIBLE inside the portal (user: she was not in the bubble the whole time) — she floats in its centre, small and turning */
+      const PN = V(Math.sin(-0.75 * g), 0, Math.cos(-0.75 * g)), sc = 0.22 * (1 - 0.5 * pull), inside = GP.clone().addScaledVector(PN, 0.18).add(V(0, -sc * 2.7, 0));
+      lia.position.copy(L(V(-298.6, 0, -0.5), inside, pull)); lia.position.y += Math.sin(pull * Math.PI) * 0.4 + (pull >= 1 ? Math.sin(t * 2.2) * 0.05 : 0);
+      lia.rotation.set(0.25 * pull * Math.sin(t * 1.7), 0.6 + pull * 4.2 + (pull >= 1 ? Math.sin(t * 0.9) * 0.4 : 0), -0.35 * pull * Math.sin(t * 1.3)); lia.scale.setScalar(sc); lia.visible = true;
       poseBlock(lia, { armLx: -2.6 * ez(u - 2.2), armRx: -2.4 * ez(u - 2.2), legL: 0.3 * pull, legR: -0.3 * pull }); setBlockFace(lia, u > 2.1 ? 'scared' : 'focus');
       rowan.position.set(-300.6, 0, 0.3); rowan.rotation.y = 2.25; poseBlock(rowan, { armRx: -1.5 * ez((u - 2.8) / 0.5), armRz: 0.2, armLx: 0.05, ...(u > 3.2 ? walkBlock(t * 9, 0.4) : {}), armRx: -1.5 * ez((u - 2.8) / 0.5) });
       rowan.position.x += ez((u - 3.2) / 1.2) * 0.9; setBlockFace(rowan, u > 2.4 ? 'scared' : 'default');
@@ -101,7 +104,7 @@ export async function setupBeats(K) {
       if (u < 1.6) C = { cam: L(V(-296.6, 0.75, -0.6), V(-296.4, 0.7, -1.1), u / 1.6), look: V(-295.8, 0.6, -3.06), fov: 46 };   // close on the glowing door
       else if (u < 3.0) C = { cam: V(-301.6, 1.6, 2.9), look: V(-297.2, 1.1, -1.6), fov: 56 };
       else C = { cam: L(V(-299.4, 1.3, 2.9), V(-299.7, 1.35, 3.3), (u - 3) / 3), look: V(-297.2, 1.15, -1.55), fov: 56 };
-      opt = { inside: true };
+      opt = { inside: true, camFill: 3 };
     }
     if (b === 2) {   // ---- dungeon: the Red Knight guards Lia's rune orb; Rowan is beaten
       knight.position.set(600, 0, -9.0); knight.rotation.y = 0; kPose({ armRx: -0.45, armLx: -0.45, armLz: 0.32, armRz: -0.32, headX: 0.05 });

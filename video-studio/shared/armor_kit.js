@@ -127,17 +127,30 @@ export function powerAura(av, o = {}) { const g = new THREE.Group(); g.name = 'p
 // hovering gate / portal
 export function gate(o = {}) { const g = new THREE.Group(); g.name = 'gate'; const R = o.radius ?? 3, A = C(o.color ?? 0x3a8aff), B = C(o.core ?? 0xe8f4ff);
   const U = { uTime: { value: 0 }, uA: { value: A }, uB: { value: B } };
-  const disc = new THREE.Mesh(new THREE.CircleGeometry(R, 64), new THREE.ShaderMaterial({ uniforms: U, transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending,
+  const disc = new THREE.Mesh(new THREE.CircleGeometry(R, 64), new THREE.ShaderMaterial({ uniforms: U, transparent: true, depthWrite: false, side: THREE.DoubleSide,
     vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
     fragmentShader: `uniform float uTime; uniform vec3 uA, uB; varying vec2 vUv;
       float h(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
       float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.0-2.0*f); return mix(mix(h(i), h(i+vec2(1,0)), f.x), mix(h(i+vec2(0,1)), h(i+vec2(1,1)), f.x), f.y); }
+      float fbm(vec2 p){ float v = 0.0, a = 0.5; for (int k = 0; k < 4; k++) { v += a * n(p); p *= 2.03; a *= 0.5; } return v; }
       void main(){ vec2 p = vUv - 0.5; float r = length(p) * 2.0, a = atan(p.y, p.x);
-        float sw = n(vec2(a * 3.0 + r * 6.0 - uTime * 2.0, r * 4.0 - uTime)) * 0.6 + n(vec2(a * 6.0 - r * 9.0 + uTime * 3.0, r * 8.0)) * 0.4;
-        float core = smoothstep(0.55, 0.0, r), edge = smoothstep(1.0, 0.86, r) * smoothstep(0.7, 0.95, r);
-        vec3 col = mix(uA * 0.6, uB, core * 0.8) * (0.35 + sw * 0.9) + uB * edge * 1.4;
-        float al = smoothstep(1.0, 0.92, r) * (0.55 + sw * 0.45);
-        gl_FragColor = vec4(col * al, al); }` }));
+        /* TUNNEL: depth = 1/r, the walls stream toward the viewer and twist (v2 2026-12-17: user said the portal was plain purple without detail) */
+        float depth = 0.35 / max(r, 0.02) + uTime * 0.9, tw = a / 6.2832 + depth * 0.18;
+        float tA = a + depth * 1.13; vec2 tp = vec2(cos(tA), sin(tA)) * 2.6 + vec2(depth * 1.7, depth * 0.9);   /* seamless around the circle (atan jumps at ±pi) */
+        float wall = fbm(tp) * 0.7 + fbm(tp * 2.7 + 3.1) * 0.5;
+        float rings = pow(0.5 + 0.5 * sin(depth * 9.0), 6.0) * 0.6;                       /* ribs of the tunnel */
+        float arms = pow(0.5 + 0.5 * sin(a * 4.0 + r * 7.0 - uTime * 2.6), 10.0);           /* bright spiral arms */
+        vec2 sc2 = vec2(a * 28.6, depth * 16.0); float stars = step(0.993, h(floor(sc2))) * smoothstep(0.5, 0.0, length(fract(sc2) - 0.5)) * smoothstep(0.15, 0.6, r) * 1.6;   /* light streaks rushing past */
+        float bolt = smoothstep(0.018, 0.0, abs(fbm(vec2(cos(a), sin(a)) * 2.2 + vec2(uTime * 3.0, 0.0)) - 0.5 - (r - 0.75) * 0.8)) * smoothstep(0.35, 0.8, r);   /* crackling arcs */
+        float fade = smoothstep(0.0, 0.45, r);                                              /* dark, deep centre */
+        vec3 tint = mix(uA, vec3(1.0, 0.35, 0.75), 0.5 + 0.5 * sin(depth * 1.3 + a));   /* blue ↔ magenta bands along the tunnel */
+        float w2 = pow(wall, 2.6) * 2.6;
+        vec3 col = vec3(0.01, 0.0, 0.03) + tint * w2 * fade + uB * (rings * 0.9 * fade + arms * 0.45 * fade) + vec3(1.0) * (stars * 1.3 + bolt * 1.2);
+        col += vec3(0.05, 0.0, 0.08) * (1.0 - fade);
+        float edge = smoothstep(1.0, 0.9, r) * smoothstep(0.78, 0.97, r);
+        col += uB * edge * (1.2 + 0.6 * sin(a * 18.0 + uTime * 8.0));
+        float al = smoothstep(1.0, 0.95, r);
+        gl_FragColor = vec4(col, al); }` }));
   g.add(disc); const ring = new THREE.Mesh(new THREE.TorusGeometry(R * 1.01, R * 0.025, 8, 96), new THREE.MeshBasicMaterial({ color: o.ring ?? B, fog: false })); g.add(ring);
   const light = new THREE.PointLight(A, o.light ?? 30, R * 6, 1.5); light.position.z = 1; g.add(light);
   g.userData.update = t => { U.uTime.value = t; ring.scale.setScalar(1 + 0.01 * Math.sin(t * 5)); }; return g; }
