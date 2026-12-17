@@ -55,14 +55,32 @@ export function shadowArmor(av, o = {}) {
   if (o.cape !== false) { const cm = new THREE.MeshStandardMaterial({ color: o.capeColor ?? 0x0a0810, roughness: 0.85, alphaMap: capeTex(), transparent: true, alphaTest: 0.4, side: THREE.DoubleSide });
     const geo = new THREE.PlaneGeometry(2.2, 3.6, 8, 12); geo.translate(0, -1.8, 0); const cape = add(P.body, geo, cm, 0, 2.05, -0.62, 0.08); const base = geo.attributes.position.array.slice();
     g.cape = { mesh: cape, base }; }
-  // smoke tendrils rising behind the shoulders (dark tubes with glowing edge)
+  // shadow wisps: tapered, curling ribbons of black smoke with a glowing violet rim, rebuilt every frame so they wave like smoke
   const tendrils = [];
-  if (o.tendrils !== false) { const tm = new THREE.MeshStandardMaterial({ color: 0x07060c, roughness: 0.6, emissive: glow, emissiveIntensity: 0.6 });
-    const r = rng(o.seed ?? 4); for (let i = 0; i < 6; i++) { const s = i % 2 ? 1 : -1, pts = []; let px = s * (0.7 + r() * 0.4), py = 2.0, pz = -0.5;
-      for (let k = 0; k < 6; k++) { pts.push(new THREE.Vector3(px, py, pz)); px += s * (0.25 + r() * 0.35); py += 0.45 + r() * 0.35; pz -= 0.1 + r() * 0.2; }
-      const tube = add(P.body, new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 24, 0.09, 6), tm, 0, 0, 0); tube.userData.ph = r() * 6; tube.userData.s = s; tendrils.push(tube); } }
+  if (o.tendrils !== false) { const tm = new THREE.MeshStandardMaterial({ color: 0x050409, roughness: 0.9, metalness: 0, emissive: glow, emissiveIntensity: 1, side: THREE.DoubleSide, transparent: true });
+    tm.onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n float rimK = pow(1.0 - abs(dot(normalize(vNormal), normalize(vViewPosition))), 2.2); totalEmissiveRadiance *= 0.08 + rimK * 2.6;'); };
+    const r = rng(o.seed ?? 4), SEG = 36, RAD = 8;
+    for (let i = 0; i < (o.wisps ?? 9); i++) { const s = i % 2 ? 1 : -1, k = Math.floor(i / 2);
+      const root = new THREE.Vector3(s * (0.55 + r() * 0.5), 1.7 + r() * 0.6, -0.45 - r() * 0.2);
+      const dir = new THREE.Vector3(s * (0.5 + r() * 0.6), 1.0, -0.35 - r() * 0.3).normalize();
+      const len = 2.4 + r() * 2.2 + k * 0.2, w0 = 0.16 + r() * 0.08;
+      const geo = new THREE.BufferGeometry(), pos = new Float32Array((SEG + 1) * RAD * 3), idx = [];
+      for (let a = 0; a < SEG; a++) for (let b = 0; b < RAD; b++) { const p0 = a * RAD + b, p1 = a * RAD + (b + 1) % RAD, p2 = p0 + RAD, p3 = p1 + RAD; idx.push(p0, p2, p1, p1, p2, p3); }
+      geo.setIndex(idx); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+      const mesh = add(P.body, geo, tm, 0, 0, 0); mesh.castShadow = false; mesh.frustumCulled = false;
+      mesh.userData = { root, dir, len, w0, s, ph: r() * 6.28, fq: 1.2 + r() * 1.2, curl: 0.6 + r() * 0.8 }; tendrils.push(mesh); } }
+  const _p = new THREE.Vector3(), _q = new THREE.Vector3(), _t = new THREE.Vector3(), _n = new THREE.Vector3(), _b = new THREE.Vector3(), up = new THREE.Vector3(0, 0, 1);
+  const wisp = (m, t) => { const d = m.userData, SEG = 36, RAD = 8, a = m.geometry.attributes.position, pts = [];
+    for (let i = 0; i <= SEG; i++) { const u = i / SEG, L = u * d.len;
+      const wave = Math.sin(t * d.fq - u * 5 + d.ph) * u * 0.55 * d.curl, wave2 = Math.cos(t * d.fq * 0.7 - u * 4 + d.ph * 2) * u * 0.35;
+      pts.push(new THREE.Vector3(d.root.x + d.dir.x * L + d.s * u * u * 0.6 * d.curl + wave, d.root.y + d.dir.y * L, d.root.z + d.dir.z * L + wave2)); }
+    for (let i = 0; i <= SEG; i++) { const u = i / SEG; _t.copy(pts[Math.min(SEG, i + 1)]).sub(pts[Math.max(0, i - 1)]).normalize(); _n.crossVectors(_t, up).normalize(); _b.crossVectors(_t, _n);
+      const w = d.w0 * Math.pow(1 - u, 0.9) * (0.75 + 0.25 * Math.sin(u * 9 + t * 2 + d.ph)) + 0.004;   // tapered + slight pulsing like smoke
+      for (let k = 0; k < RAD; k++) { const ang = k / RAD * Math.PI * 2; _q.copy(pts[i]).addScaledVector(_n, Math.cos(ang) * w * 1.6).addScaledVector(_b, Math.sin(ang) * w * 0.55); a.setXYZ(i * RAD + k, _q.x, _q.y, _q.z); } }   // flattened ribbon
+    a.needsUpdate = true; m.geometry.computeVertexNormals(); };
+  tendrils.forEach(m => wisp(m, 0));
   av.userData.armor = g;
-  av.userData.armorUpdate = t => { tendrils.forEach(tb => { tb.rotation.z = tb.userData.s * 0.08 * Math.sin(t * 1.3 + tb.userData.ph); tb.rotation.x = 0.06 * Math.sin(t * 0.9 + tb.userData.ph); });
+  av.userData.armorUpdate = t => { tendrils.forEach(m => wisp(m, t));
     if (g.cape) { const a = g.cape.mesh.geometry.attributes.position; for (let i = 0; i < a.count; i++) { const by = g.cape.base[i * 3 + 1], bx = g.cape.base[i * 3], d = -by / 3.6;
         a.setZ(i, -d * d * (0.5 + 0.25 * Math.sin(t * 2.1 + bx * 1.7 + by)) ); a.setX(i, bx + d * 0.08 * Math.sin(t * 1.7 + by * 2)); } a.needsUpdate = true; } };
   return g;

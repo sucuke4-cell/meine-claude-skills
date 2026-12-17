@@ -26,7 +26,7 @@ const sys = document.getElementById('sys');
 // shots: [name, cam, look, fov]
 const SH = [['full', [0.6, 0.7, 4.2], [0, 1.5, 0], 44], ['face', null, null, 34], ['back', [0.5, 1.4, 2.9], [0, 1.6, -10], 48],
   ['gate', [1.6, 1.0, 5.2], [0, 2.4, -8], 50], ['system', [0.5, 1.2, 3.4], [0, 1.3, 0], 44], ['armyRise', [0.4, 1.0, 6.4], [0, 1.4, -4], 54], ['army', [0.3, 0.45, 5.6], [0, 1.9, -4], 56]];
-window.renderAt = function (t) { T.begin(t); const i = Math.min(SH.length - 1, Math.floor(t)); let [name, c, l, fov] = SH[i]; scene.fog = W.fog;
+window.renderAt = function (t) { T.begin(t); const i = window.COVER ? 0 : Math.min(SH.length - 1, Math.floor(t)); let [name, c, l, fov] = SH[i]; if (window.COVER) { const a = t * 0.25; c = [Math.sin(a) * 4.3, 0.75, Math.cos(a) * 4.3]; } scene.fog = W.fog;
   hero.position.set(0, 0, 0); hero.rotation.y = name === 'back' || name === 'gate' ? Math.PI : 0.12; poseBlock(hero, { armLx: 0.05, armRx: -0.25, armLz: -0.18, armRz: 0.35, elbowRx: -0.6, headX: name === 'face' ? 0.05 : 0.08 });
   setBlockFace(hero, 'focus'); portal.visible = name === 'gate'; aura.visible = true;
   army.forEach((s, k) => { if (name === 'armyRise') s.userData.riseAt(t, 5.0 + k * 0.04, 0, 0.9); else if (name === 'army') { s.visible = true; s.position.y = 0; } else s.visible = false; });
