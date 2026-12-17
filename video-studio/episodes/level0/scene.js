@@ -113,7 +113,7 @@ const machines = [];
 const gate9 = gate({ radius: 0.27, color: 0x6a2aff, core: 0x1a0030, light: 6 }); gate9.position.set(-300 + 4.2, 0.52, -3.5 + 0.44); scene.add(gate9);
 
 // ---------------- DUNGEON (x 600): inside the gate ----------------
-const W_DUN = await buildWorld(scene, 'void', { at: [600, 0], override: { sky: { top: 0x030108, mid: 0x12061e, horizon: 0x3a1a5a, sun: 0x9a6aff, sunDir: [0, 0.12, -1], sunSize: 0, cloudLit: 0x4a2a7a, cloudShade: 0x05020a, cover: 0.5, stars: 0.3 },
+const W_DUN = await buildWorld(scene, 'void', { at: [600, 0], flat: 30, override: { mirror: false, terrain: { colA: 0x221a2c, colB: 0x2e2438, colDirt: 0x16101c, height: 4 }, mountains: { color: 0x07030e, horizon: 0x3a1a5a, haze: 0.6 }, sky: { top: 0x030108, mid: 0x12061e, horizon: 0x3a1a5a, sun: 0x9a6aff, sunDir: [0, 0.12, -1], sunSize: 0, cloudLit: 0x4a2a7a, cloudShade: 0x05020a, cover: 0.5, stars: 0.3 },
   fog: [0x0e0618, 0.02], fogCards: { color: 0x9a7aff, opacity: 0.18, y: 0.3 }, embers: { color: 0xb08aff, size: 6, rise: 0.3 } } });
 const dun = new THREE.Group(); dun.name = 'DUNGEON'; W_DUN.group.add(dun);
 { const stm = new THREE.MeshStandardMaterial({ map: TEX.stoneWall(0x4a4458, 31, 1, 3), roughness: 0.95 });
