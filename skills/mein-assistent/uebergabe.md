@@ -409,3 +409,4 @@
 - Nutzer-Wahl: Käfig = Runen-Kugel (shadowCage style 'runes'); Gegner = ROTER RITTER statt Tier (armor_kit.redKnight), epischer Kampf; Portal v3 (Tunnel-Shader mit Details, Lia bleibt sichtbar im Portal) = „viel besser“.
 - Bugs gefixt: Boden-Flackern = Unterseite der Raum-Box lag auf dem Boden (z-fighting) → material[3] unsichtbar; Rowan ohne Haare beim Verwandeln = geteilte Materialien beim Clipping → alle klonen; Spiegel-Boden im Dungeon → Steinplatten; render.mjs macht jetzt einen Aufwärm-Frame.
 - Offen: Feedback zum Kampf/Ritter, dann echtes Video (STORY.json, Stimme am_adam +6, earshot-SFX, Musik, Kampf heller).
+- 2026-12-17 abends: Nutzer-OK zum Kampf → echtes Video gebaut: STORY.json (wonder+heart, OK), make_vo (10 Szenen, 97,5 s), earshot-SFX (30), Orchester-Musik, Cover, beschreibung.md. Dungeon-Szenen nachträglich heller gerendert (lift). Lektionen in skills/power-rise/SKILL.md §5.

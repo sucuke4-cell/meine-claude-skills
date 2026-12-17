@@ -42,3 +42,13 @@ const s = shadowSoldier({ seed }); scene.add(s); s.userData.riseAt(t, t0);   // 
 - Max 2 min, one complete story; Part 2 only if Part 1 clearly blows up.
 - Always send the test images (armour, world, system window) to the user BEFORE building the video.
 - Clothes: normal clothes before the awakening (worn only if the genre is dark/survival), armour after.
+
+## 5. Lessons from level0 (2026-12-17, first full video of this genre)
+- Bosses: `armor_kit.redKnight()` (red plate, horned helmet with T-visor, greatsword on the right hand, `setShadow(k)` = becomes a shadow soldier). Cage: `shadowCage({style:'runes'})` (user pick).
+- Fight = 12 s, one choreography with a hit-stop (`impact_fx.hitTime`) on the 2 big clashes, sparks/shockwaves computed from `t` only (frames render out of order), flash max 0.55 for 0.1 s.
+- Portrait frame: two fighters 2 m apart need the camera ≥ 6 m to the side (or put them one behind the other) — 3.5 m showed only one of them.
+- Dark worlds: `T.finish(..., { lift: 1.7, liftGamma: 0.72, camFill: 8 })` — without it the dungeon came out near-black after the grade (qa: 404 near-black frames).
+- Portals: the `gate()` tunnel shader (depth, ribs, spiral arms, streaks, bolts) — a flat swirl looked "only purple, no detail"; keep the victim VISIBLE inside the portal.
+- Rooms: a BackSide box's bottom face lies on the floor → z-fighting flicker; hide `material[3]`.
+- Clipping (armour growing from the feet up): clone every material of both avatars first, shared hair materials made the plain hero bald.
+- make_audio `region()`: moving average via cumsum — `np.convolve` with a 0.4 s kernel took 40+ minutes.

@@ -1,1 +1,1303 @@
-{"vo":{},"captions":[],"scenes":[{"id":1,"start":0,"end":20}],"duration":20}
+{
+ "scenes": [
+  {
+   "id": 1,
+   "start": 0.0,
+   "end": 7.529
+  },
+  {
+   "id": 2,
+   "start": 7.529,
+   "end": 16.529
+  },
+  {
+   "id": 3,
+   "start": 16.529,
+   "end": 27.529
+  },
+  {
+   "id": 4,
+   "start": 27.529,
+   "end": 36.529
+  },
+  {
+   "id": 5,
+   "start": 36.529,
+   "end": 44.529
+  },
+  {
+   "id": 6,
+   "start": 44.529,
+   "end": 54.529
+  },
+  {
+   "id": 7,
+   "start": 54.529,
+   "end": 62.529
+  },
+  {
+   "id": 8,
+   "start": 62.529,
+   "end": 69.529
+  },
+  {
+   "id": 9,
+   "start": 69.529,
+   "end": 82.529
+  },
+  {
+   "id": 10,
+   "start": 82.529,
+   "end": 97.529
+  }
+ ],
+ "captions": [
+  {
+   "text": "In",
+   "start": 0.15,
+   "end": 0.27,
+   "spk": "N"
+  },
+  {
+   "text": "Graymarsh,",
+   "start": 0.27,
+   "end": 0.99,
+   "spk": "N"
+  },
+  {
+   "text": "everyone",
+   "start": 0.99,
+   "end": 1.21,
+   "spk": "N"
+  },
+  {
+   "text": "gets",
+   "start": 1.21,
+   "end": 1.45,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 1.45,
+   "end": 1.57,
+   "spk": "N"
+  },
+  {
+   "text": "level",
+   "start": 1.57,
+   "end": 1.71,
+   "spk": "N"
+  },
+  {
+   "text": "at",
+   "start": 1.71,
+   "end": 1.85,
+   "spk": "N"
+  },
+  {
+   "text": "sixteen.",
+   "start": 1.85,
+   "end": 2.413,
+   "spk": "N"
+  },
+  {
+   "text": "The",
+   "start": 2.713,
+   "end": 2.833,
+   "spk": "N"
+  },
+  {
+   "text": "strong",
+   "start": 2.833,
+   "end": 3.093,
+   "spk": "N"
+  },
+  {
+   "text": "ones",
+   "start": 3.093,
+   "end": 3.293,
+   "spk": "N"
+  },
+  {
+   "text": "become",
+   "start": 3.293,
+   "end": 3.533,
+   "spk": "N"
+  },
+  {
+   "text": "hunters.",
+   "start": 3.533,
+   "end": 4.161,
+   "spk": "N"
+  },
+  {
+   "text": "Mine",
+   "start": 4.662,
+   "end": 4.942,
+   "spk": "N"
+  },
+  {
+   "text": "said\u2026",
+   "start": 4.942,
+   "end": 5.422,
+   "spk": "N"
+  },
+  {
+   "text": "zero.",
+   "start": 5.422,
+   "end": 5.929,
+   "spk": "N"
+  },
+  {
+   "text": "Level",
+   "start": 7.829,
+   "end": 8.029,
+   "spk": "N"
+  },
+  {
+   "text": "zero.",
+   "start": 8.029,
+   "end": 8.649,
+   "spk": "N"
+  },
+  {
+   "text": "No",
+   "start": 8.649,
+   "end": 8.789,
+   "spk": "N"
+  },
+  {
+   "text": "gates.",
+   "start": 8.789,
+   "end": 9.189,
+   "spk": "N"
+  },
+  {
+   "text": "No",
+   "start": 9.189,
+   "end": 9.269,
+   "spk": "N"
+  },
+  {
+   "text": "hunting.",
+   "start": 9.269,
+   "end": 9.76,
+   "spk": "N"
+  },
+  {
+   "text": "So",
+   "start": 10.06,
+   "end": 10.2,
+   "spk": "N"
+  },
+  {
+   "text": "I",
+   "start": 10.2,
+   "end": 10.32,
+   "spk": "N"
+  },
+  {
+   "text": "mop",
+   "start": 10.32,
+   "end": 10.44,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 10.44,
+   "end": 10.6,
+   "spk": "N"
+  },
+  {
+   "text": "floor",
+   "start": 10.6,
+   "end": 10.86,
+   "spk": "N"
+  },
+  {
+   "text": "of",
+   "start": 10.86,
+   "end": 11.02,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 11.02,
+   "end": 11.1,
+   "spk": "N"
+  },
+  {
+   "text": "Hunter",
+   "start": 11.1,
+   "end": 11.28,
+   "spk": "N"
+  },
+  {
+   "text": "Hall.",
+   "start": 11.28,
+   "end": 11.705,
+   "spk": "N"
+  },
+  {
+   "text": "And",
+   "start": 12.105,
+   "end": 12.245,
+   "spk": "N"
+  },
+  {
+   "text": "Darius,",
+   "start": 12.245,
+   "end": 12.705,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 12.705,
+   "end": 12.785,
+   "spk": "N"
+  },
+  {
+   "text": "only",
+   "start": 12.785,
+   "end": 13.005,
+   "spk": "N"
+  },
+  {
+   "text": "S-rank",
+   "start": 13.005,
+   "end": 13.365,
+   "spk": "N"
+  },
+  {
+   "text": "in",
+   "start": 13.365,
+   "end": 13.565,
+   "spk": "N"
+  },
+  {
+   "text": "town,",
+   "start": 13.565,
+   "end": 14.205,
+   "spk": "N"
+  },
+  {
+   "text": "made",
+   "start": 14.205,
+   "end": 14.325,
+   "spk": "N"
+  },
+  {
+   "text": "sure",
+   "start": 14.325,
+   "end": 14.505,
+   "spk": "N"
+  },
+  {
+   "text": "I",
+   "start": 14.505,
+   "end": 14.625,
+   "spk": "N"
+  },
+  {
+   "text": "never",
+   "start": 14.625,
+   "end": 14.765,
+   "spk": "N"
+  },
+  {
+   "text": "forgot",
+   "start": 14.765,
+   "end": 15.045,
+   "spk": "N"
+  },
+  {
+   "text": "it.",
+   "start": 15.045,
+   "end": 15.349,
+   "spk": "N"
+  },
+  {
+   "text": "At",
+   "start": 16.929,
+   "end": 17.069,
+   "spk": "N"
+  },
+  {
+   "text": "night,",
+   "start": 17.069,
+   "end": 17.469,
+   "spk": "N"
+  },
+  {
+   "text": "I",
+   "start": 17.469,
+   "end": 17.549,
+   "spk": "N"
+  },
+  {
+   "text": "work",
+   "start": 17.549,
+   "end": 17.689,
+   "spk": "N"
+  },
+  {
+   "text": "at",
+   "start": 17.689,
+   "end": 17.809,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 17.809,
+   "end": 17.869,
+   "spk": "N"
+  },
+  {
+   "text": "laundromat.",
+   "start": 17.869,
+   "end": 18.453,
+   "spk": "N"
+  },
+  {
+   "text": "My",
+   "start": 18.753,
+   "end": 18.893,
+   "spk": "N"
+  },
+  {
+   "text": "little",
+   "start": 18.893,
+   "end": 19.053,
+   "spk": "N"
+  },
+  {
+   "text": "sister",
+   "start": 19.053,
+   "end": 19.333,
+   "spk": "N"
+  },
+  {
+   "text": "Lia",
+   "start": 19.333,
+   "end": 19.593,
+   "spk": "N"
+  },
+  {
+   "text": "keeps",
+   "start": 19.593,
+   "end": 19.833,
+   "spk": "N"
+  },
+  {
+   "text": "me",
+   "start": 19.833,
+   "end": 19.973,
+   "spk": "N"
+  },
+  {
+   "text": "company.",
+   "start": 19.973,
+   "end": 20.673,
+   "spk": "N"
+  },
+  {
+   "text": "Every",
+   "start": 20.673,
+   "end": 20.813,
+   "spk": "N"
+  },
+  {
+   "text": "night,",
+   "start": 20.813,
+   "end": 21.113,
+   "spk": "N"
+  },
+  {
+   "text": "she",
+   "start": 21.113,
+   "end": 21.173,
+   "spk": "N"
+  },
+  {
+   "text": "draws",
+   "start": 21.173,
+   "end": 21.393,
+   "spk": "N"
+  },
+  {
+   "text": "me.",
+   "start": 21.393,
+   "end": 21.725,
+   "spk": "N"
+  },
+  {
+   "text": "In",
+   "start": 22.325,
+   "end": 22.485,
+   "spk": "N"
+  },
+  {
+   "text": "armour.",
+   "start": 22.485,
+   "end": 22.885,
+   "spk": "N"
+  },
+  {
+   "text": "My",
+   "start": 22.885,
+   "end": 22.985,
+   "spk": "N"
+  },
+  {
+   "text": "brother.",
+   "start": 22.985,
+   "end": 23.465,
+   "spk": "N"
+  },
+  {
+   "text": "The",
+   "start": 23.465,
+   "end": 23.565,
+   "spk": "N"
+  },
+  {
+   "text": "strongest.",
+   "start": 23.565,
+   "end": 24.211,
+   "spk": "N"
+  },
+  {
+   "text": "At",
+   "start": 27.929,
+   "end": 28.049,
+   "spk": "N"
+  },
+  {
+   "text": "three-oh-seven,",
+   "start": 28.049,
+   "end": 28.709,
+   "spk": "N"
+  },
+  {
+   "text": "machine",
+   "start": 28.709,
+   "end": 28.829,
+   "spk": "N"
+  },
+  {
+   "text": "nine",
+   "start": 28.829,
+   "end": 29.149,
+   "spk": "N"
+  },
+  {
+   "text": "started",
+   "start": 29.149,
+   "end": 29.429,
+   "spk": "N"
+  },
+  {
+   "text": "spinning.",
+   "start": 29.429,
+   "end": 30.149,
+   "spk": "N"
+  },
+  {
+   "text": "It",
+   "start": 30.149,
+   "end": 30.269,
+   "spk": "N"
+  },
+  {
+   "text": "was",
+   "start": 30.269,
+   "end": 30.389,
+   "spk": "N"
+  },
+  {
+   "text": "empty.",
+   "start": 30.389,
+   "end": 30.886,
+   "spk": "N"
+  },
+  {
+   "text": "It",
+   "start": 32.286,
+   "end": 32.406,
+   "spk": "N"
+  },
+  {
+   "text": "opened\u2026",
+   "start": 32.406,
+   "end": 32.946,
+   "spk": "N"
+  },
+  {
+   "text": "and",
+   "start": 32.946,
+   "end": 33.026,
+   "spk": "N"
+  },
+  {
+   "text": "it",
+   "start": 33.026,
+   "end": 33.106,
+   "spk": "N"
+  },
+  {
+   "text": "took",
+   "start": 33.106,
+   "end": 33.226,
+   "spk": "N"
+  },
+  {
+   "text": "Lia.",
+   "start": 33.226,
+   "end": 33.674,
+   "spk": "N"
+  },
+  {
+   "text": "Access.",
+   "start": 37.029,
+   "end": 37.549,
+   "spk": "N"
+  },
+  {
+   "text": "Level",
+   "start": 37.549,
+   "end": 37.669,
+   "spk": "N"
+  },
+  {
+   "text": "below",
+   "start": 37.669,
+   "end": 37.909,
+   "spk": "N"
+  },
+  {
+   "text": "one",
+   "start": 37.909,
+   "end": 38.109,
+   "spk": "N"
+  },
+  {
+   "text": "only.",
+   "start": 38.109,
+   "end": 38.538,
+   "spk": "N"
+  },
+  {
+   "text": "Every",
+   "start": 38.938,
+   "end": 39.118,
+   "spk": "N"
+  },
+  {
+   "text": "hunter",
+   "start": 39.118,
+   "end": 39.338,
+   "spk": "N"
+  },
+  {
+   "text": "in",
+   "start": 39.338,
+   "end": 39.538,
+   "spk": "N"
+  },
+  {
+   "text": "Graymarsh",
+   "start": 39.538,
+   "end": 40.018,
+   "spk": "N"
+  },
+  {
+   "text": "was",
+   "start": 40.018,
+   "end": 40.198,
+   "spk": "N"
+  },
+  {
+   "text": "too",
+   "start": 40.198,
+   "end": 40.398,
+   "spk": "N"
+  },
+  {
+   "text": "strong",
+   "start": 40.398,
+   "end": 40.618,
+   "spk": "N"
+  },
+  {
+   "text": "to",
+   "start": 40.618,
+   "end": 40.758,
+   "spk": "N"
+  },
+  {
+   "text": "follow",
+   "start": 40.758,
+   "end": 41.038,
+   "spk": "N"
+  },
+  {
+   "text": "her.",
+   "start": 41.038,
+   "end": 41.337,
+   "spk": "N"
+  },
+  {
+   "text": "Except",
+   "start": 41.636,
+   "end": 41.936,
+   "spk": "N"
+  },
+  {
+   "text": "me.",
+   "start": 41.936,
+   "end": 42.421,
+   "spk": "N"
+  },
+  {
+   "text": "Inside,",
+   "start": 45.029,
+   "end": 45.669,
+   "spk": "N"
+  },
+  {
+   "text": "something",
+   "start": 45.669,
+   "end": 45.849,
+   "spk": "N"
+  },
+  {
+   "text": "was",
+   "start": 45.849,
+   "end": 46.109,
+   "spk": "N"
+  },
+  {
+   "text": "waiting.",
+   "start": 46.109,
+   "end": 46.568,
+   "spk": "N"
+  },
+  {
+   "text": "The",
+   "start": 46.868,
+   "end": 46.988,
+   "spk": "N"
+  },
+  {
+   "text": "Red",
+   "start": 46.988,
+   "end": 47.148,
+   "spk": "N"
+  },
+  {
+   "text": "Knight.",
+   "start": 47.148,
+   "end": 47.548,
+   "spk": "N"
+  },
+  {
+   "text": "Level",
+   "start": 47.548,
+   "end": 47.708,
+   "spk": "N"
+  },
+  {
+   "text": "sixty-one.",
+   "start": 47.708,
+   "end": 48.437,
+   "spk": "N"
+  },
+  {
+   "text": "One",
+   "start": 50.037,
+   "end": 50.277,
+   "spk": "N"
+  },
+  {
+   "text": "hit\u2026",
+   "start": 50.277,
+   "end": 50.677,
+   "spk": "N"
+  },
+  {
+   "text": "and",
+   "start": 50.677,
+   "end": 50.737,
+   "spk": "N"
+  },
+  {
+   "text": "I",
+   "start": 50.737,
+   "end": 50.837,
+   "spk": "N"
+  },
+  {
+   "text": "couldn't",
+   "start": 50.837,
+   "end": 51.097,
+   "spk": "N"
+  },
+  {
+   "text": "stand",
+   "start": 51.097,
+   "end": 51.277,
+   "spk": "N"
+  },
+  {
+   "text": "up.",
+   "start": 51.277,
+   "end": 51.697,
+   "spk": "N"
+  },
+  {
+   "text": "Then",
+   "start": 54.929,
+   "end": 55.089,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 55.089,
+   "end": 55.189,
+   "spk": "N"
+  },
+  {
+   "text": "window",
+   "start": 55.189,
+   "end": 55.369,
+   "spk": "N"
+  },
+  {
+   "text": "opened.",
+   "start": 55.369,
+   "end": 56.029,
+   "spk": "N"
+  },
+  {
+   "text": "Only",
+   "start": 56.029,
+   "end": 56.249,
+   "spk": "N"
+  },
+  {
+   "text": "for",
+   "start": 56.249,
+   "end": 56.409,
+   "spk": "N"
+  },
+  {
+   "text": "me.",
+   "start": 56.409,
+   "end": 56.755,
+   "spk": "N"
+  },
+  {
+   "text": "Level",
+   "start": 57.154,
+   "end": 57.374,
+   "spk": "N"
+  },
+  {
+   "text": "zero",
+   "start": 57.374,
+   "end": 57.654,
+   "spk": "N"
+  },
+  {
+   "text": "is",
+   "start": 57.654,
+   "end": 57.874,
+   "spk": "N"
+  },
+  {
+   "text": "not",
+   "start": 57.874,
+   "end": 57.994,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 57.994,
+   "end": 58.114,
+   "spk": "N"
+  },
+  {
+   "text": "weakest.",
+   "start": 58.114,
+   "end": 58.794,
+   "spk": "N"
+  },
+  {
+   "text": "It",
+   "start": 58.794,
+   "end": 58.854,
+   "spk": "N"
+  },
+  {
+   "text": "is",
+   "start": 58.854,
+   "end": 58.954,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 58.954,
+   "end": 59.074,
+   "spk": "N"
+  },
+  {
+   "text": "first.",
+   "start": 59.074,
+   "end": 59.538,
+   "spk": "N"
+  },
+  {
+   "text": "I",
+   "start": 60.138,
+   "end": 60.318,
+   "spk": "N"
+  },
+  {
+   "text": "said",
+   "start": 60.318,
+   "end": 60.478,
+   "spk": "N"
+  },
+  {
+   "text": "yes.",
+   "start": 60.478,
+   "end": 60.953,
+   "spk": "N"
+  },
+  {
+   "text": "Kneel.",
+   "start": 81.129,
+   "end": 81.687,
+   "spk": "N"
+  },
+  {
+   "text": "When",
+   "start": 83.329,
+   "end": 83.449,
+   "spk": "N"
+  },
+  {
+   "text": "I",
+   "start": 83.449,
+   "end": 83.549,
+   "spk": "N"
+  },
+  {
+   "text": "walked",
+   "start": 83.549,
+   "end": 83.749,
+   "spk": "N"
+  },
+  {
+   "text": "out,",
+   "start": 83.749,
+   "end": 84.029,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 84.029,
+   "end": 84.089,
+   "spk": "N"
+  },
+  {
+   "text": "whole",
+   "start": 84.089,
+   "end": 84.189,
+   "spk": "N"
+  },
+  {
+   "text": "town",
+   "start": 84.189,
+   "end": 84.449,
+   "spk": "N"
+  },
+  {
+   "text": "was",
+   "start": 84.449,
+   "end": 84.629,
+   "spk": "N"
+  },
+  {
+   "text": "watching.",
+   "start": 84.629,
+   "end": 85.369,
+   "spk": "N"
+  },
+  {
+   "text": "Even",
+   "start": 85.369,
+   "end": 85.549,
+   "spk": "N"
+  },
+  {
+   "text": "Darius.",
+   "start": 85.549,
+   "end": 86.196,
+   "spk": "N"
+  },
+  {
+   "text": "Lia",
+   "start": 86.695,
+   "end": 86.915,
+   "spk": "N"
+  },
+  {
+   "text": "looked",
+   "start": 86.915,
+   "end": 87.095,
+   "spk": "N"
+  },
+  {
+   "text": "up",
+   "start": 87.095,
+   "end": 87.215,
+   "spk": "N"
+  },
+  {
+   "text": "at",
+   "start": 87.215,
+   "end": 87.335,
+   "spk": "N"
+  },
+  {
+   "text": "me.",
+   "start": 87.335,
+   "end": 87.695,
+   "spk": "N"
+  },
+  {
+   "text": "You",
+   "start": 87.695,
+   "end": 87.795,
+   "spk": "N"
+  },
+  {
+   "text": "look",
+   "start": 87.795,
+   "end": 87.915,
+   "spk": "N"
+  },
+  {
+   "text": "like",
+   "start": 87.915,
+   "end": 88.055,
+   "spk": "N"
+  },
+  {
+   "text": "my",
+   "start": 88.055,
+   "end": 88.195,
+   "spk": "N"
+  },
+  {
+   "text": "drawing.",
+   "start": 88.195,
+   "end": 88.762,
+   "spk": "N"
+  },
+  {
+   "text": "Everyone",
+   "start": 89.762,
+   "end": 90.042,
+   "spk": "N"
+  },
+  {
+   "text": "laughed",
+   "start": 90.042,
+   "end": 90.322,
+   "spk": "N"
+  },
+  {
+   "text": "at",
+   "start": 90.322,
+   "end": 90.482,
+   "spk": "N"
+  },
+  {
+   "text": "zero.",
+   "start": 90.482,
+   "end": 91.142,
+   "spk": "N"
+  },
+  {
+   "text": "Nobody",
+   "start": 91.142,
+   "end": 91.402,
+   "spk": "N"
+  },
+  {
+   "text": "asked",
+   "start": 91.402,
+   "end": 91.742,
+   "spk": "N"
+  },
+  {
+   "text": "what",
+   "start": 91.742,
+   "end": 91.902,
+   "spk": "N"
+  },
+  {
+   "text": "comes",
+   "start": 91.902,
+   "end": 92.122,
+   "spk": "N"
+  },
+  {
+   "text": "before",
+   "start": 92.122,
+   "end": 92.402,
+   "spk": "N"
+  },
+  {
+   "text": "one.",
+   "start": 92.402,
+   "end": 92.795,
+   "spk": "N"
+  },
+  {
+   "text": "What",
+   "start": 93.595,
+   "end": 93.755,
+   "spk": "N"
+  },
+  {
+   "text": "level",
+   "start": 93.755,
+   "end": 93.975,
+   "spk": "N"
+  },
+  {
+   "text": "would",
+   "start": 93.975,
+   "end": 94.155,
+   "spk": "N"
+  },
+  {
+   "text": "YOU",
+   "start": 94.155,
+   "end": 94.275,
+   "spk": "N"
+  },
+  {
+   "text": "be?",
+   "start": 94.275,
+   "end": 94.696,
+   "spk": "N"
+  }
+ ],
+ "vo": {
+  "hook": {
+   "file": "audio/hook.wav",
+   "start": 0.15,
+   "dur": 2.263,
+   "spk": "N",
+   "scene": 1,
+   "text": "In Graymarsh, everyone gets a level at sixteen."
+  },
+  "strong": {
+   "file": "audio/strong.wav",
+   "start": 2.713,
+   "dur": 1.448,
+   "spk": "N",
+   "scene": 1,
+   "text": "The strong ones become hunters."
+  },
+  "zero": {
+   "file": "audio/zero.wav",
+   "start": 4.662,
+   "dur": 1.267,
+   "spk": "N",
+   "scene": 1,
+   "text": "Mine said... zero."
+  },
+  "nogates": {
+   "file": "audio/nogates.wav",
+   "start": 7.829,
+   "dur": 1.931,
+   "spk": "N",
+   "scene": 2,
+   "text": "Level zero. No gates. No hunting."
+  },
+  "mop": {
+   "file": "audio/mop.wav",
+   "start": 10.06,
+   "dur": 1.645,
+   "spk": "N",
+   "scene": 2,
+   "text": "So I mop the floor of the Hunter Hall."
+  },
+  "darius": {
+   "file": "audio/darius.wav",
+   "start": 12.105,
+   "dur": 3.244,
+   "spk": "N",
+   "scene": 2,
+   "text": "And Darius, the only S-rank in town, made sure I never forgot it."
+  },
+  "night": {
+   "file": "audio/night.wav",
+   "start": 16.929,
+   "dur": 1.524,
+   "spk": "N",
+   "scene": 3,
+   "text": "At night, I work at the laundromat."
+  },
+  "lia": {
+   "file": "audio/lia.wav",
+   "start": 18.753,
+   "dur": 2.972,
+   "spk": "N",
+   "scene": 3,
+   "text": "My little sister Lia keeps me company. Every night, she draws me."
+  },
+  "drawing": {
+   "file": "audio/drawing.wav",
+   "start": 22.325,
+   "dur": 1.886,
+   "spk": "N",
+   "scene": 3,
+   "text": "In armour. My brother. The strongest."
+  },
+  "spin": {
+   "file": "audio/spin.wav",
+   "start": 27.929,
+   "dur": 2.957,
+   "spk": "N",
+   "scene": 4,
+   "text": "At three-oh-seven, machine nine started spinning. It was empty."
+  },
+  "took": {
+   "file": "audio/took.wav",
+   "start": 32.286,
+   "dur": 1.388,
+   "spk": "N",
+   "scene": 4,
+   "text": "It opened... and it took Lia."
+  },
+  "access": {
+   "file": "audio/access.wav",
+   "start": 37.029,
+   "dur": 1.509,
+   "spk": "N",
+   "scene": 5,
+   "text": "Access. Level below one only."
+  },
+  "toostrong": {
+   "file": "audio/toostrong.wav",
+   "start": 38.938,
+   "dur": 2.399,
+   "spk": "N",
+   "scene": 5,
+   "text": "Every hunter in Graymarsh was too strong to follow her."
+  },
+  "exceptme": {
+   "file": "audio/exceptme.wav",
+   "start": 41.636,
+   "dur": 0.785,
+   "spk": "N",
+   "scene": 5,
+   "text": "Except me."
+  },
+  "inside": {
+   "file": "audio/inside.wav",
+   "start": 45.029,
+   "dur": 1.539,
+   "spk": "N",
+   "scene": 6,
+   "text": "Inside, something was waiting."
+  },
+  "knight": {
+   "file": "audio/knight.wav",
+   "start": 46.868,
+   "dur": 1.569,
+   "spk": "N",
+   "scene": 6,
+   "text": "The Red Knight. Level sixty-one."
+  },
+  "onehit": {
+   "file": "audio/onehit.wav",
+   "start": 50.037,
+   "dur": 1.66,
+   "spk": "N",
+   "scene": 6,
+   "text": "One hit... and I couldn't stand up."
+  },
+  "window": {
+   "file": "audio/window.wav",
+   "start": 54.929,
+   "dur": 1.826,
+   "spk": "N",
+   "scene": 7,
+   "text": "Then a window opened. Only for me."
+  },
+  "first": {
+   "file": "audio/first.wav",
+   "start": 57.154,
+   "dur": 2.384,
+   "spk": "N",
+   "scene": 7,
+   "text": "Level zero is not the weakest. It is the first."
+  },
+  "yes": {
+   "file": "audio/yes.wav",
+   "start": 60.138,
+   "dur": 0.815,
+   "spk": "N",
+   "scene": 7,
+   "text": "I said yes."
+  },
+  "kneel": {
+   "file": "audio/kneel.wav",
+   "start": 81.129,
+   "dur": 0.558,
+   "spk": "N",
+   "scene": 9,
+   "text": "Kneel."
+  },
+  "walkout": {
+   "file": "audio/walkout.wav",
+   "start": 83.329,
+   "dur": 2.867,
+   "spk": "N",
+   "scene": 10,
+   "text": "When I walked out, the whole town was watching. Even Darius."
+  },
+  "liasays": {
+   "file": "audio/liasays.wav",
+   "start": 86.695,
+   "dur": 2.067,
+   "spk": "N",
+   "scene": 10,
+   "text": "Lia looked up at me. You look like my drawing."
+  },
+  "laughed": {
+   "file": "audio/laughed.wav",
+   "start": 89.762,
+   "dur": 3.033,
+   "spk": "N",
+   "scene": 10,
+   "text": "Everyone laughed at zero. Nobody asked what comes before one."
+  },
+  "q": {
+   "file": "audio/q.wav",
+   "start": 93.595,
+   "dur": 1.101,
+   "spk": "N",
+   "scene": 10,
+   "text": "What level would YOU be?"
+  }
+ },
+ "duration": 97.529
+}

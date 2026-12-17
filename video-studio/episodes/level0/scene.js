@@ -126,7 +126,7 @@ const dun = new THREE.Group(); dun.name = 'DUNGEON'; W_DUN.group.add(dun);
 }
 const cage = shadowCage({ style: 'runes' }); cage.position.set(0, 0, -12); cage.name = 'cage'; dun.add(cage);   /* user pick 2026-12-17: rune orb */
 const beastEyes = glowEyes({ size: 6 }); beastEyes.position.set(0, 13, -40); dun.add(beastEyes);
-const dunLight = new THREE.DirectionalLight(0xb07aff, 3); dunLight.position.set(600, 6, -20); dunLight.target.position.set(600, 0, 0); scene.add(dunLight); scene.add(dunLight.target);
+const dunLight = new THREE.DirectionalLight(0xb07aff, 5); dunLight.position.set(600, 6, -20); dunLight.target.position.set(600, 0, 0); scene.add(dunLight); scene.add(dunLight.target);
 
 // ---------------- PREVIEW: 4 map fly-throughs, 5 s each ----------------
 const lerp = (a, b, u) => a + (b - a) * u, ease = u => u * u * (3 - 2 * u);
@@ -155,5 +155,20 @@ function flyAt(t) { const i = Math.min(FLY.length - 1, Math.floor(t / 5)), F = F
   const mood = F.set === 'town' || F.set === 'lau' ? 'night' : F.set === 'dun' ? 'void' : 'bright';
   return T.finish(t, C, { mood, night: F.set === 'town', inside: F.set === 'hall' || F.set === 'lau', camFill: F.set === 'dun' ? 9 : undefined }); };
 const BEATS_AT = 20; const BEATS_LEN = await import('./beats.js').then(m => m.setupBeats({ redKnight, THREE, scene, camera, stage, T, lens, rowan, lia, darius, crowd, mop, hall, lau, gate9, dun, cage, beastEyes, W_TOWN, W_DUN, showSet, placeCast, poseBlock, setBlockFace, walkBlock, makeAnimeAvatar, shadowArmor, powerAura, gate, beast, glowEyes }));
-window.renderAt = function (t) { if (t < BEATS_AT) { T.begin(t); return flyAt(t); } return window.beatAt(t - BEATS_AT, t); };
-window.__THREE = THREE; window.__scene = scene; window.DURATION = BEATS_AT + BEATS_LEN; window.READY = true;
+const PREVIEW = new URLSearchParams(location.search).has('preview');
+const SC = Object.fromEntries(TL.scenes.map(x => [x.id, x])), VS = k => TL.vo[k].start;
+/* FINAL video (2026-12-17): scene id → segment of beats.js. Times come from timeline.json (make_vo.py). */
+function storyAt(t) { const id = (TL.scenes.find(x => t >= x.start && t < x.end) ?? TL.scenes.at(-1)).id, u = t - SC[id].start, F = { final: true };
+  switch (id) {
+    case 1: return window.segAt('hook', u, t, F);
+    case 2: return window.segAt('mop', u, t, F);
+    case 3: return window.segAt('bond', u, t, F);
+    case 4: return u < 2.2 ? window.segAt('clock', u, t, F) : window.segAt(1, u - 2.0, t, { ...F, noSys: true });
+    case 5: return window.segAt('jump', u, t, F);
+    case 6: return window.segAt('hit', u, t, F);
+    case 7: return window.segAt('accept', u, t, F);
+    case 8: return window.segAt(3, u, t, F);
+    case 9: return window.segAt(4, Math.max(0, t - (VS('kneel') - 10.3)), t, { ...F, standoff: t < VS('kneel') - 10.3 });
+    default: return window.segAt(5, u, t, F); } }
+window.renderAt = function (t) { if (PREVIEW) { if (t < BEATS_AT) { T.begin(t); return flyAt(t); } return window.beatAt(t - BEATS_AT, t); } return storyAt(t); };
+window.__THREE = THREE; window.__scene = scene; window.DURATION = PREVIEW ? BEATS_AT + BEATS_LEN : TL.duration; window.READY = true;

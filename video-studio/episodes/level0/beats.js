@@ -3,7 +3,7 @@
 import { hitTime } from '../../shared/impact_fx.js';
 export const BEAT_LEN = [6, 6, 6, 6, 12, 6];
 export async function setupBeats(K) {
-  const { THREE, scene, camera, stage, T, lens, rowan, lia, darius, crowd, lau, gate9, cage, beastEyes, W_TOWN, W_DUN, showSet, placeCast, poseBlock, setBlockFace, walkBlock, makeAnimeAvatar, shadowArmor, powerAura, gate, redKnight } = K;
+  const { THREE, scene, camera, stage, T, lens, rowan, lia, darius, crowd, mop, lau, gate9, cage, beastEyes, W_TOWN, W_DUN, showSet, placeCast, poseBlock, setBlockFace, walkBlock, makeAnimeAvatar, shadowArmor, powerAura, gate, redKnight } = K;
   const V = (x, y, z) => new THREE.Vector3(x, y, z), L = (a, b, u) => a.clone().lerp(b, Math.min(1, Math.max(0, u))), cl = u => Math.min(1, Math.max(0, u)), ez = u => { u = cl(u); return u * u * (3 - 2 * u); };
   const lerp = (a, b, u) => a + (b - a) * cl(u), hash = n => { const x = Math.sin(n * 127.1) * 43758.5453; return x - Math.floor(x); };
   const PURPLE = 0x9a4aff;
@@ -61,16 +61,25 @@ export async function setupBeats(K) {
     accept: '<div class="h">NOTICE</div><div class="t">LEVEL 0 IS NOT THE WEAKEST.<br>IT IS THE <span class="w">FIRST</span>.</div><div class="s">Accept? &nbsp; [ YES ] &nbsp; [ NO ]</div>',
     boss: '<div class="h">BOSS</div><div class="t">THE <span class="w">RED KNIGHT</span></div><div class="s">Level 61</div>',
     lv1: '<div class="h">LEVEL UP</div><div class="t">LEVEL 0 → <span class="w">1</span></div><div class="s">Next gate: 6 days</div>' };
-  const showSys = (k, a) => { sys.style.top = k === 'lock' ? '1180px' : '520px'; sys.innerHTML = k ? SYS[k] : ''; sys.style.opacity = k ? a : 0; sys.style.transform = `translateX(-50%) scale(${0.9 + 0.1 * a})`; };
+  const showSys = (k, a, top) => { sys.style.top = top ?? (k === 'lock' ? '1180px' : '520px'); sys.innerHTML = k ? SYS[k] : ''; sys.style.opacity = k ? a : 0; sys.style.transform = `translateX(-50%) scale(${0.9 + 0.1 * a})`; };
   const wpos = (obj, x = 0, y = 0, z = 0) => { obj.updateMatrixWorld(true); return obj.localToWorld(V(x, y, z)); };
   const head = av => wpos(av.userData.P.head);
   const faceCam = (av, yaw = 0, d = 1.25, up = 0) => { const h = head(av); return { cam: h.clone().add(V(Math.sin(av.rotation.y + yaw) * d, up, Math.cos(av.rotation.y + yaw) * d)), look: h }; };
   const LABELS = ['1 · Die Kugel zeigt LV 0 – alle lachen', '2 · 3:07 Uhr: Maschine 9 öffnet ein Portal', '3 · Im Dungeon: der Rote Ritter bewacht Lia', '4 · Er sagt JA – die Rüstung wächst', '5 · Der Kampf gegen den Roten Ritter', '6 · Er trägt Lia raus, Darius sieht zu'];
   const START = BEAT_LEN.reduce((a, l, i) => (a.push(i ? a[i - 1] + BEAT_LEN[i - 1] : 0), a), []);
-  const kPose = (o) => poseBlock(knight, o);
+  const kPose = (p) => poseBlock(knight, p);
 
-  window.beatAt = (bt, t) => { T.begin(t); let b = 0; while (b < 5 && bt >= START[b + 1]) b++; const u = bt - START[b]; lab.textContent = LABELS[b];
-    const set = ['hall', 'lau', 'dun', 'dun', 'dun', 'town'][b]; showSet(set); placeCast(set, t);
+  window.beatAt = (bt, t) => { let b = 0; while (b < 5 && bt >= START[b + 1]) b++; return seg(b, bt - START[b], t, {}); };
+  const SETS = { 0: 'hall', 1: 'lau', 2: 'dun', 3: 'dun', 4: 'dun', 5: 'town', hook: 'hall', mop: 'hall', bond: 'lau', clock: 'lau', jump: 'lau', hit: 'dun', accept: 'dun' };
+  const bucket = mop.children[2]; mop.remove(bucket); scene.add(bucket); bucket.visible = false;
+  const puddle = new THREE.Mesh(new THREE.CircleGeometry(0.5, 32), new THREE.MeshStandardMaterial({ color: 0x6a8aa0, roughness: 0.05, metalness: 0.2, transparent: true, opacity: 0.55 })); puddle.rotation.x = -Math.PI / 2; scene.add(puddle); puddle.visible = false;
+  const card = document.createElement('div'); card.style.cssText = 'position:absolute;left:50%;top:330px;width:520px;transform:translateX(-50%) rotate(-4deg);z-index:7;opacity:0;padding:18px;background:#fff8e8;box-shadow:0 18px 50px rgba(0,0,0,.6);border-radius:8px';
+  const drawCanvas = lau.getObjectByName('drawing').material.map.image; const cimg = document.createElement('img'); cimg.src = drawCanvas.toDataURL(); cimg.style.cssText = 'width:100%;display:block'; card.appendChild(cimg); document.body.appendChild(card);
+  const clock = document.createElement('div'); clock.style.cssText = 'position:absolute;left:0;right:0;top:300px;text-align:center;z-index:7;opacity:0;color:#ff5a6a;font:900 150px Inter,DejaVu Sans,sans-serif;letter-spacing:6px;text-shadow:0 0 30px #ff2a3a,0 6px 0 #000';
+  clock.textContent = '3:07 AM'; document.body.appendChild(clock);
+  window.FINAL = false;
+  const seg = (b, u, t, o) => { T.begin(t); lab.textContent = o.final ? '' : (LABELS[b] ?? ''); lab.style.display = o.final ? 'none' : 'block'; card.style.opacity = 0; clock.style.opacity = 0; bucket.visible = false; puddle.visible = false; lia.scale.setScalar(0.22); rowan.rotation.set(0, 0, 0); rowan.scale.setScalar(0.3); lia.rotation.set(0, 0, 0);
+    const set = SETS[b]; showSet(set); placeCast(set, t); window.__seg = b;
     rowanA.visible = false; aura.visible = false; ring.visible = false; beastEyes.visible = false; lv.visible = false; streetGate.visible = false; cage.visible = set === 'dun';
     knight.visible = set === 'dun'; knightLight.visible = set === 'dun'; knight.userData.setShadow(0); bladeParts.forEach(m => m.visible = true); shards.forEach(s => s.visible = false); slashes.forEach(s => s.visible = false);
     streaks.forEach(s => s.visible = false); door9M.emissive.set(0x0a1420); door9M.emissiveIntensity = 1;
@@ -87,6 +96,11 @@ export async function setupBeats(K) {
       else C = { ...faceCam(rowan, 0.25, 1.8 - (u - 5.1) * 0.1), fov: 40 };
       mood = 'bright'; opt = { inside: true, camFill: 2 };
     }
+    if (b === 'clock') {   // ---- FINAL scene 4 start: 3:07 AM, machine nine spins by itself
+      clock.style.opacity = ez(u / 0.3) * (1 - ez((u - 2.0) / 0.3)); door9M.emissive.set(0x3a2a6a); door9M.emissiveIntensity = 0.5 + 0.5 * Math.abs(Math.sin(t * 9));
+      lia.position.set(-298.6, 0, -0.5); lia.rotation.y = 0.6; setBlockFace(lia, 'worried'); rowan.position.set(-300.6, 0, 0.3); rowan.rotation.y = 2.25;
+      C = { cam: L(V(-296.9, 0.85, -0.5), V(-296.6, 0.75, -1.0), u / 2.2), look: V(-295.8, 0.55, -3.06), fov: 46 }; opt = { inside: true, camFill: 3 };
+    }
     if (b === 1) {   // ---- 3:07: machine 9's door glows, a portal grows OUT of the door into the open room and swallows Lia
       const glow = ez((u - 0.2) / 0.8); door9M.emissive.set(0x7a3aff); door9M.emissiveIntensity = glow * (2 + Math.sin(t * 30) * 0.6);
       const mv = ez((u - 0.9) / 0.8), g = ez((u - 1.6) / 1.0), GP = mv < 0.5 ? L(V(-295.8, 0.52, -2.45), V(-295.9, 0.9, -1.9), mv * 2) : L(V(-295.9, 0.9, -1.9), V(-297.0, 1.3, -1.55), mv * 2 - 1); gate9.position.copy(GP); gate9.scale.setScalar(1 + g * 3.6); gate9.rotation.y = -0.75 * mv;   /* first float OUT of the door, then grow (it cut through the machine) */
@@ -100,7 +114,7 @@ export async function setupBeats(K) {
       poseBlock(lia, { armLx: -2.6 * ez(u - 2.2), armRx: -2.4 * ez(u - 2.2), legL: 0.3 * pull, legR: -0.3 * pull }); setBlockFace(lia, u > 2.1 ? 'scared' : 'focus');
       rowan.position.set(-300.6, 0, 0.3); rowan.rotation.y = 2.25; poseBlock(rowan, { armRx: -1.5 * ez((u - 2.8) / 0.5), armRz: 0.2, armLx: 0.05, ...(u > 3.2 ? walkBlock(t * 9, 0.4) : {}), armRx: -1.5 * ez((u - 2.8) / 0.5) });
       rowan.position.x += ez((u - 3.2) / 1.2) * 0.9; setBlockFace(rowan, u > 2.4 ? 'scared' : 'default');
-      if (u > 4.6) showSys('lock', ez((u - 4.6) / 0.3));
+      if (u > 4.6 && !o.noSys) showSys('lock', ez((u - 4.6) / 0.3));
       if (u < 1.6) C = { cam: L(V(-296.6, 0.75, -0.6), V(-296.4, 0.7, -1.1), u / 1.6), look: V(-295.8, 0.6, -3.06), fov: 46 };   // close on the glowing door
       else if (u < 3.0) C = { cam: V(-301.6, 1.6, 2.9), look: V(-297.2, 1.1, -1.6), fov: 56 };
       else C = { cam: L(V(-299.4, 1.3, 2.9), V(-299.7, 1.35, 3.3), (u - 3) / 3), look: V(-297.2, 1.15, -1.55), fov: 56 };
@@ -111,7 +125,7 @@ export async function setupBeats(K) {
       rowan.position.set(600, 0, -3.2); rowan.rotation.y = Math.PI; poseBlock(rowan, { headX: 0.35, armLx: 0.25, armRx: 0.35, armLz: -0.15, armRz: 0.2 }); setBlockFace(rowan, 'hurt');
       if (u < 2.6) { C = { cam: L(V(601.3, 0.5, -5.6), V(601.0, 0.55, -6.0), u / 2.6), look: V(600, 1.8, -9), fov: 50 }; if (u > 1.0) showSys('boss', ez((u - 1.0) / 0.3) * (1 - ez((u - 2.4) / 0.2))); }
       else { rowan.rotation.y = 0.2; setBlockFace(rowan, 'scared'); const fc = faceCam(rowan, 0.2, 2.4); C = { cam: fc.cam, look: fc.look.add(V(0, 0.32, 0)), fov: 42 }; if (u > 3.0) showSys('accept', ez((u - 3.0) / 0.3)); }
-      mood = 'void'; opt = { camFill: 6 };
+      mood = 'void'; opt = { camFill: 8, lift: 1.7, liftGamma: 0.72 };
     }
     if (b === 3) {   // ---- armour grows from the feet up
       knight.position.set(600, 0, -9.0); kPose({ armRx: -0.45, armLx: -0.45, armLz: 0.32, armRz: -0.32 });
@@ -120,7 +134,7 @@ export async function setupBeats(K) {
       const H = 5.4 * 0.3 + 0.15, h = ez(u / 4) * H; above.constant = -h; below.constant = h; ring.visible = u < 4.1; ring.position.set(600, h, -3.2); ring.scale.setScalar(1 + 0.1 * Math.sin(t * 20));
       rowan.visible = u < 4.05; aura.visible = u > 3.6; rowanA.userData.armorUpdate(t); if (aura.visible) aura.userData.update(t);
       C = u < 4.4 ? { cam: L(V(601.2, 0.45, -0.8), V(600.5, 0.6, -0.6), u / 4.4), look: V(600, 0.9 + h * 0.3, -3.2), fov: 48 } : { ...faceCam(rowanA, 0.15, 1.8 - (u - 4.4) * 0.15), fov: 38 };
-      mood = 'void'; opt = { camFill: u > 4.4 ? 1.8 : 4, bloom: 0.6 };
+      mood = 'void'; opt = { camFill: u > 4.4 ? 2.5 : 6, bloom: 0.6, lift: 1.55, liftGamma: 0.75 };
     }
     if (b === 4) {   // ---- EPIC FIGHT vs the Red Knight (12 s)
       const HITS = [2.15, 8.2], ua = hitTime(u, HITS, { hold: 0.12 });   // hit-stop on the two big clashes
@@ -145,7 +159,7 @@ export async function setupBeats(K) {
         rRot = 0; rz = -7.6 + ez((ua - 9.0) / 0.15) * 0.4; rp = { armLx: lerp(-0.4, -1.6, ez((ua - 9.0) / 0.12)), armLz: -0.05, armRx: -0.3, armRz: 0.4, legL: -0.4, legR: 0.35 }; bladeParts.forEach(m => m.visible = false); }
       else { kRot = Math.PI; kz = -2.9; ky = -0.42; kp = { armRx: -0.6, armLx: 0.2, armLz: 0.2, armRz: -0.2, legL: -1.0, legR: 1.25, headX: 0.55 }; bladeParts.forEach(m => m.visible = false);
         rRot = 0; rz = lerp(-7.2, -5.2, ez((ua - 10.0) / 1.4)); rp = ua < 11.4 ? { ...walkBlock((rz + 7.2) / 0.5 * Math.PI, 0.35), armLz: -0.25, armRz: 0.25 } : { armLz: -0.25, armRz: 0.25 };
-        knight.userData.setShadow(ez((ua - 10.6) / 1.2)); if (ua > 10.3) { word.textContent = 'Kneel.'; word.style.opacity = ez((ua - 10.3) / 0.3); } }
+        knight.userData.setShadow(ez((ua - 10.6) / 1.2)); if (ua > 10.3 && !o.final) { word.textContent = 'Kneel.'; word.style.opacity = ez((ua - 10.3) / 0.3); } }
       knight.position.set(600, ky, kz); knight.rotation.y = kRot; kPose(kp); rowanA.position.set(rx, ry, rz); rowanA.rotation.y = rRot; poseBlock(rowanA, rp);
       if ((ua > 1.8 && ua < 3.4) || (ua > 7.8 && ua < 9.0)) { const bx = wpos(knight.userData.sword, 0, -2.6, 0).x, hx = wpos(rowanA.userData.P.armR, 0, -2.0, 0).x; rowanA.position.x += bx - hx; }   /* claw meets the blade */
       cage.visible = ua < 10.3; if (ua >= 10.3) { lia.position.set(598.4, 0, -12.6); lia.rotation.set(0, 0.8, 0); setBlockFace(lia, 'scared'); }
@@ -172,27 +186,123 @@ export async function setupBeats(K) {
       else if (ua < 10.0) C = { cam: V(604.6, 1.1, -5.4), look: V(600, 1.1, -4.8), fov: 56 };
       else if (ua < 11.0) C = { cam: V(602.8, 1.3, -1.6), look: V(600, 1.1, -4.6), fov: 54 };
       else C = { cam: L(V(601.2, 1.4, -0.4), V(601.1, 1.35, -0.7), (ua - 11) / 1), look: V(600, 1.0, -4.4), fov: 54 };
+      if (o.standoff) C = { cam: V(602.3, 0.5, -5.8), look: V(600, 1.45, -4.2), fov: 52 };
       let sh = 0; shakeT.forEach(h => { const d = u - h; if (d >= 0 && d < 0.4) sh = Math.max(sh, (1 - d / 0.4) * 0.07); });
       C.cam.add(V(Math.sin(t * 71) * sh, Math.sin(t * 53 + 1) * sh, Math.sin(t * 61 + 2) * sh * 0.5));
       flashes(u, flashT);
       knightLight.position.copy(kH).add(V(0, 0.4, 1.6 * (kRot ? -1 : 1))); knightLight.color.set(ua > 10.6 ? 0x9a4aff : 0xff3a2a);
-      mood = 'void'; opt = { camFill: 6.5, bloom: 0.75 };
-    } else flashes(0, []);
+      mood = 'void'; opt = { camFill: 10, bloom: 0.75, lift: 1.8, liftGamma: 0.7 };
+    } else if (b !== 'jump' && b !== 'hit' && b !== 'accept') flashes(0, []);
+
+    if (b === 'hook') {   // ---- FINAL scene 1: ceremony (lines: hook 0.15, strong 2.7, zero 4.66)
+      rowan.position.set(299.1, 0.6, -7.7); rowan.rotation.y = 0.25; const touch = ez((u - 1.4) / 0.6);
+      poseBlock(rowan, { armRx: -1.25 * touch, armRz: -0.35 * touch, armLx: 0.05, armLz: -0.06, headX: u > 5.0 ? 0.3 : 0 }); setBlockFace(rowan, u > 4.9 ? 'sad' : u > 3 ? 'worried' : 'default');
+      lv.visible = u > 4.7; lv.material.opacity = ez((u - 4.7) / 0.25); lv.scale.set(1.6, 0.8, 1).multiplyScalar(1 + 0.35 * Math.max(0, 1 - (u - 4.7) * 4));
+      crowd.forEach((a, i) => { if (u > 5.2) { setBlockFace(a, 'laugh'); poseBlock(a, { headX: -0.25 + 0.08 * Math.sin(t * 14 + i), armLx: -0.5, armRx: -0.2 }); } });
+      setBlockFace(darius, u > 5.2 ? 'smug' : 'default'); poseBlock(darius, { armLx: -0.4, armRx: -0.4, armLz: 0.5, armRz: -0.5 });
+      if (u < 1.4) C = { cam: L(V(300.5, 3.0, 5.5), V(300.4, 2.9, 4.6), u / 1.4), look: V(300, 2.0, -8.3), fov: 46 };
+      else if (u < 3.0) C = { cam: L(V(298.0, 2.1, -5.4), V(298.2, 2.1, -5.7), (u - 1.4) / 1.6), look: V(299.6, 1.9, -8.0), fov: 44 };
+      else if (u < 4.6) C = { ...faceCam(rowan, 0.25, 1.9 - (u - 3) * 0.12), fov: 40 };
+      else if (u < 6.1) C = { cam: V(299.4, 2.5, -4.6), look: V(300, 2.7, -8.3), fov: 42 };
+      else C = { cam: V(303.6, 1.9, -2.6), look: V(298.6, 1.1, 2.4), fov: 60 };
+      mood = 'bright'; opt = { inside: true, camFill: 2 };
+    }
+    if (b === 'mop') {   // ---- FINAL scene 2: Rowan mops the hall, Darius kicks the bucket (nogates 0.3, mop 2.5, darius 4.6–7.8)
+      crowd.forEach((a, i) => { a.visible = i < 2; if (i < 2) { a.position.set(296.4 + i * 0.8, 0, 1.2 - i * 0.5); a.rotation.y = 1.9; setBlockFace(a, u > 7 ? 'laugh' : 'smirk'); } });
+      const R = V(302.6, 0, 7.4); rowan.position.copy(R); rowan.rotation.y = -0.9; const sw = Math.sin(t * 2.6);
+      poseBlock(rowan, { armRx: -0.75, armLx: -0.85, armRz: 0.25 + sw * 0.15, armLz: -0.1 + sw * 0.15, headX: u > 7.2 ? 0.45 : 0.3 }); setBlockFace(rowan, u > 6.6 ? 'sad' : 'default');
+      const fwd = V(Math.sin(rowan.rotation.y), 0, Math.cos(rowan.rotation.y)), side = V(fwd.z, 0, -fwd.x);
+      mop.visible = true; mop.position.copy(R).addScaledVector(fwd, 0.55).addScaledVector(side, sw * 0.22); mop.rotation.set(0, rowan.rotation.y, 0); mop.rotateX(-0.45);
+      const BK = V(301.9, 0, 8.3); bucket.visible = true; const kick = ez((u - 6.5) / 0.35);
+      bucket.position.copy(BK).add(V(-0.5 * kick, 0.16 + Math.sin(kick * Math.PI) * 0.25, 0.5 * kick)); bucket.rotation.set(0, 0, kick * 1.5);
+      puddle.visible = u > 6.6; puddle.position.set(BK.x - 0.6, 0.02, BK.z + 0.55); puddle.scale.setScalar(0.3 + ez((u - 6.6) / 0.6) * 1.1);
+      darius.visible = true; const dw = ez((u - 3.8) / 2.6); darius.position.copy(L(V(297.6, 0, 11.0), V(301.3, 0, 8.9), dw)); darius.rotation.y = 2.05;
+      poseBlock(darius, u < 6.4 ? { ...walkBlock(dw * 14, dw < 1 ? 0.45 : 0), armLz: 0.1, armRz: -0.1 } : { legR: -1.1 * Math.sin(cl((u - 6.4) / 0.45) * Math.PI), armLx: 0.3, armRx: -0.2, armLz: 0.2, armRz: -0.2 });
+      setBlockFace(darius, 'smug');
+      if (u < 2.4) C = { cam: L(V(299.0, 3.4, 14.0), V(299.3, 3.2, 13.4), u / 2.4), look: V(302.2, 0.9, 7.4), fov: 50 };
+      else if (u < 4.4) C = { cam: V(300.7, 1.9, 9.7), look: V(302.5, 0.55, 7.5), fov: 50 };
+      else if (u < 6.3) C = { cam: V(303.4, 1.4, 12.0), look: darius.position.clone().add(V(0, 1.4, 0.0)), fov: 50 };
+      else if (u < 7.3) C = { cam: V(303.9, 1.0, 10.8), look: V(301.6, 0.5, 8.5), fov: 54 };
+      else if (u < 8.2) C = { ...faceCam(darius, 0.2, 1.9), fov: 42 };
+      else C = { ...faceCam(rowan, -0.3, 1.8), fov: 42 };
+      mood = 'bright'; opt = { inside: true, camFill: 2 };
+    }
+    if (b === 'bond') {   // ---- FINAL scene 3: night shift, Lia draws (night 0.4, lia 2.2–5.2, drawing 5.8–7.7)
+      rowan.position.set(-296.6, 0, 1.45); rowan.rotation.y = 0; poseBlock(rowan, { armRx: -1.0 + Math.sin(t * 2) * 0.1, armLx: -1.0 - Math.sin(t * 2) * 0.1, armRz: 0.15, armLz: -0.15, headX: u < 8.4 ? 0.35 : 0 }); setBlockFace(rowan, u > 8.4 ? 'smile' : 'default');
+      lia.position.set(-302.8, 0, 2.3); lia.rotation.y = Math.PI; poseBlock(lia, { armLx: -1.1, armRx: -1.25 + Math.sin(t * 9) * 0.12, armRz: Math.sin(t * 5) * 0.1, headX: 0.4 }); setBlockFace(lia, 'focus');
+      if (u > 5.7 && u < 8.4) card.style.opacity = ez((u - 5.7) / 0.3) * (1 - ez((u - 8.2) / 0.2));
+      if (u < 2.2) C = { cam: L(V(-300.2, 2.3, 6.6), V(-300.1, 2.2, 6.0), u / 2.2), look: V(-299.6, 0.9, 0.2), fov: 54 };
+      else if (u < 3.8) C = { cam: V(-296.2, 1.5, 4.2), look: V(-296.6, 1.0, 1.45), fov: 46 };
+      else if (u < 5.6) C = { cam: V(-302.5, 1.0, 0.55), look: V(-302.8, 0.95, 2.1), fov: 46 };
+      else if (u < 8.4) C = { cam: V(-302.6, 1.75, 2.5), look: V(-302.8, 0.75, 1.6), fov: 46 };
+      else C = { ...faceCam(rowan, 0.1, 1.7), fov: 42 };
+      opt = { inside: true, camFill: 3 };
+    }
+    if (b === 'jump') {   // ---- FINAL scene 5: ACCESS window, "except me", Rowan leaps into the portal (access 0.5, toostrong 2.4, exceptme 5.1)
+      const GP = V(-297.0, 1.3, -1.55); gate9.position.copy(GP); gate9.scale.setScalar(4.6); gate9.rotation.y = -0.75;
+      const PN = V(Math.sin(-0.75), 0, Math.cos(-0.75)), sc = 0.11, ins = GP.clone().addScaledVector(PN, 0.18).add(V(0, -sc * 2.7, 0));
+      lia.visible = true; lia.scale.setScalar(sc); lia.position.copy(ins).add(V(0, Math.sin(t * 2.2) * 0.05, 0)); lia.rotation.set(0.2 * Math.sin(t * 1.7), 4.8 + Math.sin(t * 0.9) * 0.4, -0.3 * Math.sin(t * 1.3)); poseBlock(lia, { armLx: -2.6, armRx: -2.4 }); setBlockFace(lia, 'scared');
+      streaks.forEach((s2, i) => { const ph = (u * 0.9 + hash(i)) % 1, ang = hash(i + 3) * 6.28 + u * 3, rad = (1 - ph) * 2.6 + 0.2; s2.visible = true; s2.position.set(GP.x + Math.cos(ang) * rad * 0.9, GP.y + Math.sin(ang) * rad * 0.7, GP.z + (1 - ph) * 1.2); s2.scale.setScalar(0.05 + ph * 0.08); s2.material.opacity = ph * 0.9; });
+      const R0 = V(-299.7, 0, 0.7), jp = ez((u - 6.4) / 1.3); rowan.rotation.y = 2.26; rowan.position.copy(L(R0, GP.clone().add(V(0, -0.5, 0)), jp)); rowan.position.y += Math.sin(jp * Math.PI) * 0.8 * (jp > 0.35 ? 1 : jp / 0.35);
+      rowan.scale.setScalar(0.3 * (1 - 0.6 * ez((jp - 0.6) / 0.4))); rowan.visible = jp < 0.98;
+      poseBlock(rowan, u < 6.4 ? { armLx: 0.1, armRx: 0.1, armLz: -0.2, armRz: 0.2, headX: -0.05 } : { ...walkBlock(t * 16, 0.8), armLx: -2.4 * ez((jp - 0.3) / 0.3), armRx: -2.4 * ez((jp - 0.3) / 0.3) }); setBlockFace(rowan, u > 4.9 ? 'determined' : 'scared');
+      if (u > 0.4 && u < 4.9) showSys('lock', ez((u - 0.4) / 0.3) * (1 - ez((u - 4.6) / 0.3)), '260px');
+      if (jp > 0.9) flashT.push(6.4 + 1.25);
+      if (u < 4.9) C = { cam: L(V(-301.4, 1.5, 3.0), V(-301.1, 1.45, 2.6), u / 4.9), look: V(-297.6, 1.2, -1.2), fov: 54 };
+      else if (u < 6.4) C = { ...faceCam(rowan, 0.25, 1.5), fov: 40 };
+      else C = { cam: V(-301.6, 1.3, 2.6), look: V(-297.3, 1.1, -1.4), fov: 54 };
+      flashes(u, flashT); opt = { inside: true, camFill: 3 };
+    }
+    if (b === 'hit' || b === 'accept') {   // ---- FINAL scenes 6+7: the knight knocks Rowan down; lying there, the SYSTEM offer; "yes", he stands up
+      cage.visible = true; knight.visible = true; let kz = -9.0, kp = { armRx: -0.45, armLx: -0.45, armLz: 0.32, armRz: -0.32 }, rz = -5.4, lying = 0, kr = 0;
+      if (b === 'hit') {
+        if (u >= 4.6) { const c = ez((u - 4.6) / 0.7); kz = lerp(-9.0, -6.7, c); const sw = ez((u - 5.25) / 0.25); kp = u < 5.25 ? { ...walkBlock(u * 16, 0.6), armRx: -1.3, armLx: -1.3, armRz: -1.2, armLz: 0.2 } : { armRx: -1.5, armLx: -1.4, armRz: lerp(-1.2, 1.0, sw), armLz: 0.3 }; }
+        if (u >= 5.45) { const f = ez((u - 5.45) / 0.55); rz = lerp(-5.4, -3.2, f); lying = f; }
+        if (u >= 7.0) kz = -6.7 - ez((u - 7.0) / 1.5) * 1.8;
+        if (u >= 5.45) { bursts.push({ t0: 5.45, pos: V(600, 1.2, -5.5), col: 0xffa040, n: 40, speed: 5 }); rings.push({ t0: 5.45, pos: V(600, 0, -5.4), col: 0xffc080 }); shakeT.push(5.45); flashT.push(5.45); }
+      } else { kz = -8.5; rz = -3.2; lying = 1 - ez((u - 6.2) / 1.4); }
+      knight.position.set(600, 0, kz); knight.rotation.y = kr; kPose(kp);
+      rowan.position.set(600, 0.15 * lying, rz); rowan.rotation.set(-Math.PI / 2 * lying, Math.PI * (lying < 0.5 && b === 'hit' ? 1 : 0), 0); rowan.rotation.y = b === 'hit' && u < 5.45 ? Math.PI : 0;
+      poseBlock(rowan, lying > 0.5 ? { armLx: 0.3, armRx: -0.4, armLz: -0.6, armRz: 0.5, headX: b === 'accept' && u > 0.3 ? -0.35 : 0, legL: 0.15 } : { armLx: 0.1, armRx: 0.1, armLz: -0.2, armRz: 0.2 }); setBlockFace(rowan, b === 'hit' ? (u > 5.4 ? 'hurt' : 'scared') : u > 5.6 ? 'determined' : 'hurt');
+      if (b === 'hit') {
+        if (u > 2.4 && u < 4.6) showSys('boss', ez((u - 2.4) / 0.3) * (1 - ez((u - 4.3) / 0.3)));
+        if (u < 2.3) C = { cam: L(V(601.6, 1.7, -1.2), V(601.3, 1.6, -1.8), u / 2.3), look: V(600, 1.6, -9), fov: 52 };
+        else if (u < 4.6) C = { cam: L(V(601.3, 0.5, -5.6 - 0.4), V(601.0, 0.55, -6.4), (u - 2.3) / 2.3), look: V(600, 1.8, -9), fov: 50 };
+        else if (u < 6.6) C = { cam: V(606.0, 1.2, -4.9), look: V(600, 1.0, -5.0), fov: 54 };
+        else { const h = head(rowan); C = { cam: h.clone().add(V(0.25, 1.25, 0.45)), look: h, fov: 44 }; }
+      } else {
+        if (u > 0.3 && u < 5.9) showSys('accept', ez((u - 0.3) / 0.3) * (1 - ez((u - 5.6) / 0.3)), '230px');
+        if (u < 6.2) { const h = head(rowan); C = { cam: h.clone().add(V(0.2, 1.4 - u * 0.06, 0.4)), look: h, fov: 44 }; }
+        else C = { cam: V(601.2, 0.5, -0.6), look: V(600, 1.1, -3.4), fov: 50 };
+      }
+      let sh = 0; shakeT.forEach(h => { const d = u - h; if (d >= 0 && d < 0.4) sh = Math.max(sh, (1 - d / 0.4) * 0.07); }); C.cam.add(V(Math.sin(t * 71) * sh, Math.sin(t * 53 + 1) * sh, 0));
+      flashes(u, flashT); mood = 'void'; opt = { camFill: 8, lift: 1.7, liftGamma: 0.72 };
+    }
     if (b === 5) {   // ---- walk-out through a gate in the street, carrying Lia; Darius watches
       streetGate.visible = true; rowanA.visible = true; aura.visible = true; rowanA.userData.armorUpdate(t); aura.userData.update(t);
-      const z = -10.6 + ez(u / 4.5) * 5.5; rowanA.position.set(0, 0, z); rowanA.rotation.y = 0; const ph = (z + 10.6) / 0.55 * Math.PI;
+      const z = -10.6 + ez(u / (o.final ? 4.2 : 4.5)) * 5.5; rowanA.position.set(0, 0, z); rowanA.rotation.y = 0; const ph = (z + 10.6) / 0.55 * Math.PI;
       poseBlock(rowanA, { ...walkBlock(ph, u < 4.5 ? 0.35 : 0), armLx: -1.25, armRx: -1.25, armLz: 0.15, armRz: -0.15, headX: 0.25 }); setBlockFace(rowanA, 'focus');
       lia.visible = true; lia.scale.setScalar(0.22); lia.position.set(0.55, 0.86, z + 0.36); lia.rotation.set(0, 0, Math.PI / 2 - 0.08); poseBlock(lia, { armLx: -0.4, armRx: -0.4 }); setBlockFace(lia, 'sleep');
       rowan.visible = false; darius.visible = true; darius.position.set(2.4, 0, -3.2); darius.rotation.y = -2.3; poseBlock(darius, { armLx: 0.05, armRx: 0.05 }); setBlockFace(darius, 'shock');
       crowd.forEach((a, i) => { if (i > 2) return; a.visible = true; a.position.set(-2.6 - i * 0.7, 0, -2.5 - i * 0.6); a.rotation.y = 2.4; setBlockFace(a, 'shock'); });
+      if (o.final) { setBlockFace(lia, u > 4.0 ? 'smile' : 'sleep'); if (u > 4.0) poseBlock(lia, { armLx: -0.4, armRx: -1.2, headX: -0.3 });
+        if (u > 5.0 && u < 6.6) card.style.opacity = ez((u - 5.0) / 0.3) * (1 - ez((u - 6.3) / 0.3));
+        if (u > 7.2) showSys('lv1', ez((u - 7.2) / 0.3), '300px');
+        if (u < 3.6) C = { cam: L(V(0.6, 0.55, -2.2), V(0.4, 0.6, -2.6), u / 3.6), look: V(0, 1.4, -9), fov: 52 };
+        else if (u < 4.3) C = { cam: V(-0.9, 1.7, -7.6), look: V(2.4, 1.7, -3.2), fov: 46 };
+        else if (u < 6.6) { const h = head(rowanA); C = { cam: h.clone().add(V(0.7, -0.15, 2.7)), look: h.clone().add(V(0.25, -0.4, 0)), fov: 44 }; }
+        else C = { cam: L(V(1.6, 1.3, 0.2), V(2.4, 2.0, 2.6), (u - 6.6) / 8.4), look: V(0.3, 1.2, -5.5), fov: 54 };
+      } else {
       if (u > 4.6) showSys('lv1', ez((u - 4.6) / 0.3));
       C = u < 3.2 ? { cam: L(V(0.6, 0.55, -2.2), V(0.4, 0.6, -2.6), u / 3.2), look: V(0, 1.4, -9), fov: 52 } : u < 4.6 ? { cam: V(-0.9, 1.7, -7.6), look: V(2.4, 1.7, -3.2), fov: 46 } : { cam: V(0.3, 2.4, 1.5), look: V(0.2, 1.2, -6), fov: 54 };
+      }
       W_TOWN.update(t, camera); opt = { night: true };
     }
     if (set === 'dun') { W_DUN.update(t, camera); cage.userData.update(t); knight.userData.update(t); }
     if (set === 'lau') gate9.userData.update(t); if (streetGate.visible) streetGate.userData.update(t);
-    drawFX(b === 4 ? u : -99, bursts, rings);
+    drawFX(b === 4 || b === 'hit' ? u : -99, bursts, rings);
     C.raw = true; camera.position.copy(C.cam); camera.lookAt(C.look); camera.updateMatrixWorld(); lens.set({ t });
     return T.finish(t, C, { mood, ...opt }); };
+  window.segAt = seg;
   return START.at(-1) + BEAT_LEN.at(-1);
 }
