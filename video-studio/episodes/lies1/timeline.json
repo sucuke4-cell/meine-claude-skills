@@ -1,0 +1,1610 @@
+{
+ "scenes": [
+  {
+   "id": 1,
+   "start": 0.0,
+   "end": 8.206
+  },
+  {
+   "id": 2,
+   "start": 8.206,
+   "end": 19.334
+  },
+  {
+   "id": 3,
+   "start": 19.334,
+   "end": 31.334
+  },
+  {
+   "id": 4,
+   "start": 31.334,
+   "end": 41.334
+  },
+  {
+   "id": 5,
+   "start": 41.334,
+   "end": 52.334
+  },
+  {
+   "id": 6,
+   "start": 52.334,
+   "end": 62.334
+  },
+  {
+   "id": 7,
+   "start": 62.334,
+   "end": 74.334
+  },
+  {
+   "id": 8,
+   "start": 74.334,
+   "end": 85.508
+  },
+  {
+   "id": 9,
+   "start": 85.508,
+   "end": 93.508
+  }
+ ],
+ "captions": [
+  {
+   "text": "In",
+   "start": 0.15,
+   "end": 0.27,
+   "spk": "N"
+  },
+  {
+   "text": "this",
+   "start": 0.27,
+   "end": 0.41,
+   "spk": "N"
+  },
+  {
+   "text": "town,",
+   "start": 0.41,
+   "end": 0.91,
+   "spk": "N"
+  },
+  {
+   "text": "EVERY",
+   "start": 0.91,
+   "end": 1.03,
+   "spk": "N"
+  },
+  {
+   "text": "lie",
+   "start": 1.03,
+   "end": 1.29,
+   "spk": "N"
+  },
+  {
+   "text": "leaves",
+   "start": 1.29,
+   "end": 1.51,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 1.51,
+   "end": 1.65,
+   "spk": "N"
+  },
+  {
+   "text": "glowing",
+   "start": 1.65,
+   "end": 1.83,
+   "spk": "N"
+  },
+  {
+   "text": "footprint.",
+   "start": 1.83,
+   "end": 2.443,
+   "spk": "N"
+  },
+  {
+   "text": "I",
+   "start": 2.743,
+   "end": 2.883,
+   "spk": "N"
+  },
+  {
+   "text": "brushed",
+   "start": 2.883,
+   "end": 3.063,
+   "spk": "N"
+  },
+  {
+   "text": "my",
+   "start": 3.063,
+   "end": 3.283,
+   "spk": "N"
+  },
+  {
+   "text": "teeth.",
+   "start": 3.283,
+   "end": 3.769,
+   "spk": "N"
+  },
+  {
+   "text": "So",
+   "start": 4.769,
+   "end": 4.929,
+   "spk": "N"
+  },
+  {
+   "text": "nobody",
+   "start": 4.929,
+   "end": 5.189,
+   "spk": "N"
+  },
+  {
+   "text": "lies.",
+   "start": 5.189,
+   "end": 5.829,
+   "spk": "N"
+  },
+  {
+   "text": "Until",
+   "start": 5.829,
+   "end": 6.089,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 6.089,
+   "end": 6.249,
+   "spk": "N"
+  },
+  {
+   "text": "morning",
+   "start": 6.249,
+   "end": 6.409,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 6.409,
+   "end": 6.569,
+   "spk": "N"
+  },
+  {
+   "text": "town",
+   "start": 6.569,
+   "end": 6.789,
+   "spk": "N"
+  },
+  {
+   "text": "bell",
+   "start": 6.789,
+   "end": 6.989,
+   "spk": "N"
+  },
+  {
+   "text": "was",
+   "start": 6.989,
+   "end": 7.149,
+   "spk": "N"
+  },
+  {
+   "text": "GONE.",
+   "start": 7.149,
+   "end": 7.605,
+   "spk": "N"
+  },
+  {
+   "text": "Every",
+   "start": 8.606,
+   "end": 8.786,
+   "spk": "N"
+  },
+  {
+   "text": "sunset,",
+   "start": 8.786,
+   "end": 9.466,
+   "spk": "N"
+  },
+  {
+   "text": "Nico",
+   "start": 9.466,
+   "end": 9.646,
+   "spk": "N"
+  },
+  {
+   "text": "rang",
+   "start": 9.646,
+   "end": 9.926,
+   "spk": "N"
+  },
+  {
+   "text": "that",
+   "start": 9.926,
+   "end": 10.106,
+   "spk": "N"
+  },
+  {
+   "text": "bell",
+   "start": 10.106,
+   "end": 10.286,
+   "spk": "N"
+  },
+  {
+   "text": "with",
+   "start": 10.286,
+   "end": 10.446,
+   "spk": "N"
+  },
+  {
+   "text": "Grandpa",
+   "start": 10.446,
+   "end": 10.766,
+   "spk": "N"
+  },
+  {
+   "text": "Abel.",
+   "start": 10.766,
+   "end": 11.231,
+   "spk": "N"
+  },
+  {
+   "text": "Now",
+   "start": 11.631,
+   "end": 11.811,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 11.811,
+   "end": 11.971,
+   "spk": "N"
+  },
+  {
+   "text": "mayor",
+   "start": 11.971,
+   "end": 12.131,
+   "spk": "N"
+  },
+  {
+   "text": "made",
+   "start": 12.131,
+   "end": 12.291,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 12.291,
+   "end": 12.351,
+   "spk": "N"
+  },
+  {
+   "text": "promise.",
+   "start": 12.351,
+   "end": 13.091,
+   "spk": "N"
+  },
+  {
+   "text": "Find",
+   "start": 13.091,
+   "end": 13.311,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 13.311,
+   "end": 13.431,
+   "spk": "N"
+  },
+  {
+   "text": "thief",
+   "start": 13.431,
+   "end": 13.651,
+   "spk": "N"
+  },
+  {
+   "text": "by",
+   "start": 13.651,
+   "end": 13.771,
+   "spk": "N"
+  },
+  {
+   "text": "sunset,",
+   "start": 13.771,
+   "end": 14.371,
+   "spk": "N"
+  },
+  {
+   "text": "and",
+   "start": 14.371,
+   "end": 14.431,
+   "spk": "N"
+  },
+  {
+   "text": "win",
+   "start": 14.431,
+   "end": 14.531,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 14.531,
+   "end": 14.671,
+   "spk": "N"
+  },
+  {
+   "text": "golden",
+   "start": 14.671,
+   "end": 14.891,
+   "spk": "N"
+  },
+  {
+   "text": "badge.",
+   "start": 14.891,
+   "end": 15.463,
+   "spk": "N"
+  },
+  {
+   "text": "If",
+   "start": 15.863,
+   "end": 16.023,
+   "spk": "N"
+  },
+  {
+   "text": "not,",
+   "start": 16.023,
+   "end": 16.363,
+   "spk": "N"
+  },
+  {
+   "text": "a",
+   "start": 16.363,
+   "end": 16.423,
+   "spk": "N"
+  },
+  {
+   "text": "new",
+   "start": 16.423,
+   "end": 16.543,
+   "spk": "N"
+  },
+  {
+   "text": "electric",
+   "start": 16.543,
+   "end": 16.863,
+   "spk": "N"
+  },
+  {
+   "text": "bell.",
+   "start": 16.863,
+   "end": 17.483,
+   "spk": "N"
+  },
+  {
+   "text": "And",
+   "start": 17.483,
+   "end": 17.723,
+   "spk": "N"
+  },
+  {
+   "text": "no",
+   "start": 17.723,
+   "end": 17.823,
+   "spk": "N"
+  },
+  {
+   "text": "more",
+   "start": 17.823,
+   "end": 18.023,
+   "spk": "N"
+  },
+  {
+   "text": "Abel.",
+   "start": 18.023,
+   "end": 18.533,
+   "spk": "N"
+  },
+  {
+   "text": "Nico",
+   "start": 19.733,
+   "end": 19.993,
+   "spk": "N"
+  },
+  {
+   "text": "asked",
+   "start": 19.993,
+   "end": 20.393,
+   "spk": "N"
+  },
+  {
+   "text": "everyone",
+   "start": 20.393,
+   "end": 20.633,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 20.633,
+   "end": 20.893,
+   "spk": "N"
+  },
+  {
+   "text": "same",
+   "start": 20.893,
+   "end": 21.093,
+   "spk": "N"
+  },
+  {
+   "text": "question.",
+   "start": 21.093,
+   "end": 21.773,
+   "spk": "N"
+  },
+  {
+   "text": "Did",
+   "start": 21.773,
+   "end": 21.913,
+   "spk": "N"
+  },
+  {
+   "text": "you",
+   "start": 21.913,
+   "end": 22.013,
+   "spk": "N"
+  },
+  {
+   "text": "take",
+   "start": 22.013,
+   "end": 22.193,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 22.193,
+   "end": 22.313,
+   "spk": "N"
+  },
+  {
+   "text": "bell?",
+   "start": 22.313,
+   "end": 22.69,
+   "spk": "N"
+  },
+  {
+   "text": "No.",
+   "start": 22.991,
+   "end": 23.271,
+   "spk": "N"
+  },
+  {
+   "text": "No.",
+   "start": 23.271,
+   "end": 23.471,
+   "spk": "N"
+  },
+  {
+   "text": "No.",
+   "start": 23.471,
+   "end": 23.851,
+   "spk": "N"
+  },
+  {
+   "text": "Not",
+   "start": 24.451,
+   "end": 24.651,
+   "spk": "N"
+  },
+  {
+   "text": "one",
+   "start": 24.651,
+   "end": 24.851,
+   "spk": "N"
+  },
+  {
+   "text": "footprint.",
+   "start": 24.851,
+   "end": 25.432,
+   "spk": "N"
+  },
+  {
+   "text": "Grandpa",
+   "start": 26.431,
+   "end": 26.731,
+   "spk": "N"
+  },
+  {
+   "text": "Abel",
+   "start": 26.731,
+   "end": 27.111,
+   "spk": "N"
+  },
+  {
+   "text": "just",
+   "start": 27.111,
+   "end": 27.231,
+   "spk": "N"
+  },
+  {
+   "text": "shrugged.",
+   "start": 27.231,
+   "end": 27.951,
+   "spk": "N"
+  },
+  {
+   "text": "I",
+   "start": 27.951,
+   "end": 28.031,
+   "spk": "N"
+  },
+  {
+   "text": "didn't",
+   "start": 28.031,
+   "end": 28.231,
+   "spk": "N"
+  },
+  {
+   "text": "steal",
+   "start": 28.231,
+   "end": 28.371,
+   "spk": "N"
+  },
+  {
+   "text": "anything.",
+   "start": 28.371,
+   "end": 28.92,
+   "spk": "N"
+  },
+  {
+   "text": "Then,",
+   "start": 31.834,
+   "end": 32.094,
+   "spk": "N"
+  },
+  {
+   "text": "at",
+   "start": 32.094,
+   "end": 32.154,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 32.154,
+   "end": 32.214,
+   "spk": "N"
+  },
+  {
+   "text": "tower,",
+   "start": 32.214,
+   "end": 32.654,
+   "spk": "N"
+  },
+  {
+   "text": "Nico",
+   "start": 32.654,
+   "end": 32.834,
+   "spk": "N"
+  },
+  {
+   "text": "saw",
+   "start": 32.834,
+   "end": 33.134,
+   "spk": "N"
+  },
+  {
+   "text": "them.",
+   "start": 33.134,
+   "end": 33.433,
+   "spk": "N"
+  },
+  {
+   "text": "Glowing",
+   "start": 34.033,
+   "end": 34.333,
+   "spk": "N"
+  },
+  {
+   "text": "footprints.",
+   "start": 34.333,
+   "end": 34.933,
+   "spk": "N"
+  },
+  {
+   "text": "All",
+   "start": 34.933,
+   "end": 35.093,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 35.093,
+   "end": 35.213,
+   "spk": "N"
+  },
+  {
+   "text": "way",
+   "start": 35.213,
+   "end": 35.313,
+   "spk": "N"
+  },
+  {
+   "text": "up",
+   "start": 35.313,
+   "end": 35.433,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 35.433,
+   "end": 35.513,
+   "spk": "N"
+  },
+  {
+   "text": "stairs.",
+   "start": 35.513,
+   "end": 36.025,
+   "spk": "N"
+  },
+  {
+   "text": "And",
+   "start": 37.424,
+   "end": 37.544,
+   "spk": "N"
+  },
+  {
+   "text": "they",
+   "start": 37.544,
+   "end": 37.644,
+   "spk": "N"
+  },
+  {
+   "text": "fit",
+   "start": 37.644,
+   "end": 37.784,
+   "spk": "N"
+  },
+  {
+   "text": "only",
+   "start": 37.784,
+   "end": 38.004,
+   "spk": "N"
+  },
+  {
+   "text": "ONE",
+   "start": 38.004,
+   "end": 38.244,
+   "spk": "N"
+  },
+  {
+   "text": "pair",
+   "start": 38.244,
+   "end": 38.424,
+   "spk": "N"
+  },
+  {
+   "text": "of",
+   "start": 38.424,
+   "end": 38.504,
+   "spk": "N"
+  },
+  {
+   "text": "shoes.",
+   "start": 38.504,
+   "end": 38.978,
+   "spk": "N"
+  },
+  {
+   "text": "Did",
+   "start": 41.633,
+   "end": 41.773,
+   "spk": "N"
+  },
+  {
+   "text": "you",
+   "start": 41.773,
+   "end": 41.873,
+   "spk": "N"
+  },
+  {
+   "text": "steal",
+   "start": 41.873,
+   "end": 42.093,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 42.093,
+   "end": 42.273,
+   "spk": "N"
+  },
+  {
+   "text": "bell?",
+   "start": 42.273,
+   "end": 42.674,
+   "spk": "N"
+  },
+  {
+   "text": "No.",
+   "start": 43.075,
+   "end": 43.588,
+   "spk": "N"
+  },
+  {
+   "text": "No",
+   "start": 44.588,
+   "end": 44.768,
+   "spk": "N"
+  },
+  {
+   "text": "glow.",
+   "start": 44.768,
+   "end": 45.188,
+   "spk": "N"
+  },
+  {
+   "text": "The",
+   "start": 45.188,
+   "end": 45.248,
+   "spk": "N"
+  },
+  {
+   "text": "truth.",
+   "start": 45.248,
+   "end": 45.704,
+   "spk": "N"
+  },
+  {
+   "text": "His",
+   "start": 46.204,
+   "end": 46.304,
+   "spk": "N"
+  },
+  {
+   "text": "footprints",
+   "start": 46.304,
+   "end": 46.584,
+   "spk": "N"
+  },
+  {
+   "text": "came",
+   "start": 46.584,
+   "end": 46.864,
+   "spk": "N"
+  },
+  {
+   "text": "from",
+   "start": 46.864,
+   "end": 47.024,
+   "spk": "N"
+  },
+  {
+   "text": "another",
+   "start": 47.024,
+   "end": 47.244,
+   "spk": "N"
+  },
+  {
+   "text": "lie.",
+   "start": 47.244,
+   "end": 47.884,
+   "spk": "N"
+  },
+  {
+   "text": "He",
+   "start": 47.884,
+   "end": 47.944,
+   "spk": "N"
+  },
+  {
+   "text": "told",
+   "start": 47.944,
+   "end": 48.104,
+   "spk": "N"
+  },
+  {
+   "text": "Abel",
+   "start": 48.104,
+   "end": 48.364,
+   "spk": "N"
+  },
+  {
+   "text": "nothing",
+   "start": 48.364,
+   "end": 48.564,
+   "spk": "N"
+  },
+  {
+   "text": "would",
+   "start": 48.564,
+   "end": 48.784,
+   "spk": "N"
+  },
+  {
+   "text": "change.",
+   "start": 48.784,
+   "end": 49.664,
+   "spk": "N"
+  },
+  {
+   "text": "The",
+   "start": 49.664,
+   "end": 49.724,
+   "spk": "N"
+  },
+  {
+   "text": "new",
+   "start": 49.724,
+   "end": 49.824,
+   "spk": "N"
+  },
+  {
+   "text": "bell",
+   "start": 49.824,
+   "end": 50.044,
+   "spk": "N"
+  },
+  {
+   "text": "was",
+   "start": 50.044,
+   "end": 50.224,
+   "spk": "N"
+  },
+  {
+   "text": "already",
+   "start": 50.224,
+   "end": 50.504,
+   "spk": "N"
+  },
+  {
+   "text": "here.",
+   "start": 50.504,
+   "end": 50.881,
+   "spk": "N"
+  },
+  {
+   "text": "The",
+   "start": 52.733,
+   "end": 52.853,
+   "spk": "N"
+  },
+  {
+   "text": "sun",
+   "start": 52.853,
+   "end": 53.073,
+   "spk": "N"
+  },
+  {
+   "text": "was",
+   "start": 53.073,
+   "end": 53.213,
+   "spk": "N"
+  },
+  {
+   "text": "going",
+   "start": 53.213,
+   "end": 53.433,
+   "spk": "N"
+  },
+  {
+   "text": "down.",
+   "start": 53.433,
+   "end": 53.97,
+   "spk": "N"
+  },
+  {
+   "text": "Nico",
+   "start": 54.771,
+   "end": 54.991,
+   "spk": "N"
+  },
+  {
+   "text": "stopped",
+   "start": 54.991,
+   "end": 55.331,
+   "spk": "N"
+  },
+  {
+   "text": "looking",
+   "start": 55.331,
+   "end": 55.591,
+   "spk": "N"
+  },
+  {
+   "text": "for",
+   "start": 55.591,
+   "end": 55.771,
+   "spk": "N"
+  },
+  {
+   "text": "footprints\u2026",
+   "start": 55.771,
+   "end": 56.431,
+   "spk": "N"
+  },
+  {
+   "text": "and",
+   "start": 56.431,
+   "end": 56.671,
+   "spk": "N"
+  },
+  {
+   "text": "looked",
+   "start": 56.671,
+   "end": 56.811,
+   "spk": "N"
+  },
+  {
+   "text": "for",
+   "start": 56.811,
+   "end": 56.971,
+   "spk": "N"
+  },
+  {
+   "text": "what",
+   "start": 56.971,
+   "end": 57.091,
+   "spk": "N"
+  },
+  {
+   "text": "nobody",
+   "start": 57.091,
+   "end": 57.311,
+   "spk": "N"
+  },
+  {
+   "text": "else",
+   "start": 57.311,
+   "end": 57.551,
+   "spk": "N"
+  },
+  {
+   "text": "did.",
+   "start": 57.551,
+   "end": 57.954,
+   "spk": "N"
+  },
+  {
+   "text": "Rust.",
+   "start": 58.954,
+   "end": 59.374,
+   "spk": "N"
+  },
+  {
+   "text": "A",
+   "start": 59.374,
+   "end": 59.434,
+   "spk": "N"
+  },
+  {
+   "text": "tiny",
+   "start": 59.434,
+   "end": 59.614,
+   "spk": "N"
+  },
+  {
+   "text": "trail",
+   "start": 59.614,
+   "end": 59.954,
+   "spk": "N"
+  },
+  {
+   "text": "of",
+   "start": 59.954,
+   "end": 60.034,
+   "spk": "N"
+  },
+  {
+   "text": "rust.",
+   "start": 60.034,
+   "end": 60.418,
+   "spk": "N"
+  },
+  {
+   "text": "It",
+   "start": 62.934,
+   "end": 63.074,
+   "spk": "N"
+  },
+  {
+   "text": "ended",
+   "start": 63.074,
+   "end": 63.294,
+   "spk": "N"
+  },
+  {
+   "text": "at",
+   "start": 63.294,
+   "end": 63.454,
+   "spk": "N"
+  },
+  {
+   "text": "Grandpa",
+   "start": 63.454,
+   "end": 63.734,
+   "spk": "N"
+  },
+  {
+   "text": "Abel's",
+   "start": 63.734,
+   "end": 64.194,
+   "spk": "N"
+  },
+  {
+   "text": "shed.",
+   "start": 64.194,
+   "end": 64.533,
+   "spk": "N"
+  },
+  {
+   "text": "I",
+   "start": 65.333,
+   "end": 65.433,
+   "spk": "N"
+  },
+  {
+   "text": "made",
+   "start": 65.433,
+   "end": 65.573,
+   "spk": "N"
+  },
+  {
+   "text": "this",
+   "start": 65.573,
+   "end": 65.773,
+   "spk": "N"
+  },
+  {
+   "text": "bell",
+   "start": 65.773,
+   "end": 65.973,
+   "spk": "N"
+  },
+  {
+   "text": "fifty",
+   "start": 65.973,
+   "end": 66.293,
+   "spk": "N"
+  },
+  {
+   "text": "years",
+   "start": 66.293,
+   "end": 66.533,
+   "spk": "N"
+  },
+  {
+   "text": "ago.",
+   "start": 66.533,
+   "end": 66.962,
+   "spk": "N"
+  },
+  {
+   "text": "You",
+   "start": 67.262,
+   "end": 67.382,
+   "spk": "N"
+  },
+  {
+   "text": "can't",
+   "start": 67.382,
+   "end": 67.602,
+   "spk": "N"
+  },
+  {
+   "text": "steal",
+   "start": 67.602,
+   "end": 67.802,
+   "spk": "N"
+  },
+  {
+   "text": "what's",
+   "start": 67.802,
+   "end": 68.062,
+   "spk": "N"
+  },
+  {
+   "text": "yours.",
+   "start": 68.062,
+   "end": 68.499,
+   "spk": "N"
+  },
+  {
+   "text": "He",
+   "start": 68.999,
+   "end": 69.119,
+   "spk": "N"
+  },
+  {
+   "text": "never",
+   "start": 69.119,
+   "end": 69.279,
+   "spk": "N"
+  },
+  {
+   "text": "said",
+   "start": 69.279,
+   "end": 69.479,
+   "spk": "N"
+  },
+  {
+   "text": "no.",
+   "start": 69.479,
+   "end": 69.999,
+   "spk": "N"
+  },
+  {
+   "text": "He",
+   "start": 69.999,
+   "end": 70.079,
+   "spk": "N"
+  },
+  {
+   "text": "never",
+   "start": 70.079,
+   "end": 70.219,
+   "spk": "N"
+  },
+  {
+   "text": "lied.",
+   "start": 70.219,
+   "end": 70.719,
+   "spk": "N"
+  },
+  {
+   "text": "So",
+   "start": 70.719,
+   "end": 70.799,
+   "spk": "N"
+  },
+  {
+   "text": "there",
+   "start": 70.799,
+   "end": 70.879,
+   "spk": "N"
+  },
+  {
+   "text": "was",
+   "start": 70.879,
+   "end": 70.959,
+   "spk": "N"
+  },
+  {
+   "text": "nothing",
+   "start": 70.959,
+   "end": 71.099,
+   "spk": "N"
+  },
+  {
+   "text": "to",
+   "start": 71.099,
+   "end": 71.359,
+   "spk": "N"
+  },
+  {
+   "text": "see.",
+   "start": 71.359,
+   "end": 71.715,
+   "spk": "N"
+  },
+  {
+   "text": "At",
+   "start": 74.834,
+   "end": 74.954,
+   "spk": "N"
+  },
+  {
+   "text": "sunset,",
+   "start": 74.954,
+   "end": 75.214,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 75.214,
+   "end": 75.494,
+   "spk": "N"
+  },
+  {
+   "text": "mayor",
+   "start": 75.494,
+   "end": 75.654,
+   "spk": "N"
+  },
+  {
+   "text": "held",
+   "start": 75.654,
+   "end": 75.874,
+   "spk": "N"
+  },
+  {
+   "text": "out",
+   "start": 75.874,
+   "end": 75.994,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 75.994,
+   "end": 76.074,
+   "spk": "N"
+  },
+  {
+   "text": "golden",
+   "start": 76.074,
+   "end": 76.254,
+   "spk": "N"
+  },
+  {
+   "text": "badge.",
+   "start": 76.254,
+   "end": 76.994,
+   "spk": "N"
+  },
+  {
+   "text": "Did",
+   "start": 76.994,
+   "end": 77.114,
+   "spk": "N"
+  },
+  {
+   "text": "you",
+   "start": 77.114,
+   "end": 77.214,
+   "spk": "N"
+  },
+  {
+   "text": "find",
+   "start": 77.214,
+   "end": 77.374,
+   "spk": "N"
+  },
+  {
+   "text": "the",
+   "start": 77.374,
+   "end": 77.514,
+   "spk": "N"
+  },
+  {
+   "text": "bell?",
+   "start": 77.514,
+   "end": 77.851,
+   "spk": "N"
+  },
+  {
+   "text": "No.",
+   "start": 80.251,
+   "end": 80.764,
+   "spk": "N"
+  },
+  {
+   "text": "His",
+   "start": 81.664,
+   "end": 81.844,
+   "spk": "N"
+  },
+  {
+   "text": "very",
+   "start": 81.844,
+   "end": 82.144,
+   "spk": "N"
+  },
+  {
+   "text": "first",
+   "start": 82.144,
+   "end": 82.424,
+   "spk": "N"
+  },
+  {
+   "text": "lie.",
+   "start": 82.424,
+   "end": 83.044,
+   "spk": "N"
+  },
+  {
+   "text": "And",
+   "start": 83.044,
+   "end": 83.264,
+   "spk": "N"
+  },
+  {
+   "text": "he",
+   "start": 83.264,
+   "end": 83.324,
+   "spk": "N"
+  },
+  {
+   "text": "didn't",
+   "start": 83.324,
+   "end": 83.544,
+   "spk": "N"
+  },
+  {
+   "text": "regret",
+   "start": 83.544,
+   "end": 83.744,
+   "spk": "N"
+  },
+  {
+   "text": "it.",
+   "start": 83.744,
+   "end": 84.108,
+   "spk": "N"
+  },
+  {
+   "text": "Be",
+   "start": 86.908,
+   "end": 87.048,
+   "spk": "N"
+  },
+  {
+   "text": "honest\u2026",
+   "start": 87.048,
+   "end": 87.628,
+   "spk": "N"
+  },
+  {
+   "text": "would",
+   "start": 87.628,
+   "end": 87.728,
+   "spk": "N"
+  },
+  {
+   "text": "YOU",
+   "start": 87.728,
+   "end": 87.848,
+   "spk": "N"
+  },
+  {
+   "text": "have",
+   "start": 87.848,
+   "end": 87.928,
+   "spk": "N"
+  },
+  {
+   "text": "lied",
+   "start": 87.928,
+   "end": 88.148,
+   "spk": "N"
+  },
+  {
+   "text": "for",
+   "start": 88.148,
+   "end": 88.308,
+   "spk": "N"
+  },
+  {
+   "text": "Grandpa",
+   "start": 88.308,
+   "end": 88.608,
+   "spk": "N"
+  },
+  {
+   "text": "Abel?",
+   "start": 88.608,
+   "end": 89.111,
+   "spk": "N"
+  }
+ ],
+ "vo": {
+  "hook": {
+   "file": "audio/hook.wav",
+   "start": 0.15,
+   "dur": 2.293,
+   "spk": "N",
+   "scene": 1,
+   "text": "In this town, EVERY lie leaves a glowing footprint."
+  },
+  "teeth": {
+   "file": "audio/teeth.wav",
+   "start": 2.743,
+   "dur": 1.026,
+   "spk": "N",
+   "scene": 1,
+   "text": "I brushed my teeth."
+  },
+  "nobody": {
+   "file": "audio/nobody.wav",
+   "start": 4.769,
+   "dur": 2.836,
+   "spk": "N",
+   "scene": 1,
+   "text": "So nobody lies. Until the morning the town bell was GONE."
+  },
+  "ritual": {
+   "file": "audio/ritual.wav",
+   "start": 8.606,
+   "dur": 2.625,
+   "spk": "N",
+   "scene": 2,
+   "text": "Every sunset, Nico rang that bell with Grandpa Abel."
+  },
+  "promise": {
+   "file": "audio/promise.wav",
+   "start": 11.631,
+   "dur": 3.832,
+   "spk": "N",
+   "scene": 2,
+   "text": "Now the mayor made a promise. Find the thief by sunset, and win the golden badge."
+  },
+  "electric": {
+   "file": "audio/electric.wav",
+   "start": 15.863,
+   "dur": 2.67,
+   "spk": "N",
+   "scene": 2,
+   "text": "If not, a new electric bell. And no more Abel."
+  },
+  "asked": {
+   "file": "audio/asked.wav",
+   "start": 19.733,
+   "dur": 2.957,
+   "spk": "N",
+   "scene": 3,
+   "text": "Nico asked everyone the same question. Did you take the bell?"
+  },
+  "no": {
+   "file": "audio/no.wav",
+   "start": 22.991,
+   "dur": 0.86,
+   "spk": "N",
+   "scene": 3,
+   "text": "No. No. No."
+  },
+  "notone": {
+   "file": "audio/notone.wav",
+   "start": 24.451,
+   "dur": 0.981,
+   "spk": "N",
+   "scene": 3,
+   "text": "Not one footprint."
+  },
+  "shrug": {
+   "file": "audio/shrug.wav",
+   "start": 26.431,
+   "dur": 2.489,
+   "spk": "N",
+   "scene": 3,
+   "text": "Grandpa Abel just shrugged. I didn't steal anything."
+  },
+  "tower": {
+   "file": "audio/tower.wav",
+   "start": 31.834,
+   "dur": 1.599,
+   "spk": "N",
+   "scene": 4,
+   "text": "Then, at the tower, Nico saw them."
+  },
+  "trail": {
+   "file": "audio/trail.wav",
+   "start": 34.033,
+   "dur": 1.992,
+   "spk": "N",
+   "scene": 4,
+   "text": "Glowing footprints. All the way up the stairs."
+  },
+  "mayor": {
+   "file": "audio/mayor.wav",
+   "start": 37.424,
+   "dur": 1.554,
+   "spk": "N",
+   "scene": 4,
+   "text": "And they fit only ONE pair of shoes."
+  },
+  "didyou": {
+   "file": "audio/didyou.wav",
+   "start": 41.633,
+   "dur": 1.041,
+   "spk": "N",
+   "scene": 5,
+   "text": "Did you steal the bell?"
+  },
+  "mayorno": {
+   "file": "audio/mayorno.wav",
+   "start": 43.075,
+   "dur": 0.513,
+   "spk": "N",
+   "scene": 5,
+   "text": "No."
+  },
+  "noglow": {
+   "file": "audio/noglow.wav",
+   "start": 44.588,
+   "dur": 1.116,
+   "spk": "N",
+   "scene": 5,
+   "text": "No glow. The truth."
+  },
+  "other": {
+   "file": "audio/other.wav",
+   "start": 46.204,
+   "dur": 4.677,
+   "spk": "N",
+   "scene": 5,
+   "text": "His footprints came from another lie. He told Abel nothing would change. The new bell was already here."
+  },
+  "sun": {
+   "file": "audio/sun.wav",
+   "start": 52.733,
+   "dur": 1.237,
+   "spk": "N",
+   "scene": 6,
+   "text": "The sun was going down."
+  },
+  "stop": {
+   "file": "audio/stop.wav",
+   "start": 54.771,
+   "dur": 3.183,
+   "spk": "N",
+   "scene": 6,
+   "text": "Nico stopped looking for footprints... and looked for what nobody else did."
+  },
+  "rust": {
+   "file": "audio/rust.wav",
+   "start": 58.954,
+   "dur": 1.464,
+   "spk": "N",
+   "scene": 6,
+   "text": "Rust. A tiny trail of rust."
+  },
+  "shed": {
+   "file": "audio/shed.wav",
+   "start": 62.934,
+   "dur": 1.599,
+   "spk": "N",
+   "scene": 7,
+   "text": "It ended at Grandpa Abel's shed."
+  },
+  "made": {
+   "file": "audio/made.wav",
+   "start": 65.333,
+   "dur": 1.629,
+   "spk": "N",
+   "scene": 7,
+   "text": "I made this bell fifty years ago."
+  },
+  "yours": {
+   "file": "audio/yours.wav",
+   "start": 67.262,
+   "dur": 1.237,
+   "spk": "N",
+   "scene": 7,
+   "text": "You can't steal what's yours."
+  },
+  "never": {
+   "file": "audio/never.wav",
+   "start": 68.999,
+   "dur": 2.716,
+   "spk": "N",
+   "scene": 7,
+   "text": "He never said no. He never lied. So there was nothing to see."
+  },
+  "badge": {
+   "file": "audio/badge.wav",
+   "start": 74.834,
+   "dur": 3.017,
+   "spk": "N",
+   "scene": 8,
+   "text": "At sunset, the mayor held out the golden badge. Did you find the bell?"
+  },
+  "nicono": {
+   "file": "audio/nicono.wav",
+   "start": 80.251,
+   "dur": 0.513,
+   "spk": "N",
+   "scene": 8,
+   "text": "No."
+  },
+  "first": {
+   "file": "audio/first.wav",
+   "start": 81.664,
+   "dur": 2.444,
+   "spk": "N",
+   "scene": 8,
+   "text": "His very first lie. And he didn't regret it."
+  },
+  "q": {
+   "file": "audio/q.wav",
+   "start": 86.908,
+   "dur": 2.203,
+   "spk": "N",
+   "scene": 9,
+   "text": "Be honest... would YOU have lied for Grandpa Abel?"
+  }
+ },
+ "duration": 93.508
+}

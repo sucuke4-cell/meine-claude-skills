@@ -380,3 +380,8 @@
 - Erzähler am_adam (+6 Halbtöne), eigene Orchester-Musik, earshot-SFX. 89 s, −14.2 LUFS. mp4 nur im Chat.
 - Graustufen über ein div um das Canvas (CSS saturate), weil cut_kit canvas.style.filter benutzt.
 - Lehren: label() kürzt den Text jetzt auf die Breite (fillText maxWidth), sonst war das Ladenschild abgeschnitten; lookAt drehte Opas Kopf weg von Mia → in Nahaufnahmen den Körper zur Zielperson drehen statt lookAt; Etikett-Insert so framen, dass die Untertitel (y ≈ 1150) nicht über dem Etikett liegen.
+
+## 2026-12-17 lies1 "In This Town, Every Lie Leaves a Glowing Footprint…" fertig
+- Neue Kategorie Krimi/Rätsel, kein Humor: Ashbrook, jede Lüge hinterlässt eine leuchtende Fußspur. Die Glocke ist weg, keiner leuchtet. Falsche Spur: Bürgermeister Pells Spur (andere Lüge, ELECTRO-BELL 3000). 3 Hinweise: Abels Antwort, verbundene Hände, Rost. Abel hat seine eigene Glocke geholt; Nico sagt „No.“ → seine erste Fußspur.
+- 93.5 s, −14.4 LUFS, am_adam +6, Orchester-Musik, earshot-SFX. mp4 nur im Chat.
+- Lehren: Fußspur-Textur als zusammenhängende Sohle mit Profil (zwei Ellipsen wirkten wie Kleckse); Inserts (Abzeichen, Poster) → Leute, die davor stehen, im Shot ausblenden; Endkarte deckt den unteren Bildteil (≈ y 1150–1350) ab → wichtiges Bild am Ende darüber platzieren. build.sh nie zweimal starten: `( … &)` + `nohup setsid` lieferte "Done", der Build lief aber weiter → zwei Builds parallel.
