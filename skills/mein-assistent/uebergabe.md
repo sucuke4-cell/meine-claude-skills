@@ -403,3 +403,9 @@
 - Neu: shared/armor_kit.js (shadowArmor mit leuchtenden Rissen + eigenem Emblem, powerAura, gate, shadowSoldier, spikyHair), Skill skills/power-rise, Testszene episodes/_powertest (inkl. SYSTEM-Fenster #sys).
 - Gewählt vorher: Strahlen-Aura + blaue Gruselaugen = Standard. Fix: Code hinter // in glowEyes (code_guard fand es).
 - Warte auf Feedback zu Rüstung/Effekten + Wahl der Idee.
+
+## 2026-12-17 — level0 „Level ZERO“: Karte + Szenen-Vorschauen (ohne Humor)
+- episodes/level0: 4 Orte (Stadt Graymarsh, Jägerhalle, Waschsalon, Dungeon) als Kameraflüge (0–20 s) + 6 Story-Szenen in beats.js (ab 20 s): LV-0-Kugel, Portal aus Maschine 9, Dungeon mit Rotem Ritter, Rüstung wächst, 12-s-Kampf, Weg raus.
+- Nutzer-Wahl: Käfig = Runen-Kugel (shadowCage style 'runes'); Gegner = ROTER RITTER statt Tier (armor_kit.redKnight), epischer Kampf; Portal v3 (Tunnel-Shader mit Details, Lia bleibt sichtbar im Portal) = „viel besser“.
+- Bugs gefixt: Boden-Flackern = Unterseite der Raum-Box lag auf dem Boden (z-fighting) → material[3] unsichtbar; Rowan ohne Haare beim Verwandeln = geteilte Materialien beim Clipping → alle klonen; Spiegel-Boden im Dungeon → Steinplatten; render.mjs macht jetzt einen Aufwärm-Frame.
+- Offen: Feedback zum Kampf/Ritter, dann echtes Video (STORY.json, Stimme am_adam +6, earshot-SFX, Musik, Kampf heller).
