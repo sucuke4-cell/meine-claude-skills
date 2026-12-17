@@ -4,13 +4,14 @@ const TL = await (await fetch('./timeline.json')).json();
 import * as THREE from 'three';
 import { v3, canvasTex } from '../../shared/world_kit.js';
 import { makeAnimeAvatar } from '../../shared/avatars_anime.js';
-import { setBlockFace, poseBlock } from '../../shared/avatars_block.js';
+import { setBlockFace, poseBlock, walkBlock } from '../../shared/avatars_block.js';
 import { setupStage, storyTools } from '../../shared/story_kit.js';
 import { addLens } from '../../shared/lens_kit.js';
 import { buildWorld, glowEyes, rocks, embers, fogCards } from '../../shared/realism_kit.js';
 import { timberHouse, lantern, TEX } from '../../shared/prop_kit.js';
 import { banner, chandelier } from '../../shared/room_kit.js';
-import { gate } from '../../shared/armor_kit.js';
+import { gate, shadowCage, shadowArmor, powerAura } from '../../shared/armor_kit.js';
+import { beast } from '../../shared/creature_kit.js';
 const stage = await setupStage(TL, { mood: 'night' }); const { scene, camera } = stage;
 const T = storyTools(stage, TL, {}); const lens = addLens(stage, {});
 const M = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.8, ...o });
@@ -120,11 +121,8 @@ const dun = new THREE.Group(); dun.name = 'DUNGEON'; W_DUN.group.add(dun);
   for (let i = 0; i < 10; i++) { const s = i % 2 ? 1 : -1, z = 4 - Math.floor(i / 2) * 7, h = 6 + (i * 37 % 7); const p = new THREE.Mesh(new THREE.CylinderGeometry(0.8, 1.0, h, 10), stm); p.position.set(s * (6 + (i % 3)), h / 2, z); p.rotation.z = s * (i % 3 === 1 ? 0.12 : 0); p.castShadow = true; dun.add(p);
     const cap = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.5, 2.4), stm); cap.position.set(p.position.x, h, z); dun.add(cap); }
   dun.add(rocks({ count: 40, area: [-20, 20, -40, 10], color: 0x2a2434, top: 0x4a3e5a, keepClear: [[0, 0, 5], [0, -12, 6]], min: 0.3, max: 1.6 }));
-  // shadow cage holding Lia
-  const cage = new THREE.Group(); cage.position.set(0, 0, -12); cage.name = 'cage'; dun.add(cage);
-  const cm = new THREE.MeshStandardMaterial({ color: 0x08060e, emissive: 0x6a2aff, emissiveIntensity: 0.5, roughness: 0.6 });
-  for (let i = 0; i < 10; i++) { const a = i / 10 * Math.PI * 2; const bar = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.09, 2.6, 6), cm); bar.position.set(Math.cos(a) * 0.9, 1.2, Math.sin(a) * 0.9); bar.rotation.set(Math.sin(a) * 0.25, 0, -Math.cos(a) * 0.25); cage.add(bar); }
-  const cl = new THREE.PointLight(0x9a6aff, 6, 5, 1.5); cl.position.set(0, 1.5, 1); cage.add(cl); }
+}
+const cage = shadowCage({ style: 'runes' }); cage.position.set(0, 0, -12); cage.name = 'cage'; dun.add(cage);   /* user pick 2026-12-17: rune orb */
 const beastEyes = glowEyes({ size: 6 }); beastEyes.position.set(0, 13, -40); dun.add(beastEyes);
 const dunLight = new THREE.DirectionalLight(0xb07aff, 3); dunLight.position.set(600, 6, -20); dunLight.target.position.set(600, 0, 0); scene.add(dunLight); scene.add(dunLight.target);
 
@@ -145,13 +143,15 @@ function placeCast(s, t) { [rowan, lia, darius, ...crowd].forEach(a => { a.visib
     rowan.visible = true; rowan.position.set(300 - 3.6, 0, 4); rowan.rotation.y = 0.6; poseBlock(rowan, { armLx: -0.7, armRx: -0.6, armLz: 0.2, armRz: -0.2, headX: 0.2 }); setBlockFace(rowan, 'sad'); mop.visible = true; mop.position.set(300 - 3.2, 0, 4.5); mop.rotation.set(0.25, 0, -0.1); }
   if (s === 'lau') { lia.visible = true; lia.position.set(-300 - 2.8, 0, 2.35); lia.rotation.y = Math.PI; poseBlock(lia, { armLx: -1.1, armRx: -1.2 }); setBlockFace(lia, 'focus');
     rowan.visible = true; rowan.position.set(-300 - 1.3, 0, -1.7); rowan.rotation.y = 0.5; setBlockFace(rowan, 'smile'); }
-  if (s === 'dun') { lia.visible = true; lia.position.set(600, 0, -12); setBlockFace(lia, 'cry'); rowan.visible = true; rowan.position.set(600 + 0.5, 0, 0); rowan.rotation.y = Math.PI; setBlockFace(rowan, 'scared'); } }
-window.renderAt = function (t) { T.begin(t); const i = Math.min(FLY.length - 1, Math.floor(t / 5)), F = FLY[i], u = ease((t - i * 5) / 5);
+  if (s === 'dun') { lia.visible = true; lia.position.set(600, 0.62, -12); setBlockFace(lia, 'cry'); rowan.visible = true; rowan.position.set(600 + 0.5, 0, 0); rowan.rotation.y = Math.PI; setBlockFace(rowan, 'scared'); } }
+function flyAt(t) { const i = Math.min(FLY.length - 1, Math.floor(t / 5)), F = FLY[i], u = ease((t - i * 5) / 5);
   showSet(F.set); placeCast(F.set, t);
   const C = { cam: P(F.cam[0], F.cam[1], u), look: P(F.look[0], F.look[1], u), fov: F.fov, raw: true };
   camera.position.copy(C.cam); camera.lookAt(C.look); camera.updateMatrixWorld();
-  if (F.set === 'town') W_TOWN.update(t, camera); if (F.set === 'dun') { W_DUN.update(t, camera); beastEyes.userData.update(t); } gate9.userData.update(t);
+  if (F.set === 'town') W_TOWN.update(t, camera); if (F.set === 'dun') { W_DUN.update(t, camera); beastEyes.userData.update(t); cage.userData.update(t); } gate9.userData.update(t);
   lens.set({ t });
   const mood = F.set === 'town' || F.set === 'lau' ? 'night' : F.set === 'dun' ? 'void' : 'bright';
   return T.finish(t, C, { mood, night: F.set === 'town', inside: F.set === 'hall' || F.set === 'lau', camFill: F.set === 'dun' ? 9 : undefined }); };
-window.__scene = scene; window.DURATION = 20; window.READY = true;
+const BEATS_AT = 20; await import('./beats.js').then(m => m.setupBeats({ THREE, scene, camera, stage, T, lens, rowan, lia, darius, crowd, mop, hall, lau, gate9, dun, cage, beastEyes, W_TOWN, W_DUN, showSet, placeCast, poseBlock, setBlockFace, walkBlock, makeAnimeAvatar, shadowArmor, powerAura, gate, beast, glowEyes }));
+window.renderAt = function (t) { if (t < BEATS_AT) { T.begin(t); return flyAt(t); } return window.beatAt(t - BEATS_AT, t); };
+window.__scene = scene; window.DURATION = BEATS_AT + 36; window.READY = true;
