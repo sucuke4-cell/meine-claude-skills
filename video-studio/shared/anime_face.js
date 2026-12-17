@@ -133,7 +133,7 @@ export function drawAnimeFace(g, w, h, skin, exprIn, talk, blink, o = {}) {
   if (age > 0.4) { g.strokeStyle = rgba(sh(skin, 0.6), 0.4); g.lineWidth = 2.5; g.beginPath(); g.moveTo(226, MY + 26); g.quadraticCurveTo(256, MY + 34, 286, MY + 26); g.stroke(); }
   // glowing eyes: soft bloom-like halo drawn on the decal (bloom pass adds the rest)
   // glowStyle: 'soft' (old faint halo) | 'halo' (strong glow + light rays) | 'ring' (dark iris with a burning ring) | 'sparks' (halo; 3D sparks come from realism_kit.eyeSparks)
-  if (o.glow && open > 0.12) { const st = o.glowStyle ?? 'soft';
+  if (o.glow && open > 0.12) { const st = o.glowStyle ?? 'halo';   // user pick 2026-12-17: the ray aura
     if (st === 'soft' || st === 'sparks') { for (const cx of [L, R]) { const gg = g.createRadialGradient(cx, EY + 4, 10, cx, EY + 4, 90); gg.addColorStop(0, rgba(o.glow, st === 'sparks' ? 0.5 : 0.35)); gg.addColorStop(1, rgba(o.glow, 0)); g.fillStyle = gg; g.fillRect(cx - 90, EY - 86, 180, 180); } }
     if (st === 'halo') { g.save(); g.globalCompositeOperation = 'lighter';
       for (const cx of [L, R]) { const gg = g.createRadialGradient(cx, EY + 4, 30, cx, EY + 4, 110); gg.addColorStop(0, rgba(o.glow, 0.45)); gg.addColorStop(0.5, rgba(o.glow, 0.15)); gg.addColorStop(1, rgba(o.glow, 0)); g.fillStyle = gg; g.fillRect(cx - 110, EY - 106, 220, 220);

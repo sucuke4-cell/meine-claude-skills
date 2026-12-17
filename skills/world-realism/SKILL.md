@@ -56,5 +56,6 @@ Worn/dirty clothes (`makeAnimeAvatar` `wear` 0.5–0.8) ONLY for dark anime mons
 Write the chosen style next to each character in STORY.json before building.
 
 ## 7. Eyes (test scene `episodes/_eyetest`)
+- **User picks (2026-12-17): ray aura (`halo`, now the default glowStyle) for characters, scary BLUE monster eyes (now the default of `glowEyes`).**
 - Character glow: `face: { glow: 0x4a9aff, glowStyle: 'halo' | 'ring' | 'sparks' | 'soft' }` (anime_face.js). 'sparks' also needs `eyeSparks(av)` from realism_kit added to the scene + `.userData.update(t)` each frame.
 - Monster eyes: `glowEyes({ scary: true, size: 7, color, hot })`: slanted, bloodshot, slit pupils, a soft darkness behind them that hides the stars, slow narrowing and twitching pupils. Put them high (y ≥ 15 at 70 m) so the hero's head never covers them.

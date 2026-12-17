@@ -220,7 +220,7 @@ export async function buildWorld(scene, name, o = {}) {
 }
 
 // ---------- GLOW EYES: a pair of huge almond eyes in the dark (monster / void) ----------
-export function glowEyes(o = {}) { if (o.scary) return scaryEyes(o); const c = document.createElement('canvas'); c.width = 256; c.height = 128; const x = c.getContext('2d');
+export function glowEyes(o = {}) { if (o.scary !== false) return scaryEyes({ color: '#3a7aff', hot: '#e8f4ff', ...o });   // user pick 2026-12-17: scary BLUE eyes by default; scary:false = the old simple eyes const c = document.createElement('canvas'); c.width = 256; c.height = 128; const x = c.getContext('2d');
   const col = o.color ?? '#7ab0ff', gr = x.createRadialGradient(128, 64, 4, 128, 64, 120); gr.addColorStop(0, col); gr.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = gr; x.globalAlpha = 0.55; x.fillRect(0, 0, 256, 128);
   x.globalAlpha = 1; x.beginPath(); x.moveTo(40, 66); x.quadraticCurveTo(128, 18, 216, 60); x.quadraticCurveTo(128, 100, 40, 66); x.fillStyle = '#e8f2ff'; x.shadowColor = col; x.shadowBlur = 30; x.fill();
   x.shadowBlur = 0; x.fillStyle = o.pupil ?? '#0a1830'; x.beginPath(); x.ellipse(128, 60, 7, 22, 0, 0, 7); x.fill();
