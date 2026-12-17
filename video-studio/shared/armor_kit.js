@@ -43,19 +43,28 @@ export function shadowArmor(av, o = {}) {
   add(P.body, rbox(2.12, 0.18, 1.12, 0.04), dark, 0, 0.06, 0);
   add(P.body, rbox(1.5, 0.42, 1.1, 0.1), dark, 0, 2.18, -0.02, -0.12);   // collar
   for (const s of [-1, 1]) add(P.body, new THREE.ConeGeometry(0.16, 0.7, 5), dark, s * 0.62, 2.4, -0.25, -0.5, 0, s * -0.35);
-  // clawed gauntlet: back-of-hand plate + 4 curled 3-joint fingers + thumb, black plates, glowing violet tips
-  const tipM = new THREE.MeshStandardMaterial({ color: 0x1a0a2a, metalness: 0.6, roughness: 0.3, emissive: glow, emissiveIntensity: 3.6 });
-  const knuckM = plate(31, 0.5);
-  function clawHand(par, yEnd, side) { const hand = new THREE.Group(); hand.position.set(0, yEnd, 0.05); par.add(hand);
-    add(hand, rbox(1.0, 0.36, 0.98, 0.08), knuckM, 0, -0.1, 0);
-    for (let k = 0; k < 4; k++) { const x = -0.33 + k * 0.22; let f = new THREE.Group(); f.position.set(x, -0.26, 0.28); f.rotation.set(0.35, 0, (x) * -0.25); hand.add(f);
-      const lens = [0.36, 0.3, 0.24], ws = [0.16, 0.14, 0.12];
-      for (let j = 0; j < 3; j++) { add(f, rbox(ws[j], lens[j], ws[j] * 1.05, 0.03), j === 1 ? knuckM : dark, 0, -lens[j] / 2, 0); const nf = new THREE.Group(); nf.position.y = -lens[j]; nf.rotation.x = 0.5; f.add(nf); f = nf; }
-      add(f, new THREE.ConeGeometry(0.065, 0.4, 5), tipM, 0, -0.18, 0.01, Math.PI, 0, 0); }
-    let th = new THREE.Group(); th.position.set(-side * 0.48, -0.15, 0.2); th.rotation.set(0.2, 0, side * 0.7); hand.add(th);
-    add(th, rbox(0.15, 0.26, 0.16, 0.03), dark, 0, -0.13, 0); const t2 = new THREE.Group(); t2.position.y = -0.26; t2.rotation.x = 0.4; th.add(t2);
-    add(t2, rbox(0.13, 0.2, 0.14, 0.03), dark, 0, -0.1, 0); add(t2, new THREE.ConeGeometry(0.05, 0.2, 5), tipM, 0, -0.28, 0.01, Math.PI, 0, 0);
-    for (const x of [-0.33, -0.11, 0.11, 0.33]) add(hand, new THREE.ConeGeometry(0.05, 0.16, 4), dark, x, 0.06, 0.48, -1.2, 0, 0);   // knuckle spikes
+  // clawed gauntlet, built like a real hand: the arm hangs down, so the knuckle row runs FRONT-TO-BACK (z) and the fingers curl INWARD toward the thigh.
+  //   palm block (narrower than the arm) → 4 fingers of different length (middle longest), each 3 round segments with joint balls and a plate on the back → glowing claw tips; thumb on the front.
+  const tipM = new THREE.MeshStandardMaterial({ color: 0x1a0a2a, metalness: 0.6, roughness: 0.3, emissive: glow, emissiveIntensity: 1.8 });
+  const segM = new THREE.MeshStandardMaterial({ color: 0x2e2a3c, metalness: 0.6, roughness: 0.32 });
+  const knuckM = plate(31, 0.6);
+  const FING = [[0.2, [0.23, 0.17, 0.14]], [0.07, [0.26, 0.19, 0.15]], [-0.07, [0.24, 0.18, 0.14]], [-0.2, [0.19, 0.14, 0.12]]];   // [z offset, segment lengths] index → little
+  function clawHand(par, yEnd, side) { const inward = -side, hand = new THREE.Group(); hand.position.set(inward * 0.08, yEnd, 0); hand.scale.setScalar(1.25); par.add(hand);
+    add(par, rbox(1.02, 0.14, 1.02, 0.05), dark, 0, yEnd + 0.02, 0); hand.userData.fingers = [];   /* cuff cap above hides the skin-coloured end of the block arm */
+    add(hand, rbox(0.34, 0.5, 0.64, 0.1), knuckM, 0, -0.22, 0);                                     // palm / back of hand
+    add(hand, rbox(0.06, 0.4, 0.56, 0.03), dark, -inward * 0.19, -0.2, 0);                           // back plate
+    FING.forEach(([z, L], k) => { let f = new THREE.Group(); f.position.set(inward * 0.02, -0.46, z); f.rotation.set((k - 1.5) * -0.06, 0, -inward * -0.18); hand.add(f); hand.userData.fingers.push(f);
+      add(f, new THREE.SphereGeometry(0.075, 12, 8), segM, 0, 0, 0);                                  // knuckle
+      L.forEach((len, j) => { const r = 0.068 - j * 0.008;
+        add(f, new THREE.CylinderGeometry(r * 0.9, r, len, 10), segM, 0, -len / 2, 0);
+        add(f, rbox(0.025, len * 0.75, r * 1.2, 0.01), j === 0 ? knuckM : dark, -inward * r * 0.95, -len / 2, 0);   // armour plate on the back of the finger
+        const nf = new THREE.Group(); nf.position.y = -len; nf.rotation.z = inward * (0.32 + j * 0.08) * -1; f.add(nf); f = nf;   // curl toward the palm
+        if (j < 2) add(f, new THREE.SphereGeometry(r * 0.95, 10, 8), segM, 0, 0, 0); });
+      add(f, new THREE.ConeGeometry(0.038, 0.22, 6), tipM, inward * 0.01, -0.09, 0, 0, 0, Math.PI + inward * -0.35); });   // claw
+    let th = new THREE.Group(); th.position.set(inward * 0.12, -0.2, 0.3); th.rotation.set(0.75, 0, inward * -0.35); hand.add(th);
+    add(th, new THREE.SphereGeometry(0.08, 12, 8), segM, 0, 0, 0); add(th, new THREE.CylinderGeometry(0.065, 0.075, 0.2, 10), segM, 0, -0.1, 0);
+    const t2 = new THREE.Group(); t2.position.y = -0.2; t2.rotation.x = 0.35; th.add(t2); add(t2, new THREE.CylinderGeometry(0.055, 0.065, 0.16, 10), segM, 0, -0.08, 0);
+    add(t2, rbox(0.03, 0.13, 0.11, 0.01), dark, -inward * 0.06, -0.08, 0); add(t2, new THREE.ConeGeometry(0.045, 0.17, 6), tipM, 0, -0.22, 0, Math.PI, 0, 0);
     return hand; }
   // pauldrons with three curved spikes, forearm plates, clawed hands
   for (const [side, arm] of [[-1, P.armL], [1, P.armR]]) {

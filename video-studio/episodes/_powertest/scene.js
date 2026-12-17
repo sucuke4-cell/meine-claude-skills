@@ -27,10 +27,10 @@ const sys = document.getElementById('sys');
 const SH = [['full', [0.6, 0.7, 4.2], [0, 1.5, 0], 44], ['face', null, null, 34], ['back', [0.5, 1.4, 2.9], [0, 1.6, -10], 48],
   ['gate', [1.6, 1.0, 5.2], [0, 2.4, -8], 50], ['system', [0.5, 1.2, 3.4], [0, 1.3, 0], 44], ['armyRise', [0.4, 1.0, 6.4], [0, 1.4, -4], 54], ['army', [0.3, 0.45, 5.6], [0, 1.9, -4], 56], ['hand', null, null, 30]];
 window.renderAt = function (t) { T.begin(t); const i = window.COVER ? 0 : Math.min(SH.length - 1, Math.floor(t)); let [name, c, l, fov] = SH[i]; if (window.COVER) { const a = t * 0.25; c = [Math.sin(a) * 4.3, 0.75, Math.cos(a) * 4.3]; } scene.fog = W.fog;
-  hero.position.set(0, 0, 0); hero.rotation.y = name === 'back' || name === 'gate' ? Math.PI : 0.12; poseBlock(hero, { armLx: 0.05, armRx: -0.25, armLz: -0.18, armRz: 0.35, elbowRx: -0.6, headX: name === 'face' ? 0.05 : 0.08 });
+  hero.position.set(0, 0, 0); hero.rotation.y = name === 'back' || name === 'gate' ? Math.PI : 0.12; poseBlock(hero, name === 'hand' ? { armLx: 0.05, armLz: -0.18, armRx: -1.35, armRz: -0.25, headX: 0.15 } : { armLx: 0.05, armRx: -0.25, armLz: -0.18, armRz: 0.35, elbowRx: -0.6, headX: name === 'face' ? 0.05 : 0.08 });
   setBlockFace(hero, 'focus'); portal.visible = name === 'gate'; aura.visible = true;
   army.forEach((s, k) => { if (name === 'armyRise') s.userData.riseAt(t, 5.0 + k * 0.04, 0, 0.9); else if (name === 'army') { s.visible = true; s.position.y = 0; } else s.visible = false; });
-  if (name === 'hand') { const h = new THREE.Vector3(); hero.updateMatrixWorld(true); hero.userData.P.armR.localToWorld(h.set(0, -2.1, 0.2)); c = h.clone().add(v3(0.7, 0.25, 1.7)); l = h.clone().add(v3(0, 0.1, 0)); }
+  if (name === 'hand') { const h = new THREE.Vector3(); hero.updateMatrixWorld(true); hero.userData.P.armR.localToWorld(h.set(0, -2.2, 0)); c = h.clone().add(v3(0.55, 0.25, 1.15)); l = h.clone().add(v3(-0.05, 0, 0)); }
   if (name === 'face') { const h = new THREE.Vector3(); hero.updateMatrixWorld(true); hero.userData.P.head.getWorldPosition(h); c = h.clone().add(v3(0.3, -0.05, 1.3)); l = h.clone(); }
   const C = { cam: Array.isArray(c) ? v3(...c) : c, look: Array.isArray(l) ? v3(...l) : l, fov, raw: true };
   camera.position.copy(C.cam); camera.lookAt(C.look); camera.updateMatrixWorld(); W.update(t, camera); aura.userData.update(t); portal.userData.update(t); hero.userData.armorUpdate(t);
