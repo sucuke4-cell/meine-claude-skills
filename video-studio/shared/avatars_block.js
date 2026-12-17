@@ -96,7 +96,7 @@ function legTex(o) { return tex(128, 256, (g, w, h) => { fabric(g, w, h, o.pants
 const faceCache = new Map();
 function faceTex(skin, exprIn, o) {
   const [expr, talk] = exprIn.split('~'); const blink = talk === 'b';
-  const key = [skin, exprIn, o.beard, o.mustache, o.brows, o.lashes, o.freckles, o.blush, o.anime, o.iris, o.age, o.tears, o.glow, o.stubble].join('|'); if (faceCache.has(key)) return faceCache.get(key);
+  const key = [skin, exprIn, o.beard, o.mustache, o.brows, o.lashes, o.freckles, o.blush, o.anime, o.iris, o.age, o.tears, o.glow, o.glowStyle, o.stubble].join('|'); if (faceCache.has(key)) return faceCache.get(key);
   if (o.anime) { const ta = tex(512, 512, (g, w, h) => drawAnimeFace(g, w, h, skin, expr, talk, blink, o)); faceCache.set(key, ta); return ta; }   // anime faces (anime_face.js, 2026-12-17)
   const t = tex(256, 256, (g, w, h) => {
     g.fillStyle = hex(skin); g.fillRect(0, 0, w, h); g.fillStyle = 'rgba(0,0,0,0.05)'; g.fillRect(0, h * 0.86, w, h * 0.14);

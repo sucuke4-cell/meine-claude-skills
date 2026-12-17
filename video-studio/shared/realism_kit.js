@@ -220,10 +220,44 @@ export async function buildWorld(scene, name, o = {}) {
 }
 
 // ---------- GLOW EYES: a pair of huge almond eyes in the dark (monster / void) ----------
-export function glowEyes(o = {}) { const c = document.createElement('canvas'); c.width = 256; c.height = 128; const x = c.getContext('2d');
+export function glowEyes(o = {}) { if (o.scary) return scaryEyes(o); const c = document.createElement('canvas'); c.width = 256; c.height = 128; const x = c.getContext('2d');
   const col = o.color ?? '#7ab0ff', gr = x.createRadialGradient(128, 64, 4, 128, 64, 120); gr.addColorStop(0, col); gr.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = gr; x.globalAlpha = 0.55; x.fillRect(0, 0, 256, 128);
   x.globalAlpha = 1; x.beginPath(); x.moveTo(40, 66); x.quadraticCurveTo(128, 18, 216, 60); x.quadraticCurveTo(128, 100, 40, 66); x.fillStyle = '#e8f2ff'; x.shadowColor = col; x.shadowBlur = 30; x.fill();
   x.shadowBlur = 0; x.fillStyle = o.pupil ?? '#0a1830'; x.beginPath(); x.ellipse(128, 60, 7, 22, 0, 0, 7); x.fill();
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; const g = new THREE.Group(); g.name = 'glowEyes'; const S = o.size ?? 6;
   for (const s of [-1, 1]) { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, blending: THREE.AdditiveBlending, depthWrite: false, fog: false, transparent: true })); sp.scale.set(S * 2, S, 1); sp.position.x = s * S * 1.25; g.add(sp); }
   g.userData.update = tt => { const bl = (tt % (o.blinkEvery ?? 4.3)) < 0.14 ? 0.08 : 1; g.children.forEach(sp => sp.scale.y = S * bl); }; return g; }
+
+// ---------- EYE SPARKS: small glowing sparks rising from a character's eyes (glowStyle 'sparks') ----------
+// eyeSparks(av, { color }) → add to the SCENE; call .userData.update(t) after the avatar is posed (reads the head's world matrix)
+export function eyeSparks(av, o = {}) { const N = o.count ?? 40, r = rng(o.seed ?? 77), g = new THREE.Group(); g.name = 'eyeSparks';
+  const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'); const gr = x.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, '#ffffff'); gr.addColorStop(0.3, o.css ?? '#7ab8ff'); gr.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = gr; x.fillRect(0, 0, 64, 64);
+  const tex = new THREE.CanvasTexture(c); const ps = [];
+  for (let i = 0; i < N; i++) { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, fog: false })); sp.userData = { side: i % 2 ? 1 : -1, ph: r(), sp: 0.5 + r() * 0.6, dx: (r() - 0.5) * 0.5 }; g.add(sp); ps.push(sp); }
+  const eye = o.eye ?? [0.23, 0.04, 0.6];   // eye offset in head-local units (x spread, y, z front)
+  g.userData.update = t => { const H = av.userData.P.head; H.updateWorldMatrix(true, false); const s = av.scale.x;
+    ps.forEach(p => { const u = (t * p.userData.sp + p.userData.ph) % 1; const loc = new THREE.Vector3(p.userData.side * (eye[0] + 0.12 + u * 0.35) + p.userData.dx * u * 0.4, eye[1] + 0.05 + u * 1.1, eye[2] + 0.04); H.localToWorld(loc);
+      p.position.copy(loc); const k = (1 - u * 0.7) * s * (o.size ?? 0.13); p.scale.set(k, k, 1); p.material.opacity = Math.min(1, (1 - u) * 1.6); }); };
+  return g; }
+
+// ---------- SCARY EYES: slanted, bloodshot, slit pupils, hot core, dark brow shadow, slow narrowing + twitching pupils ----------
+function scaryEyeTex(o, side) { const c = document.createElement('canvas'); c.width = 512; c.height = 256; const x = c.getContext('2d'); const col = o.color ?? '#ff3a1a', hot = o.hot ?? '#fff0a0';
+  x.save(); if (side > 0) { x.translate(512, 0); x.scale(-1, 1); }
+  const halo = x.createRadialGradient(256, 140, 10, 256, 140, 240); halo.addColorStop(0, col); halo.addColorStop(1, 'rgba(0,0,0,0)'); x.globalAlpha = 0.5; x.fillStyle = halo; x.fillRect(0, 0, 512, 256); x.globalAlpha = 1;
+  // jagged almond, inner corner (toward the nose = right side before mirroring) pulled DOWN → angry slant
+  const P = new Path2D(); P.moveTo(60, 100); P.bezierCurveTo(140, 10, 340, 30, 460, 150); P.lineTo(440, 162); P.bezierCurveTo(330, 236, 150, 220, 60, 100); P.closePath();
+  x.save(); x.clip(P); const sc = x.createRadialGradient(270, 130, 5, 270, 130, 200); sc.addColorStop(0, hot); sc.addColorStop(0.45, col); sc.addColorStop(1, '#3a0404'); x.fillStyle = sc; x.fillRect(0, 0, 512, 256);
+  x.strokeStyle = 'rgba(90,0,0,0.75)'; x.lineWidth = 2.2; const r = rng(side > 0 ? 9 : 5);   // veins from the edges inward
+  for (let k = 0; k < 16; k++) { let px = k < 8 ? 70 + r() * 30 : 420 + r() * 30, py = 100 + r() * 70; x.beginPath(); x.moveTo(px, py); for (let s = 0; s < 6; s++) { px += (k < 8 ? 1 : -1) * (10 + r() * 14); py += (r() - 0.5) * 16; x.lineTo(px, py); } x.stroke(); }
+  x.fillStyle = 'rgba(0,0,0,0.55)'; x.fillRect(0, 0, 512, 70); x.restore();   // upper lid shadow inside the eye
+  x.lineWidth = 7; x.strokeStyle = '#0a0000'; x.stroke(P); x.restore();
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; }
+export function scaryEyes(o = {}) { const g = new THREE.Group(); g.name = 'scaryEyes'; const S = o.size ?? 6;
+  // dark head silhouette behind the eyes (blocks the stars → you feel something HUGE)
+  if (o.silhouette !== false) { const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'); const gr = x.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, 'rgba(0,0,0,0.95)'); gr.addColorStop(0.6, 'rgba(0,0,0,0.7)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = gr; x.fillRect(0, 0, 128, 128);
+    const sh = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), depthWrite: false, fog: false, transparent: true })); sh.scale.set(S * 9, S * 7, 1); sh.position.set(0, S * 0.8, -0.5); sh.renderOrder = -1; g.add(sh); }   // soft darkness: the stars behind it vanish
+  const eyes = [-1, 1].map(s => { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: scaryEyeTex(o, s), blending: THREE.AdditiveBlending, depthWrite: false, fog: false, transparent: true })); sp.scale.set(S * 2.4, S * 1.25, 1); sp.position.set(s * S * 1.35, 0, 0); g.add(sp); return sp; });
+  const pupils = [-1, 1].map(s => { const p = new THREE.Mesh(new THREE.CircleGeometry(1, 24), new THREE.MeshBasicMaterial({ color: 0x050000, fog: false, transparent: true })); p.scale.set(S * 0.1, S * 0.5, 1); p.position.set(s * S * 1.35, -S * 0.03, 0.05); p.renderOrder = 6; g.add(p); return p; });
+  g.userData.update = t => { const narrow = 0.75 + 0.25 * Math.sin(t * 0.6); const look = Math.sin(t * 0.37) * S * 0.12 + (Math.sin(t * 7.3) > 0.97 ? S * 0.05 : 0);
+    eyes.forEach(e => { e.scale.y = S * 1.25 * narrow; }); pupils.forEach((p, i) => { p.position.x = (i ? 1 : -1) * S * 1.35 + look; p.scale.y = S * 0.5 * narrow; }); };
+  return g; }

@@ -54,3 +54,7 @@ Worn/dirty clothes (`makeAnimeAvatar` `wear` 0.5–0.8) ONLY for dark anime mons
 | Horror (everyday) | plain normal clothes, pyjamas, rain jackets | 0.2–0.3 |
 | Adventure / action | jackets, boots, backpacks, belts | 0.3–0.5 |
 Write the chosen style next to each character in STORY.json before building.
+
+## 7. Eyes (test scene `episodes/_eyetest`)
+- Character glow: `face: { glow: 0x4a9aff, glowStyle: 'halo' | 'ring' | 'sparks' | 'soft' }` (anime_face.js). 'sparks' also needs `eyeSparks(av)` from realism_kit added to the scene + `.userData.update(t)` each frame.
+- Monster eyes: `glowEyes({ scary: true, size: 7, color, hot })`: slanted, bloodshot, slit pupils, a soft darkness behind them that hides the stars, slow narrowing and twitching pupils. Put them high (y ≥ 15 at 70 m) so the hero's head never covers them.

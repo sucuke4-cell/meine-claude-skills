@@ -132,6 +132,18 @@ export function drawAnimeFace(g, w, h, skin, exprIn, talk, blink, o = {}) {
   }
   if (age > 0.4) { g.strokeStyle = rgba(sh(skin, 0.6), 0.4); g.lineWidth = 2.5; g.beginPath(); g.moveTo(226, MY + 26); g.quadraticCurveTo(256, MY + 34, 286, MY + 26); g.stroke(); }
   // glowing eyes: soft bloom-like halo drawn on the decal (bloom pass adds the rest)
-  if (o.glow && open > 0.12) { for (const cx of [L, R]) { const gg = g.createRadialGradient(cx, EY + 4, 10, cx, EY + 4, 90); gg.addColorStop(0, rgba(o.glow, 0.35)); gg.addColorStop(1, rgba(o.glow, 0)); g.fillStyle = gg; g.fillRect(cx - 90, EY - 86, 180, 180); } }
+  // glowStyle: 'soft' (old faint halo) | 'halo' (strong glow + light rays) | 'ring' (dark iris with a burning ring) | 'sparks' (halo; 3D sparks come from realism_kit.eyeSparks)
+  if (o.glow && open > 0.12) { const st = o.glowStyle ?? 'soft';
+    if (st === 'soft' || st === 'sparks') { for (const cx of [L, R]) { const gg = g.createRadialGradient(cx, EY + 4, 10, cx, EY + 4, 90); gg.addColorStop(0, rgba(o.glow, st === 'sparks' ? 0.5 : 0.35)); gg.addColorStop(1, rgba(o.glow, 0)); g.fillStyle = gg; g.fillRect(cx - 90, EY - 86, 180, 180); } }
+    if (st === 'halo') { g.save(); g.globalCompositeOperation = 'lighter';
+      for (const cx of [L, R]) { const gg = g.createRadialGradient(cx, EY + 4, 30, cx, EY + 4, 110); gg.addColorStop(0, rgba(o.glow, 0.45)); gg.addColorStop(0.5, rgba(o.glow, 0.15)); gg.addColorStop(1, rgba(o.glow, 0)); g.fillStyle = gg; g.fillRect(cx - 110, EY - 106, 220, 220);
+        for (let k = 0; k < 10; k++) { const a = k / 10 * Math.PI * 2 + 0.2, len = (k % 2 ? 70 : 110); const lg = g.createLinearGradient(cx, EY, cx + Math.cos(a) * len, EY + Math.sin(a) * len * 0.8);
+          lg.addColorStop(0, rgba(o.glow, 0)); lg.addColorStop(0.45, rgba(sh(o.glow, 1.5), 0.55)); lg.addColorStop(1, rgba(o.glow, 0)); g.strokeStyle = lg; g.lineWidth = k % 2 ? 2 : 3.5; g.beginPath(); g.moveTo(cx, EY + 4); g.lineTo(cx + Math.cos(a) * len, EY + 4 + Math.sin(a) * len * 0.8); g.stroke(); } }
+      g.restore(); }
+    if (st === 'ring') { for (const cx of [L, R]) { const ix = cx + look[0], iy = EY + 4 + look[1], ir = (o.irisR ?? 43) * (e.small ?? 1);
+        g.save(); g.beginPath(); g.ellipse(ix, iy, ir * 0.98, ir * 1.1, 0, 0, 7); g.clip(); g.fillStyle = '#05060c'; g.fill();
+        g.globalCompositeOperation = 'lighter'; for (const [w, a] of [[16, 0.35], [8, 0.8], [3, 1]]) { g.strokeStyle = rgba(a === 1 ? 0xffffff : sh(o.glow, 1.6), a); g.lineWidth = w; g.beginPath(); g.ellipse(ix, iy, ir * 0.62, ir * 0.7, 0, 0, 7); g.stroke(); }
+        g.restore(); g.fillStyle = '#ffffff'; g.beginPath(); g.ellipse(ix - ir * 0.38, iy - ir * 0.45, ir * 0.22, ir * 0.18, -0.4, 0, 7); g.fill();
+        g.save(); g.globalCompositeOperation = 'lighter'; const gg = g.createRadialGradient(cx, EY + 4, 20, cx, EY + 4, 80); gg.addColorStop(0, rgba(o.glow, 0.3)); gg.addColorStop(1, rgba(o.glow, 0)); g.fillStyle = gg; g.fillRect(cx - 80, EY - 76, 160, 160); g.restore(); } } }
   g.restore();
 }
