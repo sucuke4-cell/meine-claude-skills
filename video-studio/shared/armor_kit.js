@@ -43,12 +43,26 @@ export function shadowArmor(av, o = {}) {
   add(P.body, rbox(2.12, 0.18, 1.12, 0.04), dark, 0, 0.06, 0);
   add(P.body, rbox(1.5, 0.42, 1.1, 0.1), dark, 0, 2.18, -0.02, -0.12);   // collar
   for (const s of [-1, 1]) add(P.body, new THREE.ConeGeometry(0.16, 0.7, 5), dark, s * 0.62, 2.4, -0.25, -0.5, 0, s * -0.35);
+  // clawed gauntlet: back-of-hand plate + 4 curled 3-joint fingers + thumb, black plates, glowing violet tips
+  const tipM = new THREE.MeshStandardMaterial({ color: 0x1a0a2a, metalness: 0.6, roughness: 0.3, emissive: glow, emissiveIntensity: 3.6 });
+  const knuckM = plate(31, 0.5);
+  function clawHand(par, yEnd, side) { const hand = new THREE.Group(); hand.position.set(0, yEnd, 0.05); par.add(hand);
+    add(hand, rbox(1.0, 0.36, 0.98, 0.08), knuckM, 0, -0.1, 0);
+    for (let k = 0; k < 4; k++) { const x = -0.33 + k * 0.22; let f = new THREE.Group(); f.position.set(x, -0.26, 0.28); f.rotation.set(0.35, 0, (x) * -0.25); hand.add(f);
+      const lens = [0.36, 0.3, 0.24], ws = [0.16, 0.14, 0.12];
+      for (let j = 0; j < 3; j++) { add(f, rbox(ws[j], lens[j], ws[j] * 1.05, 0.03), j === 1 ? knuckM : dark, 0, -lens[j] / 2, 0); const nf = new THREE.Group(); nf.position.y = -lens[j]; nf.rotation.x = 0.5; f.add(nf); f = nf; }
+      add(f, new THREE.ConeGeometry(0.065, 0.4, 5), tipM, 0, -0.18, 0.01, Math.PI, 0, 0); }
+    let th = new THREE.Group(); th.position.set(-side * 0.48, -0.15, 0.2); th.rotation.set(0.2, 0, side * 0.7); hand.add(th);
+    add(th, rbox(0.15, 0.26, 0.16, 0.03), dark, 0, -0.13, 0); const t2 = new THREE.Group(); t2.position.y = -0.26; t2.rotation.x = 0.4; th.add(t2);
+    add(t2, rbox(0.13, 0.2, 0.14, 0.03), dark, 0, -0.1, 0); add(t2, new THREE.ConeGeometry(0.05, 0.2, 5), tipM, 0, -0.28, 0.01, Math.PI, 0, 0);
+    for (const x of [-0.33, -0.11, 0.11, 0.33]) add(hand, new THREE.ConeGeometry(0.05, 0.16, 4), dark, x, 0.06, 0.48, -1.2, 0, 0);   // knuckle spikes
+    return hand; }
   // pauldrons with three curved spikes, forearm plates, clawed hands
   for (const [side, arm] of [[-1, P.armL], [1, P.armR]]) {
     add(arm, rbox(1.22, 0.62, 1.2, 0.2), plate(7 + side, 0.8), side * 0.08, 0.05, 0, 0, 0, side * 0.25);
     for (let k = 0; k < 3; k++) add(arm, new THREE.ConeGeometry(0.13 - k * 0.02, 0.85 - k * 0.15, 5), dark, side * (0.3 + k * 0.18), 0.45 - k * 0.06, -0.15 + k * 0.12, 0.1, 0, side * (-0.75 - k * 0.15));
     add(arm, rbox(1.04, 0.9, 1.04, 0.1), plate(11 + side), 0, -1.35, 0);
-    for (let k = 0; k < 4; k++) add(arm, new THREE.ConeGeometry(0.07, 0.42, 4), dark, -0.3 + k * 0.2, -2.0, 0.32, Math.PI + 0.25, 0, 0);
+    clawHand(P['elbow' + (side < 0 ? 'L' : 'R')] ? P['elbow' + (side < 0 ? 'L' : 'R')] : arm, P['elbow' + (side < 0 ? 'L' : 'R')] ? -0.99 : -1.85, side);
   }
   for (const [side, leg] of [[-1, P.legL], [1, P.legR]]) { add(leg, rbox(1.06, 1.0, 1.06, 0.08), plate(21 + side), 0, -1.35, 0); add(leg, new THREE.ConeGeometry(0.12, 0.38, 5), dark, 0, -0.75, 0.55, Math.PI / 2, 0, 0); add(leg, rbox(1.04, 0.42, 1.04, 0.08), dark, 0, -0.62, 0); }
   // torn cape: segmented so it can sway
