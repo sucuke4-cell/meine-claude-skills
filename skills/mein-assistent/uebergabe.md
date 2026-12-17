@@ -385,3 +385,7 @@
 - Neue Kategorie Krimi/Rätsel, kein Humor: Ashbrook, jede Lüge hinterlässt eine leuchtende Fußspur. Die Glocke ist weg, keiner leuchtet. Falsche Spur: Bürgermeister Pells Spur (andere Lüge, ELECTRO-BELL 3000). 3 Hinweise: Abels Antwort, verbundene Hände, Rost. Abel hat seine eigene Glocke geholt; Nico sagt „No.“ → seine erste Fußspur.
 - 93.5 s, −14.4 LUFS, am_adam +6, Orchester-Musik, earshot-SFX. mp4 nur im Chat.
 - Lehren: Fußspur-Textur als zusammenhängende Sohle mit Profil (zwei Ellipsen wirkten wie Kleckse); Inserts (Abzeichen, Poster) → Leute, die davor stehen, im Shot ausblenden; Endkarte deckt den unteren Bildteil (≈ y 1150–1350) ab → wichtiges Bild am Ende darüber platzieren. build.sh nie zweimal starten: `( … &)` + `nohup setsid` lieferte "Done", der Build lief aber weiter → zwei Builds parallel.
+
+## 2026-12-17 Analyse virales Referenzvideo (Anime-Roblox-Monster-Story, 3 min)
+- Ergebnis in video-studio/creator-pack/06-reference-anime-monster-story.md: 100 Shots, Ø 1.8 s, 69 % ruhige Bilder, Ich-Erzähler, 1 weißes Wort als Untertitel, rot/blau-Palette, Anime-Gesichter mit Tränen, 25 s Verwandlung ohne Worte, Cliffhanger (Serie).
+- Nächster Schritt: Nutzer wählt eines von 3 eigenen Konzepten; dafür braucht das Avatar-Kit ein Anime-Gesichts-Set (große Augen, Glanzpunkte, Tränen, leuchtende Augenfarbe).
