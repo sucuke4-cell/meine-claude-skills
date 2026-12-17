@@ -155,7 +155,7 @@ function flyAt(t) { const i = Math.min(FLY.length - 1, Math.floor(t / 5)), F = F
   const mood = F.set === 'town' || F.set === 'lau' ? 'night' : F.set === 'dun' ? 'void' : 'bright';
   return T.finish(t, C, { mood, night: F.set === 'town', inside: F.set === 'hall' || F.set === 'lau', camFill: F.set === 'dun' ? 9 : undefined }); };
 const BEATS_AT = 20; const BEATS_LEN = await import('./beats.js').then(m => m.setupBeats({ redKnight, THREE, scene, camera, stage, T, lens, rowan, lia, darius, crowd, mop, hall, lau, gate9, dun, cage, beastEyes, W_TOWN, W_DUN, showSet, placeCast, poseBlock, setBlockFace, walkBlock, makeAnimeAvatar, shadowArmor, powerAura, gate, beast, glowEyes }));
-const PREVIEW = new URLSearchParams(location.search).has('preview');
+const PREVIEW = new URLSearchParams(location.search).has('preview') || !!window.PREVIEW_MODE;
 const SC = Object.fromEntries(TL.scenes.map(x => [x.id, x])), VS = k => TL.vo[k].start;
 /* FINAL video (2026-12-17): scene id → segment of beats.js. Times come from timeline.json (make_vo.py). */
 function storyAt(t) { const id = (TL.scenes.find(x => t >= x.start && t < x.end) ?? TL.scenes.at(-1)).id, u = t - SC[id].start, F = { final: true };

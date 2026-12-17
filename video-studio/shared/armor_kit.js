@@ -30,6 +30,34 @@ function sigilTex() { const c = document.createElement('canvas'); c.width = c.he
 function capeTex(seed = 3) { const c = document.createElement('canvas'); c.width = 128; c.height = 256; const x = c.getContext('2d'); const r = rng(seed); x.fillStyle = '#fff'; x.beginPath(); x.moveTo(0, 0); x.lineTo(128, 0);
   let px = 128; while (px > 0) { const nx = Math.max(0, px - 8 - r() * 14); x.lineTo(px - (px - nx) / 2, 170 + r() * 86); x.lineTo(nx, 150 + r() * 60); px = nx; } x.closePath(); x.fill(); return new THREE.CanvasTexture(c); }
 
+// detailed wisp materials (2026-12-17 v2, user: the shoulder wisps were "only purple, no detail, look dead")
+//  flame: dark shadow-fire — black core, bright violet veins streaming upward, hot pink-white near the root, the tip burns away in noisy holes
+//  rune:  dark energy ribbon — two thin glowing edge lines, runes flowing up the middle, crackling sparks
+function wispMat(style, U) {
+  return new THREE.ShaderMaterial({ uniforms: U, transparent: true, depthWrite: false, side: THREE.DoubleSide,
+    vertexShader: 'varying vec2 vUv; varying vec3 vN; varying vec3 vV; void main(){ vUv = uv; vec4 w = modelViewMatrix * vec4(position,1.0); vN = normalize(normalMatrix * normal); vV = normalize(-w.xyz); gl_Position = projectionMatrix * w; }',
+    fragmentShader: `uniform float uT; uniform vec3 uG, uHot; varying vec2 vUv; varying vec3 vN; varying vec3 vV;
+      float h(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+      float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.0-2.0*f); return mix(mix(h(i), h(i+vec2(1,0)), f.x), mix(h(i+vec2(0,1)), h(i+vec2(1,1)), f.x), f.y); }
+      float fbm(vec2 p){ float v = 0.0, a = 0.5; for (int k = 0; k < 5; k++) { v += a * n(p); p *= 2.1; a *= 0.5; } return v; }
+      void main(){ float u = vUv.x, ar = vUv.y * 6.2832; vec2 ring = vec2(cos(ar), sin(ar));
+        float rim = pow(1.0 - abs(dot(normalize(vN), normalize(vV))), 1.8);
+        ${style === 'flame' ? `
+        float flow = fbm(vec2(u * 7.0 - uT * 2.2, 0.0) + ring * 1.3);
+        float veins = pow(1.0 - abs(fbm(vec2(u * 11.0 - uT * 3.0, 3.0) + ring * 2.0) * 2.0 - 1.0), 7.0);
+        float burn = fbm(vec2(u * 9.0 - uT * 1.6, 7.0) + ring * 1.7);
+        float a = smoothstep(u * 1.05 - 0.05, u * 1.05 + 0.25, burn + 0.35 - u * 0.25);
+        vec3 col = vec3(0.012, 0.004, 0.025) + uG * (veins * 1.05 + rim * 0.6 + flow * 0.12) + uHot * pow(1.0 - u, 5.0) * (0.3 + veins * 0.6);
+        col += uHot * smoothstep(0.06, 0.0, abs(burn + 0.35 - u * 0.25 - u * 1.05 - 0.1)) * 0.9;   /* glowing burning edge */
+        gl_FragColor = vec4(col, a * (0.7 + 0.3 * rim));` : `
+        float edge = smoothstep(0.12, 0.0, abs(abs(sin(ar * 0.5)) - 0.98)) + pow(rim, 3.0) * 1.2;
+        vec2 rc = vec2(u * 14.0 - uT * 1.4, vUv.y * 3.0); vec2 cell = floor(rc), f = fract(rc) - 0.5;
+        float rune = step(0.45, h(cell)) * (step(abs(f.x), 0.06) * step(abs(f.y), 0.3) + step(abs(f.y), 0.06) * step(abs(f.x), 0.25) * step(0.5, h(cell + 3.1)) + step(abs(f.x + f.y), 0.07) * step(abs(f.y), 0.25) * step(0.5, h(cell + 7.7)));
+        float spark = step(0.97, h(floor(vec2(u * 40.0 - uT * 9.0, vUv.y * 8.0)))) * step(0.5, fract(uT * 7.0 + h(floor(vec2(u * 40.0, 0.0)))));
+        float fade = smoothstep(1.0, 0.7, u);
+        vec3 col = vec3(0.015, 0.005, 0.03) + uG * (edge * 1.0 + rune * 1.2 + rim * 0.3) + uHot * (spark * 1.6 + pow(1.0 - u, 6.0) * 0.4);
+        gl_FragColor = vec4(col, fade * (0.75 + 0.25 * rim));`} }` }); }
+
 export function shadowArmor(av, o = {}) {
   const P = av.userData.P, glow = C(o.glow ?? 0x9a4aff), g = { parts: [] };
   const plate = (seed, k = 1) => new THREE.MeshStandardMaterial({ color: o.metal ?? 0x0e0c16, metalness: 0.75, roughness: 0.32, emissive: glow, emissiveMap: crackTex(seed, 4 + seed % 3), emissiveIntensity: (o.crack ?? 2.2) * k });
@@ -80,8 +108,9 @@ export function shadowArmor(av, o = {}) {
     g.cape = { mesh: cape, base }; }
   // shadow wisps: tapered, curling ribbons of black smoke with a glowing violet rim, rebuilt every frame so they wave like smoke
   const tendrils = [];
-  if (o.tendrils !== false) { const tm = new THREE.MeshStandardMaterial({ color: 0x050409, roughness: 0.9, metalness: 0, emissive: glow, emissiveIntensity: 1, side: THREE.DoubleSide, transparent: true });
-    tm.onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n float rimK = pow(1.0 - abs(dot(normalize(vNormal), normalize(vViewPosition))), 2.2); totalEmissiveRadiance *= 0.08 + rimK * 2.6;'); };
+  const WS = o.wispStyle ?? 'smoke', WU = { uT: { value: 0 }, uG: { value: glow.clone() }, uHot: { value: C(o.hot ?? 0xffb8ff) } };
+  if (o.tendrils !== false) { const tm = WS === 'smoke' ? new THREE.MeshStandardMaterial({ color: 0x050409, roughness: 0.9, metalness: 0, emissive: glow, emissiveIntensity: 1, side: THREE.DoubleSide, transparent: true }) : wispMat(WS, WU);
+    if (WS === 'smoke') tm.onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n float rimK = pow(1.0 - abs(dot(normalize(vNormal), normalize(vViewPosition))), 2.2); totalEmissiveRadiance *= 0.08 + rimK * 2.6;'); };
     const r = rng(o.seed ?? 4), SEG = 36, RAD = 8;
     for (let i = 0; i < (o.wisps ?? 9); i++) { const s = i % 2 ? 1 : -1, k = Math.floor(i / 2);
       const root = new THREE.Vector3(s * (0.55 + r() * 0.5), 1.7 + r() * 0.6, -0.45 - r() * 0.2);
@@ -90,6 +119,7 @@ export function shadowArmor(av, o = {}) {
       const geo = new THREE.BufferGeometry(), pos = new Float32Array((SEG + 1) * RAD * 3), idx = [];
       for (let a = 0; a < SEG; a++) for (let b = 0; b < RAD; b++) { const p0 = a * RAD + b, p1 = a * RAD + (b + 1) % RAD, p2 = p0 + RAD, p3 = p1 + RAD; idx.push(p0, p2, p1, p1, p2, p3); }
       geo.setIndex(idx); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+      const uvs = new Float32Array((SEG + 1) * RAD * 2); for (let a2 = 0; a2 <= SEG; a2++) for (let b = 0; b < RAD; b++) { uvs[(a2 * RAD + b) * 2] = a2 / SEG; uvs[(a2 * RAD + b) * 2 + 1] = b / RAD; } geo.setAttribute('uv', new THREE.BufferAttribute(uvs, 2));
       const mesh = add(P.body, geo, tm, 0, 0, 0); mesh.castShadow = false; mesh.frustumCulled = false;
       mesh.userData = { root, dir, len, w0, s, ph: r() * 6.28, fq: 1.2 + r() * 1.2, curl: 0.6 + r() * 0.8 }; tendrils.push(mesh); } }
   const _p = new THREE.Vector3(), _q = new THREE.Vector3(), _t = new THREE.Vector3(), _n = new THREE.Vector3(), _b = new THREE.Vector3(), up = new THREE.Vector3(0, 0, 1);
@@ -102,8 +132,12 @@ export function shadowArmor(av, o = {}) {
       for (let k = 0; k < RAD; k++) { const ang = k / RAD * Math.PI * 2; _q.copy(pts[i]).addScaledVector(_n, Math.cos(ang) * w * 1.6).addScaledVector(_b, Math.sin(ang) * w * 0.55); a.setXYZ(i * RAD + k, _q.x, _q.y, _q.z); } }   // flattened ribbon
     a.needsUpdate = true; m.geometry.computeVertexNormals(); };
   tendrils.forEach(m => wisp(m, 0));
+  if (WS !== 'smoke' && tendrils.length) {   /* glowing embers that peel off the wisps and drift up (flame + rune styles) */
+    const tex = (() => { const c = document.createElement('canvas'); c.width = c.height = 32; const x = c.getContext('2d'); const gr = x.createRadialGradient(16, 16, 0, 16, 16, 16); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.35, 'rgba(255,255,255,.5)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = gr; x.fillRect(0, 0, 32, 32); return new THREE.CanvasTexture(c); })();
+    const sp = [], r2 = rng(77); for (let i = 0; i < 40; i++) { const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, color: i % 3 ? glow : C(o.hot ?? 0xffb8ff), blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, fog: false })); P.body.add(m); sp.push({ m, w: tendrils[i % tendrils.length], u0: r2(), sp: 0.25 + r2() * 0.4, s: 0.05 + r2() * 0.08, dx: (r2() - 0.5) * 0.6 }); }
+    g.embers = { update: t => sp.forEach(e => { const ph = (t * e.sp + e.u0) % 1, a = e.w.geometry.attributes.position, i = Math.min(35, Math.floor(ph * 30)) * 8; e.m.position.set(a.getX(i) + e.dx * ph, a.getY(i) + ph * 0.9, a.getZ(i)); e.m.scale.setScalar(e.s * (1 - ph)); e.m.material.opacity = Math.sin(ph * Math.PI); }) }; }
   av.userData.armor = g;
-  av.userData.armorUpdate = t => { tendrils.forEach(m => wisp(m, t));
+  av.userData.armorUpdate = t => { WU.uT.value = t; tendrils.forEach(m => wisp(m, t)); if (g.embers) g.embers.update(t);
     if (g.cape) { const a = g.cape.mesh.geometry.attributes.position; for (let i = 0; i < a.count; i++) { const by = g.cape.base[i * 3 + 1], bx = g.cape.base[i * 3], d = -by / 3.6;
         a.setZ(i, -d * d * (0.5 + 0.25 * Math.sin(t * 2.1 + bx * 1.7 + by)) ); a.setX(i, bx + d * 0.08 * Math.sin(t * 1.7 + by * 2)); } a.needsUpdate = true; } };
   return g;

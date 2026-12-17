@@ -1,7 +1,7 @@
 // level0 story-beat previews (2026-12-17, v2): portal in the laundromat, dungeon guard, armour forming, EPIC fight vs the Red Knight, walk-out.
 // User rule: show the content before the real build. Beats start at window time 20 (after the 20 s map fly-through).
 import { hitTime } from '../../shared/impact_fx.js';
-export const BEAT_LEN = [6, 6, 6, 6, 12, 6];
+export const BEAT_LEN = [6, 6, 6, 6, 14.5, 6];
 export async function setupBeats(K) {
   const { THREE, scene, camera, stage, T, lens, rowan, lia, darius, crowd, mop, lau, gate9, cage, beastEyes, W_TOWN, W_DUN, showSet, placeCast, poseBlock, setBlockFace, walkBlock, makeAnimeAvatar, shadowArmor, powerAura, gate, redKnight } = K;
   const V = (x, y, z) => new THREE.Vector3(x, y, z), L = (a, b, u) => a.clone().lerp(b, Math.min(1, Math.max(0, u))), cl = u => Math.min(1, Math.max(0, u)), ez = u => { u = cl(u); return u * u * (3 - 2 * u); };
@@ -157,9 +157,10 @@ export async function setupBeats(K) {
         bladeParts.forEach(m => m.visible = ua < 8.8); knight.userData.blade.material.emissiveIntensity = 0.6 + ez((ua - 8.2) / 0.6) * 4; }
       else if (ua < 10.0) { kRot = Math.PI; const f = ez((ua - 9.15) / 0.45); kz = lerp(-5.7, -2.9, f); ky = Math.sin(f * Math.PI) * 0.6; kp = { armRx: -1.0 + f * 0.8, armLx: -0.6, armLz: 0.6, armRz: -0.6, headX: -0.5 * f };
         rRot = 0; rz = -7.6 + ez((ua - 9.0) / 0.15) * 0.4; rp = { armLx: lerp(-0.4, -1.6, ez((ua - 9.0) / 0.12)), armLz: -0.05, armRx: -0.3, armRz: 0.4, legL: -0.4, legR: 0.35 }; bladeParts.forEach(m => m.visible = false); }
-      else { kRot = Math.PI; kz = -2.9; ky = -0.42; kp = { armRx: -0.6, armLx: 0.2, armLz: 0.2, armRz: -0.2, legL: -1.0, legR: 1.25, headX: 0.55 }; bladeParts.forEach(m => m.visible = false);
+      else { kRot = Math.PI; kz = -2.9; const kn = ez((ua - 10.4) / 1.3);   /* v2 (user: kneel was too fast to see): he sinks slowly onto one knee, head bowed */
+        ky = -0.42 * kn; kp = { armRx: lerp(-0.2, -0.6, kn), armLx: lerp(-0.6, 0.2, kn), armLz: 0.2, armRz: -0.2, legL: -1.0 * kn, legR: 1.25 * kn, headX: lerp(0.15, 0.6, kn) }; bladeParts.forEach(m => m.visible = false);
         rRot = 0; rz = lerp(-7.2, -5.2, ez((ua - 10.0) / 1.4)); rp = ua < 11.4 ? { ...walkBlock((rz + 7.2) / 0.5 * Math.PI, 0.35), armLz: -0.25, armRz: 0.25 } : { armLz: -0.25, armRz: 0.25 };
-        knight.userData.setShadow(ez((ua - 10.6) / 1.2)); if (ua > 10.3 && !o.final) { word.textContent = 'Kneel.'; word.style.opacity = ez((ua - 10.3) / 0.3); } }
+        knight.userData.setShadow(ez((ua - 11.9) / 1.6)); if (ua > 10.3 && !o.final) { word.textContent = 'Kneel.'; word.style.opacity = ez((ua - 10.3) / 0.3); } }
       knight.position.set(600, ky, kz); knight.rotation.y = kRot; kPose(kp); rowanA.position.set(rx, ry, rz); rowanA.rotation.y = rRot; poseBlock(rowanA, rp);
       if ((ua > 1.8 && ua < 3.4) || (ua > 7.8 && ua < 9.0)) { const bx = wpos(knight.userData.sword, 0, -2.6, 0).x, hx = wpos(rowanA.userData.P.armR, 0, -2.0, 0).x; rowanA.position.x += bx - hx; }   /* claw meets the blade */
       cage.visible = ua < 10.3; if (ua >= 10.3) { lia.position.set(598.4, 0, -12.6); lia.rotation.set(0, 0.8, 0); setBlockFace(lia, 'scared'); }
@@ -184,14 +185,15 @@ export async function setupBeats(K) {
       else if (ua < 7.6) C = { cam: V(606.2, 1.5, -7.1), look: V(600, 1.3, -7.1), fov: 52 };
       else if (ua < 9.0) C = { cam: L(V(606.4, 0.8, -6.7), V(606.0, 0.75, -6.8), (ua - 7.6) / 1.4), look: V(600.1, 1.5, -6.65), fov: 54 };
       else if (ua < 10.0) C = { cam: V(604.6, 1.1, -5.4), look: V(600, 1.1, -4.8), fov: 56 };
-      else if (ua < 11.0) C = { cam: V(602.8, 1.3, -1.6), look: V(600, 1.1, -4.6), fov: 54 };
-      else C = { cam: L(V(601.2, 1.4, -0.4), V(601.1, 1.35, -0.7), (ua - 11) / 1), look: V(600, 1.0, -4.4), fov: 54 };
+      else if (ua < 10.45) C = { ...faceCam(rowanA, 0.35, 1.7), fov: 42 };   /* "Kneel." on his face */
+      else { const k = ez((ua - 10.45) / 4.0), a = lerp(0.5, 1.05, k), r = lerp(5.4, 4.6, k);   /* slow bird's-eye orbit over the kneeling knight */
+        C = { cam: V(600 + Math.sin(a) * r, lerp(7.2, 4.6, k), -4.0 + Math.cos(a) * r), look: V(600, 0.5, -3.6), fov: 50 }; }
       if (o.standoff) C = { cam: V(602.3, 0.5, -5.8), look: V(600, 1.45, -4.2), fov: 52 };
       let sh = 0; shakeT.forEach(h => { const d = u - h; if (d >= 0 && d < 0.4) sh = Math.max(sh, (1 - d / 0.4) * 0.07); });
       C.cam.add(V(Math.sin(t * 71) * sh, Math.sin(t * 53 + 1) * sh, Math.sin(t * 61 + 2) * sh * 0.5));
       flashes(u, flashT);
       knightLight.position.copy(kH).add(V(0, 0.4, 1.6 * (kRot ? -1 : 1))); knightLight.color.set(ua > 10.6 ? 0x9a4aff : 0xff3a2a);
-      mood = 'void'; opt = { camFill: 10, bloom: 0.75, lift: 1.8, liftGamma: 0.7 };
+      mood = 'void'; opt = ua >= 10.0 && ua < 10.45 ? { camFill: 1.0, bloom: 0.6, lift: 1.3, liftGamma: 0.82 } : { camFill: 10, bloom: 0.75, lift: 1.8, liftGamma: 0.7 };
     } else if (b !== 'jump' && b !== 'hit' && b !== 'accept') flashes(0, []);
 
     if (b === 'hook') {   // ---- FINAL scene 1: ceremony (lines: hook 0.15, strong 2.7, zero 4.66)
