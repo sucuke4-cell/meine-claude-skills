@@ -1,10 +1,10 @@
 // level0 story-beat previews (2026-12-17, v2): portal in the laundromat, dungeon guard, armour forming, EPIC fight vs the Red Knight, walk-out.
 // User rule: show the content before the real build. Beats start at window time 20 (after the 20 s map fly-through).
 import { hitTime } from '../../shared/impact_fx.js';
-import { fight5 as fight3, HITS5 as HITS3, N5 as N3 } from './fight5.js';
-import { speedTunnel, redImpact, applyFP, cosmicFrame, shadowDagger, slashFX, dashTrail } from '../../shared/fight_kit.js';
-export const FIGHT_SHIFT = 2.0;   /* v5: fight5 (0–12 s) hands over at old time 10.0 (the kneel); no catch/shatter/punch any more */
-export const BEAT_LEN = [6, 6, 6, 6, 19.6 + 2.0, 6];
+import { fight6 as fight3, HITS6 as HITS3, N6 as N3 } from './fight6.js';
+import { speedTunnel, redImpact, applyFP, cosmicFrame, shadowDagger, slashFX, dashTrail, paintWipe } from '../../shared/fight_kit.js';
+export const FIGHT_SHIFT = 3.4;   /* v5: fight5 (0–12 s) hands over at old time 10.0 (the kneel); no catch/shatter/punch any more */
+export const BEAT_LEN = [6, 6, 6, 6, 19.6 + 3.4, 6];
 export async function setupBeats(K) {
   const { THREE, scene, camera, stage, T, lens, rowan, lia, darius, crowd, mop, lau, gate9, cage, beastEyes, W_TOWN, W_DUN, showSet, placeCast, poseBlock, setBlockFace, walkBlock, makeAnimeAvatar, shadowArmor, powerAura, gate, redKnight } = K;
   const V = (x, y, z) => new THREE.Vector3(x, y, z), L = (a, b, u) => a.clone().lerp(b, Math.min(1, Math.max(0, u))), cl = u => Math.min(1, Math.max(0, u)), ez = u => { u = cl(u); return u * u * (3 - 2 * u); };
@@ -96,7 +96,7 @@ export async function setupBeats(K) {
     const set = SETS[b]; showSet(set); placeCast(set, t); window.__seg = b;
     rowanA.visible = false; aura.visible = false; ring.visible = false; beastEyes.visible = false; lv.visible = false; streetGate.visible = false; cage.visible = set === 'dun';
     knight.visible = set === 'dun'; knightLight.visible = set === 'dun'; knight.userData.setShadow(0); bladeParts.forEach(m => m.visible = true); shards.forEach(s => s.visible = false); slashes.forEach(s => s.visible = false);
-    streaks.forEach(s => s.visible = false); door9M.emissive.set(0x0a1420); door9M.emissiveIntensity = 1; pool.visible = false; kAura.visible = false; daggers.forEach(d => { d.visible = false; d.userData.held = false; }); slashArcs.draw(-99, []); trail.draw(-99, [], camera.position); cosmicFrame(t, false); absorb.reset();
+    streaks.forEach(s => s.visible = false); door9M.emissive.set(0x0a1420); door9M.emissiveIntensity = 1; pool.visible = false; kAura.visible = false; daggers.forEach(d => { d.visible = false; d.userData.held = false; }); slashArcs.draw(-99, []); trail.draw(-99, [], camera.position); cosmicFrame(t, false); paintWipe(-9, 0); absorb.reset();
     above.constant = 100; below.constant = 100; word.style.opacity = 0; showSys(null, 0); gate9.scale.setScalar(1); gate9.position.set(-295.8, 0.52, -3.06); gate9.rotation.set(0, 0, 0);
     let C, mood = 'night', opt = {}, bursts = [], rings = [], shakeT = [], flashT = [];
     if (b === 0) {   // ---- ceremony: Rowan touches the orb, it says LV 0, the crowd laughs
