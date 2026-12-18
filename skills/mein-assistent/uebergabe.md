@@ -437,3 +437,10 @@
 - three.js: neues `shared/roblox_kit.js` (buildRobloxLayout: Teile/Lichter/Fackeln aus dem Layout, GLBs an markierten Stellen; dressR6: Blender-Ausrüstung an avatars_block-Figuren — gleiche Maße wie Roblox R6). Testszene `episodes/_rbxtest` (6 Standbilder) an den Nutzer geschickt.
 - Windows-Fix: `shared/render.mjs` nutzt `fileURLToPath` (vorher 404 unter Windows). Lehren: GLB nur mit der Gier-Drehung des Roblox-Teils setzen (Zylinder-Platzhalter stellte den Krater senkrecht); liegende Figur nicht mit Rücken-Neigung (bx) posen, sonst steckt der Oberkörper im Boden.
 - Offen: OK des Nutzers zu den Bildern → dann echte Kampfanimation (fight_kit, ~15 s) in dieser Szene + earshot.
+
+## 2026-12-18 – rbxfight1: erster Kampf im neuen Ablauf (Roblox + Blender → three.js) fertig
+- Nutzer: „Ja, bau den Kampf“. Folge `video-studio/episodes/rbxfight1` (Layout + GLBs aus _rbxtest, scene.js mit fight_kit track2/placeG, hitTime-Hit-Stop, Zeitlupe 9,55–10,6 s, Funken/Staub/Druckringe, speedTunnel, roter Impact beim Uppercut, Krater erscheint erst beim Aufschlag).
+- Ablauf: Block → Ausweichen → Konter → Sprungkick wirft Held weg → Grinsen → Sprint → 3er-Combo → Uppercut (rot) → Salto-Axtkick in Zeitlupe → Aufschlag im Krater → Held steht, Rivale sitzt geschlagen.
+- 17 Kontrollbilder: Gesichter nah überstrahlt → camFill nach Abstand (fight-choreo §4); Held-von-hinten + Schluss-Einstellung weiter weg. Danach 450 Bilder (16,6 min auf dem PC, 4 Worker), Ton: earshot (gen_sfx.sh, make_audio.py mit derselben Zeitlupen-Umrechnung), −15,0 LUFS, Spitze −3,4 dB.
+- 2-fps-Durchsicht ok. Schwächen (nicht neu gerendert): die ersten 1,6 s sind eine ruhige Totale (schwacher Hook); in der Über-die-Schulter-Einstellung (3,6–4,4 s) füllt der Arm des Helden viel Bild.
+- out/rbxfight1.mp4 (nicht in git) im Chat geschickt. Offen: Rückmeldung des Nutzers.
