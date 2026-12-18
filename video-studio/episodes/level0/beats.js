@@ -1,7 +1,7 @@
 // level0 story-beat previews (2026-12-17, v2): portal in the laundromat, dungeon guard, armour forming, EPIC fight vs the Red Knight, walk-out.
 // User rule: show the content before the real build. Beats start at window time 20 (after the 20 s map fly-through).
 import { hitTime } from '../../shared/impact_fx.js';
-export const BEAT_LEN = [6, 6, 6, 6, 14.5, 6];
+export const BEAT_LEN = [6, 6, 6, 6, 19.6, 6];
 export async function setupBeats(K) {
   const { THREE, scene, camera, stage, T, lens, rowan, lia, darius, crowd, mop, lau, gate9, cage, beastEyes, W_TOWN, W_DUN, showSet, placeCast, poseBlock, setBlockFace, walkBlock, makeAnimeAvatar, shadowArmor, powerAura, gate, redKnight } = K;
   const V = (x, y, z) => new THREE.Vector3(x, y, z), L = (a, b, u) => a.clone().lerp(b, Math.min(1, Math.max(0, u))), cl = u => Math.min(1, Math.max(0, u)), ez = u => { u = cl(u); return u * u * (3 - 2 * u); };
@@ -11,7 +11,7 @@ export async function setupBeats(K) {
   // ---------- armoured Rowan ----------
   const rowanA = makeAnimeAvatar({ seed: 31, skin: 0xf0d0bc, shirt: 'jacket', color: 0x14121a, sleeve: 0x14121a, pants: 0x14121a, shoes: 0x14121a,
     hair: { style: 'swoop', color: 0x1a161a }, face: { iris: 0x4a3a5a, glow: 0xb07aff, glowStyle: 'halo' }, scale: 0.3, wear: 0 });
-  shadowArmor(rowanA, { glow: PURPLE }); scene.add(rowanA); rowanA.visible = false;
+  shadowArmor(rowanA, { glow: PURPLE, wispStyle: 'rune' });   /* user pick 2026-12-18: rune ribbons */ scene.add(rowanA); rowanA.visible = false;
   const aura = powerAura(rowanA, { color: PURPLE }); scene.add(aura); aura.visible = false;
   // clipping for the forming: every material of BOTH Rowans is cloned (shared hair/skin materials made plain Rowan bald in v1)
   const below = new THREE.Plane(V(0, -1, 0), 100), above = new THREE.Plane(V(0, 1, 0), 100);
@@ -39,6 +39,11 @@ export async function setupBeats(K) {
     rings.forEach((r, i) => { const d = t - r.t0, w = waves[i]; if (!w || d < 0 || d > 0.55) return; w.visible = true; w.position.copy(r.pos); w.position.y = 0.04; w.scale.setScalar(0.4 + d * (r.speed ?? 7)); w.material.color.set(r.col ?? 0xe8d0ff); w.material.opacity = 1 - d / 0.55; }); }
   // slash arcs
   const slashes = Array.from({ length: 3 }, () => { const m = new THREE.Mesh(new THREE.RingGeometry(0.9, 1.05, 48, 1, 0, 2.4), new THREE.MeshBasicMaterial({ color: 0xe0c0ff, transparent: true, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false, fog: false })); m.visible = false; scene.add(m); return m; });
+  // ---------- shadow pool: the knight sinks into Rowan's shadow ----------
+  const poolTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d'); const g = x.createRadialGradient(128, 128, 0, 128, 128, 128);
+    g.addColorStop(0, 'rgba(2,0,6,1)'); g.addColorStop(0.6, 'rgba(6,1,16,0.95)'); g.addColorStop(0.82, 'rgba(70,30,140,0.55)'); g.addColorStop(0.92, 'rgba(120,60,230,0.35)'); g.addColorStop(1, 'rgba(80,40,200,0)'); x.fillStyle = g; x.fillRect(0, 0, 256, 256); return new THREE.CanvasTexture(c); })();
+  const pool = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: poolTex, transparent: true, depthWrite: false, depthTest: false, fog: false })); pool.rotation.x = -Math.PI / 2; pool.renderOrder = 3; scene.add(pool); pool.visible = false;
+  const kAura = powerAura(knight, { color: PURPLE }); scene.add(kAura); kAura.visible = false;
   // ---------- LV 0 label ----------
   const lvTex = (() => { const c = document.createElement('canvas'); c.width = 512; c.height = 256; const x = c.getContext('2d'); x.font = '900 170px Inter, DejaVu Sans, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
     x.shadowColor = '#ff2a3a'; x.shadowBlur = 40; x.fillStyle = '#ff5a6a'; x.fillText('LV 0', 256, 128); x.shadowBlur = 0; x.fillStyle = '#fff0f0'; x.fillText('LV 0', 256, 128); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
@@ -60,6 +65,7 @@ export async function setupBeats(K) {
   const SYS = { lock: '<div class="h">WARNING</div><div class="t">ACCESS:<br>LEVEL <span class="w">BELOW 1</span> ONLY</div>',
     accept: '<div class="h">NOTICE</div><div class="t">LEVEL 0 IS NOT THE WEAKEST.<br>IT IS THE <span class="w">FIRST</span>.</div><div class="s">Accept? &nbsp; [ YES ] &nbsp; [ NO ]</div>',
     boss: '<div class="h">BOSS</div><div class="t">THE <span class="w">RED KNIGHT</span></div><div class="s">Level 61</div>',
+    recruit: '<div class="h">NOTICE</div><div class="t">THE <span class="w">RED KNIGHT</span> KNEELS.<br>TAKE HIM AS YOUR SHADOW?</div><div class="s"><span id="yesB" style="display:inline-block;padding:4px 14px;border-radius:8px">[ YES ]</span> &nbsp; [ NO ]</div>',
     lv1: '<div class="h">LEVEL UP</div><div class="t">LEVEL 0 → <span class="w">1</span></div><div class="s">Next gate: 6 days</div>' };
   const showSys = (k, a, top) => { sys.style.top = top ?? (k === 'lock' ? '1180px' : '520px'); sys.innerHTML = k ? SYS[k] : ''; sys.style.opacity = k ? a : 0; sys.style.transform = `translateX(-50%) scale(${0.9 + 0.1 * a})`; };
   const wpos = (obj, x = 0, y = 0, z = 0) => { obj.updateMatrixWorld(true); return obj.localToWorld(V(x, y, z)); };
@@ -82,7 +88,7 @@ export async function setupBeats(K) {
     const set = SETS[b]; showSet(set); placeCast(set, t); window.__seg = b;
     rowanA.visible = false; aura.visible = false; ring.visible = false; beastEyes.visible = false; lv.visible = false; streetGate.visible = false; cage.visible = set === 'dun';
     knight.visible = set === 'dun'; knightLight.visible = set === 'dun'; knight.userData.setShadow(0); bladeParts.forEach(m => m.visible = true); shards.forEach(s => s.visible = false); slashes.forEach(s => s.visible = false);
-    streaks.forEach(s => s.visible = false); door9M.emissive.set(0x0a1420); door9M.emissiveIntensity = 1;
+    streaks.forEach(s => s.visible = false); door9M.emissive.set(0x0a1420); door9M.emissiveIntensity = 1; pool.visible = false; kAura.visible = false;
     above.constant = 100; below.constant = 100; word.style.opacity = 0; showSys(null, 0); gate9.scale.setScalar(1); gate9.position.set(-295.8, 0.52, -3.06); gate9.rotation.set(0, 0, 0);
     let C, mood = 'night', opt = {}, bursts = [], rings = [], shakeT = [], flashT = [];
     if (b === 0) {   // ---- ceremony: Rowan touches the orb, it says LV 0, the crowd laughs
@@ -160,7 +166,16 @@ export async function setupBeats(K) {
       else { kRot = Math.PI; kz = -2.9; const kn = ez((ua - 10.4) / 1.3);   /* v2 (user: kneel was too fast to see): he sinks slowly onto one knee, head bowed */
         ky = -0.42 * kn; kp = { armRx: lerp(-0.2, -0.6, kn), armLx: lerp(-0.6, 0.2, kn), armLz: 0.2, armRz: -0.2, legL: -1.0 * kn, legR: 1.25 * kn, headX: lerp(0.15, 0.6, kn) }; bladeParts.forEach(m => m.visible = false);
         rRot = 0; rz = lerp(-7.2, -5.2, ez((ua - 10.0) / 1.4)); rp = ua < 11.4 ? { ...walkBlock((rz + 7.2) / 0.5 * Math.PI, 0.35), armLz: -0.25, armRz: 0.25 } : { armLz: -0.25, armRz: 0.25 };
-        knight.userData.setShadow(ez((ua - 11.9) / 1.6)); if (ua > 10.3 && !o.final) { word.textContent = 'Kneel.'; word.style.opacity = ez((ua - 10.3) / 0.3); } }
+        /* v3 (user): SYSTEM asks to take the knight as a shadow → Rowan presses YES → the knight turns purple → sinks into Rowan's shadow */
+        if (ua > 12.0 && ua < 15.0) { showSys('recruit', ez((ua - 12.0) / 0.3) * (1 - ez((ua - 14.7) / 0.3)), '300px'); const yb = document.getElementById('yesB'); if (yb && ua > 14.15) { yb.style.background = '#5ad0ff'; yb.style.color = '#001428'; yb.style.boxShadow = '0 0 24px #5ad0ff'; yb.style.transform = `scale(${1.15 - 0.15 * ez((ua - 14.15) / 0.25)})`; } }
+        if (ua > 13.7 && ua < 14.8) rp = { armRx: -1.75 * Math.sin(cl((ua - 13.7) / 1.1) * Math.PI), armRz: 0.15, armLz: -0.25 };   /* he reaches out and presses YES */
+        knight.userData.setShadow(ez((ua - 14.6) / 1.4));
+        kAura.visible = ua > 14.8; if (kAura.visible) kAura.userData.update(t);
+        const sink = ez((ua - 16.8) / 1.8); ky -= sink * 2.7;
+        const pw = ez((ua - 16.0) / 0.8) * (1 - ez((ua - 18.8) / 0.7));   /* the pool stretches from his feet to the knight, then pulls back */
+        if (pw > 0.01) { pool.visible = true; const zA = -5.2, zB = lerp(-5.2, -2.9, ez((ua - 16.0) / 0.8)) , zC = lerp(zB, -5.2, ez((ua - 18.8) / 0.7)); pool.position.set(600, 0.03, (zA + zC) / 2); pool.scale.set(1.1 + 0.4 * pw, Math.abs(zC - zA) + 1.3, 1); }
+        if (ua > 16.8) { for (let i = 0; i < 6; i++) bursts.push({ t0: 16.8 + i * 0.3, pos: V(600, 0.1, -2.9), col: 0x9a4aff, n: 18, speed: 1.6, life: 0.9, size: 0.14 }); }
+        if (ua > 10.3 && !o.final) { word.textContent = 'Kneel.'; word.style.opacity = ez((ua - 10.3) / 0.3) * (1 - ez((ua - 11.8) / 0.3)); } }
       knight.position.set(600, ky, kz); knight.rotation.y = kRot; kPose(kp); rowanA.position.set(rx, ry, rz); rowanA.rotation.y = rRot; poseBlock(rowanA, rp);
       if ((ua > 1.8 && ua < 3.4) || (ua > 7.8 && ua < 9.0)) { const bx = wpos(knight.userData.sword, 0, -2.6, 0).x, hx = wpos(rowanA.userData.P.armR, 0, -2.0, 0).x; rowanA.position.x += bx - hx; }   /* claw meets the blade */
       cage.visible = ua < 10.3; if (ua >= 10.3) { lia.position.set(598.4, 0, -12.6); lia.rotation.set(0, 0.8, 0); setBlockFace(lia, 'scared'); }
@@ -186,13 +201,16 @@ export async function setupBeats(K) {
       else if (ua < 9.0) C = { cam: L(V(606.4, 0.8, -6.7), V(606.0, 0.75, -6.8), (ua - 7.6) / 1.4), look: V(600.1, 1.5, -6.65), fov: 54 };
       else if (ua < 10.0) C = { cam: V(604.6, 1.1, -5.4), look: V(600, 1.1, -4.8), fov: 56 };
       else if (ua < 10.45) C = { ...faceCam(rowanA, 0.35, 1.7), fov: 42 };   /* "Kneel." on his face */
-      else { const k = ez((ua - 10.45) / 4.0), a = lerp(0.5, 1.05, k), r = lerp(5.4, 4.6, k);   /* slow bird's-eye orbit over the kneeling knight */
-        C = { cam: V(600 + Math.sin(a) * r, lerp(7.2, 4.6, k), -4.0 + Math.cos(a) * r), look: V(600, 0.5, -3.6), fov: 50 }; }
+      else if (ua < 12.0) { const k = ez((ua - 10.45) / 1.6), a = lerp(0.5, 0.8, k), r = lerp(5.4, 5.0, k);   /* slow bird's-eye orbit over the kneeling knight */
+        C = { cam: V(600 + Math.sin(a) * r, lerp(7.2, 6.0, k), -4.0 + Math.cos(a) * r), look: V(600, 0.5, -3.6), fov: 50 }; }
+      else if (ua < 14.6) C = { cam: L(V(602.2, 2.7, 0.4), V(602.1, 2.65, 0.1), (ua - 12) / 2.6), look: V(600, 1.2, -5.2), fov: 46 };   /* over the kneeling knight: Rowan presses YES */
+      else if (ua < 16.2) C = { cam: V(604.9, 1.7, -1.8), look: V(600, 0.8, -4.0), fov: 52 };   /* the knight turns purple */
+      else { const k = ez((ua - 16.2) / 3.4); C = { cam: V(601.8 + k * 0.4, lerp(6.4, 5.4, k), lerp(-0.6, -1.2, k)), look: V(600, 0, -4.0), fov: 50 }; }   /* from above: he sinks into the shadow */
       if (o.standoff) C = { cam: V(602.3, 0.5, -5.8), look: V(600, 1.45, -4.2), fov: 52 };
       let sh = 0; shakeT.forEach(h => { const d = u - h; if (d >= 0 && d < 0.4) sh = Math.max(sh, (1 - d / 0.4) * 0.07); });
       C.cam.add(V(Math.sin(t * 71) * sh, Math.sin(t * 53 + 1) * sh, Math.sin(t * 61 + 2) * sh * 0.5));
       flashes(u, flashT);
-      knightLight.position.copy(kH).add(V(0, 0.4, 1.6 * (kRot ? -1 : 1))); knightLight.color.set(ua > 10.6 ? 0x9a4aff : 0xff3a2a);
+      knightLight.position.copy(kH).add(V(0, 0.4, 1.6 * (kRot ? -1 : 1))); knightLight.color.set(ua > 14.6 ? 0x9a4aff : 0xff3a2a); knightLight.visible = ua < 12.0 || (ua > 14.6 && ua < 18.0);
       mood = 'void'; opt = ua >= 10.0 && ua < 10.45 ? { camFill: 1.0, bloom: 0.6, lift: 1.3, liftGamma: 0.82 } : { camFill: 10, bloom: 0.75, lift: 1.8, liftGamma: 0.7 };
     } else if (b !== 'jump' && b !== 'hit' && b !== 'accept') flashes(0, []);
 

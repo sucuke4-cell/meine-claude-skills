@@ -309,8 +309,8 @@ export function redKnight(o = {}) {
   const blade = add(sword, new THREE.BoxGeometry(0.34, 4.2, 0.07), bladeM, 0, -2.45, 0);
   add(sword, new THREE.ConeGeometry(0.17, 0.5, 4), bladeM, 0, -4.8, 0, Math.PI, Math.PI / 4).scale.z = 0.25;
   add(sword, new THREE.BoxGeometry(0.06, 3.9, 0.08), new THREE.MeshBasicMaterial({ color: 0xff4a2a, fog: false }), 0, -2.4, 0);   // glowing fuller line
-  const RED = [red, dred], from = RED.map(m => m.color.clone()), toC = C(0x0e0c16), glowTo = C(0x9a4aff);
+  const RED = [red, dred], from = RED.map(m => m.color.clone()), toC = C(o.shadowColor ?? 0x3a1470), glowTo = C(0xb06aff);   /* v2: turns PURPLE (user) */
   av.userData.sword = sword; av.userData.blade = blade; av.userData.visor = visor;
-  av.userData.setShadow = k => { RED.forEach((m, i) => m.color.copy(from[i]).lerp(toC, k)); red.emissive.set(0xff2a1a).lerp(glowTo, k); visor.color.set(0xff3a2a).lerp(C(0xc89aff), k); gold.color.set(0xc8922a).lerp(C(0x2a2236), k); };
+  av.userData.setShadow = k => { red.emissiveIntensity = 0.9 + k * 1.4; RED.forEach((m, i) => m.color.copy(from[i]).lerp(i ? toC.clone().multiplyScalar(0.5) : toC, k)); red.emissive.set(0xff2a1a).lerp(glowTo, k); visor.color.set(0xff3a2a).lerp(C(0xc89aff), k); gold.color.set(0xc8922a).lerp(C(0x2a2236), k); };
   av.userData.update = t => { for (let i = 0; i < cp.count; i++) { const y = base[i * 3 + 1], d = (1.8 - y) / 3.6; cp.array[i * 3 + 2] = base[i * 3 + 2] - d * d * 0.5 + Math.sin(t * 2.4 + base[i * 3] * 1.7 + y) * 0.08 * d; } cp.needsUpdate = true; };
   return av; }
