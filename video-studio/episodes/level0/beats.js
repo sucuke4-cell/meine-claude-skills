@@ -1,10 +1,10 @@
 // level0 story-beat previews (2026-12-17, v2): portal in the laundromat, dungeon guard, armour forming, EPIC fight vs the Red Knight, walk-out.
 // User rule: show the content before the real build. Beats start at window time 20 (after the 20 s map fly-through).
 import { hitTime } from '../../shared/impact_fx.js';
-import { fight4 as fight3, HITS4 as HITS3, N4 as N3 } from './fight4.js';
+import { fight5 as fight3, HITS5 as HITS3, N5 as N3 } from './fight5.js';
 import { speedTunnel, redImpact, applyFP, cosmicFrame, shadowDagger, slashFX, dashTrail } from '../../shared/fight_kit.js';
-export const FIGHT_SHIFT = 14.0 - 7.6;   /* v3 fight is 6.4 s longer */
-export const BEAT_LEN = [6, 6, 6, 6, 19.6 + 14.0 - 7.6, 6];
+export const FIGHT_SHIFT = 2.0;   /* v5: fight5 (0–12 s) hands over at old time 10.0 (the kneel); no catch/shatter/punch any more */
+export const BEAT_LEN = [6, 6, 6, 6, 19.6 + 2.0, 6];
 export async function setupBeats(K) {
   const { THREE, scene, camera, stage, T, lens, rowan, lia, darius, crowd, mop, lau, gate9, cage, beastEyes, W_TOWN, W_DUN, showSet, placeCast, poseBlock, setBlockFace, walkBlock, makeAnimeAvatar, shadowArmor, powerAura, gate, redKnight } = K;
   const V = (x, y, z) => new THREE.Vector3(x, y, z), L = (a, b, u) => a.clone().lerp(b, Math.min(1, Math.max(0, u))), cl = u => Math.min(1, Math.max(0, u)), ez = u => { u = cl(u); return u * u * (3 - 2 * u); };
@@ -153,7 +153,7 @@ export async function setupBeats(K) {
     if (b === 4) {   // ---- EPIC FIGHT vs the Red Knight (12 s)
       const inNew = u < N3; if (!inNew) u -= FIGHT_SHIFT;   /* v3: fight3 covers 0–N3, the old tail runs in its own (shifted) time */
       const ua = inNew ? hitTime(u, HITS3, { hold: 0.12 }) : hitTime(u, [8.2], { hold: 0.12 });   // v2: hit-stop on every real hit   // hit-stop on the two big clashes
-      rowanA.visible = true; aura.visible = true; rowanA.userData.armorUpdate(t); aura.userData.update(t); setBlockFace(rowanA, 'focus');
+      rowanA.visible = true; aura.visible = false; rowanA.userData.armorUpdate(t); setBlockFace(rowanA, 'focus');   /* user: no aura in the fight (it sat in his legs) */
       let kz = -9.0, kRot = 0, kp = {}, rz = -4.0, rx = 600, rRot = Math.PI, rp = { armLx: -0.3, armRx: -0.3, armLz: -0.35, armRz: 0.35 }, ry = 0, ky = 0;
       if (inNew) { /* v3 choreography in fight3.js */ }
       else if (ua < 9.0) { kRot = Math.PI; kz = -5.7; const up = ez((ua - 7.6) / 0.4), ch = ez((ua - 8.05) / 0.15), th = ua < 8.05 ? lerp(-0.9, -3.0, up) : lerp(-3.0, -1.6, ch); kp = { armRx: th, armLx: th, armLz: 0.3, armRz: -0.3 };
@@ -171,13 +171,13 @@ export async function setupBeats(K) {
         kAura.visible = ua > 14.8; if (kAura.visible) kAura.userData.update(t);
         /* v4: user pick B — he dissolves top-down into a river of shadow that flows into Rowan's shadow (shadowAbsorb 'dissolve') */
         if (ua > 10.3 && !o.final) { word.textContent = 'Kneel.'; word.style.opacity = ez((ua - 10.3) / 0.3) * (1 - ez((ua - 11.8) / 0.3)); } }
-      let C2 = null; if (inNew) C2 = fight3(ua, u, t, { rowanA, knight, daggers, head, faceCam, wpos, bursts, rings, shakeT, slash: slashArcs, trail, camera, aura, kLight: knightLight });
+      let C2 = null; if (inNew) C2 = fight3(ua, u, t, { rowanA, knight, daggers, head, faceCam, wpos, bursts, rings, shakeT, slash: slashArcs, trail, camera, aura, kLight: knightLight, shards, bladeParts });
       else { knight.rotation.set(0, 0, 0); rowanA.rotation.set(0, 0, 0); knight.position.set(600, ky, kz); knight.rotation.y = kRot; kPose(kp); knight.userData.P.body.rotation.set(0, 0, 0); rowanA.position.set(rx, ry, rz); rowanA.rotation.y = rRot; poseBlock(rowanA, rp); rowanA.userData.P.body.rotation.set(0, 0, 0); }
       if (ua > 7.8 && ua < 9.0) { const bx = wpos(knight.userData.sword, 0, -2.6, 0).x, hx = wpos(rowanA.userData.P.armR, 0, -2.0, 0).x; rowanA.position.x += bx - hx; }   /* claw meets the blade */
       if (!inNew) { daggers.forEach(d => d.userData.held = true); absorb.update(ua, 16.6); }
       holdDaggers();
       cage.visible = inNew || ua < 10.3; if (!inNew && ua >= 10.3) { lia.position.set(598.4, 0, -12.6); lia.rotation.set(0, 0.8, 0); setBlockFace(lia, 'scared'); }
-      if (!inNew) {
+      if (!inNew && ua < 10) {
       // big clashes: sparks at Rowan's raised claw, shockwave on the floor, flash, shake
       const handW = wpos(rowanA.userData.P.armR, 0, -2.0, 0);
       for (const [h, col] of [[8.2, 0xffa040]]) { if (u >= h) { bursts.push({ t0: h, pos: handW.clone(), col, n: 60, speed: 6, life: 0.7 }, { t0: h, pos: handW.clone(), col: 0xb07aff, n: 30, speed: 3.5, life: 0.5 }); rings.push({ t0: h, pos: V(600, 0, (rz + kz) / 2), col: 0xffc080 }); shakeT.push(h); flashT.push(h); } }

@@ -61,3 +61,14 @@ Tools that make this possible on rigid R6 blocks:
 - `paintWipe` for the smear transition; `shadowDagger` v2 (serrated spine, lightning inlay, prong guard, ridged grip, gem).
 - `shadowArmor(av, { claws: false })` → plain gauntlets when the hero holds weapons.
 - Example: `episodes/level0/fight4.js`.
+
+## 8. v5 — READABLE over flashy (user 2026-12-18 after v4: "I watched it several times and still don't know when he took the dagger;
+##    it looks like he does the splits and flails around; the aura is stuck in his legs; I want to SEE what happens, then a clear finisher")
+- One action per shot, every beat ≥ 0.8 s, medium-wide framing with BOTH fighters fully in frame (camera 5–7 m away, fov 54–60);
+  close-ups only for the weapon catch, one roar, one face. Slow motion on the flip and the finisher instead of more cuts.
+- Important moments get their OWN shot: the weapon must visibly land in the open hands (hands + weapon in frame, flash on contact).
+- No extreme split stances on R6 blocks (rigid legs read as "doing the splits"); wide lunges ≤ 0.6 rad per leg.
+- Hide body auras during fights (the flames sit inside the legs in low stances); keep the glow on eyes/blade/wisps.
+- Always end with a clear finisher: launch → air X-slash that breaks the enemy's weapon → slam into a crater → hero pose from behind → the enemy tries to rise and kneels.
+- Check every shot direction: in which way does the hero FACE? (A summon shot from his back hid the whole moment.)
+- Example: `episodes/level0/fight5.js`.
