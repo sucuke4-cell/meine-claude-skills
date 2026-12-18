@@ -411,3 +411,12 @@
 - Offen: Feedback zum Kampf/Ritter, dann echtes Video (STORY.json, Stimme am_adam +6, earshot-SFX, Musik, Kampf heller).
 - 2026-12-17 abends: Nutzer-OK zum Kampf → echtes Video gebaut: STORY.json (wonder+heart, OK), make_vo (10 Szenen, 97,5 s), earshot-SFX (30), Orchester-Musik, Cover, beschreibung.md. Dungeon-Szenen nachträglich heller gerendert (lift). Lektionen in skills/power-rise/SKILL.md §5.
 - 2026-12-18: Kampf mehrfach neu gemacht nach Nutzer-Feedback + 4 Referenz-Videos (R6-Cutscene, Dolch-Anime, Energie-Kampf). Endstand = fight6.js: v5-Anfang (Dolche landen sichtbar in den Händen) + v4-Mitte (Farb-Wischer, Schlag-Hagel, verzögerter Schnitt, 3 Ausweicher, Drehschnitt) + v5-Finisher (Luft-X-Schnitt, Schwert bricht, Krater). Danach Knien → SYSTEM „Take him as your shadow?“ → YES → lila → Schatten-Fluss (shadowAbsorb 'dissolve'). Keine Krallen, keine Aura im Kampf, Runen-Bänder an den Schultern. Neuer Skill fight-choreo + shared/fight_kit.js. Video jetzt 1:49, Nutzer hat „Ins Video einbauen“ gesagt, fertig gerendert + geschickt.
+
+## 2026-12-18 – Umzug auf den Windows-PC (Claude-Desktop-App, kein Cloud-Container mehr)
+- Nutzer will lokal arbeiten (damit Roblox Studio + Videos zusammen gehen). Remote Control ist an → Steuerung vom Handy möglich, PC muss dafür an sein.
+- Repo liegt in `C:\Users\sucuk\Documents\meine-claude-skills`. `START-PROMPT.md`/`start-prompt.md` kollidieren auf Windows (Groß/Klein) → lokal `git update-index --assume-unchanged skills/mein-assistent/START-PROMPT.md`, nie committen.
+- Installiert (alles nur für den Benutzer, ohne Admin): Git für Windows (bash), Node v26.15.1 portabel in `%LOCALAPPDATA%\Programs\node-v26.15.1-win-x64`, Python 3.12.10 (NuGet-Paket) in `%LOCALAPPDATA%\Programs\python312`, ffmpeg (winget Gyan.FFmpeg), Playwright + Chromium (lokal in video-studio, `--no-save`).
+- `video-studio/setup.sh` gelaufen (three.js, Kokoro-Modell in voices/). earshot in `~/earshot-venv`, Lemo-Opuscar in `~/lemo-opuscar` mit VSCO 2 CE (414 MB).
+- Windows-Anpassungen außerhalb des Repos: `~/bin/pip` + `~/bin/python3` (Shims auf python312), `~/earshot-venv/bin/earshot` und `~/lemo-opuscar/.venv/bin/python` (Shims auf `Scripts\*.exe`), damit die Linux-Pfade in gen_sfx.sh usw. funktionieren. In Git Bash Node vorne in PATH setzen, falls `node` fehlt.
+- Hängende Node-MSI-Installation (wartete auf eine Windows-Freigabe, die nie kam) blockiert evtl. weitere MSI-Installationen bis zum Neustart.
+- Offen: Wunsch des Nutzers für heute (Vorlage war leer). Achtung: Rendern läuft jetzt auf dem PC des Nutzers.
