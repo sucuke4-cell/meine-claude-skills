@@ -47,3 +47,17 @@ Copy the TECHNIQUES only, never characters, names or the exact choreography of s
 - **Negative impact frame** (`impact_fx.animeImpact`) for one hit, **cosmic star-burst frame** (`cosmicFrame`) for the aerial finisher, **red impact frame** (`redImpact`) for the slam — max one of each per fight.
 - **Launch → air combo → slam:** uppercut sends the enemy up, the hero jumps after him, spinning slash, slam into the ground with a white ring + crater dust + shake.
 - Example with all of it: `episodes/level0/fight3.js` (14 s, 9 hit-stops, ~25 shots).
+
+## 7. v4 — fluid bodies (user 2026-12-18: "the characters still don't move right — make it alive, 1:1 like the dagger video")
+Frame study of the dagger reference at 10–12 fps (2.8–5.8 s and 13.4–17.4 s):
+- The fighter lives LOW: slides in with the body almost horizontal, grabs the weapon in a one-knee crouch, then a deep split lunge
+  (front leg far forward, back leg far back, hips near the floor, torso 40–45° forward, one blade low along the ground, the other high behind).
+- In that lunge the body keeps turning slowly (torso twist + arms circling) while the camera orbits close and low — calm before the storm,
+  then a face close-up, then a painted smear transition straight into the slash barrage.
+Tools that make this possible on rigid R6 blocks:
+- `track2` = Catmull-Rom through all keys (no stop at every key → fluid); `hard: true` / `ease: 'snap'` only on strikes.
+- `placeG` plants the lowest sole on the floor every frame (deep stances never float or sink); keys with `air: true` for jumps.
+- Overlapping action: `placeG(av, s, { lag: track(t - 0.07) })` → arms and head trail the body.
+- `paintWipe` for the smear transition; `shadowDagger` v2 (serrated spine, lightning inlay, prong guard, ridged grip, gem).
+- `shadowArmor(av, { claws: false })` → plain gauntlets when the hero holds weapons.
+- Example: `episodes/level0/fight4.js`.

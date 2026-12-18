@@ -78,26 +78,41 @@ export function redImpact(t, on, o = {}) { const c = cnv('redimp', 6), gl = o.ca
   g.restore(); }
 export function whiteFlash(t, times, o = {}) { let a = 0; for (const h of times) { const d = t - h; if (d >= 0 && d < (o.dur ?? 0.07)) a = Math.max(a, (o.max ?? 0.85) * (1 - d / (o.dur ?? 0.07))); }
   let e = els.flash; if (!e) { e = document.createElement('div'); e.style.cssText = 'position:absolute;inset:0;pointer-events:none;z-index:7;background:#fff'; document.body.appendChild(e); els.flash = e; } e.style.opacity = a; e.style.display = a > 0 ? 'block' : 'none'; }
-export function resetOverlays() { /* also hides v3 overlays (cosmic) */ for (const k in els) if (els[k]) els[k].style.display = 'none'; const gl = document.querySelector('canvas:not([data-fx])'); if (gl) gl.style.filter = ''; }
+export function resetOverlays() { for (const k in els) if (els[k]) els[k].style.display = 'none'; const gl = document.querySelector('canvas:not([data-fx])'); if (gl) gl.style.filter = ''; }
 
 // ================= v3 (2026-12-18, refs: dagger anime cutscene + energy fight) =================
 // shadowDagger(o)            own design: curved black blade with a glowing violet edge, crescent guard with the bolt sigil, wrapped grip (blade along -y)
 // slashFX(scene)             cel-shaded slash arcs (white core → violet → transparent, swept on in ~0.08 s): fx.draw(t, [{t0, pos, rot, r, dur, col}])
 // dashTrail(scene)           dark smoke streak behind a dash: tr.draw(t, [{t0, a: Vector3, b: Vector3, dur}])
 // cosmicFrame(t, on, o)      the energy-ref climax frame: black space, coloured radial star lines, white core burst
-export function shadowDagger(o = {}) { const g = new THREE.Group(), col = new THREE.Color(o.color ?? 0x9a4aff), L = o.len ?? 1.9;
-  const sh = new THREE.Shape(); sh.moveTo(-0.11, 0); sh.quadraticCurveTo(-0.2, -L * 0.45, -0.02, -L); sh.quadraticCurveTo(0.12, -L * 0.62, 0.15, -L * 0.3);
-  for (let i = 0; i < 3; i++) { const y = -L * (0.28 - i * 0.07); sh.lineTo(0.2, y - 0.05); sh.lineTo(0.14, y + 0.02); } sh.lineTo(0.1, 0); sh.closePath();
-  const geo = new THREE.ExtrudeGeometry(sh, { depth: 0.035, bevelEnabled: true, bevelThickness: 0.015, bevelSize: 0.015, bevelSegments: 1 }); geo.translate(0, 0, -0.0175);
-  const blade = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: 0x14101c, metalness: 0.9, roughness: 0.22, emissive: col, emissiveIntensity: 0.25 })); g.add(blade);
-  const edge = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: 0.008, bevelEnabled: false }), new THREE.MeshBasicMaterial({ color: col.clone().lerp(new THREE.Color(0xffffff), 0.35), fog: false }));
-  edge.scale.set(1.12, 1.02, 1); edge.position.z = -0.004; edge.renderOrder = -1; g.add(edge);   // glowing rim peeks out around the black blade
-  const guard = new THREE.Mesh(new THREE.TorusGeometry(0.17, 0.04, 6, 16, Math.PI * 1.3), new THREE.MeshStandardMaterial({ color: 0x1a1424, metalness: 0.8, roughness: 0.3, emissive: col, emissiveIntensity: 0.5 }));
-  guard.rotation.set(0, 0, Math.PI * 0.85); guard.position.y = 0.02; g.add(guard);
-  const grip = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.5, 8), new THREE.MeshStandardMaterial({ color: 0x0c0a12, roughness: 0.8 })); grip.position.y = 0.27; g.add(grip);
-  for (let i = 0; i < 4; i++) { const b = new THREE.Mesh(new THREE.TorusGeometry(0.065, 0.014, 4, 10), new THREE.MeshBasicMaterial({ color: col })); b.rotation.x = Math.PI / 2; b.position.y = 0.1 + i * 0.11; g.add(b); }
-  const pom = new THREE.Mesh(new THREE.ConeGeometry(0.06, 0.18, 6), new THREE.MeshBasicMaterial({ color: col })); pom.position.y = 0.6; g.add(pom);
-  g.userData.glow = edge.material; return g; }
+export function shadowDagger(o = {}) {   /* v2 (user: more detail): ornate curved blade with a serrated spine, glowing lightning inlay, prong guard, ridged grip, gem + spiked pommel */
+  const g = new THREE.Group(), col = new THREE.Color(o.color ?? 0x9a4aff), L = o.len ?? 1.9;
+  const sh = new THREE.Shape(); sh.moveTo(-0.12, 0); sh.bezierCurveTo(-0.3, -L * 0.35, -0.22, -L * 0.75, 0.02, -L);   // cutting edge (curved)
+  sh.bezierCurveTo(0.06, -L * 0.8, 0.1, -L * 0.62, 0.16, -L * 0.5);
+  for (let i = 0; i < 6; i++) { const y = -L * (0.5 - i * 0.075); sh.lineTo(0.27 - (i % 2) * 0.02, y + 0.03); sh.lineTo(0.15, y + 0.075); }   // saw-tooth spine
+  sh.lineTo(0.12, 0); sh.closePath();
+  const inlay = (() => { const c = document.createElement('canvas'); c.width = 64; c.height = 256; const x = c.getContext('2d'); x.fillStyle = '#000'; x.fillRect(0, 0, 64, 256);
+    x.strokeStyle = '#fff'; x.lineCap = 'round'; for (const [w, a] of [[9, 0.25], [4, 0.6], [2, 1]]) { x.globalAlpha = a; x.lineWidth = w; x.beginPath(); x.moveTo(32, 8); let px = 32;
+      for (let y = 8; y < 220; y += 18) { px = 32 + Math.sin(y * 0.21) * 12; x.lineTo(px, y); if (y % 54 === 8) { x.moveTo(px, y); x.lineTo(px + 14, y + 12); x.moveTo(px, y); } } x.stroke(); }
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+  const geo = new THREE.ExtrudeGeometry(sh, { depth: 0.04, bevelEnabled: true, bevelThickness: 0.022, bevelSize: 0.02, bevelSegments: 2 }); geo.translate(0, 0, -0.02);
+  { const p = geo.attributes.position, uv = geo.attributes.uv; for (let i = 0; i < p.count; i++) uv.setXY(i, (p.getX(i) + 0.3) / 0.6, 1 + p.getY(i) / L); }
+  const bladeM = new THREE.MeshStandardMaterial({ color: 0x1a1426, metalness: 0.92, roughness: 0.2, emissive: col, emissiveMap: inlay, emissiveIntensity: 1.6 });
+  g.add(new THREE.Mesh(geo, bladeM));
+  const edge = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: 0.01, bevelEnabled: false }), new THREE.MeshBasicMaterial({ color: col.clone().lerp(new THREE.Color(0xffffff), 0.45), fog: false }));
+  edge.scale.set(1.1, 1.015, 1); edge.position.set(-0.01, 0.0, -0.005); edge.renderOrder = -1; g.add(edge);
+  const dark = new THREE.MeshStandardMaterial({ color: 0x120e1a, metalness: 0.8, roughness: 0.32 }), trim = new THREE.MeshStandardMaterial({ color: 0x2a2236, metalness: 0.9, roughness: 0.25, emissive: col, emissiveIntensity: 0.35 });
+  // guard: a central plate with two curved prongs that hook forward (own design)
+  const gp = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.09, 0.12), trim); gp.position.y = 0.02; g.add(gp);
+  for (const s of [-1, 1]) { let par = new THREE.Group(); par.position.set(s * 0.2, 0.02, 0); g.add(par);
+    for (let k = 0; k < 4; k++) { const seg = new THREE.Mesh(new THREE.CylinderGeometry(0.03 - k * 0.006, 0.04 - k * 0.006, 0.14, 6), dark); seg.position.y = 0.07; par.add(seg); const nx = new THREE.Group(); nx.position.y = 0.14; nx.rotation.z = s * -0.45; par.add(nx); par = nx; }
+    const tip = new THREE.Mesh(new THREE.ConeGeometry(0.02, 0.1, 5), trim); tip.position.y = 0.05; par.add(tip); }
+  const gem = new THREE.Mesh(new THREE.OctahedronGeometry(0.055), new THREE.MeshBasicMaterial({ color: col.clone().lerp(new THREE.Color(0xffffff), 0.3) })); gem.position.set(0, 0.02, 0.07); g.add(gem);
+  const grip = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.06, 0.48, 10), new THREE.MeshStandardMaterial({ color: 0x0a0810, roughness: 0.75 })); grip.position.y = 0.3; g.add(grip);
+  for (let i = 0; i < 6; i++) { const b = new THREE.Mesh(new THREE.TorusGeometry(0.06, 0.012, 4, 12), i % 2 ? trim : dark); b.rotation.x = Math.PI / 2; b.rotation.y = (i % 2 ? 0.3 : -0.3); b.position.y = 0.1 + i * 0.075; g.add(b); }
+  const pomB = new THREE.Mesh(new THREE.SphereGeometry(0.07, 10, 8), trim); pomB.position.y = 0.57; g.add(pomB);
+  const pom = new THREE.Mesh(new THREE.ConeGeometry(0.045, 0.2, 6), dark); pom.position.y = 0.72; g.add(pom);
+  g.userData.glow = edge.material; g.userData.blade = bladeM; return g; }
 const slashTexC = (() => { let tex; return () => { if (tex) return tex; const c = document.createElement('canvas'); c.width = 256; c.height = 32; const x = c.getContext('2d');
   const gr = x.createLinearGradient(0, 0, 0, 32); gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(0.25, 'rgba(190,140,255,0.6)'); gr.addColorStop(0.55, 'rgba(255,255,255,1)'); gr.addColorStop(0.7, 'rgba(210,170,255,0.8)'); gr.addColorStop(1, 'rgba(120,60,255,0)');
   x.fillStyle = gr; x.fillRect(0, 0, 256, 32); const fade = x.createLinearGradient(0, 0, 256, 0); fade.addColorStop(0, 'rgba(0,0,0,1)'); fade.addColorStop(0.2, 'rgba(0,0,0,0)'); fade.addColorStop(0.8, 'rgba(0,0,0,0)'); fade.addColorStop(1, 'rgba(0,0,0,1)');
@@ -122,3 +137,33 @@ export function cosmicFrame(t, on, o = {}) { const c = cnv('cosmic', 6); c.style
   for (let i = 0; i < 70; i++) { const a = hash(fr * 7 + i) * Math.PI * 2, r0 = 60 + hash(i * 3 + fr) * 240, r1 = r0 + 300 + hash(i + fr * 5) * 900; g.strokeStyle = cols[i % cols.length]; g.globalAlpha = 0.5 + hash(i * 11) * 0.5; g.lineWidth = 1 + hash(i * 5 + fr) * 5; g.beginPath(); g.moveTo(Math.cos(a) * r0, Math.sin(a) * r0); g.lineTo(Math.cos(a) * r1, Math.sin(a) * r1); g.stroke(); }
   g.globalAlpha = 1; const rg = g.createRadialGradient(0, 0, 0, 0, 0, 260); rg.addColorStop(0, 'rgba(255,255,255,1)'); rg.addColorStop(0.3, 'rgba(220,190,255,0.85)'); rg.addColorStop(1, 'rgba(120,60,255,0)'); g.fillStyle = rg; g.beginPath(); g.arc(0, 0, 260, 0, 7); g.fill();
   for (let i = 0; i < 120; i++) { g.fillStyle = cols[i % cols.length]; g.globalAlpha = hash(i * 13 + fr); g.fillRect((hash(i * 7) - 0.5) * 1100, (hash(i * 17) - 0.5) * 1900, 3, 3); } g.restore(); g.globalAlpha = 1; }
+
+// ================= v4 (2026-12-18, user: "make the bodies move fluidly, 1:1 like the dagger reference") =================
+// track2(keys)(t)        Catmull-Rom through ALL keys (continuous velocity = fluid), per-key ease still shapes the timing; keys may set air:true
+// placeG(av, s, o)       applies the pose, then plants the lowest foot on the ground (no floating, no sinking) unless s.air;
+//                        o.lagArms (sample with arms from t - lag) = overlapping action: arms trail the body
+// timewarp(segs)         speed ramp: [[uStart, uEnd, speed]] → maps real time to choreography time (slow motion inside, normal outside)
+// paintWipe(t, t0, dur)  the reference's painted smear transition: big brush strokes sweep across the frame
+const cr = (p0, p1, p2, p3, k) => { const k2 = k * k, k3 = k2 * k; return 0.5 * ((2 * p1) + (-p0 + p2) * k + (2 * p0 - 5 * p1 + 4 * p2 - p3) * k2 + (-p0 + 3 * p1 - 3 * p2 + p3) * k3); };
+export function track2(keys) { keys = keys.map(k => ({ rx: 0, rz: 0, ease: 'smooth', ...k, P: get(k.p) }));
+  for (let i = 1; i < keys.length; i++) { let d = keys[i].ry - keys[i - 1].ry; if (!keys[i].spin) { while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI; } keys[i].ry = keys[i - 1].ry + d; }
+  return t => { let i = 0; while (i < keys.length - 1 && t >= keys[i + 1].t) i++; const A = keys[i], B = keys[Math.min(i + 1, keys.length - 1)], A0 = keys[Math.max(0, i - 1)], B1 = keys[Math.min(keys.length - 1, i + 2)];
+    const raw = B === A ? 0 : cl((t - A.t) / (B.t - A.t)), k = B === A ? 0 : EASE[B.ease](raw), sharp = B.ease === 'snap' || B.hard;
+    const f = (a0, a, b, b1) => sharp ? lerp(a, b, k) : cr(a0, a, b, b1, k);
+    const pose = {}; for (const key in P0) pose[key] = f(A0.P[key], A.P[key], B.P[key], B1.P[key]);
+    const pos = new THREE.Vector3(f(A0.pos[0], A.pos[0], B.pos[0], B1.pos[0]), f(A0.pos[1], A.pos[1], B.pos[1], B1.pos[1]) + Math.sin(raw * Math.PI) * (B.arc ?? 0), f(A0.pos[2], A.pos[2], B.pos[2], B1.pos[2]));
+    return { pose, pos, ry: f(A0.ry, A.ry, B.ry, B1.ry), rx: lerp(A.rx, B.rx, k), rz: lerp(A.rz, B.rz, k), air: !!(A.air || B.air) && !(A.air && !B.air && raw > 0.85), i, k: raw }; }; }
+const _v = new THREE.Vector3();
+export function placeG(av, s, o = {}) { const P = av.userData.P; applyFP(av, s.pose);
+  if (o.lag) { const L = o.lag; P.armL.rotation.set(L.pose.lx, 0, L.pose.lz); P.armR.rotation.set(L.pose.rx, 0, L.pose.rz); P.head.rotation.set(s.pose.hx * 0.6 + L.pose.hx * 0.4, s.pose.hy, 0); }
+  av.rotation.order = 'YXZ'; av.rotation.set(s.rx, s.ry, s.rz); av.position.copy(s.pos);
+  if (!s.air) { av.updateMatrixWorld(true); let low = Infinity; for (const leg of [P.legL, P.legR]) { leg.localToWorld(_v.set(0, -2.05, 0.3)); low = Math.min(low, _v.y); leg.localToWorld(_v.set(0, -2.05, -0.3)); low = Math.min(low, _v.y); }
+    av.position.y += s.pos.y - low; }   /* the lowest sole touches the floor (pos.y = ground height) */
+  return av; }
+export function timewarp(segs) { return u => { let out = 0, last = 0; for (const [a, b, sp] of segs) { if (u <= a) break; out += (a - last); const e = Math.min(u, b); out += (e - a) * sp; last = b; if (u < b) return out; } return out + Math.max(0, u - last); }; }
+export function paintWipe(t, t0, dur = 0.3, o = {}) { const c = cnv('paint', 7); const u = (t - t0) / dur; c.style.display = u >= 0 && u <= 1 ? 'block' : 'none'; if (u < 0 || u > 1) return; const g = c.getContext('2d'); g.clearRect(0, 0, 1080, 1920);
+  const cols = o.colors ?? ['#2a0a5a', '#6a2ad0', '#b07aff', '#e8d8ff', '#14062e']; g.save(); g.translate(540, 960); g.rotate(o.angle ?? -0.5);
+  for (let i = 0; i < 26; i++) { const y = (hash(i * 7) - 0.5) * 2600, h = 60 + hash(i * 3) * 220, lead = (u * 1.6 - hash(i * 11) * 0.6) * 3200 - 1600, len = 900 + hash(i) * 1400;
+    g.fillStyle = cols[i % cols.length]; g.globalAlpha = 0.85; g.beginPath(); g.ellipse(lead - len / 2, y, len / 2, h / 2, 0, 0, 7); g.fill();
+    g.globalAlpha = 0.9; g.fillStyle = cols[(i + 2) % cols.length]; for (let j = 0; j < 4; j++) { g.beginPath(); g.ellipse(lead - len * (0.2 + 0.2 * j), y + (hash(i + j) - 0.5) * h, 60 + hash(i * j) * 90, 14 + hash(j) * 20, 0, 0, 7); g.fill(); } }
+  g.restore(); g.globalAlpha = 1; }

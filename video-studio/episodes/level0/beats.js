@@ -1,7 +1,7 @@
 // level0 story-beat previews (2026-12-17, v2): portal in the laundromat, dungeon guard, armour forming, EPIC fight vs the Red Knight, walk-out.
 // User rule: show the content before the real build. Beats start at window time 20 (after the 20 s map fly-through).
 import { hitTime } from '../../shared/impact_fx.js';
-import { fight3, HITS3, N3 } from './fight3.js';
+import { fight4 as fight3, HITS4 as HITS3, N4 as N3 } from './fight4.js';
 import { speedTunnel, redImpact, applyFP, cosmicFrame, shadowDagger, slashFX, dashTrail } from '../../shared/fight_kit.js';
 export const FIGHT_SHIFT = 14.0 - 7.6;   /* v3 fight is 6.4 s longer */
 export const BEAT_LEN = [6, 6, 6, 6, 19.6 + 14.0 - 7.6, 6];
@@ -14,7 +14,7 @@ export async function setupBeats(K) {
   // ---------- armoured Rowan ----------
   const rowanA = makeAnimeAvatar({ seed: 31, skin: 0xf0d0bc, shirt: 'jacket', color: 0x14121a, sleeve: 0x14121a, pants: 0x14121a, shoes: 0x14121a,
     hair: { style: 'swoop', color: 0x1a161a }, face: { iris: 0x4a3a5a, glow: 0xb07aff, glowStyle: 'halo' }, scale: 0.3, wear: 0 });
-  shadowArmor(rowanA, { glow: PURPLE, wispStyle: 'rune' });   /* user pick 2026-12-18: rune ribbons */ scene.add(rowanA); rowanA.visible = false;
+  shadowArmor(rowanA, { glow: PURPLE, wispStyle: 'rune', claws: false });   /* user 2026-12-18: no claws, daggers instead */   /* user pick 2026-12-18: rune ribbons */ scene.add(rowanA); rowanA.visible = false;
   const aura = powerAura(rowanA, { color: PURPLE }); scene.add(aura); aura.visible = false;
   // clipping for the forming: every material of BOTH Rowans is cloned (shared hair/skin materials made plain Rowan bald in v1)
   const below = new THREE.Plane(V(0, -1, 0), 100), above = new THREE.Plane(V(0, 1, 0), 100);
@@ -47,7 +47,7 @@ export async function setupBeats(K) {
     g.addColorStop(0, 'rgba(2,0,6,1)'); g.addColorStop(0.6, 'rgba(6,1,16,0.95)'); g.addColorStop(0.82, 'rgba(70,30,140,0.55)'); g.addColorStop(0.92, 'rgba(120,60,230,0.35)'); g.addColorStop(1, 'rgba(80,40,200,0)'); x.fillStyle = g; x.fillRect(0, 0, 256, 256); return new THREE.CanvasTexture(c); })();
   const pool = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: poolTex, transparent: true, depthWrite: false, depthTest: false, fog: false })); pool.rotation.x = -Math.PI / 2; pool.renderOrder = 3; scene.add(pool); pool.visible = false;
   const kAura = powerAura(knight, { color: PURPLE }); scene.add(kAura); kAura.visible = false;
-  const daggers = [shadowDagger(), shadowDagger()]; daggers.forEach(d => { d.scale.setScalar(0.3); d.visible = false; scene.add(d); });
+  const daggers = [shadowDagger(), shadowDagger()]; daggers.forEach(d => { d.scale.setScalar(0.36); d.visible = false; scene.add(d); });
   const slashArcs = slashFX(scene), trail = dashTrail(scene);
   const absorb = K.shadowAbsorb(scene, stage.renderer, knight, { style: 'dissolve', owner: V(600, 0, -5.2) });   /* user pick B */
   const _q = new THREE.Quaternion();

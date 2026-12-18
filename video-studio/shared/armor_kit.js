@@ -99,7 +99,9 @@ export function shadowArmor(av, o = {}) {
     add(arm, rbox(1.22, 0.62, 1.2, 0.2), plate(7 + side, 0.8), side * 0.08, 0.05, 0, 0, 0, side * 0.25);
     for (let k = 0; k < 3; k++) add(arm, new THREE.ConeGeometry(0.13 - k * 0.02, 0.85 - k * 0.15, 5), dark, side * (0.3 + k * 0.18), 0.45 - k * 0.06, -0.15 + k * 0.12, 0.1, 0, side * (-0.75 - k * 0.15));
     add(arm, rbox(1.04, 0.9, 1.04, 0.1), plate(11 + side), 0, -1.35, 0);
-    clawHand(P['elbow' + (side < 0 ? 'L' : 'R')] ? P['elbow' + (side < 0 ? 'L' : 'R')] : arm, P['elbow' + (side < 0 ? 'L' : 'R')] ? -0.99 : -1.85, side);
+    if (o.claws !== false) clawHand(P['elbow' + (side < 0 ? 'L' : 'R')] ? P['elbow' + (side < 0 ? 'L' : 'R')] : arm, P['elbow' + (side < 0 ? 'L' : 'R')] ? -0.99 : -1.85, side);
+    else { add(arm, rbox(1.08, 0.5, 1.08, 0.1), plate(41 + side), 0, -1.78, 0); add(arm, rbox(1.12, 0.1, 1.12, 0.04), dark, 0, -1.5, 0);   /* plain armoured gauntlet (user: no claws when he holds the daggers) */
+      for (let k = 0; k < 3; k++) add(arm, rbox(0.12, 0.3, 0.9, 0.04), dark, side * -0.48, -1.75 + k * 0.0, -0.3 + k * 0.3); }
   }
   for (const [side, leg] of [[-1, P.legL], [1, P.legR]]) { add(leg, rbox(1.06, 1.0, 1.06, 0.08), plate(21 + side), 0, -1.35, 0); add(leg, new THREE.ConeGeometry(0.12, 0.38, 5), dark, 0, -0.75, 0.55, Math.PI / 2, 0, 0); add(leg, rbox(1.04, 0.42, 1.04, 0.08), dark, 0, -0.62, 0); }
   // torn cape: segmented so it can sway
