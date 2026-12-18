@@ -314,3 +314,58 @@ export function redKnight(o = {}) {
   av.userData.setShadow = k => { red.emissiveIntensity = 0.9 + k * 1.4; RED.forEach((m, i) => m.color.copy(from[i]).lerp(i ? toC.clone().multiplyScalar(0.5) : toC, k)); red.emissive.set(0xff2a1a).lerp(glowTo, k); visor.color.set(0xff3a2a).lerp(C(0xc89aff), k); gold.color.set(0xc8922a).lerp(C(0x2a2236), k); };
   av.userData.update = t => { for (let i = 0; i < cp.count; i++) { const y = base[i * 3 + 1], d = (1.8 - y) / 3.6; cp.array[i * 3 + 2] = base[i * 3 + 2] - d * d * 0.5 + Math.sin(t * 2.4 + base[i * 3] * 1.7 + y) * 0.08 * d; } cp.needsUpdate = true; };
   return av; }
+
+// ---------- SHADOW ABSORB: a defeated enemy becomes the hero's shadow (3 own styles, 2026-12-18) ----------
+// const fx = shadowAbsorb(scene, renderer, target, { style: 'hands' | 'dissolve' | 'seal', owner: Vector3 (hero's feet) }); every frame: fx.update(t, t0)
+//   (t0 = start time; the target's own position/pose is set by the caller before update; fx moves target.position.y while sinking)
+export function shadowAbsorb(scene, renderer, target, o = {}) {
+  const st = o.style ?? 'dissolve', col = C(o.color ?? 0x9a4aff), g = new THREE.Group(); g.name = 'shadowAbsorb'; scene.add(g); renderer.localClippingEnabled = true;
+  const r = rng(o.seed ?? 21), ez = u => { u = Math.min(1, Math.max(0, u)); return u * u * (3 - 2 * u); }, live = [];
+  const soft = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'); const gr = x.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.4, 'rgba(255,255,255,.45)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = gr; x.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })();
+  const poolTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d'); const gr = x.createRadialGradient(128, 128, 0, 128, 128, 128);
+    gr.addColorStop(0, 'rgba(0,0,0,1)'); gr.addColorStop(0.65, 'rgba(4,0,10,0.95)'); gr.addColorStop(0.85, 'rgba(40,10,80,0.5)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = gr; x.fillRect(0, 0, 256, 256); return new THREE.CanvasTexture(c); })();
+  const mkPool = () => { const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: poolTex, transparent: true, depthWrite: false, fog: false, polygonOffset: true, polygonOffsetFactor: -6 })); m.rotation.x = -Math.PI / 2; m.renderOrder = 2; g.add(m); return m; };
+  const ownerPool = mkPool(); const owner = o.owner ?? new THREE.Vector3();
+  const shadowMat = () => { const m = new THREE.MeshStandardMaterial({ color: 0x040208, roughness: 0.7, emissive: col, emissiveIntensity: 1.0 });
+    m.onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n float rimK = pow(1.0 - abs(dot(normalize(vNormal), normalize(vViewPosition))), 2.0); totalEmissiveRadiance *= 0.05 + rimK * 2.2;'); }; return m; };
+  const T0 = new THREE.Vector3(); let baseY = 0;
+  const knightMats = []; target.traverse(m => { if (m.material) [].concat(m.material).forEach(x => { if (!knightMats.includes(x)) knightMats.push(x); }); });
+  const cut = new THREE.Plane(new THREE.Vector3(0, -1, 0), 100);
+  if (st === 'dissolve') knightMats.forEach(m => { m.clippingPlanes = [cut]; m.clipping = true; });
+  // --- A: shadow hands rise from the ground, grab him and pull him down ---
+  const arms = [];
+  if (st === 'hands') { const M = shadowMat();
+    for (let i = 0; i < 7; i++) { const a = i / 7 * Math.PI * 2 + r() * 0.3, R0 = 0.9 + r() * 0.35, H = 1.6 + r() * 0.8, segs = [];
+      for (let k = 0; k < 8; k++) { const s = new THREE.Mesh(new THREE.CylinderGeometry(0.09 * (1 - k / 9) + 0.025, 0.1 * (1 - k / 9) + 0.03, 1, 8), M); s.visible = false; g.add(s); segs.push(s); }
+      const claws = [0, 1, 2].map(() => { const c = new THREE.Mesh(new THREE.ConeGeometry(0.03, 0.22, 5), M); g.add(c); return c; });
+      arms.push({ a, R0, H, segs, claws, ph: r() * 6, d0: r() * 0.35 }); } }
+  // --- B: dissolve top-down into a river of shadow particles that flows into his shadow ---
+  const parts = [], edge = new THREE.Mesh(new THREE.TorusGeometry(0.55, 0.012, 6, 40), new THREE.MeshBasicMaterial({ color: col.clone().lerp(C(0xffffff), 0.15), transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending, fog: false })); edge.rotation.x = Math.PI / 2; g.add(edge); edge.visible = false;
+  if (st === 'dissolve') for (let i = 0; i < 340; i++) { const dark = i % 3 === 0, m = new THREE.Sprite(new THREE.SpriteMaterial({ map: soft, color: dark ? 0x050208 : (i % 3 === 1 ? col : C(0xe0c0ff)), blending: dark ? THREE.NormalBlending : THREE.AdditiveBlending, depthWrite: false, transparent: true, fog: false }));
+    m.visible = false; g.add(m); parts.push({ m, s: r(), ox: (r() - 0.5) * 0.9, oz: (r() - 0.5) * 0.6, sw: (r() - 0.5) * 2, sz: dark ? 0.28 + r() * 0.2 : 0.11 + r() * 0.12, sp: 1.2 + r() * 0.7 }); }
+  // --- C: a rune seal opens under him, shadow flames rise, he sinks through it, the seal snaps shut ---
+  let seal, flames = [];
+  if (st === 'seal') { seal = new THREE.Mesh(new THREE.RingGeometry(0.85, 1.15, 96), new THREE.MeshBasicMaterial({ map: runeTex(9), color: col, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: false })); seal.rotation.x = -Math.PI / 2; g.add(seal);
+    for (let i = 0; i < 70; i++) { const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: soft, color: i % 4 ? col : C(0xf0d8ff), blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, fog: false })); g.add(m); flames.push({ m, a: r() * 6.28, R: 0.4 + r() * 0.9, sp: 0.7 + r() * 0.8, o: r() }); } }
+  const targetPool = mkPool();
+  const fx = { group: g, update(t, t0) { const u = t - t0; g.visible = u >= 0; if (u < 0) { cut.constant = 100; return; }
+      if (u < 0.02 || !fx._base) { fx._base = true; } T0.copy(target.position); baseY = T0.y;
+      ownerPool.position.set(owner.x, 0.035, owner.z); const pulse = st === 'dissolve' ? ez((u - 1.0) / 0.6) * (1 - ez((u - 3.4) / 0.6)) : 0; ownerPool.scale.setScalar(0.9 + 0.5 * pulse); ownerPool.material.opacity = 0.5 + 0.5 * pulse;
+      if (st === 'hands') { const grow = ez(u / 0.9), pull = ez((u - 1.2) / 1.4);
+        target.position.y = baseY - pull * 2.6; targetPool.position.set(T0.x, 0.036, T0.z); targetPool.scale.setScalar(0.5 + 2.4 * ez(u / 0.5) * (1 - ez((u - 2.8) / 0.6)));
+        arms.forEach(A => { const gr = ez((u - A.d0) / 0.8) * (1 - ez((u - 2.4 - A.d0 * 0.5) / 0.7)), pts = [];
+          for (let k = 0; k <= 8; k++) { const q = k / 8, rad = A.R0 * (1 - q * 0.75), h = Math.sin(q * Math.PI * 0.62) * A.H * gr * (1 - pull * 0.85), w = Math.sin(t * 3 + A.ph + q * 4) * 0.08 * q;
+            pts.push(new THREE.Vector3(T0.x + Math.cos(A.a + w) * rad, h, T0.z + Math.sin(A.a + w) * rad)); }
+          A.segs.forEach((s, k) => { const a = pts[k], b = pts[k + 1], d = b.clone().sub(a), L = d.length(); s.visible = gr > 0.02 && L > 0.001; if (!s.visible) return; s.position.copy(a).addScaledVector(d, 0.5); s.scale.set(1, L * 1.05, 1); s.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize()); });
+          const tip = pts[8], dir = pts[8].clone().sub(pts[7]).normalize(); A.claws.forEach((c, j) => { c.visible = gr > 0.3; c.position.copy(tip).add(new THREE.Vector3((j - 1) * 0.05, 0, 0)); c.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.clone().add(new THREE.Vector3((j - 1) * 0.3, -0.2, 0)).normalize()); }); }); }
+      if (st === 'dissolve') { const top = baseY + 2.5, bot = baseY - 0.1, h = top + (bot - top) * ez((u - 0.3) / 2.4); cut.constant = h; edge.visible = u > 0.3 && u < 2.7; edge.position.set(T0.x, h, T0.z); edge.scale.setScalar(0.9 + 0.2 * Math.sin(t * 20));
+        targetPool.position.set(T0.x, 0.036, T0.z); targetPool.scale.setScalar(1.4 * (1 - ez((u - 2.6) / 0.6)));
+        parts.forEach(p => { const ts = 0.3 + p.s * 2.4, d = u - ts; p.m.visible = d > 0 && d < p.sp; if (!p.m.visible) return; const k = d / p.sp, y0 = top + (bot - top) * p.s;
+          const start = new THREE.Vector3(T0.x + p.ox * 0.6, y0, T0.z + p.oz * 0.6), mid = new THREE.Vector3((start.x + owner.x) / 2 + p.sw * 0.4, Math.max(0.15, y0 * 0.45) + 0.25, (start.z + owner.z) / 2);
+          const e = ez(k), a1 = start.clone().lerp(mid, e), a2 = mid.clone().lerp(new THREE.Vector3(owner.x + p.ox * 0.3, 0.05, owner.z + p.oz * 0.3), e); p.m.position.copy(a1.lerp(a2, e));
+          p.m.scale.setScalar(p.sz * (1 - 0.6 * k)); p.m.material.opacity = Math.sin(k * Math.PI) * 0.95; }); }
+      if (st === 'seal') { const open = ez(u / 0.6) * (1 - ez((u - 2.6) / 0.35)), sink = ez((u - 0.8) / 1.6); seal.position.set(T0.x, 0.04, T0.z); seal.scale.setScalar(0.2 + 0.8 * open + (u > 2.6 ? 0 : 0.03 * Math.sin(t * 9))); seal.rotation.z = t * 1.4; seal.material.opacity = open;
+        target.position.y = baseY - sink * 2.6; targetPool.position.set(T0.x, 0.036, T0.z); targetPool.scale.setScalar(2.2 * open);
+        flames.forEach(f => { const ph = (t * f.sp + f.o) % 1; f.m.visible = open > 0.05; f.m.position.set(T0.x + Math.cos(f.a + t) * f.R * open, ph * 2.2 * open, T0.z + Math.sin(f.a + t) * f.R * open); f.m.scale.setScalar(0.24 * (1 - ph) + 0.05); f.m.material.opacity = (1 - ph) * open; }); }
+    }, reset() { cut.constant = 100; g.visible = false; } };
+  return fx; }
