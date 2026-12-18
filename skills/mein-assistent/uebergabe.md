@@ -420,3 +420,12 @@
 - Windows-Anpassungen außerhalb des Repos: `~/bin/pip` + `~/bin/python3` (Shims auf python312), `~/earshot-venv/bin/earshot` und `~/lemo-opuscar/.venv/bin/python` (Shims auf `Scripts\*.exe`), damit die Linux-Pfade in gen_sfx.sh usw. funktionieren. In Git Bash Node vorne in PATH setzen, falls `node` fehlt.
 - Hängende Node-MSI-Installation (wartete auf eine Windows-Freigabe, die nie kam) blockiert evtl. weitere MSI-Installationen bis zum Neustart.
 - Offen: Wunsch des Nutzers für heute (Vorlage war leer). Achtung: Rendern läuft jetzt auf dem PC des Nutzers.
+
+## 2026-12-18 – Erster Kampf-Test in Roblox Studio (15,7 s)
+- Nutzer-Wunsch: kurze Kampfszene mit Roblox Studio (zusätzlich zu three.js/Blender), 15 s, zeigen. Kein Erzähler, keine Story → keine Humor-Frage.
+- Gebaut in Roblox Studio (Place1, Arena bei z = −100): Nacht-Arena mit Fackeln + rotem Mond, Held (schwarzer Hoodie, blauer Schal, blaue Augen) vs. Rivale (rote Jacke, Schulterpanzer, Stirnband, rote Augen).
+  Ablauf: Block → Ausweichen → Konter → Drehkick wirft Held weg → Grinsen → Sprint → 3er-Combo → Uppercut (roter Impact) → Salto (Zeitlupe) → Axtkick → Aufschlag mit Druckwelle → Held steht, Rivale sitzt geschlagen.
+- Skripte im Repo: video-studio/roblox/build_fight_scene.lua + FightDirector.lua; Lektionen in skills/fight-choreo §9.
+- 3 Runden Standbilder: zu dunkel → Key/Rim/Kamera-Licht; Gesichter überstrahlt → Licht nach Abstand gedimmt, Standard-Bloom aus; Figuren ineinander → Abstand +1,2; Spagat-Knien → Sitzen.
+- Aufnahme mit video_capture, Geräusche mit earshot (12 Stück inkl. Fackel-Knistern), −15,3 LUFS, Spitze −1,6 dB. Datei video-studio/out/roblox_fight_test.mp4 (nicht in git), im Chat geschickt.
+- Studio-Place ist noch nicht gespeichert (Place1, nicht in der Cloud). Offen: Feedback des Nutzers.

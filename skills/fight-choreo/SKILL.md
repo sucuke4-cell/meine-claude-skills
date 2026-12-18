@@ -72,3 +72,20 @@ Tools that make this possible on rigid R6 blocks:
 - Always end with a clear finisher: launch → air X-slash that breaks the enemy's weapon → slam into a crater → hero pose from behind → the enemy tries to rise and kneels.
 - Check every shot direction: in which way does the hero FACE? (A summon shot from his back hid the whole moment.)
 - Example: `episodes/level0/fight5.js`.
+
+## 9. Roblox Studio as a second engine (2026-12-18, test clip `video-studio/out/roblox_fight_test.mp4`, 15.7 s)
+Since the move to the user's Windows PC, Roblox Studio is connected (MCP). A fight can be built and filmed there instead of three.js:
+- `video-studio/roblox/build_fight_scene.lua` (Edit): night arena + two R6 block fighters (body parts + extra parts with attribute `Bone`).
+- `video-studio/roblox/FightDirector.lua` (ModuleScript in ReplicatedStorage, run on the **Client** in a playtest): same ideas as fight_kit —
+  poses, keys with `snap`, floor planting by the lowest corner, hit-stop holds, slow motion window, 15 shots, sparks/burst/flash/red impact/ring+dust/shake.
+  `M.Setup()`, `M.Preview(t)` for stills, `M.Play()`; `M.Events` logs every sound cue in real time.
+- Recording: `video_capture` (Client) gives an mp4 (1168×656, 30 fps). Find the start with `ffmpeg freezedetect` (end of the first freeze = Play start),
+  event video time = start + logged time. SFX with earshot, mixed by peak offset (earshot prints "peak at X s": start the file X s earlier).
+Lessons:
+- **White viewport** after the Claude app restarted = Studio window minimized/hung, not the lighting. Ask the user to bring Studio to the front.
+- The default camera scripts overwrite a Scriptable camera → `BindToRenderStep(..., RenderPriority.Last)` that re-applies the CFrame every frame.
+- Edit changes do not reach a running playtest → stop + start after every module change.
+- Night scenes: torches alone leave fighters black. Key + blue rim PointLights + a soft light that follows the camera, dimmed by distance
+  (`clamp((dist−1)×0.16, 0.35, 1.8)`); turn off the place's default Bloom/SunRays/DoF and `Sky.CelestialBodiesShown` (second white moon).
+- R6 contact distance ≈ 3.3–4.4 studs between torsos (arms 2 studs) — at 3.2 they overlapped; kicks need ≈ 2.5.
+- Rigid R6 legs: "kneel" with one leg forward + one back reads as splits → defeated pose = slumped sitting (both legs forward 1.15–1.35 rad, head down).
