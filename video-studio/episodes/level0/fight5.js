@@ -97,7 +97,7 @@ export function fight5(ua, u, t, X) {
   else if (ua < 4.6) C = { cam: V(603.9, 1.5, -3.6), look: V(600.4, 1.1, -6.4), fov: 54, roll: -0.08 };
   else if (ua < 6.1) C = { cam: V(606.0, 0.45, -4.8), look: V(600.8, 1.3, -5.6), fov: 60, roll: 0.1 };
   else if (ua < 7.7) C = { cam: V(606.4, 1.3, lerp(-5.4, -6.6, (ua - 6.1) / 1.6)), look: V(600.3, 1.1, lerp(-5.9, -6.9, (ua - 6.1) / 1.6)), fov: 56, roll: -0.06 };
-  else if (ua < 8.45) C = { cam: V(602.4, 0.6, -5.4), look: kH, fov: 50, roll: 0.12 };   // the knight roars
+  else if (ua < 8.45) C = { cam: V(603.4, 0.7, -6.9), look: kH, fov: 52, roll: 0.12 };   // the knight roars
   else if (ua < 9.3) C = { cam: V(604.2, 1.45, -6.3), look: V(600, 1.4, -6.3), fov: 50, roll: 0.08 };   // blade lock
   else if (ua < 10.25) C = { cam: V(603.4, 0.35, -4.2), look: V(600, 2.2, -5.8), fov: 62, roll: -0.15 };   // launch, looking up
   else if (ua < 11.0) C = { cam: V(604.8, 3.0, -5.6), look: V(600, 3.3, -5.0), fov: 56, roll: 0.15 };   // finisher in the air
