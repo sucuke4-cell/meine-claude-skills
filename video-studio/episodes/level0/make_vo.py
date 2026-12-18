@@ -33,7 +33,7 @@ SCENES = [
            (0.4, "N", "first", "Level zero is not the weakest. It is the first."),
            (0.6, "N", "yes", "I said yes.")], 1.2),
  (8, 7.0, [], 7.0),
- (9, 13.0, [(11.6, "N", "kneel", "Kneel.")], 0.8),
+ (9, 13.0, [(15.0, "N", "kneel", "Kneel.")], 8.8),   # v6 fight (13.4 s) + kneel + SYSTEM recruit + shadow absorb
  (10, 15.0, [(0.8, "N", "walkout", "When I walked out, the whole town was watching. Even Darius."),
              (0.5, "N", "liasays", "Lia looked up at me. You look like my drawing."),
              (1.0, "N", "laughed", "Everyone laughed at zero. Nobody asked what comes before one."),

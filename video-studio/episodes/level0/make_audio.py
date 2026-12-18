@@ -12,7 +12,8 @@ from orchestra import S, score_to_mono
 TL = json.load(open("timeline.json")); VO = TL["vo"]; SC = {s["id"]: s for s in TL["scenes"]}
 D = TL["duration"] + 0.3; n = int(D * SR)
 vs = lambda k: VO[k]["start"]; ve = lambda k: VO[k]["start"] + VO[k]["dur"]; s = lambda i: SC[i]["start"]; e = lambda i: SC[i]["end"]
-F = vs("kneel") - 10.3                      # fight clock (beats.js segment 4, u = t - F)
+F = vs("kneel") - (10.3 + 3.4)              # fight clock (beats.js segment 4, u = t - F; fight6 = 0–13.4, kneel at 13.7)
+O = lambda u: F + 3.4 + u                    # old-tail clock (kneel / SYSTEM / absorb)
 f = lambda u: F + u
 def load(name, d=None):
     x, sr = sf.read(f"sfx/{name}.wav"); x = x.mean(axis=1) if x.ndim > 1 else x
@@ -46,17 +47,24 @@ for i in range(4): add(variant(load("armorstep"), i), s(6) + 4.6 + i * 0.2, 0.22
 add(load("sys"), s(6) + 2.4, 0.25); add(load("swing"), s(6) + 5.2, 0.3); add(load("hit"), s(6) + 5.45, 0.45); add(load("impact"), s(6) + 5.45, 0.25)
 add(load("sys"), s(7) + 0.3, 0.3)
 add(load("rise"), s(8) + 0.0, 0.35); [add(variant(load("armor"), i), s(8) + 1.0 + i * 1.0, 0.25) for i in range(4)]; add(load("rise"), s(8) + 3.7, 0.2)
-# the fight
-add(load("swing"), f(0.4), 0.18); [add(variant(load("armorstep"), i), f(1.25 + i * 0.25), 0.25) for i in range(3)]
-add(load("swing"), f(1.95), 0.3); add(load("clash"), f(2.15), 0.5); add(load("impact"), f(2.15), 0.35); add(load("sparks"), f(2.25), 0.25)
-add(variant(load("sparks"), 1), f(2.8), 0.18)
-add(load("dash"), f(3.45), 0.35); add(load("slash"), f(3.72), 0.4); add(variant(load("clash"), 2), f(3.75), 0.2)
-add(load("swing"), f(4.05), 0.3); add(variant(load("swing"), 1), f(4.55), 0.25); add(load("jump")[: int(0.8 * SR)], f(4.3), 0.2)
-add(load("dash"), f(5.6), 0.3)
-for i, h in enumerate((6.3, 6.7, 7.1)): add(variant(load("slash"), i), h - 0.05, 0.35); add(variant(load("punch"), i), h, 0.3)
-add(load("swing"), f(7.75), 0.3); add(load("clash"), f(8.2), 0.55); add(load("impact"), f(8.2), 0.4); add(load("sparks"), f(8.35), 0.25)
-add(load("shatter"), f(8.8), 0.5); add(load("punch"), f(9.15), 0.5); add(load("impact"), f(9.15), 0.3); add(variant(load("impact"), 2), f(9.6), 0.35)
-add(load("kneel"), f(10.1), 0.4); add(load("glass"), f(10.3), 0.3); add(load("rise")[: int(2.0 * SR)], f(10.6), 0.18)
+# the fight (fight6.js times)
+for i in range(4): add(variant(load("drone"), i)[: int(0.6 * SR)], f(0.85 + i * 0.22), 0.06)   # shadow boils under him
+add(load("rise"), f(0.9), 0.25); add(load("armor"), f(2.4), 0.35); add(load("sys"), f(2.4), 0.12)              # daggers rise → land in his hands
+for i in range(3): add(variant(load("armorstep"), i), f(2.65 + i * 0.15), 0.25)
+add(load("swing"), f(3.25), 0.3); add(load("clash"), f(3.45), 0.4); add(load("impact"), f(3.45), 0.3); add(load("dash"), f(3.25), 0.25)
+add(load("slash"), f(3.86), 0.4); add(variant(load("slash"), 1), f(4.21), 0.4); add(load("punch"), f(3.9), 0.2); add(variant(load("punch"), 2), f(4.25), 0.2)
+add(load("dash"), f(4.62), 0.35)                                                                                 # paint wipe
+for i in range(6): add(variant(load("slash"), i), f(5.09 + i * 0.25), 0.38); add(variant(load("sparks"), i)[: int(0.4 * SR)], f(5.15 + i * 0.25), 0.18)
+add(load("impact"), f(6.65), 0.45); add(load("shatter")[: int(0.6 * SR)], f(6.67), 0.2)                         # delayed cut
+add(variant(load("swing"), 2), f(7.3), 0.3); add(load("clash"), f(7.45), 0.3); add(variant(load("swing"), 3), f(7.95), 0.3); add(load("jump")[: int(0.8 * SR)], f(7.85), 0.2)
+add(variant(load("swing"), 4), f(8.45), 0.28); add(load("swing"), f(8.75), 0.3); add(load("slash"), f(8.9), 0.45); add(load("impact"), f(9.0), 0.35)
+add(load("clash"), f(9.2), 0.45); add(load("sparks"), f(9.3), 0.3)
+add(load("punch"), f(10.25), 0.45); add(load("dash"), f(10.45), 0.3); add(load("slash"), f(10.56), 0.4); add(load("impact"), f(10.6), 0.35); add(load("jump"), f(10.8), 0.3)
+add(load("slash"), f(11.76), 0.5); add(variant(load("slash"), 2), f(11.84), 0.5); add(load("shatter"), f(11.87), 0.5)   # finisher: the X-slash breaks the sword
+add(load("impact"), f(12.3), 0.6); add(variant(load("impact"), 3), f(12.35), 0.35); add(load("kneel"), f(12.35), 0.25)  # crater
+add(load("kneel"), O(10.6), 0.4); add(load("glass"), O(10.3), 0.3)
+add(load("sys"), O(12.0), 0.3); add(load("levelup")[: int(0.5 * SR)], O(14.15), 0.3)                            # SYSTEM: take him as your shadow? → YES
+add(load("rise"), O(14.6), 0.3); add(load("drone"), O(16.6), 0.22); add(variant(load("rise"), 2), O(16.8), 0.18)  # purple → dissolves into his shadow
 # walk-out
 for i in range(4): add(variant(load("steps"), i)[: int(0.9 * SR)], s(10) + 0.2 + i * 1.0, 0.12)
 add(load("sys"), s(10) + 7.2, 0.3); add(load("levelup"), s(10) + 7.25, 0.35)
@@ -103,18 +111,20 @@ ev += pad(s(7) + 0.4, vs("yes") - s(7), ('D3',), inst='violins', vel=.07, attack
 # 8 armour: crescendo (tremolo + timpani roll + horns), big hit when the eyes ignite
 ev += pad(s(8), e(8) - s(8), ('D3', 'A3', 'D4'), inst='violins_trem', vel=.14, attack=4.0) + pad(s(8) + 2.0, e(8) - s(8) - 2.0, ('D2', 'A2'), inst='horn', vel=.14, attack=3.0)
 ev += [dict(t=s(8) + 0.5 + i * 0.12, inst='timpani', pitch='D2', dur=.2, vel=.1 + .25 * i / 36, pan=0, attack=.005) for i in range(int((3.6) / 0.12))] + stab(s(8) + 4.3, vel=.36)
-# 9 fight: spiccato ostinato + drums + brass stabs on every hit; silence on the catch, then the punch
-ev += ost(f(0.2), f(8.05)) + ost(f(1.2), f(8.05), inst='violas', notes=('D3', 'F3', 'A3', 'F3'), step=0.26, vel=.12) + drums(f(1.2), f(8.0))
-ev += theme(f(2.4), inst='horn', vel=.28, octv=-1, speed=0.55, stop=6)
-for h in (2.15, 3.75, 6.3, 6.7, 7.1, 8.2): ev += stab(f(h), vel=.3 if h not in (2.15, 8.2) else .4)
-ev += stab(f(9.15), chord=('D3', 'F#3', 'A3'), vel=.45) + pad(f(10.1), e(9) - f(10.1) + 0.6, ('D3', 'F#3', 'A3', 'D4'), inst='violins', vel=.12, attack=0.5)
+# 9 fight: spiccato ostinato + drums + brass stabs on the hits; the knight's theme on horns; a held chord on the kneel
+ev += pad(f(0.85), 1.7, ('D3', 'A3', 'D4'), inst='violins_trem', vel=.1, attack=1.0)
+ev += ost(f(2.6), f(11.7)) + ost(f(2.6), f(11.7), inst='violas', notes=('D3', 'F3', 'A3', 'F3'), step=0.26, vel=.12) + drums(f(2.6), f(11.6))
+ev += theme(f(4.9), inst='horn', vel=.28, octv=-1, speed=0.6, stop=6)
+for h in (3.45, 3.9, 4.25, 6.65, 9.0, 10.25, 10.6): ev += stab(f(h), vel=.32)
+ev += stab(f(11.85), vel=.45) + stab(f(12.3), chord=('D3', 'F#3', 'A3'), vel=.5)
+ev += pad(O(10.1), e(9) - O(10.1) + 0.6, ('D3', 'F#3', 'A3', 'D4'), inst='violins', vel=.12, attack=0.5) + pad(O(14.6), e(9) - O(14.6), ('D2', 'A2'), inst='cellos', vel=.12, attack=1.0)
 # 10 walk-out: the theme in D major on horns, then quiet piano for the question
 ev += pad(s(10), e(10) - s(10), ('D3', 'F#3', 'A3'), inst='violas', vel=.1, attack=1.5) + theme(s(10) + 0.5, inst='horn', major=True, vel=.24, speed=1.1)
 ev += [dict(t=s(10) + 7.25 + i * 0.12, inst='glockenspiel', pitch=p, dur=2.0, vel=.2, pan=.1, attack=.01) for i, p in enumerate(('D5', 'F#5', 'A5', 'D6'))]
 ev += theme(vs("laughed") + 0.2, inst='piano', major=True, vel=.15, speed=1.2) + pad(vs("q") - 0.3, e(10) - vs("q") + 0.6, ('D3', 'A3', 'F#4'), vel=.08, attack=1.0)
 score = S.room(S.render(ev, dur=D + 1), size=.6, mix=.22)
 mus = score_to_mono(score, SR)[:n]; mus = np.pad(mus, (0, n - len(mus)))
-mus *= 1 - region(f(8.25), f(9.1), 0.05) * 0.8      # one breath of silence when he catches the blade
+mus *= 1 - region(f(11.3), f(11.75), 0.05) * 0.75     # one breath of silence in the air before the X-slash
 mus = mus / (np.sqrt(np.mean(mus[mus != 0] ** 2)) + 1e-9) * 0.1
 mix += mus * 1.05
 open("music_credits.txt", "w").write("\n".join(map(str, S.credits(sorted({x['inst'] for x in ev})))))
