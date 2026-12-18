@@ -5,6 +5,12 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-18 – Neuer Ablauf: Roblox Studio + Blender zusammen, Animation in three.js**
+- Nutzer: „Ich will, dass du Roblox Studio mit Blender zusammen verwendest, und für die Animationen verwende three.js.“ Vorher: erster Kampf-Test komplett in Roblox Studio (steifer als three.js) + 6 Blender-Modelle als Vorschau.
+- Warum: Roblox Studio ist jetzt verbunden (lokaler PC), Blender macht bessere Modelle, three.js hat die besten Bewegungen/Effekte (fight_kit, fight6).
+- Wer: Nutzer.
+- Folge/Regel: **Blender** baut Modelle (GLB, Stud-Maße, Front = −Y). **Roblox Studio** = Szene aufbauen/anordnen (der Nutzer kann dort schauen und verschieben); Layout wird als JSON exportiert (video-studio/roblox/export_layout.lua). **three.js** lädt Layout + Blender-GLBs und macht Animation, Kamera, Effekte und den Film (build.sh, earshot). Weiter: erst Bilder zeigen, dann einbauen. Offen: ja (erste Testszene folgt).
+
 **2026-12-05 – Rook: mehr echte Anleitung, nur realistische Vorräte**
 - Nutzer nach Folge 3 („Video ist gut geworden“): bei Feuer usw. viel genauer zeigen, WIE man es wirklich macht (was man braucht, welche Techniken). Dosen nur, wenn es Sinn ergibt, dass welche da sind und sie noch gut sind – nach 20 Jahren Leerstand wäre nichts mehr essbar. Ziel: Inhalt und Tipps sollen wirklich realistisch sein.
 - Folge: Skill rook-2d-studio Abschnitt „Realistic supplies + real how-to depth“; story_check verlangt `realism` für Vorräte und ≥ 3 Szenen mit Schritt-für-Schritt (`steps`); neues `howTo()`-Panel. Lieber 4–6 Fähigkeiten tief als 9 kurz. Offen: nein.

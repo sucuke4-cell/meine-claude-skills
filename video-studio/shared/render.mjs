@@ -5,8 +5,9 @@ const { chromium } = createRequire(import.meta.url)('playwright');
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');   // fileURLToPath: works on Windows too (URL.pathname gave "/C:/…")
 const epDir = path.resolve(process.argv[2]);
 const epUrl = '/' + path.relative(root, epDir).split(path.sep).join('/');
 const fps = Number(process.argv[3] || 30);

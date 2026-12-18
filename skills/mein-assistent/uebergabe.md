@@ -429,3 +429,11 @@
 - 3 Runden Standbilder: zu dunkel → Key/Rim/Kamera-Licht; Gesichter überstrahlt → Licht nach Abstand gedimmt, Standard-Bloom aus; Figuren ineinander → Abstand +1,2; Spagat-Knien → Sitzen.
 - Aufnahme mit video_capture, Geräusche mit earshot (12 Stück inkl. Fackel-Knistern), −15,3 LUFS, Spitze −1,6 dB. Datei video-studio/out/roblox_fight_test.mp4 (nicht in git), im Chat geschickt.
 - Studio-Place ist noch nicht gespeichert (Place1, nicht in der Cloud). Offen: Feedback des Nutzers.
+
+## 2026-12-18 – Neuer Ablauf: Roblox Studio + Blender → three.js (erste Testszene `_rbxtest`)
+- Nutzer-Entscheidung (entscheidungen.md): Roblox Studio und Blender zusammen, Animation in three.js.
+- Blender: `video-studio/roblox/blender/make_fight_props.py` (headless: `blender -b -P … -- <out>`) → 6 GLBs in Stud-Maßen (HeroHood, HeroScarf, RivalPad, RivalHeadGear, ArenaPillar, ImpactCrater) + Vorschaubilder an R6-Blockfiguren.
+- Roblox: Teile bekommen das Attribut `Blender` (Name des GLB, "-" = ausblenden); `video-studio/roblox/export_layout.lua` gibt das Layout als JSON aus → `episodes/_rbxtest/layout.json`.
+- three.js: neues `shared/roblox_kit.js` (buildRobloxLayout: Teile/Lichter/Fackeln aus dem Layout, GLBs an markierten Stellen; dressR6: Blender-Ausrüstung an avatars_block-Figuren — gleiche Maße wie Roblox R6). Testszene `episodes/_rbxtest` (6 Standbilder) an den Nutzer geschickt.
+- Windows-Fix: `shared/render.mjs` nutzt `fileURLToPath` (vorher 404 unter Windows). Lehren: GLB nur mit der Gier-Drehung des Roblox-Teils setzen (Zylinder-Platzhalter stellte den Krater senkrecht); liegende Figur nicht mit Rücken-Neigung (bx) posen, sonst steckt der Oberkörper im Boden.
+- Offen: OK des Nutzers zu den Bildern → dann echte Kampfanimation (fight_kit, ~15 s) in dieser Szene + earshot.
