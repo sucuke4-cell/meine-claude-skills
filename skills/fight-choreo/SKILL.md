@@ -38,3 +38,12 @@ Copy the TECHNIQUES only, never characters, names or the exact choreography of s
 2. Every hit: sound + spark/burst + shake + hit-stop (+ flash on the big ones).
 3. Shots: ≥ 10 angles in 10 s, ≥ 1 low angle, ≥ 1 tracking, ≥ 2 face close-ups, ≥ 1 wide.
 4. Stills at every shot start; then a preview clip for the user BEFORE the real render (user rule).
+
+## 6. More references (2026-12-18): anime dagger cutscene + energy fight
+- **Weapon reveal:** the weapon floats in the air and slowly turns in a close hero shot (1 s), then flies into the hand with a flash → `shadowDagger()` rising from the hero's shadow (fight3.js 0.6–2.05 s).
+- **Dash smoke streak** behind every dash/teleport → `dashTrail(scene).draw(t, [{t0, a, b}], cam)`.
+- **Slash barrage:** the attacker becomes a blur that hits from 6 sides in 1.5 s while the camera orbits the victim; crisscrossing white→violet crescents + orange spark streaks → `slashFX(scene).draw(t, [{t0, pos, rot, r, col}])`.
+- **Delayed cut:** the hero lands behind the enemy in a finishing pose, a beat of stillness, THEN all slashes flash at once.
+- **Negative impact frame** (`impact_fx.animeImpact`) for one hit, **cosmic star-burst frame** (`cosmicFrame`) for the aerial finisher, **red impact frame** (`redImpact`) for the slam — max one of each per fight.
+- **Launch → air combo → slam:** uppercut sends the enemy up, the hero jumps after him, spinning slash, slam into the ground with a white ring + crater dust + shake.
+- Example with all of it: `episodes/level0/fight3.js` (14 s, 9 hit-stops, ~25 shots).

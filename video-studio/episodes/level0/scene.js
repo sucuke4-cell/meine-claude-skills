@@ -10,7 +10,7 @@ import { addLens } from '../../shared/lens_kit.js';
 import { buildWorld, glowEyes, rocks, embers, fogCards } from '../../shared/realism_kit.js';
 import { timberHouse, lantern, TEX } from '../../shared/prop_kit.js';
 import { banner, chandelier } from '../../shared/room_kit.js';
-import { gate, shadowCage, shadowArmor, powerAura, redKnight } from '../../shared/armor_kit.js';
+import { gate, shadowCage, shadowArmor, powerAura, redKnight, shadowAbsorb } from '../../shared/armor_kit.js';
 import { beast } from '../../shared/creature_kit.js';
 const stage = await setupStage(TL, { mood: 'night' }); const { scene, camera } = stage;
 const T = storyTools(stage, TL, {}); const lens = addLens(stage, {});
@@ -154,7 +154,7 @@ function flyAt(t) { const i = Math.min(FLY.length - 1, Math.floor(t / 5)), F = F
   lens.set({ t });
   const mood = F.set === 'town' || F.set === 'lau' ? 'night' : F.set === 'dun' ? 'void' : 'bright';
   return T.finish(t, C, { mood, night: F.set === 'town', inside: F.set === 'hall' || F.set === 'lau', camFill: F.set === 'dun' ? 9 : undefined }); };
-const BEATS_AT = 20; const BEATS_LEN = await import('./beats.js').then(m => m.setupBeats({ redKnight, THREE, scene, camera, stage, T, lens, rowan, lia, darius, crowd, mop, hall, lau, gate9, dun, cage, beastEyes, W_TOWN, W_DUN, showSet, placeCast, poseBlock, setBlockFace, walkBlock, makeAnimeAvatar, shadowArmor, powerAura, gate, beast, glowEyes }));
+const BEATS_AT = 20; const BEATS_LEN = await import('./beats.js').then(m => m.setupBeats({ redKnight, shadowAbsorb, THREE, scene, camera, stage, T, lens, rowan, lia, darius, crowd, mop, hall, lau, gate9, dun, cage, beastEyes, W_TOWN, W_DUN, showSet, placeCast, poseBlock, setBlockFace, walkBlock, makeAnimeAvatar, shadowArmor, powerAura, gate, beast, glowEyes }));
 const PREVIEW = new URLSearchParams(location.search).has('preview') || !!window.PREVIEW_MODE;
 const SC = Object.fromEntries(TL.scenes.map(x => [x.id, x])), VS = k => TL.vo[k].start;
 /* FINAL video (2026-12-17): scene id → segment of beats.js. Times come from timeline.json (make_vo.py). */
@@ -168,7 +168,7 @@ function storyAt(t) { const id = (TL.scenes.find(x => t >= x.start && t < x.end)
     case 6: return window.segAt('hit', u, t, F);
     case 7: return window.segAt('accept', u, t, F);
     case 8: return window.segAt(3, u, t, F);
-    case 9: return window.segAt(4, Math.max(0, t - (VS('kneel') - 10.3)), t, { ...F, standoff: t < VS('kneel') - 10.3 });
+    case 9: { const K0 = VS('kneel') - (10.3 + window.FIGHT_SHIFT); return window.segAt(4, Math.max(0, t - K0), t, { ...F, standoff: t < K0 }); }
     default: return window.segAt(5, u, t, F); } }
 window.renderAt = function (t) { if (PREVIEW) { if (t < BEATS_AT) { T.begin(t); return flyAt(t); } return window.beatAt(t - BEATS_AT, t); } return storyAt(t); };
 window.__THREE = THREE; window.__scene = scene; window.DURATION = PREVIEW ? BEATS_AT + BEATS_LEN : TL.duration; window.READY = true;

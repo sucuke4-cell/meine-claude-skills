@@ -78,4 +78,47 @@ export function redImpact(t, on, o = {}) { const c = cnv('redimp', 6), gl = o.ca
   g.restore(); }
 export function whiteFlash(t, times, o = {}) { let a = 0; for (const h of times) { const d = t - h; if (d >= 0 && d < (o.dur ?? 0.07)) a = Math.max(a, (o.max ?? 0.85) * (1 - d / (o.dur ?? 0.07))); }
   let e = els.flash; if (!e) { e = document.createElement('div'); e.style.cssText = 'position:absolute;inset:0;pointer-events:none;z-index:7;background:#fff'; document.body.appendChild(e); els.flash = e; } e.style.opacity = a; e.style.display = a > 0 ? 'block' : 'none'; }
-export function resetOverlays() { for (const k in els) if (els[k]) els[k].style.display = 'none'; const gl = document.querySelector('canvas:not([data-fx])'); if (gl) gl.style.filter = ''; }
+export function resetOverlays() { /* also hides v3 overlays (cosmic) */ for (const k in els) if (els[k]) els[k].style.display = 'none'; const gl = document.querySelector('canvas:not([data-fx])'); if (gl) gl.style.filter = ''; }
+
+// ================= v3 (2026-12-18, refs: dagger anime cutscene + energy fight) =================
+// shadowDagger(o)            own design: curved black blade with a glowing violet edge, crescent guard with the bolt sigil, wrapped grip (blade along -y)
+// slashFX(scene)             cel-shaded slash arcs (white core → violet → transparent, swept on in ~0.08 s): fx.draw(t, [{t0, pos, rot, r, dur, col}])
+// dashTrail(scene)           dark smoke streak behind a dash: tr.draw(t, [{t0, a: Vector3, b: Vector3, dur}])
+// cosmicFrame(t, on, o)      the energy-ref climax frame: black space, coloured radial star lines, white core burst
+export function shadowDagger(o = {}) { const g = new THREE.Group(), col = new THREE.Color(o.color ?? 0x9a4aff), L = o.len ?? 1.9;
+  const sh = new THREE.Shape(); sh.moveTo(-0.11, 0); sh.quadraticCurveTo(-0.2, -L * 0.45, -0.02, -L); sh.quadraticCurveTo(0.12, -L * 0.62, 0.15, -L * 0.3);
+  for (let i = 0; i < 3; i++) { const y = -L * (0.28 - i * 0.07); sh.lineTo(0.2, y - 0.05); sh.lineTo(0.14, y + 0.02); } sh.lineTo(0.1, 0); sh.closePath();
+  const geo = new THREE.ExtrudeGeometry(sh, { depth: 0.035, bevelEnabled: true, bevelThickness: 0.015, bevelSize: 0.015, bevelSegments: 1 }); geo.translate(0, 0, -0.0175);
+  const blade = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: 0x14101c, metalness: 0.9, roughness: 0.22, emissive: col, emissiveIntensity: 0.25 })); g.add(blade);
+  const edge = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: 0.008, bevelEnabled: false }), new THREE.MeshBasicMaterial({ color: col.clone().lerp(new THREE.Color(0xffffff), 0.35), fog: false }));
+  edge.scale.set(1.12, 1.02, 1); edge.position.z = -0.004; edge.renderOrder = -1; g.add(edge);   // glowing rim peeks out around the black blade
+  const guard = new THREE.Mesh(new THREE.TorusGeometry(0.17, 0.04, 6, 16, Math.PI * 1.3), new THREE.MeshStandardMaterial({ color: 0x1a1424, metalness: 0.8, roughness: 0.3, emissive: col, emissiveIntensity: 0.5 }));
+  guard.rotation.set(0, 0, Math.PI * 0.85); guard.position.y = 0.02; g.add(guard);
+  const grip = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.5, 8), new THREE.MeshStandardMaterial({ color: 0x0c0a12, roughness: 0.8 })); grip.position.y = 0.27; g.add(grip);
+  for (let i = 0; i < 4; i++) { const b = new THREE.Mesh(new THREE.TorusGeometry(0.065, 0.014, 4, 10), new THREE.MeshBasicMaterial({ color: col })); b.rotation.x = Math.PI / 2; b.position.y = 0.1 + i * 0.11; g.add(b); }
+  const pom = new THREE.Mesh(new THREE.ConeGeometry(0.06, 0.18, 6), new THREE.MeshBasicMaterial({ color: col })); pom.position.y = 0.6; g.add(pom);
+  g.userData.glow = edge.material; return g; }
+const slashTexC = (() => { let tex; return () => { if (tex) return tex; const c = document.createElement('canvas'); c.width = 256; c.height = 32; const x = c.getContext('2d');
+  const gr = x.createLinearGradient(0, 0, 0, 32); gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(0.25, 'rgba(190,140,255,0.6)'); gr.addColorStop(0.55, 'rgba(255,255,255,1)'); gr.addColorStop(0.7, 'rgba(210,170,255,0.8)'); gr.addColorStop(1, 'rgba(120,60,255,0)');
+  x.fillStyle = gr; x.fillRect(0, 0, 256, 32); const fade = x.createLinearGradient(0, 0, 256, 0); fade.addColorStop(0, 'rgba(0,0,0,1)'); fade.addColorStop(0.2, 'rgba(0,0,0,0)'); fade.addColorStop(0.8, 'rgba(0,0,0,0)'); fade.addColorStop(1, 'rgba(0,0,0,1)');
+  x.globalCompositeOperation = 'destination-out'; x.fillStyle = fade; x.fillRect(0, 0, 256, 32); tex = new THREE.CanvasTexture(c); return tex; }; })();
+export function slashFX(scene, n = 16) { const pool = Array.from({ length: n }, () => { const m = new THREE.Mesh(new THREE.RingGeometry(0.82, 1.0, 40, 1, 0, Math.PI), new THREE.MeshBasicMaterial({ map: slashTexC(), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: false }));
+    // remap UVs: u along the arc, v across → the texture runs along the crescent
+    const uv = m.geometry.attributes.uv, pos = m.geometry.attributes.position; for (let i = 0; i < uv.count; i++) { const x = pos.getX(i), y = pos.getY(i), a = Math.atan2(y, x) / Math.PI, r = Math.hypot(x, y); uv.setXY(i, a, (r - 0.82) / 0.18); }
+    m.visible = false; scene.add(m); return m; });
+  return { draw(t, list) { pool.forEach(m => m.visible = false); let k = 0;
+    for (const s of list) { const d = t - s.t0, dur = s.dur ?? 0.28; if (d < 0 || d > dur || k >= n) continue; const m = pool[k++], u = d / dur, sweep = Math.min(1, u / 0.3);
+      m.visible = true; m.position.copy(s.pos); m.rotation.set(...(s.rot ?? [0, 0, 0])); m.scale.setScalar((s.r ?? 1) * (0.9 + 0.25 * u)); m.material.opacity = (1 - u) * (s.a ?? 1);
+      m.geometry.setDrawRange(0, Math.max(6, Math.floor(m.geometry.index.count * sweep / 6) * 6)); m.material.color.set(s.col ?? 0xffffff); } } }; }
+export function dashTrail(scene, n = 6) { const tex = (() => { const c = document.createElement('canvas'); c.width = 128; c.height = 32; const x = c.getContext('2d'); const g = x.createLinearGradient(0, 0, 128, 0); g.addColorStop(0, 'rgba(20,8,40,0)'); g.addColorStop(0.7, 'rgba(60,20,120,0.7)'); g.addColorStop(1, 'rgba(200,160,255,0.95)'); x.fillStyle = g; x.fillRect(0, 0, 128, 32);
+    const v = x.createLinearGradient(0, 0, 0, 32); v.addColorStop(0, 'rgba(0,0,0,1)'); v.addColorStop(0.5, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,1)'); x.globalCompositeOperation = 'destination-out'; x.fillStyle = v; x.fillRect(0, 0, 128, 32); return new THREE.CanvasTexture(c); })();
+  const pool = Array.from({ length: n }, () => { const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, side: THREE.DoubleSide, fog: false })); m.visible = false; scene.add(m); return m; });
+  return { draw(t, list, cam) { pool.forEach(m => m.visible = false); let k = 0; for (const s of list) { const d = t - s.t0, dur = s.dur ?? 0.35; if (d < 0 || d > dur || k >= n) continue; const m = pool[k++], u = d / dur;
+      const a = s.a.clone(), b = s.b.clone(), mid = a.clone().lerp(b, 0.5); m.visible = true; m.position.copy(mid); const L = a.distanceTo(b);
+      m.scale.set(L, s.w ?? 0.9, 1); m.lookAt(cam); const dir = b.clone().sub(a).normalize(); const right = new THREE.Vector3(1, 0, 0).applyQuaternion(m.quaternion); m.rotateZ(Math.atan2(dir.clone().cross(right).dot(new THREE.Vector3().subVectors(cam, mid).normalize()), dir.dot(right)) * -1);
+      m.material.opacity = 1 - u; } } }; }
+export function cosmicFrame(t, on, o = {}) { const c = cnv('cosmic', 6); c.style.display = on ? 'block' : 'none'; if (!on) return; const g = c.getContext('2d'), fr = Math.floor(t * 24);
+  g.fillStyle = '#000'; g.fillRect(0, 0, 1080, 1920); g.save(); g.translate(o.x ?? 540, o.y ?? 900); const cols = ['#ffffff', '#b07aff', '#6ae0ff', '#ff5a8a', '#ffd25a', '#7aff9a'];
+  for (let i = 0; i < 70; i++) { const a = hash(fr * 7 + i) * Math.PI * 2, r0 = 60 + hash(i * 3 + fr) * 240, r1 = r0 + 300 + hash(i + fr * 5) * 900; g.strokeStyle = cols[i % cols.length]; g.globalAlpha = 0.5 + hash(i * 11) * 0.5; g.lineWidth = 1 + hash(i * 5 + fr) * 5; g.beginPath(); g.moveTo(Math.cos(a) * r0, Math.sin(a) * r0); g.lineTo(Math.cos(a) * r1, Math.sin(a) * r1); g.stroke(); }
+  g.globalAlpha = 1; const rg = g.createRadialGradient(0, 0, 0, 0, 0, 260); rg.addColorStop(0, 'rgba(255,255,255,1)'); rg.addColorStop(0.3, 'rgba(220,190,255,0.85)'); rg.addColorStop(1, 'rgba(120,60,255,0)'); g.fillStyle = rg; g.beginPath(); g.arc(0, 0, 260, 0, 7); g.fill();
+  for (let i = 0; i < 120; i++) { g.fillStyle = cols[i % cols.length]; g.globalAlpha = hash(i * 13 + fr); g.fillRect((hash(i * 7) - 0.5) * 1100, (hash(i * 17) - 0.5) * 1900, 3, 3); } g.restore(); g.globalAlpha = 1; }
