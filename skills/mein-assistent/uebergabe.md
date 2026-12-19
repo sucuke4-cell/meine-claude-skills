@@ -457,3 +457,8 @@
 - Eingebaut als skills/antialgorithm (SKILL.md, visuals.md, scripts/) mit Opt-in-Beschreibung; Lizenz in licenses/; Router-Zeile in mein-assistent. Bilder/Übersetzungen/Plugin-Ordner weggelassen.
 - Merken: Seine Klischee-Liste („kleine Stadt, Handwerker, leise magische Regel, komischer Gegenstand am Ende“) trifft unser „In This Town“-Muster → gut als Warnung, wenn Ideen sich wiederholen.
 - Skripte ohne `python3 -I` starten (sie importieren history.py aus ihrem Ordner).
+
+## 2026-12-19 – roblox-cinematic-director geprüft + privat eingebaut
+- Hochgeladene ZIP: Regie-Skill für Roblox/Blender-Cutscenes (Story → Staging → Schnitt → Ton → spielbare Szene mit Skip/Übergabe ins Spiel), 4 Skripte + Beispiel-.blend. Sicher (kein Netz, .blend ohne Skripte), Tests 8/8 ok (Nutzer hat den Testlauf freigegeben).
+- Kein Autor/Lizenz → nur im PRIVATEN Repo tech-kanal unter `.claude/skills/roblox-cinematic-director` (mit Hinweis: earshot statt ElevenLabs, erst Vorschau zeigen). Router-Zeile in mein-assistent.
+- Offen: welches Roblox-Spiel der Nutzer bauen will.

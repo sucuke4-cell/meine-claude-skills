@@ -5,6 +5,9 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-19 – Skill roblox-cinematic-director nur PRIVAT**
+- Nutzer hat eine ZIP hochgeladen („ja bau es ein und mach es ins privaten“). Geprüft: sicher, 8/8 Tests ok, sehr gute Regie-/Roblox-Übergabe-Regeln, aber kein Autor/keine Lizenz → nur im privaten Repo tech-kanal (.claude/skills/roblox-cinematic-director), nie ins öffentliche Repo. ElevenLabs aus dem Skill wird nicht benutzt → earshot. Offen: nein.
+
 **2026-12-19 – Skill antialgorithm eingebaut, NUR auf Abruf**
 - Nutzer: „bau es ein und benutze es nur wenn ich es sage“. Repo mankidev/antialgorithm geprüft: sicher (kein Netz), MIT.
 - Folge: skills/antialgorithm im Opt-in-Modus; nur wenn der Nutzer „antialgorithm“ sagt oder etwas „zu langweilig/typisch“ findet. Sonst nie von selbst laden. Offen: nein.
