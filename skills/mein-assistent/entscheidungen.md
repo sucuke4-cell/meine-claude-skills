@@ -5,6 +5,10 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-19 – Kreaturen-Ablauf aus „studded-animals“ übernommen (nur die Methode)**
+- Nutzer: „Ja mach bitte“ (Skill aus dem analysierten Repo). Claude: Repo hat keine Lizenz → Modelle/Design nicht verwenden, nur den Ablauf. Bild-zu-3D (Meshy, Higgsfield) kostet Credits → immer vorher fragen; kostenlos = selbst in Blender per Python modellieren.
+- Folge: Skill roblox-creatures + creature_cleanup.py / creature_preview.py. Offen: ja (welches Spiel).
+
 **2026-12-18 – Neuer Ablauf: Roblox Studio + Blender zusammen, Animation in three.js**
 - Nutzer: „Ich will, dass du Roblox Studio mit Blender zusammen verwendest, und für die Animationen verwende three.js.“ Vorher: erster Kampf-Test komplett in Roblox Studio (steifer als three.js) + 6 Blender-Modelle als Vorschau.
 - Warum: Roblox Studio ist jetzt verbunden (lokaler PC), Blender macht bessere Modelle, three.js hat die besten Bewegungen/Effekte (fight_kit, fight6).

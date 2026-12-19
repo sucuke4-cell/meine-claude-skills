@@ -444,3 +444,10 @@
 - 17 Kontrollbilder: Gesichter nah überstrahlt → camFill nach Abstand (fight-choreo §4); Held-von-hinten + Schluss-Einstellung weiter weg. Danach 450 Bilder (16,6 min auf dem PC, 4 Worker), Ton: earshot (gen_sfx.sh, make_audio.py mit derselben Zeitlupen-Umrechnung), −15,0 LUFS, Spitze −3,4 dB.
 - 2-fps-Durchsicht ok. Schwächen (nicht neu gerendert): die ersten 1,6 s sind eine ruhige Totale (schwacher Hook); in der Über-die-Schulter-Einstellung (3,6–4,4 s) füllt der Arm des Helden viel Bild.
 - out/rbxfight1.mp4 (nicht in git) im Chat geschickt. Offen: Rückmeldung des Nutzers.
+
+## 2026-12-19 – Analyse „studded-animals“ + neuer Skill roblox-creatures (Cloud-Sitzung)
+- Cloud-Sitzung: NICHT mit Roblox Studio/Blender verbunden (das geht nur am Laptop). Nutzer hat den `claude mcp add … Roblox_Studio`-Befehl geschickt → erklärt, dass er auf dem Windows-Laptop laufen muss.
+- Repo DM02Rbx/studded-animals analysiert: nur README + Release-ZIP (Kitsune + Stein-Nashorn als .blend, PROMPTS.txt). .blend geprüft: keine Skripte/Links/Bilder → sicher. ~8.900 Dreiecke, 20–22 Knochen, gute Qualität. KEINE Lizenz → nur die Methode übernehmen, Modelle nicht ins Spiel.
+- Neu: Skill `skills/roblox-creatures` (Design → Referenzblatt → 3D → Aufräumen → Rig → Roblox Studio), `video-studio/roblox/blender/creature_cleanup.py` (5 Schritte + Stud-Größe, Test: 53.190 → 5.468 Dreiecke, genau die 6 Farben wiedergefunden) und `creature_preview.py` (Vorschaubilder, Cycles auf CPU).
+- Lehre: In der Cloud geht Blender als `pip install bpy` (5.3.1, Python 3.13); kein GPU → Workbench/Eevee gehen nicht, Cycles-CPU schon.
+- Offen: Nutzer will ein eigenes Roblox-Spiel bauen (Art des Spiels noch offen).
