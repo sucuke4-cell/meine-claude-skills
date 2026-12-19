@@ -5,6 +5,10 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-19 – Skill antialgorithm eingebaut, NUR auf Abruf**
+- Nutzer: „bau es ein und benutze es nur wenn ich es sage“. Repo mankidev/antialgorithm geprüft: sicher (kein Netz), MIT.
+- Folge: skills/antialgorithm im Opt-in-Modus; nur wenn der Nutzer „antialgorithm“ sagt oder etwas „zu langweilig/typisch“ findet. Sonst nie von selbst laden. Offen: nein.
+
 **2026-12-19 – Kreaturen-Ablauf aus „studded-animals“ übernommen (nur die Methode)**
 - Nutzer: „Ja mach bitte“ (Skill aus dem analysierten Repo). Claude: Repo hat keine Lizenz → Modelle/Design nicht verwenden, nur den Ablauf. Bild-zu-3D (Meshy, Higgsfield) kostet Credits → immer vorher fragen; kostenlos = selbst in Blender per Python modellieren.
 - Folge: Skill roblox-creatures + creature_cleanup.py / creature_preview.py. Offen: ja (welches Spiel).

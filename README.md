@@ -55,4 +55,5 @@ Alle übernommenen Skills stehen unter der MIT-Lizenz, siehe [`licenses/`](licen
 - claude-video (`watch`) von Bradley Bonanno: https://github.com/bradautomates/claude-video (v0.3.2)
 - Depot-Skills von Lenny Investiert: https://github.com/finanzlenny-ui/claude-depot-skills
 - Ponytail von Dietrich Gebert: https://github.com/DietrichGebert/ponytail (v5.3.3, nur die Skills, ohne Hooks)
+- antialgorithm von mankidev: https://github.com/mankidev/antialgorithm (v1.1.0, MIT, nur auf Abruf / opt-in)
 - BMAD Method von BMad Code, LLC: https://github.com/bmad-code-org/BMAD-METHOD (6.13.0-next; Module core-tools, method, founder, toolsmith). „BMad“ ist eine Marke von BMad Code, LLC, siehe `licenses/bmad-method-TRADEMARK.md`; dieses Paket ist kein offizielles BMad-Produkt.

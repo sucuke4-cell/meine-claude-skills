@@ -451,3 +451,9 @@
 - Neu: Skill `skills/roblox-creatures` (Design → Referenzblatt → 3D → Aufräumen → Rig → Roblox Studio), `video-studio/roblox/blender/creature_cleanup.py` (5 Schritte + Stud-Größe, Test: 53.190 → 5.468 Dreiecke, genau die 6 Farben wiedergefunden) und `creature_preview.py` (Vorschaubilder, Cycles auf CPU).
 - Lehre: In der Cloud geht Blender als `pip install bpy` (5.3.1, Python 3.13); kein GPU → Workbench/Eevee gehen nicht, Cycles-CPU schon.
 - Offen: Nutzer will ein eigenes Roblox-Spiel bauen (Art des Spiels noch offen).
+
+## 2026-12-19 – antialgorithm geprüft + eingebaut (nur auf Abruf)
+- Repo mankidev/antialgorithm geprüft: Skill gegen Durchschnitts-Ideen (Namen, Storys, Spielideen, Poster, UI) + 4 Python-Skripte; kein Netz, nur lokale Verlaufsdatei; MIT; aktiv gepflegt.
+- Eingebaut als skills/antialgorithm (SKILL.md, visuals.md, scripts/) mit Opt-in-Beschreibung; Lizenz in licenses/; Router-Zeile in mein-assistent. Bilder/Übersetzungen/Plugin-Ordner weggelassen.
+- Merken: Seine Klischee-Liste („kleine Stadt, Handwerker, leise magische Regel, komischer Gegenstand am Ende“) trifft unser „In This Town“-Muster → gut als Warnung, wenn Ideen sich wiederholen.
+- Skripte ohne `python3 -I` starten (sie importieren history.py aus ihrem Ordner).
