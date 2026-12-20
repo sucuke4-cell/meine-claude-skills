@@ -114,5 +114,20 @@ compared with the AI models (smooth, real-animal shapes). What worked / what we 
 - Best workflow from now on: our design prompt → AI base body (ask before credits) → creature_cleanup → kit extras
   (eyes, crystal fur, gear, halo) → preview with studs → user OK → rig + Roblox import.
 
+## 4e. Face detail rounds (v4, 2026-12-20) — user: "stay with OUR models, much more face detail, redo until perfect"
+Tools added: `decal` (shapes painted on the skin: nose pads, nostrils, sockets, scale plates), `blade_mark` (tapered
+glowing markings), `eye_detail` (almond iris + slit pupil + glint + eyeliner wing + optional upper lid + optional socket),
+`--faceonly` (renders only the two face close-ups, about 3x faster for iterating), `K.smooth(head, subdiv=1, angle=32)`
+(smooth heads that keep crisp armour edges).
+What each round fixed (check `<name>_face_close.png` + `_face_front.png` after EVERY change):
+- Studs were huge on faces → `apply_studs` default 7 studs per unit, strength 0.4 (fine like the reference).
+- Eyes too far to the side / like stuck-on goggles → place near the front-top of the head, out_dir towards -Y, upper lid 0.35-0.45.
+- Gold marks vanished on white fur → saturated amber (#FF8A1E, emit 2.5), wider blades (0.15-0.2).
+- Ears hidden → longer (1.9), more sideways, keep head fur away from the ear base.
+- Skull looked cute (dog with eye patches) → narrower boxy snout (squareness 3.6-3.8), angry socket shape (inner top
+  corner low), raised brow ridge pressing down, OPEN maw with dark interior, fangs on the OUTER snout/jaw edge.
+- Glowing eyes looked white → lower emission (3.5-4.5) on saturated colours.
+- `eye_detail(socket=...)` on a narrow armoured head makes black blocks that hide the eyes → `socket=None` there.
+
 ## 5. Next steps for these models
 Rig (≤ 25 bones), idle loop, export FBX, import into Roblox Studio with studs + Neon on glow parts. In videos they load as GLB in three.js.

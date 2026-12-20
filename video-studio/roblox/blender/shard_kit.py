@@ -668,7 +668,7 @@ def studs_image(path=None, px=128):
     return img
 
 
-def apply_studs(material, studs_per_unit=4.2, strength=0.55):
+def apply_studs(material, studs_per_unit=7.0, strength=0.4):
     """Add the stud bump (box-projected, object space) to a material, for previews that look like Roblox."""
     if material.get("studs") or material.node_tree is None:
         return
@@ -853,3 +853,73 @@ def wedge(p_inner, p_outer, thick, depth, normal, name, material):
     bm2 = bmesh.new(); bm2.from_mesh(ob.data)
     bmesh.ops.recalc_face_normals(bm2, faces=bm2.faces); bm2.to_mesh(ob.data); bm2.free()
     return ob
+
+
+# =============================================================================================== v4: face detail tools
+def decal(base, outline, name, material, lift=0.025, centre=None):
+    """Flat shape painted ON the skin (face markings, eyeliner, nostril holes, nasal cavity, cracks as areas).
+    outline = list of world points roughly on the surface; each is projected onto the body."""
+    bvh = BVHTree.FromObject(base, bpy.context.evaluated_depsgraph_get())
+    mw = base.matrix_world; inv = mw.inverted(); m3 = mw.to_3x3()
+    def proj(p):
+        loc, nrm, _, _ = bvh.find_nearest(inv @ Vector(p))
+        return mw @ loc + (m3 @ nrm).normalized() * lift
+    pts = [proj(p) for p in outline]
+    c = proj(centre if centre is not None else sum((Vector(p) for p in outline), Vector()) / len(outline))
+    bm = bmesh.new()
+    cv = bm.verts.new(c)
+    vs = [bm.verts.new(p) for p in pts]
+    for i in range(len(vs)):
+        bm.faces.new((cv, vs[i], vs[(i + 1) % len(vs)]))
+    ob = _obj_from_bm(bm, name, [material])
+    # make every face point outward (same side as the surface normal)
+    for p in ob.data.polygons:
+        loc, nrm, _, _ = bvh.find_nearest(inv @ p.center)
+        if p.normal.dot(m3 @ nrm) < 0:
+            p.flip()
+    return ob
+
+
+def blade_mark(base, start, end, width, name, material, curve=0.0, lift=0.03):
+    """Tapered blade / flame marking between two points on the skin (wide at start, sharp at end)."""
+    s = Vector(start); e = Vector(end); d = e - s
+    side = d.cross(Vector((0, 0, 1)) if abs(d.normalized().z) < 0.9 else Vector((1, 0, 0))).normalized()
+    up = d.cross(side).normalized()
+    pts = []
+    for t in (0, 0.25, 0.5, 0.75):
+        w = width * (1 - t) * (0.6 + 0.4 * math.sin(math.pi * min(t * 2, 1)))
+        pts.append(s + d * t + up * curve * math.sin(math.pi * t) + side * w)
+    tip = [e]
+    back = [s + d * t + up * curve * math.sin(math.pi * t) - side * width * (1 - t) * 0.5 for t in (0.75, 0.5, 0.25, 0)]
+    return decal(base, pts + tip + back, name, material, lift=lift)
+
+
+def eye_detail(base, approx, w, h, tilt, name, iris, liner, pupil, socket=None, side_sign=1, wing=0.35,
+               lid=None, lid_cover=0.0, out_dir=None):
+    """Complete expressive eye ON a head: optional sunk socket, almond iris, slit/round pupil, glint, dark eyeliner
+    ring with a sharp outer wing, optional upper lid (lid_cover 0..0.6 = sleepy/angry heavy lid)."""
+    loc, n = on_surface(base, approx)
+    if out_dir is not None:
+        n = (n + Vector(out_dir)).normalized()
+    parts = []
+    if socket is not None:
+        parts.append(ico(loc - n * h * 0.6, max(w, h) * 1.25, name + "_socket", socket, subdiv=1, scale=(1.4, 0.6, 0.9)))
+    parts += almond_eye(loc + n * 0.015, n, w, h, tilt, name, iris, liner, pupil=pupil, side_sign=side_sign,
+                        depth=0.025, socket_scale=1.3)
+    # eyeliner wing: thin blade from the outer corner backwards along the tilt
+    nn, up, side = _eye_basis(n); side = side * side_sign
+    t = math.radians(tilt)
+    outer = loc + (side * math.cos(t) + up * math.sin(t)) * w * 1.15
+    wing_end = outer + (side * math.cos(t + 0.35) + up * math.sin(t + 0.35)) * w * wing * 2
+    parts.append(tube([outer + n * 0.03, wing_end + n * 0.01], [h * 0.22, 0.0], name + "_wing", liner, sides=4))
+    if lid is not None and lid_cover > 0:
+        # upper lid: a curved plate covering the top of the eye (angry = more cover at the inner corner)
+        pts = []
+        for k in range(7):
+            u = -1.15 + k * (2.3 / 6)
+            v = 1.0 - lid_cover * (1.6 if u < 0 else 1.0) * (1 - abs(u) * 0.3)
+            uu = u * math.cos(t) - v * math.sin(t); vv = u * math.sin(t) + v * math.cos(t)
+            pts.append(loc + side * uu * w + up * vv * h + n * 0.06)
+        top = [p + up * h * 0.55 + n * 0.02 for p in reversed(pts)]
+        parts.append(decal(base, pts + top, name + "_lid", lid, lift=0.06))
+    return parts

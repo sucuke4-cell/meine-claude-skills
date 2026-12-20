@@ -23,6 +23,7 @@ argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:]
 OUT = os.path.abspath(argv[0] if argv else "frost_pack")
 ONLY = set(a for a in argv[1:] if not a.startswith("--"))
 K.ORGANIC = "--organic" in argv
+FACE_ONLY = "--faceonly" in argv
 os.makedirs(OUT, exist_ok=True)
 
 
@@ -163,7 +164,7 @@ def dawn_elk():
     skin = K.mat("de_skin", "#ECE8E0", rough=0.8)
     gold = K.mat("de_antler", "#C9954A", rough=0.45, metal=0.35); gold2 = K.mat("de_antler2", "#9C6B34", rough=0.55)
     hoofm = K.mat("de_hoof", "#6E5232", rough=0.4, metal=0.3)
-    nose = K.mat("de_nose", "#3A3140"); inner = K.mat("de_inner", "#E9A9B8")
+    nose = K.mat("de_nose", "#3A3140"); inner = K.mat("de_inner", "#E9A9B8"); dark_n = K.mat("de_nostrilmat", "#120E16")
     glow = K.mat("de_glow", "#FFD36B", emit=5)
     eye = K.mat("de_eye", "#FFE9A8", emit=9)
     body, furs, gear = [], [], []
@@ -173,32 +174,38 @@ def dawn_elk():
                     K.ell((-0.9, -2.0, 7.0), (0.6, 0.9, 1.1))], "de_torso", skin, 2600, seed=21)
     neck = K.blob([K.cap((0, -2.5, 8.2), (0, -3.4, 10.0), 0.85), K.ell((0, -2.9, 8.6), (0.95, 0.9, 1.2))],
                   "de_neck", skin, 700, seed=22)
-    # head v3: elegant lofted deer head, big gentle golden eyes with round pupils, gold face markings, dark nose
-    head = K.loft([(-3.45, 0.58, 0.6, 10.78, 2.2), (-3.9, 0.7, 0.64, 10.74, 2.4), (-4.3, 0.64, 0.56, 10.6, 2.6, 0.9),
-                   (-4.75, 0.47, 0.43, 10.36, 2.7, 0.85), (-5.2, 0.37, 0.35, 10.16, 2.6, 0.85), (-5.55, 0.31, 0.29, 10.06, 2.3),
-                   (-5.74, 0.19, 0.19, 10.04, 2.0)], "de_head", skin, sides=12)
+    # head v4: refined smooth deer head (more cross-sections, subdivided), detailed eyes with lids + liner wings,
+    # glowing gold blade markings painted on the skin, shaped nose with nostrils, mouth line, gem in a gold setting
+    head = K.loft([(-3.35, 0.55, 0.6, 10.8, 2.2), (-3.7, 0.68, 0.66, 10.8, 2.4), (-4.05, 0.72, 0.62, 10.76, 2.5),
+                   (-4.4, 0.6, 0.55, 10.62, 2.6, 0.9), (-4.8, 0.46, 0.45, 10.42, 2.6, 0.85), (-5.2, 0.38, 0.37, 10.22, 2.5, 0.85),
+                   (-5.5, 0.33, 0.31, 10.12, 2.3, 0.9), (-5.7, 0.25, 0.24, 10.08, 2.1), (-5.8, 0.12, 0.12, 10.07, 2.0)],
+                  "de_head", skin, sides=14)
+    K.smooth(head, subdiv=1)
     body += [torso, neck, head]
-    body.append(K.loft([(-5.55, 0.21, 0.15, 10.12, 2.4), (-5.72, 0.19, 0.13, 10.1, 2.4), (-5.8, 0.12, 0.08, 10.09, 2.0)],
-                       "de_nosepad", nose, sides=10))
-    body.append(K.loft([(-5.3, 0.3, 0.035, 9.86, 4), (-5.62, 0.24, 0.03, 9.86, 4)], "de_mouth", nose, sides=8))
-    eyem = K.mat("de_eyemat", "#FFC24A", emit=2.0)
+    body.append(K.decal(head, [(0.0, -5.83, 10.2), (0.2, -5.78, 10.17), (0.27, -5.7, 10.05), (0.17, -5.75, 9.93),
+                               (0.0, -5.8, 9.95), (-0.17, -5.75, 9.93), (-0.27, -5.7, 10.05), (-0.2, -5.78, 10.17)],
+                        "de_nosepad", nose, lift=0.03, centre=(0, -5.85, 10.06)))
+    body.append(K.surface_line(head, [(0, -5.82, 9.95), (0, -5.78, 9.86)], 0.022, "de_philtrum", nose, lift=0.02, sides=3))
+    body.append(K.surface_line(head, [(0.3, -5.45, 9.84), (0.15, -5.7, 9.85), (0, -5.75, 9.86), (-0.15, -5.7, 9.85),
+                                      (-0.3, -5.45, 9.84)], 0.022, "de_mouth", nose, lift=0.015, sides=3))
+    eyem = K.mat("de_eyemat", "#FFC24A", emit=2.2)
+    markm = K.mat("de_markmat", "#FF8A1E", emit=2.5)        # saturated amber so the marks read on white fur
+    gearpos = K.on_surface(head, (0, -4.45, 11.3))
+    gear.append(K.torus(gearpos[0], gearpos[1], 0.17, 0.05, "de_gemset", gold, seg=12, sides=4))
     for s in (1, -1):
-        # brute-style eyes (the face the user liked): dark socket + intense glowing slit, under a soft brow plate
-        loc, n = K.on_surface(head, (0.7 * s, -4.3, 10.78))
-        body.append(K.ico(loc - n * 0.1, 0.27, "de_socket", nose, subdiv=1, scale=(1.5, 0.55, 0.75)))
-        gear.append(K.ico(loc + n * 0.06, 0.15, "de_eye", eyem, subdiv=1, scale=(1.7, 0.5, 0.6)))
-        b0, bn = K.on_surface(head, (0.22 * s, -4.5, 11.2)); b1, _ = K.on_surface(head, (0.8 * s, -4.1, 11.2))
-        body.append(K.wedge(b0 - bn * 0.06, b1 - bn * 0.06, 0.16, 0.16, bn + Vector((0, -0.6, 0)), "de_brow", skin))
-        # gold face markings: blade from the eye corner sweeping back, and a stripe down the nose bridge
-        gear.append(K.surface_line(head, [(0.7 * s, -4.0, 10.95), (0.66 * s, -3.75, 11.1), (0.55 * s, -3.5, 11.25)], 0.045,
-                                   "de_mark", glow, lift=0.02))
-        gear.append(K.surface_line(head, [(0.75 * s, -4.4, 10.6), (0.55 * s, -4.85, 10.45), (0.4 * s, -5.25, 10.3)], 0.035,
-                                   "de_mark", glow, lift=0.02))
+        gear += K.eye_detail(head, (0.64 * s, -4.42, 10.92), 0.27, 0.12, 18, "de_eye", eyem, nose, nose, side_sign=s,
+                             lid=skin, lid_cover=0.42, out_dir=(0, -0.55, 0.1))
+        body.append(K.decal(head, [(0.07 * s, -5.86, 10.08), (0.15 * s, -5.84, 10.12), (0.2 * s, -5.8, 10.05), (0.13 * s, -5.84, 10.0)],
+                            "de_nostril", dark_n, lift=0.05))
+        # glowing amber blade markings (reference: red blades)
+        gear.append(K.blade_mark(head, (0.6 * s, -4.62, 11.02), (0.38 * s, -3.4, 11.45), 0.2, "de_mark", markm, curve=0.1))
+        gear.append(K.blade_mark(head, (0.7 * s, -4.55, 10.66), (0.62 * s, -3.45, 10.38), 0.15, "de_mark", markm, curve=-0.06))
+        gear.append(K.blade_mark(head, (0.12 * s, -4.62, 11.22), (0.42 * s, -5.0, 10.95), 0.09, "de_mark", markm))   # forehead V
         # ears: long leaves with pink inner leaf
-        ear_b = Vector((0.55 * s, -3.55, 11.0)); ear_d = Vector((1.0 * s, 0.1, 0.35))
+        ear_b = Vector((0.62 * s, -3.75, 11.05)); ear_d = Vector((1.0 * s, 0.25, 0.05))
         for flip in (0, 1):   # double-sided ear
-            body.append(K.leaf(ear_b, ear_d, 1.5, 0.7, "de_ear", skin, bend=0.12 if flip else -0.12))
-        gear.append(K.leaf(ear_b + Vector((0, -0.08, 0.0)), ear_d, 1.2, 0.42, "de_earin", inner, bend=-0.12))
+            body.append(K.leaf(ear_b, ear_d, 1.9, 0.8, "de_ear", skin, bend=0.15 if flip else -0.15))
+        gear.append(K.leaf(ear_b + Vector((0, -0.1, 0.0)), ear_d, 1.55, 0.48, "de_earin", inner, bend=-0.15))
         # legs: front (shoulder, forearm, knee, cannon, fetlock), hind (thigh, hock, cannon)
         fl = K.blob([K.cap((0.85 * s, -2.2, 6.6), (0.9 * s, -2.45, 4.4), 0.62), K.ball((0.9 * s, -2.45, 4.3), 0.45),
                      K.cap((0.9 * s, -2.45, 4.3), (0.9 * s, -2.4, 1.3), 0.36), K.ball((0.9 * s, -2.42, 1.2), 0.4),
@@ -244,7 +251,7 @@ def dawn_elk():
                               region=lambda p, n: 0.0 if p.z > 10.3 else 1.0))
     # face framing like the brute: small crystals on the cheeks and forehead, bigger ones behind the head
     furs.append(K.crystal_fur(head, 150, 0.3, [coat, coat2], seed=28, out=0.9, down=0.3, along=(0, 0.5, 0),
-                              region=lambda p, n: 1.0 if (p.y > -4.0) or (abs(p.x) > 0.5 and p.z < 10.55 and p.y > -4.9) else 0.0))
+                              region=lambda p, n: 1.0 if (p.y > -3.6) or (abs(p.x) > 0.5 and p.z < 10.5 and p.y > -4.9) else 0.0))
     for i, l in enumerate([b for b in body if b.name.startswith("de_leg")]):
         furs.append(K.crystal_fur(l, 120, 0.38, [coat, coat2], seed=29 + i, out=0.4, down=0.8,
                                   size_fn=lambda p, n: 1.6 if 1.0 < p.z < 1.7 else (1.0 if p.z > 1.7 else 0.0)))
@@ -280,29 +287,55 @@ def hollow_stag():
     body += legs
     # ---- skull head: cranium, brow ridges, long tapering snout, nasal hole, upper teeth, open lower jaw
     hz, hy = 9.85, -4.0
-    # skull v3: clean lofted bone skull, deep big sockets with small glowing pupils, brow ridges, nasal cavity, teeth
-    skull = K.loft([(-3.35, 0.88, 0.82, 10.05, 2.3), (-3.9, 1.05, 0.9, 10.1, 2.6), (-4.4, 1.0, 0.75, 10.0, 3.0, 0.8),
-                    (-4.9, 0.7, 0.58, 9.8, 3.2, 0.8), (-5.45, 0.58, 0.48, 9.58, 3.2, 0.8), (-5.95, 0.47, 0.38, 9.4, 3.0, 0.8),
-                    (-6.25, 0.32, 0.27, 9.32, 2.4)], "hs_skull", bone, sides=12)
+    # skull v4: smooth subdivided bone skull with raised brow ridges and cheek arches, big dark sockets painted on the
+    # bone + sunk hollows with a small hot pupil, heart-shaped nasal cavity, dark mouth interior, long irregular fangs, cracks
+    skull = K.loft([(-3.35, 0.88, 0.82, 10.05, 2.3), (-3.9, 1.05, 0.9, 10.12, 2.6), (-4.4, 0.98, 0.78, 10.05, 3.0, 0.75),
+                    (-4.85, 0.66, 0.56, 9.86, 3.6, 0.7), (-5.4, 0.5, 0.42, 9.66, 3.8, 0.7), (-5.95, 0.4, 0.33, 9.48, 3.6, 0.7),
+                    (-6.4, 0.28, 0.24, 9.36, 3.0), (-6.7, 0.12, 0.12, 9.3, 2.4)], "hs_skull", bone, sides=14)
+    K.smooth(skull, subdiv=1)
     body.append(skull)
-    jaw = K.loft([(-4.6, 0.6, 0.2, 9.05, 3), (-5.4, 0.5, 0.17, 8.88, 3), (-6.05, 0.34, 0.14, 8.75, 3)], "hs_jaw", bone2, sides=8)
+    jaw = K.loft([(-4.5, 0.58, 0.2, 8.88, 3.4), (-5.3, 0.46, 0.17, 8.6, 3.4), (-6.0, 0.33, 0.14, 8.38, 3.2), (-6.35, 0.18, 0.09, 8.3, 2.4)],
+                 "hs_jaw", bone2, sides=10)
+    K.smooth(jaw, subdiv=1)
     body.append(jaw)
-    eyem = K.mat("hs_eyemat", "#B77CFF", emit=6)
-    body.append(K.loft([(-5.6, 0.26, 0.14, 9.95, 2.2), (-5.95, 0.2, 0.12, 9.8, 2.2), (-6.15, 0.1, 0.07, 9.7, 2)],
-                       "hs_nasal", dark, sides=6))
+    body.append(K.loft([(-4.6, 0.5, 0.32, 9.08, 3), (-5.5, 0.38, 0.27, 8.86, 3), (-6.15, 0.24, 0.2, 8.72, 3)], "hs_mouth", dark, sides=8))
+    eyem = K.mat("hs_eyemat", "#8A3BFF", emit=4.5)
+    crackm = K.mat("hs_crackmat", "#6E6658")
+    for s in (1, -1):        # two slanted nostril slits near the tip (instead of one big hole)
+        body.append(K.decal(skull, [(0.05 * s, -6.2, 9.62), (0.16 * s, -6.12, 9.6), (0.2 * s, -6.3, 9.5), (0.08 * s, -6.42, 9.48)],
+                            "hs_nasal", dark, lift=0.03))
     for s in (1, -1):
-        loc, n = K.on_surface(skull, (0.8 * s, -4.6, 10.2))
-        body.append(K.ico(loc - n * 0.16, 0.36, "hs_socket", dark, subdiv=1, scale=(1.35, 0.6, 1.0)))     # big hollow socket
-        gear.append(K.ico(loc + n * 0.06, 0.15, "hs_eye", eyem, subdiv=1, scale=(1.8, 0.5, 0.6)))          # intense slit
-        b0, bn = K.on_surface(skull, (0.2 * s, -4.85, 10.9)); b1, _ = K.on_surface(skull, (1.0 * s, -4.3, 10.95))
-        body.append(K.wedge(b0 - bn * 0.08, b1 - bn * 0.08, 0.26, 0.26, bn + Vector((0, -0.5, 0)), "hs_brow", bone))
-        for k in range(5):      # upper teeth along the snout edge, lower teeth on the jaw (mouth slightly open)
-            ty = -4.95 - k * 0.27
-            gear.append(K.spike((0.4 * s - k * 0.03 * s, ty, 9.3 - k * 0.07), (0, -0.05, -1), 0.36, 0.08, "hs_tooth", bone, sides=4))
-            gear.append(K.spike((0.36 * s - k * 0.03 * s, ty + 0.05, 9.0 - k * 0.06), (0, -0.05, 1), 0.26, 0.07, "hs_ltooth", bone, sides=4))
-        # cracks on the skull: thin dark lines lying on the bone
-        gear.append(K.surface_line(skull, [(0.35 * s, -3.7, 10.9), (0.5 * s, -3.95, 10.8), (0.42 * s, -4.2, 10.75)],
-                                   0.03, "hs_crack", dark, lift=0.01, sides=3))
+        # socket: angry slanted shape (inner top corner LOW), deep hollow, bright hot pupil in front
+        so = [(0.38 * s, -4.98, 10.42), (0.7 * s, -4.75, 10.66), (1.0 * s, -4.4, 10.56), (1.04 * s, -4.25, 10.2),
+              (0.85 * s, -4.45, 9.95), (0.55 * s, -4.78, 9.98), (0.38 * s, -4.98, 10.15)]
+        body.append(K.decal(skull, so, "hs_socket", dark, lift=0.03))
+        loc, n = K.on_surface(skull, (0.82 * s, -4.62, 10.25))
+        body.append(K.ico(loc - n * 0.14, 0.28, "hs_hollow", dark, subdiv=1, scale=(1.2, 0.6, 1.0)))
+        gear += K.almond_eye(loc + n * 0.08, n + Vector((0, -0.4, 0)), 0.2, 0.1, 20, "hs_eye", eyem, dark, pupil=dark,
+                             side_sign=s, pupil_w=0.15, socket_scale=1.2)
+        # raised brow ridge pressing down towards the snout (angry), cheek arch back to the jaw hinge
+        body.append(K.surface_line(skull, [(0.25 * s, -5.05, 10.5), (0.55 * s, -4.88, 10.76), (0.95 * s, -4.5, 10.76), (1.1 * s, -4.15, 10.5)],
+                                   0.11, "hs_ridge", bone, lift=0.04, sides=5))
+        body.append(K.surface_line(skull, [(0.95 * s, -4.35, 9.85), (0.98 * s, -3.95, 9.7), (0.92 * s, -3.55, 9.55)], 0.1,
+                                   "hs_cheek", bone2, lift=0.03, sides=5))
+        # fangs on the OUTER edge of the snout and jaw, so they read from the front and the side
+        rnd = __import__("random").Random(60 if s > 0 else 61)
+        for k in range(7):
+            ty = -4.8 - k * 0.24
+            t = (ty + 4.85) / -1.55
+            xu = (0.62 - 0.27 * t) * s
+            zu = 9.42 - 0.27 * t - 0.12
+            L = (0.62 if k in (1, 4) else 0.36) * rnd.uniform(0.85, 1.15)
+            gear.append(K.spike((xu, ty, zu), (0.12 * s, -0.08, -1), L, 0.085 if L > 0.45 else 0.06, "hs_tooth", bone, sides=4))
+            xl = (0.55 - 0.25 * t) * s
+            zl = 8.95 - 0.5 * t
+            Ll = (0.5 if k in (2, 5) else 0.3) * rnd.uniform(0.85, 1.15)
+            gear.append(K.spike((xl, ty + 0.05, zl), (0.1 * s, -0.08, 1), Ll, 0.065, "hs_ltooth", bone, sides=4))
+        # jagged cracks
+        for crack in ([(0.3 * s, -3.6, 10.95), (0.42 * s, -3.85, 10.85), (0.36 * s, -4.05, 10.88), (0.5 * s, -4.3, 10.8)],
+                      [(0.62 * s, -5.25, 9.95), (0.55 * s, -5.45, 9.85), (0.6 * s, -5.6, 9.72)],
+                      [(0.1 * s, -4.4, 11.02), (0.18 * s, -4.62, 10.98), (0.12 * s, -4.85, 10.86)]):
+            gear.append(K.surface_line(skull, crack, 0.013, "hs_crack", crackm, lift=0.015, sides=3))
         # heavy dark antlers with a burr, glowing icicles hanging from the branches (our change: they glow)
         base = Vector((0.6 * s, hy + 0.1, hz + 0.75))
         gear.append(K.torus(base, (0.3 * s, 0.2, 1), 0.32, 0.12, "hs_burr", antm2, seg=10, sides=5))
@@ -504,30 +537,49 @@ def shard_crawler():
     gear.append(K.spike(tail[-1], sd, 1.6, 0.4, "sc_sting", sting, sides=6))
     gear.append(K.spike(tail[-1], (sd + Vector((0, 0, -0.6))).normalized(), 0.8, 0.18, "sc_sting2", sting, sides=5))
     # head: armoured skull with crest, open jaw with teeth, glowing eyes in dark sockets
-    # head v3: lofted armoured reptile skull, narrow slanted angry eyes with slit pupils, brow horns, jaw with teeth
-    head = K.loft([(-4.35, 0.82, 0.58, 3.62, 2.6), (-4.9, 0.88, 0.58, 3.62, 3.0), (-5.5, 0.72, 0.46, 3.52, 3.2, 0.8),
-                   (-6.2, 0.52, 0.36, 3.32, 3.2, 0.8), (-6.9, 0.38, 0.27, 3.12, 3.0, 0.8), (-7.45, 0.18, 0.14, 3.0, 2.2)],
-                  "sc_head", plate, sides=10)
+    # head v4: crisp armoured reptile skull (subdivided but sharp edges kept), deep angry lidded eyes with slit pupils,
+    # brow ridges + brow horns, spike row on the snout, scale plates painted on top, open jaw with outer fangs
+    head = K.loft([(-4.35, 0.82, 0.58, 3.62, 2.6), (-4.9, 0.9, 0.6, 3.64, 3.2), (-5.5, 0.74, 0.47, 3.55, 3.6, 0.75),
+                   (-6.2, 0.53, 0.37, 3.36, 3.6, 0.75), (-6.9, 0.38, 0.27, 3.16, 3.4, 0.75), (-7.35, 0.24, 0.17, 3.06, 2.8),
+                   (-7.55, 0.1, 0.08, 3.02, 2.2)], "sc_head", plate, sides=12)
+    K.smooth(head, subdiv=1, angle=32)
     body.append(head)
-    jaw = K.loft([(-4.9, 0.62, 0.22, 2.95, 3), (-6.0, 0.48, 0.18, 2.7, 3), (-7.1, 0.28, 0.12, 2.5, 3)], "sc_jaw", plate2, sides=8)
+    jaw = K.loft([(-4.9, 0.64, 0.22, 2.78, 3.4), (-6.0, 0.5, 0.18, 2.48, 3.4), (-7.0, 0.3, 0.13, 2.26, 3.2), (-7.3, 0.15, 0.08, 2.2, 2.4)],
+                 "sc_jaw", plate2, sides=10)
+    K.smooth(jaw, subdiv=1, angle=32)
     body.append(jaw)
-    body.append(K.loft([(-4.9, 0.6, 0.1, 3.13, 4), (-6.8, 0.33, 0.07, 2.88, 4)], "sc_mouth", dark, sides=8))
-    gear.append(K.spike((0, -7.4, 3.0), (0, -1, -0.3), 0.7, 0.2, "sc_beak", claw, sides=5))
-    eyem = K.mat("sc_eyemat", "#55F2FF", emit=3)
+    body.append(K.loft([(-4.95, 0.58, 0.3, 3.0, 3), (-6.1, 0.42, 0.25, 2.78, 3), (-7.0, 0.24, 0.17, 2.62, 3)], "sc_mouth", dark, sides=8))
+    gear.append(K.spike((0, -7.5, 3.02), (0, -1, -0.35), 0.75, 0.2, "sc_beak", claw, sides=5))
+    eyem = K.mat("sc_eyemat", "#3FE8FF", emit=3.2)
+    for k in range(6):                     # spike row along the snout ridge
+        y = -6.95 + k * 0.32
+        loc, n = K.on_surface(head, (0, y, 4.2))
+        gear.append(K.spike(loc - n * 0.03, n + Vector((0, 0.6, 0)), 0.35 + k * 0.05, 0.08, "sc_nosespike", claw, sides=4))
+    for i, (x, y) in enumerate(((0.0, -5.15), (0.3, -5.45), (-0.3, -5.45), (0.0, -5.75), (0.22, -6.1), (-0.22, -6.1))):
+        c = Vector((x, y, 4.1)); r = 0.16
+        body.append(K.decal(head, [c + Vector((0, -r, 0)), c + Vector((r, 0, 0)), c + Vector((0, r, 0)), c + Vector((-r, 0, 0))],
+                            "sc_scale", plate2, lift=0.025))
     for s in (1, -1):
-        loc, n = K.on_surface(head, (0.7 * s, -5.35, 3.95))
-        gear += K.almond_eye(loc + n * 0.02, n + Vector((0.2 * s, -0.4, 0.2)), 0.3, 0.12, 22, "sc_eye", eyem, dark,
-                             pupil=dark, side_sign=s, pupil_w=0.12)
-        body.append(K.wedge((0.25 * s, -5.6, 4.12), (0.95 * s, -5.0, 4.32), 0.2, 0.25, (0.3 * s, -0.6, 1), "sc_brow", plate))
-        gear.append(K.spike((0.95 * s, -4.95, 4.3), (0.55 * s, 1.0, 0.55), 1.4, 0.17, "sc_browhorn", claw, sides=4))
-        gear.append(K.ico((0.14 * s, -7.25, 3.12), 0.06, "sc_nostril", dark, subdiv=0))
-        for k in range(5):
-            gear.append(K.spike((0.36 * s - k * 0.04 * s, -5.3 - k * 0.38, 3.05 - k * 0.05), (0, -0.1, -1), 0.36, 0.07, "sc_tooth", claw, sides=3))
-            gear.append(K.spike((0.3 * s - k * 0.04 * s, -5.4 - k * 0.38, 2.78 - k * 0.05), (0, -0.1, 1), 0.26, 0.06, "sc_ltooth", claw, sides=3))
-        for k in range(4):     # crest spikes sweeping back
+        gear += K.eye_detail(head, (0.66 * s, -5.5, 3.98), 0.32, 0.12, 22, "sc_eye", eyem, dark, dark, socket=None,
+                             side_sign=s, lid=plate2, lid_cover=0.35, out_dir=(0.05 * s, -0.5, 0.3))
+        body.append(K.surface_line(head, [(0.2 * s, -5.75, 4.12), (0.55 * s, -5.45, 4.3), (0.9 * s, -5.0, 4.32), (1.0 * s, -4.6, 4.2)],
+                                   0.1, "sc_brow", plate2, lift=0.05, sides=5))
+        gear.append(K.spike((0.95 * s, -4.85, 4.3), (0.55 * s, 1.0, 0.55), 1.5, 0.18, "sc_browhorn", claw, sides=4))
+        body.append(K.decal(head, [(0.08 * s, -7.3, 3.16), (0.17 * s, -7.22, 3.15), (0.2 * s, -7.36, 3.08), (0.1 * s, -7.42, 3.1)],
+                            "sc_nostril", dark, lift=0.03))
+        for k in range(6):                 # outer fangs, upper + lower
+            ty = -5.15 - k * 0.36
+            t = k / 5
+            gear.append(K.spike(((0.66 - 0.34 * t) * s, ty, 3.2 - 0.25 * t), (0.1 * s, -0.08, -1), 0.42 if k % 2 else 0.3,
+                                0.075, "sc_tooth", claw, sides=4))
+            gear.append(K.spike(((0.56 - 0.3 * t) * s, ty + 0.12, 2.88 - 0.5 * t), (0.1 * s, -0.08, 1), 0.3 if k % 2 == 0 else 0.22,
+                                0.06, "sc_ltooth", claw, sides=4))
+        for k in range(4):                 # crest spikes sweeping back
             gear.append(K.spike((0.4 * s, -4.5 + k * 0.32, 4.05), (0.4 * s, 1.0, 0.5 - k * 0.08), 1.5 - k * 0.22, 0.16,
                                 "sc_crest", plate, sides=4))
-        gear.append(K.spike((0.85 * s, -5.6, 3.25), (0.8 * s, -0.2, -0.1), 0.8, 0.11, "sc_cheek", plate2, sides=4))
+        for k in range(3):                 # cheek spikes fanning out
+            gear.append(K.spike((0.82 * s, -5.0 - k * 0.3, 3.3 - k * 0.08), (0.9 * s, 0.3 - k * 0.25, -0.1 + k * 0.05),
+                                0.75 - k * 0.15, 0.1, "sc_cheek", plate2, sides=4))
     return {"Body": body, "Gear": gear}
 
 
@@ -576,11 +628,12 @@ def main():
         for o in obs:
             o.location.x = 0
         nm = obs[0].name.rsplit("_", 1)[0]
-        K.preview(obs, os.path.join(OUT, "preview"), prefix=nm)
+        if not FACE_ONLY:
+            K.preview(obs, os.path.join(OUT, "preview"), prefix=nm)
         if nm in FACE:
             c, sz = FACE[nm]
             K.preview(obs, os.path.join(OUT, "preview"), prefix=nm + "_face", views=(("close", -30, 2), ("front", 0, 3)),
-                      focus=((c[0], c[1], c[2] + SHIFT.get(nm, 0)), sz), zoom=1.6)
+                      focus=((c[0], c[1], c[2] + SHIFT.get(nm, 0)), sz), zoom=1.6, size=900 if FACE_ONLY else 760)
         for o, lx in zip(obs, locs):
             o.location.x = lx
 
