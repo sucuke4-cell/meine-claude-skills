@@ -462,3 +462,10 @@
 - Hochgeladene ZIP: Regie-Skill für Roblox/Blender-Cutscenes (Story → Staging → Schnitt → Ton → spielbare Szene mit Skip/Übergabe ins Spiel), 4 Skripte + Beispiel-.blend. Sicher (kein Netz, .blend ohne Skripte), Tests 8/8 ok (Nutzer hat den Testlauf freigegeben).
 - Kein Autor/Lizenz → nur im PRIVATEN Repo tech-kanal unter `.claude/skills/roblox-cinematic-director` (mit Hinweis: earshot statt ElevenLabs, erst Vorschau zeigen). Router-Zeile in mein-assistent.
 - Offen: welches Roblox-Spiel der Nutzer bauen will.
+
+## 2026-12-20 – Frost-Monster aus TikTok analysiert → Skill shard-beasts + 5 eigene Modelle (Vorschau)
+- Video (21 s, @floatingguyss): 5 KI-gemachte Roblox-Monster (Kapuzen-Schamane mit Geweih, weißer Geisterhirsch, Schädel-Geweih-Bestie, Frost-Koloss mit Hörnern, Stachel-Knochen-Echse). Nur Look/Technik übernommen.
+- Neu: `video-studio/roblox/blender/shard_kit.py` (Metaball-Körper → Low-Poly, Splitter-Fell, Geweih, Hörner, Röhren, Stacheln, Ringe, Vorschau auf Roblox-Baseplate) + `frost_pack.py` mit 5 eigenen Varianten: rime_warden, dawn_elk, hollow_stag, glacier_brute, shard_crawler (je ≥ 3 Änderungen, 2,6k–13,3k Dreiecke). Skill `skills/shard-beasts`.
+- Läuft in der Cloud mit pip bpy (Blender 5.3), ~1 min für alle 5 inkl. Vorschau. GLBs/Bilder nicht im Repo (neu erzeugen mit frost_pack.py).
+- Lehren im Skill §4 (Kopf im Fell versteckt, Glieder verschmolzen, Haar-Look, Geweih zu steil, Schwanz im Boden, Kamera-Framing, materials.clear()).
+- Offen: Nutzer-OK zu den Vorschaubildern → dann Rig + Idle + Import in Roblox Studio.

@@ -20,7 +20,8 @@ Checked quality of that pack (render previews): ~8,900 triangles, 20–22 bones,
    ask before anything with credits (Higgsfield `generate_image`, OpenArt). Show the sheet → wait for OK.
 3. **3D model** — choose with the user:
    - **free**: model it in Blender with Python ourselves (like roblox/blender/make_fight_props.py): blocky/low-poly
-     shapes, exact control, no cost. Best for Roblox-style creatures.
+     shapes, exact control, no cost. Best for Roblox-style creatures. For furry/spiky monsters use skill
+     `shard-beasts` (shard_kit.py).
    - **image-to-3D** (better organic shapes, costs credits): Meshy, Higgsfield `generate_3d`
      (`multi_image_to_3d` with 2–4 views of the sheet). ALWAYS state the price and get a yes first.
 4. **Cleanup** — `creature_cleanup.py` (§3). Preview with `creature_preview.py`, show the user.
