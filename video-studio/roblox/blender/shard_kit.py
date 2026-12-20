@@ -923,3 +923,45 @@ def eye_detail(base, approx, w, h, tilt, name, iris, liner, pupil, socket=None, 
         top = [p + up * h * 0.55 + n * 0.02 for p in reversed(pts)]
         parts.append(decal(base, pts + top, name + "_lid", lid, lift=0.06))
     return parts
+
+
+# =============================================================================================== v5: designed snout heads
+# 2026-12-20: the user said snout faces (elk, skull, crawler) still look bad; only the flat brute face works.
+# Construction rules learned (wolf/werewolf drawing + sculpting guides): a snout head is a cranium + a BOXY muzzle with
+# clear planes (top / side / front), a STOP (step) between forehead and muzzle, a brow ridge that overhangs the eyes,
+# eyes at the stop looking forward (predators) under the brow, cheekbones (zygomatic) at the widest point, a SEPARATE
+# lower jaw, a lip line, a block-shaped nose. Muzzle about 1/3 of the head length (wolf) - longer for deer/reptiles.
+# Menace: brows down towards the nose, upper lip curled up showing gums + fangs, wrinkles on top of the snout, ears back.
+def loft_profile(sections, name, material, cap_front=True, cap_back=True, mat_index=0):
+    """Designed head from hand-made cross-sections along Y (front = -Y).
+    section = (y, [(x, z), ...]) = RIGHT half from the top centre (x = 0) around to the bottom centre (x = 0).
+    Every section needs the same number of points. The left half is mirrored. This gives real planes (flat top,
+    angled cheeks, lip line) instead of round tubes."""
+    bm = bmesh.new()
+    rings = []
+    for y, half in sections:
+        full = list(half) + [(-x, z) for (x, z) in reversed(half[1:-1])]
+        rings.append([bm.verts.new((x, y, z)) for (x, z) in full])
+    n = len(rings[0])
+    for r0, r1 in zip(rings, rings[1:]):
+        for i in range(n):
+            f = bm.faces.new((r0[i], r1[i], r1[(i + 1) % n], r0[(i + 1) % n])); f.material_index = mat_index
+    if cap_back:
+        bm.faces.new(rings[0])
+    if cap_front:
+        bm.faces.new(list(reversed(rings[-1])))
+    ob = _obj_from_bm(bm, name, [material])
+    bm2 = bmesh.new(); bm2.from_mesh(ob.data)
+    bmesh.ops.recalc_face_normals(bm2, faces=bm2.faces); bm2.to_mesh(ob.data); bm2.free()
+    return ob
+
+
+def transform(ob, loc=(0, 0, 0), rot=(0, 0, 0), scale=1.0, pivot=(0, 0, 0)):
+    """Move/rotate/scale a built part's vertices (rot in degrees, around pivot), e.g. to open a jaw or place a head."""
+    from mathutils import Euler
+    R = Euler([math.radians(v) for v in rot]).to_matrix()
+    pv = Vector(pivot)
+    for v in ob.data.vertices:
+        v.co = R @ ((v.co - pv) * scale) + pv + Vector(loc)
+    ob.data.update()
+    return ob
