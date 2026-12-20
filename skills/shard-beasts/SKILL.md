@@ -18,6 +18,21 @@ Every creature gets at least 3 visible changes (silhouette part, accessory, colo
 - **Faceted low-poly**, flat shading, studs material added in Roblox Studio afterwards (see roblox-creatures §4).
 - **Grounded poses:** quadrupeds with heavy front, brutes hunched with long arms, casters tall and narrow.
 
+## 1b. Detail checklist (v2, 2026-12-20: user called v1 "low quality" and wanted detail like the video)
+Close-up study of the reference showed what v1 was missing. Every creature needs ALL of these:
+- **Crystal-pyramid fur** (`crystal_fur`): chunky 4-sided crystals, width about equal to length, sorted bottom to top so
+  rows overlap. Size zones: big mane/shoulders 1.0-1.3, body 0.6-0.9, tiny face mask 0.3-0.45, long mane/beard aspect 2.4-2.6.
+- **Real anatomy under the fur**: chest, pecs, abs, lats (brutes); chest, belly, haunches (quadrupeds); knees, hocks,
+  fetlocks; hands with 4 fingers + thumb; toes; claws; cloven hooves. One `blob` per part.
+- **A readable face**: brow ridge (angry = wedges tilted down towards the nose), sockets with glowing eyes placed by
+  `eye_on()` (ON the surface, never guessed inside the head), nose pad + nostrils, teeth/tusks, ears (`leaf`, double-sided).
+  Keep fur off eyes and muzzle (region by y/z). Check the face close-up (`FACE` dict gives `<name>_face_close.png`).
+- **Gear with sub-details**: `strap_wrap` (bands + `buckle` frames), double belts, diagonal chest strap, `chain`, rings,
+  `skull` trinkets, cloth `leaf` strips, wrapped staff, lantern with cage bars.
+- **Glow accents**: eyes, crystal tips, runes on the skin (`surface_line`), gems, halo with orbiting crystals.
+- **Studs** (`apply_studs`, automatic in `preview()`): fine Roblox studs on every non-glowing material.
+- **3 MeshParts**: Body / Fur / Gear, each under 20,000 tris (Roblox limit per MeshPart); builders return a dict.
+
 ## 2. Kit (video-studio/roblox/blender/shard_kit.py)
 | Function | Makes |
 |---|---|
@@ -27,21 +42,24 @@ Every creature gets at least 3 visible changes (silhouette part, accessory, colo
 | `horn(...)`, `tube(points, radii)`, `curve_pts(start, dir, len, bend)` | horns, tails, staffs, snouts (radius 0 = sharp tip) |
 | `spike`, `box`, `ring` (bracers, belts, halos), `ico` (eyes, crystals, skulls) | details |
 | `join(parts, name)`, `ground(ob)`, `export_glb([ob], path)` | one mesh per creature, feet on Z = 0 |
-| `preview([ob], dir)` | 4 stills on a Roblox-like blue baseplate (Cycles CPU, no GPU needed) |
+| `preview([ob], dir, focus=(centre, size))` | 4 stills (or a close-up) on a Roblox-like baseplate, studs on (Cycles CPU, no GPU needed) |
+| `crystal_fur`, `eye_on`, `on_surface`, `surface_line`, `leaf` | v2: crystal fur, eyes on the skin, runes, ears and cloth strips |
+| `strap_wrap`, `buckle`, `chain`, `torus`, `skull` | v2: gear details |
+| `apply_studs`, `studs_image(path)` | Roblox studs look + PNG tile (usable for a MaterialVariant in Studio) |
 Materials: `mat(name, "#hex", emit=6)` → emit > 0 = glow part (set to Neon in Studio).
 
 ## 3. The pack (frost_pack.py) — our own variations
 | Name | Changes vs. the reference type | Tris | Size (studs) |
 |---|---|---|---|
-| rime_warden | crystal antlers, pointed hood with TWO glowing eyes, hook staff with hanging lantern, rune stones instead of skulls | ~8.1k | 18 tall |
-| dawn_elk | golden antlers with more tines, gold glowing runes, halo ring instead of star, hooves instead of claws | ~10.7k | 17 tall |
-| hollow_stag | purple eyes, glowing icicles on antlers, long-snout skull with teeth | ~12.3k | 15 tall |
-| glacier_brute | horns sweep back with glowing ice tips, iron spiked bracers, rope belt with crystal | ~13.3k | 14 tall |
-| shard_crawler | ice-crystal spine spikes, armour plates, glowing stinger and cyan eyes | ~2.6k | 9 tall |
+| rime_warden | crystal antlers, pointed hood with arch opening and TWO glowing eyes, hook staff with caged lantern and cloth tails, skulls plus rune stones | ~11.9k | 18 tall |
+| dawn_elk | golden antlers with burr and glowing tips, gold rune swirls, halo with 5 orbiting crystals, cloven hooves with gold anklets, forehead gem | ~15.7k | 17 tall |
+| hollow_stag | purple eyes, glowing icicles, skull with cracks and upper/lower teeth, dark spine ridge | ~16.5k | 15 tall |
+| glacier_brute | horns sweep back with glowing tips, tusks, angry brow, fur face mask, leather wraps with iron buckles, chain ending in a crystal | ~19.2k | 14 tall |
+| shard_crawler | ice-crystal spine of mixed heights, rib plates, plated segmented tail with glowing double stinger, angular skull head | ~7.6k | 9 tall |
 
 Run (cloud: pip bpy, see roblox-creatures §3):
 ```bash
-python video-studio/roblox/blender/frost_pack.py OUT_DIR                # all 5 → OUT_DIR/*.glb, frost_pack.blend, preview/
+python video-studio/roblox/blender/frost_pack.py OUT_DIR                # all 5 → OUT_DIR/*.glb, frost_pack.blend, preview/ (about 4 min)
 python video-studio/roblox/blender/frost_pack.py OUT_DIR glacier_brute  # one creature
 ```
 
@@ -57,8 +75,16 @@ python video-studio/roblox/blender/frost_pack.py OUT_DIR glacier_brute  # one cr
    - tail goes into the ground → rotate the other way (+X rotation turns +Y upward)
    - creature not centred in the preview → `view_layer.update()` before reading `matrix_world` (done in preview())
    - `mesh.materials.clear()` resets every face to material 0 → never clear after joining
+   - generated image comes out black → set `colorspace_settings` BEFORE writing pixels; Mix node colour sockets are inputs[6]/[7], output[2]
+   - eyes invisible → use `eye_on()`; close-up focus must add the ground shift (SHIFT dict in frost_pack.py)
+   - editing a long builder by slicing the file once duplicated functions → after edits run grep -n "^def " frost_pack.py
 5. Show the user the 4 stills (and a lineup). Only after OK: rig + idle (roblox-creatures §1.5) and import (roblox-creatures §4).
-6. Stay under 20k triangles; aim 3k–14k.
+6. Stay under 20k triangles per MeshPart (Body/Fur/Gear).
+
+## 4b. Honest gap to AI image-to-3D models (2026-12-20)
+Side by side with the reference, v2 matches the style (crystal fur, studs, gear, faces), but AI-sculpted meshes still
+have smoother organic anatomy and more dynamic poses. Ways to close it: more blob elements per muscle, posing (head
+turned, one leg forward), or image-to-3D for the base body (costs credits, ask first) plus our kit for fur, gear and cleanup.
 
 ## 5. Next steps for these models
 Rig (≤ 25 bones), idle loop, export FBX, import into Roblox Studio with studs + Neon on glow parts. In videos they load as GLB in three.js.
