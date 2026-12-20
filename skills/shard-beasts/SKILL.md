@@ -86,5 +86,21 @@ Side by side with the reference, v2 matches the style (crystal fur, studs, gear,
 have smoother organic anatomy and more dynamic poses. Ways to close it: more blob elements per muscle, posing (head
 turned, one leg forward), or image-to-3D for the base body (costs credits, ask first) plus our kit for fur, gear and cleanup.
 
+## 4c. Faces and smooth bodies (v3, 2026-12-20)
+User feedback: liked ONLY the glacier_brute v2 face; all other faces were "ugly", and the bodies looked like "odd blocks"
+compared with the AI models (smooth, real-animal shapes). What worked / what we changed:
+- **The liked face (brute v2)**: heavy brow plates in skin colour, SMALL intense glowing eye slits inside dark sockets,
+  a chunky nose pad, a beard, crystal fur that FRAMES the face (forehead, cheeks, behind) but never covers it.
+  That face is kept as it is in frost_pack.py (marked "v2 face kept on purpose").
+- Heads for the others are now `loft()` heads (clean symmetric cross-sections) instead of metaball potatoes.
+- Eyes: dark socket SUNK into the head (`loc - n*0.1..0.16`) + glowing slit in front (`loc + n*0.06`), else the socket hides the eye.
+- Brows must sit ON the skin (`on_surface` for both ends, pushed slightly inward), never floating boxes; same colour as the head.
+- `--organic` (`K.ORGANIC = True`): finer metaballs, 2.5x triangles, no jitter, smooth shading by angle, subdivided lofts.
+  Removes the blocky facets; the Body part grows to about 17k tris (still under 20k).
+- Honest limit: code-built bodies stay simpler than AI-sculpted ones. The video's models were almost certainly made with
+  image/text-to-3D. Cheapest test found (2026-12-20, Higgsfield, price check only): Hyper3D Rodin Gen-2.5 Fast text-to-3D
+  = 3 credits; Meshy image-to-3D = 20; Meshy 6 text-to-3D = 25. Always ask the user before spending credits.
+  Plan for AI bodies: generate the base body → creature_cleanup.py (palette, mirror, size) → our kit adds fur, eyes, gear, studs.
+
 ## 5. Next steps for these models
 Rig (≤ 25 bones), idle loop, export FBX, import into Roblox Studio with studs + Neon on glow parts. In videos they load as GLB in three.js.

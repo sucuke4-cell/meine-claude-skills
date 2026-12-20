@@ -79,8 +79,14 @@ def ball(co, r):
     return ("BALL", Vector(co), r, None)
 
 
+ORGANIC = False   # True = smooth, sculpted look (finer metaballs, no jitter, smooth shading, subdivided lofts)
+
+
 def blob(elements, name, material, tris_target=1500, res=0.35, seed=0):
-    """Melt metaball elements into one faceted low-poly mesh (the 'body clay')."""
+    """Melt metaball elements into one faceted low-poly mesh (the 'body clay').
+    With ORGANIC = True: finer surface, 2.5x the triangles, no jitter, smooth shading (no blocky facets)."""
+    if ORGANIC:
+        res = min(res, 0.16); tris_target = int(tris_target * 2.5)
     mb = bpy.data.metaballs.new(name + "_mb")
     mb.resolution = res
     mb.render_resolution = res
@@ -116,7 +122,24 @@ def blob(elements, name, material, tris_target=1500, res=0.35, seed=0):
     ob = bpy.data.objects.new(name, me)
     bpy.context.scene.collection.objects.link(ob)
     me.materials.append(material)
-    lowpoly(ob, tris_target, jitter=0.06, seed=seed)
+    lowpoly(ob, tris_target, jitter=0.0 if ORGANIC else 0.06, seed=seed)
+    if ORGANIC:
+        smooth(ob)
+    return ob
+
+
+def smooth(ob, subdiv=0, angle=50):
+    """Smooth shading by angle (keeps hard edges only where the surface really folds) + optional subdivision."""
+    if subdiv:
+        m = ob.modifiers.new("sub", "SUBSURF"); m.levels = subdiv; m.render_levels = subdiv
+        with bpy.context.temp_override(object=ob, active_object=ob):
+            bpy.ops.object.modifier_apply(modifier=m.name)
+    for p in ob.data.polygons:
+        p.use_smooth = True
+    try:
+        ob.data.set_sharp_from_angle(angle=math.radians(angle))
+    except Exception:
+        pass
     return ob
 
 
@@ -726,3 +749,107 @@ def eye_on(base, p, r, name, material, socket=None, squash=(1.5, 0.55, 0.6)):
         out.append(ico(loc - n * r * 0.2, r * 1.45, name + "_socket", socket, subdiv=1, scale=squash))
     out.append(ico(loc + n * r * 0.25, r, name, material, subdiv=1, scale=squash))
     return out
+
+
+# =============================================================================================== v3: designed faces
+# Added 2026-12-20 after the user said every face except the hooded warden was "ugly". Lesson: metaball heads are
+# lumpy potatoes. Good faces = CLEAN symmetric planes built from cross-sections, BIG readable eyes (about 1/5 of the
+# head width) with a dark socket shape + bright iris + dark slit pupil, a clear profile (brow -> bridge -> nose tip),
+# and strong contrast (dark mask on a light face or glow on dark).
+def loft(sections, name, material, sides=10, cap=True, bm=None, mat_index=0):
+    """Clean head/snout/skull from cross-sections along Y (front = -Y).
+    section = (y, half_width, half_height, z_centre, squareness=2.5, bottom=1.0)
+    squareness 2 = ellipse, 4+ = boxy; bottom < 1 makes the lower half flatter (jaw line)."""
+    own = bm is None
+    if own:
+        bm = bmesh.new()
+    rings = []
+    for sec in sections:
+        y, hw, hh, zc = sec[:4]
+        sq = sec[4] if len(sec) > 4 else 2.5
+        bot = sec[5] if len(sec) > 5 else 1.0
+        ring = []
+        for i in range(sides):
+            a = 2 * math.pi * i / sides + math.pi / 2
+            c, s_ = math.cos(a), math.sin(a)
+            x = hw * math.copysign(abs(c) ** (2 / sq), c)
+            z = hh * math.copysign(abs(s_) ** (2 / sq), s_) * (bot if s_ < 0 else 1.0)
+            ring.append(bm.verts.new((x, y, zc + z)))
+        rings.append(ring)
+    for r0, r1 in zip(rings, rings[1:]):
+        for i in range(sides):
+            f = bm.faces.new((r0[i], r0[(i + 1) % sides], r1[(i + 1) % sides], r1[i])); f.material_index = mat_index
+    if cap:
+        f = bm.faces.new(rings[0]); f.material_index = mat_index
+        f = bm.faces.new(list(reversed(rings[-1]))); f.material_index = mat_index
+    if own:
+        ob = _obj_from_bm(bm, name, [material])
+        bm2 = bmesh.new(); bm2.from_mesh(ob.data)
+        bmesh.ops.recalc_face_normals(bm2, faces=bm2.faces); bm2.to_mesh(ob.data); bm2.free()
+        if ORGANIC:
+            smooth(ob, subdiv=1)
+        return ob
+
+
+def _eye_basis(n):
+    n = Vector(n).normalized()
+    up = Vector((0, 0, 1)) - n * n.z
+    up = up.normalized() if up.length > 1e-3 else Vector((0, 1, 0))
+    side = up.cross(n).normalized()
+    return n, up, side
+
+
+def almond_eye(center, normal, w, h, tilt, name, iris, socket, pupil=None, side_sign=1, depth=0.06, pupil_w=0.22,
+               socket_scale=1.45):
+    """Big expressive eye: dark socket shape, glowing almond iris, dark slit pupil.
+    tilt in degrees: positive = outer corner UP (angry/sly when the inner corner is low). side_sign = +1 right, -1 left."""
+    n, up, side = _eye_basis(normal)
+    side = side * side_sign
+    t = math.radians(tilt)
+    def P(u, v, scale=1.0, push=0.0):
+        uu = u * math.cos(t) - v * math.sin(t); vv = u * math.sin(t) + v * math.cos(t)
+        return Vector(center) + side * uu * w * scale + up * vv * h * scale + n * push
+    shape = [(-1, 0), (-0.55, 0.62), (0.15, 0.95), (0.7, 0.62), (1, 0.05), (0.55, -0.55), (-0.2, -0.62), (-0.7, -0.38)]
+    parts = []
+    for (sc, push, mat_, nm) in ((socket_scale, -depth, socket, "_socket"), (1.0, 0.0, iris, "_iris")):
+        bm = bmesh.new()
+        front = [bm.verts.new(P(u, v, sc, push + depth)) for u, v in shape]
+        back = [bm.verts.new(P(u, v, sc, push - depth)) for u, v in shape]
+        bm.faces.new(front)
+        bm.faces.new(list(reversed(back)))
+        for i in range(len(shape)):
+            j = (i + 1) % len(shape)
+            bm.faces.new((front[j], front[i], back[i], back[j]))
+        parts.append(_obj_from_bm(bm, name + nm, [mat_]))
+    if pupil is not None:
+        bm = bmesh.new()
+        pts = [(0, 0.82), (pupil_w, 0), (0, -0.7), (-pupil_w, 0)]
+        vs = [bm.verts.new(P(u + 0.05, v, 1.0, depth * 1.6)) for u, v in pts]
+        bm.faces.new(vs)
+        parts.append(_obj_from_bm(bm, name + "_pupil", [pupil]))
+    # glint: tiny bright square top-left of the iris (makes eyes look alive)
+    bm = bmesh.new()
+    g = [bm.verts.new(P(-0.35 + du, 0.35 + dv, 1.0, depth * 1.9)) for du, dv in ((0, 0), (0.16, 0), (0.16, 0.16), (0, 0.16))]
+    bm.faces.new(g)
+    parts.append(_obj_from_bm(bm, name + "_glint", [mat(name + "_glintmat", "#FFFFFF", emit=12)]))
+    return parts
+
+
+def wedge(p_inner, p_outer, thick, depth, normal, name, material):
+    """Brow wedge / plate between two points: a slanted bar that gives the face its expression."""
+    a = Vector(p_inner); b = Vector(p_outer); n = Vector(normal).normalized()
+    d = (b - a); up = n.cross(d).normalized()
+    if up.z < 0:
+        up = -up
+    bm = bmesh.new()
+    pts = []
+    for base in (a, b):
+        for du, dn in ((thick * 0.5, 0), (-thick * 0.5, 0), (-thick * 0.35, depth), (thick * 0.35, depth)):
+            pts.append(bm.verts.new(base + up * du + n * dn))
+    q = pts
+    for f in ((0, 1, 2, 3), (7, 6, 5, 4), (0, 4, 5, 1), (1, 5, 6, 2), (2, 6, 7, 3), (3, 7, 4, 0)):
+        bm.faces.new([q[i] for i in f])
+    ob = _obj_from_bm(bm, name, [material])
+    bm2 = bmesh.new(); bm2.from_mesh(ob.data)
+    bmesh.ops.recalc_face_normals(bm2, faces=bm2.faces); bm2.to_mesh(ob.data); bm2.free()
+    return ob
