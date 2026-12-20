@@ -433,7 +433,7 @@ def _baseplate():
 
 
 def preview(objs, out_dir, views=(("front34", -35, 12), ("front", 0, 6), ("side", -90, 8), ("back34", 145, 14)), size=760,
-            samples=28, prefix=None, studs=True, zoom=1.85, focus=None):
+            samples=28, prefix=None, studs=True, zoom=1.85, focus=None, studio=None):
     """Render stills on a Roblox-style blue baseplate with sky (Cycles CPU, works without a GPU)."""
     os.makedirs(out_dir, exist_ok=True)
     sc = bpy.context.scene
@@ -465,6 +465,13 @@ def preview(objs, out_dir, views=(("front34", -35, 12), ("front", 0, 6), ("side"
         fill.rotation_euler = (math.radians(65), 0, math.radians(150))
         sc.collection.objects.link(fill)
     _baseplate()
+    if studio:   # plain design-sheet studio: one colour for sky and floor
+        bg.inputs[0].default_value = (*hex_rgb(studio), 1)
+        bp = bpy.data.objects["Baseplate"]
+        m = bp.data.materials[0]; m.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (*hex_rgb(studio), 1)
+        for l in list(m.node_tree.links):
+            if l.to_socket.name == "Base Color":
+                m.node_tree.links.remove(l)
     for o in sc.objects:
         if o.type == "MESH" and o.name != "Baseplate":
             o.hide_render = o not in objs

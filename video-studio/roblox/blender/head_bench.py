@@ -12,6 +12,7 @@ from mathutils import Vector
 argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:]
 OUT = os.path.abspath(argv[0] if argv else "head_bench")
 WHICH = argv[1] if len(argv) > 1 else "wolf"
+AS_LIBRARY = False   # werewolf.py etc. set this before importing, to use the head builders only
 
 
 def wolf_head(fur="#5E6E93", fur2="#8C9BBD", mask="#E6ECF5", eye_hex="#FFB020", snarl=1.0, prefix="wh", calm=False,
@@ -267,4 +268,6 @@ def main():
               views=(("q", -35, 8), ("front", 0, 4), ("profile", -90, 2)), focus=((0, -1.2, lift), 3.6))
 
 
-main()
+import builtins
+if not getattr(builtins, "HEAD_BENCH_LIBRARY", False):
+    main()
