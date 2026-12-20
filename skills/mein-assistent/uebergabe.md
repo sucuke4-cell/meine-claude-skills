@@ -469,3 +469,4 @@
 - Läuft in der Cloud mit pip bpy (Blender 5.3), ~1 min für alle 5 inkl. Vorschau. GLBs/Bilder nicht im Repo (neu erzeugen mit frost_pack.py).
 - Lehren im Skill §4 (Kopf im Fell versteckt, Glieder verschmolzen, Haar-Look, Geweih zu steil, Schwanz im Boden, Kamera-Framing, materials.clear()).
 - Offen: Nutzer-OK zu den Vorschaubildern → dann Rig + Idle + Import in Roblox Studio.
+- 2026-12-20 abends: Nutzer: v1 „low Qualität“, will Details wie im Video. → v2: Kit erweitert (crystal_fur = dicke Kristall-Pyramiden in Reihen, eye_on, surface_line-Runen, leaf-Ohren/Stoffstreifen, strap_wrap + buckle, chain, torus, skull, Noppen-Vorschau apply_studs), alle 5 Modelle neu mit Anatomie (Brust/Bauch/Finger/Zehen/Hufe), Gesichtern (Stirn, Augen, Nase, Zähne), Ausrüstung. 7,6k–19,2k Dreiecke, je 3 MeshParts (Body/Fur/Gear). Vergleichsbild mit dem Original geschickt. Nicht 1:1 kopiert (eigene Änderungen je Modell), ehrlicher Abstand zu KI-Modellen im Skill §4b.

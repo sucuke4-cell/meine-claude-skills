@@ -410,13 +410,21 @@ def _baseplate():
 
 
 def preview(objs, out_dir, views=(("front34", -35, 12), ("front", 0, 6), ("side", -90, 8), ("back34", 145, 14)), size=760,
-            samples=20, prefix=None):
+            samples=28, prefix=None, studs=True, zoom=1.85, focus=None):
     """Render stills on a Roblox-style blue baseplate with sky (Cycles CPU, works without a GPU)."""
     os.makedirs(out_dir, exist_ok=True)
     sc = bpy.context.scene
     bpy.context.view_layer.update()          # matrix_world is stale after moving objects in a script
     sc.render.engine = "CYCLES"; sc.cycles.device = "CPU"; sc.cycles.samples = samples
-    sc.cycles.use_denoising = False
+    try:
+        sc.cycles.use_denoising = True; sc.cycles.denoiser = "OPENIMAGEDENOISE"
+    except Exception:
+        sc.cycles.use_denoising = False
+    if studs:
+        for o in objs:
+            for m in o.data.materials:
+                if m:
+                    apply_studs(m)
     sc.render.resolution_x = sc.render.resolution_y = size
     sc.view_settings.view_transform = "Standard"
     if not sc.world:
@@ -429,6 +437,10 @@ def preview(objs, out_dir, views=(("front34", -35, 12), ("front", 0, 6), ("side"
         sun.data.energy = 3.2; sun.data.angle = math.radians(8)
         sun.rotation_euler = (math.radians(48), 0, math.radians(-35))
         sc.collection.objects.link(sun)
+        fill = bpy.data.objects.new("PrevFill", bpy.data.lights.new("PrevFill", "SUN"))
+        fill.data.energy = 0.9; fill.data.color = (0.75, 0.82, 1.0)
+        fill.rotation_euler = (math.radians(65), 0, math.radians(150))
+        sc.collection.objects.link(fill)
     _baseplate()
     for o in sc.objects:
         if o.type == "MESH" and o.name != "Baseplate":
@@ -439,6 +451,8 @@ def preview(objs, out_dir, views=(("front34", -35, 12), ("front", 0, 6), ("side"
             w = o.matrix_world @ Vector(c)
             lo = Vector(map(min, lo, w)); hi = Vector(map(max, hi, w))
     ctr = (lo + hi) / 2; dim = hi - lo; sz = max(dim)
+    if focus:                                  # (centre, size) for close-ups, e.g. the face
+        ctr = Vector(focus[0]); sz = focus[1]
     cam = bpy.data.objects.get("PrevCam")
     if not cam:
         cam = bpy.data.objects.new("PrevCam", bpy.data.cameras.new("PrevCam")); sc.collection.objects.link(cam)
@@ -446,7 +460,7 @@ def preview(objs, out_dir, views=(("front34", -35, 12), ("front", 0, 6), ("side"
     paths = []
     for vname, ang, elev in views:
         a = math.radians(ang - 90)
-        d = sz * 1.85
+        d = sz * zoom
         e = math.radians(elev)
         cam.location = ctr + Vector((math.cos(a) * math.cos(e), math.sin(a) * math.cos(e), math.sin(e))) * d
         cam.rotation_euler = (ctr - cam.location).to_track_quat("-Z", "Y").to_euler()
@@ -455,3 +469,260 @@ def preview(objs, out_dir, views=(("front34", -35, 12), ("front", 0, 6), ("side"
         bpy.ops.render.render(write_still=True)
         paths.append(p)
     return paths
+
+
+# =============================================================================================== v2: high-detail parts
+# Added 2026-12-20 after the user asked for MUCH more detail ("like the video"). Close-up study of the reference:
+# - fur = thick crystal PYRAMIDS in overlapping rows (not thin plates), big on mane/shoulders, small on face/legs
+# - Roblox studs texture on every surface (fine bumps) -> studs_material()/apply_studs() for previews + a PNG for Studio
+# - leather strap wraps with metal buckle frames, chain links, small skulls, muscle shapes (pecs/abs) under the fur
+def crystal_fur(base, count, size, mats, seed=3, region=None, size_fn=None, down=0.6, out=0.75,
+                sides=4, aspect=1.05, along=None, name="Fur", jitter=0.25, flat=0.85):
+    """Crystal-pyramid fur. size = base width of a shard; length = size * aspect (* size_fn(p, n)).
+    Shards are sorted top-down so higher rows overlap lower ones like real fur/feathers."""
+    import bisect
+    rnd = random.Random(seed)
+    me = base.data; mw = base.matrix_world; m3 = mw.to_3x3()
+    polys = list(me.polygons)
+    cum = []; acc = 0
+    for p in polys:
+        acc += p.area; cum.append(acc)
+    pts = []
+    tries = 0
+    while len(pts) < count and tries < count * 10:
+        tries += 1
+        poly = polys[bisect.bisect_left(cum, rnd.uniform(0, acc))]
+        vs = [me.vertices[i].co for i in poly.vertices]
+        w = [rnd.random() for _ in vs]; s = sum(w)
+        p = mw @ sum((v * (wi / s) for v, wi in zip(vs, w)), Vector())
+        n = (m3 @ poly.normal).normalized()
+        if region and rnd.random() > region(p, n):
+            continue
+        pts.append((p, n))
+    pts.sort(key=lambda t: t[0].z)          # low rows first, high rows drawn over them
+    bm = bmesh.new()
+    for p, n in pts:
+        k = size_fn(p, n) if size_fn else 1.0
+        if k <= 0:
+            continue
+        W = size * k * (1 + rnd.uniform(-jitter, jitter))
+        L = W * aspect * (1 + rnd.uniform(-jitter, jitter))
+        tip = n * out + Vector((0, 0, -down))
+        if along is not None:
+            tip += Vector(along)
+        tip = (tip + Vector((rnd.uniform(-.2, .2), rnd.uniform(-.2, .2), rnd.uniform(-.1, .1)))).normalized()
+        # base polygon in the plane perpendicular to the tip direction, a bit sunk into the body
+        u = tip.cross(n if abs(tip.dot(n)) < 0.95 else Vector((1, 0, 0))).normalized()
+        v = tip.cross(u).normalized()
+        root = p - n * W * 0.15
+        rot0 = rnd.uniform(0, math.pi)
+        ring = []
+        for i in range(sides):
+            a = rot0 + 2 * math.pi * i / sides
+            rr = W * 0.5 * (1.0 if i % 2 == 0 else flat)     # slightly flattened diamond = chunky crystal facets
+            ring.append(bm.verts.new(root + (u * math.cos(a) + v * math.sin(a)) * rr))
+        t = bm.verts.new(root + tip * L)
+        mi = rnd.randrange(len(mats))
+        for i in range(sides):
+            f = bm.faces.new((ring[i], ring[(i + 1) % sides], t)); f.material_index = mi
+    return _obj_from_bm(bm, name, mats)
+
+
+def torus(center, normal, R, r, name, material, seg=10, sides=5, bm=None, mat_index=0):
+    """Low-poly torus (chain link, ring, halo)."""
+    own = bm is None
+    if own:
+        bm = bmesh.new()
+    q = Vector((0, 0, 1)).rotation_difference(Vector(normal).normalized())
+    rings = []
+    for i in range(seg):
+        a = 2 * math.pi * i / seg
+        c = Vector((math.cos(a) * R, math.sin(a) * R, 0))
+        d = c.normalized()
+        rings.append([bm.verts.new(Vector(center) + q @ (c + d * math.cos(2 * math.pi * j / sides) * r
+                                                          + Vector((0, 0, math.sin(2 * math.pi * j / sides) * r))))
+                      for j in range(sides)])
+    for i in range(seg):
+        r0, r1 = rings[i], rings[(i + 1) % seg]
+        for j in range(sides):
+            f = bm.faces.new((r0[j], r0[(j + 1) % sides], r1[(j + 1) % sides], r1[j])); f.material_index = mat_index
+    if own:
+        return _obj_from_bm(bm, name, [material])
+
+
+def chain(p0, p1, link, thick, name, material):
+    """Chain of alternating links from p0 to p1."""
+    p0 = Vector(p0); p1 = Vector(p1); d = p1 - p0
+    n = max(2, int(d.length / (link * 1.5)))
+    bm = bmesh.new()
+    side = d.cross(Vector((0, 0, 1)) if abs(d.normalized().z) < .9 else Vector((1, 0, 0))).normalized()
+    for i in range(n + 1):
+        c = p0 + d * (i / n)
+        nrm = side if i % 2 == 0 else d.cross(side).normalized()
+        # stretch link along the chain by building it as torus then scaling is overkill: use slightly larger R
+        torus(c, nrm, link * 0.75, thick, "", None, seg=8, sides=4, bm=bm)
+    return _obj_from_bm(bm, name, [material])
+
+
+def buckle(center, normal, w, h, name, material, thick=0.09, bm=None):
+    """Rectangular metal buckle frame with a prong."""
+    own = bm is None
+    if own:
+        bm = bmesh.new()
+    nrm = Vector(normal).normalized()
+    up = Vector((0, 0, 1)) if abs(nrm.z) < 0.9 else Vector((0, 1, 0))
+    x = up.cross(nrm).normalized(); y = nrm.cross(x).normalized()
+    c = Vector(center) + nrm * thick
+    rot = Matrix((x, y, nrm)).transposed().to_4x4()
+    for (cx, cy, sx, sy) in ((0, h / 2, w, thick), (0, -h / 2, w, thick), (w / 2, 0, thick, h), (-w / 2, 0, thick, h),
+                             (0, 0, w * 0.75, thick * 0.6)):
+        m = Matrix.Translation(c + x * cx + y * cy) @ rot @ Matrix.Diagonal((sx / 2, sy / 2, thick / 2, 1))
+        bmesh.ops.create_cube(bm, size=2, matrix=m)
+    if own:
+        return _obj_from_bm(bm, name, [material])
+
+
+def strap_wrap(center, radius, height, axis, bands, name, leather, metal, buckle_dir=(0, -1, 0), tilt=8,
+               thick=0.16, seed=0):
+    """Forearm/leg wrap: several slightly tilted leather bands, each with a buckle on the front."""
+    rnd = random.Random(seed)
+    ax = Vector(axis).normalized()
+    parts = []
+    for i in range(bands):
+        off = (i - (bands - 1) / 2) * height / bands
+        c = Vector(center) + ax * off
+        t = Matrix.Rotation(math.radians(rnd.uniform(-tilt, tilt)), 3, ax.cross(Vector(buckle_dir)).normalized()) @ ax
+        r = radius * (1 + rnd.uniform(-0.04, 0.06))
+        parts.append(ring(c, r, height / bands * 0.82, name + "_band", leather, sides=10, axis=t, thick=thick))
+        bd = Vector(buckle_dir).normalized()
+        bd = (bd - ax * bd.dot(ax)).normalized()
+        parts.append(buckle(c + bd * (r + thick), bd, height / bands * 0.75, height / bands * 0.62, name + "_buckle", metal))
+    return parts
+
+
+def skull(center, size, facing, name, bone, dark):
+    """Small skull trinket: cranium, cheek box, two dark sockets, nose hole, teeth row."""
+    f = Vector(facing).normalized()
+    up = Vector((0, 0, 1))
+    side = f.cross(up).normalized()
+    c = Vector(center)
+    parts = [ico(c, size * 0.55, name, bone, subdiv=1, scale=(1, 1, 0.95)),
+             tube([c + f * size * 0.15 - up * size * 0.25, c + f * size * 0.42 - up * size * 0.45],
+                  [size * 0.38, size * 0.3], name + "_jaw", bone, sides=6)]
+    for s in (1, -1):
+        parts.append(ico(c + f * size * 0.47 + side * s * size * 0.21 + up * size * 0.02, size * 0.15, name + "_eye", dark,
+                         subdiv=0))
+    parts.append(ico(c + f * size * 0.55 - up * size * 0.2, size * 0.07, name + "_nose", dark, subdiv=0))
+    return parts
+
+
+# ---- Roblox studs look -------------------------------------------------------------------------------------------
+def studs_image(path=None, px=128):
+    """Make (and optionally save) a seamless stud tile: one round stud per tile, as a height map.
+    The PNG can also be used in Roblox Studio as a MaterialVariant normal/height reference."""
+    img = bpy.data.images.get("StudsTile")
+    if img:
+        return img
+    img = bpy.data.images.new("StudsTile", px, px, alpha=False, float_buffer=False)
+    img.colorspace_settings.name = "Non-Color"     # set BEFORE writing pixels (changing it later clears them)
+    import array
+    data = array.array("f", [0.0] * (px * px * 4))
+    for y in range(px):
+        for x in range(px):
+            dx = (x + 0.5) / px - 0.5; dy = (y + 0.5) / px - 0.5
+            d = math.sqrt(dx * dx + dy * dy)
+            h = 1.0 if d < 0.30 else (max(0.0, 1 - (d - 0.30) / 0.05) if d < 0.35 else 0.0)
+            if d < 0.30:
+                h = 1.0 - (d / 0.30) ** 6 * 0.15
+            i = (y * px + x) * 4
+            data[i] = data[i + 1] = data[i + 2] = 0.35 + 0.65 * h
+            data[i + 3] = 1.0
+    img.pixels[:] = data
+    img.update()
+    img.pack()
+    if path:
+        img.filepath_raw = path; img.file_format = "PNG"; img.save()
+    return img
+
+
+def apply_studs(material, studs_per_unit=4.2, strength=0.55):
+    """Add the stud bump (box-projected, object space) to a material, for previews that look like Roblox."""
+    if material.get("studs") or material.node_tree is None:
+        return
+    nt = material.node_tree
+    bsdf = nt.nodes["Principled BSDF"]
+    if bsdf.inputs["Emission Strength"].default_value > 0:
+        return
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    mp = nt.nodes.new("ShaderNodeMapping"); mp.inputs["Scale"].default_value = (studs_per_unit,) * 3
+    tx = nt.nodes.new("ShaderNodeTexImage"); tx.image = studs_image(); tx.projection = "BOX"; tx.projection_blend = 0.25
+    bp = nt.nodes.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = strength; bp.inputs["Distance"].default_value = 0.05
+    nt.links.new(tc.outputs["Object"], mp.inputs["Vector"])
+    nt.links.new(mp.outputs["Vector"], tx.inputs["Vector"])
+    nt.links.new(tx.outputs["Color"], bp.inputs["Height"])
+    nt.links.new(bp.outputs["Normal"], bsdf.inputs["Normal"])
+    base = bsdf.inputs["Base Color"]
+    if not base.is_linked:
+        mix = nt.nodes.new("ShaderNodeMix"); mix.data_type = "RGBA"; mix.blend_type = "MULTIPLY"
+        mix.inputs[0].default_value = 0.35            # Factor
+        mix.inputs[6].default_value = base.default_value[:]   # A (colour)
+        nt.links.new(tx.outputs["Color"], mix.inputs[7])      # B (colour)
+        nt.links.new(mix.outputs[2], base)                    # Result (colour)
+    material["studs"] = 1
+
+
+def surface_line(base, pts, r, name, material, lift=0.05, sides=4):
+    """Glowing rune / tattoo line lying ON a body: projects each point onto the closest surface point."""
+    bvh = BVHTree.FromObject(base, bpy.context.evaluated_depsgraph_get())
+    mw = base.matrix_world; inv = mw.inverted()
+    out = []
+    for p in pts:
+        loc, nrm, _, _ = bvh.find_nearest(inv @ Vector(p))
+        if loc is None:
+            continue
+        out.append(mw @ (loc + nrm * lift))
+    if len(out) < 2:
+        return None
+    return tube(out, [r] * len(out), name, material, sides=sides)
+
+
+def leaf(base, direction, length, width, name, material, bend=0.0, bm=None):
+    """Long pointed leaf/ear/feather shape with a centre crease (ears, cloth strips, feathers)."""
+    d = Vector(direction).normalized()
+    side = d.cross(Vector((0, 0, 1)) if abs(d.z) < 0.9 else Vector((1, 0, 0))).normalized()
+    nrm = side.cross(d).normalized()
+    own = bm is None
+    if own:
+        bm = bmesh.new()
+    b0 = Vector(base)
+    pts = [b0 + d * length * t + nrm * bend * length * t * t for t in (0, 0.35, 0.7, 1.0)]
+    wid = [width * 0.5, width, width * 0.7, 0]
+    left = [bm.verts.new(p + side * w / 2) for p, w in zip(pts[:3], wid[:3])]
+    right = [bm.verts.new(p - side * w / 2) for p, w in zip(pts[:3], wid[:3])]
+    mid = [bm.verts.new(p + nrm * w * 0.18) for p, w in zip(pts[:3], wid[:3])]
+    tip = bm.verts.new(pts[3])
+    for i in range(2):
+        bm.faces.new((left[i], left[i + 1], mid[i + 1], mid[i]))
+        bm.faces.new((mid[i], mid[i + 1], right[i + 1], right[i]))
+    bm.faces.new((left[2], tip, mid[2])); bm.faces.new((mid[2], tip, right[2]))
+    if own:
+        return _obj_from_bm(bm, name, [material])
+
+
+def on_surface(base, p, lift=0.0):
+    """Closest point on a body (world space) + its normal: use it to stick eyes, gems, runes ON the skin."""
+    bvh = BVHTree.FromObject(base, bpy.context.evaluated_depsgraph_get())
+    mw = base.matrix_world
+    loc, nrm, _, _ = bvh.find_nearest(mw.inverted() @ Vector(p))
+    n = (mw.to_3x3() @ nrm).normalized()
+    return mw @ loc + n * lift, n
+
+
+def eye_on(base, p, r, name, material, socket=None, squash=(1.5, 0.55, 0.6)):
+    """Glowing eye placed on the head surface (plus optional dark socket behind it)."""
+    loc, n = on_surface(base, p)
+    out = []
+    if socket is not None:
+        out.append(ico(loc - n * r * 0.2, r * 1.45, name + "_socket", socket, subdiv=1, scale=squash))
+    out.append(ico(loc + n * r * 0.25, r, name, material, subdiv=1, scale=squash))
+    return out
