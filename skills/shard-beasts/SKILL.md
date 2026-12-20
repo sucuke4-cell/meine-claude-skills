@@ -131,3 +131,16 @@ What each round fixed (check `<name>_face_close.png` + `_face_front.png` after E
 
 ## 5. Next steps for these models
 Rig (≤ 25 bones), idle loop, export FBX, import into Roblox Studio with studs + Neon on glow parts. In videos they load as GLB in three.js.
+
+## 4f. Heads v5 (2026-12-21) — designed heads from head_bench.py, with everything learned on the werewolf
+The frost_pack snout heads are now built on the head bench and placed with `HB.place(res, loc, scale)`:
+- dawn_elk → `HB.elk_face` (calm spirit-fox: closed tucked jaw, glowing gold slit eyes in a soft eye area, cupped pink
+  ears, amber blade marks, smaller nose, muzzle_k 0.62); antlers moved behind the ears, gem on the forehead surface.
+- hollow_stag → `HB.skull_head` (domed cranium, deep stop, flat dark orbits + hot purple pupils, thick brow ridges and
+  cheek arches embedded in the bone, nasal opening, open jaw with dark floor and outer fangs, cracks).
+- shard_crawler → `HB.reptile_head` (wide FLAT skull, horned brow ridges over narrow slit eyes, crest horns, cheek spikes,
+  snout spike row, nostrils at the tip, open jaw with gums and fangs).
+- glacier_brute keeps its v2 face (the user's favourite); rime_warden unchanged.
+Rules that made the difference: build heads from planes (`loft_profile`) not blobs; eyes = narrow glowing slit in a dark
+area, never a painted iris; ears = `cup_ear`; face colours = `paint_faces`; closed mouths need the jaw tucked up;
+iterate every head alone on the bench (q/front/profile) before putting it on the body.
