@@ -43,3 +43,6 @@ digitigrade, tail 4), idle/roar animations, Studio import.
 - **Chest**: `paint_faces(torso, chest_mat, region)` light grey chest/belly + only a few light tufts.
 - **Proportions** (sheet): lean, narrow waist (0.88), sinewy long arms (upper 0.4 / fore 0.34), not a gorilla.
 - `head_bench.py sheetwolf` = the head alone for fast checks.
+- **Ears** (user 2026-12-21: "they look like a leaf"): `K.cup_ear(base, up, opening, height, width, depth, ...)` = thick
+  cupped ear: outer shell bulging BACK (fur colour) + shallower dark hollow facing forward-outward + light soft_fur tufts
+  inside + fur at the base. Never flat `leaf` ears for mammals. Check with the `backq` head close-up.

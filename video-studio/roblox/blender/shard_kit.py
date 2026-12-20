@@ -1052,3 +1052,55 @@ def paint_faces(ob, material, region):
         if region(mw @ p.center, (m3 @ p.normal).normalized()):
             p.material_index = idx
     return ob
+
+
+# =============================================================================================== v7: real ears
+def cup_ear(base, up, opening, height, width, depth, name, outer_mat, inner_mat, side_sign=1, rows=6, seg=8,
+            lean=0.0):
+    """Thick, cupped animal ear (wolf/fox/cat) instead of a flat leaf (user 2026-12-21: 'the ears look like a leaf').
+    base = centre of the ear root, up = direction to the tip, opening = direction the hollow faces (usually forward
+    + a bit outward). Outer shell bulges BACK (depth), inner hollow is shallower and dark; rim where both meet.
+    Returns [outer, inner] objects."""
+    b = Vector(base); v = Vector(up).normalized()
+    w = Vector(opening); w = (w - v * w.dot(v)).normalized()          # opening, perpendicular to up
+    u = v.cross(w).normalized()                                        # width direction
+    def ring(t, scale_w, scale_d, back=True):
+        W = width * 0.5 * (1 - t) ** 0.85 * scale_w
+        D = depth * (1 - t) ** 0.9 * scale_d
+        c = b + v * height * t + w * lean * t * t * height
+        pts = []
+        for i in range(seg + 1):
+            a = math.pi * i / seg
+            pts.append(c + u * math.cos(a) * W - w * math.sin(a) * D)
+        return pts
+    objs = []
+    for mat_, sw, sd, nm in ((outer_mat, 1.0, 1.0, "_outer"), (inner_mat, 0.86, 0.45, "_inner")):
+        bm = bmesh.new()
+        grid = [[bm.verts.new(p) for p in ring(r / rows, sw, sd)] for r in range(rows)]
+        tip = bm.verts.new(b + v * height + w * lean * height)
+        for r0, r1 in zip(grid, grid[1:]):
+            for i in range(seg):
+                bm.faces.new((r0[i], r0[i + 1], r1[i + 1], r1[i]))
+        for i in range(seg):
+            bm.faces.new((grid[-1][i], grid[-1][i + 1], tip))
+        # close the base (outer only) so the ear has a solid root
+        if nm == "_outer":
+            bm.faces.new(list(reversed(grid[0])))
+        ob = _obj_from_bm(bm, name + nm, [mat_])
+        # outer normals must point away from the hollow, inner normals into the opening
+        bm2 = bmesh.new(); bm2.from_mesh(ob.data)
+        for f in bm2.faces:
+            cen = f.calc_center_median()
+            want = (cen - (b + v * height * 0.3)).dot(-w) if nm == "_outer" else (cen - (b + v * height * 0.3)).dot(w) - 1e9 * 0
+            if nm == "_outer" and f.normal.dot(cen - (b + v * height * 0.3)) < 0:
+                f.normal_flip()
+            if nm == "_inner" and f.normal.dot(w) < 0:
+                f.normal_flip()
+        bm2.to_mesh(ob.data); bm2.free()
+        for p in ob.data.polygons:
+            p.use_smooth = True
+        objs.append(ob)
+    # inner sits a hair in front of the outer shell's rim so it never z-fights
+    for vtx in objs[1].data.vertices:
+        vtx.co += w * 0.01 * height
+    return objs

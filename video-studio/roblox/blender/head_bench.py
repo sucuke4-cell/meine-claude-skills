@@ -192,13 +192,20 @@ def wolf_head(fur="#5E6E93", fur2="#8C9BBD", mask="#E6ECF5", eye_hex="#FFB020", 
                 return True
             return False
         K.paint_faces(head, m_face, face_region)
-    # ---- ears: triangles on top of the skull, laid back (aggressive), with dark inner leaf
+    # ---- ears: thick CUPPED ears (outer shell + dark hollow + light inner fur + rim tufts), not flat leaves
     for s in (1, -1):
-        b0 = Vector((0.55 * s, -0.25, 0.95))
-        d = Vector((0.45 * s, 0.25, 1.0)) if ears_up else Vector((0.35 * s, 0.75, 0.55))
-        for flip in (0, 1):
-            body.append(K.leaf(b0, d, 1.15 * ear_size, 0.7 * ear_size, prefix + "_ear", m_fur, bend=0.18 if flip else -0.18))
-        gear.append(K.leaf(b0 + Vector((0, -0.05, 0.03)), d, 0.85 * ear_size, 0.42 * ear_size, prefix + "_earin", m_inner, bend=-0.18))
+        b0 = Vector((0.55 * s, -0.3, 0.88))
+        up = Vector((0.38 * s, 0.22, 1.0)) if ears_up else Vector((0.35 * s, 0.85, 0.5))
+        opening = Vector((0.45 * s, -1.0, 0.1))
+        outer, inner = K.cup_ear(b0, up, opening, 1.05 * ear_size, 0.78 * ear_size, 0.24 * ear_size, prefix + "_ear",
+                                 m_fur, m_inner, side_sign=s, lean=0.08)
+        body += [outer, inner]
+        if soft:
+            m_earfur = K.mat(prefix + "_earfur", face_hex or "#6E6E7A")
+            gear.append(K.soft_fur(inner, 24, 0.13, [m_earfur, m_fur2], seed=50 + (s > 0), out=0.55, down=-0.6, aspect=2.4,
+                                   curl=0.2, region=lambda p, n: 1.0 if p.z < 0.88 + 0.55 * ear_size else 0.0, name=prefix + "_earinfur"))
+            gear.append(K.soft_fur(outer, 30, 0.16, [m_fur, m_dark], seed=52 + (s > 0), out=0.3, down=0.2, aspect=2.2, curl=0.25,
+                                   region=lambda p, n: 1.0 if p.z < 0.88 + 0.45 * ear_size else 0.0, name=prefix + "_earbasefur"))
     # ---- fur: cheek ruff sweeping back, forehead tufts, chin tuft (frames the face, never covers it)
     FUR = K.soft_fur if soft else K.crystal_fur
     if soft:

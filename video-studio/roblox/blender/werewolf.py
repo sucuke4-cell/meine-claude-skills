@@ -19,6 +19,7 @@ argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:]
 OUT = os.path.abspath(argv[0] if argv else "werewolf_out")
 SNARL = float(argv[argv.index("--snarl") + 1]) if "--snarl" in argv else 0.6
 SHEET = "--sheet" in argv
+HEAD_ONLY = "--headonly" in argv
 os.makedirs(OUT, exist_ok=True)
 
 BLACK, CHAR, GREY, LIGHT = "#1C1C22", "#2F2F38", "#4A4A55", "#6E6E7A"
@@ -145,9 +146,10 @@ def main():
     # neutral grey studio like the design sheet (no studs: the user wants realistic, not blocky)
     views = (("front", 0, 4), ("q34", -35, 8), ("left", -90, 3), ("right", 90, 3), ("back", 180, 5)) if SHEET else \
             (("q34", -35, 8), ("front", 0, 4), ("left", -90, 3))
-    K.preview(obs, os.path.join(OUT, "preview"), prefix="werewolf", views=views, studs=False, size=760, zoom=1.55, studio="#6E6E78")
+    if not HEAD_ONLY:
+        K.preview(obs, os.path.join(OUT, "preview"), prefix="werewolf", views=views, studs=False, size=760, zoom=1.55, studio="#6E6E78")
     hz = 9.5 - zmin
-    K.preview(obs, os.path.join(OUT, "preview"), prefix="werewolf_head", views=(("q", -35, 4), ("front", 0, 2), ("side", -90, 2)),
+    K.preview(obs, os.path.join(OUT, "preview"), prefix="werewolf_head", views=(("q", -35, 4), ("front", 0, 2), ("side", -90, 2), ("backq", 140, 12)),
               studs=False, size=700, zoom=1.4, focus=((0, -1.7, hz), 2.6), studio="#6E6E78")
 
 
