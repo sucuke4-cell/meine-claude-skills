@@ -1,13 +1,12 @@
-"""Frost Pack — 5 own low-poly 'shard fur' monsters for Roblox games (built with shard_kit, no AI credits).
+"""Frost Pack — own low-poly 'shard fur' monsters for Roblox games (built with shard_kit, no AI credits).
+2026-12-21: the user kept ONLY rime_warden and glacier_brute (plus the separate werewolf.py). dawn_elk, hollow_stag and
+shard_crawler were removed at the user's request (their faces never reached the quality the user wanted; old code in git).
 
 Inspired by the LOOK of AI-made Roblox frost monsters (TikTok, 2026-12-20). Designs are our own variations:
 other silhouettes details, colours, accessories and names. Never copy a reference 1:1.
 
   rime_warden    hooded ice shaman with crystal antlers, lantern staff, rune talismans   (boss / NPC caster)
-  dawn_elk       white spirit elk, golden branching antlers, glowing gold markings, halo  (rare mount / guardian)
-  hollow_stag    skull-faced antler beast, shaggy shard mane, hanging icicles             (night boss)
   glacier_brute  horned frost brute, iron bracers, rope belt with crystal                  (tank enemy / boss)
-  shard_crawler  low crystal-spined lizard with a curled crystal stinger tail              (fast enemy)
 
 Run:  blender -b -P frost_pack.py -- OUT_DIR [names...]
       python frost_pack.py OUT_DIR [names...]        (pip bpy)
@@ -161,151 +160,6 @@ def glacier_brute():
     return {"Body": body, "Fur": furs, "Gear": gear}
 
 
-# ============================================================================================ dawn_elk (v2, high detail)
-def dawn_elk():
-    coat = K.mat("de_coat", "#F6F3EC"); coat2 = K.mat("de_coat2", "#E2DEEA"); coat3 = K.mat("de_coat3", "#C9C6DA")
-    skin = K.mat("de_skin", "#ECE8E0", rough=0.8)
-    gold = K.mat("de_antler", "#C9954A", rough=0.45, metal=0.35); gold2 = K.mat("de_antler2", "#9C6B34", rough=0.55)
-    hoofm = K.mat("de_hoof", "#6E5232", rough=0.4, metal=0.3)
-    nose = K.mat("de_nose", "#3A3140"); inner = K.mat("de_inner", "#E9A9B8"); dark_n = K.mat("de_nostrilmat", "#120E16")
-    glow = K.mat("de_glow", "#FFD36B", emit=5)
-    eye = K.mat("de_eye", "#FFE9A8", emit=9)
-    body, furs, gear = [], [], []
-    torso = K.blob([K.ell((0, -1.9, 7.3), (1.45, 1.6, 1.75)), K.ell((0, 0.4, 7.2), (1.3, 1.9, 1.35)),       # chest, belly
-                    K.ell((0, 2.5, 7.35), (1.45, 1.35, 1.45)), K.ell((0.85, 2.7, 6.9), (0.75, 1.1, 1.3)),     # rump, haunches
-                    K.ell((-0.85, 2.7, 6.9), (0.75, 1.1, 1.3)), K.ell((0.9, -2.0, 7.0), (0.6, 0.9, 1.1)),
-                    K.ell((-0.9, -2.0, 7.0), (0.6, 0.9, 1.1))], "de_torso", skin, 2600, seed=21)
-    neck = K.blob([K.cap((0, -2.5, 8.2), (0, -3.4, 10.0), 0.85), K.ell((0, -2.9, 8.6), (0.95, 0.9, 1.2))],
-                  "de_neck", skin, 700, seed=22)
-    # head v5: designed calm spirit-fox face from the head bench (glowing gold slit eyes, cupped pink ears, amber marks)
-    ef = HB.elk_face(prefix="dek")
-    HB.place(ef, loc=(0, -3.55, 10.55), scale=0.95)
-    head = [o for o in ef["Body"] if o.name.startswith("dek_head")][0]
-    body += [torso, neck] + ef["Body"]
-    gear += ef["Gear"]
-    for s in (1, -1):
-        # legs: front (shoulder, forearm, knee, cannon, fetlock), hind (thigh, hock, cannon)
-        fl = K.blob([K.cap((0.85 * s, -2.2, 6.6), (0.9 * s, -2.45, 4.4), 0.62), K.ball((0.9 * s, -2.45, 4.3), 0.45),
-                     K.cap((0.9 * s, -2.45, 4.3), (0.9 * s, -2.4, 1.3), 0.36), K.ball((0.9 * s, -2.42, 1.2), 0.4),
-                     K.cap((0.9 * s, -2.42, 1.2), (0.9 * s, -2.55, 0.45), 0.32)], "de_leg", skin, 500, seed=24)
-        hl = K.blob([K.ell((0.95 * s, 2.7, 5.9), (0.75, 1.1, 1.3)), K.cap((0.95 * s, 3.0, 5.0), (1.0 * s, 3.65, 3.4), 0.52),
-                     K.ball((1.0 * s, 3.7, 3.3), 0.42), K.cap((1.0 * s, 3.7, 3.3), (1.0 * s, 3.35, 1.25), 0.36),
-                     K.ball((1.0 * s, 3.33, 1.15), 0.4), K.cap((1.0 * s, 3.33, 1.15), (1.0 * s, 3.2, 0.45), 0.32)],
-                    "de_leg", skin, 550, seed=25)
-        body += [fl, hl]
-        for (x, y) in ((0.9 * s, -2.6), (1.0 * s, 3.1)):
-            for k in (-1, 1):   # cloven hoof: two wedges
-                gear.append(K.tube([(x + k * 0.13, y, 0.5), (x + k * 0.15, y - 0.12, 0.0)], [0.2, 0.25], "de_hoof", hoofm, sides=5))
-            gear.append(K.ring((x, y + 0.05, 1.5), 0.42, 0.2, "de_anklet", gold, sides=10, thick=0.07))   # our change: gold anklets
-            gear.append(K.ico((x, y - 0.5, 1.5), 0.1, "de_anklet_gem", glow, subdiv=0))
-        # golden antlers: burr ring at the base, thick beam, many tines, glowing tips
-        base = Vector((0.28 * s, -3.45, 11.35))
-        gear.append(K.torus(base + Vector((0, 0, 0.05)), (0.3 * s, 0, 1), 0.27, 0.1, "de_burr", gold2, seg=10, sides=5))
-        ant = K.antler(base, (1.5 * s, 0.5, 0.95), 5.4, 0.46, "de_antler", gold, depth=3, seed=40 if s > 0 else 41,
-                       spread=34, rise=0.45)
-        body.append(ant)
-        tips = sorted(ant.data.vertices, key=lambda v: -(v.co - base).length)[:6]
-        for v in tips:
-            gear.append(K.ico(v.co, 0.11, "de_tipglow", glow, subdiv=0))
-    # glowing gold rune swirls lying on the coat (our change: gold, reference: cyan)
-    for s in (1, -1):
-        sw = [Vector((1.6 * s, -1.6 + 3.2 * t, 7.2 + 0.7 * math.sin(t * 9))) for t in [i / 24 for i in range(25)]]
-        gear.append(K.surface_line(torso, sw, 0.07, "de_rune", glow))
-        spiral = [Vector((1.6 * s, 2.5 + 0.55 * math.cos(a) * (1 - a / 14), 7.3 + 0.55 * math.sin(a) * (1 - a / 14)))
-                  for a in [i * 0.5 for i in range(28)]]
-        gear.append(K.surface_line(torso, spiral, 0.06, "de_rune", glow))
-    gl, gn = K.on_surface(head, (0, -4.45, 11.8))
-    gear.append(K.torus(gl, gn, 0.15, 0.045, "de_gemset", gold, seg=12, sides=4))
-    gear.append(K.ico(gl + gn * 0.05, 0.13, "de_gem", glow, subdiv=1, scale=(0.8, 0.5, 1.3)))       # forehead gem
-    # halo ring + 5 orbiting crystal shards (reference: a single star)
-    hc = Vector((0, -2.9, 13.6))
-    gear.append(K.torus(hc, (0, 1, 0.25), 1.15, 0.08, "de_halo", glow, seg=24, sides=5))
-    for k in range(5):
-        a = 2 * math.pi * k / 5
-        gear.append(K.ico(hc + Vector((math.cos(a) * 1.15, 0.28 * math.sin(a), math.sin(a) * 1.15)), 0.14, "de_orb",
-                          glow, subdiv=0, scale=(0.7, 0.7, 1.5)))
-    # crystal coat: medium all over, big ruff on neck + chest, fine on legs and face, plume tail
-    furs.append(K.crystal_fur(torso, 650, 0.62, [coat, coat, coat2, coat3], seed=26, out=0.55, down=0.55,
-                              along=(0, 0.35, 0), size_fn=lambda p, n: 1.25 if p.y < -1.5 else 1.0))
-    furs.append(K.crystal_fur(neck, 260, 0.85, [coat, coat2, coat3], seed=27, out=0.7, down=0.65, aspect=1.5,
-                              region=lambda p, n: 0.0 if p.z > 10.3 else 1.0))
-    # face framing like the brute: small crystals on the cheeks and forehead, bigger ones behind the head
-    for i, l in enumerate([b for b in body if b.name.startswith("de_leg")]):
-        furs.append(K.crystal_fur(l, 120, 0.38, [coat, coat2], seed=29 + i, out=0.4, down=0.8,
-                                  size_fn=lambda p, n: 1.6 if 1.0 < p.z < 1.7 else (1.0 if p.z > 1.7 else 0.0)))
-    tailb = K.blob([K.ell((0, 3.95, 7.75), (0.35, 0.5, 0.45))], "de_tail", skin, 120, seed=30)
-    body.append(tailb)
-    furs.append(K.crystal_fur(tailb, 60, 0.55, [coat, coat2], seed=31, out=0.9, down=0.5, along=(0, 0.6, 0), aspect=1.7))
-    return {"Body": body, "Fur": furs, "Gear": [g for g in gear if g]}
-
-
-# ============================================================================================ hollow_stag (v2, high detail)
-def hollow_stag():
-    hide = K.mat("hs_hide", "#1C2850", rough=0.85); hide2 = K.mat("hs_hide2", "#2E4277"); hide3 = K.mat("hs_hide3", "#3E5795")
-    mane1 = K.mat("hs_mane", "#EEF2F8"); mane2 = K.mat("hs_mane2", "#C3D0E6"); mane3 = K.mat("hs_mane3", "#94A9CF")
-    bone = K.mat("hs_bone", "#E8E3D6", rough=0.55); bone2 = K.mat("hs_bone2", "#BDB5A3", rough=0.6)
-    dark = K.mat("hs_dark", "#090A12")
-    antm = K.mat("hs_antler", "#22305C", rough=0.55); antm2 = K.mat("hs_antler2", "#151E3D")
-    ice = K.mat("hs_ice", "#C6ECFF", rough=0.1, emit=0.8)
-    eye = K.mat("hs_eye", "#C58BFF", emit=10)
-    body, furs, gear = [], [], []
-    torso = K.blob([K.ell((0, -1.8, 7.6), (1.9, 1.8, 2.1)), K.ell((0, 0.6, 7.0), (1.7, 2.2, 1.7)),
-                    K.ell((0, 2.8, 6.9), (1.65, 1.4, 1.6)), K.ell((0, -0.9, 8.9), (1.5, 1.6, 0.9))],     # hump
-                   "hs_torso", hide, 2400, seed=31)
-    neck = K.blob([K.cap((0, -2.4, 8.3), (0, -3.6, 9.4), 1.05), K.ell((0, -3.1, 8.3), (1.1, 1.0, 1.3))], "hs_neck", hide, 700, seed=32)
-    body += [torso, neck]
-    legs = []
-    for s in (1, -1):
-        legs.append(K.blob([K.cap((1.15 * s, -2.0, 6.6), (1.3 * s, -2.35, 3.3), 0.75), K.ell((1.2 * s, -2.1, 5.4), (0.7, 0.75, 1.0)),
-                            K.ball((1.3 * s, -2.4, 3.2), 0.5), K.cap((1.3 * s, -2.4, 3.2), (1.3 * s, -2.7, 0.75), 0.52),
-                            K.ell((1.3 * s, -3.05, 0.4), (0.62, 0.8, 0.4))], "hs_leg", hide, 650, seed=33))
-        legs.append(K.blob([K.ell((1.15 * s, 2.8, 6.1), (0.95, 1.35, 1.45)), K.cap((1.2 * s, 3.1, 4.8), (1.25 * s, 3.75, 2.8), 0.62),
-                            K.ball((1.25 * s, 3.75, 2.7), 0.45), K.cap((1.25 * s, 3.75, 2.7), (1.25 * s, 3.35, 0.75), 0.48),
-                            K.ell((1.25 * s, 3.0, 0.4), (0.58, 0.75, 0.4))], "hs_leg", hide, 650, seed=34))
-    body += legs
-    # ---- skull head: cranium, brow ridges, long tapering snout, nasal hole, upper teeth, open lower jaw
-    hz, hy = 9.85, -4.0
-    # skull v5: designed deer skull from the head bench (deep orbits + hot purple pupils, brow ridges, cheek arches,
-    # nasal opening, open jaw with fangs, cracks)
-    sk = HB.skull_head(prefix="hsk", snarl=1.0)
-    HB.place(sk, loc=(0, -3.6, 9.95), scale=0.95)
-    skull = [o for o in sk["Body"] if o.name.startswith("hsk_skull")][0]
-    body += sk["Body"]; gear += sk["Gear"]
-    for s in (1, -1):
-        # heavy dark antlers with a burr, glowing icicles hanging from the branches (our change: they glow)
-        base = Vector((0.5 * s, -3.45, 10.8))
-        gear.append(K.torus(base, (0.3 * s, 0.2, 1), 0.32, 0.12, "hs_burr", antm2, seg=10, sides=5))
-        a_ = K.antler(base, (1.6 * s, 0.6, 0.75), 4.8, 0.42, "hs_antler", antm, depth=3, seed=50 if s > 0 else 51,
-                      spread=42, rise=0.35)
-        body.append(a_)
-        rnd = __import__("random").Random(52 if s > 0 else 53)
-        vs = [v.co.copy() for v in a_.data.vertices if v.co.z > hz + 1.2]
-        for v in rnd.sample(vs, min(11, len(vs))):
-            L = rnd.uniform(0.5, 1.3)
-            gear.append(K.spike(v, (rnd.uniform(-.1, .1), rnd.uniform(-.1, .1), -1), L, 0.1 + L * 0.05, "hs_icicle", ice, sides=4))
-        # big white claws
-        for (x, y) in ((1.3 * s, -3.75), (1.25 * s, 2.3)):
-            for k in range(3):
-                gear.append(K.horn((x + (k - 1) * 0.3, y + 0.15, 0.45), (0, -1, -0.6), 0.65, 0.13, "hs_claw", bone,
-                                   bend=(18, 0, 0), steps=3, sides=4))
-    # ---- long shaggy mane (white, hanging), dark back fur, white paw cuffs, spine ridge
-    furs.append(K.crystal_fur(neck, 260, 0.75, [mane1, mane1, mane2, mane3], seed=37, out=0.35, down=1.0, aspect=2.6))
-    furs.append(K.crystal_fur(torso, 330, 0.75, [mane1, mane2, mane3], seed=38, out=0.35, down=1.0, aspect=2.4,
-                              region=lambda p, n: 1.0 if p.y < -1.0 else 0.0))
-    furs.append(K.crystal_fur(torso, 420, 0.7, [hide, hide2, hide3], seed=39, out=0.45, down=0.8, aspect=1.9,
-                              along=(0, 0.5, 0), region=lambda p, n: 1.0 if p.y >= -1.0 else 0.0))
-    furs.append(K.crystal_fur(skull, 140, 0.5, [mane1, mane2], seed=40, out=0.8, down=0.6, aspect=1.6,
-                              region=lambda p, n: 1.0 if p.y > -3.8 else 0.0))
-    for i, l in enumerate(legs):
-        furs.append(K.crystal_fur(l, 130, 0.55, [mane1, mane2, mane3], seed=41 + i, out=0.55, down=0.8, aspect=1.5,
-                                  region=lambda p, n: 1.0 if 0.6 < p.z < 2.2 else (0.6 if p.z > 5.0 else 0.0)))
-    for i in range(9):         # dark spine shards along the hump
-        y = -2.2 + i * 0.6
-        z = 9.4 - abs(i - 2.5) * 0.18
-        gear.append(K.spike((0, y, z), (0, 0.6, 1), 0.9 - abs(i - 3) * 0.08, 0.2, "hs_ridge", antm2, sides=4))
-    return {"Body": body, "Fur": furs, "Gear": [g for g in gear if g]}
-
-
 # ============================================================================================ rime_warden (v2, high detail)
 def rime_warden():
     robe = K.mat("rw_robe", "#3B5C9C"); robe2 = K.mat("rw_robe2", "#6A90CC"); robe3 = K.mat("rw_robe3", "#26406F")
@@ -403,92 +257,11 @@ def rime_warden():
     return {"Body": body, "Fur": furs, "Gear": [g for g in gear if g]}
 
 
-# ============================================================================================ shard_crawler (v2, high detail)
-def shard_crawler():
-    hide = K.mat("sc_hide", "#2B2A3D", rough=0.8); hide2 = K.mat("sc_hide2", "#3C3A55", rough=0.8)
-    plate = K.mat("sc_plate", "#E9ECF2", rough=0.45); plate2 = K.mat("sc_plate2", "#BFC6D4", rough=0.5)
-    ice = K.mat("sc_ice", "#A9DDFF", rough=0.1, emit=0.6); ice2 = K.mat("sc_ice2", "#D9F3FF", rough=0.1, emit=0.4)
-    claw = K.mat("sc_claw", "#F4F4F4", rough=0.4)
-    dark = K.mat("sc_dark", "#07080D")
-    eye = K.mat("sc_eye", "#55F2FF", emit=10); sting = K.mat("sc_sting", "#7FE9FF", emit=6)
-    body, gear = [], []
-    torso = K.blob([K.ell((0, 0.3, 3.0), (2.0, 3.4, 1.3)), K.ell((0, -2.6, 3.35), (1.75, 1.6, 1.3)),
-                    K.ell((0, 2.8, 3.0), (1.6, 1.3, 1.1)), K.ell((0, -4.2, 3.35), (1.0, 1.2, 0.85))], "sc_torso", hide, 1800, seed=81)
-    body.append(torso)
-    # rib-like white plates wrapping the flanks (reference look: bone armour)
-    for i in range(6):
-        y = -2.4 + i * 0.9
-        for s in (1, -1):
-            pts = [Vector((0.4 * s, y, 4.35)), Vector((1.6 * s, y, 3.9)), Vector((2.1 * s, y + 0.1, 3.0)), Vector((1.8 * s, y + 0.2, 2.2))]
-            gear.append(K.tube(pts, [0.28, 0.26, 0.22, 0.1], "sc_rib", plate if i % 2 else plate2, sides=4))
-    # overlapping back plates
-    for i in range(8):
-        y = -3.5 + i * 0.95
-        w = 2.4 - abs(i - 3.5) * 0.18
-        gear.append(K.box((0, y, 4.3 - abs(i - 3.5) * 0.08), (w, 1.15, 0.42), "sc_plate", plate, rot=(-14, 0, 0)))
-        gear.append(K.box((0, y + 0.45, 4.42 - abs(i - 3.5) * 0.08), (w * 0.9, 0.2, 0.2), "sc_plate_edge", plate2, rot=(-14, 0, 0)))
-    # legs: shoulder, armoured upper leg, elbow spike, forearm, 4 big claws
-    for s in (1, -1):
-        for (y, fwd) in ((-2.4, -1), (2.3, 1)):
-            sh = Vector((1.7 * s, y, 3.0)); el = Vector((3.3 * s, y + 0.35 * fwd, 2.9)); wr = Vector((3.5 * s, y - 0.35, 0.7))
-            body.append(K.blob([K.cap(sh, el, 0.62), K.ell(sh.lerp(el, 0.5) + Vector((0, 0, 0.2)), (0.8, 0.55, 0.55)),
-                                K.cap(el, wr, 0.5), K.ell(wr + Vector((0, -0.25, -0.25)), (0.6, 0.75, 0.35))], "sc_leg", hide, 600, seed=82))
-            gear.append(K.box(sh.lerp(el, 0.55) + Vector((0, 0, 0.55)), (1.3, 1.0, 0.32), "sc_legplate", plate, rot=(0, 18 * s, 0)))
-            gear.append(K.spike(el + Vector((0.2 * s, 0, 0.3)), (0.6 * s, 0.4 * fwd, 0.7), 1.1, 0.22, "sc_elbow", ice, sides=5))
-            gear.append(K.box(el.lerp(wr, 0.45) + Vector((0.35 * s, 0, 0)), (0.25, 0.9, 1.1), "sc_armplate", plate2, rot=(0, -10 * s, 0)))
-            for k in range(4):
-                a = math.radians(-50 + k * 33)
-                d = Vector((math.sin(a) * s, -math.cos(a), -0.4)).normalized()
-                gear.append(K.horn(wr + Vector((0, -0.5, -0.4)) + d * 0.3, d, 0.95, 0.16, "sc_claw", claw, bend=(22, 0, 0), steps=3, sides=4))
-    # spine: tall ice crystals of mixed heights + small ones between (reference: white bone spikes)
-    import random as _r
-    rnd = _r.Random(83)
-    for i in range(11):
-        y = -3.4 + i * 0.68
-        hmax = 3.6 - abs(i - 4.5) * 0.4
-        for s in ((0,) if i % 2 == 0 else (1, -1)):
-            h = max(1.0, hmax + rnd.uniform(-0.4, 0.4)) * (1.0 if s == 0 else 0.8)
-            gear.append(K.spike((0.6 * s, y, 4.35), (0.45 * s, 0.3, 1), h, 0.3 + h * 0.05, "sc_spike", ice if i % 3 else ice2, sides=6))
-    for i in range(14):
-        y = -3.6 + i * 0.5
-        for s in (1, -1):
-            gear.append(K.spike((1.25 * s, y, 4.05), (1 * s, 0.2, 0.8), 0.6, 0.12, "sc_small", plate, sides=4))
-    # tail: segmented, plated, side spikes, curling up over the back, glowing stinger
-    tail = [Vector((0, 3.7, 3.0))]
-    d = Vector((0, 1, 0.35))
-    for i in range(16):
-        d = (Matrix.Rotation(math.radians(15), 3, "X") @ d).normalized()
-        tail.append(tail[-1] + d * 0.78)
-    rad = [0.85 * (1 - i / 19) for i in range(len(tail))]
-    body.append(K.tube(tail, rad, "sc_tail", hide2, sides=7))
-    for i in range(1, len(tail) - 1):
-        dd = (tail[i + 1] - tail[i - 1]).normalized()
-        gear.append(K.ring(tail[i], rad[i] * 1.02, 0.42, "sc_tailseg", plate if i % 2 else plate2, sides=7, axis=dd, thick=0.1))
-        if i % 2 == 0:
-            up = dd.cross(Vector((1, 0, 0))).normalized()
-            for side in (1, -1):
-                gear.append(K.spike(tail[i] + Vector((side * rad[i] * 0.9, 0, 0)), Vector((side, 0, 0)) + up * 0.4, 0.55, 0.1,
-                                    "sc_tspike", claw, sides=4))
-    sd = (tail[-1] - tail[-2]).normalized()
-    gear.append(K.spike(tail[-1], sd, 1.6, 0.4, "sc_sting", sting, sides=6))
-    gear.append(K.spike(tail[-1], (sd + Vector((0, 0, -0.6))).normalized(), 0.8, 0.18, "sc_sting2", sting, sides=5))
-    # head: armoured skull with crest, open jaw with teeth, glowing eyes in dark sockets
-    # head v5: designed reptile/dragon skull from the head bench
-    rh = HB.reptile_head(prefix="scr", snarl=1.0)
-    HB.place(rh, loc=(0, -4.55, 3.5), scale=0.95)
-    body += rh["Body"]; gear += rh["Gear"]
-    return {"Body": body, "Gear": gear}
-
-
 # ============================================================================================ registry
-BUILDERS = {"rime_warden": rime_warden, "dawn_elk": dawn_elk, "hollow_stag": hollow_stag,
-            "glacier_brute": glacier_brute, "shard_crawler": shard_crawler}
+BUILDERS = {"rime_warden": rime_warden, "glacier_brute": glacier_brute}
 
 
-FACE = {"glacier_brute": ((0, -4.0, 10.0), 3.2), "dawn_elk": ((0, -4.6, 10.6), 3.4),
-        "hollow_stag": ((0, -5.0, 9.6), 3.6), "rime_warden": ((0, -1.6, 10.4), 3.2), "shard_crawler": ((0, -5.8, 3.3), 3.4)}   # close-up centre + size per creature
-
-
+FACE = {"glacier_brute": ((0, -4.0, 10.0), 3.2), "rime_warden": ((0, -1.6, 10.4), 3.2)}
 SHIFT = {}
 
 

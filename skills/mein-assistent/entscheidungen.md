@@ -5,6 +5,10 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-21 – Nur Werwolf, Koloss und Schamane behalten**
+- Nutzer: „lass nur den Werwolf, den Koloss und den im Foto (Rime Warden)“, weil Elch, Schädel-Hirsch und Echse nicht gut genug wurden.
+- Folge: dawn_elk, hollow_stag, shard_crawler aus frost_pack.py entfernt (Code bleibt in der git-Historie), KI-Elch-Modelle gelöscht. Behalten: werewolf.py, frost_pack.py (rime_warden, glacier_brute), head_bench.py als Werkzeug. Offen: nein.
+
 **2026-12-20 – KI-3D für Monster-Körper getestet (3 Credits, vom Nutzer erlaubt)**
 - Nutzer wollte Modelle wie im TikTok-Video („keine komischen Blöcke“). Code-Modelle kommen nicht ganz ran → Test mit Higgsfield Rodin Gen-2.5 Fast (3 Credits): viel besser.
 - Folge: Ablauf = eigenes Design → KI-Körper (immer vorher nach Credits fragen) → creature_cleanup.py → Kit-Extras → Vorschau. Offen: ja (Feedback, weitere Modelle).

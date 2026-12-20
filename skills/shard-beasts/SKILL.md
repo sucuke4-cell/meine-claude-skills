@@ -49,6 +49,8 @@ Close-up study of the reference showed what v1 was missing. Every creature needs
 Materials: `mat(name, "#hex", emit=6)` → emit > 0 = glow part (set to Neon in Studio).
 
 ## 3. The pack (frost_pack.py) — our own variations
+**2026-12-21: the user kept only rime_warden + glacier_brute (and werewolf.py). dawn_elk, hollow_stag, shard_crawler
+were removed from frost_pack.py at the user's request; their rows below are history (code in git before commit "keep only").**
 | Name | Changes vs. the reference type | Tris | Size (studs) |
 |---|---|---|---|
 | rime_warden | crystal antlers, pointed hood with arch opening and TWO glowing eyes, hook staff with caged lantern and cloth tails, skulls plus rune stones | ~11.9k | 18 tall |
