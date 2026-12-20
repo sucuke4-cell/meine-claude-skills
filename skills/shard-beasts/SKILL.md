@@ -102,5 +102,17 @@ compared with the AI models (smooth, real-animal shapes). What worked / what we 
   = 3 credits; Meshy image-to-3D = 20; Meshy 6 text-to-3D = 25. Always ask the user before spending credits.
   Plan for AI bodies: generate the base body → creature_cleanup.py (palette, mirror, size) → our kit adds fur, eyes, gear, studs.
 
+## 4d. AI body test (2026-12-20, user approved 3 credits) — RESULT: big jump in quality
+- Model: Higgsfield `hyper3d_rodin_v2_5_fast_text_to_3d`, tier `Gen-2.5-Low` (same 3 credits as the default tier),
+  material `Shaded`, mesh `Auto` → 20,000 tris, textured GLB in about 1 minute. Prompt = OUR design (dawn_elk), not the reference.
+- Result: real animal anatomy, a nice face, leaf-like fur, gold antlers, glowing runes, anklets. Far better than code-built bodies.
+- Roblox pass with our kit:
+  `creature_cleanup.py elk_ai.glb out/dawn_elk_ai --tris 14000 --height 17 --palette F6F3EC,D9DDE7,B8BDC8,D4A24E,9C6B34,2E2A33,FFE08A --glow FFE08A`
+  → 14.6k tris, flat palette, mirrored, 17 studs tall, rune colour glowing (Neon). Saved in video-studio/roblox/models/.
+- Notes: baked shading makes k-means colours grey → always pass `--palette` with the design colours. Decimating + mirroring
+  loses part of thin rune swirls (only the circle stayed); if runes matter, keep more tris or add them with `surface_line`.
+- Best workflow from now on: our design prompt → AI base body (ask before credits) → creature_cleanup → kit extras
+  (eyes, crystal fur, gear, halo) → preview with studs → user OK → rig + Roblox import.
+
 ## 5. Next steps for these models
 Rig (≤ 25 bones), idle loop, export FBX, import into Roblox Studio with studs + Neon on glow parts. In videos they load as GLB in three.js.

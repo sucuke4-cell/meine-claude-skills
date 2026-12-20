@@ -22,7 +22,8 @@ Checked quality of that pack (render previews): ~8,900 triangles, 20–22 bones,
    - **free**: model it in Blender with Python ourselves (like roblox/blender/make_fight_props.py): blocky/low-poly
      shapes, exact control, no cost. Best for Roblox-style creatures. For furry/spiky monsters use skill
      `shard-beasts` (shard_kit.py).
-   - **image-to-3D** (better organic shapes, costs credits): Meshy, Higgsfield `generate_3d`
+   - **AI 3D** (much better organic shapes, costs credits): cheapest tested = Higgsfield Rodin Gen-2.5 Fast text-to-3D,
+     3 credits, very good result (see shard-beasts §4d). Also Meshy, Higgsfield `generate_3d`
      (`multi_image_to_3d` with 2–4 views of the sheet). ALWAYS state the price and get a yes first.
 4. **Cleanup** — `creature_cleanup.py` (§3). Preview with `creature_preview.py`, show the user.
 5. **Rig + idle** — ≤ 20–25 bones (spine 3–4, neck/head 2, 4 legs × 3, tail chain 2–3 per tail, jaw 1).

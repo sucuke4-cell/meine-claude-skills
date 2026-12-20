@@ -11,7 +11,7 @@ and writes OUT.glb + OUT.blend.
 
 Blender:   blender -b -P creature_cleanup.py -- IN.(glb|gltf|fbx|obj) OUT [options]
 pip bpy:   python creature_cleanup.py IN OUT [options]
-Options:   --tris 7000  --colors 6  --palette F2ECE2,DADAE4,CB2244  --height 20  --no-mirror
+Options:   --tris 7000  --colors 6  --palette F2ECE2,DADAE4,CB2244  --height 20  --no-mirror  --glow FFE08A
            --keep-side +x|-x   (which half to keep before mirroring, default +x)
 """
 import sys, os, math, argparse, random
@@ -27,6 +27,7 @@ ap.add_argument("--palette", default="")
 ap.add_argument("--height", type=float, default=0, help="target height in studs (0 = keep)")
 ap.add_argument("--no-mirror", action="store_true")
 ap.add_argument("--keep-side", default="+x", choices=["+x", "-x"])
+ap.add_argument("--glow", default="", help="palette hex colours that become glowing (Neon in Roblox), e.g. FFE08A")
 a = ap.parse_args(argv)
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -164,6 +165,10 @@ for i, c in enumerate(palette):
     bsdf.inputs["Base Color"].default_value = (*c, 1)
     bsdf.inputs["Roughness"].default_value = 0.8
     m.diffuse_color = (*c, 1)
+    if a.glow and any(dist(c, hex2lin(g)) < 0.002 for g in a.glow.split(",") if g.strip()):
+        bsdf.inputs["Emission Color"].default_value = (*c, 1)
+        bsdf.inputs["Emission Strength"].default_value = 3.0
+        m.name = f"Glow_{i}"
     me.materials.append(m)
 for p, c in zip(me.polygons, face_col):
     p.material_index = min(range(len(palette)), key=lambda i: dist(c, palette[i]))

@@ -5,6 +5,10 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-20 – KI-3D für Monster-Körper getestet (3 Credits, vom Nutzer erlaubt)**
+- Nutzer wollte Modelle wie im TikTok-Video („keine komischen Blöcke“). Code-Modelle kommen nicht ganz ran → Test mit Higgsfield Rodin Gen-2.5 Fast (3 Credits): viel besser.
+- Folge: Ablauf = eigenes Design → KI-Körper (immer vorher nach Credits fragen) → creature_cleanup.py → Kit-Extras → Vorschau. Offen: ja (Feedback, weitere Modelle).
+
 **2026-12-19 – Skill roblox-cinematic-director nur PRIVAT**
 - Nutzer hat eine ZIP hochgeladen („ja bau es ein und mach es ins privaten“). Geprüft: sicher, 8/8 Tests ok, sehr gute Regie-/Roblox-Übergabe-Regeln, aber kein Autor/keine Lizenz → nur im privaten Repo tech-kanal (.claude/skills/roblox-cinematic-director), nie ins öffentliche Repo. ElevenLabs aus dem Skill wird nicht benutzt → earshot. Offen: nein.
 
