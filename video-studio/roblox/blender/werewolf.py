@@ -33,16 +33,18 @@ def werewolf(snarl=1.0):
     body, furs, gear = [], [], []
 
     # ---------------- torso: chest, pecs, abs, lats, traps (slightly hunched, chest forward)
-    torso = K.blob([K.ell((0, 0.2, 5.55), (1.25, 0.9, 0.8)),                       # pelvis
-                    K.ell((0, 0.05, 6.55), (1.1, 0.8, 0.9)),                       # waist
+    torso = K.blob([K.ell((0, 0.2, 5.55), (1.08, 0.82, 0.78)),                     # pelvis
+                    K.ell((0, 0.05, 6.55), (0.88, 0.7, 0.9)),                      # narrow waist
                     K.ell((0, -0.15, 7.85), (1.65, 1.15, 1.15)),                   # rib cage
                     K.ell((0.7, -1.05, 8.05), (0.78, 0.42, 0.55)), K.ell((-0.7, -1.05, 8.05), (0.78, 0.42, 0.55)),   # pecs
                     K.ell((0.32, -0.85, 7.1), (0.3, 0.25, 0.24)), K.ell((-0.32, -0.85, 7.1), (0.3, 0.25, 0.24)),     # abs
                     K.ell((0.32, -0.8, 6.6), (0.29, 0.24, 0.23)), K.ell((-0.32, -0.8, 6.6), (0.29, 0.24, 0.23)),
                     K.ell((0.3, -0.76, 6.12), (0.27, 0.22, 0.22)), K.ell((-0.3, -0.76, 6.12), (0.27, 0.22, 0.22)),
-                    K.ell((1.25, 0.25, 7.6), (0.55, 0.85, 1.1)), K.ell((-1.25, 0.25, 7.6), (0.55, 0.85, 1.1)),       # lats
+                    K.ell((1.2, 0.25, 7.75), (0.5, 0.8, 0.95)), K.ell((-1.2, 0.25, 7.75), (0.5, 0.8, 0.95)),         # lats
                     K.ell((0, 0.45, 8.75), (1.35, 0.85, 0.7))],                                                      # traps
-                   "ww_torso", m_chest, 2600, seed=1)     # torso skin = lighter grey (chest/belly read through)
+                   "ww_torso", m_skin, 2600, seed=1)
+    # light grey chest + belly painted on the torso's own faces (clean border, like the sheet)
+    K.paint_faces(torso, m_chest, lambda p, n: p.y < -0.45 and abs(p.x) < 1.05 - max(0, 6.2 - p.z) * 0.25 and 5.4 < p.z < 8.6)
     body.append(torso)
     neck = K.blob([K.cap((0, 0.0, 8.6), (0, -0.85, 9.3), 0.68)], "ww_neck", m_skin, 500, seed=2)
     body.append(neck)
@@ -51,9 +53,9 @@ def werewolf(snarl=1.0):
     arms = []
     for s in (1, -1):
         sh = Vector((1.8 * s, -0.05, 8.3)); el = Vector((2.1 * s, -0.25, 6.55)); wr = Vector((2.2 * s, -0.6, 4.8))
-        arm = K.blob([K.ball(sh, 0.55), K.ell(sh + Vector((0.12 * s, 0, -0.3)), (0.5, 0.55, 0.65)),
-                      K.cap(sh, el, 0.48), K.ell(sh.lerp(el, 0.55) + Vector((0, -0.18, 0)), (0.42, 0.4, 0.6)),
-                      K.cap(el, wr, 0.42), K.ell(el.lerp(wr, 0.3) + Vector((0.05 * s, -0.05, 0)), (0.45, 0.42, 0.62)),
+        arm = K.blob([K.ball(sh, 0.5), K.ell(sh + Vector((0.1 * s, 0, -0.3)), (0.44, 0.5, 0.6)),
+                      K.cap(sh, el, 0.4), K.ell(sh.lerp(el, 0.55) + Vector((0, -0.15, 0)), (0.36, 0.34, 0.56)),
+                      K.cap(el, wr, 0.34), K.ell(el.lerp(wr, 0.3) + Vector((0.04 * s, -0.05, 0)), (0.37, 0.35, 0.58)),
                       K.ell(wr + Vector((0, -0.12, -0.35)), (0.32, 0.28, 0.38))], "ww_arm", m_skin, 1500, seed=3)
         arms.append(arm); body.append(arm)
         palm = wr + Vector((0, -0.14, -0.4))
@@ -72,8 +74,8 @@ def werewolf(snarl=1.0):
     for s in (1, -1):
         hip = Vector((0.95 * s, 0.2, 5.35)); knee = Vector((1.1 * s, -0.75, 3.75)); hock = Vector((1.1 * s, 0.75, 1.75))
         ball_ = Vector((1.1 * s, -0.3, 0.35))
-        leg = K.blob([K.ell(hip + Vector((0, -0.2, -0.45)), (0.75, 0.85, 1.05)),           # big thigh
-                      K.cap(hip, knee, 0.62), K.ball(knee, 0.45),
+        leg = K.blob([K.ell(hip + Vector((0, -0.2, -0.45)), (0.66, 0.78, 1.0)),            # thigh
+                      K.cap(hip, knee, 0.55), K.ball(knee, 0.4),
                       K.cap(knee, hock, 0.4), K.ell(knee.lerp(hock, 0.3) + Vector((0, 0.15, 0)), (0.38, 0.45, 0.6)),  # calf
                       K.ball(hock, 0.3), K.cap(hock, ball_, 0.26),
                       K.ell(ball_ + Vector((0, -0.3, -0.05)), (0.42, 0.55, 0.28))], "ww_leg", m_skin, 1500, seed=20)
@@ -92,42 +94,37 @@ def werewolf(snarl=1.0):
     body.append(tail)
 
     # ---------------- head: the snarling wolf head from the head bench, scaled into the body
-    head = HB.wolf_head(fur=CHAR, fur2=GREY, mask=GREY, eye_hex="#FFD27A", snarl=snarl, prefix="wwh")
+    head = HB.sheet_wolf_head(prefix="wwh", snarl=snarl)
     HB.place(head, loc=(0, -0.95, 9.5), scale=0.66)
     body += head["Body"]; gear += head["Gear"]
 
-    # ---------------- fur v2: muscles stay visible. Long shaggy clumps ONLY on shoulders/upper back, mane, forearm
-    # cuffs, outer thighs, hock tufts and the tail; short dark fur elsewhere; chest/belly bare-ish light grey.
+    # ---------------- fur v3 (user 2026-12-21: pyramid fur 'too spiky') -> soft flat overlapping tufts (K.soft_fur)
     long_mats = [f_black, f_black, f_char, f_grey]
-    short_mats = [f_char, K.mat("ww_fur_skinmatch", "#34343E")]
-    def torso_long(p, n):
-        return 1.0 if (p.z > 8.2 or (p.y > 0.5 and p.z > 6.8)) else 0.0
-    def torso_short(p, n):
-        if p.y < -0.5 and abs(p.x) < 1.0 and 5.6 < p.z < 8.3:
-            return 0.0
-        return 0.0 if torso_long(p, n) else 0.55
-    furs.append(K.crystal_fur(torso, 300, 0.36, long_mats, seed=31, region=torso_long, aspect=2.4, out=0.25, down=0.9,
-                              along=(0, 0.3, 0), name="ww_fur_back"))
-    furs.append(K.crystal_fur(torso, 420, 0.2, short_mats, seed=32, region=torso_short, aspect=2.2, out=0.08, down=1.0, name="ww_fur_side"))
-    furs.append(K.crystal_fur(torso, 140, 0.18, [f_grey, f_light], seed=33, aspect=1.5, out=0.25, down=0.9,
-                              region=lambda p, n: 0.5 if (p.y < -0.5 and abs(p.x) < 1.0 and 5.6 < p.z < 8.3) else 0.0, name="ww_fur_chest"))
-    furs.append(K.crystal_fur(neck, 200, 0.4, long_mats, seed=34, aspect=2.6, out=0.4, down=0.8, name="ww_fur_mane"))
+    short_mats = [f_char, K.mat("ww_fur_skinmatch", "#34343E"), f_black]
+    def chest(p, n):
+        return p.y < -0.45 and abs(p.x) < 1.0 and 5.6 < p.z < 8.4
+    furs.append(K.soft_fur(torso, 300, 0.36, long_mats, seed=31, aspect=2.4, out=0.12, down=0.95, curl=0.2,
+                           region=lambda p, n: 1.0 if (p.z > 8.1 or (p.y > 0.45 and p.z > 6.6)) else 0.0, name="ww_fur_back"))
+    furs.append(K.soft_fur(torso, 380, 0.2, short_mats, seed=32, aspect=2.2, out=0.03, down=1.0, curl=0.08,
+                           region=lambda p, n: 0.0 if chest(p, n) else 0.7, name="ww_fur_side"))
+    furs.append(K.soft_fur(torso, 90, 0.2, [f_grey, f_light, K.mat("ww_fur_chestmid", "#55555F")], seed=33, aspect=2.0,
+                           out=0.03, down=1.0, curl=0.08, region=lambda p, n: 0.8 if chest(p, n) else 0.0, name="ww_fur_chest"))
+    furs.append(K.soft_fur(neck, 200, 0.38, long_mats, seed=34, aspect=2.4, out=0.2, down=0.9, curl=0.3, name="ww_fur_mane"))
     for i, a in enumerate(arms):
-        # forearm tufts on the OUTER/back side only, short fur elsewhere so the arm shape reads
-        furs.append(K.crystal_fur(a, 90, 0.3, long_mats, seed=35 + i, aspect=2.4, out=0.3, down=0.9,
-                                  region=lambda p, n: 1.0 if (4.9 < p.z < 6.2 and (n.y > 0.1 or abs(n.x) > 0.6)) else 0.0,
-                                  name="ww_fur_armlong"))
-        furs.append(K.crystal_fur(a, 320, 0.16, short_mats, seed=37 + i, aspect=2.2, out=0.08, down=1.0, name="ww_fur_armshort"))
+        furs.append(K.soft_fur(a, 90, 0.3, long_mats, seed=35 + i, aspect=2.3, out=0.12, down=0.95, curl=0.25,
+                               region=lambda p, n: 1.0 if (p.z > 7.7 or (4.9 < p.z < 6.2 and (n.y > 0.1 or abs(n.x) > 0.6))) else 0.0,
+                               name="ww_fur_armlong"))
+        furs.append(K.soft_fur(a, 260, 0.17, short_mats, seed=37 + i, aspect=2.2, out=0.03, down=1.0, curl=0.08, name="ww_fur_armshort"))
     for i, l in enumerate(legs):
-        furs.append(K.crystal_fur(l, 120, 0.32, long_mats, seed=39 + i, aspect=2.4, out=0.3, down=0.9,
-                                  region=lambda p, n: 1.0 if (p.z > 4.2 and n.x * (1 if p.x > 0 else -1) > -0.2) or 1.3 < p.z < 2.1 else 0.0,
-                                  name="ww_fur_leglong"))
-        furs.append(K.crystal_fur(l, 300, 0.17, short_mats, seed=41 + i, aspect=2.2, out=0.08, down=1.0, name="ww_fur_legshort"))
-    furs.append(K.crystal_fur(tail, 380, 0.55, [f_black, f_char, f_grey, f_light], seed=43, aspect=3.0, out=0.9, down=0.55,
-                              along=(0, 0.6, 0), size_fn=lambda p, n: 1.4 if p.z < 4.0 else 1.0, name="ww_fur_tail"))
+        furs.append(K.soft_fur(l, 120, 0.32, long_mats, seed=39 + i, aspect=2.3, out=0.12, down=0.95, curl=0.25,
+                               region=lambda p, n: 1.0 if (p.z > 4.2 and n.x * (1 if p.x > 0 else -1) > -0.2) or 1.3 < p.z < 2.1 else 0.0,
+                               name="ww_fur_leglong"))
+        furs.append(K.soft_fur(l, 260, 0.17, short_mats, seed=41 + i, aspect=2.2, out=0.03, down=1.0, curl=0.08, name="ww_fur_legshort"))
+    furs.append(K.soft_fur(tail, 420, 0.5, [f_black, f_char, f_grey, f_light], seed=43, aspect=2.8, out=0.6, down=0.6, curl=0.5,
+                           along=(0, 0.6, 0), size_fn=lambda p, n: 1.4 if p.z < 4.0 else 1.0, name="ww_fur_tail"))
     hb = [o for o in head["Body"] if o.name.startswith("wwh_head")][0]
-    furs.append(K.crystal_fur(hb, 160, 0.36, long_mats, seed=44, aspect=2.4, out=0.8, down=0.6, along=(0, 0.8, 0),
-                              region=lambda p, n: 1.0 if p.y > -1.3 else 0.0, name="ww_fur_ruff"))
+    furs.append(K.soft_fur(hb, 130, 0.3, long_mats, seed=44, aspect=2.2, out=0.35, down=0.6, along=(0, 0.8, 0), curl=0.35,
+                           region=lambda p, n: 1.0 if p.y > -0.95 else 0.0, name="ww_fur_ruff"))
     K.ORGANIC = False
     return {"Body": body, "Fur": furs, "Gear": [g for g in gear if g]}
 

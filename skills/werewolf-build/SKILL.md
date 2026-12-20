@@ -30,3 +30,16 @@ long clawed arms, digitigrade legs, huge bushy tail, snarling heads). Built in w
 Code-built fur is stylised clumps, not photoreal strands (true strand fur cannot run in Roblox anyway; AAA look there
 comes from textured cards/normal maps). Next: rig (≤ 30 bones: spine 4, neck 2, head, jaw, arms 4×2, hands, legs 4×2
 digitigrade, tail 4), idle/roar animations, Studio import.
+
+## v2 after user feedback (2026-12-21): "eyes look painted on, muzzle too long, fur too spiky — make it 1:1 like my sheet"
+- **Eyes**: `eye_style="white"` = narrow pure-white glowing almond (h ≈ 0.055 of w 0.23, tilt 18-20, emit 4.5), NO pupil,
+  dark almond eye area around it, light grey 'eyebrow' spot above each eye (wolf marking). If pupils do not work, white.
+- **Muzzle**: `muzzle_k=0.5` → `K.squash_y(parts, -1.15, k)` shortens everything in front of the stop (teeth/lips move along).
+- **Face colours**: paint the head's OWN faces (`K.paint_faces`) – lower muzzle + cheeks grey – instead of decals
+  (decal fans on curved, subdivided heads come out patchy).
+- **Fur**: `K.soft_fur` = flat wide curled leaf tufts lying on the body (6 tris each). Body tufts: out 0.03, curl 0.08,
+  size 0.17-0.2 (texture); long tufts out 0.12, curl 0.2-0.25 only on back/shoulders/neck/forearms/thighs; tail out 0.6.
+  Too much `out`/`curl` = fur coat that hides the muscles. Keep Fur under 20k tris (≈ 2,500 tufts).
+- **Chest**: `paint_faces(torso, chest_mat, region)` light grey chest/belly + only a few light tufts.
+- **Proportions** (sheet): lean, narrow waist (0.88), sinewy long arms (upper 0.4 / fore 0.34), not a gorilla.
+- `head_bench.py sheetwolf` = the head alone for fast checks.

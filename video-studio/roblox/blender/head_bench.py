@@ -16,7 +16,8 @@ AS_LIBRARY = False   # werewolf.py etc. set this before importing, to use the he
 
 
 def wolf_head(fur="#5E6E93", fur2="#8C9BBD", mask="#E6ECF5", eye_hex="#FFB020", snarl=1.0, prefix="wh", calm=False,
-              inner_ear="#3A3346", mark_hex=None, ears_up=False):
+              inner_ear="#3A3346", mark_hex=None, ears_up=False, eye_style="pupil", muzzle_k=1.0, soft=False,
+              face_hex=None, ear_size=1.0):
     """Werewolf / dire wolf head: cranium, cheekbones, stop, overhanging brow, boxy muzzle, nose block,
     separate open jaw, curled upper lip with gums, fangs, snout wrinkles, angry forward eyes, ears laid back."""
     m_fur = K.mat(prefix + "_fur", fur); m_fur2 = K.mat(prefix + "_fur2", fur2); m_mask = K.mat(prefix + "_mask", mask)
@@ -84,8 +85,12 @@ def wolf_head(fur="#5E6E93", fur2="#8C9BBD", mask="#E6ECF5", eye_hex="#FFB020", 
         ck = K.ico((0.66 * s, -0.7, -0.5), 0.5, prefix + "_cheek", m_fur, subdiv=2, scale=(0.55, 1.15, 0.75))
         K.smooth(ck, angle=60)
         body.append(ck)
-        gear.append(K.crystal_fur(ck, 40, 0.24, [m_fur, m_fur2], seed=9 + (s > 0), out=0.7, down=0.5, along=(0, 1.0, 0), aspect=1.8,
-                                  region=lambda p, n: 1.0 if abs(p.x) > 0.6 else 0.0, name=prefix + "_cheekruff"))
+        if soft:
+            gear.append(K.soft_fur(ck, 60, 0.3, [m_fur, m_fur2], seed=9 + (s > 0), out=0.45, down=0.5, along=(0, 1.0, 0), aspect=2.0,
+                                   region=lambda p, n: 1.0 if abs(p.x) > 0.55 else 0.0, name=prefix + "_cheekruff", curl=0.35))
+        else:
+            gear.append(K.crystal_fur(ck, 40, 0.24, [m_fur, m_fur2], seed=9 + (s > 0), out=0.7, down=0.5, along=(0, 1.0, 0), aspect=1.8,
+                                      region=lambda p, n: 1.0 if abs(p.x) > 0.6 else 0.0, name=prefix + "_cheekruff"))
     for s in (1, -1):
         jg = K.tube([(0.5 * s, -0.9, -0.38), (0.42 * s, -1.7, -0.36), (0.34 * s, -2.3, -0.35), (0.22 * s, -2.72, -0.34), (0, -2.8, -0.34)],
                     [0.06] * 5, prefix + "_jawgum", m_gum, sides=5)
@@ -100,14 +105,36 @@ def wolf_head(fur="#5E6E93", fur2="#8C9BBD", mask="#E6ECF5", eye_hex="#FFB020", 
                            (-3.02, [(0, 0.42), (0.15, 0.41), (0.21, 0.3), (0.15, 0.17), (0, 0.15)]),
                            (-3.09, [(0, 0.36), (0.1, 0.35), (0.14, 0.28), (0.1, 0.2), (0, 0.19)])], prefix + "_nose", m_nose)
     K.smooth(nose, subdiv=1, angle=60)
+    if soft:
+        K.transform(nose, scale=0.72, pivot=(0, -2.95, 0.32))
     body.append(nose)
     for s in (1, -1):
         body.append(K.ico((0.085 * s, -3.09, 0.26), 0.045, prefix + "_nostril", m_dark, subdiv=1, scale=(1.4, 0.5, 0.8)))
     # ---- eyes: forward-facing, at the stop, under the brow ridge; angry tilt; heavy upper lid
     for s in (1, -1):
-        gear += K.eye_detail(head, (0.5 * s, -1.08, 0.55), 0.22 if calm else 0.2, 0.1, 8 if calm else 22, prefix + "_eye", m_eye,
-                             m_dark, m_dark, socket=None, side_sign=s, lid=m_fur, lid_cover=0.55 if calm else 0.45,
-                             out_dir=(0.1 * s, -0.9, 0.05))
+        if eye_style == "white":
+            # design-sheet eyes: dark almond eye area, pure white glowing almond eye (no pupil), angry slant
+            m_white = K.mat(prefix + "_eyewhite", "#FFFFFF", emit=4.5)
+            m_area = K.mat(prefix + "_eyearea", "#0B0B10")
+            loc, n = K.on_surface(head, (0.52 * s, -1.1, 0.55))
+            n = (n + Vector((0.05 * s, -0.9, 0.1))).normalized()
+            nn, up, side = K._eye_basis(n); side = side * s
+            t = math.radians(20)
+            def P(u, v, sc=1.0):
+                uu = u * math.cos(t) - v * math.sin(t); vv = u * math.sin(t) + v * math.cos(t)
+                return loc + side * uu * 0.24 * sc + up * vv * 0.1 * sc
+            area = [P(-1.35, 0.0, 1.45), P(-0.5, 0.75, 1.45), P(0.6, 0.7, 1.45), P(1.5, 0.25, 1.45), P(1.0, -0.6, 1.45), P(-0.3, -0.7, 1.45)]
+            gear.append(K.decal(head, area, prefix + "_eyearea", m_area, lift=0.03))
+            gear += K.almond_eye(loc + n * 0.035, n, 0.23, 0.055, 18, prefix + "_eye", m_white, m_area, pupil=None,
+                                 side_sign=s, depth=0.02, socket_scale=1.35)
+            # light 'eyebrow' spot above each eye (classic wolf marking, also on the sheet)
+            m_spot = K.mat(prefix + "_spot", face_hex or "#6A6A75")
+            gear.append(K.decal(head, [P(-0.9, 1.6), P(-0.2, 2.5), P(0.7, 2.4), P(1.1, 1.7), P(0.2, 1.4)], prefix + "_browspot", m_spot,
+                                lift=0.025))
+        else:
+            gear += K.eye_detail(head, (0.5 * s, -1.08, 0.55), 0.22 if calm else 0.2, 0.1, 8 if calm else 22, prefix + "_eye", m_eye,
+                                 m_dark, m_dark, socket=None, side_sign=s, lid=m_fur, lid_cover=0.55 if calm else 0.45,
+                                 out_dir=(0.1 * s, -0.9, 0.05))
         # brow ridge: a raised fur bar that presses down towards the nose (angry)
         if calm:   # soft brow arching UP over the eye (gentle), no angry press
             body.append(K.surface_line(head, [(0.22 * s, -1.15, 0.8), (0.45 * s, -1.08, 0.9), (0.72 * s, -0.9, 0.86)],
@@ -155,19 +182,47 @@ def wolf_head(fur="#5E6E93", fur2="#8C9BBD", mask="#E6ECF5", eye_hex="#FFB020", 
             gear.append(K.surface_line(head, [(0.55 * s, -1.3, -0.3), (0.47 * s, -2.0, -0.3), (0.38 * s, -2.5, -0.27),
                                               (0.25 * s, -2.85, -0.24), (0.08 * s, -2.98, -0.23)], 0.025, prefix + "_lip", m_dark,
                                        lift=0.015, sides=4))
+    if face_hex:
+        # paint the head's own faces: grey lower muzzle + lips area, cheeks and under the eyes (wolf face pattern)
+        m_face = K.mat(prefix + "_face", face_hex)
+        def face_region(p, n):
+            if p.y < -1.25 and p.z < 0.05:                       # lower half of the muzzle
+                return True
+            if -1.3 < p.y < -0.35 and abs(p.x) > 0.62 and p.z < 0.3:   # cheeks under the eyes
+                return True
+            return False
+        K.paint_faces(head, m_face, face_region)
     # ---- ears: triangles on top of the skull, laid back (aggressive), with dark inner leaf
     for s in (1, -1):
         b0 = Vector((0.55 * s, -0.25, 0.95))
         d = Vector((0.45 * s, 0.25, 1.0)) if ears_up else Vector((0.35 * s, 0.75, 0.55))
         for flip in (0, 1):
-            body.append(K.leaf(b0, d, 1.15, 0.7, prefix + "_ear", m_fur, bend=0.18 if flip else -0.18))
-        gear.append(K.leaf(b0 + Vector((0, -0.05, 0.03)), d, 0.85, 0.42, prefix + "_earin", m_inner, bend=-0.18))
+            body.append(K.leaf(b0, d, 1.15 * ear_size, 0.7 * ear_size, prefix + "_ear", m_fur, bend=0.18 if flip else -0.18))
+        gear.append(K.leaf(b0 + Vector((0, -0.05, 0.03)), d, 0.85 * ear_size, 0.42 * ear_size, prefix + "_earin", m_inner, bend=-0.18))
     # ---- fur: cheek ruff sweeping back, forehead tufts, chin tuft (frames the face, never covers it)
-    gear.append(K.crystal_fur(head, 120, 0.26, [m_fur, m_fur2], seed=5, out=0.8, down=0.25, along=(0, 1.2, 0), aspect=1.8,
-                              region=lambda p, n: 1.0 if (abs(p.x) > 0.75 and p.y > -1.0) else 0.0, name=prefix + "_cheekfur"))
-    gear.append(K.crystal_fur(head, 70, 0.22, [m_fur, m_fur2], seed=6, out=0.7, down=0.0, along=(0, 1.3, 0.3), aspect=1.8,
-                              region=lambda p, n: 1.0 if (p.z > 0.9 and p.y > -0.9) else 0.0, name=prefix + "_topfur"))
-    return {"Body": body, "Gear": [g for g in gear if g]}
+    FUR = K.soft_fur if soft else K.crystal_fur
+    if soft:
+        gear.append(K.soft_fur(head, 160, 0.3, [m_fur, m_fur2, m_dark], seed=5, out=0.5, down=0.35, along=(0, 1.3, 0), aspect=2.0,
+                               region=lambda p, n: 1.0 if (abs(p.x) > 0.7 and p.y > -1.05) else 0.0, name=prefix + "_cheekfur", curl=0.45))
+        gear.append(K.soft_fur(head, 90, 0.24, [m_fur, m_dark], seed=6, out=0.4, down=0.0, along=(0, 1.3, 0.3), aspect=1.9,
+                               region=lambda p, n: 1.0 if (p.z > 0.85 and p.y > -1.0) else 0.0, name=prefix + "_topfur", curl=0.3))
+    else:
+        gear.append(K.crystal_fur(head, 120, 0.26, [m_fur, m_fur2], seed=5, out=0.8, down=0.25, along=(0, 1.2, 0), aspect=1.8,
+                                  region=lambda p, n: 1.0 if (abs(p.x) > 0.75 and p.y > -1.0) else 0.0, name=prefix + "_cheekfur"))
+        gear.append(K.crystal_fur(head, 70, 0.22, [m_fur, m_fur2], seed=6, out=0.7, down=0.0, along=(0, 1.3, 0.3), aspect=1.8,
+                                  region=lambda p, n: 1.0 if (p.z > 0.9 and p.y > -0.9) else 0.0, name=prefix + "_topfur"))
+    res = {"Body": body, "Gear": [g for g in gear if g]}
+    if muzzle_k < 1.0:
+        K.squash_y(res["Body"] + res["Gear"], -1.15, muzzle_k)
+    return res
+
+
+def sheet_wolf_head(prefix="sw", snarl=0.4):
+    """The user's design-sheet werewolf head: shorter muzzle, white glowing eyes in a dark eye area,
+    grey muzzle/cheeks, big upright ears, soft fur."""
+    return wolf_head(fur="#26262E", fur2="#3E3E48", mask="#62626D", eye_hex="#FFFFFF", snarl=snarl, prefix=prefix,
+                     inner_ear="#1B1B22", ears_up=True, eye_style="white", muzzle_k=0.5, soft=True,
+                     face_hex="#6E6E7A", ear_size=1.2)
 
 
 def place(res, loc=(0, 0, 0), scale=1.0):
@@ -252,7 +307,7 @@ def spirit_head(prefix="sp"):
                      inner_ear="#E9A9B8", mark_hex="#FF8A1E", ears_up=True)
 
 
-BUILD = {"wolf": wolf_head, "deer": deer_head, "spirit": spirit_head}
+BUILD = {"wolf": wolf_head, "deer": deer_head, "spirit": spirit_head, "sheetwolf": sheet_wolf_head}
 
 
 def main():

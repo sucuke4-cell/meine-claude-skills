@@ -972,3 +972,83 @@ def transform(ob, loc=(0, 0, 0), rot=(0, 0, 0), scale=1.0, pivot=(0, 0, 0)):
         v.co = R @ ((v.co - pv) * scale) + pv + Vector(loc)
     ob.data.update()
     return ob
+
+
+# =============================================================================================== v6: soft fur tufts
+def soft_fur(base, count, size, mats, seed=3, region=None, size_fn=None, down=0.9, out=0.18, along=None,
+             aspect=2.2, curl=0.25, name="SoftFur", jitter=0.3):
+    """Soft painted-looking fur: flat, wide, slightly curled leaf tufts lying ON the body and overlapping like the
+    fur on a concept painting (user 2026-12-21: the pyramid crystal fur looked 'too spiky').
+    Each tuft = 6 triangles. size = tuft width, length = size * aspect."""
+    import bisect
+    rnd = random.Random(seed)
+    me = base.data; mw = base.matrix_world; m3 = mw.to_3x3()
+    polys = list(me.polygons); cum = []; acc = 0
+    for p in polys:
+        acc += p.area; cum.append(acc)
+    pts = []; tries = 0
+    while len(pts) < count and tries < count * 10:
+        tries += 1
+        poly = polys[bisect.bisect_left(cum, rnd.uniform(0, acc))]
+        vs = [me.vertices[i].co for i in poly.vertices]
+        w = [rnd.random() for _ in vs]; s_ = sum(w)
+        p = mw @ sum((v * (wi / s_) for v, wi in zip(vs, w)), Vector())
+        n = (m3 @ poly.normal).normalized()
+        if region and rnd.random() > region(p, n):
+            continue
+        pts.append((p, n))
+    pts.sort(key=lambda t: t[0].z)
+    bm = bmesh.new()
+    for p, n in pts:
+        k = size_fn(p, n) if size_fn else 1.0
+        if k <= 0:
+            continue
+        W = size * k * (1 + rnd.uniform(-jitter, jitter)); L = W * aspect * (1 + rnd.uniform(-jitter, jitter))
+        d = Vector((0, 0, -down)) + n * out
+        if along is not None:
+            d += Vector(along)
+        d = (d + Vector((rnd.uniform(-.25, .25), rnd.uniform(-.25, .25), 0))).normalized()
+        d = (d - n * d.dot(n) * 0.7).normalized()          # mostly tangent: the tuft lies on the body
+        side = d.cross(n).normalized()
+        root = p - d * L * 0.1
+        c = curl * L
+        P = lambda t, u, lift: root + d * L * t + side * u + n * (lift + c * t * t)
+        a = bm.verts.new(P(0, W * 0.32, 0.02)); b = bm.verts.new(P(0, -W * 0.32, 0.02))
+        ml = bm.verts.new(P(0.42, W * 0.5, 0.06)); mr = bm.verts.new(P(0.42, -W * 0.5, 0.06))
+        mc = bm.verts.new(P(0.45, 0, 0.12))               # centre crease
+        t = bm.verts.new(P(1.0, W * rnd.uniform(-0.15, 0.15), 0.05))
+        mi = rnd.randrange(len(mats))
+        for f in ((a, mc, ml), (a, b, mc), (b, mr, mc), (ml, mc, t), (mc, mr, t), (a, ml, mc)):
+            try:
+                ff = bm.faces.new(f); ff.material_index = mi
+            except ValueError:
+                pass
+    ob = _obj_from_bm(bm, name, mats)
+    for poly in ob.data.polygons:
+        poly.use_smooth = True
+    return ob
+
+
+def squash_y(objs, y0, k):
+    """Shorten (k < 1) everything in front of y0 (front = -Y): e.g. a shorter muzzle, keeping teeth/lips in place."""
+    for o in objs:
+        for v in o.data.vertices:
+            if v.co.y < y0:
+                v.co.y = y0 + (v.co.y - y0) * k
+        o.data.update()
+
+
+def paint_faces(ob, material, region):
+    """Colour a mesh's own faces (no decal): every face whose centre passes region(p, n) gets `material`.
+    Clean colour borders that follow the geometry (face masks, muzzle, chest patches)."""
+    me = ob.data
+    names = [m.name for m in me.materials]
+    if material.name not in names:
+        me.materials.append(material)
+        names.append(material.name)
+    idx = names.index(material.name)
+    mw = ob.matrix_world; m3 = mw.to_3x3()
+    for p in me.polygons:
+        if region(mw @ p.center, (m3 @ p.normal).normalized()):
+            p.material_index = idx
+    return ob
