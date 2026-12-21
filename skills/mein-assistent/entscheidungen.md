@@ -446,3 +446,6 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ## 2026-12-21 — Roblox-VFX
 - Eigenes Kit VfxKit + Skill roblox-vfx öffentlich (eigene Arbeit). fwjelaa-VFX-Kit bleibt Nachschlagewerk (fehlendes Asset-Pack). VFX Forge erst nach ForgeAudit + Screenshots benutzen, keine erfundenen Funktionen.
+
+## 2026-12-21 — Oddblock Skills + White Layer Method
+- Alle 67 geprüft. 19 eingebaut (11 Roblox, 8 Blender), Rest als Liste in Obsidian („Oddblock Skills.md“). Lizenz erlaubt kostenloses Teilen → öffentlich; NIE in bezahlte Pakete/Kurse (wichtig für den Creator-Pack-Plan). OpenRouter-Teile (forma, weapon) kosten Geld → nicht eingebaut / nur nach Erlaubnis. Fremde Skripte vor dem ersten Ausführen lesen.

@@ -506,3 +506,7 @@
 - Stufen 1-7 erledigt bis auf den Studio-Test: Werkzeug-Check, geprüfte Fakten (Creator Hub), Guide (11 Lektionen, Vault `VFX/Guide`), VfxKit (`roblox/vfx-kit`), 13 eigene Texturen, 5 Demos + StormAura, Test-Panel, Installer, Skill `roblox-vfx`.
 - Prüfungen hier: luau-lsp Typen (Roblox-Defs), check_props (214 Props), Mock-Smoke-Test (alle PASS). Werkzeuge luau/luau-lsp/globalTypes in der Scratchpad – bei neuer Sitzung neu laden (GitHub Releases luau-lang/luau, JohnnyMorganz/luau-lsp).
 - Offen (Laptop): Installer in Studio, visueller Test, ARC_ROTATION prüfen, Texturen hochladen, VFX Forge mit ForgeAudit prüfen.
+
+## 2026-12-21 ~16:45 Oddblock Skills
+- 19 Skills aus ralstonraphael/oddblock-skills + White-Layer-Zip eingebaut (Liste: licenses/oddblock-skills-NOTICE.md). Noch NICHT ausgeführt/getestet (Auto-Mode blockierte das Ausführen fremder Skripte ungeprüft). Rest-Liste im Vault.
+- Laptop-Sitzung hat parallel VfxKit in Studio getestet, Texturen hochgeladen und Animationen ergänzt (Commits b5f27c8..56825b7).

@@ -46,7 +46,7 @@ Lies **`entscheidungen.md`** (in diesem Skill-Ordner) am Anfang jeder Sitzung bz
 | Frost-/Fantasy-Monster, Boss, Reittier oder NPC für Roblox kostenlos selbst bauen (Fell aus Splittern, Geweihe, Hörner, Stacheln) | `shard-beasts` (shard_kit.py + frost_pack.py mit 5 eigenen Modellen) |
 | Werwolf / Wolfsmensch / Tier-Mensch-Monster (realistischer, muskulös, Zottelfell) | `werewolf-build` (werewolf.py + head_bench.py) |
 | NUR wenn der Nutzer „antialgorithm“ sagt oder sagt „zu langweilig / zu typisch / zu KI / schon tausendmal gesehen“ | `antialgorithm` (opt-in: weg von der Durchschnitts-Idee, seed.py, moves.py) |
-| Zwischensequenz/Cutscene für ein Roblox-Spiel (Boss-Auftritt, Belohnung, Übergang zurück ins Spielen) | `roblox-cinematic-director` (PRIVAT im Repo tech-kanal unter .claude/skills — Repo anhängen; Geräusche trotzdem mit earshot) |
+| Zwischensequenz/Cutscene für ein Roblox-Spiel (Boss-Auftritt, Belohnung, Übergang zurück ins Spielen) | `roblox-cinematic-director` (jetzt öffentlich in diesem Repo, neuere Oddblock-Version; Geräusche trotzdem mit earshot, nicht ElevenLabs) |
 | Roblox-Requisiten mit handgemalten Texturen, Spiel-Icons, UI-Fenster (9-Slice), Luau-Asset-Tabellen | `roblox-art-pipeline` (PRIVAT im Vault-Repo AI-Roblox-Games unter Tools/; Icons in Assets/UI Icon Pack; Übersicht „Tools und Assets.md“) |
 | Roblox-Cutscene mit Boss-Auftritt/Power-up/Dialog, R6/R15-Animation mit Regie | fwjelaa `make-cutscene` (PRIVAT im Vault-Repo AI-Roblox-Games unter Tools/fwjelaa-cutscene/skills/) |
 | Story-Short direkt in Roblox Studio (nur auf dem Windows-Laptop) | `SkitKit` (PRIVAT im Vault unter Tools/SkitKit; Stimme am_adam über tools/align.py, nicht edge-tts) |
@@ -55,6 +55,16 @@ Lies **`entscheidungen.md`** (in diesem Skill-Ordner) am Anfang jeder Sitzung bz
 | Lokales Video als Bilder-Blätter ansehen oder Referenz | unser Ergebnis vergleichen | `claude-eyes` (PRIVAT im Vault unter Tools/claude-eyes; für Links weiter `watch`) |
 | Ganzes Roblox-Spiel planen und in Phasen bauen | `game-build-workflow` (PRIVAT im Vault: Tools/porcelain-line, nur der Ablauf) |
 | Roblox-VFX jeder Art (Aura, Brainrot, RNG-Aura, Schwert/Kampf, Element-Spezial, Verwandlung, Umgebung) | `roblox-vfx` (öffentlich, Kit `roblox/vfx-kit`; Guide im Vault `VFX/`) |
+| Anime-VFX-Flipbooks zeichnen (Blitze, Treffer, Pet-Flammen, White Layer Method) | `roblox-vfx-flipbook` (Oddblock; braucht PhotoCraft, Beispiele ohne) |
+| VFX, die aus dem Körper eines Pets wachsen; Pet-Rarity-Varianten | `roblox-pet-vfx` (Oddblock) |
+| Pets aus einem Satz bauen / ganze Tier-Sammlung in einem Stil | `roblox-one-prompt-pets`, `roblox-animal-batch` (Oddblock) |
+| Pixel-texturierte Kreaturen mit Auto-Rig | `runehide` (Oddblock) |
+| Eigene Roblox-Icons ohne Bild-KI (SVG, mit/ohne Studs) – ersetzt die unlizenzierten Icon-Pack-Icons | `roblox-stud-icons` (Oddblock) |
+| Thumbnails/Icons planen und im Roblox-Home-Simulator testen | `roblox-thumbnail-lab` (Oddblock) |
+| Echte Stud-Texturen auf fertige Modelle backen | `roblox-studded-textures` (Oddblock) |
+| Kreaturen/Props aus Parts mit Motor6D riggen | `roblox-blocky-rig` (Oddblock) |
+| Spielkonzept aus Referenzen (Spieler-Aktion, Belohnungen, Upgrade-Kette) | `roblox-preproduction` (Oddblock) |
+| Blender-Aufgabe mit mehreren Schritten | `blender-workflow-router` (+ creature-modeling, rigging, texture-baking, uv-unwrapping, export, style-direction, visual-effects; Oddblock/MIT) |
 | Bild → Roblox-Modell | fwjelaa `make-model` (im Vault unter fwjelaa/skills/make-model) |
 | Man sieht nicht, dass es Nacht ist / Hintergrund leer oder nur grün / kein Wald im Hintergrund | `mood-skies` (sky_kit.js: Mond, Sterne, Milchstraße, Wolken, Sternschnuppe, Baumwand, Horizont-Silhouetten) |
 | Eine Serie mit vielen Folgen aus einer Idee, „Teil 2/3…“, Karte/Grundriss/Zahl im Video zeigen | `series-engine` (series.py: Serien-Bibel + Folgen-Brief; info_card.js: animierte Karten + Tage-Zähler) |

@@ -1,0 +1,5 @@
+Read roblox-vfx-flipbook/SKILL.md and use the White Layer Method on my Roblox pet. Start with the included lion flame example. Pick a feature that makes my pet recognizable and design the effect around it.
+
+Use PhotoCraft's CLI to draw a seamless 16-frame loop in code. Make four white layers (glow, rim, mid, core), each on a transparent 1024×1024 PNG in a 4×4 grid. Leave 4 px clear at every cell edge.
+
+Show me a tinted GIF in gold and ice blue. Wait for my approval before uploading anything or changing Studio. Then keep the layers in sync, anchor the effect to the moving feature and let small sparks drift away at different times. Keep the face clear.
