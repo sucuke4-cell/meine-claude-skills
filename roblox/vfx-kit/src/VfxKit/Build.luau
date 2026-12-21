@@ -131,29 +131,70 @@ function Build.trail(parent: Instance, a0: Attachment, a1: Attachment, props: { 
 	return t
 end
 
--- Flat textured card (Decal on both faces of a thin part): ground symbols, rune circles, shock rings.
+-- Flat textured card (Decal on both faces of a thin part): ground symbols, rune circles, shock rings, slash cards.
+-- The card lies in its local XZ plane (normal = local Y). Until the texture is uploaded it shows a thin glowing disc.
 function Build.card(parent: Instance, cf: CFrame, size: Vector2, textureName: string, color: Color3, transparency: number?): Part
 	local p = Build.part(parent, cf, Vector3.new(size.X, 0.05, size.Y), { Transparency = 1, Material = Enum.Material.SmoothPlastic })
 	local id = Textures.get(textureName)
-	for _, face in { Enum.NormalId.Top, Enum.NormalId.Bottom } do
-		local d = Instance.new("Decal")
-		d.Face = face
-		d.Color3 = color
-		d.Transparency = transparency or 0
-		if id ~= "" then
+	if id ~= "" then
+		for _, face in { Enum.NormalId.Top, Enum.NormalId.Bottom } do
+			local d = Instance.new("Decal")
+			d.Face = face
 			d.Texture = id
+			d.Parent = p
 		end
-		d.Parent = p
-	end
-	if id == "" then -- placeholder look until the texture is uploaded: a thin glowing disc
+	else
+		p:SetAttribute("Placeholder", true)
 		p.Shape = Enum.PartType.Cylinder
-		p.Size = Vector3.new(0.05, size.X, size.Y)
-		p.CFrame = cf * CFrame.Angles(0, 0, math.rad(90))
 		p.Material = Enum.Material.Neon
-		p.Color = color
-		p.Transparency = math.max(transparency or 0, 0.55)
 	end
+	p:SetAttribute("CardCF", cf)
+	Build.cardSet(p, size, color, transparency or 0)
 	return p
+end
+
+-- Change a card's size, colour and/or transparency (works for real decal cards and placeholders).
+function Build.cardSet(card: BasePart, size: Vector2?, color: Color3?, transparency: number?)
+	local placeholder = card:GetAttribute("Placeholder") == true
+	if size then
+		local cf = card:GetAttribute("CardCF")
+		local base: CFrame = if typeof(cf) == "CFrame" then cf else card.CFrame
+		if placeholder then
+			card.Size = Vector3.new(0.05, size.X, size.Y)
+			card.CFrame = base * CFrame.Angles(0, 0, math.rad(90))
+		else
+			card.Size = Vector3.new(size.X, 0.05, size.Y)
+			card.CFrame = base
+		end
+	end
+	for _, d in card:GetChildren() do
+		if d:IsA("Decal") then
+			if color then
+				d.Color3 = color
+			end
+			if transparency then
+				d.Transparency = transparency
+			end
+		end
+	end
+	if placeholder then
+		if color then
+			card.Color = color
+		end
+		if transparency then
+			card.Transparency = 0.55 + 0.45 * transparency
+		end
+	end
+end
+
+-- Move a card (keeps its size); use every frame for cards that follow a character.
+function Build.cardMove(card: BasePart, cf: CFrame)
+	card:SetAttribute("CardCF", cf)
+	if card:GetAttribute("Placeholder") == true then
+		card.CFrame = cf * CFrame.Angles(0, 0, math.rad(90))
+	else
+		card.CFrame = cf
+	end
 end
 
 function Build.light(parent: Instance, color: Color3, brightness: number, range: number): PointLight

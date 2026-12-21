@@ -501,3 +501,8 @@
 ## 2026-12-21 ~14:50 Skill-Tests
 - Getestet in der Cloud: art-pipeline (Regen-Set + Icons), HUD-Entwurf (UI-Kit + Icon Pack), make-model (Boot Frog, 16k Dreiecke, ROBLOX READY), make-anim (Run/GroundSlam/SpinKick), claude-eyes, Luau-Compile aller Studio-Kits (0 Fehler). Ergebnisse: Vault-Notiz „Test - neue Skills“.
 - Neu: `video-studio/roblox/blender/bpy_blender_wrapper.sh` (als `blender` in PATH legen, BPY_PYTHON=<bpyenv python>), fwjelaa-Kits in einer Kopie mit CLOUD_CYCLES=1 auf Cycles umstellen.
+
+## 2026-12-21 ~15:30 Roblox-VFX-Auftrag (Prompt „ROBLOX VFX MASTER“)
+- Stufen 1-7 erledigt bis auf den Studio-Test: Werkzeug-Check, geprüfte Fakten (Creator Hub), Guide (11 Lektionen, Vault `VFX/Guide`), VfxKit (`roblox/vfx-kit`), 13 eigene Texturen, 5 Demos + StormAura, Test-Panel, Installer, Skill `roblox-vfx`.
+- Prüfungen hier: luau-lsp Typen (Roblox-Defs), check_props (214 Props), Mock-Smoke-Test (alle PASS). Werkzeuge luau/luau-lsp/globalTypes in der Scratchpad – bei neuer Sitzung neu laden (GitHub Releases luau-lang/luau, JohnnyMorganz/luau-lsp).
+- Offen (Laptop): Installer in Studio, visueller Test, ARC_ROTATION prüfen, Texturen hochladen, VFX Forge mit ForgeAudit prüfen.

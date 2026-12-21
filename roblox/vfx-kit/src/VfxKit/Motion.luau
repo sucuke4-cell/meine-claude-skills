@@ -1,6 +1,7 @@
 --!strict
 -- Motion: easing, curves and per-frame movers that run on the job clock (no extra connections).
 local Runner = require(script.Parent.Runner)
+local Build = require(script.Parent.Build)
 type Job = Runner.Job
 
 local Motion = {}
@@ -58,6 +59,15 @@ function Motion.grow(job: Job, part: BasePart, start: number, dur: number, a: Ve
 		if fadeFrom and fadeTo then
 			part.Transparency = Motion.lerp(fadeFrom, fadeTo, k)
 		end
+	end)
+end
+
+-- Grow a flat card (Build.card) from size a to b and fade it: shockwaves, ground rings, slash reveals.
+function Motion.growCard(job: Job, card: BasePart, start: number, dur: number, a: Vector2, b: Vector2,
+	fadeFrom: number?, fadeTo: number?, ease: ((number) -> number)?)
+	Motion.animate(job, start, dur, ease or Motion.outCubic, function(k: number)
+		local tr = if fadeFrom and fadeTo then Motion.lerp(fadeFrom, fadeTo, k) else nil
+		Build.cardSet(card, a:Lerp(b, k), nil, tr)
 	end)
 end
 

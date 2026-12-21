@@ -16,7 +16,22 @@ server-validated replication.
 | `src/Effects/` | effect definitions (demos) |
 | `textures/` + `tools/make_textures.py` | our own white/greyscale VFX textures |
 | `tools/ForgeAudit.luau` | read-only scan of a Studio place for VFX Forge leftovers |
-| `tools/check.sh` | type-check (luau-lsp + Roblox types) and compile everything |
+| `src/VfxKit/Char.luau`, `Lightning.luau` | character helpers (root, hand, feet, speed, hit-stop), pooled lightning bolts |
+| `src/Effects/*.luau` | demos: BrainrotAura, CosmicAura, SwordCombo, FrostSpecial, Transformation, StormAura |
+| `demos/VfxShowcase.client.luau` | test panel (buttons per effect, quality, stop all) |
+| `demos/VfxServer.server.luau` | optional replication entry (server validates) |
+| `out/VfxKit_Install.luau` | ONE script for the Studio command bar: installs everything (one undo step) |
+| `tools/check.sh` | luau-lsp type check + `check_props.py` (property tables vs Roblox API) + smoke test (`tools/smoke`, mock Roblox) + installer build |
+| `tools/poses.py`, `tools/concepts.py` | concept sheets (avatar render + our textures) for previews |
 
 Rules: client only; one loop; every effect is a Model destroyed at its end; bursts use `Emit()`; textures stay white
 and are tinted in code; never invent asset ids.
+
+## Install in Studio (laptop)
+1. Open `out/VfxKit_Install.luau`, copy everything.
+2. Studio → View → Command Bar → paste → Enter. (Or ask Claude Code with the Studio MCP to run it.)
+3. Press Play → panel top left → click the effects. Undo with Ctrl+Z if needed.
+4. Upload `textures/*.png` (Asset Manager → Bulk Import) and paste the ids into `VfxKit/Textures`. Until then placeholders show.
+
+## Test status
+Type check, property check and mock smoke test: all pass (2026-12-21). **Studio visual test: not done yet** (needs the laptop).

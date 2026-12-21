@@ -1,0 +1,148 @@
+"""Build out/smoke.luau: VfxKit + all effects + the mock Roblox, then run every effect through its full timeline.
+    python3 tools/smoke/build_smoke.py && luau out/smoke.luau
+Checks per effect: builds without error, runs to the end (bursts) or loops then stops (auras), destroys every
+instance it made, leaves no Heartbeat/RenderStep binding and no ColorCorrection behind, restores camera FOV and
+animation speed. This is a logic test only (no rendering)."""
+import os
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+OUT = os.path.join(ROOT, "out")
+os.makedirs(OUT, exist_ok=True)
+
+
+def read(p):
+    return open(os.path.join(ROOT, p), encoding="utf-8").read()
+
+
+def ls(level, text):
+    eq = "=" * level
+    while ("]" + eq + "]") in text:
+        level += 1
+        eq = "=" * level
+    return f"[{eq}[\n{text}]{eq}]"
+
+
+mods = {"VfxKit": "src/VfxKit/init.luau"}
+for f in sorted(os.listdir(os.path.join(ROOT, "src/VfxKit"))):
+    if f.endswith(".luau") and f != "init.luau":
+        mods["VfxKit/" + f[:-5]] = "src/VfxKit/" + f
+effects = [f[:-5] for f in sorted(os.listdir(os.path.join(ROOT, "src/Effects"))) if f.endswith(".luau") and not f.startswith("_")]
+for e in effects:
+    mods["VfxEffects/" + e] = "src/Effects/" + e + ".luau"
+
+parts = ["local MOCK_SRC = " + ls(1, read("tools/smoke/mock.luau")), "local SOURCES = {}"]
+for key, path in mods.items():
+    parts.append(f'SOURCES["{key}"] = ' + ls(1, read(path)))
+parts.append("local EFFECTS = {" + ", ".join(f'"{e}"' for e in effects) + "}")
+parts.append(r'''
+local M = loadstring(MOCK_SRC, "mock")()
+local function typeof_(v)
+	local t = type(v)
+	if t == "table" then
+		if v.__t then return v.__t end
+		if v.ClassName then return "Instance" end
+	end
+	return t
+end
+-- fake ModuleScript tree: path -> node with Parent / children by name
+local nodes = {}
+local function node(path)
+	if nodes[path] then return nodes[path] end
+	local parentPath, name = path:match("^(.*)/([^/]+)$")
+	local n = { __path = path, Name = name or path, ClassName = "ModuleScript" }
+	nodes[path] = n
+	if parentPath then n.Parent = node(parentPath) else n.Parent = { __path = "", Name = "ReplicatedStorage" } end
+	setmetatable(n, { __index = function(t, k)
+		local child = path .. "/" .. k
+		if SOURCES[child] or nodes[child] then return node(child) end
+		return nil
+	end })
+	return n
+end
+-- the folder of effects is "VfxEffects"; its Parent is ReplicatedStorage which must expose VfxKit
+local rs = { Name = "ReplicatedStorage" }
+setmetatable(rs, { __index = function(_, k) if SOURCES[k] then return node(k) end return nil end })
+local cache = {}
+local env
+local function req(mod)
+	local path = mod.__path
+	if cache[path] ~= nil then return cache[path] end
+	local src = SOURCES[path]
+	assert(src, "no source for " .. tostring(path))
+	local fn, err = loadstring(src, path)
+	assert(fn, err)
+	local e = setmetatable({ script = mod }, { __index = env })
+	setfenv(fn, e)
+	local result = fn()
+	cache[path] = result
+	return result
+end
+env = setmetatable({
+	game = M.game, workspace = M.workspace, Instance = M.Instance, Vector3 = M.Vector3, Vector2 = M.Vector2,
+	CFrame = M.CFrame, Color3 = M.Color3, NumberSequence = M.NumberSequence,
+	NumberSequenceKeypoint = M.NumberSequenceKeypoint, ColorSequence = M.ColorSequence,
+	ColorSequenceKeypoint = M.ColorSequenceKeypoint, NumberRange = M.NumberRange, UDim = M.UDim, UDim2 = M.UDim2,
+	Random = M.Random, Enum = M.Enum, typeof = typeof_, require = req,
+	warn = function(...) print("WARN", ...) end, print = function() end,
+}, { __index = _G })
+
+-- give top-level nodes a ReplicatedStorage parent that can find siblings
+for key in SOURCES do node(key) end
+for path, n in nodes do
+	if not path:find("/") then n.Parent = rs end
+end
+nodes["VfxEffects"] = nodes["VfxEffects"] or { __path = "VfxEffects", Parent = rs }
+for _, e in EFFECTS do nodes["VfxEffects/" .. e].Parent = { __path = "VfxEffects", Parent = rs } end
+
+local kit = req(node("VfxKit"))
+for _, e in EFFECTS do kit.register(e, req(node("VfxEffects/" .. e))) end
+-- warm-up: the shared Workspace.VfxKit_Live folder is created once and kept on purpose
+kit.Runner.kill(kit.Runner.start("warmup", 0))
+M.step(1 / 60)
+
+local function run(name, kind)
+	local before = M.live
+	local character, root, track = M.character()
+	local cam = M.workspace.CurrentCamera
+	local fov0 = cam.FieldOfView
+	local warnings = 0
+	local h = kit.play(name, { character = character, seed = 42 })
+	assert(h, name .. ": play returned nil (build error)")
+	local t = 0
+	local steps = 0
+	local maxT = if kind == "aura" then 3 else 8
+	while t < maxT do
+		M.step(1 / 60); t += 1 / 60; steps += 1
+		if kind == "aura" and t >= 2 and not h.job.stopping then
+			root.AssemblyLinearVelocity = M.Vector3.new(10, 0, 0) -- movement response
+			h:stop()
+		end
+		if not h.job.alive and kit.Runner.count() == 0 then break end
+	end
+	-- Transformation starts a StormAura: stop everything that is still running
+	if kit.Runner.count() > 0 then
+		local n = kit.Runner.count()
+		kit.stopAll()
+		print_(("  %s: %d follow-up job(s) still running -> stopAll"):format(name, n))
+	end
+	character:Destroy()
+	local leaked = M.live - before
+	local ok = leaked == 0 and M.heartbeatCount() == 0 and M.renderCount() == 0 and M.colorEffects() == 0
+		and cam.FieldOfView == fov0 and track.Speed == 1
+	print_(("%s %-15s ran %.2fs, made %d instances, leaked %d, heartbeat %d, renderstep %d, colorfx %d, fov %s, animSpeed %s")
+		:format(ok and "PASS" or "FAIL", name, t, M.created, leaked, M.heartbeatCount(), M.renderCount(),
+			M.colorEffects(), tostring(cam.FieldOfView), tostring(track.Speed)))
+	return ok
+end
+print_ = print
+local all = true
+for _, e in EFFECTS do
+	local kind = if e:find("Aura") then "aura" else "burst"
+	local ok, err = pcall(run, e, kind)
+	if not ok then print_("FAIL " .. e .. ": " .. tostring(err)); all = false
+	elseif not err then all = false end
+end
+print_(all and "SMOKE TEST: ALL PASS" or "SMOKE TEST: FAILURES")
+''')
+open(os.path.join(OUT, "smoke.luau"), "w", encoding="utf-8").write("\n".join(parts))
+print("written out/smoke.luau")

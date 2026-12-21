@@ -54,6 +54,7 @@ Lies **`entscheidungen.md`** (in diesem Skill-Ordner) am Anfang jeder Sitzung bz
 | Ragdolls in einem Roblox-Spiel (stolpern, fallen, aufstehen, Eis/Treibsand, Sandbox) | `make-ragdoll` (PRIVAT im Vault unter Tools/make-ragdoll; Blut aus, Health-Modus) |
 | Lokales Video als Bilder-Blätter ansehen oder Referenz | unser Ergebnis vergleichen | `claude-eyes` (PRIVAT im Vault unter Tools/claude-eyes; für Links weiter `watch`) |
 | Ganzes Roblox-Spiel planen und in Phasen bauen | `game-build-workflow` (PRIVAT im Vault: Tools/porcelain-line, nur der Ablauf) |
+| Roblox-VFX jeder Art (Aura, Brainrot, RNG-Aura, Schwert/Kampf, Element-Spezial, Verwandlung, Umgebung) | `roblox-vfx` (öffentlich, Kit `roblox/vfx-kit`; Guide im Vault `VFX/`) |
 | Bild → Roblox-Modell | fwjelaa `make-model` (im Vault unter fwjelaa/skills/make-model) |
 | Man sieht nicht, dass es Nacht ist / Hintergrund leer oder nur grün / kein Wald im Hintergrund | `mood-skies` (sky_kit.js: Mond, Sterne, Milchstraße, Wolken, Sternschnuppe, Baumwand, Horizont-Silhouetten) |
 | Eine Serie mit vielen Folgen aus einer Idee, „Teil 2/3…“, Karte/Grundriss/Zahl im Video zeigen | `series-engine` (series.py: Serien-Bibel + Folgen-Brief; info_card.js: animierte Karten + Tage-Zähler) |

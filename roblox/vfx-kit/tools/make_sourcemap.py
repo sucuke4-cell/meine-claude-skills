@@ -14,5 +14,7 @@ rs = {"name": "ReplicatedStorage", "className": "ReplicatedStorage", "children":
     mod("VfxKit", "src/VfxKit/init.luau", folder_mods("src/VfxKit")),
     mod("VfxKitNet", "src/VfxKitNet.luau"),
     {"name": "VfxEffects", "className": "Folder", "children": folder_mods("src/Effects")}]}
-json.dump({"name": "Game", "className": "DataModel", "children": [rs]}, open("sourcemap.json", "w"), indent=1)
+sp = {"name": "StarterPlayer", "className": "StarterPlayer", "children": [{"name": "StarterPlayerScripts", "className": "StarterPlayerScripts", "children": [mod("VfxShowcase", "demos/VfxShowcase.client.luau", cls="LocalScript")]}]}
+sss = {"name": "ServerScriptService", "className": "ServerScriptService", "children": [mod("VfxServer", "demos/VfxServer.server.luau", cls="Script")]}
+json.dump({"name": "Game", "className": "DataModel", "children": [rs, sp, sss]}, open("sourcemap.json", "w"), indent=1)
 print("sourcemap.json written")

@@ -12,6 +12,8 @@ local Motion = require(script.Motion)
 local Screen = require(script.Screen)
 local Quality = require(script.Quality)
 local Textures = require(script.Textures)
+local Char = require(script.Char)
+local Lightning = require(script.Lightning)
 
 export type Job = Runner.Job
 export type Ctx = {
@@ -38,6 +40,8 @@ local VfxKit = {
 	Screen = Screen,
 	Quality = Quality,
 	Textures = Textures,
+	Char = Char,
+	Lightning = Lightning,
 }
 local registry: { [string]: Effect } = {}
 

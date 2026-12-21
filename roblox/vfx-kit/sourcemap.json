@@ -21,6 +21,20 @@
        ]
       },
       {
+       "name": "Char",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/VfxKit/Char.luau"
+       ]
+      },
+      {
+       "name": "Lightning",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/VfxKit/Lightning.luau"
+       ]
+      },
+      {
        "name": "Motion",
        "className": "ModuleScript",
        "filePaths": [
@@ -67,7 +81,82 @@
     {
      "name": "VfxEffects",
      "className": "Folder",
-     "children": []
+     "children": [
+      {
+       "name": "BrainrotAura",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/Effects/BrainrotAura.luau"
+       ]
+      },
+      {
+       "name": "CosmicAura",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/Effects/CosmicAura.luau"
+       ]
+      },
+      {
+       "name": "FrostSpecial",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/Effects/FrostSpecial.luau"
+       ]
+      },
+      {
+       "name": "StormAura",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/Effects/StormAura.luau"
+       ]
+      },
+      {
+       "name": "SwordCombo",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/Effects/SwordCombo.luau"
+       ]
+      },
+      {
+       "name": "Transformation",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/Effects/Transformation.luau"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "StarterPlayer",
+   "className": "StarterPlayer",
+   "children": [
+    {
+     "name": "StarterPlayerScripts",
+     "className": "StarterPlayerScripts",
+     "children": [
+      {
+       "name": "VfxShowcase",
+       "className": "LocalScript",
+       "filePaths": [
+        "demos/VfxShowcase.client.luau"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ServerScriptService",
+   "className": "ServerScriptService",
+   "children": [
+    {
+     "name": "VfxServer",
+     "className": "Script",
+     "filePaths": [
+      "demos/VfxServer.server.luau"
+     ]
     }
    ]
   }

@@ -443,3 +443,6 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ## 2026-12-21 — make-ragdoll, claude-eyes, Porcelain Line
 - Geprüft (sauber, keine Lizenz-Datei) → privat im Vault unter Tools/, Verweise in .claude/skills. Ragdoll immer ohne Blut. Porcelain Line nur als Ablauf-Vorlage.
+
+## 2026-12-21 — Roblox-VFX
+- Eigenes Kit VfxKit + Skill roblox-vfx öffentlich (eigene Arbeit). fwjelaa-VFX-Kit bleibt Nachschlagewerk (fehlendes Asset-Pack). VFX Forge erst nach ForgeAudit + Screenshots benutzen, keine erfundenen Funktionen.

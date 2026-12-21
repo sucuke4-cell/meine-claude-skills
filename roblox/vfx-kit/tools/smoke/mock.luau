@@ -1,0 +1,219 @@
+-- Minimal Roblox imitation for a runtime smoke test of VfxKit under the plain `luau` CLI.
+-- It is NOT Roblox: no rendering, no physics. It checks that every effect builds, runs its whole timeline,
+-- stops and cleans up without Lua errors, and counts live instances. Math types implement only what VfxKit uses.
+local M = {}
+
+---------------------------------------------------------------------------------------------- Vector3 / Vector2
+local V3 = {}
+V3.__index = V3
+local function v3(x, y, z) return setmetatable({ X = x or 0, Y = y or 0, Z = z or 0, __t = "Vector3" }, V3) end
+V3.__add = function(a, b) return v3(a.X + b.X, a.Y + b.Y, a.Z + b.Z) end
+V3.__sub = function(a, b) return v3(a.X - b.X, a.Y - b.Y, a.Z - b.Z) end
+V3.__mul = function(a, b)
+	if type(a) == "number" then return v3(a * b.X, a * b.Y, a * b.Z) end
+	if type(b) == "number" then return v3(a.X * b, a.Y * b, a.Z * b) end
+	return v3(a.X * b.X, a.Y * b.Y, a.Z * b.Z)
+end
+V3.__div = function(a, b) return v3(a.X / b, a.Y / b, a.Z / b) end
+V3.__unm = function(a) return v3(-a.X, -a.Y, -a.Z) end
+V3.__index = function(t, k)
+	if k == "Magnitude" then return math.sqrt(t.X * t.X + t.Y * t.Y + t.Z * t.Z) end
+	if k == "Unit" then local m = math.sqrt(t.X * t.X + t.Y * t.Y + t.Z * t.Z); if m == 0 then return v3(0, 0, 0) end return v3(t.X / m, t.Y / m, t.Z / m) end
+	return V3[k]
+end
+function V3.Cross(a, b) return v3(a.Y * b.Z - a.Z * b.Y, a.Z * b.X - a.X * b.Z, a.X * b.Y - a.Y * b.X) end
+function V3.Dot(a, b) return a.X * b.X + a.Y * b.Y + a.Z * b.Z end
+function V3.Lerp(a, b, t) return a + (b - a) * t end
+M.Vector3 = { new = v3, one = v3(1, 1, 1), zero = v3(0, 0, 0), xAxis = v3(1, 0, 0), yAxis = v3(0, 1, 0), zAxis = v3(0, 0, 1) }
+
+local V2 = {}
+local function v2(x, y) return setmetatable({ X = x or 0, Y = y or 0, __t = "Vector2" }, V2) end
+V2.__index = V2
+V2.__add = function(a, b) return v2(a.X + b.X, a.Y + b.Y) end
+V2.__sub = function(a, b) return v2(a.X - b.X, a.Y - b.Y) end
+V2.__mul = function(a, b) if type(a) == "number" then return v2(a * b.X, a * b.Y) end return v2(a.X * b, a.Y * b) end
+function V2.Lerp(a, b, t) return a + (b - a) * t end
+M.Vector2 = { new = v2 }
+
+---------------------------------------------------------------------------------------------- CFrame (pos + 3x3)
+local CF = {}
+local function cf(p, r) return setmetatable({ p = p, r = r or { 1, 0, 0, 0, 1, 0, 0, 0, 1 }, __t = "CFrame" }, CF) end
+local function mulR(a, b)
+	local r = {}
+	for i = 0, 2 do for j = 0, 2 do
+		r[i * 3 + j + 1] = a[i * 3 + 1] * b[j + 1] + a[i * 3 + 2] * b[3 + j + 1] + a[i * 3 + 3] * b[6 + j + 1]
+	end end
+	return r
+end
+local function rotV(r, v) return v3(r[1] * v.X + r[2] * v.Y + r[3] * v.Z, r[4] * v.X + r[5] * v.Y + r[6] * v.Z, r[7] * v.X + r[8] * v.Y + r[9] * v.Z) end
+CF.__mul = function(a, b)
+	if getmetatable(b) == CF then return cf(a.p + rotV(a.r, b.p), mulR(a.r, b.r)) end
+	return a.p + rotV(a.r, b)
+end
+CF.__add = function(a, v) return cf(a.p + v, a.r) end
+CF.__sub = function(a, v) return cf(a.p - v, a.r) end
+CF.__index = function(t, k)
+	if k == "Position" then return t.p end
+	if k == "LookVector" then return v3(-t.r[3], -t.r[6], -t.r[9]) end
+	if k == "X" then return t.p.X end
+	if k == "Y" then return t.p.Y end
+	if k == "Z" then return t.p.Z end
+	return CF[k]
+end
+function CF.Lerp(a, b, t) return cf(a.p:Lerp(b.p, t), b.r) end
+local function angles(x, y, z)
+	local cx, sx, cy, sy, cz, sz = math.cos(x), math.sin(x), math.cos(y), math.sin(y), math.cos(z), math.sin(z)
+	local rx = { 1, 0, 0, 0, cx, -sx, 0, sx, cx }
+	local ry = { cy, 0, sy, 0, 1, 0, -sy, 0, cy }
+	local rz = { cz, -sz, 0, sz, cz, 0, 0, 0, 1 }
+	return cf(v3(), mulR(mulR(rx, ry), rz))
+end
+M.CFrame = {
+	new = function(x, y, z) if type(x) == "table" then return cf(x) end return cf(v3(x, y, z)) end,
+	Angles = angles,
+	lookAt = function(p, target)
+		local f = (target - p).Unit
+		local rgt = f:Cross(v3(0, 1, 0)).Unit
+		local up = rgt:Cross(f)
+		return cf(p, { rgt.X, up.X, -f.X, rgt.Y, up.Y, -f.Y, rgt.Z, up.Z, -f.Z })
+	end,
+	identity = cf(v3()),
+}
+
+---------------------------------------------------------------------------------------------- small value types
+local function plain(tag) return function(...) return { __t = tag, ... } end end
+M.Color3 = {
+	new = function(r, g, b) return { __t = "Color3", R = r, G = g, B = b, Lerp = function(a, c, t) return a end } end,
+}
+M.Color3.fromRGB = function(r, g, b) return M.Color3.new(r / 255, g / 255, b / 255) end
+M.Color3.fromHSV = function(h, s, v) return M.Color3.new(v, v, v) end
+M.NumberSequence = { new = plain("NumberSequence") }
+M.NumberSequenceKeypoint = { new = plain("NumberSequenceKeypoint") }
+M.ColorSequence = { new = plain("ColorSequence") }
+M.ColorSequenceKeypoint = { new = plain("ColorSequenceKeypoint") }
+M.NumberRange = { new = plain("NumberRange") }
+M.UDim = { new = plain("UDim") }
+M.UDim2 = { new = plain("UDim2"), fromOffset = plain("UDim2") }
+M.Random = { new = function(seed)
+	local s = math.floor((seed or 1) % 2147483647) + 1
+	return { NextNumber = function(self, a, b)
+		s = (s * 16807) % 2147483647
+		local u = s / 2147483647
+		if a then return a + (b - a) * u end
+		return u
+	end }
+end }
+local enumMeta = { __index = function(t, k) local v = { __t = "EnumItem", Name = k, Value = 100 }; rawset(t, k, v); return v end }
+M.Enum = setmetatable({}, { __index = function(t, k) local e = setmetatable({}, enumMeta); rawset(t, k, e); return e end })
+
+---------------------------------------------------------------------------------------------- Instances
+M.live = 0
+M.created = 0
+local Inst = {}
+Inst.__index = function(o, k)
+	if k == "Parent" then return rawget(o, "_parent") end
+	return Inst[k]
+end
+local function new(class)
+	local o = setmetatable({ ClassName = class, Name = class, _children = {}, _attrs = {}, _destroyed = false }, Inst)
+	M.created += 1
+	M.live += 1
+	if class == "Part" then o.Size = v3(4, 1, 2); o.CFrame = cf(v3()); o.Transparency = 0 end
+	if class == "Attachment" then o.CFrame = cf(v3()); o.Position = v3() end
+	if class == "ParticleEmitter" then o.Enabled = true end
+	return o
+end
+Inst.__newindex = function(o, k, v)
+	if k == "Parent" then
+		local old = rawget(o, "_parent")
+		if old then
+			for i, c in old._children do if c == o then table.remove(old._children, i) break end end
+		end
+		if v then table.insert(v._children, o) end
+		rawset(o, "_parent", v)
+		return
+	end
+	rawset(o, k, v)
+end
+function Inst:IsA(c) return self.ClassName == c or (c == "BasePart" and (self.ClassName == "Part" or self.ClassName == "MeshPart")) or c == "Instance" end
+function Inst:FindFirstChild(n) for _, c in self._children do if c.Name == n then return c end end return nil end
+function Inst:FindFirstChildOfClass(n) for _, c in self._children do if c.ClassName == n then return c end end return nil end
+function Inst:WaitForChild(n) return self:FindFirstChild(n) end
+function Inst:GetChildren() return table.clone(self._children) end
+function Inst:GetDescendants()
+	local out = {}
+	local function walk(x) for _, c in x._children do table.insert(out, c); walk(c) end end
+	walk(self)
+	return out
+end
+function Inst:SetAttribute(k, v) self._attrs[k] = v end
+function Inst:GetAttribute(k) return self._attrs[k] end
+function Inst:GetPivot() return self.CFrame or cf(v3()) end
+function Inst:Emit(n) self._emitted = (self._emitted or 0) + n end
+function Inst:Destroy()
+	if self._destroyed then return end
+	for _, c in table.clone(self._children) do c:Destroy() end
+	self._destroyed = true
+	M.live -= 1
+	self.Parent = nil
+end
+function Inst:GetFullName() return self.Name end
+M.Instance = { new = function(class, parent) local o = new(class); if parent then o.Parent = parent end return o end }
+
+---------------------------------------------------------------------------------------------- services
+local heartbeat = {}
+local render = {}
+local function signal(list)
+	return { Connect = function(_, fn)
+		local c = { fn = fn, Connected = true }
+		function c.Disconnect(self) self.Connected = false; for i, x in list do if x == self then table.remove(list, i) break end end end
+		table.insert(list, c)
+		return c
+	end }
+end
+local workspace = new("Workspace")
+workspace.CurrentCamera = new("Camera")
+workspace.CurrentCamera.FieldOfView = 70
+workspace.CurrentCamera.CFrame = cf(v3(0, 10, 20))
+local services = {
+	RunService = {
+		Heartbeat = signal(heartbeat),
+		BindToRenderStep = function(_, name, _, fn) render[name] = fn end,
+		UnbindFromRenderStep = function(_, name) render[name] = nil end,
+		IsServer = function() return false end,
+		IsClient = function() return true end,
+	},
+	Debris = { AddItem = function() end },
+	Workspace = workspace,
+	Lighting = new("Lighting"),
+	UserInputService = { TouchEnabled = false, KeyboardEnabled = true },
+	ReplicatedStorage = new("ReplicatedStorage"),
+	Players = new("Players"),
+}
+M.game = { GetService = function(_, n) return services[n] or new(n) end }
+M.workspace = workspace
+
+function M.step(dt)
+	for _, c in table.clone(heartbeat) do c.fn(dt) end
+	for _, fn in render do fn() end
+end
+function M.heartbeatCount() return #heartbeat end
+function M.renderCount() local n = 0 for _ in render do n += 1 end return n end
+function M.colorEffects() return #services.Lighting._children end
+
+-- A fake R15 character with an Animator that has one playing track.
+function M.character()
+	local model = new("Model")
+	model.Name = "Dummy"
+	local root = new("Part"); root.Name = "HumanoidRootPart"; root.CFrame = cf(v3(0, 3, 0)); root.Parent = model
+	root.AssemblyLinearVelocity = v3(0, 0, 0)
+	local hand = new("Part"); hand.Name = "RightHand"; hand.CFrame = cf(v3(1.5, 3, -1)); hand.Parent = model
+	local hum = new("Humanoid"); hum.Parent = model
+	local animator = new("Animator"); animator.Parent = hum
+	local track = { Speed = 1, IsPlaying = true, AdjustSpeed = function(self, s) self.Speed = s end }
+	animator.GetPlayingAnimationTracks = function() return { track } end
+	model.Parent = workspace
+	return model, root, track
+end
+
+return M
