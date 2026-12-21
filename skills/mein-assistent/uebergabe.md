@@ -490,3 +490,7 @@
 ## 2026-12-21 ~13:30 Drei Pakete geprüft und eingebaut
 - art-pipeline + UI Icon Pack privat in AI-Roblox-Games (Tools/, Assets/), Test-Build Lamp_Post + Icon_Coin mit bpy 5.3 ok. Router-Zeile ergänzt.
 - Rain Catcher Simulator: Vorschau gezeigt, nächster Schritt nach OK: Karte + Luau-Systeme (Icons/UI aus den neuen Paketen).
+
+## 2026-12-21 ~14:00 Weitere Pakete eingebaut
+- Vault Tools/: fwjelaa-cutscene, SkitKit (ohne Videos/Stimmen), voxel-pet-design-prompts. Router ergänzt.
+- Offen: OK des Nutzers zum Rain-Catcher-Look → dann Karte + Luau-Systeme (+ Werwolf-Boss-Cutscene).

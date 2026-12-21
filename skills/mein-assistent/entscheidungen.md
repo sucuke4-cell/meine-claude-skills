@@ -433,3 +433,7 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 - roblox-art-pipeline: gut, sicher (nur Roblox Open Cloud mit eigenem Schlüssel), aber ohne Lizenz → nur PRIVAT im Vault-Repo AI-Roblox-Games (Tools/), nie in dieses öffentliche Repo.
 - UI Icon Pack: nur Ordner 09/11 CC0; Rest ohne Lizenz. Nutzer entscheidet: benutzen und für unsere Spiele abändern. Liegt privat im Vault (Assets/).
 - Picture-to-Roblox-Model: nicht extra eingebaut, ist schon als fwjelaa make-model (neuere Version) im Vault.
+
+## 2026-12-21 — 5 weitere Pakete
+- Maps + Animations (fwjelaa): nicht eingebaut, neuere Versionen sind schon im fwjelaa vault.
+- Cutscene-Bundle, SkitKit, Voxel-Pet-Prompts: privat im Vault-Repo (Tools/). SkitKit nur auf dem Laptop; Stimme am_adam statt edge-tts. Keine Demo-mp4/wav committen.
