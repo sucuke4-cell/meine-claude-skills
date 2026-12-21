@@ -437,3 +437,6 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 ## 2026-12-21 — 5 weitere Pakete
 - Maps + Animations (fwjelaa): nicht eingebaut, neuere Versionen sind schon im fwjelaa vault.
 - Cutscene-Bundle, SkitKit, Voxel-Pet-Prompts: privat im Vault-Repo (Tools/). SkitKit nur auf dem Laptop; Stimme am_adam statt edge-tts. Keine Demo-mp4/wav committen.
+
+## 2026-12-21 — Regel für neue Skill-Pakete (Nutzer: „mach es ab jetzt immer so“)
+- Erst prüfen und gut/schlecht sagen. Nach dem Ja: privat in den Vault AI-Roblox-Games (Tools/ bzw. Assets/, ohne mp4/wav), Verweis in .claude/skills/, Notiz „Tools und Assets“, Tagebuch, Router-Zeile hier. Nie in dieses öffentliche Repo.
