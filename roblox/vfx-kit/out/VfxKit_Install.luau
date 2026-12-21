@@ -17,6 +17,7 @@ local kit = put(RS, "VfxKit", "ModuleScript", [[
 -- VfxKit: reusable Roblox VFX architecture (our own, 2026-12-21).
 --   VfxKit.register(name, effect)   add an effect definition (see Effects/*.luau)
 --   VfxKit.play(name, ctx) -> Handle  play it on this client; handle:stop() for loops (auras)
+--   VfxKit.perform(name, ctx)       character animation + effect, in time with each other
 --   VfxKit.setQuality(0..3), VfxKit.stopAll()
 -- Stages: bursts plan Anticipation -> Charge -> Release -> Impact -> Residual -> Cleanup;
 --         auras plan Activation -> Formation -> Idle loop -> Movement response -> Deactivation.
@@ -29,6 +30,7 @@ local Quality = require(script.Quality)
 local Textures = require(script.Textures)
 local Char = require(script.Char)
 local Lightning = require(script.Lightning)
+local Anims = require(script.Anims)
 
 export type Job = Runner.Job
 export type Ctx = {
@@ -58,6 +60,7 @@ local VfxKit = {
 	Textures = Textures,
 	Char = Char,
 	Lightning = Lightning,
+	Anims = Anims,
 }
 local registry: { [string]: Effect } = {}
 
@@ -118,16 +121,208 @@ function VfxKit.play(name: string, ctx: Ctx?): Handle?
 	return handle
 end
 
+-- Animation and effect together: the effect starts on its frame of the animation (at once if there is none).
+function VfxKit.perform(name: string, ctx: Ctx)
+	Anims.play(name, ctx.character, function()
+		VfxKit.play(name, ctx)
+	end)
+end
+
 function VfxKit.setQuality(level: number)
 	Quality.set(level)
 end
 
 function VfxKit.stopAll()
+	Anims.stopAll()
 	Runner.stopAll()
 end
 
 return VfxKit
 ]])
+put(kit, "Anims", "ModuleScript", [=[
+--!strict
+-- Anims: plays the character animation that belongs to an effect and calls back on the frame where the effect starts.
+-- Data: ReplicatedStorage.VfxAnims/<effect> (packed R15 keyframes). Unpublished clips only play in Studio; for a live
+-- game publish them (right-click the KeyframeSequence -> Save to Roblox) and paste the ids below. Never invent ids.
+local AnimationClipProvider = game:GetService("AnimationClipProvider")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+
+local Anims = {}
+Anims.ids = { SwordCombo = "", FrostSpecial = "", Transformation = "" } :: { [string]: string }
+
+local SWORD = { SwordCombo = true } -- these animations swing a sword
+local PARENT = {
+	LowerTorso = "HumanoidRootPart", UpperTorso = "LowerTorso", Head = "UpperTorso",
+	RightUpperArm = "UpperTorso", RightLowerArm = "RightUpperArm", RightHand = "RightLowerArm",
+	LeftUpperArm = "UpperTorso", LeftLowerArm = "LeftUpperArm", LeftHand = "LeftLowerArm",
+	RightUpperLeg = "LowerTorso", RightLowerLeg = "RightUpperLeg", RightFoot = "RightLowerLeg",
+	LeftUpperLeg = "LowerTorso", LeftLowerLeg = "LeftUpperLeg", LeftFoot = "LeftLowerLeg",
+}
+local cache: { [string]: string } = {}
+local running: { [Model]: AnimationTrack } = {}
+
+local function dataOf(name: string): any
+	local folder = ReplicatedStorage:FindFirstChild("VfxAnims")
+	local module = folder and folder:FindFirstChild(name)
+	return if module and module:IsA("ModuleScript") then require(module) :: any else nil
+end
+
+-- Packed tracks -> KeyframeSequence (also handy for publishing: parent it somewhere and Save to Roblox).
+function Anims.build(name: string): KeyframeSequence?
+	local data = dataOf(name)
+	if not data then
+		return nil
+	end
+	local frames: { [number]: { [string]: CFrame } } = { [data.vfx] = {} }
+	for joint, text in data.tracks do
+		for _, key in string.split(text, ",") do
+			local v: { number } = {}
+			for _, s in string.split(key, " ") do
+				table.insert(v, tonumber(s) :: number)
+			end
+			local move = if v[5] then CFrame.new(v[5] / 100, v[6] / 100, v[7] / 100) else CFrame.identity
+			frames[v[1]] = frames[v[1]] or {}
+			frames[v[1]][joint] = move * CFrame.Angles(math.rad(v[2]), math.rad(v[3]), math.rad(v[4]))
+		end
+	end
+	local clip = Instance.new("KeyframeSequence")
+	clip.Name = "Vfx" .. name
+	clip.Loop = false
+	clip.Priority = Enum.AnimationPriority.Action
+	for frame, poses in frames do
+		local keyframe = Instance.new("Keyframe")
+		keyframe.Time = frame / 60
+		local made: { [string]: Pose } = {}
+		local function pose(joint: string): Pose
+			if made[joint] then
+				return made[joint]
+			end
+			local p = Instance.new("Pose")
+			p.Name = joint
+			p.EasingStyle = Enum.PoseEasingStyle.Linear
+			p.Weight = if poses[joint] then 1 else 0 -- weight 0: only a parent for the poses below it
+			p.CFrame = poses[joint] or CFrame.identity
+			made[joint] = p
+			local parent = (PARENT :: any)[joint]
+			if parent then
+				pose(parent):AddSubPose(p)
+			else
+				keyframe:AddPose(p)
+			end
+			return p
+		end
+		for joint in poses do
+			pose(joint)
+		end
+		if frame == data.vfx then
+			local marker = Instance.new("KeyframeMarker")
+			marker.Name = "Vfx"
+			marker.Parent = keyframe
+		end
+		clip:AddKeyframe(keyframe)
+	end
+	return clip
+end
+
+local function idOf(name: string): string?
+	if Anims.ids[name] and Anims.ids[name] ~= "" then
+		return Anims.ids[name]
+	end
+	if not cache[name] and RunService:IsStudio() then
+		local clip = Anims.build(name)
+		if clip then
+			cache[name] = AnimationClipProvider:RegisterAnimationClip(clip)
+		end
+	end
+	return cache[name]
+end
+
+-- Simple one-handed sword in the right hand (this client only). Blade along the hand's -Z, like the animations expect.
+function Anims.sword(character: Model): Model?
+	local hand = character:FindFirstChild("RightHand")
+	if not hand or not hand:IsA("BasePart") then
+		return nil
+	end
+	local sword = Instance.new("Model")
+	sword.Name = "VfxSword"
+	local grip = CFrame.new(0, -0.15, 0) * CFrame.Angles(math.rad(-90), 0, 0)
+	local function piece(class: string, size: Vector3, at: CFrame, color: Color3, material: Enum.Material)
+		local p = Instance.new(class) :: BasePart
+		p.Size = size
+		p.Color = color
+		p.Material = material
+		p.CanCollide = false
+		p.CanQuery = false
+		p.CanTouch = false
+		p.Massless = true
+		p.CFrame = hand.CFrame * grip * at
+		local weld = Instance.new("WeldConstraint")
+		weld.Part0 = hand
+		weld.Part1 = p
+		weld.Parent = p
+		p.Parent = sword
+	end
+	local steel, dark, teal = Color3.fromRGB(205, 215, 225), Color3.fromRGB(40, 44, 60), Color3.fromRGB(47, 214, 200)
+	piece("Part", Vector3.new(0.18, 0.8, 0.18), CFrame.new(0, 0, 0), dark, Enum.Material.SmoothPlastic) -- grip
+	piece("Part", Vector3.new(0.24, 0.16, 0.95), CFrame.new(0, 0.45, 0), dark, Enum.Material.Metal) -- guard
+	piece("Part", Vector3.new(0.1, 2.5, 0.36), CFrame.new(0, 1.75, 0), steel, Enum.Material.Metal) -- blade
+	piece("Part", Vector3.new(0.12, 2.4, 0.08), CFrame.new(0, 1.7, 0), teal, Enum.Material.Neon) -- glowing line
+	piece("WedgePart", Vector3.new(0.1, 0.45, 0.36), CFrame.new(0, 3.22, 0), steel, Enum.Material.Metal) -- tip
+	sword.Parent = character
+	return sword
+end
+
+-- Play the animation for `name`; onVfx runs on its effect frame. Without a usable animation (other rig, not published)
+-- the effect starts at once, so nothing ever waits for a missing clip.
+function Anims.play(name: string, character: Model?, onVfx: () -> ()): AnimationTrack?
+	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+	local animator = humanoid and humanoid:FindFirstChildOfClass("Animator")
+	local data = dataOf(name)
+	local id = if humanoid and animator and data and humanoid.RigType == Enum.HumanoidRigType.R15 then idOf(name) else nil
+	if not (character and animator and id) then
+		onVfx()
+		return nil
+	end
+	if running[character] then
+		running[character]:Stop(0.05)
+	end
+	local animation = Instance.new("Animation")
+	animation.AnimationId = id
+	local track = animator:LoadAnimation(animation)
+	track.Priority = Enum.AnimationPriority.Action
+	track.Looped = false
+	running[character] = track
+	local sword = if SWORD[name] then Anims.sword(character) else nil
+	track.Stopped:Once(function()
+		if sword then
+			sword:Destroy()
+		end
+		if running[character] == track then
+			running[character] = nil
+		end
+	end)
+	track.Ended:Once(function() -- after the fade-out, so the pose never pops
+		track:Destroy()
+	end)
+	if data.vfx > 0 then
+		track:GetMarkerReachedSignal("Vfx"):Once(onVfx)
+	end
+	track:Play(0.08)
+	if data.vfx <= 0 then
+		onVfx()
+	end
+	return track
+end
+
+function Anims.stopAll()
+	for _, track in table.clone(running) do
+		track:Stop(0.1)
+	end
+end
+
+return Anims
+]=])
 put(kit, "Build", "ModuleScript", [[
 --!strict
 -- Build: small helpers that create VFX instances with safe defaults.
@@ -1923,6 +2118,82 @@ return {
 	build = build,
 }
 ]])
+local an = put(RS, "VfxAnims", "Folder")
+put(an, "FrostSpecial", "ModuleScript", [[
+-- FrostSpecial animation (R15), packed by tools/pack_anims.js from anims/VFX_FrostUppercut.py. Made with the make-anim kit by fwjelaa.
+-- Per joint: "frame x y z" keys (degrees, CFrame.Angles order), LowerTorso also px py pz in 1/100 stud. Do not edit by hand.
+return {
+	length = 84, -- frames at 60 fps
+	vfx = 0, -- frame on which the effect starts
+	tracks = {
+		LowerTorso = "0 -4 -32 0 0 -34 0,5 -7 -41 0 0 -54 5,7 -7 -43 0 0 -57 5,11 -10 -51 0 0 -78 12,28 -12 -58 0 0 -95 16,29 -11 -54 0 0 -91 13,30 -9 -42 0 0 -77 4,31 -6 -22 0 0 -55 -12,33 2 -4 0 0 -12 -18,36 5 0 0 0 -6 -20,53 4 -1 0 0 -8 -19,65 -3 -16 0 0 -42 -14,70 -3 -18 0 0 -41 -12,79 -4 -29 0 0 -35 -3,84 -4 -32 0 0 -34 0",
+		UpperTorso = "0 -12 4 0,7 -16 -6 0,11 -22 -13 0,28 -25 -18 0,29 -23 -16 0,30 -18 -8 0,31 -10 4 0,33 4 24 0,36 10 32 0,53 9 30 0,56 6 26 0,64 -7 9 0,84 -12 4 0",
+		Head = "0 8 24 0,2 9 28 0,5 12 39 0,7 12 41 0,11 16 57 0,28 18 66 0,29 17 61 0,30 14 46 0,31 10 20 0,33 14 -14 0,36 20 -24 0,53 18 -22 0,56 16 -16 0,64 8 7 0,70 8 10 0,79 8 21 0,84 8 24 0",
+		RightUpperArm = "0 59 31 -21,1 60 33 -19,4 61 53 -4,5 55 57 2,7 47 59 8,8 28 59 18,9 -3 55 35,10 -29 51 54,11 -42 49 66,17 -52 49 78,22 -57 51 89,28 -52 53 85,29 -46 51 71,30 -18 57 23,31 35 35 -36,32 74 31 -40,33 120 39 -6,34 119 46 1,35 120 56 9,36 122 70 14,37 154 73 -14,40 162 73 -21,46 155 70 -16,48 133 68 4,54 123 66 12,56 110 58 20,58 95 46 19,60 83 34 9,62 79 30 3,65 81 30 -3,70 79 30 -5,78 61 29 -17,84 59 31 -21",
+		RightLowerArm = "0 93 0 0,2 87 0 0,4 74 0 0,5 75 0 0,7 79 0 0,9 100 0 0,12 90 0 0,15 87 0 0,20 72 0 0,22 70 0 0,28 82 0 0,29 89 0 0,30 102 0 0,31 100 0 0,32 117 0 0,33 40 0 0,34 42 0 0,35 37 0 0,36 23 0 0,37 4 0 0,46 4 0 0,48 19 0 0,50 23 0 0,53 25 0 0,55 38 0 0,58 73 0 0,59 80 0 0,60 83 0 0,64 71 0 0,71 66 0 0,73 70 0 0,79 92 0 0,84 93 0 0",
+		RightHand = "0 0 0 0,84 0 0 0",
+		RightUpperLeg = "0 40 -15 34,1 41 -14 33,5 55 -2 27,7 57 0 26,11 75 7 16,28 89 9 7,29 84 12 11,30 66 13 24,31 38 -1 43,32 24 -13 43,33 1 -30 36,35 -13 -37 29,36 -15 -37 28,54 -12 -36 29,56 1 -31 36,59 14 -24 42,64 28 -17 45,70 31 -16 44,79 38 -14 36,84 40 -15 34",
+		RightLowerLeg = "0 -57 0 0,1 -59 0 0,4 -74 0 0,7 -80 0 0,11 -96 0 0,25 -105 0 0,29 -104 0 0,30 -98 0 0,32 -57 0 0,33 -22 0 0,35 -2 0 0,54 -3 0 0,55 -16 0 0,56 -24 0 0,59 -42 0 0,62 -55 0 0,65 -61 0 0,84 -57 0 0",
+		RightFoot = "0 24 13 -21,9 29 13 -20,28 25 13 -21,30 31 15 -28,31 32 19 -34,32 20 24 -30,33 -1 27 -25,35 -12 28 -24,36 -12 29 -23,54 -9 27 -25,56 3 26 -27,60 19 22 -31,65 29 17 -32,70 29 17 -31,84 24 13 -21",
+		LeftUpperArm = "0 76 -20 23,2 67 -16 17,3 67 -10 8,5 75 -1 -28,7 77 1 -38,8 81 3 -47,11 90 3 -65,19 93 1 -76,26 99 -2 -98,28 100 -2 -100,29 100 3 -83,30 94 18 -43,31 51 38 0,32 -2 7 22,33 -20 -25 -3,36 -25 -34 -18,40 -31 -32 -21,53 -27 -31 -16,55 -26 -27 -12,56 -24 -24 -7,57 -20 -19 -1,59 -2 -11 14,61 21 -6 19,62 31 -4 18,64 43 -4 15,68 48 -5 13,71 52 -10 12,77 65 -21 21,80 73 -21 23,84 76 -20 23",
+		LeftLowerArm = "0 58 0 0,1 66 0 0,3 108 0 0,4 117 0 0,17 107 0 0,28 92 0 0,29 107 0 0,30 131 0 0,31 127 0 0,32 117 0 0,33 88 0 0,36 60 0 0,40 59 0 0,53 67 0 0,55 76 0 0,58 101 0 0,60 112 0 0,66 118 0 0,72 106 0 0,75 93 0 0,80 64 0 0,84 58 0 0",
+		LeftHand = "0 0 0 0,84 0 0 0",
+		LeftUpperLeg = "0 58 8 -29,2 62 6 -32,5 71 -1 -41,7 72 -2 -42,11 78 -17 -52,28 75 -31 -59,29 79 -27 -54,30 82 -15 -41,31 73 -3 -21,32 55 0 -11,33 20 -2 -5,36 17 -5 -3,55 19 -3 -4,57 34 -2 -5,60 49 0 -9,63 58 0 -13,65 61 0 -14,70 61 0 -16,79 58 6 -26,84 58 8 -29",
+		LeftLowerLeg = "0 -60 0 0,1 -61 0 0,5 -82 0 0,7 -85 0 0,11 -102 0 0,28 -112 0 0,29 -110 0 0,30 -102 0 0,31 -84 0 0,32 -58 0 0,33 -2 0 0,37 -2 0 0,55 -2 0 0,57 -28 0 0,59 -44 0 0,62 -60 0 0,65 -68 0 0,84 -60 0 0",
+		LeftFoot = "0 8 -14 9,7 17 -14 14,11 21 -13 21,28 22 -12 29,29 22 -13 25,30 22 -13 17,31 17 -14 9,32 6 -14 6,33 -19 -14 5,55 -19 -14 5,57 -7 -14 5,59 0 -14 6,64 10 -14 7,84 8 -14 9",
+	},
+}
+]])
+put(an, "SwordCombo", "ModuleScript", [[
+-- SwordCombo animation (R15), packed by tools/pack_anims.js from anims/VFX_SwordCombo.py. Made with the make-anim kit by fwjelaa.
+-- Per joint: "frame x y z" keys (degrees, CFrame.Angles order), LowerTorso also px py pz in 1/100 stud. Do not edit by hand.
+return {
+	length = 104, -- frames at 60 fps
+	vfx = 12, -- frame on which the effect starts
+	tracks = {
+		LowerTorso = "0 -4 -28 0 0 -34 0,8 -2 -52 0 0 -38 12,9 -3 -47 0 0 -38 9,10 -4 -30 0 0 -38 0,12 -6 4 0 0 -42 -28,15 -6 12 0 0 -44 -32,21 -6 9 0 0 -43 -29,25 -4 -6 0 0 -42 -14,27 -4 -10 0 0 -42 -10,33 -4 4 0 0 -42 -6,34 -4 0 0 0 -42 -8,37 -5 -32 0 0 -42 -24,40 -4 -46 0 0 -42 -20,45 -4 -45 0 0 -41 -16,53 -3 -56 0 0 -50 16,60 -3 -60 0 0 -56 22,61 -3 -57 0 0 -56 18,62 -4 -47 0 0 -56 8,63 -5 -30 0 0 -55 -10,66 -7 8 0 0 -62 -42,69 -7 18 0 0 -64 -46,79 -7 15 0 0 -61 -43,88 -5 -9 0 0 -49 -19,93 -5 -12 0 0 -46 -16,100 -4 -25 0 0 -37 -3,104 -4 -28 0 0 -34 0",
+		UpperTorso = "0 -10 6 0,8 -6 -14 0,9 -7 -12 0,10 -10 -4 0,12 -16 18 0,15 -18 26 0,21 -17 23 0,27 -12 12 0,33 -12 24 0,34 -12 20 0,35 -12 8 0,37 -12 -10 0,40 -10 -18 0,45 -10 -16 0,60 -8 -21 0,61 -8 -19 0,62 -9 -13 0,66 -14 22 0,69 -15 32 0,79 -15 29 0,88 -13 15 0,104 -10 6 0",
+		Head = "0 8 20 0,1 8 23 0,3 6 37 0,5 6 43 0,7 4 55 0,8 4 58 0,9 5 51 0,10 6 30 0,12 4 -20 0,15 2 -34 0,21 3 -29 0,25 5 -6 0,27 6 0 0,28 6 -2 0,31 6 -20 0,33 6 -26 0,34 6 -18 0,35 6 6 0,37 6 42 0,40 6 54 0,45 6 53 0,52 6 65 0,60 6 72 0,61 6 68 0,62 6 54 0,63 6 32 0,66 6 -26 0,69 6 -44 0,79 6 -39 0,88 7 -4 0,93 7 0 0,100 8 16 0,104 8 20 0",
+		RightUpperArm = "0 94 33 -44,1 95 31 -45,3 103 17 -45,4 105 14 -44,5 97 18 -41,6 85 18 -36,7 90 12 -31,8 94 11 -31,9 91 3 -37,10 72 -10 -75,11 51 -16 -94,12 33 -33 -100,13 30 -37 -93,15 17 -28 -91,16 39 -14 -62,17 51 9 -47,18 55 28 -38,19 56 38 -33,20 56 40 -32,21 58 52 -24,22 63 57 -24,23 67 56 -26,24 73 50 -32,26 89 35 -41,27 92 33 -42,29 90 36 -39,31 102 42 -41,32 104 45 -40,33 101 47 -37,34 125 40 -55,35 133 42 -66,36 -121 38 -143,37 -54 -20 -147,40 -66 -26 -160,41 -78 -13 -165,42 -83 -5 -164,44 -85 -2 -165,45 -91 6 -165,46 -106 29 -162,47 -136 54 -144,48 177 63 -104,50 146 59 -77,51 94 60 -36,52 66 47 -26,53 64 42 -29,57 60 37 -27,60 71 39 -32,62 58 38 -23,63 56 39 -16,64 59 31 -33,65 64 18 -41,66 63 3 -42,67 67 6 -36,68 65 8 -39,69 60 4 -45,71 67 3 -42,75 62 7 -43,78 62 9 -43,82 69 23 -39,86 70 33 -39,95 77 34 -38,96 80 34 -38,98 94 31 -42,104 94 33 -44",
+		RightLowerArm = "0 4 0 0,4 4 0 0,5 28 0 0,6 72 0 0,7 77 0 0,8 71 0 0,9 88 0 0,10 91 0 0,11 86 0 0,13 63 0 0,15 78 0 0,16 64 0 0,19 75 0 0,22 74 0 0,24 84 0 0,25 79 0 0,26 68 0 0,27 62 0 0,29 68 0 0,30 59 0 0,31 42 0 0,32 36 0 0,33 38 0 0,34 4 0 0,50 4 0 0,51 46 0 0,52 76 0 0,56 88 0 0,57 87 0 0,60 75 0 0,62 93 0 0,63 95 0 0,64 103 0 0,65 90 0 0,66 89 0 0,67 73 0 0,68 73 0 0,69 78 0 0,70 64 0 0,71 59 0 0,74 68 0 0,77 71 0 0,82 58 0 0,86 57 0 0,89 48 0 0,93 45 0 0,95 38 0 0,96 31 0 0,98 4 0 0,104 4 0 0",
+		RightHand = "0 -42 -26 -21,2 -44 -20 -18,3 -36 -23 -16,4 -22 -25 -10,5 -31 -21 -13,6 -68 -20 -41,7 -76 -34 -66,8 -46 -41 -34,9 -48 -20 -21,10 -41 27 22,11 -25 34 14,12 -38 16 12,13 -69 -20 -42,14 -80 -22 -65,15 -91 -28 -92,16 -110 -46 -117,17 -127 -46 -136,18 -140 -44 -150,19 -146 -41 -156,20 -146 -41 -157,21 -150 -34 -162,22 -146 -29 -162,23 -136 -26 -157,24 -121 -16 -155,25 -100 -5 -157,26 -76 0 -1,27 -59 -2 -3,28 -57 -3 -5,29 -60 -4 -6,30 -56 -2 -3,32 -32 13 8,33 -25 22 10,34 3 19 -1,35 9 18 -3,36 1 -51 1,37 -119 -36 -133,38 -77 -1 -3,39 -70 6 15,40 -59 12 20,41 -51 37 36,42 -63 43 53,43 -69 44 61,44 -70 44 63,45 -83 46 80,46 -118 42 128,47 -147 21 167,48 -163 -2 -179,49 -171 -11 -178,50 -174 -18 -178,51 157 -40 165,52 111 -60 114,53 79 -59 77,54 71 -55 68,56 62 -58 58,57 61 -58 57,60 72 -48 66,62 55 -40 42,63 59 -37 44,64 30 -48 23,65 6 -56 5,66 -40 -55 -34,67 -83 -58 -82,68 -98 -48 -101,69 -112 -34 -126,70 -122 -15 -157,71 -119 -15 -155,75 -124 -16 -158,78 -124 -16 -158,79 -122 -15 -157,81 -114 -15 -151,85 -102 -18 -126,89 -90 -21 -91,91 -89 -23 -87,93 -86 -21 -80,95 -79 -19 -60,97 -63 -19 -33,98 -54 -20 -25,101 -46 -23 -22,104 -43 -25 -21",
+		RightUpperLeg = "0 39 -18 36,1 40 -16 35,3 43 -8 29,5 45 -6 26,7 49 1 19,8 50 2 18,9 48 -2 22,10 42 -15 36,11 27 -19 44,12 10 -35 45,15 4 -44 44,20 5 -42 44,22 12 -39 47,25 31 -33 51,27 37 -33 52,33 22 -36 49,34 23 -33 48,37 33 -14 38,40 38 0 29,45 39 -1 29,48 49 3 22,50 51 4 20,52 58 6 14,60 66 7 8,61 64 7 11,62 58 4 23,63 45 -8 40,64 33 -12 48,65 22 -23 54,66 11 -39 55,69 3 -53 53,79 7 -48 54,85 22 -27 53,88 27 -21 50,93 30 -19 48,100 38 -17 39,104 39 -18 36",
+		RightLowerLeg = "0 -57 0 0,9 -64 0 0,11 -57 0 0,12 -41 0 0,15 -34 0 0,20 -35 0 0,21 -36 0 0,24 -51 0 0,26 -57 0 0,28 -57 0 0,33 -50 0 0,36 -55 0 0,45 -60 0 0,52 -74 0 0,62 -81 0 0,64 -72 0 0,65 -63 0 0,66 -49 0 0,69 -37 0 0,78 -40 0 0,84 -57 0 0,88 -63 0 0,96 -63 0 0,104 -57 0 0",
+		RightFoot = "0 25 13 -22,8 16 14 -15,9 19 13 -17,10 26 13 -22,11 29 18 -33,12 28 25 -38,15 27 28 -39,21 28 25 -39,24 31 17 -36,27 33 12 -30,33 34 16 -36,37 29 12 -30,40 25 13 -27,45 25 13 -26,53 18 14 -14,60 16 14 -13,61 19 14 -14,63 35 12 -28,64 38 16 -37,66 38 29 -46,69 35 32 -48,78 35 31 -47,81 36 28 -45,88 34 19 -37,93 32 18 -35,100 26 14 -25,104 25 13 -22",
+		LeftUpperArm = "0 58 -27 22,3 59 -27 22,5 67 -27 26,10 76 -27 30,11 67 -28 27,12 46 -27 25,14 47 -27 33,15 34 -23 34,16 25 -15 37,17 18 -1 33,23 17 -6 32,25 12 -11 21,27 8 -18 6,29 7 -22 0,31 0 -18 -1,34 -17 -6 -2,35 -19 -5 -2,36 -14 -7 0,37 0 -10 4,38 10 -27 1,39 25 -41 -1,42 41 -47 0,47 45 -48 1,51 63 -54 9,52 67 -50 14,54 79 -30 30,55 81 -26 32,62 84 -25 35,63 76 -28 32,64 58 -34 23,65 32 -35 12,68 9 -20 10,70 -10 -7 -9,71 -18 -1 -19,81 -15 -5 -23,84 -8 -15 -27,89 7 -37 -35,92 12 -43 -36,94 14 -43 -32,96 22 -43 -23,101 48 -35 9,104 57 -28 20",
+		LeftLowerArm = "0 61 0 0,3 59 0 0,10 35 0 0,11 50 0 0,12 81 0 0,14 93 0 0,15 117 0 0,16 134 0 0,17 143 0 0,23 140 0 0,27 116 0 0,29 110 0 0,33 121 0 0,36 122 0 0,38 111 0 0,39 95 0 0,42 77 0 0,47 71 0 0,50 53 0 0,52 49 0 0,54 35 0 0,55 31 0 0,62 26 0 0,63 40 0 0,65 94 0 0,67 116 0 0,68 123 0 0,69 123 0 0,71 112 0 0,72 111 0 0,83 107 0 0,85 101 0 0,91 76 0 0,98 72 0 0,104 62 0 0",
+		LeftHand = "0 0 0 0,104 0 0 0",
+		LeftUpperLeg = "0 58 6 -25,8 58 16 -48,9 58 13 -43,12 66 -9 4,15 69 -12 11,21 67 -11 9,25 64 -5 -5,27 64 -3 -9,33 64 -10 4,34 64 -8 0,37 60 7 -29,40 58 14 -42,45 59 12 -41,52 63 9 -53,60 64 7 -59,61 65 5 -56,62 67 2 -46,63 70 -1 -29,66 80 -9 9,69 83 -12 19,79 81 -11 16,88 69 -5 -7,93 67 -3 -11,101 59 5 -24,104 58 6 -25",
+		LeftLowerLeg = "0 -58 0 0,12 -66 0 0,23 -65 0 0,28 -63 0 0,33 -52 0 0,34 -57 0 0,35 -67 0 0,37 -78 0 0,54 -74 0 0,60 -77 0 0,64 -87 0 0,66 -89 0 0,80 -85 0 0,88 -75 0 0,93 -73 0 0,101 -60 0 0,104 -58 0 0",
+		LeftFoot = "0 6 -14 8,8 11 -14 14,12 8 -14 6,27 5 -14 7,33 -5 -14 7,34 -1 -14 7,37 24 -14 9,40 28 -14 12,45 25 -14 12,53 14 -13 17,59 14 -13 19,61 15 -13 18,63 20 -14 10,65 20 -14 7,104 6 -14 8",
+	},
+}
+]])
+put(an, "Transformation", "ModuleScript", [[
+-- Transformation animation (R15), packed by tools/pack_anims.js from anims/VFX_StormAscension.py. Made with the make-anim kit by fwjelaa.
+-- Per joint: "frame x y z" keys (degrees, CFrame.Angles order), LowerTorso also px py pz in 1/100 stud. Do not edit by hand.
+return {
+	length = 180, -- frames at 60 fps
+	vfx = 0, -- frame on which the effect starts
+	tracks = {
+		LowerTorso = "0 0 0 0 0 -6 0,3 -1 0 0 0 -14 1,9 -5 0 0 0 -47 6,13 -5 0 0 0 -54 6,19 -8 0 0 0 -87 11,21 -9 0 0 0 -94 12,68 -11 0 0 0 -112 14,69 -9 0 0 0 -99 11,70 -3 0 0 0 -60 2,72 6 0 0 0 -8 -10,80 4 0 0 0 -20 -8,91 4 0 0 0 -23 -7,96 -6 0 0 0 -54 4,98 -8 0 0 0 -60 6,100 -5 0 0 0 -50 3,102 4 0 0 0 -20 -6,115 2 0 0 0 -27 -3,134 2 0 0 0 -27 -3,156 0 0 0 0 -23 0,180 0 0 0 0 -6 0",
+		UpperTorso = "0 -2 0 0,21 -15 0 0,68 -18 0 0,69 -14 0 0,72 16 0 0,91 11 0 0,96 -10 0 0,98 -14 0 0,100 -7 0 0,102 12 0 0,132 7 0 0,149 0 0 0,180 -2 0 0",
+		Head = "0 2 0 0,13 -5 0 0,21 -14 0 0,68 -18 0 0,69 -13 0 0,70 4 0 0,72 26 0 0,91 21 0 0,96 7 0 0,98 4 0 0,100 7 0 0,102 18 0 0,113 13 0 0,133 11 0 0,149 4 0 0,180 2 0 0",
+		RightUpperArm = "0 -1 19 0,3 1 24 2,5 8 33 5,6 -4 30 15,7 -5 30 19,10 0 34 24,13 2 35 24,15 10 41 23,19 40 61 13,21 50 66 8,43 78 70 -12,51 76 70 -11,68 52 66 8,69 33 59 16,70 -8 28 28,71 -35 16 23,72 -59 6 19,73 -62 3 18,91 -57 5 16,92 -53 7 15,93 -44 11 12,94 -25 21 9,95 -2 31 9,96 15 35 8,97 24 34 6,99 28 32 6,100 28 22 8,101 32 -4 19,102 45 9 51,103 49 19 55,106 51 19 57,110 52 18 54,113 49 7 52,118 47 -1 48,129 46 -4 47,132 42 -7 45,135 33 -14 40,139 12 -21 26,141 0 -19 18,144 -12 -9 14,149 -14 4 13,156 -12 9 12,159 -7 14 11,161 2 19 7,169 -1 19 2,180 -1 19 0",
+		RightLowerArm = "0 4 0 0,5 4 0 0,6 37 0 0,7 50 0 0,8 57 0 0,10 64 0 0,12 66 0 0,16 75 0 0,20 68 0 0,29 65 0 0,45 52 0 0,51 54 0 0,67 72 0 0,70 66 0 0,71 69 0 0,72 63 0 0,78 58 0 0,84 65 0 0,91 69 0 0,94 96 0 0,96 96 0 0,98 106 0 0,101 90 0 0,102 25 0 0,103 4 0 0,110 4 0 0,112 21 0 0,116 36 0 0,121 43 0 0,130 46 0 0,133 54 0 0,138 74 0 0,140 77 0 0,143 72 0 0,149 51 0 0,156 41 0 0,159 25 0 0,161 4 0 0,180 4 0 0",
+		RightHand = "0 0 0 0,180 0 0 0",
+		RightUpperLeg = "0 18 -20 10,2 23 -20 12,7 50 -12 29,9 56 -8 33,13 61 -4 35,21 83 15 35,68 93 26 32,69 84 18 35,70 59 -2 36,71 40 -14 33,72 9 -28 22,74 17 -25 26,78 24 -21 29,91 30 -19 31,96 61 -4 35,98 66 -2 36,99 64 -3 36,100 57 -6 35,101 46 -12 34,102 28 -20 29,118 36 -16 31,154 37 -18 30,161 34 -19 26,174 21 -20 12,180 18 -20 10",
+		RightLowerLeg = "0 -29 0 0,2 -37 0 0,6 -66 0 0,8 -76 0 0,13 -85 0 0,18 -107 0 0,21 -116 0 0,68 -127 0 0,69 -119 0 0,71 -65 0 0,72 -16 0 0,74 -30 0 0,78 -42 0 0,91 -51 0 0,96 -85 0 0,98 -90 0 0,99 -88 0 0,100 -81 0 0,101 -69 0 0,102 -45 0 0,108 -52 0 0,114 -55 0 0,133 -57 0 0,160 -49 0 0,180 -29 0 0",
+		RightFoot = "0 13 14 -3,7 28 14 -12,11 29 14 -16,20 36 13 -22,68 36 13 -27,69 37 13 -24,70 34 13 -18,71 26 13 -16,72 6 14 -15,74 12 14 -15,77 16 14 -16,82 20 14 -16,90 20 14 -16,95 30 13 -17,98 32 13 -17,100 30 13 -17,101 27 14 -16,102 18 14 -15,122 22 14 -16,155 19 14 -14,167 18 14 -8,180 13 14 -3",
+		LeftUpperArm = "0 -1 -19 0,3 1 -24 -2,5 8 -33 -5,6 -4 -30 -15,7 -5 -30 -19,10 0 -34 -24,13 2 -35 -24,15 10 -41 -23,19 40 -61 -13,21 50 -66 -8,43 78 -70 12,51 76 -70 11,68 52 -66 -8,69 33 -59 -16,70 -8 -28 -28,71 -35 -16 -23,72 -59 -6 -19,73 -62 -3 -18,91 -57 -5 -16,92 -53 -7 -15,93 -44 -11 -12,94 -25 -21 -9,95 -2 -31 -9,96 15 -35 -8,97 24 -34 -6,99 28 -32 -6,100 28 -22 -8,101 32 4 -19,102 45 -9 -51,103 49 -19 -55,106 51 -19 -57,110 52 -18 -54,113 49 -7 -52,118 47 1 -48,129 46 4 -47,132 42 7 -45,135 33 14 -40,139 12 21 -26,141 0 19 -18,144 -12 9 -14,149 -14 -4 -13,156 -12 -9 -12,159 -7 -14 -11,161 2 -19 -7,169 -1 -19 -2,180 -1 -19 0",
+		LeftLowerArm = "0 4 0 0,5 4 0 0,6 37 0 0,7 50 0 0,8 57 0 0,10 64 0 0,12 66 0 0,16 75 0 0,20 68 0 0,29 65 0 0,45 52 0 0,51 54 0 0,67 72 0 0,70 66 0 0,71 69 0 0,72 63 0 0,78 58 0 0,84 65 0 0,91 69 0 0,94 96 0 0,96 96 0 0,98 106 0 0,101 90 0 0,102 25 0 0,103 4 0 0,110 4 0 0,112 21 0 0,116 36 0 0,121 43 0 0,130 46 0 0,133 54 0 0,138 74 0 0,140 77 0 0,143 72 0 0,149 51 0 0,156 41 0 0,159 25 0 0,161 4 0 0,180 4 0 0",
+		LeftHand = "0 0 0 0,180 0 0 0",
+		LeftUpperLeg = "0 18 20 -10,2 23 20 -12,7 50 12 -29,9 56 8 -33,13 61 4 -35,21 83 -15 -35,68 93 -26 -32,69 84 -18 -35,70 59 2 -36,71 40 14 -33,72 9 28 -22,74 17 25 -26,78 24 21 -29,91 30 19 -31,96 61 4 -35,98 66 2 -36,99 64 3 -36,100 57 6 -35,101 46 12 -34,102 28 20 -29,118 36 16 -31,154 37 18 -30,161 34 19 -26,174 21 20 -12,180 18 20 -10",
+		LeftLowerLeg = "0 -29 0 0,2 -37 0 0,6 -66 0 0,8 -76 0 0,13 -85 0 0,18 -107 0 0,21 -116 0 0,68 -127 0 0,69 -119 0 0,71 -65 0 0,72 -16 0 0,74 -30 0 0,78 -42 0 0,91 -51 0 0,96 -85 0 0,98 -90 0 0,99 -88 0 0,100 -81 0 0,101 -69 0 0,102 -45 0 0,108 -52 0 0,114 -55 0 0,133 -57 0 0,160 -49 0 0,180 -29 0 0",
+		LeftFoot = "0 13 -14 3,7 28 -14 12,11 29 -14 16,20 36 -13 22,68 36 -13 27,69 37 -13 24,70 34 -13 18,71 26 -13 16,72 6 -14 15,74 12 -14 15,77 16 -14 16,82 20 -14 16,90 20 -14 16,95 30 -13 17,98 32 -13 17,100 30 -13 17,101 27 -14 16,102 18 -14 15,122 22 -14 16,155 19 -14 14,167 18 -14 8,180 13 -14 3",
+	},
+}
+]])
 put(SPS, "VfxShowcase", "LocalScript", [[
 --!strict
 -- VfxShowcase (LocalScript in StarterPlayer.StarterPlayerScripts): a small test panel for every VfxKit effect.
@@ -2046,7 +2317,7 @@ for _, name in VfxKit.names() do
 				setAura(name, VfxKit.play(name, { character = character }))
 			end
 		else
-			VfxKit.play(name, {
+			VfxKit.perform(name, {
 				character = character,
 				onAura = function(handle: any) -- Storm Ascension ends in the Storm Aura: its button can switch it off
 					if auras.StormAura then

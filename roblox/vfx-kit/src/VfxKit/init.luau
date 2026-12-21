@@ -2,6 +2,7 @@
 -- VfxKit: reusable Roblox VFX architecture (our own, 2026-12-21).
 --   VfxKit.register(name, effect)   add an effect definition (see Effects/*.luau)
 --   VfxKit.play(name, ctx) -> Handle  play it on this client; handle:stop() for loops (auras)
+--   VfxKit.perform(name, ctx)       character animation + effect, in time with each other
 --   VfxKit.setQuality(0..3), VfxKit.stopAll()
 -- Stages: bursts plan Anticipation -> Charge -> Release -> Impact -> Residual -> Cleanup;
 --         auras plan Activation -> Formation -> Idle loop -> Movement response -> Deactivation.
@@ -14,6 +15,7 @@ local Quality = require(script.Quality)
 local Textures = require(script.Textures)
 local Char = require(script.Char)
 local Lightning = require(script.Lightning)
+local Anims = require(script.Anims)
 
 export type Job = Runner.Job
 export type Ctx = {
@@ -43,6 +45,7 @@ local VfxKit = {
 	Textures = Textures,
 	Char = Char,
 	Lightning = Lightning,
+	Anims = Anims,
 }
 local registry: { [string]: Effect } = {}
 
@@ -103,11 +106,19 @@ function VfxKit.play(name: string, ctx: Ctx?): Handle?
 	return handle
 end
 
+-- Animation and effect together: the effect starts on its frame of the animation (at once if there is none).
+function VfxKit.perform(name: string, ctx: Ctx)
+	Anims.play(name, ctx.character, function()
+		VfxKit.play(name, ctx)
+	end)
+end
+
 function VfxKit.setQuality(level: number)
 	Quality.set(level)
 end
 
 function VfxKit.stopAll()
+	Anims.stopAll()
 	Runner.stopAll()
 end
 

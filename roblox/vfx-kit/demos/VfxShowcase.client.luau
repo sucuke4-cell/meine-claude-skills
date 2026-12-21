@@ -120,7 +120,7 @@ for _, name in VfxKit.names() do
 				setAura(name, VfxKit.play(name, { character = character }))
 			end
 		else
-			VfxKit.play(name, {
+			VfxKit.perform(name, {
 				character = character,
 				onAura = function(handle: any) -- Storm Ascension ends in the Storm Aura: its button can switch it off
 					if auras.StormAura then

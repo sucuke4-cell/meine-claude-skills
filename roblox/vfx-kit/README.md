@@ -18,6 +18,8 @@ server-validated replication.
 | `tools/ForgeAudit.luau` | read-only scan of a Studio place for VFX Forge leftovers |
 | `src/VfxKit/Char.luau`, `Lightning.luau` | character helpers (root, hand, feet, speed, hit-stop), pooled lightning bolts |
 | `src/Effects/*.luau` | demos: BrainrotAura, CosmicAura, SwordCombo, FrostSpecial, Transformation, StormAura |
+| `src/VfxKit/Anims.luau`, `src/VfxAnims/` | R15 character animations that start their effect on the right frame (`VfxKit.perform(name, ctx)`), demo sword |
+| `anims/` + `tools/pack_anims.js` | animation sources for the make-anim kit by fwjelaa (CC BY 4.0) and the packer (max 2 deg error) |
 | `demos/VfxShowcase.client.luau` | test panel (buttons per effect, quality, stop all) |
 | `demos/VfxServer.server.luau` | optional replication entry (server validates) |
 | `out/VfxKit_Install.luau` | ONE script for the Studio command bar: installs everything (one undo step) |
@@ -37,5 +39,6 @@ and are tinted in code; never invent asset ids.
 Studio test done on the laptop (2026-12-21, R15, PC + phone simulator): all 6 effects run without errors, follow the
 character and clean up; five bugs found and fixed. Textures uploaded, sword arcs rebuilt with
 `Build.glowCard` (fixed direction). Ice spikes (`Build.spike`), lightning (solid core + glow)
-and the strike flash match the concept sheets. Still open: R6,
+and the strike flash match the concept sheets. The three animations play in time with their effects; they only play in
+Studio until they are published and their ids are in `Anims.ids`. Still open: R6,
 a real phone. `tools/check.sh` passed before these fixes and has **not been re-run since** (no luau tools on the laptop).

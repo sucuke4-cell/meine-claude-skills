@@ -48,6 +48,11 @@ in-plane rotation). Card textures point to +Z: turn the card half a turn to poin
 Pointed shapes: `Build.spike`. Lightning: untextured beams, short segments (~2 studs), thin; glow with low LightEmission so
 its colour shows on a bright sky. Keep `Screen.pulse` brightness ~0.1: more turns the whole screen white.
 
+## Character animations
+`VfxKit.perform(name, ctx)` = animation + effect. New one: write `anims/VFX_<Move>.py` (copy the make-anim pack to a scratch
+folder first, put the file in its `anims/`), show the preview and wait for OK, then `node tools/pack_anims.js <pack>/out` (add it
+to MAP) and register it in `Anims.luau`. Hits must land on the effect's own timeline. Live games need published ids; ask first.
+
 ## VFX Forge
 The user owns VFX Forge v2.4.0-rc1 (Studio plugin, laptop only). Run `tools/ForgeAudit.luau` there and ask for
 screenshots of its windows before using any Forge feature. Never invent Forge APIs.

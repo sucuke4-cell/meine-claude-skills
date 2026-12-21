@@ -50,6 +50,10 @@ lines.append('local fx = put(RS, "VfxEffects", "Folder")')
 for f in sorted(os.listdir(os.path.join(ROOT, "src/Effects"))):
     if f.endswith(".luau") and not f.startswith("_"):
         lines.append(f'put(fx, "{f[:-5]}", "ModuleScript", ' + long_string(src("src/Effects/" + f)) + ")")
+lines.append('local an = put(RS, "VfxAnims", "Folder")')
+for f in sorted(os.listdir(os.path.join(ROOT, "src/VfxAnims"))):
+    if f.endswith(".luau"):
+        lines.append(f'put(an, "{f[:-5]}", "ModuleScript", ' + long_string(src("src/VfxAnims/" + f)) + ")")
 lines.append('put(SPS, "VfxShowcase", "LocalScript", ' + long_string(src("demos/VfxShowcase.client.luau")) + ")")
 lines.append('put(game:GetService("ServerScriptService"), "VfxServer", "Script", ' + long_string(src("demos/VfxServer.server.luau")) + ")")
 lines.append('if rec then CHS:FinishRecording(rec, Enum.FinishRecordingOperation.Commit) end')
