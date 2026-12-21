@@ -1,6 +1,6 @@
 ---
 name: roblox-vfx
-description: "Designs, builds, tests and improves ANY Roblox visual effect with our VfxKit (auras incl. brainrot/simulator and RNG-style, combat slashes/impacts, elemental specials, environment, cinematic transformations). Use when the user asks for a Roblox VFX, aura, ability effect, slash, explosion, transformation or 'make a <colour> <element> aura with ...'. Previews first, code type-checked + smoke-tested, Studio test on the user's laptop."
+description: "Designs, builds, tests and improves ANY Roblox visual effect with our VfxKit (auras incl. brainrot/simulator and RNG-style, combat slashes/impacts, elemental specials, environment, cinematic transformations). Use when the user asks for a Roblox VFX, aura, ability effect, slash, explosion, transformation or 'make a red fire aura with ...'. Previews first, code type-checked + smoke-tested, Studio test on the user's laptop."
 ---
 
 # roblox-vfx – our Roblox VFX workflow
