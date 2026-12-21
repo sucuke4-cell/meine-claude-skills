@@ -439,4 +439,4 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 - Cutscene-Bundle, SkitKit, Voxel-Pet-Prompts: privat im Vault-Repo (Tools/). SkitKit nur auf dem Laptop; Stimme am_adam statt edge-tts. Keine Demo-mp4/wav committen.
 
 ## 2026-12-21 — Regel für neue Skill-Pakete (Nutzer: „mach es ab jetzt immer so“)
-- Erst prüfen und gut/schlecht sagen. Nach dem Ja: privat in den Vault AI-Roblox-Games (Tools/ bzw. Assets/, ohne mp4/wav), Verweis in .claude/skills/, Notiz „Tools und Assets“, Tagebuch, Router-Zeile hier. Nie in dieses öffentliche Repo.
+- Erst prüfen und gut/schlecht sagen. Nach dem Ja: jeder Skill kommt auf GitHub UND in Obsidian. Lizenz passt → wie bisher in dieses öffentliche Repo (Credit + Lizenz) und in der Vault-Notiz „Skills Übersicht“ eintragen. Keine/unklare Lizenz → nur privat in den Vault (Tools/, Verweis in .claude/skills/, „Tools und Assets“). Immer: Tagebuch, Router-Zeile hier, keine mp4/wav.
