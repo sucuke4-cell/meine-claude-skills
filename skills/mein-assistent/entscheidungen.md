@@ -428,3 +428,8 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ## 2026-12-10 — Lern-Website für die Berufsschule
 - Nutzer will auch Websites ohne Video-Bezug (hier: Lernseite für Lehrerin/Klasse). Inhalte auf Deutsch (Zielgruppe deutsche Berufsschule), nicht Englisch. Veröffentlicht als privates Claude-Artifact; Teilen entscheidet der Nutzer.
+
+## 2026-12-21 — 3 Roblox-Pakete geprüft
+- roblox-art-pipeline: gut, sicher (nur Roblox Open Cloud mit eigenem Schlüssel), aber ohne Lizenz → nur PRIVAT im Vault-Repo AI-Roblox-Games (Tools/), nie in dieses öffentliche Repo.
+- UI Icon Pack: nur Ordner 09/11 CC0; Rest ohne Lizenz. Nutzer entscheidet: benutzen und für unsere Spiele abändern. Liegt privat im Vault (Assets/).
+- Picture-to-Roblox-Model: nicht extra eingebaut, ist schon als fwjelaa make-model (neuere Version) im Vault.

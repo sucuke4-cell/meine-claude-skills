@@ -47,6 +47,8 @@ Lies **`entscheidungen.md`** (in diesem Skill-Ordner) am Anfang jeder Sitzung bz
 | Werwolf / Wolfsmensch / Tier-Mensch-Monster (realistischer, muskulös, Zottelfell) | `werewolf-build` (werewolf.py + head_bench.py) |
 | NUR wenn der Nutzer „antialgorithm“ sagt oder sagt „zu langweilig / zu typisch / zu KI / schon tausendmal gesehen“ | `antialgorithm` (opt-in: weg von der Durchschnitts-Idee, seed.py, moves.py) |
 | Zwischensequenz/Cutscene für ein Roblox-Spiel (Boss-Auftritt, Belohnung, Übergang zurück ins Spielen) | `roblox-cinematic-director` (PRIVAT im Repo tech-kanal unter .claude/skills — Repo anhängen; Geräusche trotzdem mit earshot) |
+| Roblox-Requisiten mit handgemalten Texturen, Spiel-Icons, UI-Fenster (9-Slice), Luau-Asset-Tabellen | `roblox-art-pipeline` (PRIVAT im Vault-Repo AI-Roblox-Games unter Tools/; Icons in Assets/UI Icon Pack; Übersicht „Tools und Assets.md“) |
+| Bild → Roblox-Modell | fwjelaa `make-model` (im Vault unter fwjelaa/skills/make-model) |
 | Man sieht nicht, dass es Nacht ist / Hintergrund leer oder nur grün / kein Wald im Hintergrund | `mood-skies` (sky_kit.js: Mond, Sterne, Milchstraße, Wolken, Sternschnuppe, Baumwand, Horizont-Silhouetten) |
 | Eine Serie mit vielen Folgen aus einer Idee, „Teil 2/3…“, Karte/Grundriss/Zahl im Video zeigen | `series-engine` (series.py: Serien-Bibel + Folgen-Brief; info_card.js: animierte Karten + Tage-Zähler) |
 | Video hochladen: Keywords, Beschreibung, Tags, Playlist, YouTube-Einstellungen, „warum findet mich keiner“ | `upload-launch` (seo_pack.py → out/<ep>_upload.md) + `packaging-lab` |

@@ -486,3 +486,7 @@
 - Neue Spielideen im Vault: One Umbrella, dann (Nutzerwunsch Simulator) Rain Catcher Simulator.
 - Neues Skript `video-studio/roblox/blender/rain_sim_preview.py`: Stadtplatz (Wasserturm, Häuser, Tore, Regen, Spieler mit Schirm), 5 Schirm-Stufen, 3 Puddle Pets. Bilder im Vault unter Bilder/rainsim_*.jpg.
 - Wartet auf OK des Nutzers, danach Karte (fwjelaa make-map) und Luau-Systeme.
+
+## 2026-12-21 ~13:30 Drei Pakete geprüft und eingebaut
+- art-pipeline + UI Icon Pack privat in AI-Roblox-Games (Tools/, Assets/), Test-Build Lamp_Post + Icon_Coin mit bpy 5.3 ok. Router-Zeile ergänzt.
+- Rain Catcher Simulator: Vorschau gezeigt, nächster Schritt nach OK: Karte + Luau-Systeme (Icons/UI aus den neuen Paketen).
