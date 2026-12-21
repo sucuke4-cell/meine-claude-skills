@@ -497,3 +497,7 @@
 
 ## 2026-12-21 ~14:30 make-ragdoll, claude-eyes, Porcelain Line eingebaut (privat im Vault)
 - Offen weiter: OK zum Rain-Catcher-Look → dann Design-Dokument + Phasen-Pläne (Porcelain-Line-Ablauf), Karte, Luau.
+
+## 2026-12-21 ~14:50 Skill-Tests
+- Getestet in der Cloud: art-pipeline (Regen-Set + Icons), HUD-Entwurf (UI-Kit + Icon Pack), make-model (Boot Frog, 16k Dreiecke, ROBLOX READY), make-anim (Run/GroundSlam/SpinKick), claude-eyes, Luau-Compile aller Studio-Kits (0 Fehler). Ergebnisse: Vault-Notiz „Test - neue Skills“.
+- Neu: `video-studio/roblox/blender/bpy_blender_wrapper.sh` (als `blender` in PATH legen, BPY_PYTHON=<bpyenv python>), fwjelaa-Kits in einer Kopie mit CLOUD_CYCLES=1 auf Cycles umstellen.
