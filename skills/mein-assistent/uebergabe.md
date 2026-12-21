@@ -494,3 +494,6 @@
 ## 2026-12-21 ~14:00 Weitere Pakete eingebaut
 - Vault Tools/: fwjelaa-cutscene, SkitKit (ohne Videos/Stimmen), voxel-pet-design-prompts. Router ergänzt.
 - Offen: OK des Nutzers zum Rain-Catcher-Look → dann Karte + Luau-Systeme (+ Werwolf-Boss-Cutscene).
+
+## 2026-12-21 ~14:30 make-ragdoll, claude-eyes, Porcelain Line eingebaut (privat im Vault)
+- Offen weiter: OK zum Rain-Catcher-Look → dann Design-Dokument + Phasen-Pläne (Porcelain-Line-Ablauf), Karte, Luau.

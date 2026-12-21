@@ -51,6 +51,9 @@ Lies **`entscheidungen.md`** (in diesem Skill-Ordner) am Anfang jeder Sitzung bz
 | Roblox-Cutscene mit Boss-Auftritt/Power-up/Dialog, R6/R15-Animation mit Regie | fwjelaa `make-cutscene` (PRIVAT im Vault-Repo AI-Roblox-Games unter Tools/fwjelaa-cutscene/skills/) |
 | Story-Short direkt in Roblox Studio (nur auf dem Windows-Laptop) | `SkitKit` (PRIVAT im Vault unter Tools/SkitKit; Stimme am_adam über tools/align.py, nicht edge-tts) |
 | Blockige Pets/Bosse entwerfen (Checkliste Körperbau/Pose/Farben) | `voxel-pet-design-prompts` (PRIVAT im Vault unter Tools/) |
+| Ragdolls in einem Roblox-Spiel (stolpern, fallen, aufstehen, Eis/Treibsand, Sandbox) | `make-ragdoll` (PRIVAT im Vault unter Tools/make-ragdoll; Blut aus, Health-Modus) |
+| Lokales Video als Bilder-Blätter ansehen oder Referenz | unser Ergebnis vergleichen | `claude-eyes` (PRIVAT im Vault unter Tools/claude-eyes; für Links weiter `watch`) |
+| Ganzes Roblox-Spiel planen und in Phasen bauen | `game-build-workflow` (PRIVAT im Vault: Tools/porcelain-line, nur der Ablauf) |
 | Bild → Roblox-Modell | fwjelaa `make-model` (im Vault unter fwjelaa/skills/make-model) |
 | Man sieht nicht, dass es Nacht ist / Hintergrund leer oder nur grün / kein Wald im Hintergrund | `mood-skies` (sky_kit.js: Mond, Sterne, Milchstraße, Wolken, Sternschnuppe, Baumwand, Horizont-Silhouetten) |
 | Eine Serie mit vielen Folgen aus einer Idee, „Teil 2/3…“, Karte/Grundriss/Zahl im Video zeigen | `series-engine` (series.py: Serien-Bibel + Folgen-Brief; info_card.js: animierte Karten + Tage-Zähler) |
