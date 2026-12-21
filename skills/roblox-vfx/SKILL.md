@@ -44,7 +44,9 @@ max 255 per client; Trail.Lifetime is a number; Beam TextureMode Wrap/Static/Str
 BrainrotAura (T2), CosmicAura (T4), SwordCombo (T3-4), FrostSpecial (T4), Transformation → StormAura (T5).
 Directional flat shapes (slashes): use `Build.glowCard`, never VelocityPerpendicular particles (Roblox picks their
 in-plane rotation). Card textures point to +Z: turn the card half a turn to point forward. Decal cards are lit by the scene
-(dark ink reads best on bright ground). Open look points: ice spikes (blocks), lightning (too pale), Storm Ascension flash (too white).
+(dark ink reads best on bright ground).
+Pointed shapes: `Build.spike`. Lightning: untextured beams, short segments (~2 studs), thin; glow with low LightEmission so
+its colour shows on a bright sky. Keep `Screen.pulse` brightness ~0.1: more turns the whole screen white.
 
 ## VFX Forge
 The user owns VFX Forge v2.4.0-rc1 (Studio plugin, laptop only). Run `tools/ForgeAudit.luau` there and ask for

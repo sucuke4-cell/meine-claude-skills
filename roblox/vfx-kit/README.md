@@ -36,5 +36,6 @@ and are tinted in code; never invent asset ids.
 ## Test status
 Studio test done on the laptop (2026-12-21, R15, PC + phone simulator): all 6 effects run without errors, follow the
 character and clean up; five bugs found and fixed. Textures uploaded, sword arcs rebuilt with
-`Build.glowCard` (fixed direction). Still open: pointed ice spikes, brighter lightning, softer white flash, R6,
+`Build.glowCard` (fixed direction). Ice spikes (`Build.spike`), lightning (solid core + glow)
+and the strike flash match the concept sheets. Still open: R6,
 a real phone. `tools/check.sh` passed before these fixes and has **not been re-run since** (no luau tools on the laptop).

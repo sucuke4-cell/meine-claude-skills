@@ -225,6 +225,39 @@ function Build.glowCard(parent: Instance, cf: CFrame, textureName: string, color
 	end
 end
 
+-- Pointed crystal / spike: a four-sided pyramid made of 4 corner wedges, each side in its own shade (light -> dark).
+-- `cf` = ground point, +Y = up along the spike. Returns set(width, height, transparency); starts hidden.
+function Build.spike(parent: Instance, cf: CFrame, light: Color3, dark: Color3): (number, number, number) -> ()
+	local sides: { CornerWedgePart } = {}
+	for i = 1, 4 do
+		local p = Instance.new("CornerWedgePart")
+		p.Anchored = true
+		p.CanCollide = false
+		p.CanQuery = false
+		p.CanTouch = false
+		p.CastShadow = false
+		p.Massless = true
+		p.Material = Enum.Material.SmoothPlastic
+		p.Reflectance = 0.08
+		p.Color = light:Lerp(dark, ({ 0, 0.45, 1, 0.65 })[i])
+		p.Transparency = 1
+		p.Size = Vector3.one * 0.05
+		p.CFrame = cf
+		p.Parent = parent
+		sides[i] = p
+	end
+	return function(width: number, height: number, transparency: number)
+		local half = math.max(0.05, width / 2)
+		local h = math.max(0.05, height)
+		for i, p in sides do
+			p.Size = Vector3.new(half, h, half)
+			-- the high corner of a CornerWedgePart is at (+X, -Z): put it on the spike's axis
+			p.CFrame = cf * CFrame.Angles(0, math.rad(90 * i), 0) * CFrame.new(-half / 2, h / 2, half / 2)
+			p.Transparency = transparency
+		end
+	end
+end
+
 function Build.light(parent: Instance, color: Color3, brightness: number, range: number): PointLight
 	local l = Instance.new("PointLight")
 	l.Color = color

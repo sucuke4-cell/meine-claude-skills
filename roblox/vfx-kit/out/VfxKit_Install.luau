@@ -356,6 +356,39 @@ function Build.glowCard(parent: Instance, cf: CFrame, textureName: string, color
 	end
 end
 
+-- Pointed crystal / spike: a four-sided pyramid made of 4 corner wedges, each side in its own shade (light -> dark).
+-- `cf` = ground point, +Y = up along the spike. Returns set(width, height, transparency); starts hidden.
+function Build.spike(parent: Instance, cf: CFrame, light: Color3, dark: Color3): (number, number, number) -> ()
+	local sides: { CornerWedgePart } = {}
+	for i = 1, 4 do
+		local p = Instance.new("CornerWedgePart")
+		p.Anchored = true
+		p.CanCollide = false
+		p.CanQuery = false
+		p.CanTouch = false
+		p.CastShadow = false
+		p.Massless = true
+		p.Material = Enum.Material.SmoothPlastic
+		p.Reflectance = 0.08
+		p.Color = light:Lerp(dark, ({ 0, 0.45, 1, 0.65 })[i])
+		p.Transparency = 1
+		p.Size = Vector3.one * 0.05
+		p.CFrame = cf
+		p.Parent = parent
+		sides[i] = p
+	end
+	return function(width: number, height: number, transparency: number)
+		local half = math.max(0.05, width / 2)
+		local h = math.max(0.05, height)
+		for i, p in sides do
+			p.Size = Vector3.new(half, h, half)
+			-- the high corner of a CornerWedgePart is at (+X, -Z): put it on the spike's axis
+			p.CFrame = cf * CFrame.Angles(0, math.rad(90 * i), 0) * CFrame.new(-half / 2, h / 2, half / 2)
+			p.Transparency = transparency
+		end
+	end
+end
+
 function Build.light(parent: Instance, color: Color3, brightness: number, range: number): PointLight
 	local l = Instance.new("PointLight")
 	l.Color = color
@@ -485,8 +518,11 @@ return Char
 put(kit, "Lightning", "ModuleScript", [[
 --!strict
 -- Lightning: pooled jagged bolts made of Beams between Attachments. Build once, re-shape every few frames.
+-- Each segment = a thin solid white-hot core + a wider soft coloured glow (glow skipped at quality 0-1). The zigzag comes
+-- from the points, so no texture is needed: a bolt texture squeezed into every short segment only looks blurry.
 -- Attachments live in an anchor part at the world origin, so Attachment.Position = world position.
 local Build = require(script.Parent.Build)
+local Quality = require(script.Parent.Quality)
 
 export type Bolt = {
 	points: { Attachment },
@@ -503,23 +539,29 @@ function Lightning.new(parent: Instance, segments: number, color: Color3, width:
 	for i = 0, segments do
 		points[i + 1] = Build.attachment(holder)
 	end
-	for i = 1, segments do
-		beams[i] = Build.beam(holder, points[i], points[i + 1], {
-			TextureName = "lightning_strip",
-			TextureMode = Enum.TextureMode.Stretch,
-			Color = ColorSequence.new(color),
-			Width0 = width,
-			Width1 = width * 0.85,
-			Transparency = NumberSequence.new(0),
-			Brightness = 2,
-			Segments = 2,
-			Enabled = false,
-		})
+	local function layer(tint: Color3, w: number, transparency: number, brightness: number, emission: number, z: number)
+		for i = 1, segments do
+			table.insert(beams, Build.beam(holder, points[i], points[i + 1], {
+				Color = ColorSequence.new(tint),
+				Width0 = w,
+				Width1 = w,
+				Transparency = NumberSequence.new(transparency),
+				Brightness = brightness,
+				LightEmission = emission,
+				Segments = 1,
+				ZOffset = z,
+				Enabled = false,
+			}))
+		end
+	end
+	layer(color:Lerp(Color3.new(1, 1, 1), 0.6), width * 0.35, 0, 2, 1, 0.1)
+	if Quality.allows(2) then
+		layer(color, width, 0.45, 1.2, 0.3, 0) -- mostly normal blend, so its colour also shows on a bright sky
 	end
 	return { points = points, beams = beams, visible = false }
 end
 
--- Re-shape the bolt from `a` to `b` with sideways jitter (studs), stronger in the middle.
+-- Re-shape the bolt from `a` to `b` with sideways jitter (studs), fading out only at both ends.
 function Lightning.shape(bolt: Bolt, a: Vector3, b: Vector3, jitter: number, rng: Random)
 	local n = #bolt.points - 1
 	local dir = b - a
@@ -533,7 +575,7 @@ function Lightning.shape(bolt: Bolt, a: Vector3, b: Vector3, jitter: number, rng
 		local k = i / n
 		local p = a + dir * k
 		if i > 0 and i < n then
-			local w = math.sin(k * math.pi)
+			local w = math.min(1, math.min(k, 1 - k) * 6) -- zigzag almost to both ends
 			p += side * (rng:NextNumber() - 0.5) * 2 * jitter * w + up * (rng:NextNumber() - 0.5) * 2 * jitter * w
 		end
 		bolt.points[i + 1].Position = p
@@ -1376,6 +1418,7 @@ type Ctx = VfxKit.Ctx
 local ICE = Color3.fromRGB(127, 224, 255)
 local PALE = Color3.fromRGB(223, 249, 255)
 local DEEP = Color3.fromRGB(11, 53, 80)
+local SHADE = Color3.fromRGB(38, 140, 205) -- shaded side of the ice spikes
 
 local function build(job: Job, ctx: Ctx)
 	local s = ctx.scale or 1
@@ -1456,7 +1499,7 @@ local function build(job: Job, ctx: Ctx)
 
 	-- IMPACT: spikes in a line ------------------------------------------------------------------------
 	local feet = Char.feet(base, ctx.character)
-	local spikes: { { outer: BasePart, inner: BasePart, cf: CFrame, h: number } } = {}
+	local spikes: { { set: (number, number, number) -> (), cf: CFrame, h: number } } = {}
 	local count = if Quality.allows(2) then 6 else 4
 	local mistPuff = Build.anchor(job.model, feet)
 	local mist = Build.emitter(mistPuff, {
@@ -1477,21 +1520,12 @@ local function build(job: Job, ctx: Ctx)
 		local h = (7.5 - i * 0.8) * s
 		local lean = CFrame.Angles(math.rad(rng:NextNumber(-12, 12)), 0, math.rad(rng:NextNumber(-14, 14)))
 		local cf = feet * CFrame.new(rng:NextNumber(-0.6, 0.6), 0, -dist) * lean
-		local outer = Build.part(job.model, cf, Vector3.new(1, 0.01, 1), {
-			Material = Enum.Material.Glass, Color = ICE, Transparency = 0.25, Reflectance = 0.1,
-		})
-		local inner = Build.part(job.model, cf, Vector3.new(0.5, 0.01, 0.5), {
-			Material = Enum.Material.Neon, Color = PALE, Transparency = 0.2,
-		})
-		spikes[i] = { outer = outer, inner = inner, cf = cf, h = h }
+		local set = Build.spike(job.model, cf * CFrame.new(0, -0.3, 0), PALE, SHADE)
+		spikes[i] = { set = set, cf = cf, h = h }
 		local at = 0.6 + (i - 1) * 0.07
-		local w = (1.5 - i * 0.12) * s
+		local w = (2.1 - i * 0.16) * s
 		Motion.animate(job, at, 0.16, Motion.outBack, function(k: number)
-			local hh = math.max(0.01, h * k)
-			outer.Size = Vector3.new(w, hh, w)
-			outer.CFrame = cf * CFrame.new(0, hh / 2, 0) * CFrame.Angles(0, math.rad(45), 0)
-			inner.Size = Vector3.new(w * 0.45, hh * 0.92, w * 0.45)
-			inner.CFrame = outer.CFrame
+			set(w * math.min(1, 0.4 + 0.6 * k), h * k, 0)
 		end)
 		local frost = Build.card(job.model, cf * CFrame.new(0, 0.08, 0), Vector2.new(1, 1), "ring_thin", ICE, 1)
 		Motion.growCard(job, frost, at, 0.35, Vector2.new(1, 1) * s, Vector2.new(5, 5) * s, 0.1, 1)
@@ -1531,8 +1565,7 @@ local function build(job: Job, ctx: Ctx)
 			glitter:Emit(Quality.count(5, 2))
 			mistPuff.CFrame = sp.cf
 			mist:Emit(Quality.count(2, 1))
-			sp.outer.Transparency = 1
-			sp.inner.Transparency = 1
+			sp.set(0.05, 0.05, 1)
 		end
 	end)
 	-- dark ink on the floor along the spike line (reads on bright ground), fades during the residual
@@ -1570,7 +1603,7 @@ local function build(job: Job, ctx: Ctx)
 	local poolSize = if Quality.allows(2) then 4 else 2
 	local bolts = {}
 	for i = 1, poolSize do
-		bolts[i] = Lightning.new(job.model, 5, CYAN, 0.35 * s)
+		bolts[i] = Lightning.new(job.model, 8, CYAN, 0.3 * s)
 	end
 	local runes = Build.card(job.model, Char.feet(follow(), ctx.character), Vector2.new(0.1, 0.1), "ring_runes", GOLD, 0.25)
 	local body = Build.part(job.model, follow(), Vector3.new(4, 5.5, 4) * s, { Transparency = 1 })
@@ -1612,8 +1645,8 @@ local function build(job: Job, ctx: Ctx)
 					local y0 = rng:NextNumber(-2.5, 2.5) * s
 					local p0 = (cf * CFrame.new(math.cos(a) * r, y0, math.sin(a) * r)).Position
 					local a1 = a + rng:NextNumber(-0.6, 0.6)
-					local p1 = (cf * CFrame.new(math.cos(a1) * r * 1.15, y0 + rng:NextNumber(1.2, 2.6) * s, math.sin(a1) * r * 1.15)).Position
-					Lightning.shape(bolt, p0, p1, 0.45 * s, rng)
+					local p1 = (cf * CFrame.new(math.cos(a1) * r * 1.15, y0 + rng:NextNumber(1.8, 3.6) * s, math.sin(a1) * r * 1.15)).Position
+					Lightning.shape(bolt, p0, p1, 0.5 * s, rng)
 					Lightning.show(bolt, true)
 				else
 					Lightning.show(bolt, false)
@@ -1750,6 +1783,7 @@ type Ctx = VfxKit.Ctx
 
 local SKY = Color3.fromRGB(159, 182, 255)
 local BOLT = Color3.fromRGB(255, 246, 176)
+local GOLD = Color3.fromRGB(255, 205, 70)
 local CYAN = Color3.fromRGB(127, 224, 255)
 
 local function build(job: Job, ctx: Ctx, kit: any)
@@ -1795,7 +1829,7 @@ local function build(job: Job, ctx: Ctx, kit: any)
 	-- STRIKE ------------------------------------------------------------------------------------------
 	local bolts = {}
 	for i = 1, 3 do
-		bolts[i] = Lightning.new(job.model, 8, BOLT, 0.9 * s)
+		bolts[i] = Lightning.new(job.model, 24, GOLD, 0.45 * s)
 	end
 	local strikeOn = false
 	local nextShape = 0
@@ -1814,7 +1848,7 @@ local function build(job: Job, ctx: Ctx, kit: any)
 			local target = follow().Position
 			for i, b in bolts do
 				local top = target + Vector3.new((i - 2) * 6 * s + rng:NextNumber(-2, 2), 45 * s, rng:NextNumber(-4, 4))
-				Lightning.shape(b, top, target + Vector3.new(0, 1, 0), 3 * s, rng)
+				Lightning.shape(b, top, target + Vector3.new(0, 1, 0), 1.3 * s, rng)
 				Lightning.show(b, rng:NextNumber() < 0.85) -- flicker
 			end
 		end
@@ -1825,15 +1859,15 @@ local function build(job: Job, ctx: Ctx, kit: any)
 	})
 	pillar.CFrame = CFrame.new(feet.Position + Vector3.new(0, 30 * s, 0)) * CFrame.Angles(0, 0, math.rad(90))
 	Motion.animate(job, 1.2, 0.5, Motion.outCubic, function(k: number)
-		local w = 6 * s * math.sin(k * math.pi)
+		local w = 2.2 * s * math.sin(k * math.pi) -- slim, so the character stays visible
 		pillar.Size = Vector3.new(60 * s, math.max(0.1, w), math.max(0.1, w))
-		pillar.Transparency = 0.35 + 0.65 * k
+		pillar.Transparency = 0.75 + 0.25 * k
 	end)
 	local core = Build.anchor(job.model, follow())
 	local flash = Build.emitter(core, {
 		TextureName = "glint_star4",
 		Color = Build.cs(Color3.new(1, 1, 1)),
-		Size = Build.ns({ 0, 6 * s }, { 1, 2 }),
+		Size = Build.ns({ 0, 4 * s }, { 1, 1.5 }),
 		Lifetime = NumberRange.new(0.12),
 		Speed = NumberRange.new(0),
 		ZOffset = 3,
@@ -1844,9 +1878,9 @@ local function build(job: Job, ctx: Ctx, kit: any)
 		flash:Emit(2)
 	end)
 	Motion.animate(job, 1.2, 0.5, Motion.outCubic, function(k: number)
-		light.Brightness = 6 * (1 - k)
+		light.Brightness = 2 * (1 - k)
 	end)
-	Screen.pulse(job, 1.22, 0.35, Color3.fromRGB(255, 250, 225), 0.35, 0.2, 0)
+	Screen.pulse(job, 1.22, 0.35, Color3.fromRGB(255, 250, 225), 0.1, 0.12, 0)
 	Screen.shake(job, 1.22, 0.8, 0.45)
 
 	-- BURST -------------------------------------------------------------------------------------------

@@ -13,6 +13,7 @@ type Ctx = VfxKit.Ctx
 
 local SKY = Color3.fromRGB(159, 182, 255)
 local BOLT = Color3.fromRGB(255, 246, 176)
+local GOLD = Color3.fromRGB(255, 205, 70)
 local CYAN = Color3.fromRGB(127, 224, 255)
 
 local function build(job: Job, ctx: Ctx, kit: any)
@@ -58,7 +59,7 @@ local function build(job: Job, ctx: Ctx, kit: any)
 	-- STRIKE ------------------------------------------------------------------------------------------
 	local bolts = {}
 	for i = 1, 3 do
-		bolts[i] = Lightning.new(job.model, 8, BOLT, 0.9 * s)
+		bolts[i] = Lightning.new(job.model, 24, GOLD, 0.45 * s)
 	end
 	local strikeOn = false
 	local nextShape = 0
@@ -77,7 +78,7 @@ local function build(job: Job, ctx: Ctx, kit: any)
 			local target = follow().Position
 			for i, b in bolts do
 				local top = target + Vector3.new((i - 2) * 6 * s + rng:NextNumber(-2, 2), 45 * s, rng:NextNumber(-4, 4))
-				Lightning.shape(b, top, target + Vector3.new(0, 1, 0), 3 * s, rng)
+				Lightning.shape(b, top, target + Vector3.new(0, 1, 0), 1.3 * s, rng)
 				Lightning.show(b, rng:NextNumber() < 0.85) -- flicker
 			end
 		end
@@ -88,15 +89,15 @@ local function build(job: Job, ctx: Ctx, kit: any)
 	})
 	pillar.CFrame = CFrame.new(feet.Position + Vector3.new(0, 30 * s, 0)) * CFrame.Angles(0, 0, math.rad(90))
 	Motion.animate(job, 1.2, 0.5, Motion.outCubic, function(k: number)
-		local w = 6 * s * math.sin(k * math.pi)
+		local w = 2.2 * s * math.sin(k * math.pi) -- slim, so the character stays visible
 		pillar.Size = Vector3.new(60 * s, math.max(0.1, w), math.max(0.1, w))
-		pillar.Transparency = 0.35 + 0.65 * k
+		pillar.Transparency = 0.75 + 0.25 * k
 	end)
 	local core = Build.anchor(job.model, follow())
 	local flash = Build.emitter(core, {
 		TextureName = "glint_star4",
 		Color = Build.cs(Color3.new(1, 1, 1)),
-		Size = Build.ns({ 0, 6 * s }, { 1, 2 }),
+		Size = Build.ns({ 0, 4 * s }, { 1, 1.5 }),
 		Lifetime = NumberRange.new(0.12),
 		Speed = NumberRange.new(0),
 		ZOffset = 3,
@@ -107,9 +108,9 @@ local function build(job: Job, ctx: Ctx, kit: any)
 		flash:Emit(2)
 	end)
 	Motion.animate(job, 1.2, 0.5, Motion.outCubic, function(k: number)
-		light.Brightness = 6 * (1 - k)
+		light.Brightness = 2 * (1 - k)
 	end)
-	Screen.pulse(job, 1.22, 0.35, Color3.fromRGB(255, 250, 225), 0.35, 0.2, 0)
+	Screen.pulse(job, 1.22, 0.35, Color3.fromRGB(255, 250, 225), 0.1, 0.12, 0)
 	Screen.shake(job, 1.22, 0.8, 0.45)
 
 	-- BURST -------------------------------------------------------------------------------------------

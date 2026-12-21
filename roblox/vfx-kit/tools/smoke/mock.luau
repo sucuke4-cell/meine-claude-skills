@@ -119,7 +119,7 @@ local function new(class)
 	local o = setmetatable({ ClassName = class, Name = class, _children = {}, _attrs = {}, _destroyed = false }, Inst)
 	M.created += 1
 	M.live += 1
-	if class == "Part" then o.Size = v3(4, 1, 2); o.CFrame = cf(v3()); o.Transparency = 0 end
+	if class == "Part" or class == "CornerWedgePart" then o.Size = v3(4, 1, 2); o.CFrame = cf(v3()); o.Transparency = 0 end
 	if class == "Attachment" then o.CFrame = cf(v3()); o.Position = v3() end
 	if class == "ParticleEmitter" then o.Enabled = true end
 	return o
@@ -136,7 +136,7 @@ Inst.__newindex = function(o, k, v)
 	end
 	rawset(o, k, v)
 end
-function Inst:IsA(c) return self.ClassName == c or (c == "BasePart" and (self.ClassName == "Part" or self.ClassName == "MeshPart")) or c == "Instance" end
+function Inst:IsA(c) return self.ClassName == c or (c == "BasePart" and (self.ClassName == "Part" or self.ClassName == "MeshPart" or self.ClassName == "CornerWedgePart")) or c == "Instance" end
 function Inst:FindFirstChild(n) for _, c in self._children do if c.Name == n then return c end end return nil end
 function Inst:FindFirstChildOfClass(n) for _, c in self._children do if c.ClassName == n then return c end end return nil end
 function Inst:WaitForChild(n) return self:FindFirstChild(n) end

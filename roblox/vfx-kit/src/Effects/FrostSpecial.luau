@@ -16,6 +16,7 @@ type Ctx = VfxKit.Ctx
 local ICE = Color3.fromRGB(127, 224, 255)
 local PALE = Color3.fromRGB(223, 249, 255)
 local DEEP = Color3.fromRGB(11, 53, 80)
+local SHADE = Color3.fromRGB(38, 140, 205) -- shaded side of the ice spikes
 
 local function build(job: Job, ctx: Ctx)
 	local s = ctx.scale or 1
@@ -96,7 +97,7 @@ local function build(job: Job, ctx: Ctx)
 
 	-- IMPACT: spikes in a line ------------------------------------------------------------------------
 	local feet = Char.feet(base, ctx.character)
-	local spikes: { { outer: BasePart, inner: BasePart, cf: CFrame, h: number } } = {}
+	local spikes: { { set: (number, number, number) -> (), cf: CFrame, h: number } } = {}
 	local count = if Quality.allows(2) then 6 else 4
 	local mistPuff = Build.anchor(job.model, feet)
 	local mist = Build.emitter(mistPuff, {
@@ -117,21 +118,12 @@ local function build(job: Job, ctx: Ctx)
 		local h = (7.5 - i * 0.8) * s
 		local lean = CFrame.Angles(math.rad(rng:NextNumber(-12, 12)), 0, math.rad(rng:NextNumber(-14, 14)))
 		local cf = feet * CFrame.new(rng:NextNumber(-0.6, 0.6), 0, -dist) * lean
-		local outer = Build.part(job.model, cf, Vector3.new(1, 0.01, 1), {
-			Material = Enum.Material.Glass, Color = ICE, Transparency = 0.25, Reflectance = 0.1,
-		})
-		local inner = Build.part(job.model, cf, Vector3.new(0.5, 0.01, 0.5), {
-			Material = Enum.Material.Neon, Color = PALE, Transparency = 0.2,
-		})
-		spikes[i] = { outer = outer, inner = inner, cf = cf, h = h }
+		local set = Build.spike(job.model, cf * CFrame.new(0, -0.3, 0), PALE, SHADE)
+		spikes[i] = { set = set, cf = cf, h = h }
 		local at = 0.6 + (i - 1) * 0.07
-		local w = (1.5 - i * 0.12) * s
+		local w = (2.1 - i * 0.16) * s
 		Motion.animate(job, at, 0.16, Motion.outBack, function(k: number)
-			local hh = math.max(0.01, h * k)
-			outer.Size = Vector3.new(w, hh, w)
-			outer.CFrame = cf * CFrame.new(0, hh / 2, 0) * CFrame.Angles(0, math.rad(45), 0)
-			inner.Size = Vector3.new(w * 0.45, hh * 0.92, w * 0.45)
-			inner.CFrame = outer.CFrame
+			set(w * math.min(1, 0.4 + 0.6 * k), h * k, 0)
 		end)
 		local frost = Build.card(job.model, cf * CFrame.new(0, 0.08, 0), Vector2.new(1, 1), "ring_thin", ICE, 1)
 		Motion.growCard(job, frost, at, 0.35, Vector2.new(1, 1) * s, Vector2.new(5, 5) * s, 0.1, 1)
@@ -171,8 +163,7 @@ local function build(job: Job, ctx: Ctx)
 			glitter:Emit(Quality.count(5, 2))
 			mistPuff.CFrame = sp.cf
 			mist:Emit(Quality.count(2, 1))
-			sp.outer.Transparency = 1
-			sp.inner.Transparency = 1
+			sp.set(0.05, 0.05, 1)
 		end
 	end)
 	-- dark ink on the floor along the spike line (reads on bright ground), fades during the residual

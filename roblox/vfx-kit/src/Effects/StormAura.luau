@@ -18,7 +18,7 @@ local function build(job: Job, ctx: Ctx)
 	local poolSize = if Quality.allows(2) then 4 else 2
 	local bolts = {}
 	for i = 1, poolSize do
-		bolts[i] = Lightning.new(job.model, 5, CYAN, 0.35 * s)
+		bolts[i] = Lightning.new(job.model, 8, CYAN, 0.3 * s)
 	end
 	local runes = Build.card(job.model, Char.feet(follow(), ctx.character), Vector2.new(0.1, 0.1), "ring_runes", GOLD, 0.25)
 	local body = Build.part(job.model, follow(), Vector3.new(4, 5.5, 4) * s, { Transparency = 1 })
@@ -60,8 +60,8 @@ local function build(job: Job, ctx: Ctx)
 					local y0 = rng:NextNumber(-2.5, 2.5) * s
 					local p0 = (cf * CFrame.new(math.cos(a) * r, y0, math.sin(a) * r)).Position
 					local a1 = a + rng:NextNumber(-0.6, 0.6)
-					local p1 = (cf * CFrame.new(math.cos(a1) * r * 1.15, y0 + rng:NextNumber(1.2, 2.6) * s, math.sin(a1) * r * 1.15)).Position
-					Lightning.shape(bolt, p0, p1, 0.45 * s, rng)
+					local p1 = (cf * CFrame.new(math.cos(a1) * r * 1.15, y0 + rng:NextNumber(1.8, 3.6) * s, math.sin(a1) * r * 1.15)).Position
+					Lightning.shape(bolt, p0, p1, 0.5 * s, rng)
 					Lightning.show(bolt, true)
 				else
 					Lightning.show(bolt, false)
