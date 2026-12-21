@@ -41,4 +41,5 @@ character and clean up; five bugs found and fixed. Textures uploaded, sword arcs
 `Build.glowCard` (fixed direction). Ice spikes (`Build.spike`), lightning (solid core + glow)
 and the strike flash match the concept sheets. The three animations play in time with their effects; they are
 published (ids in `Anims.ids`, user-owned: only for experiences of the same owner). Call `VfxKit.Anims.preload()` at start. Still open: R6,
-a real phone. `tools/check.sh` passed before these fixes and has **not been re-run since** (no luau tools on the laptop).
+a real phone. After all fixes on the laptop: property check and smoke test pass, all 22 scripts compile in Studio.
+**Open: the luau-lsp type check** (blocked by Windows Smart App Control there; `check.sh` prints INCOMPLETE). Run it in the cloud.

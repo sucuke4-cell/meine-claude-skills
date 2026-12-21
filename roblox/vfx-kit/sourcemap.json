@@ -14,6 +14,13 @@
      ],
      "children": [
       {
+       "name": "Anims",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/VfxKit/Anims.luau"
+       ]
+      },
+      {
        "name": "Build",
        "className": "ModuleScript",
        "filePaths": [
@@ -122,6 +129,33 @@
        "className": "ModuleScript",
        "filePaths": [
         "src/Effects/Transformation.luau"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "VfxAnims",
+     "className": "Folder",
+     "children": [
+      {
+       "name": "FrostSpecial",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/VfxAnims/FrostSpecial.luau"
+       ]
+      },
+      {
+       "name": "SwordCombo",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/VfxAnims/SwordCombo.luau"
+       ]
+      },
+      {
+       "name": "Transformation",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/VfxAnims/Transformation.luau"
        ]
       }
      ]
