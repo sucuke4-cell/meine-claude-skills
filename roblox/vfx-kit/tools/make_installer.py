@@ -55,5 +55,5 @@ lines.append('put(game:GetService("ServerScriptService"), "VfxServer", "Script",
 lines.append('if rec then CHS:FinishRecording(rec, Enum.FinishRecordingOperation.Commit) end')
 lines.append('print("VfxKit installed: press Play and use the VfxShowcase panel (top left).")')
 path = os.path.join(OUT, "VfxKit_Install.luau")
-open(path, "w", encoding="utf-8").write("\n".join(lines) + "\n")
+open(path, "w", encoding="utf-8", newline="\n").write("\n".join(lines) + "\n")
 print("written", path, os.path.getsize(path) // 1024, "KB")

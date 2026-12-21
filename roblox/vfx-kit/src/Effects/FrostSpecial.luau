@@ -64,7 +64,7 @@ local function build(job: Job, ctx: Ctx)
 		fistGlow.Size = Build.ns((1.2 + 2.3 * k) * s)
 		light.Brightness = 2 * k
 	end)
-	local chargeRing = Build.card(job.model, Char.feet(base) * CFrame.new(0, 0.1, 0), Vector2.new(1, 1), "ring_thin", ICE, 0.3)
+	local chargeRing = Build.card(job.model, Char.feet(base, ctx.character) * CFrame.new(0, 0.1, 0), Vector2.new(1, 1), "ring_thin", ICE, 0.3)
 	Motion.growCard(job, chargeRing, 0, 0.55, Vector2.new(10, 10) * s, Vector2.new(4, 4) * s, 0.6, 0.1, Motion.inCubic)
 	Runner.every(job, function(j: Job, _dt: number): boolean?
 		local f = fist()
@@ -95,7 +95,7 @@ local function build(job: Job, ctx: Ctx)
 	end)
 
 	-- IMPACT: spikes in a line ------------------------------------------------------------------------
-	local feet = Char.feet(base)
+	local feet = Char.feet(base, ctx.character)
 	local spikes: { { outer: BasePart, inner: BasePart, cf: CFrame, h: number } } = {}
 	local count = if Quality.allows(2) then 6 else 4
 	local mistPuff = Build.anchor(job.model, feet)

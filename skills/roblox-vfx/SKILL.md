@@ -40,7 +40,7 @@ skill (blind-review lessons). The user's rules win: **show a preview picture fir
 Particle Lifetime max 20 s; Rate max 400/s (100/s mobile); flipbook ≤ 30 fps (Loop), 1024² with spacing; Highlight
 max 255 per client; Trail.Lifetime is a number; Beam TextureMode Wrap/Static/Stretch.
 
-## Demos (all pass check.sh; Studio test pending)
+## Demos (run without errors in Studio, 2026-12-21; final look pending until textures are uploaded)
 BrainrotAura (T2), CosmicAura (T4), SwordCombo (T3-4), FrostSpecial (T4), Transformation → StormAura (T5).
 Known Studio tuning points: SwordCombo `ARC_ROTATION` (arc must bulge forward), decal cards are lit by the scene
 (dark ink reads best on bright ground), all textures are placeholders until uploaded.

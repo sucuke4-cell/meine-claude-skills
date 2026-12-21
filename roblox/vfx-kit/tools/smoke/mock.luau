@@ -208,7 +208,7 @@ function M.character()
 	local root = new("Part"); root.Name = "HumanoidRootPart"; root.CFrame = cf(v3(0, 3, 0)); root.Parent = model
 	root.AssemblyLinearVelocity = v3(0, 0, 0)
 	local hand = new("Part"); hand.Name = "RightHand"; hand.CFrame = cf(v3(1.5, 3, -1)); hand.Parent = model
-	local hum = new("Humanoid"); hum.Parent = model
+	local hum = new("Humanoid"); hum.HipHeight = 2.5; hum.RigType = M.Enum.HumanoidRigType.R15; hum.Parent = model
 	local animator = new("Animator"); animator.Parent = hum
 	local track = { Speed = 1, IsPlaying = true, AdjustSpeed = function(self, s) self.Speed = s end }
 	animator.GetPlayingAnimationTracks = function() return { track } end

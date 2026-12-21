@@ -54,7 +54,7 @@ local function build(job: Job, ctx: Ctx)
 	})
 
 	-- feet holder: ground ring + trail emitter
-	local feetCF = Char.feet(follow())
+	local feetCF = Char.feet(follow(), ctx.character)
 	local ring = Build.card(job.model, feetCF + Vector3.new(0, 0.1, 0), Vector2.new(1, 1) * scale, "ring_thin", Color3.new(1, 1, 1), 0)
 	local feet = Build.anchor(job.model, feetCF)
 	local trail = Build.emitter(feet, {
@@ -90,7 +90,7 @@ local function build(job: Job, ctx: Ctx)
 	Runner.every(job, function(j: Job, _dt: number): boolean?
 		local cf = follow()
 		body.CFrame = cf
-		local f = Char.feet(cf)
+		local f = Char.feet(cf, ctx.character)
 		feet.CFrame = f
 		Build.cardMove(ring, f * CFrame.new(0, 0.1, 0) * CFrame.Angles(0, j.t * 1.5, 0))
 		local hue = (j.t * 0.25) % 1

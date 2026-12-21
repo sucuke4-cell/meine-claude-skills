@@ -24,6 +24,7 @@ export type Ctx = {
 	accent: Color3?, -- second tint
 	scale: number?, -- size multiplier
 	seed: number?, -- same seed = same random layout on every client
+	onAura: ((handle: any) -> ())?, -- called when a sequence hands over to a looping aura (Transformation)
 }
 export type Effect = {
 	kind: string, -- "burst" | "aura" | "sequence"

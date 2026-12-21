@@ -39,6 +39,7 @@ export type Ctx = {
 	accent: Color3?, -- second tint
 	scale: number?, -- size multiplier
 	seed: number?, -- same seed = same random layout on every client
+	onAura: ((handle: any) -> ())?, -- called when a sequence hands over to a looping aura (Transformation)
 }
 export type Effect = {
 	kind: string, -- "burst" | "aura" | "sequence"
@@ -388,13 +389,28 @@ function Char.follower(character: Model?, fallback: CFrame): () -> CFrame
 	end
 end
 
--- Feet position (root minus hip height), flat orientation facing the character's look direction.
-function Char.feet(cf: CFrame): CFrame
+-- Distance from the root's centre to the ground. Avatars differ (scaled R15 is not always 3 studs), so measure it.
+function Char.rootHeight(character: Model?): number
+	local root = Char.root(character)
+	local hum = character and character:FindFirstChildOfClass("Humanoid")
+	if not root or not hum then
+		return 3
+	end
+	local height = hum.HipHeight + root.Size.Y / 2
+	if hum.RigType == Enum.HumanoidRigType.R6 then
+		local leg = Char.part(character, "Left Leg", "Right Leg") -- R6 HipHeight does not include the legs
+		height += if leg then leg.Size.Y else 2
+	end
+	return height
+end
+
+-- Feet position on the ground under `cf` (the root's CFrame), flat, facing the character's look direction.
+function Char.feet(cf: CFrame, character: Model?): CFrame
 	local look = Vector3.new(cf.LookVector.X, 0, cf.LookVector.Z)
 	if look.Magnitude < 1e-3 then
 		look = Vector3.new(0, 0, -1)
 	end
-	local p = cf.Position - Vector3.new(0, 3, 0)
+	local p = cf.Position - Vector3.new(0, Char.rootHeight(character), 0)
 	return CFrame.lookAt(p, p + look.Unit)
 end
 
@@ -694,18 +710,20 @@ local function step(dt: number)
 		if job.alive then
 			job.t += dt * job.speed
 			local ok, err = pcall(function()
-				for _, cue in job.cues do
-					if not cue.done and job.t >= cue.at then
-						cue.done = true
-						cue.fn(job)
-					end
-				end
+				-- updaters first, cues last: a cue at the moment an animation ends (e.g. "hide the ring")
+				-- must win over that animation's final value
 				local u = 1
 				while u <= #job.updaters do
 					if job.updaters[u](job, dt * job.speed) == true then
 						table.remove(job.updaters, u)
 					else
 						u += 1
+					end
+				end
+				for _, cue in job.cues do
+					if not cue.done and job.t >= cue.at then
+						cue.done = true
+						cue.fn(job)
 					end
 				end
 			end)
@@ -870,6 +888,35 @@ function Screen.pulse(job: Job, start: number, dur: number, tint: Color3, bright
 			return false
 		end)
 	end)
+end
+
+-- Camera zoom shared by all effects: returns set(delta) in FOV degrees (negative = zoom in). The original FOV is
+-- remembered only while no other effect zooms, so overlapping effects can never leave the camera zoomed in.
+local zooms: { [Job]: number } = {}
+local baseFov = 70
+function Screen.zoom(job: Job): (number) -> ()
+	if next(zooms) == nil and Workspace.CurrentCamera then
+		baseFov = Workspace.CurrentCamera.FieldOfView
+	end
+	zooms[job] = 0
+	local function apply()
+		local delta = 0
+		for _, d in zooms do
+			delta = math.min(delta, d)
+		end
+		local cam = Workspace.CurrentCamera
+		if cam then
+			cam.FieldOfView = baseFov + delta
+		end
+	end
+	Runner.onCleanup(job, function()
+		zooms[job] = nil
+		apply()
+	end)
+	return function(delta: number)
+		zooms[job] = delta
+		apply()
+	end
 end
 
 return Screen
@@ -1055,7 +1102,7 @@ local function build(job: Job, ctx: Ctx)
 	})
 
 	-- feet holder: ground ring + trail emitter
-	local feetCF = Char.feet(follow())
+	local feetCF = Char.feet(follow(), ctx.character)
 	local ring = Build.card(job.model, feetCF + Vector3.new(0, 0.1, 0), Vector2.new(1, 1) * scale, "ring_thin", Color3.new(1, 1, 1), 0)
 	local feet = Build.anchor(job.model, feetCF)
 	local trail = Build.emitter(feet, {
@@ -1091,7 +1138,7 @@ local function build(job: Job, ctx: Ctx)
 	Runner.every(job, function(j: Job, _dt: number): boolean?
 		local cf = follow()
 		body.CFrame = cf
-		local f = Char.feet(cf)
+		local f = Char.feet(cf, ctx.character)
 		feet.CFrame = f
 		Build.cardMove(ring, f * CFrame.new(0, 0.1, 0) * CFrame.Angles(0, j.t * 1.5, 0))
 		local hue = (j.t * 0.25) % 1
@@ -1233,7 +1280,7 @@ local function build(job: Job, ctx: Ctx)
 
 	Runner.every(job, function(j: Job, dt: number): boolean?
 		local cf = follow()
-		local feet = Char.feet(cf)
+		local feet = Char.feet(cf, ctx.character)
 		lagged = lagged:Lerp(cf.Position, math.clamp(dt * 6, 0, 1))
 		local g = grow
 		Build.cardSet(runes, Vector2.new(11, 11) * s * g, nil, nil)
@@ -1346,7 +1393,7 @@ local function build(job: Job, ctx: Ctx)
 		fistGlow.Size = Build.ns((1.2 + 2.3 * k) * s)
 		light.Brightness = 2 * k
 	end)
-	local chargeRing = Build.card(job.model, Char.feet(base) * CFrame.new(0, 0.1, 0), Vector2.new(1, 1), "ring_thin", ICE, 0.3)
+	local chargeRing = Build.card(job.model, Char.feet(base, ctx.character) * CFrame.new(0, 0.1, 0), Vector2.new(1, 1), "ring_thin", ICE, 0.3)
 	Motion.growCard(job, chargeRing, 0, 0.55, Vector2.new(10, 10) * s, Vector2.new(4, 4) * s, 0.6, 0.1, Motion.inCubic)
 	Runner.every(job, function(j: Job, _dt: number): boolean?
 		local f = fist()
@@ -1377,7 +1424,7 @@ local function build(job: Job, ctx: Ctx)
 	end)
 
 	-- IMPACT: spikes in a line ------------------------------------------------------------------------
-	local feet = Char.feet(base)
+	local feet = Char.feet(base, ctx.character)
 	local spikes: { { outer: BasePart, inner: BasePart, cf: CFrame, h: number } } = {}
 	local count = if Quality.allows(2) then 6 else 4
 	local mistPuff = Build.anchor(job.model, feet)
@@ -1494,7 +1541,7 @@ local function build(job: Job, ctx: Ctx)
 	for i = 1, poolSize do
 		bolts[i] = Lightning.new(job.model, 5, CYAN, 0.35 * s)
 	end
-	local runes = Build.card(job.model, Char.feet(follow()), Vector2.new(0.1, 0.1), "ring_runes", GOLD, 0.25)
+	local runes = Build.card(job.model, Char.feet(follow(), ctx.character), Vector2.new(0.1, 0.1), "ring_runes", GOLD, 0.25)
 	local body = Build.part(job.model, follow(), Vector3.new(4, 5.5, 4) * s, { Transparency = 1 })
 	local sparks = Build.emitter(body, {
 		TextureName = "spark_streak",
@@ -1519,7 +1566,7 @@ local function build(job: Job, ctx: Ctx)
 		local cf = follow()
 		body.CFrame = cf
 		Build.cardSet(runes, Vector2.new(9, 9) * s * grow, nil, nil)
-		Build.cardMove(runes, Char.feet(cf) * CFrame.new(0, 0.08, 0) * CFrame.Angles(0, -j.t * 0.6, 0))
+		Build.cardMove(runes, Char.feet(cf, ctx.character) * CFrame.new(0, 0.08, 0) * CFrame.Angles(0, -j.t * 0.6, 0))
 		light.Brightness = (0.6 + rng:NextNumber() * 0.9) * grow
 		if j.t >= nextArc and not j.stopping then
 			nextArc = j.t + 0.08
@@ -1655,7 +1702,7 @@ local function build(job: Job, ctx: Ctx)
 	Runner.at(job, 0.92, function()
 		flash:Emit(2)
 	end)
-	local ring = Build.card(job.model, Char.feet(base) * CFrame.new(0, 0.1, -4.5), Vector2.new(1, 1), "ring_thin", TEAL, 0)
+	local ring = Build.card(job.model, Char.feet(base, ctx.character) * CFrame.new(0, 0.1, -4.5), Vector2.new(1, 1), "ring_thin", TEAL, 0)
 	Build.cardSet(ring, nil, nil, 1)
 	Motion.growCard(job, ring, 0.92, 0.45, Vector2.new(2, 2) * s, Vector2.new(16, 16) * s, 0, 1)
 	Screen.shake(job, 0.92, 0.45, 0.25)
@@ -1674,9 +1721,8 @@ put(fx, "Transformation", "ModuleScript", [[
 --   0.00-1.20 WIND-UP  screen darkens, camera pushes in (FOV 70 -> 58), wind rings implode, dust at the feet
 --   1.20-1.60 STRIKE   3 lightning bolts from the sky hit the character, light pillar, white flash, heavy shake
 --   1.70      BURST    shockwave ring, rune circle stamps in, dust blast outward, camera eases back
---   2.00      AURA     StormAura starts (returned in job.data.aura; stop it with handle:stop() or VfxKit.stopAll())
+--   2.00      AURA     StormAura starts (ctx.onAura(handle) receives it; stop it with handle:stop() or VfxKit.stopAll())
 -- Everything screen-related (FOV, colour) is restored in cleanup, even if the effect errors.
-local Workspace = game:GetService("Workspace")
 local VfxKit = require(script.Parent.Parent.VfxKit)
 local Build, Motion, Runner, Char, Quality, Screen, Lightning =
 	VfxKit.Build, VfxKit.Motion, VfxKit.Runner, VfxKit.Char, VfxKit.Quality, VfxKit.Screen, VfxKit.Lightning
@@ -1694,20 +1740,14 @@ local function build(job: Job, ctx: Ctx, kit: any)
 
 	-- WIND-UP -------------------------------------------------------------------------------------------
 	Screen.pulse(job, 0, 1.6, Color3.fromRGB(170, 185, 230), -0.12, 0.15, -0.35)
-	local cam = Workspace.CurrentCamera
-	if cam then
-		local fov0 = cam.FieldOfView
-		Runner.onCleanup(job, function()
-			cam.FieldOfView = fov0
-		end)
-		Motion.animate(job, 0, 1.2, Motion.inOutSine, function(k: number)
-			cam.FieldOfView = fov0 - 12 * k
-		end)
-		Motion.animate(job, 1.7, 0.8, Motion.outCubic, function(k: number)
-			cam.FieldOfView = fov0 - 12 * (1 - k)
-		end)
-	end
-	local feet = Char.feet(follow())
+	local zoom = Screen.zoom(job)
+	Motion.animate(job, 0, 1.2, Motion.inOutSine, function(k: number)
+		zoom(-12 * k)
+	end)
+	Motion.animate(job, 1.7, 0.8, Motion.outCubic, function(k: number)
+		zoom(-12 * (1 - k))
+	end)
+	local feet = Char.feet(follow(), ctx.character)
 	for i = 0, 2 do -- three rings implode one after another
 		local ring = Build.card(job.model, feet * CFrame.new(0, 0.1 + i * 0.02, 0), Vector2.new(1, 1), "ring_thin", SKY, 1)
 		local at = i * 0.35
@@ -1816,7 +1856,11 @@ local function build(job: Job, ctx: Ctx, kit: any)
 
 	-- AURA --------------------------------------------------------------------------------------------
 	Runner.at(job, 2.0, function(j: Job)
-		j.data.aura = kit.play("StormAura", { character = ctx.character, cf = ctx.cf, scale = s })
+		local aura = kit.play("StormAura", { character = ctx.character, cf = ctx.cf, scale = s })
+		j.data.aura = aura
+		if ctx.onAura and aura then
+			ctx.onAura(aura) -- hand the running aura to the caller, who can stop it later
+		end
 	end)
 end
 
@@ -1833,6 +1877,7 @@ put(SPS, "VfxShowcase", "LocalScript", [[
 -- Also listens for effects the server replicates (VfxKitNet), so 2-player tests show the other player's effects.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local UserInputService = game:GetService("UserInputService")
 
 local VfxKit = require(ReplicatedStorage:WaitForChild("VfxKit"))
 local effectsFolder = ReplicatedStorage:WaitForChild("VfxEffects")
@@ -1858,10 +1903,11 @@ gui.Name = "VfxShowcase"
 gui.ResetOnSpawn = false
 gui.Parent = player:WaitForChild("PlayerGui")
 
+-- Button grid that never covers the character: 4 columns at the top on touch devices (thumbstick and jump button are
+-- at the bottom), 2 columns bottom right on PC (the chat is top left). It is scaled down so it always fits the screen.
+local CELL, GAP, PAD = Vector2.new(168, 36), 6, 8
 local panel = Instance.new("Frame")
-panel.Size = UDim2.fromOffset(230, 0)
 panel.AutomaticSize = Enum.AutomaticSize.Y
-panel.Position = UDim2.fromOffset(12, 80)
 panel.BackgroundColor3 = Color3.fromRGB(20, 22, 32)
 panel.BackgroundTransparency = 0.15
 panel.Parent = gui
@@ -1870,22 +1916,38 @@ corner.CornerRadius = UDim.new(0, 10)
 corner.Parent = panel
 local pad = Instance.new("UIPadding")
 pad.PaddingTop, pad.PaddingBottom, pad.PaddingLeft, pad.PaddingRight =
-	UDim.new(0, 8), UDim.new(0, 8), UDim.new(0, 8), UDim.new(0, 8)
+	UDim.new(0, PAD), UDim.new(0, PAD), UDim.new(0, PAD), UDim.new(0, PAD)
 pad.Parent = panel
-local list = Instance.new("UIListLayout")
-list.Padding = UDim.new(0, 6)
-list.SortOrder = Enum.SortOrder.LayoutOrder
-list.Parent = panel
+local grid = Instance.new("UIGridLayout")
+grid.CellSize = UDim2.fromOffset(CELL.X, CELL.Y)
+grid.CellPadding = UDim2.fromOffset(GAP, GAP)
+grid.SortOrder = Enum.SortOrder.LayoutOrder
+grid.Parent = panel
+local uiScale = Instance.new("UIScale")
+uiScale.Parent = panel
+
+local function layout()
+	local touch = UserInputService.PreferredInput == Enum.PreferredInput.Touch
+	local columns = if touch then 4 else 2
+	local width = CELL.X * columns + GAP * (columns - 1) + PAD * 2
+	grid.FillDirectionMaxCells = columns
+	panel.Size = UDim2.fromOffset(width, 0)
+	panel.AnchorPoint = if touch then Vector2.new(0.5, 0) else Vector2.new(1, 1)
+	panel.Position = if touch then UDim2.new(0.5, 0, 0, 4) else UDim2.new(1, -8, 1, -8)
+	uiScale.Scale = math.clamp((gui.AbsoluteSize.X * (if touch then 1 else 0.38) - 16) / width, 0.4, 1)
+end
+layout()
+gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(layout)
+UserInputService:GetPropertyChangedSignal("PreferredInput"):Connect(layout)
 
 local order = 0
 local function button(text: string, color: Color3, onClick: (TextButton) -> ()): TextButton
 	order += 1
 	local b = Instance.new("TextButton")
-	b.Size = UDim2.new(1, 0, 0, 34)
 	b.BackgroundColor3 = color
 	b.TextColor3 = Color3.new(1, 1, 1)
 	b.Font = Enum.Font.GothamBold
-	b.TextSize = 15
+	b.TextSize = 13
 	b.Text = text
 	b.LayoutOrder = order
 	b.AutoButtonColor = true
@@ -1905,26 +1967,46 @@ local LABELS = {
 	SwordCombo = "3  Tide Cutter Combo",
 	FrostSpecial = "4  Frost Uppercut",
 	Transformation = "5  Storm Ascension",
-	StormAura = "   Storm Aura (loop)",
+	StormAura = "Storm Aura (loop)",
 }
+local auraButtons: { [string]: TextButton } = {}
+
+-- Remember a running aura and show "(on)" on its button; handle = nil means it is off.
+local function setAura(name: string, handle: any)
+	auras[name] = handle
+	local b = auraButtons[name]
+	if b then
+		b.Text = (LABELS[name] or name) .. (if handle then "  (on)" else "")
+	end
+end
+
 for _, name in VfxKit.names() do
 	local label = LABELS[name] or name
 	local isAura = name:find("Aura") ~= nil
-	button(label, if isAura then Color3.fromRGB(82, 60, 170) else Color3.fromRGB(30, 120, 140), function(b: TextButton)
+	local made = button(label, if isAura then Color3.fromRGB(82, 60, 170) else Color3.fromRGB(30, 120, 140), function(_b: TextButton)
 		local character = player.Character
 		if isAura then
 			if auras[name] then
 				auras[name]:stop()
-				auras[name] = nil
-				b.Text = label
+				setAura(name, nil)
 			else
-				auras[name] = VfxKit.play(name, { character = character })
-				b.Text = label .. "  (on)"
+				setAura(name, VfxKit.play(name, { character = character }))
 			end
 		else
-			VfxKit.play(name, { character = character })
+			VfxKit.play(name, {
+				character = character,
+				onAura = function(handle: any) -- Storm Ascension ends in the Storm Aura: its button can switch it off
+					if auras.StormAura then
+						auras.StormAura:stop()
+					end
+					setAura("StormAura", handle)
+				end,
+			})
 		end
 	end)
+	if isAura then
+		auraButtons[name] = made
+	end
 end
 
 local qualityButton: TextButton
@@ -1934,11 +2016,8 @@ qualityButton = button("Quality: " .. VfxKit.Quality.level, Color3.fromRGB(60, 6
 end)
 button("Stop all", Color3.fromRGB(150, 50, 60), function()
 	VfxKit.stopAll()
-	table.clear(auras)
-	for _, child in panel:GetChildren() do
-		if child:IsA("TextButton") then
-			child.Text = child.Text:gsub("  %(on%)$", "")
-		end
+	for name in auraButtons do
+		setAura(name, nil)
 	end
 end)
 ]])

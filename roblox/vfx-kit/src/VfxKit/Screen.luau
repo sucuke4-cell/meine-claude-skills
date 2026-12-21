@@ -62,4 +62,33 @@ function Screen.pulse(job: Job, start: number, dur: number, tint: Color3, bright
 	end)
 end
 
+-- Camera zoom shared by all effects: returns set(delta) in FOV degrees (negative = zoom in). The original FOV is
+-- remembered only while no other effect zooms, so overlapping effects can never leave the camera zoomed in.
+local zooms: { [Job]: number } = {}
+local baseFov = 70
+function Screen.zoom(job: Job): (number) -> ()
+	if next(zooms) == nil and Workspace.CurrentCamera then
+		baseFov = Workspace.CurrentCamera.FieldOfView
+	end
+	zooms[job] = 0
+	local function apply()
+		local delta = 0
+		for _, d in zooms do
+			delta = math.min(delta, d)
+		end
+		local cam = Workspace.CurrentCamera
+		if cam then
+			cam.FieldOfView = baseFov + delta
+		end
+	end
+	Runner.onCleanup(job, function()
+		zooms[job] = nil
+		apply()
+	end)
+	return function(delta: number)
+		zooms[job] = delta
+		apply()
+	end
+end
+
 return Screen

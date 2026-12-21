@@ -3,9 +3,8 @@
 --   0.00-1.20 WIND-UP  screen darkens, camera pushes in (FOV 70 -> 58), wind rings implode, dust at the feet
 --   1.20-1.60 STRIKE   3 lightning bolts from the sky hit the character, light pillar, white flash, heavy shake
 --   1.70      BURST    shockwave ring, rune circle stamps in, dust blast outward, camera eases back
---   2.00      AURA     StormAura starts (returned in job.data.aura; stop it with handle:stop() or VfxKit.stopAll())
+--   2.00      AURA     StormAura starts (ctx.onAura(handle) receives it; stop it with handle:stop() or VfxKit.stopAll())
 -- Everything screen-related (FOV, colour) is restored in cleanup, even if the effect errors.
-local Workspace = game:GetService("Workspace")
 local VfxKit = require(script.Parent.Parent.VfxKit)
 local Build, Motion, Runner, Char, Quality, Screen, Lightning =
 	VfxKit.Build, VfxKit.Motion, VfxKit.Runner, VfxKit.Char, VfxKit.Quality, VfxKit.Screen, VfxKit.Lightning
@@ -23,20 +22,14 @@ local function build(job: Job, ctx: Ctx, kit: any)
 
 	-- WIND-UP -------------------------------------------------------------------------------------------
 	Screen.pulse(job, 0, 1.6, Color3.fromRGB(170, 185, 230), -0.12, 0.15, -0.35)
-	local cam = Workspace.CurrentCamera
-	if cam then
-		local fov0 = cam.FieldOfView
-		Runner.onCleanup(job, function()
-			cam.FieldOfView = fov0
-		end)
-		Motion.animate(job, 0, 1.2, Motion.inOutSine, function(k: number)
-			cam.FieldOfView = fov0 - 12 * k
-		end)
-		Motion.animate(job, 1.7, 0.8, Motion.outCubic, function(k: number)
-			cam.FieldOfView = fov0 - 12 * (1 - k)
-		end)
-	end
-	local feet = Char.feet(follow())
+	local zoom = Screen.zoom(job)
+	Motion.animate(job, 0, 1.2, Motion.inOutSine, function(k: number)
+		zoom(-12 * k)
+	end)
+	Motion.animate(job, 1.7, 0.8, Motion.outCubic, function(k: number)
+		zoom(-12 * (1 - k))
+	end)
+	local feet = Char.feet(follow(), ctx.character)
 	for i = 0, 2 do -- three rings implode one after another
 		local ring = Build.card(job.model, feet * CFrame.new(0, 0.1 + i * 0.02, 0), Vector2.new(1, 1), "ring_thin", SKY, 1)
 		local at = i * 0.35
@@ -145,7 +138,11 @@ local function build(job: Job, ctx: Ctx, kit: any)
 
 	-- AURA --------------------------------------------------------------------------------------------
 	Runner.at(job, 2.0, function(j: Job)
-		j.data.aura = kit.play("StormAura", { character = ctx.character, cf = ctx.cf, scale = s })
+		local aura = kit.play("StormAura", { character = ctx.character, cf = ctx.cf, scale = s })
+		j.data.aura = aura
+		if ctx.onAura and aura then
+			ctx.onAura(aura) -- hand the running aura to the caller, who can stop it later
+		end
 	end)
 end
 

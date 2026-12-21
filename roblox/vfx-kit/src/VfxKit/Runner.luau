@@ -61,18 +61,20 @@ local function step(dt: number)
 		if job.alive then
 			job.t += dt * job.speed
 			local ok, err = pcall(function()
-				for _, cue in job.cues do
-					if not cue.done and job.t >= cue.at then
-						cue.done = true
-						cue.fn(job)
-					end
-				end
+				-- updaters first, cues last: a cue at the moment an animation ends (e.g. "hide the ring")
+				-- must win over that animation's final value
 				local u = 1
 				while u <= #job.updaters do
 					if job.updaters[u](job, dt * job.speed) == true then
 						table.remove(job.updaters, u)
 					else
 						u += 1
+					end
+				end
+				for _, cue in job.cues do
+					if not cue.done and job.t >= cue.at then
+						cue.done = true
+						cue.fn(job)
 					end
 				end
 			end)

@@ -46,13 +46,28 @@ function Char.follower(character: Model?, fallback: CFrame): () -> CFrame
 	end
 end
 
--- Feet position (root minus hip height), flat orientation facing the character's look direction.
-function Char.feet(cf: CFrame): CFrame
+-- Distance from the root's centre to the ground. Avatars differ (scaled R15 is not always 3 studs), so measure it.
+function Char.rootHeight(character: Model?): number
+	local root = Char.root(character)
+	local hum = character and character:FindFirstChildOfClass("Humanoid")
+	if not root or not hum then
+		return 3
+	end
+	local height = hum.HipHeight + root.Size.Y / 2
+	if hum.RigType == Enum.HumanoidRigType.R6 then
+		local leg = Char.part(character, "Left Leg", "Right Leg") -- R6 HipHeight does not include the legs
+		height += if leg then leg.Size.Y else 2
+	end
+	return height
+end
+
+-- Feet position on the ground under `cf` (the root's CFrame), flat, facing the character's look direction.
+function Char.feet(cf: CFrame, character: Model?): CFrame
 	local look = Vector3.new(cf.LookVector.X, 0, cf.LookVector.Z)
 	if look.Magnitude < 1e-3 then
 		look = Vector3.new(0, 0, -1)
 	end
-	local p = cf.Position - Vector3.new(0, 3, 0)
+	local p = cf.Position - Vector3.new(0, Char.rootHeight(character), 0)
 	return CFrame.lookAt(p, p + look.Unit)
 end
 

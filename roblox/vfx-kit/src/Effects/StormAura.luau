@@ -20,7 +20,7 @@ local function build(job: Job, ctx: Ctx)
 	for i = 1, poolSize do
 		bolts[i] = Lightning.new(job.model, 5, CYAN, 0.35 * s)
 	end
-	local runes = Build.card(job.model, Char.feet(follow()), Vector2.new(0.1, 0.1), "ring_runes", GOLD, 0.25)
+	local runes = Build.card(job.model, Char.feet(follow(), ctx.character), Vector2.new(0.1, 0.1), "ring_runes", GOLD, 0.25)
 	local body = Build.part(job.model, follow(), Vector3.new(4, 5.5, 4) * s, { Transparency = 1 })
 	local sparks = Build.emitter(body, {
 		TextureName = "spark_streak",
@@ -45,7 +45,7 @@ local function build(job: Job, ctx: Ctx)
 		local cf = follow()
 		body.CFrame = cf
 		Build.cardSet(runes, Vector2.new(9, 9) * s * grow, nil, nil)
-		Build.cardMove(runes, Char.feet(cf) * CFrame.new(0, 0.08, 0) * CFrame.Angles(0, -j.t * 0.6, 0))
+		Build.cardMove(runes, Char.feet(cf, ctx.character) * CFrame.new(0, 0.08, 0) * CFrame.Angles(0, -j.t * 0.6, 0))
 		light.Brightness = (0.6 + rng:NextNumber() * 0.9) * grow
 		if j.t >= nextArc and not j.stopping then
 			nextArc = j.t + 0.08

@@ -34,4 +34,6 @@ and are tinted in code; never invent asset ids.
 4. Upload `textures/*.png` (Asset Manager → Bulk Import) and paste the ids into `VfxKit/Textures`. Until then placeholders show.
 
 ## Test status
-Type check, property check and mock smoke test: all pass (2026-12-21). **Studio visual test: not done yet** (needs the laptop).
+Studio test done on the laptop (2026-12-21, R15, PC + phone simulator): all 6 effects run without errors, follow the
+character and clean up; five bugs found and fixed. Still open: look with uploaded textures (incl. `ARC_ROTATION`), R6,
+a real phone. `tools/check.sh` passed before these fixes and has **not been re-run since** (no luau tools on the laptop).

@@ -105,7 +105,7 @@ local function build(job: Job, ctx: Ctx)
 
 	Runner.every(job, function(j: Job, dt: number): boolean?
 		local cf = follow()
-		local feet = Char.feet(cf)
+		local feet = Char.feet(cf, ctx.character)
 		lagged = lagged:Lerp(cf.Position, math.clamp(dt * 6, 0, 1))
 		local g = grow
 		Build.cardSet(runes, Vector2.new(11, 11) * s * g, nil, nil)
