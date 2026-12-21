@@ -13,6 +13,7 @@ for _, m in effectsFolder:GetChildren() do
 		VfxKit.register(m.Name, require(m) :: any)
 	end
 end
+VfxKit.Anims.preload()
 -- Replication is optional: only listen if a server script created the remote (see VfxServer.server.luau).
 -- task.spawn so a missing server never blocks this panel.
 task.spawn(function()

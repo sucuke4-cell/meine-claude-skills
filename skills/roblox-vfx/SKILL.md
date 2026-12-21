@@ -51,7 +51,10 @@ its colour shows on a bright sky. Keep `Screen.pulse` brightness ~0.1: more turn
 ## Character animations
 `VfxKit.perform(name, ctx)` = animation + effect. New one: write `anims/VFX_<Move>.py` (copy the make-anim pack to a scratch
 folder first, put the file in its `anims/`), show the preview and wait for OK, then `node tools/pack_anims.js <pack>/out` (add it
-to MAP) and register it in `Anims.luau`. Hits must land on the effect's own timeline. Live games need published ids; ask first.
+to MAP) and register it in `Anims.luau`. Hits must land on the effect's own timeline. Live games need published ids; ask first,
+then upload in Edit mode with `AssetService:CreatePlatformContentAsync(Anims.build(name), Enum.AssetType.Animation, { Name = ... })`
+and paste the id into `Anims.ids`. Images: `upload_image` accepts http://localhost files only. Always test the first click
+after a fresh Play: uploaded clips have to download (`Anims.preload()`).
 
 ## VFX Forge
 The user owns VFX Forge v2.4.0-rc1 (Studio plugin, laptop only). Run `tools/ForgeAudit.luau` there and ask for

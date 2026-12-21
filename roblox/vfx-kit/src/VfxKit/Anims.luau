@@ -3,11 +3,16 @@
 -- Data: ReplicatedStorage.VfxAnims/<effect> (packed R15 keyframes). Unpublished clips only play in Studio; for a live
 -- game publish them (right-click the KeyframeSequence -> Save to Roblox) and paste the ids below. Never invent ids.
 local AnimationClipProvider = game:GetService("AnimationClipProvider")
+local ContentProvider = game:GetService("ContentProvider")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 
 local Anims = {}
-Anims.ids = { SwordCombo = "", FrostSpecial = "", Transformation = "" } :: { [string]: string }
+Anims.ids = { -- owned by the user's account: they only play in experiences of the same owner
+	SwordCombo = "rbxassetid://134121019430360",
+	FrostSpecial = "rbxassetid://94185765299555",
+	Transformation = "rbxassetid://128381160879533",
+} :: { [string]: string }
 
 local SWORD = { SwordCombo = true } -- these animations swing a sword
 local PARENT = {
@@ -96,6 +101,23 @@ local function idOf(name: string): string?
 	return cache[name]
 end
 
+-- Download the published clips in the background. Call it once at the start of the game, or the first use has to wait.
+function Anims.preload()
+	task.spawn(function()
+		local list: { Instance } = {}
+		for _, id in Anims.ids do
+			if id ~= "" then
+				local animation = Instance.new("Animation")
+				animation.AnimationId = id
+				table.insert(list, animation)
+			end
+		end
+		pcall(function()
+			ContentProvider:PreloadAsync(list)
+		end)
+	end)
+end
+
 -- Simple one-handed sword in the right hand (this client only). Blade along the hand's -Z, like the animations expect.
 function Anims.sword(character: Model): Model?
 	local hand = character:FindFirstChild("RightHand")
@@ -151,7 +173,7 @@ function Anims.play(name: string, character: Model?, onVfx: () -> ()): Animation
 	track.Priority = Enum.AnimationPriority.Action
 	track.Looped = false
 	running[character] = track
-	local sword = if SWORD[name] then Anims.sword(character) else nil
+	local sword: Model? = nil
 	track.Stopped:Once(function()
 		if sword then
 			sword:Destroy()
@@ -163,12 +185,36 @@ function Anims.play(name: string, character: Model?, onVfx: () -> ()): Animation
 	track.Ended:Once(function() -- after the fade-out, so the pose never pops
 		track:Destroy()
 	end)
-	if data.vfx > 0 then
-		track:GetMarkerReachedSignal("Vfx"):Once(onVfx)
+	local function start()
+		local loaded = track.Length > 0
+		if loaded and data.vfx > 0 then
+			track:GetMarkerReachedSignal("Vfx"):Once(onVfx)
+		end
+		if loaded then
+			sword = if SWORD[name] then Anims.sword(character) else nil
+			track:Play(0.08)
+		else -- the clip did not arrive in time: show the effect without it
+			running[character] = nil
+			track:Destroy()
+		end
+		if not loaded or data.vfx <= 0 then
+			onVfx()
+		end
 	end
-	track:Play(0.08)
-	if data.vfx <= 0 then
-		onVfx()
+	if track.Length > 0 then
+		start()
+	else -- still downloading: wait for it, so effect and movement stay in time
+		task.spawn(function()
+			local t0 = os.clock()
+			while track.Length == 0 and os.clock() - t0 < 1.5 do
+				task.wait()
+			end
+			if running[character] == track then
+				start()
+			else -- replaced or stopped in the meantime
+				track:Destroy()
+			end
+		end)
 	end
 	return track
 end
@@ -177,6 +223,7 @@ function Anims.stopAll()
 	for _, track in table.clone(running) do
 		track:Stop(0.1)
 	end
+	table.clear(running) -- also cancels clips that are still downloading
 end
 
 return Anims
