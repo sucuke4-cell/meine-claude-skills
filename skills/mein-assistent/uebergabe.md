@@ -481,3 +481,8 @@
 - 2026-12-21 ~04:00: Nutzer behält nur Werwolf, Koloss (glacier_brute) und Schamanen (rime_warden). Elch/Schädel-Hirsch/Echse aus frost_pack entfernt, KI-Elch-GLBs gelöscht. Nächster sinnvoller Schritt: Knochen + Animation + Roblox-Import für die drei.
 - 2026-12-21 ~12:00: Obsidian-Vault eingerichtet: privates Repo **sucuke4-cell/AI-Roblox-Games** (Branch main). Inhalt: 00 Start, Monster-Notizen (Werwolf, Glacier Brute, Rime Warden) mit JPG-Vorschauen + GLB-Modellen, Ablauf, Roblox-Import, Regeln, Spielideen, Tagebuch, CLAUDE.md. Nutzer öffnet es mit dem Plugin Obsidian Git. Neue Roblox-Ergebnisse ab jetzt auch dort eintragen.
 - 2026-12-21 ~12:30: Nutzer hat „fwjelaa vault 0.1.0“ (Roblox-Studio: 1.400+ Notizen + Claude-Plugin mit Skills make-map/make-anim/make-model/fwjelaa-*, CC BY 4.0) hochgeladen. Geprüft (Hook = lokaler Luau-Check, Obsidian-Plugin nur Graph-Farben, kein Netz). Auf Wunsch in den Vault **AI-Roblox-Games/fwjelaa/** gelegt (≈ 350 MB, in 15 Pushes), Übersichtsnotiz „fwjelaa Studio“, CLAUDE.md sagt Claude, die fwjelaa-Skills für Roblox-Arbeit zu lesen.
+
+## 2026-12-21 ~13:00 Rain Catcher Simulator – Vorschau
+- Neue Spielideen im Vault: One Umbrella, dann (Nutzerwunsch Simulator) Rain Catcher Simulator.
+- Neues Skript `video-studio/roblox/blender/rain_sim_preview.py`: Stadtplatz (Wasserturm, Häuser, Tore, Regen, Spieler mit Schirm), 5 Schirm-Stufen, 3 Puddle Pets. Bilder im Vault unter Bilder/rainsim_*.jpg.
+- Wartet auf OK des Nutzers, danach Karte (fwjelaa make-map) und Luau-Systeme.
