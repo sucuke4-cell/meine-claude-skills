@@ -510,3 +510,6 @@
 ## 2026-12-21 ~16:45 Oddblock Skills
 - 19 Skills aus ralstonraphael/oddblock-skills + White-Layer-Zip eingebaut (Liste: licenses/oddblock-skills-NOTICE.md). Noch NICHT ausgeführt/getestet (Auto-Mode blockierte das Ausführen fremder Skripte ungeprüft). Rest-Liste im Vault.
 - Laptop-Sitzung hat parallel VfxKit in Studio getestet, Texturen hochgeladen und Animationen ergänzt (Commits b5f27c8..56825b7).
+
+## 2026-12-21 ~17:10 Rain Catcher M1
+- Gebaut im Vault unter Games/RainCatcher (Economy, PlayerData mit Lease, Server, Client, Test-Platz, Installer). Checks: tools/check.sh (Unit, luau-lsp, Server-Smoke mit Roblox-Imitation). Studio-Test auf dem Laptop offen (Anleitung: Vault „Rain Catcher/03 M1 Stand“).
