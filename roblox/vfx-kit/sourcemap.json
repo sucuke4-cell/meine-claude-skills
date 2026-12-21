@@ -1,0 +1,75 @@
+{
+ "name": "Game",
+ "className": "DataModel",
+ "children": [
+  {
+   "name": "ReplicatedStorage",
+   "className": "ReplicatedStorage",
+   "children": [
+    {
+     "name": "VfxKit",
+     "className": "ModuleScript",
+     "filePaths": [
+      "src/VfxKit/init.luau"
+     ],
+     "children": [
+      {
+       "name": "Build",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/VfxKit/Build.luau"
+       ]
+      },
+      {
+       "name": "Motion",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/VfxKit/Motion.luau"
+       ]
+      },
+      {
+       "name": "Quality",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/VfxKit/Quality.luau"
+       ]
+      },
+      {
+       "name": "Runner",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/VfxKit/Runner.luau"
+       ]
+      },
+      {
+       "name": "Screen",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/VfxKit/Screen.luau"
+       ]
+      },
+      {
+       "name": "Textures",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/VfxKit/Textures.luau"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "VfxKitNet",
+     "className": "ModuleScript",
+     "filePaths": [
+      "src/VfxKitNet.luau"
+     ]
+    },
+    {
+     "name": "VfxEffects",
+     "className": "Folder",
+     "children": []
+    }
+   ]
+  }
+ ]
+}
