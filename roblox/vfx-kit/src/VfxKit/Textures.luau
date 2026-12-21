@@ -6,19 +6,19 @@
 local Textures = {}
 
 Textures.ids = {
-	glow_soft = "", -- round soft glow, 256
-	glint_star4 = "", -- 4-point star glint
-	spark_streak = "", -- thin stretched spark
-	ring_thin = "", -- thin soft ring (shockwaves, halos)
-	ring_runes = "", -- rune circle for ground symbols / RNG halos
-	slash_crescent = "", -- crescent slash card
-	smoke_puff = "", -- textured puff, lighter top
-	lightning_strip = "", -- jagged bolt for Beams (TextureMode Stretch)
-	energy_noise = "", -- wavy energy for Beams/Trails (Wrap + TextureSpeed)
-	star_field = "", -- tiny stars for cosmic auras
-	shard = "", -- ice/crystal shard sprite
-	flip_explosion_4x4 = "", -- 1024 flipbook, Grid4x4
-	emoji_sparkle = "", -- cartoon sparkle (brainrot tier)
+	glow_soft = "rbxassetid://81942951803126", -- round soft glow, 256
+	glint_star4 = "rbxassetid://122578504510899", -- 4-point star glint
+	spark_streak = "rbxassetid://119797909105449", -- thin stretched spark
+	ring_thin = "rbxassetid://103591573946565", -- thin soft ring (shockwaves, halos)
+	ring_runes = "rbxassetid://77075872540663", -- rune circle for ground symbols / RNG halos
+	slash_crescent = "rbxassetid://97079858059794", -- crescent slash card
+	smoke_puff = "rbxassetid://129376299999373", -- textured puff, lighter top
+	lightning_strip = "rbxassetid://73444821021063", -- jagged bolt for Beams (TextureMode Stretch)
+	energy_noise = "rbxassetid://91192963672476", -- wavy energy for Beams/Trails (Wrap + TextureSpeed)
+	star_field = "rbxassetid://104392579741925", -- tiny stars for cosmic auras
+	shard = "rbxassetid://111634088747576", -- ice/crystal shard sprite
+	flip_explosion_4x4 = "rbxassetid://120308590035424", -- 1024 flipbook, Grid4x4
+	emoji_sparkle = "rbxassetid://99997690080652", -- cartoon sparkle (brainrot tier)
 }
 
 local warned: { [string]: boolean } = {}

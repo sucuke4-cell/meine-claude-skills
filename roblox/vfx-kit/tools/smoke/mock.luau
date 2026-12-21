@@ -69,6 +69,7 @@ local function angles(x, y, z)
 	return cf(v3(), mulR(mulR(rx, ry), rz))
 end
 M.CFrame = {
+	fromMatrix = function(p) return cf(p) end,
 	new = function(x, y, z) if type(x) == "table" then return cf(x) end return cf(v3(x, y, z)) end,
 	Angles = angles,
 	lookAt = function(p, target)

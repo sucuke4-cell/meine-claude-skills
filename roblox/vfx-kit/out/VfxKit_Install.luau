@@ -328,6 +328,34 @@ function Build.cardMove(card: BasePart, cf: CFrame)
 	end
 end
 
+-- Flat GLOWING textured card (additive, not lit by the scene) with a fixed direction: the top edge of the texture
+-- points forward (-Z of `cf`), the card lies in the local XZ plane. Made of one wide Beam, because flat particles
+-- (VelocityPerpendicular) choose their own in-plane rotation. Starts hidden; the returned function sets size + fade.
+function Build.glowCard(parent: Instance, cf: CFrame, textureName: string, color: Color3, zOffset: number?): (number, number) -> ()
+	local holder = Build.anchor(parent, cf)
+	local front, back = Build.attachment(holder), Build.attachment(holder)
+	local beam = Build.beam(holder, front, back, {
+		TextureName = textureName,
+		TextureMode = Enum.TextureMode.Stretch,
+		TextureLength = 1,
+		TextureSpeed = 0,
+		FaceCamera = false,
+		Segments = 1,
+		Color = ColorSequence.new(color),
+		ZOffset = zOffset or 0,
+		Enabled = false,
+	})
+	return function(size: number, transparency: number)
+		-- beam runs front -> back (+Z), its width lies along X, its normal is Y
+		front.CFrame = CFrame.fromMatrix(Vector3.new(0, 0, -size / 2), Vector3.zAxis, Vector3.xAxis, Vector3.yAxis)
+		back.CFrame = CFrame.fromMatrix(Vector3.new(0, 0, size / 2), Vector3.zAxis, Vector3.xAxis, Vector3.yAxis)
+		beam.Width0 = size
+		beam.Width1 = size
+		beam.Transparency = NumberSequence.new(math.clamp(transparency, 0, 1))
+		beam.Enabled = transparency < 0.99
+	end
+end
+
 function Build.light(parent: Instance, color: Color3, brightness: number, range: number): PointLight
 	local l = Instance.new("PointLight")
 	l.Color = color
@@ -534,6 +562,9 @@ type Job = Runner.Job
 local Motion = {}
 
 -- Easing (t in 0..1)
+function Motion.linear(t: number): number
+	return t
+end
 function Motion.outCubic(t: number): number
 	return 1 - (1 - t) ^ 3
 end
@@ -930,19 +961,19 @@ put(kit, "Textures", "ModuleScript", [[
 local Textures = {}
 
 Textures.ids = {
-	glow_soft = "", -- round soft glow, 256
-	glint_star4 = "", -- 4-point star glint
-	spark_streak = "", -- thin stretched spark
-	ring_thin = "", -- thin soft ring (shockwaves, halos)
-	ring_runes = "", -- rune circle for ground symbols / RNG halos
-	slash_crescent = "", -- crescent slash card
-	smoke_puff = "", -- textured puff, lighter top
-	lightning_strip = "", -- jagged bolt for Beams (TextureMode Stretch)
-	energy_noise = "", -- wavy energy for Beams/Trails (Wrap + TextureSpeed)
-	star_field = "", -- tiny stars for cosmic auras
-	shard = "", -- ice/crystal shard sprite
-	flip_explosion_4x4 = "", -- 1024 flipbook, Grid4x4
-	emoji_sparkle = "", -- cartoon sparkle (brainrot tier)
+	glow_soft = "rbxassetid://81942951803126", -- round soft glow, 256
+	glint_star4 = "rbxassetid://122578504510899", -- 4-point star glint
+	spark_streak = "rbxassetid://119797909105449", -- thin stretched spark
+	ring_thin = "rbxassetid://103591573946565", -- thin soft ring (shockwaves, halos)
+	ring_runes = "rbxassetid://77075872540663", -- rune circle for ground symbols / RNG halos
+	slash_crescent = "rbxassetid://97079858059794", -- crescent slash card
+	smoke_puff = "rbxassetid://129376299999373", -- textured puff, lighter top
+	lightning_strip = "rbxassetid://73444821021063", -- jagged bolt for Beams (TextureMode Stretch)
+	energy_noise = "rbxassetid://91192963672476", -- wavy energy for Beams/Trails (Wrap + TextureSpeed)
+	star_field = "rbxassetid://104392579741925", -- tiny stars for cosmic auras
+	shard = "rbxassetid://111634088747576", -- ice/crystal shard sprite
+	flip_explosion_4x4 = "rbxassetid://120308590035424", -- 1024 flipbook, Grid4x4
+	emoji_sparkle = "rbxassetid://99997690080652", -- cartoon sparkle (brainrot tier)
 }
 
 local warned: { [string]: boolean } = {}
@@ -1613,18 +1644,16 @@ put(fx, "SwordCombo", "ModuleScript", [[
 --!strict
 -- Demo 3 – Tide Cutter sword combo (Tier 3-4, battlegrounds style). 3 hits: slash R->L, slash L->R, finisher.
 -- Each slash = 3 tones in the slash plane, always IN FRONT of the character:
---   dark ink card (Decal, normal blend) + teal body + thin white core (single flat particles that glow).
--- A flat particle lies in the slash plane with Orientation = VelocityPerpendicular and a tiny speed along the
--- plane normal (the anchor's up axis). Finisher: bigger arc, hit flash, ground ring, shake, hit-stop.
+--   dark ink card (Decal, normal blend) + teal body + thin white core (Build.glowCard, additive).
+-- All three share one plane, so the crescent always bulges forward, whatever the heading, tilt or camera.
+-- Finisher: bigger arc, hit flash, ground ring, shake, hit-stop.
 -- Play it on the frames where the blade is in front (animation markers), e.g. VfxKit.play("SwordCombo", {character = c}).
--- TUNE IN STUDIO: if the arc bulges backwards, flip ARC_ROTATION by 180.
 local VfxKit = require(script.Parent.Parent.VfxKit)
 local Build, Motion, Runner, Char, Quality, Screen =
 	VfxKit.Build, VfxKit.Motion, VfxKit.Runner, VfxKit.Char, VfxKit.Quality, VfxKit.Screen
 type Job = VfxKit.Job
 type Ctx = VfxKit.Ctx
 
-local ARC_ROTATION = 180 -- in-plane rotation (degrees) that makes the crescent bulge forward
 local TEAL = Color3.fromRGB(47, 214, 200)
 local INK = Color3.fromRGB(4, 24, 38)
 local WHITE = Color3.fromRGB(240, 255, 252)
@@ -1632,27 +1661,19 @@ local WHITE = Color3.fromRGB(240, 255, 252)
 -- One slash. `tilt` rolls the slash plane around the forward axis (degrees), `size` in studs.
 local function slash(job: Job, at: number, base: CFrame, tilt: number, size: number, heavy: boolean)
 	local plane = base * CFrame.new(0, 0.4, -3.4) * CFrame.Angles(0, 0, math.rad(tilt))
-	local holder = Build.anchor(job.model, plane)
-	local function layer(color: Color3, sizeK: number, z: number, life: number): ParticleEmitter
-		return Build.emitter(holder, {
-			TextureName = "slash_crescent",
-			Color = Build.cs(color),
-			LightEmission = 1,
-			Orientation = Enum.ParticleOrientation.VelocityPerpendicular,
-			EmissionDirection = Enum.NormalId.Top,
-			SpreadAngle = Vector2.new(0, 0),
-			Speed = NumberRange.new(0.01),
-			Rotation = NumberRange.new(ARC_ROTATION),
-			Size = Build.ns({ 0, size * sizeK * 0.75 }, { 0.15, size * sizeK }, { 1, size * sizeK * 1.08 }),
-			Transparency = Build.ns({ 0, 0.2 }, { 0.12, 0 }, { 0.45, 0.05 }, { 1, 1 }),
-			Lifetime = NumberRange.new(life),
-			ZOffset = z,
-		})
+	local function layer(color: Color3, sizeK: number, z: number, life: number)
+		local set = Build.glowCard(job.model, plane, "slash_crescent", color, z)
+		Motion.animate(job, at, life, Motion.linear, function(k: number)
+			local grow = 0.75 + 0.33 * Motion.outCubic(math.min(1, k * 4)) -- fast in, then holds its size
+			local fade = math.clamp((k - 0.45) / 0.55, 0, 1)
+			set(size * sizeK * grow, fade)
+		end)
 	end
-	local body = layer(TEAL, 1.0, 1, if heavy then 0.38 else 0.28)
-	local core = layer(WHITE, 0.92, 2, if heavy then 0.22 else 0.16)
-	-- dark ink under the glow (normal blend so it really darkens)
-	local ink = Build.card(job.model, plane * CFrame.new(0, -0.05, 0.3), Vector2.new(0.1, 0.1), "slash_crescent", INK, 1)
+	layer(TEAL, 1.0, 1, if heavy then 0.38 else 0.28)
+	layer(WHITE, 0.92, 2, if heavy then 0.22 else 0.16)
+	-- dark ink just below the glow (normal blend so it really darkens); half a turn because the top edge of a
+	-- card's texture points to +Z
+	local ink = Build.card(job.model, plane * CFrame.new(0, -0.05, 0.3) * CFrame.Angles(0, math.pi, 0), Vector2.new(0.1, 0.1), "slash_crescent", INK, 1)
 
 	-- contact point: sparks fly forward, away from the body
 	local hit = Build.anchor(job.model, base * CFrame.new(0, 0.6, -5.2))
@@ -1670,8 +1691,6 @@ local function slash(job: Job, at: number, base: CFrame, tilt: number, size: num
 	})
 
 	Runner.at(job, at, function()
-		body:Emit(1)
-		core:Emit(1)
 		sparks:Emit(Quality.count(if heavy then 22 else 12, 4))
 	end)
 	Motion.growCard(job, ink, at, 0.08, Vector2.new(size * 0.8, size * 0.8), Vector2.new(size * 1.12, size * 1.12), 0.6, 0.15)

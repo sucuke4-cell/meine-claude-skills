@@ -7,6 +7,9 @@ type Job = Runner.Job
 local Motion = {}
 
 -- Easing (t in 0..1)
+function Motion.linear(t: number): number
+	return t
+end
 function Motion.outCubic(t: number): number
 	return 1 - (1 - t) ^ 3
 end

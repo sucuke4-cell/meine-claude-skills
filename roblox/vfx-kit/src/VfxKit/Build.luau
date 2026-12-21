@@ -197,6 +197,34 @@ function Build.cardMove(card: BasePart, cf: CFrame)
 	end
 end
 
+-- Flat GLOWING textured card (additive, not lit by the scene) with a fixed direction: the top edge of the texture
+-- points forward (-Z of `cf`), the card lies in the local XZ plane. Made of one wide Beam, because flat particles
+-- (VelocityPerpendicular) choose their own in-plane rotation. Starts hidden; the returned function sets size + fade.
+function Build.glowCard(parent: Instance, cf: CFrame, textureName: string, color: Color3, zOffset: number?): (number, number) -> ()
+	local holder = Build.anchor(parent, cf)
+	local front, back = Build.attachment(holder), Build.attachment(holder)
+	local beam = Build.beam(holder, front, back, {
+		TextureName = textureName,
+		TextureMode = Enum.TextureMode.Stretch,
+		TextureLength = 1,
+		TextureSpeed = 0,
+		FaceCamera = false,
+		Segments = 1,
+		Color = ColorSequence.new(color),
+		ZOffset = zOffset or 0,
+		Enabled = false,
+	})
+	return function(size: number, transparency: number)
+		-- beam runs front -> back (+Z), its width lies along X, its normal is Y
+		front.CFrame = CFrame.fromMatrix(Vector3.new(0, 0, -size / 2), Vector3.zAxis, Vector3.xAxis, Vector3.yAxis)
+		back.CFrame = CFrame.fromMatrix(Vector3.new(0, 0, size / 2), Vector3.zAxis, Vector3.xAxis, Vector3.yAxis)
+		beam.Width0 = size
+		beam.Width1 = size
+		beam.Transparency = NumberSequence.new(math.clamp(transparency, 0, 1))
+		beam.Enabled = transparency < 0.99
+	end
+end
+
 function Build.light(parent: Instance, color: Color3, brightness: number, range: number): PointLight
 	local l = Instance.new("PointLight")
 	l.Color = color

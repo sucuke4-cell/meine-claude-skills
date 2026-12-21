@@ -31,9 +31,10 @@ and are tinted in code; never invent asset ids.
 1. Open `out/VfxKit_Install.luau`, copy everything.
 2. Studio → View → Command Bar → paste → Enter. (Or ask Claude Code with the Studio MCP to run it.)
 3. Press Play → panel top left → click the effects. Undo with Ctrl+Z if needed.
-4. Upload `textures/*.png` (Asset Manager → Bulk Import) and paste the ids into `VfxKit/Textures`. Until then placeholders show.
+4. The textures are already uploaded (ids in `VfxKit/Textures`, owned by the user's Roblox account). Another account may have to upload `textures/*.png` itself and replace the ids.
 
 ## Test status
 Studio test done on the laptop (2026-12-21, R15, PC + phone simulator): all 6 effects run without errors, follow the
-character and clean up; five bugs found and fixed. Still open: look with uploaded textures (incl. `ARC_ROTATION`), R6,
+character and clean up; five bugs found and fixed. Textures uploaded, sword arcs rebuilt with
+`Build.glowCard` (fixed direction). Still open: pointed ice spikes, brighter lightning, softer white flash, R6,
 a real phone. `tools/check.sh` passed before these fixes and has **not been re-run since** (no luau tools on the laptop).

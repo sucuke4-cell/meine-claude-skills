@@ -40,10 +40,11 @@ skill (blind-review lessons). The user's rules win: **show a preview picture fir
 Particle Lifetime max 20 s; Rate max 400/s (100/s mobile); flipbook ≤ 30 fps (Loop), 1024² with spacing; Highlight
 max 255 per client; Trail.Lifetime is a number; Beam TextureMode Wrap/Static/Stretch.
 
-## Demos (run without errors in Studio, 2026-12-21; final look pending until textures are uploaded)
+## Demos (run without errors in Studio, 2026-12-21; textures uploaded)
 BrainrotAura (T2), CosmicAura (T4), SwordCombo (T3-4), FrostSpecial (T4), Transformation → StormAura (T5).
-Known Studio tuning points: SwordCombo `ARC_ROTATION` (arc must bulge forward), decal cards are lit by the scene
-(dark ink reads best on bright ground), all textures are placeholders until uploaded.
+Directional flat shapes (slashes): use `Build.glowCard`, never VelocityPerpendicular particles (Roblox picks their
+in-plane rotation). Card textures point to +Z: turn the card half a turn to point forward. Decal cards are lit by the scene
+(dark ink reads best on bright ground). Open look points: ice spikes (blocks), lightning (too pale), Storm Ascension flash (too white).
 
 ## VFX Forge
 The user owns VFX Forge v2.4.0-rc1 (Studio plugin, laptop only). Run `tools/ForgeAudit.luau` there and ask for
