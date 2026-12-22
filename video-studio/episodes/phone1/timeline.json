@@ -1,0 +1,245 @@
+{
+ "scenes": [
+  {
+   "id": 1,
+   "start": 0.0,
+   "end": 7.0
+  },
+  {
+   "id": 2,
+   "start": 7.0,
+   "end": 12.0
+  },
+  {
+   "id": 3,
+   "start": 12.0,
+   "end": 20.155
+  },
+  {
+   "id": 4,
+   "start": 20.155,
+   "end": 28.872
+  }
+ ],
+ "vo": {
+  "hook": {
+   "file": "audio/hook.wav",
+   "start": 1.7,
+   "dur": 1.569,
+   "spk": "N",
+   "scene": 1,
+   "text": "Every night at nine, this phone rings."
+  },
+  "yourself": {
+   "file": "audio/yourself.wav",
+   "start": 3.519,
+   "dur": 1.403,
+   "spk": "N",
+   "scene": 1,
+   "text": "Pick it up, and you hear yourself."
+  },
+  "ten": {
+   "file": "audio/ten.wav",
+   "start": 5.222,
+   "dur": 0.966,
+   "spk": "N",
+   "scene": 1,
+   "text": "Ten minutes from now."
+  },
+  "gotyou": {
+   "file": "audio/gotyou.wav",
+   "start": 8.9,
+   "dur": 0.655,
+   "spk": "A",
+   "scene": 2,
+   "text": "Got you!"
+  },
+  "always": {
+   "file": "audio/always.wav",
+   "start": 10.105,
+   "dur": 1.2,
+   "spk": "F",
+   "scene": 2,
+   "text": "You always get me."
+  },
+  "call": {
+   "file": "audio/call.wav",
+   "start": 13.9,
+   "dur": 3.217,
+   "spk": "P",
+   "scene": 3,
+   "text": "Ada! Take the umbrella! And don't let Finn on the bridge!"
+  },
+  "finn": {
+   "file": "audio/finn.wav",
+   "start": 18.117,
+   "dur": 0.538,
+   "spk": "A",
+   "scene": 3,
+   "text": "Finn?"
+  },
+  "nobridge": {
+   "file": "audio/nobridge.wav",
+   "start": 20.455,
+   "dur": 1.207,
+   "spk": "N",
+   "scene": 4,
+   "text": "Now the bridge is gone."
+  },
+  "only": {
+   "file": "audio/only.wav",
+   "start": 22.012,
+   "dur": 1.66,
+   "spk": "N",
+   "scene": 4,
+   "text": "And the only way back... is up there."
+  }
+ },
+ "captions": [
+  {
+   "text": "Every night at",
+   "start": 1.7,
+   "end": 2.14,
+   "spk": "N"
+  },
+  {
+   "text": "nine,",
+   "start": 2.14,
+   "end": 2.34,
+   "spk": "N"
+  },
+  {
+   "text": "this phone",
+   "start": 2.34,
+   "end": 2.78,
+   "spk": "N"
+  },
+  {
+   "text": "rings.",
+   "start": 2.78,
+   "end": 3.419,
+   "spk": "N"
+  },
+  {
+   "text": "Pick it up,",
+   "start": 3.519,
+   "end": 3.9989736842105263,
+   "spk": "N"
+  },
+  {
+   "text": "and you hear",
+   "start": 3.9989736842105263,
+   "end": 4.515868421052632,
+   "spk": "N"
+  },
+  {
+   "text": "yourself.",
+   "start": 4.515868421052632,
+   "end": 5.072000000000001,
+   "spk": "N"
+  },
+  {
+   "text": "Ten minutes from",
+   "start": 5.222,
+   "end": 5.762,
+   "spk": "N"
+  },
+  {
+   "text": "now.",
+   "start": 5.762,
+   "end": 6.338000000000001,
+   "spk": "N"
+  },
+  {
+   "text": "Got you!",
+   "start": 8.9,
+   "end": 9.705,
+   "spk": "A"
+  },
+  {
+   "text": "You always get",
+   "start": 10.105,
+   "end": 10.905,
+   "spk": "F"
+  },
+  {
+   "text": "me.",
+   "start": 10.905,
+   "end": 11.455,
+   "spk": "F"
+  },
+  {
+   "text": "Ada!",
+   "start": 13.9,
+   "end": 14.54,
+   "spk": "P"
+  },
+  {
+   "text": "Take the",
+   "start": 14.54,
+   "end": 14.92,
+   "spk": "P"
+  },
+  {
+   "text": "umbrella!",
+   "start": 14.92,
+   "end": 15.66,
+   "spk": "P"
+  },
+  {
+   "text": "And don't let",
+   "start": 15.66,
+   "end": 16.18,
+   "spk": "P"
+  },
+  {
+   "text": "Finn on the",
+   "start": 16.18,
+   "end": 16.62,
+   "spk": "P"
+  },
+  {
+   "text": "bridge!",
+   "start": 16.62,
+   "end": 17.267,
+   "spk": "P"
+  },
+  {
+   "text": "Finn?",
+   "start": 18.117,
+   "end": 18.805,
+   "spk": "A"
+  },
+  {
+   "text": "Now the bridge",
+   "start": 20.455,
+   "end": 21.015,
+   "spk": "N"
+  },
+  {
+   "text": "is gone.",
+   "start": 21.015,
+   "end": 21.811999999999998,
+   "spk": "N"
+  },
+  {
+   "text": "And the only",
+   "start": 22.012,
+   "end": 22.412,
+   "spk": "N"
+  },
+  {
+   "text": "way back...",
+   "start": 22.412,
+   "end": 22.992,
+   "spk": "N"
+  },
+  {
+   "text": "is up there.",
+   "start": 22.992,
+   "end": 23.972,
+   "spk": "N"
+  }
+ ],
+ "duration": 28.872
+}
