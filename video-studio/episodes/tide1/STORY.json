@@ -1,0 +1,179 @@
+{
+ "genre": [
+  "wonder",
+  "heart"
+ ],
+ "humor": "none",
+ "title": "Every Night, The Sea Leaves",
+ "rule": "Every night at midnight the sea leaves the town for eleven minutes; a bell warns when it returns, and whoever is still out there stays, without ageing.",
+ "feeling": "longing that turns into relief",
+ "premise": "Every midnight the sea leaves Saltmere Bay for eleven minutes, and whoever is late stays out there. Ines runs into the empty ocean to find her lost father.",
+ "retell": "Every night the sea disappears for eleven minutes and a bell warns everyone to run home. Ines runs out to find her lost dad and discovers he is the one ringing the bell. She rings their secret knock, and the whole town comes to bring them home.",
+ "hero": {
+  "name": "Ines",
+  "want": "find Papa and bring him home",
+  "wound": "the last night she was already asleep and never knocked back"
+ },
+ "bond": "Papa's goodnight knock on her door, three short and one long, and she always knocks back.",
+ "names": [
+  "Ines",
+  "Papa"
+ ],
+ "rule_shown": 1,
+ "twist": "The bell that saves everyone is rung by her lost father.",
+ "plants": [
+  {
+   "what": "a bell from far out at sea, nobody knows who rings it",
+   "beat": 1,
+   "payoff_beat": 6
+  },
+  {
+   "what": "the knock: three short, one long",
+   "beat": 2,
+   "payoff_beat": 7
+  }
+ ],
+ "beats": [
+  {
+   "t": 0,
+   "dur": 6,
+   "act": 1,
+   "role": "hook",
+   "link": "hook",
+   "tension": 6,
+   "voice_s": 3.8,
+   "silent_s": 0.8,
+   "what": "Midnight. The whole sea pulls away from the harbour with a roar; fishing boats drop onto the sand. Cut to Ines's face. N: Every night at midnight, the sea leaves our town. For eleven minutes.",
+   "question": "Why does nobody go out there?",
+   "answered_in": 1
+  },
+  {
+   "t": 6,
+   "dur": 9,
+   "act": 1,
+   "role": "cost",
+   "link": "therefore",
+   "tension": 5,
+   "voice_s": 5,
+   "silent_s": 1.5,
+   "what": "People with lanterns pick lost things off the seabed. Somewhere far out a bell starts ringing and everyone runs. A lantern left on the sand is swallowed by the returning wall of water. N: When the bell rings, you run. Whoever stays out there, stays.",
+   "question": "Who rings the bell?",
+   "answered_in": 6,
+   "also": [
+    "clock"
+   ]
+  },
+  {
+   "t": 15,
+   "dur": 10,
+   "act": 1,
+   "role": "bond",
+   "link": "but",
+   "tension": 3,
+   "voice_s": 5,
+   "silent_s": 1.8,
+   "what": "One year earlier, warm light: Papa and Ines at her door. His knock: three short, one long. She knocks back. He leaves for his boat. N: Papa knocked like that every night. Until the night the sea left for the first time.",
+   "question": "Is Papa still out there?",
+   "answered_in": 6
+  },
+  {
+   "t": 25,
+   "dur": 9,
+   "act": 2,
+   "role": "inciting",
+   "link": "but",
+   "tension": 6,
+   "voice_s": 4.5,
+   "silent_s": 1,
+   "what": "Tonight a sea-worn yellow glove lies on the sand, still warm, with INES stitched inside. The bell rings, everyone runs home. Ines runs the other way, stopwatch in hand.",
+   "question": "Will she make it back in time?",
+   "answered_in": 7,
+   "also": [
+    "try"
+   ]
+  },
+  {
+   "t": 34,
+   "dur": 12,
+   "act": 2,
+   "role": "wonder",
+   "link": "therefore",
+   "tension": 4,
+   "voice_s": 2.5,
+   "silent_s": 6,
+   "what": "The dry ocean floor: glowing coral, a whale resting in a tidal pool, whole ships standing upright like houses. She walks through it, tiny. The stopwatch: 6:40.",
+   "question": "How far can she go?",
+   "answered_in": 5,
+   "also": [
+    "valley"
+   ]
+  },
+  {
+   "t": 46,
+   "dur": 10,
+   "act": 2,
+   "role": "escalation",
+   "link": "but",
+   "tension": 8,
+   "voice_s": 4,
+   "silent_s": 1.5,
+   "what": "The stopwatch passes the point of no return. The town is a dot of light behind her. The bell is louder in FRONT of her. The horizon turns into a white line.",
+   "question": "What is that bell?",
+   "answered_in": 6,
+   "also": [
+    "low"
+   ]
+  },
+  {
+   "t": 56,
+   "dur": 9,
+   "act": 2,
+   "role": "twist",
+   "link": "therefore",
+   "tension": 8,
+   "voice_s": 3.5,
+   "silent_s": 2.5,
+   "what": "The bell hangs on Papa's boat, and Papa is ringing it. He has not aged a day. Papa: Ines? You were this small yesterday. Under the sea, no time passes. He could have walked home. But then nobody would warn the town.",
+   "question": "Can they both get home?",
+   "answered_in": 7
+  },
+  {
+   "t": 65,
+   "dur": 9,
+   "act": 3,
+   "role": "choice",
+   "link": "but",
+   "tension": 9,
+   "voice_s": 3,
+   "silent_s": 2,
+   "what": "The wave rises. Papa shouts at her to go. She takes the rope and rings it herself: three short, one long. In the town, Mum's head snaps up. She knows that knock.",
+   "question": "Will anyone come?",
+   "answered_in": 8
+  },
+  {
+   "t": 74,
+   "dur": 10,
+   "act": 3,
+   "role": "climax",
+   "link": "therefore",
+   "tension": 10,
+   "voice_s": 1,
+   "silent_s": 8,
+   "what": "No voice: one lantern leaves the harbour, then ten, then hundreds. The whole town on trucks and bikes races over the seabed. Hands pull Ines and Papa up. The wave breaks behind them. Black. Silence. Water drips.",
+   "question": "Did they make it?",
+   "answered_in": 9
+  },
+  {
+   "t": 84,
+   "dur": 9,
+   "act": 3,
+   "role": "ending",
+   "link": "therefore",
+   "tension": 5,
+   "voice_s": 5.5,
+   "silent_s": 2,
+   "what": "Next midnight the sea leaves again and the bell still rings: the whole town takes turns now, a chain of lanterns out to the boat. At home, three short, one long on Ines's door. She smiles and knocks back. N: He kept us safe for a year. Now we take turns. Who would you run back for?"
+  }
+ ],
+ "ending_image": "A chain of lanterns across the empty sea, and a hand knocking three short, one long on Ines's door."
+}

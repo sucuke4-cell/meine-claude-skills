@@ -1,0 +1,184 @@
+{
+ "genre": [
+  "horror",
+  "mystery"
+ ],
+ "humor": "none",
+ "title": "Never Open The Door To A Voice You Know",
+ "rule": "After dark something copies the voices of people you love, but it can only say sentences it has already heard.",
+ "premise": "In Hollow End you never open the door to a voice you know, because something repeats every sentence it hears. Eli is home alone, and the voice at the door knows the secret word that was only ever whispered in his bedroom.",
+ "retell": "Something copies people's voices but can only repeat what it has heard. Eli and his mom have a secret word, and one night the voice knows it. It never stood outside, it was in his room the whole time, and now it uses Eli's voice to call his mom inside.",
+ "reveal": "The voice knows the word because it was never outside: it was in his bedroom closet all along.",
+ "twist": "The knocking was never outside. Then it uses Eli's voice on his mom.",
+ "anticipation": "The viewer sees the closet open a crack while the secret word is whispered, and later sees a dry doormat in the rain, before Eli understands.",
+ "hero": {
+  "name": "Eli",
+  "want": "keep the door shut until Mom is home",
+  "wound": "he hates being alone and wants to believe every voice that sounds like her"
+ },
+ "bond": "The bedroom password game: knock, 'Password?', 'Blueberry', 'Come in, Mom!'",
+ "names": [
+  "Eli",
+  "Mom"
+ ],
+ "rule_shown": 1,
+ "plants": [
+  {
+   "what": "it can only repeat what it has heard",
+   "beat": 1,
+   "payoff_beat": 7,
+   "clue": true
+  },
+  {
+   "what": "the closet door behind them is open a crack",
+   "beat": 2,
+   "payoff_beat": 7,
+   "clue": true
+  },
+  {
+   "what": "empty porch and a dry doormat in the rain",
+   "beat": 4,
+   "payoff_beat": 7,
+   "clue": true
+  },
+  {
+   "what": "'Come in, Mom!' from the password game",
+   "beat": 2,
+   "payoff_beat": 8
+  }
+ ],
+ "beats": [
+  {
+   "t": 0,
+   "dur": 6,
+   "act": 1,
+   "role": "hook",
+   "link": "hook",
+   "tension": 6,
+   "voice_s": 3.6,
+   "silent_s": 1.5,
+   "what": "Night, a front door, the handle moves. MOM'S VOICE (door): Eli, honey, open the door. Eli reaches for the lock. A hand takes his shoulder: Mom is standing BEHIND him, finger on her lips.",
+   "question": "If Mom is inside, who is at the door?",
+   "answered_in": 1
+  },
+  {
+   "t": 6,
+   "dur": 9,
+   "act": 1,
+   "role": "cost",
+   "link": "therefore",
+   "tension": 5,
+   "voice_s": 5,
+   "silent_s": 1.6,
+   "what": "Mom and Eli stand still. The voice says the same sentence again, exactly the same way. MOM (hushed): It can only say what it has already heard. N: In Hollow End, you never open the door to a voice you know. Across the street a house stands dark with its front door wide open.",
+   "question": "How do you know who is real?",
+   "answered_in": 2
+  },
+  {
+   "t": 15,
+   "dur": 11,
+   "act": 1,
+   "role": "bond",
+   "link": "but",
+   "tension": 2,
+   "voice_s": 5.5,
+   "silent_s": 1,
+   "what": "Eli's bedroom, warm lamp. Their game: Mom knocks on the bedroom door. ELI: Password? MOM: Blueberry. ELI: Come in, Mom! They giggle under the blanket. She whispers: Only here. Never near the front door. Behind them, out of focus, the closet door is open a crack.",
+   "question": "Will the secret word keep them safe?",
+   "answered_in": 6
+  },
+  {
+   "t": 26,
+   "dur": 9,
+   "act": 2,
+   "role": "inciting",
+   "link": "but",
+   "tension": 5,
+   "voice_s": 4,
+   "silent_s": 1.2,
+   "what": "Storm. Mom has to drive to the bridge to fetch Grandma. At the door, coat on. MOM: Back by nine. Keep it locked. Wait for the word. The tail lights vanish. Eli is alone, the clock says 8:10.",
+   "question": "Can he keep the door shut until nine?",
+   "answered_in": 5
+  },
+  {
+   "t": 35,
+   "dur": 9,
+   "act": 2,
+   "role": "escalation",
+   "link": "therefore",
+   "tension": 6,
+   "voice_s": 2,
+   "silent_s": 3.5,
+   "what": "Knock, knock. MOM'S VOICE: Eli, honey, open the door. The same words, the same breath. Eli looks through the peephole: an empty porch, rain, a dry clean doormat. He backs away. He knows this trick.",
+   "question": "Where is it standing?",
+   "answered_in": 7
+  },
+  {
+   "t": 44,
+   "dur": 10,
+   "act": 2,
+   "role": "escalation",
+   "link": "but",
+   "tension": 7,
+   "voice_s": 3,
+   "silent_s": 3.5,
+   "what": "8:40. MOM'S VOICE: Back by nine. Keep it locked. Eli freezes: it was listening when she left. Peephole again: the porch is empty, the mat is still dry, not one wet footprint.",
+   "question": "What else has it heard?",
+   "answered_in": 6
+  },
+  {
+   "t": 54,
+   "dur": 9,
+   "act": 2,
+   "role": "valley",
+   "link": "therefore",
+   "tension": 4,
+   "voice_s": 1.5,
+   "silent_s": 4,
+   "what": "The clock reaches nine. Knock, knock. MOM'S VOICE, softly: Blueberry. Eli breathes out, smiles, takes off the chain, puts his hand on the lock. The rain is quiet.",
+   "question": "Is it really her?",
+   "answered_in": 7
+  },
+  {
+   "t": 63,
+   "dur": 11,
+   "act": 3,
+   "role": "twist",
+   "link": "but",
+   "tension": 9,
+   "voice_s": 4,
+   "silent_s": 4.5,
+   "what": "His phone lights up. MOM (phone): Still at the bridge, honey. Twenty minutes. Total silence. ELI (hushed): We only said that word in my room. Three quick flashes: the dry mat, the empty porch, the closet door open a crack. Slowly he turns away from the front door. The knocking was never outside.",
+   "question": "Where is it now?",
+   "answered_in": 8,
+   "also": [
+    "reveal"
+   ]
+  },
+  {
+   "t": 74,
+   "dur": 9,
+   "act": 3,
+   "role": "climax",
+   "link": "therefore",
+   "tension": 10,
+   "voice_s": 1.5,
+   "silent_s": 5.5,
+   "what": "Knock, knock, from upstairs. The bedroom door creaks open. Then ELI'S OWN VOICE from the dark stairs, bright and happy: Come in, Mom! Eli, hand over his mouth, slips into the cupboard under the stairs. Headlights sweep across the hall.",
+   "question": "What does it want with his voice?",
+   "answered_in": 9
+  },
+  {
+   "t": 83,
+   "dur": 10,
+   "act": 3,
+   "role": "ending",
+   "link": "therefore",
+   "tension": 9,
+   "voice_s": 5,
+   "silent_s": 3,
+   "what": "Wet, real footsteps on the porch. The real MOM: Eli, honey, open the door. This time it is really her. Through the slats Eli shakes his head, no sound comes out. From the dark hall, in his voice: Blueberry. Come in, Mom! Her key turns. Hold on Eli's eyes. N: Never open the door to a voice you know. Would you have opened it?"
+  }
+ ],
+ "ending_image": "Eli's eyes behind the slats of the cupboard while Mom's key turns in the lock."
+}

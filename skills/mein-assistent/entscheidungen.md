@@ -5,6 +5,11 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-22 – Nächste Story: Grusel „Never Open The Door To A Voice You Know“ (voice1), gebaut in neuer Sitzung**
+- Nutzer: lieber die Grusel-Geschichte als die Meer-Story, und ein Prompt für eine andere Sitzung. Qualität soll deutlich besser sein als bisher.
+- Claude: eigene Regel (das Wesen kann nur Sätze sagen, die es schon gehört hat), weil „ausgetauschter Elternteil“ schon lights1 war und Klopfzeichen schon scare1b. Kein Humor (Vorschlag von Claude).
+- Plan: video-studio/episodes/voice1 (STORY.json geprüft, TREATMENT.md). Zuerst Vorschau-Bilder, bauen erst nach OK. Meer-Story „Every Night, The Sea Leaves“ (tide1) ist aufgehoben. Offen: ja.
+
 **2026-12-21 – Nur Werwolf, Koloss und Schamane behalten**
 - Nutzer: „lass nur den Werwolf, den Koloss und den im Foto (Rime Warden)“, weil Elch, Schädel-Hirsch und Echse nicht gut genug wurden.
 - Folge: dawn_elk, hollow_stag, shard_crawler aus frost_pack.py entfernt (Code bleibt in der git-Historie), KI-Elch-Modelle gelöscht. Behalten: werewolf.py, frost_pack.py (rime_warden, glacier_brute), head_bench.py als Werkzeug. Offen: nein.

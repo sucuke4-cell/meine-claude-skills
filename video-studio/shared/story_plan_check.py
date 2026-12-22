@@ -7,6 +7,7 @@ Long format (Rook Survives, 6–18 min): add "format": "long" — beats are scen
 A beat may carry extra roles: "also": ["clock"] (only when the scene really does that job on screen).
 Lesson scare1 (2026-12-06): 11 scenes in 56 s, no bond before the loss, no known cost, no silence → "no tension, too much at once"."""
 import json, os, sys
+if hasattr(sys.stdout, 'reconfigure'): sys.stdout.reconfigure(encoding='utf-8')   # Windows: print the check marks
 
 ep = sys.argv[1]
 S = json.load(open(os.path.join(ep, 'STORY.json')))

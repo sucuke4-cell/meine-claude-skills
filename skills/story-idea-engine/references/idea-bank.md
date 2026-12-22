@@ -139,3 +139,7 @@ F27. ⭐ CHOSEN BY THE USER **In this world, the giant's garden stays in winter 
 
 **User's production queue (2026-11-29):** F1 (Red Riding Hood reversed) first, then F7, F14, F16–F27.
 Mix the order for variety (funny → scary → emotional), never two very similar ones back to back.
+
+## Planned (2026-12-22)
+[CHOSEN BY THE USER, plan ready] Never Open The Door To A Voice You Know: it can only repeat what it has heard (voice1)
+[PARKED, plan ready] Every Night, The Sea Leaves: eleven minutes of empty ocean, the lost father rings the bell (tide1)
