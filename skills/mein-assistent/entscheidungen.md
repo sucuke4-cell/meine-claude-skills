@@ -5,6 +5,10 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-22 – voice1 wird komplett in Blender (Cycles) gerendert statt in three.js**
+- Nutzer: Qualität deutlich besser, „schöne Modelle aus Blender statt einfacher Klötze, echtes Licht, lebendige Gesichter“.
+- Claude: Blender läuft hier kostenlos als Python-Modul; echte Lichtberechnung sieht viel besser aus als three.js, rendert aber deutlich länger. Neuer Baukasten video-studio/film3d. Offen: ja (OK zu den Vorschau-Bildern).
+
 **2026-12-22 – Nächste Story: Grusel „Never Open The Door To A Voice You Know“ (voice1), gebaut in neuer Sitzung**
 - Nutzer: lieber die Grusel-Geschichte als die Meer-Story, und ein Prompt für eine andere Sitzung. Qualität soll deutlich besser sein als bisher.
 - Claude: eigene Regel (das Wesen kann nur Sätze sagen, die es schon gehört hat), weil „ausgetauschter Elternteil“ schon lights1 war und Klopfzeichen schon scare1b. Kein Humor (Vorschlag von Claude).

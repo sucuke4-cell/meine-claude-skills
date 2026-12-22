@@ -513,3 +513,8 @@
 
 ## 2026-12-21 ~17:10 Rain Catcher M1
 - Gebaut im Vault unter Games/RainCatcher (Economy, PlayerData mit Lease, Server, Client, Test-Platz, Installer). Checks: tools/check.sh (Unit, luau-lsp, Server-Smoke mit Roblox-Imitation). Studio-Test auf dem Laptop offen (Anleitung: Vault „Rain Catcher/03 M1 Stand“).
+
+## 2026-12-22 voice1 – Schritt 1 (Vorschau-Bilder)
+- Neuer Baukasten `video-studio/film3d` (Blender/Cycles, kostenlos, CC0-Grundformen): echte Gesichter mit Mimik, Strähnen-Haare, Kleidung, echtes Licht. Einrichten: `bash video-studio/film3d/setup.sh`.
+- Gebaut: Eli, Mama, Flur mit Treppe + Lamellen-Schrank, Veranda, Straße, Nachbarhaus, Regen. Vorschau-Bilder: Eli, Mama, Haus außen, Flur, Türspion, letztes Bild (`shots_voice1.py`).
+- Wartet auf das OK des Nutzers. Danach Schritt 2: Stimmen, Geräusche, kurze Vorschau (Kopien der Stimme = immer dieselbe Audiodatei), dann Schritt 3: fertiges Video + Cover + Texte.
