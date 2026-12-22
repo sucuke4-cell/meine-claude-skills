@@ -5,6 +5,10 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-22 – voice1 PAUSIERT nach den Vorschau-Bildern; Können als Skill gespeichert für möglichen Horror-Kanal**
+- Nutzer: „belasse es so und mach nicht weiter, aber speicher dir diese Skills, weil ich könnte daraus einen neuen Kanal machen mit solchen Horrorgeschichten“. 20 Stunden Rendern sind jetzt zu viel.
+- Folge: neuer Skill `horror-film-studio` + Vorschau-Bilder in video-studio/film3d/preview. voice1 nur weiterbauen, wenn der Nutzer es sagt. Offen: ja (Kanal ja/nein, schnelleres Rendern testen).
+
 **2026-12-22 – voice1 wird komplett in Blender (Cycles) gerendert statt in three.js**
 - Nutzer: Qualität deutlich besser, „schöne Modelle aus Blender statt einfacher Klötze, echtes Licht, lebendige Gesichter“.
 - Claude: Blender läuft hier kostenlos als Python-Modul; echte Lichtberechnung sieht viel besser aus als three.js, rendert aber deutlich länger. Neuer Baukasten video-studio/film3d. Offen: ja (OK zu den Vorschau-Bildern).

@@ -82,6 +82,7 @@ Lies **`entscheidungen.md`** (in diesem Skill-Ordner) am Anfang jeder Sitzung bz
 | Mund passt nicht zur Stimme | `lip-sync` (visemes.py, läuft automatisch in build.sh) |
 | Figur hält/trägt/wirft/gibt etwas | `hand-props` (hand_kit.js) |
 | Story planen BEVOR ein Skript entsteht (Spannung, echte Geschichte, Bindung, Twist) | `story-architect` (STORY.json + story_plan_check.py) |
+| Horror-Video im Animationsfilm-Look (Blender, echte Gesichter, echtes Licht), geplanter Horror-Kanal | `horror-film-studio` (Baukasten video-studio/film3d) |
 | Horror/Grusel wirklich gruselig machen (Dread, Stille, Beweise statt Monster) | `horror-dread` |
 | Comedy-Story (ein Witz-Muster, steigern, Pointe) | `comedy-story` |
 | Gefühl / Wholesome / traurig | `heart-story` |

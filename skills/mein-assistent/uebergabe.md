@@ -517,4 +517,4 @@
 ## 2026-12-22 voice1 – Schritt 1 (Vorschau-Bilder)
 - Neuer Baukasten `video-studio/film3d` (Blender/Cycles, kostenlos, CC0-Grundformen): echte Gesichter mit Mimik, Strähnen-Haare, Kleidung, echtes Licht. Einrichten: `bash video-studio/film3d/setup.sh`.
 - Gebaut: Eli, Mama, Flur mit Treppe + Lamellen-Schrank, Veranda, Straße, Nachbarhaus, Regen. Vorschau-Bilder: Eli, Mama, Haus außen, Flur, Türspion, letztes Bild (`shots_voice1.py`).
-- Wartet auf das OK des Nutzers. Danach Schritt 2: Stimmen, Geräusche, kurze Vorschau (Kopien der Stimme = immer dieselbe Audiodatei), dann Schritt 3: fertiges Video + Cover + Texte.
+- **PAUSIERT auf Wunsch des Nutzers** (Rendern dauert zu lange). Skill `horror-film-studio` gespeichert, Horror-Kanal ist eine Idee. Nur weitermachen, wenn der Nutzer es sagt. Dann Schritt 2: Stimmen, Geräusche, kurze Vorschau (Kopien der Stimme = immer dieselbe Audiodatei), dann Schritt 3: fertiges Video + Cover + Texte.
