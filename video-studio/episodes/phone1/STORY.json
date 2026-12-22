@@ -1,0 +1,200 @@
+{
+ "genre": [
+  "adventure",
+  "wonder"
+ ],
+ "humor": "none",
+ "title": "The Phone That Rings Ten Minutes Early",
+ "rule": "Every night at nine the phone rings and you hear yourself from ten minutes later; but ten minutes later you must make that call, or you were never warned.",
+ "feeling": "fear of being too late, then relief",
+ "stakes": "If Ada does not make the call by 9:10, she was never warned and Finn was never saved.",
+ "premise": "In Harrow Bend a phone booth lets you hear yourself from ten minutes in the future, but you must make that call yourself or it never happened. Ada saves her little brother and then has ten minutes to get back to the phone across a river without a bridge.",
+ "retell": "A phone lets you hear yourself from ten minutes in the future, but later you have to make that call. Ada is warned and saves her little brother, but the bridge breaks and the phone is on the other side. She slides over the river with her umbrella and makes the call in the last second.",
+ "hero": {
+  "name": "Ada",
+  "want": "get to the phone before 9:10 so Finn stays",
+  "wound": "she let go of his hand for one moment"
+ },
+ "bond": "Ada hooks Finn's hood with the umbrella handle: Got you! - You always get me.",
+ "names": [
+  "Ada",
+  "Finn"
+ ],
+ "rule_shown": 1,
+ "twist": "The breathless warning was Ada's own call, made after the slide; the umbrella was the way back.",
+ "plants": [
+  {
+   "what": "things without a call flicker and go back (the cart)",
+   "beat": 1,
+   "payoff_beat": 6
+  },
+  {
+   "what": "the umbrella handle as a hook",
+   "beat": 2,
+   "payoff_beat": 8
+  },
+  {
+   "what": "the call: Take the umbrella (same audio file)",
+   "beat": 3,
+   "payoff_beat": 9
+  }
+ ],
+ "beats": [
+  {
+   "t": 0,
+   "dur": 7,
+   "act": 1,
+   "role": "hook",
+   "link": "hook",
+   "tension": 6,
+   "voice_s": 4.6,
+   "silent_s": 0.8,
+   "what": "Rain at night, one glowing red phone booth by the river, the phone rings. N: Every night at nine, this phone rings. Pick it up... and you hear yourself. Ten minutes from now.",
+   "question": "What does the voice from the future say?",
+   "answered_in": 1
+  },
+  {
+   "t": 7,
+   "dur": 13,
+   "act": 1,
+   "role": "cost",
+   "link": "therefore",
+   "tension": 6,
+   "voice_s": 7,
+   "silent_s": 1.8,
+   "what": "The fruit seller picks up and hears his own voice: Move your cart! He moves it, a heavy shop sign crashes exactly where it stood. N: But ten minutes later, YOU have to make that call. He laughs and walks home. The clock jumps to 9:10: the cart flickers and is smashed after all. N: No call... no warning.",
+   "question": "Who will need this phone next?",
+   "answered_in": 3,
+   "also": [
+    "clock"
+   ]
+  },
+  {
+   "t": 20,
+   "dur": 9,
+   "act": 1,
+   "role": "bond",
+   "link": "but",
+   "tension": 3,
+   "voice_s": 4,
+   "silent_s": 2.2,
+   "what": "Ada (12) and her little brother Finn (7) under one red umbrella. Finn runs for the deepest puddle, Ada hooks his hood with the umbrella handle and pulls him back. Got you! - You always get me. He folds a paper boat.",
+   "question": "What will happen to these two?",
+   "answered_in": 3
+  },
+  {
+   "t": 29,
+   "dur": 9,
+   "act": 2,
+   "role": "inciting",
+   "link": "but",
+   "tension": 7,
+   "voice_s": 5,
+   "silent_s": 1.6,
+   "what": "The phone rings, the clock says nine. Ada picks up. Her own voice, out of breath: Ada! Take the umbrella! And don't let Finn on the bridge! Click. She turns round. Finn is gone. Only his paper boat floats down the gutter to the river.",
+   "question": "Can she reach Finn in time?",
+   "answered_in": 4
+  },
+  {
+   "t": 38,
+   "dur": 12,
+   "act": 2,
+   "role": "escalation",
+   "link": "therefore",
+   "tension": 9,
+   "voice_s": 3.5,
+   "silent_s": 3,
+   "what": "She grabs the umbrella and runs. Finn stands in the middle of the old footbridge, reaching for his boat. The flood breaks the bridge under his feet. Ada throws herself forward and hooks his hood with the umbrella handle. Got you! They roll onto the far bank as the bridge is torn away.",
+   "question": "Is it over?",
+   "answered_in": 6,
+   "also": [
+    "try"
+   ]
+  },
+  {
+   "t": 50,
+   "dur": 7,
+   "act": 2,
+   "role": "valley",
+   "link": "but",
+   "tension": 3,
+   "voice_s": 2.5,
+   "silent_s": 2.5,
+   "what": "Warm window light on the far bank. They sit in the wet grass, breathe, laugh. Finn: You always get me. She holds his hand.",
+   "question": "Why does the music stop?",
+   "answered_in": 6
+  },
+  {
+   "t": 57,
+   "dur": 9,
+   "act": 2,
+   "role": "reversal",
+   "link": "but",
+   "tension": 8,
+   "voice_s": 3.5,
+   "silent_s": 2.5,
+   "what": "His hand flickers, she can see the street lamp through it, exactly like the cart. The clock: 9:06. Ada looks across the river: the booth glows on the OTHER side, and the bridge is gone. N: Nobody had made the call yet.",
+   "question": "How can she get back across the river?",
+   "answered_in": 8
+  },
+  {
+   "t": 66,
+   "dur": 8,
+   "act": 2,
+   "role": "low",
+   "link": "therefore",
+   "tension": 9,
+   "voice_s": 2.5,
+   "silent_s": 1.8,
+   "what": "She steps onto the broken posts, the river rips the plank away and she falls back on the bank. 9:08. Finn is almost see-through. Finn: Ada... I'm cold.",
+   "question": "Will Finn disappear?",
+   "answered_in": 9,
+   "also": [
+    "try"
+   ],
+   "fails": true
+  },
+  {
+   "t": 74,
+   "dur": 12,
+   "act": 3,
+   "role": "climax",
+   "link": "therefore",
+   "tension": 10,
+   "voice_s": 2,
+   "silent_s": 6,
+   "what": "Her own words in her head: Take the umbrella. She looks up: one steel cable of the bridge still hangs over the river. She hooks the umbrella handle over it and jumps. Long wide shot: a tiny yellow coat under a red umbrella slides through the rain over the black water. The cable snaps strand by strand. She crashes onto the stones in front of the booth. 9:09.",
+   "question": "Is she in time?",
+   "answered_in": 9,
+   "also": [
+    "try",
+    "choice"
+   ]
+  },
+  {
+   "t": 86,
+   "dur": 11,
+   "act": 3,
+   "role": "twist",
+   "link": "therefore",
+   "tension": 9,
+   "voice_s": 5,
+   "silent_s": 3,
+   "what": "She grabs the phone. Out of breath: Ada! Take the umbrella! And don't let Finn on the bridge! It is exactly the call from before. She hangs up. 9:10. Silence. The far bank is empty and dark. Then a small lamp: Finn, solid again, waves with both arms. Finn: GOT YOU!",
+   "question": "What would Finn say to himself?",
+   "answered_in": 10
+  },
+  {
+   "t": 97,
+   "dur": 10,
+   "act": 3,
+   "role": "ending",
+   "link": "therefore",
+   "tension": 4,
+   "voice_s": 5.5,
+   "silent_s": 2,
+   "what": "Next night, dry, stars in the puddles. The phone rings. This time Finn picks up, listens, and hugs Ada. Ada: What did you say? Finn: That I should hug you now. N: Ten minutes. What would you tell yourself?"
+  }
+ ],
+ "ending_image": "Finn hugs Ada in the warm light of the phone booth, stars in the puddles, the receiver still swinging."
+}

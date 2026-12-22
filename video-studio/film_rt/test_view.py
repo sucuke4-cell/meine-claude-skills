@@ -1,0 +1,7 @@
+import sys, os; sys.path.insert(0, '/home/user/meine-claude-skills/video-studio/film3d'); sys.path.insert(0, os.path.dirname(__file__))
+from film_tools import *; reset()
+import set_phone1 as S, time; t = time.time(); O = S.build(); print('built', time.time() - t, sum(len(o.data.polygons) for o in O.values()), {k: len(o.data.polygons) for k, o in O.items() if 'plank' not in k})
+from lights_phone1 import add_lights; add_lights(S)
+bpy.ops.wm.save_as_mainfile(filepath=S.WORK + '/set.blend')
+V = dict(booth=((-1.6, -4.6, 1.5), (1.6, 3, 1.75), 30), town=((1.2, 9, 1.6), (.6, -6, 2.6), 28), far=((-1.2, 13.5, 1.3), (.8, 24, 1.6), 30), street=((-7, -2.2, 1.7), (6, -1.2, 1.9), 30))
+for n in (sys.argv[1] if len(sys.argv) > 1 else 'booth').split(','): c = V[n]; camera(c[0], c[1], c[2]); render(f'{S.WORK}/out/v_{n}.png', 432, 768, 32)

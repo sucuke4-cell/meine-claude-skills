@@ -1,0 +1,4 @@
+// node film_rt/speed.mjs <page> <shots> <w> <h> <workers> [frames] -> real seconds per frame with several browsers at once
+import { spawn } from 'node:child_process'; const [, , page, shots, w, h, n = 3] = process.argv; const t = []; let done = 0;
+const list = shots.split(','); await Promise.all(Array.from({ length: +n }, (_, i) => new Promise(ok => { const p = spawn('node', ['film_rt/still.mjs', page, [...list.slice(i % list.length), ...list.slice(0, i % list.length)].join(','), w, h], { env: { ...process.env } }); p.stdout.on('data', d => { for (const m of String(d).matchAll(/first (\d+) ms, then (\d+)/g)) t.push(+m[2]); }); p.on('close', ok); })));
+const a = t.reduce((x, y) => x + y, 0) / t.length / 1000; console.log(`${n} workers, ${w}x${h}: ${a.toFixed(1)} s each, ${(a / n).toFixed(2)} s per frame, 107 s at 24 fps = ${(a / n * 107 * 24 / 3600).toFixed(1)} h`);

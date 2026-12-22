@@ -5,6 +5,10 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-22 – Neue Roblox-Story phone1 (Telefonzelle, 10 Minuten in die Zukunft), KEIN Humor, neuer Film-Look `film_rt`**
+- Nutzer: Roblox-Story in „deutlich besserer Qualität“; wählt die Telefon-Story, „kein humor“. Zu den ersten runden Figuren: „die charaktere sollen ja die roblox charatere sein“.
+- Folge/Regel: Figuren bleiben klassische Roblox-Blockfiguren (Blockkörper, runder Blockkopf, keine Nase, keine Finger), nur schöner: weiche Kanten, echtes Haar, Stofffalten, lebendige Augen. Licht in Blender einbacken klappt (getestet), Rechenzeit ca. 1,5–2,5 h. Offen: ja (OK zu den Vorschau-Bildern).
+
 **2026-12-22 – voice1 PAUSIERT nach den Vorschau-Bildern; Können als Skill gespeichert für möglichen Horror-Kanal**
 - Nutzer: „belasse es so und mach nicht weiter, aber speicher dir diese Skills, weil ich könnte daraus einen neuen Kanal machen mit solchen Horrorgeschichten“. 20 Stunden Rendern sind jetzt zu viel.
 - Folge: neuer Skill `horror-film-studio` + Vorschau-Bilder in video-studio/film3d/preview. voice1 nur weiterbauen, wenn der Nutzer es sagt. Offen: ja (Kanal ja/nein, schnelleres Rendern testen).

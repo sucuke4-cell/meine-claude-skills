@@ -1,3 +1,8 @@
+# AKTUELL (2026-12-22): Roblox-Story phone1
+- Plan: video-studio/episodes/phone1/STORY.json (Ada 12, Finn 7, Stadt Harrow Bend). Baukasten: video-studio/film_rt (README lesen).
+- Schritt 1 Story: fertig. Schritt 2 Vorschau-Bilder: episodes/phone1/preview, warten auf OK. Danach Schritt 3 (Stimmen, Musik, Geräusche, kurze Vorschau, wieder OK abwarten), Schritt 4 (fertiges Video, Cover, Titel, Beschreibung, Hashtags).
+- voice1 und film3d nicht ändern (andere Sitzung).
+
 # Übergabe an den nächsten Chat (Stand 2026-12-01, alle 3 Meme-Videos fertig)
 
 ## Auftrag des Nutzers (2026-11-30)
