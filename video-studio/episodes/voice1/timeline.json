@@ -1,0 +1,225 @@
+{
+ "scenes": [
+  {
+   "id": 0,
+   "start": 0,
+   "end": 5.6
+  },
+  {
+   "id": 1,
+   "start": 5.6,
+   "end": 16.362
+  },
+  {
+   "id": 2,
+   "start": 16.362,
+   "end": 27.362
+  },
+  {
+   "id": 3,
+   "start": 27.362,
+   "end": 36.362
+  },
+  {
+   "id": 4,
+   "start": 36.362,
+   "end": 45.362
+  },
+  {
+   "id": 5,
+   "start": 45.362,
+   "end": 54.862
+  },
+  {
+   "id": 6,
+   "start": 54.862,
+   "end": 63.862
+  },
+  {
+   "id": 7,
+   "start": 63.862,
+   "end": 77.023
+  },
+  {
+   "id": 8,
+   "start": 77.023,
+   "end": 86.523
+  },
+  {
+   "id": 9,
+   "start": 86.523,
+   "end": 101.926
+  }
+ ],
+ "vo": {
+  "open": {
+   "file": "audio/open.wav",
+   "start": 0.55,
+   "dur": 1.875,
+   "spk": "M",
+   "scene": 0,
+   "text": "Eli, honey, open the door."
+  },
+  "open2": {
+   "file": "audio/open.wav",
+   "start": 6.05,
+   "dur": 1.875,
+   "spk": "X",
+   "scene": 1,
+   "text": "Eli, honey, open the door."
+  },
+  "only": {
+   "file": "audio/only.wav",
+   "start": 8.475,
+   "dur": 2.423,
+   "spk": "M",
+   "scene": 1,
+   "text": "It can only say what it has already heard."
+  },
+  "rule": {
+   "file": "audio/rule.wav",
+   "start": 11.649,
+   "dur": 3.214,
+   "spk": "N",
+   "scene": 1,
+   "text": "In Hollow End, you never open the door to a voice you know."
+  },
+  "pass": {
+   "file": "audio/pass.wav",
+   "start": 17.862,
+   "dur": 0.64,
+   "spk": "E",
+   "scene": 2,
+   "text": "Password?"
+  },
+  "blue": {
+   "file": "audio/blue.wav",
+   "start": 18.952,
+   "dur": 0.898,
+   "spk": "M",
+   "scene": 2,
+   "text": "Blueberry."
+  },
+  "come": {
+   "file": "audio/come.wav",
+   "start": 20.201,
+   "dur": 0.825,
+   "spk": "E",
+   "scene": 2,
+   "text": "Come in, Mom!"
+  },
+  "never": {
+   "file": "audio/never.wav",
+   "start": 22.526,
+   "dur": 2.804,
+   "spk": "M",
+   "scene": 2,
+   "text": "Only here. Never near the front door."
+  },
+  "back": {
+   "file": "audio/back.wav",
+   "start": 28.162,
+   "dur": 2.22,
+   "spk": "M",
+   "scene": 3,
+   "text": "Back by nine. Keep it locked."
+  },
+  "wait": {
+   "file": "audio/wait.wav",
+   "start": 30.882,
+   "dur": 1.472,
+   "spk": "M",
+   "scene": 3,
+   "text": "Wait for the word."
+  },
+  "open3": {
+   "file": "audio/open.wav",
+   "start": 38.362,
+   "dur": 1.875,
+   "spk": "X",
+   "scene": 4,
+   "text": "Eli, honey, open the door."
+  },
+  "back2": {
+   "file": "audio/back.wav",
+   "start": 47.062,
+   "dur": 2.22,
+   "spk": "X",
+   "scene": 5,
+   "text": "Back by nine. Keep it locked."
+  },
+  "blue2": {
+   "file": "audio/blue.wav",
+   "start": 57.862,
+   "dur": 0.898,
+   "spk": "X",
+   "scene": 6,
+   "text": "Blueberry."
+  },
+  "bridge": {
+   "file": "audio/bridge.wav",
+   "start": 65.562,
+   "dur": 2.539,
+   "spk": "M",
+   "scene": 7,
+   "text": "Still at the bridge, honey. Twenty minutes."
+  },
+  "word": {
+   "file": "audio/word.wav",
+   "start": 70.501,
+   "dur": 1.923,
+   "spk": "E",
+   "scene": 7,
+   "text": "We only said that word... in my room."
+  },
+  "come2": {
+   "file": "audio/come.wav",
+   "start": 80.223,
+   "dur": 0.825,
+   "spk": "X",
+   "scene": 8,
+   "text": "Come in, Mom!"
+  },
+  "real": {
+   "file": "audio/real.wav",
+   "start": 88.423,
+   "dur": 1.77,
+   "spk": "M",
+   "scene": 9,
+   "text": "Eli? Honey, open the door!"
+  },
+  "blue3": {
+   "file": "audio/blue.wav",
+   "start": 91.694,
+   "dur": 0.898,
+   "spk": "X",
+   "scene": 9,
+   "text": "Blueberry."
+  },
+  "come3": {
+   "file": "audio/come.wav",
+   "start": 92.842,
+   "dur": 0.825,
+   "spk": "X",
+   "scene": 9,
+   "text": "Come in, Mom!"
+  },
+  "end1": {
+   "file": "audio/end1.wav",
+   "start": 96.068,
+   "dur": 2.082,
+   "spk": "N",
+   "scene": 9,
+   "text": "Never open the door to a voice you know."
+  },
+  "end2": {
+   "file": "audio/end2.wav",
+   "start": 98.75,
+   "dur": 1.177,
+   "spk": "N",
+   "scene": 9,
+   "text": "Would you have opened it?"
+  }
+ },
+ "duration": 101.926
+}

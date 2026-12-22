@@ -261,7 +261,7 @@ class Char:
             base = s.arm.matrix_world @ s.arm.pose.bones['head'].matrix @ Matrix.Translation((0, s.arm.pose.bones['head'].length, 0)) @ e.matrix_parent_inverse
             loc = base.inverted() @ T - e.location; d = loc.normalized()
             yaw = math.atan2(d.x, -d.y); pitch = math.asin(max(-1, min(1, d.z)))
-            yaw = max(-.62, min(.62, yaw)); pitch = max(-.45, min(.45, pitch)); e.rotation_euler = (-pitch, 0, yaw)
+            yaw = max(-.44, min(.44, yaw)); pitch = max(-.45, min(.45, pitch)); e.rotation_euler = (-pitch, 0, yaw)
     def rot(s, bone, x=0, y=0, z=0):
         """degrees, in WORLD-parallel axes of the armature rest pose (x nod, y roll, z turn)"""
         pb = s.arm.pose.bones[bone]; R = pb.bone.matrix_local.to_3x3(); q = (Matrix.Rotation(math.radians(z), 3, 'Z') @ Matrix.Rotation(math.radians(y), 3, 'Y') @ Matrix.Rotation(math.radians(x), 3, 'X'))
@@ -274,6 +274,16 @@ class Char:
         for k in range(3):
             pb = s.arm.pose.bones.get(f'thumb{k}.{side}')
             if pb: pb.rotation_mode = 'XYZ'; pb.rotation_euler = (math.radians(-thumb) * s.curl_sign, 0, 0)
+    def hand(s, side, fdir, palm, w=1.):
+        """point the fingers along fdir with the palm facing `palm` (world vectors). Call after the IK targets are set; w = blend from the resting hand"""
+        bpy.context.view_layer.update(); pb = s.arm.pose.bones[f'hand.{side}']; db = s.arm.data.bones; h = lambda n: db[n].head_local; f0 = (db[f'hand.{side}'].tail_local - h(f'hand.{side}')).normalized(); k = h(f'f30.{side}') - h(f'f00.{side}'); n0 = f0.cross(k).normalized() * (1 if side == 'R' else -1)
+        fr = lambda a, b: Matrix((a, b, a.cross(b))).transposed(); W = s.arm.matrix_world.to_3x3().normalized().inverted(); f1 = (W @ Vector(fdir)).normalized(); n1 = W @ Vector(palm); n1 = (n1 - f1 * n1.dot(f1)).normalized()
+        R = fr(f1, n1) @ fr(f0, n0).inverted() @ pb.bone.matrix_local.to_3x3(); cur = pb.matrix.copy(); pb.rotation_mode = 'QUATERNION'; q = cur.to_quaternion().slerp(R.to_quaternion(), w); pb.matrix = Matrix.LocRotScale(cur.to_translation(), q, cur.to_scale()); bpy.context.view_layer.update()
+    def tip(s, side, ikobj, point, fdir, palm, finger=0, w=1.):
+        """move the IK target until the finger tip touches `point`"""
+        base = ikobj.location.copy(); P = Vector(point)
+        for _ in range(3): s.hand(side, fdir, palm); ikobj.location += P - s.arm.matrix_world @ s.arm.pose.bones[f'f{finger}2.{side}'].tail
+        ikobj.location = base.lerp(ikobj.location, w); s.hand(side, fdir, palm, w)
     def ik(s, bone, target, pole=None, chain=2, roll=None):
         pb = s.arm.pose.bones[bone]; e = bpy.data.objects.new(f'{s.name}_ik_{bone}', None); bpy.context.scene.collection.objects.link(e); e.location = target
         c = pb.constraints.new('IK'); c.target = e; c.chain_count = chain

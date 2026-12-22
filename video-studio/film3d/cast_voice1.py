@@ -91,7 +91,7 @@ def eli(quality=1.):
     zt = 1.24
     patch(C, 'eli_placket', [(-.011, .795), (.011, .795), (.011, zt), (-.011, zt)], top, cloth, th=.0022, res=.005, lift=.0012)
     for s in (1, -1): patch(C, 'eli_collar', [(s * .004, 1.228), (s * .046, 1.186), (s * .074, 1.232), (s * .066, 1.272), (s * .046, 1.274)], top, cloth, th=.0045, res=.004, lift=.004)
-    patch(C, 'eli_pocket', [(.036, 1.075), (.086, 1.075), (.086, 1.135), (.036, 1.135)], top, cloth, th=.0024, res=.005, lift=.001); patch(C, 'eli_pocket_t', [(.035, 1.130), (.087, 1.130), (.087, 1.138), (.035, 1.138)], top, pipe, th=.003, res=.003, lift=.002)
+    patch(C, 'eli_pocket', [(.036, 1.075), (.086, 1.075), (.086, 1.135), (.036, 1.135)], top, cloth, th=.0024, res=.005, lift=.001); pass
     buttons(C, [(0, z, .004) for z in (1.205, 1.125, 1.045, .965, .885)], top, btn, r=.0068)
     # one sock (left foot), right foot bare
     sock = mat('eli_sock', lin('#d8d3c6'), .9, tex='knitted_fleece', scale=9, tint=dict(lo=.2, hi=.8, a=.7, b=1.1), nor=1.)
@@ -122,8 +122,8 @@ def mom(quality=1., coat=True):
     wool = mat('mom_wool', lin('#2a3246'), .95, tex='poly_wool_herringbone', scale=4.2, sheen=.55, tint=dict(lo=.1, hi=.7, a=.55, b=1.45), nor=.8, wrinkle=.0045)
     knit = mat('mom_knit', lin('#a51d1f'), .95, tex='knitted_fleece', scale=3.2, sheen=.5, tint=dict(lo=.1, hi=.6, a=.35, b=1.35), nor=2.2, wrinkle=.004)
     shoe = mat('mom_shoe', lin('#d9d6d0'), .55); btn = mat('mom_btn', lin('#1a130e'), .25)
-    garment(C, 'mom_trousers', lambda p, fs: bool(fs & {258, 256, 257}) and .105 < p[2] < 1.0, lambda p: .007 + .012 * ss(.6, .2, p[2]), scr, smooth=20, thick=.0025)
-    garment(C, 'mom_scrubtop', lambda p, fs: bool(fs & {258, 259, 260, 263}) and p[2] > .90 and abs(p[0]) < .21 and not (p[1] < .0 and p[2] > 1.205 + abs(p[0]) * 1.2), lambda p: .009, scr, smooth=14, thick=.002)
+    garment(C, 'mom_trousers', lambda p, fs: bool(fs & {258, 256, 257}) and .105 < p[2] < (.74 if coat else 1.0), lambda p: .007 + .012 * ss(.6, .2, p[2]), scr, smooth=20, thick=.0025)
+    garment(C, 'mom_scrubtop', lambda p, fs: bool(fs & {258, 259, 260, 263}) and p[2] > (1.12 if coat else .90) and abs(p[0]) < .21 and not (p[1] < .0 and p[2] > 1.205 + abs(p[0]) * 1.2), lambda p: .009, scr, smooth=14, thick=.002)
     garment(C, 'mom_shoes', lambda p, fs: p[2] < .085 and bool(fs & {288, 316, 317, 318, 319, 320, 321, 322}), lambda p: .0125, shoe, smooth=10, thick=.005, folds=0)
     if coat:
         garment(C, 'mom_coat', lambda p, fs: bool(fs & {258, 259, 260, 263, 262}) and p[2] > .87 and not (fs & {258} and p[2] < .90) and not (p[1] < -.01 and p[2] > 1.235 + abs(p[0]) * .7), lambda p: .021 + .006 * ss(.13, .22, abs(p[0])) + .010 * bump(p[2], 1.02, .07), wool, smooth=46, folds=.012,
@@ -160,7 +160,7 @@ def mom(quality=1., coat=True):
     inside = None; bun = np.array([0, .066, 1.640]); base = np.array([0, .056, 1.600])
     hrng = np.random.default_rng(4)
     def inside(p):      # feathered, slightly M-shaped hairline
-        h = p[:, 2] - np.interp(p[:, 1], HL_Y, MOM_HL) - .014 * bump(np.abs(p[:, 0]), .062, .02) * ss(-.05, -.08, p[:, 1]); return h > hrng.random(len(p)) ** 1.6 * .013 - .001
+        h = p[:, 2] - np.interp(p[:, 1], HL_Y, MOM_HL) - .014 * bump(np.abs(p[:, 0]), .062, .02) * ss(-.05, -.08, p[:, 1]); a = np.arctan2(p[:, 0], -p[:, 1]); h = h + .0035 * np.sin(a * 9 + .6) + .0025 * np.sin(a * 21 + 1.9); return h > hrng.random(len(p)) ** 2.2 * .030 - .003
     def guide(p, n, k=11):
         out = []; 
         for t in np.linspace(0, 1, k):
@@ -180,5 +180,14 @@ def mom(quality=1., coat=True):
             for t in np.linspace(0, 1, 13):
                 q = p + np.array([s * .004, .016 * math.sin(t * 2.6 * cu) + .003 * e[0] * t, -ll * t]); h2 = C.bvh.find_nearest(Vector(q)); hp, hn = np.array(h2[0]), np.array(h2[1]); pts.append(hp + hn * ((.0015 + .007 * math.sin(math.pi * min(1, t * .8))) + .0012 * e[1] * t))
             S.append(np.array(pts))
+    # soft side-parted fringe: sweeps from the parting over the hairline to the ears and back (hides the hard edge)
+    part = .022; frng = np.random.default_rng(31)
+    for i in range(int(15000 * quality)):
+        sd = 1 if frng.random() < .42 else -1; u = frng.random() ** .8; lock = math.floor(u * 9) / 9 * .7 + u * .3; x0 = part + sd * u * (.040 if sd > 0 else .070) * .9 + frng.normal(0, .0015); d = frng.random()
+        a_ = np.array([x0, -.074 + .055 * d * d + .02 * abs(x0) / .1, 1.560 + .022 * d - .10 * max(0, abs(x0) - .045)]); c_ = np.array([sd * .100, .012, 1.497 + .012 * lock]); b_ = np.array([(x0 + sd * .098) * .5 + sd * .012, -.104, 1.519 + .020 * lock - .008 * (1 - d) + .004 * math.sin(lock * 23)]); e_ = np.array([sd * .060, .075, 1.575]); P_ = []
+        jit = frng.normal(0, 1, 3) * .0011; lf = .0045 + .0085 * d + .0035 * math.sin(lock * 31) ** 2
+        for t in np.linspace(0, 1, 15):
+            q = (a_ * (1 - t / .72) ** 2 + 2 * b_ * (t / .72) * (1 - t / .72) + c_ * (t / .72) ** 2) if t < .72 else c_ + (e_ - c_) * ((t - .72) / .28); h2 = C.bvh.find_nearest(Vector(q)); hp, hn = np.array(h2[0]), np.array(h2[1]); P_.append(hp + hn * (.001 + lf * math.sin(math.pi * min(1, t * 1.5 + .04) * .5) * (1 - .45 * t)) + jit * t)
+        S.append(np.array(P_))
     strands(C, 'mom_hair', S, hm, r=.00034)
     return C
