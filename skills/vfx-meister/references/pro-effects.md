@@ -25,6 +25,9 @@ New file from the user: same README, first line; look into its scripts before an
 | Spell with hits | All emitters off, attributes EmitCount (1-5 big, 5-15 middle, 25-50 sparks) and EmitDelay; next shot +0.3 s, impact right after its shot; Drag 3-8 on sparks |
 | Hit that reads | First 0.1-0.2 s one hard-edged star: dark twin (LightEmission 0, a bit bigger), colour, small white heart. Then torn ring + sparks, floor rings 0.05 s later and longest. Centre at chest height, only flat layers on the floor |
 | Body on fire | Behind the limb: flames and glow (ZOffset -0.3 to -1). In front: dark soft tint 0.7, crawling fire edges 0.8, small flames 0.9 |
+| Hole with depth | 4 spirals on parts 0.9 studs apart going back, each 20 % smaller, darker and faster; small bright light at the end; torn fire crown (2-3 turning against each other) on the front edge |
+| Black hole | Black ball (ZOffset 0.4) between disc behind (-1.5) and thin light band in front (0.8); light ring just outside the ball; streaks and stones flying IN (ShapeInOut Inward) |
+| Sword cut | Dark twin 12 % bigger, colour, white 45 % visible for half the time; straight line + sparks 0.04 s later; every cut bigger, new angle; star, debris and floor ring with the last cuts |
 | Pose | A floating idle of 4-8 s (114-121 keyframes) sells an aura as much as the particles |
 Cost: 700-3,500 particles alive. Fine for a show-piece; in a game use `--mobile` (about 1/3) and max 1-2 such auras near each other.
 

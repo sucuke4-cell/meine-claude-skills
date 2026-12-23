@@ -34,6 +34,10 @@ Textures.ids = {
 	star_impact = "", -- comic hit star with sharp spikes
 	flip_curtain_4x4 = "", -- torn cloth of energy
 	flip_skin_4x4 = "", -- fire edges crawling over a body
+	vortex = "", -- spiral arms into a hole
+	disc_streak = "", -- orbit lines, hollow middle
+	flip_crown_4x4 = "", -- ring of fire tongues
+	flip_slash_4x4 = "", -- sword cut that sweeps and tears
 }
 
 local warned: { [string]: boolean } = {}

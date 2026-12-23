@@ -29,7 +29,7 @@ Say once that rights must be cleared before a game with a copied effect is publi
 python3 $T/vfx_recipe.py my.json my_model.json --tex tex && python3 $T/vfx_score.py my_model.json
 node $T/preview/play.mjs my_model.json tex out "r=9" .5,1,1.5,2
 ```
-Blocks: ground limbs glow sparks embers smoke curtain flare storm suction portal lightning slashes burst, plus `layer` for anything special. 4-6 blocks are enough.
+Blocks: ground limbs glow sparks embers smoke curtain flare storm suction portal lightning slashes (loop) burst combo (3 sword cuts), plus `layer` for anything special. 4-6 blocks are enough.
 3. **Look at the pictures yourself, large.** The score only measures the build: a blown-out white portal once got 9/10. Check: no white blob, no square edges, figure visible, clear silhouette, dark behind light, eye knows where to look.
 4. Fix the weakest thing, render again. At least 2 rounds before the user sees it.
 5. Show a picture or a 3 s video, wait for the OK. Then `vfx_to_luau.py` + `verify_luau.py`.

@@ -38,7 +38,7 @@ skill (blind-review lessons). The user's rules win: **show a preview picture fir
 
 ## Copy, learn or design particle effects
 "Make it 1:1 like that file", "the Carnage aura in blue", new aura/portal/storm/hit out of particles: skill **vfx-meister** (own
-building blocks, 27 own pictures, preview without Studio, learning log). This skill stays for VfxKit code, combat timing, meshes, animations.
+building blocks, 31 own pictures, preview without Studio, learning log). This skill stays for VfxKit code, combat timing, meshes, animations.
 
 ## Verified facts (Creator Hub, 2026-12-21)
 Particle Lifetime max 20 s; Rate max 400/s (100/s mobile); flipbook ≤ 30 fps (Loop), 1024² with spacing; Highlight

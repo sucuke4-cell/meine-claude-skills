@@ -342,7 +342,29 @@ def flip_skin_4x4():      # licking edges of fire that crawl over a surface
     frames("flip_skin_4x4", fr)
 
 
-SET2 = (swirl_arc, swirl_ring, rays_burst, web_electric, dust_ring, nebula, flip_smoke_4x4, flip_flame_4x4, flip_wisp_ring_4x4, flip_bolt_4x4, flip_shock_4x4, star_impact, flip_curtain_4x4, flip_skin_4x4)
+def vortex(n=1024):      # spiral arms that run into a dark hole
+    r, a = polar(n); f = tile(256, 4, 101, 5); u = a / (2 * np.pi); tw = np.log(r + .06) * .55; k = sample(f, 2 * u + tw * 2, r * .35 + .1); fine = sample(f, 3 * u + tw * 3, r * 1.2); arm = .5 + .5 * np.cos(2 * a + tw * 4 * np.pi); save("vortex", smooth(.42, .85, .45 * arm + .45 * k + .3 * fine) * smooth(1, .6, r) * smooth(.08, .3, r), .55 + .45 * fine)
+
+
+def disc_streak(n=1024):      # thin orbit lines: hot inside, broken outside, hollow middle
+    r, a = polar(n); f = tile(256, 5, 111, 5); u = a / (2 * np.pi); lines = sample(f, u + .1, r * 7) * .7 + sample(f, u * 2, r * 16) * .5; save("disc_streak", smooth(.38, .75, lines + .35 * smooth(.75, .4, r)) * smooth(.36, .42, r) * smooth(1, .55, r))
+
+
+def flip_crown_4x4():      # ring of fire tongues that lean and tear off outwards
+    f = tile(256, 7, 121, 4)
+    def fr(x, y, t):
+        r, a = np.hypot(x, y), np.arctan2(y, x); R = .56; h = np.clip((r - R) / .42, 0, 1); u = a / (2 * np.pi) + .09 * h; k = sample(f, 2 * u, .2 + t * .35 - h * .25); q = sample(f, 5 * u, .6 + t * .5 - h * .5); tongue = smooth(h - .02, h + .12, (k - .28) * 1.5 + (q - .5) * .35) * (r > R); lip = np.exp(-((r - R) / .035) ** 2); inner = .35 * np.exp(-((r - R) / .1) ** 2) * (r < R); return np.maximum(np.maximum(tongue, lip), inner) * smooth(0, .12, t + .03) * smooth(1.02, .7, t)
+    frames("flip_crown_4x4", fr)
+
+
+def flip_slash_4x4():      # sword cut: sweeps in three frames, then the inside tears away
+    f = tile(256, 5, 131, 4)
+    def fr(x, y, t):
+        X, Y = x, y - .13; r, a = np.hypot(X, Y * 1.35), np.arctan2(Y * 1.35, X); g = (a + 2.95) / 2.76; sweep = smooth(t * 5.5, t * 5.5 - .12, g) * (g > 0) * (g < 1); g = np.clip(g, 0, 1); w = .62 * np.clip(np.sin(np.pi * g ** .75), 0, 1) ** 1.2 * (1 - .5 * t); d = (.92 - r) / np.maximum(w, 1e-3); body = smooth(-.02, .03, .92 - r) * smooth(1, .55, d) * (w > .01); k = sample(f, g * .6, r * 5) * .75 + sample(f, g * 1.5, r * 2.2) * .25; tear = smooth(t * 1.05 - .28, t * 1.05 - .1, k + .4 * (1 - np.clip(d, 0, 1))); return body * sweep * tear * (1 - t ** 4), .7 + .3 * smooth(.6, .1, d)
+    frames("flip_slash_4x4", fr)      # the streaks inside follow the cut
+
+
+SET2 = (swirl_arc, swirl_ring, rays_burst, web_electric, dust_ring, nebula, flip_smoke_4x4, flip_flame_4x4, flip_wisp_ring_4x4, flip_bolt_4x4, flip_shock_4x4, star_impact, flip_curtain_4x4, flip_skin_4x4, vortex, disc_streak, flip_crown_4x4, flip_slash_4x4)
 
 
 def contact_sheet():
