@@ -1,1 +1,1 @@
-{"name":"VoidLord","color":"#8a4dff","dark":"#0b0020","blocks":[{"block":"ground","size":17,"runes":true},{"block":"limbs"},{"block":"glow","size":9},{"block":"sparks"},{"block":"embers"},{"block":"curtain","size":14},{"block":"lightning","size":9}]}
+{"name": "VoidLord", "color": "#8a4dff", "dark": "#0b0020", "blocks": [{"block": "ground", "size": 17, "runes": true}, {"block": "limbs"}, {"block": "glow", "size": 9}, {"block": "sparks"}, {"block": "embers"}, {"block": "curtain", "size": 14}, {"block": "lightning", "size": 9}, {"block": "pose", "style": "float"}]}

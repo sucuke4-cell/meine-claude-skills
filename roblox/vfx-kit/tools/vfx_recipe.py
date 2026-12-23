@@ -3,7 +3,7 @@
 The model works with preview/play.mjs, vfx_score.py, vfx_to_luau.py and verify_luau.py. --tex copies our textures there for the preview.
 Recipe: {"name":"VioletStorm","color":"#8a4dff","dark":"#12002e","seed":1,"blocks":[{"block":"ground","size":16}, {"block":"limbs"}, ...]}
 Every block takes: color, power (brightness x), size (studs), amount (rate x), speed. Raw layer: {"block":"layer","at":[x,y,z],"tex":"shard", <any ParticleEmitter property>}.
-Blocks: ground limbs glow sparks embers smoke curtain flare storm suction portal lightning slashes burst combo"""
+Blocks: ground limbs glow sparks embers smoke curtain flare storm suction portal lightning slashes burst (element: ice, fire) combo pose (style: float, power, cast)"""
 import json, sys, re, os, math, random, shutil
 HERE = os.path.dirname(os.path.abspath(__file__)); KIT = os.path.dirname(HERE)
 KNOWN = re.findall(r'^\t(\w+) = "(?:rbxassetid://(\d+))?"', open(KIT + '/src/VfxKit/Textures.luau').read(), re.M); IDS = {n: 'rbxassetid://' + i if i else f'vfxkit://{k}' for k, (n, i) in enumerate(KNOWN)}   # vfxkit:// = drawn, not uploaded yet: preview only
@@ -56,7 +56,7 @@ def smoke(b, c, dk, s, pw, am, sp): layer(spot(*b.get('at', [0, .6, 0])), 'smoke
 def curtain(b, c, dk, s, pw, am, sp):   # torn cloth left and right; open in front and behind so the figure is always free
     N = b.get('parts', 10); gap = math.radians(b.get('gap', 42))
     for k in range(N):
-        h = N // 2; n = (k // h) * math.pi - math.pi / 2 + gap + (math.pi - 2 * gap) * (k % h) / max(1, h - 1); q = .75 + .45 * rnd.random(); a = spot(math.cos(n) * s * .85, s * .5 * q, math.sin(n) * s * .85, name='Curtain'); f = dict(Orientation=1, Rotation=[0, 0], Squash=FLAT(.45))
+        h = N // 2; n = (k // h) * math.pi - math.pi / 2 + gap + (math.pi - 2 * gap) * (k % h) / max(1, h - 1); q = .75 + .45 * rnd.random(); a = spot(math.cos(n) * s * .85, s * .5 * q * 1.4, math.sin(n) * s * .85, name='Curtain'); f = dict(Orientation=1, Rotation=[0, 0], Squash=FLAT(.45))
         layer(a, 'cloth dark', 'flip_curtain_4x4', dk, (2, 2.8), 1.2 * am, s * q, SOFT(.75), 1, LightEmission=0, ZOffset=-2.2, **f)
         layer(a, 'cloth', 'flip_curtain_4x4', mix(c, dk, .35), (1.6, 2.4), 1.6 * am, s * .95 * q, SOFT(.5), pw, LightEmission=.3, ZOffset=-2, **f)
         layer(a, 'cloth lit', 'flip_curtain_4x4', c, (1.2, 1.8), .8 * am, s * .8 * q, SOFT(.45), 1.6 * pw, ZOffset=-1.8, **f)
@@ -76,7 +76,7 @@ def storm(b, c, dk, s, pw, am, sp):
         layer(i, 'wind', 'spark_streak', mix(c, '#ffffff', .2), (.6, 1), 3 * am, 2.4, IN, 5 * pw, LockedToPart=False, Orientation=2, Rotation=[0, 0], EmissionDirection=2, Speed=[12 * sp, 18 * sp], Acceleration=ac, Squash=FLAT(1.3))
     # the ceiling: big slow spiral over everything (depth), light from inside, wind down to the floor
     H = b.get('height', 9); a = spot(0, H + 2.5, 0, name='Ceiling'); f = dict(Orientation=3); w = '#ffffff'
-    for k, (t, g, r, o, p0, rs, col, le) in enumerate((('vortex', 3.2, 1.4, .8, 1, 30, dk, 0), ('vortex', 2.8, 1.6, .4, 1.2, 45, c, .8), ('dust_ring', 2.8, 1.4, .8, 7, 60, mix(c, w, .5), 1))): layer(a, f'ceiling{k}', t, col, (2, 2.8), r * am, s * g, SOFT(o), p0 * (pw if le else 1), LightEmission=le, RotSpeed=[rs * sp] * 2, **f)
+    for k, (t, g, r, o, p0, rs, col, le) in enumerate((('vortex', 3.2, 1.4, .8, 1, 30, dk, 0), ('vortex', 2.8, 1.6, .4, 1.2, 45, c, .8), ('dust_ring', 2.8, 1.4, .8, 7, 60, mix(c, w, .5), 1))): layer(spot(0, H + (3.5, 1.5, 4.5)[k], 0, name='Ceiling'), f'ceiling{k}', t, col, (2, 2.8), r * am, s * g, SOFT(o), p0 * (pw if le else 1), LightEmission=le, RotSpeed=[rs * sp] * 2, **f)
     
     for k in range(7):   # far slow bank of clouds: bigger, darker and higher than the ring, lit from inside now and then
         n = (k + .5) * math.tau / 7; e = spot(math.cos(n) * s * 1.35, H + 2 + 2.5 * (k % 2), math.sin(n) * s * 1.35, name='Bank'); g = s * (1.25 + .3 * (k % 3) / 2)
@@ -90,8 +90,8 @@ def suction(b, c, dk, s, pw, am, sp):   # black hole: black heart, thin light ri
     for k, (t, g, r, o, p0, rs, col) in enumerate((('disc_streak', 2.3, 3, .9, 1.6, 160, c), ('disc_streak', 1.9, 3, .9, 2.4, 260, mix(c, w, .3)), ('disc_streak', 1.5, 3, .9, 3.4, 380, hot), ('vortex', 2.7, 2, .6, 1.2, 110, mix(c, dk, .3)), ('swirl_arc', 1.7, 2.4, .8, 3, 520, hot), ('dust_ring', 2.8, 2, 1, 8, 90, hot))):
         layer(d, f'disc{k}', t, col, (1, 1.4), r * am, s * g, SOFT(o), p0 * pw, RotSpeed=[rs * sp] * 2, ZOffset=-1.5 + .01 * k, **f)
     for k in range(2): layer(a, f'bent light{k}', ('swirl_ring', 'disc_streak')[k], (hot, c)[k], (.8, 1.1), 3, s * (1.04 + .5 * k), SOFT(.8), (2.4, 1.1)[k] * pw, RotSpeed=[(90, -60)[k] * sp] * 2, ZOffset=-.6 - .1 * k)
-    layer(a, 'heart', 'glow_soft', '#000000', (1, 1), 16, s * 1.2, SOFT(1), 1, LightEmission=0, ZOffset=.4); layer(a, 'light ring', 'ring_thin', mix(c, w, .75), (1, 1), 4, s * .8, SOFT(.9), 2 * pw, ZOffset=.6)
-    for k in range(3): layer(a, f'band{k}', 'spark_streak', (c, hot, w)[k], (.6, .9), 4, s * (1.7 - .3 * k), SOFT((.6, .7, .6)[k]), (1, 1.5, 1.6)[k] * pw, Rotation=[90 - deg] * 2, Squash=FLAT((.7, 1, 1.5)[k]), ZOffset=.8 + .01 * k)
+    layer(a, 'heart', 'disc_solid', '#000000', (1, 1), 5, s * .8, [[0, 0], [1, 0]], 0, LightEmission=0, ZOffset=.4); layer(a, 'light ring', 'ring_thin', mix(c, w, .75), (1, 1), 4, s * .8, SOFT(.9), 2 * pw, ZOffset=.6)
+    for k in range(3): layer(a, f'band{k}', 'spark_streak', (c, hot, w)[k], (.6, .9), 4, s * (.95 - .1 * k), SOFT((.7, .8, .7)[k]), (1.2, 1.8, 2)[k] * pw, Rotation=[90 - deg] * 2, Squash=FLAT((2, 2.3, 2.6)[k]), ZOffset=.8 + .01 * k)
     for k, (t, g, col, le) in enumerate((('swirl_arc', 2.6, c, 1), ('vortex', 2.9, dk, 0), ('swirl_arc', 2.2, hot, 1))): layer(a, f'suck{k}', t, col, (.9, 1.3), 2 * am, [[0, s * g], [1, s * .5]], SOFT(.55), 1.4 * pw if le else 1, LightEmission=le, RotSpeed=[450 * sp, 650 * sp], ZOffset=-2 + .01 * k)
     i = part('SuckZone', ROOT, P, [s * 2.4] * 3, 1); g = dict(Shape=1, ShapeStyle=1, ShapeInOut=1, LockedToPart=False); layer(i, 'streaks in', 'spark_streak', hot, (.6, .9), 16 * am, [[0, 0], [.3, 1.1], [1, .2]], IN, 9 * pw, Orientation=2, Rotation=[0, 0], Speed=[s * 1.0, s * 1.3], Squash=FLAT(1.2), **g); layer(i, 'stones in', 'shard', [c, '#000000'], (.9, 1.2), 6 * am, [[0, 0], [.2, .7], [1, .1]], [[0, 0], [1, 0]], pw, LightEmission=0, RotSpeed=[-300, 300], Speed=[s * .8, s], **g)
 def portal(b, c, dk, s, pw, am, sp):   # a hole with depth: torn burning edge in front, spiral rings that get smaller behind it
@@ -113,6 +113,35 @@ def slashes(b, c, dk, s, pw, am, sp):
     i = part('SlashZone', ROOT, b.get('at', [0, 4, 0]), [s * .5] * 3, 1)
     for k in range(3): layer(i, f'slash{k}', ('slash_crescent', 'swirl_arc', 'swirl_arc')[k], mix(c, '#ffffff', .25 * k), (.25, .45), 2 * am, [[0, s * .4], [1, s * (.7 + .15 * k)]], [[0, .2], [.5, 0], [1, 1]], (5 + 5 * k) * pw, RotSpeed=[-300 * sp, 300 * sp])
     layer(i, 'cut line', 'spark_streak', mix(c, '#ffffff', .6), (.1, .2), 3 * am, s * .9, [[0, 0], [1, .6]], 14 * pw)
+def element(b, c, dk, s, pw, am, sp):   # extra layers of a hit: "element": "ice" or "fire"
+    x, y, z1 = b.get('at', [0, 3, 0]); a = spot(x, y, z1); t = b.get('delay', 0); w = '#ffffff'; f = dict(LockedToPart=False); n = lambda k: max(1, round(k * am))
+    if b['element'] == 'ice':
+        g = spot(x, .14, z1); layer(g, 'frost', 'frost_floor', mix(c, w, .45), (1.6, 1.9), 5, [[0, s * .3], [.12, s * 1.5], [1, s * 1.7]], [[0, 0], [.6, .1], [1, 1]], 1.8 * pw, LightEmission=.6, Orientation=3, burst=(1, t + .04))
+        for k in range(5):   # crystals: a ring behind and beside, one smaller in front
+            m = (k + .5) * math.tau / 5 + .3; q = s * (.95 if math.sin(m) > -.3 else .6) * (.85 + .3 * rnd.random()); e = spot(x + math.cos(m) * s * .44, q * .47, z1 + math.sin(m) * s * .36, name='Ice'); h = dict(Orientation=1, Rotation=[0, 0])
+            layer(e, 'ice dark', 'flip_ice_4x4', mix(dk, c, .3), (1.5, 1.5), 5, q * 1.05, [[0, 0], [.9, 0], [1, 1]], 1, LightEmission=0, ZOffset=-.05, burst=(1, t + .03 + .03 * k), **h); layer(e, 'ice', 'flip_ice_4x4', mix(c, w, .3), (1.5, 1.5), 5, q, [[0, 0], [.9, .05], [1, 1]], 1.5 * pw, LightEmission=.15, burst=(1, t + .03 + .03 * k), **h)
+        layer(a, 'mist', 'flip_smoke_4x4', mix(c, w, .6), (1.2, 2), 5, [[0, s * .2], [1, s * .7]], SOFT(.28), 1, LightEmission=.4, Speed=[4, 10], SpreadAngle=[180, 20], Drag=3, burst=(n(8), t + .08), **f); layer(a, 'snow', 'glow_soft', mix(c, w, .8), (1.2, 2.4), 5, [[0, .22], [1, .1]], [[0, 0], [.7, .2], [1, 1]], 6 * pw, Speed=[3, 14], SpreadAngle=[180, 180], Drag=3, Acceleration=[0, -2.5, 0], burst=(n(34), t + .1), **f)
+    if b['element'] == 'fire':
+        layer(a, 'ball smoke', 'flip_fireball_4x4', mix(dk, '#000000', .5), (1.1, 1.3), 5, [[0, s * .4], [.2, s * 1.1], [1, s * 1.5]], [[0, .1], [.5, .25], [1, 1]], 1, LightEmission=0, Acceleration=[0, 5, 0], ZOffset=1.8, burst=(1, t + .05), **f); layer(a, 'ball', 'flip_fireball_4x4', [mix(c, w, .5), c, mix(c, dk, .45)], (.7, .85), 5, [[0, s * .35], [.2, s * 1.05], [1, s * 1.3]], [[0, 0], [.6, .1], [1, 1]], 1.15 * pw, LightEmission=0, Acceleration=[0, 4, 0], ZOffset=2.2, burst=(1, t + .05), **f)
+        layer(a, 'tongues', 'flip_flame_4x4', [mix(c, w, .3), c], (.35, .7), 5, [[0, s * .2], [.4, s * .5], [1, s * .3]], [[0, 0], [.6, .2], [1, 1]], 2.2 * pw, Orientation=2, Rotation=[0, 0], Speed=[14 * sp, 26 * sp], SpreadAngle=[75, 75], Drag=3, ZOffset=1.2, burst=(n(9), t + .06), **f); layer(a, 'embers', 'glow_soft', [mix(c, w, .5), c], (1.2, 2.6), 5, [[0, .35], [1, .05]], [[0, 0], [.7, .2], [1, 1]], 14 * pw, Speed=[4, 20], SpreadAngle=[80, 80], Drag=2, Acceleration=[0, 4, 0], burst=(n(30), t + .1), **f)
+        layer(a, 'black smoke', 'flip_smoke_4x4', '#0c0908', (1.6, 2.4), 5, [[0, s * .3], [1, s * .9]], SOFT(.65), 1, LightEmission=0, Speed=[3, 9], SpreadAngle=[60, 60], Drag=2, Acceleration=[0, 6, 0], ZOffset=-.5, burst=(n(8), t + .25), **f)
+        g = spot(x, .14, z1); layer(g, 'fire ring', 'flip_crown_4x4', c, (.7, .7), 5, [[0, s * .5], [.3, s * 1.7], [1, s * 2.3]], [[0, 0], [.6, .1], [1, 1]], 1.8 * pw, LightEmission=.6, Orientation=3, burst=(2, t + .05)); layer(g, 'scorch', 'nebula', '#0c0503', (2, 2), 5, [[0, s * .5], [.1, s * 1.4], [1, s * 1.5]], [[0, .1], [.7, .2], [1, 1]], 1, LightEmission=0, Orientation=3, ZOffset=-.2, burst=(2, t + .05))
+STYLE = dict(   # degrees: x+ = forward/up for arms and legs, back for torso and head; z = out to the side; last three = move in studs
+    float=dict(rise=1.7, wave=.28, time=3.2, Torso=(8, 0, 0), Head=(-14, 0, 5), **{'Right Arm': (-14, 0, 38), 'Left Arm': (-20, 0, -32), 'Right Leg': (-22, 0, 7), 'Left Leg': (6, 0, -5)}, sway=6),
+    power=dict(rise=-.12, wave=.05, time=1.6, Torso=(-10, 0, 0), Head=(-10, 0, 0), **{'Right Arm': (-18, 0, 28), 'Left Arm': (-18, 0, -28), 'Right Leg': (14, 0, 16), 'Left Leg': (4, 0, -16)}, sway=3, shake=1.2),
+    cast=dict(rise=1.1, wave=.2, time=2.8, Torso=(4, 24, 0), Head=(-4, -20, 0), **{'Right Arm': (96, 0, 6), 'Left Arm': (-24, 0, -30), 'Right Leg': (-10, 0, 6), 'Left Leg': (-30, 0, -4)}, sway=4))
+JOINT = {'Torso': ('RootJoint', [0, 0, 0], [0, 0, 0], [-1, 0, 0, 0, 0, 1, 0, 1, 0]), 'Head': ('Neck', [0, 1, 0], [0, -.5, 0], [-1, 0, 0, 0, 0, 1, 0, 1, 0]), 'Right Arm': ('Right Shoulder', [1, .5, 0], [-.5, .5, 0], [0, 0, 1, 0, 1, 0, -1, 0, 0]), 'Left Arm': ('Left Shoulder', [-1, .5, 0], [.5, .5, 0], [0, 0, -1, 0, 1, 0, 1, 0, 0]), 'Right Leg': ('Right Hip', [1, -1, 0], [.5, 1, 0], [0, 0, 1, 0, 1, 0, -1, 0, 0]), 'Left Leg': ('Left Hip', [-1, -1, 0], [-.5, 1, 0], [0, 0, -1, 0, 1, 0, 1, 0, 0])}
+def pose(b, c, dk, s, pw, am, sp):   # looped R6 body animation: "style": float, power or cast. Limbs follow the body a little later, so it never looks stiff
+    S = STYLE[b.get('style', 'float')]; L = S['time'] / sp; mul = lambda a, q: [sum(a[3 * i + k] * q[3 * k + j] for k in range(3)) for i in range(3) for j in range(3)]; T = lambda m: [m[3 * j + i] for i in range(3) for j in range(3)]
+    def rot(x, y, zz):
+        a, e, g = map(math.radians, (x, y, zz)); X = [1, 0, 0, 0, math.cos(a), -math.sin(a), 0, math.sin(a), math.cos(a)]; Y = [math.cos(e), 0, math.sin(e), 0, 1, 0, -math.sin(e), 0, math.cos(e)]; Z = [math.cos(g), -math.sin(g), 0, math.sin(g), math.cos(g), 0, 0, 0, 1]; return mul(Z, mul(Y, X))
+    for n, (jn, c0, c1, m) in JOINT.items(): add('Motor6D', jn, HRP if n == 'Torso' else LIMB['Torso'], Part0=dict(ref=HRP if n == 'Torso' else LIMB['Torso']), Part1=dict(ref=LIMB[n]), C0=dict(pos=c0, rot=m), C1=dict(pos=c1, rot=m))
+    seq = add('KeyframeSequence', R.get('name', 'Effect') + 'Pose', ROOT, Loop=True); N = 24 if 'shake' in S else 16; lag = {'Torso': 0, 'Head': .08, 'Right Arm': .14, 'Left Arm': .2, 'Right Leg': .22, 'Left Leg': .3}
+    for k in range(N + 1):
+        t = k / N; kf = add('Keyframe', 'Keyframe', seq, Time=round(t * L, 5)); mk = lambda n, up, W, d: add('Pose', n, up, Weight=1, EasingStyle=0, EasingDirection=0, CFrame=dict(rot=mul(T(JOINT[n][3]), mul(W, JOINT[n][3])), pos=[sum(JOINT[n][3][3 * i + j] * d[i] for i in range(3)) for j in range(3)])); hrp = add('Pose', 'HumanoidRootPart', kf, Weight=0, EasingStyle=0, EasingDirection=0, CFrame=dict(pos=[0, 0, 0], rot=ONE)); up = hrp
+        for n in JOINT:
+            v = math.sin(math.tau * (t - lag[n])); v2 = math.sin(math.tau * (t - lag[n]) + 1.3); x, y, zz = S[n]; q = S['sway'] * (.35 if n in ('Torso', 'Head') else 1); j = S.get('shake', 0) * (1 if k % 2 else -1) * (0 if k in (0, N) else 1); side = 0 if n in ('Torso', 'Head') else math.copysign(1, zz)
+            i = mk(n, up, rot(x + q * v2 + j * .6, y, zz + q * .7 * v * side + (j if side else 0)), [0, (S['rise'] + S['wave'] * v) * s if n == 'Torso' else 0, 0]); up = i if n == 'Torso' else up
 def burst(b, c, dk, s, pw, am, sp):   # a hit: call fx:Emit(). "at" = where it lands (chest height 3); rings and cracks lie on the floor below it
     x, y, z1 = b.get('at', [0, 3, 0]); a = spot(x, y, z1); g = spot(x, .12, z1); t = b.get('delay', 0); w = '#ffffff'; f = dict(LockedToPart=False); OUT = lambda q: [[0, q * .25], [.18, q * .75], [1, q]]; n = lambda k: max(1, round(k * am)); GO = [[0, 0], [.45, .1], [1, 1]]
     # 1) two frames of a clear shape: dark star, coloured star, small white star
@@ -129,6 +158,7 @@ def burst(b, c, dk, s, pw, am, sp):   # a hit: call fx:Emit(). "at" = where it l
     for k in range(3): layer(g, f'wave{k}', ('ring_thin', 'swirl_ring', 'flip_wisp_ring_4x4')[k], mix(c, w, .15 * k), (.4 + .15 * k,) * 2, 5, OUT(s * (1.7 - .3 * k)), GO, (1.8, 1.8, 2.4)[k] * pw, Orientation=3, burst=(1, t + .05 + .04 * k))
     layer(g, 'crack', 'web_electric', c, (1, 1.4), 5, OUT(s * 1.1), [[0, 0], [.6, .2], [1, 1]], 3 * pw, Orientation=3, burst=(2, t + .05)); layer(g, 'dust ring', 'dust_ring', mix(c, w, .4), (.8, 1.2), 5, OUT(s * 1.7), [[0, 0], [.5, .1], [1, 1]], 9 * pw, Orientation=3, RotSpeed=[60, 90], burst=(2, t + .05))
     layer(g, 'floor smoke', 'flip_smoke_4x4', dk, (.9, 1.6), 5, [[0, s * .2], [1, s * .6]], SOFT(.7), 1, LightEmission=0, Speed=[10 * sp, 20 * sp], SpreadAngle=[90, 90], Drag=4, burst=(n(8), t + .08), **f)
+    if b.get('element'): element(b, c, dk, s, pw, am, sp)
 def combo(b, c, dk, s, pw, am, sp):   # three sword cuts, each bigger: call fx:Emit(). "times" = seconds of the cuts, "angles" = how each one lies
     P = b.get('at', [0, 3.6, -1]); w = '#ffffff'; A = b.get('angles', [-25, 200, 90]); a = spot(*P); f = dict(LockedToPart=False)
     for k, t in enumerate(b.get('times', [0, .22, .5])):
@@ -138,7 +168,7 @@ def combo(b, c, dk, s, pw, am, sp):   # three sword cuts, each bigger: call fx:E
         layer(a, f'sparks{k}', 'spark_streak', mix(c, w, .5), (.25, .6), 5, [[0, 1.1], [1, .1]], [[0, 0], [1, 0]], 14 * pw, Orientation=2, Rotation=[0, 0], EmissionDirection=5, Speed=[18 * sp, 45 * sp], SpreadAngle=[70, 70], Drag=5, Squash=FLAT(1.2), burst=(max(1, round((9 + 6 * k) * am)), t + .04), **f); layer(a, f'dots{k}', 'glow_soft', mix(c, w, .6), (.5, 1), 5, [[0, .28], [1, 0]], [[0, 0], [1, 0]], 26 * pw, EmissionDirection=5, Speed=[6 * sp, 20 * sp], SpreadAngle=[80, 80], Drag=3, burst=(max(1, round((7 + 5 * k) * am)), t + .04), **f)
     layer(a, 'last star', 'star_impact', mix(c, w, .5), (.14, .14), 5, [[0, s * .3], [1, s * .55]], [[0, 0], [1, .6]], 1.6 * pw, LightEmission=.5, Rotation=[20, 20], ZOffset=1.3, burst=(1, t + .03)); layer(a, 'last crackle', 'flip_bolt_4x4', mix(c, w, .4), (.2, .4), 5, s * .6, [[0, 0], [1, .6]], 3 * pw, ZOffset=1.2, burst=(2, t + .08)); layer(a, 'last debris', 'shard', [c, dk], (.5, 1), 5, [[0, .5], [1, 0]], [[0, 0], [1, 0]], 2.5 * pw, EmissionDirection=5, Speed=[14 * sp, 30 * sp], SpreadAngle=[70, 70], Acceleration=[0, -40, 0], RotSpeed=[-400, 400], burst=(max(1, round(12 * am)), t + .04), **f)
     e = spot(P[0], .12, P[2]); layer(e, 'last wave', 'swirl_ring', c, (.45, .45), 5, [[0, s * .3], [.2, s], [1, s * 1.5]], [[0, 0], [1, 1]], 1.8 * pw, Orientation=3, burst=(1, t + .06)); layer(e, 'last dust', 'flip_smoke_4x4', dk, (.7, 1.2), 5, [[0, s * .12], [1, s * .4]], SOFT(.7), 1, LightEmission=0, Speed=[8, 16], SpreadAngle=[90, 90], Drag=4, burst=(8, t + .06), **f)
-SIZE = dict(ground=16, limbs=1, glow=9, sparks=9, embers=10, smoke=9, curtain=16, flare=9, storm=16, suction=6, portal=10, lightning=8, slashes=10, burst=9, combo=8)
+SIZE = dict(ground=16, limbs=1, glow=9, sparks=9, embers=10, smoke=9, curtain=16, flare=9, storm=16, suction=6, portal=10, lightning=8, slashes=10, burst=9, combo=8, pose=1)
 for b in R['blocks']:
     k = b['block']; c = b.get('color', R.get('color', '#4aa8ff')); dk = b.get('dark', R.get('dark', mix(c, '#000000', .85)))
     if k == 'layer': e = {x: v for x, v in b.items() if x not in ('block', 'at', 'tex', 'color', 'name')}; layer(spot(*b.get('at', [0, 3, 0])), b.get('name', 'layer'), b['tex'], c, **{dict(Lifetime='life', Rate='rate', Size='size', Transparency='tr', Brightness='power').get(x, x): v for x, v in e.items()}); continue

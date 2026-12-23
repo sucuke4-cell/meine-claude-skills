@@ -1277,6 +1277,10 @@ Textures.ids = {
 	disc_streak = "", -- orbit lines, hollow middle
 	flip_crown_4x4 = "", -- ring of fire tongues
 	flip_slash_4x4 = "", -- sword cut that sweeps and tears
+	disc_solid = "", -- filled disc with a clean edge
+	flip_ice_4x4 = "", -- ice crystals out of the ground
+	frost_floor = "", -- frost flower on the floor
+	flip_fireball_4x4 = "", -- billowing fireball
 }
 
 local warned: { [string]: boolean } = {}

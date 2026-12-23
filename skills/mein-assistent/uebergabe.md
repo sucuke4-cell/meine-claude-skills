@@ -1,6 +1,6 @@
 # AKTUELL (2026-12-23): VFX-Vorlagen gelernt (vor dem ganzen fog1-Film)
 - Der Nutzer schickt fertige Roblox-Effekte (.rbxm) und will, dass wir so etwas auf Zuruf 1:1 nachbauen können. 9 Stück gelesen, abgespielt, als Luau nachgebaut und Zahl für Zahl geprüft (nicht in Studio getestet, das geht nur am Laptop). Er schickt vielleicht noch mehr.
-- Daraus ist der Skill `vfx-meister` geworden (lernen, nachbauen, selbst entwerfen, üben). Lernbuch mit offenen Punkten: skills/vfx-meister/references/lernbuch.md. 18 neue eigene Bilder in roblox/vfx-kit/textures sind noch NICHT zu Roblox hochgeladen (Laptop).
+- Daraus ist der Skill `vfx-meister` geworden (lernen, nachbauen, selbst entwerfen, üben). Lernbuch mit offenen Punkten: skills/vfx-meister/references/lernbuch.md. 22 neue eigene Bilder in roblox/vfx-kit/textures sind noch NICHT zu Roblox hochgeladen (Laptop).
 - Werkzeuge: roblox/vfx-kit/tools/README.md. Originale + Bauteile: Vault Assets/VFX Vorlagen (privat, Rechte unklar).
 - fog1: kurze Vorschau ist geschickt, das ganze Video erst nach seinem OK. Vorschau war etwas ruhig: im Film mehr schnelle Momente.
 

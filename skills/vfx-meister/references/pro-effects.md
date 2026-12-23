@@ -28,6 +28,9 @@ New file from the user: same README, first line; look into its scripts before an
 | Hole with depth | 4 spirals on parts 0.9 studs apart going back, each 20 % smaller, darker and faster; small bright light at the end; torn fire crown (2-3 turning against each other) on the front edge |
 | Black hole | Black ball (ZOffset 0.4) between disc behind (-1.5) and thin light band in front (0.8); light ring just outside the ball; streaks and stones flying IN (ShapeInOut Inward) |
 | Sword cut | Dark twin 12 % bigger, colour, white 45 % visible for half the time; straight line + sparks 0.04 s later; every cut bigger, new angle; star, debris and floor ring with the last cuts |
+| Ice hit | After the star: frost flower on the floor, 5 crystal clusters 0.03 s apart (tall behind, small in front), stand 1 s, crumble; pale mist and slow snow |
+| Fire hit | After the star: fireball with LightEmission 0 + bigger black twin behind, tongues flying out, floor ring of fire, then black smoke and slow embers |
+| Floating pose | Body rises and sways on one sine, head 0.08, arms 0.14-0.2, legs 0.22-0.3 of the loop later; arms and legs never mirrored exactly |
 | Pose | A floating idle of 4-8 s (114-121 keyframes) sells an aura as much as the particles |
 Cost: 700-3,500 particles alive. Fine for a show-piece; in a game use `--mobile` (about 1/3) and max 1-2 such auras near each other.
 

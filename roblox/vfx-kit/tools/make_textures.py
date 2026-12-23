@@ -364,7 +364,40 @@ def flip_slash_4x4():      # sword cut: sweeps in three frames, then the inside 
     frames("flip_slash_4x4", fr)      # the streaks inside follow the cut
 
 
-SET2 = (swirl_arc, swirl_ring, rays_burst, web_electric, dust_ring, nebula, flip_smoke_4x4, flip_flame_4x4, flip_wisp_ring_4x4, flip_bolt_4x4, flip_shock_4x4, star_impact, flip_curtain_4x4, flip_skin_4x4, vortex, disc_streak, flip_crown_4x4, flip_slash_4x4)
+def disc_solid(n=512):      # filled disc with a clean edge (black hearts, planets)
+    r, a = polar(n); save("disc_solid", smooth(.9, .84, r))
+
+
+def flip_ice_4x4():      # ice crystals shoot out of the ground, stand, then crumble from the top
+    rng = np.random.default_rng(141); f = tile(256, 6, 142, 4); C = sorted([(rng.uniform(-.5, .5), rng.uniform(.5, .95), rng.uniform(.09, .16), rng.uniform(0, .08)) for _ in range(9)], key=lambda c: c[1], reverse=True)
+    def fr(x, y, t):
+        h = (1 - y) / 2; al = np.zeros_like(x); va = np.zeros_like(x)
+        for (x0, H, w, d) in C:
+            H = (H * (1 - .45 * abs(x0) / .5)) * np.clip((t - d) / .13, 0, 1) ** .6
+            if H < .02: continue
+            u = (x - x0 * .8 - x0 * .75 * h) / w; e = np.clip((H - h) / .3, 0, 1) * (.75 + .25 * np.clip(h / .1, 0, 1)); m = smooth(e, e - .1, np.abs(u)) * (h < H); q = u / np.maximum(e, .02)
+            tone = np.where(q < -.25, .95, np.where(q < .35, .72, .45)) + .3 * np.exp(-((q + .25) / .07) ** 2) + .25 * smooth(.75, .95, np.abs(q)); al = np.maximum(al * (1 - m), 0) + m * .94; va = va * (1 - m) + m * np.clip(tone, 0, 1)
+        crumble = smooth(1.25 - t * 1.25, 1.1 - t * 1.25, h * .6 + sample(f, x, h * 2) * .5); return al * (crumble if t > .5 else 1) * smooth(0, .07, h), va
+    frames("flip_ice_4x4", fr)
+
+
+def frost_floor(n=1024):      # frost flower on the floor: feathered needles growing outwards
+    r, a = polar(n); rng = np.random.default_rng(151); out = np.zeros_like(r); f = tile(256, 6, 152, 4); K = 22; x, y = r * np.cos(a), r * np.sin(a)
+    for k in range(K):
+        t = (k + rng.uniform(-.3, .3)) * 2 * np.pi / K; L = rng.uniform(.55, .95); d = x * np.cos(t) + y * np.sin(t); q = np.abs(-x * np.sin(t) + y * np.cos(t)); out = np.maximum(out, np.exp(-(q / (.012 * np.clip(1.15 - d / L, 0, 1) + 1e-4)) ** 2) * (d > 0) * (d < L))
+        side = np.abs(((d - q * 1.1) / .06) % 1 - .5); reach = .13 * np.clip(1 - np.abs(d / L - .55) * 1.9, 0, 1); out = np.maximum(out, .8 * smooth(.16, .02, side) * (q < reach) * (d > .1) * (d < L))
+    save("frost_floor", np.clip(out + .45 * smooth(1, .1, r) * smooth(.35, .75, sample(f, x, y)), 0, 1) * smooth(1, .8, r))
+
+
+def flip_fireball_4x4():      # billowing fireball: bright lumps, dark cracks that take over, then holes
+    f, g = tile(256, 4, 161, 5), tile(256, 7, 162, 4)
+    def fr(x, y, t):
+        x, y = x / .97, y / .97; r, a = np.hypot(x, y), np.arctan2(y, x); s = 1 / (.35 + .6 * t ** .5); wx, wy = x * s, y * s; n = sample(f, wx * .45 + .3, wy * .45 + t * .25); m = sample(g, wx * .5 + n * .4, wy * .5 + t * .35); lump = 1 - np.abs(n - .5) * 2.6; R = .32 + .56 * t ** .45; puff = 1 - np.abs(sample(f, .8 * np.cos(a) + .5, .8 * np.sin(a) + t * .2) - .5) * 3.2; edge = R * (.62 + .34 * puff + .28 * (sample(g, 1.1 * np.cos(a) + .2, 1.1 * np.sin(a) - t * .5) - .3)); body = smooth(edge + .015, edge - .04, r + .1 * (n - .5))
+        hot = smooth(.42 + t * .55, .85 + t * .5, lump * .55 + m * .55 + .3 * (1 - r / R)); hole = smooth(t * 1.35 - .55, t * 1.35 - .4, m * .7 + n * .4); return body * hole * smooth(1, .86, r), .12 + .88 * hot
+    frames("flip_fireball_4x4", fr)
+
+
+SET2 = (swirl_arc, swirl_ring, rays_burst, web_electric, dust_ring, nebula, flip_smoke_4x4, flip_flame_4x4, flip_wisp_ring_4x4, flip_bolt_4x4, flip_shock_4x4, star_impact, flip_curtain_4x4, flip_skin_4x4, vortex, disc_streak, flip_crown_4x4, flip_slash_4x4, disc_solid, flip_ice_4x4, frost_floor, flip_fireball_4x4)
 
 
 def contact_sheet():
