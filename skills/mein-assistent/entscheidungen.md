@@ -5,6 +5,11 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-23 – Rain Catcher: neues Rebirth-Fenster eingebaut (Version 36)**
+- Nutzer: „Ja, einbauen“ nach der Vorschau.
+- Folge: Rebirth hat jetzt den gleichen lebendigen Look wie Shop und Daily. Gespeichert, nicht veröffentlicht.
+- Offen: echter Rebirth mit 600K Münzen, echtes Handy.
+
 **2026-12-23 – Rain Catcher: alle fünf Bosskreise neu gebaut (Version 35)**
 - Nutzer: „bau ein und dan kannst du auch direkt das gleiche machen bei alle anderen böse damit die area cooler aussieht“.
 - Folge/Regel: Jeder Bosskreis hat ein eigenes Wahrzeichen und ein eigenes Tor. Boden im Kampfkreis ruhig und frei, Rot nur für Angriffe. · offen: nein
