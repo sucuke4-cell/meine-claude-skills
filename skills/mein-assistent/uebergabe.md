@@ -1,3 +1,8 @@
+# AKTUELL (2026-12-23, nachts): drei Wasser-Bosse für Rain Catcher
+- Voltara, Gulpmaw, Monsoon Queen („Tide Lords“): Modelle, Bewegung, Effekte, Kampf-Code, Arenen, Tests und Notizen liegen im Vault (Games/RainCatcher, Monster/, Modelle/). Einbau-Anleitung: Vault „Tide Lords einbauen“. NICHT in Studio getestet, geht nur am Laptop.
+- So prüft man ohne Studio: Games/RainCatcher/tools/bosses/run.py spielt die echten Luau-Module (fair = ausweichbar?, motion, setup = Import, arena = Arenen, film = Bilder für den Vorschau-Film), tools/smoke = Server.
+- Offen: Töne, Schirm-Bilder, Werte im echten Spiel einstellen.
+
 # AKTUELL (2026-12-23): VFX-Vorlagen gelernt (vor dem ganzen fog1-Film)
 - Der Nutzer schickt fertige Roblox-Effekte (.rbxm) und will, dass wir so etwas auf Zuruf 1:1 nachbauen können. 9 Stück gelesen, abgespielt, als Luau nachgebaut und Zahl für Zahl geprüft (nicht in Studio getestet, das geht nur am Laptop). Er schickt vielleicht noch mehr.
 - Daraus ist der Skill `vfx-meister` geworden (lernen, nachbauen, selbst entwerfen, üben). Lernbuch mit offenen Punkten: skills/vfx-meister/references/lernbuch.md. 22 neue eigene Bilder in roblox/vfx-kit/textures sind noch NICHT zu Roblox hochgeladen (Laptop).

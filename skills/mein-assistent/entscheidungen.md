@@ -518,3 +518,8 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ## 2026-12-21 — Oddblock Skills + White Layer Method
 - Alle 67 geprüft. 19 eingebaut (11 Roblox, 8 Blender), Rest als Liste in Obsidian („Oddblock Skills.md“). Lizenz erlaubt kostenloses Teilen → öffentlich; NIE in bezahlte Pakete/Kurse (wichtig für den Creator-Pack-Plan). OpenRouter-Teile (forma, weapon) kosten Geld → nicht eingebaut / nur nach Erlaubnis. Fremde Skripte vor dem ersten Ausführen lesen.
+
+## 2026-12-23 — Rain Catcher: Tide Lords
+- Nutzer wollte 3 weitere Bosse mit Wasser-Thema, „keine lahmen Attacken, sondern richtige Effekte und mehr davon“. Gewählt: je 7 Angriffe (5 + 2 in Phase 2), viele bewegen sich (Wellen, drehende Arme, Kugel-Spiralen, Riesenwelle mit Lücke, Sog, Dunkelheit mit Licht), jeder mit klarer Warnung.
+- Eigene Arenen weit neben der Strecke, damit nichts Bestehendes verändert wird. Ohne Arena gibt es den Boss nicht.
+- Beute = Materialien der Welt, damit die Charms sie nutzen können.
