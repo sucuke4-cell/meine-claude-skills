@@ -18,4 +18,4 @@ else:
     studio()
     if JOB == "picture": render(OUT, SIZE, SPP)
     else:
-        for i in map(int, JOB.split(":")[1].split(",")): aim(*VIEWS[i][1:]); render("%s_%d.png" % (OUT, i), SIZE, SPP)
+        for i in map(int, JOB.split(":")[1].split(",")): aim(*VIEWS[i][1:], fit=True); render("%s_%d.png" % (OUT, i), SIZE, SPP)

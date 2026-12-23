@@ -19,7 +19,7 @@ const VS=`#version 300 es
 layout(location=0)in vec3 p;layout(location=1)in vec2 am;layout(location=2)in vec3 n;layout(location=3)in vec3 b;layout(location=4)in vec3 e;
 uniform vec4 r;uniform vec4 s;out vec3 N,B,E;out vec2 A;
 vec3 t(vec3 v){vec2 h=vec2(v.x*r.x+v.y*r.y,-v.x*r.y+v.y*r.x);return vec3(h.x,v.z*r.z+h.y*r.w,v.z*r.w-h.y*r.z);}
-void main(){vec3 q=t(p*(32767./60000.));N=t(n);B=b*b;E=e*e;A=am;gl_Position=vec4(q.xy*s.xy+s.zw,-q.z*.8,1.);}`;
+void main(){vec3 q=t(p*(32767./60000.));N=t(n);B=b*b;E=e*e*4.;A=am;gl_Position=vec4(q.xy*s.xy+s.zw,-q.z*.8,1.);}`;
 const FS=`#version 300 es
 precision highp float;in vec3 N,B,E;in vec2 A;uniform float glow;out vec4 o;
 float sp(vec3 n,vec3 l,float k){return pow(max(0.,dot(n,normalize(normalize(l)+vec3(0,0,1)))),k);}

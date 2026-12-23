@@ -3,9 +3,9 @@ import sys, os; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(
 from photo3d import *
 A = sys.argv[sys.argv.index("--")+1:]; JOB, OUT = A[0], A[1]; SIZE = int(A[2]) if len(A) > 2 else 700; SPP = int(A[3]) if len(A) > 3 else 24
 start(yaw=2.7, pitch=8)
-ROCK = mat("Rock", "3a3338", .48); painted(ROCK, "1b161a", "2c2529", 1.6, True); EDGE = mat("RockEdge", "9c919c", .4)
+ROCK = mat("Rock", "3a3338", .33, .5); painted(ROCK, "1b161a", "2c2529", 1.6, True); DARK = mat("RockDark", "151114", .5, .3); painted(DARK, "0b090a", "151113", 1.6); EDGE = mat("RockEdge", "7d7480", .28, .6)
 SHAFT = mat("Shaft", "3a2622", .34, .1); painted(SHAFT, "33211f", "4a2f2a", .9); GOLD = mat("Gold", "e39a3c", .36, .3); GOLDE = mat("GoldEdge", "ffce7a", .3, .4)
-SKIN = glowpaint("LavaWing", .97, .9, .1); WEB = glowpaint("DarkWing", .12, .5, 1); GLOW = glowpaint("Glow", .95, .35, .12)
+SKIN = glowpaint("LavaWing", .97, .9, .1); WEB = glowpaint("DarkWing", .12, .5, 1); GLOW = glowpaint("Glow", 1.25, .35, .12)
 HEM = mat("Hem", "ff7a10", .4, 0, "ff5c06", .85); HEMD = mat("HemDark", "3a2229", .5); HEMY = mat("HemBright", "ffc818", .4, 0, "ffc414", 1); STRUT = mat("Strut", "5a1512", .6, 0, "8c1d10", .35)
 HOT = (hotrock("LavaRock", "3a3034", "1f181b", "33292c"), hotrock("LavaRockEdge", "a08c8e"))
 # ============ 1. the canopy is ROUND: one quarter of ribs measured in the picture, repeated around the pole
@@ -35,7 +35,9 @@ def skin(name, angles, rows, m, top, limit, colour, solid, lift=0, closed=True, 
     obj(name, V, F, [m], 0, False, Cc, True, solid)
     if hem: tube(name+"_hem", [V[i*(rows+1)+rows] for i in range(n)], hem[0], hem[1], closed)
 def fire(u, v, wd):
-    x = u-.5+.06*v; w = .95*v**2.5+(.13*math.exp(-abs(x)*9)*(1.1/(1+math.exp(-max(-9, min(9, x*70))))-.1) if v > 0 else 0); return ramp(FIRE, w*(.62+.38*min(1, v*1.5))+.05)
+    x = u-.5+.06*v; w = .95*v**2.5+(.13*math.exp(-abs(x)*9)*(1.1/(1+math.exp(-max(-9, min(9, x*70))))-.1) if v > 0 else 0); 
+    near = min(u, 1-u)*(2 if wd > 40 else 1); s = .42+.58*min(1, near*5.5); s += (1-s)*v**7      # shadow beside every bone, none at the glowing hem
+    return tuple(c*s for c in ramp(FIRE, w*(.62+.38*min(1, v*1.5))+.05))
 q = 8 if LITE else 26; marks = sorted(RIBS+STRUTS)+[360]; angles = [a+(b-a)*i/(q*(2 if b-a > 40 else 1)) for a, b in zip(marks, marks[1:]) for i in range(q*(2 if b-a > 40 else 1))]
 skin("Canopy", angles, 18 if LITE else 64, SKIN, .02, edge, fire, .045, hem=(.028, HEM))
 for i, s in enumerate((0, 135, 180, 315)):      # dark upper web between the side bones and the corner bones
@@ -65,7 +67,7 @@ def seat(v, gap=.03):
 # ============ 2. crown, dragon crest, gem (sit on the canopy)
 turned("Hub", [(3.72,.62),(3.86,1.02),(4.16,.98),(4.36,.62),(4.52,.46)], [ROCK, EDGE], 8, .02, math.pi/8, False)
 turned("TopSpike", [(4.40,.44),(4.62,.42),(4.72,.23),(4.98,.42)], [ROCK, EDGE], 4, .018, 0, False, tip=Vector((0, 0, 5.72)))
-def half(name, pts, faces, wall, bevel=.017, gap=.03):
+def half(name, pts, faces, wall, bevel=.017, gap=.03, stone=ROCK):
     """left half in facets, mirrored; its outline runs back down to the canopy"""
     V = [P(*p) for p in pts]; F = [tuple(f) for f in faces]
     for v in V:
@@ -73,12 +75,12 @@ def half(name, pts, faces, wall, bevel=.017, gap=.03):
     b = len(V); V += [seat(V[i], gap) for i in wall]
     for i, k in enumerate(wall):
         if V[k].x == 0: V[b+i].x = 0
-    F += [(wall[i], wall[i+1], b+i+1, b+i) for i in range(len(wall)-1)]; return obj(name, V, F, [ROCK, EDGE], bevel, True)
+    F += [(wall[i], wall[i+1], b+i+1, b+i) for i in range(len(wall)-1)]; return obj(name, V, F, [stone, EDGE], bevel, True)
 half("Crest", [mid(172,200), mid(225,285), (604,189,190), (623,216,262), (558,215,215), (594,247,285), (603,274,312), (556,262,235), (592,291,328), (564,318,310), mid(354,384), mid(405,415), (566,344,300), (590,371,335), mid(414,395)],
      [(0,2,3),(0,3,1),(3,5,1),(5,6,1),(6,8,1),(2,4,5,3),(4,7,6,5),(7,9,8,6),(8,9,11,10),(9,12,13,11),(13,14,11)], [0,2,4,7,9,12,13,14])
 half("CrestClaw", [(560,255,235), (606,264,270), (566,316,342), (507,350,328), (565,347,322), (507,361,312)], [(0,1,2),(0,2,3),(3,2,4,5)], [1,0,3,5,4], gap=.12)
-half("Tongue", [(611,372,380), mid(395,400), (594,372,350), (579,419,385), mid(457,455), (606,447,420), mid(470,424)], [(0,1,4),(0,4,3),(2,0,3),(3,4,6,5)], [2,3,5,6])
-half("FrontSpike", [(603,430,415), mid(430,440), (609,447,425), (631,533,482), mid(571,510)], [(0,1,2),(2,1,3),(3,1,4)], [0,2,3,4])
+half("Tongue", [(611,372,380), mid(395,400), (594,372,350), (579,419,385), mid(457,455), (606,447,420), mid(470,424)], [(0,1,4),(0,4,3),(2,0,3),(3,4,6,5)], [2,3,5,6], stone=DARK)
+half("FrontSpike", [(603,430,415), mid(430,440), (609,447,425), (631,533,482), mid(571,510)], [(0,1,2),(2,1,3),(3,1,4)], [0,2,3,4], stone=DARK)
 def diamond(t, l, b): v = [P(*mid(*t)), P(*l), P(*mid(*b))]; v[0].x = v[2].x = 0; return v+[Vector((-v[1].x, v[1].y, v[1].z))]
 so, si, ge = diamond((225,289), (592,291,333), (355,389)), diamond((237,300), (603,291,338), (344,384)), diamond((240,306), (606,291,344), (341,384))
 obj("Socket", so+si, [(i, (i+1) % 4, 4+(i+1) % 4, 4+i) for i in range(4)]+[(4,5,6,7)], [GLOW], cols=[lin("5e1206")]*4+[lin("ee4c06")]*4); tube("SocketEdge", so, .016, EDGE, True)
@@ -123,4 +125,4 @@ else:
         S = bpy.context.scene; S.cycles.samples = SPP; S.render.resolution_x = S.render.resolution_y = SIZE; bpy.ops.wm.save_as_mainfile(filepath=OUT[:-4]+".blend", compress=True); render(OUT, SIZE, SPP)
     else:                                       # sheet:0,1,2 -> those views
         for i in map(int, JOB.split(":")[1].split(",")):
-            aim(VIEWS[i][1], VIEWS[i][2], (0, 0, .3)); render("%s_%d.png" % (OUT, i), SIZE, SPP)
+            aim(VIEWS[i][1], VIEWS[i][2], fit=True); render("%s_%d.png" % (OUT, i), SIZE, SPP)

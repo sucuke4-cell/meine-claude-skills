@@ -71,7 +71,7 @@ def hotrock(name, base, dark=None, light=None):
     link(m, k.outputs[2], b.inputs["Base Color"]); return m
 # ------------------------------------------------------------ shapes
 def bevelmod(o, w, second):
-    b = o.modifiers.new("Bevel", "BEVEL"); b.width = w; b.segments = 1 if LITE else 2; b.limit_method = "ANGLE"; b.angle_limit = math.radians(24); b.material = 1 if second else -1
+    b = o.modifiers.new("Bevel", "BEVEL"); b.width = w; b.segments = 1 if LITE else 2; b.limit_method = "ANGLE"; b.angle_limit = math.radians(24); b.material = 1 if second else -1; b.harden_normals = True; o.modifiers.new("Normals", "WEIGHTED_NORMAL")      # soft light along the edges
 def obj(name, verts, faces, mats, bevel=0, mirror=False, cols=None, smooth=False, solid=0, fix=True):
     """mesh object; mats[1] (optional) colours the bevelled edges; cols = one linear colour per vertex"""
     me = bpy.data.meshes.new(name); me.from_pydata([tuple(v) for v in verts], [], faces); me.update()
@@ -170,11 +170,14 @@ def studio(width=12.54, sky=("24314b","2a3a5b","24334f"), shadow_y=None):
     g = bpy.data.node_groups.new("Comp", "CompositorNodeTree"); S.compositing_node_group = g; g.interface.new_socket("Image", in_out="OUTPUT", socket_type="NodeSocketColor"); rl = g.nodes.new("CompositorNodeRLayers"); gl = g.nodes.new("CompositorNodeGlare"); go = g.nodes.new("NodeGroupOutput")
     for k, v in dict(Type="Bloom", Quality="High", Threshold=.5, Strength=.7, Size=.22, Tint=(1, .36, .1, 1)).items(): gl.inputs[k].default_value = v
     g.links.new(rl.outputs["Image"], gl.inputs["Image"]); g.links.new(gl.outputs["Image"], go.inputs[0]); aim()
-def aim(yaw=None, pitch=None, centre=(0, 0, 0)):
-    """turn the camera; without values: exactly the picture's view"""
+def aim(yaw=None, pitch=None, centre=(0, 0, 0), fit=False):
+    """turn the camera; without values: exactly the picture's view. fit=True: frame the whole object, whatever its size"""
     t = C["t"] if yaw is None else math.radians(yaw); p = C["p"] if pitch is None else math.radians(pitch); S = bpy.context.scene
     f = Vector((-math.sin(t)*math.cos(p), math.cos(t)*math.cos(p), -math.sin(p))); r = Vector((math.cos(t), math.sin(t), 0)); u = r.cross(f)
     S.camera.matrix_world = Matrix.Translation(Vector(centre)-f*18) @ Matrix((r, u, -f)).transposed().to_4x4(); bpy.data.objects["Rig"].rotation_euler.z = t
+    if fit:
+        bpy.context.view_layer.update(); pts = [m @ v.co for o in S.objects if o.type == "MESH" and o.name != "Backdrop" for m in (o.matrix_world,) for v in o.data.vertices]; a, b = [p.dot(r) for p in pts], [p.dot(u) for p in pts]; w = 1.12*max(max(a)-min(a), max(b)-min(b))
+        S.camera.matrix_world = Matrix.Translation(r*((max(a)+min(a))/2)+u*((max(b)+min(b))/2)-f*18) @ Matrix((r, u, -f)).transposed().to_4x4(); k = w/S.camera.data.ortho_scale; S.camera.data.ortho_scale = w; q = bpy.data.objects["Backdrop"].scale; q.x *= k; q.y *= k
 def render(path, size=700, spp=24):
     S = bpy.context.scene; S.cycles.samples = spp; S.render.resolution_x = S.render.resolution_y = size; S.render.filepath = path; bpy.ops.render.render(write_still=True)
 VIEWS = [("front", 0, 8), ("side", 90, 8), ("back", 180, 8), ("top", 0, 90), ("under", 0, -90), ("front34", 40, 28), ("back34", 145, 28), ("low34", 35, -30)]
@@ -194,14 +197,14 @@ def triangles():
                 if inf["kind"] in ("rock", "hotrock"): col = facing(col, t.normal)
                 if inf["kind"] == "vcol": e = tuple(x*inf["es"] for x in vc); col = tuple(x*inf["diff"] for x in vc)
                 if inf["kind"][:3] == "hot": e = vc; col = lerp(col, (.03, .008, .002), min(1, vc[0]))
-                pos.append(tuple(W @ me.vertices[vi].co)); nor.append(tuple(n)); base.append(srgb(col)); emi.append(srgb(e)); met.append(inf["metal"])
+                pos.append(tuple(W @ me.vertices[vi].co)); nor.append(tuple(n)); base.append(srgb(col)); emi.append(tuple(math.sqrt(max(0, min(4, x))/4) for x in e)); met.append(inf["metal"])
         ev.to_mesh_clear()
     return [np.array(a, dtype=float) for a in (pos, nor, base, emi, met)]
 def export_glb(path, name):
     """one mesh with the finished colours painted on the corners (other programs do not know our Blender materials)"""
     import bmesh, numpy as np
     pos, nor, base, emi, met = triangles(); n = len(pos); me = bpy.data.meshes.new(name); me.from_pydata([tuple(p) for p in pos], [], [(i, i+1, i+2) for i in range(0, n, 3)])
-    ca = me.color_attributes.new("Color", "BYTE_COLOR", "CORNER"); col = np.ones((n, 4)); col[:, :3] = np.clip(np.maximum(base*1.25, emi), 0, 1); ca.data.foreach_set("color_srgb", col.ravel()); me.color_attributes.active_color = ca
+    ca = me.color_attributes.new("Color", "BYTE_COLOR", "CORNER"); col = np.ones((n, 4)); col[:, :3] = np.clip(np.maximum(base*1.25, np.minimum(1, emi*2)), 0, 1); ca.data.foreach_set("color_srgb", col.ravel()); me.color_attributes.active_color = ca
     bm = bmesh.new(); bm.from_mesh(me); bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=.0005); bm.to_mesh(me); bm.free(); m = bpy.data.materials.new(name); m.use_nodes = True; a = m.node_tree.nodes.new("ShaderNodeVertexColor"); a.layer_name = "Color"; link(m, a.outputs["Color"], m.node_tree.nodes["Principled BSDF"].inputs["Base Color"]); me.materials.append(m)
     for o in list(bpy.context.scene.objects): bpy.data.objects.remove(o)
     o = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(o); o.select_set(True); bpy.ops.export_scene.gltf(filepath=path, use_selection=True); print("GLB", path, len(me.polygons), "triangles")

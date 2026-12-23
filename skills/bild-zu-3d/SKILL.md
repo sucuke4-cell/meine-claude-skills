@@ -46,6 +46,14 @@ Rules:
 - Hidden sides follow the same style and the same amount of detail as the front.
 - `LITE=1` builds the light version (page, GLB), without it the fine one (render).
 
+### What makes it look good (learned by comparing with ChatGPT's umbrella, 2026-12-23)
+- **Dark stone and metal**: some metal (0.4 to 0.6) and roughness about 0.3, plus rim lights. The light then draws the edges by itself; keep the edge
+  material only slightly lighter than the stone. Bright painted edge lines look like a wireframe. Parts that face up and forward need the darker stone.
+- **Glow brighter than white** (strength above 1, strong red, little green, almost no blue) with a low-gloss surface. It becomes saturated orange instead of pale.
+- **Paint the shadow**: glowing cloth gets darker right beside every bone and stays bright at the hem. Without it the bones look pasted on.
+- **Faceted plates** in three steps: outer rim, bevel, slightly raised face. Overlap several plates like armour.
+- **Work in quick rounds**: 14 samples and small pictures while shaping, the big render once at the end. `aim(..., fit=True)` frames any size.
+
 ## 4. Check from all sides (always, before showing anything)
 Render the 8 views in 2–3 parallel Blender runs (`sheet:0,1,2`, `sheet:3,4`, `sheet:5,6,7`), then
 `python kit/sheet.py out sheet.jpg picture.png`. Look at the sheet and answer:
@@ -66,4 +74,6 @@ upward stone too light, corners poking through the skin from below.
   need Neon. Ask before anything goes into the game.
 
 ## If the user also shows another AI's 3D file
+On this laptop ChatGPT (Codex) keeps its work in `Documents/Codex/<date>/<chat>/work` (scripts) and `outputs` (results). When the user wants to know how it
+did something, read the build script there. Read only: change nothing, and never open `~/.codex/auth.json` or other logins.
 Look at it from all sides and learn the idea (which symmetry, which parts). Build from the picture with own measurements; do not copy its mesh data.
