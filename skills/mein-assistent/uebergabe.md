@@ -9,6 +9,12 @@
 - Werkzeuge: roblox/vfx-kit/tools/README.md. Originale + Bauteile: Vault Assets/VFX Vorlagen (privat, Rechte unklar).
 - fog1: kurze Vorschau ist geschickt, das ganze Video erst nach seinem OK. Vorschau war etwas ruhig: im Film mehr schnelle Momente.
 
+# AKTUELL (2026-12-23): fog1 FERTIG
+- „Every Night, The Fog Takes One House“, 1:58, 24 fps, 1080x1920, Video + Cover + Texte an den Nutzer geschickt, wartet auf Feedback. Texte: video-studio/episodes/fog1/beschreibung.md. Cover: still.mjs scene_fog1.html cover 1080 1920 + thumbnail_free.mjs.
+- Endschnitt: 2827 Bilder, curves 0/0 0.12/0.15 0.3/0.36 0.6/0.65 1/1, saturation 1.15, Ton alimiter 0.72 bei 192 kHz. Ergebnis -16 LUFS, keine Standbilder.
+- film_gate: Tempo weiter ROT (0.00-0.01), der Film ist bewusst ruhig. Falls der Nutzer ihn zu langsam findet: nächste Story mit mehr schnellen Momenten planen, nicht nur schneiden.
+- Gelernt: Bilder vor dem Endschnitt groß ansehen (Dosenrand kam durch die Hand, 269 Bilder neu). Zahl in cam() der Standbilder ist eine Brennweite: größer = näher.
+
 # AKTUELL (2026-12-23): neue Roblox-Story fog1
 - Plan: video-studio/episodes/fog1/STORY.json (Nora 11, Teddy 6, Tallow Hill). Schritt 1 (Story) OK, Schritt 2 (6 Vorschau-Bilder, episodes/fog1/preview) an den Nutzer geschickt, OK bekommen. Schritt 3 (kurze Vorschau, 44 s: Haken, Dosentelefon, Baumhaus im Nebel, Leiter, vergessene Straße, 'Say my name') gebaut: make_vo.py, gen_sfx.sh, make_audio.py, film.js. Am 2026-12-23 geschickt, wartet auf OK. film_gate meldet Tempo ROT (sehr ruhig): im ganzen Film mehr schnelle Momente (Flucht aus dem Fenster, Namen-Finale). Danach Schritt 4: ganzer Film (Szenen in film.js/make_vo.py/make_audio.py ergänzen), Cover, Titel, Texte.
 - Neu bauen (in video-studio): make_vo.py ../../voices -> shared/visemes.py -> shared/caption_align.py -> film_rt/caps_group.py -> gen_sfx.sh -> make_audio.py -> film_rt/foot_check.mjs -> film_rt/render_film.mjs episodes/fog1 24 864 1536 3 (1.3-1.6 s pro Bild), Endschnitt wie phone1.

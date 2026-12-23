@@ -1,7 +1,7 @@
 # Every Night, The Fog Takes One House
 
 ## YouTube Shorts
-Title: Every Night, the Fog Takes One House… Tonight It's Ours 🌫️
+Title: Every Night, the Fog Takes One House… Then It Took Her Brother 🌫️
 
 In Tallow Hill, the fog comes down every night and takes one house. By morning, nobody remembers who lived there. Then it takes Nora's little brother. There are two beds in her room, and she can't remember why.
 
