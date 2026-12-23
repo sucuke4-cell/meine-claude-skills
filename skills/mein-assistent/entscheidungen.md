@@ -9,6 +9,10 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 - Nutzer: „mach direkt auch daraus ein skill den ich habe vor es mehr und mehr zu verbessern bis du es richtig gut kannst“.
 - Folge/Regel: Jede neue VFX-Datei und jedes Feedback kommt ins Lernbuch UND in Bausteine/Bilder. Bei „VFX üben“ den obersten offenen Punkt nehmen, vorher/nachher zeigen. Offen: ja (Bilder hochladen, Studio-Vergleich).
 
+**2026-12-23 – Rain Catcher: neuer lebendiger Rain Shop ist eingebaut (Version 34)**
+- Nutzer: „Ja, einbauen“, nach dem Vorschau-Video. Der alte blaue Shop ist ersetzt.
+- Folge: Fenster in diesem Look bauen (bunt, bewegt, ohne Scrollen, Bausteine in `LiveKit`). Rebirth, Bus und Settings haben noch den alten Look. · offen: nein
+
 **2026-12-23 – ChatGPTs 3D-Skill und unser `bild-zu-3d` sind jetzt EIN Skill**
 - Nutzer: „Ja, zusammenführen“, nach der Prüfung. Zwei Skills mit gleichem Namen hätten sich verdeckt.
 - Folge/Regel: Grundlage bleibt unser Skill (8 Ansichten, Roblox-Teil); neu ist `kit/studio/`. Immer liefern: Blender-Datei, großes Bild, drehbare Seite. Gilt über `~/.claude/skills/bild-zu-3d` in allen Projekten. Offen: nein.
