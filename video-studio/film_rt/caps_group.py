@@ -5,7 +5,7 @@ p = sys.argv[1] + '/timeline.json'; T = json.load(open(p)); out = []; line = lam
 for key, v in T['vo'].items():
     C = [c for c in T['captions'] if line(c) == key]; tot = sum(len(c['text']) + 2 for c in C) or 1; e = v['start']; est = []
     for c in C: est.append(e); e += v['dur'] * (len(c['text']) + 2) / tot
-    if key != 'call' and any(abs(c['start'] - x) > .30 for c, x in zip(C, est)): print('estimated', key); [c.update(start=x) for c, x in zip(C, est)]
+    if key not in ('call', 'live') and any(abs(c['start'] - x) > .30 for c, x in zip(C, est)): print('estimated', key); [c.update(start=x) for c, x in zip(C, est)]
     for a, b in zip(C, C[1:]): a['end'] = b['start']
     if C: C[-1]['end'] = v['start'] + v['dur']
 for c in T['captions']:

@@ -22,7 +22,7 @@ def noise(p, s, seed=0): p = p * s + seed * 7.13; return (np.sin(p[..., 0] * 1.7
 def mirror(p): q = p.copy(); q[..., 0] = np.abs(q[..., 0]); return q
 
 # classic Roblox block figure: leg 1x1x2, torso 2x1x2, arm 1x1x2 units, round cylinder head on top; no nose, ears or fingers. U = one unit in metres.
-SPEC = dict(ada=dict(U=.236, hr=.70, hh=.66, scarf=True, seed=3), finn=dict(U=.182, hr=.78, hh=.72, scarf=False, seed=8))
+SPEC = dict(ada=dict(U=.236, hr=.70, hh=.66, scarf=True, seed=3), finn=dict(U=.182, hr=.78, hh=.72, scarf=False, seed=8), gil=dict(U=.285, hr=.70, hh=.66, scarf=False, seed=5))
 
 def build(name):
     s = SPEC[name]; U = s['U']; ada = name == 'ada'; R_, Hh = s['hr'] * U, s['hh'] * U; nz = 4.02 * U; Hc, Hr = A([0, -.02 * U, nz + .12 * U + Hh]), A([R_, R_, Hh]); hz = 1.52 * U; lx, ax_ = .51 * U, 1.56 * U

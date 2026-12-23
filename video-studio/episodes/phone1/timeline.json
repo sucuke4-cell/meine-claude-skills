@@ -1,24 +1,59 @@
 {
  "scenes": [
   {
-   "id": 1,
+   "id": "hook",
    "start": 0.0,
    "end": 7.0
   },
   {
-   "id": 2,
+   "id": "cost",
    "start": 7.0,
-   "end": 12.0
+   "end": 22.0
   },
   {
-   "id": 3,
-   "start": 12.0,
-   "end": 20.155
+   "id": "bond",
+   "start": 22.0,
+   "end": 28.393
   },
   {
-   "id": 4,
-   "start": 20.155,
-   "end": 28.872
+   "id": "call",
+   "start": 28.393,
+   "end": 36.548
+  },
+  {
+   "id": "break",
+   "start": 36.548,
+   "end": 47.948
+  },
+  {
+   "id": "valley",
+   "start": 47.948,
+   "end": 53.948
+  },
+  {
+   "id": "flick",
+   "start": 53.948,
+   "end": 62.948
+  },
+  {
+   "id": "low",
+   "start": 62.948,
+   "end": 71.548
+  },
+  {
+   "id": "cable",
+   "start": 71.548,
+   "end": 85.548
+  },
+  {
+   "id": "live",
+   "start": 85.548,
+   "end": 96.848
+  },
+  {
+   "id": "end",
+   "start": 96.848,
+   "end": 108.348
   }
  ],
  "vo": {
@@ -27,7 +62,7 @@
    "start": 1.7,
    "dur": 1.569,
    "spk": "N",
-   "scene": 1,
+   "scene": "hook",
    "text": "Every night at nine, this phone rings."
   },
   "yourself": {
@@ -35,7 +70,7 @@
    "start": 3.519,
    "dur": 1.403,
    "spk": "N",
-   "scene": 1,
+   "scene": "hook",
    "text": "Pick it up, and you hear yourself."
   },
   "ten": {
@@ -43,56 +78,208 @@
    "start": 5.222,
    "dur": 0.966,
    "spk": "N",
-   "scene": 1,
+   "scene": "hook",
    "text": "Ten minutes from now."
+  },
+  "cartcall": {
+   "file": "audio/cartcall.wav",
+   "start": 7.9,
+   "dur": 1.502,
+   "spk": "Q",
+   "scene": "cost",
+   "text": "Move your cart! Now!"
+  },
+  "must": {
+   "file": "audio/must.wav",
+   "start": 14.402,
+   "dur": 2.414,
+   "spk": "N",
+   "scene": "cost",
+   "text": "But ten minutes later, you have to make that call yourself."
+  },
+  "doesnt": {
+   "file": "audio/doesnt.wav",
+   "start": 17.566,
+   "dur": 0.694,
+   "spk": "N",
+   "scene": "cost",
+   "text": "He doesn't."
+  },
+  "never": {
+   "file": "audio/never.wav",
+   "start": 19.01,
+   "dur": 1.388,
+   "spk": "N",
+   "scene": "cost",
+   "text": "So the warning never happened."
+  },
+  "nextnight": {
+   "file": "audio/nextnight.wav",
+   "start": 22.35,
+   "dur": 2.188,
+   "spk": "N",
+   "scene": "bond",
+   "text": "The next night, Ada and her little brother walk by."
   },
   "gotyou": {
    "file": "audio/gotyou.wav",
-   "start": 8.9,
+   "start": 25.488,
    "dur": 0.655,
    "spk": "A",
-   "scene": 2,
+   "scene": "bond",
    "text": "Got you!"
   },
   "always": {
    "file": "audio/always.wav",
-   "start": 10.105,
+   "start": 26.693,
    "dur": 1.2,
    "spk": "F",
-   "scene": 2,
+   "scene": "bond",
    "text": "You always get me."
   },
   "call": {
    "file": "audio/call.wav",
-   "start": 13.9,
+   "start": 30.293,
    "dur": 3.217,
    "spk": "P",
-   "scene": 3,
+   "scene": "call",
    "text": "Ada! Take the umbrella! And don't let Finn on the bridge!"
   },
   "finn": {
    "file": "audio/finn.wav",
-   "start": 18.117,
+   "start": 34.51,
    "dur": 0.538,
    "spk": "A",
-   "scene": 3,
+   "scene": "call",
    "text": "Finn?"
   },
-  "nobridge": {
-   "file": "audio/nobridge.wav",
-   "start": 20.455,
-   "dur": 1.207,
+  "stop": {
+   "file": "audio/stop.wav",
+   "start": 36.898,
+   "dur": 1.068,
+   "spk": "A",
+   "scene": "break",
+   "text": "Finn! Come back!"
+  },
+  "boat": {
+   "file": "audio/boat.wav",
+   "start": 38.416,
+   "dur": 1.003,
+   "spk": "F",
+   "scene": "break",
+   "text": "But my boat!"
+  },
+  "gotyou2": {
+   "file": "audio/gotyou2.wav",
+   "start": 42.519,
+   "dur": 0.655,
+   "spk": "A",
+   "scene": "break",
+   "text": "Got you!"
+  },
+  "always2": {
+   "file": "audio/always2.wav",
+   "start": 49.248,
+   "dur": 1.2,
+   "spk": "F",
+   "scene": "valley",
+   "text": "You always get me."
+  },
+  "always3": {
+   "file": "audio/always3.wav",
+   "start": 50.898,
+   "dur": 0.686,
+   "spk": "A",
+   "scene": "valley",
+   "text": "Always."
+  },
+  "hand": {
+   "file": "audio/hand.wav",
+   "start": 55.648,
+   "dur": 1.126,
+   "spk": "F",
+   "scene": "flick",
+   "text": "Ada? My hand!"
+  },
+  "nobody": {
+   "file": "audio/nobody.wav",
+   "start": 57.475,
+   "dur": 1.433,
    "spk": "N",
-   "scene": 4,
-   "text": "Now the bridge is gone."
+   "scene": "flick",
+   "text": "Nobody has made the call yet."
+  },
+  "other": {
+   "file": "audio/other.wav",
+   "start": 59.358,
+   "dur": 1.494,
+   "spk": "N",
+   "scene": "flick",
+   "text": "And the phone is on the other side."
+  },
+  "cold": {
+   "file": "audio/cold.wav",
+   "start": 67.948,
+   "dur": 1.22,
+   "spk": "F",
+   "scene": "low",
+   "text": "Ada... I'm cold."
+  },
+  "echo": {
+   "file": "audio/echo.wav",
+   "start": 71.898,
+   "dur": 0.974,
+   "spk": "P",
+   "scene": "cable",
+   "text": "Take the umbrella!"
   },
   "only": {
    "file": "audio/only.wav",
-   "start": 22.012,
-   "dur": 1.66,
+   "start": 73.622,
+   "dur": 1.569,
    "spk": "N",
-   "scene": 4,
-   "text": "And the only way back... is up there."
+   "scene": "cable",
+   "text": "The only way back... is up there."
+  },
+  "live": {
+   "file": "audio/live.wav",
+   "start": 86.498,
+   "dur": 3.217,
+   "spk": "A",
+   "scene": "live",
+   "text": "Ada! Take the umbrella! And don't let Finn on the bridge!"
+  },
+  "gotyou3": {
+   "file": "audio/gotyou3.wav",
+   "start": 94.015,
+   "dur": 0.789,
+   "spk": "F",
+   "scene": "live",
+   "text": "Got you!"
+  },
+  "what": {
+   "file": "audio/what.wav",
+   "start": 100.448,
+   "dur": 0.864,
+   "spk": "A",
+   "scene": "end",
+   "text": "What did you say?"
+  },
+  "hug": {
+   "file": "audio/hug.wav",
+   "start": 101.662,
+   "dur": 1.429,
+   "spk": "F",
+   "scene": "end",
+   "text": "That I should hug you now."
+  },
+  "tell": {
+   "file": "audio/tell.wav",
+   "start": 103.891,
+   "dur": 1.569,
+   "spk": "N",
+   "scene": "end",
+   "text": "Ten minutes. What would you tell yourself?"
   }
  },
  "captions": [
@@ -123,18 +310,18 @@
   {
    "text": "Pick it up,",
    "start": 3.519,
-   "end": 3.9989736842105263,
+   "end": 4.020071428571429,
    "spk": "N"
   },
   {
    "text": "and you hear",
-   "start": 3.9989736842105263,
-   "end": 4.515868421052632,
+   "start": 4.020071428571429,
+   "end": 4.554547619047619,
    "spk": "N"
   },
   {
    "text": "yourself.",
-   "start": 4.515868421052632,
+   "start": 4.554547619047619,
    "end": 5.072000000000001,
    "spk": "N"
   },
@@ -151,95 +338,359 @@
    "spk": "N"
   },
   {
+   "text": "Move your cart!",
+   "start": 7.9,
+   "end": 9.041520000000002,
+   "spk": "Q"
+  },
+  {
+   "text": "Now!",
+   "start": 9.041520000000002,
+   "end": 9.552000000000001,
+   "spk": "Q"
+  },
+  {
+   "text": "But ten minutes",
+   "start": 14.402,
+   "end": 14.862,
+   "spk": "N"
+  },
+  {
+   "text": "later,",
+   "start": 14.862,
+   "end": 15.362,
+   "spk": "N"
+  },
+  {
+   "text": "you have to",
+   "start": 15.362,
+   "end": 15.722,
+   "spk": "N"
+  },
+  {
+   "text": "make that call",
+   "start": 15.722,
+   "end": 16.222,
+   "spk": "N"
+  },
+  {
+   "text": "yourself.",
+   "start": 16.222,
+   "end": 16.965999999999998,
+   "spk": "N"
+  },
+  {
+   "text": "He doesn't.",
+   "start": 17.566,
+   "end": 18.409999999999997,
+   "spk": "N"
+  },
+  {
+   "text": "So the warning",
+   "start": 19.01,
+   "end": 19.53,
+   "spk": "N"
+  },
+  {
+   "text": "never happened.",
+   "start": 19.53,
+   "end": 20.548000000000002,
+   "spk": "N"
+  },
+  {
+   "text": "The next night,",
+   "start": 22.35,
+   "end": 23.11,
+   "spk": "N"
+  },
+  {
+   "text": "Ada and her",
+   "start": 23.11,
+   "end": 23.59,
+   "spk": "N"
+  },
+  {
+   "text": "little brother",
+   "start": 23.59,
+   "end": 23.89,
+   "spk": "N"
+  },
+  {
+   "text": "walk by.",
+   "start": 23.89,
+   "end": 24.688,
+   "spk": "N"
+  },
+  {
    "text": "Got you!",
-   "start": 8.9,
-   "end": 9.705,
+   "start": 25.488,
+   "end": 26.293,
    "spk": "A"
   },
   {
    "text": "You always get",
-   "start": 10.105,
-   "end": 10.905,
+   "start": 26.693,
+   "end": 27.493,
    "spk": "F"
   },
   {
    "text": "me.",
-   "start": 10.905,
-   "end": 11.455,
+   "start": 27.493,
+   "end": 28.043,
    "spk": "F"
   },
   {
    "text": "Ada!",
-   "start": 13.9,
-   "end": 14.54,
+   "start": 30.293,
+   "end": 30.933,
    "spk": "P"
   },
   {
    "text": "Take the",
-   "start": 14.54,
-   "end": 14.92,
+   "start": 30.933,
+   "end": 31.313,
    "spk": "P"
   },
   {
    "text": "umbrella!",
-   "start": 14.92,
-   "end": 15.66,
+   "start": 31.313,
+   "end": 32.053,
    "spk": "P"
   },
   {
    "text": "And don't let",
-   "start": 15.66,
-   "end": 16.18,
+   "start": 32.053,
+   "end": 32.573,
    "spk": "P"
   },
   {
    "text": "Finn on the",
-   "start": 16.18,
-   "end": 16.62,
+   "start": 32.573,
+   "end": 33.013,
    "spk": "P"
   },
   {
    "text": "bridge!",
-   "start": 16.62,
-   "end": 17.267,
+   "start": 33.013,
+   "end": 33.66,
    "spk": "P"
   },
   {
    "text": "Finn?",
-   "start": 18.117,
-   "end": 18.805,
+   "start": 34.51,
+   "end": 35.19799999999999,
    "spk": "A"
   },
   {
-   "text": "Now the bridge",
-   "start": 20.455,
-   "end": 21.015,
+   "text": "Finn!",
+   "start": 36.898,
+   "end": 37.338,
+   "spk": "A"
+  },
+  {
+   "text": "Come back!",
+   "start": 37.338,
+   "end": 38.116,
+   "spk": "A"
+  },
+  {
+   "text": "But my boat!",
+   "start": 38.416,
+   "end": 39.568999999999996,
+   "spk": "F"
+  },
+  {
+   "text": "Got you!",
+   "start": 42.519,
+   "end": 43.324,
+   "spk": "A"
+  },
+  {
+   "text": "You always get",
+   "start": 49.248,
+   "end": 50.048,
+   "spk": "F"
+  },
+  {
+   "text": "me.",
+   "start": 50.048,
+   "end": 50.598,
+   "spk": "F"
+  },
+  {
+   "text": "Always.",
+   "start": 50.898,
+   "end": 51.734,
+   "spk": "A"
+  },
+  {
+   "text": "Ada?",
+   "start": 55.648,
+   "end": 56.108,
+   "spk": "F"
+  },
+  {
+   "text": "My hand!",
+   "start": 56.108,
+   "end": 56.924,
+   "spk": "F"
+  },
+  {
+   "text": "Nobody has made",
+   "start": 57.475,
+   "end": 58.215,
    "spk": "N"
   },
   {
-   "text": "is gone.",
-   "start": 21.015,
-   "end": 21.811999999999998,
+   "text": "the call yet.",
+   "start": 58.215,
+   "end": 59.058,
    "spk": "N"
   },
   {
-   "text": "And the only",
-   "start": 22.012,
-   "end": 22.412,
+   "text": "And the phone",
+   "start": 59.358,
+   "end": 59.818,
    "spk": "N"
   },
   {
-   "text": "way back...",
-   "start": 22.412,
-   "end": 22.992,
+   "text": "is on the",
+   "start": 59.818,
+   "end": 60.218,
+   "spk": "N"
+  },
+  {
+   "text": "other side.",
+   "start": 60.218,
+   "end": 61.001999999999995,
+   "spk": "N"
+  },
+  {
+   "text": "Ada...",
+   "start": 67.948,
+   "end": 68.528,
+   "spk": "F"
+  },
+  {
+   "text": "I'm cold.",
+   "start": 68.528,
+   "end": 69.318,
+   "spk": "F"
+  },
+  {
+   "text": "Take the",
+   "start": 71.898,
+   "end": 72.258,
+   "spk": "P"
+  },
+  {
+   "text": "umbrella!",
+   "start": 72.258,
+   "end": 73.022,
+   "spk": "P"
+  },
+  {
+   "text": "The only way",
+   "start": 73.622,
+   "end": 74.142,
+   "spk": "N"
+  },
+  {
+   "text": "back...",
+   "start": 74.142,
+   "end": 74.562,
    "spk": "N"
   },
   {
    "text": "is up there.",
-   "start": 22.992,
-   "end": 23.972,
+   "start": 74.562,
+   "end": 75.34100000000001,
+   "spk": "N"
+  },
+  {
+   "text": "Ada!",
+   "start": 86.498,
+   "end": 87.138,
+   "spk": "A"
+  },
+  {
+   "text": "Take the",
+   "start": 87.138,
+   "end": 87.538,
+   "spk": "A"
+  },
+  {
+   "text": "umbrella!",
+   "start": 87.538,
+   "end": 88.258,
+   "spk": "A"
+  },
+  {
+   "text": "And don't let",
+   "start": 88.258,
+   "end": 88.758,
+   "spk": "A"
+  },
+  {
+   "text": "Finn on the",
+   "start": 88.758,
+   "end": 89.218,
+   "spk": "A"
+  },
+  {
+   "text": "bridge!",
+   "start": 89.218,
+   "end": 89.86500000000001,
+   "spk": "A"
+  },
+  {
+   "text": "Got you!",
+   "start": 94.015,
+   "end": 94.95400000000001,
+   "spk": "F"
+  },
+  {
+   "text": "What did you",
+   "start": 100.448,
+   "end": 100.828,
+   "spk": "A"
+  },
+  {
+   "text": "say?",
+   "start": 100.828,
+   "end": 101.462,
+   "spk": "A"
+  },
+  {
+   "text": "That I should",
+   "start": 101.662,
+   "end": 102.242,
+   "spk": "F"
+  },
+  {
+   "text": "hug you now.",
+   "start": 102.242,
+   "end": 103.24100000000001,
+   "spk": "F"
+  },
+  {
+   "text": "Ten minutes.",
+   "start": 103.891,
+   "end": 104.511,
+   "spk": "N"
+  },
+  {
+   "text": "What would you",
+   "start": 104.511,
+   "end": 104.731,
+   "spk": "N"
+  },
+  {
+   "text": "tell yourself?",
+   "start": 104.731,
+   "end": 105.76,
    "spk": "N"
   }
  ],
- "duration": 28.872
+ "duration": 108.348
 }
