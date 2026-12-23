@@ -67,6 +67,11 @@ What the best sheets have in common: one colour family + white core + dark smoke
 | Hero | dark silhouette with a coloured edge light in front of the bright effect; never the brightest thing |
 | Mirror floor | black glossy floor doubles every effect for free (Roblox: glass or a mirrored copy below the floor) |
 | Black hole, big | halo facing the camera, tilted disc: back half, BLACK ball, thin white ring, front half; streak picture runs round the ring (UV scroll); the camera looks slightly down on the disc |
+| Dark core stays dark | the glow is added after the picture, so a black ball alone turns grey. Take the bloom away inside the core (`K.post({ core: { p, r } })`), keep what flies in front. Roblox has no mask for Bloom: core as a big opaque black ball, ring brightness low, Bloom Threshold high |
+| Trail round a core | figure eight in 3D (x = sin a, y = sin 2a, depth = cos a): back half under the core, front half over it; 1 wide ribbon + 4 hairs at different distance; head white, end violet (`K.orbit`). Roblox: two Beams or Trails, one behind and one in front |
+| Fog | noise that bends noise (`K.mist`): cloud behind, whirl as the disc. Dark gaps must stay, otherwise you do not see it turn. Two bright sides, never even all round. Roblox: bake to a flipbook |
+| Second colour | one warm part (gold cup under the hole, dust at the sides) makes a violet or blue hole look deep |
+| Light curves | rise x fall per part, each with its own times: arm first, light 0.1 s later, wave longer than the flash. Particles from a fixed seed, never new random numbers per frame |
 | Magic circle | real thin 3D bars, not a picture: each ring its own part, pops up one after the other (0.08 s apart), own speed and direction; side faces in a darker second colour; a twin in the sky |
 | Lightning | 3 sizes of zigzag noise on top of each other, new shape 12-18 times per s, white core + wide coloured glow; thick bolts only for the hit |
 | Fire wave | puffs born where the front is NOW, not all at one place; opaque fire (LightEmission near 0) keeps the drawing visible |

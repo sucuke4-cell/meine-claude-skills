@@ -549,3 +549,6 @@
 ## 2026-12-23 vfx-meister Runde 7 (8 Referenz-Videos)
 - Neu: `roblox/vfx-kit/tools/cine` (Player, 16 Bilder, 8 Szenen als Vorschau-Film). Anleitung: Skill vfx-meister, Job 4. Filme liegen NICHT im Repo (neu rendern: `render.mjs`).
 - Offen: eine Szene in echten Roblox-Code umsetzen (Luau-Export fehlt), Bilder am Laptop hochladen, Studio-Vergleich. fog1 Schritt 4 (ganzes Video) wartet weiter auf das OK des Nutzers.
+
+## 2026-12-23 vfx-meister Runde 8 (Tricks vom Schwarzen Loch)
+- `tools/cine` kann jetzt Kern-Schutz (`K.post({core})`), Nebel (`K.mist`) und Lichtspur vorne/hinten (`K.orbit`). star_hole und blue_hole neu. Offen: Goldstaub wolkiger, dichtere Treffer-Strahlen, Nebel als Bildfolge für Roblox speichern.

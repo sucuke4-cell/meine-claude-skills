@@ -48,6 +48,7 @@ mkdir -p tex && cp roblox/vfx-kit/textures/*.png tex/ && python3 $T/cine/cine_te
 node $T/cine/render.mjs scene.js tex sheet.jpg .5,1,2,3 640 360    # then: film.mp4 0-8@30 960 540
 ```
 4. Own block figure, own colours for clothes: never copy a creator's avatar, logo or shirt print. Reference frames and videos never go into this repo.
+   Black hole, portal, orb: use `K.post({core})`, `K.mist` and `K.orbit` from the start (example: `star_hole.js`).
 5. A scene is a PREVIEW film. There is no Luau export for scenes yet, say so. Cloth and dragon bend their mesh every frame: in Roblox that needs EditableMesh or a skinned mesh.
 
 ## 5. IMPROVE LOOP (after every use, also after small ones)
