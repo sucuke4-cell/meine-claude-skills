@@ -31,6 +31,9 @@ Textures.ids = {
 	flip_wisp_ring_4x4 = "", -- ring of wisps
 	flip_bolt_4x4 = "", -- branching lightning
 	flip_shock_4x4 = "", -- spiky impact ring
+	star_impact = "", -- comic hit star with sharp spikes
+	flip_curtain_4x4 = "", -- torn cloth of energy
+	flip_skin_4x4 = "", -- fire edges crawling over a body
 }
 
 local warned: { [string]: boolean } = {}

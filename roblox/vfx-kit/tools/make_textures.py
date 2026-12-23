@@ -319,7 +319,30 @@ def flip_shock_4x4():      # impact: spiky star that opens into a torn ring
     frames("flip_shock_4x4", fr)
 
 
-SET2 = (swirl_arc, swirl_ring, rays_burst, web_electric, dust_ring, nebula, flip_smoke_4x4, flip_flame_4x4, flip_wisp_ring_4x4, flip_bolt_4x4, flip_shock_4x4)
+def star_impact(n=1024):      # comic hit: uneven sharp spikes, solid heart
+    x, y = grid(n); rng = np.random.default_rng(12); out = smooth(.2, .15, np.hypot(x, y)); K = 13
+    for k in range(K):
+        t = (k + rng.uniform(-.3, .3)) * 2 * np.pi / K; L = .95 if k % 3 == 0 else rng.uniform(.4, .72); w = .085 if k % 3 == 0 else .06; d = x * np.cos(t) + y * np.sin(t); q = np.abs(-x * np.sin(t) + y * np.cos(t)); e = w * np.clip(1 - d / L, 0, 1) ** 1.25; out = np.maximum(out, smooth(e + .004, e - .004, q) * (d > 0) * (d < L))
+    save("star_impact", out)
+
+
+def flip_curtain_4x4():      # torn cloth of energy that stands up in ragged spikes and waves
+    f, g = tile(256, 8, 81, 4), tile(256, 5, 82, 3)
+    def fr(x, y, t):
+        h = np.clip((1 - y) / 2, 0, 1); u = x * .5 + .5; T = np.full_like(x, 0); w = .02 * np.sin(h * 7 + t * 6.283)
+        def cloth(o, up): k = sample(f, u * 1.7 + o + w + .03 * h, T + o * 3 + t * .2); q = sample(g, u * .6 + o, T + o + t * .12); top = np.clip((k - .3) * 2.3, 0, 1) ** 1.2 * (.45 + .75 * q) * up; return smooth(top + .012, top - .012, h)
+        back, front = cloth(.13, 1.25), cloth(.57, .8); al = np.maximum(back * .5, front * .95) * smooth(1, .55, np.abs(x)) * smooth(0, .6, h) ** .8 * smooth(0, .15, t + .04) * smooth(1.02, .75, t); return al, .55 + .45 * front
+    frames("flip_curtain_4x4", fr)
+
+
+def flip_skin_4x4():      # licking edges of fire that crawl over a surface
+    f, g = tile(256, 4, 91, 5), tile(256, 5, 92, 4)
+    def fr(x, y, t):
+        k = sample(f, x * .5 + .3 + .2 * sample(g, x * .5, y * .4 + t * .4), y * .35 + t * .3); b = np.exp(-(np.abs(k - .5) / .045) ** 1.3) + .5 * np.exp(-(np.abs(k - .58) / .02) ** 1.3) + .3 * smooth(.6, .72, k); return b * smooth(1, .45, np.hypot(x, y * .9)) * smooth(0, .15, t + .03) * (1 - t ** 3)
+    frames("flip_skin_4x4", fr)
+
+
+SET2 = (swirl_arc, swirl_ring, rays_burst, web_electric, dust_ring, nebula, flip_smoke_4x4, flip_flame_4x4, flip_wisp_ring_4x4, flip_bolt_4x4, flip_shock_4x4, star_impact, flip_curtain_4x4, flip_skin_4x4)
 
 
 def contact_sheet():
