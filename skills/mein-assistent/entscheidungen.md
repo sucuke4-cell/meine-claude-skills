@@ -9,6 +9,10 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 - Nutzer wählte aus 3 Ideen die Nebel-Story. Reserve: „The Last Bus Stops At Your Happiest Day“ (Opa-Twist), „The Sun Only Rises If Someone Rings The Bell“.
 - Folge/Regel: gleicher Look (film_rt, Roblox-Blockfiguren) und gleicher Ablauf wie phone1: Story, Bilder, kurze Vorschau, Video, jedes Mal OK abwarten. Offen: ja (OK zur Story).
 
+**2026-12-23 – Rain Catcher: erster Rebirth kostet 600.000 statt 250.000 Münzen**
+- Nutzer: „Ja, erhöhen“. Grund: Mit Ember Wing bringt ein Sieg gegen den Glacier Brute 388.800 Münzen, der Rebirth ging zu schnell.
+- Folge/Regel: Bei neuen, stärkeren Schirmen immer den Rebirth-Preis mitprüfen. Offen: nein.
+
 **2026-12-23 – Rain Catcher: 10 neue Regenschirme im Spiel, alte Boss-Schirme ersetzt**
 - Nutzer: Boss-Schirme sollen „viel mehr zu den Bossen“ passen; dazu die Schirme aus dem Bild. Nach der Vorschau: „Ja, einbauen“, Preise „Ja, so“: Forest Spirit 30.000 · Lotus Light 55.000 · Deep Sea 90.000 · Clockwork 140.000 · Ember Wing 220.000.
 - Folge/Regel: Besitzer behalten ihre Boss-Schirme. Kein Shop-Schirm ist besser als der letzte Boss-Schirm. Offen: ja (Spiel noch nicht veröffentlicht, Test am echten Handy).
