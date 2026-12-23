@@ -15,6 +15,10 @@ def pic_window(i, warm=True):
     if i == 0: d.rectangle((60, 250, 200, 384), fill=(110, 55, 22)); d.ellipse((100, 170, 160, 235), fill=(255, 226, 160)); d.rectangle((126, 232, 134, 250), fill=(90, 50, 20))
     if i == 1: d.rectangle((30, 110, 226, 122), fill=(100, 50, 20)); [d.rectangle((38 + 17 * k, 110 - 34 - (k * 7) % 20, 51 + 17 * k, 110), fill=[(150, 50, 30), (60, 80, 70), (170, 110, 40), (90, 40, 50)][k % 4]) for k in range(11)]
     if i == 2: d.rectangle((90, 80, 166, 170), fill=(90, 48, 20)); d.rectangle((98, 88, 158, 162), fill=(190, 140, 80)); d.polygon([(95, 384), (105, 270), (150, 270), (160, 384)], fill=(110, 60, 25))
+    def who(x, y, u, c=(52, 24, 14)): d.rounded_rectangle((x - .62 * u, y, x + .62 * u, y + 1.2 * u), .2 * u, fill=c); d.rectangle((x - u, y + 1.25 * u, x + u, y + 9 * u), fill=c); d.rectangle((x - 1.75 * u, y + 1.3 * u, x - 1.05 * u, y + 4 * u), fill=c); d.rectangle((x + 1.05 * u, y + 1.3 * u, x + 1.75 * u, y + 4 * u), fill=c)
+    if i == 3: who(100, 150, 27); who(168, 215, 20)
+    if i == 4: who(128, 170, 28)
+    if i == 5: who(92, 230, 19); who(150, 140, 28, (64, 30, 17))
     im = im.filter(ImageFilter.GaussianBlur(3)); d = ImageDraw.Draw(im, 'RGBA')
     for s in (0, 1):   # curtains with folds
         for k in range(9):
@@ -71,8 +75,9 @@ def wall(B, g, mat, M, w, h, holes, depth=.16, z0=0.):
         for p, q in (((x0, z_), (x0, z1)), ((x1, z1), (x1, z_)), ((x0, z1), (x1, z1)), ((x1, z_), (x0, z_))):
             n = len(V); V += [(p[0], 0, p[1]), (q[0], 0, q[1]), (q[0], depth, q[1]), (p[0], depth, p[1])]; F.append((n, n + 1, n + 2, n + 3))
     B.add(g, mat, V, F, M=M)
+WINS = [(0, 1, 2)]   # which window pictures may appear (3..5 = people standing behind the glass)
 def window(B, g, M, cx, cz, w, h, trim, lit, shutters=None, box=False):
-    X = lambda x, y, z, **k: M @ T(cx + x, y, cz + z, **k); d = .10; pm = f'win{R.randrange(3)}' if lit else 'glass_dark'
+    X = lambda x, y, z, **k: M @ T(cx + x, y, cz + z, **k); d = .10; pm = f'win{R.choice(WINS[0])}' if lit else 'glass_dark'
     v, f, uv = quad(w, h); B.add(g, pm, v, f, uv, X(0, d + .035, 0))
     for s in (-1, 1): B.add(g, trim, *rbox(.075, .07, h, .012), M=X(s * (w / 2 - .037), d, 0)); B.add(g, trim, *rbox(w, .07, .075, .012), M=X(0, d, s * (h / 2 - .037)))
     B.add(g, trim, *rbox(.045, .05, h, .01), M=X(0, d, 0)); [B.add(g, trim, *rbox(w, .05, .035, .01), M=X(0, d, h * k)) for k in (-.17, .17)]
@@ -105,7 +110,7 @@ def house(B, g, M, w, floors, wm, trim, roof='slate', shop=None, lit=(), shutter
         holes.append((dx, 1.18, .98, 2.36))
     else: dx = door_side * (w / 2 - .85); sw = w - 2.2; sx = -door_side * .65; holes += [(dx, 1.2, 1.0, 2.4), (sx, 1.45, sw, 1.75)]
     wall(B, g, wm, M, w, H, holes)
-    for s in (-1, 1): B.add(g, wm, *grid(0, dep, 0, H, 5, 5), M=M @ T(s * w / 2, 0, 0) @ Matrix(((0, 0, 1, 0), (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 0, 1))))
+    for s in (-1, 1): V_, F_ = grid(0, dep, 0, H, 5, 5); B.add(g, wm, V_, F_ if s > 0 else [f[::-1] for f in F_], M=M @ T(s * w / 2, 0, 0) @ Matrix(((0, 0, 1, 0), (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 0, 1))))
     B.add(g, 'dwood', [(-w / 2, 1.2, 0), (w / 2, 1.2, 0), (w / 2, 1.2, H), (-w / 2, 1.2, H)], [(0, 1, 2, 3)], M=M) if shop else None
     for c, l in wins: window(B, g, M, *c, trim if trim != wm else 'trimw', l, shutters if c[1] > 3 else None, box=l and c[1] > 3 and seed % 2 == 0)
     # stone base, corner stones, floor band, cornice with blocks, gutter pipe

@@ -36,16 +36,18 @@ for g, o in O.items():
             if i: d[k] = imgname(i)
         i = walk(I['Emission Color']); e = I['Emission Strength'].default_value
         if i: d['emap'] = imgname(i); d['emit'] = e
-        elif e > 0 and max(I['Emission Color'].default_value[:3]) > 0 and m.name in ('lampglass', 'boothlight'): d['ecol'] = list(I['Emission Color'].default_value)[:3]; d['emit'] = e
+        elif e > 0 and max(I['Emission Color'].default_value[:3]) > 0 and m.name in ('lampglass', 'boothlight', 'lampsh'): d['ecol'] = list(I['Emission Color'].default_value)[:3]; d['emit'] = e
         meta['mats'][m.name] = d
     me = o.data; me.calc_loop_triangles(); nl = len(me.loops); T = np.empty(len(me.loop_triangles) * 3, np.int32); me.loop_triangles.foreach_get('loops', T); tm = np.empty(len(me.loop_triangles), np.int32); me.loop_triangles.foreach_get('material_index', tm)
     vi = np.empty(nl, np.int32); me.loops.foreach_get('vertex_index', vi); co = np.empty(len(me.vertices) * 3, np.float32); me.vertices.foreach_get('co', co); co = co.reshape(-1, 3)[vi]; no = np.empty(nl * 3, np.float32); me.corner_normals.foreach_get('vector', no); no = no.reshape(-1, 3)
     def uv(n): a = np.empty(nl * 2, np.float32); me.uv_layers[n].data.foreach_get('uv', a); return a.reshape(-1, 2)
     A = [co, no, uv('UVMap')]
     if g.startswith('lm:'): A.append(uv('LM'))
-    else: c = np.empty(len(me.vertices) * 4, np.float32); me.color_attributes['irr'].data.foreach_get('color', c); A.append(c.reshape(-1, 4)[vi, :3])
+    else:
+        for v in [x.name for x in me.color_attributes if x.name.startswith('irr')]: c = np.empty(len(me.vertices) * 4, np.float32); me.color_attributes[v].data.foreach_get('color', c); A.append(c.reshape(-1, 4)[vi, :3])
     K = np.round(np.hstack(A), 4); _, ix, inv = np.unique(K, axis=0, return_index=True, return_inverse=True); inv = inv.ravel()
     e = dict(loc=list(o.location), rot=o.rotation_euler.z, n=len(ix), pos=put(A[0][ix].astype('<f4')), nor=put(A[1][ix].astype('<f4')), uv=put(A[2][ix].astype('<f4')), parts=[]); e['uv1' if g.startswith('lm:') else 'irr'] = put(A[3][ix].astype('<f4'))
+    if len(A) > 4: e['irr_day'] = put(A[4][ix].astype('<f4'))
     for k in np.unique(tm): e['parts'].append([o.material_slots[int(k)].material.name, *put(inv[T.reshape(-1, 3)[tm == k].ravel()].astype('<u4'))])
     meta['groups'][g] = e
 open(f'{W}/set.bin', 'wb').write(blob); json.dump(meta, open(f'{W}/set.json', 'w')); print('export', len(blob) >> 20, 'MB', round(time.time() - t0), 's')

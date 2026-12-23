@@ -7,3 +7,8 @@ Roblox-style block figures (own design, no logos), real hair strands, living eye
 5. `node film_rt/speed.mjs <page> <shots> 864 1536 3` = real render time
 Measured: baked light looks as good as the Cycles picture; 3 workers at 864x1536 = 2.1 s per frame -> 107 s at 24 fps is about 1.5-2.5 h.
 Traps: every material with `onBeforeCompile` and numbers per figure needs its own `customProgramCacheKey` (else Ada gets Finn's hair cap over the face); block arms do not reach above the head, so nobody hangs from a rope with both hands: hook the umbrella and hold it with one hand beside the head.
+
+## Second set: fog1 (night/day, real fog)
+`export FILM3D_WORK=/home/user/fogwork FILM_SET=fog1` (folder with links to `ph` and `bv`), then `bake_light.py 1024 24` (about 19 min, two light maps per group: night and `_day`), `denoise_lm.py`, `export_set.py`, `char_sdf.py nora`, `char_sdf.py teddy`, `still.mjs film_rt/scene_fog1.html heroes,street,can,ladder,forgotten,name 1080 1920`.
+`makeStage({ dry: true, lamps, ground })`: no rain/river, volume fog in `S.fog` (front = where the wall of fog begins, thick, mist, all, clr = clearing around a person, box0/box1 = room without fog), `S.day(true)` = day light, figure shadows on the set, `S.U.uBlob` = soft contact shadow under feet, `actor.pale.value` = ghost look.
+Traps: walls seen from inside need normals to the inside or they get the light of the outside; rooms need many more samples (`SPP`).

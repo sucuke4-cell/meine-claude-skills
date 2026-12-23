@@ -22,10 +22,11 @@ def noise(p, s, seed=0): p = p * s + seed * 7.13; return (np.sin(p[..., 0] * 1.7
 def mirror(p): q = p.copy(); q[..., 0] = np.abs(q[..., 0]); return q
 
 # classic Roblox block figure: leg 1x1x2, torso 2x1x2, arm 1x1x2 units, round cylinder head on top; no nose, ears or fingers. U = one unit in metres.
-SPEC = dict(ada=dict(U=.236, hr=.70, hh=.66, scarf=True, seed=3), finn=dict(U=.182, hr=.78, hh=.72, scarf=False, seed=8), gil=dict(U=.285, hr=.70, hh=.66, scarf=False, seed=5))
+SPEC = dict(ada=dict(U=.236, hr=.70, hh=.66, scarf=True, seed=3), finn=dict(U=.182, hr=.78, hh=.72, scarf=False, seed=8), gil=dict(U=.285, hr=.70, hh=.66, scarf=False, seed=5),
+    nora=dict(U=.226, hr=.72, hh=.67, scarf=False, seed=4, bob=True, long=True, pj=True), teddy=dict(U=.168, hr=.82, hh=.76, scarf=False, seed=9, curl=True, pj=True, slip=True))
 
 def build(name):
-    s = SPEC[name]; U = s['U']; ada = name == 'ada'; R_, Hh = s['hr'] * U, s['hh'] * U; nz = 4.02 * U; Hc, Hr = A([0, -.02 * U, nz + .12 * U + Hh]), A([R_, R_, Hh]); hz = 1.52 * U; lx, ax_ = .51 * U, 1.56 * U
+    s = SPEC[name]; U = s['U']; ada = s.get('bob', name == 'ada'); pj, curl = s.get('pj'), s.get('curl'); R_, Hh = s['hr'] * U, s['hh'] * U; nz = 4.02 * U; Hc, Hr = A([0, -.02 * U, nz + .12 * U + Hh]), A([R_, R_, Hh]); hz = 1.52 * U; lx, ax_ = .51 * U, 1.56 * U
     sh, el, wr, hip, kn, an = (A(v) * U for v in ((1.52, 0, 3.66), (1.56, .02, 3.02), (1.56, 0, 2.42), (.51, 0, 1.92), (.51, 0, 1.06), (.51, .02, .34))); hd, hv, hu = A([0, 0, -1.]), A([0, -1., 0]), A([1., 0, 0]); hk = 1.; ex, ez, er = .4 * R_, Hc[2] - .03 * U, .188 * U * s['hr'] / .70
     ex = .40 * R_; W = lambda a, b, c: wr + (hv * a + hu * b + hd * c)
     def box(p, x, y, z, r):   # x/y/z = (from, to) in units, soft edges
@@ -39,7 +40,7 @@ def build(name):
     def hand(p): return box(mirror(p), (1.10, 2.02), (-.46, .46), (1.98, 2.52), .13)
     def wob(p, k=1.): return k * (.0030 * noise(p, 22, 1) + .0016 * noise(p, 47, 4))
     def coat0(p, off=0.):
-        z = p[:, 2] / U; fl = ss(2.5, 1.5, z); q = p.copy(); q[:, 0] /= 1 + .055 * fl; q[:, 1] /= 1 + .16 * fl; d = box(q, (-1.03, 1.03), (-.56, .56), (1.0, 4.04), .17); th = p[:, 0] * 46 / (U / .236); return d - fl * (np.cos(th + 1.2 * np.sin(p[:, 0] * 21)) * .0055 + np.cos(p[:, 1] * 60) * .003) + off
+        z = p[:, 2] / U; fl = ss(2.5, 1.5, z) * (.35 if pj else 1); q = p.copy(); q[:, 0] /= 1 + .055 * fl; q[:, 1] /= 1 + .16 * fl; d = box(q, (-1.03, 1.03), (-.56, .56), (1.0, 4.04), .17); th = p[:, 0] * 46 / (U / .236); return d - fl * (np.cos(th + 1.2 * np.sin(p[:, 0] * 21)) * .0055 + np.cos(p[:, 1] * 60) * .003) + off
     def coat(p):
         d = coat0(p) - wob(p); w = np.exp(-((p[:, 2] / U - 2.55) / .28) ** 2); d -= .0034 * w * np.sin(p[:, 2] * 105 + np.abs(p[:, 0]) * 34 + 3 * noise(p, 12)); q = mirror(p); d -= .0042 * np.exp(-(L(q - A([.95, -.3, 3.3]) * U) / (.42 * U)) ** 2) * np.sin((q @ A([.7, .1, .7])) * 125)   # pull folds at waist and armpit
         d = smax(d, -smax(coat0(p, .013), p[:, 2] - hz - .55 * U, .004), .004); d = smax(d, hz - p[:, 2], .006); fr = p[:, 1] < 0
@@ -51,6 +52,11 @@ def build(name):
     def hood(p):   # thick collar around the head and the hood hanging on the back (Ada hooks it with the umbrella)
         q = p - A([0, .02 * U, nz + .085 * U]); r = np.sqrt((q[:, 0] / 1.12) ** 2 + q[:, 1] ** 2); ring = np.sqrt((r - .60 * U) ** 2 + (q[:, 2] / 1.05) ** 2) - .135 * U - .03 * U * ss(-.3 * U, .4 * U, q[:, 1]); bag = box(p, (-.60, .60), (.44, .98), (3.18, 4.16), .22); bag = smax(bag, -box(p, (-.44, .44), (.60, .84), (3.75, 4.6), .10), .02)
         return smin(ring, bag, .10 * U) - .0036 * np.sin(p[:, 0] * 80 + p[:, 2] * 50) * ss(0, .08, p[:, 1]) - wob(p)
+    def collar(p):   # two soft collar tips around the neck
+        q = p - A([0, .0, nz + .035 * U]); r_ = np.sqrt((q[:, 0] / 1.04) ** 2 + q[:, 1] ** 2); a = np.arctan2(np.abs(q[:, 0]), -q[:, 1]); w = .16 + .13 * np.exp(-((a - .45) / .30) ** 2); t = q[:, 2] / U; R0 = (.52 - t * .55) * U; d = np.maximum(np.abs(r_ - R0) - .030 * U, np.abs(t + w / 2 - .06) * U - w / 2 * U); return smax(d, (.10 - a) * .5 * U, .01) - .008 * U
+    def pocket1(p): y = surf_y(coat0, .52 * U, 3.05 * U) / U; return np.minimum(box(p, (.30, .78), (y - .025, y + .05), (2.82, 3.25), .04), box(p, (.28, .80), (y - .040, y + .04), (3.19, 3.30), .025))
+    def slip(p):   # soft slippers
+        q = mirror(p); d = box(q, (.03, 1.0), (-.72, .52), (.03, .42), .19); return np.minimum(smax(d, -box(q, (.12, .90), (-.36, .40), (.30, .9), .08), .02), box(q, (.0, 1.03), (-.75, .54), (.0, .10), .045))
     def scarf(p):
         q = p - A([0, -.01 * U, nz + .11 * U]); a = np.arctan2(q[:, 0], -q[:, 1]); r = np.sqrt((q[:, 0] / 1.05) ** 2 + q[:, 1] ** 2); d = 9 + 0 * r
         for z0, R0, ph in ((-.045, .665, 0), (.055, .625, 2.)): d = smin(d, np.sqrt((r - R0 * U) ** 2 + ((q[:, 2] - z0 * U - .010 * np.sin(a + ph)) / 1.2) ** 2) - .112 * U - .0024 * np.sin(a * 11 + ph + q[:, 2] * 60), .006)
@@ -60,6 +66,8 @@ def build(name):
         q = mirror(p); d = smin(box(q, (.0, 1.02), (-.50, .52), (.03, .84), .13), box(q, (.0, 1.02), (-.74, .52), (.03, .40), .17), .07 * U); d = smax(d, -box(q, (.07, .95), (-.44, .46), (.72, 1.2), .08), .004); so = box(q, (-.015, 1.035), (-.775, .545), (.0, .115), .05); rim = np.maximum(box(q, (-.02, 1.04), (-.53, .55), (.70, .845), .06), -box(q, (.07, .95), (-.44, .46), (.60, 1.2), .08)); return smin(np.minimum(d, so), rim, .003)
     K = U / .236; b_ = lambda x, y, z: [tuple(v * U for v in x), tuple(v * U for v in y), tuple(v * U for v in z)]
     parts = [('skin', head, [(-R_ - .02, R_ + .02), (-R_ - .03, R_ + .02), (nz - .25 * U, Hc[2] + Hh + .02)], .0056 * K), ('skin', hand, b_((-2.2, 2.2), (-.6, .6), (1.85, 2.65)), .0066 * K), ('coat', coat, b_((-1.3, 1.3), (-.8, .8), (1.4, 4.2)), .0066 * K), ('coat', sleeve, b_((-2.25, 2.25), (-.7, .7), (2.15, 4.2)), .0066 * K), ('coat', pockets, b_((-1, 1), (-.85, -.4), (1.7, 2.45)), .0050 * K), ('coat', hood, b_((-1.05, 1.05), (-1.0, 1.15), (3.05, 4.45)), .0064 * K), ('pants', pants, b_((-1.15, 1.15), (-.65, .65), (.3, 2.45)), .0085 * K), ('boots', boots, b_((-1.2, 1.2), (-.95, .7), (-.1, 1.05)), .0062 * K)]
+    if pj: parts = [q for q in parts if q[1] not in (hood, pockets)]; parts += [('coat', collar, b_((-.95, .95), (-.95, .95), (3.6, 4.35)), .0050 * K), ('coat', pocket1, b_((.2, .9), (-.85, -.4), (2.7, 3.4)), .0042 * K)]
+    if s.get('slip'): parts = [q for q in parts if q[1] is not boots]; parts.append(('boots', slip, b_((-1.2, 1.2), (-.95, .7), (-.1, .65)), .0056 * K))
     if s['scarf']: parts.append(('scarf', scarf, b_((-1.0, 1.0), (-1.0, .95), (2.95, 4.5)), .0052))
     fs = [f for _, f, _, _ in parts]
     # ---------------- bones
@@ -73,12 +81,12 @@ def build(name):
         n = len(v); w = np.zeros((n, len(J))); S_ = np.where(v[:, 0] >= 0, 1, -1); q = mirror(v)
         def side(b, val): w[S_ > 0, ix[b + 'L']] += val[S_ > 0]; w[S_ < 0, ix[b + 'R']] += val[S_ < 0]
         if f is head: k = ss(nz - .0, nz + .02, v[:, 2]); w[:, ix['head']] = k; w[:, ix['neck']] = 1 - k; return w
-        if f is hood: w[:, ix['chest']] = 1; return w
+        if f is hood or f is collar: w[:, ix['chest']] = 1; return w
         if f is scarf: k = ss(nz - .03, nz + .04, v[:, 2]) * .35; w[:, ix['neck']] = k; w[:, ix['chest']] = 1 - k; return w
         if f is hand: side('wr', np.ones(n)); return w
         if f is sleeve: e1 = ss(el[2] + .16 * U, el[2] - .16 * U, v[:, 2]); side('sh', 1 - e1); side('el', e1); return w
         def leg(val): kz = ss(kn[2] + .20 * U, kn[2] - .20 * U, v[:, 2]); az = 0 * kz; side('hip', val * (1 - kz)); side('kn', val * kz * (1 - az)); side('an', val * kz * az)
-        if f is boots: az = ss(an[2] + .30 * U, an[2] - .02 * U, v[:, 2]); side('an', az); side('kn', 1 - az); return w
+        if f is boots or f is slip: az = ss(an[2] + .30 * U, an[2] - .02 * U, v[:, 2]); side('an', az); side('kn', 1 - az); return w
         if f is pants: up = ss(hip[2] - .10 * U, hip[2] + .16 * U, v[:, 2]); leg(1 - up); w[:, ix['hips']] += up; return w
         b = np.ones(n); z = v[:, 2]; k1, k2 = ss(pos['spine'][2] - .06, pos['spine'][2] + .05, z), ss(pos['chest'][2] - .06, pos['chest'][2] + .05, z)
         sk = ss(hip[2] + .02, hz, z) * .50; lo = b * (1 - k1); w[:, ix['chest']] += b * k2; w[:, ix['spine']] += b * (k1 - k2 * k1 if False else np.maximum(k1 - k2, 0)); lf = np.maximum(b * (1 - np.maximum(k1, k2)), 0)
@@ -96,7 +104,7 @@ def build(name):
         w = weights(v, mat, f); o4 = np.argsort(-w, 1)[:, :4]; w4 = np.take_along_axis(w, o4, 1); w4 /= w4.sum(1, keepdims=True) + 1e-9
         m = M.setdefault(mat, dict(v=[], n=[], t=[], ao=[], j=[], w=[], c=0)); m['v'].append(v); m['n'].append(n); m['t'].append(t + m['c']); m['ao'].append(ao); m['j'].append(o4); m['w'].append(w4); m['c'] += len(v); print(mat, f.__name__, len(v), len(t), flush=True)
     # ---------------- hair: guide field + clumps
-    rng = np.random.default_rng(3 if ada else 8); N0 = 15000 if ada else 11000; u = rng.normal(size=(N0 * 4, 3)); u /= L(u)[:, None]; r = Hc + u * Hr * 1.3
+    rng = np.random.default_rng(s['seed']); N0 = 15000 if ada else 11000; u = rng.normal(size=(N0 * 4, 3)); u /= L(u)[:, None]; r = Hc + u * Hr * 1.3
     for _ in range(22): r = r - u * head0(r)[:, None] * .8
     x, y, z = (r - Hc).T; sc = R_ / .176; hl = (.066 if ada else .060) * sc; r = r[(z > -.10 * sc) | (y > .02 * sc)]; x, y, z = (r - Hc).T                                                        # hairline height above the head centre at the front
     front = hl + .006 * np.cos(x * 30); keep = np.where(y < -.02, z > front - .55 * np.clip(y + .02, -.2, 0) * 0 + np.where(np.abs(x) > .125, -.055, 0), z > np.where(y > .055, -.115, np.interp(y, [-.02, .02, .055], [-.02, .045, -.02]))); r = r[keep][:N0]; n0 = len(r); un = (r - Hc) / Hr; un /= L(un)[:, None]
@@ -112,13 +120,14 @@ def build(name):
             else:
                 tw = np.stack([-(q[:, 1] - .045), q[:, 0] + .05, 0 * p[:, 0]], 1); tw /= L(tw)[:, None] + 1e-9; rad = q - part; rad[:, 2] = 0; rad /= L(rad)[:, None] + 1e-9
                 g = rad * 1.0 + tw * .55 + nrm * (.95 - 1.15 * k); g[:, 2] -= .25 + .75 * k; fr = ss(-.04, -.12, q[:, 1]); g[:, 0] += fr * .55; g[:, 2] += fr * .25; g += crng[key] * .46 + jit * .08
+                if curl: ph_ = k * 9.5 + key * 2.4; e1 = np.cross(nrm, A([0, 0, 1.])); e1 /= L(e1)[:, None] + 1e-9; e2 = np.cross(nrm, e1); g += 1.15 * (np.cos(ph_)[:, None] * e1 + np.sin(ph_)[:, None] * e2) + nrm * .35
             tn = g / (L(g)[:, None] + 1e-9); p = p + tn * (ln / seg)[:, None]; dd = head0(p) - (.007 + (.013 if ada else .013) * np.sin(math.pi * min(1, k + .15))); push = np.minimum(dd, 0); nn = (p - Hc) / Hr ** 2; nn /= L(nn)[:, None]; p = p - nn * push[:, None]
             if ada: k2 = ss(ez + .062, ez + .030, p[:, 2]) * (p[:, 1] < -.045); lim = R_ * 1.0; sx = np.where(p[:, 0] >= 0, 1, -1); p[:, 0] = np.where(np.abs(p[:, 0]) < lim, p[:, 0] + (sx * lim - p[:, 0]) * k2 * (np.abs(p[:, 0]) > .085), p[:, 0])
             P.append(p.copy())
         return np.stack(P, 1)
     seg = 13 if ada else 10; q0 = r - Hc
-    if ada: zend = np.where((q0[:, 1] < -.03) & (np.abs(q0[:, 0]) < .115), ez + .066 - .016 * np.abs(q0[:, 0] - .02) / .1, nz + .078); ln = np.maximum(r[:, 2] - zend, .05) * 1.10 + .012 + .03 * (q0[:, 1] > -.03)
-    else: ln = np.where(q0[:, 1] < -.06, .058, np.where(q0[:, 2] < .02, .045, .090)) + 0.
+    if ada: zend = np.where((q0[:, 1] < -.03) & (np.abs(q0[:, 0]) < .115), ez + .066 - .016 * np.abs(q0[:, 0] - .02) / .1, nz + .078); zend = np.where((q0[:, 1] > .02) & (np.abs(q0[:, 0]) < .62 * U), nz - .95 * U + .03 * np.cos(q0[:, 0] * 40), zend) if s.get('long') else zend; ln = np.maximum(r[:, 2] - zend, .05) * 1.10 + .012 + .03 * (q0[:, 1] > -.03)
+    else: ln = np.where(q0[:, 1] < -.06, .058, np.where(q0[:, 2] < .02, .045, .090)) * (1.25 if curl else 1.)
     clump_l = rng.uniform(.90, 1.06, nc) if ada else rng.uniform(.75, 1.25, nc); G = grow(cen, np.arange(nc), np.zeros((nc, 3)), seg, np.array([ln[ci == i].mean() if (ci == i).any() else .08 for i in range(nc)]) * clump_l); H = grow(r, ci, rng.normal(size=(n0, 3)), seg, ln * clump_l[ci] * rng.uniform(.9, 1.03, n0)); k = np.linspace(0, 1, seg + 1)[None, :, None]; H = H * (1 - .72 * k ** .8) + (G[ci] + (r - cen[ci])[:, None] * (.55 * (1 - .75 * k))) * (.72 * k ** .8)
     for _ in range(3): H[:, 1:-1] = .5 * H[:, 1:-1] + .25 * (H[:, :-2] + H[:, 2:])   # no kinks
     for i in range(1, seg + 1): dd = np.minimum(head0(H[:, i]) - .005, 0); nn = (H[:, i] - Hc) / Hr ** 2; nn /= L(nn)[:, None]; H[:, i] -= nn * dd[:, None]
