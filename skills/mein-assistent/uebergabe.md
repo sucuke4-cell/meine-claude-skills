@@ -1,3 +1,7 @@
+# AKTUELL (2026-12-23, spät): Üben für den Action-Film ohne Worte
+- Fünf Übungen fertig: drill_combo, drill_power, drill_prop, drill_staff, drill_calm (alle 0 Fuß-Rutscher). Neu: `film_rt/anime_look.js` (gezeichnetes Gesicht, Haare, Kleidung), `fight_moves.js`, `shared/action_sfx.py`.
+- Nächster Schritt: Nutzer sagt, ob weiter geübt wird oder welche Idee (Torte, Drachen, Teddy) ein Film wird. Vor dem Film Humor fragen und Vorschau-Bilder zeigen.
+
 # AKTUELL (2026-12-23, nachts, neu): Action-Filme ohne Worte
 - Drei Vorbilder ausgemessen, Skill `wordless-action-film` + `film_rt/action_kit.js` + `shared/action_check.py`, eigene Übung `episodes/practice1` (7 s, Füße geprüft).
 - Nächster Schritt: Nutzer wählt eine der drei Ideen (Vault „Videos/Action-Film ohne Worte“). Dann Humor fragen, Ablauf mit Sekunden, 6-8 Vorschau-Bilder, OK abwarten.

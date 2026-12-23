@@ -5,6 +5,11 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-23 – Erst üben, dann Video**
+- Nutzer: „nein mach noch kein video sondern geh es so viele male wie viel du kannsgt durch damit du den skill immer wieder neu perfektionieren kannst“.
+- Folge: kurze Übungen (`video-studio/episodes/drill_*`), jede Runde Vergleich mit den Vorbildern, Lehre in den Skill. Kein Story-Video, bis er es will.
+- ChatGPT-Paket „Film-Atelier“: nur die Methode übernommen (`wordless-action-film/references/film-method.md`), nicht die nachgebauten Szenen fremder Filme.
+
 **2026-12-23 – Neue Video-Art: Action-Kurzfilm ohne Worte, mit eigenen Ideen**
 - Nutzer: „ich will genausowas posten auf meine kanelen mit eigene ideen“ (drei Vorbilder: One Bowl, Last Stop, The Hedge Knight).
 - Folge: Skill `wordless-action-film`. Nur Technik übernehmen, nie Figuren, Orte, Geschichte oder Namen.

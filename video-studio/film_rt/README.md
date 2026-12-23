@@ -15,3 +15,6 @@ Traps: walls seen from inside need normals to the inside or they get the light o
 
 ## Fights without words: `action_kit.js` (2026-12-23, example `episodes/practice1`)
 Slow-motion clock, body tracks with nailed feet, comic impact frames from the real figures, bursts, smoke, camera shake. How to use it: skill `wordless-action-film`. Figures `juno` and `brakk` (`char_sdf.py`), stage = the fog1 night street. `foot_check.mjs` works when `film.js` returns the feet while `window.DRY` is set.
+
+## Drawn look and fight poses (2026-12-23)
+`anime_look.js` = drawn face, hair locks, stitched clothes, ink edge on top of the `actor.js` figures. `fight_moves.js` = fight poses as words. `action_kit.js` got flames, ink stars, after images, flying cloth, glowing eyes, broken pieces that stay and breathing. Examples: `episodes/drill_*`. Rules: skill `wordless-action-film`.
