@@ -1,0 +1,271 @@
+{
+ "scenes": [
+  {
+   "id": "hook",
+   "start": 0.0,
+   "end": 7.0
+  },
+  {
+   "id": "cans",
+   "start": 7.0,
+   "end": 15.6
+  },
+  {
+   "id": "take",
+   "start": 15.6,
+   "end": 21.6
+  },
+  {
+   "id": "ladder",
+   "start": 21.6,
+   "end": 25.2
+  },
+  {
+   "id": "street",
+   "start": 25.2,
+   "end": 33.6
+  },
+  {
+   "id": "name",
+   "start": 33.6,
+   "end": 43.6
+  }
+ ],
+ "vo": {
+  "hook": {
+   "file": "audio/hook.wav",
+   "start": 0.9,
+   "dur": 2.007,
+   "spk": "N",
+   "scene": "hook",
+   "text": "Every night, the fog takes one house."
+  },
+  "morning": {
+   "file": "audio/morning.wav",
+   "start": 3.357,
+   "dur": 2.595,
+   "spk": "N",
+   "scene": "hook",
+   "text": "And by morning, nobody remembers who lived there."
+  },
+  "gn1": {
+   "file": "audio/gn1.wav",
+   "start": 8.5,
+   "dur": 1.056,
+   "spk": "F",
+   "scene": "cans",
+   "text": "Goodnight, Nora!"
+  },
+  "gn2": {
+   "file": "audio/gn2.wav",
+   "start": 10.006,
+   "dur": 0.951,
+   "spk": "A",
+   "scene": "cans",
+   "text": "Goodnight, Teddy."
+  },
+  "bear": {
+   "file": "audio/bear.wav",
+   "start": 11.457,
+   "dur": 1.23,
+   "spk": "F",
+   "scene": "cans",
+   "text": "Me or the bear?"
+  },
+  "both": {
+   "file": "audio/both.wav",
+   "start": 13.237,
+   "dur": 0.855,
+   "spk": "A",
+   "scene": "cans",
+   "text": "Both Teddys."
+  },
+  "never": {
+   "file": "audio/never.wav",
+   "start": 27.5,
+   "dur": 1.177,
+   "spk": "N",
+   "scene": "street",
+   "text": "They were never gone."
+  },
+  "forgot": {
+   "file": "audio/forgot.wav",
+   "start": 29.177,
+   "dur": 1.614,
+   "spk": "N",
+   "scene": "street",
+   "text": "They were only... forgotten."
+  },
+  "came": {
+   "file": "audio/came.wav",
+   "start": 34.6,
+   "dur": 0.816,
+   "spk": "F",
+   "scene": "name",
+   "text": "You came!"
+  },
+  "who": {
+   "file": "audio/who.wav",
+   "start": 36.116,
+   "dur": 1.506,
+   "spk": "A",
+   "scene": "name",
+   "text": "I'm sorry... who are you?"
+  },
+  "say": {
+   "file": "audio/say.wav",
+   "start": 38.823,
+   "dur": 2.002,
+   "spk": "F",
+   "scene": "name",
+   "text": "Say my name. Then I can go home."
+  }
+ },
+ "captions": [
+  {
+   "text": "Every night,",
+   "start": 0.9,
+   "end": 1.6,
+   "spk": "N"
+  },
+  {
+   "text": "the fog takes",
+   "start": 1.6,
+   "end": 2.22,
+   "spk": "N"
+  },
+  {
+   "text": "one house.",
+   "start": 2.22,
+   "end": 3.057,
+   "spk": "N"
+  },
+  {
+   "text": "And by morning,",
+   "start": 3.357,
+   "end": 4.237,
+   "spk": "N"
+  },
+  {
+   "text": "nobody remembers",
+   "start": 4.237,
+   "end": 4.997,
+   "spk": "N"
+  },
+  {
+   "text": "who lived there.",
+   "start": 4.997,
+   "end": 6.102,
+   "spk": "N"
+  },
+  {
+   "text": "Goodnight,",
+   "start": 8.5,
+   "end": 9.02,
+   "spk": "F"
+  },
+  {
+   "text": "Nora!",
+   "start": 9.02,
+   "end": 9.706000000000001,
+   "spk": "F"
+  },
+  {
+   "text": "Goodnight,",
+   "start": 10.006,
+   "end": 10.466,
+   "spk": "A"
+  },
+  {
+   "text": "Teddy.",
+   "start": 10.466,
+   "end": 11.107000000000001,
+   "spk": "A"
+  },
+  {
+   "text": "Me or the",
+   "start": 11.457,
+   "end": 12.197,
+   "spk": "F"
+  },
+  {
+   "text": "bear?",
+   "start": 12.197,
+   "end": 12.837000000000002,
+   "spk": "F"
+  },
+  {
+   "text": "Both Teddys.",
+   "start": 13.237,
+   "end": 14.242,
+   "spk": "A"
+  },
+  {
+   "text": "They were never",
+   "start": 27.5,
+   "end": 28.08,
+   "spk": "N"
+  },
+  {
+   "text": "gone.",
+   "start": 28.08,
+   "end": 28.826999999999998,
+   "spk": "N"
+  },
+  {
+   "text": "They were",
+   "start": 29.177,
+   "end": 29.763909090909088,
+   "spk": "N"
+  },
+  {
+   "text": "only...",
+   "start": 29.763909090909088,
+   "end": 30.204090909090908,
+   "spk": "N"
+  },
+  {
+   "text": "forgotten.",
+   "start": 30.204090909090908,
+   "end": 30.941,
+   "spk": "N"
+  },
+  {
+   "text": "You came!",
+   "start": 34.6,
+   "end": 35.566,
+   "spk": "F"
+  },
+  {
+   "text": "I'm sorry...",
+   "start": 36.116,
+   "end": 36.956,
+   "spk": "A"
+  },
+  {
+   "text": "who are you?",
+   "start": 36.956,
+   "end": 37.772,
+   "spk": "A"
+  },
+  {
+   "text": "Say my name.",
+   "start": 38.823,
+   "end": 39.723,
+   "spk": "F"
+  },
+  {
+   "text": "Then I can",
+   "start": 39.723,
+   "end": 40.143,
+   "spk": "F"
+  },
+  {
+   "text": "go home.",
+   "start": 40.143,
+   "end": 41.125,
+   "spk": "F"
+  }
+ ],
+ "duration": 43.6
+}

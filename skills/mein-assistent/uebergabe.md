@@ -1,7 +1,9 @@
 # AKTUELL (2026-12-23): neue Roblox-Story fog1
-- Plan: video-studio/episodes/fog1/STORY.json (Nora 11, Teddy 6, Tallow Hill). Schritt 1 (Story) OK, Schritt 2 (6 Vorschau-Bilder, episodes/fog1/preview) an den Nutzer geschickt, wartet auf OK. Danach Schritt 3: kurze Vorschau mit Stimmen, Musik, Geräuschen.
+- Plan: video-studio/episodes/fog1/STORY.json (Nora 11, Teddy 6, Tallow Hill). Schritt 1 (Story) OK, Schritt 2 (6 Vorschau-Bilder, episodes/fog1/preview) an den Nutzer geschickt, OK bekommen. Schritt 3 (kurze Vorschau, 44 s: Haken, Dosentelefon, Baumhaus im Nebel, Leiter, vergessene Straße, 'Say my name') gebaut: make_vo.py, gen_sfx.sh, make_audio.py, film.js. Wartet auf OK. Danach Schritt 4: ganzer Film (Szenen in film.js/make_vo.py/make_audio.py ergänzen), Cover, Titel, Texte.
+- Neu bauen (in video-studio): make_vo.py ../../voices -> shared/visemes.py -> shared/caption_align.py -> film_rt/caps_group.py -> gen_sfx.sh -> make_audio.py -> film_rt/foot_check.mjs -> film_rt/render_film.mjs episodes/fog1 24 864 1536 3 (1.3-1.6 s pro Bild), Endschnitt wie phone1.
+- Figur `nora_home` = Nora mit Hausschuhen (char_sdf.py nora_home), room() schaltet um. Augen ganz zu: face mit lid 0 UND low 1.
 - Technik: film_rt/set_fog1.py (Set + Licht Nacht/Tag), props_fog1.js (Bär, Dosen, roter Faden), scene_fog1.html (Bilder), stage.js mit `dry: true` = echter Nebel (S.fog). Backen ca. 19 Min. (README). Die Schnur ist ROT, damit man sie überall sieht.
-- Noch offen für den Film: Mom + Postbote bauen, Hausschuhe für Nora im Zimmer (sie trägt Gummistiefel), Schulheft, Namen an den Türen, leeres Grundstück ('vc:lot') bei Tag prüfen.
+- Noch offen für den Film: Mom + Postbote bauen, Schulheft, Namen an den Türen, leeres Grundstück ('vc:lot') bei Tag prüfen.
 - phone1 (unten) ist fertig und kam gut an.
 
 # AKTUELL (2026-12-22): Roblox-Story phone1
