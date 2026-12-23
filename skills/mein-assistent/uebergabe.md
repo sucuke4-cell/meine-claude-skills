@@ -1,3 +1,6 @@
+# AKTUELL (2026-12-23): neue Roblox-Story fog1
+- Plan: video-studio/episodes/fog1/STORY.json (Nora 11, Teddy 6, Tallow Hill). Story geschrieben, wartet auf OK. Danach Vorschau-Bilder. phone1 (unten) ist fertig und kam gut an.
+
 # AKTUELL (2026-12-22): Roblox-Story phone1
 - Plan: video-studio/episodes/phone1/STORY.json (Ada 12, Finn 7, Stadt Harrow Bend). Baukasten: video-studio/film_rt (README lesen).
 - Alle 4 Schritte FERTIG (2026-12-23): Video 1:48 (24 fps, 1080x1920), Cover, Titel und Texte an den Nutzer geschickt. Texte: episodes/phone1/beschreibung.md. Warten auf sein Feedback.

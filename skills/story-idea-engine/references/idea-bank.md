@@ -143,3 +143,8 @@ Mix the order for variety (funny → scary → emotional), never two very simila
 ## Planned (2026-12-22)
 [CHOSEN BY THE USER, plan ready] Never Open The Door To A Voice You Know: it can only repeat what it has heard (voice1)
 [PARKED, plan ready] Every Night, The Sea Leaves: eleven minutes of empty ocean, the lost father rings the bell (tide1)
+
+## Added 2026-12-23
+[CHOSEN BY THE USER, story written] Every Night, The Fog Takes One House (fog1)
+[OPEN] The Last Bus Stops At Your Happiest Day: miss the ride back and you stay; the old man next to him is his grandpa, whose happiest day was this very bus ride
+[OPEN] The Sun Only Rises If Someone Rings The Bell: the bell is cracked, so the whole town makes noise together

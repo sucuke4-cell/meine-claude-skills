@@ -1,0 +1,204 @@
+{
+ "genre": [
+  "wonder",
+  "heart"
+ ],
+ "humor": "none",
+ "title": "Every Night, The Fog Takes One House",
+ "rule": "Every night the fog takes one house, and by morning everybody has forgotten who lived there; only someone who says their name can bring them back.",
+ "feeling": "fear of forgetting someone you love, then relief",
+ "stakes": "When the morning comes, the fog leaves and takes the forgotten houses with it for good.",
+ "premise": "In Tallow Hill the fog takes one house every night and nobody remembers who lived there. Nora must find the name of the little brother she has forgotten before the morning takes him for good.",
+ "retell": "Every night the fog takes a house and everyone forgets the people in it. It takes Nora's little brother, and she follows a string into the fog to find him, but she can only bring him back by saying his name. His name was in her arms all the time: her teddy bear, because he is called Teddy.",
+ "hero": {
+  "name": "Nora",
+  "want": "find out who is on the other end of the string and bring him home",
+  "wound": "she slept while the string pulled in her hand"
+ },
+ "bond": "Every night through the tin cans: Goodnight, Nora. - Goodnight, Teddy. - Me or the bear?",
+ "names": [
+  "Nora",
+  "Teddy"
+ ],
+ "rule_shown": 1,
+ "twist": "The viewer knows his name all along, Nora does not: she carries it in her arms, the teddy bear.",
+ "plants": [
+  {
+   "what": "Teddy and the bear have the same name (Me or the bear?)",
+   "beat": 2,
+   "payoff_beat": 8,
+   "clue": true
+  },
+  {
+   "what": "the string with two tin cans",
+   "beat": 2,
+   "payoff_beat": 6,
+   "clue": true
+  },
+  {
+   "what": "the name on the letter fades: no name, no house",
+   "beat": 1,
+   "payoff_beat": 10,
+   "clue": true
+  }
+ ],
+ "beats": [
+  {
+   "t": 0,
+   "dur": 7,
+   "act": 1,
+   "role": "hook",
+   "link": "hook",
+   "tension": 6,
+   "voice_s": 4.2,
+   "silent_s": 1.0,
+   "what": "Night, a small street on a hill, warm windows. A wall of white fog rolls up and swallows the last house; its lights go out inside the white. N: Every night, the fog takes one house. And by morning... nobody remembers who lived there.",
+   "question": "What happens to the people in the house?",
+   "answered_in": 7
+  },
+  {
+   "t": 7,
+   "dur": 9,
+   "act": 1,
+   "role": "cost",
+   "link": "therefore",
+   "tension": 5,
+   "voice_s": 4.5,
+   "silent_s": 1.6,
+   "what": "Morning. An empty gap between two houses, only the garden gate still stands. The postman holds a letter, looks at the gap, looks at the letter: the name on it fades away. Postman: Huh. Must be a mistake. He throws it in his bag and whistles on. N: No name. No house.",
+   "question": "Whose house is next?",
+   "answered_in": 3
+  },
+  {
+   "t": 16,
+   "dur": 13,
+   "act": 1,
+   "role": "bond",
+   "link": "but",
+   "tension": 3,
+   "voice_s": 7.5,
+   "silent_s": 1.6,
+   "what": "Evening. Nora (11) and Teddy (6) in their room with two beds. He climbs out to his treehouse in the garden, his teddy bear stays on his bed: he guards your side. A string with two tin cans runs from her window to the treehouse. Teddy: Goodnight, Nora! Nora: Goodnight, Teddy. Teddy: Me or the bear? Nora: Both Teddys. His lantern goes out. She falls asleep with the can in her hand.",
+   "question": "Is he safe out there?",
+   "answered_in": 3
+  },
+  {
+   "t": 29,
+   "dur": 8,
+   "act": 2,
+   "role": "inciting",
+   "link": "but",
+   "tension": 8,
+   "voice_s": 0.6,
+   "silent_s": 4.0,
+   "what": "Fog creeps through the garden without a sound and closes around the treehouse. The string in her sleeping hand pulls tight. Once. Twice. Nora sleeps on. White.",
+   "question": "Will Nora remember him?",
+   "answered_in": 4
+  },
+  {
+   "t": 37,
+   "dur": 12,
+   "act": 2,
+   "role": "escalation",
+   "link": "therefore",
+   "tension": 6,
+   "voice_s": 4.5,
+   "silent_s": 2.4,
+   "what": "Morning. Nora wakes up and smiles, nothing is wrong. Mom sets the table for two. Nora looks at the second bed: Mom? Why do I have two beds? Mom: You always had two. In the garden a ladder leans on the bare tree and leads to nothing. The string still runs from her window straight into the fog on the hill.",
+   "question": "Where does the string go?",
+   "answered_in": 6,
+   "also": [
+    "valley"
+   ]
+  },
+  {
+   "t": 49,
+   "dur": 8,
+   "act": 2,
+   "role": "escalation",
+   "link": "therefore",
+   "tension": 8,
+   "voice_s": 2.2,
+   "silent_s": 2.6,
+   "what": "Night. She puts the tin can to her ear for fun. Breathing. Then a small voice, far away: Goodnight, Nora. She drops the can. She looks at the bear on the empty bed, takes it, takes the string in her other hand and climbs out of the window.",
+   "question": "Who is on the other end?",
+   "answered_in": 7,
+   "also": [
+    "choice"
+   ]
+  },
+  {
+   "t": 57,
+   "dur": 10,
+   "act": 2,
+   "role": "wonder",
+   "link": "therefore",
+   "tension": 5,
+   "voice_s": 2.6,
+   "silent_s": 4.5,
+   "what": "She walks into the fog, hand over hand along the string. The white opens: a whole silent street of all the houses the town has forgotten, every window lit, families standing quietly behind the glass. N: They were never gone. They were only... forgotten.",
+   "question": "How can they get out?",
+   "answered_in": 8
+  },
+  {
+   "t": 67,
+   "dur": 10,
+   "act": 2,
+   "role": "low",
+   "link": "but",
+   "tension": 8,
+   "voice_s": 5.0,
+   "silent_s": 2.0,
+   "what": "The string ends at the treehouse. A small boy, pale as fog, holds the other can. Boy: You came! She kneels: I'm sorry... who are you? His face falls. Boy: Say my name. Then I can go home. Behind her the sky turns grey: morning is coming, the fog starts to leave, and the first houses fade with it.",
+   "question": "Can she find his name in time?",
+   "answered_in": 9,
+   "also": [
+    "clock"
+   ]
+  },
+  {
+   "t": 77,
+   "dur": 12,
+   "act": 3,
+   "role": "climax",
+   "link": "therefore",
+   "tension": 10,
+   "voice_s": 6.0,
+   "silent_s": 3.5,
+   "what": "Nora: Ben? Max? Leo? With each wrong name one lamp goes out and he gets paler. She can hardly see him. She hugs the bear tight and cries. Nora: I only have this stupid teddy... Silence. She looks at the bear. She looks at the boy. Boy, very quietly: Me or the bear? Nora: ...Teddy. Colour runs back into him like a light switched on.",
+   "question": "What about all the other houses?",
+   "answered_in": 10,
+   "also": [
+    "twist"
+   ]
+  },
+  {
+   "t": 89,
+   "dur": 12,
+   "act": 3,
+   "role": "climax",
+   "link": "but",
+   "tension": 9,
+   "voice_s": 5.5,
+   "silent_s": 3.0,
+   "what": "The fog closes in behind them. Teddy holds up his school book: I wrote them all down. So nobody gets lost. He reads into the tin can: Mrs. Abel. The Rossi twins. Old Mr. Finch! With each name a house bursts out of the fog, solid and bright, one after the other, down the whole hill. The sun comes up.",
+   "question": "Will the fog come back?",
+   "answered_in": 11,
+   "also": [
+    "wonder"
+   ]
+  },
+  {
+   "t": 101,
+   "dur": 10,
+   "act": 3,
+   "role": "ending",
+   "link": "therefore",
+   "tension": 4,
+   "voice_s": 5.8,
+   "silent_s": 2.4,
+   "what": "Next evening. The fog rolls up the street again, and stops. On every door shines a big painted name. In the room two beds, two children, one bear. Teddy: Goodnight, Nora. Nora: Goodnight, Teddy. Both of you. N: Whose name would you never forget?"
+  }
+ ],
+ "ending_image": "A wall of fog stands still in front of a street full of glowing painted names; behind one window two beds, two children and one bear."
+}
