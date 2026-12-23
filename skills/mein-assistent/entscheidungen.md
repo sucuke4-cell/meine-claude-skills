@@ -5,6 +5,10 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-23 – Karten-Skill `map-atelier` von ChatGPT angenommen, immer zusammen mit `bild-zu-3d`**
+- Nutzer: Jede Area soll sich wie eine eigene Welt anfühlen, Bossbereiche beeindrucken, Handy zuerst, echte Bilder von oben und aus Spielersicht. Gilt auch für künftige Spiele.
+- Folge/Regel: Wahrzeichen und Boss-Tore als eigene 3D-Modelle bauen, Rain Catcher behält die gerade Strecke, erst Vorschau, dann OK. · offen: nein
+
 **2026-12-23 – Eigener Skill `vfx-meister`, der mit jeder Runde besser wird**
 - Nutzer: „mach direkt auch daraus ein skill den ich habe vor es mehr und mehr zu verbessern bis du es richtig gut kannst“.
 - Folge/Regel: Jede neue VFX-Datei und jedes Feedback kommt ins Lernbuch UND in Bausteine/Bilder. Bei „VFX üben“ den obersten offenen Punkt nehmen, vorher/nachher zeigen. Offen: ja (Bilder hochladen, Studio-Vergleich).
