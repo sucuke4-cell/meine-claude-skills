@@ -1,6 +1,6 @@
 import bpy, sys, os
 H = os.path.dirname(os.path.abspath(__file__)); OUT = sys.argv[-1]
-IDS = dict(lava="ember_wing", lotus="lotus_light", deep="deep_sea", time="clockwork", wood="forest_spirit", drencher="drencher_brolly", wreck="wreck_brolly", rime="rime_brolly", moor="moor_brolly", glacier="glacier_brolly")
+IDS = dict(gulp="lantern_brolly", lava="ember_wing", lotus="lotus_light", deep="deep_sea", time="clockwork", wood="forest_spirit", drencher="drencher_brolly", wreck="wreck_brolly", rime="rime_brolly", moor="moor_brolly", glacier="glacier_brolly")
 bpy.ops.wm.read_factory_settings(use_empty=True)
 for i, (n, uid) in enumerate(IDS.items()):
     bpy.ops.import_scene.gltf(filepath=f"{H}/game/{n}.glb"); o = [x for x in bpy.context.selected_objects if x.type == "MESH"][0]; o.name = uid; o.data.name = uid

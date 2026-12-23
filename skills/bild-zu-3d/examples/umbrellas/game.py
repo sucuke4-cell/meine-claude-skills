@@ -1,12 +1,12 @@
 # blender -b -P game.py -- <which> <outdir>   -> one light mesh (GLB), colour picture, glow picture, facts (json)
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); os.environ["LITE"] = "1"
 import numpy as np
-A = sys.argv[sys.argv.index("--")+1:]; WHICH, OUT = A[:2]; KEEP = (WHICH, OUT); HERE = os.path.dirname(os.path.abspath(__file__)); BUDGET = 7500; TEX = 1024
+A = sys.argv[sys.argv.index("--")+1:]; WHICH, OUT = A[:2]; KEEP = (WHICH, OUT); HERE = os.path.dirname(os.path.abspath(__file__)); BUDGET = dict(gulp=9500).get(sys.argv[-2], 7500); TEX = 1024
 if WHICH == "lava":
     src = open(HERE+"/../lava_umbrella.py", encoding="utf8").read().split("# ============ jobs")[0]; sys.argv = sys.argv[:sys.argv.index("--")+1]+["none", "x"]; exec(src.replace("__file__", "HERE+'/../lava_umbrella.py'"))
 else:
     from parts import *; exec(open(HERE+"/u_%s.py" % WHICH, encoding="utf8").read())
-WHICH, OUT = KEEP; DROP = ("Loose", "Bubble", "Shine", "Cog", "Firefly", "Rain", "Pearl", "Snow", "Splinters", "Spark", "Ember", "Backdrop"); LEAFY = ("StemLeaf", "L1", "L2")
+WHICH, OUT = KEEP; DROP = ("Loose", "Bubble", "Shine", "Cog", "Firefly", "Rain", "Pearl", "Snow", "Splinters", "Spark", "Ember", "Backdrop"); LEAFY = ("StemLeaf", "L1", "L2", "TailFin", "TailLight")
 LIFT = dict(lava=.5, lotus=1.0, deep=1.5).get(WHICH, 1.3); GRIP = Vector((0, 0, -2.9 if WHICH == "lava" else -3.1))
 bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); S = bpy.context.scene; parts = []
 def clean(n): return n.split(".")[0].rstrip("0123456789")
