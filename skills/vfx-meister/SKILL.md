@@ -1,0 +1,47 @@
+---
+name: vfx-meister
+description: "Learns Roblox VFX from finished files and gets better every round. Three jobs: (1) LEARN a .rbxm effect the user sends (read, play, rebuild as Luau, check every number, write down what makes it good); (2) COPY one 1:1 or in another colour, size or phone version ('mach die Angel Aura in Lila'); (3) CREATE an own effect from building blocks with our own pictures ('mach mir eine Feuer-Aura, ein Portal, einen Sturm, einen Treffer'). Use whenever the user sends .rbxm VFX files, wants an effect like one of them, wants a new aura, portal, storm, black hole, spell or hit effect, says an effect looks weak, or says 'VFX üben', 'werde besser', 'lern daraus'. Shows a preview without Studio. Ends every use with one line in the learning log."
+---
+# vfx-meister – learn, copy, create, improve
+
+The user (beginner, German, on the phone) wants this skill to grow until the effects are really good. So **every use ends with the improve loop**.
+Read `references/lernbuch.md` first (open weak points, what the user liked), then only the job you need. Tools: `T=roblox/vfx-kit/tools` (details: `$T/README.md`).
+Luau tools (`luau`, `luau-compile`, `luau-lsp`) come from the luau-lang/luau and JohnnyMorganz/luau-lsp releases on GitHub; put them in one scratch folder.
+
+## 1. LEARN a file the user sends
+```bash
+bash $T/learn.sh file.rbxm <work folder> <luau folder> "r=10"
+```
+1. Read `<Name>.scripts.txt` completely. Anything that loads code by id, sends data or sells something → tell the user, do not install.
+2. Look at `<Name>.jpg`. Too far or cut off → play again with `r=`, `at=x,y,z`, `yaw=`; black effect → `bg=190,196,206`.
+3. Read `<Name>.dig`. Ask: which 3 layers carry the look? What does it do that our blocks cannot? Which picture type do we lack?
+4. New trick → one line in `references/pro-effects.md` (technique only, no names of makers' textures or ids). Better: put it into a block of `vfx_recipe.py` or draw the missing picture in `make_textures.py`.
+5. File, Luau and one picture → private vault `Assets/VFX Vorlagen/` + a row in `VFX Vorlagen.md`. Rights are unclear unless a licence is there: never into this public repo.
+
+## 2. COPY ("genau so", "in Blau", "fürs Handy")
+Original from the vault → `$T/vfx_to_luau.py` with `--hue --scale --mobile --only` → `$T/verify_luau.py` with the same options → play the `--json` model → show → OK → Studio.
+Say once that rights must be cleared before a game with a copied effect is published.
+
+## 3. CREATE an own effect
+1. Turn the wish into: feeling, ONE colour + dark, purpose (aura = loop, hit = burst), size. Look at the nearest example in `examples/`.
+2. Write a recipe and build it:
+```bash
+python3 $T/vfx_recipe.py my.json my_model.json --tex tex && python3 $T/vfx_score.py my_model.json
+node $T/preview/play.mjs my_model.json tex out "r=9" .5,1,1.5,2
+```
+Blocks: ground limbs glow sparks embers smoke curtain flare storm suction portal lightning slashes burst, plus `layer` for anything special. 4-6 blocks are enough.
+3. **Look at the pictures yourself, large.** The score only measures the build: a blown-out white portal once got 9/10. Check: no white blob, no square edges, figure visible, clear silhouette, dark behind light, eye knows where to look.
+4. Fix the weakest thing, render again. At least 2 rounds before the user sees it.
+5. Show a picture or a 3 s video, wait for the OK. Then `vfx_to_luau.py` + `verify_luau.py`.
+Pictures marked "not uploaded yet" are empty in the Luau: they need an upload on the laptop, then the id goes into `src/VfxKit/Textures.luau`.
+Combat timing, own meshes, screen shake, character moves: skill `roblox-vfx` (VfxKit). Hand-drawn flipbooks: `roblox-vfx-flipbook`.
+
+## 4. IMPROVE LOOP (after every use, also after small ones)
+1. `references/lernbuch.md`: one dated line = what was made, what was weak, what was changed. User feedback word for word.
+2. Put the lesson where it works by itself: block in `vfx_recipe.py` > picture in `make_textures.py` > rule in `pro-effects.md` > note. A lesson that only stands in the log is not learned yet.
+3. A changed block: render the 4 examples again; none may get worse.
+4. Update the skill level table in the log honestly. Commit and push; Tagebuch entry in the vault.
+"VFX üben" from the user: take the top open point of the log, one practice round (build, look, fix block or picture, render the examples), show before and after.
+
+## Rules
+Preview first. Never "tested in Studio" before the laptop did it. No credits or paid tools without asking. Nothing invented (ids, Roblox properties). Explain to the user in simple German.

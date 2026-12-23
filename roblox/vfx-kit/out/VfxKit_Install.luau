@@ -1258,6 +1258,18 @@ Textures.ids = {
 	shard = "rbxassetid://111634088747576", -- ice/crystal shard sprite
 	flip_explosion_4x4 = "rbxassetid://120308590035424", -- 1024 flipbook, Grid4x4
 	emoji_sparkle = "rbxassetid://99997690080652", -- cartoon sparkle (brainrot tier)
+	-- second set, drawn 2026-12-23, NOT uploaded yet (upload on the laptop, then paste the ids)
+	swirl_arc = "", -- blurred crescent of many thin arcs
+	swirl_ring = "", -- full ring of blurred arcs
+	rays_burst = "", -- light rays out of a point
+	web_electric = "", -- electric web
+	dust_ring = "", -- ring of sparkling dust
+	nebula = "", -- torn cloud
+	flip_smoke_4x4 = "", -- puff that breaks up
+	flip_flame_4x4 = "", -- tongue of fire
+	flip_wisp_ring_4x4 = "", -- ring of wisps
+	flip_bolt_4x4 = "", -- branching lightning
+	flip_shock_4x4 = "", -- spiky impact ring
 }
 
 local warned: { [string]: boolean } = {}

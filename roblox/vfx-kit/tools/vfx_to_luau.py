@@ -27,7 +27,7 @@ def change(p, beam=False):
 numseq = lambda s: f'N{{{",".join("{" + ",".join(n(x) for x in (k[:3] if len(k) > 2 and k[2] else k[:2])) + "}" for k in s)}}}' if len({(k[1], k[2] if len(k) > 2 else 0) for k in s}) > 1 or (len(s[0]) > 2 and s[0][2]) else f'N{{{{0,{n(s[0][1])}}},{{1,{n(s[0][1])}}}}}'
 colseq = lambda s: 'C{' + ','.join('{%s,%d,%d,%d}' % (n(k[0]), *[round(min(1, max(0, x)) * 255) for x in k[1:4]]) for k in (s if len({tuple(k[1:4]) for k in s}) > 1 else [[0, *s[0][1:4]], [1, *s[0][1:4]]])) + '}'
 def props(p, beam=False):
-    o = []; add = lambda k, v: o.append(f'{k}={v}'); add('Texture', json.dumps('rbxassetid://' + (re.findall(r'\d+', str(p.get('Texture')) or '') or ['0'])[-1])); add('Color', colseq(p['Color'])); add('Transparency', numseq(p['Transparency']))
+    o = []; add = lambda k, v: o.append(f'{k}={v}'); add('Texture', '""' if str(p.get('Texture')).startswith('vfxkit://') else json.dumps('rbxassetid://' + (re.findall(r'\d+', str(p.get('Texture')) or '') or ['0'])[-1])); add('Color', colseq(p['Color'])); add('Transparency', numseq(p['Transparency']))
     if beam:
         for k in ('Width0', 'Width1', 'CurveSize0', 'CurveSize1', 'TextureLength', 'TextureSpeed', 'LightEmission', 'LightInfluence', 'Brightness', 'ZOffset', 'Segments'): add(k, n(p.get(k, 1 if k == 'Brightness' else 0)))
         add('TextureMode', 'Enum.TextureMode.' + E['TextureMode'][p.get('TextureMode', 0)]); add('FaceCamera', str(bool(p.get('FaceCamera'))).lower()); return ','.join(o)
@@ -140,7 +140,8 @@ function {nam}:Emit() for _, b in ipairs(self.bursts) do task.delay(b[3], functi
 function {nam}:Destroy() self.alive = false; for _, o in ipairs(self.objects) do o:Destroy() end end
 return {nam}
 '''
-open(A[2], 'w').write(src); print(nl, 'layers of', len(em), len(src) // 1024, 'KB; particles alive about', round(sum(p['Rate'] * p['Lifetime'][1] / (p.get('TimeScale') or 1) for p in new.values() if 'Rate' in p and p.get('Enabled') is not False)))
+open(A[2], 'w').write(src); any(str(p.get('Texture')).startswith('vfxkit://') for p in new.values()) and print('NOTE: pictures without an id are empty in the module; upload them, paste the ids into Textures.luau, run vfx_recipe.py and this again')
+print(nl, 'layers of', len(em), len(src) // 1024, 'KB; particles alive about', round(sum(p['Rate'] * p['Lifetime'][1] / (p.get('TimeScale') or 1) for p in new.values() if 'Rate' in p and p.get('Enabled') is not False)))
 if '--json' in A:
     J = {k: v for k, v in I.items() if v['cls'] not in ('ParticleEmitter', 'Beam') or k in new}
     for k, p in new.items(): J[k] = {**I[k], 'props': p}

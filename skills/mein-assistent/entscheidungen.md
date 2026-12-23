@@ -5,6 +5,10 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-23 – Eigener Skill `vfx-meister`, der mit jeder Runde besser wird**
+- Nutzer: „mach direkt auch daraus ein skill den ich habe vor es mehr und mehr zu verbessern bis du es richtig gut kannst“.
+- Folge/Regel: Jede neue VFX-Datei und jedes Feedback kommt ins Lernbuch UND in Bausteine/Bilder. Bei „VFX üben“ den obersten offenen Punkt nehmen, vorher/nachher zeigen. Offen: ja (Bilder hochladen, Studio-Vergleich).
+
 **2026-12-23 – ChatGPTs 3D-Skill und unser `bild-zu-3d` sind jetzt EIN Skill**
 - Nutzer: „Ja, zusammenführen“, nach der Prüfung. Zwei Skills mit gleichem Namen hätten sich verdeckt.
 - Folge/Regel: Grundlage bleibt unser Skill (8 Ansichten, Roblox-Teil); neu ist `kit/studio/`. Immer liefern: Blender-Datei, großes Bild, drehbare Seite. Gilt über `~/.claude/skills/bild-zu-3d` in allen Projekten. Offen: nein.

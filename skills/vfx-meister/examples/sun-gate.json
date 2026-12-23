@@ -1,0 +1,1 @@
+{"name":"SunGate","color":"#ff9a2e","dark":"#1e0700","blocks":[{"block":"portal","size":10},{"block":"smoke","at":[0,0.6,3]},{"block":"sparks","at":[0,5,3]},{"block":"ground","size":12,"amount":0.5}]}

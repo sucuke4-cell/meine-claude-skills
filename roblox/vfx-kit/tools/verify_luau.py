@@ -53,7 +53,7 @@ for g, i, h in zip(got, ids, hid):
         if len({x[0] for x in a}) < len(a): ok = len(a) == len(b) and same([x[1] for x in a], [x[1] for x in b], t) or len({x[1] for x in a}) == 1   # doubled keys: compare them directly
         else: ok = all(same(fa(x[0]), fb(x[0]), t) for x in a)
         if not ok: bad.append(f'{G["name"](i)} curve {k}')
-    if str(re.findall(r'\d+', str(p.get('Texture')))[-1:]) != str(re.findall(r'\d+', g['Texture'])[-1:]) and p.get('Texture'): bad.append('texture ' + G['name'](i))
+    if str(re.findall(r'\d+', str(p.get('Texture')))[-1:]) != str(re.findall(r'\d+', g['Texture'])[-1:]) and p.get('Texture') and not p['Texture'].startswith('vfxkit://'): bad.append('texture ' + G['name'](i))
 mat = lambda c: [1-2*(c[4]**2+c[5]**2), 2*(c[3]*c[4]-c[5]*c[6]), 2*(c[3]*c[5]+c[4]*c[6]), 2*(c[3]*c[4]+c[5]*c[6]), 1-2*(c[3]**2+c[5]**2), 2*(c[4]*c[5]-c[3]*c[6]), 2*(c[3]*c[5]-c[4]*c[6]), 2*(c[4]*c[5]+c[3]*c[6]), 1-2*(c[3]**2+c[4]**2)]
 flat = lambda c: c if len(c) == 7 else flat(c[-1]) if isinstance(c[-1], list) else c
 for i, h in G['hosts'].items():

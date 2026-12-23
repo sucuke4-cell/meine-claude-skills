@@ -55,7 +55,7 @@ Lies **`entscheidungen.md`** (in diesem Skill-Ordner) am Anfang jeder Sitzung bz
 | Lokales Video als Bilder-Blätter ansehen oder Referenz | unser Ergebnis vergleichen | `claude-eyes` (PRIVAT im Vault unter Tools/claude-eyes; für Links weiter `watch`) |
 | Ganzes Roblox-Spiel planen und in Phasen bauen | `game-build-workflow` (PRIVAT im Vault: Tools/porcelain-line, nur der Ablauf) |
 | Roblox-VFX jeder Art (Aura, Brainrot, RNG-Aura, Schwert/Kampf, Element-Spezial, Verwandlung, Umgebung) | `roblox-vfx` (öffentlich, Kit `roblox/vfx-kit`; Guide im Vault `VFX/`) |
-| Fertigen Effekt (.rbxm) lernen, 1:1 nachbauen, umfärben; 'mach das wie Carnage/Portal/Angel Aura' | `roblox-vfx` → `references/pro-effects.md` + `roblox/vfx-kit/tools/README.md`; Originale im Vault `Assets/VFX Vorlagen/` |
+| Fertigen Effekt (.rbxm) lernen, 1:1 nachbauen oder umfärben; eigene Aura, Portal, Sturm, Treffer; 'VFX üben', 'werde besser in VFX' | `vfx-meister` (zuerst `references/lernbuch.md` lesen, am Ende immer eine Zeile eintragen); Originale im Vault `Assets/VFX Vorlagen/` |
 | Anime-VFX-Flipbooks zeichnen (Blitze, Treffer, Pet-Flammen, White Layer Method) | `roblox-vfx-flipbook` (Oddblock; braucht PhotoCraft, Beispiele ohne) |
 | VFX, die aus dem Körper eines Pets wachsen; Pet-Rarity-Varianten | `roblox-pet-vfx` (Oddblock) |
 | Pets aus einem Satz bauen / ganze Tier-Sammlung in einem Stil | `roblox-one-prompt-pets`, `roblox-animal-batch` (Oddblock) |

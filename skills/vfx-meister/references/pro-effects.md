@@ -2,6 +2,7 @@
 Names, texture ids and the original files are NOT here (makers' rights unclear); they are in the user's private vault under `Assets/VFX Vorlagen/`.
 
 ## The user asks for one of them, or "like this but blue"
+(short form; the full way is in SKILL.md)
 1. Vault → `Assets/VFX Vorlagen/VFX Vorlagen.md` picks the file. 2. `tools/vfx_to_luau.py` with `--hue/--scale/--mobile/--only`. 3. `tools/verify_luau.py`. 4. `tools/preview/play.mjs` → show picture/short video, wait for OK. 5. Studio on the laptop. Full commands: `roblox/vfx-kit/tools/README.md`.
 New file from the user: same README, first line; look into its scripts before anything goes into a game.
 
@@ -24,6 +25,11 @@ New file from the user: same README, first line; look into its scripts before an
 | Spell with hits | All emitters off, attributes EmitCount (1-5 big, 5-15 middle, 25-50 sparks) and EmitDelay; next shot +0.3 s, impact right after its shot; Drag 3-8 on sparks |
 | Pose | A floating idle of 4-8 s (114-121 keyframes) sells an aura as much as the particles |
 Cost: 700-3,500 particles alive. Fine for a show-piece; in a game use `--mobile` (about 1/3) and max 1-2 such auras near each other.
+
+## Pictures the strong ones use (draw own ones, `make_textures.py --set2`)
+Blurred swirl arcs of many thin lines, torn wisp rings, puffs that break up, electric webs, branching bolts with a new shape every few frames, spiky impact rings, dust rings with sparkling points, ragged curtains, colour-split lens rings. Most are 4x4 flipbooks with an empty border.
+Big layers: Brightness 0.6-3. Only tiny dots, streaks and bolts go to 9-30 or more; big layers that bright turn into a white blob.
+Strip pictures (lightning_strip, energy_noise) are for Beams only: as particles they show square edges.
 
 ## Mistakes already made
 - Dropping "nearly transparent" layers for mobile removed the most visible background: transparency 0.94 x Brightness 15 IS visible. Doubles only count when size, blend and brightness match too.

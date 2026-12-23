@@ -1,4 +1,8 @@
-# Learn an effect from a .rbxm and rebuild it (no Studio needed)
+# Learn, rebuild and design effects (no Studio needed)
+Skill: `skills/vfx-meister`. All steps for a new file in one go: `bash tools/learn.sh file.rbxm work <luau folder> "r=10"`.
+Own effect: `vfx_recipe.py` (blocks + our pictures) → `vfx_score.py` → `preview/play.mjs` → `vfx_to_luau.py` → `verify_luau.py`.
+
+Single steps:
 ```bash
 pip install lz4 zstandard            # once
 python3 -I tools/rbxm_read.py Aura.rbxm --json Aura.json --tree   # reads bytes only, runs nothing from the file; read its scripts!

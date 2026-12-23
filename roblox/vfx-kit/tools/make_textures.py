@@ -1,11 +1,11 @@
 """Make VfxKit's own VFX textures (white/greyscale on transparent; colour comes from code).
 
-    python3 tools/make_textures.py            -> textures/*.png + textures/_sheet.png (contact sheet)
+    python3 tools/make_textures.py [--set2]   -> textures/*.png + textures/_sheet.png (contact sheet)
 Upload the PNGs in Studio (Asset Manager / Bulk Import) and paste the ids into src/VfxKit/Textures.luau.
 Rules: soft edges (no hard cut-outs), alpha carries the shape, RGB stays white so Color tints it,
 power-of-two sizes, flipbooks 1024 x 1024 with spacing between frames.
 """
-import math, os, random
+import math, os, random, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
@@ -219,6 +219,109 @@ def emoji_sparkle(n=256):
     save("emoji_sparkle", a, v)
 
 
+# --- second set (2026-12-23): the kinds of pictures strong effects use: blurred swirls, dissolving flipbooks, electric webs ---
+def smooth(a, b, x): t = np.clip((x - a) / np.where(np.abs(np.subtract(b, a)) < 1e-6, 1e-6, np.subtract(b, a)), 0, 1); return t * t * (3 - 2 * t)
+
+
+def polar(n):
+    x, y = grid(n); return np.hypot(x, y), np.arctan2(y, x)
+
+
+def sample(field, u, v):      # field read at any place, wraps around, bilinear
+    n = field.shape[0]; u = (u % 1) * n; v = (v % 1) * n; i, j = np.floor(u).astype(int), np.floor(v).astype(int); fu, fv = u - i, v - j; i %= n; j %= n; i2, j2 = (i + 1) % n, (j + 1) % n
+    return (field[j, i] * (1 - fu) + field[j, i2] * fu) * (1 - fv) + (field[j2, i] * (1 - fu) + field[j2, i2] * fu) * fv
+
+
+def tile(n, scale, seed, octaves=4):      # noise that repeats without a seam
+    rng = np.random.default_rng(seed); out = np.zeros((n, n)); tot = 0
+    for o in range(octaves):
+        s = scale * 2 ** o; small = rng.random((s, s)); y, x = np.mgrid[0:n, 0:n] / n; u, v = x * s, y * s; i, j = u.astype(int), v.astype(int); fu, fv = smooth(0, 1, u - i), smooth(0, 1, v - j); i2, j2 = (i + 1) % s, (j + 1) % s; i %= s; j %= s
+        out += .5 ** o * ((small[j, i] * (1 - fu) + small[j, i2] * fu) * (1 - fv) + (small[j2, i] * (1 - fu) + small[j2, i2] * fu) * fv); tot += .5 ** o
+    return out / tot
+
+
+def streaks(n, seed, arcs, r0, width, tail):      # many thin arcs with a bright head and a long fading tail
+    r, a = polar(n); out = np.zeros((n, n)); rng = np.random.default_rng(seed)
+    for _ in range(arcs):
+        R = r0 + rng.normal(0, width); w = rng.uniform(.004, .022); st = rng.normal(0, .5); L = tail * rng.uniform(.5, 1.1); d = (a - st) % (2 * np.pi); out += rng.uniform(.15, .6) * np.exp(-((r - R - .02 * np.sin(d)) / w) ** 2) * smooth(0, .25, d) * np.clip(1 - d / L, 0, 1) ** 1.4
+    return 1 - np.exp(-out)
+
+
+def swirl_arc(n=1024): save("swirl_arc", streaks(n, 4, 60, .8, .05, 2.6))
+
+
+def swirl_ring(n=1024): save("swirl_ring", np.maximum.reduce([np.rot90(streaks(n, 10 + k, 34, .8 - .03 * k, .045, 3.4), k) for k in range(3)]))
+
+
+def rays_burst(n=512):
+    r, a = polar(n); f = tile(256, 14, 5, 3); s = sample(f, a / (2 * np.pi), np.full_like(a, .3)); L = .35 + .6 * sample(f, a / (2 * np.pi), np.full_like(a, .7)); save("rays_burst", smooth(.45, .75, s) * smooth(.02, .16, r) * np.clip(1 - r / L, 0, 1) ** 1.3 * 1.5)
+
+
+def web_electric(n=512):
+    x, y = grid(n); f, g = tile(256, 4, 8, 5), tile(256, 4, 9, 4); u, v = x * .5 + .5, y * .5 + .5; k = sample(f, u + .2 * sample(g, u, v), v + .2 * sample(g, v, u)); line = np.exp(-(np.abs(k - .5) / .012) ** 1.0) + .35 * np.exp(-(np.abs(k - .5) / .05)); save("web_electric", line * smooth(1, .35, np.hypot(x, y)))
+
+
+def dust_ring(n=1024):
+    rng = np.random.default_rng(3); im = np.zeros((n, n))
+    for _ in range(1500):
+        R = np.clip(rng.normal(.62, .16), .1, .93); t = rng.uniform(0, 2 * np.pi); cx, cy = [int((1 + R * q(t)) * n / 2) for q in (np.cos, np.sin)]; q = int(rng.integers(2, 5)); yy, xx = np.mgrid[-q * 2:q * 2 + 1, -q * 2:q * 2 + 1]; y0, x0 = cy - q * 2, cx - q * 2
+        if 0 <= x0 and x0 + 4 * q < n and 0 <= y0 and y0 + 4 * q < n: im[y0:y0 + 4 * q + 1, x0:x0 + 4 * q + 1] += rng.random() ** 3 * np.exp(-(xx ** 2 + yy ** 2) / (q * .7) ** 2)
+    r, a = polar(n); save("dust_ring", im + .16 * np.exp(-((r - .62) / .2) ** 2) * smooth(.35, .7, sample(tile(256, 5, 2), a / 6.2832 + r * .3, r)))
+
+
+def nebula(n=512):
+    x, y = grid(n); f, g = tile(256, 3, 21, 6), tile(256, 3, 22, 4); u, v = x * .5, y * .5; w = sample(g, u, v); k = sample(f, u + .35 * w, v - .35 * w); save("nebula", smooth(.38, .72, k) * smooth(1, .2, np.hypot(x, y)) * 1.1, .6 + .4 * k)
+
+
+def frames(name, fn, n=1024, g=4):      # one 4x4 flipbook; fn(x, y, t) -> alpha or (alpha, value); every frame fades out before its border
+    c = n // g; out = np.zeros((n, n)); val = np.ones((n, n)); x, y = grid(c); edge = smooth(.97, .84, np.maximum(abs(x), abs(y)))
+    for k in range(g * g):
+        r = fn(x / .92, y / .92, k / (g * g - 1)); al, v = r if isinstance(r, tuple) else (r, 1); j, i = divmod(k, g); out[j * c:(j + 1) * c, i * c:(i + 1) * c] = np.clip(al, 0, 1) * edge; val[j * c:(j + 1) * c, i * c:(i + 1) * c] = v
+    save(name, out, val)
+
+
+def flip_smoke_4x4():      # puff that swells and breaks up
+    f, g = tile(256, 3, 31, 6), tile(256, 4, 32, 4)
+    def fr(x, y, t):
+        u, v = x * .35, y * .35 + t * .12; k = sample(f, u + .25 * sample(g, u, v + t * .1), v); r = np.hypot(x, y) / (.38 + .5 * t ** .6); body = smooth(1.05, .25, r + (k - .5) * 1.5); return body * smooth(t * .62 - .12, t * .62 + .1, k) * (1 - t ** 3), .55 + .45 * smooth(.6, -.7, y + (k - .5))
+    frames("flip_smoke_4x4", fr)
+
+
+def flip_flame_4x4():      # tongue of fire that rises and tears off
+    f, g = tile(256, 4, 41, 5), tile(256, 5, 42, 4)
+    def fr(x, y, t):
+        h = np.clip((1 - y) / 2, 0, 1); k = sample(f, x * .4, y * .4 + t * .9); q = sample(g, x * .5, y * .5 + t * 1.4); w = (.5 * (1 - h) ** .7 + .05) * smooth(-.02, .3, h) * (.6 + .8 * k); b = smooth(w, w * .3, abs(x + (q - .5) * .8 * h)); return b * smooth(h * .55 + t * .35 - .1, h * .55 + t * .35 + .12, k + .18) * smooth(0, .1, t + .05) * (1 - t ** 4), .7 + .3 * b
+    frames("flip_flame_4x4", fr)
+
+
+def flip_wisp_ring_4x4():      # ring of torn wisps, turns and dissolves
+    f = tile(256, 6, 51, 4)
+    def fr(x, y, t):
+        r, a = np.hypot(x, y), np.arctan2(y, x); u = a / (2 * np.pi); k = sample(f, u * 1 + t * .12 + r * .35, r * .8); R = .66 + .2 * t ** .5 + (k - .5) * .22; return (np.exp(-((r - R) / (.035 + .05 * k)) ** 2) + .5 * np.exp(-((r - R + .1) / .03) ** 2)) * smooth(.28 + .4 * t, .5 + .4 * t, sample(f, u * 2 + t * .1, r * .3 + t * .25)) * smooth(0, .08, t + .03)
+    frames("flip_wisp_ring_4x4", fr)
+
+
+def flip_bolt_4x4():      # branching lightning, a new shape every four frames, crackles away
+    def fr(x, y, t):
+        k = round(t * 15); rng = np.random.default_rng(60 + k // 4); c = x.shape[0]; im = Image.new("L", (c * 2, c * 2)); d = ImageDraw.Draw(im); P = lambda q: ((q[0] * .92 + 1) * c, (q[1] * .92 + 1) * c)
+        def bolt(p, ang, L, w, depth):
+            pts = [p]
+            for _ in range(9): ang += rng.normal(0, .55); p = (p[0] + math.cos(ang) * L / 9, p[1] + math.sin(ang) * L / 9); pts.append(p); depth and rng.random() < .3 and bolt(p, ang + rng.choice((-1, 1)) * .8, L * .4, w * .55, depth - 1)
+            d.line([P(q) for q in pts], fill=255, width=max(1, int(w * (1 - .2 * (k % 4)))), joint="curve")
+        a0 = rng.uniform(0, 6.28); bolt((-.72 * math.cos(a0), -.72 * math.sin(a0)), a0, 1.45, 9, 2); im = im.resize((c, c), Image.LANCZOS); core = np.asarray(im) / 255.; soft = np.asarray(im.filter(ImageFilter.GaussianBlur(7))) / 255.; return (core + 1.3 * soft) * (1 - .22 * (k % 4))
+    frames("flip_bolt_4x4", fr)
+
+
+def flip_shock_4x4():      # impact: spiky star that opens into a torn ring
+    f = tile(256, 9, 71, 3)
+    def fr(x, y, t):
+        r, a = np.hypot(x, y), np.arctan2(y, x); u = a / (2 * np.pi); k = sample(f, u * 2, np.full_like(r, .2)); o = .12 + .75 * t ** .45; e = o * (.72 + .5 * k); return smooth(e, e - .05, r) * smooth(e * t ** .5 * 1.05 - .12, e * t ** .5 * 1.05 + .02, r) * smooth(t * .75 - .2, t * .75, sample(f, u * 3, r * .5))
+    frames("flip_shock_4x4", fr)
+
+
+SET2 = (swirl_arc, swirl_ring, rays_burst, web_electric, dust_ring, nebula, flip_smoke_4x4, flip_flame_4x4, flip_wisp_ring_4x4, flip_bolt_4x4, flip_shock_4x4)
+
+
 def contact_sheet():
     names = sorted(f for f in os.listdir(OUT) if f.endswith(".png") and not f.startswith("_"))
     cell = 220
@@ -238,8 +341,8 @@ def contact_sheet():
 
 
 if __name__ == "__main__":
-    for fn in (glow_soft, glint_star4, spark_streak, ring_thin, ring_runes, slash_crescent, smoke_puff,
-               lightning_strip, energy_noise, star_field, shard, flip_explosion_4x4, emoji_sparkle):
+    for fn in SET2 if "--set2" in sys.argv else (glow_soft, glint_star4, spark_streak, ring_thin, ring_runes, slash_crescent, smoke_puff,
+               lightning_strip, energy_noise, star_field, shard, flip_explosion_4x4, emoji_sparkle, *SET2):
         fn()
     contact_sheet()
     print("textures:", sorted(os.listdir(OUT)))
