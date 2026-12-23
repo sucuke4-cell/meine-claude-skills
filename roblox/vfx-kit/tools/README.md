@@ -16,3 +16,6 @@ python3 tools/verify_luau.py Aura.json Aura.luau <luau binary> --name Aura [same
 - The module: `local fx = require(m).new(character.HumanoidRootPart)`, `fx:Emit()` (bursts with their delays), `fx:SetEnabled(false)`, `fx:Destroy()`. Layers on body parts follow the same limb (R6 exactly, R15 roughly). `<name>_Anim.luau` holds the character animation.
 - Not rebuilt: meshes, lights, sounds, scripts, post effects. For those insert the original .rbxm in Studio.
 - The player is an approximation of Roblox (glow strength, sorting and light differ a little). "Verified" means the numbers match, never "tested in Studio".
+
+## Cinematic scenes (`tools/cine`)
+Preview films of whole moves: hero, camera cuts, sky, impact frames. `cine.js` = player (API in its comments), `scenes/*.js` = 8 finished scenes, `cine_textures.py` = extra pictures, `render.mjs` = film or contact sheet. Needs `npm i` in `video-studio` (three). Usage: skill vfx-meister, job 4. No Luau export yet.

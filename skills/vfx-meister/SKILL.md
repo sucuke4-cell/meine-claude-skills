@@ -1,6 +1,6 @@
 ---
 name: vfx-meister
-description: "Learns Roblox VFX from finished files and gets better every round. Three jobs: (1) LEARN a .rbxm effect the user sends (read, play, rebuild as Luau, check every number, write down what makes it good); (2) COPY one 1:1 or in another colour, size or phone version ('mach die Angel Aura in Lila'); (3) CREATE an own effect from building blocks with our own pictures ('mach mir eine Feuer-Aura, ein Portal, einen Sturm, einen Treffer'). Use whenever the user sends .rbxm VFX files, wants an effect like one of them, wants a new aura, portal, storm, black hole, spell or hit effect, says an effect looks weak, or says 'VFX üben', 'werde besser', 'lern daraus'. Shows a preview without Studio. Ends every use with one line in the learning log."
+description: "Learns Roblox VFX from finished files and gets better every round. Four jobs: (1) LEARN a .rbxm effect the user sends (read, play, rebuild as Luau, check every number, write down what makes it good); (2) COPY one 1:1 or in another colour, size or phone version ('mach die Angel Aura in Lila'); (3) CREATE an own effect from building blocks with our own pictures ('mach mir eine Feuer-Aura, ein Portal, einen Sturm, einen Treffer'). (4) DIRECT a cinematic move (cutscene ultimate with camera, hero, impact frames) or rebuild one from a reference VIDEO. Use whenever the user sends .rbxm VFX files or VFX videos, wants an effect like one of them, wants a new aura, portal, storm, black hole, spell or hit effect, says an effect looks weak, or says 'VFX üben', 'werde besser', 'lern daraus'. Shows a preview without Studio. Ends every use with one line in the learning log."
 ---
 # vfx-meister – learn, copy, create, improve
 
@@ -39,7 +39,18 @@ Blocks: ground limbs glow sparks embers smoke curtain flare storm suction portal
 Pictures marked "not uploaded yet" are empty in the Luau: they need an upload on the laptop, then the id goes into `src/VfxKit/Textures.luau`.
 Combat timing, own meshes, screen shake, character moves: skill `roblox-vfx` (VfxKit). Hand-drawn flipbooks: `roblox-vfx-flipbook`.
 
-## 4. IMPROVE LOOP (after every use, also after small ones)
+## 4. DIRECT a cinematic move, or rebuild one from a video
+1. Reference video: copy it to scratch, make a sheet of 30 small frames and one of 9 large frames. Write the beats with seconds, colours (max 3), camera per cut, what is behind / in front of the figure.
+2. Read "Cinematic moves" in `references/pro-effects.md`. Look at the nearest scene in `$T/cine/scenes/` (blue_hole, planet_cut, gold_circle, storm_sword, star_hole, fire_sword, cloth_fire, sea_dragon) and `examples/cine.jpg`.
+3. Write a scene file (API = comments in `$T/cine/cine.js`), then look at 9 moments, fix, look again, film last:
+```bash
+mkdir -p tex && cp roblox/vfx-kit/textures/*.png tex/ && python3 $T/cine/cine_textures.py tex
+node $T/cine/render.mjs scene.js tex sheet.jpg .5,1,2,3 640 360    # then: film.mp4 0-8@30 960 540
+```
+4. Own block figure, own colours for clothes: never copy a creator's avatar, logo or shirt print. Reference frames and videos never go into this repo.
+5. A scene is a PREVIEW film. There is no Luau export for scenes yet, say so. Cloth and dragon bend their mesh every frame: in Roblox that needs EditableMesh or a skinned mesh.
+
+## 5. IMPROVE LOOP (after every use, also after small ones)
 1. `references/lernbuch.md`: one dated line = what was made, what was weak, what was changed. User feedback word for word.
 2. Put the lesson where it works by itself: block in `vfx_recipe.py` > picture in `make_textures.py` > rule in `pro-effects.md` > note. A lesson that only stands in the log is not learned yet.
 3. A changed block: render the 4 examples again; none may get worse.

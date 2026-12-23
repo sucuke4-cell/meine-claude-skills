@@ -56,6 +56,27 @@ Strip pictures (lightning_strip, energy_noise) are for Beams only: as particles 
 Read it as: a hit = MANY different pictures, each only 1-4 particles, short, shooting out and braking. An aura = few pictures that stick to the body.
 What the best sheets have in common: one colour family + white core + dark smoke; one clear outline (dome, pillar, ring, crescent) that is readable even as a tiny picture; something that leaves the outline (spikes, shards).
 
+## Cinematic moves (from 8 reference videos of 7-15 s, 2026-12-23)
+| Part | Rule |
+|---|---|
+| Beats | quiet (0.3-0.8 s) → small star or spark on the hand → snap: everything opens in under 0.2 s → hero shot, slow camera (1.5-3 s) → one very close or very far shot → pull everything into one point → black or silence (0.3-0.5 s) → biggest burst → calm end |
+| Camera | new shot every 0.5-2 s; low behind the hero = big, from above = pattern on the floor; the move goes on inside the shot, it never stands still |
+| Impact frames | 1-3 frames pure black/white, then inverted, exactly on the hit, with shake and radial blur after it. Not more than 3-4 times per move |
+| World | the whole world changes (sky, floor, light) with the snap: day → black, red or night. It changes back on a flash |
+| Colours | 1 main colour + white core + dark; at most one accent (pink cracks, green lightning) |
+| Hero | dark silhouette with a coloured edge light in front of the bright effect; never the brightest thing |
+| Mirror floor | black glossy floor doubles every effect for free (Roblox: glass or a mirrored copy below the floor) |
+| Black hole, big | halo facing the camera, tilted disc: back half, BLACK ball, thin white ring, front half; streak picture runs round the ring (UV scroll); the camera looks slightly down on the disc |
+| Magic circle | real thin 3D bars, not a picture: each ring its own part, pops up one after the other (0.08 s apart), own speed and direction; side faces in a darker second colour; a twin in the sky |
+| Lightning | 3 sizes of zigzag noise on top of each other, new shape 12-18 times per s, white core + wide coloured glow; thick bolts only for the hit |
+| Fire wave | puffs born where the front is NOW, not all at one place; opaque fire (LightEmission near 0) keeps the drawing visible |
+| Object cut in two | swap for two halves with a glowing inside picture, wait 0.3 s, then slide slowly |
+| Big creature | show a part first (the eye), then the jump; the body is a tube on a path; something travels inside it (green light) so the eye follows |
+| Water hit | torn crown of foam where the body breaks the surface, drops, flat foam ring; again where it dives in |
+
 ## Mistakes already made
 - Dropping "nearly transparent" layers for mobile removed the most visible background: transparency 0.94 x Brightness 15 IS visible. Doubles only count when size, blend and brightness match too.
 - Turning blue into orange with the same darkness gives brown: lift dark steps (the tool does).
+- A black centre inside bright rings turns grey-violet: the bloom of all rings adds up in it. Fewer/darker rings and a bigger hole, not "more black".
+- Many crossing additive ribbons over a bright middle hide the shape: bright ribbons go around it.
+- A lamp on a black mirror floor makes the floor yellow. Light the figure with edge light instead.

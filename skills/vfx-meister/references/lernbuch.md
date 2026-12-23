@@ -11,17 +11,22 @@
 | Storm | 4 | from the side the ceiling is only a line; bolts that hit the ground |
 | Black hole | 4 | start and collapse animation |
 | Slashes | 3 | direction follows the sword (attach to the blade), own animation |
+| Cinematic move (preview film) | 3 | turn one scene into real Roblox code and compare in Studio |
+| Cinematic: cloth, creatures, water | 2 | bigger silk with real folds, more detail on the dragon, waves with height |
 | Character pose for an aura | 3 | R15 version, start pose that leads into the loop, more styles |
 
 ## Open weak points (top = practise next)
-1. The 22 new pictures are not uploaded to Roblox yet (laptop): without them the own effects are mostly empty in a game.
+1. The 22 new pictures (+ the 16 of `cine`) are not uploaded to Roblox yet (laptop): without them the own effects are mostly empty in a game.
 2. Player and Studio have never been compared side by side.
 3. `combo` always faces the camera: needs flat cards or a sword attachment so the cut follows the blade.
 4. `pose` is R6 only and starts abruptly; R15 needs its own joints.
 5. Elements: only ice and fire so far. All ice clusters are the same shape (one picture).
-6. `storm`: 133 layers is a lot for phones, use `--mobile`.
+6. Cine scenes are films only: a baker that writes Luau tracks from the scene is missing.
+7. Cine: silk is stiffer and smaller than the reference, sea is flat, giant sword is too simple, sound is missing.
+8. `storm`: 133 layers is a lot for phones, use `--mobile`.
 
 ## Rounds
+- **2026-12-23, round 7 (8 reference videos: "versuch so gut du kannst es nach zu bauen"):** new tool `tools/cine` (whole scenes with hero, camera, world, impact frames; 16 new pictures) and 8 scenes. Learned the build of a move: see "Cinematic moves" in pro-effects.md. Closest to the reference: blue black hole, planet cut, golden circle, lightning sword. Weaker: silk (stiff), white hole over the pentagram (too tidy), sea (flat), giant sword (simple). Side by side with the originals showed what single pictures hid: planet, dragon and splash were far too small (1.4x bigger = most of the gain), the flash was grey instead of yellow, silk needed bright seams. Compare next to the original BEFORE the film. Not one scene is Roblox code yet.
 - **2026-12-23, round 6 (240 script-free community effects read, 110 strong ones measured):** saved in the private vault with numbers and picture sheets ("Nummer 47 in Blau" → `Assets/VFX Vorlagen/Sammlung/VFX Sammlung.md`). Compared with the numbers of our own effects: ours grew at an even speed, lived too long, and had too few flying streaks. Changed: every burst that grows now shoots out and brakes (`ease`, 7 size points), `burst` has long spikes + dark twins that leave the ring, everything ends ~30 % earlier, `glow` has thin streaks rising along the body. `rbxm_read` now writes valid JSON for NaN/infinity (23 files could not be played before).
 - **2026-12-23, round 5 ("VFX üben"):** own poses, ice and fire hits, black heart, curtain edge. New pictures: `disc_solid`, `flip_ice_4x4`, `frost_floor`, `flip_fireball_4x4`. New block `pose` (float, power, cast; writes Motor6Ds + a looped KeyframeSequence, limbs lag behind the body), `burst` takes `"element": "ice"|"fire"`. Lessons: an element needs its own SHAPE that stays after the flash, not only its colour; fire needs LightEmission 0 and dark holes, else it is a pale blob; squashed particles grow taller, so lift them or the floor cuts them; a wide glow in front (the band) can grey out a black layer: find the layer in front before changing the black one.
 - **2026-12-23, round 4 ("VFX üben"):** portal, storm, black hole, sword. New pictures: `vortex`, `disc_streak`, `flip_crown_4x4`, `flip_slash_4x4`. New block `combo` (3 cuts, `times`, `angles`). Lessons: depth = the same spiral several times, smaller, darker and further BACK; a flat disc reads as a black hole only with a thin bright band across the front; a cut must sweep (flipbook: grows in 3 frames, then tears) and the white is only a short thin layer over the full colour; look at a storm from below, like a player. Before/after pictures must show a moment where the old effect is visible.
