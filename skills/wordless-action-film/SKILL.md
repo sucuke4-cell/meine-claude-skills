@@ -119,6 +119,7 @@ and counts some cuts wrong in fast fights, so still look at a contact sheet. The
 - An arm of a waving person came right in front of the lens: next to the camera path only people who talk or stand.
 - Four renders with checks next to them ran out of memory (`Target crashed`): at most one long render plus one check.
 - A face vanished behind her own breath: cloud small, below the chin, alpha .16.
+- Open: harbour flip at 2.20 s, the hero's leg passes 24 cm into the enemy's head for one measured picture. Next time jump higher or further in front.
 - `motion_check` with a place: small heads in the opening wide shot are wanted.
 **Repair round (2026-12-23), same 5 drills, every single picture measured.** `film_rt/motion_check.mjs` set 594 marks on 1032 pictures (one picture can get several) that I had called good after looking at contact strips. Contact strips lie: measure first, then look.
 - Biggest hidden mistake: figures stood up to half a body inside each other. `spread(hero, heroKeys, [[enemy, keys]], seconds)` before `track()` moves the enemies apart, neighbouring keys come along so that nobody jumps.
