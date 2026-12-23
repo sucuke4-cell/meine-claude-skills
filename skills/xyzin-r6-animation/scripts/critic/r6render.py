@@ -184,7 +184,7 @@ def cameras(root=(0.0, 0.0), W=640, H=640, head_y=4.5):
 
 
 def _font(sz):
-    for p in ('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'):
+    for p in ('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf', 'C:/Windows/Fonts/arialbd.ttf'):
         if os.path.exists(p): return ImageFont.truetype(p, sz)
     return ImageFont.load_default()
 

@@ -19,3 +19,6 @@ First public release.
 - `scripts/selftest.py` (23 sections) runs with no reference data.
 - `build_skill.py` checks text, file names, binary contents and the git identity (name, email, history) for personal details, refuses binaries
   it can't read, and writes the `.skill` zip with no file dates, owner IDs or extra fields.
+
+## Local changes (meine-claude-skills, 2026-12-23)
+- Windows fonts in `ref/clip_breakdown.py`, `critic/dailies_compose.py` and `critic/r6render.py` (the original paths are Linux only).

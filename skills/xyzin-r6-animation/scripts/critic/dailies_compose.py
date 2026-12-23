@@ -9,7 +9,7 @@ import os
 import subprocess
 import sys
 
-FONT = os.environ.get('DAILIES_FONT', '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf')   # Windows: C\:/Windows/Fonts/arial.ttf
+FONT = os.environ.get('DAILIES_FONT', r"'C\:/Windows/Fonts/arial.ttf'" if os.name == 'nt' else '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf')   # Windows: C\:/Windows/Fonts/arial.ttf
 FFMPEG = os.environ.get('FFMPEG', 'ffmpeg')                                               # Windows: imageio_ffmpeg.get_ffmpeg_exe()
 CAMS = [('Cam34', '3/4 view'), ('CamSide', 'side view'), ('CamBack', 'back view (in game)')]
 MENU = ('CamMenu', 'menu view (in game)')

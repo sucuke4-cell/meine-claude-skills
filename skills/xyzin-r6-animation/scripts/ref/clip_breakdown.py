@@ -63,7 +63,7 @@ BRIGHT_MIN, DARK_MAX = 170.0, 45.0   # ... and the flash frame is flat or this e
 COLOUR_JUMP = 25.0       # mean opponent-colour jump for a colour-only flash, luma within +-25 [synth]
 FLASH_BACK = 6           # a dark / colour flash returns to the colour before within this many frames [synth]
 MONTAGE_MIN, MONTAGE_SHOT = 3, 3   # >= 3 consecutive shots of <= 3 frames are one montage [3865ff32 Tool check]
-FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf"
+FONT = "'C\\:/Windows/Fonts/consola.ttf'" if os.name == "nt" else "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf"   # local change: Windows font
 
 
 def run(cmd, binary=False):
