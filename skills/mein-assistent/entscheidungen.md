@@ -5,6 +5,10 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-23 – Rain Catcher: Daily Rewards im bunten Look von folk-pet-sim-ui, mit viel Bewegung**
+- Nutzer: Die eigene blaue Regentonne „sieht einfach nicht gut aus“, die ruhige Fassung „zu tot … es muss leben“. Die bewegte Fassung bekam das OK.
+- Folge/Regel: Neue Menüs von Anfang an bunt und bewegt bauen (Strahlen, Glanz, hüpfende Teile, Effekt beim Abholen), Vorschau als Video zeigen. Offen: ja (Shop, Rebirth, Settings im gleichen Look).
+
 **2026-12-23 – Vier neue Roblox-Pakete angenommen: Xyzin R6, folk-combat-animation, folk-pet-sim-ui, Karten-Paket**
 - Nutzer: Karten „nur den Inhalt daraus“ und daraus eigene Welten; Menüs „können es bisschen verändern“; Kampf „übernehmen einfach“, nur kleine Änderungen; Xyzin „nicht vergessen“.
 - Folge/Regel: Xyzin öffentlich (MIT). Kampf + Menüs privat im Vault (keine Lizenz). Karten-Paket nur auf dem Laptop (Lizenz verbietet Hochladen). Offen: nein.
