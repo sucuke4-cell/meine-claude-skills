@@ -8,6 +8,9 @@ The user (beginner, German, on the phone) wants this skill to grow until the eff
 Read `references/lernbuch.md` first (open weak points, what the user liked), then only the job you need. Tools: `T=roblox/vfx-kit/tools` (details: `$T/README.md`).
 Luau tools (`luau`, `luau-compile`, `luau-lsp`) come from the luau-lang/luau and JohnnyMorganz/luau-lsp releases on GitHub; put them in one scratch folder.
 
+## Template library
+240 community effects with numbers, colours and picture sheets: private vault `Assets/VFX Vorlagen/Sammlung/VFX Sammlung.md`. Look there first for a reference of the asked kind; read one with rbxm_read. No licence: learn and rebuild with own pictures, never copy files or texture ids into this repo.
+
 ## 1. LEARN a file the user sends
 ```bash
 bash $T/learn.sh file.rbxm <work folder> <luau folder> "r=10"

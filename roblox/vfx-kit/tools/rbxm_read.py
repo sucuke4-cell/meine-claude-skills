@@ -25,6 +25,7 @@ class R:
         a, o = 0, []
         for v in s.i32(n): a += v; o.append(a)
         return o
+fin = lambda o: (o if abs(o) < 1e30 else 0) if isinstance(o, float) else [fin(x) for x in o] if isinstance(o, (list, tuple)) else {k: fin(x) for k, x in o.items()} if isinstance(o, dict) else o   # NaN and infinity are not valid JSON
 r4 = lambda v: [round(x, 5) for x in v]
 def values(r, t, n, strs):
     if t == 0x01:
@@ -131,7 +132,7 @@ def path_of(I, x):
     return '/'.join(reversed(o))
 if __name__ == '__main__':
     I, W = read(sys.argv[1]); roots = [x for x in I if I[x]['parent'] not in I]
-    if '--json' in sys.argv: json.dump(dict(roots=roots, inst=I), open(sys.argv[sys.argv.index('--json') + 1], 'w'))
+    if '--json' in sys.argv: json.dump(fin(dict(roots=roots, inst=I)), open(sys.argv[sys.argv.index('--json') + 1], 'w'))
     from collections import Counter
     print(len(I), 'instances', dict(Counter(v['cls'] for v in I.values()).most_common())); W and print('not read:', W)
     ids = Counter(m for v in I.values() for m in re.findall(r'(?:rbxassetid://|id=)(\d+)', json.dumps(v['props']))); print(len(ids), 'asset ids')

@@ -39,6 +39,23 @@ Blurred swirl arcs of many thin lines, torn wisp rings, puffs that break up, ele
 Big layers: Brightness 0.6-3. Only tiny dots, streaks and bolts go to 9-30 or more; big layers that bright turn into a white blob.
 Strip pictures (lightning_strip, energy_noise) are for Beams only: as particles they show square edges.
 
+## Numbers of 110 strong effects (2026-12-23, 8+ points, at least 12 layers; median, in brackets the middle 60 %)
+| | One-shot (49) | Loop / aura (61) |
+|---|---|---|
+| Layers | 58 (23-148) | 34 (18-74) |
+| Different pictures | 28 (14-47) | 15 (11-27) |
+| Life of a layer | 0.5 s, shortest 0.14, longest ~1 | 0.75 s, longest ~1.2 |
+| Particles per layer (EmitCount) | 3, few layers up to 15 | - |
+| Biggest : middle layer size | 3.3 : 1 | 4.1 : 1 |
+| Layers with Drag | 53 % | 40 % |
+| Flipbooks | 48 % | 47 % |
+| LightEmission near 0 | 60 % | 51 % |
+| LockedToPart | 15 % | 72 % |
+| Points in the size curve | 6.5 (grows fast, brakes) | 3 |
+| Brightness low / middle / high | 0.9 / 5 / 20 | 0.8 / 5 / 25 |
+Read it as: a hit = MANY different pictures, each only 1-4 particles, short, shooting out and braking. An aura = few pictures that stick to the body.
+What the best sheets have in common: one colour family + white core + dark smoke; one clear outline (dome, pillar, ring, crescent) that is readable even as a tiny picture; something that leaves the outline (spikes, shards).
+
 ## Mistakes already made
 - Dropping "nearly transparent" layers for mobile removed the most visible background: transparency 0.94 x Brightness 15 IS visible. Doubles only count when size, blend and brightness match too.
 - Turning blue into orange with the same darkness gives brown: lift dark steps (the tool does).
