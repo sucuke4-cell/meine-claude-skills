@@ -1,0 +1,31 @@
+TITLE, SUB, YAW, PITCH, TINT, BLOOM = "Zeitwerk", "Clockwork", 0, 20, (1,.75,.3), .35
+start(0, 20)
+GOLD = mat("Gold", "c98a2e", .34, .55); painted(GOLD, "bf7c26", "eeac42", .7); GE = mat("GoldEdge", "ffd98a", .28, .5); BR = mat("Bright", "f2b544", .3, .5); COP = mat("Copper", "a8452a", .3, .55); painted(COP, "a43e22", "cc5e34", .8); CE = mat("CopperEdge", "e89468", .3, .5)
+TEAL = paint("Teal", .4, .06); SPARK = mat("Spark", "ffc93c", .4, 0, "ffb01c", .8); NAVY = mat("Navy", "16303e", .4)
+cone = lambda a, t: (lambda k: place(360*k/16, .3+4.1*t, 2.35-1.35*t).lerp(place(360*(k+1)/16, .3+4.1*t, 2.35-1.35*t), a*16-k))(math.floor(a*16+1e-9))
+def teal(a, t): k = int(a*16) % 4; return lerp(lin(("1a5c74","1d5770","154e66","185f7a")[k]), lin("0f3c52"), .55*(1-t)*abs(math.sin(a*math.tau*4))+.25*(1-t))
+skin("Dial", cone, 32, Q(4,10), [TEAL], teal, .09, smooth=False)
+gear("BigGear", 16, 4.25, 4.75, 5.45, .62, Matrix.Translation((0,0,.92)), [GOLD, GE], .035, math.pi/16)
+def bar(name, a, b, w, h, m): d = (b-a); M = frame((a+b)/2, d.cross(V3((-d.y,d.x,0)) if abs(d.x)+abs(d.y) > .01 else V3((1,0,0))).normalized(), d.normalized()); L = d.length/2; return prism(name, [(-w/2,-L),(w/2,-L),(w/2,L),(-w/2,L)], None, h, M, m, .015)
+for i in range(8):
+    p, q = cone((i*2)/16, .05), cone((i*2)/16, .985); bar("Spoke%d" % i, p, q, .13, .3, [GOLD, GE])
+gear("HubGear", 12, .55, .98, 1.25, .26, Matrix.Translation((0,0,2.42)), [GOLD, GE], .022)
+turned("HubDark", [(2.2,.62),(2.5,.6)], [NAVY], 20); turned("HubTop", [(2.45,.44),(2.53,.48),(2.78,.48),(2.86,.42),(2.9,.24),(3.95,.24),(4.02,.18)], [GOLD, GE], Q(14,24), .015, smooth=True)
+F = frame(V3((0,0,3.85)), V3((0,-1,0)))
+for s in (-1, 1): c = [(math.cos(math.tau*i/Q(18,32)), math.sin(math.tau*i/Q(18,32))) for i in range(Q(18,32))]; prism("KeyLoop", [(s*.85+.56*x, .1+.56*y) for x, y in c], [(s*.85+.31*x, .1+.31*y) for x, y in c], .3, F, [GOLD, GE], .025)
+prism("KeyBar", [(-.5,-.16),(.5,-.16),(.5,.1),(.24,.25),(-.24,.25),(-.5,.1)], None, .34, F, [GOLD, GE], .025)
+# clock hands lie on the front of the dial
+p, nn, d = on(cone, .75, .42, .1); H = frame(p, nn, UP)
+rot = lambda deg, z: H @ Matrix.Translation((0,0,z)) @ Matrix.Rotation(math.radians(deg), 4, "Z")
+for deg, L, z in ((154, 2.35, .16), (-27, 3.0, .16)):
+    M = rot(deg, z); prism("HandBar", [(.3,-.09),(L-1.0,-.06),(L-1.0,.06),(.3,.09)], None, .1, M, [BR, GE], .012)
+    c = L-.55; prism("HandTip", [(c-.55,0),(c-.1,-.3),(c+.75,0),(c-.1,.3)], [(c-.3,0),(c-.07,-.14),(c+.25,0),(c-.07,.14)], .12, M, [BR, GE], .012)
+gear("HandGear", 9, 0, .42, .56, .2, H @ Matrix.Translation((0,0,.14)), [GOLD, GE], .018); ball("HandPin", (0,0,0), .24, BR, (1,1,.8), M=H @ Matrix.Translation((0,0,.26)))
+turned("Pole", [(-2.0,.25),(2.2,.25)], [COP], Q(12,24)); turned("PoleLow", [(-3.6,.32),(-1.5,.32)], [COP], Q(12,24))
+for z in (-1.35, -2.15): turned("Band", [(z-.13,.36),(z-.1,.42),(z+.1,.42),(z+.13,.36)], [GOLD, GE], Q(14,28), .012)
+turned("Skirt", [(.55,.3),(.7,.5),(1.4,.55)], [GOLD, GE], Q(12,24))
+h = hook(.88, -3.85, 14, -2.2); pipe("Hook", h, .33, [COP, CE], Q(12,20), .02, smooth=True); hs = spline(h, 100)
+for k in (31, 52, 70, 91):
+    q, t = hs[k], (hs[k+1]-hs[k-1]).normalized(); pipe("HookBand%d" % k, [q-t*.14, q+t*.14], .4, [GOLD, GE], Q(12,20), .015)
+    for s in (-1, 1): ball("Rivet", q+V3((0,s*.4,0)), .075, BR, seg=8)
+for x, y, z, r in ((-2.6,-1,4.0,.42),(-4.2,.8,3.2,.22),(3.2,.9,3.7,.26),(-3.1,-1.2,-1.3,.42),(-4.0,.8,-1.0,.18),(2.7,-1,-1.1,.3)): gear("Cog", 8, r*.5, r*.78, r, .1, frame(V3((x,y,z)), V3((.15*x/4,-1,.1))), [SPARK], 0)

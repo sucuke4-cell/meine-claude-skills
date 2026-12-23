@@ -46,6 +46,8 @@ Rules:
 - Hidden sides follow the same style and the same amount of detail as the front.
 - `LITE=1` builds the light version (page, GLB), without it the fine one (render).
 
+`examples/umbrellas/` holds nine more umbrellas (`bash run.sh "lotus moor" front 600 12`) and `parts.py` with ready pieces: petal, gear, dome, skin, fur/ice shards, hook, eyes, chain rings.
+
 ### What makes it look good (learned by comparing with ChatGPT's umbrella, 2026-12-23)
 - **Dark stone and metal**: some metal (0.4 to 0.6) and roughness about 0.3, plus rim lights. The light then draws the edges by itself; keep the edge
   material only slightly lighter than the stone. Bright painted edge lines look like a wireframe. Parts that face up and forward need the darker stone.
