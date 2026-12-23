@@ -5,6 +5,11 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-23 – Neue Video-Art: Action-Kurzfilm ohne Worte, mit eigenen Ideen**
+- Nutzer: „ich will genausowas posten auf meine kanelen mit eigene ideen“ (drei Vorbilder: One Bowl, Last Stop, The Hedge Knight).
+- Folge: Skill `wordless-action-film`. Nur Technik übernehmen, nie Figuren, Orte, Geschichte oder Namen.
+- Offen: welche der drei eigenen Ideen (Torte, Drachen, Teddy), und wie viel Humor.
+
 **2026-12-23 – Rain Catcher: neues Rebirth-Fenster eingebaut (Version 36)**
 - Nutzer: „Ja, einbauen“ nach der Vorschau.
 - Folge: Rebirth hat jetzt den gleichen lebendigen Look wie Shop und Daily. Gespeichert, nicht veröffentlicht.

@@ -1,3 +1,7 @@
+# AKTUELL (2026-12-23, nachts, neu): Action-Filme ohne Worte
+- Drei Vorbilder ausgemessen, Skill `wordless-action-film` + `film_rt/action_kit.js` + `shared/action_check.py`, eigene Übung `episodes/practice1` (7 s, Füße geprüft).
+- Nächster Schritt: Nutzer wählt eine der drei Ideen (Vault „Videos/Action-Film ohne Worte“). Dann Humor fragen, Ablauf mit Sekunden, 6-8 Vorschau-Bilder, OK abwarten.
+
 # AKTUELL (2026-12-23, nachts): drei Wasser-Bosse für Rain Catcher
 - Voltara, Gulpmaw, Monsoon Queen („Tide Lords“): Modelle, Bewegung, Effekte, Kampf-Code, Arenen, Tests und Notizen liegen im Vault (Games/RainCatcher, Monster/, Modelle/). Einbau-Anleitung: Vault „Tide Lords einbauen“. NICHT in Studio getestet, geht nur am Laptop.
 - So prüft man ohne Studio: Games/RainCatcher/tools/bosses/run.py spielt die echten Luau-Module (fair = ausweichbar?, motion, setup = Import, arena = Arenen, film = Bilder für den Vorschau-Film), tools/smoke = Server.

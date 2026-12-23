@@ -12,3 +12,6 @@ Traps: every material with `onBeforeCompile` and numbers per figure needs its ow
 `export FILM3D_WORK=/home/user/fogwork FILM_SET=fog1` (folder with links to `ph` and `bv`), then `bake_light.py 1024 24` (about 19 min, two light maps per group: night and `_day`), `denoise_lm.py`, `export_set.py`, `char_sdf.py nora`, `char_sdf.py teddy`, `still.mjs film_rt/scene_fog1.html heroes,street,can,ladder,forgotten,name 1080 1920`.
 `makeStage({ dry: true, lamps, ground })`: no rain/river, volume fog in `S.fog` (front = where the wall of fog begins, thick, mist, all, clr = clearing around a person, box0/box1 = room without fog), `S.day(true)` = day light, figure shadows on the set, `S.U.uBlob` = soft contact shadow under feet, `actor.pale.value` = ghost look.
 Traps: walls seen from inside need normals to the inside or they get the light of the outside; rooms need many more samples (`SPP`).
+
+## Fights without words: `action_kit.js` (2026-12-23, example `episodes/practice1`)
+Slow-motion clock, body tracks with nailed feet, comic impact frames from the real figures, bursts, smoke, camera shake. How to use it: skill `wordless-action-film`. Figures `juno` and `brakk` (`char_sdf.py`), stage = the fog1 night street. `foot_check.mjs` works when `film.js` returns the feet while `window.DRY` is set.

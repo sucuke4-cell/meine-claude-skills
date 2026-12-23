@@ -33,6 +33,7 @@ Lies **`entscheidungen.md`** (in diesem Skill-Ordner) am Anfang jeder Sitzung bz
 | Video-Idee, Story, Hook, Skript, Untertitel, Posting-Plan | `social-video` |
 | Fertiges animiertes Video / neue Folge von „Never Open the Red Door“ | `story-video-studio` (braucht Claude Code mit dem Repo) |
 | Ein (virales) Video ansehen/analysieren, „mach so eins wie das“ | `watch` → `video-reference-analyst` (Analyse + 2–3 eigene Konzepte) → `social-video` / `story-video-studio` |
+| Action-Kurzfilm OHNE Worte (Kampf, Zeitlupe, Comic-Trefferbilder, wie „One Bowl“/„Last Stop“), mit eigener Idee | `wordless-action-film` (Kit `film_rt/action_kit.js`, Messung `shared/action_check.py`) + `story-idea-engine` + `ship-gate` |
 | Video-Regeln für TikTok/Reels/Shorts (Safe Zones, Länge, Tempo) | `short-form` |
 | Neue, originelle Story-Ideen („auf die keiner kommt“) | `story-idea-engine` (Generatoren, Frische-Check, Punkte, Ideen-Bank) |
 | Bewegungen sollen flüssiger/natürlicher wirken (Figuren + Gegenstände) | `motion-director` (motion_kit.js) |
