@@ -557,6 +557,12 @@
 - Danach: OK des Nutzers zur Vorschau abwarten, dann Beats 2–9 nach TREATMENT.md bauen (`film_voice1.py`), in Stücken rendern, Zwischenstände auf Branch `videos` sichern. Arbeitsordner `/home/user/v1work` ist NICHT im Repo.
 - 2026-12-23 01:30: Vorschau (16,4 s) fertig, geprüft, an den Nutzer geschickt. Gemessen: ca. 6–7 Minuten Rendern pro Sekunde Film mit Figuren → Rest (86 s) ca. 7–9 h. Der Container startet manchmal neu (Bilder blieben erhalten): `q4.sh`-Art benutzen, fertige Bilder werden übersprungen.
 
+## 2026-12-23 voice1 – Schritt 3 (FERTIG)
+- Nutzer: „Ganzes Video bauen“. Ganzer Film gerendert (102 s, 1080x1920, ca. 7,5 h), geprüft, mit Titelbild und Texten geliefert. MP4, Cover und Texte auf Branch `videos`, Texte auch in `episodes/voice1/beschreibung.txt`.
+- Beim Prüfen behoben: Lippen schauten durch die Hand (k2), verwischte Arme (Zwischenbilder), Bild zu dunkel fürs Handy, Tonspitzen.
+- Bekannte Schwächen: Kleidung wirkt etwas wie Knete, wenig schnelle Bewegung (film_gate-Wert 0, bei diesem ruhigen Grusel gewollt), beim Blinzeln für 1–2 Bilder dunkler Lidrand.
+- Offen: Rückmeldung des Nutzers; Horror-Kanal ja/nein.
+
 ## 2026-12-23 vfx-meister Runde 7 (8 Referenz-Videos)
 - Neu: `roblox/vfx-kit/tools/cine` (Player, 16 Bilder, 8 Szenen als Vorschau-Film). Anleitung: Skill vfx-meister, Job 4. Filme liegen NICHT im Repo (neu rendern: `render.mjs`).
 - Offen: eine Szene in echten Roblox-Code umsetzen (Luau-Export fehlt), Bilder am Laptop hochladen, Studio-Vergleich. fog1 Schritt 4 (ganzes Video) wartet weiter auf das OK des Nutzers.

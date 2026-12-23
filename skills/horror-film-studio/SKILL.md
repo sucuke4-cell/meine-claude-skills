@@ -62,6 +62,14 @@ Copy `film3d/f.sh` into the work folder first. `$R` = the film3d folder.
 - Hands: `hand()` for the palm direction, `tip()` to bring a fingertip to a point.
 - Do not change a shot's box between two runs with half-finished frames; `Shot.fit` repairs one pixel of difference.
 
+## Whole film: lessons from voice1 (102 s, finished 2026-12-23)
+- Real time: about 7.5 h on 4 cores for 45 shots (8 of them stills). Use a queue that skips finished frames (`queue_voice1.sh`), so a restart costs nothing.
+- **Order of checks:** `strip.py out.png shot,shot 8` per block while it renders, `need` + extra frames, cut, then 1 frame per second of the whole film. Smears in fast arms and blinks before the `need` step are normal, judge them only after it.
+- Hand over the mouth: palm target about 3 cm in front of the lips and `press` on the mouth, or the lips poke through the hand.
+- After the cut run bright_check: these night sets came out at luma 53 (min 60). `export.sh` lifts the shadows with a curve and limits the peaks. film_gate.py needs too much memory for 100 s here (killed); measure at 180 px as a stream instead.
+- Filter strings with spaces (curves) must be quoted as "$F"; unquoted they broke the export without a visible error. Check file time and brightness of the new file.
+- Cover: one still at full size (`f.sh shot 1.0 64 2 <second>`, about 10 min), then `cover_voice1.py`.
+
 ## Known weak points
 Clothes have few folds; pyjama top and trousers look a bit like clay; headlights through the window above the door are missing in the last still.
 

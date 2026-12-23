@@ -169,7 +169,7 @@ def bedroom(warm=26):
 def eli_bed(S): C = K.eli(Q); C.base = dict(cx=6); arms(C, 14, 34); C.arm.location = (-.41, 2.62, -.14); C.arm.rotation_euler = (0, 0, math.radians(9)); return C
 B2, B3 = sc(2), se(2); C7, C8, C9, C10 = vs('blue') - .22, vs('come') - .12, 21.75, 25.62
 def bedcam(p, z=1.20, lens=37): camera((-.10, .86, z), (-.24, 2.7, .99), lens, p, 2.8)
-@shot(B2, C7, exposure=.75, zoom=(1.0, 1.05), focus=(.38, .45), dip=1)
+@shot(B2, C7, exposure=.75, zoom=(1.24, 1.32), focus=(.02, .56), dip=1)
 def c1():        # their game: knock on the bedroom door
     S, m = bedroom(); C = eli_bed(S); p = head_pt(C); light('AREA', (-1.15, 1.5, 1.6), p, 9, WARM, .4); light('AREA', (1.0, 1.4, 1.9), p, 4, COOL, .5); bedcam(p)
     def f(t):
@@ -181,7 +181,7 @@ def c2():        # Mom's face in the door gap
     def f(t):
         u = t - C7; S.bdoor.rotation_euler = (0, 0, math.radians(34 + 40 * E(.35, 1.0, u))); sw = body(D, t, 2); head(D, track(u, [(0, dict(x=4, z=-3, y=8), 0), (.9, dict(x=3, z=2, y=-3), .35)]), sw, (-.4, 2.5, .95)); face(D, dict(smile=.7, squint=.2, browOutUp=.35), mouth('blue', t), blink(u, [1.05]))
     return S, [D], f
-@shot(C8, C9, exposure=.75, zoom=(1.03, 1.06), focus=(.38, .45), src_plate='c1')
+@shot(C8, C9, exposure=.75, zoom=(1.32, 1.36), focus=(.02, .56), src_plate='c1')
 def c3():        # "Come in, Mom!"
     S, m = bedroom(); C = eli_bed(S); p = head_pt(C); light('AREA', (-1.15, 1.5, 1.6), p, 9, WARM, .4); light('AREA', (1.0, 1.4, 1.9), p, 4, COOL, .5); bedcam(p)
     def f(t):
@@ -366,7 +366,7 @@ def k1():        # dark stairs; the bedroom door opens by itself
 def k2():        # hand over his mouth
     S, m = inside(lamp=30, moon=.5, fill=2); C, p = eli_hall(S, x=-.10, y=2.35, rz=-2, lamp=8, moon=5, lens=45, cam=(.30, 1.20, -.06), at=-.09); h = C.ik('fore.R', (0, 0, 1), chain=2, pole=(-.9, 2.0, .5)); k = sc(9) - .6
     def f(t):
-        u = t - I1; sw = body(C, t, 1, .5, 1.4); r = E(.05, .42, u); C.arm.location.y = 2.30 + .22 * E(.9, 2.0, u); head(C, track(u, [(0, dict(x=-12, z=22, y=3), 0), (1.45, dict(x=2, z=34, y=-3), .4)]), sw, (1.0, 3.6, 3.0) if u < 1.5 else (.9, 3.7, 1.1)); C.curl('R', 14, 10); M_ = hr(C, (.074, -.146, 1.166)); h.location = p + Vector((-.25, -.16, -.25)); ax = hr(C, (1, .02, .16)) - hr(C, (0, 0, 0)); bk = hr(C, (0, 1, 0)) - hr(C, (0, 0, 0)); C.tip('R', h, M_, ax, bk, 1, r); face(C, dict(FEAR, wide=1, browInUp=1, jaw=.12 * (1 - r)), bl=blink(u, [1.42]))
+        u = t - I1; sw = body(C, t, 1, .5, 1.4); r = E(.05, .42, u); C.arm.location.y = 2.30 + .22 * E(.9, 2.0, u); head(C, track(u, [(0, dict(x=-12, z=22, y=3), 0), (1.45, dict(x=2, z=34, y=-3), .4)]), sw, (1.0, 3.6, 3.0) if u < 1.5 else (.9, 3.7, 1.1)); C.curl('R', 14, 10); M_ = hr(C, (.074, -.176, 1.166)); h.location = p + Vector((-.25, -.16, -.25)); ax = hr(C, (1, .02, .16)) - hr(C, (0, 0, 0)); bk = hr(C, (0, 1, 0)) - hr(C, (0, 0, 0)); C.tip('R', h, M_, ax, bk, 1, r); face(C, dict(FEAR, wide=1, browInUp=1, press=r, jaw=.12 * (1 - r)), bl=blink(u, [1.42]))
     return S, [C], f
 def lastset(lamp=5, eli=True):
     S, m = inside(lamp=lamp, fill=0, moon=.3); C = None
