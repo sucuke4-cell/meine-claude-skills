@@ -5,6 +5,10 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-23 – Vier neue Roblox-Pakete angenommen: Xyzin R6, folk-combat-animation, folk-pet-sim-ui, Karten-Paket**
+- Nutzer: Karten „nur den Inhalt daraus“ und daraus eigene Welten; Menüs „können es bisschen verändern“; Kampf „übernehmen einfach“, nur kleine Änderungen; Xyzin „nicht vergessen“.
+- Folge/Regel: Xyzin öffentlich (MIT). Kampf + Menüs privat im Vault (keine Lizenz). Karten-Paket nur auf dem Laptop (Lizenz verbietet Hochladen). Offen: nein.
+
 **2026-12-23 – phone1 kam gut an („hast du gut gemacht“); nächste Story: fog1 „Every Night, The Fog Takes One House“, KEIN Humor**
 - Nutzer wählte aus 3 Ideen die Nebel-Story. Reserve: „The Last Bus Stops At Your Happiest Day“ (Opa-Twist), „The Sun Only Rises If Someone Rings The Bell“.
 - Folge/Regel: gleicher Look (film_rt, Roblox-Blockfiguren) und gleicher Ablauf wie phone1: Story, Bilder, kurze Vorschau, Video, jedes Mal OK abwarten. Offen: ja (OK zur Story).
