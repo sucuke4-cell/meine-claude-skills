@@ -43,7 +43,7 @@ Oder in Claude Desktop: **Customize → Plugins → Add → aus Repository** und
 Für `watch` braucht der Laptop Python 3.10+, ffmpeg und yt-dlp. Sag Claude: „Richte watch ein“, dann hilft es dir dabei.
 
 ## Neue Skills hinzufügen
-Neuen Skill-Ordner nach `skills/` legen und `tools/make-zips.sh` ausführen (erzeugt die ZIPs neu). Oder sag einfach Claude: „Füg diesen Skill zu meinem Skill-Repo hinzu“ und gib den Link oder die ZIP.
+Neuen Skill-Ordner nach `skills/` legen und `python3 tools/make_zips.py` ausführen (geht auch unter Windows; ein einzelner Skill: `python3 tools/make_zips.py <Skill-Ordner> <Ziel-Ordner>`) (erzeugt die ZIPs neu). Oder sag einfach Claude: „Füg diesen Skill zu meinem Skill-Repo hinzu“ und gib den Link oder die ZIP.
 
 ## Wichtig
 - Die Depot-Skills sind **keine Anlageberatung**. Investieren kann zum Totalverlust führen.
