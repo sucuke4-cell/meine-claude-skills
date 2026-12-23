@@ -1,6 +1,8 @@
 # AKTUELL (2026-12-22): Roblox-Story phone1
 - Plan: video-studio/episodes/phone1/STORY.json (Ada 12, Finn 7, Stadt Harrow Bend). Baukasten: video-studio/film_rt (README lesen).
-- Schritt 1 Story: fertig. Schritt 2 Vorschau-Bilder: episodes/phone1/preview, warten auf OK. Danach Schritt 3 (Stimmen, Musik, Geräusche, kurze Vorschau, wieder OK abwarten), Schritt 4 (fertiges Video, Cover, Titel, Beschreibung, Hashtags).
+- Alle 4 Schritte FERTIG (2026-12-23): Video 1:48 (24 fps, 1080x1920), Cover, Titel und Texte an den Nutzer geschickt. Texte: episodes/phone1/beschreibung.md. Warten auf sein Feedback.
+- Neu rendern: README in film_rt; Bilder liegen NICHT in Git (ca. 70 Min. mit 3 Workern). Endschnitt mit Aufhellung: ffmpeg curves 0/0 0.12/0.16 0.3/0.385 0.6/0.68 1/1 + saturation 1.22, Ton mit alimiter 0.72 bei 192 kHz, letzte 3 schwarze Bilder weglassen (2598 Bilder).
+- Gelernt: fall() braucht `lie` (Höhe im Liegen), sonst versinken Figuren im Boden; Kamera bei Landungen nicht auf Bodenhöhe. film_gate.py bei langen Videos in 36-s-Teilen laufen lassen (Speicher).
 - voice1 und film3d nicht ändern (andere Sitzung).
 
 # Übergabe an den nächsten Chat (Stand 2026-12-01, alle 3 Meme-Videos fertig)
