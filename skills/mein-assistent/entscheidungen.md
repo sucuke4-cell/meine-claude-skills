@@ -5,6 +5,10 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-23 – Rain Catcher: alle fünf Bosskreise neu gebaut (Version 35)**
+- Nutzer: „bau ein und dan kannst du auch direkt das gleiche machen bei alle anderen böse damit die area cooler aussieht“.
+- Folge/Regel: Jeder Bosskreis hat ein eigenes Wahrzeichen und ein eigenes Tor. Boden im Kampfkreis ruhig und frei, Rot nur für Angriffe. · offen: nein
+
 **2026-12-23 – Karten-Skill `map-atelier` von ChatGPT angenommen, immer zusammen mit `bild-zu-3d`**
 - Nutzer: Jede Area soll sich wie eine eigene Welt anfühlen, Bossbereiche beeindrucken, Handy zuerst, echte Bilder von oben und aus Spielersicht. Gilt auch für künftige Spiele.
 - Folge/Regel: Wahrzeichen und Boss-Tore als eigene 3D-Modelle bauen, Rain Catcher behält die gerade Strecke, erst Vorschau, dann OK. · offen: nein
