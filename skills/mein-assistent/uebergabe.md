@@ -528,3 +528,4 @@
 - Nutzer hat voice1 wieder freigegeben. Fertig: alle Stimmen + Ton für das ganze Video (102 s), Szenen a1–b3 animiert (0–16 s), Schnitt-Werkzeug `film_cut.py`.
 - Beim Prüfen behoben: Augenrollen, weißes Haar von hinten, zu kleiner Mund, weißer Rand beim Blinzeln.
 - Danach: OK des Nutzers zur Vorschau abwarten, dann Beats 2–9 nach TREATMENT.md bauen (`film_voice1.py`), in Stücken rendern, Zwischenstände auf Branch `videos` sichern. Arbeitsordner `/home/user/v1work` ist NICHT im Repo.
+- 2026-12-23 01:30: Vorschau (16,4 s) fertig, geprüft, an den Nutzer geschickt. Gemessen: ca. 6–7 Minuten Rendern pro Sekunde Film mit Figuren → Rest (86 s) ca. 7–9 h. Der Container startet manchmal neu (Bilder blieben erhalten): `q4.sh`-Art benutzen, fertige Bilder werden übersprungen.

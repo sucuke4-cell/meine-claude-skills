@@ -42,6 +42,7 @@ Arguments: shot, size (1 = 1080x1920), hair amount, samples. Pictures land in `o
 | Film frame, close-up with hair, 540x960, 12 samples | 18 s |
 A 93 s film at 24 fps is about 2,230 frames: roughly 11 h at 540x960, up to about 20 h at 720x1280 (estimate, not tested).
 Tested and used: box render + 12 fps with in-betweens (see below). Not tested: cheaper hair shader, fewer hairs in wide shots.
+Measured with box render + in-betweens (720x1280, 12 samples, two at once): 6-7 min per film second with characters.
 A cloud container can be shut down when idle: render in short blocks and save finished frames outside the container before the next block.
 
 ## Animated film (film_voice1.py + film_cut.py)
