@@ -71,6 +71,7 @@ Lies **`entscheidungen.md`** (in diesem Skill-Ordner) am Anfang jeder Sitzung bz
 | Waffen-Kampf und Parkour für R6 mit fertigen Bewegungen | `folk-combat-animation` (PRIVAT im Vault unter Tools/; übernehmen, nur kleine Änderungen) |
 | Simulator-Menüs (Shop, Inventar, Tagesbelohnung, Codes) | `folk-pet-sim-ui` (PRIVAT im Vault unter Tools/; als Vorlage, etwas verändern, in Rain Catcher nicht installieren) |
 | Roblox-Welt, Area, Bossarena planen, gestalten, verbessern oder nur prüfen | `map-atelier` (privat im Vault, `Tools/map-atelier/`) zusammen mit `bild-zu-3d` für einzigartige Modelle |
+| Neuer Roblox-Boss aus einem Satz, Bild oder Video (3D-Entwurf, drehbare Galerie, 3-Sekunden-Film, Kampf-Idee) | `boss-atelier` (privat im Vault, `.claude/skills/boss-atelier/`); Entwürfe sind Standfiguren ohne Skelett, für das Spiel danach `roblox-creatures` / `blender-rigging` |
 | Ganze Roblox-Welt in Blender bauen | `roblox-map-builder` (NUR auf dem Laptop, Lizenz verbietet Hochladen; nur Methode, eigene Welten) oder fwjelaa `make-map` |
 | Bild → Roblox-Modell | fwjelaa `make-model` (im Vault unter fwjelaa/skills/make-model) |
 | Man sieht nicht, dass es Nacht ist / Hintergrund leer oder nur grün / kein Wald im Hintergrund | `mood-skies` (sky_kit.js: Mond, Sterne, Milchstraße, Wolken, Sternschnuppe, Baumwand, Horizont-Silhouetten) |
