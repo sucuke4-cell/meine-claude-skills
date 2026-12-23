@@ -88,6 +88,7 @@ No narrator. Sounds sit on actions, not on cuts. Every hit = whoosh before + bod
 before the biggest hit. `shared/action_sfx.py` builds the whole track from a list of words (`hit`, `block`, `big`, `crash`, `land` ...) with film seconds. Loud and quiet seconds must differ by more than 12 dB. Effects from earshot, music from `orchestra-score`.
 
 ## Check
+- FIRST `node film_rt/motion_check.mjs <episode>` (20 s, renders nothing): inside each other, joint pops, head cut off or covered, camera jerks, nobody moves, figure too small, percent of pictures with the hero's face. Fix until only wanted marks are left, then `foot_check.mjs`, then stills, then the long render. Needs `drills/common.js` (`D.out()` answers with the probe).
 `python3 video-studio/shared/action_check.py film.mp4` (cuts, impact frames, movement, loudness, warm/cold). It misses impact frames with many colours (it found none of the five in The Hedge Knight)
 and counts some cuts wrong in fast fights, so still look at a contact sheet. Then `short-form` and `ship-gate`.
 
@@ -97,6 +98,18 @@ and counts some cuts wrong in fast fights, so still look at a contact sheet. The
 - Proven in short drills only: one-take, object in the hand, stick, two enemies, clash, quiet acting. NOT proven: a whole 60-90 s film, more than three figures, sword fights.
 
 ## Learning log (newest on top, add one block after every film)
+**Repair round (2026-12-23), same 5 drills, every single picture measured.** `film_rt/motion_check.mjs` set 594 marks on 1032 pictures (one picture can get several) that I had called good after looking at contact strips. Contact strips lie: measure first, then look.
+- Biggest hidden mistake: figures stood up to half a body inside each other. `spread(hero, heroKeys, [[enemy, keys]], seconds)` before `track()` moves the enemies apart, neighbouring keys come along so that nobody jumps.
+- Fists inside heads: `clear(attacker, victim)` in both directions after `act()`. A blow that lands on a weapon needs `gripAt` onto the weapon, or it goes through it.
+- A flip over a big enemy goes in FRONT of him (0.9 m towards the camera), never through him.
+- Face visible went from 19 % to 72 % in the one-take: the camera stands on the side of the ENEMY the hero looks at (0.6-1.4 m off the middle) and swings over when the hero turns. For a block turn the hero 40 degrees towards the camera.
+- A thrown back enemy needs 0.13-0.24 s from hit to flying (`ease: 'lin'`), 0.07 s is a teleport at 30 fps.
+- Camera moves use `smooth(T_)(t)`, never the clock with freezes, or the camera jerks at every hit.
+- Folded enemy (`fold`) reaches 0.9 m forward with the head: put him that much farther away.
+- Third number of `D.cam` is the LENS (small = wide). After images: alpha .09, not .4.
+- Red skin in the dark: `S.grade.tone.value = .7` keeps the colour when the contrast is pushed.
+- Rest marks that are fine: own arm in front of the face while blocking or drawing back, an enemy arm over the head while ducking.
+
 **Practice rounds (2026-12-23), 5 drills, no film.** Foot check: 0 slides in all of them.
 - Round 1-3: haze away, more poses, ink stars, flames, after images. Round 4: faces and clothes were the real gap, not effects. Round 5: warm full room plus slow acting looked closest to the references.
 - Hair took four tries: scales (too many short locks), palm tree (tips too far off), paper (flat facets), good (long, wide, smooth, grooves).
@@ -106,7 +119,7 @@ and counts some cuts wrong in fast fights, so still look at a contact sheet. The
 - Weapon missing in the impact frame: give it as one more actor, `[{ root: broom }, '#0a0a0c']`, and set `visible = true` again at the start of every picture.
 - After the last hit the camera belongs to the hero, not to the middle between both, or the hero stands at the edge.
 - Quiet rooms need a sound bed about three times as loud as outside, or it feels like the sound is broken. Example lists: `episodes/drill_*/sounds.json`.
-- Speed: about 0.8-1.0 s per picture at 540x960 with 3 workers. Next weak points: darkness on skin turns orange-red, empty wood in the lower third of the bakery shot, only two sets.
+- Speed: about 0.8-1.0 s per picture at 540x960 with 3 workers. Next weak points: empty wood in the lower third of the bakery shot, only two sets.
 - From the user's Film-Atelier package (method only): `references/film-method.md`.
 
 **practice1 (2026-12-23), 7.2 s, first exercise.** Lunge, slow duck, uppercut, impact frames A/B, flight into crates, hero looks back.

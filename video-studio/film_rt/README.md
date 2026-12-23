@@ -18,3 +18,5 @@ Slow-motion clock, body tracks with nailed feet, comic impact frames from the re
 
 ## Drawn look and fight poses (2026-12-23)
 `anime_look.js` = drawn face, hair locks, stitched clothes, ink edge on top of the `actor.js` figures. `fight_moves.js` = fight poses as words. `action_kit.js` got flames, ink stars, after images, flying cloth, glowing eyes, broken pieces that stay and breathing. Examples: `episodes/drill_*`. Rules: skill `wordless-action-film`.
+
+`motion_check.mjs <episode>` measures every picture without rendering (figures inside each other, jumps, hidden face, camera jerks). Helpers in `action_kit.js`: `spread`, `clear`, `smooth`, `bodies`, `overlap`.
