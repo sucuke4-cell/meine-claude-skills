@@ -1,0 +1,30 @@
+# How strong community effects are built (measured on 9 finished effects, 1,179 emitters + 81 beams, 2026-12-23)
+Names, texture ids and the original files are NOT here (makers' rights unclear); they are in the user's private vault under `Assets/VFX Vorlagen/`.
+
+## The user asks for one of them, or "like this but blue"
+1. Vault → `Assets/VFX Vorlagen/VFX Vorlagen.md` picks the file. 2. `tools/vfx_to_luau.py` with `--hue/--scale/--mobile/--only`. 3. `tools/verify_luau.py`. 4. `tools/preview/play.mjs` → show picture/short video, wait for OK. 5. Studio on the laptop. Full commands: `roblox/vfx-kit/tools/README.md`.
+New file from the user: same README, first line; look into its scripts before anything goes into a game.
+
+## The user asks for something new: rules that make the difference
+| Goal | How the pros do it |
+|---|---|
+| Rich look | 20-60 **different** layers, 14-58 textures; each layer alone is boring. Median rate 3-13 per s, life 0.7-2 s (aura) to 4 s (ice, calm) |
+| One look | ONE colour family for everything (one hex or a sequence inside one hue); contrast comes from Brightness (median 5-12, single accents 50-150), not from other colours |
+| Ground ring | 10-15 VelocityPerpendicular layers at one spot, speed about 0.001 (only gives the direction), size 0 → 12-40 growing, rate 3-10, life 1.2-1.6, ZOffset 0.001, 0.002 ... so they never flicker, LockedToPart |
+| Soft in and out | Transparency 1 → 0 (at 0.4-0.5) → 1 in 75-90 % of all layers. Hard start only for bursts |
+| Animated | 45-77 % of layers are flipbooks (4x4 or 8x8), OneShot over the life |
+| Dark core / ink | LightEmission below 0 (-0.5 to -5) or black with LightEmission 0; needs a bright layer behind it. Pure additive layers alone look washed out |
+| Aura on a body | The same 4-6 emitters on EVERY limb (they follow the animation) + ground stack + few big glows with ZOffset -1 to -2 behind the body |
+| Storm / big ring | 17-18 invisible parts in a circle, each with the same 12 emitters and one rotation; Acceleration toward the middle |
+| Black hole / suction | Size big → 0, black, VelocityPerpendicular, 600-900 deg/s, inward shape; bright background |
+| Portal | 14 perpendicular rings of nearly the same size (6.5-14 studs) + centre glow behind + shards with Drag + smoke at the foot + 2 coloured lights |
+| Curtains / streaks in the back | Very big particles (50+ studs), about 0.9 transparent, Brightness 5-15, ZOffset -5 |
+| Lens flare | 8 flares in one spot, Squash -0.5, life 2, rate 2 (always about 4 alive = steady pulse) |
+| Slow, heavy | TimeScale 0.15-0.5 on aura layers |
+| Spell with hits | All emitters off, attributes EmitCount (1-5 big, 5-15 middle, 25-50 sparks) and EmitDelay; next shot +0.3 s, impact right after its shot; Drag 3-8 on sparks |
+| Pose | A floating idle of 4-8 s (114-121 keyframes) sells an aura as much as the particles |
+Cost: 700-3,500 particles alive. Fine for a show-piece; in a game use `--mobile` (about 1/3) and max 1-2 such auras near each other.
+
+## Mistakes already made
+- Dropping "nearly transparent" layers for mobile removed the most visible background: transparency 0.94 x Brightness 15 IS visible. Doubles only count when size, blend and brightness match too.
+- Turning blue into orange with the same darkness gives brown: lift dark steps (the tool does).

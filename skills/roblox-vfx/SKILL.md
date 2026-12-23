@@ -36,6 +36,11 @@ skill (blind-review lessons). The user's rules win: **show a preview picture fir
 - Client draws, server decides (`VfxKitNet`: allow-list, rate limit, range, shared seed).
 - Textures white/greyscale, tinted in code; ids only after a real upload ("" = placeholder, never invented).
 
+## Copy or learn from a finished effect (.rbxm)
+"Make it 1:1 like that file", "the Carnage aura in blue", "a portal like the pros": read `references/pro-effects.md` first (rules
+measured on 9 strong effects + the way to rebuild them). Tools without Studio: `roblox/vfx-kit/tools/README.md` (read, play,
+rebuild as Luau with new colour/size/mobile version, check every number). Originals: private vault `Assets/VFX Vorlagen/`.
+
 ## Verified facts (Creator Hub, 2026-12-21)
 Particle Lifetime max 20 s; Rate max 400/s (100/s mobile); flipbook ≤ 30 fps (Loop), 1024² with spacing; Highlight
 max 255 per client; Trail.Lifetime is a number; Beam TextureMode Wrap/Static/Stretch.
