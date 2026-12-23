@@ -103,6 +103,10 @@ and counts some cuts wrong in fast fights, so still look at a contact sheet. The
 - A flip must turn around the middle of the body (`spin`), not around the feet.
 - The dim value of `light()` is 0 = bright, 1 = dark. I mixed it up once and got black figures.
 - A candle light on top of a cake burns the picture out from above. Put the light 15 cm higher and weak.
+- Weapon missing in the impact frame: give it as one more actor, `[{ root: broom }, '#0a0a0c']`, and set `visible = true` again at the start of every picture.
+- After the last hit the camera belongs to the hero, not to the middle between both, or the hero stands at the edge.
+- Quiet rooms need a sound bed about three times as loud as outside, or it feels like the sound is broken. Example lists: `episodes/drill_*/sounds.json`.
+- Speed: about 0.8-1.0 s per picture at 540x960 with 3 workers. Next weak points: darkness on skin turns orange-red, empty wood in the lower third of the bakery shot, only two sets.
 - From the user's Film-Atelier package (method only): `references/film-method.md`.
 
 **practice1 (2026-12-23), 7.2 s, first exercise.** Lunge, slow duck, uppercut, impact frames A/B, flight into crates, hero looks back.
