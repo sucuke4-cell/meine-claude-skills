@@ -523,3 +523,8 @@
 - Neuer Baukasten `video-studio/film3d` (Blender/Cycles, kostenlos, CC0-Grundformen): echte Gesichter mit Mimik, Strähnen-Haare, Kleidung, echtes Licht. Einrichten: `bash video-studio/film3d/setup.sh`.
 - Gebaut: Eli, Mama, Flur mit Treppe + Lamellen-Schrank, Veranda, Straße, Nachbarhaus, Regen. Vorschau-Bilder: Eli, Mama, Haus außen, Flur, Türspion, letztes Bild (`shots_voice1.py`).
 - **PAUSIERT auf Wunsch des Nutzers** (Rendern dauert zu lange). Skill `horror-film-studio` gespeichert, Horror-Kanal ist eine Idee. Nur weitermachen, wenn der Nutzer es sagt. Dann Schritt 2: Stimmen, Geräusche, kurze Vorschau (Kopien der Stimme = immer dieselbe Audiodatei), dann Schritt 3: fertiges Video + Cover + Texte.
+
+## 2026-12-23 voice1 – Schritt 2 (Vorschau 0–16 s)
+- Nutzer hat voice1 wieder freigegeben. Fertig: alle Stimmen + Ton für das ganze Video (102 s), Szenen a1–b3 animiert (0–16 s), Schnitt-Werkzeug `film_cut.py`.
+- Beim Prüfen behoben: Augenrollen, weißes Haar von hinten, zu kleiner Mund, weißer Rand beim Blinzeln.
+- Danach: OK des Nutzers zur Vorschau abwarten, dann Beats 2–9 nach TREATMENT.md bauen (`film_voice1.py`), in Stücken rendern, Zwischenstände auf Branch `videos` sichern. Arbeitsordner `/home/user/v1work` ist NICHT im Repo.

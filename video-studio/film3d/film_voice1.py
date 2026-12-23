@@ -25,9 +25,11 @@ def mouth(key, t):
     j = int(i); return {q: m[q][j] * (1 - i + j) + m[q][j + 1] * (i - j) for q in m}
 def face(C, emo, talk=None, bl=0., gain=1.):
     f = dict(emo); talk = talk or {}
-    for q, v in talk.items(): f[q] = max(f.get(q, 0), v * gain) if q != 'jaw' else f.get('jaw', 0) * (1 - min(1, 2 * sum(talk.values()))) + v * gain
+    for q, v in talk.items(): f[q] = max(f.get(q, 0), v * gain) if q != 'jaw' else f.get('jaw', 0) * (1 - min(1, 2 * sum(talk.values()))) + min(.8, v * gain * 1.5)
     if talk.get('press', 0) > .3: f['jaw'] *= 1 - talk['press']
-    f['blink'] = max(f.get('blink', 0), bl); f['wide'] = f.get('wide', 0) * (1 - bl); C.set_face(**f)
+    f['blink'] = max(f.get('blink', 0), bl); f['wide'] = f.get('wide', 0) * (1 - bl); [f.__setitem__(q, f.get(q, 0) * (1 - .6 * bl)) for q in ('browInUp', 'browOutUp')]; C.set_face(**f)
+    C.eb = getattr(C, 'eb', None) or [e.location.copy() for e in C.eyes]        # the eyeball sinks back while the lids close, so no white shows at the corners
+    for e, b in zip(C.eyes, C.eb): e.location = b + Vector((0, .010 * bl, 0)); e.scale = (1 - .10 * bl,) * 3
 def arms(C, a=17, el=8, side='LR'):
     for s in side: q = 1 if s == 'L' else -1; C.rot(f'upper.{s}', y=a * q, x=2); C.rot(f'fore.{s}', x=-el, y=4 * q); C.curl(s, 22, 14)
 def body(C, t, seed, breath=.27, amp=1.):
@@ -78,14 +80,14 @@ def a3():        # Mom stands BEHIND him, finger on her lips
     g = D.ik('fore.R', (0, 0, 1), chain=2, pole=(-.75, 1.0, .5)); k = D.ik('fore.L', (0, 0, 1), chain=2, pole=(.7, 1.7, .7)); light('AREA', (-.9, .5, 1.75), q, 9, WARM, .3); light('AREA', (.75, .35, 1.9), p, 6, COOL, .35); rim(light('AREA', (.6, 2.3, 2.2), q, 14, COOL, .3)); camera((.06, .07, 1.60), (.03, 1.2, 1.29), 27, p.lerp(q, .5), 4.)
     def f(t):
         u = t - C2; sw = body(C, t, 1, .4, 1.3); body(D, t, 2)
-        head(C, track(u, [(0, dict(x=-3, z=2), 0), (.35, dict(x=-12, z=-30, y=-6), .5), (1.55, dict(x=-2, z=2), .45)]), sw, q if .45 < u < 1.7 else (.2, 0, 1.4)); face(C, track(u, [(0, dict(wide=.9, browInUp=.8, browOutUp=.3, jaw=.2), 0), (.6, dict(wide=1, browInUp=1, browOutUp=.4, jaw=.34), .3), (1.7, dict(wide=.9, browInUp=.9, frown=.4, jaw=.06), .4)]), bl=blink(u, [.42, 1.62])); on_shoulder(C, D, k, t)
-        head(D, track(u, [(0, dict(x=6, z=2), 0), (.9, dict(x=10, z=9), .5)]), (0, 0), p if .3 < u < 1.4 else (.2, 0, 1.3)); r = E(.05, .5, u); mth = head_pt(D, 1.397); g.location = Vector((-.40, 1.10, 1.0)); D.curl('R', 82, 55, fingers=(.06, 1, 1, 1)); D.tip('R', g, mth + Vector((.004, -.022, .012)), (.16, .10, 1), (.55, .85, 0), 0, r)
+        head(C, track(u, [(0, dict(x=-3, z=2), 0), (.35, dict(x=-20, z=-34, y=-6), .5), (1.55, dict(x=-2, z=2), .45)]), sw, q if .45 < u < 1.7 else (.2, 0, 1.4)); face(C, track(u, [(0, dict(wide=.9, browInUp=.8, browOutUp=.3, jaw=.2), 0), (.6, dict(wide=1, browInUp=1, browOutUp=.4, jaw=.34), .3), (1.7, dict(wide=.9, browInUp=.9, frown=.4, jaw=.06), .4)]), bl=blink(u, [.42, 1.62])); on_shoulder(C, D, k, t)
+        head(D, track(u, [(0, dict(x=6, z=2), 0), (.3, dict(x=17, z=17), .4), (1.4, dict(x=8, z=5), .4)]), (0, 0), p if .3 < u < 1.4 else (.2, 0, 1.3)); r = E(.05, .5, u); mth = head_pt(D, 1.397); g.location = Vector((-.40, 1.10, 1.0)); D.curl('R', 82, 55, fingers=(.06, 1, 1, 1)); D.tip('R', g, mth + Vector((.004, -.022, .012)), (.16, .10, 1), (.55, .85, 0), 0, r)
         face(D, dict(oo=.35, browInUp=.6, wide=.55, frown=.1), bl=blink(u, [1.38]))
     return S, [C, D], f
 C4 = ve('open2') + .35; C5 = vs('rule') - .35
-@shot(C3, C4, exposure=.9, zoom=(1.0, 1.07), focus=(.5, .5), hot=lambda S: child(S.lever))
+@shot(C3, C4, exposure=.72, zoom=(1.0, 1.07), focus=(.5, .5), hot=lambda S: child(S.lever))
 def b1():        # from behind: both stare at the door, the same sentence again
-    S, m = inside(lamp=60, fill=8); C, D = pair(S, 1.15, .10, .02, -.42); k = D.ik('fore.L', (0, 0, 1), chain=2, pole=(-.1, 1.9, .7)); light('AREA', (-.75, .9, 1.9), (.3, 0, 1.1), 8, WARM, .3); rim(light('AREA', (.9, .5, 2.2), (0, 1.4, 1.2), 18, COOL, .3)); camera((-.05, 3.0, 1.42), (-.03, .4, 1.13), 30, (HX, 0, 1.05), 4.)
+    S, m = inside(lamp=60, moon=.10, fill=8); C, D = pair(S, 1.15, .10, .02, -.42); k = D.ik('fore.L', (0, 0, 1), chain=2, pole=(-.1, 1.9, .7)); light('AREA', (-.8, 2.7, 1.9), (.2, .8, 1.0), 16, WARM, .3); rim(light('AREA', (.9, .5, 2.2), (0, 1.4, 1.2), 4, COOL, .3)); camera((-.05, 3.0, 1.42), (-.03, .4, 1.13), 30, (HX, 0, 1.05), 4.)
     def f(t):
         u = t - C3; lever(S, rattle(t, vs('open2') - .1)); sw = body(C, t, 1, .45); body(D, t, 2); on_shoulder(C, D, k, t)
         head(C, dict(x=1 + 3 * E(1, 1.3, u), z=4), sw, (HX, 0, 1.05)); head(D, track(u, [(0, dict(x=6, z=8), 0), (1.7, dict(x=8, z=30), .5)]), (0, 0), (HX, 0, 1.05)); face(C, dict(wide=1)); face(D, {})
@@ -96,7 +98,7 @@ def b2():        # Mom tells him the one weakness
     w = vs('only')
     def f(t):
         sw = body(C, t, 1); s2 = body(D, t, 2); on_shoulder(C, D, k, t); door = Vector((.3, -.2, 1.2))
-        head(C, track(t, [(0, dict(x=0, z=3), 0), (w + .5, dict(x=-6, z=-30, y=-6), .6)]), sw, door if t < w + .6 else q); face(C, track(t, [(0, dict(wide=.9, browInUp=.9, frown=.3, jaw=.05), 0), (w + 1.3, dict(wide=.9, browInUp=.7, browOutUp=.3, jaw=.14), .4)]), bl=blink(t, [w + .55, w + 2.0]))
+        head(C, track(t, [(0, dict(x=0, z=3), 0), (w + .5, dict(x=-17, z=-34, y=-6), .6)]), sw, door if t < w + .6 else q); face(C, track(t, [(0, dict(wide=.9, browInUp=.9, frown=.3, jaw=.05), 0), (w + 1.3, dict(wide=.9, browInUp=.7, browOutUp=.3, jaw=.14), .4)]), bl=blink(t, [w + .55, w + 2.0]))
         beat = 2.2 * sum(math.exp(-((t - w - z) / .16) ** 2) for z in (.35, 1.2, 1.95)); head(D, track(t, [(0, dict(x=5, z=8), 0), (w - .25, dict(x=12, z=24, y=-5), .4), (w + 1.55, dict(x=5, z=4), .5)]) | {}, (s2[0], s2[1] + beat), p if w - .1 < t < w + 1.6 else door); face(D, dict(browInUp=.55, wide=.25, frown=.12), mouth('only', t), blink(t, [w - .15, w + 1.62]))
     return S, [C, D], f
 C6 = se(1)
@@ -129,7 +131,7 @@ if __name__ == '__main__':
     fn, a, b, kw = SHOTS[n]; S, chars, anim = fn(); W, Ht = int(1080 * SC), int(1920 * SC); cam = bpy.context.scene.camera; s = bpy.context.scene; R = s.render; settings(W, Ht, spp, kw.get('exposure', 0))
     if test:
         os.makedirs('/home/user/v1work/test', exist_ok=True)
-        for u in test: anim(a + u); bpy.context.view_layer.update(); d = shoot(f'/home/user/v1work/test/{n}_{u:.2f}.png'); print('TEST', n, u, round(d, 1), flush=True)
+        for u in test: anim(a + u); [print(C.name, [tuple(round(x, 3) for x in e.location) for e in C.eyes]) for C in chars]; bpy.context.view_layer.update(); d = shoot(f'/home/user/v1work/test/{n}_{u:.2f}.png'); print('TEST', n, u, round(d, 1), flush=True)
         sys.exit()
     D = FR + n + '/'; os.makedirs(D, exist_ok=True); F = sorted({*range(0, int(round((b - a) * 24)) + ev, ev), *(json.load(open(D + 'extra.json')) if os.path.exists(D + 'extra.json') else [])}); lo = np.array([1., 1.]); hi = np.array([0., 0.])
     for i in F[::2] + [F[-1]]: anim(a + i / 24); bpy.context.view_layer.update(); l, h = region(cam, kw['hot'](S) if 'hot' in kw else [], chars, W, Ht); lo = np.minimum(lo, l); hi = np.maximum(hi, h)

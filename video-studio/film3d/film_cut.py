@@ -21,8 +21,13 @@ class Shot:
         if s.y > 0: a[:k] *= r[:, None]
         if s.y + bh < h: a[-k:] *= r[::-1, None]
         s.a = a[..., None]; s.c = {}; s.bw, s.bh = bw, bh; s.dis = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM); print(n, 'match error', round(float(best[0]), 4))
+    def fit(s, f):
+        """a later run can round the box one pixel differently: put that frame back on the plate at its best position"""
+        h, w = f.shape[:2]
+        if (h, w) == (s.bh, s.bw): return f
+        P = s.plate; best = min((float(np.median(np.abs(P[y:y + h, x:x + w] - f))), y, x) for y in range(max(0, s.y - 2), s.y + 3) for x in range(max(0, s.x - 2), s.x + 3) if y + h <= P.shape[0] and x + w <= P.shape[1]); o = P.copy(); o[best[1]:best[1] + h, best[2]:best[2] + w] = f; return o[s.y:s.y + s.bh, s.x:s.x + s.bw].copy()
     def box(s, i):
-        if i not in s.c: s.c = {k: v for k, v in s.c.items() if abs(k - i) < 5}; s.c[i] = rgb(f'{s.d}f{i:04d}.png')
+        if i not in s.c: s.c = {k: v for k, v in s.c.items() if abs(k - i) < 5}; s.c[i] = s.fit(rgb(f'{s.d}f{i:04d}.png'))
         return s.c[i]
     def at(s, i):
         i = min(i, s.F[-1]); 
@@ -31,18 +36,18 @@ class Shot:
             j = max(k for k in s.F if k < i); q = min(k for k in s.F if k > i); A, B = s.box(j), s.box(q); g = lambda z: (cv2.cvtColor(z, cv2.COLOR_RGB2GRAY) ** .6 * 255).astype(np.uint8); w = (i - j) / (q - j); f = s.dis.calc(g(A), g(B), None); r = s.dis.calc(g(B), g(A), None); y, x = np.mgrid[0:s.bh, 0:s.bw].astype(np.float32)
             a = cv2.remap(A, x - f[..., 0] * w, y - f[..., 1] * w, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE); c = cv2.remap(B, x - r[..., 0] * (1 - w), y - r[..., 1] * (1 - w), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE); b = a * (1 - w) + c * w
         o = s.plate.copy(); R = o[s.y:s.y + s.bh, s.x:s.x + s.bw]; R[:] = R * (1 - s.a) + b * s.a; return o
-def need(n, thr=.075):
+def need(n, thr=.10):
     """in-betweens the optical flow cannot do cleanly (fast hands, blinks): both warps disagree -> list them for a real render (extra.json)"""
     S = Shot(n); X = []
     for j, q in zip(S.F, S.F[1:]):
         if q - j < 2: continue
         A, B = S.box(j), S.box(q); g = lambda z: (cv2.cvtColor(z, cv2.COLOR_RGB2GRAY) ** .6 * 255).astype(np.uint8); f = S.dis.calc(g(A), g(B), None); r = S.dis.calc(g(B), g(A), None); y, x = np.mgrid[0:S.bh, 0:S.bw].astype(np.float32); W2 = lambda I, F: cv2.remap(I, x - F[..., 0] * .5, y - F[..., 1] * .5, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
-        e = float(cv2.GaussianBlur(np.abs(W2(A, f) - W2(B, r)).mean(-1), (0, 0), 3).max()); 
+        e = float(cv2.GaussianBlur(np.abs(W2(A, f) - W2(B, r)).mean(-1), (0, 0), 8).max())
         if e > thr: X.append((j + q) // 2)
     p = S.d + 'extra.json'; old = json.load(open(p)) if os.path.exists(p) else []; json.dump(sorted({*old, *X}), open(p, 'w')); print(n, 'extra', len(X), 'of', len(S.F) - 1, X)
 yy, xx = np.mgrid[0:H, 0:W]; RR = np.hypot((xx - W / 2) / (W * .72), (yy - H / 2) / (H * .62)); VIG = (1 - .36 * np.clip(RR, 0, 1.4) ** 2.6)[..., None].astype(np.float32)
-def finish(a, seed, bloom=.35, grain=.011):
-    l = np.clip(a, 0, 1) ** 2.2; s = cv2.resize(np.clip(l - .68, 0, None), (W // 4, H // 4), interpolation=cv2.INTER_AREA); b = sum(cv2.GaussianBlur(s, (0, 0), q) * g for q, g in ((1.5, .5), (5.5, .35), (17, .3))); b = cv2.resize(b, (W, H), interpolation=cv2.INTER_LINEAR); l = 1 - (1 - l) * (1 - np.clip(b * bloom * 2.2, 0, 1)); a = l ** (1 / 2.2) * VIG
+def finish(a, seed, bloom=.35, grain=.011, gain=1.3):
+    l = np.clip(a, 0, 1) ** 2.2 * gain; l = np.where(l > .8, .8 + (1 - np.exp(-(l - .8) * 5)) * .2, l); s = cv2.resize(np.clip(l - .68, 0, None), (W // 4, H // 4), interpolation=cv2.INTER_AREA); b = sum(cv2.GaussianBlur(s, (0, 0), q) * g for q, g in ((1.5, .5), (5.5, .35), (17, .3))); b = cv2.resize(b, (W, H), interpolation=cv2.INTER_LINEAR); l = 1 - (1 - l) * (1 - np.clip(b * bloom * 2.2, 0, 1)); a = l ** (1 / 2.2) * VIG
     n = np.random.default_rng(seed).normal(0, grain, (H, W)).astype(np.float32); return a + cv2.GaussianBlur(n, (0, 0), .6)[..., None] * 1.6
 def zoom(a, z, cx, cy): M = np.float32([[z, 0, cx * W * (1 - z)], [0, z, cy * H * (1 - z)]]); return cv2.warpAffine(a, M, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
 class Rain:

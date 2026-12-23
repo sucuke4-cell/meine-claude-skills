@@ -261,7 +261,7 @@ class Char:
             base = s.arm.matrix_world @ s.arm.pose.bones['head'].matrix @ Matrix.Translation((0, s.arm.pose.bones['head'].length, 0)) @ e.matrix_parent_inverse
             loc = base.inverted() @ T - e.location; d = loc.normalized()
             yaw = math.atan2(d.x, -d.y); pitch = math.asin(max(-1, min(1, d.z)))
-            yaw = max(-.44, min(.44, yaw)); pitch = max(-.45, min(.45, pitch)); e.rotation_euler = (-pitch, 0, yaw)
+            yaw = max(-.33, min(.33, yaw)); pitch = max(-.30, min(.22, pitch)); e.rotation_euler = (-pitch, 0, yaw)
     def rot(s, bone, x=0, y=0, z=0):
         """degrees, in WORLD-parallel axes of the armature rest pose (x nod, y roll, z turn)"""
         pb = s.arm.pose.bones[bone]; R = pb.bone.matrix_local.to_3x3(); q = (Matrix.Rotation(math.radians(z), 3, 'Z') @ Matrix.Rotation(math.radians(y), 3, 'Y') @ Matrix.Rotation(math.radians(x), 3, 'X'))

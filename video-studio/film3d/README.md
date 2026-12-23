@@ -13,6 +13,8 @@ $FILM3D_WORK/bv/bin/python shots_voice1.py eli 0.6667 1 56   # shot, size (1 = 1
 | `set_voice1.py` | hall, stairs, slatted cupboard, porch, street, neighbour house, rain, clouds, puddles |
 | `shots_voice1.py` | the approved preview shots (camera + light per shot) |
 | `film_tools.py`, `post.py` | camera/lights/render, and bloom, vignette, grain, peephole glass |
+| `film_voice1.py`, `f.sh` | animated shots: set + locked camera + `anim(t)`; renders plate + moving box |
+| `film_cut.py` | in-betweens to 24 fps, film finish, rain, captions, mp4 with sound |
 | `test_cast.py` | quick character sheet: `test_cast.py eli .4 front,fear,blink,full` |
 
 Lessons
