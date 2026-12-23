@@ -23,7 +23,8 @@ def mirror(p): q = p.copy(); q[..., 0] = np.abs(q[..., 0]); return q
 
 # classic Roblox block figure: leg 1x1x2, torso 2x1x2, arm 1x1x2 units, round cylinder head on top; no nose, ears or fingers. U = one unit in metres.
 SPEC = dict(ada=dict(U=.236, hr=.70, hh=.66, scarf=True, seed=3), finn=dict(U=.182, hr=.78, hh=.72, scarf=False, seed=8), gil=dict(U=.285, hr=.70, hh=.66, scarf=False, seed=5),
-    nora=dict(U=.226, hr=.72, hh=.67, scarf=False, seed=4, bob=True, long=True, pj=True), nora_home=dict(U=.226, hr=.72, hh=.67, scarf=False, seed=4, bob=True, long=True, pj=True, slip=True), teddy=dict(U=.168, hr=.82, hh=.76, scarf=False, seed=9, curl=True, pj=True, slip=True))
+    nora=dict(U=.226, hr=.72, hh=.67, scarf=False, seed=4, bob=True, long=True, pj=True), nora_home=dict(U=.226, hr=.72, hh=.67, scarf=False, seed=4, bob=True, long=True, pj=True, slip=True), teddy=dict(U=.168, hr=.82, hh=.76, scarf=False, seed=9, curl=True, pj=True, slip=True),
+    mom=dict(U=.272, hr=.70, hh=.66, scarf=False, seed=12, bob=True, long=True, pj=True, slip=True), post=dict(U=.285, hr=.70, hh=.66, scarf=False, seed=15, pj=True))
 
 def build(name):
     s = SPEC[name]; U = s['U']; ada = s.get('bob', name == 'ada'); pj, curl = s.get('pj'), s.get('curl'); R_, Hh = s['hr'] * U, s['hh'] * U; nz = 4.02 * U; Hc, Hr = A([0, -.02 * U, nz + .12 * U + Hh]), A([R_, R_, Hh]); hz = 1.52 * U; lx, ax_ = .51 * U, 1.56 * U

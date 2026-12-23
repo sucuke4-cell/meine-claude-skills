@@ -6,29 +6,69 @@
    "end": 7.0
   },
   {
-   "id": "cans",
+   "id": "post",
    "start": 7.0,
-   "end": 15.6
+   "end": 15.0
+  },
+  {
+   "id": "cans",
+   "start": 15.0,
+   "end": 23.6
   },
   {
    "id": "take",
-   "start": 15.6,
-   "end": 21.6
+   "start": 23.6,
+   "end": 29.2
+  },
+  {
+   "id": "beds",
+   "start": 29.2,
+   "end": 36.303
   },
   {
    "id": "ladder",
-   "start": 21.6,
-   "end": 25.2
+   "start": 36.303,
+   "end": 39.703
+  },
+  {
+   "id": "voice",
+   "start": 39.703,
+   "end": 48.881
   },
   {
    "id": "street",
-   "start": 25.2,
-   "end": 33.6
+   "start": 48.881,
+   "end": 57.281
   },
   {
    "id": "name",
-   "start": 33.6,
-   "end": 43.6
+   "start": 57.281,
+   "end": 67.281
+  },
+  {
+   "id": "dawn",
+   "start": 67.281,
+   "end": 71.881
+  },
+  {
+   "id": "wrong",
+   "start": 71.881,
+   "end": 88.315
+  },
+  {
+   "id": "book",
+   "start": 88.315,
+   "end": 103.315
+  },
+  {
+   "id": "mom",
+   "start": 103.315,
+   "end": 106.915
+  },
+  {
+   "id": "end",
+   "start": 106.915,
+   "end": 117.915
   }
  ],
  "vo": {
@@ -48,9 +88,25 @@
    "scene": "hook",
    "text": "And by morning, nobody remembers who lived there."
   },
+  "mistake": {
+   "file": "audio/mistake.wav",
+   "start": 10.2,
+   "dur": 1.329,
+   "spk": "B",
+   "scene": "post",
+   "text": "Huh. Must be a mistake."
+  },
+  "noname": {
+   "file": "audio/noname.wav",
+   "start": 12.129,
+   "dur": 1.267,
+   "spk": "N",
+   "scene": "post",
+   "text": "No name. No house."
+  },
   "gn1": {
    "file": "audio/gn1.wav",
-   "start": 8.5,
+   "start": 16.5,
    "dur": 1.056,
    "spk": "F",
    "scene": "cans",
@@ -58,7 +114,7 @@
   },
   "gn2": {
    "file": "audio/gn2.wav",
-   "start": 10.006,
+   "start": 18.006,
    "dur": 0.951,
    "spk": "A",
    "scene": "cans",
@@ -66,7 +122,7 @@
   },
   "bear": {
    "file": "audio/bear.wav",
-   "start": 11.457,
+   "start": 19.457,
    "dur": 1.23,
    "spk": "F",
    "scene": "cans",
@@ -74,15 +130,47 @@
   },
   "both": {
    "file": "audio/both.wav",
-   "start": 13.237,
+   "start": 21.237,
    "dur": 0.855,
    "spk": "A",
    "scene": "cans",
    "text": "Both Teddys."
   },
+  "why": {
+   "file": "audio/why.wav",
+   "start": 31.2,
+   "dur": 1.623,
+   "spk": "A",
+   "scene": "beds",
+   "text": "Mom? Why do I have two beds?"
+  },
+  "always": {
+   "file": "audio/always.wav",
+   "start": 33.623,
+   "dur": 1.28,
+   "spk": "M",
+   "scene": "beds",
+   "text": "You always had two."
+  },
+  "far": {
+   "file": "audio/far.wav",
+   "start": 42.203,
+   "dur": 1.373,
+   "spk": "F",
+   "scene": "voice",
+   "text": "Goodnight... Nora?"
+  },
+  "whoa": {
+   "file": "audio/whoa.wav",
+   "start": 44.476,
+   "dur": 0.705,
+   "spk": "A",
+   "scene": "voice",
+   "text": "Who's there?"
+  },
   "never": {
    "file": "audio/never.wav",
-   "start": 27.5,
+   "start": 51.181,
    "dur": 1.177,
    "spk": "N",
    "scene": "street",
@@ -90,7 +178,7 @@
   },
   "forgot": {
    "file": "audio/forgot.wav",
-   "start": 29.177,
+   "start": 52.858,
    "dur": 1.614,
    "spk": "N",
    "scene": "street",
@@ -98,7 +186,7 @@
   },
   "came": {
    "file": "audio/came.wav",
-   "start": 34.6,
+   "start": 58.281,
    "dur": 0.816,
    "spk": "F",
    "scene": "name",
@@ -106,7 +194,7 @@
   },
   "who": {
    "file": "audio/who.wav",
-   "start": 36.116,
+   "start": 59.798,
    "dur": 1.506,
    "spk": "A",
    "scene": "name",
@@ -114,11 +202,139 @@
   },
   "say": {
    "file": "audio/say.wav",
-   "start": 38.823,
+   "start": 62.504,
    "dur": 2.002,
    "spk": "F",
    "scene": "name",
    "text": "Say my name. Then I can go home."
+  },
+  "sun": {
+   "file": "audio/sun.wav",
+   "start": 67.781,
+   "dur": 2.836,
+   "spk": "N",
+   "scene": "dawn",
+   "text": "But when the sun comes up, the forgotten are gone for good."
+  },
+  "ben": {
+   "file": "audio/ben.wav",
+   "start": 72.231,
+   "dur": 0.548,
+   "spk": "A",
+   "scene": "wrong",
+   "text": "Ben?"
+  },
+  "max": {
+   "file": "audio/max.wav",
+   "start": 73.53,
+   "dur": 0.603,
+   "spk": "A",
+   "scene": "wrong",
+   "text": "Max?"
+  },
+  "leo": {
+   "file": "audio/leo.wav",
+   "start": 74.883,
+   "dur": 0.569,
+   "spk": "A",
+   "scene": "wrong",
+   "text": "Leo?"
+  },
+  "old": {
+   "file": "audio/old.wav",
+   "start": 76.853,
+   "dur": 2.062,
+   "spk": "A",
+   "scene": "wrong",
+   "text": "All I have... is this old teddy."
+  },
+  "orbear": {
+   "file": "audio/orbear.wav",
+   "start": 80.414,
+   "dur": 1.402,
+   "spk": "F",
+   "scene": "wrong",
+   "text": "Me... or the bear?"
+  },
+  "teddy": {
+   "file": "audio/teddy.wav",
+   "start": 84.116,
+   "dur": 0.676,
+   "spk": "A",
+   "scene": "wrong",
+   "text": "Teddy."
+  },
+  "teddy2": {
+   "file": "audio/teddy2.wav",
+   "start": 85.342,
+   "dur": 0.573,
+   "spk": "A",
+   "scene": "wrong",
+   "text": "Teddy!"
+  },
+  "wrote": {
+   "file": "audio/wrote.wav",
+   "start": 90.415,
+   "dur": 2.47,
+   "spk": "F",
+   "scene": "book",
+   "text": "I wrote them all down. So nobody gets lost."
+  },
+  "abel": {
+   "file": "audio/abel.wav",
+   "start": 93.585,
+   "dur": 1.092,
+   "spk": "F",
+   "scene": "book",
+   "text": "Mrs. Abel!"
+  },
+  "rossi": {
+   "file": "audio/rossi.wav",
+   "start": 95.677,
+   "dur": 1.22,
+   "spk": "F",
+   "scene": "book",
+   "text": "The Rossi twins!"
+  },
+  "finch": {
+   "file": "audio/finch.wav",
+   "start": 97.897,
+   "dur": 1.292,
+   "spk": "F",
+   "scene": "book",
+   "text": "Old Mr. Finch!"
+  },
+  "mteddy": {
+   "file": "audio/mteddy.wav",
+   "start": 104.015,
+   "dur": 0.694,
+   "spk": "M",
+   "scene": "mom",
+   "text": "Teddy!"
+  },
+  "gn3": {
+   "file": "audio/gn3.wav",
+   "start": 109.915,
+   "dur": 1.076,
+   "spk": "F",
+   "scene": "end",
+   "text": "Goodnight, Nora."
+  },
+  "gn4": {
+   "file": "audio/gn4.wav",
+   "start": 111.391,
+   "dur": 1.565,
+   "spk": "A",
+   "scene": "end",
+   "text": "Goodnight, Teddy. Both of you."
+  },
+  "ask": {
+   "file": "audio/ask.wav",
+   "start": 114.357,
+   "dur": 1.72,
+   "spk": "N",
+   "scene": "end",
+   "text": "Whose name would you never forget?"
   }
  },
  "captions": [
@@ -159,113 +375,389 @@
    "spk": "N"
   },
   {
+   "text": "Huh.",
+   "start": 10.2,
+   "end": 10.5,
+   "spk": "B"
+  },
+  {
+   "text": "Must be a",
+   "start": 10.5,
+   "end": 10.9,
+   "spk": "B"
+  },
+  {
+   "text": "mistake.",
+   "start": 10.9,
+   "end": 11.679,
+   "spk": "B"
+  },
+  {
+   "text": "No name.",
+   "start": 12.129,
+   "end": 12.729,
+   "spk": "N"
+  },
+  {
+   "text": "No house.",
+   "start": 12.729,
+   "end": 13.546,
+   "spk": "N"
+  },
+  {
    "text": "Goodnight,",
-   "start": 8.5,
-   "end": 9.02,
+   "start": 16.5,
+   "end": 17.02,
    "spk": "F"
   },
   {
    "text": "Nora!",
-   "start": 9.02,
-   "end": 9.706000000000001,
+   "start": 17.02,
+   "end": 17.706,
    "spk": "F"
   },
   {
    "text": "Goodnight,",
-   "start": 10.006,
-   "end": 10.466,
+   "start": 18.006,
+   "end": 18.466,
    "spk": "A"
   },
   {
    "text": "Teddy.",
-   "start": 10.466,
-   "end": 11.107000000000001,
+   "start": 18.466,
+   "end": 19.107,
    "spk": "A"
   },
   {
    "text": "Me or the",
-   "start": 11.457,
-   "end": 12.197,
+   "start": 19.457,
+   "end": 20.197,
    "spk": "F"
   },
   {
    "text": "bear?",
-   "start": 12.197,
-   "end": 12.837000000000002,
+   "start": 20.197,
+   "end": 20.837,
    "spk": "F"
   },
   {
    "text": "Both Teddys.",
-   "start": 13.237,
-   "end": 14.242,
+   "start": 21.237,
+   "end": 22.241999999999997,
+   "spk": "A"
+  },
+  {
+   "text": "Mom?",
+   "start": 31.2,
+   "end": 31.470499999999998,
+   "spk": "A"
+  },
+  {
+   "text": "Why do I",
+   "start": 31.470499999999998,
+   "end": 32.0115,
+   "spk": "A"
+  },
+  {
+   "text": "have two beds?",
+   "start": 32.0115,
+   "end": 32.973,
+   "spk": "A"
+  },
+  {
+   "text": "You always had",
+   "start": 33.623,
+   "end": 34.343,
+   "spk": "M"
+  },
+  {
+   "text": "two.",
+   "start": 34.343,
+   "end": 35.053,
+   "spk": "M"
+  },
+  {
+   "text": "Goodnight...",
+   "start": 42.203,
+   "end": 42.923,
+   "spk": "F"
+  },
+  {
+   "text": "Nora?",
+   "start": 42.923,
+   "end": 43.726,
+   "spk": "F"
+  },
+  {
+   "text": "Who's there?",
+   "start": 44.476,
+   "end": 45.330999999999996,
    "spk": "A"
   },
   {
    "text": "They were never",
-   "start": 27.5,
-   "end": 28.08,
+   "start": 51.181,
+   "end": 51.761,
    "spk": "N"
   },
   {
    "text": "gone.",
-   "start": 28.08,
-   "end": 28.826999999999998,
+   "start": 51.761,
+   "end": 52.507999999999996,
    "spk": "N"
   },
   {
    "text": "They were",
-   "start": 29.177,
-   "end": 29.763909090909088,
+   "start": 52.858,
+   "end": 53.444909090909086,
    "spk": "N"
   },
   {
    "text": "only...",
-   "start": 29.763909090909088,
-   "end": 30.204090909090908,
+   "start": 53.444909090909086,
+   "end": 53.885090909090906,
    "spk": "N"
   },
   {
    "text": "forgotten.",
-   "start": 30.204090909090908,
-   "end": 30.941,
+   "start": 53.885090909090906,
+   "end": 54.62199999999999,
    "spk": "N"
   },
   {
    "text": "You came!",
-   "start": 34.6,
-   "end": 35.566,
+   "start": 58.281,
+   "end": 59.247,
    "spk": "F"
   },
   {
    "text": "I'm sorry...",
-   "start": 36.116,
-   "end": 36.956,
+   "start": 59.798,
+   "end": 60.638,
    "spk": "A"
   },
   {
    "text": "who are you?",
-   "start": 36.956,
-   "end": 37.772,
+   "start": 60.638,
+   "end": 61.454,
    "spk": "A"
   },
   {
    "text": "Say my name.",
-   "start": 38.823,
-   "end": 39.723,
+   "start": 62.504,
+   "end": 63.404,
    "spk": "F"
   },
   {
    "text": "Then I can",
-   "start": 39.723,
-   "end": 40.143,
+   "start": 63.404,
+   "end": 63.824,
    "spk": "F"
   },
   {
    "text": "go home.",
-   "start": 40.143,
-   "end": 41.125,
+   "start": 63.824,
+   "end": 64.656,
    "spk": "F"
+  },
+  {
+   "text": "But when the",
+   "start": 67.781,
+   "end": 68.121,
+   "spk": "N"
+  },
+  {
+   "text": "sun comes up,",
+   "start": 68.121,
+   "end": 68.861,
+   "spk": "N"
+  },
+  {
+   "text": "the forgotten",
+   "start": 68.861,
+   "end": 69.601,
+   "spk": "N"
+  },
+  {
+   "text": "are gone for",
+   "start": 69.601,
+   "end": 70.201,
+   "spk": "N"
+  },
+  {
+   "text": "good.",
+   "start": 70.201,
+   "end": 70.76700000000001,
+   "spk": "N"
+  },
+  {
+   "text": "Ben?",
+   "start": 72.231,
+   "end": 72.929,
+   "spk": "A"
+  },
+  {
+   "text": "Max?",
+   "start": 73.53,
+   "end": 74.283,
+   "spk": "A"
+  },
+  {
+   "text": "Leo?",
+   "start": 74.883,
+   "end": 75.602,
+   "spk": "A"
+  },
+  {
+   "text": "All I have...",
+   "start": 76.853,
+   "end": 77.693,
+   "spk": "A"
+  },
+  {
+   "text": "is this old",
+   "start": 77.693,
+   "end": 78.313,
+   "spk": "A"
+  },
+  {
+   "text": "teddy.",
+   "start": 78.313,
+   "end": 79.065,
+   "spk": "A"
+  },
+  {
+   "text": "Me...",
+   "start": 80.594,
+   "end": 80.814,
+   "spk": "F"
+  },
+  {
+   "text": "or the bear?",
+   "start": 80.814,
+   "end": 81.96600000000001,
+   "spk": "F"
+  },
+  {
+   "text": "Teddy.",
+   "start": 84.116,
+   "end": 84.94200000000001,
+   "spk": "A"
+  },
+  {
+   "text": "Teddy!",
+   "start": 85.342,
+   "end": 86.065,
+   "spk": "A"
+  },
+  {
+   "text": "I wrote them",
+   "start": 90.415,
+   "end": 91.1606603773585,
+   "spk": "F"
+  },
+  {
+   "text": "all down.",
+   "start": 91.1606603773585,
+   "end": 91.71990566037736,
+   "spk": "F"
+  },
+  {
+   "text": "So nobody gets",
+   "start": 91.71990566037736,
+   "end": 92.55877358490567,
+   "spk": "F"
+  },
+  {
+   "text": "lost.",
+   "start": 92.55877358490567,
+   "end": 93.03500000000001,
+   "spk": "F"
+  },
+  {
+   "text": "Mrs.",
+   "start": 93.585,
+   "end": 94.185,
+   "spk": "F"
+  },
+  {
+   "text": "Abel!",
+   "start": 94.185,
+   "end": 94.827,
+   "spk": "F"
+  },
+  {
+   "text": "The Rossi twins!",
+   "start": 95.677,
+   "end": 97.04700000000001,
+   "spk": "F"
+  },
+  {
+   "text": "Old Mr.",
+   "start": 97.897,
+   "end": 98.577,
+   "spk": "F"
+  },
+  {
+   "text": "Finch!",
+   "start": 98.577,
+   "end": 99.33900000000001,
+   "spk": "F"
+  },
+  {
+   "text": "Teddy!",
+   "start": 104.015,
+   "end": 104.85900000000001,
+   "spk": "M"
+  },
+  {
+   "text": "Goodnight,",
+   "start": 109.915,
+   "end": 110.435,
+   "spk": "F"
+  },
+  {
+   "text": "Nora.",
+   "start": 110.435,
+   "end": 111.141,
+   "spk": "F"
+  },
+  {
+   "text": "Goodnight,",
+   "start": 111.391,
+   "end": 111.871,
+   "spk": "A"
+  },
+  {
+   "text": "Teddy.",
+   "start": 111.871,
+   "end": 112.291,
+   "spk": "A"
+  },
+  {
+   "text": "Both of you.",
+   "start": 112.291,
+   "end": 113.10600000000001,
+   "spk": "A"
+  },
+  {
+   "text": "Whose name would",
+   "start": 114.357,
+   "end": 115.057,
+   "spk": "N"
+  },
+  {
+   "text": "you never",
+   "start": 115.057,
+   "end": 115.457,
+   "spk": "N"
+  },
+  {
+   "text": "forget?",
+   "start": 115.457,
+   "end": 116.377,
+   "spk": "N"
   }
  ],
- "duration": 43.6
+ "duration": 117.915
 }
