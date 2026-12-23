@@ -1,3 +1,7 @@
+# AKTUELL (2026-12-23, ganz neu): Neue Orte mit Menschen geübt
+- Drei Orte fertig: drill_market (Nachtmarkt), drill_harbour (Hafen am Morgen), drill_snow (Schneedorf am Abend). Baukästen: `film_rt/places.js`, `places_sea.js`, `crowd.js`. Prüfer: `crowd_check.mjs`, `ray_probe.mjs`.
+- Nächster Schritt: Nutzer entscheidet, ob daraus der erste Film wird (Idee und Humor fragen, dann Vorschau-Bilder, OK abwarten).
+
 # AKTUELL (2026-12-23, spät): Üben für den Action-Film ohne Worte
 - Fünf Übungen fertig: drill_combo, drill_power, drill_prop, drill_staff, drill_calm (alle 0 Fuß-Rutscher). Neu: `film_rt/anime_look.js` (gezeichnetes Gesicht, Haare, Kleidung), `fight_moves.js`, `shared/action_sfx.py`.
 - Reparatur-Runde: neues Prüfwerkzeug `film_rt/motion_check.mjs` misst jedes Bild (Durchdringen, Sprünge, verdecktes Gesicht). Helfer `spread`, `clear`, `smooth` in `action_kit.js`.

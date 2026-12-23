@@ -72,6 +72,16 @@ Stage and light: `episodes/drills/common.js`, own props: `drills/props.js`.
 Figures: `film_rt/char_sdf.py` (shape) + `LOOKS` in `film_rt/actor.js` (colours).
 Test pictures first: `FILM3D_WORK=... node film_rt/render_film.mjs episodes/EP 60 432 768 3 0.3,1.1,...`
 
+## Places and crowds: `film_rt/places.js`, `places_sea.js`, `crowd.js` (examples: `episodes/drill_market`, `drill_harbour`, `drill_snow`)
+Every film needs at least two places that look different at a glance (night warm, day bright, dusk blue and pink). Build them with the kit:
+- `const K = placeKit(S, { snow, dirt })`, then `K.pavers planks house stall lantern string crate barrel sack pot fir puddle litter sheet`, `K.at(x, y, z, yaw, () => ...)` turns a whole group, `K.build()` at the end. Every piece gets its own tint, grain and worn edges, all pieces of one surface are one mesh. `snow: 1` puts snow on everything that points up.
+- `enterPlace(D, { sky, grade, fog, sun | moon, lamps })` hides the street and sets the time of day, then `P.env([x,y,z])` once, AFTER `K.build()`. `glowLamp` = lamp that lights the place (five are enough), `drift` = snow, dust or sparks in the air.
+- `makeCrowd(S, [people], { set: 'market' | 'winter' | 'harbour' })`, every frame `C.update(t)`. Walkers `{ from, to, v, stop }`, standers `{ at, yaw, act }` with act talk, sell, carry, cheer, wave, arms, sweep. `scare: { t, at, back, calm }` = they flinch, look there, step back, calm down again. `joy: t` = cheering from then on. 35 people cost almost nothing.
+- Lanes: middle free for the action, people who stand at 1.0 m, walkers at 1.8 m, one speed per lane. Then nobody walks through anybody. The camera never stands in a lane.
+- Build in three depths: something close to the camera (crate, back of a spectator), the action, the crowd, then stalls, houses and one landmark (clock tower, lighthouse, big fir).
+- The crowd must REACT to the hits, about 0.15-0.3 s late and not all at once. It makes the hit feel bigger than one more effect.
+- Floor: when it fills the lower third, aim the camera 0.2 m higher and put prints, litter or puddles on it.
+
 ## Camera and picture
 - 9:16: two fighters side by side do not fit. Stagger them in depth or camera at 30-50 degrees to the fight line, faces in the upper middle.
 - Low camera makes the enemy big. Tilt 4-11 degrees only in the fight, level when it is calm.
@@ -88,16 +98,28 @@ No narrator. Sounds sit on actions, not on cuts. Every hit = whoosh before + bod
 before the biggest hit. `shared/action_sfx.py` builds the whole track from a list of words (`hit`, `block`, `big`, `crash`, `land` ...) with film seconds. Loud and quiet seconds must differ by more than 12 dB. Effects from earshot, music from `orchestra-score`.
 
 ## Check
-- FIRST `node film_rt/motion_check.mjs <episode>` (20 s, renders nothing): inside each other, joint pops, head cut off or covered, camera jerks, nobody moves, figure too small, percent of pictures with the hero's face. Fix until only wanted marks are left, then `foot_check.mjs`, then stills, then the long render. Needs `drills/common.js` (`D.out()` answers with the probe).
+- FIRST `node film_rt/motion_check.mjs <episode>` (20 s, renders nothing): inside each other, joint pops, head cut off or covered, camera jerks, nobody moves, figure too small, percent of pictures with the hero's face. Fix until only wanted marks are left, then `foot_check.mjs`, with a crowd also `crowd_check.mjs` (needs `window.CROWD`), then stills, then the long render. Needs `drills/common.js` (`D.out()` answers with the probe).
 `python3 video-studio/shared/action_check.py film.mp4` (cuts, impact frames, movement, loudness, warm/cold). It misses impact frames with many colours (it found none of the five in The Hedge Knight)
 and counts some cuts wrong in fast fights, so still look at a contact sheet. Then `short-form` and `ship-gate`.
 
 ## Honest limits
-- Still behind the references: number of different sets, crowds, cloth folds that move, painted wear on every object, faces in fast action. Sets need as much work as fights.
+- Still behind the references: cloth folds that move, painted wear on every object, faces in fast action. Sets need as much work as fights.
 - Render time is long: see the learning log for the last measured value. Start early, use `RESUME=1`.
-- Proven in short drills only: one-take, object in the hand, stick, two enemies, clash, quiet acting. NOT proven: a whole 60-90 s film, more than three figures, sword fights.
+- Proven in short drills only: one-take, object in the hand, stick, two enemies, clash, quiet acting. NOT proven: a whole 60-90 s film, more than three FIGHTING figures (a watching crowd works), sword fights.
 
 ## Learning log (newest on top, add one block after every film)
+
+**New places (2026-12-23), 3 drills: night market, harbour in the morning, snowy square at dusk.** Up to 36 people, 0 crowd slides.
+- First pictures had people walking through each other for seconds. Fix: the lanes above. A walker also passed right in front of the lens.
+- Large hard shadows without any object: the shadow map had been resized after its first use. Dispose the old map (`enterPlace` does it now). `ray_probe.mjs <episode> <t> x,y,z` tells what really stands between a point and the sun; "free" means the fault is in the shadow map.
+- `hip` in a pose is metres, not units: more than 0.36 for Juno puts her under the floor.
+- White snow burns out: base colour a mid blue-grey (#a3aec6), prints and dents do the rest.
+- Black puddles look like holes: 60 % see-through.
+- Extras wore the hero's green and she drowned in the picture. Keep the hero's colour out of the crowd colours.
+- An arm of a waving person came right in front of the lens: next to the camera path only people who talk or stand.
+- Four renders with checks next to them ran out of memory (`Target crashed`): at most one long render plus one check.
+- A face vanished behind her own breath: cloud small, below the chin, alpha .16.
+- `motion_check` with a place: small heads in the opening wide shot are wanted.
 **Repair round (2026-12-23), same 5 drills, every single picture measured.** `film_rt/motion_check.mjs` set 594 marks on 1032 pictures (one picture can get several) that I had called good after looking at contact strips. Contact strips lie: measure first, then look.
 - Biggest hidden mistake: figures stood up to half a body inside each other. `spread(hero, heroKeys, [[enemy, keys]], seconds)` before `track()` moves the enemies apart, neighbouring keys come along so that nobody jumps.
 - Fists inside heads: `clear(attacker, victim)` in both directions after `act()`. A blow that lands on a weapon needs `gripAt` onto the weapon, or it goes through it.
@@ -119,7 +141,7 @@ and counts some cuts wrong in fast fights, so still look at a contact sheet. The
 - Weapon missing in the impact frame: give it as one more actor, `[{ root: broom }, '#0a0a0c']`, and set `visible = true` again at the start of every picture.
 - After the last hit the camera belongs to the hero, not to the middle between both, or the hero stands at the edge.
 - Quiet rooms need a sound bed about three times as loud as outside, or it feels like the sound is broken. Example lists: `episodes/drill_*/sounds.json`.
-- Speed: about 0.8-1.0 s per picture at 540x960 with 3 workers. Next weak points: empty wood in the lower third of the bakery shot, only two sets.
+- Speed: about 0.8-1.0 s per picture at 540x960 with 3 workers. Next weak points: empty wood in the lower third of the bakery shot, only two sets (solved in the round above).
 - From the user's Film-Atelier package (method only): `references/film-method.md`.
 
 **practice1 (2026-12-23), 7.2 s, first exercise.** Lunge, slow duck, uppercut, impact frames A/B, flight into crates, hero looks back.

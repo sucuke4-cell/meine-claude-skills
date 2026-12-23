@@ -6,7 +6,8 @@ import json, subprocess, sys, numpy as np, glob, os, tempfile, wave
 SR = 48000
 STACK = { 'hit': [('swing', -.13, .55, 1.15), ('punch', 0, 1.3, 1), ('boom', 0, .35, 1.4)], 'big': [('swing', -.16, .8, .85), ('punch', 0, 1.6, .85), ('punch', .012, .9, .6), ('boom', 0, 1.5, .9), ('bits', .30, .35, 1)],
   'block': [('swing', -.12, .6, 1), ('stomp', 0, .9, 1.5), ('punch', 0, .7, 1.4), ('boom', 0, .4, 1.5)], 'whoosh': [('swing', -.05, .75, 1)], 'slow': [('slow', 0, .8, 1)], 'throw': [('swing', 0, .6, .7)], 'land': [('stomp', 0, .9, .9), ('cloth', .02, .4, 1)], 'crash': [('crash', 0, 1.4, 1), ('boom', 0, .8, 1.1), ('bits', .40, .6, 1)],
-  'dust': [('bits', 0, .5, .8)], 'cloth': [('cloth', 0, .5, 1)], 'fire': [('fire', 0, .7, 1), ('boom', .02, .35, 1.2)], 'rise': [('rise', 0, .8, 1)], 'stir': [('stir', 0, .4, 1)], 'sparkle': [('sparkle', 0, .35, 1)], 'step': [('stomp', 0, .30, 1.3)] }
+  'dust': [('bits', 0, .5, .8)], 'cloth': [('cloth', 0, .5, 1)], 'fire': [('fire', 0, .7, 1), ('boom', .02, .35, 1.2)], 'rise': [('rise', 0, .8, 1)], 'stir': [('stir', 0, .4, 1)], 'sparkle': [('sparkle', 0, .35, 1)], 'step': [('stomp', 0, .30, 1.3)],
+  'splash': [('splash', 0, 1.3, .8), ('boom', 0, .4, 1.2)], 'cheer': [('cheer', 0, .6, 1)], 'gull': [('gull', 0, .35, 1)], 'waves': [('waves', 0, .5, 1)], 'slide': [('snowstep', i * .06, .35, .8) for i in range(9)], 'powder': [('powder', 0, 1.0, .5), ('snowstep', .03, .6, .6), ('stomp', 0, .7, .7)], 'pace': [('snowstep', 0, .6, .9)] }
 def load(p):
     r = subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout; x = np.frombuffer(r, 'f4').copy(); m = np.abs(x).max() or 1; x /= m; i = np.argmax(np.abs(x) > .06); return x[max(0, i - 60):]
 def main():
