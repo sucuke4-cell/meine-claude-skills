@@ -130,6 +130,8 @@ const more = [
   [vs('tell') - .35, t => { dry(); hug(t); face(ada, t, 'happy', 'A', { look: [.25, -.3] }); face(finn, t, 'happy', 'F'); const k = ss(0, 1, (t - vs('tell') + .35) / 3.6); bo.scale.setScalar(1.15); bo.position.copy(B2T(.42, -2.75 + .02 * Math.sin(t), .014)); bo.rotation.set(0, .25 + .1 * Math.sin(t * .8), .03 * Math.sin(t * 2)); cam(lerp3([.15, -4.1, .62], [-.45, -4.95, .46], k), [1.45, .2, 1.05], 31, B2T(1.55, -1.2, .9), .003); rig(B2T(1.55, -1.2, .9), 26, 45, 8); }],
 ];
 const dry = () => { S.U.uRain.value = 0; bridge(false); wire.visible = false; clock(0); };
+// cover picture only (t = -5): Ada hears herself, Finn is already fading outside the glass
+more.push([-5, t => { bridge(false); const hp = onPhone(ada, 31.0, { x: 2.60, y: 1.94, turn: 0 }); face(ada, t, { ...MOODS.shock, open: .42 }, 'A', { look: [-.35, .02], noBlink: true }); place(finn, 2.05, 2.92, .80, .10); finn.rot('shL', -2.75, 0, .3).rot('shR', -2.75, 0, -.3).rot('head', -.05, 0, 0); face(finn, t, 'fear', 'F', { look: [.3, 0], noBlink: true }); cam([2.36, .92, 1.60], [2.42, 1.95, 1.56], 21, hp.clone().add(new V3(0, 0, .16)), .0012); rig(B2T(2.05, 2.92, 1.5), 0, 45, 14); lit(key, B2T(1.5, 2.0, 1.9), 9, B2T(2.05, 2.92, 1.5)); ghost(.78); }]);
 shots.push(...more); shots.sort((a, b) => a[0] - b[0]);
 const HAIR = v => [ada, finn, gil].forEach(a => hrV(a)(v));   // thin strand shadows look like scratches on the cheek in close-ups
 const uc = document.createElement('canvas'), ug = uc.getContext('2d'); uc.width = S.W; uc.height = S.H;
