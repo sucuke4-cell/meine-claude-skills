@@ -9,6 +9,10 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 - Nutzer wählte aus 3 Ideen die Nebel-Story. Reserve: „The Last Bus Stops At Your Happiest Day“ (Opa-Twist), „The Sun Only Rises If Someone Rings The Bell“.
 - Folge/Regel: gleicher Look (film_rt, Roblox-Blockfiguren) und gleicher Ablauf wie phone1: Story, Bilder, kurze Vorschau, Video, jedes Mal OK abwarten. Offen: ja (OK zur Story).
 
+**2026-12-23 – Rain Catcher: 10 neue Regenschirme im Spiel, alte Boss-Schirme ersetzt**
+- Nutzer: Boss-Schirme sollen „viel mehr zu den Bossen“ passen; dazu die Schirme aus dem Bild. Nach der Vorschau: „Ja, einbauen“, Preise „Ja, so“: Forest Spirit 30.000 · Lotus Light 55.000 · Deep Sea 90.000 · Clockwork 140.000 · Ember Wing 220.000.
+- Folge/Regel: Besitzer behalten ihre Boss-Schirme. Kein Shop-Schirm ist besser als der letzte Boss-Schirm. Offen: ja (Spiel noch nicht veröffentlicht, Test am echten Handy).
+
 **2026-12-23 – 3D-Modelle aus einem Bild müssen von JEDER Seite stimmen; neuer Skill `bild-zu-3d`**
 - Nutzer: Mein erster Lava-Regenschirm war nur von vorne gut („kein 3D daraus gemacht das es von jeder Seite passt“), ChatGPT hatte einen runden, drehbaren Schirm. Wunsch: nicht mehr zu ChatGPT wechseln müssen.
 - Folge/Regel: Zuerst verstehen, was der Gegenstand ist (Symmetrie, wiederholte Teile), dann bauen, immer 8 Ansichten prüfen und eine drehbare HTML-Seite mitliefern. Offen: nein.

@@ -75,6 +75,15 @@ upward stone too light, corners poking through the skin from below.
 - Roblox: one mesh may have at most 20,000 triangles. The GLB (corner colours, often 60,000) must first be reduced or split and glow parts
   need Neon. Ask before anything goes into the game.
 
+## 6. Light game version (Roblox)
+In `examples/umbrellas/`: `blender -b -P game.py -- lotus game` makes one mesh of about 7,500 triangles with a baked 1024 colour picture, a glow picture and
+proof views in `game/`; `pack.py` puts all ten into one GLB; `icon.py` (on a saved .blend) and `iconfix.py` make shop icons; `gsheet.py` puts light and fine version side by side.
+Learned on 2026-12-23:
+- Loose bits (sparks, drops) vanish or eat triangles when reduced: leave them out (`DROP`) and add particles in Roblox.
+- Compare front, back and below with the fine version before uploading, then check in Studio which way the face looks.
+- **Use `MeshPart.TextureID` for the colour, not a SurfaceAppearance.** Many new SurfaceAppearances hit Roblox's texture pack limit (429) and the console warns that
+  the textures may not be visible in game. A small PointLight in the object's colour replaces the glow mask.
+
 ## If the user also shows another AI's 3D file
 On this laptop ChatGPT (Codex) keeps its work in `Documents/Codex/<date>/<chat>/work` (scripts) and `outputs` (results). When the user wants to know how it
 did something, read the build script there. Read only: change nothing, and never open `~/.codex/auth.json` or other logins.
