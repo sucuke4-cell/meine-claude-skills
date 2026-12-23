@@ -552,3 +552,6 @@
 
 ## 2026-12-23 vfx-meister Runde 8 (Tricks vom Schwarzen Loch)
 - `tools/cine` kann jetzt Kern-Schutz (`K.post({core})`), Nebel (`K.mist`) und Lichtspur vorne/hinten (`K.orbit`). star_hole und blue_hole neu. Offen: Goldstaub wolkiger, dichtere Treffer-Strahlen, Nebel als Bildfolge für Roblox speichern.
+
+## 2026-12-23 vfx-meister Runde 9 (die anderen 6 Szenen)
+- planet_cut, gold_circle, sea_dragon, storm_sword, fire_sword, cloth_fire überarbeitet; neue Bilder in `cine_textures.py` (puff, tongue, paint), `K.bolt` kann `kink`. Offen: Gischt wirkt noch etwas wie Eis, Drachenkopf einfach, kein Roblox-Code, kein Ton. fog1 Schritt 4 wartet weiter auf das OK.

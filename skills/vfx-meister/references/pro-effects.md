@@ -70,6 +70,11 @@ What the best sheets have in common: one colour family + white core + dark smoke
 | Dark core stays dark | the glow is added after the picture, so a black ball alone turns grey. Take the bloom away inside the core (`K.post({ core: { p, r } })`), keep what flies in front. Roblox has no mask for Bloom: core as a big opaque black ball, ring brightness low, Bloom Threshold high |
 | Trail round a core | figure eight in 3D (x = sin a, y = sin 2a, depth = cos a): back half under the core, front half over it; 1 wide ribbon + 4 hairs at different distance; head white, end violet (`K.orbit`). Roblox: two Beams or Trails, one behind and one in front |
 | Fog | noise that bends noise (`K.mist`): cloud behind, whirl as the disc. Dark gaps must stay, otherwise you do not see it turn. Two bright sides, never even all round. Roblox: bake to a flipbook |
+| Fire shapes | rolling cloud = round soft puffs, yellow in the folds, LightEmission near 0 (`flip_puff_fire`); explosion and ground flames = torn tongues that point along their flight (`flip_tongue_fire` with `stretch`; Roblox: Orientation VelocityParallel). Violet smoke BEHIND makes the orange stronger |
+| Lightning | straight pieces with corners (`kink` 4-8), 2-5 side branches, new shape 13x per second; one thick bolt + one thin one, violet glow, white core |
+| Silk | 3 layers behind, in and in front of the victim, holes in the picture, folds of 3 sizes; hair-thin light seams only on the hems; burns to loose golden loops |
+| Sea | mesh with 4 sine waves, flat near the hero; long painted light lines; thin bright mist on the horizon. Roblox: EditableMesh or bones, or 2 scrolling textures |
+| Flash | full white for 1-2 frames or none. Long half-white = grey |
 | Second colour | one warm part (gold cup under the hole, dust at the sides) makes a violet or blue hole look deep |
 | Light curves | rise x fall per part, each with its own times: arm first, light 0.1 s later, wave longer than the flash. Particles from a fixed seed, never new random numbers per frame |
 | Magic circle | real thin 3D bars, not a picture: each ring its own part, pops up one after the other (0.08 s apart), own speed and direction; side faces in a darker second colour; a twin in the sky |
