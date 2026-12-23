@@ -5,6 +5,10 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-23 – ChatGPTs 3D-Skill und unser `bild-zu-3d` sind jetzt EIN Skill**
+- Nutzer: „Ja, zusammenführen“, nach der Prüfung. Zwei Skills mit gleichem Namen hätten sich verdeckt.
+- Folge/Regel: Grundlage bleibt unser Skill (8 Ansichten, Roblox-Teil); neu ist `kit/studio/`. Immer liefern: Blender-Datei, großes Bild, drehbare Seite. Gilt über `~/.claude/skills/bild-zu-3d` in allen Projekten. Offen: nein.
+
 **2026-12-23 – Rain Catcher: Daily Rewards im bunten Look von folk-pet-sim-ui, mit viel Bewegung**
 - Nutzer: Die eigene blaue Regentonne „sieht einfach nicht gut aus“, die ruhige Fassung „zu tot … es muss leben“. Die bewegte Fassung bekam das OK.
 - Folge/Regel: Neue Menüs von Anfang an bunt und bewegt bauen (Strahlen, Glanz, hüpfende Teile, Effekt beim Abholen), Vorschau als Video zeigen. Offen: ja (Shop, Rebirth, Settings im gleichen Look).

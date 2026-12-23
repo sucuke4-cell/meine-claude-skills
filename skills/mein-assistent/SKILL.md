@@ -66,7 +66,7 @@ Lies **`entscheidungen.md`** (in diesem Skill-Ordner) am Anfang jeder Sitzung bz
 | Kreaturen/Props aus Parts mit Motor6D riggen | `roblox-blocky-rig` (Oddblock) |
 | Spielkonzept aus Referenzen (Spieler-Aktion, Belohnungen, Upgrade-Kette) | `roblox-preproduction` (Oddblock) |
 | Blender-Aufgabe mit mehreren Schritten | `blender-workflow-router` (+ creature-modeling, rigging, texture-baking, uv-unwrapping, export, style-direction, visual-effects; Oddblock/MIT) |
-| Bild von einem Gegenstand → echtes 3D, von allen Seiten richtig, mit drehbarer Seite („mach das in 3D“, „wie ChatGPT“) | `bild-zu-3d` (photo3d.py, viewer.html; immer 8 Ansichten prüfen) |
+| Bild von Gegenstand, Tier, Gebäude, Fahrzeug → echtes 3D, von allen Seiten richtig, mit .blend, großem Bild und drehbarer Seite („mach das in 3D“, „wie ChatGPT“) | `bild-zu-3d` (photo3d.py, viewer.html; immer 8 Ansichten prüfen) |
 | R6-Figuren bewegen: Laufen, Schlag-Kombo, Kick, Dash, Idle, Tanz, Vorlage nachbauen | `xyzin-r6-animation` (öffentlich, MIT, von Xyzin) |
 | Waffen-Kampf und Parkour für R6 mit fertigen Bewegungen | `folk-combat-animation` (PRIVAT im Vault unter Tools/; übernehmen, nur kleine Änderungen) |
 | Simulator-Menüs (Shop, Inventar, Tagesbelohnung, Codes) | `folk-pet-sim-ui` (PRIVAT im Vault unter Tools/; als Vorlage, etwas verändern, in Rain Catcher nicht installieren) |

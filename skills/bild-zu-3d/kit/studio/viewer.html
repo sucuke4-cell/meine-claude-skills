@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="de">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"><title>__NAME__ · 3D-Ansicht</title>
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0;overflow:hidden;background:#0a101d;color:#eef3ff;font-family:"Segoe UI",sans-serif}body{background:radial-gradient(ellipse at 50% 45%,#344761 0%,#1b2a40 44%,#0b1322 86%);user-select:none}canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;outline-offset:-3px}canvas:active{cursor:grabbing}header{position:absolute;top:24px;left:28px;display:flex;align-items:center;gap:12px;pointer-events:none}h1{font-size:clamp(23px,2.4vw,36px);letter-spacing:-.04em;margin:0;font-weight:650;line-height:1.15}.eyebrow{font-size:10px;font-weight:700;letter-spacing:3px;color:#ffb16e;margin-bottom:4px}svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}header svg{width:32px;height:48px;filter:drop-shadow(0 1px 9px #ff5f0038)}button{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;background:transparent;color:#ced7e5;border:1px solid transparent;padding:10px 15px;border-radius:20px;font:600 14px "Segoe UI",sans-serif;min-height:39px;white-space:nowrap}button:hover{background:#ffffff1a;color:white}button[aria-pressed=true]{color:#ffc081;background:#ff94351c;border-color:#ffb05d50}button:focus-visible,canvas:focus-visible{outline:2px solid #ffd49a}.row{display:flex;align-items:center;justify-content:center;gap:3px;padding:4px;border:1px solid #ffffff24;background:#0a1221df;border-radius:30px;box-shadow:0 6px 24px #02050840}.reset{position:absolute;top:26px;right:26px;background:#0b152688;border:1px solid #ffffff25}.bottom{position:absolute;bottom:22px;left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:13px;pointer-events:none}.bottom .row{pointer-events:auto}.tip{font-size:13px;line-height:1.3;color:#b9c9de;text-align:center;letter-spacing:.1px}.line{height:21px;width:1px;background:#ffffff25;margin:0 6px}.zoom{position:absolute;right:26px;top:50%;transform:translateY(-50%);flex-direction:column}.zoom button{padding:10px}.zoom small{font-size:12px;color:#cbd6e6;font-variant-numeric:tabular-nums}#spin{color:#ffb473}#error{position:absolute;inset:34% 10% auto;text-align:center;background:#101b2c;display:none;padding:26px;border-radius:18px}#shadow{position:absolute;bottom:13.6%;left:50%;transform:translate(-50%,50%);width:min(43%,47vh);height:4%;background:radial-gradient(ellipse closest-side,#020711c7,transparent);filter:blur(4px)}@media(max-width:700px){header{left:16px;top:16px;gap:8px}header svg{width:22px}.eyebrow{font-size:9px}.bottom{bottom:12px;gap:10px}.tip{font-size:12px}button{padding:9px 10px;font-size:12px}.row{gap:0}.zoom{right:12px;top:90px;transform:none;flex-direction:row}.reset{top:18px;right:12px}.zoom button{min-height:30px;padding:6px}.line{margin:0 2px}#spin span{display:none}}@media(max-width:390px){button{padding:8px 7px}.line{margin:0 1px}}@media(max-height:500px){.bottom{bottom:6px}.tip{display:none}header{top:8px}.reset{top:8px}button{padding:7px 10px;min-height:32px}}
+</style></head>
+<body>
+<div id="shadow"></div>
+<canvas tabindex="0" aria-label="__NAME__. Mit der Maus ziehen oder mit den Pfeiltasten drehen. Mit Plus und Minus zoomen."></canvas>
+<header><svg viewBox="0 0 34 48"><path d="M17 1 32 23 17 47 2 23Z" stroke="#fd9c41"/><path d="M17 8 27 23 17 39 7 23Z" fill="#fc670a" stroke="none"/><path d="M17 8 27 23H17L7 23Z" fill="#ffd574" stroke="none"/><path d="M17 8V39L7 23Z" fill="#ffb237" stroke="none"/></svg><div><div class="eyebrow">3D-STUDIO</div><h1>__NAME__</h1></div></header>
+<button class="reset" id="reset"><svg viewBox="0 0 24 24"><path d="M3 4v6h6M3.3 10a9 9 0 1 1 1.4 7"/></svg>Zurücksetzen</button>
+<div class="row zoom"><button aria-label="Vergrößern" id="plus"><svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></button><small id="pct">100%</small><button aria-label="Verkleinern" id="minus"><svg viewBox="0 0 24 24"><path d="M4 12h16"/></svg></button></div>
+<div class="bottom"><div class="tip" id="tip">Ziehen zum Drehen &nbsp; · &nbsp; Mausrad zum Zoomen &nbsp; · &nbsp; Mit rechter Maustaste verschieben</div><div class="row" id="bar">
+<button data-pose="0">Vorne</button><button data-pose="1">Seite</button><button data-pose="2">Hinten</button><button data-pose="3">Oben</button><button data-pose="4">Unten</button><div class="line"></div><button id="spin" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M6 4v16l13-8Z" fill="currentColor"/></svg><span>Auto-Drehung</span></button></div></div>
+<div id="error" role="alert">Zum Anzeigen der 3D-Geometrie wird WebGL 2 benötigt. Öffne die Datei in einem aktuellen Browser mit 3D-Unterstützung.</div>
+<script>
+'use strict';
+const $=s=>document.querySelector(s), canvas=$('canvas'), gl=canvas.getContext('webgl2',{alpha:true,antialias:true,premultipliedAlpha:true});
+if(!gl){$('#error').style.display='block';throw Error("WebGL 2");}
+const packed=atob('__VERTS__');
+const bytes=Uint8Array.from(packed,c=>c.charCodeAt(0));
+const vertex=`#version 300 es
+precision highp float;
+layout(location=0) in vec3 position;
+layout(location=1) in vec3 normal;
+layout(location=2) in vec3 base;
+layout(location=3) in vec3 emission;
+layout(location=4) in vec2 mat;
+uniform vec4 view;
+uniform vec4 screen;
+out vec3 N,C,E,P;
+out vec2 M;
+vec3 transform(vec3 p){
+ float y=dot(view.xy,p.yx);
+ return vec3(p.x*view.x-p.y*view.y, p.z*view.z+y*view.w, p.z*view.w-y*view.z);
+}
+void main(){
+ P=transform(position/4000.);
+ gl_Position=vec4(P.xy*screen.xy+screen.zw,-P.z*.077,1.);
+ N=transform(normal); C=base*base; E=emission; M=mat;
+}`;
+const fragment=`#version 300 es
+precision highp float;
+in vec3 N,C,E,P;
+in vec2 M;
+out vec4 outPixel;
+float spot(vec3 n,vec3 key,float power){
+ return pow(clamp(dot(n,normalize(vec3(0.,0.,1.)+normalize(key))),0.,1.),power);
+}
+void main(){
+ vec3 n=normalize(N);
+ if(n.z<0.)n=-n;
+ float ao=M.y;
+ float metal=M.x;
+ vec3 key=normalize(vec3(-.72,.93,.58));
+ vec3 fill=normalize(vec3(.94,.38,.63));
+ float k=clamp(dot(n,key),0.,1.);
+ float f=clamp(dot(n,fill),0.,1.);
+ vec3 col=C*(vec3(.27,.29,.4)+k*vec3(1.09,.98,.92)+f*vec3(.7,.57,.53));
+ vec3 spec=mix(vec3(.062),C,metal);
+ vec3 rimLight=vec3(.59,.76,1.)*spot(n,vec3(-.72,.8,-.69),26.)+vec3(.55,.67,1.)*spot(n,vec3(.63,.77,-.7),19.);
+ vec3 sheen=spec*(spot(n,key,25.)*vec3(3.1,3.,2.9)+spot(n,fill,30.)*vec3(2.4,1.9,1.42));
+ sheen+=spec*(.5+metal)*vec3(1.1,.68,.41)*pow(max(0.,dot(n,normalize(vec3(.79,0.,.61)))),19.);
+ float fres=pow(max(0.,1.-clamp(n.z,0.,1.)),3.);
+ vec3 lit=col+sheen+rimLight*(.3+.68*metal)+vec3(.17,.21,.36)*fres;
+ if(length(E)>.003 && metal<.03)lit=col*.48;
+ lit*=ao;
+ lit+=E*mix(.86,1.,ao);
+ 
+ outPixel=vec4(pow(clamp(lit,0.,1.),vec3(.465)),1.);
+}`;
+function shader(kind,src){const s=gl.createShader(kind);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)){ $('#error').style.display='block';throw Error(gl.getShaderInfoLog(s))}return s}
+const program=gl.createProgram();
+gl.attachShader(program,shader(gl.VERTEX_SHADER,vertex));gl.attachShader(program,shader(gl.FRAGMENT_SHADER,fragment));gl.linkProgram(program);
+if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
+gl.useProgram(program);
+gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,bytes,gl.STATIC_DRAW);
+function attr(i,count,type,norm,offset){gl.vertexAttribPointer(i,count,type,norm,20,offset);gl.enableVertexAttribArray(i)}
+attr(0,3,gl.SHORT,false,0);attr(1,3,gl.BYTE,true,6);attr(2,3,gl.UNSIGNED_BYTE,true,9);attr(3,3,gl.HALF_FLOAT,false,12);attr(4,2,gl.UNSIGNED_BYTE,true,18);
+gl.enable(gl.DEPTH_TEST);
+const loc=s=>gl.getUniformLocation(program,s),view=loc('view'),screenU=loc('screen');
+const byPose=[...document.querySelectorAll('[data-pose]')],pi=Math.PI, poses=[[0,.14],[pi/2,.12],[pi,.14],[0,pi/2],[0,-pi/2]];
+let angle=0,tilt=.14,z=1,panX=0,panY=0,w,h,topSpace,bottomSpace,baseSize,animation=0,last=0,pose=0;
+function draw(){
+ gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+ gl.uniform4f(view,Math.cos(angle),Math.sin(angle),Math.cos(tilt),Math.sin(tilt));
+ gl.uniform4f(screenU,z*baseSize/w,z*baseSize/h,panX*2/w,(bottomSpace-topSpace-2*panY)/h);
+ gl.drawArrays(gl.TRIANGLES,0,bytes.length/20);
+ $('#pct').textContent=Math.round(z*100)+'%';
+ $('#shadow').style.opacity=Math.max(0,1-Math.abs(tilt)*.85-Math.abs(1-z)*4-(Math.abs(panX)+Math.abs(panY))/80);
+ byPose.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===pose)));
+}
+function size(){
+ const d=Math.min(2,window.devicePixelRatio||1);w=innerWidth;h=innerHeight;
+ canvas.width=w*d;canvas.height=h*d;gl.viewport(0,0,canvas.width,canvas.height);
+ topSpace=h<500?10:w<701?82:18;bottomSpace=h<500?58:w<701?96:110;
+ baseSize=Math.min(w*.96,Math.max(h-topSpace-bottomSpace,120))*2/12.26;
+ $('#shadow').style.top=(h+topSpace-bottomSpace+baseSize*__FLOOR__)/2+'px';$('#shadow').style.bottom='auto';
+ draw();
+}
+function halt(){cancelAnimationFrame(animation);animation=0;last=0;$('#spin').setAttribute('aria-pressed','false');$('#spin span').textContent='Auto-Drehung';$('#spin path').setAttribute('d','M6 4v16l13-8Z')}
+function turn(time){angle+=last?Math.min(time-last,64)*.00057:0;last=time;draw();animation=requestAnimationFrame(turn)}
+function toggle(){if(animation){halt();return}pose=-1;$('#spin').setAttribute('aria-pressed','true');$('#spin span').textContent='Anhalten';$('#spin path').setAttribute('d','M6 4h4v16H6ZM14 4h4v16h-4Z');if(Math.abs(tilt)>1.5)tilt=.55;animation=requestAnimationFrame(turn)}
+function setPose(i){halt();pose=i;[angle,tilt]=poses[i];panX=panY=0;z=1;draw()}
+function zoom(f,x=w/2,y=(h+topSpace-bottomSpace)/2){
+ const next=Math.max(.56,Math.min(z*f,4.5)),r=next/z;
+ panX=panX*r+(x-w/2)*(1-r);panY=panY*r+(y-(h+topSpace-bottomSpace)/2)*(1-r);
+ z=next;draw()
+}
+const pts=new Map();
+canvas.oncontextmenu=e=>e.preventDefault();
+canvas.onpointerdown=e=>{halt();canvas.setPointerCapture(e.pointerId);pts.set(e.pointerId,e);};
+canvas.onpointermove=e=>{
+ const old=pts.get(e.pointerId);if(!old)return;
+ const dx=e.clientX-old.clientX,dy=e.clientY-old.clientY;
+ pts.set(e.pointerId,e);
+ if(pts.size>1){let other=[...pts.values()].find(x=>x.pointerId!==e.pointerId);const dist=p=>Math.max(1,Math.hypot(p.clientX-other.clientX,p.clientY-other.clientY));zoom(dist(e)/dist(old));return}
+ if(e.shiftKey||(e.buttons&6)){panX+=dx;panY+=dy}
+ else{angle+=dx*.009;tilt=Math.min(pi/2,Math.max(-pi/2,tilt+dy*.008));pose=-1}
+ draw()
+};
+canvas.onpointercancel=canvas.onlostpointercapture=canvas.onpointerup=e=>pts.delete(e.pointerId);
+canvas.onwheel=e=>{e.preventDefault();zoom(Math.exp(-e.deltaY*.0012),e.clientX,e.clientY)};
+canvas.ondblclick=()=>setPose(0);
+$('#plus').onclick=()=>zoom(1.2);$('#minus').onclick=()=>zoom(1/1.2);
+$('#spin').onclick=toggle;$('#reset').onclick=()=>setPose(0);
+byPose.forEach((b,i)=>b.onclick=()=>setPose(i));
+window.onkeydown=e=>{
+ if(e.key==='Home'||e.key==='0')setPose(0);
+ if(e.key==='+'||e.key==='=')zoom(1.2);
+ if(e.key==='-')zoom(1/1.2);
+ if(!e.key.startsWith('Arrow'))return;e.preventDefault();halt();pose=-1;
+ angle+=e.key==='ArrowRight'?.14:e.key==='ArrowLeft'?-.14:0;
+ tilt=Math.max(-pi/2,Math.min(pi/2,tilt+(e.key==='ArrowDown'?.12:e.key==='ArrowUp'?-.12:0)));draw();
+};
+if(matchMedia('(pointer:coarse)').matches)$('#tip').textContent='Mit einem Finger drehen · Mit zwei Fingern zoomen';
+window.onresize=size;size();
+</script></body></html>
