@@ -7,7 +7,9 @@ HERE = os.path.dirname(os.path.abspath(__file__)); EP = HERE + '/../episodes/voi
 def rgb(p): return cv2.cvtColor(cv2.imread(p, cv2.IMREAD_COLOR), cv2.COLOR_BGR2RGB).astype(np.float32) / 255
 class Shot:
     def __init__(s, n):
-        d = FR + n + '/'; m = json.load(open(d + 'meta.json')); s.d = d; s.F = m['frames']; s.plate = rgb(d + 'plate.png'); h, w = s.plate.shape[:2]; f = rgb(f'{d}f{s.F[0]:04d}.png'); bh, bw = f.shape[:2]; x0 = int(round(m['box'][0] * w)); y1 = int(round((1 - m['box'][1]) * h)); y0 = y1 - bh
+        d = FR + n + '/'; s.d = d; s.still = not os.path.exists(d + 'meta.json')
+        if s.still: s.plate = rgb(d + 'plate.png'); return
+        m = json.load(open(d + 'meta.json')); s.d = d; s.F = m['frames']; s.plate = rgb(d + 'plate.png'); h, w = s.plate.shape[:2]; f = rgb(f'{d}f{s.F[0]:04d}.png'); bh, bw = f.shape[:2]; x0 = int(round(m['box'][0] * w)); y1 = int(round((1 - m['box'][1]) * h)); y0 = y1 - bh
         best = None        # exact pixel position of the box: best match with the plate (frame 0 is the same picture)
         for dy in range(-2, 3):
             for dx in range(-2, 3):
@@ -30,6 +32,7 @@ class Shot:
         if i not in s.c: s.c = {k: v for k, v in s.c.items() if abs(k - i) < 5}; s.c[i] = s.fit(rgb(f'{s.d}f{i:04d}.png'))
         return s.c[i]
     def at(s, i):
+        if s.still: return s.plate.copy()
         i = min(i, s.F[-1]); 
         if i in s.F: b = s.box(i)
         else:
@@ -53,7 +56,7 @@ def zoom(a, z, cx, cy): M = np.float32([[z, 0, cx * W * (1 - z)], [0, z, cy * H 
 class Rain:
     def __init__(s, seed=2):
         r = np.random.default_rng(seed); s.L = [(r.random((n, 3)), ln, sp, wd, al) for n, ln, sp, wd, al in ((900, 26, 1500, 1, .10), (380, 58, 2300, 1, .17), (70, 130, 3600, 2, .16))]; s.rip = r.random((90, 4))
-    def draw(s, a, t):
+    def draw(s, a, t, rings=False):
         lum = cv2.GaussianBlur(cv2.cvtColor(np.clip(a, 0, 1).astype(np.float32), cv2.COLOR_RGB2GRAY), (0, 0), 24); m = np.zeros((H * 2, W * 2), np.float32)
         for P, ln, sp, wd, al in s.L:
             q = np.zeros_like(m); p = (P[:, 1] + t * sp / (H + 300) * (.9 + .2 * P[:, 2])) % 1; X = (P[:, 0] * (W + 120) - 60 + .05 * p * H) * 2; Y = (p * (H + 300) - 150) * 2
@@ -61,9 +64,14 @@ class Rain:
             m += q * al
         m = cv2.resize(m, (W, H), interpolation=cv2.INTER_AREA); a = a + (m * (.10 + 1.9 * lum))[..., None] * np.array([.80, .90, 1.05], np.float32)
         q = np.zeros((H, W), np.float32)
-        for x, y, ph, sz in s.rip:      # rings on the wet road
+        for x, y, ph, sz in (s.rip if rings else []):      # rings on the wet road
             u = (t * 1.7 + ph) % 1; k = int(t * 1.7 + ph); y_ = .80 + .19 * ((y + k * .37) % 1); x_ = (x + k * .61) % 1; r_ = (4 + 26 * u) * (.5 + 2.5 * (y_ - .79) / .2 * .5); cv2.ellipse(q, (int(x_ * W), int(y_ * H)), (int(r_), max(1, int(r_ * .26))), 0, 0, 360, float((1 - u) ** 1.5 * .30), 1, cv2.LINE_AA)
         return a + (q * (.25 + 1.5 * lum))[..., None]
+def region(P, soft=14):
+    """rain only inside this outline (door opening, yard seen through the peephole)"""
+    m = np.zeros((H, W), np.float32); cv2.fillPoly(m, [np.int32([(x * W, y * H) for x, y in P])], 1.); return cv2.GaussianBlur(m, (0, 0), soft)[..., None]
+import post
+YX = np.mgrid[0:H, 0:W]
 FONT = ImageFont.truetype('/home/user/v1work/lilita.ttf', 62); COL = dict(N=(255, 236, 170), M=(255, 255, 255), E=(190, 232, 255), X=(255, 84, 72))
 FORCE = {'open': 'X'}        # the very first line is the voice at the door as well
 def caps():
@@ -90,9 +98,13 @@ def main(out, names, t_end=None, png=None):
     cur = None; rain = Rain()
     for f in range(N):
         t = a0 + (f + .001) / 24; n = next((q for q in names if FV.SHOTS[q][1] <= t < FV.SHOTS[q][2]), names[-1]); _, a, b, kw = FV.SHOTS[n]
-        if n != cur: S = Shot(n); cur = n
+        if n != cur: S = Shot(kw.get('src', n)); cur = n; mk = region(kw['rain']) if isinstance(kw.get('rain'), list) else None; vk = FV.SHOTS[kw['src']][3] if 'src' in kw else {}
         im = finish(S.at(int((t - a) * 24 + .01)), f, kw.get('bloom', .35)); u = (t - a) / (b - a); z0, z1 = kw.get('zoom', (1, 1)); im = zoom(im, z0 + (z1 - z0) * u, *kw.get('focus', (.5, .45)))
-        if kw.get('rain'): im = rain.draw(im, t)
+        if mk is not None: im = im * (1 - mk) + rain.draw(im.copy(), t) * mk
+        elif kw.get('rain'): im = rain.draw(im, t, n == 'b3')
+        if kw.get('peep'): im = post.peephole(im, YX[1], YX[0])
+        if kw.get('flash'): im = im * (1 + 1.6 * math.exp(-(t - a) / .05))
+        if kw.get('dip'): im = im * (.12 + .88 * min(1, (t - a) / .16))
         im = caption(im, t); ff.stdin.write((np.clip(im, 0, 1) * 255 + .5).astype(np.uint8).tobytes())
     ff.stdin.close(); ff.wait(); print(out, N, 'frames')
 if __name__ == '__main__' and sys.argv[1] == 'need': [need(n) for n in sys.argv[2].split(',')]
