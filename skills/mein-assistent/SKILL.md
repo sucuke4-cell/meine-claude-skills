@@ -65,6 +65,7 @@ Lies **`entscheidungen.md`** (in diesem Skill-Ordner) am Anfang jeder Sitzung bz
 | Kreaturen/Props aus Parts mit Motor6D riggen | `roblox-blocky-rig` (Oddblock) |
 | Spielkonzept aus Referenzen (Spieler-Aktion, Belohnungen, Upgrade-Kette) | `roblox-preproduction` (Oddblock) |
 | Blender-Aufgabe mit mehreren Schritten | `blender-workflow-router` (+ creature-modeling, rigging, texture-baking, uv-unwrapping, export, style-direction, visual-effects; Oddblock/MIT) |
+| Bild von einem Gegenstand → echtes 3D, von allen Seiten richtig, mit drehbarer Seite („mach das in 3D“, „wie ChatGPT“) | `bild-zu-3d` (photo3d.py, viewer.html; immer 8 Ansichten prüfen) |
 | Bild → Roblox-Modell | fwjelaa `make-model` (im Vault unter fwjelaa/skills/make-model) |
 | Man sieht nicht, dass es Nacht ist / Hintergrund leer oder nur grün / kein Wald im Hintergrund | `mood-skies` (sky_kit.js: Mond, Sterne, Milchstraße, Wolken, Sternschnuppe, Baumwand, Horizont-Silhouetten) |
 | Eine Serie mit vielen Folgen aus einer Idee, „Teil 2/3…“, Karte/Grundriss/Zahl im Video zeigen | `series-engine` (series.py: Serien-Bibel + Folgen-Brief; info_card.js: animierte Karten + Tage-Zähler) |

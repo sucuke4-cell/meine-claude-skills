@@ -5,6 +5,10 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-23 – 3D-Modelle aus einem Bild müssen von JEDER Seite stimmen; neuer Skill `bild-zu-3d`**
+- Nutzer: Mein erster Lava-Regenschirm war nur von vorne gut („kein 3D daraus gemacht das es von jeder Seite passt“), ChatGPT hatte einen runden, drehbaren Schirm. Wunsch: nicht mehr zu ChatGPT wechseln müssen.
+- Folge/Regel: Zuerst verstehen, was der Gegenstand ist (Symmetrie, wiederholte Teile), dann bauen, immer 8 Ansichten prüfen und eine drehbare HTML-Seite mitliefern. Offen: nein.
+
 **2026-12-22 – Neue Roblox-Story phone1 (Telefonzelle, 10 Minuten in die Zukunft), KEIN Humor, neuer Film-Look `film_rt`**
 - Nutzer: Roblox-Story in „deutlich besserer Qualität“; wählt die Telefon-Story, „kein humor“. Zu den ersten runden Figuren: „die charaktere sollen ja die roblox charatere sein“.
 - Folge/Regel: Figuren bleiben klassische Roblox-Blockfiguren (Blockkörper, runder Blockkopf, keine Nase, keine Finger), nur schöner: weiche Kanten, echtes Haar, Stofffalten, lebendige Augen. Licht in Blender einbacken klappt (getestet), Rechenzeit ca. 1,5–2,5 h. Offen: ja (OK zu den Vorschau-Bildern).

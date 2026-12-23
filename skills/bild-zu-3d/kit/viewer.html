@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>__TITLE__</title>
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0;overflow:hidden;background:#141d2f;color:#eef2fb;font:15px/1.4 system-ui,"Segoe UI",sans-serif}
+body{background:radial-gradient(ellipse at 50% 42%,#34456b,#223150 48%,#121a2b)}canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+header{position:fixed;left:20px;top:16px;pointer-events:none}h1{font-size:22px;margin:0}header p{margin:2px 0 0;opacity:.7}
+nav{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);display:flex;gap:6px;padding:6px;border-radius:14px;background:#0f1728cc;width:max-content;max-width:96vw;flex-wrap:wrap;justify-content:center}
+button{font:inherit;color:inherit;background:none;border:0;border-radius:9px;padding:9px 14px;cursor:pointer;min-height:42px}button:hover{background:#ffffff14}button[aria-pressed=true]{background:#e2641c;color:#fff}button:focus-visible{outline:2px solid #ffb648}
+#err{display:none;position:fixed;inset:40% 10% auto;text-align:center}
+</style></head><body><canvas id="c" tabindex="0" aria-label="__TITLE__, drehbar mit Maus, Finger oder Pfeiltasten"></canvas>
+<header><h1>__TITLE__</h1><p>__SUB__</p></header>
+<nav><button data-v="0,.14">Vorne</button><button data-v="1.571,.14">Seite</button><button data-v="3.1416,.14">Hinten</button><button data-v="0,1.5708">Oben</button><button data-v="0,-1.5708">Unten</button><button id="spin" aria-pressed="false">Drehen</button></nav>
+<p id="err">Dein Browser kann hier kein 3D anzeigen. Bitte in einem aktuellen Chrome, Edge oder Safari öffnen.</p>
+<script>
+const cv=document.getElementById('c'),gl=cv.getContext('webgl2',{antialias:true,alpha:true,premultipliedAlpha:true});
+if(!gl)document.getElementById('err').style.display='block';
+const data=Uint8Array.from(atob('__DATA__'),c=>c.charCodeAt(0)),count=data.length/20;
+const VS=`#version 300 es
+layout(location=0)in vec3 p;layout(location=1)in vec2 am;layout(location=2)in vec3 n;layout(location=3)in vec3 b;layout(location=4)in vec3 e;
+uniform vec4 r;uniform vec4 s;out vec3 N,B,E;out vec2 A;
+vec3 t(vec3 v){vec2 h=vec2(v.x*r.x+v.y*r.y,-v.x*r.y+v.y*r.x);return vec3(h.x,v.z*r.z+h.y*r.w,v.z*r.w-h.y*r.z);}
+void main(){vec3 q=t(p*(32767./60000.));N=t(n);B=b*b;E=e*e;A=am;gl_Position=vec4(q.xy*s.xy+s.zw,-q.z*.8,1.);}`;
+const FS=`#version 300 es
+precision highp float;in vec3 N,B,E;in vec2 A;uniform float glow;out vec4 o;
+float sp(vec3 n,vec3 l,float k){return pow(max(0.,dot(n,normalize(normalize(l)+vec3(0,0,1)))),k);}
+void main(){if(glow>.5){o=vec4(E,1);return;}
+vec3 n=normalize(N);if(!gl_FrontFacing)n=n.z<0.?-n:n;float m=A.y,a=A.x;
+vec3 K=normalize(vec3(-.65,.8,.6)),F=normalize(vec3(.8,.5,.55));
+vec3 c=B*(vec3(.42,.45,.6)*(.75+.25*n.y)+max(0.,dot(n,K))*vec3(1.5,1.46,1.5)+max(0.,dot(n,F))*vec3(.95,.8,.75));
+vec3 S=mix(vec3(.05),B*1.6,m);c+=S*(sp(n,K,30.)*vec3(2.2,2.3,2.6)+sp(n,F,24.)*vec3(1.6,1.3,1.1));
+c+=vec3(.10,.15,.30)*pow(1.-abs(n.z),3.);
+c=c*a*a+E*mix(.8,1.,a);o=vec4(sqrt(clamp(c,0.,1.)),1);}`;
+const QV=`#version 300 es
+out vec2 u;void main(){vec2 p=vec2(gl_VertexID%2*4-1,gl_VertexID/2*4-1);u=p*.5+.5;gl_Position=vec4(p,0,1);}`;
+const QF=`#version 300 es
+precision highp float;in vec2 u;uniform sampler2D t;uniform vec2 d;uniform float k;out vec4 o;
+void main(){vec3 c=vec3(0);float w=0.;for(int i=-12;i<=12;i++){float g=exp(-float(i*i)/50.);c+=texture(t,u+d*float(i)).rgb*g;w+=g;}c/=w;o=k>0.?vec4(c*vec3(1.,.5,.25)*k,0):vec4(c,1);}`;
+const prog=(v,f)=>{const p=gl.createProgram();for(const[k,s]of[[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]]){const h=gl.createShader(k);gl.shaderSource(h,s);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(h));gl.attachShader(p,h)}gl.linkProgram(p);return p};
+const main=prog(VS,FS),quad=prog(QV,QF),U=(p,n)=>gl.getUniformLocation(p,n);
+const vao=gl.createVertexArray();gl.bindVertexArray(vao);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);
+[[3,gl.SHORT,0],[2,gl.UNSIGNED_BYTE,6],[3,gl.BYTE,8],[3,gl.UNSIGNED_BYTE,12],[3,gl.UNSIGNED_BYTE,16]].forEach(([n,t,o],i)=>{gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,n,t,true,20,o)});
+const none=gl.createVertexArray();let fb=[],W,H,w,h,yaw=0,tilt=.14,zoom=1,px=0,py=0,spin=0,last=0,queued=0;
+function target(){const f=gl.createFramebuffer(),t=gl.createTexture(),z=gl.createRenderbuffer();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,w,h,0,gl.RGBA,gl.UNSIGNED_BYTE,null);for(const[k,v]of[[10241,9729],[10240,9729],[10242,33071],[10243,33071]])gl.texParameteri(gl.TEXTURE_2D,k,v);
+gl.bindFramebuffer(gl.FRAMEBUFFER,f);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,t,0);gl.bindRenderbuffer(gl.RENDERBUFFER,z);gl.renderbufferStorage(gl.RENDERBUFFER,gl.DEPTH_COMPONENT16,w,h);gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,z);return{f,t,z}}
+function size(){const d=Math.min(2,devicePixelRatio||1);W=cv.width=innerWidth*d;H=cv.height=innerHeight*d;w=Math.max(2,W>>2);h=Math.max(2,H>>2);fb.forEach(b=>{gl.deleteFramebuffer(b.f);gl.deleteTexture(b.t);gl.deleteRenderbuffer(b.z)});fb=[target(),target()];ask()}
+function scene(glow){gl.enable(gl.DEPTH_TEST);gl.disable(gl.BLEND);gl.clearColor(0,0,0,0);gl.clear(16640);gl.useProgram(main);gl.bindVertexArray(vao);gl.uniform4f(U(main,'r'),Math.cos(yaw),Math.sin(yaw),Math.cos(tilt),Math.sin(tilt));
+const s=Math.min(innerWidth*.94,innerHeight-170)*2*zoom;gl.uniform4f(U(main,'s'),s/innerWidth,s/innerHeight,px*2/innerWidth,-py*2/innerHeight+60/innerHeight);gl.uniform1f(U(main,'glow'),glow);gl.drawArrays(gl.TRIANGLES,0,count)}
+function blur(src,dst,x,y,k){gl.bindFramebuffer(gl.FRAMEBUFFER,dst);gl.disable(gl.DEPTH_TEST);gl.useProgram(quad);gl.bindVertexArray(none);gl.bindTexture(gl.TEXTURE_2D,src);gl.uniform2f(U(quad,'d'),x,y);gl.uniform1f(U(quad,'k'),k);gl.drawArrays(gl.TRIANGLES,0,3)}
+function draw(){gl.viewport(0,0,w,h);gl.bindFramebuffer(gl.FRAMEBUFFER,fb[0].f);scene(1);blur(fb[0].t,fb[1].f,1/w,0,0);gl.viewport(0,0,W,H);gl.bindFramebuffer(gl.FRAMEBUFFER,null);scene(0);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);blur(fb[1].t,null,0,1/h,.24)}
+function ask(){if(!queued){queued=1;requestAnimationFrame(t=>{queued=0;if(spin){yaw+=last?Math.min(60,t-last)*.0006:0;last=t}draw();if(spin)ask()})}}
+const bs=[...document.querySelectorAll('[data-v]')],mark=b=>bs.forEach(x=>x.setAttribute('aria-pressed',x===b)),sb=document.getElementById('spin');
+function stop(){spin=0;last=0;sb.setAttribute('aria-pressed',false)}
+function pose(i){stop();[yaw,tilt]=bs[i].dataset.v.split(',').map(Number);zoom=1;px=py=0;mark(bs[i]);ask()}
+bs.forEach((b,i)=>b.onclick=()=>pose(i));sb.onclick=()=>{if(spin)return stop();spin=1;mark();if(Math.abs(tilt)>1.2)tilt=.3;sb.setAttribute('aria-pressed',true);ask()};
+const pt=new Map();cv.onpointerdown=e=>{stop();cv.setPointerCapture(e.pointerId);pt.set(e.pointerId,[e.clientX,e.clientY])};cv.onpointerup=cv.onpointercancel=e=>pt.delete(e.pointerId);cv.oncontextmenu=e=>e.preventDefault();
+cv.onpointermove=e=>{const o=pt.get(e.pointerId);if(!o)return;const n=[e.clientX,e.clientY],dx=n[0]-o[0],dy=n[1]-o[1];pt.set(e.pointerId,n);
+if(pt.size>1){const q=[...pt].find(x=>x[0]!==e.pointerId)[1],l=a=>Math.hypot(a[0]-q[0],a[1]-q[1])||1;zoom=Math.min(6,Math.max(.4,zoom*l(n)/l(o)))}else if(e.shiftKey||e.buttons&6){px+=dx;py+=dy}else{yaw-=dx*.009;tilt=Math.min(1.5708,Math.max(-1.5708,tilt+dy*.008));mark()}ask()};
+cv.onwheel=e=>{e.preventDefault();zoom=Math.min(6,Math.max(.4,zoom*Math.exp(-e.deltaY*.0012)));ask()};
+onkeydown=e=>{const k={ArrowLeft:[.12,0],ArrowRight:[-.12,0],ArrowUp:[0,.1],ArrowDown:[0,-.1]}[e.key];if(!k)return;e.preventDefault();stop();yaw+=k[0];tilt=Math.min(1.5708,Math.max(-1.5708,tilt+k[1]));mark();ask()};
+onresize=size;mark(bs[0]);size();
+</script></body></html>
