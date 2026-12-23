@@ -25,7 +25,7 @@ add(load('roll', .65), M0 + .2, .5, .3, 1.)
 for i in range(4): add(load('click', .8 + .05 * i), M0 + .95 + i * .2, .30)
 add(load('boom', .7), M0 + 1.75, .45)
 # ---------- 2 tin cans: small knocks and the string
-bed('crickets', CN, ve('both') + .6, .006, .3, .3); add(load('tin'), CN + .35, .35); add(load('twang', 1.4), CN + .5, .12); add(load('tin', 1.2), ve('gn2') + .1, .14); add(load('cloth'), ve('bear') + .2, .25)
+bed('crickets', CN, ve('both') + .6, .006, .3, .3); add(load('cloth', 1.2), CN + .08, .3); add(load('tin'), CN + .35, .35); add(load('twang', 1.4), CN + .5, .12); add(load('tin', 1.2), ve('gn2') + .1, .14); add(load('cloth'), ve('bear') + .2, .25)
 OFF = CN + 8.0; add(load('click'), OFF, .5)
 # ---------- 3 the fog takes the tree house; two pulls
 bed('fogair', OFF - .3, TK + 3.1, .034, .5, .1, 800); add(load('roll', .7), TK + .1, .45, .5, 1.); add(load('creak', .8), TK + 1.0, .35); add(load('creak', .65), TK + 2.1, .4)
@@ -40,7 +40,7 @@ def walk(t0, t1, dist, f, g, r=1.):
         last = c
 walk(LD, LD + 2.1, lambda t: (t - LD) * .95, 'grass', .30); add(load('creak', .9), LD + 2.3, .18)
 # ---------- 5 forgotten street
-bed('fogair', SRT, NM, .018, .4, .3, 900); walk(SRT, vs('forgot') - .22, lambda t: (t - SRT) * .95, 'step', .26, .95)
+bed('fogair', SRT, NM, .018, .4, .3, 900); walk(SRT, vs('forgot') - .22, lambda t: (t - SRT) * .95, 'step', .26, .95); walk(ve('forgot') + .25, NM, lambda t: (t - SRT) * .95, 'step', .16, .95)
 # ---------- 6 the pale boy
 bed('fogair', NM, D, .014, .4, .5, 700); add(load('tin', .9), NM + .3, .20)
 # ---------- score: A minor. music-box harp = the two children, low strings = the fog
