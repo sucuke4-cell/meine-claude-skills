@@ -576,3 +576,6 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 - Nutzer wollte 3 weitere Bosse mit Wasser-Thema, „keine lahmen Attacken, sondern richtige Effekte und mehr davon“. Gewählt: je 7 Angriffe (5 + 2 in Phase 2), viele bewegen sich (Wellen, drehende Arme, Kugel-Spiralen, Riesenwelle mit Lücke, Sog, Dunkelheit mit Licht), jeder mit klarer Warnung.
 - Eigene Arenen weit neben der Strecke, damit nichts Bestehendes verändert wird. Ohne Arena gibt es den Boss nicht.
 - Beute = Materialien der Welt, damit die Charms sie nutzen können.
+
+## 2026-12-24 — get-references + vibecheck (flabagizza, MIT)
+- Nutzer: „Beide einbauen“. Öffentlich eingebaut, mit Hausregeln: ChatGPT-Bilder und Kostenpflichtiges nur nach Ja, fremde Bilder nie ins Repo.

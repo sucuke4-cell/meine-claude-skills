@@ -76,6 +76,8 @@ Lies **`entscheidungen.md`** (in diesem Skill-Ordner) am Anfang jeder Sitzung bz
 | Figur modellieren: Körper, Gesicht, Haare, Kleidung, Rüstung, Skelett (R6, R15, Tiere) | `character-pack` (PRIVAT im Vault, liegt in `Tools/jelly-recreations/Techniques/Character Modeling/`) |
 | Laden, Haus, Straße, Raum oder Gegenstand für Roblox schön bauen („sieht billig aus“) | `stylized-3d-models` (PRIVAT im Vault unter Tools/), Planung der Fläche mit `map-atelier` |
 | Bilder von mehreren Seiten → ein Modell, das genau diese Bilder trägt | `art-to-3d-1to1` (öffentlich, GPL-3.0; dünne Teile extra bauen) |
+| Etwas bauen, das echt aussehen muss, und es fehlen Vorlagen („sieht falsch aus“, „such Referenzen“) | `get-references` (MIT; Monster-Regeln in Abschnitt 6b), danach der passende Bau-Skill |
+| Roblox-Sound nach Gefühl („moderner“, „edler“, „mach die Töne besser“) | `vibecheck` (MIT), dann `sound-design`; zuerst eigene Ton-Sammlung, nichts Kostenpflichtiges ohne Ja |
 | Zwei Videos vergleichen, Schläge auf die Sekunde messen, Vorlage gegen Nachbau | `rbx-video-reference-match` (PRIVAT im Vault unter Tools/) |
 | Anime-Kleidung in 3D für R6-Figuren | `roblox-character-modeling` (PRIVAT im Vault unter Tools/; Beispiel-Figuren gehören anderen, nur üben) |
 | Nutzer will einen fertigen Prompt für eine andere KI | `4ghouls-prompter` (PRIVAT im Vault unter Tools/; `deep` nur auf Wunsch) |

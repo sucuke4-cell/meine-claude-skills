@@ -32,6 +32,13 @@ Checked quality of that pack (render previews): ~8,900 triangles, 20–22 bones,
    Loop length 8–12 s, first frame = last frame. Max 4 bone weights per vertex (Roblox limit).
 6. **Roblox Studio** — §4.
 
+## 1b. Face and surface rules for monsters
+Full method: `get-references`, section 6b (MIT, flabagizza). Check every boss against this:
+- Mouth corners down, a smile curve looks friendly. A few big fangs over the lip, short uneven teeth behind.
+- Eye deep under a heavy brow. Horns grow out of swollen skin, nothing looks plugged in.
+- Cracks are cut in, get thinner and fork. Glow only in few places on a dark body.
+- Jaw, lids and brows are separate parts with the pivot at the hinge. Render awake, asleep, side and close-up.
+
 ## 2. Reference-sheet prompt template (fill in, keep our own design)
 ```
 Professional 3D model reference sheet of ONE original creature, multiple views. Landscape 3:2,

@@ -1,3 +1,8 @@
+# AKTUELL (2026-12-24, später): get-references und vibecheck eingebaut
+- Beide öffentlich (MIT). Monster-Regeln auch in `roblox-creatures` 1b.
+- Rainy Town neu ist als Vorschau fertig (Vault „16 Rainy Town neu“). Die leichte Fassung fürs Spiel baut eine andere Sitzung, hier nicht anfassen.
+- Offen: Film „Don't Drop The Cake“ (zuerst Humor klären und Vorschau-Bilder), Töne für Rain Catcher.
+
 # AKTUELL (2026-12-24, nachts): Fünf neue Skills eingebaut
 - Öffentlich: `art-to-3d-1to1` (GPL). Privat im Vault: `stylized-3d-models`, `rbx-video-reference-match`, `roblox-character-modeling`, `4ghouls-prompter`. Von Sol-loop nur Ideen, jetzt in `bild-zu-3d` Abschnitt 4b.
 - Blender in der Cloud: `roblox/blender/cloud_blender.py` ersetzt das Programm `blender` (nur Cycles).
