@@ -106,7 +106,7 @@ No narrator. Sounds sit on actions, not on cuts. Every hit = whoosh before + bod
 before the biggest hit. `shared/action_sfx.py` builds the whole track from a list of words (`hit`, `block`, `big`, `crash`, `land` ...) with film seconds. Loud and quiet seconds must differ by more than 12 dB. Effects from earshot, music from `orchestra-score`.
 
 - `shared/action_sfx.py` reads a folder of sounds. With `body_1.wav, body_2.wav, snap_1.wav, blast_1.wav ...` in it (real recordings, kept private, never in this repo) every hit gets a body, a crack and a deep layer on top; without them it still works with our own synthetic sounds.
-- Rules built in: whooshes are placed by their loudest moment, 35 ms before the contact; a new impact pushes the older tails down to 35 %; 60 ms hole before a big hit; bed steps back under hits; rumble below 32 Hz is removed BEFORE the limiter (it made the whole mix flutter); -14 LUFS for fights, `"lufs": -21` in sounds.json for quiet scenes.
+- Rules built in: whooshes are placed by their loudest moment, 35 ms before the contact; a new impact pushes the older tails down to 35 %; 60 ms hole before a big hit; bed steps back under hits; rumble below 32 Hz is removed BEFORE the limiter (it made the whole mix flutter); small hits about 7 dB under the big one; -16 LUFS for fights (at -14 everything was equally loud), `"lufs": -21` in sounds.json for quiet scenes.
 - Measure every hit: level in the 60 ms after it against the moment before. Under +5 dB it is not heard.
 
 ## Check
@@ -129,6 +129,11 @@ and counts some cuts wrong in fast fights, so still look at a contact sheet. The
 - A thin ring looks like a wire. Leave it out or make it fat and short.
 - The hit star of the broom sat above the hero's head: the swing passes the chin 45 ms before its highest point. The hit belongs to the moment the weapon passes the target, not to the last pose.
 - Heroine looked away in the last picture. The last second always belongs to her face: turn her to the camera.
+- Camera shake smeared the whole picture exactly at the hit, the one moment that must be crisp. The shake is now frozen while the blur pictures are drawn (`S.subT`): only bodies blur.
+- The automatic framing jumped (up to 12.9 picture widths per second) when a new fighter came in, one totally smeared picture each time. Smoothing is now always the last step. `node film_rt/crop_check.mjs episodes/X` must stay under 2.5.
+- Compare old and new at the SAME moment, side by side, before calling it better. Two faults (shake blur, splash behind the hero's head) only showed there.
+- Something important behind the hero (a splash) lies on the line camera-hero-event: move the camera sideways, cropping cannot fix it.
+- 1530 pictures at 720x1280 took about 60 minutes with 3 workers (1.4 to 4.1 s per picture).
 - Motion blur by drawing each picture 9 times cost 14 s per picture. Shadows and mirrors only once, at most 7: about a third of the time.
 
 **New places (2026-12-23), 3 drills: night market, harbour in the morning, snowy square at dusk.** Up to 36 people, 0 crowd slides.
@@ -141,7 +146,7 @@ and counts some cuts wrong in fast fights, so still look at a contact sheet. The
 - An arm of a waving person came right in front of the lens: next to the camera path only people who talk or stand.
 - Four renders with checks next to them ran out of memory (`Target crashed`): at most one long render plus one check.
 - A face vanished behind her own breath: cloud small, below the chin, alpha .16.
-- Open: harbour flip at 2.20 s, the hero's leg passes 24 cm into the enemy's head for one measured picture. Next time jump higher or further in front.
+- Harbour flip: the leg passed 24 cm into the enemy's head. Fixed 2026-12-24 by jumping 22 cm higher.
 - `motion_check` with a place: small heads in the opening wide shot are wanted.
 **Repair round (2026-12-23), same 5 drills, every single picture measured.** `film_rt/motion_check.mjs` set 594 marks on 1032 pictures (one picture can get several) that I had called good after looking at contact strips. Contact strips lie: measure first, then look.
 - Biggest hidden mistake: figures stood up to half a body inside each other. `spread(hero, heroKeys, [[enemy, keys]], seconds)` before `track()` moves the enemies apart, neighbouring keys come along so that nobody jumps.
