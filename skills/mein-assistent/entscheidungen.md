@@ -582,3 +582,6 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ## 2026-12-24 — Rain Catcher: wenig Menschen in den Welten
 - Nutzer: „mach es viel weniger weil sonst wird das zu voll“. Rainy Town: 12 statt 83 Bewohner, der Weg in der Mitte und die Felder bleiben frei. Vorschlag für andere Welten: Fülle durch Häuser und Deko, nicht durch viele Figuren.
+
+## 2026-12-24 — Töne für Rain Catcher
+- 8 Töne entschieden (Vault, „17 Ton-Liste“). Tippen im Regen: echter, gedämpfter Regen wird weich voller. Kein Klopfen pro Tipp, das klang dem Nutzer „zu sehr nach AI“. Dauer-Töne immer sanft.
