@@ -19,6 +19,7 @@ A feel word is not a spec. "Modern" can mean a soft phone-app tap, a punchy shoo
 - For nature sounds search a real field recording first, not a generated one. CC0: BigSoundBank (licence on each page) and Freesound (check the licence per sound, many are NC). Loop with a 2 s equal-power crossfade, calm the hardest drops.
 - Creature voices without AI or generators: slow down real animals (house cat x0.4-0.5 = growl, cow x0.6 = giant roar, sika deer call x0.5 = eerie howl, stomach x0.7 = huge belly). 2-3 layers, soft start, a little echo, then keep at least a third of the energy above 400 Hz for phones. Check that the voice, not a crack or creak, is the loudest moment.
 - User feedback 2026-12-24: a slowed-down sink gurgle sounded like an animal. Slowing gurgles, creaks or air makes a voice. For water, rain and object bosses keep the recordings at natural speed and use only noise-like water (rain, waterfall, splash); slow things down only when a creature voice is wanted.
+- World ambience: the user finds constant wind annoying. Use one very quiet, evened-out loop per world plus rare single accents (every 25-60 s), about 4 dB above the loop. Limit peaks in the loop so no drop knocks. Look at the spectrogram of every source: one "cave" recording was a synthetic drone with repeating tones, so it was dropped.
 - Show the sound brief in simple German and wait for the OK before any sound goes into the game. Uploading sounds to Roblox needs a yes too.
 - Mixing and volume: `sound-design`. Sounds for fights: `wordless-action-film`.
 
