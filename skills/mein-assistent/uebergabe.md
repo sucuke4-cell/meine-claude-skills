@@ -1,3 +1,6 @@
+# AKTUELL (2026-12-24, ganz neu): Lantern Bubble, Vorschau-Bilder
+- Sechs Bilder an den Nutzer geschickt, OK abwarten. Programm: `roblox/vfx-kit/tools/film/lantern_bubble` (t = 1 bis 6 sind Standbilder). Danach Film mit Bewegung und eigenem Ton (`sfx-designer`). Nicht für Rain Catcher.
+
 # AKTUELL (2026-12-24, neueste): Skill sfx-designer
 - Eigene Sounds aus vielen freien Aufnahmen: `skills/sfx-designer`, Werkzeug `video-studio/shared/sfx_designer.py`, drei Baupläne in `sfx_recipes/`. Hörprobe angehört: „Alle drei passen“.
 - Neue Bild-Tricks in `vfx-meister/references/kino-sequenz.md` 2b, noch nicht geübt. Nicht für Rain Catcher.
