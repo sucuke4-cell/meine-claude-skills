@@ -576,3 +576,6 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 - Nutzer wollte 3 weitere Bosse mit Wasser-Thema, „keine lahmen Attacken, sondern richtige Effekte und mehr davon“. Gewählt: je 7 Angriffe (5 + 2 in Phase 2), viele bewegen sich (Wellen, drehende Arme, Kugel-Spiralen, Riesenwelle mit Lücke, Sog, Dunkelheit mit Licht), jeder mit klarer Warnung.
 - Eigene Arenen weit neben der Strecke, damit nichts Bestehendes verändert wird. Ohne Arena gibt es den Boss nicht.
 - Beute = Materialien der Welt, damit die Charms sie nutzen können.
+
+## 2026-12-24 — Rain Catcher: wenig Menschen in den Welten
+- Nutzer: „mach es viel weniger weil sonst wird das zu voll“. Rainy Town: 12 statt 83 Bewohner, der Weg in der Mitte und die Felder bleiben frei. Vorschlag für andere Welten: Fülle durch Häuser und Deko, nicht durch viele Figuren.
