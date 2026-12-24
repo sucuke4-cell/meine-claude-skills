@@ -72,6 +72,14 @@ Stage and light: `episodes/drills/common.js`, own props: `drills/props.js`.
 Figures: `film_rt/char_sdf.py` (shape) + `LOOKS` in `film_rt/actor.js` (colours).
 Test pictures first: `FILM3D_WORK=... node film_rt/render_film.mjs episodes/EP 60 432 768 3 0.3,1.1,...`
 
+## Last layer: `film_rt/finish.js` (use it in EVERY action shot, comes with `drills/common.js`)
+- End the film file with `await D.finish({ keep: [shots] })` instead of `window.READY = true`. It measures the fighters over the whole film and does three things:
+  1. **Framing**: crops every shot so the fighters fill about 88 % of the width, follows softly, never cuts off a head. Shots listed in `keep` stay untouched (planned close-ups, wide opening, top view).
+  2. **Motion blur**: averages up to 7 pictures per frame, only where something is fast. Never on the two impact pictures, never across a cut. So no coloured ghost copies any more.
+  3. **Hits**: every `fx.ink()` becomes a textured hit (flash, star, rays, a small ball of real fire, smoke along the blow, dust on the floor). It is drawn 32 cm in FRONT of the contact, so no body hides it. `fx.flames()` becomes a burning cloud with smoke (`C.blast`).
+- Quick draft of a whole drill in one minute: `BLUR=0 node film_rt/render_film.mjs episodes/X 15 288 512 3`. Look at the strip, fix, repeat. Only then render 720x1280.
+- A fight needs a camera that sees BOTH faces or at least the hero's head: check the first two seconds from both sides, take the side where `motion_check.mjs` reports fewer covered heads.
+
 ## Places and crowds: `film_rt/places.js`, `places_sea.js`, `crowd.js` (examples: `episodes/drill_market`, `drill_harbour`, `drill_snow`)
 Every film needs at least two places that look different at a glance (night warm, day bright, dusk blue and pink). Build them with the kit:
 - `const K = placeKit(S, { snow, dirt })`, then `K.pavers planks house stall lantern string crate barrel sack pot fir puddle litter sheet`, `K.at(x, y, z, yaw, () => ...)` turns a whole group, `K.build()` at the end. Every piece gets its own tint, grain and worn edges, all pieces of one surface are one mesh. `snow: 1` puts snow on everything that points up.
@@ -97,6 +105,10 @@ Every film needs at least two places that look different at a glance (night warm
 No narrator. Sounds sit on actions, not on cuts. Every hit = whoosh before + body + low boom + debris after. Half a second of near silence
 before the biggest hit. `shared/action_sfx.py` builds the whole track from a list of words (`hit`, `block`, `big`, `crash`, `land` ...) with film seconds. Loud and quiet seconds must differ by more than 12 dB. Effects from earshot, music from `orchestra-score`.
 
+- `shared/action_sfx.py` reads a folder of sounds. With `body_1.wav, body_2.wav, snap_1.wav, blast_1.wav ...` in it (real recordings, kept private, never in this repo) every hit gets a body, a crack and a deep layer on top; without them it still works with our own synthetic sounds.
+- Rules built in: whooshes are placed by their loudest moment, 35 ms before the contact; a new impact pushes the older tails down to 35 %; 60 ms hole before a big hit; bed steps back under hits; rumble below 32 Hz is removed BEFORE the limiter (it made the whole mix flutter); -14 LUFS for fights, `"lufs": -21` in sounds.json for quiet scenes.
+- Measure every hit: level in the 60 ms after it against the moment before. Under +5 dB it is not heard.
+
 ## Check
 - FIRST `node film_rt/motion_check.mjs <episode>` (20 s, renders nothing): inside each other, joint pops, head cut off or covered, camera jerks, nobody moves, figure too small, percent of pictures with the hero's face. Fix until only wanted marks are left, then `foot_check.mjs`, with a crowd also `crowd_check.mjs` (needs `window.CROWD`), then stills, then the long render. Needs `drills/common.js` (`D.out()` answers with the probe).
 `python3 video-studio/shared/action_check.py film.mp4` (cuts, impact frames, movement, loudness, warm/cold). It misses impact frames with many colours (it found none of the five in The Hedge Knight)
@@ -108,6 +120,16 @@ and counts some cuts wrong in fast fights, so still look at a contact sheet. The
 - Proven in short drills only: one-take, object in the hand, stick, two enemies, clash, quiet acting. NOT proven: a whole 60-90 s film, more than three FIGHTING figures (a watching crowd works), sword fights.
 
 ## Learning log (newest on top, add one block after every film)
+
+**All 8 drills reworked (2026-12-24): framing, blur, hits, sound.** Same animation data, very different result.
+- Biggest win by far: figures were too small, half of the picture was empty floor. Automatic framing fixed it in all drills at once.
+- Second: hits were drawn at the contact point INSIDE the bodies, so nobody saw them. In front of the bodies they read at once.
+- First try was far too bright (white blob over both figures). Star about a third of a body, under 0.15 s, then colour.
+- Soft single-colour fire cards look like cotton wool. A picture strip with its own colours (yellow core, red edge, dark cracks) looks like fire.
+- A thin ring looks like a wire. Leave it out or make it fat and short.
+- The hit star of the broom sat above the hero's head: the swing passes the chin 45 ms before its highest point. The hit belongs to the moment the weapon passes the target, not to the last pose.
+- Heroine looked away in the last picture. The last second always belongs to her face: turn her to the camera.
+- Motion blur by drawing each picture 9 times cost 14 s per picture. Shadows and mirrors only once, at most 7: about a third of the time.
 
 **New places (2026-12-23), 3 drills: night market, harbour in the morning, snowy square at dusk.** Up to 36 people, 0 crowd slides.
 - First pictures had people walking through each other for seconds. Fix: the lanes above. A walker also passed right in front of the lens.
