@@ -60,7 +60,7 @@ Combat timing, own meshes, screen shake, character moves: skill `roblox-vfx` (Vf
 
 ## 4. DIRECT a cinematic move, or rebuild one from a video
 1. Reference video: copy it to scratch, make a sheet of 30 small frames and one of 9 large frames. Write the beats with seconds, colours (max 3), camera per cut, what is behind / in front of the figure.
-2. Read "Cinematic moves" in `references/pro-effects.md`. Look at the nearest scene in `$T/cine/scenes/` (blue_hole, planet_cut, gold_circle, storm_sword, star_hole, fire_sword, cloth_fire, sea_dragon) and `examples/cine.jpg`.
+2. Read "Cinematic moves" in `references/pro-effects.md`. Look at the nearest scene in `$T/cine/scenes/` (blue_hole, planet_cut, gold_circle, storm_sword, star_hole, fire_sword, cloth_fire, sea_dragon, rain_stop, ice_slam = crystals that grow and break) and `examples/cine.jpg`.
 3. Write a scene file (API = comments in `$T/cine/cine.js`), then look at 9 moments, fix, look again, film last:
 ```bash
 mkdir -p tex && cp roblox/vfx-kit/textures/*.png tex/ && python3 $T/cine/cine_textures.py tex
