@@ -14,6 +14,7 @@ A feel word is not a spec. "Modern" can mean a soft phone-app tap, a punchy shoo
 - First read in the code which sound file each moment really plays. The same id under two names, one sound for "blocked" and "hit", and silent moments are the biggest finds.
 - Before a library recording goes to Roblox: get it from the official source under your own licence, keep the asset private.
 - Put audio players (`![[file.ogg]]`) into the Obsidian note, so the user can listen before saying yes.
+- Listening sample (worked 2026-12-24): one card video with every sound twice, sounds levelled by their loudest 0.1 s. Check in numbers: onset under 10 ms, "hit" louder than "block", and most energy above 400 Hz, because phone speakers lose lower tones (raise the pitch or add overtones).
 - Show the sound brief in simple German and wait for the OK before any sound goes into the game. Uploading sounds to Roblox needs a yes too.
 - Mixing and volume: `sound-design`. Sounds for fights: `wordless-action-film`.
 
