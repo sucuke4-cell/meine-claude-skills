@@ -590,4 +590,4 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 - 8 Töne entschieden (Vault, „17 Ton-Liste“). Tippen im Regen: echter, gedämpfter Regen wird weich voller. Kein Klopfen pro Tipp, das klang dem Nutzer „zu sehr nach AI“. Dauer-Töne immer sanft.
 - Boss-Klänge entschieden (18 Stück, echte CC0-Aufnahmen). Drencher: Version A, Regen und Schirm. Abfluss-Gluckern abgelehnt, klang nach Tier.
 - Welten-Klänge gefallen, aber der Nutzer zweifelt, ob sie ins Spiel passen: erst nur Storm Coast testen (Schleife und ein Ankunfts-Geräusch), dann entscheiden.
-- Nach dem Video der Spielprobe: „Nur Regen lassen“. Keine Welten-Klänge in Rain Catcher, der Regen bleibt überall. Nicht erneut vorschlagen.
+- Nach dem Video der Spielprobe: „Nur Regen lassen“. Danach das 3-Minuten-Video mit Bewegung gesehen: „Meer behalten“. Es gilt: Meer und Schiffshorn in Storm Coast, sonst überall Regen.
