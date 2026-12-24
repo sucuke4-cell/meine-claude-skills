@@ -95,6 +95,7 @@ local LABELS = {
 	SwordCombo = "3  Tide Cutter Combo",
 	FrostSpecial = "4  Frost Uppercut",
 	Transformation = "5  Storm Ascension",
+	IceSlam = "6  Ice Slam",
 	StormAura = "Storm Aura (loop)",
 }
 local auraButtons: { [string]: TextButton } = {}

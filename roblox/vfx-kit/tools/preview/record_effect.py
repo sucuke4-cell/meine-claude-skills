@@ -1,0 +1,76 @@
+"""Record a real VfxKit effect as a cine scene, so the film shows what the Luau code does (no Studio needed).
+    python3 tools/preview/record_effect.py IceSlam <luau binary> out_scene.js [quality 0-3] [director.js]
+Then: node tools/cine/render.mjs out_scene.js <textures> film.mp4 0-4@30 1280 720
+The effect runs in the mock Roblox (tools/smoke). Every part, beam and particle burst of every frame is written down and drawn by the cine player.
+NOT Roblox: light, bloom and particle details are imitated (Size drawn as half the side, see roblox-messwerte.md). Studio stays the judge.
+director.js (optional) = the body of  (K, t, hero) => {...}  for camera, floor, light and figure. It may export HAND(t) = [x, y, z] of the right hand
+as a line  //HAND [[t,x,y,z],...]  which the mock then follows."""
+import json, os, re, subprocess, sys, tempfile
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+name, luau, out = sys.argv[1:4]; quality = int(sys.argv[4]) if len(sys.argv) > 4 else 2; director = open(sys.argv[5], encoding="utf-8").read() if len(sys.argv) > 5 else ""
+hand = re.search(r"//HAND (\[\[.*\]\])", director); hand = json.loads(hand.group(1)) if hand else [[0, 1.5, 3, -1]]
+cam = re.search(r"//CAMERA \[([^\]]+)\]", director); cam = cam.group(1) if cam else "0, 10, 24"
+subprocess.run([sys.executable, os.path.join(ROOT, "tools/smoke/build_smoke.py")], check=True, stdout=subprocess.DEVNULL)
+src = open(os.path.join(ROOT, "out/smoke.luau"), encoding="utf-8").read(); head = src[:src.index("local function run(name, kind)")]
+lua = head + "\nlocal HAND = {" + ",".join("{" + ",".join(map(str, h)) + "}" for h in hand) + "}\n" + f'local NAME, Q = "{name}", {quality}\nM.workspace.CurrentCamera.CFrame = M.CFrame.new({cam})\n' + r'''
+kit.setQuality(Q)
+local function n(x) return string.format("%.3f", x) end
+local function plainv(v) if type(v) == "number" then return n(v) elseif type(v) == "boolean" then return tostring(v) elseif type(v) == "string" then return '"' .. v .. '"' end
+	if v.__t == "Color3" then return "[" .. n(v.R) .. "," .. n(v.G) .. "," .. n(v.B) .. "]" elseif v.__t == "Vector3" then return "[" .. n(v.X) .. "," .. n(v.Y) .. "," .. n(v.Z) .. "]" elseif v.__t == "Vector2" then return "[" .. n(v.X) .. "," .. n(v.Y) .. "]" elseif v.__t == "EnumItem" then return '"' .. v.Name .. '"' end
+	local o = {} local list = if #v == 1 and type(v[1]) == "table" and not v[1].__t then v[1] else v
+	for _, x in ipairs(list) do table.insert(o, plainv(x)) end return "[" .. table.concat(o, ",") .. "]" end
+local function mat(c) local r = c.r return table.concat({ n(c.p.X), n(c.p.Y), n(c.p.Z), n(r[1]), n(r[2]), n(r[3]), n(r[4]), n(r[5]), n(r[6]), n(r[7]), n(r[8]), n(r[9]) }, ",") end
+local ids, count = {}, 0
+local function id(o) if not ids[o] then count += 1; ids[o] = count end return ids[o] end
+local function num(v, d) if v == nil then return d end if type(v) == "number" then return v end return d end
+local function wcf(o) local p = o.Parent if o.ClassName == "Attachment" then return wcf(p) * o.CFrame end return o.CFrame end
+local function props(e) local o = {} for _, k in { "Texture", "Color", "Size", "Transparency", "Lifetime", "Speed", "SpreadAngle", "Drag", "Acceleration", "Rotation", "RotSpeed", "ZOffset", "LightEmission", "Orientation", "Squash", "EmissionDirection", "Shape" } do local v = rawget(e, k) if v ~= nil then table.insert(o, '"' .. k .. '":' .. plainv(v)) end end return "{" .. table.concat(o, ",") .. "}" end
+local character, root = M.character()
+local rh = character:FindFirstChild("RightHand")
+local function hand(t) local a, b = HAND[1], HAND[#HAND] for i = 2, #HAND do if HAND[i][1] >= t then a, b = HAND[i - 1], HAND[i] break end a = HAND[i] end
+	local k = if b[1] > a[1] then math.clamp((t - a[1]) / (b[1] - a[1]), 0, 1) else 0
+	rh.CFrame = M.CFrame.new(a[2] + (b[2] - a[2]) * k, a[3] + (b[3] - a[3]) * k, a[4] + (b[4] - a[4]) * k) end
+hand(0)
+local t, dt, peak, moved = 0, 1 / 60, 0, 0
+local h = kit.play(NAME, { character = character, seed = 42 })
+assert(h, "build error")
+local accum = {}
+while h.job.alive and t < 12 do
+	hand(t)
+	M.step(dt); t += dt
+	local parts, beams, live = {}, {}, 0
+	for _, o in h.job.model:GetDescendants() do
+		if o:IsA("BasePart") then live += 1 end
+		if o:IsA("BasePart") and num(rawget(o, "Transparency"), 0) < 0.995 then
+			local s = o.Size local c = rawget(o, "Color") or M.Color3.new(.64, .64, .65)
+			table.insert(parts, "[" .. id(o) .. ',"' .. (if o.ClassName == "Part" then (rawget(o, "Shape") and o.Shape.Name or "Block") else o.ClassName) .. '",' .. mat(o.CFrame) .. "," .. n(s.X) .. "," .. n(s.Y) .. "," .. n(s.Z) .. "," .. n(c.R) .. "," .. n(c.G) .. "," .. n(c.B) .. "," .. n(num(rawget(o, "Transparency"), 0)) .. "," .. (if o.Material and o.Material.Name == "Neon" then 1 else 0) .. "]")
+		elseif o.ClassName == "Beam" and o.Enabled ~= false and o.Attachment0 then
+			table.insert(beams, "[" .. id(o) .. "," .. plainv(o.Texture or "") .. ",[" .. mat(wcf(o.Attachment0)) .. "],[" .. mat(wcf(o.Attachment1)) .. "]," .. n(num(o.Width0, 1)) .. "," .. plainv(o.Color) .. "," .. plainv(o.Transparency) .. "]")
+		elseif o.ClassName == "PointLight" then table.insert(beams, '["light",' .. mat(wcf(o.Parent)) .. "," .. plainv(o.Color) .. "," .. n(num(o.Brightness, 0)) .. "," .. n(num(o.Range, 8)) .. "]")
+		elseif o.ClassName == "ParticleEmitter" then
+			local e = o._emitted or 0
+			if o.Enabled then accum[o] = (accum[o] or 0) + num(o.Rate, 0) * dt; local k = math.floor(accum[o]); accum[o] -= k; e += k end
+			if e > 0 then local host = o.Parent rawset(o, "_emitted", 0) print_("E [" .. id(o) .. "," .. n(t) .. "," .. e .. ",[" .. mat(wcf(host)) .. "]," .. plainv(if host.ClassName == "Attachment" then M.Vector3.new(0, 0, 0) else host.Size) .. "," .. props(o) .. "]") end
+		end
+	end
+	peak = math.max(peak, live)
+	print_("F [" .. n(t) .. ",[" .. table.concat(parts, ",") .. "],[" .. table.concat(beams, ",") .. "]]")
+end
+print_("I " .. peak)
+'''
+lua = lua.replace("local MOCK_SRC", "local print_ = print\nlocal MOCK_SRC", 1)
+with tempfile.NamedTemporaryFile("w", suffix=".luau", delete=False, encoding="utf-8") as f: f.write(lua)
+r = subprocess.run([luau, f.name], capture_output=True, text=True); os.unlink(f.name)
+F, Em, warn, peak = [], [], [], "?"
+for l in r.stdout.splitlines():
+    if l.startswith("F "): F.append(l[2:])
+    elif l.startswith("E "): Em.append(l[2:])
+    elif l.startswith("I "): peak = l[2:]
+    else: warn.append(l)
+if r.returncode or not F or warn: print("PROBLEM", r.stderr[-1500:], *warn[:10], sep="\n")
+if not F: sys.exit(1)
+tx = open(os.path.join(ROOT, "src/VfxKit/Textures.luau"), encoding="utf-8").read(); names = {i: k for k, i in re.findall(r'(\w+) = "(rbxassetid://\d+)"', tx)}
+pre = (re.search(r"//PRE ([\d.]+)", director) or [0, "0"])[1]; day = "true" if os.environ.get("DAY") else "false"
+body = open(os.path.join(ROOT, "tools/preview/replay_scene.js"), encoding="utf-8").read()
+open(out, "w", encoding="utf-8").write("const FR=[" + ",\n".join(F) + "];\nconst EM=[" + ",\n".join(Em) + "];\nconst TEX=" + json.dumps(names) + ";\nconst PRE=" + pre + ";\nconst DAY=" + day + ";\nconst DIRECT=(K,t)=>{" + director + "\n};\n" + body)
+print(f"{name}: {len(F)} frames, {len(Em)} particle bursts, at most {peak} parts at once -> {out}")

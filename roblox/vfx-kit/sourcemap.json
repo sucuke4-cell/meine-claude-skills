@@ -111,6 +111,13 @@
        ]
       },
       {
+       "name": "IceSlam",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/Effects/IceSlam.luau"
+       ]
+      },
+      {
        "name": "StormAura",
        "className": "ModuleScript",
        "filePaths": [

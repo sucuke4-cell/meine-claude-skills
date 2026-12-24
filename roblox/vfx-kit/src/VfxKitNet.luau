@@ -8,7 +8,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 
 local Net = {}
-Net.ALLOWED = { BrainrotAura = true, CosmicAura = true, SwordCombo = true, FrostSpecial = true, Transformation = true }
+Net.ALLOWED = { BrainrotAura = true, CosmicAura = true, SwordCombo = true, FrostSpecial = true, IceSlam = true, Transformation = true }
 Net.RANGE = 250 -- studs: players further away do not receive the effect
 Net.MIN_GAP = 0.15 -- seconds between effects per caster
 

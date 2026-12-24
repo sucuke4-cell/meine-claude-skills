@@ -52,11 +52,13 @@ def all_props(classes, name):
 def tables(code):
     """Yield (call, line, body) for Build.<call>(..., { body })."""
     for m in re.finditer(r"Build\.(emitter|beam|trail|part)\(", code):
-        i = code.find("{", m.end())
-        close = code.find(")", m.end())
+        end, level = m.end(), 1                             # end of this call, so a call without a table is skipped
+        while end < len(code) and level:
+            level += {"(": 1, ")": -1}.get(code[end], 0)
+            end += 1
+        i = code.find("{", m.end(), end)
         if i == -1:
             continue
-        # the table must start before the call's first closing paren of its arguments line
         depth, j = 0, i
         while j < len(code):
             if code[j] == "{":

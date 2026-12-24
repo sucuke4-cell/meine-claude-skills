@@ -60,6 +60,7 @@ CF.__index = function(t, k)
 	if k == "Z" then return t.p.Z end
 	return CF[k]
 end
+function CF.VectorToWorldSpace(a, v) return rotV(a.r, v) end
 function CF.Lerp(a, b, t) return cf(a.p:Lerp(b.p, t), b.r) end
 local function angles(x, y, z)
 	local cx, sx, cy, sy, cz, sz = math.cos(x), math.sin(x), math.cos(y), math.sin(y), math.cos(z), math.sin(z)
@@ -69,7 +70,16 @@ local function angles(x, y, z)
 	return cf(v3(), mulR(mulR(rx, ry), rz))
 end
 M.CFrame = {
-	fromMatrix = function(p) return cf(p) end,
+	fromMatrix = function(p, x, y, z)
+		z = z or x:Cross(y).Unit
+		return cf(p, { x.X, y.X, z.X, x.Y, y.Y, z.Y, x.Z, y.Z, z.Z })
+	end,
+	fromAxisAngle = function(axis, a)
+		local u, c, s = axis.Unit, math.cos(a), math.sin(a)
+		local x, y, z, d = u.X, u.Y, u.Z, 1 - c
+		return cf(v3(), { c + x * x * d, x * y * d - z * s, x * z * d + y * s, y * x * d + z * s, c + y * y * d, y * z * d - x * s,
+			z * x * d - y * s, z * y * d + x * s, c + z * z * d })
+	end,
 	new = function(x, y, z) if type(x) == "table" then return cf(x) end return cf(v3(x, y, z)) end,
 	Angles = angles,
 	lookAt = function(p, target)
@@ -84,7 +94,7 @@ M.CFrame = {
 ---------------------------------------------------------------------------------------------- small value types
 local function plain(tag) return function(...) return { __t = tag, ... } end end
 M.Color3 = {
-	new = function(r, g, b) return { __t = "Color3", R = r, G = g, B = b, Lerp = function(a, c, t) return a end } end,
+	new = function(r, g, b) return { __t = "Color3", R = r, G = g, B = b, Lerp = function(a, c, t) return M.Color3.new(a.R + (c.R - a.R) * t, a.G + (c.G - a.G) * t, a.B + (c.B - a.B) * t) end } end,
 }
 M.Color3.fromRGB = function(r, g, b) return M.Color3.new(r / 255, g / 255, b / 255) end
 M.Color3.fromHSV = function(h, s, v) return M.Color3.new(v, v, v) end
@@ -113,13 +123,14 @@ M.created = 0
 local Inst = {}
 Inst.__index = function(o, k)
 	if k == "Parent" then return rawget(o, "_parent") end
+	if k == "Position" and rawget(o, "CFrame") then return rawget(o, "CFrame").Position end
 	return Inst[k]
 end
 local function new(class)
 	local o = setmetatable({ ClassName = class, Name = class, _children = {}, _attrs = {}, _destroyed = false }, Inst)
 	M.created += 1
 	M.live += 1
-	if class == "Part" or class == "CornerWedgePart" then o.Size = v3(4, 1, 2); o.CFrame = cf(v3()); o.Transparency = 0 end
+	if class == "Part" or class == "CornerWedgePart" or class == "WedgePart" then o.Size = v3(4, 1, 2); o.CFrame = cf(v3()); o.Transparency = 0 end
 	if class == "Attachment" then o.CFrame = cf(v3()); o.Position = v3() end
 	if class == "ParticleEmitter" then o.Enabled = true end
 	return o
@@ -136,7 +147,7 @@ Inst.__newindex = function(o, k, v)
 	end
 	rawset(o, k, v)
 end
-function Inst:IsA(c) return self.ClassName == c or (c == "BasePart" and (self.ClassName == "Part" or self.ClassName == "MeshPart" or self.ClassName == "CornerWedgePart")) or c == "Instance" end
+function Inst:IsA(c) return self.ClassName == c or (c == "BasePart" and (self.ClassName == "Part" or self.ClassName == "MeshPart" or self.ClassName == "CornerWedgePart" or self.ClassName == "WedgePart")) or c == "Instance" end
 function Inst:FindFirstChild(n) for _, c in self._children do if c.Name == n then return c end end return nil end
 function Inst:FindFirstChildOfClass(n) for _, c in self._children do if c.ClassName == n then return c end end return nil end
 function Inst:WaitForChild(n) return self:FindFirstChild(n) end

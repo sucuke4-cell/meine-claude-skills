@@ -15,9 +15,10 @@ server-validated replication.
 | `src/VfxKitNet.luau` | server `fire` (allow-list, rate limit, range) / client `listen` |
 | `src/Effects/` | effect definitions (demos) |
 | `textures/` + `tools/make_textures.py` | our own white/greyscale VFX textures |
+| `tools/preview/record_effect.py` | films a real Luau effect without Studio: runs it in the mock, writes every frame down, `tools/cine/render.mjs` draws it (`directors/ice_slam.js` = camera, street and figure; needs the textures of `cine_textures.py`) |
 | `tools/ForgeAudit.luau` | read-only scan of a Studio place for VFX Forge leftovers |
 | `src/VfxKit/Char.luau`, `Lightning.luau` | character helpers (root, hand, feet, speed, hit-stop), pooled lightning bolts |
-| `src/Effects/*.luau` | demos: BrainrotAura, CosmicAura, SwordCombo, FrostSpecial, Transformation, StormAura |
+| `src/Effects/*.luau` | demos: BrainrotAura, CosmicAura, SwordCombo, FrostSpecial, Transformation, StormAura, IceSlam |
 | `src/VfxKit/Anims.luau`, `src/VfxAnims/` | R15 character animations that start their effect on the right frame (`VfxKit.perform(name, ctx)`), demo sword |
 | `anims/` + `tools/pack_anims.js` | animation sources for the make-anim kit by fwjelaa (CC BY 4.0) and the packer (max 2 deg error) |
 | `demos/VfxShowcase.client.luau` | test panel (buttons per effect, quality, stop all) |
