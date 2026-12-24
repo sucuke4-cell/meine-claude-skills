@@ -101,8 +101,11 @@ and cut the umbrella in half from below). The page shows simplified light; glass
 4. **Foot, then top**: `c.floor(px, py)` for the point where a thing touches the floor gives the distance. `c.at(px, py, distance)` with the pixel of its top gives the height.
 5. Grey blocks first, laid over the picture, then details. A thing at the edge of the picture is seen from the side: measure its turn from the line of sight.
 6. List what the picture does not show (backs, hidden sides) and tell the user that those parts are guessed. AI pictures of the same place often do not agree: take the largest as the truth.
+   **Roblox screenshot = `TiltCamera`.** Roblox always looks with 70 degrees, tilted down, so upright walls lean in the picture. Give it the horizon, then `height_from(feet, head, 5.2)` with the player
+   gives camera height and distance (tested 2026-12-24: 8.1 and 11.4 studs). `at_x` places windows and boards on a known side wall. Best horizon: where both sides of a square field meet far away.
+   Result of that test: houses, cauldron, field, trees and player sat right in the FIRST render, only light and colours needed 3 more rounds. Example: `roblox/blender/scene_from_picture/witch_corner.py`.
 7. Compare colours by numbers at the same spots, not by eye. Zoom into every house next to the picture. Then look from behind, from above and from player height:
-   that is where floating things and trees inside walls show up.
+   that is where floating things and trees inside walls show up (in the test the house was only half a roof from above).
 
 ## 4. Check from all sides (always, before showing anything)
 Render the 8 views in 2–3 parallel Blender runs (`sheet:0,1,2`, `sheet:3,4`, `sheet:5,6,7`), then
