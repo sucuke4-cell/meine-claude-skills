@@ -5,6 +5,12 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-24 – Rain Catcher: neuer Kampf und Lucky Wheel eingebaut (Version 53)**
+- Nutzer: „Ja, einbauen“ nach der Vorschau. Warum: Vorher tippte man im Kampf nur, der Schirm hatte keinen Sinn.
+- Folge: Schirm schießt, fängt blaue Angriffe auf und hat eine von sechs Arten (richtige Art = 1,5-mal Schaden). Der Lucky Brolly kommt nur vom Rad.
+- Regel: Tickets gibt es nur durchs Spielen, nie für Robux oder Münzen. Chancen stehen offen da. Gespeichert, nicht veröffentlicht.
+- Offen: echtes Handy, zwei echte Spieler.
+
 **2026-12-23 – Erst üben, dann Video**
 - Nutzer: „nein mach noch kein video sondern geh es so viele male wie viel du kannsgt durch damit du den skill immer wieder neu perfektionieren kannst“.
 - Folge: kurze Übungen (`video-studio/episodes/drill_*`), jede Runde Vergleich mit den Vorbildern, Lehre in den Skill. Kein Story-Video, bis er es will.
