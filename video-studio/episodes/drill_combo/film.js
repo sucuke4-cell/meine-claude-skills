@@ -25,4 +25,4 @@ window.frame = t => { D.TT = t; const s = T_(t); gh.hide();
   for (const [ft, hs, w, jn] of HT) if (s > hs - .10 && s < hs + .07) fx.swoosh(trail(P[w], Math.min(s, hs + .02), jn, .11), { w: jn === 'anR' ? .09 : .06 });
   fx.smoke(s - 1.6, B2T(-1.95, Y, .02), { r: .9, n: 18, size: .22, seed: 4, a: .4, col: [.10, .09, .13] }); fx.smoke(s - 3.62, B2T(.35, Y, .02), { r: .9, n: 22, size: .22, seed: 5, a: .5, col: [.12, .10, .14] }); fx.smoke(s - 3.92, B2T(1.75, Y, .02), { r: .6, n: 14, size: .15, seed: 7, a: .4, col: [.12, .10, .14] }); fx.smoke(s - 5.12, B2T(-.45, Y, .02), { r: 1.2, n: 28, size: .30, seed: 9, a: .5, life: 2.4, col: [.12, .10, .14] }); fx.end(); D.lod();
   const f = t - BF; if (f >= -1e-6 && f < .0665) D.impact({ actors: [[B, '#8a8078'], [J, '#0a0a0c']], at: P.J(BIG, 'anR'), star: '#f2b21c', seed: 8, inv: f >= .0332 }); else S.render(t); return D.out(); };
-window.CUTS = [0]; window.INFO = HT.map(q => q[0]); window.READY = true;
+window.CUTS = [0]; window.INFO = HT.map(q => q[0]); await D.finish();
