@@ -52,6 +52,8 @@ Never rebuild a film scene from blocks. Order: (1) export set, figure and loose 
 - See-through things are drawn from far to near by their middle. Layers on one place need a small step in Z; a big plate under the lens counts as very near: cut it into four quarters. A big soft glow that cuts through a body shows a hard curve: push it behind the body or fully in front.
 - **Stars: meshes only for tiny ones (up to about 2 pixels), everything bigger is a soft round `Swarm.glow`.** Big star meshes look like confetti.
 - Still water: a second figure with `Figure.mirror`, sky upside down, a dark see-through plate, thin moving light streaks. The mirrored whale without ripples looked wrong: leave it out in wide shots.
+- Hard mirror twin only in calm, dark water. Against a bright burst figure + twin look like one tall tower: hide the twin and lay about 14 soft dark strips on the water where the lens sees each height (`f = lensY / (lensY + h)`), swinging with time.
+- One bright shard that shows only in the full render and not in single stills = leftover of the preview, not of the Luau: render that short range again.
 - Whale: 18 slices that each get a CFrame, black body, ForceField rim, stars nearly white, 7 soft glows BEHIND it, 60 twinkling crosses on the skin.
 - Room of light: no books, no short edges, no wall boards, lines 40 % visible, dark see-through furniture under them. All edges at once = wire fence.
 - Pictures in a GLB made by three.js canvas textures lie upside down in the file (`flipY`): set `flipY = false` for everything that Roblox shows by its picture id.

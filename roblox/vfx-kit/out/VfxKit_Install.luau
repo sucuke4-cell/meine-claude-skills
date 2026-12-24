@@ -5329,8 +5329,22 @@ local function build(job: Job, ctx: Ctx, kit: any)
 		stand(t, {
 			pos = v3(0, 0, 0.8 * push), hip = v3(0.25 * push, 0, 0), head = v3(0.1, 0, 0), armR = v3(1.75 * push, 0, 0.1 + 0.75 * push), armL = v3(-0.5 * push, 0, -0.1 - 0.6 * push),
 			legL = v3(0.45 * push, 0, 0), legR = v3(-0.35 * push, 0, 0), drop = -0.12 * push, face = "shock",
-		}, v3(0, 0.3, 1.8 * seg(e, 0.1, 0.4)), true)
+		}, v3(0, 0.3, 1.8 * seg(e, 0.1, 0.4)))
 		sea(t, 1, 0)
+		local light = 1 - 0.75 * exp(-e * 0.5)
+		for i = 1, 14 do -- the water is stirred up: his reflection breaks into dark strips, the light into bright ones
+			local h = (i - 0.6) * 0.42
+			local f = lens.Y / (lens.Y + h) -- where the lens sees this height in the water
+			local at = lens + (v3(0.16 * math.sqrt(h) * sin(h * 5 - e * 7), -h, 0.8 * push) - lens) * f
+			local wide = if h > 4.2 then 1.5 elseif h > 2.2 then 2.6 else 2.2
+			sw:picture(W * cfn(at.X, 0.04 + i * 0.002, at.Z) * LYING, wide * f * (1.4 + 0.3 * sin(i * 2.4 + e * 5)), (2.1 + 0.8 * hash(i, 74)) * f, rgb(12, 10, 26), 0.12 + 0.03 * i, "dark_soft", 1)
+		end
+		for i = 1, 40 do
+			local z = 13 - 60 * hash(i, 71) ^ 2
+			local far = (lens.Z - z) / 14
+			local x = 1.6 * (1 - far) - 1.5 * far + (hash(i, 72) - 0.5) * 9 * far + 0.3 * sin(e * 4 + i)
+			sw:picture(W * cfn(x, 0.03, z) * LYING, (0.8 + 2.4 * hash(i, 73)) * far, 0.35 * far, if i % 3 == 0 then WARM else WHITE, light + (1 - light) * (0.5 + 0.5 * sin(e * 6 + i * 1.7)), "glow_soft", 2)
+		end
 		sw:glow(W * (v3(1, -1, 1) * CORE), 80, rgb(255, 230, 235), 1 - 0.9 * exp(-e * 0.6), "glow_soft", 0, 1.4)
 		key(v3(0, 12, -10), v3(0, 3, 0), rgb(255, 240, 216), 3 * exp(-e * 1.1), 40)
 		rim(v3(6, 6, -4), v3(0, 3, 0), rgb(111, 168, 255), 1.8 * exp(-e * 0.8), 20)
