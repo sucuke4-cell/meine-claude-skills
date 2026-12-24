@@ -13,9 +13,11 @@ Luau tools (`luau`, `luau-compile`, `luau-lsp`) come from the luau-lang/luau and
 
 More numbers: 1188 data sheets (every layer with colour, size, timing) and 75 numbered pictures in the private vault `Tools/vfxmith-datenblaetter/` (`suche.py "ice slam"`, `suche.py --zeig <id>`, note `VFX Bilder.md`). Same rule: learn, never copy.
 
+**Before writing any emitter, beam or screen effect as Luau:** read `references/roblox-messwerte.md` (Size is half the side, RotSpeed runs backwards, what bloom does, no stutter). Not checked by us yet.
+
 ## Safety check for any downloaded Roblox file (before anything else, never open it in Studio first)
 `python3 -I $T/vfxmith/vfx_catalog.py <folder> <out>` and look at `suspicious` in `files.json`; then read the scripts as text (`$T/vfxmith/rbxdump.py <file> --scripts <dir>`). Typical backdoor: a script named Fix, Welding or LoadCharacter
-hidden inside a rig, code below hundreds of blank lines, `require(<number>)`, `getfenv`, webhooks. "SaveInstance" or "Decompiled" in a script = stolen from a live game: leave it out. Best: take only the effect parts, no scripts.
+hidden inside a rig, code below hundreds of blank lines, `require(<number>)`, `getfenv`, webhooks. "SaveInstance" or "Decompiled" in a script = stolen from a live game: leave it out. Best: take only the effect parts, no scripts. "effects 0" with many scripts = the effect is built by code: read the timeline module instead.
 
 ## 1. LEARN a file the user sends
 ```bash

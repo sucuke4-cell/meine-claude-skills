@@ -58,6 +58,7 @@ Lies **`entscheidungen.md`** (in diesem Skill-Ordner) am Anfang jeder Sitzung bz
 | Roblox-VFX jeder Art (Aura, Brainrot, RNG-Aura, Schwert/Kampf, Element-Spezial, Verwandlung, Umgebung) | `roblox-vfx` (öffentlich, Kit `roblox/vfx-kit`; Guide im Vault `VFX/`) |
 | Fertigen Effekt (.rbxm) lernen, 1:1 nachbauen oder umfärben; eigene Aura, Portal, Sturm, Treffer; 'VFX üben', 'werde besser in VFX' | `vfx-meister` (zuerst `references/lernbuch.md` lesen, am Ende immer eine Zeile eintragen); Originale im Vault `Assets/VFX Vorlagen/`; 1188 Datenblätter + 75 Bilder im Vault `Tools/vfxmith-datenblaetter/` |
 | 'Ist diese Roblox-Datei sicher?', Paket vom Discord, Effekt mit Vorbild-Video vergleichen | `vfx-meister` (Safety check; Werkzeuge in `roblox/vfx-kit/tools/vfxmith/`). Nie zuerst in Studio öffnen |
+| Orb Domain, Blue Black Hole, 'Snapline'; Partikel zu groß, drehen falsch herum, Effekt zu weiß oder ruckelt | `vfx-meister` → `references/roblox-messwerte.md`; Originale nur privat im Vault `Assets/VFX Vorlagen/Snapline/` |
 | Anime-VFX-Flipbooks zeichnen (Blitze, Treffer, Pet-Flammen, White Layer Method) | `roblox-vfx-flipbook` (Oddblock; braucht PhotoCraft, Beispiele ohne) |
 | VFX, die aus dem Körper eines Pets wachsen; Pet-Rarity-Varianten | `roblox-pet-vfx` (Oddblock) |
 | Pets aus einem Satz bauen / ganze Tier-Sammlung in einem Stil | `roblox-one-prompt-pets`, `roblox-animal-batch` (Oddblock) |
