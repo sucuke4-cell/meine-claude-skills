@@ -1,6 +1,6 @@
 ---
 name: vibecheck
-description: Use when a Roblox sound design request describes a feel instead of exact sounds, such as "professional", "modern", "old", "retro", "clean", "premium", "juicy", "cinematic", "make the audio feel better" or "sound like <game, era or genre>".
+description: Use when a Roblox sound design request describes a feel instead of exact sounds, such as "professional", "modern", "old", "retro", "clean", "premium", "juicy", "cinematic", "make the audio feel better" or "sound like a game, era or genre".
 ---
 
 # Vibecheck
