@@ -9,7 +9,8 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 - Nutzer: Rad Nr. 1 (Schirm) mit dem Rand von Nr. 4 (rot, Lampen), ohne Regenbogen, Stern von Nr. 4 in der Mitte. Stand D (Riesen-Schirm), Schirm rot-weiß.
 - Warum: Das alte Rad war „zu basic“.
 - Folge: Stand aus Roblox-Teilen gebaut. Preise, Chancen und Tickets bleiben gleich, kein zweites „Daily Spin“.
-- Offen: ja, neues Rad im Fenster (vier Bilder hochladen, braucht das OK).
+- Nachtrag: Hochladen der vier Bilder mit „Ja, hochladen“ erlaubt. Neues Fenster ist drin (Version 58), nicht veröffentlicht.
+- Offen: echtes Handy, Controller, Töne.
 
 **2026-12-24 – Rain Catcher: jedes Fenster bekommt eine eigene kleine Geschichte (Version 56)**
 - Nutzer: „änder das auch bei jeden Ui“ (nach dem Schirm-Shop).
