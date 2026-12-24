@@ -63,6 +63,13 @@
        ]
       },
       {
+       "name": "Props",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/VfxKit/Props.luau"
+       ]
+      },
+      {
        "name": "Quality",
        "className": "ModuleScript",
        "filePaths": [
@@ -157,6 +164,13 @@
        "className": "ModuleScript",
        "filePaths": [
         "src/Effects/StarPull.luau"
+       ]
+      },
+      {
+       "name": "StarPullLite",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/Effects/StarPullLite.luau"
        ]
       },
       {

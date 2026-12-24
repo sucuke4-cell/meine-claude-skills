@@ -97,6 +97,7 @@ local LABELS = {
 	Transformation = "5  Storm Ascension",
 	IceSlam = "6  Ice Slam",
 	LastMinute = "7  Last Minute (film)",
+	StarPull = "8  Star Pull (film)",
 	StormAura = "Storm Aura (loop)",
 }
 local auraButtons: { [string]: TextButton } = {}

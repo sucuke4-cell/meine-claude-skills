@@ -90,6 +90,7 @@ local function angles(x, y, z)
 	return cf(v3(), mulR(mulR(rx, ry), rz))
 end
 M.CFrame = {
+	fromEulerAnglesYXZ = function(x, y, z) return M.CFrame.Angles(0, y, 0) * M.CFrame.Angles(x, 0, 0) * M.CFrame.Angles(0, 0, z) end,
 	fromMatrix = function(p, x, y, z)
 		z = z or x:Cross(y).Unit
 		return cf(p, { x.X, y.X, z.X, x.Y, y.Y, z.Y, x.Z, y.Z, z.Z })
@@ -152,7 +153,7 @@ local function new(class)
 	local o = setmetatable({ ClassName = class, Name = class, _children = {}, _attrs = {}, _destroyed = false }, Inst)
 	M.created += 1
 	M.live += 1
-	if class == "Part" or class == "CornerWedgePart" or class == "WedgePart" then o.Size = v3(4, 1, 2); o.CFrame = cf(v3()); o.Transparency = 0 end
+	if class == "Part" or class == "CornerWedgePart" or class == "WedgePart" or class == "MeshPart" then o.Size = v3(4, 1, 2); o.CFrame = cf(v3()); o.Transparency = 0 end
 	if class == "Attachment" then o.CFrame = cf(v3()); o.Position = v3() end
 	if class == "ParticleEmitter" then o.Enabled = true end
 	return o
@@ -279,6 +280,22 @@ function M.character()
 end
 
 -- A fake R6 character (classic blocks) with its six joints, standing with its feet at y = 0.
+-- A model as the Studio importer leaves it: turned, moved and in another scale, to prove that Props finds its zero point by itself.
+-- list = { { name, px, py, pz, sx, sy, sz }, ... }
+function M.import(name, list)
+	local rs = M.game:GetService("ReplicatedStorage")
+	local folder = rs:FindFirstChild("VfxAssets") or new("Folder")
+	folder.Name = "VfxAssets"; folder.Parent = rs
+	local model = new("Model"); model.Name = name; model.Parent = folder
+	local at, k = cf(v3(12, 40, -7)) * M.CFrame.Angles(0, 2.1, 0), 0.35
+	for _, e in list do
+		local p = new("MeshPart")
+		p.Name = e[1]; p.CFrame = at * cf(v3(e[2], e[3], e[4]) * k); p.Size = v3(e[5], e[6], e[7]) * k; p.Transparency = 0
+		local s = new("SurfaceAppearance"); s.ColorMap = if string.sub(e[1], 1, 4) == "Pic_" then "rbxassetid://test_" .. string.sub(e[1], 5) else ""; s.Parent = p
+		p.Parent = model
+	end
+	return model
+end
 function M.characterR6()
 	local model = new("Model"); model.Name = "DummyR6"
 	local function part(name, x, y, sx, sy, sz) local p = new("Part"); p.Name = name; p.Size = v3(sx, sy, sz); p.CFrame = cf(v3(x, y, 0)); p.Color = M.Color3.new(.6, .6, .6); p.Material = M.Enum.Material.SmoothPlastic; p.Parent = model return p end

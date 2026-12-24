@@ -19,6 +19,9 @@ Textures.ids = {
 	shard = "rbxassetid://111634088747576", -- ice/crystal shard sprite
 	flip_explosion_4x4 = "rbxassetid://120308590035424", -- 1024 flipbook, Grid4x4
 	emoji_sparkle = "rbxassetid://99997690080652", -- cartoon sparkle (brainrot tier)
+	-- for StarPull, NOT uploaded yet (from textures/, coloured on purpose)
+	hole_disc_a = "", -- bright disc around a black hole, seen from the front
+	hole_disc_b = "", -- the same disc a moment later (second layer)
 	-- second set, drawn 2026-12-23, NOT uploaded yet (upload on the laptop, then paste the ids)
 	swirl_arc = "", -- blurred crescent of many thin arcs
 	swirl_ring = "", -- full ring of blurred arcs
@@ -45,6 +48,13 @@ Textures.ids = {
 }
 
 local warned: { [string]: boolean } = {}
+
+-- Pictures that came along with an imported model (see Props.pictures): used only while no uploaded id is written down above.
+function Textures.offer(name: string, id: string)
+	if id ~= "" and (Textures.ids[name] == nil or Textures.ids[name] == "") then
+		Textures.ids[name] = id
+	end
+end
 
 function Textures.get(name: string): string
 	local id = Textures.ids[name]

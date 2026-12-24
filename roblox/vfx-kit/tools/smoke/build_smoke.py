@@ -3,7 +3,7 @@
 Checks per effect: builds without error, runs to the end (bursts) or loops then stops (auras), destroys every
 instance it made, leaves no Heartbeat/RenderStep binding and no ColorCorrection behind, restores camera FOV and
 animation speed. This is a logic test only (no rendering)."""
-import os
+import json, os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(ROOT, "out")
@@ -38,6 +38,8 @@ for x in anims:
     parts.append(f'SOURCES["VfxAnims/{x}"] = ' + ls(1, read(f"src/VfxAnims/{x}.luau")))
 parts.append("local ANIMS = {" + ", ".join(f'"{x}"' for x in anims) + "}")
 parts.append("local EFFECTS = {" + ", ".join(f'"{e}"' for e in effects) + "}")
+kits = {f[:-5]: json.load(open(os.path.join(ROOT, "assets", f))) for f in sorted(os.listdir(os.path.join(ROOT, "assets"))) if f.endswith(".json")}  # imported 3D models: name -> middle, size
+parts.append("local KITS = {" + ", ".join(f'{k} = {{' + ", ".join('{"%s",%s}' % (n, ",".join(f"{x:.5g}" for x in e["p"] + e["s"])) for n, e in d.items()) + "}" for k, d in kits.items()) + "}")
 parts.append(r'''
 local M = loadstring(MOCK_SRC, "mock")()
 local function typeof_(v)
@@ -96,10 +98,11 @@ for path, n in nodes do
 	if not path:find("/") then n.Parent = rs end
 end
 nodes["VfxEffects"] = nodes["VfxEffects"] or { __path = "VfxEffects", Parent = rs }
-for _, e in EFFECTS do nodes["VfxEffects/" .. e].Parent = { __path = "VfxEffects", Parent = rs } end
+for _, e in EFFECTS do nodes["VfxEffects/" .. e].Parent = setmetatable({ __path = "VfxEffects", Parent = rs }, { __index = function(_, k) return nodes["VfxEffects/" .. k] end }) end
 
 local animFolder = M.Instance.new("Folder", M.game:GetService("ReplicatedStorage")); animFolder.Name = "VfxAnims"
 for _, name in ANIMS do local m = M.Instance.new("ModuleScript", animFolder); m.Name = name; rawset(m, "__path", "VfxAnims/" .. name) end
+for name, list in KITS do M.import(name, list) end
 local kit = req(node("VfxKit"))
 for _, e in EFFECTS do kit.register(e, req(node("VfxEffects/" .. e))) end
 -- warm-up: the shared Workspace.VfxKit_Live folder is created once and kept on purpose
@@ -205,7 +208,7 @@ do
 	if not ok then print_("FAIL sounds: " .. tostring(err)); all = false end
 end
 -- cutscene: stopped in every scene, with an R6 figure: camera, light, figure and screen are given back, the actor's joints fit
-for _, film in { { "LastMinute", { 0.1, 5, 9, 12, 13, 15, 17, 18, 19, 23, 26, 27, 29, 33 } }, { "StarPull", { 0.1, 1.5, 2.2, 3, 3.9, 4.3, 5, 5.8, 6.5, 7.1, 7.4, 8, 9.2 } } } do
+for _, film in { { "LastMinute", { 0.1, 5, 9, 12, 13, 15, 17, 18, 19, 23, 26, 27, 29, 33 } }, { "StarPullLite", { 0.1, 1.5, 2.2, 3, 3.9, 4.3, 5, 5.8, 6.5, 7.1, 7.4, 8, 9.2 } }, { "StarPull", { 0.1, 1.2, 2, 3, 4.2, 5.3, 6.4, 6.9, 7.1, 7.5, 8.4, 9.3 } } } do
 	local ok, err = pcall(function()
 		local before, lighting, cam = M.live, M.game:GetService("Lighting"), M.workspace.CurrentCamera
 		cam.CameraType = "mine"; lighting.Ambient = "ours"
@@ -216,8 +219,8 @@ for _, film in { { "LastMinute", { 0.1, 5, 9, 12, 13, 15, 17, 18, 19, 23, 26, 27
 			local h = assert(kit.play(film[1], { character = character, seed = 1 }), "build error")
 			M.step(1 / 60)
 			local actor = h.job.data.actor
-			actor:pose(root.CFrame, {})
-			for _, p in character:GetChildren() do
+			if actor then actor:pose(root.CFrame, {}) end
+			for _, p in if actor then character:GetChildren() else {} do
 				if p:IsA("BasePart") then
 					local far = (actor.model:FindFirstChild(p.Name).CFrame.Position - p.CFrame.Position).Magnitude
 					assert(far < 0.01, p.Name .. " sits wrong by " .. far)

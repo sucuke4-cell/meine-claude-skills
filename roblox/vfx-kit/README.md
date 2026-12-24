@@ -23,7 +23,10 @@ server-validated replication.
 | `tools/preview/anim_json.py`, `anim_figure.py` | solve, check and film a character animation without Blender (needs a copy of the make-anim pack and `pip install mathutils`) |
 | `tools/ForgeAudit.luau` | read-only scan of a Studio place for VFX Forge leftovers |
 | `src/VfxKit/Char.luau`, `Lightning.luau` | character helpers (root, hand, feet, speed, hit-stop), pooled lightning bolts |
-| `src/Effects/*.luau` | demos: BrainrotAura, CosmicAura, SwordCombo, FrostSpecial, Transformation, StormAura, IceSlam, LastMinute (37 s film), StarPull (9.6 s, draft: pictures shown, waits for OK) |
+| `src/Effects/*.luau` | demos: BrainrotAura, CosmicAura, SwordCombo, FrostSpecial, Transformation, StormAura, IceSlam, LastMinute (37 s film), StarPull (9.6 s, from imported 3D models), StarPullLite (the same from plain parts: phones, or models missing) |
+| `src/VfxKit/Props.luau`, `assets/StarPull.json` | imported 3D models for cutscenes: finds zero point, turn and scale by marker cubes; copies, block figure with faces, pictures inside the GLB |
+| `tools/film/export_glb.mjs` + `star_eye/export_kit.js` | turns a film set into one GLB for Roblox (max 20 000 triangles per mesh); `tools/ImportStarPull.luau` puts it in its place in Studio |
+| `tools/preview/film_cutscene.py` | plays the Luau code in the mock and draws it with shadows, metal and bloom (`sheet.jpg 1,4.5` or `film.mp4 0-9.6@30`); not Studio |
 | `src/VfxKit/Anims.luau`, `src/VfxAnims/` | R15 character animations that start their effect on the right frame (`VfxKit.perform(name, ctx)`), demo sword |
 | `anims/` + `tools/pack_anims.js` | animation sources for the make-anim kit by fwjelaa (CC BY 4.0) and the packer (max 2 deg error) |
 | `demos/VfxShowcase.client.luau` | test panel (buttons per effect, quality, stop all) |
