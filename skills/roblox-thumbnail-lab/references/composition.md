@@ -38,6 +38,7 @@ Design the square on its own, do not crop the wide picture. One object or face, 
 8. No text that was not asked for? Asked-for text short, large, spelled right?
 9. Hands, faces, limbs and block proportions correct?
 10. Pixel size measured, not assumed?
+11. Zoomed in 3x on mouth, eyes, joints, edges and thin parts: no holes, lumps, creases, cut-off or detached pieces? (User rejected an icon for this on 2026-12-24.) In-game low-poly models are built for distance; for a close-up icon rebuild the head smooth instead of patching.
 
 ## Feedback to action
 | The user says | Do |
