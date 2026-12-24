@@ -11,6 +11,12 @@ Luau tools (`luau`, `luau-compile`, `luau-lsp`) come from the luau-lang/luau and
 ## Template library
 240 community effects with numbers, colours and picture sheets: private vault `Assets/VFX Vorlagen/Sammlung/VFX Sammlung.md`. Look there first for a reference of the asked kind; read one with rbxm_read. No licence: learn and rebuild with own pictures, never copy files or texture ids into this repo.
 
+More numbers: 1188 data sheets (every layer with colour, size, timing) and 75 numbered pictures in the private vault `Tools/vfxmith-datenblaetter/` (`suche.py "ice slam"`, `suche.py --zeig <id>`, note `VFX Bilder.md`). Same rule: learn, never copy.
+
+## Safety check for any downloaded Roblox file (before anything else, never open it in Studio first)
+`python3 -I $T/vfxmith/vfx_catalog.py <folder> <out>` and look at `suspicious` in `files.json`; then read the scripts as text (`$T/vfxmith/rbxdump.py <file> --scripts <dir>`). Typical backdoor: a script named Fix, Welding or LoadCharacter
+hidden inside a rig, code below hundreds of blank lines, `require(<number>)`, `getfenv`, webhooks. "SaveInstance" or "Decompiled" in a script = stolen from a live game: leave it out. Best: take only the effect parts, no scripts.
+
 ## 1. LEARN a file the user sends
 ```bash
 bash $T/learn.sh file.rbxm <work folder> <luau folder> "r=10"
@@ -60,6 +66,8 @@ Combat timing, own meshes, screen shake, character moves: skill `roblox-vfx` (Vf
 mkdir -p tex && cp roblox/vfx-kit/textures/*.png tex/ && python3 $T/cine/cine_textures.py tex
 node $T/cine/render.mjs scene.js tex sheet.jpg .5,1,2,3 640 360    # then: film.mp4 0-8@30 960 540
 ```
+   Compare with the reference by numbers: `$T/vfxmith/refcompare.py` (README there). Per round: write the 3 biggest differences in plain words, fix only those, render again; about 3 rounds for shape, size and timing, then 3 for details
+   (sparks, torn edges, grain). Also look from the side and from above: an effect that fits one camera only is a flat card.
 4. Own block figure, own colours for clothes: never copy a creator's avatar, logo or shirt print. Reference frames and videos never go into this repo.
    Black hole, portal, orb: use `K.post({core})`, `K.mist` and `K.orbit` from the start (example: `star_hole.js`).
 5. A scene is a PREVIEW film. There is no Luau export for scenes yet, say so. Cloth and dragon bend their mesh every frame: in Roblox that needs EditableMesh or a skinned mesh.

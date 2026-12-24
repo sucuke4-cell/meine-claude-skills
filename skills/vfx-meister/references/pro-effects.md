@@ -84,6 +84,22 @@ What the best sheets have in common: one colour family + white core + dark smoke
 | Big creature | show a part first (the eye), then the jump; the body is a tube on a path; something travels inside it (green light) so the eye follows |
 | Water hit | torn crown of foam where the body breaks the surface, drops, flat foam ring; again where it dives in |
 
+## A rated ice slam, step by step (8/10 from its owner; vfxmith, MIT; technique only)
+- Little light: one PointLight, range 12, at most 0.8 in the wind-up, 3 at the hit, off after 0.55 s. White fills about 4 % of the picture at the hit and is gone 0.2 s later.
+- Wind-up leads into the hit: a ring closes in while something falls, brightest on the frame before contact.
+- The hit is made of shapes (dome for 0.11 s, star, about 20 thin speed lines), not of one ball.
+- The hero object carries its own colours: crystals dark at the foot, light at the tip, facets lighter and darker in turn. Solid by daylight without any glow.
+- **The break is the best moment:** each spike flashes white for 0.045 s, then falls into a stump and 3-7 shards that fly, land and stay. Breaks run from the middle outwards over 0.16 s, so one sees many small pops.
+- What stays (frost, cracks, stumps) holds until 1.8 s, then fades slowly at first.
+- Its weak points: plain ring, one-sided smoke lump, hard cut at the end.
+- Crystals made with EditableMesh need a switch in the game settings: use a normal uploaded mesh in a real game.
+
+## Checks for sharp and soft parts
+- Look at dark shapes with the glow switched off first: the gaps must stay open. Then switch the glow on.
+- Spark: small hard core, larger coloured haze. Dust: LightEmission 0, starts and ends invisible, grows.
+- Something that turns around the body must pass in front, above and behind; one flat spinning disc has no depth.
+- Portal that swallows the world: hide the floor just before the wave reaches it, change the sky only when the cloud fills the view.
+
 ## Mistakes already made
 - Dropping "nearly transparent" layers for mobile removed the most visible background: transparency 0.94 x Brightness 15 IS visible. Doubles only count when size, blend and brightness match too.
 - Turning blue into orange with the same darkness gives brown: lift dark steps (the tool does).
