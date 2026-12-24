@@ -632,3 +632,5 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 - Nutzer will einen Auto-Klick, den Spieler selbst ein- und ausschalten.
 - Nicht alles oben: Menü-Knöpfe stehen an der Seite von unten nach oben (ersetzt „Kleine Anzeige ganz oben“). Klein bleiben und die Mitte frei halten gilt weiter.
 - Tränke oder andere Boosts gewünscht, aber erst Ideen zeigen und aussuchen lassen.
+- Danach: Auf ALLEN Geräten nach rechts. Links ist der Daumen zum Laufen, dort nie Knöpfe hinlegen.
+- Die UI soll neu und viel lebendiger werden. Entwurf (Regenrohr, Glas-Knöpfe, Ente, Trank-Laden) gezeigt, Antwort steht aus.
