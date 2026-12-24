@@ -97,7 +97,7 @@ def chain(x, ops, lib):
 
 def source(s, lib):
     g = s.get('gen', 'sample')
-    if g == 'sample': x = load(f"{lib}/{s['file']}.ogg"); a = N(s['start']) if s.get('start') else 0; return x[a:a + N(s['dur'])] if 'dur' in s else x[a:]
+    if g == 'sample': x = load(f"{lib}/{s['file']}.ogg"); a = N(s['start']) if s.get('start') else 0; assert a < len(x), f"{s['file']} is only {len(x) / R:.1f} s long, start {s['start']} is behind its end"; return x[a:a + N(s['dur'])] if 'dur' in s else x[a:]
     n = N(s['dur']); t = np.arange(n) / R
     if g == 'tone': f = curve(s['f'], n) if isinstance(s['f'], list) else np.full(n, float(s['f'])); p = 2 * np.pi * np.cumsum(f) / R; y = sum(np.sin(p * h) * a for h, a in s.get('partials', [[1, 1]])); return np.stack([y, y], 1)
     if g == 'noise': return np.random.default_rng(s.get('seed', 1)).standard_normal((n, 2)) * .2

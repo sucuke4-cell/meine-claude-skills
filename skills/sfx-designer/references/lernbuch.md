@@ -18,6 +18,14 @@
 | wind 0152 | distort, closing filter 4200 -> 250 Hz | wall of air after a blast |
 | didgeridoo 0296 | low-pass 260-420 Hz | floor hum, breathing pulses |
 | two wine glasses 1333 | half speed, echo | falling stars (few! many sound like a bell) |
+| singing bowl 1109 (being rubbed) | speed 0.5 -> 1.0 | soap skin that grows, water that sings; speed down to 0.38 = big hum |
+| water drop 1384, 1385 | speed 0.42-0.95, low-pass 2.6 kHz | bubbles are born, melt together (each deeper) |
+| music box 1867 (c''), thumb piano 2285 (f') | speeds 1, 1.122, 1.26, 1.498, 1.682 (x 0.754 for 2285) | five-note scale that never sounds wrong: windows light up |
+| splash 1519, 1520 | speed 0.95-1.0, `tame` | real water. Slowed to 0.5 + drum it became an explosion! |
+| hand in the bath 0192 | speed 0.55 -> 1.15, pan left/right | water rope winds round |
+| wind 0152 | speed 1.5 -> 2.1 -> 0.7, distort 9 | body rushes past |
+| falling stones 1022, shovel 1305 | speed 0.5 | cobbles shift under a landing |
+| gas stove 0057 | speed 0.62, low-pass | small flame catches |
 
 ## What the references showed (5 videos, 2026-12-24, own measurements, nothing taken from them)
 - A making-of: 254 layers for 17 s, 186 of them recordings, every hit on its frame, quiet parts about -25 dB and blasts -8 to -13 dB. The gap between quiet and loud is the effect. Blasts sit below 150 Hz for 1-1.5 s, small magic details at 2-5 kHz between them, something happens every 0.2-0.7 s.
@@ -27,9 +35,11 @@
 ## Open / weak
 1. All judgement here is measurement plus a recognition model; only the user listens. Round 1: "Alle drei passen", so its density, softness and the gap before the hit are the reference for new sounds.
 2. `BLACK HOLE`: 32 layers, the way there is dense from start to end; more single events would tell more.
-3. No whooshes for fast moves, no footsteps, no creature, no water magic yet.
+3. Whooshes, footsteps, landing, water and reward exist since round 2 (user has not judged them yet). Still missing: creature, fire, ice magic, user interface sounds.
 4. No own microphone recordings yet (the user could record keys, paper, a door with the phone).
 5. `earshot describe` crashes here for some files (segmentation fault); `sfx_designer.py hear` works.
 
 ## Rounds
+- **2026-12-24, round 2 (*The Lamplighter*, 29 s, 156 layers from 28 recordings):** a whole film instead of one hit. Three passes: (1) the quiet part was 25 dB under the loud part, on a phone nothing -> quiet scenes +4 to +7 dB; a splash peaked 0.4 s after the burst like a click -> `tame` + envelope. (2) The recognition model called the end "ding-dong, doorbell": two hard music box notes close together -> thumb piano, soft start 35 ms, slower and slower. (3) 24 of 24 checks. Idea that carries it: the same five notes for every light, alone at the start, a swarm in the middle, slow at the end.
+- **2026-12-24, round 3 (dash, landing, water wave, level up, 2.4 s each):** water wave needed three passes: "Explosion 46 %" -> less drum "Explosion 68 %" -> recordings almost at normal speed, no deep tone, no hard first millisecond, -17 LUFS -> "Slosh, Water". **Lesson: bend a sound only as far as you still hear what it is made of. Water, stone, cloth and wood stay near speed 1; slow and distorted is for things nobody has ever heard.** Dash was heard as "whoosh", landing as "whoosh, bang, smash" at once.
 - **2026-12-24, round 1 (black hole, glass sky, star burst on clips of our own film):** 88 layers from 32 recordings. Mistakes found by measuring: (1) star burst was called "ding, chime, tubular bells" by the recognition model: gong and glasses lay over the blast. Glasses -9 dB and only four, gong -6 dB, second blast and a wall of air added -> "Explosion, Bang". (2) First cracks were called "coin": too high and too short -> half speed, distortion. (3) Reversed layers started before the clip and hummed flat from second 0: the tool now warns. (4) "Faster and faster" piled the last repeats on top of each other (tool bug, fixed). (5) The way to the star sagged before the hit -> check `climb`. (6) The gap before a hit fooled the timing check, it now looks for the steepest rise. (7) Quick pulses with a bass drum are knocking -> soft didgeridoo breaths.

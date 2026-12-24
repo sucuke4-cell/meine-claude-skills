@@ -6,7 +6,7 @@ description: "Builds the user's OWN sound effects for effects, abilities, films 
 # SFX Designer: many everyday recordings become one new sound
 
 User's wish (2026-12-24): "einfach sounds zusammen verbinden … und die so viel verändert dass wir eigene sfx bauen … als skill machen und daraus immer mehr lernen".
-Tools: `video-studio/shared/sfx_designer.py` (fetch, scan, render, hear, mux), `sfx_reel.py` (video "how it was made"). Three worked recipes: `video-studio/shared/sfx_recipes/`. Read `references/lernbuch.md` first, add a round after every job.
+Tools: `video-studio/shared/sfx_designer.py` (fetch, scan, render, hear, mux), `sfx_reel.py` (video "how it was made"). Eight worked recipes: `video-studio/shared/sfx_recipes/` (black_hole, glass_sky, star_burst, lamplighter = whole film, dash, landing, water_wave, level_up). Read `references/lernbuch.md` first, add a round after every job.
 
 ## 0. Sources: what we may use
 - Allowed: BigSoundBank (CC0: `sfx_designer.py fetch lib <numbers>`, search `https://bigsoundbank.com/search?q=zipper`, links end in `-s<number>.html`), own recordings (phone microphone), own synthesis. Private Sonniss pack: only for the user's own videos and games, never the files or anything made from them in the public repo.
@@ -29,6 +29,8 @@ Before the hit: something that climbs (reversed gong, wind with opening filter, 
 
 ## 3. Bend it until it is new (two steps minimum per layer, 4+ recordings per sound)
 `speed` (number or curve: size and age), `stretch` (1-4x; above 3 it turns into a soft cloud), `pitch`, `reverse`, `sweep` (filter that opens or closes), `distort`, `grains` (a swarm of tiny pieces that gets denser), `resonate` (any noise sings a chord), `tame` (takes out clicks and knocks), `morph` (two sources melt into a third), `flange`, `echo`, `trem`, `loop`, `width`, `env`.
+**Stop before it loses its name:** real materials (water, stone, cloth, wood) stay at speed 0.8-1.1, only magic goes further. If `hear` says "explosion" to water, take out drum and deep tone first.
+Whole films: one small scale (5 notes) for everything that glows, quiet scenes at most about 15 dB under the hit so a phone still plays them, no two bright notes close together at the end (doorbell).
 Everyday things that work: vacuum cleaner slow = pull of a hole; zipper stretched 8x = space tears; paper in grains = things fly past; ice at half speed = thick glass; didgeridoo = floor hum; rope sliding slow = a room groans; wind through `resonate` = choir of light. More in the learning book.
 
 ## 4. The recipe

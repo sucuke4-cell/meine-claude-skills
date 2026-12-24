@@ -46,6 +46,18 @@ Keep brightness for the hit: get darker right before it. Biggest picture changes
 | Back to the start | rubble flies back, last picture = first picture | short videos that loop |
 Rule of all four: calm, build, one flat picture (white or black), biggest moment, long calm. Two colours, third only at the climax.
 
+## 2c. Movement and time, measured on the user's reference videos (second look, 2026-12-24)
+Numbers only, never their pictures, figures or story.
+- **Blow or charge: slow, slower, fast.** A shape takes 1.5-4 s to grow, the break takes 0.3-0.5 s, the silence before it 0.1-0.25 s.
+- **The tear starts at the point of touch** and runs round in about 0.4 s; what is left hangs for a second as dots in the OLD shape before anything flies.
+- **Gather to one point, almost black (0.15-0.3 s), then the burst.** The dark is what makes it bright.
+- **Black-white impact picture:** 2-4 frames, first positive, then inverted, one drawing only. At most two in 15 s.
+- **The camera never stands still** in a power scene, but moves one way per shot. The figure stays in the picture in more than 9 of 10 shots: small and dark in front of the light = size.
+- **Colour tells the phase:** one colour per step, the mix of both is the climax, then back to the colours of the normal world.
+- **Wings, cloth, big bodies:** one beat takes about 4 s, tips follow 0.4-0.6 s later than the root, never both sides exactly equal. Small bright things (birds, sparks) fly their own way against it.
+- **Dark share:** aura scenes are 85-90 % dark, bright white under 5 % of the picture except for the hit itself.
+- **Way back:** the last seconds show the same place as the first, changed.
+
 ## 3. Shots
 - One sentence per shot: who, what changes, where the eye goes. No two neighbours with the same size and angle.
 - Face at least 4 times (worried, straining, touching, relieved at the end). The reference never shows it, and you stop caring.
