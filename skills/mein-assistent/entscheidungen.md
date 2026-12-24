@@ -585,3 +585,8 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ## 2026-12-24 — Rain Catcher: neues Rainy Town eingebaut
 - Nutzer: „Ja, einbauen“. Alte Stadt gesichert (Version 71 und Archiv), neue Stadt in Version 72 gespeichert, nicht veröffentlicht.
+
+## 2026-12-24 — Töne für Rain Catcher
+- 8 Töne entschieden (Vault, „17 Ton-Liste“). Tippen im Regen: echter, gedämpfter Regen wird weich voller. Kein Klopfen pro Tipp, das klang dem Nutzer „zu sehr nach AI“. Dauer-Töne immer sanft.
+- Boss-Klänge entschieden (18 Stück, echte CC0-Aufnahmen). Drencher: Version A, Regen und Schirm. Abfluss-Gluckern abgelehnt, klang nach Tier.
+- Welten-Klänge gefallen, aber der Nutzer zweifelt, ob sie ins Spiel passen: erst nur Storm Coast testen (Schleife und ein Ankunfts-Geräusch), dann entscheiden.
