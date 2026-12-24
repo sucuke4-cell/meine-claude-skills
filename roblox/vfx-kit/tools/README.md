@@ -19,3 +19,6 @@ python3 tools/verify_luau.py Aura.json Aura.luau <luau binary> --name Aura [same
 
 ## Cinematic scenes (`tools/cine`)
 Preview films of whole moves: hero, camera cuts, sky, impact frames. `cine.js` = player (API in its comments), `scenes/*.js` = 10 finished scenes, `cine_textures.py` = extra pictures, `render.mjs` = film or contact sheet. Needs `npm i` in `video-studio` (three). Usage: skill vfx-meister, job 4. No Luau export; films that shall run in Roblox are written as Luau and filmed with `preview/record_cutscene.py`.
+
+## film
+Rich films with real light: `core.js` = renderer, `render.mjs` = sheet or film, `star_eye` = example (51 s: observatory, star eye, fall, star whale). Usage and lessons: `skills/vfx-meister/references/film-qualitaet.md`. Not Roblox code.

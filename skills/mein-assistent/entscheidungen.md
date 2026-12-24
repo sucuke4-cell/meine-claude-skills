@@ -5,6 +5,11 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-24 – Kino-Filme: Qualität und Details wie in der Vorlage, nicht nur Menge**
+- Nutzer: „Die letzte Minute“ war zu wenig gelernt. Er will, dass Qualität, Details und Grafik an das Vorlage-Video herankommen, mit eigener Idee.
+- Folge: neuer Renderer `roblox/vfx-kit/tools/film`, Regeln in `vfx-meister` → `references/film-qualitaet.md`, zweiter Film „The Star That Looked Back“. Vor dem Zeigen immer neben die Vorlage legen und die Prüfliste durchgehen.
+- Offen: Nachbau als Roblox-Code, nur wenn er es sagt.
+
 **2026-12-24 – Kino-Animationen mit eigenen Ideen gelernt**
 - Nutzer schickte ein Video und einen langen Prompt: daraus viel lernen, damit er nur noch „mach sowas in der Art“ sagen muss, für Filme und für Roblox.
 - Folge: `vfx-meister` hat Job 5 (`references/kino-sequenz.md`), das VfxKit die Bausteine `Cutscene`, `Swarm`, `Actor` und den Übungsfilm `LastMinute`. Bei so einem Wunsch: Idee selbst erfinden, 9 Bilder zeigen, dann Film. Nicht für Rain Catcher.

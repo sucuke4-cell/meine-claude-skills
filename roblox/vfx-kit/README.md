@@ -19,6 +19,7 @@ server-validated replication.
 | `textures/` + `tools/make_textures.py` | our own white/greyscale VFX textures |
 | `tools/preview/record_effect.py` | films a real Luau effect without Studio: runs it in the mock, writes every frame down, `tools/cine/render.mjs` draws it (`directors/ice_slam.js` = camera, street and figure; needs the textures of `cine_textures.py`) |
 | `tools/preview/record_cutscene.py` | films a cutscene from its real Luau code, or a sheet of chosen moments in seconds |
+| `tools/film` | renderer for rich films (shadows, mirror, glow, ten thousands of points), example `star_eye`. Film only, no Luau |
 | `tools/preview/anim_json.py`, `anim_figure.py` | solve, check and film a character animation without Blender (needs a copy of the make-anim pack and `pip install mathutils`) |
 | `tools/ForgeAudit.luau` | read-only scan of a Studio place for VFX Forge leftovers |
 | `src/VfxKit/Char.luau`, `Lightning.luau` | character helpers (root, hand, feet, speed, hit-stop), pooled lightning bolts |
