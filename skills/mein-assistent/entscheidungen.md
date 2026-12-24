@@ -594,3 +594,6 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 - Frost Peak nach eigenem 2-Minuten-Video: „Bergwind behalten“ (dazu einmal Windspiel). Leiser Wind ist okay, wenn man Schnee dazu sieht. 
 - Moonlit Moor nach eigenem Video: „Nacht behalten“ (dazu einmal Eule). 
 - Danach: „es hat mich auch so überzeugt, deswegen kannst du es bei jeder Map drinnen lassen“. Alle sechs Welten bekommen ihren Klang, auch Rainy Town.
+
+## 2026-12-24 — Rain Catcher: Nacht-Runde eingebaut
+- Nutzer: „bau es dan alles so in game ein“ und „du darfst alles hochladen“ (nur privat und kostenlos). Klänge der Welten, neue Bewegungen für Figur und Bosse, neue Welten, Arenen und Tore sind im Spiel (Version 79), nicht veröffentlicht.
