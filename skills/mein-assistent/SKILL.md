@@ -70,6 +70,8 @@ Lies **`entscheidungen.md`** (in diesem Skill-Ordner) am Anfang jeder Sitzung bz
 | Bild von Gegenstand, Tier, Gebäude, Fahrzeug → echtes 3D, von allen Seiten richtig, mit .blend, großem Bild und drehbarer Seite („mach das in 3D“, „wie ChatGPT“) | `bild-zu-3d` (photo3d.py, viewer.html; immer 8 Ansichten prüfen) |
 | R6-Figuren bewegen: Laufen, Schlag-Kombo, Kick, Dash, Idle, Tanz, Vorlage nachbauen | `xyzin-r6-animation` (öffentlich, MIT, von Xyzin) |
 | Waffen-Kampf und Parkour für R6 mit fertigen Bewegungen | `folk-combat-animation` (PRIVAT im Vault unter Tools/; übernehmen, nur kleine Änderungen) |
+| Bewegung aus einem VIDEO als Roblox-Animation nachbauen (R6/R15), rutschende Füße oder Arme im Körper reparieren | `roblox-cinematic-video-animator` (PRIVAT im Vault unter Tools/; ohne Video lieber `make-anim`) |
+| Roblox-Menü soll cool auf- und zugehen, Kaufen als großer Moment | `himo-cool-ui` (PRIVAT im Vault unter Tools/; nur Ideen und Regeln, bauen mit `fwjelaa-ui-builder`) |
 | Simulator-Menüs (Shop, Inventar, Tagesbelohnung, Codes) | `folk-pet-sim-ui` (PRIVAT im Vault unter Tools/; als Vorlage, etwas verändern, in Rain Catcher nicht installieren) |
 | Roblox-Welt, Area, Bossarena planen, gestalten, verbessern oder nur prüfen | `map-atelier` (privat im Vault, `Tools/map-atelier/`) zusammen mit `bild-zu-3d` für einzigartige Modelle |
 | Neuer Roblox-Boss aus einem Satz, Bild oder Video (3D-Entwurf, drehbare Galerie, 3-Sekunden-Film, Kampf-Idee) | `boss-atelier` (privat im Vault, `.claude/skills/boss-atelier/`); Entwürfe sind Standfiguren ohne Skelett, für das Spiel danach `roblox-creatures` / `blender-rigging` |
