@@ -110,6 +110,7 @@ before the biggest hit. `shared/action_sfx.py` builds the whole track from a lis
 - Measure every hit: level in the 60 ms after it against the moment before. Under +5 dB it is not heard.
 
 ## Check
+- `node film_rt/crop_check.mjs <episode>`: the automatic framing must not jump (under 2.5 widths per second).
 - FIRST `node film_rt/motion_check.mjs <episode>` (20 s, renders nothing): inside each other, joint pops, head cut off or covered, camera jerks, nobody moves, figure too small, percent of pictures with the hero's face. Fix until only wanted marks are left, then `foot_check.mjs`, with a crowd also `crowd_check.mjs` (needs `window.CROWD`), then stills, then the long render. Needs `drills/common.js` (`D.out()` answers with the probe).
 `python3 video-studio/shared/action_check.py film.mp4` (cuts, impact frames, movement, loudness, warm/cold). It misses impact frames with many colours (it found none of the five in The Hedge Knight)
 and counts some cuts wrong in fast fights, so still look at a contact sheet. Then `short-form` and `ship-gate`.
