@@ -162,6 +162,12 @@ local function build(job: Job, ctx: Ctx)
 	local camFlat = Vector3.new(camLocal.X, 0, camLocal.Z)
 	local toCam = if camFlat.Magnitude > 1 then camFlat.Unit else Vector3.zero
 
+	-- SOUND (three parts, so the hit can be moved) -----------------------------------------------------
+	local ear = Build.anchor(job.model, feet * CFrame.new(0, 2 * s, 0))
+	VfxKit.Sounds.at(job, 0, "ice_slam_charge", ear, 0.4)
+	VfxKit.Sounds.at(job, HIT, "ice_slam_hit", ear, 0.9)
+	VfxKit.Sounds.at(job, BREAK - 0.02, "ice_slam_shatter", ear, 0.55)
+
 	-- WIND-UP -----------------------------------------------------------------------------------------
 	local dropCount = Quality.count(26, 6)
 	local drops: { { part: BasePart, from: Vector3, born: number, go: number, size: number } } = {}

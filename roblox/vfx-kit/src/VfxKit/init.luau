@@ -16,6 +16,7 @@ local Textures = require(script.Textures)
 local Char = require(script.Char)
 local Lightning = require(script.Lightning)
 local Anims = require(script.Anims)
+local Sounds = require(script.Sounds)
 
 export type Job = Runner.Job
 export type Ctx = {
@@ -46,6 +47,7 @@ local VfxKit = {
 	Char = Char,
 	Lightning = Lightning,
 	Anims = Anims,
+	Sounds = Sounds,
 }
 local registry: { [string]: Effect } = {}
 

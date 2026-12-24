@@ -170,6 +170,8 @@ end
 function Inst:SetAttribute(k, v) self._attrs[k] = v end
 function Inst:GetAttribute(k) return self._attrs[k] end
 function Inst:GetPivot() return self.CFrame or cf(v3()) end
+M.played = {} -- { name, id, volume } of every Sound:Play()
+function Inst:Play() table.insert(M.played, { name = self.Name, id = self.SoundId, volume = self.Volume }) end
 function Inst:Emit(n) self._emitted = (self._emitted or 0) + n end
 function Inst:Destroy()
 	if self._destroyed then return end

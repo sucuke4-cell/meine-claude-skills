@@ -174,6 +174,36 @@ for _, name in ANIMS do
 	end)
 	if not ok then print_("FAIL anim " .. name .. ": " .. tostring(err)); all = false end
 end
+-- sounds: silent without ids; with ids each part plays once at its time; volume 0 = off
+do
+	local ok, err = pcall(function()
+		local saved = table.clone(kit.Sounds.ids)
+		local function listen()
+			M.played = {}
+			local character = M.character()
+			local h = kit.play("IceSlam", { character = character, seed = 1 })
+			local at, seen, t = {}, 0, 0
+			while h.job.alive do
+				M.step(1 / 60); t += 1 / 60
+				for i = seen + 1, #M.played do at[M.played[i].name] = t end
+				seen = #M.played
+			end
+			character:Destroy()
+			return at, seen
+		end
+		local before = M.live
+		for k in kit.Sounds.ids do kit.Sounds.ids[k] = "" end
+		local _, n = listen(); assert(n == 0, "not silent without ids")
+		for k in kit.Sounds.ids do kit.Sounds.ids[k] = "rbxassetid://1" end
+		local at, m = listen(); assert(m == 3, "played " .. m)
+		assert(at.ice_slam_charge < 0.05 and math.abs(at.ice_slam_hit - 0.7) < 0.03 and math.abs(at.ice_slam_shatter - 1.93) < 0.03, "wrong time")
+		kit.Sounds.volume = 0; local _, z = listen(); assert(z == 0, "volume 0 still plays"); kit.Sounds.volume = 1
+		for k, v in saved do kit.Sounds.ids[k] = v end
+		assert(M.live == before, "leaked")
+		print_(("PASS sounds IceSlam at %.2f / %.2f / %.2f s"):format(at.ice_slam_charge, at.ice_slam_hit, at.ice_slam_shatter))
+	end)
+	if not ok then print_("FAIL sounds: " .. tostring(err)); all = false end
+end
 print_(all and "SMOKE TEST: ALL PASS" or "SMOKE TEST: FAILURES")
 ''')
 open(os.path.join(OUT, "smoke.luau"), "w", encoding="utf-8").write("\n".join(parts))

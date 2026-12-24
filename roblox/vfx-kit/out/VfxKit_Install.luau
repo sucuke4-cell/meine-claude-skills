@@ -31,6 +31,7 @@ local Textures = require(script.Textures)
 local Char = require(script.Char)
 local Lightning = require(script.Lightning)
 local Anims = require(script.Anims)
+local Sounds = require(script.Sounds)
 
 export type Job = Runner.Job
 export type Ctx = {
@@ -61,6 +62,7 @@ local VfxKit = {
 	Char = Char,
 	Lightning = Lightning,
 	Anims = Anims,
+	Sounds = Sounds,
 }
 local registry: { [string]: Effect } = {}
 
@@ -1276,6 +1278,48 @@ end
 
 return Screen
 ]])
+put(kit, "Sounds", "ModuleScript", [[
+--!strict
+-- Sounds: effect sounds, played at a point in the world. "" = not uploaded yet: the effect stays silent. Never invent ids.
+-- Files: vault AI-Roblox-Games, Games/RainCatcher/design/eis_schlag_ton_v1 (real CC0 recordings).
+local Runner = require(script.Parent.Runner)
+
+local Sounds = {}
+
+Sounds.volume = 1 -- 0 = off; connect the game's "Sound effects" switch here
+
+Sounds.ids = {
+	ice_slam_charge = "", -- cold wind rises, the umbrella swings down (ends at the hit)
+	ice_slam_hit = "", -- weight on the ground, ice grows
+	ice_slam_shatter = "", -- crystals break, snow and small pieces fall
+}
+
+-- Play a sound `at` seconds into the job. It hangs on `holder`, so it ends with the effect.
+function Sounds.at(job: Runner.Job, at: number, name: string, holder: Instance, volume: number)
+	local id = Sounds.ids[name]
+	if id == nil then
+		warn("[VfxKit] unknown sound name: " .. name)
+		return
+	end
+	if id == "" or Sounds.volume <= 0 then
+		return
+	end
+	-- made right away, so it is loaded when it is needed
+	local sound = Instance.new("Sound")
+	sound.Name = name
+	sound.SoundId = id
+	sound.Volume = volume * Sounds.volume
+	sound.RollOffMode = Enum.RollOffMode.InverseTapered
+	sound.RollOffMinDistance = 15
+	sound.RollOffMaxDistance = 120
+	sound.Parent = holder
+	Runner.at(job, at, function()
+		sound:Play()
+	end)
+end
+
+return Sounds
+]])
 put(kit, "Textures", "ModuleScript", [[
 --!strict
 -- Textures: our own VFX textures (made by tools/make_textures.py, white/greyscale so colour comes from code).
@@ -2051,6 +2095,12 @@ local function build(job: Job, ctx: Ctx)
 	local near = camLocal.Magnitude < 90 * s
 	local camFlat = Vector3.new(camLocal.X, 0, camLocal.Z)
 	local toCam = if camFlat.Magnitude > 1 then camFlat.Unit else Vector3.zero
+
+	-- SOUND (three parts, so the hit can be moved) -----------------------------------------------------
+	local ear = Build.anchor(job.model, feet * CFrame.new(0, 2 * s, 0))
+	VfxKit.Sounds.at(job, 0, "ice_slam_charge", ear, 0.4)
+	VfxKit.Sounds.at(job, HIT, "ice_slam_hit", ear, 0.9)
+	VfxKit.Sounds.at(job, BREAK - 0.02, "ice_slam_shatter", ear, 0.55)
 
 	-- WIND-UP -----------------------------------------------------------------------------------------
 	local dropCount = Quality.count(26, 6)
