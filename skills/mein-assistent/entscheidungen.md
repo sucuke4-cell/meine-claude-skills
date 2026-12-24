@@ -591,4 +591,5 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 - Boss-Klänge entschieden (18 Stück, echte CC0-Aufnahmen). Drencher: Version A, Regen und Schirm. Abfluss-Gluckern abgelehnt, klang nach Tier.
 - Welten-Klänge gefallen, aber der Nutzer zweifelt, ob sie ins Spiel passen: erst nur Storm Coast testen (Schleife und ein Ankunfts-Geräusch), dann entscheiden.
 - Nach dem Video der Spielprobe: „Nur Regen lassen“. Danach das 3-Minuten-Video mit Bewegung gesehen: „Meer behalten“. Es gilt: Meer und Schiffshorn in Storm Coast, sonst überall Regen.
-- Frost Peak nach eigenem 2-Minuten-Video: „Bergwind behalten“ (dazu einmal Windspiel). Leiser Wind ist okay, wenn man Schnee dazu sieht. Moonlit Moor, Glacier Gate und Splash Carnival noch offen, einzeln zeigen.
+- Frost Peak nach eigenem 2-Minuten-Video: „Bergwind behalten“ (dazu einmal Windspiel). Leiser Wind ist okay, wenn man Schnee dazu sieht. 
+- Moonlit Moor nach eigenem Video: „Nacht behalten“ (dazu einmal Eule). Glacier Gate und Splash Carnival noch offen, einzeln zeigen.
