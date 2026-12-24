@@ -43,6 +43,18 @@ Override any preset part: `buildWorld(scene, 'duskHill', { override: { sky: {...
 5. Grass blades ≥ 0.02 wide look like paper strips at the lens: blade 0.012, clumps 0.5–1.1 scale.
 6. Before using a new world in a video: render the 4-shot test (wide low, aerial, front medium, over-the-shoulder) and SEND it to the user first (user rule: show designs first, wait for OK).
 
+## 5b. Night, light beams, wet floor, waterfall (learned 2026-12-24)
+- **Night = cold light from above + small warm pools + real black between them.** Put the warm spots on what matters (door, stairs, hero).
+- A lamp inside a lantern: the paper must not cast a shadow, or the box swallows the light. Add a soft glow card in front.
+- Small hidden warm lamps under roofs make wood readable. A mountain in front of the moon may get its own light, films cheat like this too.
+- **Light beams** need four things: strong sun, thin haze, DARK shade, narrow openings. More fill light kills the beam. A beam starts inside a window or roof, never in the air.
+- **Wet floor**: dark stone, weak bumps, puddles from one large noise, and something bright BEHIND the wet place that can mirror.
+- **Waterfall**: rock right behind the lip, water first goes forward and then down, many single streams of different width, drops at the edges, spray at the foot.
+- Mist: half as much as you think. Render once without it and compare.
+- Rocks: a ball pressed flat by about 11 planes, little noise, always sunk into the ground, in groups of large, medium, small.
+- Trees from leaf cards: dark cards inside, light ones on top, and shading normals pointing away from the middle of the crown.
+- Try six light settings on one small contact sheet before the big render.
+
 ## 6. Clothes per genre (user rule 2026-12-17)
 Worn/dirty clothes (`makeAnimeAvatar` `wear` 0.5–0.8) ONLY for dark anime monster/fantasy/survival stories. Every other genre gets its own style:
 | Genre | Clothes | `wear` |

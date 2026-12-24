@@ -93,6 +93,17 @@ and cut the umbrella in half from below). The page shows simplified light; glass
 - **Cloth, petals, wings**: edge curves, hanging points and sag; connect points with the same curve parameter; give thickness.
 - **Plants, decoration**: one leaf or stone well made, then repeated with different size, turn and bend. No two exactly alike.
 
+## 3c. A whole SCENE from one picture (room, square, bay): camera first
+`kit/scene_camera.py` turns pixels into places (checked against a real Blender camera, error under 0.001 pixel). Never place things in a scene by feeling.
+1. **Horizon**: where the sea meets the sky. Indoors: two parallel floor edges, `horizon(edge1, edge2)`.
+2. **Scale**: choose the camera height in studs or metres, early. Compare a door with a 5 stud player.
+3. **Focal length**: choose one, then check it against something of known shape. Walls upright in the picture = lens shift, no tilt: `c.blender()` gives the numbers.
+4. **Foot, then top**: `c.floor(px, py)` for the point where a thing touches the floor gives the distance. `c.at(px, py, distance)` with the pixel of its top gives the height.
+5. Grey blocks first, laid over the picture, then details. A thing at the edge of the picture is seen from the side: measure its turn from the line of sight.
+6. List what the picture does not show (backs, hidden sides) and tell the user that those parts are guessed. AI pictures of the same place often do not agree: take the largest as the truth.
+7. Compare colours by numbers at the same spots, not by eye. Zoom into every house next to the picture. Then look from behind, from above and from player height:
+   that is where floating things and trees inside walls show up.
+
 ## 4. Check from all sides (always, before showing anything)
 Render the 8 views in 2–3 parallel Blender runs (`sheet:0,1,2`, `sheet:3,4`, `sheet:5,6,7`), then
 `python kit/sheet.py out sheet.jpg picture.png`. Look at the sheet and answer:

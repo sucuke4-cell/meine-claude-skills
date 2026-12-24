@@ -39,6 +39,15 @@ Blocks: ground limbs glow sparks embers smoke curtain flare storm suction portal
 Pictures marked "not uploaded yet" are empty in the Luau: they need an upload on the laptop, then the id goes into `src/VfxKit/Textures.luau`.
 Combat timing, own meshes, screen shake, character moves: skill `roblox-vfx` (VfxKit). Hand-drawn flipbooks: `roblox-vfx-flipbook`.
 
+### What makes a hit feel strong (learned 2026-12-24 from 13 finished effect films)
+- Order: warning (circle, glow, energy pulled in) -> a very short quiet moment in picture AND sound -> 3-5 frames black and white -> flash, brightest on its first frame and gone after 0.2 s ->
+  pieces start at full speed and are braked -> something stays (embers, smoke, glowing cracks).
+- White-hot core, strong colour at the edge, dark behind it. Fading parts are eaten away by noise, not only made see-through.
+- Fire must cool down: yellow, orange, dark red, grey smoke. Smoke that keeps glowing looks like cotton. Lava is mostly dark crust with bright gaps.
+- Huge things move slowly, seen from below, with haze and tiny sharp details.
+- A dragon or snake: only the head follows a path, the body follows the head. Fly in from far away, pass close with the face visible, coil about 2.5 times, dive in. The trail starts behind the neck.
+- The sound of a hit has crack, body, low end and tail. Put the LOUDEST point of the recording on the frame, not the start of the file.
+
 ## 4. DIRECT a cinematic move, or rebuild one from a video
 1. Reference video: copy it to scratch, make a sheet of 30 small frames and one of 9 large frames. Write the beats with seconds, colours (max 3), camera per cut, what is behind / in front of the figure.
 2. Read "Cinematic moves" in `references/pro-effects.md`. Look at the nearest scene in `$T/cine/scenes/` (blue_hole, planet_cut, gold_circle, storm_sword, star_hole, fire_sword, cloth_fire, sea_dragon) and `examples/cine.jpg`.
