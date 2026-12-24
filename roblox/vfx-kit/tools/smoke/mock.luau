@@ -70,6 +70,8 @@ function CF.Inverse(a)
 	return cf(rotV(i, -a.p), i)
 end
 function CF.ToObjectSpace(a, b) return a:Inverse() * b end
+function CF.PointToObjectSpace(a, v) return a:Inverse() * v end
+function CF.PointToWorldSpace(a, v) return a * v end
 function CF.VectorToObjectSpace(a, v) return rotV(a:Inverse().r, v) end
 function CF.VectorToWorldSpace(a, v) return rotV(a.r, v) end
 function CF.Lerp(a, b, t) -- turns on the shortest way (axis + angle), like Roblox

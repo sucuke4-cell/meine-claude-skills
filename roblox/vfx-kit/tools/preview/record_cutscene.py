@@ -13,6 +13,7 @@ kit.setQuality(Q)
 local function n(x) local s = string.format("%.3f", x) return (s:gsub("%.?0+$", "")) end
 local function rgb(c) return n(c.R) .. "," .. n(c.G) .. "," .. n(c.B) end
 local function mat(c) local r = c.r return table.concat({ n(c.p.X), n(c.p.Y), n(c.p.Z), n(r[1]), n(r[2]), n(r[3]), n(r[4]), n(r[5]), n(r[6]), n(r[7]), n(r[8]), n(r[9]) }, ",") end
+local MT = { Brick = 1, WoodPlanks = 2, Metal = 3, Wood = 4 }
 local SH = { Block = 0, Ball = 1, Cylinder = 2 }
 local character = M.characterR6()
 local job = assert(kit.play(NAME, { character = character, seed = 42 }), "build error").job
@@ -26,7 +27,7 @@ for _, t in TIMES do
 	local parts, cards = {}, {}
 	local function dump(o, kind) if (rawget(o, "Transparency") or 0) > 0.985 or math.abs(o.CFrame.p.Y) > 30000 then return end
 		local s, c = o.Size, rawget(o, "Color") or M.Color3.new(.64, .64, .65)
-		table.insert(parts, "[" .. (kind or SH[rawget(o, "Shape") and o.Shape.Name or "Block"]) .. "," .. mat(o.CFrame) .. "," .. n(s.X) .. "," .. n(s.Y) .. "," .. n(s.Z) .. "," .. rgb(c) .. "," .. n(o.Transparency or 0) .. "," .. (if o.Material and o.Material.Name == "Neon" then 1 else 0) .. "]") end
+		table.insert(parts, "[" .. (kind or SH[rawget(o, "Shape") and o.Shape.Name or "Block"]) .. "," .. mat(o.CFrame) .. "," .. n(s.X) .. "," .. n(s.Y) .. "," .. n(s.Z) .. "," .. rgb(c) .. "," .. n(o.Transparency or 0) .. "," .. (if o.Material and o.Material.Name == "Neon" then 1 else 0) .. "," .. (o.Material and MT[o.Material.Name] or 0) .. "]") end
 	local light = ""
 	for _, o in job.model:GetDescendants() do
 		if o.ClassName == "PointLight" and o.Color then light = mat(o.Parent.CFrame) .. "," .. rgb(o.Color) .. "," .. n(o.Brightness) .. "," .. n(o.Range)
@@ -34,11 +35,16 @@ for _, t in TIMES do
 	end
 	for _, s in sw.sprites do if s.gui.Enabled then local p = s.holder.CFrame.p
 		table.insert(cards, "[" .. n(p.X) .. "," .. n(p.Y) .. "," .. n(p.Z) .. "," .. n(s.gui.Size[1]) .. "," .. rgb(s.image.ImageColor3) .. "," .. n(s.image.ImageTransparency) .. "," .. n(s.gui.StudsOffset.Z) .. "," .. n(s.gui.Brightness) .. ',"' .. s.name .. '"]') end end
+	local flats = {}
+	for _, f in sw.flats do if f.beam.Enabled then
+		table.insert(flats, "[" .. mat(f.holder.CFrame) .. "," .. n(f.beam.Width0) .. "," .. rgb(f.beam.Color[1]) .. "," .. n(f.beam.Transparency[1]) .. "," .. n(f.beam.Brightness) .. ',"' .. f.name .. '"]') end end
 	local a = cut.state local m = a.mood
 	print("F [" .. n(t) .. ",[" .. table.concat(parts, ",") .. "],[" .. table.concat(cards, ",") .. "],[" .. light .. "],[" .. table.concat({ mat(cut.camera.CFrame), n(a.fov), rgb(a.coverColor), n(a.cover), n(a.bars) }, ",") .. "],["
-		.. (if m.void then "1," .. rgb(m.void) else "0,0,0,0") .. "," .. rgb(m.ambient) .. "," .. n(m.brightness) .. "," .. rgb(m.fog or M.Color3.new(0, 0, 0)) .. "," .. n(m.fogEnd or 0) .. ',"' .. a.tag .. '"]]')
+		.. (if m.void then "1," .. rgb(m.void) else "0,0,0,0") .. "," .. rgb(m.ambient) .. "," .. n(m.brightness) .. "," .. rgb(m.fog or M.Color3.new(0, 0, 0)) .. "," .. n(m.fogEnd or 0) .. ',"' .. a.tag .. '"],[' .. table.concat(flats, ",") .. "]]")
 end
-print("I " .. most .. " parts at most, " .. sw.dropped .. " dropped")
+local all = 0
+for _, o in job.model:GetDescendants() do if o.ClassName == "Part" then all += 1 end end
+print("I " .. most .. " swarm parts at most, " .. all .. " parts in all (with those that wait), " .. sw.dropped .. " dropped")
 '''
 def scene(times, path):
     lua = head.replace("local MOCK_SRC", "local print = print\nlocal MOCK_SRC", 1) + f'\nlocal NAME, Q, TIMES = "{name}", {os.environ.get("Q", "3")}, {{{",".join(f"{t:.4f}" for t in times)}}}\n' + LUA

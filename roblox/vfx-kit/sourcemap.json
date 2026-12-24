@@ -153,6 +153,13 @@
        ]
       },
       {
+       "name": "StarPull",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/Effects/StarPull.luau"
+       ]
+      },
+      {
        "name": "StormAura",
        "className": "ModuleScript",
        "filePaths": [

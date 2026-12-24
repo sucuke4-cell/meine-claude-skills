@@ -12,6 +12,7 @@ local Swarm = {}
 Swarm.__index = Swarm
 
 type Slot = { part: Part, size: Vector3, color: Color3, tr: number, solid: boolean, shape: Enum.PartType }
+type Flat = { holder: Part, front: Attachment, back: Attachment, beam: Beam, name: string }
 type Sprite = { holder: Part, gui: BillboardGui, image: ImageLabel, name: string }
 export type Swarm = typeof(setmetatable({} :: {
 	parent: Instance,
@@ -23,6 +24,8 @@ export type Swarm = typeof(setmetatable({} :: {
 	last: number,
 	sprites: { Sprite },
 	spritesUsed: number,
+	flats: { Flat },
+	flatsUsed: number,
 	dropped: number, -- how many bars did not fit (0 = limit is big enough)
 }, Swarm))
 
@@ -31,7 +34,7 @@ local BLOCK = Enum.PartType.Block
 
 function Swarm.new(parent: Instance, limit: number): Swarm
 	return setmetatable({
-		parent = parent, limit = limit, slots = {}, parts = {}, frames = {}, used = 0, last = 0, sprites = {}, spritesUsed = 0, dropped = 0,
+		parent = parent, limit = limit, slots = {}, parts = {}, frames = {}, used = 0, last = 0, sprites = {}, spritesUsed = 0, flats = {}, flatsUsed = 0, dropped = 0,
 	}, Swarm)
 end
 
@@ -160,6 +163,43 @@ function Swarm.glow(self: Swarm, at: Vector3, size: number, color: Color3, tr: n
 	s.holder.CFrame = CFrame.new(at)
 end
 
+-- Glowing picture with a fixed direction (tilted disc, halo of a hole): it lies in the XY plane of cf, its top points to +Y, +Z is its front.
+-- One wide Beam, seen from both sides, not lit by the scene. Turn it with cf * CFrame.Angles(0, 0, a).
+function Swarm.flat(self: Swarm, cf: CFrame, size: number, color: Color3, tr: number, textureName: string, bright: number?)
+	if tr >= 0.98 or size <= 0.01 then
+		return
+	end
+	self.flatsUsed += 1
+	local f = self.flats[self.flatsUsed]
+	if not f then
+		local holder = Instance.new("Part")
+		holder.Anchored, holder.CanCollide, holder.CanQuery, holder.CanTouch, holder.CastShadow = true, false, false, false, false
+		holder.Size, holder.Transparency = Vector3.one * 0.1, 1
+		local front, back = Instance.new("Attachment"), Instance.new("Attachment")
+		local beam = Instance.new("Beam")
+		beam.Attachment0, beam.Attachment1 = front, back
+		beam.FaceCamera, beam.Segments, beam.LightEmission, beam.LightInfluence = false, 1, 1, 0
+		beam.TextureMode, beam.TextureLength, beam.TextureSpeed = Enum.TextureMode.Stretch, 1, 0
+		front.Parent, back.Parent, beam.Parent = holder, holder, holder
+		holder.Parent = self.parent
+		f = { holder = holder, front = front, back = back, beam = beam, name = "" }
+		self.flats[self.flatsUsed] = f
+	end
+	if f.name ~= textureName then
+		f.name = textureName
+		f.beam.Texture = Textures.get(textureName)
+	end
+	-- the beam runs from the top edge to the bottom edge, its width lies along X
+	f.front.CFrame = CFrame.fromMatrix(Vector3.new(0, size / 2, 0), -Vector3.yAxis, Vector3.xAxis, Vector3.zAxis)
+	f.back.CFrame = CFrame.fromMatrix(Vector3.new(0, -size / 2, 0), -Vector3.yAxis, Vector3.xAxis, Vector3.zAxis)
+	f.beam.Width0, f.beam.Width1 = size, size
+	f.beam.Color = ColorSequence.new(color)
+	f.beam.Transparency = NumberSequence.new(math.clamp(tr, 0, 1))
+	f.beam.Brightness = bright or 1
+	f.beam.Enabled = true
+	f.holder.CFrame = cf
+end
+
 -- End of the frame: move everything at once, park what was not used.
 function Swarm.flush(self: Swarm)
 	for i = self.used + 1, self.last do
@@ -171,7 +211,10 @@ function Swarm.flush(self: Swarm)
 	for i = self.spritesUsed + 1, #self.sprites do
 		self.sprites[i].gui.Enabled = false
 	end
-	self.last, self.used, self.spritesUsed = self.used, 0, 0
+	for i = self.flatsUsed + 1, #self.flats do
+		self.flats[i].beam.Enabled = false
+	end
+	self.last, self.used, self.spritesUsed, self.flatsUsed = self.used, 0, 0, 0
 end
 
 return Swarm

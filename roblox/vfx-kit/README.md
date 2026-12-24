@@ -23,7 +23,7 @@ server-validated replication.
 | `tools/preview/anim_json.py`, `anim_figure.py` | solve, check and film a character animation without Blender (needs a copy of the make-anim pack and `pip install mathutils`) |
 | `tools/ForgeAudit.luau` | read-only scan of a Studio place for VFX Forge leftovers |
 | `src/VfxKit/Char.luau`, `Lightning.luau` | character helpers (root, hand, feet, speed, hit-stop), pooled lightning bolts |
-| `src/Effects/*.luau` | demos: BrainrotAura, CosmicAura, SwordCombo, FrostSpecial, Transformation, StormAura, IceSlam, LastMinute (37 s film) |
+| `src/Effects/*.luau` | demos: BrainrotAura, CosmicAura, SwordCombo, FrostSpecial, Transformation, StormAura, IceSlam, LastMinute (37 s film), StarPull (9.6 s, draft: pictures shown, waits for OK) |
 | `src/VfxKit/Anims.luau`, `src/VfxAnims/` | R15 character animations that start their effect on the right frame (`VfxKit.perform(name, ctx)`), demo sword |
 | `anims/` + `tools/pack_anims.js` | animation sources for the make-anim kit by fwjelaa (CC BY 4.0) and the packer (max 2 deg error) |
 | `demos/VfxShowcase.client.luau` | test panel (buttons per effect, quality, stop all) |

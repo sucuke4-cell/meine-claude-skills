@@ -205,15 +205,15 @@ do
 	if not ok then print_("FAIL sounds: " .. tostring(err)); all = false end
 end
 -- cutscene: stopped in every scene, with an R6 figure: camera, light, figure and screen are given back, the actor's joints fit
-do
+for _, film in { { "LastMinute", { 0.1, 5, 9, 12, 13, 15, 17, 18, 19, 23, 26, 27, 29, 33 } }, { "StarPull", { 0.1, 1.5, 2.2, 3, 3.9, 4.3, 5, 5.8, 6.5, 7.1, 7.4, 8, 9.2 } } } do
 	local ok, err = pcall(function()
 		local before, lighting, cam = M.live, M.game:GetService("Lighting"), M.workspace.CurrentCamera
 		cam.CameraType = "mine"; lighting.Ambient = "ours"
 		local most = 0
-		for _, stopAt in { 0.1, 5, 9, 12, 13, 15, 17, 18, 19, 23, 26, 27, 29, 33 } do
+		for _, stopAt in film[2] do
 			local character, root = M.characterR6()
 			local cf0 = cam.CFrame
-			local h = assert(kit.play("LastMinute", { character = character, seed = 1 }), "build error")
+			local h = assert(kit.play(film[1], { character = character, seed = 1 }), "build error")
 			M.step(1 / 60)
 			local actor = h.job.data.actor
 			actor:pose(root.CFrame, {})
@@ -234,9 +234,9 @@ do
 		end
 		assert(M.live == before, "leaked " .. M.live - before)
 		cam.CameraType = nil; lighting.Ambient = nil
-		print_("PASS cutscene LastMinute stopped 14 times, at most " .. most .. " swarm parts")
+		print_("PASS cutscene " .. film[1] .. " stopped " .. #film[2] .. " times, at most " .. most .. " swarm parts")
 	end)
-	if not ok then print_("FAIL cutscene: " .. tostring(err)); all = false end
+	if not ok then print_("FAIL cutscene " .. film[1] .. ": " .. tostring(err)); all = false end
 end
 print_(all and "SMOKE TEST: ALL PASS" or "SMOKE TEST: FAILURES")
 ''')
