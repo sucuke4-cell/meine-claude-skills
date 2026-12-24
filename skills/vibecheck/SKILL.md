@@ -11,6 +11,9 @@ A feel word is not a spec. "Modern" can mean a soft phone-app tap, a punchy shoo
 
 - Order for finding sounds: the user's own sound collection in the private vault, then earshot and free sounds with a clear licence. ElevenLabs or anything else that costs money or credits only after the user's yes.
 - Sounds from the private vault are never copied into a public repository or shared.
+- First read in the code which sound file each moment really plays. The same id under two names, one sound for "blocked" and "hit", and silent moments are the biggest finds.
+- Before a library recording goes to Roblox: get it from the official source under your own licence, keep the asset private.
+- Put audio players (`![[file.ogg]]`) into the Obsidian note, so the user can listen before saying yes.
 - Show the sound brief in simple German and wait for the OK before any sound goes into the game. Uploading sounds to Roblox needs a yes too.
 - Mixing and volume: `sound-design`. Sounds for fights: `wordless-action-film`.
 
