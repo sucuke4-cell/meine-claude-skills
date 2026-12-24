@@ -46,6 +46,10 @@ Combat timing, own meshes, screen shake, character moves: skill `roblox-vfx` (Vf
 - Fire must cool down: yellow, orange, dark red, grey smoke. Smoke that keeps glowing looks like cotton. Lava is mostly dark crust with bright gaps.
 - Huge things move slowly, seen from below, with haze and tiny sharp details.
 - A dragon or snake: only the head follows a path, the body follows the head. Fly in from far away, pass close with the face visible, coil about 2.5 times, dive in. The trail starts behind the neck.
+- Practised in `roblox/vfx-kit/tools/cine/scenes/rain_stop.js` (rain stops, ball of water, hit). What it taught: rain needs long thin lines (`band_core` ribbon, `glow_soft` with stretch), sparkle pictures look
+  like snow. A water crown needs soft waves, sharp steps look like ice. A sheet alone looks like glass, put the water flipbook inside. Trails that pass close to the camera must get thin.
+  A white flash over a dark picture turns grey: keep it at .15 to .5 and under 3 frames.
+- Mix: every sound of the hit is moved so that its measured loudest point sits on the hit, the riser is cut hard, then 0.2 s of real silence. Print the loudness of each part (rain, gather, silence, hit).
 - The sound of a hit has crack, body, low end and tail. Put the LOUDEST point of the recording on the frame, not the start of the file.
 
 ## 4. DIRECT a cinematic move, or rebuild one from a video
