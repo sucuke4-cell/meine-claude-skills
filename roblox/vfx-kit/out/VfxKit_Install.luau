@@ -156,7 +156,7 @@ Anims.ids = { -- owned by the user's account: they only play in experiences of t
 	Transformation = "rbxassetid://128381160879533",
 } :: { [string]: string }
 
-local SWORD = { SwordCombo = true } -- these animations swing a sword
+local PROP = { SwordCombo = "sword", IceSlam = "umbrella" } :: { [string]: string } -- what the hand holds in these animations
 local PARENT = {
 	LowerTorso = "HumanoidRootPart", UpperTorso = "LowerTorso", Head = "UpperTorso",
 	RightUpperArm = "UpperTorso", RightLowerArm = "RightUpperArm", RightHand = "RightLowerArm",
@@ -260,16 +260,19 @@ function Anims.preload()
 	end)
 end
 
--- Simple one-handed sword in the right hand (this client only). Blade along the hand's -Z, like the animations expect.
-function Anims.sword(character: Model): Model?
-	local hand = character:FindFirstChild("RightHand")
-	if not hand or not hand:IsA("BasePart") then
+type Piece = (class: string, size: Vector3, at: CFrame, color: Color3, material: Enum.Material) -> BasePart
+
+-- Model held in the right hand (this client only). Its +Y points along the hand's -Z, like the animations expect.
+local function held(character: Model, name: string, build: (piece: Piece) -> ()): Model?
+	local found = character:FindFirstChild("RightHand")
+	if not found or not found:IsA("BasePart") then
 		return nil
 	end
-	local sword = Instance.new("Model")
-	sword.Name = "VfxSword"
+	local hand: BasePart = found
+	local model = Instance.new("Model")
+	model.Name = name
 	local grip = CFrame.new(0, -0.15, 0) * CFrame.Angles(math.rad(-90), 0, 0)
-	local function piece(class: string, size: Vector3, at: CFrame, color: Color3, material: Enum.Material)
+	build(function(class: string, size: Vector3, at: CFrame, color: Color3, material: Enum.Material): BasePart
 		local p = Instance.new(class) :: BasePart
 		p.Size = size
 		p.Color = color
@@ -283,16 +286,53 @@ function Anims.sword(character: Model): Model?
 		weld.Part0 = hand
 		weld.Part1 = p
 		weld.Parent = p
-		p.Parent = sword
+		p.Parent = model
+		return p
+	end)
+	model.Parent = character
+	return model
+end
+
+-- Closed umbrella: grip in the hand, tip 3.1 studs away (the attachment "Tip" is where IceSlam gathers the frozen drops).
+function Anims.umbrella(character: Model, color: Color3?): Model?
+	return held(character, "VfxUmbrella", function(piece: Piece)
+		local cloth, white, dark = color or Color3.fromRGB(232, 48, 58), Color3.fromRGB(240, 243, 250), Color3.fromRGB(74, 46, 32)
+		local plastic = Enum.Material.SmoothPlastic
+		piece("Part", Vector3.new(0.12, 3.1, 0.12), CFrame.new(0, 1.35, 0), white, Enum.Material.Metal) -- shaft
+		piece("Part", Vector3.new(0.24, 0.85, 0.24), CFrame.new(0, -0.05, 0), dark, plastic) -- handle
+		piece("Part", Vector3.new(0.24, 0.2, 0.45), CFrame.new(0, -0.5, 0.12), dark, plastic) -- hook
+		piece("Part", Vector3.new(0.6, 0.75, 0.6), CFrame.new(0, 1, 0), cloth, plastic) -- folded cloth, thinner towards the tip
+		piece("Part", Vector3.new(0.68, 0.16, 0.68), CFrame.new(0, 1.05, 0), white, plastic) -- strap
+		piece("Part", Vector3.new(0.46, 0.7, 0.46), CFrame.new(0, 1.7, 0), cloth, plastic)
+		piece("Part", Vector3.new(0.3, 0.6, 0.3), CFrame.new(0, 2.33, 0), cloth, plastic)
+		local ferrule = piece("Part", Vector3.new(0.14, 0.46, 0.14), CFrame.new(0, 2.87, 0), white, Enum.Material.Metal)
+		local tip = Instance.new("Attachment")
+		tip.Name = "Tip"
+		tip.CFrame = CFrame.new(0, 0.23, 0)
+		tip.Parent = ferrule
+	end)
+end
+
+-- Simple one-handed sword.
+function Anims.sword(character: Model): Model?
+	return held(character, "VfxSword", function(piece: Piece)
+		local steel, dark, teal = Color3.fromRGB(205, 215, 225), Color3.fromRGB(40, 44, 60), Color3.fromRGB(47, 214, 200)
+		piece("Part", Vector3.new(0.18, 0.8, 0.18), CFrame.new(0, 0, 0), dark, Enum.Material.SmoothPlastic) -- grip
+		piece("Part", Vector3.new(0.24, 0.16, 0.95), CFrame.new(0, 0.45, 0), dark, Enum.Material.Metal) -- guard
+		piece("Part", Vector3.new(0.1, 2.5, 0.36), CFrame.new(0, 1.75, 0), steel, Enum.Material.Metal) -- blade
+		piece("Part", Vector3.new(0.12, 2.4, 0.08), CFrame.new(0, 1.7, 0), teal, Enum.Material.Neon) -- glowing line
+		piece("WedgePart", Vector3.new(0.1, 0.45, 0.36), CFrame.new(0, 3.22, 0), steel, Enum.Material.Metal) -- tip
+	end)
+end
+
+-- The prop of an animation. A character that already holds something with a "Tip" (its own umbrella) keeps that one.
+function Anims.prop(name: string, character: Model): Model?
+	if PROP[name] == "sword" then
+		return Anims.sword(character)
+	elseif PROP[name] == "umbrella" and not character:FindFirstChild("Tip", true) then
+		return Anims.umbrella(character)
 	end
-	local steel, dark, teal = Color3.fromRGB(205, 215, 225), Color3.fromRGB(40, 44, 60), Color3.fromRGB(47, 214, 200)
-	piece("Part", Vector3.new(0.18, 0.8, 0.18), CFrame.new(0, 0, 0), dark, Enum.Material.SmoothPlastic) -- grip
-	piece("Part", Vector3.new(0.24, 0.16, 0.95), CFrame.new(0, 0.45, 0), dark, Enum.Material.Metal) -- guard
-	piece("Part", Vector3.new(0.1, 2.5, 0.36), CFrame.new(0, 1.75, 0), steel, Enum.Material.Metal) -- blade
-	piece("Part", Vector3.new(0.12, 2.4, 0.08), CFrame.new(0, 1.7, 0), teal, Enum.Material.Neon) -- glowing line
-	piece("WedgePart", Vector3.new(0.1, 0.45, 0.36), CFrame.new(0, 3.22, 0), steel, Enum.Material.Metal) -- tip
-	sword.Parent = character
-	return sword
+	return nil
 end
 
 -- Play the animation for `name`; onVfx runs on its effect frame. Without a usable animation (other rig, not published)
@@ -315,10 +355,10 @@ function Anims.play(name: string, character: Model?, onVfx: () -> ()): Animation
 	track.Priority = Enum.AnimationPriority.Action
 	track.Looped = false
 	running[character] = track
-	local sword: Model? = nil
+	local prop: Model? = nil
 	track.Stopped:Once(function()
-		if sword then
-			sword:Destroy()
+		if prop then
+			prop:Destroy()
 		end
 		if running[character] == track then
 			running[character] = nil
@@ -333,7 +373,7 @@ function Anims.play(name: string, character: Model?, onVfx: () -> ()): Animation
 			track:GetMarkerReachedSignal("Vfx"):Once(onVfx)
 		end
 		if loaded then
-			sword = if SWORD[name] then Anims.sword(character) else nil
+			prop = Anims.prop(name, character)
 			track:Play(0.08)
 		else -- the clip did not arrive in time: show the effect without it
 			running[character] = nil
@@ -1856,7 +1896,7 @@ put(fx, "IceSlam", "ModuleScript", [[
 --   1.95-2.30 BREAK    each crystal blinks white, then falls into a stump and shards that fly, land and stay
 --   3.40-4.40 FADE     everything sinks and shrinks away
 -- One soft flash only (no strobing). Uses uploaded textures only; frost_floor is added as soon as it has an id.
--- Umbrella tip: an Attachment called "Tip" inside the held Tool; without it the right hand is used.
+-- Umbrella tip: an Attachment called "Tip" anywhere in the character (Tool or model in the hand); without it the right hand is used.
 -- The server decides damage; this only draws.
 local Workspace = game:GetService("Workspace")
 local VfxKit = require(script.Parent.Parent.VfxKit)
@@ -1994,8 +2034,7 @@ local function build(job: Job, ctx: Ctx)
 	local high = Quality.allows(2)
 
 	-- the umbrella tip, or the hand, or a point in the air
-	local tool = character and character:FindFirstChildOfClass("Tool")
-	local tipPoint = tool and tool:FindFirstChild("Tip", true)
+	local tipPoint = character and character:FindFirstChild("Tip", true)
 	local hand = Char.rightHand(character)
 	local function tip(): Vector3
 		if tipPoint and tipPoint:IsA("Attachment") then
@@ -2183,16 +2222,23 @@ local function build(job: Job, ctx: Ctx)
 			end)
 		end
 	end)
-	local star = Build.emitter(Build.anchor(job.model, centre * CFrame.new(0, 1.5 * s, 0)), {
+	local spot = Build.anchor(job.model, centre * CFrame.new(0, 1.5 * s, 0))
+	local star = Build.emitter(spot, {
 		TextureName = "glint_star4",
 		Color = Build.cs(PALE),
 		Size = Build.ns({ 0, 3 * s }, { 0.4, 6 * s }, { 1, 2 * s }),
 		Transparency = Build.ns({ 0, 0 }, { 0.5, 0.1 }, { 1, 1 }),
 		Lifetime = NumberRange.new(0.16),
 		Speed = NumberRange.new(0),
-		ZOffset = 4,
+		ZOffset = 1,
 	})
 	Runner.at(job, HIT, function()
+		-- the star flashes where the tip meets the ground, so it does not cover the character
+		local at = tip()
+		local flat = Vector3.new(at.X, feet.Position.Y + 0.8 * s, at.Z)
+		if (flat - feet.Position).Magnitude < 7 * s then
+			spot.CFrame = CFrame.new(flat)
+		end
 		star:Emit(1)
 	end)
 	Motion.animate(job, HIT, 0.5, Motion.outCubic, function(k: number)
@@ -2684,6 +2730,31 @@ return {
 		LeftUpperLeg = "0 58 8 -29,2 62 6 -32,5 71 -1 -41,7 72 -2 -42,11 78 -17 -52,28 75 -31 -59,29 79 -27 -54,30 82 -15 -41,31 73 -3 -21,32 55 0 -11,33 20 -2 -5,36 17 -5 -3,55 19 -3 -4,57 34 -2 -5,60 49 0 -9,63 58 0 -13,65 61 0 -14,70 61 0 -16,79 58 6 -26,84 58 8 -29",
 		LeftLowerLeg = "0 -60 0 0,1 -61 0 0,5 -82 0 0,7 -85 0 0,11 -102 0 0,28 -112 0 0,29 -110 0 0,30 -102 0 0,31 -84 0 0,32 -58 0 0,33 -2 0 0,37 -2 0 0,55 -2 0 0,57 -28 0 0,59 -44 0 0,62 -60 0 0,65 -68 0 0,84 -60 0 0",
 		LeftFoot = "0 8 -14 9,7 17 -14 14,11 21 -13 21,28 22 -12 29,29 22 -13 25,30 22 -13 17,31 17 -14 9,32 6 -14 6,33 -19 -14 5,55 -19 -14 5,57 -7 -14 5,59 0 -14 6,64 10 -14 7,84 8 -14 9",
+	},
+}
+]])
+put(an, "IceSlam", "ModuleScript", [[
+-- IceSlam animation (R15), packed by tools/pack_anims.js from anims/VFX_IceSlam.py. Made with the make-anim kit by fwjelaa.
+-- Per joint: "frame x y z" keys (degrees, CFrame.Angles order), LowerTorso also px py pz in 1/100 stud. Do not edit by hand.
+return {
+	length = 138, -- frames at 60 fps
+	vfx = 0, -- frame on which the effect starts
+	tracks = {
+		LowerTorso = "0 0 0 0 0 -8 0,1 -1 0 0 0 -12 1,2 -3 -1 0 0 -22 5,5 -11 -5 0 0 -66 21,6 -13 -6 0 0 -76 25,7 -14 -6 0 0 -80 26,8 -13 -6 0 0 -71 23,11 -1 -4 0 0 3 -7,12 0 -4 0 0 12 -10,15 2 -8 0 0 162 -6,17 2 -10 0 0 255 -4,19 3 -13 0 0 336 -1,21 4 -14 0 0 405 0,23 7 -16 0 0 457 0,24 9 -18 0 0 476 0,26 12 -20 0 0 497 0,27 12 -20 0 0 500 0,33 15 -24 0 0 500 0,34 15 -24 0 0 494 0,35 14 -23 0 0 475 0,36 12 -21 0 0 441 0,37 7 -17 0 0 394 0,38 2 -11 0 0 333 0,39 -6 -4 0 0 258 0,40 -7 -3 0 0 146 -8,41 -7 -1 0 0 22 -17,42 -8 0 0 0 -114 -25,44 -10 0 0 0 -127 -27,48 -10 0 0 0 -130 -28,59 -8 0 0 0 -124 -26,97 -7 0 0 0 -119 -27,102 -8 0 0 0 -94 -40,106 -7 0 0 0 -84 -42,110 -4 -3 0 0 -49 -42,112 -3 -4 0 0 -38 -42,120 0 -4 0 0 -17 -30,123 0 -3 0 0 -16 -27,128 0 0 0 0 -14 -9,138 0 0 0 0 -8 0",
+		UpperTorso = "0 -2 0 0,7 -20 -4 0,8 -18 -4 0,11 0 -2 0,12 2 -2 0,21 6 -8 0,26 13 -12 0,34 17 -14 0,35 16 -13 0,37 8 -9 0,39 -8 0 0,42 -18 0 0,45 -22 0 0,59 -18 0 0,105 -15 0 0,111 -7 -4 0,121 2 -6 0,128 -1 0 0,138 -2 0 0",
+		Head = "0 2 0 0,2 6 2 0,5 20 6 0,7 24 8 0,12 12 4 0,21 3 18 0,26 -21 28 0,34 -28 34 0,35 -27 33 0,37 -21 24 0,39 -8 6 0,42 2 0 0,48 0 0 0,59 8 0 0,96 15 0 0,105 14 0 0,112 8 8 0,120 4 8 0,128 3 2 0,138 2 0 0",
+		RightUpperArm = "0 -2 39 9,2 -4 37 11,3 -14 35 15,5 -28 34 18,6 -36 25 22,7 -40 18 22,8 -40 18 23,9 -37 9 20,10 -14 14 19,11 8 30 20,12 15 35 18,13 8 33 26,14 10 33 31,15 15 35 34,17 39 45 35,18 63 53 24,19 103 58 -4,20 114 52 -10,22 117 52 -12,27 110 57 -16,31 109 50 -16,33 109 53 -21,35 109 57 -23,37 111 69 -18,38 65 64 30,39 63 57 43,40 56 54 30,41 54 56 12,42 61 59 -8,44 61 58 -12,48 61 58 -14,59 59 59 -8,96 60 60 -8,100 54 60 -7,103 42 57 -3,106 38 55 -2,111 22 43 6,114 20 41 7,117 12 38 15,118 16 42 13,119 17 43 12,123 10 41 15,126 2 38 13,128 -1 37 12,138 -2 39 9",
+		RightLowerArm = "0 4 0 0,2 4 0 0,3 9 0 0,4 4 0 0,5 4 0 0,6 22 0 0,7 35 0 0,8 38 0 0,9 67 0 0,10 74 0 0,11 46 0 0,12 34 0 0,13 58 0 0,14 69 0 0,15 73 0 0,16 70 0 0,17 60 0 0,18 38 0 0,19 4 0 0,37 4 0 0,38 43 0 0,39 60 0 0,40 84 0 0,41 91 0 0,42 82 0 0,43 92 0 0,44 98 0 0,47 102 0 0,59 85 0 0,89 76 0 0,99 77 0 0,104 90 0 0,106 86 0 0,109 75 0 0,112 60 0 0,115 55 0 0,116 49 0 0,117 38 0 0,118 16 0 0,119 4 0 0,138 4 0 0",
+		RightHand = "0 -38 -37 -25,2 -31 -37 -20,3 -20 -38 -13,4 -1 -41 -1,5 11 -40 7,7 -1 -30 -1,8 -2 -30 -1,9 -27 -20 -10,10 -52 -18 -21,11 -47 -27 -25,12 -41 -29 -23,13 -53 -29 -33,14 -61 -30 -43,16 -71 -33 -58,17 -72 -35 -60,18 -66 -36 -52,19 -53 -37 -39,20 -53 -36 -39,22 -51 -40 -38,25 -26 -58 -23,26 -18 -62 -16,31 -3 -62 -2,33 20 -66 19,35 24 -68 22,36 11 -72 10,37 -23 -72 -22,38 -69 -58 -65,39 -102 -35 -110,40 -129 -25 -152,41 -150 -22 -168,42 -161 -16 -175,44 -172 -26 -176,47 -175 -29 -177,59 -162 -20 -174,87 -155 -17 -172,97 -155 -16 -172,104 -162 -22 -173,106 -157 -22 -171,111 -128 -13 -164,113 -122 -12 -162,114 -120 -13 -159,115 -115 -15 -151,116 -106 -19 -132,117 -94 -24 -100,118 -78 -31 -68,119 -70 -38 -59,121 -68 -44 -60,122 -67 -44 -58,127 -47 -37 -33,138 -38 -37 -25",
+		RightUpperLeg = "0 20 -20 8,1 26 -20 10,2 38 -17 12,5 80 -11 14,6 89 -10 14,7 93 -10 15,8 88 -10 14,9 75 -11 14,11 43 -14 11,12 36 -15 10,16 42 -8 10,22 38 2 9,24 34 8 12,26 26 13 18,29 22 15 21,34 11 20 31,36 14 14 28,38 18 -1 25,39 19 -13 24,40 15 -15 34,42 7 -26 64,44 8 -28 74,47 9 -28 76,59 7 -27 72,97 6 -26 68,105 14 -16 56,109 32 -11 27,111 33 -13 19,121 20 -17 12,128 26 -21 13,138 23 -22 10",
+		RightLowerLeg = "0 -35 0 0,1 -42 0 0,4 -89 0 0,5 -100 0 0,6 -107 0 0,7 -110 0 0,8 -106 0 0,9 -95 0 0,11 -57 0 0,12 -46 0 0,14 -65 0 0,16 -80 0 0,19 -96 0 0,21 -102 0 0,25 -130 0 0,27 -135 0 0,34 -136 0 0,36 -130 0 0,37 -122 0 0,38 -109 0 0,39 -91 0 0,40 -96 0 0,41 -97 0 0,42 -93 0 0,96 -93 0 0,98 -96 0 0,103 -111 0 0,107 -112 0 0,109 -101 0 0,112 -73 0 0,115 -68 0 0,120 -48 0 0,130 -46 0 0,138 -34 0 0",
+		RightFoot = "0 16 14 -1,4 32 14 2,7 31 14 5,8 27 14 6,9 14 13 7,11 -26 10 10,12 -35 9 11,20 8 13 8,22 12 13 7,26 35 23 3,34 45 33 -1,37 43 28 -3,39 41 24 -8,40 53 31 -17,41 65 40 -31,42 80 48 -52,45 95 49 -69,59 90 49 -63,96 86 49 -58,98 88 46 -58,102 95 35 -53,104 96 32 -51,105 94 31 -48,106 89 28 -41,108 74 20 -23,110 58 15 -12,112 47 14 -9,115 44 14 -8,120 30 14 -5,138 14 14 -1",
+		LeftUpperArm = "0 -10 -40 -10,2 -13 -35 -11,4 -38 -13 -14,5 -42 -8 -11,7 -35 -10 -8,8 -46 6 -6,9 -45 22 4,10 -26 16 -1,11 -8 -1 -15,12 -1 -10 -19,14 -3 -4 -22,16 1 0 -27,20 19 0 -44,22 14 -3 -43,23 10 -7 -42,25 6 -17 -39,26 7 -21 -37,29 9 -26 -35,31 14 -32 -32,34 12 -30 -31,35 14 -32 -31,36 14 -32 -33,37 13 -27 -35,38 20 -29 -31,39 37 -37 -19,40 49 -50 26,41 55 -58 35,42 69 -61 15,44 68 -60 18,47 69 -60 20,59 67 -61 15,96 68 -62 16,100 63 -62 15,104 63 -63 22,105 59 -62 20,106 48 -60 16,107 33 -55 13,108 15 -47 13,109 -2 -35 12,110 -17 -19 8,111 -24 -5 0,112 -25 2 -7,113 -24 4 -9,115 -26 1 -11,117 -28 -9 -15,118 -26 -15 -16,120 -15 -27 -11,123 -15 -29 -11,128 -11 -39 -11,138 -10 -40 -10",
+		LeftLowerArm = "0 4 0 0,2 4 0 0,4 39 0 0,5 36 0 0,7 8 0 0,9 85 0 0,10 96 0 0,12 63 0 0,14 81 0 0,16 91 0 0,18 93 0 0,21 86 0 0,23 74 0 0,26 39 0 0,29 26 0 0,30 13 0 0,31 4 0 0,35 4 0 0,36 16 0 0,37 49 0 0,39 97 0 0,40 137 0 0,41 130 0 0,42 78 0 0,43 88 0 0,44 94 0 0,47 98 0 0,59 81 0 0,97 71 0 0,105 81 0 0,106 88 0 0,109 117 0 0,110 116 0 0,112 92 0 0,114 85 0 0,116 70 0 0,118 42 0 0,119 21 0 0,120 4 0 0,138 4 0 0",
+		LeftHand = "0 0 0 0,138 0 0 0",
+		LeftUpperLeg = "0 20 20 -8,1 25 20 -10,2 37 19 -13,5 80 12 -24,6 88 9 -26,7 92 8 -27,8 87 9 -26,9 75 13 -24,11 43 20 -17,12 36 22 -15,17 83 9 -30,20 112 -1 -37,21 110 -1 -37,22 100 0 -36,23 82 4 -36,25 42 20 -34,26 31 25 -32,29 24 28 -31,32 12 32 -32,34 9 33 -32,35 13 31 -33,36 26 26 -34,38 68 12 -30,39 78 15 -22,41 106 7 -24,42 122 5 -26,44 133 2 -27,47 137 2 -28,59 130 3 -27,97 124 4 -26,102 103 5 -22,106 95 7 -22,110 70 14 -21,112 61 17 -20,122 57 15 -21,128 27 19 -11,138 22 20 -8",
+		LeftLowerLeg = "0 -35 0 0,1 -42 0 0,4 -91 0 0,5 -103 0 0,6 -111 0 0,7 -114 0 0,8 -110 0 0,9 -98 0 0,11 -59 0 0,12 -48 0 0,14 -80 0 0,17 -112 0 0,20 -133 0 0,23 -140 0 0,26 -123 0 0,27 -120 0 0,34 -120 0 0,37 -126 0 0,38 -117 0 0,39 -88 0 0,41 -113 0 0,42 -121 0 0,43 -126 0 0,45 -130 0 0,98 -124 0 0,106 -110 0 0,112 -70 0 0,114 -69 0 0,120 -87 0 0,122 -86 0 0,124 -77 0 0,128 -48 0 0,138 -35 0 0",
+		LeftFoot = "0 16 -14 1,4 35 -14 -1,7 38 -14 -3,8 33 -14 -4,9 19 -13 -5,11 -23 -10 -10,12 -32 -10 -10,14 -15 -10 -10,16 -5 -9 -11,18 -1 -9 -13,20 -5 -7 -18,21 -2 -8 -17,22 6 -9 -13,24 30 -14 -5,25 36 -17 -3,34 46 -26 3,36 44 -21 1,37 37 -17 -1,38 25 -13 -5,39 10 -13 -9,41 12 -13 -11,43 6 -14 -16,46 4 -13 -18,96 7 -14 -16,98 10 -14 -14,102 22 -14 -7,104 23 -14 -6,108 22 -14 -5,113 15 -14 -3,120 22 -14 -3,126 24 -14 0,138 14 -14 0",
 	},
 }
 ]])

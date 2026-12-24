@@ -33,6 +33,10 @@ for e in effects:
 parts = ["local MOCK_SRC = " + ls(1, read("tools/smoke/mock.luau")), "local SOURCES = {}"]
 for key, path in mods.items():
     parts.append(f'SOURCES["{key}"] = ' + ls(1, read(path)))
+anims = sorted(f[:-5] for f in os.listdir(os.path.join(ROOT, "src/VfxAnims")) if f.endswith(".luau"))
+for x in anims:
+    parts.append(f'SOURCES["VfxAnims/{x}"] = ' + ls(1, read(f"src/VfxAnims/{x}.luau")))
+parts.append("local ANIMS = {" + ", ".join(f'"{x}"' for x in anims) + "}")
 parts.append("local EFFECTS = {" + ", ".join(f'"{e}"' for e in effects) + "}")
 parts.append(r'''
 local M = loadstring(MOCK_SRC, "mock")()
@@ -94,6 +98,8 @@ end
 nodes["VfxEffects"] = nodes["VfxEffects"] or { __path = "VfxEffects", Parent = rs }
 for _, e in EFFECTS do nodes["VfxEffects/" .. e].Parent = { __path = "VfxEffects", Parent = rs } end
 
+local animFolder = M.Instance.new("Folder", M.game:GetService("ReplicatedStorage")); animFolder.Name = "VfxAnims"
+for _, name in ANIMS do local m = M.Instance.new("ModuleScript", animFolder); m.Name = name; rawset(m, "__path", "VfxAnims/" .. name) end
 local kit = req(node("VfxKit"))
 for _, e in EFFECTS do kit.register(e, req(node("VfxEffects/" .. e))) end
 -- warm-up: the shared Workspace.VfxKit_Live folder is created once and kept on purpose
@@ -141,6 +147,32 @@ for _, e in EFFECTS do
 	local ok, err = pcall(run, e, kind)
 	if not ok then print_("FAIL " .. e .. ": " .. tostring(err)); all = false
 	elseif not err then all = false end
+end
+-- character animations: every packed clip unpacks to all 15 joints, the prop appears once and an own "Tip" is respected
+for _, name in ANIMS do
+	local ok, err = pcall(function()
+		local before = M.live
+		local clip = assert(kit.Anims.build(name), "no clip")
+		local frames, poses, last = 0, {}, 0
+		for _, k in clip:GetChildren() do
+			frames += 1; last = math.max(last, k.Time)
+			for _, p in k:GetDescendants() do if p.ClassName == "Pose" and p.Weight == 1 then poses[p.Name] = true end end
+		end
+		local joints = 0 for _ in poses do joints += 1 end
+		assert(joints == 15, "joints " .. joints)
+		local character = M.character()
+		local prop = kit.Anims.prop(name, character)
+		local tip = character:FindFirstChild("Tip", true)
+		if tip then
+			assert(kit.Anims.prop(name, character) == nil, "a second umbrella")
+			local far = (tip.WorldPosition - character:FindFirstChild("RightHand").CFrame.Position).Magnitude
+			assert(math.abs(far - 3.103) < 0.02, "tip distance " .. far)
+		end
+		clip:Destroy(); character:Destroy()
+		assert(M.live == before, "leaked " .. M.live - before)
+		print_(("PASS anim %-15s %d keyframes, %.2fs, prop %s"):format(name, frames, last, prop and prop.Name or "none"))
+	end)
+	if not ok then print_("FAIL anim " .. name .. ": " .. tostring(err)); all = false end
 end
 print_(all and "SMOKE TEST: ALL PASS" or "SMOKE TEST: FAILURES")
 ''')

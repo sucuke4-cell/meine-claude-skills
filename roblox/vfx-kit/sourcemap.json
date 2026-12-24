@@ -152,6 +152,13 @@
        ]
       },
       {
+       "name": "IceSlam",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/VfxAnims/IceSlam.luau"
+       ]
+      },
+      {
        "name": "SwordCombo",
        "className": "ModuleScript",
        "filePaths": [

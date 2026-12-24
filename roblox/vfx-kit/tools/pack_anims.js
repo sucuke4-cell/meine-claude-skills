@@ -4,7 +4,7 @@
 // Track format: "frame x y z" per key, whole degrees in CFrame.Angles order; LowerTorso adds px py pz in 1/100 stud.
 const fs = require("fs"), path = require("path");
 const SRC = process.argv[2], TOL = 2.0, POS = 0.03;
-const MAP = { VFX_SwordCombo: ["SwordCombo", 12], VFX_FrostUppercut: ["FrostSpecial", 0], VFX_StormAscension: ["Transformation", 0] };
+const MAP = { VFX_SwordCombo: ["SwordCombo", 12], VFX_FrostUppercut: ["FrostSpecial", 0], VFX_StormAscension: ["Transformation", 0], VFX_IceSlam: ["IceSlam", 0] };
 const D = Math.PI / 180;
 const euler = (m) => { // CFrame components -> x, y, z of Rx*Ry*Rz
 	const [, , , r00, r01, r02, , , r12, , , r22] = m;
@@ -21,6 +21,7 @@ const slerp = (a, b, t) => { let d = dot(a, b); if (d < 0) { b = b.map((v) => -v
 	const w = Math.acos(d), s = Math.sin(w); return a.map((v, i) => (Math.sin((1-t)*w)*v + Math.sin(t*w)*b[i]) / s); };
 fs.mkdirSync("src/VfxAnims", { recursive: true });
 for (const [file, [effect, vfx]] of Object.entries(MAP)) {
+	if (!fs.existsSync(path.join(SRC, file + ".json"))) continue; // only repack what was built
 	const a = JSON.parse(fs.readFileSync(path.join(SRC, file + ".json")));
 	const joints = Object.keys(a.parents).filter((j) => j !== "Handle"), lines = [];
 	let keys = 0, worst = 0;

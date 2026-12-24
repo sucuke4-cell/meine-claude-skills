@@ -123,6 +123,8 @@ M.created = 0
 local Inst = {}
 Inst.__index = function(o, k)
 	if k == "Parent" then return rawget(o, "_parent") end
+	if k == "WorldCFrame" then local p = rawget(o, "_parent") return if o.ClassName == "Attachment" and p then p.CFrame * rawget(o, "CFrame") else rawget(o, "CFrame") end
+	if k == "WorldPosition" and o.ClassName == "Attachment" then return o.WorldCFrame.Position end
 	if k == "Position" and rawget(o, "CFrame") then return rawget(o, "CFrame").Position end
 	return Inst[k]
 end
@@ -148,7 +150,14 @@ Inst.__newindex = function(o, k, v)
 	rawset(o, k, v)
 end
 function Inst:IsA(c) return self.ClassName == c or (c == "BasePart" and (self.ClassName == "Part" or self.ClassName == "MeshPart" or self.ClassName == "CornerWedgePart" or self.ClassName == "WedgePart")) or c == "Instance" end
-function Inst:FindFirstChild(n) for _, c in self._children do if c.Name == n then return c end end return nil end
+function Inst:FindFirstChild(n, deep)
+	for _, c in self._children do if c.Name == n then return c end end
+	if deep then for _, c in self._children do local f = c:FindFirstChild(n, true) if f then return f end end end
+	return nil
+end
+function Inst:AddKeyframe(k) k.Parent = self end
+function Inst:AddPose(p) p.Parent = self end
+function Inst:AddSubPose(p) p.Parent = self end
 function Inst:FindFirstChildOfClass(n) for _, c in self._children do if c.ClassName == n then return c end end return nil end
 function Inst:WaitForChild(n) return self:FindFirstChild(n) end
 function Inst:GetChildren() return table.clone(self._children) end
