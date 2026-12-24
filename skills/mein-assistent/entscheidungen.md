@@ -5,6 +5,12 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-24 – Töne: KI ist erlaubt, wenn es gut klingt; ElevenLabs bleibt weg**
+- Nutzer: nichts gegen KI-Töne, solange sie sich gut anhören. ElevenLabs lassen wir weg.
+- Warum: Der Gratis-Plan erlaubt laut den Regeln nur nicht-kommerzielle Nutzung (geprüft am 24.12.2026).
+- Folge: Töne nach Klang aussuchen, nicht nach Herkunft. Lizenz muss Videos und Spiele mit Einnahmen erlauben, z. B. BigSoundBank (CC0).
+- Offen: nein.
+
 **2026-12-24 – Kino-Filme: Qualität und Details wie in der Vorlage, nicht nur Menge**
 - Nutzer: „Die letzte Minute“ war zu wenig gelernt. Er will, dass Qualität, Details und Grafik an das Vorlage-Video herankommen, mit eigener Idee.
 - Folge: neuer Renderer `roblox/vfx-kit/tools/film`, Regeln in `vfx-meister` → `references/film-qualitaet.md`, zweiter Film „The Star That Looked Back“. Vor dem Zeigen immer neben die Vorlage legen und die Prüfliste durchgehen.
