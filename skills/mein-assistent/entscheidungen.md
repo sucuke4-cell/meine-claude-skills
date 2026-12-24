@@ -5,6 +5,11 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-24 – Eis-Schlag (Ice Slam): aufgehoben, nicht ins Spiel**
+- Nutzer: „so behalten und keine solche Fähigkeiten rein bringen ins Game, aber behalte das im Hinterkopf alles“. Der Ton passt.
+- Folge: Effekt, Bewegung und Ton bleiben im VfxKit und im Vault. Nicht einbauen, nicht hochladen, nicht immer wieder anbieten, bis der Nutzer es selbst sagt. Was schon im Spiel ist, bleibt.
+- Offen: nein.
+
 **2026-12-24 – Rain Catcher: alle Welten und Boss-Arenen komplett neu**
 - Nutzer: alle Welten neu bauen, mit den neuen Skills, auf jedes Detail achten. Vorlage sind die Bildtafeln von ChatGPT. Das Glücksrad bleibt.
 - Warum: Qualität und World Building sollten deutlich besser werden.
