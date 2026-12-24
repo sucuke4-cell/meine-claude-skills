@@ -2,6 +2,7 @@
 - Beide öffentlich (MIT). Monster-Regeln auch in `roblox-creatures` 1b.
 - Rainy Town neu ist als Vorschau fertig (Vault „16 Rainy Town neu“). Die leichte Fassung fürs Spiel baut eine andere Sitzung, hier nicht anfassen.
 - Rain-Catcher-Töne: 8 Stück entschieden, Einbau-Werte in der Vault-Notiz „17 Ton-Liste“, noch nicht im Spiel. Für sechs davon fehlen die Originale von Sonniss.
+- Boss-Klänge für alle neun Bosse entschieden, frei für Roblox, Einbau-Hinweise in „17 Ton-Liste“, noch nicht im Spiel.
 - Offen: Film „Don't Drop The Cake“ (zuerst Humor klären und Vorschau-Bilder).
 
 # AKTUELL (2026-12-24, nachts): Fünf neue Skills eingebaut
