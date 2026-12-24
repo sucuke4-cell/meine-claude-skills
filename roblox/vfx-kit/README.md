@@ -9,6 +9,7 @@ server-validated replication.
 | `src/VfxKit/Runner.luau` | jobs, cues (`at`), per-frame updaters (`every`), `onCleanup`, graceful `stop` |
 | `src/VfxKit/Build.luau` | safe part/attachment/emitter/beam/trail/card/light builders, `ns`/`cs` sequence helpers |
 | `src/VfxKit/Motion.luau` | easing, bezier, `animate`, `grow`, `orbit`, `spin` |
+| `src/VfxKit/Sounds.luau` | `at(job, time, name, holder, volume)`, `volume` (0 = off); silent until an id is entered |
 | `src/VfxKit/Screen.luau` | camera shake, colour pulse (always undone) |
 | `src/VfxKit/Quality.luau` | 0..3 level, `count()`, `allows()` |
 | `src/VfxKit/Textures.luau` | texture ids (paste after upload; "" = placeholder) |
