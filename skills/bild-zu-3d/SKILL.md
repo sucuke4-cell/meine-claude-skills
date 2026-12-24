@@ -119,6 +119,16 @@ Render the 8 views in 2–3 parallel Blender runs (`sheet:0,1,2`, `sheet:3,4`, `
 Fix and repeat until all are yes, each round in a new folder. Never report a check that was not done. Compare details with crops of the picture at the same scale. Usual faults: bones too thin, too much yellow in glow,
 upward stone too light, corners poking through the skin from below.
 
+## 4b. Fresh-eyes loop (for big or important models, scenes and maps)
+Ideas taken from the skill "sol-loop", in our own words:
+1. **Before building, write down when it is finished**: 3 to 6 points that can be checked (which features of the picture must be there, triangle limit, fixed camera views).
+2. **Measure first, judge later**: open meshes, wrong-facing sides, floating parts, missing textures and triangle limits must all be zero before anybody looks at beauty.
+3. **Name your own 5 weakest spots** and fix them.
+4. **Then a checker with fresh eyes**: a new read-only agent gets the picture, the list from step 1 and the renders, not your opinion. It answers with fault, place, proof and fix, and writes "not checked" where it could not see. One agent per round, only for big work, because it costs tokens.
+5. **Check every reported fault yourself** from two angles before changing anything. Keep a short list of false alarms and missed faults for the next round.
+6. **Three rounds without progress**: change the method, do not lower the goal.
+7. **Last round from angles nobody has looked at yet.**
+
 ## 5. Deliver
 - `LITE=1 ... -- page name.html`: **always give the user this turnable page** (one file, offline, mouse and finger).
   Photograph it once (headless Edge/Chrome) to be sure it works and matches the Blender colours.

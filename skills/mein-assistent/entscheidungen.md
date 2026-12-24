@@ -577,5 +577,8 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 - Eigene Arenen weit neben der Strecke, damit nichts Bestehendes verändert wird. Ohne Arena gibt es den Boss nicht.
 - Beute = Materialien der Welt, damit die Charms sie nutzen können.
 
+## 2026-12-24 — get-references + vibecheck (flabagizza, MIT)
+- Nutzer: „Beide einbauen“. Öffentlich eingebaut, mit Hausregeln: ChatGPT-Bilder und Kostenpflichtiges nur nach Ja, fremde Bilder nie ins Repo.
+
 ## 2026-12-24 — Rain Catcher: wenig Menschen in den Welten
 - Nutzer: „mach es viel weniger weil sonst wird das zu voll“. Rainy Town: 12 statt 83 Bewohner, der Weg in der Mitte und die Felder bleiben frei. Vorschlag für andere Welten: Fülle durch Häuser und Deko, nicht durch viele Figuren.

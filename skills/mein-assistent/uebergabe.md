@@ -1,3 +1,19 @@
+# AKTUELL (2026-12-24, später): get-references und vibecheck eingebaut
+- Beide öffentlich (MIT). Monster-Regeln auch in `roblox-creatures` 1b.
+- Rainy Town neu ist als Vorschau fertig (Vault „16 Rainy Town neu“). Die leichte Fassung fürs Spiel baut eine andere Sitzung, hier nicht anfassen.
+- Offen: Film „Don't Drop The Cake“ (zuerst Humor klären und Vorschau-Bilder), Töne für Rain Catcher.
+
+# AKTUELL (2026-12-24, nachts): Fünf neue Skills eingebaut
+- Öffentlich: `art-to-3d-1to1` (GPL). Privat im Vault: `stylized-3d-models`, `rbx-video-reference-match`, `roblox-character-modeling`, `4ghouls-prompter`. Von Sol-loop nur Ideen, jetzt in `bild-zu-3d` Abschnitt 4b.
+- Blender in der Cloud: `roblox/blender/cloud_blender.py` ersetzt das Programm `blender` (nur Cycles).
+- Noch nicht getestet: Import in Roblox Studio, Haare und Gesicht bei Figuren.
+
+# AKTUELL (2026-12-24, spät): Alle 8 Action-Übungen komplett überarbeitet
+- Neu und für jeden Action-Film Pflicht: `film_rt/finish.js` (Bildausschnitt, Bewegungsunschärfe, Treffer mit echten Feuer-Bildern) und der neue Mischer `shared/action_sfx.py` (echte Aufnahmen als Schichten). Skill `wordless-action-film` hat alles.
+- Private Ton-Bank bauen: Vault `Tools/jelly-recreations/film_sound_bank.py` (nur lokal, Töne nie ins öffentliche Repo).
+- Ablauf: Entwurf in einer Minute mit `BLUR=0`, Streifen ansehen, messen, dann erst 720x1280.
+- Nächster Schritt: Nutzer entscheidet über den ersten Film (Idee „Don't Drop The Cake“). Vorher Humor fragen und Vorschau-Bilder zeigen.
+
 # AKTUELL (2026-12-24): Vorschau Schirm-Shop für Rain Catcher
 - Fertig: Film (6 s, mit Ton, nur an den Nutzer geschickt) und Bilder für PC und Handy. Vault „Rain Catcher/13 Schirm-Shop“, Dateien in `Games/RainCatcher/design/schirm_shop/`. Im Spiel nichts geändert.
 - Stand: EINGEBAUT in Rain Catcher Version 55 (gespeichert, nicht veröffentlicht), Datei `src/ui/UmbrellaFrame.luau` im Vault. Alter Shop = Version 54. Offen: echtes Handy, Controller.

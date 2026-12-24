@@ -1,0 +1,10 @@
+{"name": "SharkTorpedo", "image": "shark.png", "hole_min": 100, "clean_edges": true, "rim_light": 6, "fold": 20, "fold_inset": 6, "smooth": 2.5, "trim": 2, "loop_smooth": 12, "parts": [
+  {"name": "body", "poly": null, "kind": "soft", "depth": [[60, 14], [200, 22], [380, 55], [480, 85], [700, 115], [1000, 110], [1300, 70], [1410, 40]], "bevel": 110, "tip": 18, "relief": [1, 1], "rough": 0.3, "with": "all", "except": ["dorsal"]},
+  {"name": "dorsal", "poly": [[585, 85], [700, 90], [860, 238], [740, 262], [618, 300]], "kind": "plate", "depth": 16, "rim": 4.8, "bevel": 16, "rough": 0.45},
+  {"name": "mouth", "poly": [[1040, 460], [1110, 428], [1180, 430], [1185, 500], [1230, 522], [1150, 512], [1080, 495]], "kind": "plate", "depth": 56, "rim": 52, "bevel": 6},
+  {"name": "torpedo", "poly": [[1190, 425], [1290, 403], [1525, 400], [1525, 532], [1240, 528], [1185, 500]], "kind": "round", "depth": 58, "center": 466, "rough": 0.3},
+  {"name": "ring", "poly": [[395, 350], [492, 343], [440, 455], [498, 565], [445, 565], [378, 460]], "kind": "round", "depth": 106, "center": 455, "rough": 0.35, "metal": 0.2},
+  {"name": "guard", "poly": [[645, 585], [780, 562], [822, 560], [835, 640], [790, 705], [640, 705]], "kind": "plate", "depth": 20, "rim": 13.0, "bevel": 8, "rough": 0.4},
+  {"name": "grip", "poly": [[488, 500], [545, 485], [640, 492], [700, 545], [645, 590], [655, 700], [640, 855], [460, 815], [540, 600], [492, 560]], "kind": "plate", "depth": 46, "rim": 23.0, "bevel": 23.0, "rough": 0.4, "with": ["guard"]},
+  {"name": "fin", "poly": [[575, 580], [660, 495], [745, 488], [768, 530], [750, 562], [640, 590]], "kind": "plate", "depth": 122, "rim": 100, "bevel": 22, "rough": 0.3}], "holes": [[735, 640]],
+ "bumps": [{"at": [1087, 303], "r": [52, 44], "kind": "dome", "height": 10, "gloss": true}], "length": 4.4}
