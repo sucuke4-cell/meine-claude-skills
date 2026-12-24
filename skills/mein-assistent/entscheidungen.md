@@ -592,4 +592,5 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 - Welten-Klänge gefallen, aber der Nutzer zweifelt, ob sie ins Spiel passen: erst nur Storm Coast testen (Schleife und ein Ankunfts-Geräusch), dann entscheiden.
 - Nach dem Video der Spielprobe: „Nur Regen lassen“. Danach das 3-Minuten-Video mit Bewegung gesehen: „Meer behalten“. Es gilt: Meer und Schiffshorn in Storm Coast, sonst überall Regen.
 - Frost Peak nach eigenem 2-Minuten-Video: „Bergwind behalten“ (dazu einmal Windspiel). Leiser Wind ist okay, wenn man Schnee dazu sieht. 
-- Moonlit Moor nach eigenem Video: „Nacht behalten“ (dazu einmal Eule). Glacier Gate und Splash Carnival noch offen, einzeln zeigen.
+- Moonlit Moor nach eigenem Video: „Nacht behalten“ (dazu einmal Eule). 
+- Danach: „es hat mich auch so überzeugt, deswegen kannst du es bei jeder Map drinnen lassen“. Alle sechs Welten bekommen ihren Klang, auch Rainy Town.
