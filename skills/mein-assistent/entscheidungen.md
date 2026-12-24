@@ -5,6 +5,12 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-24 – Rain Catcher: neues Glücksrad und neuer Stand (Stand im Spiel, Version 57)**
+- Nutzer: Rad Nr. 1 (Schirm) mit dem Rand von Nr. 4 (rot, Lampen), ohne Regenbogen, Stern von Nr. 4 in der Mitte. Stand D (Riesen-Schirm), Schirm rot-weiß.
+- Warum: Das alte Rad war „zu basic“.
+- Folge: Stand aus Roblox-Teilen gebaut. Preise, Chancen und Tickets bleiben gleich, kein zweites „Daily Spin“.
+- Offen: ja, neues Rad im Fenster (vier Bilder hochladen, braucht das OK).
+
 **2026-12-24 – Rain Catcher: jedes Fenster bekommt eine eigene kleine Geschichte (Version 56)**
 - Nutzer: „änder das auch bei jeden Ui“ (nach dem Schirm-Shop).
 - Folge: Truhe, Sternschnuppe, Seifenblase, Strudel, rollendes Rad, Buch, Rolltor und Bus. Charms haben einen großen Belohnungs-Moment.
