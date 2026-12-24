@@ -597,3 +597,7 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ## 2026-12-24 — Rain Catcher: Nacht-Runde eingebaut
 - Nutzer: „bau es dan alles so in game ein“ und „du darfst alles hochladen“ (nur privat und kostenlos). Klänge der Welten, neue Bewegungen für Figur und Bosse, neue Welten, Arenen und Tore sind im Spiel (Version 79), nicht veröffentlicht.
+
+## 2026-12-24 — Rain Catcher: Admin-Fenster und kleinere Handy-Anzeige
+- Nutzer will ein Admin-Fenster, das nur das eigene Konto benutzen kann. Claude soll es immer wieder zum Testen nehmen (z. B. Tore sperren und neu kaufen). Nach jedem Test den echten Spielstand zurückholen.
+- Die Anzeige am Handy war zu groß: Das Spiel muss gut sichtbar bleiben. Kleine Anzeige ganz oben, Mitte frei. Bei neuen Fenstern und Knöpfen immer auch die Handy-Ansicht ansehen.
