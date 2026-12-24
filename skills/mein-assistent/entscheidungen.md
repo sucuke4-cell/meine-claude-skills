@@ -7,7 +7,7 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 **2026-12-24 – Gute Teile des ChatGPT-Thumbnail-Prompts in `roblox-thumbnail-lab` übernommen**
 - Nutzer schickte eine PDF (Master-Prompt für Roblox-Thumbnails) und wählte „Gute Teile einbauen“. Übernommen in eigenen Worten: ein Bild = eine Idee, sieben Bildaufbauten, Liste gegen den KI-Look, Icon-Regeln, Prüfliste. Weggelassen: der feste bunte 2D-Garten-Stil und „nie Text“.
-- Datei: skills/roblox-thumbnail-lab/references/composition.md. Zuerst benutzt für drei Thumbnail-Vorschläge zu Rain Catcher (Vault „14 Thumbnails“, Skripte video-studio/roblox/thumbnails). Nutzer wählte Bild 2 (Gulpmaw) als Haupt-Thumbnail, nicht hochgeladen. Offen: ja (Icon, Hochladen).
+- Datei: skills/roblox-thumbnail-lab/references/composition.md. Zuerst benutzt für drei Thumbnail-Vorschläge zu Rain Catcher (Vault „14 Thumbnails“, Skripte video-studio/roblox/thumbnails). Nutzer wählte Bild 2 (Gulpmaw) als Haupt-Thumbnail, nicht hochgeladen. Icon mit Gulpmaws Gesicht gebaut, wartet auf OK. Offen: ja (OK zum Icon, Hochladen).
 
 **2026-12-24 – Rain Catcher: neues Glücksrad und neuer Stand (Stand im Spiel, Version 57)**
 - Nutzer: Rad Nr. 1 (Schirm) mit dem Rand von Nr. 4 (rot, Lampen), ohne Regenbogen, Stern von Nr. 4 in der Mitte. Stand D (Riesen-Schirm), Schirm rot-weiß.
