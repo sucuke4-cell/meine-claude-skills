@@ -5,6 +5,12 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-24 – Rain Catcher: jedes Fenster bekommt eine eigene kleine Geschichte (Version 56)**
+- Nutzer: „änder das auch bei jeden Ui“ (nach dem Schirm-Shop).
+- Folge: Truhe, Sternschnuppe, Seifenblase, Strudel, rollendes Rad, Buch, Rolltor und Bus. Charms haben einen großen Belohnungs-Moment.
+- Regel: Neue Fenster in Rain Catcher bekommen auch eine passende Geschichte. Etwa 1 Sekunde, Antippen überspringt, „Calm mode“ schaltet sie aus. Gespeichert, nicht veröffentlicht.
+- Offen: echtes Handy, Controller, Töne.
+
 **2026-12-24 – Rain Catcher: Schirm-Shop eingebaut (Version 55)**
 - Nutzer: „Ja mach das bitte“ und die Vorschau aus der anderen Sitzung übernehmen. Vorher kamen neuer Schuss und Handy-Ansicht ins Spiel (Version 54).
 - Folge: Der Shop hängt unter einem Regenschirm, mit Auftritt, Kauf-Moment und Wegwehen. „Calm mode“ schaltet die Bewegung aus.
