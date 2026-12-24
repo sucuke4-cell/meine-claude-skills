@@ -1,3 +1,7 @@
+# AKTUELL (2026-12-24, neuestes): alle Spiel-SFX neu und Paper-Tide-Bilder
+- 186 neue Töne für Rain Catcher (9 Bosse mit jeder Attacke, Spieler, Menü, Welt; Regen bleibt) liegen im privaten Vault: `Games/RainCatcher/design/spiel_sfx_v2` (README mit Einbau, `GameSfx.luau`, 12 Ton-Blätter). Hörvideos geschickt, Antwort des Nutzers steht aus. **Nicht hochgeladen, nicht im Spiel, nicht in Studio getestet.** Hochladen nur nach seinem Ja.
+- Paper Tide: sechs Vorschau-Bilder (`roblox/vfx-kit/tools/film/paper_tide/stills.js`), Antwort steht aus. Film erst nach OK.
+
 # AKTUELL (2026-12-24, ganz neu): Film The Lamplighter (Lantern Bubble) und vier Sounds
 - Film 29 s mit eigenem Ton und vier SFX (dash, landing, water_wave, level_up) geschickt, Nutzer: "Alles passt". Rezepte: `video-studio/shared/sfx_recipes`. Programm: `roblox/vfx-kit/tools/film/lantern_bubble` (`film.js` Film, `stills.js` Bilder, `sfx_moves.js` vier Bewegungen). Nicht für Rain Catcher.
 

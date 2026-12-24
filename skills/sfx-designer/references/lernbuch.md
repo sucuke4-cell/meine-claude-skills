@@ -27,6 +27,16 @@
 | falling stones 1022, shovel 1305 | speed 0.5 | cobbles shift under a landing |
 | gas stove 0057 | speed 0.62, low-pass | small flame catches |
 
+| umbrella flap 1787, 1788, 1789 | speed 0.7-1.1, low-pass 3 kHz, soft start | umbrella opens and closes (hard start = "bang, slam") |
+| metal grinding 2355 | speed 0.5, low-pass 1.4 kHz | hull of a ship bends. A stretched ROPE tone (1818) was heard as whale and cow! |
+| snow steps 2890, 42 s | grains 0.22 s, speed 0.35-0.6 | wood fibres splinter. Grains of real wood (1267, 1299, 0223) were heard as knocking |
+| hanging chains 0360, 0359 | speed 0.5, distort 6, low-pass 1.7 kHz | heavy anchor chain. Untreated = glass, coins, wind chime |
+| ice 2205, 2206, 2208 | speed 0.5-0.7, low-pass 4.2 kHz | ice breaks. Faster or with champagne glass = "coin dropping" |
+| sink 1028, mud 0495, bubbles 1074, 0183 | speed 0.4-0.8 | gulp, wet steps, fat creature without any animal voice |
+| spring 2280, dice 0582, cork 0648 | speed 0.6-0.9 | giant gumballs, balls roll, pop |
+| arc weld 0952, 0950, firecracker 1997 | speed above 0.9 | lightning, whip of electricity (below 0.7 = "grunt") |
+| waterfall 0219, 3 s | 5 Hz tremolo 0.35, end faded into start | water jet as a loop instead of a sound at every shot |
+
 ## What the references showed (5 videos, 2026-12-24, own measurements, nothing taken from them)
 - A making-of: 254 layers for 17 s, 186 of them recordings, every hit on its frame, quiet parts about -25 dB and blasts -8 to -13 dB. The gap between quiet and loud is the effect. Blasts sit below 150 Hz for 1-1.5 s, small magic details at 2-5 kHz between them, something happens every 0.2-0.7 s.
 - A foley artist recorded a metal plug that turns, a knife on wood and a plush toy, and made a creature of ink from it: about 9 tracks, one long quiet swell, short pairs cut to each move, a reversed riser that ends exactly on the change.
@@ -35,11 +45,12 @@
 ## Open / weak
 1. All judgement here is measurement plus a recognition model; only the user listens. Round 1: "Alle drei passen", so its density, softness and the gap before the hit are the reference for new sounds.
 2. `BLACK HOLE`: 32 layers, the way there is dense from start to end; more single events would tell more.
-3. Whooshes, footsteps, landing, water and reward exist since rounds 2 and 3; user on film and four sounds: "Alles passt", so they are a reference too. Still missing: creature, fire, ice magic, user interface sounds.
+3. Whooshes, footsteps, landing, water and reward exist since rounds 2 and 3; user: "Alles passt", so they are a reference too. Fire has not been practised yet; ice, creatures, electricity, candy and menus came in round 4 (user has not heard them yet).
 4. No own microphone recordings yet (the user could record keys, paper, a door with the phone).
 5. `earshot describe` crashes here for some files (segmentation fault); `sfx_designer.py hear` works.
 
 ## Rounds
+- **2026-12-24, round 4 (all sounds of a whole game: 186 for nine bosses, the player, menus, world; user: "die sounds für mein game wieder neu … alles schon analysieren"):** (1) first read the game code: which moment, how long the warning, how many steps, waves, seconds; then one file per attack = way + hit + everything after, `lead` = second of the hit. (2) Work with materials (`splash(t, gain, speed)`, `ice`, `chain`), not single recipes: 114 attacks in one sitting. (3) A similarity check of all pairs found what no single check sees: nine bosses had the same defeat (0.99), five water walls were the same. Fix: the common part 5-6 dB down, the own material up. (4) The recognition model over ALL files, then search for animal, knock, doorbell, coin, siren, car: found rope = whale, grains of wood = knocking, two close bell notes = doorbell. (5) Soften automatically: 2.5-6 kHz down until under 19 %. (6) Many sounds on one sheet with `PlaybackRegion`: 12 uploads instead of 186. (7) Hearing video with the real attacks: the boss modules run in the Luau mock, three.js draws them. Generator: private vault `Games/RainCatcher/design/spiel_sfx_v2`. Not heard by the user yet.
 - **2026-12-24, round 2 (*The Lamplighter*, 29 s, 156 layers from 28 recordings):** a whole film instead of one hit. Three passes: (1) the quiet part was 25 dB under the loud part, on a phone nothing -> quiet scenes +4 to +7 dB; a splash peaked 0.4 s after the burst like a click -> `tame` + envelope. (2) The recognition model called the end "ding-dong, doorbell": two hard music box notes close together -> thumb piano, soft start 35 ms, slower and slower. (3) 24 of 24 checks. Idea that carries it: the same five notes for every light, alone at the start, a swarm in the middle, slow at the end.
 - **2026-12-24, round 3 (dash, landing, water wave, level up, 2.4 s each):** water wave needed three passes: "Explosion 46 %" -> less drum "Explosion 68 %" -> recordings almost at normal speed, no deep tone, no hard first millisecond, -17 LUFS -> "Slosh, Water". **Lesson: bend a sound only as far as you still hear what it is made of. Water, stone, cloth and wood stay near speed 1; slow and distorted is for things nobody has ever heard.** Dash was heard as "whoosh", landing as "whoosh, bang, smash" at once.
 - **2026-12-24, round 1 (black hole, glass sky, star burst on clips of our own film):** 88 layers from 32 recordings. Mistakes found by measuring: (1) star burst was called "ding, chime, tubular bells" by the recognition model: gong and glasses lay over the blast. Glasses -9 dB and only four, gong -6 dB, second blast and a wall of air added -> "Explosion, Bang". (2) First cracks were called "coin": too high and too short -> half speed, distortion. (3) Reversed layers started before the clip and hummed flat from second 0: the tool now warns. (4) "Faster and faster" piled the last repeats on top of each other (tool bug, fixed). (5) The way to the star sagged before the hit -> check `climb`. (6) The gap before a hit fooled the timing check, it now looks for the steepest rise. (7) Quick pulses with a bass drum are knocking -> soft didgeridoo breaths.

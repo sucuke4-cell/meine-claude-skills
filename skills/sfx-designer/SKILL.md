@@ -55,3 +55,6 @@ Video with the picture (`mux`), or `sfx_reel.py` when the user should hear how i
 
 ## 8. Learn (every time, without being asked)
 Add a round to `references/lernbuch.md`: what was built, which source surprised, what failed and why, what the user said word for word, what is still weak. Good new layers become a line in the source table. "SFX üben" = take the weakest open point, build it, compare before and after.
+
+## Whole games (many sounds at once)
+1. Read the code first: list every call of a sound, every attack with its warning, steps, waves and length. 2. Give every creature its own material and never let two share the loudest layer. 3. One file per attack with a `lead` (second of the hit), so the game starts it at `warning - lead` and stops it on cancel. 4. Things that repeat several times a second become a loop. 5. After building: similarity of all pairs, then `hear` over all files and look for animal, knock, doorbell, coin, siren, car. 6. Put groups on sound sheets (Roblox `PlaybackRegion`) because uploads are limited. 7. Show it with the real pictures of the game.
