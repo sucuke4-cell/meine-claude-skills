@@ -17,6 +17,7 @@ A feel word is not a spec. "Modern" can mean a soft phone-app tap, a punchy shoo
 - Listening sample (worked 2026-12-24): one card video with every sound twice, sounds levelled by their loudest 0.1 s. Check in numbers: onset under 10 ms, "hit" louder than "block", and most energy above 400 Hz, because phone speakers lose lower tones (raise the pitch or add overtones).
 - User feedback 2026-12-24, after four rounds on "tap in the rain": every short knock per tap (rising drips, layered real drops, even softened ones) sounded wrong and "too much like AI". For an action done hundreds of times use NO hit sound per action. Let one real ambience loop swell softly while the player acts (about 12 dB, 0.16 s rise, 1 s fall) and keep one-shot sounds for results.
 - For nature sounds search a real field recording first, not a generated one. CC0: BigSoundBank (licence on each page) and Freesound (check the licence per sound, many are NC). Loop with a 2 s equal-power crossfade, calm the hardest drops.
+- Creature voices without AI or generators: slow down real animals (house cat x0.4-0.5 = growl, cow x0.6 = giant roar, sika deer call x0.5 = eerie howl, stomach x0.7 = huge belly). 2-3 layers, soft start, a little echo, then keep at least a third of the energy above 400 Hz for phones. Check that the voice, not a crack or creak, is the loudest moment.
 - Show the sound brief in simple German and wait for the OK before any sound goes into the game. Uploading sounds to Roblox needs a yes too.
 - Mixing and volume: `sound-design`. Sounds for fights: `wordless-action-film`.
 
