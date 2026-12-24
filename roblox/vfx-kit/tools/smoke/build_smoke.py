@@ -33,6 +33,10 @@ for e in effects:
 parts = ["local MOCK_SRC = " + ls(1, read("tools/smoke/mock.luau")), "local SOURCES = {}"]
 for key, path in mods.items():
     parts.append(f'SOURCES["{key}"] = ' + ls(1, read(path)))
+anims = sorted(f[:-5] for f in os.listdir(os.path.join(ROOT, "src/VfxAnims")) if f.endswith(".luau"))
+for x in anims:
+    parts.append(f'SOURCES["VfxAnims/{x}"] = ' + ls(1, read(f"src/VfxAnims/{x}.luau")))
+parts.append("local ANIMS = {" + ", ".join(f'"{x}"' for x in anims) + "}")
 parts.append("local EFFECTS = {" + ", ".join(f'"{e}"' for e in effects) + "}")
 parts.append(r'''
 local M = loadstring(MOCK_SRC, "mock")()
@@ -94,6 +98,8 @@ end
 nodes["VfxEffects"] = nodes["VfxEffects"] or { __path = "VfxEffects", Parent = rs }
 for _, e in EFFECTS do nodes["VfxEffects/" .. e].Parent = { __path = "VfxEffects", Parent = rs } end
 
+local animFolder = M.Instance.new("Folder", M.game:GetService("ReplicatedStorage")); animFolder.Name = "VfxAnims"
+for _, name in ANIMS do local m = M.Instance.new("ModuleScript", animFolder); m.Name = name; rawset(m, "__path", "VfxAnims/" .. name) end
 local kit = req(node("VfxKit"))
 for _, e in EFFECTS do kit.register(e, req(node("VfxEffects/" .. e))) end
 -- warm-up: the shared Workspace.VfxKit_Live folder is created once and kept on purpose
@@ -110,7 +116,7 @@ local function run(name, kind)
 	assert(h, name .. ": play returned nil (build error)")
 	local t = 0
 	local steps = 0
-	local maxT = if kind == "aura" then 3 else 8
+	local maxT = if kind == "aura" then 3 else (req(node("VfxEffects/" .. name)).life or 7) + 1
 	while t < maxT do
 		M.step(1 / 60); t += 1 / 60; steps += 1
 		if kind == "aura" and t >= 2 and not h.job.stopping then
@@ -127,7 +133,7 @@ local function run(name, kind)
 	end
 	character:Destroy()
 	local leaked = M.live - before
-	local ok = leaked == 0 and M.heartbeatCount() == 0 and M.renderCount() == 0 and M.colorEffects() == 0
+	local ok = leaked == 0 and M.heartbeatCount() == 0 and M.renderCount() == 0 and M.colorEffects() == 0 and M.guiCount() == 0
 		and cam.FieldOfView == fov0 and track.Speed == 1
 	print_(("%s %-15s ran %.2fs, made %d instances, leaked %d, heartbeat %d, renderstep %d, colorfx %d, fov %s, animSpeed %s")
 		:format(ok and "PASS" or "FAIL", name, t, M.created, leaked, M.heartbeatCount(), M.renderCount(),
@@ -141,6 +147,96 @@ for _, e in EFFECTS do
 	local ok, err = pcall(run, e, kind)
 	if not ok then print_("FAIL " .. e .. ": " .. tostring(err)); all = false
 	elseif not err then all = false end
+end
+-- character animations: every packed clip unpacks to all 15 joints, the prop appears once and an own "Tip" is respected
+for _, name in ANIMS do
+	local ok, err = pcall(function()
+		local before = M.live
+		local clip = assert(kit.Anims.build(name), "no clip")
+		local frames, poses, last = 0, {}, 0
+		for _, k in clip:GetChildren() do
+			frames += 1; last = math.max(last, k.Time)
+			for _, p in k:GetDescendants() do if p.ClassName == "Pose" and p.Weight == 1 then poses[p.Name] = true end end
+		end
+		local joints = 0 for _ in poses do joints += 1 end
+		assert(joints == 15, "joints " .. joints)
+		local character = M.character()
+		local prop = kit.Anims.prop(name, character)
+		local tip = character:FindFirstChild("Tip", true)
+		if tip then
+			assert(kit.Anims.prop(name, character) == nil, "a second umbrella")
+			local far = (tip.WorldPosition - character:FindFirstChild("RightHand").CFrame.Position).Magnitude
+			assert(math.abs(far - 3.103) < 0.02, "tip distance " .. far)
+		end
+		clip:Destroy(); character:Destroy()
+		assert(M.live == before, "leaked " .. M.live - before)
+		print_(("PASS anim %-15s %d keyframes, %.2fs, prop %s"):format(name, frames, last, prop and prop.Name or "none"))
+	end)
+	if not ok then print_("FAIL anim " .. name .. ": " .. tostring(err)); all = false end
+end
+-- sounds: silent without ids; with ids each part plays once at its time; volume 0 = off
+do
+	local ok, err = pcall(function()
+		local saved = table.clone(kit.Sounds.ids)
+		local function listen()
+			M.played = {}
+			local character = M.character()
+			local h = kit.play("IceSlam", { character = character, seed = 1 })
+			local at, seen, t = {}, 0, 0
+			while h.job.alive do
+				M.step(1 / 60); t += 1 / 60
+				for i = seen + 1, #M.played do at[M.played[i].name] = t end
+				seen = #M.played
+			end
+			character:Destroy()
+			return at, seen
+		end
+		local before = M.live
+		for k in kit.Sounds.ids do kit.Sounds.ids[k] = "" end
+		local _, n = listen(); assert(n == 0, "not silent without ids")
+		for k in kit.Sounds.ids do kit.Sounds.ids[k] = "rbxassetid://1" end
+		local at, m = listen(); assert(m == 3, "played " .. m)
+		assert(at.ice_slam_charge < 0.05 and math.abs(at.ice_slam_hit - 0.7) < 0.03 and math.abs(at.ice_slam_shatter - 1.93) < 0.03, "wrong time")
+		kit.Sounds.volume = 0; local _, z = listen(); assert(z == 0, "volume 0 still plays"); kit.Sounds.volume = 1
+		for k, v in saved do kit.Sounds.ids[k] = v end
+		assert(M.live == before, "leaked")
+		print_(("PASS sounds IceSlam at %.2f / %.2f / %.2f s"):format(at.ice_slam_charge, at.ice_slam_hit, at.ice_slam_shatter))
+	end)
+	if not ok then print_("FAIL sounds: " .. tostring(err)); all = false end
+end
+-- cutscene: stopped in every scene, with an R6 figure: camera, light, figure and screen are given back, the actor's joints fit
+for _, film in { { "LastMinute", { 0.1, 5, 9, 12, 13, 15, 17, 18, 19, 23, 26, 27, 29, 33 } }, { "StarPull", { 0.1, 1.5, 2.2, 3, 3.9, 4.3, 5, 5.8, 6.5, 7.1, 7.4, 8, 9.2 } } } do
+	local ok, err = pcall(function()
+		local before, lighting, cam = M.live, M.game:GetService("Lighting"), M.workspace.CurrentCamera
+		cam.CameraType = "mine"; lighting.Ambient = "ours"
+		local most = 0
+		for _, stopAt in film[2] do
+			local character, root = M.characterR6()
+			local cf0 = cam.CFrame
+			local h = assert(kit.play(film[1], { character = character, seed = 1 }), "build error")
+			M.step(1 / 60)
+			local actor = h.job.data.actor
+			actor:pose(root.CFrame, {})
+			for _, p in character:GetChildren() do
+				if p:IsA("BasePart") then
+					local far = (actor.model:FindFirstChild(p.Name).CFrame.Position - p.CFrame.Position).Magnitude
+					assert(far < 0.01, p.Name .. " sits wrong by " .. far)
+				end
+			end
+			M.step(stopAt)
+			assert(h.job.alive, "step error at " .. stopAt)
+			assert(root.Anchored == true and cam.CameraType ~= "mine", "not taken over")
+			most = math.max(most, #h.job.data.swarm.parts)
+			assert(h.job.data.swarm.dropped == 0, "swarm too small at " .. stopAt .. ": " .. h.job.data.swarm.dropped)
+			kit.Runner.kill(h.job); M.step(1 / 60)
+			assert(cam.CameraType == "mine" and cam.CFrame == cf0 and lighting.Ambient == "ours" and not root.Anchored and M.guiCount() == 0, "not given back at " .. stopAt)
+			character:Destroy()
+		end
+		assert(M.live == before, "leaked " .. M.live - before)
+		cam.CameraType = nil; lighting.Ambient = nil
+		print_("PASS cutscene " .. film[1] .. " stopped " .. #film[2] .. " times, at most " .. most .. " swarm parts")
+	end)
+	if not ok then print_("FAIL cutscene " .. film[1] .. ": " .. tostring(err)); all = false end
 end
 print_(all and "SMOKE TEST: ALL PASS" or "SMOKE TEST: FAILURES")
 ''')

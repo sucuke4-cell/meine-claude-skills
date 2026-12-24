@@ -31,8 +31,13 @@ local Textures = require(script.Textures)
 local Char = require(script.Char)
 local Lightning = require(script.Lightning)
 local Anims = require(script.Anims)
+local Sounds = require(script.Sounds)
+local Swarm = require(script.Swarm)
+local Actor = require(script.Actor)
+local Cutscene = require(script.Cutscene)
 
 export type Job = Runner.Job
+export type Mood = Cutscene.Mood
 export type Ctx = {
 	cf: CFrame?, -- where (defaults to the character's root)
 	character: Model?, -- who (auras, combat)
@@ -61,6 +66,10 @@ local VfxKit = {
 	Char = Char,
 	Lightning = Lightning,
 	Anims = Anims,
+	Sounds = Sounds,
+	Swarm = Swarm,
+	Actor = Actor,
+	Cutscene = Cutscene,
 }
 local registry: { [string]: Effect } = {}
 
@@ -139,6 +148,127 @@ end
 
 return VfxKit
 ]])
+put(kit, "Actor", "ModuleScript", [[
+--!strict
+-- Actor: a copy of the player's character that a cutscene can pose freely (R6 and R15). The real character stays where it is.
+-- All parts are anchored; each pose is worked out from the joints, so no Animator, no physics and no jump between two animations.
+--   local actor = Actor.new(character, job.model)
+--   actor:pose(rootCFrame, { RightShoulder = CFrame.Angles(math.rad(90), 0, 0) })
+-- Joint names without spaces: Neck, RightShoulder, LeftShoulder, RightHip, LeftHip, RootJoint (R6); R15 also Waist, RightElbow, RightKnee ...
+-- Rotations are in the axes of the body: +X lifts an arm or leg to the front.
+-- Third argument (optional): size of the body, Vector3.new(1, 1.6, 1) = every limb 1.6 times as long (sucked into a hole), Vector3.one * 0.2 = tiny.
+local Actor = {}
+Actor.__index = Actor
+
+type Joint = { name: string, from: BasePart, to: BasePart, c0: CFrame, c1: CFrame }
+export type Actor = typeof(setmetatable({} :: {
+	model: Model,
+	root: BasePart,
+	joints: { Joint },
+	extras: { { part: BasePart, host: BasePart, offset: CFrame } }, -- hats, hair
+	sizes: { { part: BasePart, size: Vector3, mesh: SpecialMesh?, scale: Vector3 } },
+	scale: Vector3,
+}, Actor))
+
+function Actor.new(character: Model, parent: Instance): Actor?
+	local before = character.Archivable
+	character.Archivable = true
+	local model = character:Clone()
+	character.Archivable = before
+	local root = model and model:FindFirstChild("HumanoidRootPart")
+	if not model or not root or not root:IsA("BasePart") then
+		return nil
+	end
+	model.Name = "Actor"
+	local all: { Joint } = {}
+	local hosts: { [BasePart]: BasePart } = {}
+	for _, d in model:GetDescendants() do
+		if d:IsA("Motor6D") or d:IsA("Weld") then
+			local from, to = d.Part0, d.Part1
+			if from and to then
+				if d:IsA("Motor6D") then
+					table.insert(all, { name = (string.gsub(d.Name, "%s", "")), from = from, to = to, c0 = d.C0, c1 = d.C1 })
+				else
+					hosts[from] = to -- hat handle -> head
+				end
+			end
+		end
+	end
+	-- order the joints from the root outwards
+	local joints: { Joint } = {}
+	local known: { [BasePart]: boolean } = { [root] = true }
+	local found = true
+	while found do
+		found = false
+		for _, j in all do
+			if known[j.from] and not known[j.to] then
+				known[j.to] = true
+				table.insert(joints, j)
+				found = true
+			end
+		end
+	end
+	local head = model:FindFirstChild("Head")
+	local extras = {}
+	for _, d in model:GetDescendants() do
+		if d:IsA("BasePart") then
+			d.Anchored = true
+			d.CanCollide, d.CanQuery, d.CanTouch = false, false, false
+			if not known[d] then
+				local host = hosts[d] or (if head and head:IsA("BasePart") then head else root)
+				table.insert(extras, { part = d, host = host, offset = host.CFrame:ToObjectSpace(d.CFrame) })
+			end
+		end
+	end
+	for _, d in model:GetDescendants() do
+		if d:IsA("JointInstance") or d:IsA("LuaSourceContainer") or d:IsA("WeldConstraint") or d:IsA("Sound") then
+			d:Destroy()
+		end
+	end
+	local humanoid = model:FindFirstChildOfClass("Humanoid") -- stays: without it shirts and trousers vanish
+	if humanoid then
+		humanoid.EvaluateStateMachine = false
+		humanoid.DisplayDistanceType = Enum.HumanoidDisplayDistanceType.None
+	end
+	local sizes = {}
+	for _, d in model:GetDescendants() do
+		if d:IsA("BasePart") then
+			local mesh = d:FindFirstChildOfClass("SpecialMesh")
+			local file = if mesh and mesh.MeshType == Enum.MeshType.FileMesh then mesh else nil -- hats: their mesh does not follow the part's Size
+			table.insert(sizes, { part = d, size = d.Size, mesh = file, scale = if file then file.Scale else Vector3.one })
+		end
+	end
+	model.Parent = parent
+	return setmetatable({ model = model, root = root, joints = joints, extras = extras, sizes = sizes, scale = Vector3.one }, Actor)
+end
+
+function Actor.pose(self: Actor, rootCF: CFrame, turns: { [string]: CFrame }, scale: Vector3?)
+	local k = scale or Vector3.one
+	if k ~= self.scale then
+		self.scale = k
+		for _, s in self.sizes do
+			s.part.Size = s.size * k
+			if s.mesh then
+				s.mesh.Scale = s.scale * k
+			end
+		end
+	end
+	self.root.CFrame = rootCF
+	for _, j in self.joints do
+		local turn = turns[j.name] or CFrame.identity
+		j.to.CFrame = j.from.CFrame * CFrame.new(j.c0.Position * k) * turn * j.c0.Rotation * (CFrame.new(j.c1.Position * k) * j.c1.Rotation):Inverse()
+	end
+	for _, e in self.extras do
+		e.part.CFrame = e.host.CFrame * CFrame.new(e.offset.Position * k) * e.offset.Rotation
+	end
+end
+
+function Actor.hide(self: Actor)
+	self:pose(CFrame.new(0, 60000, 0), {})
+end
+
+return Actor
+]])
 put(kit, "Anims", "ModuleScript", [=[
 --!strict
 -- Anims: plays the character animation that belongs to an effect and calls back on the frame where the effect starts.
@@ -156,7 +286,7 @@ Anims.ids = { -- owned by the user's account: they only play in experiences of t
 	Transformation = "rbxassetid://128381160879533",
 } :: { [string]: string }
 
-local SWORD = { SwordCombo = true } -- these animations swing a sword
+local PROP = { SwordCombo = "sword", IceSlam = "umbrella" } :: { [string]: string } -- what the hand holds in these animations
 local PARENT = {
 	LowerTorso = "HumanoidRootPart", UpperTorso = "LowerTorso", Head = "UpperTorso",
 	RightUpperArm = "UpperTorso", RightLowerArm = "RightUpperArm", RightHand = "RightLowerArm",
@@ -260,16 +390,19 @@ function Anims.preload()
 	end)
 end
 
--- Simple one-handed sword in the right hand (this client only). Blade along the hand's -Z, like the animations expect.
-function Anims.sword(character: Model): Model?
-	local hand = character:FindFirstChild("RightHand")
-	if not hand or not hand:IsA("BasePart") then
+type Piece = (class: string, size: Vector3, at: CFrame, color: Color3, material: Enum.Material) -> BasePart
+
+-- Model held in the right hand (this client only). Its +Y points along the hand's -Z, like the animations expect.
+local function held(character: Model, name: string, build: (piece: Piece) -> ()): Model?
+	local found = character:FindFirstChild("RightHand")
+	if not found or not found:IsA("BasePart") then
 		return nil
 	end
-	local sword = Instance.new("Model")
-	sword.Name = "VfxSword"
+	local hand: BasePart = found
+	local model = Instance.new("Model")
+	model.Name = name
 	local grip = CFrame.new(0, -0.15, 0) * CFrame.Angles(math.rad(-90), 0, 0)
-	local function piece(class: string, size: Vector3, at: CFrame, color: Color3, material: Enum.Material)
+	build(function(class: string, size: Vector3, at: CFrame, color: Color3, material: Enum.Material): BasePart
 		local p = Instance.new(class) :: BasePart
 		p.Size = size
 		p.Color = color
@@ -283,16 +416,53 @@ function Anims.sword(character: Model): Model?
 		weld.Part0 = hand
 		weld.Part1 = p
 		weld.Parent = p
-		p.Parent = sword
+		p.Parent = model
+		return p
+	end)
+	model.Parent = character
+	return model
+end
+
+-- Closed umbrella: grip in the hand, tip 3.1 studs away (the attachment "Tip" is where IceSlam gathers the frozen drops).
+function Anims.umbrella(character: Model, color: Color3?): Model?
+	return held(character, "VfxUmbrella", function(piece: Piece)
+		local cloth, white, dark = color or Color3.fromRGB(232, 48, 58), Color3.fromRGB(240, 243, 250), Color3.fromRGB(74, 46, 32)
+		local plastic = Enum.Material.SmoothPlastic
+		piece("Part", Vector3.new(0.12, 3.1, 0.12), CFrame.new(0, 1.35, 0), white, Enum.Material.Metal) -- shaft
+		piece("Part", Vector3.new(0.24, 0.85, 0.24), CFrame.new(0, -0.05, 0), dark, plastic) -- handle
+		piece("Part", Vector3.new(0.24, 0.2, 0.45), CFrame.new(0, -0.5, 0.12), dark, plastic) -- hook
+		piece("Part", Vector3.new(0.6, 0.75, 0.6), CFrame.new(0, 1, 0), cloth, plastic) -- folded cloth, thinner towards the tip
+		piece("Part", Vector3.new(0.68, 0.16, 0.68), CFrame.new(0, 1.05, 0), white, plastic) -- strap
+		piece("Part", Vector3.new(0.46, 0.7, 0.46), CFrame.new(0, 1.7, 0), cloth, plastic)
+		piece("Part", Vector3.new(0.3, 0.6, 0.3), CFrame.new(0, 2.33, 0), cloth, plastic)
+		local ferrule = piece("Part", Vector3.new(0.14, 0.46, 0.14), CFrame.new(0, 2.87, 0), white, Enum.Material.Metal)
+		local tip = Instance.new("Attachment")
+		tip.Name = "Tip"
+		tip.CFrame = CFrame.new(0, 0.23, 0)
+		tip.Parent = ferrule
+	end)
+end
+
+-- Simple one-handed sword.
+function Anims.sword(character: Model): Model?
+	return held(character, "VfxSword", function(piece: Piece)
+		local steel, dark, teal = Color3.fromRGB(205, 215, 225), Color3.fromRGB(40, 44, 60), Color3.fromRGB(47, 214, 200)
+		piece("Part", Vector3.new(0.18, 0.8, 0.18), CFrame.new(0, 0, 0), dark, Enum.Material.SmoothPlastic) -- grip
+		piece("Part", Vector3.new(0.24, 0.16, 0.95), CFrame.new(0, 0.45, 0), dark, Enum.Material.Metal) -- guard
+		piece("Part", Vector3.new(0.1, 2.5, 0.36), CFrame.new(0, 1.75, 0), steel, Enum.Material.Metal) -- blade
+		piece("Part", Vector3.new(0.12, 2.4, 0.08), CFrame.new(0, 1.7, 0), teal, Enum.Material.Neon) -- glowing line
+		piece("WedgePart", Vector3.new(0.1, 0.45, 0.36), CFrame.new(0, 3.22, 0), steel, Enum.Material.Metal) -- tip
+	end)
+end
+
+-- The prop of an animation. A character that already holds something with a "Tip" (its own umbrella) keeps that one.
+function Anims.prop(name: string, character: Model): Model?
+	if PROP[name] == "sword" then
+		return Anims.sword(character)
+	elseif PROP[name] == "umbrella" and not character:FindFirstChild("Tip", true) then
+		return Anims.umbrella(character)
 	end
-	local steel, dark, teal = Color3.fromRGB(205, 215, 225), Color3.fromRGB(40, 44, 60), Color3.fromRGB(47, 214, 200)
-	piece("Part", Vector3.new(0.18, 0.8, 0.18), CFrame.new(0, 0, 0), dark, Enum.Material.SmoothPlastic) -- grip
-	piece("Part", Vector3.new(0.24, 0.16, 0.95), CFrame.new(0, 0.45, 0), dark, Enum.Material.Metal) -- guard
-	piece("Part", Vector3.new(0.1, 2.5, 0.36), CFrame.new(0, 1.75, 0), steel, Enum.Material.Metal) -- blade
-	piece("Part", Vector3.new(0.12, 2.4, 0.08), CFrame.new(0, 1.7, 0), teal, Enum.Material.Neon) -- glowing line
-	piece("WedgePart", Vector3.new(0.1, 0.45, 0.36), CFrame.new(0, 3.22, 0), steel, Enum.Material.Metal) -- tip
-	sword.Parent = character
-	return sword
+	return nil
 end
 
 -- Play the animation for `name`; onVfx runs on its effect frame. Without a usable animation (other rig, not published)
@@ -315,10 +485,10 @@ function Anims.play(name: string, character: Model?, onVfx: () -> ()): Animation
 	track.Priority = Enum.AnimationPriority.Action
 	track.Looped = false
 	running[character] = track
-	local sword: Model? = nil
+	local prop: Model? = nil
 	track.Stopped:Once(function()
-		if sword then
-			sword:Destroy()
+		if prop then
+			prop:Destroy()
 		end
 		if running[character] == track then
 			running[character] = nil
@@ -333,7 +503,7 @@ function Anims.play(name: string, character: Model?, onVfx: () -> ()): Animation
 			track:GetMarkerReachedSignal("Vfx"):Once(onVfx)
 		end
 		if loaded then
-			sword = if SWORD[name] then Anims.sword(character) else nil
+			prop = Anims.prop(name, character)
 			track:Play(0.08)
 		else -- the clip did not arrive in time: show the effect without it
 			running[character] = nil
@@ -756,6 +926,189 @@ function Char.hitStop(job: Job, start: number, character: Model?, dur: number)
 end
 
 return Char
+]])
+put(kit, "Cutscene", "ModuleScript", [[
+--!strict
+-- Cutscene: takes the camera, black bars, screen cover, a black "empty space" and the light, and gives everything back at the end of the job,
+-- also when the job is stopped in the middle or crashes. Client only.
+--   local cut = Cutscene.begin(job, character)
+--   every frame: cut:shot(position, lookAt, fov, roll, shake); cut:cover(color, 0..1); cut:bars(0..1); cut:mood({ ... })
+local Lighting = game:GetService("Lighting")
+local Players = game:GetService("Players")
+local Workspace = game:GetService("Workspace")
+local Runner = require(script.Parent.Runner)
+type Job = Runner.Job
+
+local Cutscene = {}
+Cutscene.__index = Cutscene
+
+export type Mood = {
+	void: Color3?, -- colour of the empty space around the camera; nil = the normal map is visible
+	ambient: Color3,
+	brightness: number,
+	clock: number?, -- time of day
+	fog: Color3?,
+	fogEnd: number?,
+}
+type State = {
+	pos: Vector3, at: Vector3, fov: number, roll: number, shake: number, coverColor: Color3, cover: number, bars: number, mood: Mood?, tag: string,
+}
+export type Cut = typeof(setmetatable({} :: {
+	job: Job,
+	camera: Camera,
+	state: State, -- what is on screen now (the preview tool reads this)
+	top: Frame?,
+	bottom: Frame?,
+	sheet: Frame?,
+	walls: { Part },
+	ended: boolean,
+}, Cutscene))
+
+local LIGHT_PROPS = { "Ambient", "OutdoorAmbient", "Brightness", "ClockTime", "FogColor", "FogEnd" }
+local ROOM = 1400 -- half size of the empty space
+
+function Cutscene.begin(job: Job, character: Model?): Cut
+	local camera = Workspace.CurrentCamera :: Camera
+	local self: Cut = setmetatable({
+		job = job, camera = camera, walls = {}, ended = false,
+		state = { pos = Vector3.zero, at = Vector3.zero, fov = 60, roll = 0, shake = 0, coverColor = Color3.new(), cover = 0, bars = 0, tag = "" } :: State,
+	} :: any, Cutscene)
+
+	-- remember
+	local oldType, oldCF, oldFov = camera.CameraType, camera.CFrame, camera.FieldOfView
+	local oldLight: { [string]: any } = {}
+	for _, k in LIGHT_PROPS do
+		oldLight[k] = (Lighting :: any)[k]
+	end
+	local root = character and character:FindFirstChild("HumanoidRootPart")
+	local wasAnchored = if root and root:IsA("BasePart") then root.Anchored else false
+	local hidden: { BasePart } = {}
+	if character then
+		for _, d in character:GetDescendants() do
+			if d:IsA("BasePart") then
+				table.insert(hidden, d)
+				d.LocalTransparencyModifier = 1
+			end
+		end
+	end
+	if root and root:IsA("BasePart") then
+		root.Anchored = true
+	end
+	camera.CameraType = Enum.CameraType.Scriptable
+
+	-- screen
+	local player = Players.LocalPlayer
+	local gui: ScreenGui? = nil
+	if player then
+		local g = Instance.new("ScreenGui")
+		g.Name = "VfxKit_Cutscene"
+		g.IgnoreGuiInset = true
+		g.ResetOnSpawn = false
+		g.DisplayOrder = 1000
+		local function frame(anchor: Vector2, size: UDim2, z: number): Frame
+			local f = Instance.new("Frame")
+			f.BorderSizePixel = 0
+			f.BackgroundColor3 = Color3.new()
+			f.AnchorPoint = anchor
+			f.Position = UDim2.fromScale(anchor.X, anchor.Y)
+			f.Size = size
+			f.ZIndex = z
+			f.Parent = g
+			return f
+		end
+		self.sheet = frame(Vector2.zero, UDim2.fromScale(1, 1), 1)
+		self.top = frame(Vector2.new(0, 0), UDim2.fromScale(1, 0), 2)
+		self.bottom = frame(Vector2.new(0, 1), UDim2.fromScale(1, 0), 2)
+		if self.sheet then
+			self.sheet.BackgroundTransparency = 1
+		end
+		g.Parent = player:WaitForChild("PlayerGui")
+		gui = g
+	end
+
+	Runner.onCleanup(job, function()
+		self.ended = true
+		camera.CameraType = oldType
+		camera.CFrame = oldCF
+		camera.FieldOfView = oldFov
+		for _, k in LIGHT_PROPS do
+			(Lighting :: any)[k] = oldLight[k]
+		end
+		for _, p in hidden do
+			p.LocalTransparencyModifier = 0
+		end
+		if root and root:IsA("BasePart") then
+			root.Anchored = wasAnchored
+		end
+		if gui then
+			gui:Destroy()
+		end
+	end)
+	return self
+end
+
+function Cutscene.shot(self: Cut, pos: Vector3, at: Vector3, fov: number, roll: number?, shake: number?)
+	local s = self.state
+	s.pos, s.at, s.fov, s.roll, s.shake = pos, at, fov, roll or 0, shake or 0
+	local t = self.job.t
+	local cf = CFrame.lookAt(pos, at)
+	if s.shake > 0 then
+		cf = cf * CFrame.new(math.noise(t * 27, 1) * s.shake, math.noise(t * 27, 2) * s.shake, 0)
+	end
+	self.camera.CFrame = cf * CFrame.Angles(0, 0, math.rad(s.roll))
+	self.camera.FieldOfView = fov
+end
+
+-- Whole screen in one colour: 1 = covered. Blackout = cover(Color3.new(), 1).
+function Cutscene.cover(self: Cut, color: Color3, amount: number)
+	self.state.coverColor, self.state.cover = color, amount
+	if self.sheet then
+		self.sheet.BackgroundColor3 = color
+		self.sheet.BackgroundTransparency = 1 - math.clamp(amount, 0, 1)
+	end
+end
+
+function Cutscene.bars(self: Cut, amount: number)
+	self.state.bars = amount
+	if self.top and self.bottom then
+		self.top.Size = UDim2.fromScale(1, 0.11 * amount)
+		self.bottom.Size = UDim2.fromScale(1, 0.11 * amount)
+	end
+end
+
+-- Light and surroundings. With mood.void six big walls around the camera hide the map, so a "different world" needs no second map.
+function Cutscene.mood(self: Cut, mood: Mood, tag: string?)
+	self.state.mood, self.state.tag = mood, tag or ""
+	Lighting.Ambient = mood.ambient
+	Lighting.OutdoorAmbient = mood.ambient
+	Lighting.Brightness = mood.brightness
+	if mood.clock then
+		Lighting.ClockTime = mood.clock
+	end
+	Lighting.FogColor = mood.fog or Color3.new()
+	Lighting.FogEnd = mood.fogEnd or 100000
+	if mood.void and #self.walls == 0 then
+		for i = 1, 6 do
+			local w = Instance.new("Part")
+			w.Name = "Void"
+			w.Anchored, w.CanCollide, w.CanQuery, w.CanTouch, w.CastShadow = true, false, false, false, false
+			w.Material = Enum.Material.Neon -- black Neon stays black in any light
+			w.Size = if i <= 2 then Vector3.new(4, 2040, 2040) elseif i <= 4 then Vector3.new(2040, 4, 2040) else Vector3.new(2040, 2040, 4)
+			w.Parent = self.job.model
+			self.walls[i] = w
+		end
+	end
+	local r = ROOM * 0.7
+	local around = { Vector3.new(r, 0, 0), Vector3.new(-r, 0, 0), Vector3.new(0, r, 0), Vector3.new(0, -r, 0), Vector3.new(0, 0, r), Vector3.new(0, 0, -r) }
+	for i, w in self.walls do
+		w.CFrame = if mood.void then CFrame.new(self.state.pos + around[i]) else CFrame.new(0, 60000, 0)
+		if mood.void and w.Color ~= mood.void then
+			w.Color = mood.void
+		end
+	end
+end
+
+return Cutscene
 ]])
 put(kit, "Lightning", "ModuleScript", [[
 --!strict
@@ -1235,6 +1588,270 @@ function Screen.zoom(job: Job): (number) -> ()
 end
 
 return Screen
+]])
+put(kit, "Sounds", "ModuleScript", [[
+--!strict
+-- Sounds: effect sounds, played at a point in the world. "" = not uploaded yet: the effect stays silent. Never invent ids.
+-- Files: vault AI-Roblox-Games, Games/RainCatcher/design/eis_schlag_ton_v1 (real CC0 recordings).
+local Runner = require(script.Parent.Runner)
+
+local Sounds = {}
+
+Sounds.volume = 1 -- 0 = off; connect the game's "Sound effects" switch here
+
+Sounds.ids = {
+	ice_slam_charge = "", -- cold wind rises, the umbrella swings down (ends at the hit)
+	ice_slam_hit = "", -- weight on the ground, ice grows
+	ice_slam_shatter = "", -- crystals break, snow and small pieces fall
+}
+
+-- Play a sound `at` seconds into the job. It hangs on `holder`, so it ends with the effect.
+function Sounds.at(job: Runner.Job, at: number, name: string, holder: Instance, volume: number)
+	local id = Sounds.ids[name]
+	if id == nil then
+		warn("[VfxKit] unknown sound name: " .. name)
+		return
+	end
+	if id == "" or Sounds.volume <= 0 then
+		return
+	end
+	-- made right away, so it is loaded when it is needed
+	local sound = Instance.new("Sound")
+	sound.Name = name
+	sound.SoundId = id
+	sound.Volume = volume * Sounds.volume
+	sound.RollOffMode = Enum.RollOffMode.InverseTapered
+	sound.RollOffMinDistance = 15
+	sound.RollOffMaxDistance = 120
+	sound.Parent = holder
+	Runner.at(job, at, function()
+		sound:Play()
+	end)
+end
+
+return Sounds
+]])
+put(kit, "Swarm", "ModuleScript", [[
+--!strict
+-- Swarm: draw hundreds of small parts every frame without creating or destroying any (one pool, one BulkMoveTo).
+-- Immediate mode: every frame say what is visible NOW, as a pure function of the time t. Nothing to clean up between scenes, any moment can
+-- be shown directly, and a slow frame never leaves anything hanging in the air.
+--   local swarm = Swarm.new(job.model, 600)
+--   Runner.every(job, function(j) swarm:bar(cf, size, color, 0) ... swarm:flush() end)
+-- Call the same things in the same order: then a slot keeps its size and colour, and only its CFrame changes (cheap).
+local Workspace = game:GetService("Workspace")
+local Textures = require(script.Parent.Textures)
+
+local Swarm = {}
+Swarm.__index = Swarm
+
+type Slot = { part: Part, size: Vector3, color: Color3, tr: number, solid: boolean, shape: Enum.PartType }
+type Flat = { holder: Part, front: Attachment, back: Attachment, beam: Beam, name: string }
+type Sprite = { holder: Part, gui: BillboardGui, image: ImageLabel, name: string }
+export type Swarm = typeof(setmetatable({} :: {
+	parent: Instance,
+	limit: number,
+	slots: { Slot },
+	parts: { BasePart },
+	frames: { CFrame },
+	used: number,
+	last: number,
+	sprites: { Sprite },
+	spritesUsed: number,
+	flats: { Flat },
+	flatsUsed: number,
+	dropped: number, -- how many bars did not fit (0 = limit is big enough)
+}, Swarm))
+
+local AWAY = CFrame.new(0, 60000, 0) -- unused slots wait here
+local BLOCK = Enum.PartType.Block
+
+function Swarm.new(parent: Instance, limit: number): Swarm
+	return setmetatable({
+		parent = parent, limit = limit, slots = {}, parts = {}, frames = {}, used = 0, last = 0, sprites = {}, spritesUsed = 0, flats = {}, flatsUsed = 0, dropped = 0,
+	}, Swarm)
+end
+
+local function add(self: Swarm): Slot
+	local p = Instance.new("Part")
+	p.Anchored, p.CanCollide, p.CanQuery, p.CanTouch, p.CastShadow = true, false, false, false, false
+	p.TopSurface, p.BottomSurface = Enum.SurfaceType.Smooth, Enum.SurfaceType.Smooth
+	p.Material = Enum.Material.Neon
+	p.Size = Vector3.one
+	p.CFrame = AWAY
+	p.Parent = self.parent
+	local slot: Slot = { part = p, size = Vector3.one, color = p.Color, tr = 0, solid = false, shape = BLOCK }
+	table.insert(self.slots, slot)
+	table.insert(self.parts, p)
+	table.insert(self.frames, AWAY)
+	return slot
+end
+
+-- Make up to n slots before they are needed (a few per frame during a quiet scene), so the first big moment does not stutter.
+function Swarm.warm(self: Swarm, n: number)
+	for _ = 1, n do
+		if #self.slots >= self.limit then
+			return
+		end
+		add(self)
+	end
+end
+
+-- One piece. solid = lit by the scene (SmoothPlastic), otherwise glowing (Neon).
+function Swarm.bar(self: Swarm, cf: CFrame, size: Vector3, color: Color3, tr: number, solid: boolean?, shape: Enum.PartType?)
+	if tr >= 0.98 then
+		return
+	end
+	if self.used >= self.limit then
+		self.dropped += 1
+		return
+	end
+	self.used += 1
+	local n = self.used
+	local slot = self.slots[n] or add(self)
+	local p = slot.part
+	local lit, form = solid == true, shape or BLOCK
+	if slot.solid ~= lit then
+		slot.solid = lit
+		p.Material = if lit then Enum.Material.SmoothPlastic else Enum.Material.Neon
+	end
+	if slot.shape ~= form then
+		slot.shape = form
+		p.Shape = form
+	end
+	if slot.size ~= size then
+		slot.size = size
+		p.Size = size
+	end
+	if slot.color ~= color then
+		slot.color = color
+		p.Color = color
+	end
+	if slot.tr ~= tr then
+		slot.tr = tr
+		p.Transparency = tr
+	end
+	self.frames[n] = cf
+end
+
+-- A bar from a to b.
+function Swarm.line(self: Swarm, a: Vector3, b: Vector3, width: number, color: Color3, tr: number, shape: Enum.PartType?, height: number?)
+	local d = b - a
+	local len = d.Magnitude
+	if len < 0.01 then
+		return
+	end
+	local mid = a + d / 2
+	local up = if math.abs(d.Y) > len * 0.98 then Vector3.xAxis else Vector3.yAxis
+	self:bar(CFrame.lookAt(mid, b, up), Vector3.new(width, height or width, len), color, tr, false, shape)
+end
+
+-- The 12 edges of a box: turns any block of the map into a glowing drawing of itself.
+function Swarm.edges(self: Swarm, cf: CFrame, size: Vector3, width: number, color: Color3, tr: number)
+	width = math.min(width, math.min(size.X, size.Y, size.Z) * 0.25)
+	local h = size / 2 + Vector3.one * width * 0.3 -- a little outside, so the line never flickers with the wall
+	for i = -1, 1, 2 do
+		for k = -1, 1, 2 do
+			self:bar(cf * CFrame.new(0, h.Y * i, h.Z * k), Vector3.new(size.X + width, width, width), color, tr)
+			self:bar(cf * CFrame.new(h.X * i, 0, h.Z * k), Vector3.new(width, size.Y + width, width), color, tr)
+			self:bar(cf * CFrame.new(h.X * i, h.Y * k, 0), Vector3.new(width, width, size.Z + width), color, tr)
+		end
+	end
+end
+
+-- Soft picture that always faces the camera (glow behind the hero, star on a point). pull = studs towards the camera.
+function Swarm.glow(self: Swarm, at: Vector3, size: number, color: Color3, tr: number, textureName: string?, pull: number?, bright: number?)
+	if tr >= 0.98 or size <= 0 then
+		return
+	end
+	self.spritesUsed += 1
+	local name = textureName or "glow_soft"
+	local s = self.sprites[self.spritesUsed]
+	if not s then
+		local holder = Instance.new("Part")
+		holder.Anchored, holder.CanCollide, holder.CanQuery, holder.CanTouch, holder.CastShadow = true, false, false, false, false
+		holder.Size, holder.Transparency = Vector3.one * 0.1, 1
+		local gui = Instance.new("BillboardGui")
+		gui.LightInfluence = 0
+		gui.MaxDistance = 5000
+		local image = Instance.new("ImageLabel")
+		image.BackgroundTransparency = 1
+		image.Size = UDim2.fromScale(1, 1)
+		image.Image = Textures.get(name)
+		image.Parent = gui
+		gui.Parent = holder
+		holder.Parent = self.parent
+		s = { holder = holder, gui = gui, image = image, name = name }
+		self.sprites[self.spritesUsed] = s
+	end
+	if s.name ~= name then
+		s.name = name
+		s.image.Image = Textures.get(name)
+	end
+	s.gui.Enabled = true
+	s.gui.Size = UDim2.fromScale(size, size)
+	s.gui.StudsOffset = Vector3.new(0, 0, pull or 0)
+	s.gui.Brightness = bright or 1.5
+	s.image.ImageColor3 = color
+	s.image.ImageTransparency = tr
+	s.holder.CFrame = CFrame.new(at)
+end
+
+-- Glowing picture with a fixed direction (tilted disc, halo of a hole): it lies in the XY plane of cf, its top points to +Y, +Z is its front.
+-- One wide Beam, seen from both sides, not lit by the scene. Turn it with cf * CFrame.Angles(0, 0, a).
+function Swarm.flat(self: Swarm, cf: CFrame, size: number, color: Color3, tr: number, textureName: string, bright: number?)
+	if tr >= 0.98 or size <= 0.01 then
+		return
+	end
+	self.flatsUsed += 1
+	local f = self.flats[self.flatsUsed]
+	if not f then
+		local holder = Instance.new("Part")
+		holder.Anchored, holder.CanCollide, holder.CanQuery, holder.CanTouch, holder.CastShadow = true, false, false, false, false
+		holder.Size, holder.Transparency = Vector3.one * 0.1, 1
+		local front, back = Instance.new("Attachment"), Instance.new("Attachment")
+		local beam = Instance.new("Beam")
+		beam.Attachment0, beam.Attachment1 = front, back
+		beam.FaceCamera, beam.Segments, beam.LightEmission, beam.LightInfluence = false, 1, 1, 0
+		beam.TextureMode, beam.TextureLength, beam.TextureSpeed = Enum.TextureMode.Stretch, 1, 0
+		front.Parent, back.Parent, beam.Parent = holder, holder, holder
+		holder.Parent = self.parent
+		f = { holder = holder, front = front, back = back, beam = beam, name = "" }
+		self.flats[self.flatsUsed] = f
+	end
+	if f.name ~= textureName then
+		f.name = textureName
+		f.beam.Texture = Textures.get(textureName)
+	end
+	-- the beam runs from the top edge to the bottom edge, its width lies along X
+	f.front.CFrame = CFrame.fromMatrix(Vector3.new(0, size / 2, 0), -Vector3.yAxis, Vector3.xAxis, Vector3.zAxis)
+	f.back.CFrame = CFrame.fromMatrix(Vector3.new(0, -size / 2, 0), -Vector3.yAxis, Vector3.xAxis, Vector3.zAxis)
+	f.beam.Width0, f.beam.Width1 = size, size
+	f.beam.Color = ColorSequence.new(color)
+	f.beam.Transparency = NumberSequence.new(math.clamp(tr, 0, 1))
+	f.beam.Brightness = bright or 1
+	f.beam.Enabled = true
+	f.holder.CFrame = cf
+end
+
+-- End of the frame: move everything at once, park what was not used.
+function Swarm.flush(self: Swarm)
+	for i = self.used + 1, self.last do
+		self.frames[i] = AWAY
+	end
+	if #self.parts > 0 then
+		Workspace:BulkMoveTo(self.parts, self.frames, Enum.BulkMoveMode.FireCFrameChanged)
+	end
+	for i = self.spritesUsed + 1, #self.sprites do
+		self.sprites[i].gui.Enabled = false
+	end
+	for i = self.flatsUsed + 1, #self.flats do
+		self.flats[i].beam.Enabled = false
+	end
+	self.last, self.used, self.spritesUsed, self.flatsUsed = self.used, 0, 0, 0
+end
+
+return Swarm
 ]])
 put(kit, "Textures", "ModuleScript", [[
 --!strict
@@ -1856,7 +2473,7 @@ put(fx, "IceSlam", "ModuleScript", [[
 --   1.95-2.30 BREAK    each crystal blinks white, then falls into a stump and shards that fly, land and stay
 --   3.40-4.40 FADE     everything sinks and shrinks away
 -- One soft flash only (no strobing). Uses uploaded textures only; frost_floor is added as soon as it has an id.
--- Umbrella tip: an Attachment called "Tip" inside the held Tool; without it the right hand is used.
+-- Umbrella tip: an Attachment called "Tip" anywhere in the character (Tool or model in the hand); without it the right hand is used.
 -- The server decides damage; this only draws.
 local Workspace = game:GetService("Workspace")
 local VfxKit = require(script.Parent.Parent.VfxKit)
@@ -1994,8 +2611,7 @@ local function build(job: Job, ctx: Ctx)
 	local high = Quality.allows(2)
 
 	-- the umbrella tip, or the hand, or a point in the air
-	local tool = character and character:FindFirstChildOfClass("Tool")
-	local tipPoint = tool and tool:FindFirstChild("Tip", true)
+	local tipPoint = character and character:FindFirstChild("Tip", true)
 	local hand = Char.rightHand(character)
 	local function tip(): Vector3
 		if tipPoint and tipPoint:IsA("Attachment") then
@@ -2012,6 +2628,12 @@ local function build(job: Job, ctx: Ctx)
 	local near = camLocal.Magnitude < 90 * s
 	local camFlat = Vector3.new(camLocal.X, 0, camLocal.Z)
 	local toCam = if camFlat.Magnitude > 1 then camFlat.Unit else Vector3.zero
+
+	-- SOUND (three parts, so the hit can be moved) -----------------------------------------------------
+	local ear = Build.anchor(job.model, feet * CFrame.new(0, 2 * s, 0))
+	VfxKit.Sounds.at(job, 0, "ice_slam_charge", ear, 0.4)
+	VfxKit.Sounds.at(job, HIT, "ice_slam_hit", ear, 0.9)
+	VfxKit.Sounds.at(job, BREAK - 0.02, "ice_slam_shatter", ear, 0.55)
 
 	-- WIND-UP -----------------------------------------------------------------------------------------
 	local dropCount = Quality.count(26, 6)
@@ -2183,16 +2805,23 @@ local function build(job: Job, ctx: Ctx)
 			end)
 		end
 	end)
-	local star = Build.emitter(Build.anchor(job.model, centre * CFrame.new(0, 1.5 * s, 0)), {
+	local spot = Build.anchor(job.model, centre * CFrame.new(0, 1.5 * s, 0))
+	local star = Build.emitter(spot, {
 		TextureName = "glint_star4",
 		Color = Build.cs(PALE),
 		Size = Build.ns({ 0, 3 * s }, { 0.4, 6 * s }, { 1, 2 * s }),
 		Transparency = Build.ns({ 0, 0 }, { 0.5, 0.1 }, { 1, 1 }),
 		Lifetime = NumberRange.new(0.16),
 		Speed = NumberRange.new(0),
-		ZOffset = 4,
+		ZOffset = 1,
 	})
 	Runner.at(job, HIT, function()
+		-- the star flashes where the tip meets the ground, so it does not cover the character
+		local at = tip()
+		local flat = Vector3.new(at.X, feet.Position.Y + 0.8 * s, at.Z)
+		if (flat - feet.Position).Magnitude < 7 * s then
+			spot.CFrame = CFrame.new(flat)
+		end
 		star:Emit(1)
 	end)
 	Motion.animate(job, HIT, 0.5, Motion.outCubic, function(k: number)
@@ -2319,6 +2948,1521 @@ return {
 	life = END + 0.05,
 	build = build,
 }
+]])
+put(fx, "LastMinute", "ModuleScript", [[
+--!strict
+-- The Last Minute (cinematic, 37 s, own idea). One minute to midnight a boy holds back the hand of the town clock - and time breaks.
+--    0.0  STREET   he walks through the rain to the clock                 ordinary, slow
+--    4.2  HAND     he grabs the minute hand and pushes it back            detail, tension
+--    7.4  BREAK    numerals fly off, gears unfold, the clock swallows him flat face becomes deep
+--   11.0  SHAFT    he falls through turning gears                         radial / side / from below
+--   15.6  GLASS    everything stops; he touches the watch glass; it cracks
+--   18.2  NOTHING  black and silent
+--   19.6  CLOCK    one stroke of light after the other: he stands on a giant dial under the clock of the world
+--   25.0  STOP     rings line up, the lights go out, one point - burst
+--   27.2  FROZEN   a wave runs over the street: rain hangs in the air, only he can move
+--   35.5  TICK     the hand moves by itself: it is not over
+-- Every scene is a pure function of the time (Swarm), so any moment can be shown with tools/preview/record_cutscene.py.
+-- Built from parts and two uploaded textures only. No strobing: one soft flash. The clock scene brings its own little street (Kit "set").
+local VfxKit = require(script.Parent.Parent.VfxKit)
+local Build, Runner, Char, Quality, Swarm, Actor, Cutscene =
+	VfxKit.Build, VfxKit.Runner, VfxKit.Char, VfxKit.Quality, VfxKit.Swarm, VfxKit.Actor, VfxKit.Cutscene
+type Job = VfxKit.Job
+type Ctx = VfxKit.Ctx
+
+local LIFE = 37
+local T = { hand = 4.2, push = 5.9, wild = 7.4, pull = 9.5, shaft = 11, glass = 15.6, touch = 16.5, smash = 17.6, black = 17.98, dial = 19.6, wide = 22, stop = 25, burst = 26.7, frozen = 27.3, walk = 29.8, drop = 32, last = 34, tick = 35.5 }
+
+local v3, cfn, ang, rgb = Vector3.new, CFrame.new, CFrame.Angles, Color3.fromRGB
+local sin, cos, pi, rad, floor, abs, min, max = math.sin, math.cos, math.pi, math.rad, math.floor, math.abs, math.min, math.max
+local TAU = pi * 2
+local BRASS, DARK, STEEL = rgb(204, 146, 66), rgb(74, 50, 28), rgb(52, 62, 92)
+local HOT, GOLD, AMBER, COLD = rgb(255, 236, 190), rgb(255, 184, 72), rgb(214, 112, 26), rgb(104, 164, 255)
+local BLACK = Color3.new(0, 0, 0)
+local ROMAN = { "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII" }
+local C = v3(0, 3.7, 0) -- middle of the clock face
+local R = 3 -- its radius
+local FACE = 0.62 -- how far the face is in front of the middle
+
+local function hash(i: number, s: number): number
+	local x = sin(i * 127.1 + s * 311.7 + 1.3) * 43758.5453
+	return x - floor(x)
+end
+local function sg(i: number, s: number): number
+	return hash(i, s) * 2 - 1
+end
+local function seg(t: number, a: number, b: number): number
+	return math.clamp((t - a) / (b - a), 0, 1)
+end
+local function ease(k: number): number
+	return k * k * (3 - 2 * k)
+end
+local function out(k: number): number
+	return 1 - (1 - k) ^ 3
+end
+local function mix(a: number, b: number, k: number): number
+	return a + (b - a) * k
+end
+
+local function build(job: Job, ctx: Ctx, _kit: any)
+	local character = ctx.character
+	local here = if ctx.cf then ctx.cf else CFrame.identity
+	local base = Char.feet(here, character).Position
+	local VOID = base + v3(0, 5000, 0) -- the other world: far away from the map, inside Cutscene's black walls
+	local q = Quality.level
+	local density = if q <= 1 then 0.55 elseif q == 2 then 0.8 else 1
+	local function N(n: number): number
+		return floor(n * density + 0.5)
+	end
+
+	local cut = Cutscene.begin(job, character)
+	local actor = if character then Actor.new(character, job.model) else nil
+	local H = Char.rootHeight(character)
+	local sw = Swarm.new(job.model, if q <= 1 then 700 elseif q == 2 then 1050 else 1400)
+	job.data.cut, job.data.swarm, job.data.actor = cut, sw, actor
+
+	-- one light that travels with the scene
+	local lampPart = Build.anchor(job.model, cfn(base))
+	local lamp = Instance.new("PointLight")
+	lamp.Shadows = false
+	lamp.Parent = lampPart
+	local function light(at: Vector3, color: Color3, power: number, range: number)
+		lampPart.CFrame = cfn(at)
+		lamp.Color, lamp.Brightness, lamp.Range = color, power, min(range, 60)
+	end
+
+	------------------------------------------------------------------ the street
+	type Piece = { part: Part, day: Color3, sepia: Color3, dist: number, lined: boolean, glow: boolean }
+	local set: { Piece } = {}
+	local function piece(at: Vector3, size: Vector3, color: Color3, lined: boolean?, glow: boolean?, turn: CFrame?, shape: Enum.PartType?): Part
+		local p = Build.part(job.model, cfn(base + at) * (turn or CFrame.identity), size, { Material = if glow then Enum.Material.Neon else Enum.Material.SmoothPlastic })
+		p.Color = color
+		if shape then
+			p.Shape = shape
+		end
+		local grey = color.R * 0.3 + color.G * 0.55 + color.B * 0.15
+		table.insert(set, {
+			part = p, day = color, sepia = if glow then rgb(255, 214, 140) else Color3.new(grey * 0.55 + 0.03, grey * 0.4 + 0.018, grey * 0.24 + 0.01),
+			dist = v3(at.X, 0, at.Z).Magnitude, lined = lined == true, glow = glow == true,
+		})
+		return p
+	end
+	local up90 = ang(0, 0, pi / 2)
+	piece(v3(0, -1, 0), v3(260, 2, 260), rgb(44, 50, 70))
+	for ring = 1, 3 do -- paving: thin round steps around the clock
+		piece(v3(0, 0.02 + 0.05 * (3 - ring), 0), v3(0.12, ring * 11, ring * 11), ({ rgb(92, 96, 122), rgb(60, 67, 92), rgb(76, 82, 108) })[ring], false, false, up90, Enum.PartType.Cylinder)
+	end
+	local walls = { rgb(118, 78, 82), rgb(72, 92, 124), rgb(134, 112, 82), rgb(84, 104, 96), rgb(108, 84, 116) }
+	for i = 0, 10 do
+		local a = rad(-90 + (i - 5) * 25) -- a half circle of houses behind the clock and beside it
+		local w, h, d = 12.5 + hash(i, 1) * 3, 10.5 + hash(i, 2) * 9, 10
+		local at = v3(cos(a) * 36, 0, sin(a) * 36 + 6)
+		local turn = ang(0, pi / 2 - a, 0)
+		local wall = walls[i % 5 + 1]
+		piece(at + v3(0, h / 2, 0), v3(w, h, d), wall, true, false, turn)
+		piece(at + v3(0, h + 0.4, 0), v3(w + 1, 0.8, d + 1), rgb(40, 42, 58), false, false, turn)
+		for side = -1, 1, 2 do -- pitched roof from two slabs
+			piece(at + turn * v3(0, h + 2.9, side * 2.9), v3(w + 1.2, 0.7, 7.4), rgb(58, 52, 70), false, false, turn * ang(side * rad(38), 0, 0))
+		end
+		for floorNo = 0, floor((h - 5) / 5) do
+			for k = -1, 1 do
+				local lit = hash(i * 7 + k, floorNo + 3) > 0.45
+				piece(at + turn * v3(k * w * 0.29, 5 + floorNo * 5, -d / 2 - 0.05), v3(1.9, 2.5, 0.2), if lit then rgb(236, 158, 70) else rgb(30, 36, 56), false, lit, turn)
+				piece(at + turn * v3(k * w * 0.29, 3.55 + floorNo * 5, -d / 2 - 0.2), v3(2.5, 0.3, 0.5), rgb(150, 146, 160), false, false, turn)
+			end
+		end
+	end
+	for i = 0, 3 do -- street lamps
+		local at = v3(if i % 2 == 0 then -9.5 else 9.5, 0, if i < 2 then 9 else 21)
+		piece(at + v3(0, 4.5, 0), v3(0.45, 9, 0.45), rgb(34, 38, 54), true)
+		piece(at + v3(0, 0.4, 0), v3(1.3, 0.8, 1.3), rgb(34, 38, 54))
+		piece(at + v3(0, 9.4, 0), v3(1, 1.2, 1), rgb(255, 208, 130), false, true)
+		piece(at + v3(0, 10.2, 0), v3(1.5, 0.4, 1.5), rgb(34, 38, 54))
+	end
+	local xz = ang(0, pi / 2, 0) -- cylinder axis X -> Z
+	local caseBack = piece(C, v3(1, R * 2 + 1, R * 2 + 1), rgb(120, 80, 40), false, false, xz, Enum.PartType.Cylinder) -- case
+	local caseRim = piece(C + v3(0, 0, 0.1), v3(1, R * 2 + 0.45, R * 2 + 0.45), BRASS, false, false, xz, Enum.PartType.Cylinder)
+	local dialPlate = piece(C + v3(0, 0, 0.18), v3(0.96, R * 2, R * 2), rgb(255, 238, 200), false, false, xz, Enum.PartType.Cylinder)
+	piece(v3(0, 0.35, 0), v3(5, 0.7, 2.6), rgb(78, 70, 74), true)
+	piece(v3(0, R * 2 + 1.35, 0), v3(1.5, 0.9, 1), BRASS)
+	local function openCase(open: boolean) -- lets one shot look out of the clock
+		for _, p in { caseBack, caseRim, dialPlate } do
+			local tr = if open then 1 else 0
+			if p.Transparency ~= tr then
+				p.Transparency = tr
+			end
+		end
+	end
+	local wet = -1
+	local function paint(front: number) -- everything nearer than `front` belongs to the stopped world
+		if front == wet then
+			return
+		end
+		wet = front
+		for _, s in set do
+			local k = seg(front, s.dist - 2, s.dist + 7)
+			local c = s.day:Lerp(s.sepia, k)
+			if s.part.Color ~= c then
+				s.part.Color = c
+			end
+		end
+	end
+	paint(0)
+
+	------------------------------------------------------------------ drawing words
+	local function line(a: Vector3, b: Vector3, w: number, color: Color3, tr: number)
+		sw:line(a, b, w, color, tr)
+	end
+	-- gear in the XY plane of cf; glowing = share of the inner line that is lit
+	local function gear(cf: CFrame, r: number, n: number, w: number, color: Color3, glowing: number, glowColor: Color3?, spokes: number?)
+		local len = TAU * r / n * 1.05
+		local lit = floor(n * glowing + 0.5)
+		for i = 1, n do
+			local a = cf * ang(0, 0, -i / n * TAU)
+			sw:bar(a * cfn(0, r, 0), v3(len, w, w * 0.7), color, 0, true)
+			sw:bar(a * cfn(0, r + w * 0.85, 0), v3(len * 0.5, w * 0.8, w * 0.6), color, 0, true)
+			if i <= lit then
+				sw:bar(a * cfn(0, r - w * 0.62, 0), v3(len, w * 0.14, w * 0.78), glowColor or GOLD, 0)
+			end
+		end
+		for i = 1, spokes or 0 do
+			sw:bar(cf * ang(0, 0, i / (spokes or 1) * TAU) * cfn(0, r * 0.5, 0), v3(w * 0.7, r, w * 0.4), color, 0, true)
+		end
+	end
+	local function numeral(cf: CFrame, h: number, text: string, color: Color3, tr: number, solid: boolean?)
+		local widths: { [string]: number } = { I = 0.32, V = 0.72, X = 0.72 }
+		local total = 0
+		for i = 1, #text do
+			total += widths[string.sub(text, i, i)]
+		end
+		local x, w = -total / 2, h * 0.13
+		for i = 1, #text do
+			local ch = string.sub(text, i, i)
+			local half = widths[ch] / 2
+			local mid = cf * cfn((x + half) * h, 0, 0)
+			if ch == "I" then
+				sw:bar(mid, v3(w, h, w), color, tr, solid)
+			elseif ch == "V" then
+				sw:bar(mid * cfn(-0.15 * h, 0, 0) * ang(0, 0, rad(17)), v3(w, h, w), color, tr, solid)
+				sw:bar(mid * cfn(0.15 * h, 0, 0) * ang(0, 0, rad(-17)), v3(w, h, w), color, tr, solid)
+			else
+				sw:bar(mid * ang(0, 0, rad(30)), v3(w, h * 1.08, w), color, tr, solid)
+				sw:bar(mid * ang(0, 0, rad(-30)), v3(w, h * 1.08, w), color, tr, solid)
+			end
+			x += widths[ch]
+		end
+	end
+	-- point on the clock face: a = clockwise from the top
+	local function onFace(a: number, r: number, z: number): Vector3
+		return base + C + v3(sin(a) * r, cos(a) * r, FACE + z)
+	end
+	local function hands(minute: number, hour: number, color: Color3)
+		for i, a in { minute, hour } do
+			local len, w = if i == 1 then 2.55 else 1.6, if i == 1 then 0.2 else 0.28
+			local cf = cfn(onFace(0, 0, if i == 1 then 0.42 else 0.28)) * ang(0, 0, -a)
+			sw:bar(cf * cfn(0, len / 2 - 0.25, 0), v3(w, len + 0.5, 0.1), color, 0, true)
+			sw:bar(cf * cfn(0, len * 0.72, 0) * ang(0, 0, pi / 4), v3(w * 2, w * 2, 0.1), color, 0, true)
+		end
+	end
+	local function face(k: number) -- numerals and strokes; k = how far they have come off
+		for i = 1, 60 do
+			local big = i % 5 == 0
+			if big or density > 0.6 then
+				local a = i / 60 * TAU
+				local go = ease(seg(k, hash(i, 5) * 0.4, 1))
+				if go < 0.97 then
+					local p = onFace(a - go * 2.2, mix(2.86, 0.3, go) + sin(go * pi) * 2, 0.06 + sin(go * pi) * 2.6)
+					sw:bar(cfn(p) * ang(go * 5, go * 4, -a), v3(if big then 0.12 else 0.05, if big then 0.26 else 0.16, 0.05), if k > 0 then GOLD else rgb(30, 30, 40), 0, k == 0)
+				end
+			end
+		end
+		for i = 1, 12 do
+			local a = i / 12 * TAU
+			local go = ease(seg(k, hash(i, 6) * 0.35, 1))
+			if go < 0.97 then
+				local p = onFace(a + go * 3, mix(2.25, 0.2, go) + sin(go * pi) * 3.4, 0.08 + sin(go * pi) * (3 + hash(i, 8) * 2))
+				numeral(cfn(p) * ang(go * sg(i, 3) * 4, go * sg(i, 4) * 4, 0), 0.62 * (1 + go), ROMAN[i], if k > 0 then rgb(60, 36, 20):Lerp(HOT, min(k * 3, 1)) else rgb(30, 30, 40), 0, k < 0.1)
+			end
+		end
+	end
+	-- rain: its own clock can slow down, bend towards the face, or stop drop by drop
+	local function rain(clock: (dist: number) -> number, bend: number, look: Vector3, spread: number)
+		for i = 1, N(190) do
+			local x, z = sg(i, 1) * spread, sg(i, 2) * spread
+			local dist = v3(look.X + x, 0, look.Z + z).Magnitude
+			local rc = clock(dist)
+			local moving = clock(dist + 0.35) ~= rc or bend > 0 or rc < 0
+			local h = 19 + hash(i, 4) * 3
+			local y = (hash(i, 3) * h - math.abs(rc) * 34) % h
+			local p = base + v3(look.X + x, y, look.Z + z)
+			if rc < 0 then -- stopped: a round drop with a bright rim, the front passed
+				sw:bar(cfn(p), v3(0.15, 0.21, 0.15), rgb(190, 222, 255), 0.05, false, Enum.PartType.Ball)
+			elseif bend > 0 then
+				local k = ease(seg(bend, hash(i, 7) * 0.6, 1))
+				local goal = base + C + v3(0, 0, FACE)
+				local ahead = min(k + 0.05, 1)
+				local function at(m: number): Vector3
+					local r = (p - goal) * (1 - m)
+					local a = m * 2.4
+					return goal + v3(r.X * cos(a) - r.Y * sin(a), r.X * sin(a) + r.Y * cos(a), r.Z)
+				end
+				if k < 0.96 then
+					line(at(k), at(ahead) - v3(0, 0.9 * (1 - k), 0), 0.05, COLD:Lerp(HOT, k), 0.35)
+				end
+			else
+				sw:bar(cfn(p), v3(0.035, 1.5, 0.035), rgb(150, 178, 224), if moving then 0.55 else 0.4)
+			end
+		end
+	end
+	-- soft light behind a point, as seen from the camera: a dark hero always gets one
+	local function behind(at: Vector3, size: number, color: Color3, tr: number, back: number)
+		local dir = (at - cut.state.pos).Unit
+		sw:glow(at + dir * back, size, color, tr)
+	end
+
+	------------------------------------------------------------------ poses (turns in body axes, +X = to the front)
+	local function rx(d: number): CFrame
+		return ang(rad(d), 0, 0)
+	end
+	local STEP = 0.9 -- half a step
+	-- legs that never slide: the standing foot moves back exactly as fast as the body moves on
+	local function stride(way: number): ({ [string]: CFrame }, number)
+		local p = way / (2 * STEP) + 0.5
+		local u = p - floor(p)
+		local a, b = math.asin((STEP - 2 * STEP * u) / 2), math.asin((-STEP + 2 * STEP * ease(u)) / 2)
+		local left = floor(p) % 2 == 0
+		local legL, legR = if left then a else b, if left then b else a
+		return {
+			LeftHip = ang(legL, 0, 0), RightHip = ang(legR, 0, 0), LeftShoulder = ang(legR * 0.8, 0, 0), RightShoulder = ang(legL * 0.8, 0, 0),
+			RootJoint = ang(rad(-3), -(legL - legR) * 0.08, 0), Neck = rx(4),
+		}, 2 * cos(a) - 2
+	end
+	-- turn that lets an arm point at a place
+	local function reach(root: CFrame, side: number, at: Vector3): CFrame
+		local shoulder = root * v3(1.5 * side, 0.5, 0)
+		local d = root:VectorToObjectSpace(at - shoulder).Unit
+		local down = v3(0, -1, 0)
+		local axis = down:Cross(d)
+		if axis.Magnitude < 1e-3 then
+			return CFrame.identity
+		end
+		return CFrame.fromAxisAngle(axis.Unit, math.acos(math.clamp(down:Dot(d), -1, 1)))
+	end
+	local function floating(t: number, wild: number): { [string]: CFrame }
+		return {
+			RightShoulder = ang(rad(120 + sin(t * 5.1) * 26 * wild), 0, rad(38 + sin(t * 4.3) * 18 * wild)),
+			LeftShoulder = ang(rad(118 + sin(t * 4.6 + 2) * 26 * wild), 0, rad(-40 + sin(t * 5.3) * 18 * wild)),
+			RightHip = ang(rad(-14 + sin(t * 4.1 + 1) * 24 * wild), 0, rad(9)), LeftHip = ang(rad(24 + sin(t * 4.4 + 4) * 24 * wild), 0, rad(-9)),
+			Neck = ang(rad(-14 + sin(t * 3) * 6 * wild), rad(sin(t * 2.3) * 12 * wild), 0),
+		}
+	end
+	local hero = CFrame.identity -- root of the figure in this frame
+	local function pose(cf: CFrame, turns: { [string]: CFrame })
+		hero = cf
+		if actor then
+			actor:pose(cf, turns)
+		end
+	end
+	local HX, HZ = -1.35, 2.15 -- where he stands at the clock
+	local START = 7 * 2 * STEP -- seven steps
+	local function away()
+		if actor then
+			actor:hide()
+		end
+	end
+
+	local STREET: VfxKit.Mood = { ambient = rgb(58, 70, 108), brightness = 1.1, clock = 0.5, fog = rgb(16, 22, 44), fogEnd = 210 }
+	local SEPIA: VfxKit.Mood = { ambient = rgb(104, 82, 58), brightness = 1.4, clock = 0.5, fog = rgb(34, 22, 12), fogEnd = 210 }
+	local SPACE: VfxKit.Mood = { void = rgb(3, 3, 8), ambient = rgb(56, 50, 66), brightness = 1.6 }
+	local NOTHING: VfxKit.Mood = { void = BLACK, ambient = BLACK, brightness = 0 }
+
+	------------------------------------------------------------------ scenes
+	local ONE = TAU / 60 -- one minute on the dial
+	local START_MINUTE = -ONE * 1 -- 11:59
+	local function street(t: number)
+		cut:mood(STREET, "street")
+		paint(0)
+		light(base + v3(0, 4.4, 3.4), rgb(255, 208, 134), 1.6, 26)
+		local way = START * ease(seg(t, 0.2, T.hand - 0.25)) ^ 0.92
+		way = min(way, START)
+		local turns, bob = stride(way)
+		pose(cfn(base + v3(HX, H + bob, HZ + START - way)), turns)
+		face(0)
+		hands(START_MINUTE, -ONE * 1 / 12, rgb(30, 28, 36))
+		rain(function() return t end, 0, v3(0, 0, 10), 20)
+		sw:glow(base + C + v3(0, 0, 0.4), 15, rgb(255, 190, 104), 0.72)
+		if t < 2.1 then
+			local k = t / 2.1
+			cut:shot(base + v3(mix(-5.6, -4.8, k), mix(8, 5.4, k), mix(26, 23.5, k)), base + v3(0, 5.4, 0), 52, -1.5)
+		else
+			local k = seg(t, 2.1, T.hand)
+			local z = hero.Position.Z - base.Z
+			cut:shot(base + v3(mix(-4.2, -4.7, k), mix(3.4, 5.5, k), max(z - 5.6, 0)), hero.Position + v3(0.2, mix(0.8, 1.3, k), 0), mix(46, 40, k), 2)
+		end
+	end
+
+	-- the hand: 11:59 -> pushed back to 11:52, trembling; then it breaks loose
+	local function minuteAt(t: number): number
+		local a = START_MINUTE + ONE * 0.85 * out(seg(t, 4.75, 4.85)) -- one last tick towards twelve ...
+		a -= ease(seg(t, 5.55, 7.1)) * ONE * 9 -- ... and he pushes it back
+		if t > 5.5 and t < T.wild then
+			a += math.noise(t * 14, 3) * 0.03
+		end
+		return a - max(0, t - T.wild) ^ 2.2 * 5
+	end
+	local function atClock(t: number)
+		local a = minuteAt(t)
+		local grab = onFace(a, 1.45, 0.5)
+		local lean = ease(seg(t, 5.4, 6.4))
+		local root = cfn(base + v3(HX - 0.1 * lean, H - 0.1 * lean, HZ)) * ang(0, rad(-10), rad(5 * lean)) * rx(-7 * lean)
+		local up = ease(seg(t, 4.85, 5.35))
+		local arm = CFrame.identity:Lerp(reach(root, 1, grab), 1)
+		if up < 1 then
+			arm = reach(root, 1, (root * v3(1.5, -1.5, 0)):Lerp(grab, up) + root.LookVector * sin(up * pi) * 1.2)
+		end
+		pose(root, {
+			RightShoulder = arm, LeftShoulder = ang(rad(-34 * lean), 0, rad(-12 * lean)),
+			RightHip = rx(-12 * lean), LeftHip = rx(16 * lean), Neck = ang(rad(14), rad(-8), 0),
+		})
+		return a
+	end
+	local function handScene(t: number)
+		cut:mood(STREET, "street")
+		local a = atClock(t)
+		openCase(t >= 5.85)
+		local strain = ease(seg(t, 5.6, T.wild))
+		light(base + v3(-0.4, 4.2, 3.6), rgb(255, 208, 134):Lerp(rgb(255, 150, 60), strain), 1.6 + strain, 22)
+		face(0)
+		hands(a, -ONE / 12 - strain * 0.05, rgb(30, 28, 36):Lerp(rgb(255, 120, 40), strain * 0.6))
+		rain(function() return t - strain * (t - 5.6) * 0.45 end, 0, v3(0, 0, 10), 20)
+		if t < 5.85 then
+			sw:glow(base + C + v3(0, 0, 0.3), 12, rgb(255, 170, 80), 0.75)
+		end
+		for i = 1, floor(strain * 26) do -- hairline light leaves the hub: first sign that something breaks
+			local d, l = hash(i, floor(t * 12)) * TAU, 0.3 + hash(i, 9) * 1.6 * strain
+			line(onFace(d, 0.25, 0.2), onFace(d + 0.05, 0.25 + l, 0.25), 0.025, HOT, 0.2)
+		end
+		if t < 5.85 then
+			local k = seg(t, T.hand, 5.85)
+			cut:shot(base + v3(mix(2.7, 1.9, k), mix(4.9, 5.2, k), mix(4.7, 4.1, k)), base + v3(-0.15, 5.1, 0.6), 44, 3)
+		else -- out of the clock: strokes and hands dark in front of his face
+			local k = seg(t, 5.85, T.wild)
+			cut:shot(base + v3(mix(1.5, 0.9, k), mix(3.5, 3.8, k), mix(-3.6, -3, k)), hero.Position + v3(0.35, 1.25, 0), mix(46, 40, k), 3 + 3 * k, 0.02 + 0.05 * k)
+		end
+	end
+
+	-- gears unfold out of the face, one behind the other, towards the hero
+	local function mouth(t: number, k: number)
+		for i = 1, 5 do
+			local g = out(seg(k, i * 0.09, i * 0.09 + 0.5))
+			if g > 0 then
+				local r = mix(0.4, 1.5 + i * 0.85, g)
+				gear(cfn(base + C + v3(0, 0, FACE - 0.2 + g * (6 - i) * 0.55)) * ang(0, 0, t * (if i % 2 == 0 then 1.7 else -1.4) * (1 + k * 2)), r, 10 + i * 2, 0.34, if i % 2 == 0 then DARK else BRASS, 1, if i % 2 == 0 then AMBER else GOLD)
+			end
+		end
+	end
+	local function wild(t: number)
+		cut:mood(STREET, "street")
+		local k = seg(t, T.wild, T.shaft - 0.4)
+		local pull = ease(seg(t, T.pull, T.shaft - 0.1))
+		openCase(false)
+		dialPlate.Color = rgb(255, 238, 200):Lerp(rgb(8, 5, 6), ease(seg(k, 0.12, 0.4)))
+		light(base + v3(0, 4, 3.5), GOLD, 2.6, 30)
+		face(seg(k, 0, 0.62))
+		if k < 0.5 then
+			hands(minuteAt(t), minuteAt(t) / 5, GOLD)
+		end
+		mouth(t, k)
+		rain(function() return min(t, T.wild + 0.6) end, seg(t, 8, T.shaft + 0.2), v3(0, 0, 10), 20)
+		-- thrown back, digs in his heels, then his feet leave the ground
+		local back = out(seg(t, T.wild, T.wild + 0.5))
+		local start = v3(HX, H, HZ)
+		local held = start:Lerp(v3(0.4, H - 0.15, 7.2), back) - v3(0, 0, ease(seg(t, 8.5, T.pull)) * 1.1)
+		local goal = C + v3(0, 0, 1)
+		local at = held:Lerp(goal, pull ^ 1.6) + v3(0, sin(pull * pi) * 1.5, 0)
+		local turns: { [string]: CFrame }
+		if t < T.pull then
+			local brace = ease(seg(t, 7.8, 8.4))
+			turns = {
+				RightShoulder = ang(rad(mix(70, 96, brace)), 0, rad(14)), LeftShoulder = ang(rad(mix(60, 104, brace)), 0, rad(-14)),
+				RightHip = rx(30 * brace + 8), LeftHip = rx(-22 * brace), Neck = rx(8 * brace),
+			}
+		else
+			turns = floating(t * 1.4, 0.8)
+		end
+		local shrink = pull ^ 1.6
+		pose(cfn(base + at) * ang(rad(mix(14 * back, -84, ease(seg(pull, 0, 0.55)))), pull * pull * 2.4, 0), turns)
+		sw:glow(base + C + v3(0, 0, FACE), 10 + k * 14, AMBER, 0.55, nil, 0)
+		sw:glow(base + C + v3(0, 0, FACE - 0.1), 3 + k * 3, HOT, 0.25)
+		if t < 8.6 then -- from the clock's side: the parts come at us, he flies back
+			local s = seg(t, T.wild, 8.6)
+			cut:shot(base + v3(mix(5.6, 7.2, s), mix(3.4, 2.8, s), mix(7.5, 8.6, s)), base + v3(-0.6, 3.9, 2.2), 58, 5 - 3 * s, 0.12)
+		elseif t < T.pull + 0.1 then -- side view: the pull becomes visible
+			local s = seg(t, 8.6, T.pull + 0.1)
+			cut:shot(base + v3(-13 + s, 3, 6.5 - s), base + v3(0, 4, 3.6), 50, -3, 0.06)
+		else -- behind him: he against the light
+			local s = seg(t, T.pull + 0.1, T.shaft)
+			cut:shot(base + v3(mix(1.8, 0.3, s), mix(2.2, 3.4, s), mix(13.5, 9.5, ease(s))), base + C, mix(54, 40, s), s * s * 24, 0.1)
+		end
+		return shrink
+	end
+
+	-- iris of twelve blades right in front of the camera: closes over the street, opens in the shaft
+	local function iris(open: number)
+		if open >= 1 then
+			return
+		end
+		local cam = cut.camera.CFrame
+		local r = 2.6 * open
+		for i = 1, 12 do
+			local cf = cam * cfn(0, 0, -1.6 - i * 0.004) * ang(0, 0, i / 12 * TAU + open * 1.2)
+			sw:bar(cf * cfn(0.5, r + 1.5, 0), v3(2.4, 3, 0.002), rgb(16, 11, 8), 0, true)
+			sw:bar(cf * cfn(0.5, r + 0.012, 0.003), v3(2.4, 0.024, 0.002), GOLD, 0)
+		end
+	end
+
+	local function shaft(t: number)
+		cut:mood(SPACE, "shaft")
+		local tt = t - T.shaft
+		local fall = tt * 62
+		local at = VOID + v3(sin(t * 1.3) * 1.6, -fall, cos(t * 1.1) * 1.6)
+		local spin = tt * 0.9
+		pose(cfn(at) * ang(rad(-74 + sin(t * 1.9) * 16), spin, rad(sin(t * 1.5) * 20)), floating(t, 1))
+		local shot = if t < 12.7 then 1 elseif t < 14.2 then 2 else 3
+		if shot == 1 then
+			local k = seg(t, T.shaft, 12.7)
+			cut:shot(at + v3(3.2 - k * 5, 15 - k * 3, 4 - k * 3), at + v3(0, -20, 0) + v3(0.1, 0, 0), 68, t * 26, 0.05)
+		elseif shot == 2 then
+			cut:shot(at + v3(31, 5, 13 - (t - 12.7) * 7), at + v3(0, -1, 0), 58, -8, 0)
+		else
+			local k = seg(t, 14.2, T.glass)
+			cut:shot(at + v3(1.6, -9 + k * 2.4, 2.4), at + v3(0, 1, 0), 62, -t * 20, 0.04)
+		end
+		light(at + (cut.state.pos - at).Unit * 6 + v3(0, -5, 0), GOLD, 2, 34)
+		local gap = 25
+		local first = floor(-(fall + 95) / gap)
+		for j = first, floor((55 - fall) / gap) do
+			local y = j * gap
+			local r = 17 + hash(j, 1) * 7
+			local turn = t * (if j % 2 == 0 then 0.7 else -0.55) + j
+			local near = 1 - seg(abs(y + fall), 40, 150) * 0.6
+			gear(cfn(VOID + v3(0, y, 0)) * ang(pi / 2, 0, 0) * ang(0, 0, turn), r, N(20), 2.4, BRASS:Lerp(DARK, hash(j, 2)):Lerp(BLACK, 1 - near), 1, GOLD:Lerp(AMBER, hash(j, 3)))
+			-- a smaller wheel bites into it from the side
+			local d = hash(j, 4) * TAU
+			gear(cfn(VOID + v3(cos(d) * (r + 8), y + 1, sin(d) * (r + 8))) * ang(pi / 2, 0, 0) * ang(0, 0, -turn * 2), 6.4, N(12), 1.5, STEEL, 1, COLD, 3)
+		end
+		for i = 1, 12 do -- lost numerals fall with him, some slower, some faster
+			local rel = (hash(i, 1) * 150 + tt * sg(i, 2) * 26) % 150 - 90
+			local a = hash(i, 3) * TAU + t * 0.2
+			local d = 6 + hash(i, 4) * 7
+			numeral(cfn(at + v3(cos(a) * d, rel, sin(a) * d)) * ang(t * sg(i, 5) * 2, t * sg(i, 6) * 2, i), 2.2, ROMAN[i], HOT, 0.1)
+		end
+		for i = 1, N(46) do -- air rushing past
+			local rel = (hash(i, 7) * 160 + tt * 90) % 160 - 100
+			local a, d = hash(i, 8) * TAU, 4 + hash(i, 9) * 11
+			sw:bar(cfn(at + v3(cos(a) * d, rel, sin(a) * d)), v3(0.05, 7, 0.05), if i % 3 == 0 then COLD else HOT, 0.55)
+		end
+		local deep = VOID + v3(0, -fall - 190, 0)
+		sw:glow(deep, 150, AMBER, 0.35)
+		sw:glow(deep + v3(0, 8, 0), 60, HOT, 0.1)
+		if shot == 2 then
+			behind(at, 24, AMBER, 0.35, 8)
+		elseif shot == 3 then
+			sw:glow(at + v3(0, 60, 0), 74, GOLD, 0.25)
+			sw:glow(at + v3(0, 58, 0), 26, HOT, 0.15)
+		end
+	end
+
+	-- everything stands still, even the spray; he hangs in front of an invisible watch glass
+	local GL = VOID + v3(0, 0, -400)
+	local RAYS, LEVELS = 13, 6
+	local function shard(i: number, l: number, grow: number): Vector3
+		local a = (i + sg(i % RAYS, 11) * 0.34) / RAYS * TAU + sg((i % RAYS) * 7 + l, 12) * 0.24
+		local r = (l / LEVELS) ^ 1.45 * 9.5 * (1 + sg((i % RAYS) + l * 31, 13) * 0.14) * grow
+		return GL + v3(cos(a) * r, sin(a) * r, 0)
+	end
+	local function glass(t: number)
+		cut:mood(SPACE, "glass")
+		local smash = seg(t, T.smash, T.black)
+		local hand = out(seg(t, 16, T.touch))
+		local root = cfn(GL + v3(-1.35, -1.6, 2.75 - 0.25 * hand + smash * 1.5)) * ang(rad(4 * hand), rad(-8), 0)
+		pose(root, {
+			RightShoulder = if hand > 0 then reach(root, 1, (root * v3(1.7, -1.4, -0.4)):Lerp(GL + v3(0.05, -0.05, 0), hand)) else ang(rad(20), 0, rad(24)),
+			LeftShoulder = ang(rad(16), 0, rad(-34)), RightHip = rx(-10), LeftHip = rx(18), Neck = ang(rad(8), rad(-6), 0),
+		})
+		light(GL + v3(0.5, 0.5, -3.5), HOT, 1.2 + 2.5 * seg(t, T.touch, T.smash), 24)
+		for i = 1, 5 do -- the gears stand
+			gear(cfn(GL + v3(cos(i * 1.26 - 1.2) * 42, sg(i, 22) * 11 + 3, sin(i * 1.26 - 1.2) * 42)) * ang(rad(sg(i, 23) * 40), rad(sg(i, 24) * 50), i), 9 + hash(i, 25) * 8, N(18), 2, DARK, 0.6, AMBER, 4)
+		end
+		for i = 1, N(60) do
+			local p = GL + v3(sg(i, 26) * 16, sg(i, 27) * 9, 6 - hash(i, 28) * 30)
+			sw:bar(cfn(p) * ang(i, i * 2, 0), v3(0.09, 0.09, 0.09), if i % 3 == 0 then COLD else GOLD, 0.2)
+		end
+		-- the crack: rays from the finger, jagged rings between them, bright at the point of touch
+		local g = seg(t, T.touch, T.smash)
+		local stage = if g < 0.45 then out(g / 0.45) * 2.4 else 2.4 + ease((g - 0.45) / 0.55) * (LEVELS - 2.4)
+		if smash == 0 and g > 0 then
+			for i = 1, RAYS do
+				for l = 1, LEVELS do
+					local k = math.clamp(stage - l + 1, 0, 1)
+					if k > 0 then
+						local a, b = shard(i, l - 1, 1), shard(i, l, 1)
+						local w = 0.055 * (1 - l / (LEVELS + 2))
+						line(a, a:Lerp(b, k), w, HOT, 0)
+						if stage > l + 0.4 and hash(i * 5 + l, 14) > 0.25 then
+							line(b, shard(i + 1, l, 1), w * 0.55, GOLD, 0.15)
+						end
+					end
+				end
+			end
+			sw:glow(GL + v3(0, 0, -0.4), 1 + g * 4, HOT, 0.55 - g * 0.2)
+		elseif smash > 0 then -- the panes come out of their frame towards us
+			for i = 1, RAYS do
+				for l = 1, LEVELS do
+					local a, b, c, d = shard(i, l - 1, 1), shard(i, l, 1), shard(i + 1, l, 1), shard(i + 1, l - 1, 1)
+					local mid = (a + b + c + d) / 4
+					local dirOut = (mid - GL) / 9
+					local fly = smash * 0.55
+					local p = mid + dirOut * fly * 14 + v3(0, -9 * fly * fly, fly * (13 + hash(i * 3 + l, 15) * 22))
+					local size = v3((c - b).Magnitude * 0.92, (b - a).Magnitude * 0.92, 0.05)
+					local cf = cfn(p) * ang(sg(i + l * 9, 16) * fly * 6, sg(i + l * 9, 17) * fly * 6, math.atan2(mid.Y - GL.Y, mid.X - GL.X) - pi / 2)
+					sw:bar(cf, size, rgb(28, 30, 46), 0.1, true)
+					sw:bar(cf * cfn(0, size.Y / 2, 0), v3(size.X, 0.05, 0.07), HOT, 0)
+				end
+			end
+		end
+		if t < 16.35 then
+			local k = seg(t, T.glass, 16.35)
+			cut:shot(GL + v3(mix(-8.6, -7.4, k), 0.7, mix(-3.6, -3, k)), GL + v3(-0.8, -0.7, 1.3), 44, 0)
+		elseif t < 17.25 then -- through the glass into his face
+			local k = seg(t, 16.35, 17.25)
+			cut:shot(GL + v3(-3.1, 0.7, mix(-5.4, -4.7, k)), GL + v3(-0.85, -0.05, 1.2), 46, 3)
+		else
+			local k = seg(t, 17.25, T.black)
+			cut:shot(GL + v3(1.4 - k, 1.1, mix(8.2, 9, k)), GL, 56, -3, 0.03 + smash * 0.25)
+		end
+	end
+
+	------------------------------------------------------------------ the clock of the world
+	local W = VOID + v3(0, 0, 900)
+	local CORE = v3(0, 60, -138)
+	local DZ = -60 -- he stands on the twelve
+	local DEEP: VfxKit.Mood = { void = rgb(3, 3, 8), ambient = rgb(34, 32, 48), brightness = 0.7 }
+	-- three rings of strokes around a heart of gears. calm 0 = every ring on its own axis, 1 = all in one plane. dark = lights that are already out
+	local function worldClock(at: Vector3, size: number, t: number, grow: number, calm: number, dark: number)
+		for r = 1, 3 do
+			local g = out(seg(grow, (r - 1) * 0.16, (r - 1) * 0.16 + 0.55))
+			if g > 0 then
+				local radius = size * (1.18 - r * 0.24)
+				local wobble = ang(rad(({ 68, -52, 24 })[r]), rad(({ 12, 40, -62 })[r]), 0) * ang(0, t * ({ 0.22, -0.3, 0.42 })[r], 0)
+				local cf = cfn(at) * wobble:Lerp(CFrame.identity, calm) * ang(0, 0, t * ({ 0.12, -0.2, 0.3 })[r] * (1 - calm))
+				local n = N(({ 60, 48, 36 })[r])
+				for i = 1, floor(n * g) do
+					local a = cf * ang(0, 0, -i / n * TAU)
+					local big = i % (n // 12) == 0
+					local off = seg(dark * 3.4 - (r - 1) - i / n, 0, 0.12)
+					sw:bar(a * cfn(0, radius, 0), v3(TAU * radius / n * 1.04, size * 0.022, size * 0.06), BRASS:Lerp(DARK, r * 0.25), 0, true)
+					if off < 1 then
+						local l = size * (if big then 0.12 else 0.06)
+						sw:bar(a * cfn(0, radius - l * 0.5 - size * 0.015, 0), v3(size * (if big then 0.02 else 0.009), l, size * 0.02), (if big then HOT else GOLD):Lerp(BLACK, off), off)
+					end
+				end
+			end
+		end
+		local heart = out(seg(grow, 0.45, 0.9))
+		if heart > 0 then
+			for i = 1, 3 do
+				local lit = 1 - seg(dark * 3.4 - 2.4, 0, 0.7)
+				gear(cfn(at) * ang(rad(20 * i) * (1 - calm), rad(50 * i) * (1 - calm), t * (if i == 2 then -1 else 0.8) * (1 - calm)), size * (0.1 + 0.075 * i) * heart, N(12 + i * 2), size * 0.035, if i == 2 then STEEL else BRASS, lit, if i == 2 then COLD else GOLD, if i == 1 then 4 else 0)
+			end
+		end
+	end
+	local function dialFloor(t: number, lit: number, dark: number)
+		sw:bar(cfn(W + v3(0, -0.6, 0)) * up90, v3(1, 150, 150), rgb(9, 9, 15), 0, true, Enum.PartType.Cylinder)
+		local show = seg(lit, 5, 14) * (1 - seg(dark, 0, 0.3))
+		if show > 0 then -- both giant hands point at him
+			for i, len in { 49, 31 } do
+				local w = if i == 1 then 1.5 else 2.6
+				local cf = cfn(W + v3(0, 0.15 * i, 0)) * ang(0, if i == 1 then 0.035 else -0.03, 0)
+				sw:bar(cf * cfn(0, 0, -len / 2 * show), v3(w, 0.2, len * show), BRASS, 0, true)
+				sw:bar(cf * cfn(0, 0.08, -len / 2 * show), v3(w * 0.25, 0.2, len * show * 0.96), GOLD, 0.1)
+			end
+			for k = 1, 2 do
+				local rr, n = 17 * k + 6, N(24 * k)
+				for i = 1, floor(n * show) do
+					sw:bar(cfn(W) * ang(0, -i / n * TAU, 0) * cfn(0, 0.03, -rr), v3(TAU * rr / n * 0.62, 0.1, 0.35), AMBER, 0.2)
+				end
+			end
+		end
+		for i = 0, 59 do
+			local on = seg(lit, i, i + 0.6)
+			local off = seg(dark * 1.5 - i / 60 * 0.5, 0, 0.1)
+			if on > 0 and off < 1 then
+				local big = i % 5 == 0
+				local a = cfn(W) * ang(0, -i / 60 * TAU, 0)
+				local l = if big then 13 else 5
+				sw:bar(a * cfn(0, 0.02, -68 + l / 2), v3(if big then 1.5 else 0.6, 0.12, l * out(on)), (if big then HOT else GOLD):Lerp(BLACK, off * 0.9), 0.05)
+			end
+		end
+	end
+	local function atDial(t: number, turns: { [string]: CFrame })
+		pose(cfn(W + v3(0, H, DZ)) , turns)
+	end
+	local function dial(t: number)
+		cut:mood(DEEP, "dial")
+		local dark = seg(t, 25.3, 26.25)
+		-- 12 strokes come slowly, the rest races round the dial
+		local lit = if t < 21.2 then seg(t, T.dial, 21.2) ^ 1.6 * 5 else 5 + ease(seg(t, 21.2, 23)) * 55
+		local grow = seg(t, 22.5, 24.3)
+		local calm = ease(seg(t, 24.3, 25.2))
+		local look = ease(seg(t, 21.3, 22.4))
+		local shield = out(seg(t, 26.45, 26.75))
+		atDial(t, {
+			Neck = ang(rad(mix(-16, 24, look)), 0, 0),
+			RightShoulder = ang(rad(mix(4, 112, shield)), 0, rad(mix(3, -28, shield))), LeftShoulder = ang(rad(mix(-4, 104, shield)), 0, rad(mix(-3, 28, shield))),
+			RightHip = rx(-14 * shield), LeftHip = rx(18 * shield), RootJoint = rx(-6 * shield),
+		})
+		dialFloor(t, lit, dark)
+		if grow > 0 then
+			worldClock(W + CORE, 62, t, grow, calm, dark)
+			sw:glow(W + CORE + v3(0, 0, -30), 130 * grow, AMBER, mix(0.62, 1, dark))
+			sw:glow(W + CORE, 30 * grow * (1 - dark * 0.8), HOT, mix(0.2, 0.05, dark))
+		end
+		if dark >= 1 then -- one last point
+			local k = seg(t, 26.25, T.burst)
+			sw:glow(W + CORE, mix(7, 2.4, ease(k)), HOT, 0, nil, 4, 2)
+			for i = 1, 2 do
+				local k2 = seg(t, 26.05 + i * 0.12, T.burst)
+				local r = mix(58, 0.5, k2 ^ 2)
+				for j = 1, 48 do
+					local a = cfn(W + CORE) * ang(0, 0, j / 48 * TAU)
+					sw:bar(a * cfn(0, r, 0), v3(TAU * r / 48, 0.16, 0.16), GOLD, 0.25)
+				end
+			end
+		end
+		light(W + v3(0, mix(0.6, 13, grow), DZ - 7), GOLD:Lerp(HOT, 0.4), mix(2.2, 0.15, dark), 34)
+		if t < 21.3 then -- low at the ground: the stroke under his feet, then its neighbours
+			local k = seg(t, T.dial, 21.3)
+			cut:shot(W + v3(mix(-10, -7, k), 1.1, mix(DZ + 9, DZ + 7.5, k)), W + v3(1.6, 2.7, DZ - 2), 52, 0)
+			sw:glow(W + v3(0, 0.3, DZ - 1), 26, AMBER, mix(1, 0.62, ease(seg(t, T.dial, 20.1))), nil, -3)
+		elseif t < 22.75 then -- from high above: the light races round the dial, he is the smallest thing on it
+			local k = seg(t, 21.3, 22.75)
+			cut:shot(W + v3(mix(16, 4, k), mix(84, 96, k), mix(40, 46, k)), W + v3(0, 0, -8), 66, mix(-9, 4, k))
+		elseif t < 24.4 then -- low and far: something wakes up above him
+			local k = ease(seg(t, 22.75, 24.4))
+			cut:shot(W + v3(mix(24, 17, k), 5, mix(DZ + 70, DZ + 62, k)), W + v3(0, mix(33, 36, k), DZ - 10), 64, -2)
+		else -- close behind him, he looks up at it
+			local k = seg(t, 24.4, T.burst)
+			cut:shot(W + v3(mix(4.6, 3.6, k), 1.5, mix(DZ + 14, DZ + 11, k)), W + v3(0.6, mix(8.4, 8.8, k), DZ - 8), mix(66, 60, k), 1)
+		end
+	end
+	local function burst(t: number)
+		cut:mood(DEEP, "dial")
+		local k = seg(t, T.burst, T.frozen + 0.1)
+		local e = out(k)
+		atDial(t, {
+			RightShoulder = ang(rad(128), 0, rad(-28)), LeftShoulder = ang(rad(118), 0, rad(28)), RightHip = rx(-18), LeftHip = rx(24), RootJoint = rx(-10), Neck = rx(-10),
+		})
+		sw:bar(cfn(W + v3(0, -0.6, 0)) * up90, v3(1, 150, 150), rgb(9, 9, 15), 0, true, Enum.PartType.Cylinder)
+		local p = W + CORE
+		for i = 1, 22 do -- a few thick rays, more thin ones
+			local thick = i <= 7
+			local d = v3(sg(i, 31), sg(i, 32) * 0.8 - 0.1, sg(i, 33) * 0.7 + 0.25).Unit
+			local len = (if thick then 210 else 130 + hash(i, 34) * 120) * e
+			line(p + d * len * k * 0.45, p + d * len, (if thick then 2.2 else 0.7) * (1 - k * 0.8), if thick then HOT else GOLD, k * 0.7)
+		end
+		for i = 1, 6 do -- whole gears fly out
+			local d = v3(sg(i, 35), sg(i, 36), hash(i, 37) * 0.9 + 0.2).Unit
+			gear(cfn(p + d * e * (60 + hash(i, 38) * 40)) * ang(t * 5 + i, t * 4, i), 5 + hash(i, 39) * 5, 10, 1.8, BRASS, 1, HOT)
+		end
+		for i = 1, N(190) do
+			local d = v3(sg(i, 41), sg(i, 42), sg(i, 43) + 0.2).Unit
+			local s = 0.5 + hash(i, 44) ^ 3 * 4
+			sw:bar(cfn(p + d * e * (30 + hash(i, 45) * 110)) * ang(i + t * 6 * sg(i, 46), i * 2, t * 7 * sg(i, 47)), v3(s, s * 0.35, s * 0.6), if i % 4 == 0 then HOT elseif i % 4 == 1 then GOLD else DARK, 0, i % 4 > 1)
+		end
+		for r = 1, 2 do
+			local radius = e * (if r == 1 then 105 else 64)
+			for j = 1, 40 do
+				local a = cfn(p) * ang(rad(r * 64 - 60), rad(r * 22), 0) * ang(0, 0, j / 40 * TAU)
+				sw:bar(a * cfn(0, radius, 0), v3(TAU * radius / 40, 1.6 * (1 - k), 0.5), if r == 1 then HOT else COLD, k * 0.8)
+			end
+		end
+		sw:glow(p + v3(0, 0, -20), 90 + e * 260, AMBER, 0.1 + k * 0.35)
+		sw:glow(p, 26 + e * 80, HOT, k * 0.4, nil, 0, 2)
+		light(W + v3(0, 9, DZ - 9), HOT, 5, 40)
+		cut:shot(W + v3(3.6, 1.5 + k, DZ + 11 + k * 5), W + v3(0.6, 8.8, DZ - 8), mix(62, 74, e), 1 - 4 * k, 0.6 * (1 - k))
+		cut:cover(HOT, seg(t, T.burst + 0.3, T.frozen + 0.02) ^ 2) -- the only flash: it is the way back into the street
+	end
+
+	------------------------------------------------------------------ the street without time
+	local SPEED = 21
+	local function frozen(t: number)
+		local front = max(0, t - T.frozen - 0.15) * SPEED
+		local done = seg(front, 6, 40)
+		cut:mood({ ambient = (STREET.ambient :: Color3):Lerp(SEPIA.ambient, done), brightness = 1.3, clock = 0.5, fog = (STREET.fog :: Color3):Lerp(SEPIA.fog :: Color3, done), fogEnd = 210 }, if done > 0.5 then "sepia" else "street")
+		paint(front)
+		dialPlate.Color = rgb(255, 238, 200):Lerp(rgb(255, 206, 128), done)
+		cut:cover(HOT, 1 - out(seg(t, T.frozen, T.frozen + 0.45)))
+		light(base + v3(0, 4.4, 3.6), rgb(255, 204, 128), 2, 28)
+		face(0)
+		-- the hand that he pushed back: it stands at 11:51 and shivers
+		hands(START_MINUTE - ONE * 8 + math.noise(t * 9, 5) * 0.02 + ONE * out(seg(t, 36.1, 36.18)) + ONE * out(seg(t, 36.62, 36.7)), -ONE / 12, rgb(34, 32, 40))
+		rain(function(dist: number): number
+			local stopAt = T.frozen + 0.15 + dist / SPEED
+			return if t > stopAt then -stopAt else t
+		end, 0, v3(0, 0, 11), 17)
+		-- the front itself: strokes of a dial that race outwards over the ground
+		if front > 0 and front < 95 then
+			local n = N(72)
+			for i = 1, n do
+				local a = cfn(base) * ang(0, i / n * TAU, 0)
+				local h = (0.8 + hash(i, floor(t * 14)) * 2.6) * (1 - front / 100)
+				sw:bar(a * cfn(0, h / 2, -front), v3(0.22, h, 0.22), HOT, 0.05)
+				sw:bar(a * cfn(0, 0.12, -front + 1), v3(TAU * front / n, 0.1, 0.5), GOLD, 0.1)
+				if i % 2 == 0 then
+					sw:bar(a * cfn(0, 0.1, -front + 3.5), v3(TAU * front / n * 1.1, 0.06, 0.16), AMBER, 0.35)
+				end
+			end
+		end
+		for _, s in set do -- the world becomes a drawing in brass: only the houses' and lamps' outlines
+			if s.lined and front > s.dist then
+				local k = seg(front, s.dist, s.dist + 16)
+				sw:edges(s.part.CFrame, s.part.Size * 1.003, mix(0.5, 0.13, out(k)), HOT:Lerp(rgb(236, 152, 54), k), 0)
+			end
+		end
+		-- the clock of the world stays in the sky, stopped
+		if t > 28.4 then
+			local k = out(seg(t, 28.4, 30))
+			worldClock(base + v3(12, 74, -120), 50 * k, 24.2 + math.floor((t - 28.4) / 1) * 0.012, 1, 0.35, 0)
+			sw:glow(base + v3(12, 74, -160), 170, AMBER, 1 - 0.3 * k)
+		end
+		-- he: wakes up in front of the clock, turns round, walks out between the drops
+		local turned = ease(seg(t, 29.2, T.walk + 0.1))
+		local go = 5 * 2 * STEP
+		local way = go * ease(seg(t, T.walk, T.drop + 0.1))
+		local turns, bob = stride(way)
+		local rootCF = cfn(base + v3(0.3, H + bob, 4.2 + way)) * ang(0, pi * turned, 0)
+		local dropAt = base + v3(-1.75, 4.35, 4.2 + go + 1.5)
+		if t < T.walk then
+			local up = ease(seg(t, 28.2, 28.9)) * (1 - ease(seg(t, 29.2, 29.7)))
+			turns = { RightShoulder = ang(rad(74 * up), 0, rad(-14 * up)), LeftShoulder = ang(rad(66 * up), 0, rad(14 * up)), Neck = rx(-16 * up) } -- looks at his hands
+		elseif t > T.drop then
+			local up = ease(seg(t, T.drop + 0.1, T.drop + 0.8)) * (1 - ease(seg(t, 34.1, 34.7)))
+			turns = { RightShoulder = if up > 0 then reach(rootCF, 1, (rootCF * v3(1.5, -1.5, -0.1)):Lerp(dropAt - v3(0, 0.1, 0.1), up)) else CFrame.identity, Neck = ang(rad(mix(0, 8, up)), rad(-10 * up), 0) }
+		else
+			turns.Neck = ang(rad(8 * sin(t * 1.6)), rad(26 * sin(t * 2.4)), 0) -- looks around while walking
+		end
+		pose(rootCF, turns)
+		-- one drop, big and near: he touches it, it rings
+		local ringK = seg(t, T.drop + 0.85, T.drop + 1.9)
+		if t > T.walk then
+			sw:bar(cfn(dropAt), v3(0.27, 0.36, 0.27), rgb(178, 216, 255):Lerp(HOT, if ringK > 0 then 1 - ringK * 0.6 else 0), 0, false, Enum.PartType.Ball)
+			if ringK > 0 then
+				sw:glow(dropAt, 1.2 + ringK * 2.6, COLD, 0.35 + ringK * 0.65)
+				for r = 0, 1 do
+					local rr = out(ringK) * (1.7 - r * 0.6) + 0.2
+					for j = 1, 28 do
+						local a = cfn(dropAt) * ang(0, 0, j / 28 * TAU)
+						sw:bar(a * cfn(0, rr, 0), v3(TAU * rr / 28 * 1.05, 0.035, 0.035), if r == 0 then HOT else COLD, ringK ^ 1.5)
+					end
+				end
+			end
+		end
+		if t < 29.2 then -- high and wide: the wave runs through the rain
+			local k = seg(t, T.frozen, 29.2)
+			cut:shot(base + v3(mix(5, 3.5, k), mix(18, 14, k), mix(33, 29, k)), base + v3(-0.5, 4, -4), 56, 2, 0.35 * (1 - k) ^ 2)
+		elseif t < T.drop then -- beside him, drops slide past the lens
+			cut:shot(hero.Position + v3(-7.2, 0.4, 3.6), hero.Position + v3(0, 0.9, 0.2), 47, -1)
+		elseif t < T.last then -- face and drop
+			local k = seg(t, T.drop, T.last)
+			cut:shot(dropAt + v3(mix(1.9, 1.5, k), mix(0.1, 0.25, k), mix(4, 3.5, k)), dropAt + v3(mix(0.95, 0.85, k), 0, -0.9), 46, -2)
+		elseif t >= T.tick then -- close: nobody touches it, and the hand moves
+			local k = seg(t, T.tick, LIFE)
+			cut:shot(base + v3(mix(-2.6, -2.2, k), mix(4.1, 4.5, k), mix(5.6, 4.7, k)), base + v3(-0.7, 4.9, 0.6), 44, -3)
+		else -- the big picture: small boy, silent town, the stopped clock above it all
+			local k = ease(seg(t, T.last, T.tick + 0.6))
+			cut:shot(base + v3(mix(-3, -4.5, k), mix(2.4, 3.4, k), mix(22, 25.5, k)), base + v3(2, mix(12, 15, k), -10), mix(64, 68, k), 0)
+		end
+	end
+
+	------------------------------------------------------------------ the film
+	Runner.every(job, function(j: Job, _dt: number): boolean?
+		local t = j.t
+		if t < 3 then
+			sw:warm(if q <= 1 then 4 else 8) -- the parts for the big moments are made during the quiet walk
+		end
+		cut:bars(ease(seg(t, 0, 0.7)))
+		cut:cover(BLACK, 1 - ease(seg(t, 0, 0.6)))
+		if t < T.hand then
+			street(t)
+		elseif t < T.wild then
+			handScene(t)
+		elseif t < T.shaft then
+			wild(t)
+			iris(1 - ease(seg(t, 10.55, 10.95)))
+		elseif t < T.glass then
+			shaft(t)
+			iris(ease(seg(t, 11.02, 11.5)))
+		elseif t < T.black then
+			glass(t)
+		elseif t < T.dial then
+			cut:mood(NOTHING, "nothing")
+			cut:cover(BLACK, 1)
+			away()
+		elseif t < T.burst then
+			dial(t)
+		elseif t < T.frozen then
+			burst(t)
+		else
+			frozen(t)
+		end
+		if t > LIFE - 0.16 then
+			cut:cover(BLACK, seg(t, LIFE - 0.16, LIFE - 0.02))
+		end
+		sw:flush()
+		return false
+	end)
+end
+
+return { kind = "burst", life = LIFE, build = build }
+]])
+put(fx, "StarPull", "ModuleScript", [[
+--!strict
+-- Star Pull (cinematic, 9.6 s, own idea; a scene of our film "The Star That Looked Back"). A boy looks into an old telescope - something looks back.
+--    0.0  LOOK     quiet observatory at night, he bends to the eyepiece         warm lamp, dust
+--    1.9  START    the eyepiece lights up, he jumps back
+--    2.6  OPEN     a hole of stars opens at the eyepiece, papers and books lift  over the shoulder
+--    4.1  PULL     his feet leave the floor, the whole room flies into the hole  from the side, then low behind him
+--    6.1  INSIDE   seen from inside the hole: his face comes closer
+--    6.9  GONE     he is drawn out long and thin and swallowed; the hole snaps shut
+--    7.7  SILENCE  papers sink, the gears run out, only his scarf is left
+-- One room, one clock: every picture is a pure function of the time (Swarm), so any moment can be shown with tools/preview/record_cutscene.py.
+-- Built from parts and uploaded textures only (glow_soft, ring_thin, slash_crescent, star_field, glint_star4). No strobing: one soft flash.
+local VfxKit = require(script.Parent.Parent.VfxKit)
+local Build, Runner, Char, Quality, Swarm, Actor, Cutscene =
+	VfxKit.Build, VfxKit.Runner, VfxKit.Char, VfxKit.Quality, VfxKit.Swarm, VfxKit.Actor, VfxKit.Cutscene
+type Job = VfxKit.Job
+type Ctx = VfxKit.Ctx
+
+local LIFE = 9.6
+local T = { glint = 1.1, start = 1.9, open = 2.6, wide = 3.9, side = 4.1, low = 5.35, inside = 6.1, out = 6.9, gone = 7.35, shut = 7.5, silence = 7.75 }
+
+local v3, cfn, ang, rgb = Vector3.new, CFrame.new, CFrame.Angles, Color3.fromRGB
+local sin, cos, pi, rad, floor, min, max = math.sin, math.cos, math.pi, math.rad, math.floor, math.min, math.max
+local TAU = pi * 2
+local BRASS, IRON, CREAM = rgb(196, 138, 58), rgb(50, 58, 74), rgb(214, 204, 182)
+local WOOD, WOOD2 = rgb(96, 62, 42), rgb(64, 42, 32)
+local WHITE, GOLD, BLUE, ICE, VIOLET = rgb(255, 244, 222), rgb(255, 190, 96), rgb(74, 128, 255), rgb(168, 208, 255), rgb(196, 118, 255)
+local RED, PAPER, INK = rgb(178, 30, 36), rgb(226, 210, 170), rgb(66, 66, 84)
+local BLACK = Color3.new(0, 0, 0)
+local STAR = { ICE, WHITE, BLUE, ICE, GOLD, WHITE, VIOLET }
+local BOOK = { rgb(98, 32, 28), rgb(28, 48, 78), rgb(46, 62, 40), rgb(128, 94, 44), rgb(58, 38, 66), rgb(28, 62, 64), rgb(150, 134, 104) }
+local BALL, CYL = Enum.PartType.Ball, Enum.PartType.Cylinder
+local UP = ang(0, 0, pi / 2) -- a cylinder's axis is X; UP stands it on the floor
+
+local TILT = 0.66 -- how steep the telescope points to the sky
+local PIVOT = v3(0, 7.7, -1)
+local AIM = v3(0, sin(TILT), -cos(TILT)) -- along the tube, to the sky
+local EYE = PIVOT - AIM * 5.05 -- the eyepiece = the middle of the hole
+local OUT = -AIM -- out of the eyepiece, towards him
+local HOLE = CFrame.lookAt(EYE, EYE - OUT) -- +Z looks at him, XY = the disc
+
+local function hash(i: number, s: number): number
+	local x = sin(i * 127.1 + s * 311.7 + 1.3) * 43758.5453
+	return x - floor(x)
+end
+local function sg(i: number, s: number): number
+	return hash(i, s) * 2 - 1
+end
+local function seg(t: number, a: number, b: number): number
+	return math.clamp((t - a) / (b - a), 0, 1)
+end
+local function ease(k: number): number
+	return k * k * (3 - 2 * k)
+end
+local function io(t: number, a: number, b: number): number
+	return ease(seg(t, a, b))
+end
+local function out(k: number): number
+	return 1 - (1 - k) ^ 3
+end
+local function mix(a: number, b: number, k: number): number
+	return a + (b - a) * k
+end
+
+local function build(job: Job, ctx: Ctx, _kit: any)
+	local character = ctx.character
+	local here = if ctx.cf then ctx.cf else CFrame.identity
+	local V = Char.feet(here, character).Position + v3(0, 5000, 0) -- the observatory: far above the map, inside Cutscene's black walls
+	local W = cfn(V)
+	local q = Quality.level
+	local density = if q <= 1 then 0.45 elseif q == 2 then 0.78 else 1.1
+	local function N(n: number): number
+		return floor(n * density + 0.5)
+	end
+
+	local cut = Cutscene.begin(job, character)
+	local actor = if character then Actor.new(character, job.model) else nil
+	local H = Char.rootHeight(character)
+	local sw = Swarm.new(job.model, if q <= 1 then 460 elseif q == 2 then 680 else 930)
+	job.data.cut, job.data.swarm, job.data.actor = cut, sw, actor
+
+	local lampPart = Build.anchor(job.model, W)
+	local lamp = Instance.new("PointLight")
+	lamp.Shadows = false
+	lamp.Parent = lampPart
+	local function light(at: Vector3, color: Color3, power: number, range: number)
+		lampPart.CFrame = W * cfn(at)
+		lamp.Color, lamp.Brightness, lamp.Range = color, power, min(range, 60)
+	end
+
+	------------------------------------------------------------------ the observatory (stands still, made once)
+	local M = { plain = Enum.Material.SmoothPlastic, brick = Enum.Material.Brick, planks = Enum.Material.WoodPlanks, wood = Enum.Material.Wood, metal = Enum.Material.Metal, neon = Enum.Material.Neon }
+	local function put(cf: CFrame, size: Vector3, color: Color3, material: Enum.Material?, shape: Enum.PartType?): Part
+		local p = Build.part(job.model, W * cf, size, { Material = material or M.plain, Color = color })
+		if shape then
+			p.Shape = shape
+		end
+		return p
+	end
+	local R, WALL, SIDES = 15, 9, if q <= 1 then 14 elseif q == 2 then 20 else 24
+	local wide = 2 * R * math.tan(pi / SIDES) + 0.15
+	put(cfn(0, -0.5, 0), v3(32, 1, 32), rgb(80, 54, 38), M.planks)
+	for i, r in { 5.9, 5.6, 4.5, 4.4 } do -- brass inlay in the floor
+		put(cfn(0, 0.012 * i, 3) * UP, v3(0.05, r * 2, r * 2), if i % 2 == 1 then BRASS else rgb(84, 56, 40), if i % 2 == 1 then M.metal else M.wood, CYL)
+	end
+	for i = 1, 12 do
+		put(cfn(0, 0.07, 3) * ang(0, i / 12 * TAU, 0) * cfn(0, 0, -5), v3(if i % 3 == 0 then 0.22 else 0.1, 0.05, if i % 3 == 0 then 1.6 else 0.9), BRASS, M.metal)
+	end
+	for i = 0, SIDES - 1 do
+		local a = cfn(0, 0, 0) * ang(0, (i + 0.5) / SIDES * TAU, 0) -- looks at the wall: -Z
+		local tone = 0.9 + hash(i, 1) * 0.2
+		put(a * cfn(0, 6, -R - 0.4), v3(wide, 6.1, 0.8), Color3.new(0.20 * tone, 0.22 * tone, 0.28 * tone), M.brick)
+		put(a * cfn(0, 1.5, -R - 0.25), v3(wide, 3, 0.8), WOOD2, M.wood)
+		put(a * cfn(0, 3.05, -R + 0.05), v3(wide, 0.2, 0.5), WOOD, M.wood)
+		put(a * cfn(0, 9.05, -R + 0.1), v3(wide, 0.45, 0.6), IRON, M.metal)
+		put(a * cfn(0, 8.6, -R + 0.2), v3(wide, 0.1, 0.2), BRASS, M.metal)
+		if q >= 2 then
+			put(a * cfn(0, 1.6, -R + 0.2), v3(1.9, 1.8, 0.1), WOOD, M.wood)
+			if i % 2 == 0 then -- single stones stand out of the wall
+				for k = 1, 3 do
+					local g = 0.17 + hash(i * 3 + k, 2) * 0.09
+					put(a * cfn(sg(i * 3 + k, 3) * 1.4, 3.6 + hash(i * 3 + k, 4) * 4.4, -R + 0.05), v3(0.95, 0.44, 0.2), Color3.new(g, g * 1.04, g * 1.2))
+				end
+			end
+		end
+		local slit = i == 0 or i == SIDES - 1 -- the dome is open where the telescope looks out
+		if not slit then
+			for tier = 1, 2 do
+				local b = if tier == 1 then 0.36 else 0.98
+				local s = R * 0.66
+				put(a * cfn(0, WALL + sin(b) * R, -cos(b) * R) * ang(b, 0, 0), v3(wide * cos(b - 0.3) + 0.1, s, 0.3), rgb(52, 60, 78), M.metal)
+				if q <= 1 then
+					continue
+				end
+				put(a * cfn(wide / 2 * cos(b), WALL + sin(b) * R, -cos(b) * R + 0.3) * ang(b, 0, 0), v3(0.2, s, 0.3), rgb(34, 40, 54), M.metal)
+			end
+		end
+	end
+	for i = 1, if q <= 1 then 18 else 40 do -- the real night behind the slit
+		local s = 0.12 + hash(i, 5) ^ 4 * 0.4
+		put(cfn(sg(i, 6) * 16, 11 + hash(i, 7) * 26, -34), v3(s, s, s), STAR[i % 7 + 1], M.neon)
+	end
+
+	-- telescope (its own axes: +Y along the tube to the sky)
+	local TUBE = cfn(PIVOT) * ang(-(pi / 2 - TILT), 0, 0)
+	local function tube(y: number, length: number, d: number, color: Color3, material: Enum.Material?)
+		put(TUBE * cfn(0, y, 0) * UP, v3(length, d, d), color, material, CYL)
+	end
+	tube(-0.5, 5, 1.24, CREAM)
+	tube(5.6, 6.6, 1.6, CREAM)
+	for _, r in { { -3, 0.35, 1.44 }, { -1.2, 0.16, 1.38 }, { 1.9, 0.24, 1.46 }, { 2.5, 0.3, 1.8 }, { 5.2, 0.16, 1.74 }, { 8.4, 0.4, 1.86 }, { 9.4, 1.5, 2.06 }, { 10.1, 0.18, 2.24 } } do
+		tube(r[1], r[2], r[3], BRASS, M.metal)
+	end
+	for _, r in { { -3.35, 0.8, 1.02 }, { -4.0, 0.9, 0.72 }, { -4.55, 0.3, 0.86 }, { -4.8, 0.3, 0.44 } } do
+		tube(r[1], r[2], r[3], BRASS, M.metal)
+	end
+	tube(-4.98, 0.16, 0.7, rgb(22, 20, 24))
+	for i = 1, 14 do -- grip on the eyepiece
+		put(TUBE * ang(0, i / 14 * TAU, 0) * cfn(0, -4.0, 0.37), v3(0.05, 0.6, 0.06), rgb(236, 190, 110), M.metal)
+	end
+	put(TUBE * cfn(0, -0.4, 1.02) * UP, v3(3.4, 0.34, 0.34), BRASS, M.metal, CYL)
+	put(TUBE * cfn(0, 1.4, 1.02) * UP, v3(0.5, 0.48, 0.48), BRASS, M.metal, CYL)
+	for _, y in { -1.4, 0.8 } do
+		put(TUBE * cfn(0, y, 0.75), v3(0.12, 0.14, 0.7), IRON, M.metal)
+	end
+	for _, s in { -1, 1 } do
+		put(TUBE * cfn(s * 0.72, -3.7, 0), v3(0.16, 0.42, 0.42), BRASS, M.metal, CYL)
+	end
+	-- pier
+	for _, r in { { 0.14, 0.28, 3.8 }, { 0.42, 0.3, 2.9 }, { 0.8, 0.5, 2.1 }, { 3, 4.6, 1.3 }, { 5.45, 0.4, 1.7 } } do
+		put(cfn(0, r[1], -1) * UP, v3(r[2], r[3], r[3]), IRON, M.metal, CYL)
+	end
+	for i = 1, 8 do
+		put(cfn(0, 0.34, -1) * ang(0, i / 8 * TAU, 0) * cfn(0, 0, -1.65) * UP, v3(0.14, 0.24, 0.24), BRASS, M.metal, CYL)
+	end
+	for _, s in { -1, 1 } do
+		put(cfn(s * 1.12, 6.75, -1), v3(0.34, 2.8, 1.1), IRON, M.metal)
+		put(cfn(s * 1.35, 7.7, -1), v3(0.3, 0.84, 0.84), BRASS, M.metal, CYL)
+	end
+
+	-- desk with lamp
+	local DESK = cfn(-7, 0, 4.4) * ang(0, 0.75, 0)
+	put(DESK * cfn(0, 3, 0), v3(6, 0.24, 3), rgb(122, 82, 56), M.wood)
+	put(DESK * cfn(0, 2.65, 0), v3(5.7, 0.5, 2.7), WOOD2, M.wood)
+	for _, x in { -2.1, 2.1 } do
+		put(DESK * cfn(x, 1.3, 0), v3(1.5, 2.5, 2.6), WOOD2, M.wood)
+		for i = 0, 2 do
+			put(DESK * cfn(x, 0.55 + i * 0.78, 1.33), v3(1.3, 0.68, 0.1), WOOD, M.wood)
+			put(DESK * cfn(x, 0.55 + i * 0.78, 1.42), v3(0.16, 0.16, 0.16), BRASS, M.metal, BALL)
+		end
+	end
+	put(DESK * cfn(-0.3, 3.14, 0.15), v3(2.7, 0.03, 2.5), rgb(20, 42, 82))
+	for _, r in { 1.1, 0.75, 0.4 } do
+		put(DESK * cfn(-0.3, 3.17 - r * 0.012, 0.15) * UP, v3(0.02, r * 2.05, r * 2.05), rgb(196, 188, 158), M.plain, CYL)
+		put(DESK * cfn(-0.3, 3.172 - r * 0.012, 0.15) * UP, v3(0.02, r * 2, r * 2), rgb(20, 42, 82), M.plain, CYL)
+	end
+	put(DESK * cfn(-2.3, 3.17, -0.7) * UP, v3(0.1, 0.95, 0.95), BRASS, M.metal, CYL)
+	put(DESK * cfn(-2.3, 3.9, -0.7) * UP, v3(1.5, 0.1, 0.1), BRASS, M.metal, CYL)
+	put(DESK * cfn(-2.3, 4.75, -0.5) * UP, v3(0.4, 1, 1), rgb(18, 96, 64), M.plain, CYL)
+	put(DESK * cfn(-2.3, 4.53, -0.5) * UP, v3(0.06, 0.86, 0.86), rgb(255, 214, 140), M.neon, CYL)
+	-- shelves on the wall; some books sit loose (they fly later)
+	for k, a0 in { 0.62, 1.25, 2.6, -2.4 } do
+		if q >= 2 or k == 2 or k == 4 then
+			local S = ang(0, a0, 0) * cfn(0, 0, -13.9)
+			for _, s in { -1, 1 } do
+				put(S * cfn(s * 2.4, 3.7, 0), v3(0.2, 7.4, 1.3), WOOD2, M.wood)
+			end
+			put(S * cfn(0, 3.7, -0.55), v3(4.8, 7.4, 0.1), rgb(38, 26, 22), M.wood)
+			for f = 0, 4 do
+				put(S * cfn(0, 0.2 + f * 1.8, 0), v3(4.8, 0.14, 1.2), WOOD, M.wood)
+				if f < 4 then
+					local x = -2.2
+					local n = k * 40 + f * 11
+					while x < 2 do
+						n += 1
+						local w = (0.22 + hash(n, 11) * 0.3) * (if q >= 3 then 1 elseif q == 2 then 1.3 else 2)
+						local h = 0.95 + hash(n, 12) * 0.5
+						if hash(n, 14) > 0.16 then
+							put(S * cfn(x + w / 2, 0.28 + f * 1.8 + h / 2, 0.05) * ang(0, 0, if hash(n, 15) > 0.86 then 0.14 else 0), v3(w * 0.92, h, 0.85), BOOK[n % 7 + 1])
+						end
+						x += w
+					end
+				end
+			end
+		end
+	end
+	-- globe of the stars
+	put(cfn(7.6, 0.2, 1.4) * UP, v3(0.4, 2, 2), WOOD, M.wood, CYL)
+	put(cfn(7.6, 1.1, 1.4) * UP, v3(1.6, 0.4, 0.4), WOOD, M.wood, CYL)
+	put(cfn(7.6, 3.4, 1.4), v3(2.7, 2.7, 2.7), rgb(20, 44, 92), M.plain, BALL)
+	for i = 1, 22 do
+		put(cfn(7.6, 3.4, 1.4) * ang(0, i / 22 * TAU, 0) * cfn(0, 0, -1.6), v3(0.47, 0.12, 0.14), BRASS, M.metal)
+	end
+	for i = 1, if q <= 1 then 0 else 20 do
+		local d = v3(sg(i, 21), sg(i, 22), sg(i, 23)).Unit
+		put(cfn(v3(7.6, 3.4, 1.4) + d * 1.34), v3(0.09, 0.09, 0.09), GOLD, M.neon)
+	end
+
+	------------------------------------------------------------------ helpers that draw one moment
+	local function P(cf: CFrame, size: Vector3, color: Color3, tr: number?, lit: boolean?, shape: Enum.PartType?)
+		sw:bar(W * cf, size, color, tr or 0, lit, shape)
+	end
+	local function near(p: Vector3): number -- distance to the camera (things right in front of the lens are left out)
+		return (V + p - cut.state.pos).Magnitude
+	end
+	local heroAt = v3(0, 4, 5)
+	local function hides(p: Vector3, room: number): boolean -- between the lens and him?
+		local from = cut.state.pos - V
+		local line = heroAt - from
+		local k = (p - from):Dot(line) / line:Dot(line)
+		return k > 0 and k < 0.98 and (from + line * k - p).Magnitude < room
+	end
+	local function opened(t: number): number -- how far the hole is open, 0..1
+		return io(t, T.open, T.wide) * (1 - seg(t, T.gone, T.shut) ^ 2)
+	end
+
+	-- two big gears on the pier: they run faster while the hole is open
+	local function gears(t: number)
+		local turn = t * 0.25 + max(0, min(t, T.shut) - T.open) ^ 2 * 0.35 + (if t > T.shut then (1 - math.exp(-(t - T.shut) * 1.6)) * 2.1 else 0)
+		for g = 1, 2 do
+			local r, n = if g == 1 then 1.5 else 0.55, if g == 1 then 30 else 12
+			local at = cfn(1.75, if g == 1 then 7.7 else 5.5, if g == 1 then -1 else -0.75) * ang(if g == 1 then turn else -turn * r * 5, 0, 0)
+			for i = 1, n do
+				local a = at * ang(i / n * TAU, 0, 0)
+				P(a * cfn(0, r, 0), v3(0.24, 0.2, TAU * r / n * 1.08), BRASS, 0, true)
+				P(a * cfn(0, r + 0.16, 0), v3(0.24, 0.18, TAU * r / n * 0.5), rgb(226, 170, 84), 0, true)
+			end
+			for i = 1, 3 do
+				P(at * ang(i / 3 * pi, 0, 0), v3(0.12, r * 2, 0.13), BRASS, 0, true)
+			end
+		end
+	end
+
+	-- the hole: black disc, white-gold rim, blue arms that turn; everything lies tilted in space
+	local function hole(t: number, k: number)
+		if k <= 0.004 then
+			return
+		end
+		local r = 0.16 + 1.02 * k + 0.12 * k * seg(t, T.side, T.out) -- radius of the black
+		local spin = -t * 2.6
+		P(HOLE * cfn(0, 0, 0.03) * ang(0, pi / 2, 0), v3(0.05, r * 2, r * 2), BLACK, 0, false, CYL)
+		sw:flat(W * HOLE * cfn(0, 0, -0.10), r * 9.5, BLUE, 0.6, "glow_soft", 1.1)
+		sw:flat(W * HOLE * cfn(0, 0, -0.06), r * 5.2, ICE, 0.3, "glow_soft", 1.2)
+		sw:flat(W * HOLE * cfn(0, 0, -0.03), r * 3.5, GOLD, 0.05, "glow_soft", 1.7)
+		sw:flat(W * HOLE * cfn(0, 0, 0.05), r * 2.42, WHITE, 0.05, "ring_thin", 1.8)
+		sw:flat(W * HOLE * cfn(0, 0, 0.06), r * 2.75, GOLD, 0.25, "ring_thin", 1.3)
+		for layer = 1, 3 do -- arms: crescents, each one a little turned inwards
+			local n = 4 + layer
+			local rr = r * ({ 1.35, 1.95, 2.7 })[layer]
+			for i = 1, n do
+				local a = HOLE * ang(0, 0, spin * (1.25 - layer * 0.25) + i / n * TAU + layer) * cfn(0, rr * 0.62, 0.02 * layer - 0.04) * ang(0, 0, 0.42)
+				sw:flat(W * a, rr * 2.3, if layer == 1 then WHITE:Lerp(GOLD, 0.45) elseif layer == 2 then ICE else BLUE, ({ 0.45, 0.6, 0.62 })[layer], "slash_crescent", 1)
+			end
+		end
+		-- fine strokes along log spirals: they carry the eye round
+		local arms, long = 7, N(15)
+		for a = 1, arms do
+			for j = 1, long do
+				local f = (j + hash(a * 31 + j, 31)) / long
+				local rr = r * (1.06 + f ^ 1.5 * 3.1)
+				local th = spin * (1.3 - f * 0.5) + a / arms * TAU - math.log(rr / r) * 2.1
+				local tone = if f < 0.25 then WHITE elseif f < 0.5 then ICE else BLUE
+				P(HOLE * ang(0, 0, th) * cfn(0, rr, f * f * 0.9 * k) * ang(0, 0, -0.42), v3(rr * 0.34, 0.012 + 0.02 * (1 - f), 0.012), tone, 0.15 + f * 0.5)
+			end
+		end
+	end
+
+	-- way of a star or thing into the hole: u = 0 far out .. 1 swallowed
+	local function way(u: number, a: number, z: number, k: number): Vector3
+		local rr = (0.25 + 9 * (1 - u) ^ 1.7) * k
+		local an = a * TAU + 3.2 * u * u
+		return (HOLE * cfn(cos(an) * rr, sin(an) * rr, (0.1 + 9 * (1 - u) ^ 1.3 * (0.3 + z)) * k)).Position
+	end
+	local function stars(t: number, k: number, much: number)
+		if k <= 0.01 then
+			return
+		end
+		local n = N(150 * much)
+		for i = 1, n do
+			local z = hash(i, 43)
+			local u = (hash(i, 41) + t * (0.34 + 0.3 * z)) % 1
+			local p = way(u, hash(i, 42), z, k)
+			local d = near(p)
+			if p.Y > 0.05 and d > 1.6 then
+				local s = (0.016 + hash(i, 44) ^ 6 * 0.075) * (0.45 + d * 0.065)
+				P(cfn(p) * ang(i, i * 2, 0), v3(s, s, s), STAR[i % 7 + 1], max(1 - u * 9, (u - 0.72) * 3.6, 0))
+			end
+		end
+		for i = 1, N(215 * much) do -- the fast ones are lines
+			local z = hash(i, 53)
+			local u = (hash(i, 51) + t * (0.42 + 0.4 * z)) % 1
+			local p1, p2 = way(u, hash(i, 52), z, k), way(min(u + 0.03 + 0.05 * hash(i, 54), 1), hash(i, 52), z, k)
+			local d = near(p1)
+			if p1.Y > 0.05 and d > 2.2 then
+				sw:line(V + p1, V + p2, 0.006 + d * 0.0011, STAR[i % 7 + 1], max(1 - u * 5, 0.2 + 0.35 * z, (u - 0.72) * 3.4))
+			end
+		end
+		for i = 1, if q <= 1 then 6 else 16 do -- clouds of tiny stars: one picture each
+			local u = (i / 16 + t * 0.4) % 1
+			local p = way(u, hash(i, 62), 0.4 + 0.5 * hash(i, 63), k)
+			local far = seg(near(p), 4, 8) -- never a blurred spot in front of the lens
+			sw:glow(V + p, (1.2 + 7 * (1 - u)) * k, if i % 3 == 0 then WHITE else ICE, 1 - 0.8 * far + 0.7 * max(1 - u * 5, (u - 0.8) * 5, 0), "star_field", 0, 2)
+		end
+	end
+
+	-- loose things: lie still, lift, circle into the hole; what is still outside when it shuts sinks to the floor
+	type Path = (t: number) -> (CFrame?, number)
+	local function loose(i: number, home: CFrame, start: number, travel: number): Path
+		local a0 = hash(i, 71)
+		local from = home.Position
+		local rel = HOLE:PointToObjectSpace(from)
+		local r0, th0, z0 = math.sqrt(rel.X ^ 2 + rel.Y ^ 2), math.atan2(rel.Y, rel.X), rel.Z
+		local function fly(t: number): (Vector3, CFrame, number)
+			local u = seg(t, start, start + travel)
+			local e = u * u * (1.6 - 0.6 * u)
+			local rr, th = r0 * (1 - e) ^ 1.15, th0 + e * (3 + a0 * 2.4)
+			local p = (HOLE * cfn(cos(th) * rr, sin(th) * rr, z0 * (1 - e) ^ 0.9)).Position + v3(0, sin(min(u * 2.4, 1) * pi) * 0.9, 0)
+			return v3(p.X, max(p.Y, 0.06), p.Z), ang(u * u * 7 * sg(i, 72), u * 5 * sg(i, 73), u * u * 8 * sg(i, 74)), u
+		end
+		return function(t: number): (CFrame?, number)
+			if t <= start then
+				local tremble = 0.03 * seg(t, start - 0.7, start)
+				return home * ang(math.noise(t * 16, i) * tremble * 3, 0, math.noise(t * 16, i + 9) * tremble * 3) * cfn(0, tremble, 0), 1
+			end
+			local p, turn, u = fly(min(t, T.gone))
+			if u >= 1 then
+				return nil, 0
+			end
+			if t > T.gone then
+				local s = t - T.gone
+				local high = p.Y - 0.05 - hash(i, 75) * 0.05
+				local fall = min(1, (s * (1.1 + a0) * 1.7) ^ 1.2 / max(high, 0.2)) -- paper sinks, swinging
+				local swing = sin(s * 4 + i) * (1 - fall)
+				return cfn(p.X + swing * 0.5, mix(p.Y, p.Y - high, fall), p.Z + swing * 0.3) * (turn * home.Rotation):Lerp(ang(0, i * 1.7, 0), ease(fall)) * ang(swing * 0.4, 0, swing * 0.5), 1
+			end
+			return cfn(p) * turn * home.Rotation, if u > 0.75 then 1 - (u - 0.75) * 3.2 else 1
+		end
+	end
+	local papers: { Path }, books: { Path } = {}, {}
+	for i = 1, N(34) do
+		local home: CFrame
+		if i <= 9 then
+			home = DESK * cfn(sg(i, 81) * 2.3, 3.17 + i * 0.012, sg(i, 82) * 1.1) * ang(0, i * 1.3, 0)
+		else
+			local a, r = hash(i, 83) * TAU, 2.4 + hash(i, 84) * 5.5
+			home = cfn(cos(a) * r, 0.1 + (i % 6) * 0.01, 4.5 + sin(a) * r * 0.8) * ang(0, i * 1.7, 0)
+		end
+		papers[i] = loose(i, home, 2.75 + hash(i, 85) * 3.6, 1.15 + hash(i, 86) * 0.9)
+	end
+	for i = 1, N(13) do
+		local home = if i <= 5 then DESK * cfn(2.1, 3.12 + i * 0.24 - 0.1, -0.7) * ang(0, sg(i, 87) * 0.25, 0) else cfn(({ -4.4, 4.8, -3.6, 5.6, 3.4, -5.4, 4.2, -2.8 })[i - 5], 0.15 + (i % 2) * 0.26, ({ 8.4, 6.2, 8.9, 6.9, 9.2, 7.6, 6.4, 9.6 })[i - 5]) * ang(0, i * 2.1, 0)
+		books[i] = loose(i + 50, home, 3.3 + (if i <= 5 then (5 - i) * 0.33 else hash(i, 88) * 2.4), 1.35 + hash(i, 89) * 0.6)
+	end
+	local function things(t: number)
+		for i, path in papers do
+			local cf, s = path(t)
+			if cf and near(cf.Position) > 3.4 and not hides(cf.Position, 1.5) then
+				P(cf, v3(0.84, 0.025, 1.1) * s, if i % 4 == 0 then rgb(204, 214, 228) else PAPER, 0, true)
+				if s > 0.6 then -- a drawing: ring and lines
+					P(cf * cfn(0.1, 0.016, -0.22) * UP, v3(0.01, 0.42, 0.42), INK, 0, true, CYL)
+					P(cf * cfn(0.1, 0.018, -0.22) * UP, v3(0.012, 0.36, 0.36), PAPER, 0, true, CYL)
+					P(cf * cfn(0, 0.016, 0.28), v3(0.6, 0.01, 0.04), INK, 0, true)
+					P(cf * cfn(-0.08, 0.016, 0.4), v3(0.44, 0.01, 0.04), INK, 0, true)
+				end
+			end
+		end
+		for i, path in books do
+			local cf, s = path(t)
+			if cf and near(cf.Position) > 4 and not hides(cf.Position, 2) then
+				local open = if t > T.open + 0.8 and s < 1 then 0.4 else 0
+				P(cf * cfn(0, 0.1, 0) * ang(0, 0, open), v3(1.05, 0.05, 1.4) * s, BOOK[i % 7 + 1], 0, true)
+				P(cf * cfn(0, -0.1, 0), v3(1.05, 0.05, 1.4) * s, BOOK[i % 7 + 1], 0, true)
+				P(cf, v3(0.98, 0.16, 1.32) * s, rgb(232, 222, 196), 0, true)
+			end
+		end
+	end
+	local function dust(t: number) -- quiet air: a few motes in the lamp light
+		for i = 1, N(46) do
+			local p = v3(sg(i, 91) * 7, (hash(i, 92) * 8 + t * 0.12 * sg(i, 95)) % 8 + 0.3, 1 + hash(i, 93) * 8)
+			P(cfn(p + v3(sin(t * 0.5 + i), 0, cos(t * 0.4 + i)) * 0.3), v3(0.03, 0.03, 0.03), GOLD, 0.35 + 0.3 * sin(t + i))
+		end
+	end
+
+	------------------------------------------------------------------ he
+	local hero, big = CFrame.identity, Vector3.one
+	local function pose(root: CFrame, turns: { [string]: CFrame }, scale: Vector3?)
+		hero, big = root, scale or Vector3.one
+		heroAt = root * v3(0, 0.9 * big.Y, 0)
+		if actor then
+			actor:pose(W * root, turns, scale)
+		end
+	end
+	local function rx(d: number): CFrame
+		return ang(rad(d), 0, 0)
+	end
+	local STAND = 5.35 -- where he lands after the jump
+	local function him(t: number)
+		if t < T.open then -- bends to the eyepiece, then jumps back
+			local lean = io(t, 0.15, 0.95)
+			local j = out(seg(t, T.start, T.start + 0.42))
+			local hop = sin(seg(t, T.start, T.start + 0.4) * pi) * 0.42
+			pose(cfn(0, H + hop, mix(4.55, STAND, j)) * rx(mix(-7 * lean, 11, j)), {
+				Neck = rx(mix(-6 * lean, -8, j)),
+				RightShoulder = ang(rad(mix(68 * lean, 104, j)), 0, rad(mix(-14 * lean, 34, j))), LeftShoulder = ang(rad(mix(60 * lean, 92, j)), 0, rad(mix(12 * lean, -38, j))),
+				RightHip = rx(mix(7 * lean, 22, j)), LeftHip = rx(mix(7 * lean, -30, j)),
+			})
+		elseif t < T.side then -- stands against the pull: leans back, feet stay where they are
+			local k = io(t, T.open, T.side)
+			local shake = sin(t * 21) * 2.5 * k
+			local tip = mix(11, 24, sin(k * pi * 0.62))
+			-- turn about the heels, so nothing slides
+			local feet = cfn(0, 0, STAND)
+			pose(feet * rx(tip) * cfn(0, H, 0), {
+				Neck = rx(-8 - 6 * k), RightShoulder = ang(rad(104 + 14 * k + shake), 0, rad(34 - 16 * k)), LeftShoulder = ang(rad(92 + 22 * k - shake), 0, rad(-38 + 14 * k)),
+				RightHip = rx(22 - 30 * k), LeftHip = rx(-30 + 34 * k),
+			})
+		else
+			local lift = io(t, T.side, 5.0)
+			local th = mix(rad(-24), rad(74), lift) -- from leaning back to flying head first
+			local near2 = seg(t, 5.2, T.out) ^ 1.6
+			local gone = seg(t, T.out, T.gone)
+			local s = 1 - 0.95 * ease(seg(gone, 0.25, 1))
+			local long = 1 + 0.10 * near2 + 0.95 * ease(seg(gone, 0, 0.6))
+			local wob = sin(t * 13) * (0.35 + 0.65 * lift)
+			local dir = v3(0, cos(th), -sin(th)) -- feet -> head
+			local mouth = EYE + OUT * 0.1
+			local headAt = v3(0.12 * sin(t * 5), mix(4.25, 4.75, lift) + 0.14 * sin(t * 7) * lift, mix(7.1, 6.5, lift)):Lerp(EYE + v3(0, -0.35, 3.1), near2):Lerp(mouth, ease(gone))
+			local root = headAt - dir * 1.6 * s * long
+			if t >= T.gone then
+				pose(cfn(0, 60000, 0), {})
+				return
+			end
+			pose(cfn(root) * ang(-th, 0, 0) * ang(0, 0.16 * sin(t * 3.1), 0), {
+				Neck = ang(rad(mix(-8, 40, lift) + 28 * io(t, 5.8, 6.2)), rad(7 * sin(t * 4)), 0),
+				RightShoulder = ang(rad(mix(118, 158, lift) + wob * 9), 0, rad(mix(18, 24, lift))), -- one hand to the front ...
+				LeftShoulder = ang(rad(mix(114, 36, io(t, 4.7, 5.5)) - wob * 14), 0, rad(-30 - 26 * lift)), -- ... one reaches back for the desk
+				RightHip = ang(rad(-8 - 14 * lift + wob * 13), 0, rad(8)), LeftHip = ang(rad(4 - 18 * lift - wob * 13), 0, rad(-8)),
+			}, v3(s, s * long, s))
+		end
+	end
+	-- red scarf: the wind shows in it first, and it is all that stays
+	local function scarf(t: number)
+		local n = 9
+		if t >= T.gone then
+			local s = t - T.gone
+			local fall = min(1, (s * 0.62) ^ 1.3)
+			local at = v3(0.35 + sin(s * 3) * 0.5 * (1 - fall), mix(EYE.Y - 0.5, 0.18, fall), 4.2 - 1.1 * fall)
+			local last = at
+			for i = 1, n * 2 do
+				local x = i * 0.27
+				local wave = sin(i * 0.8 + s * 5 * (1 - fall))
+				local p = at + v3(x * 0.72 - 1.6, mix(-math.abs(x - 2.4) * 0.5 + wave * 0.18, 0.05 + 0.05 * wave, fall), wave * mix(0.25, 0.42, fall) + 0.16 * x)
+				p = v3(p.X, max(p.Y, 0.16), p.Z)
+				if i > 1 then
+					sw:bar(CFrame.lookAt(V + (p + last) / 2, V + p), v3(0.46, 0.13, (p - last).Magnitude * 1.12), RED, 0, true)
+				end
+				last = p
+			end
+			return
+		end
+		local chest = hero * cfn(0, 1.02 * big.Y, 0)
+		P(chest, v3(1.5 * big.X, 0.42 * big.X, 1.36 * big.Z), RED, 0, true)
+		P(chest * cfn(0, 0.2 * big.X, 0), v3(1.34 * big.X, 0.3 * big.X, 1.24 * big.Z), rgb(206, 44, 46), 0, true)
+		local pull = max(io(t, T.start, T.start + 0.3) * 0.25, io(t, T.open, 3.6))
+		for side = 1, 2 do
+			local last = (chest * cfn((if side == 1 then 0.42 else 0.12) * big.X, -0.05, (if t < T.open then 0.7 else -0.72) * big.Z)).Position
+			local down = v3(0, -1, 0.12)
+			for i = 1, if side == 1 then n else n - 3 do
+				local suck = (EYE - last)
+				local dir = (down * (1 - pull) + (if suck.Magnitude > 0.3 then suck.Unit else OUT) * pull * 1.4 + v3(sin(t * 11 - i * 0.9 + side) * 0.34, cos(t * 9 - i * 0.8) * 0.3, 0) * pull).Unit
+				local p = last + dir * 0.3 * big.X * (1 + 0.4 * pull)
+				if (EYE - p).Magnitude > 0.5 then
+					sw:bar(CFrame.lookAt(V + (p + last) / 2, V + p), v3(0.44 * big.X, 0.12 * big.X, (p - last).Magnitude * 1.12), if i % 3 == 0 then rgb(226, 214, 186) else RED, 0, true)
+				end
+				last = p
+			end
+		end
+	end
+
+	------------------------------------------------------------------ light and camera
+	local function world(t: number)
+		local k = opened(t)
+		local dark = seg(t, T.gone, T.silence)
+		local cold = rgb(20, 24, 40):Lerp(rgb(13, 18, 38), k):Lerp(rgb(13, 18, 34), dark)
+		cut:mood({ void = rgb(3, 4, 10), ambient = cold, brightness = mix(0.55, 0.22, k), clock = 0.5 }, "observatory")
+		if t < T.start then
+			local g = seg(t, T.glint, T.start)
+			light((DESK * v3(-1.2, 5.2, 0.4)):Lerp(v3(2.4, 5.4, 4.6), 0.55), rgb(255, 188, 110), 2.1 - 0.5 * g, 26)
+		elseif t < T.open then
+			light(EYE + OUT * 0.5 + v3(0.5, 0.3, 0), GOLD, 1.7, 17)
+		elseif t >= T.inside and t < T.out then
+			light(EYE + v3(1.6, 1.4, 1.2), ICE:Lerp(WHITE, 0.4), 1.7, 18)
+		elseif t < T.gone then
+			light(EYE + OUT * 2.2 + v3(0.6, 1.2, 0), ICE:Lerp(WHITE, 0.35), mix(1.9, 2.5, k), 26)
+		else
+			light(EYE + OUT * 2.4 + v3(1.5, 1.6, 0), rgb(150, 184, 255), mix(3, 1.35, dark), 26)
+		end
+	end
+	local function camera(t: number)
+		local function shot(p: Vector3, at: Vector3, fov: number, roll: number?, shake: number?)
+			cut:shot(V + p, V + at, fov, roll, shake)
+		end
+		if t < T.start then
+			local k = ease(seg(t, 0, T.start))
+			shot(v3(mix(5.2, 3.5, k), mix(4.6, 5.0, k), mix(3.6, 2.6, k)), v3(0, mix(4.5, 4.75, k), 3.75), mix(44, 36, k), -1)
+		elseif t < T.open then
+			local k = out(seg(t, T.start, T.open))
+			shot(v3(2.0, 5.2, mix(1.5, 1.9, k)), v3(0.1, 4.75, 5), mix(40, 46, k), 2, 0.03)
+		elseif t < T.side then
+			local k = seg(t, T.open, T.side)
+			shot(v3(mix(-3.3, -2.7, k), mix(6.4, 6.0, k), mix(10.2, 9.4, k)), v3(0.35, 4.35, 2.6), 50, mix(0, -3, k), 0.05 * k)
+		elseif t < T.low then
+			local k = seg(t, T.side, T.low)
+			shot(v3(mix(9.4, 8.2, k), mix(3.4, 4.0, k), mix(8.8, 7.8, k)), v3(0, 4.35, mix(5.0, 4.5, k)), mix(54, 50, k), mix(2, 5, k), 0.05)
+		elseif t < T.inside then
+			local k = seg(t, T.low, T.inside)
+			shot(v3(mix(5.4, 4.9, k), mix(1.3, 1.7, k), mix(13.6, 12.8, k)), v3(0.4, 4.3, 4.4), 50, mix(-4, -9, k), 0.05)
+		elseif t < T.out then
+			local k = seg(t, T.inside, T.out)
+			shot(EYE + v3(0, 0.05, 0.75), (EYE + v3(0, -0.3, 4.6)):Lerp(heroAt + v3(0, 0.55, 0), 0.6 * k), mix(60, 66, k), mix(-6, 8, k), 0.03)
+		elseif t < T.silence then
+			local k = seg(t, T.out, T.silence)
+			shot(v3(mix(8.6, 8.0, k), mix(5.0, 4.8, k), mix(8.6, 8.0, k)), v3(0, 4.3, mix(4.9, 4.3, k)), mix(50, 46, k), 4 * (1 - k), 0.06 * (1 - k))
+		else
+			local k = ease(seg(t, T.silence, LIFE))
+			shot(v3(mix(4.6, 3.6, k), mix(3.4, 2.9, k), mix(13, 11.4, k)), v3(0, mix(2.9, 2.35, k), 2.8), 50, 1)
+		end
+	end
+	local function inside(t: number) -- the edge of the hole around the lens
+		local k = seg(t, T.inside, T.out)
+		for ring = 1, 3 do
+			local rr = ({ 1.12, 1.2, 1.36 })[ring]
+			for i = 1, 56 do
+				local a = cfn(EYE + v3(0, -0.07, 2.1)) * ang(0, 0, i / 56 * TAU + t * ({ 1.6, -1.1, 0.7 })[ring])
+				local w = 0.008 + 0.014 * (0.5 + 0.5 * sin(i * 1.9 + ring))
+				P(a * cfn(0, rr + 0.02 * sin(i * 3 + t * 9), 0), v3(TAU * rr / 56 * 1.05, w, 0.02), ({ WHITE, GOLD, BLUE })[ring], 0.05 + 0.2 * (ring - 1))
+			end
+		end
+		for i = 1, N(120) do -- strokes that rush past the lens
+			local u = (hash(i, 101) + t * (0.9 + hash(i, 102))) % 1
+			local a, rr = hash(i, 103) * TAU, 0.95 + 2.8 * hash(i, 104)
+			local z = mix(11, 1.5, u)
+			local p = EYE + v3(cos(a) * rr, sin(a) * rr, z)
+			if p.Y > 0.1 then
+				sw:line(V + p, V + p + v3(0, 0, 0.5 + 1.4 * u), 0.006 + 0.009 * hash(i, 105), STAR[i % 7 + 1], max(1 - u * 6, 0.1))
+			end
+		end
+		sw:flat(W * cfn(EYE + v3(0, -0.07, 2.15)), 2.95 + 0.1 * k, GOLD, 0.2, "ring_thin", 1.1)
+	end
+
+	------------------------------------------------------------------ the film
+	Runner.every(job, function(j: Job, _dt: number): boolean?
+		local t = j.t
+		if t < 2 then
+			sw:warm(if q <= 1 then 5 else 9)
+		end
+		cut:bars(1)
+		camera(t)
+		world(t)
+		gears(t)
+		him(t)
+		scarf(t)
+		things(t)
+		local k = opened(t)
+		local view = t >= T.inside and t < T.out
+		if view then
+			inside(t)
+			stars(t, 1, 0.55)
+		else
+			hole(t, k)
+			stars(t, k, 1)
+			if t > T.glint and t < T.open + 0.4 then -- first a spark in the glass
+				local g = io(t, T.glint, T.start + 0.1) * (1 - seg(t, T.open, T.open + 0.4))
+				sw:glow(V + EYE + OUT * 0.05, 0.4 + 1.9 * g, GOLD, 1 - 0.6 * g, nil, 0.4, 2)
+				sw:glow(V + EYE + OUT * 0.05, 0.3 + 1.5 * g, WHITE, 1 - 0.75 * g, "glint_star4", 0.5, 2)
+			end
+		end
+		if t < T.open + 0.6 or t > T.silence then
+			dust(t)
+		end
+		if t > T.gone - 0.1 and t < T.gone + 0.7 then -- it snaps shut: one ring runs through the room
+			local s = seg(t, T.gone, T.gone + 0.7)
+			sw:flat(W * HOLE, 1.5 + out(s) * 17, ICE, 0.25 + s * 0.75, "ring_thin", 1.6)
+			sw:glow(V + EYE + OUT * 0.2, 5.5 * (1 - s), WHITE, s * 0.9, "glint_star4", 0.5, 2)
+			sw:glow(V + EYE + OUT * 0.2, 6 * (1 - s) + 1, GOLD, 0.1 + s * 0.9, nil, 0.4, 2)
+		end
+		if t > 8.9 then -- the star looks back once more
+			local g = sin(seg(t, 8.9, LIFE - 0.1) * pi)
+			sw:glow(V + EYE + OUT * 0.05, 1.5 * g, ICE, 1 - 0.95 * g, "glint_star4", 0.4, 2)
+		end
+		cut:cover(BLACK, max(1 - io(t, 0, 0.5), seg(t, LIFE - 0.25, LIFE - 0.05)))
+		sw:flush()
+		return false
+	end)
+end
+
+return { kind = "burst", life = LIFE, build = build }
 ]])
 put(fx, "StormAura", "ModuleScript", [[
 --!strict
@@ -2687,6 +4831,31 @@ return {
 	},
 }
 ]])
+put(an, "IceSlam", "ModuleScript", [[
+-- IceSlam animation (R15), packed by tools/pack_anims.js from anims/VFX_IceSlam.py. Made with the make-anim kit by fwjelaa.
+-- Per joint: "frame x y z" keys (degrees, CFrame.Angles order), LowerTorso also px py pz in 1/100 stud. Do not edit by hand.
+return {
+	length = 138, -- frames at 60 fps
+	vfx = 0, -- frame on which the effect starts
+	tracks = {
+		LowerTorso = "0 0 0 0 0 -8 0,1 -1 0 0 0 -12 1,2 -3 -1 0 0 -22 5,5 -11 -5 0 0 -66 21,6 -13 -6 0 0 -76 25,7 -14 -6 0 0 -80 26,8 -13 -6 0 0 -71 23,11 -1 -4 0 0 3 -7,12 0 -4 0 0 12 -10,15 2 -8 0 0 162 -6,17 2 -10 0 0 255 -4,19 3 -13 0 0 336 -1,21 4 -14 0 0 405 0,23 7 -16 0 0 457 0,24 9 -18 0 0 476 0,26 12 -20 0 0 497 0,27 12 -20 0 0 500 0,33 15 -24 0 0 500 0,34 15 -24 0 0 494 0,35 14 -23 0 0 475 0,36 12 -21 0 0 441 0,37 7 -17 0 0 394 0,38 2 -11 0 0 333 0,39 -6 -4 0 0 258 0,40 -7 -3 0 0 146 -8,41 -7 -1 0 0 22 -17,42 -8 0 0 0 -114 -25,44 -10 0 0 0 -127 -27,48 -10 0 0 0 -130 -28,59 -8 0 0 0 -124 -26,97 -7 0 0 0 -119 -27,102 -8 0 0 0 -94 -40,106 -7 0 0 0 -84 -42,110 -4 -3 0 0 -49 -42,112 -3 -4 0 0 -38 -42,120 0 -4 0 0 -17 -30,123 0 -3 0 0 -16 -27,128 0 0 0 0 -14 -9,138 0 0 0 0 -8 0",
+		UpperTorso = "0 -2 0 0,7 -20 -4 0,8 -18 -4 0,11 0 -2 0,12 2 -2 0,21 6 -8 0,26 13 -12 0,34 17 -14 0,35 16 -13 0,37 8 -9 0,39 -8 0 0,42 -18 0 0,45 -22 0 0,59 -18 0 0,105 -15 0 0,111 -7 -4 0,121 2 -6 0,128 -1 0 0,138 -2 0 0",
+		Head = "0 2 0 0,2 6 2 0,5 20 6 0,7 24 8 0,12 12 4 0,21 3 18 0,26 -21 28 0,34 -28 34 0,35 -27 33 0,37 -21 24 0,39 -8 6 0,42 2 0 0,48 0 0 0,59 8 0 0,96 15 0 0,105 14 0 0,112 8 8 0,120 4 8 0,128 3 2 0,138 2 0 0",
+		RightUpperArm = "0 -2 39 9,2 -4 37 11,3 -14 35 15,5 -28 34 18,6 -36 25 22,7 -40 18 22,8 -40 18 23,9 -37 9 20,10 -14 14 19,11 8 30 20,12 15 35 18,13 8 33 26,14 10 33 31,15 15 35 34,17 39 45 35,18 63 53 24,19 103 58 -4,20 114 52 -10,22 117 52 -12,27 110 57 -16,31 109 50 -16,33 109 53 -21,35 109 57 -23,37 111 69 -18,38 65 64 30,39 63 57 43,40 56 54 30,41 54 56 12,42 61 59 -8,44 61 58 -12,48 61 58 -14,59 59 59 -8,96 60 60 -8,100 54 60 -7,103 42 57 -3,106 38 55 -2,111 22 43 6,114 20 41 7,117 12 38 15,118 16 42 13,119 17 43 12,123 10 41 15,126 2 38 13,128 -1 37 12,138 -2 39 9",
+		RightLowerArm = "0 4 0 0,2 4 0 0,3 9 0 0,4 4 0 0,5 4 0 0,6 22 0 0,7 35 0 0,8 38 0 0,9 67 0 0,10 74 0 0,11 46 0 0,12 34 0 0,13 58 0 0,14 69 0 0,15 73 0 0,16 70 0 0,17 60 0 0,18 38 0 0,19 4 0 0,37 4 0 0,38 43 0 0,39 60 0 0,40 84 0 0,41 91 0 0,42 82 0 0,43 92 0 0,44 98 0 0,47 102 0 0,59 85 0 0,89 76 0 0,99 77 0 0,104 90 0 0,106 86 0 0,109 75 0 0,112 60 0 0,115 55 0 0,116 49 0 0,117 38 0 0,118 16 0 0,119 4 0 0,138 4 0 0",
+		RightHand = "0 -38 -37 -25,2 -31 -37 -20,3 -20 -38 -13,4 -1 -41 -1,5 11 -40 7,7 -1 -30 -1,8 -2 -30 -1,9 -27 -20 -10,10 -52 -18 -21,11 -47 -27 -25,12 -41 -29 -23,13 -53 -29 -33,14 -61 -30 -43,16 -71 -33 -58,17 -72 -35 -60,18 -66 -36 -52,19 -53 -37 -39,20 -53 -36 -39,22 -51 -40 -38,25 -26 -58 -23,26 -18 -62 -16,31 -3 -62 -2,33 20 -66 19,35 24 -68 22,36 11 -72 10,37 -23 -72 -22,38 -69 -58 -65,39 -102 -35 -110,40 -129 -25 -152,41 -150 -22 -168,42 -161 -16 -175,44 -172 -26 -176,47 -175 -29 -177,59 -162 -20 -174,87 -155 -17 -172,97 -155 -16 -172,104 -162 -22 -173,106 -157 -22 -171,111 -128 -13 -164,113 -122 -12 -162,114 -120 -13 -159,115 -115 -15 -151,116 -106 -19 -132,117 -94 -24 -100,118 -78 -31 -68,119 -70 -38 -59,121 -68 -44 -60,122 -67 -44 -58,127 -47 -37 -33,138 -38 -37 -25",
+		RightUpperLeg = "0 20 -20 8,1 26 -20 10,2 38 -17 12,5 80 -11 14,6 89 -10 14,7 93 -10 15,8 88 -10 14,9 75 -11 14,11 43 -14 11,12 36 -15 10,16 42 -8 10,22 38 2 9,24 34 8 12,26 26 13 18,29 22 15 21,34 11 20 31,36 14 14 28,38 18 -1 25,39 19 -13 24,40 15 -15 34,42 7 -26 64,44 8 -28 74,47 9 -28 76,59 7 -27 72,97 6 -26 68,105 14 -16 56,109 32 -11 27,111 33 -13 19,121 20 -17 12,128 26 -21 13,138 23 -22 10",
+		RightLowerLeg = "0 -35 0 0,1 -42 0 0,4 -89 0 0,5 -100 0 0,6 -107 0 0,7 -110 0 0,8 -106 0 0,9 -95 0 0,11 -57 0 0,12 -46 0 0,14 -65 0 0,16 -80 0 0,19 -96 0 0,21 -102 0 0,25 -130 0 0,27 -135 0 0,34 -136 0 0,36 -130 0 0,37 -122 0 0,38 -109 0 0,39 -91 0 0,40 -96 0 0,41 -97 0 0,42 -93 0 0,96 -93 0 0,98 -96 0 0,103 -111 0 0,107 -112 0 0,109 -101 0 0,112 -73 0 0,115 -68 0 0,120 -48 0 0,130 -46 0 0,138 -34 0 0",
+		RightFoot = "0 16 14 -1,4 32 14 2,7 31 14 5,8 27 14 6,9 14 13 7,11 -26 10 10,12 -35 9 11,20 8 13 8,22 12 13 7,26 35 23 3,34 45 33 -1,37 43 28 -3,39 41 24 -8,40 53 31 -17,41 65 40 -31,42 80 48 -52,45 95 49 -69,59 90 49 -63,96 86 49 -58,98 88 46 -58,102 95 35 -53,104 96 32 -51,105 94 31 -48,106 89 28 -41,108 74 20 -23,110 58 15 -12,112 47 14 -9,115 44 14 -8,120 30 14 -5,138 14 14 -1",
+		LeftUpperArm = "0 -10 -40 -10,2 -13 -35 -11,4 -38 -13 -14,5 -42 -8 -11,7 -35 -10 -8,8 -46 6 -6,9 -45 22 4,10 -26 16 -1,11 -8 -1 -15,12 -1 -10 -19,14 -3 -4 -22,16 1 0 -27,20 19 0 -44,22 14 -3 -43,23 10 -7 -42,25 6 -17 -39,26 7 -21 -37,29 9 -26 -35,31 14 -32 -32,34 12 -30 -31,35 14 -32 -31,36 14 -32 -33,37 13 -27 -35,38 20 -29 -31,39 37 -37 -19,40 49 -50 26,41 55 -58 35,42 69 -61 15,44 68 -60 18,47 69 -60 20,59 67 -61 15,96 68 -62 16,100 63 -62 15,104 63 -63 22,105 59 -62 20,106 48 -60 16,107 33 -55 13,108 15 -47 13,109 -2 -35 12,110 -17 -19 8,111 -24 -5 0,112 -25 2 -7,113 -24 4 -9,115 -26 1 -11,117 -28 -9 -15,118 -26 -15 -16,120 -15 -27 -11,123 -15 -29 -11,128 -11 -39 -11,138 -10 -40 -10",
+		LeftLowerArm = "0 4 0 0,2 4 0 0,4 39 0 0,5 36 0 0,7 8 0 0,9 85 0 0,10 96 0 0,12 63 0 0,14 81 0 0,16 91 0 0,18 93 0 0,21 86 0 0,23 74 0 0,26 39 0 0,29 26 0 0,30 13 0 0,31 4 0 0,35 4 0 0,36 16 0 0,37 49 0 0,39 97 0 0,40 137 0 0,41 130 0 0,42 78 0 0,43 88 0 0,44 94 0 0,47 98 0 0,59 81 0 0,97 71 0 0,105 81 0 0,106 88 0 0,109 117 0 0,110 116 0 0,112 92 0 0,114 85 0 0,116 70 0 0,118 42 0 0,119 21 0 0,120 4 0 0,138 4 0 0",
+		LeftHand = "0 0 0 0,138 0 0 0",
+		LeftUpperLeg = "0 20 20 -8,1 25 20 -10,2 37 19 -13,5 80 12 -24,6 88 9 -26,7 92 8 -27,8 87 9 -26,9 75 13 -24,11 43 20 -17,12 36 22 -15,17 83 9 -30,20 112 -1 -37,21 110 -1 -37,22 100 0 -36,23 82 4 -36,25 42 20 -34,26 31 25 -32,29 24 28 -31,32 12 32 -32,34 9 33 -32,35 13 31 -33,36 26 26 -34,38 68 12 -30,39 78 15 -22,41 106 7 -24,42 122 5 -26,44 133 2 -27,47 137 2 -28,59 130 3 -27,97 124 4 -26,102 103 5 -22,106 95 7 -22,110 70 14 -21,112 61 17 -20,122 57 15 -21,128 27 19 -11,138 22 20 -8",
+		LeftLowerLeg = "0 -35 0 0,1 -42 0 0,4 -91 0 0,5 -103 0 0,6 -111 0 0,7 -114 0 0,8 -110 0 0,9 -98 0 0,11 -59 0 0,12 -48 0 0,14 -80 0 0,17 -112 0 0,20 -133 0 0,23 -140 0 0,26 -123 0 0,27 -120 0 0,34 -120 0 0,37 -126 0 0,38 -117 0 0,39 -88 0 0,41 -113 0 0,42 -121 0 0,43 -126 0 0,45 -130 0 0,98 -124 0 0,106 -110 0 0,112 -70 0 0,114 -69 0 0,120 -87 0 0,122 -86 0 0,124 -77 0 0,128 -48 0 0,138 -35 0 0",
+		LeftFoot = "0 16 -14 1,4 35 -14 -1,7 38 -14 -3,8 33 -14 -4,9 19 -13 -5,11 -23 -10 -10,12 -32 -10 -10,14 -15 -10 -10,16 -5 -9 -11,18 -1 -9 -13,20 -5 -7 -18,21 -2 -8 -17,22 6 -9 -13,24 30 -14 -5,25 36 -17 -3,34 46 -26 3,36 44 -21 1,37 37 -17 -1,38 25 -13 -5,39 10 -13 -9,41 12 -13 -11,43 6 -14 -16,46 4 -13 -18,96 7 -14 -16,98 10 -14 -14,102 22 -14 -7,104 23 -14 -6,108 22 -14 -5,113 15 -14 -3,120 22 -14 -3,126 24 -14 0,138 14 -14 0",
+	},
+}
+]])
 put(an, "SwordCombo", "ModuleScript", [[
 -- SwordCombo animation (R15), packed by tools/pack_anims.js from anims/VFX_SwordCombo.py. Made with the make-anim kit by fwjelaa.
 -- Per joint: "frame x y z" keys (degrees, CFrame.Angles order), LowerTorso also px py pz in 1/100 stud. Do not edit by hand.
@@ -2836,6 +5005,7 @@ local LABELS = {
 	FrostSpecial = "4  Frost Uppercut",
 	Transformation = "5  Storm Ascension",
 	IceSlam = "6  Ice Slam",
+	LastMinute = "7  Last Minute (film)",
 	StormAura = "Storm Aura (loop)",
 }
 local auraButtons: { [string]: TextButton } = {}

@@ -16,8 +16,13 @@ local Textures = require(script.Textures)
 local Char = require(script.Char)
 local Lightning = require(script.Lightning)
 local Anims = require(script.Anims)
+local Sounds = require(script.Sounds)
+local Swarm = require(script.Swarm)
+local Actor = require(script.Actor)
+local Cutscene = require(script.Cutscene)
 
 export type Job = Runner.Job
+export type Mood = Cutscene.Mood
 export type Ctx = {
 	cf: CFrame?, -- where (defaults to the character's root)
 	character: Model?, -- who (auras, combat)
@@ -46,6 +51,10 @@ local VfxKit = {
 	Char = Char,
 	Lightning = Lightning,
 	Anims = Anims,
+	Sounds = Sounds,
+	Swarm = Swarm,
+	Actor = Actor,
+	Cutscene = Cutscene,
 }
 local registry: { [string]: Effect } = {}
 

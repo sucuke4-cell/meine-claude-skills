@@ -9,6 +9,8 @@ server-validated replication.
 | `src/VfxKit/Runner.luau` | jobs, cues (`at`), per-frame updaters (`every`), `onCleanup`, graceful `stop` |
 | `src/VfxKit/Build.luau` | safe part/attachment/emitter/beam/trail/card/light builders, `ns`/`cs` sequence helpers |
 | `src/VfxKit/Motion.luau` | easing, bezier, `animate`, `grow`, `orbit`, `spin` |
+| `src/VfxKit/Sounds.luau` | `at(job, time, name, holder, volume)`, `volume` (0 = off); silent until an id is entered |
+| `src/VfxKit/Cutscene.luau`, `Swarm.luau`, `Actor.luau` | whole films: camera, bars, cover, light and empty space (all given back) · hundreds of pooled parts per frame · a freely posed copy of the player's figure |
 | `src/VfxKit/Screen.luau` | camera shake, colour pulse (always undone) |
 | `src/VfxKit/Quality.luau` | 0..3 level, `count()`, `allows()` |
 | `src/VfxKit/Textures.luau` | texture ids (paste after upload; "" = placeholder) |
@@ -16,9 +18,12 @@ server-validated replication.
 | `src/Effects/` | effect definitions (demos) |
 | `textures/` + `tools/make_textures.py` | our own white/greyscale VFX textures |
 | `tools/preview/record_effect.py` | films a real Luau effect without Studio: runs it in the mock, writes every frame down, `tools/cine/render.mjs` draws it (`directors/ice_slam.js` = camera, street and figure; needs the textures of `cine_textures.py`) |
+| `tools/preview/record_cutscene.py` | films a cutscene from its real Luau code, or a sheet of chosen moments in seconds |
+| `tools/film` | renderer for rich films (shadows, mirror, glow, ten thousands of points), example `star_eye`. Film only, no Luau |
+| `tools/preview/anim_json.py`, `anim_figure.py` | solve, check and film a character animation without Blender (needs a copy of the make-anim pack and `pip install mathutils`) |
 | `tools/ForgeAudit.luau` | read-only scan of a Studio place for VFX Forge leftovers |
 | `src/VfxKit/Char.luau`, `Lightning.luau` | character helpers (root, hand, feet, speed, hit-stop), pooled lightning bolts |
-| `src/Effects/*.luau` | demos: BrainrotAura, CosmicAura, SwordCombo, FrostSpecial, Transformation, StormAura, IceSlam |
+| `src/Effects/*.luau` | demos: BrainrotAura, CosmicAura, SwordCombo, FrostSpecial, Transformation, StormAura, IceSlam, LastMinute (37 s film), StarPull (9.6 s, draft: pictures shown, waits for OK) |
 | `src/VfxKit/Anims.luau`, `src/VfxAnims/` | R15 character animations that start their effect on the right frame (`VfxKit.perform(name, ctx)`), demo sword |
 | `anims/` + `tools/pack_anims.js` | animation sources for the make-anim kit by fwjelaa (CC BY 4.0) and the packer (max 2 deg error) |
 | `demos/VfxShowcase.client.luau` | test panel (buttons per effect, quality, stop all) |
@@ -40,7 +45,7 @@ and are tinted in code; never invent asset ids.
 Studio test done on the laptop (2026-12-21, R15, PC + phone simulator): all 6 effects run without errors, follow the
 character and clean up; five bugs found and fixed. Textures uploaded, sword arcs rebuilt with
 `Build.glowCard` (fixed direction). Ice spikes (`Build.spike`), lightning (solid core + glow)
-and the strike flash match the concept sheets. The three animations play in time with their effects; they are
+and the strike flash match the concept sheets. The first three animations play in time with their effects; they are
 published (ids in `Anims.ids`, user-owned: only for experiences of the same owner). Call `VfxKit.Anims.preload()` at start. Still open: R6,
 a real phone. After all fixes on the laptop: property check and smoke test pass, all 22 scripts compile in Studio.
 **Open: the luau-lsp type check** (blocked by Windows Smart App Control there; `check.sh` prints INCOMPLETE). Run it in the cloud.

@@ -14,7 +14,7 @@ Anims.ids = { -- owned by the user's account: they only play in experiences of t
 	Transformation = "rbxassetid://128381160879533",
 } :: { [string]: string }
 
-local SWORD = { SwordCombo = true } -- these animations swing a sword
+local PROP = { SwordCombo = "sword", IceSlam = "umbrella" } :: { [string]: string } -- what the hand holds in these animations
 local PARENT = {
 	LowerTorso = "HumanoidRootPart", UpperTorso = "LowerTorso", Head = "UpperTorso",
 	RightUpperArm = "UpperTorso", RightLowerArm = "RightUpperArm", RightHand = "RightLowerArm",
@@ -118,16 +118,19 @@ function Anims.preload()
 	end)
 end
 
--- Simple one-handed sword in the right hand (this client only). Blade along the hand's -Z, like the animations expect.
-function Anims.sword(character: Model): Model?
-	local hand = character:FindFirstChild("RightHand")
-	if not hand or not hand:IsA("BasePart") then
+type Piece = (class: string, size: Vector3, at: CFrame, color: Color3, material: Enum.Material) -> BasePart
+
+-- Model held in the right hand (this client only). Its +Y points along the hand's -Z, like the animations expect.
+local function held(character: Model, name: string, build: (piece: Piece) -> ()): Model?
+	local found = character:FindFirstChild("RightHand")
+	if not found or not found:IsA("BasePart") then
 		return nil
 	end
-	local sword = Instance.new("Model")
-	sword.Name = "VfxSword"
+	local hand: BasePart = found
+	local model = Instance.new("Model")
+	model.Name = name
 	local grip = CFrame.new(0, -0.15, 0) * CFrame.Angles(math.rad(-90), 0, 0)
-	local function piece(class: string, size: Vector3, at: CFrame, color: Color3, material: Enum.Material)
+	build(function(class: string, size: Vector3, at: CFrame, color: Color3, material: Enum.Material): BasePart
 		local p = Instance.new(class) :: BasePart
 		p.Size = size
 		p.Color = color
@@ -141,16 +144,53 @@ function Anims.sword(character: Model): Model?
 		weld.Part0 = hand
 		weld.Part1 = p
 		weld.Parent = p
-		p.Parent = sword
+		p.Parent = model
+		return p
+	end)
+	model.Parent = character
+	return model
+end
+
+-- Closed umbrella: grip in the hand, tip 3.1 studs away (the attachment "Tip" is where IceSlam gathers the frozen drops).
+function Anims.umbrella(character: Model, color: Color3?): Model?
+	return held(character, "VfxUmbrella", function(piece: Piece)
+		local cloth, white, dark = color or Color3.fromRGB(232, 48, 58), Color3.fromRGB(240, 243, 250), Color3.fromRGB(74, 46, 32)
+		local plastic = Enum.Material.SmoothPlastic
+		piece("Part", Vector3.new(0.12, 3.1, 0.12), CFrame.new(0, 1.35, 0), white, Enum.Material.Metal) -- shaft
+		piece("Part", Vector3.new(0.24, 0.85, 0.24), CFrame.new(0, -0.05, 0), dark, plastic) -- handle
+		piece("Part", Vector3.new(0.24, 0.2, 0.45), CFrame.new(0, -0.5, 0.12), dark, plastic) -- hook
+		piece("Part", Vector3.new(0.6, 0.75, 0.6), CFrame.new(0, 1, 0), cloth, plastic) -- folded cloth, thinner towards the tip
+		piece("Part", Vector3.new(0.68, 0.16, 0.68), CFrame.new(0, 1.05, 0), white, plastic) -- strap
+		piece("Part", Vector3.new(0.46, 0.7, 0.46), CFrame.new(0, 1.7, 0), cloth, plastic)
+		piece("Part", Vector3.new(0.3, 0.6, 0.3), CFrame.new(0, 2.33, 0), cloth, plastic)
+		local ferrule = piece("Part", Vector3.new(0.14, 0.46, 0.14), CFrame.new(0, 2.87, 0), white, Enum.Material.Metal)
+		local tip = Instance.new("Attachment")
+		tip.Name = "Tip"
+		tip.CFrame = CFrame.new(0, 0.23, 0)
+		tip.Parent = ferrule
+	end)
+end
+
+-- Simple one-handed sword.
+function Anims.sword(character: Model): Model?
+	return held(character, "VfxSword", function(piece: Piece)
+		local steel, dark, teal = Color3.fromRGB(205, 215, 225), Color3.fromRGB(40, 44, 60), Color3.fromRGB(47, 214, 200)
+		piece("Part", Vector3.new(0.18, 0.8, 0.18), CFrame.new(0, 0, 0), dark, Enum.Material.SmoothPlastic) -- grip
+		piece("Part", Vector3.new(0.24, 0.16, 0.95), CFrame.new(0, 0.45, 0), dark, Enum.Material.Metal) -- guard
+		piece("Part", Vector3.new(0.1, 2.5, 0.36), CFrame.new(0, 1.75, 0), steel, Enum.Material.Metal) -- blade
+		piece("Part", Vector3.new(0.12, 2.4, 0.08), CFrame.new(0, 1.7, 0), teal, Enum.Material.Neon) -- glowing line
+		piece("WedgePart", Vector3.new(0.1, 0.45, 0.36), CFrame.new(0, 3.22, 0), steel, Enum.Material.Metal) -- tip
+	end)
+end
+
+-- The prop of an animation. A character that already holds something with a "Tip" (its own umbrella) keeps that one.
+function Anims.prop(name: string, character: Model): Model?
+	if PROP[name] == "sword" then
+		return Anims.sword(character)
+	elseif PROP[name] == "umbrella" and not character:FindFirstChild("Tip", true) then
+		return Anims.umbrella(character)
 	end
-	local steel, dark, teal = Color3.fromRGB(205, 215, 225), Color3.fromRGB(40, 44, 60), Color3.fromRGB(47, 214, 200)
-	piece("Part", Vector3.new(0.18, 0.8, 0.18), CFrame.new(0, 0, 0), dark, Enum.Material.SmoothPlastic) -- grip
-	piece("Part", Vector3.new(0.24, 0.16, 0.95), CFrame.new(0, 0.45, 0), dark, Enum.Material.Metal) -- guard
-	piece("Part", Vector3.new(0.1, 2.5, 0.36), CFrame.new(0, 1.75, 0), steel, Enum.Material.Metal) -- blade
-	piece("Part", Vector3.new(0.12, 2.4, 0.08), CFrame.new(0, 1.7, 0), teal, Enum.Material.Neon) -- glowing line
-	piece("WedgePart", Vector3.new(0.1, 0.45, 0.36), CFrame.new(0, 3.22, 0), steel, Enum.Material.Metal) -- tip
-	sword.Parent = character
-	return sword
+	return nil
 end
 
 -- Play the animation for `name`; onVfx runs on its effect frame. Without a usable animation (other rig, not published)
@@ -173,10 +213,10 @@ function Anims.play(name: string, character: Model?, onVfx: () -> ()): Animation
 	track.Priority = Enum.AnimationPriority.Action
 	track.Looped = false
 	running[character] = track
-	local sword: Model? = nil
+	local prop: Model? = nil
 	track.Stopped:Once(function()
-		if sword then
-			sword:Destroy()
+		if prop then
+			prop:Destroy()
 		end
 		if running[character] == track then
 			running[character] = nil
@@ -191,7 +231,7 @@ function Anims.play(name: string, character: Model?, onVfx: () -> ()): Animation
 			track:GetMarkerReachedSignal("Vfx"):Once(onVfx)
 		end
 		if loaded then
-			sword = if SWORD[name] then Anims.sword(character) else nil
+			prop = Anims.prop(name, character)
 			track:Play(0.08)
 		else -- the clip did not arrive in time: show the effect without it
 			running[character] = nil

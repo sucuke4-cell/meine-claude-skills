@@ -1,6 +1,6 @@
 ---
 name: vfx-meister
-description: "Learns Roblox VFX from finished files and gets better every round. Four jobs: (1) LEARN a .rbxm effect the user sends (read, play, rebuild as Luau, check every number, write down what makes it good); (2) COPY one 1:1 or in another colour, size or phone version ('mach die Angel Aura in Lila'); (3) CREATE an own effect from building blocks with our own pictures ('mach mir eine Feuer-Aura, ein Portal, einen Sturm, einen Treffer'). (4) DIRECT a cinematic move (cutscene ultimate with camera, hero, impact frames) or rebuild one from a reference VIDEO. Use whenever the user sends .rbxm VFX files or VFX videos, wants an effect like one of them, wants a new aura, portal, storm, black hole, spell or hit effect, says an effect looks weak, or says 'VFX üben', 'werde besser', 'lern daraus'. Shows a preview without Studio. Ends every use with one line in the learning log."
+description: "Learns Roblox VFX from finished files and gets better every round. Five jobs: (1) LEARN a .rbxm effect the user sends; (2) COPY one 1:1 or in another colour, size or phone version ('mach die Angel Aura in Lila'); (3) CREATE an own effect from building blocks with our own pictures ('mach mir eine Feuer-Aura, ein Portal, einen Sturm, einen Treffer'). (4) DIRECT a cinematic move (cutscene ultimate with camera, hero, impact frames) or rebuild one from a reference VIDEO. Use whenever the user sends .rbxm VFX files or VFX videos, wants an effect like one of them, wants a new aura, portal, storm, black hole, spell or hit effect, says an effect looks weak, or says 'VFX üben', 'werde besser', 'lern daraus'. (5) FILM: invent and build a whole cinematic sequence of 20-60 s with an own idea, as real Roblox code and as a film ('mach sowas in der Art', 'mach mir eine Animation', 'Zwischensequenz', 'die Welt zerbricht'). Shows a preview without Studio. Ends every use with one line in the learning log."
 ---
 # vfx-meister – learn, copy, create, improve
 
@@ -74,9 +74,14 @@ node $T/cine/render.mjs scene.js tex sheet.jpg .5,1,2,3 640 360    # then: film.
    (sparks, torn edges, grain). Also look from the side and from above: an effect that fits one camera only is a flat card.
 4. Own block figure, own colours for clothes: never copy a creator's avatar, logo or shirt print. Reference frames and videos never go into this repo.
    Black hole, portal, orb: use `K.post({core})`, `K.mist` and `K.orbit` from the start (example: `star_hole.js`).
-5. A scene is a PREVIEW film. There is no Luau export for scenes yet, say so. Cloth and dragon bend their mesh every frame: in Roblox that needs EditableMesh or a skinned mesh.
+5. A scene is a PREVIEW film without Luau export, say so. If it shall run in Roblox, write it as Luau from the start (job 5). Cloth and dragon bend their mesh every frame: in Roblox that needs EditableMesh or a skinned mesh.
 
-## 5. IMPROVE LOOP (after every use, also after small ones)
+## 5. FILM: a whole cinematic sequence, own idea
+Read `references/kino-sequenz.md` completely: own idea first, then the curve, shots, Roblox blocks, sound, five looks. Example: `roblox/vfx-kit/src/Effects/LastMinute.luau`. For a film that shall look as rich as a reference video read `references/film-qualitaet.md` too: renderer `roblox/vfx-kit/tools/film`, example `star_eye`, quality check at the end. The user wants quality and details, not many effects.
+The user only says "mach sowas in der Art": do not ask for details, invent it (own thing, own rule, own sign, own 2 colours), say the idea in one sentence, show a sheet of 9 pictures, then the film.
+A new film gets a NEW picture world. Do not reuse clock, gears and brass.
+
+## 6. IMPROVE LOOP (after every use, also after small ones)
 1. `references/lernbuch.md`: one dated line = what was made, what was weak, what was changed. User feedback word for word.
 2. Put the lesson where it works by itself: block in `vfx_recipe.py` > picture in `make_textures.py` > rule in `pro-effects.md` > note. A lesson that only stands in the log is not learned yet.
 3. A changed block: render the 4 examples again; none may get worse.

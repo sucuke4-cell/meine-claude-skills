@@ -6,7 +6,7 @@
 --   1.95-2.30 BREAK    each crystal blinks white, then falls into a stump and shards that fly, land and stay
 --   3.40-4.40 FADE     everything sinks and shrinks away
 -- One soft flash only (no strobing). Uses uploaded textures only; frost_floor is added as soon as it has an id.
--- Umbrella tip: an Attachment called "Tip" inside the held Tool; without it the right hand is used.
+-- Umbrella tip: an Attachment called "Tip" anywhere in the character (Tool or model in the hand); without it the right hand is used.
 -- The server decides damage; this only draws.
 local Workspace = game:GetService("Workspace")
 local VfxKit = require(script.Parent.Parent.VfxKit)
@@ -144,8 +144,7 @@ local function build(job: Job, ctx: Ctx)
 	local high = Quality.allows(2)
 
 	-- the umbrella tip, or the hand, or a point in the air
-	local tool = character and character:FindFirstChildOfClass("Tool")
-	local tipPoint = tool and tool:FindFirstChild("Tip", true)
+	local tipPoint = character and character:FindFirstChild("Tip", true)
 	local hand = Char.rightHand(character)
 	local function tip(): Vector3
 		if tipPoint and tipPoint:IsA("Attachment") then
@@ -162,6 +161,12 @@ local function build(job: Job, ctx: Ctx)
 	local near = camLocal.Magnitude < 90 * s
 	local camFlat = Vector3.new(camLocal.X, 0, camLocal.Z)
 	local toCam = if camFlat.Magnitude > 1 then camFlat.Unit else Vector3.zero
+
+	-- SOUND (three parts, so the hit can be moved) -----------------------------------------------------
+	local ear = Build.anchor(job.model, feet * CFrame.new(0, 2 * s, 0))
+	VfxKit.Sounds.at(job, 0, "ice_slam_charge", ear, 0.4)
+	VfxKit.Sounds.at(job, HIT, "ice_slam_hit", ear, 0.9)
+	VfxKit.Sounds.at(job, BREAK - 0.02, "ice_slam_shatter", ear, 0.55)
 
 	-- WIND-UP -----------------------------------------------------------------------------------------
 	local dropCount = Quality.count(26, 6)
@@ -333,16 +338,23 @@ local function build(job: Job, ctx: Ctx)
 			end)
 		end
 	end)
-	local star = Build.emitter(Build.anchor(job.model, centre * CFrame.new(0, 1.5 * s, 0)), {
+	local spot = Build.anchor(job.model, centre * CFrame.new(0, 1.5 * s, 0))
+	local star = Build.emitter(spot, {
 		TextureName = "glint_star4",
 		Color = Build.cs(PALE),
 		Size = Build.ns({ 0, 3 * s }, { 0.4, 6 * s }, { 1, 2 * s }),
 		Transparency = Build.ns({ 0, 0 }, { 0.5, 0.1 }, { 1, 1 }),
 		Lifetime = NumberRange.new(0.16),
 		Speed = NumberRange.new(0),
-		ZOffset = 4,
+		ZOffset = 1,
 	})
 	Runner.at(job, HIT, function()
+		-- the star flashes where the tip meets the ground, so it does not cover the character
+		local at = tip()
+		local flat = Vector3.new(at.X, feet.Position.Y + 0.8 * s, at.Z)
+		if (flat - feet.Position).Magnitude < 7 * s then
+			spot.CFrame = CFrame.new(flat)
+		end
 		star:Emit(1)
 	end)
 	Motion.animate(job, HIT, 0.5, Motion.outCubic, function(k: number)

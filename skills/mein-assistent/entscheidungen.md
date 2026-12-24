@@ -5,6 +5,27 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-24 – Töne: KI ist erlaubt, wenn es gut klingt; ElevenLabs bleibt weg**
+- Nutzer: nichts gegen KI-Töne, solange sie sich gut anhören. ElevenLabs lassen wir weg.
+- Warum: Der Gratis-Plan erlaubt laut den Regeln nur nicht-kommerzielle Nutzung (geprüft am 24.12.2026).
+- Folge: Töne nach Klang aussuchen, nicht nach Herkunft. Lizenz muss Videos und Spiele mit Einnahmen erlauben, z. B. BigSoundBank (CC0).
+- Offen: nein.
+
+**2026-12-24 – Kino-Filme: Qualität und Details wie in der Vorlage, nicht nur Menge**
+- Nutzer: „Die letzte Minute“ war zu wenig gelernt. Er will, dass Qualität, Details und Grafik an das Vorlage-Video herankommen, mit eigener Idee.
+- Folge: neuer Renderer `roblox/vfx-kit/tools/film`, Regeln in `vfx-meister` → `references/film-qualitaet.md`, zweiter Film „The Star That Looked Back“. Vor dem Zeigen immer neben die Vorlage legen und die Prüfliste durchgehen.
+- Offen: Nachbau als Roblox-Code, nur wenn er es sagt.
+
+**2026-12-24 – Kino-Animationen mit eigenen Ideen gelernt**
+- Nutzer schickte ein Video und einen langen Prompt: daraus viel lernen, damit er nur noch „mach sowas in der Art“ sagen muss, für Filme und für Roblox.
+- Folge: `vfx-meister` hat Job 5 (`references/kino-sequenz.md`), das VfxKit die Bausteine `Cutscene`, `Swarm`, `Actor` und den Übungsfilm `LastMinute`. Bei so einem Wunsch: Idee selbst erfinden, 9 Bilder zeigen, dann Film. Nicht für Rain Catcher.
+- Offen: Test in Studio und auf dem Handy, zweiter Film mit anderer Bildwelt.
+
+**2026-12-24 – Eis-Schlag (Ice Slam): aufgehoben, nicht ins Spiel**
+- Nutzer: „so behalten und keine solche Fähigkeiten rein bringen ins Game, aber behalte das im Hinterkopf alles“. Der Ton passt.
+- Folge: Effekt, Bewegung und Ton bleiben im VfxKit und im Vault. Nicht einbauen, nicht hochladen, nicht immer wieder anbieten, bis der Nutzer es selbst sagt. Was schon im Spiel ist, bleibt.
+- Offen: nein.
+
 **2026-12-24 – Rain Catcher: alle Welten und Boss-Arenen komplett neu**
 - Nutzer: alle Welten neu bauen, mit den neuen Skills, auf jedes Detail achten. Vorlage sind die Bildtafeln von ChatGPT. Das Glücksrad bleibt.
 - Warum: Qualität und World Building sollten deutlich besser werden.

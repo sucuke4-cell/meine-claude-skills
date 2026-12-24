@@ -4,12 +4,16 @@ Then: node tools/cine/render.mjs out_scene.js <textures> film.mp4 0-4@30 1280 72
 The effect runs in the mock Roblox (tools/smoke). Every part, beam and particle burst of every frame is written down and drawn by the cine player.
 NOT Roblox: light, bloom and particle details are imitated (Size drawn as half the side, see roblox-messwerte.md). Studio stays the judge.
 director.js (optional) = the body of  (K, t, hero) => {...}  for camera, floor, light and figure. It may export HAND(t) = [x, y, z] of the right hand
-as a line  //HAND [[t,x,y,z],...]  which the mock then follows."""
-import json, os, re, subprocess, sys, tempfile
+as a line  //HAND [[t,x,y,z],...]  which the mock then follows.
+FIG=figure.json (environment, from anim_figure.py) = play the packed animation too: the mock hand follows it, holds the prop of Anims.prop, and the
+scene draws the figure. CAM="x, y, z" (environment) overrides the camera, DAY=1 = daylight."""
+import json, math, os, re, subprocess, sys, tempfile
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 name, luau, out = sys.argv[1:4]; quality = int(sys.argv[4]) if len(sys.argv) > 4 else 2; director = open(sys.argv[5], encoding="utf-8").read() if len(sys.argv) > 5 else ""
 hand = re.search(r"//HAND (\[\[.*\]\])", director); hand = json.loads(hand.group(1)) if hand else [[0, 1.5, 3, -1]]
-cam = re.search(r"//CAMERA \[([^\]]+)\]", director); cam = cam.group(1) if cam else "0, 10, 24"
+cam = re.search(r"//CAMERA \[([^\]]+)\]", director); cam = os.environ.get("CAM") or (cam.group(1) if cam else "0, 10, 24")
+fig = json.load(open(os.environ["FIG"])) if os.environ.get("FIG") else None
+if fig: hand = [[f / 60, *p["RightHand"]] for f, p in enumerate(fig["f"])]
 subprocess.run([sys.executable, os.path.join(ROOT, "tools/smoke/build_smoke.py")], check=True, stdout=subprocess.DEVNULL)
 src = open(os.path.join(ROOT, "out/smoke.luau"), encoding="utf-8").read(); head = src[:src.index("local function run(name, kind)")]
 lua = head + "\nlocal HAND = {" + ",".join("{" + ",".join(map(str, h)) + "}" for h in hand) + "}\n" + f'local NAME, Q = "{name}", {quality}\nM.workspace.CurrentCamera.CFrame = M.CFrame.new({cam})\n' + r'''
@@ -27,17 +31,23 @@ local function wcf(o) local p = o.Parent if o.ClassName == "Attachment" then ret
 local function props(e) local o = {} for _, k in { "Texture", "Color", "Size", "Transparency", "Lifetime", "Speed", "SpreadAngle", "Drag", "Acceleration", "Rotation", "RotSpeed", "ZOffset", "LightEmission", "Orientation", "Squash", "EmissionDirection", "Shape" } do local v = rawget(e, k) if v ~= nil then table.insert(o, '"' .. k .. '":' .. plainv(v)) end end return "{" .. table.concat(o, ",") .. "}" end
 local character, root = M.character()
 local rh = character:FindFirstChild("RightHand")
+rh.CFrame = M.CFrame.new(0, 0, 0)
+local prop, offset = if #HAND[1] > 4 then kit.Anims.prop(NAME, character) else nil, {}
+if prop then for _, p in prop:GetChildren() do offset[p] = p.CFrame; print_("P [[" .. mat(p.CFrame) .. "]," .. plainv(p.Size) .. "," .. plainv(p.Color) .. "]") end end
 local function hand(t) local a, b = HAND[1], HAND[#HAND] for i = 2, #HAND do if HAND[i][1] >= t then a, b = HAND[i - 1], HAND[i] break end a = HAND[i] end
 	local k = if b[1] > a[1] then math.clamp((t - a[1]) / (b[1] - a[1]), 0, 1) else 0
-	rh.CFrame = M.CFrame.new(a[2] + (b[2] - a[2]) * k, a[3] + (b[3] - a[3]) * k, a[4] + (b[4] - a[4]) * k) end
+	local at = M.Vector3.new(a[2] + (b[2] - a[2]) * k, a[3] + (b[3] - a[3]) * k, a[4] + (b[4] - a[4]) * k)
+	rh.CFrame = if a[5] then M.CFrame.fromMatrix(at, M.Vector3.new(a[5], a[8], a[11]), M.Vector3.new(a[6], a[9], a[12]), M.Vector3.new(a[7], a[10], a[13])) else M.CFrame.new(at)
+	for p, o in offset do p.CFrame = rh.CFrame * o end end
 hand(0)
 local t, dt, peak, moved = 0, 1 / 60, 0, 0
 local h = kit.play(NAME, { character = character, seed = 42 })
 assert(h, "build error")
 local accum = {}
 while h.job.alive and t < 12 do
-	hand(t)
-	M.step(dt); t += dt
+	t += dt
+	hand(t) -- like Roblox: the animation moves the hand first, then the effect runs
+	M.step(dt)
 	local parts, beams, live = {}, {}, 0
 	for _, o in h.job.model:GetDescendants() do
 		if o:IsA("BasePart") then live += 1 end
@@ -61,10 +71,11 @@ print_("I " .. peak)
 lua = lua.replace("local MOCK_SRC", "local print_ = print\nlocal MOCK_SRC", 1)
 with tempfile.NamedTemporaryFile("w", suffix=".luau", delete=False, encoding="utf-8") as f: f.write(lua)
 r = subprocess.run([luau, f.name], capture_output=True, text=True); os.unlink(f.name)
-F, Em, warn, peak = [], [], [], "?"
+F, Em, Pr, warn, peak = [], [], [], [], "?"
 for l in r.stdout.splitlines():
     if l.startswith("F "): F.append(l[2:])
     elif l.startswith("E "): Em.append(l[2:])
+    elif l.startswith("P "): Pr.append(l[2:])
     elif l.startswith("I "): peak = l[2:]
     else: warn.append(l)
 if r.returncode or not F or warn: print("PROBLEM", r.stderr[-1500:], *warn[:10], sep="\n")
@@ -72,5 +83,5 @@ if not F: sys.exit(1)
 tx = open(os.path.join(ROOT, "src/VfxKit/Textures.luau"), encoding="utf-8").read(); names = {i: k for k, i in re.findall(r'(\w+) = "(rbxassetid://\d+)"', tx)}
 pre = (re.search(r"//PRE ([\d.]+)", director) or [0, "0"])[1]; day = "true" if os.environ.get("DAY") else "false"
 body = open(os.path.join(ROOT, "tools/preview/replay_scene.js"), encoding="utf-8").read()
-open(out, "w", encoding="utf-8").write("const FR=[" + ",\n".join(F) + "];\nconst EM=[" + ",\n".join(Em) + "];\nconst TEX=" + json.dumps(names) + ";\nconst PRE=" + pre + ";\nconst DAY=" + day + ";\nconst DIRECT=(K,t)=>{" + director + "\n};\n" + body)
+open(out, "w", encoding="utf-8").write("const FR=[" + ",\n".join(F) + "];\nconst EM=[" + ",\n".join(Em) + "];\nconst TEX=" + json.dumps(names) + ";\nconst PRE=" + pre + ";\nconst DAY=" + day + ";\nconst FIG=" + (json.dumps(fig, separators=(",", ":")) if fig else "null") + ",PROP=[" + ",".join(Pr) + "],CAMV=" + repr(round(math.atan2(*[float(cam.split(",")[i]) for i in (2, 0)]), 4)) + ";\nconst DIRECT=(K,t)=>{" + director + "\n};\n" + body)
 print(f"{name}: {len(F)} frames, {len(Em)} particle bursts, at most {peak} parts at once -> {out}")

@@ -14,6 +14,13 @@
      ],
      "children": [
       {
+       "name": "Actor",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/VfxKit/Actor.luau"
+       ]
+      },
+      {
        "name": "Anims",
        "className": "ModuleScript",
        "filePaths": [
@@ -32,6 +39,13 @@
        "className": "ModuleScript",
        "filePaths": [
         "src/VfxKit/Char.luau"
+       ]
+      },
+      {
+       "name": "Cutscene",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/VfxKit/Cutscene.luau"
        ]
       },
       {
@@ -67,6 +81,20 @@
        "className": "ModuleScript",
        "filePaths": [
         "src/VfxKit/Screen.luau"
+       ]
+      },
+      {
+       "name": "Sounds",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/VfxKit/Sounds.luau"
+       ]
+      },
+      {
+       "name": "Swarm",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/VfxKit/Swarm.luau"
        ]
       },
       {
@@ -118,6 +146,20 @@
        ]
       },
       {
+       "name": "LastMinute",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/Effects/LastMinute.luau"
+       ]
+      },
+      {
+       "name": "StarPull",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/Effects/StarPull.luau"
+       ]
+      },
+      {
        "name": "StormAura",
        "className": "ModuleScript",
        "filePaths": [
@@ -149,6 +191,13 @@
        "className": "ModuleScript",
        "filePaths": [
         "src/VfxAnims/FrostSpecial.luau"
+       ]
+      },
+      {
+       "name": "IceSlam",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/VfxAnims/IceSlam.luau"
        ]
       },
       {
