@@ -22,6 +22,11 @@ Textures.ids = {
 	-- for StarPull, NOT uploaded yet (from textures/, coloured on purpose)
 	hole_disc_a = "", -- bright disc around a black hole, seen from the front
 	hole_disc_b = "", -- the same disc a moment later (second layer)
+	-- for StarEye: come with the model (Modelle/StarEye.glb), nothing to upload one by one
+	sky_px = "", sky_nx = "", sky_py = "", sky_ny = "", sky_pz = "", sky_nz = "", -- nebula, six sides
+	fall_wall_a = "", fall_wall_b = "", -- streaks of colour around the fall
+	eye_whole = "", eye_iris = "", eye_pupil = "", eye_open = "", eye_lids = "", -- the eye: whole, layers, eight steps of opening
+	star_ring = "", scope_view = "", question = "", dark_soft = "", ring_fine = "", water_dark = "", water_glint = "",
 	-- second set, drawn 2026-12-23, NOT uploaded yet (upload on the laptop, then paste the ids)
 	swirl_arc = "", -- blurred crescent of many thin arcs
 	swirl_ring = "", -- full ring of blurred arcs

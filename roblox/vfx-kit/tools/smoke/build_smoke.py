@@ -208,7 +208,7 @@ do
 	if not ok then print_("FAIL sounds: " .. tostring(err)); all = false end
 end
 -- cutscene: stopped in every scene, with an R6 figure: camera, light, figure and screen are given back, the actor's joints fit
-for _, film in { { "LastMinute", { 0.1, 5, 9, 12, 13, 15, 17, 18, 19, 23, 26, 27, 29, 33 } }, { "StarPullLite", { 0.1, 1.5, 2.2, 3, 3.9, 4.3, 5, 5.8, 6.5, 7.1, 7.4, 8, 9.2 } }, { "StarPull", { 0.1, 1.2, 2, 3, 4.2, 5.3, 6.4, 6.9, 7.1, 7.5, 8.4, 9.3 } } } do
+for _, film in { { "LastMinute", { 0.1, 5, 9, 12, 13, 15, 17, 18, 19, 23, 26, 27, 29, 33 } }, { "StarPullLite", { 0.1, 1.5, 2.2, 3, 3.9, 4.3, 5, 5.8, 6.5, 7.1, 7.4, 8, 9.2 } }, { "StarEye", { 0.1, 1.9, 2.3, 4, 6, 6.8, 7.5, 9.2, 10, 11.5, 13, 15, 15.7, 18, 20, 21.2, 23, 24, 24.8, 25.3, 26, 28, 30, 33, 35.5, 37, 38.1, 38.5, 40, 40.5, 42, 43, 45, 47, 49, 50, 50.3, 50.9 } }, { "StarPull", { 0.1, 1.2, 2, 3, 4.2, 5.3, 6.4, 6.9, 7.1, 7.5, 8.4, 9.3 } } } do
 	local ok, err = pcall(function()
 		local before, lighting, cam = M.live, M.game:GetService("Lighting"), M.workspace.CurrentCamera
 		cam.CameraType = "mine"; lighting.Ambient = "ours"

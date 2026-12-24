@@ -1,12 +1,19 @@
--- Studio command bar, once, in Edit mode, after importing Modelle/StarPull.glb (Home > Import 3D, default settings; it must be the selected thing in the Explorer):
--- puts the models where the effect looks for them and sets what the importer cannot know. Changes nothing else in the place.
+-- Studio command bar, in Edit mode, once for each file, after importing Modelle/StarPull.glb or Modelle/StarEye.glb (Home > Import 3D, default settings;
+-- the imported model must be the selected thing in the Explorer): puts the model where the effects look for it and sets what the importer cannot know.
+-- Changes nothing else in the place. StarPull is enough for the scene "Star Pull", the whole film "Star Eye" needs both.
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local model = game:GetService("Selection"):Get()[1]
-assert(model and model:FindFirstChild("MarkO", true) and model:FindFirstChild("StarSmall", true), "Select the imported StarPull model first")
+assert(model and model:FindFirstChild("MarkO", true), "Select the imported model first")
+local name, expected = "StarPull", 94
+if model:FindFirstChild("Pic_eye_whole", true) then
+	name, expected = "StarEye", 266
+else
+	assert(model:FindFirstChild("StarSmall", true), "This is neither StarPull nor StarEye")
+end
 local folder = ReplicatedStorage:FindFirstChild("VfxAssets") or Instance.new("Folder")
 folder.Name, folder.Parent = "VfxAssets", ReplicatedStorage
-assert(not folder:FindFirstChild("StarPull"), "VfxAssets.StarPull is already there")
-model.Name = "StarPull"
+assert(not folder:FindFirstChild(name), "VfxAssets." .. name .. " is already there")
+model.Name = name
 local meshes = 0
 for _, d in model:GetDescendants() do
 	if d:IsA("MeshPart") then
@@ -17,4 +24,4 @@ for _, d in model:GetDescendants() do
 	end
 end
 model.Parent = folder
-print(("StarPull ready: %d meshes (67 expected)"):format(meshes))
+print(("%s ready: %d meshes (%d expected)"):format(name, meshes, expected))

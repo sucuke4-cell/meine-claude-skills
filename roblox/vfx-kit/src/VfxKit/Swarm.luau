@@ -14,6 +14,7 @@ Swarm.__index = Swarm
 type Slot = { part: Part, size: Vector3, color: Color3, tr: number, solid: boolean, shape: Enum.PartType }
 type Flat = { holder: Part, front: Attachment, back: Attachment, beam: Beam, name: string }
 type Lane = { holder: Part, a: Attachment, b: Attachment, beam: Beam, name: string, tr: number }
+type Picture = { holder: Part, gui: SurfaceGui, image: ImageLabel, corner: UICorner, name: string, round: boolean }
 type Sprite = { holder: Part, gui: BillboardGui, image: ImageLabel, name: string }
 export type Swarm = typeof(setmetatable({} :: {
 	parent: Instance,
@@ -29,6 +30,8 @@ export type Swarm = typeof(setmetatable({} :: {
 	flatsUsed: number,
 	lanes: { Lane },
 	lanesUsed: number,
+	pictures: { Picture },
+	picturesUsed: number,
 	dropped: number, -- how many bars did not fit (0 = limit is big enough)
 }, Swarm))
 
@@ -37,7 +40,7 @@ local BLOCK = Enum.PartType.Block
 
 function Swarm.new(parent: Instance, limit: number): Swarm
 	return setmetatable({
-		parent = parent, limit = limit, slots = {}, parts = {}, frames = {}, used = 0, last = 0, sprites = {}, spritesUsed = 0, flats = {}, flatsUsed = 0, lanes = {}, lanesUsed = 0, dropped = 0,
+		parent = parent, limit = limit, slots = {}, parts = {}, frames = {}, used = 0, last = 0, sprites = {}, spritesUsed = 0, flats = {}, flatsUsed = 0, lanes = {}, lanesUsed = 0, pictures = {}, picturesUsed = 0, dropped = 0,
 	}, Swarm)
 end
 
@@ -246,6 +249,59 @@ function Swarm.lane(self: Swarm, a: CFrame, b: CFrame, bendA: number, bendB: num
 	l.beam.Enabled = true
 end
 
+-- Picture on an invisible plate, not lit by the scene and not added to what is behind it: it can also be DARK (sky, eyelids, water, a mask around the
+-- lens). Lies in the XY plane of cf, top = +Y, seen from +Z only. w, h up to 2048 studs. cell = part of the picture { x, y, w, h } in pixels of 1024;
+-- a negative w or h mirrors it. round = cut out as a circle. Several on one place: give each a little more
+-- Z than the one under it (see-through things are drawn from far to near).
+function Swarm.picture(self: Swarm, cf: CFrame, w: number, h: number, color: Color3, tr: number, textureName: string, bright: number?, cell: { number }?, round: boolean?)
+	if tr >= 0.985 or w <= 0.01 or h <= 0.01 then
+		return
+	end
+	self.picturesUsed += 1
+	local p = self.pictures[self.picturesUsed]
+	if not p then
+		local holder = Instance.new("Part")
+		holder.Name = "Picture"
+		holder.Anchored, holder.CanCollide, holder.CanQuery, holder.CanTouch, holder.CastShadow = true, false, false, false, false
+		holder.Transparency = 1
+		local gui = Instance.new("SurfaceGui")
+		gui.Face = Enum.NormalId.Back
+		gui.LightInfluence = 0
+		gui.SizingMode = Enum.SurfaceGuiSizingMode.FixedSize
+		gui.CanvasSize = Vector2.new(1024, 1024)
+		local image = Instance.new("ImageLabel")
+		image.BackgroundTransparency = 1
+		image.Size = UDim2.fromScale(1, 1)
+		local corner = Instance.new("UICorner")
+		corner.CornerRadius = UDim.new(0, 0)
+		corner.Parent = image
+		image.Parent = gui
+		gui.Parent = holder
+		holder.Parent = self.parent
+		p = { holder = holder, gui = gui, image = image, corner = corner, name = "", round = false }
+		self.pictures[self.picturesUsed] = p
+	end
+	if p.name ~= textureName then
+		p.name = textureName
+		p.image.Image = Textures.get(textureName)
+	end
+	if p.round ~= (round == true) then
+		p.round = round == true
+		p.corner.CornerRadius = UDim.new(if round then 0.5 else 0, 0)
+	end
+	local size = Vector3.new(w, h, 0.05)
+	if p.holder.Size ~= size then
+		p.holder.Size = size
+	end
+	p.holder.CFrame = cf
+	p.gui.Brightness = bright or 1
+	p.gui.ZOffset = self.picturesUsed
+	p.gui.Enabled = true
+	p.image.ImageColor3, p.image.ImageTransparency = color, math.max(tr, 0)
+	p.image.ImageRectOffset = if cell then Vector2.new(cell[1], cell[2]) else Vector2.zero
+	p.image.ImageRectSize = if cell then Vector2.new(cell[3], cell[4]) else Vector2.zero
+end
+
 -- End of the frame: move everything at once, park what was not used.
 function Swarm.flush(self: Swarm)
 	for i = self.used + 1, self.last do
@@ -263,7 +319,10 @@ function Swarm.flush(self: Swarm)
 	for i = self.lanesUsed + 1, #self.lanes do
 		self.lanes[i].beam.Enabled = false
 	end
-	self.lanesUsed = 0
+	for i = self.picturesUsed + 1, #self.pictures do
+		self.pictures[i].gui.Enabled = false
+	end
+	self.lanesUsed, self.picturesUsed = 0, 0
 	self.last, self.used, self.spritesUsed, self.flatsUsed = self.used, 0, 0, 0
 end
 

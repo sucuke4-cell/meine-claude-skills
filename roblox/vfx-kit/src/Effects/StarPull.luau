@@ -55,24 +55,15 @@ local MOUTH = EYE + OUT * 0.25
 local FACING = CFrame.fromMatrix(Vector3.zero, Vector3.xAxis, OUT:Cross(Vector3.xAxis), OUT) -- +Z = towards him
 local AWAY = cfn(0, 60000, 0)
 
-local function build(job: Job, ctx: Ctx, kit: any)
-	local asset = Props.find("StarPull")
-	local place = cfn(Char.feet(if ctx.cf then ctx.cf else CFrame.identity, ctx.character).Position + v3(0, 5000, 0)) -- the observatory: far above the map
-	local set = if asset and Quality.allows(2) then Props.open(asset, job.model, place) else nil
-	if not set then
-		Lite.build(job, ctx, kit)
-		return
-	end
+-- The scene by itself, so that a longer film can play parts of it (see StarEye): enter() after every cut to it, frame(t) every frame.
+local function scene(job: Job, set: any, cut: any, sw: any)
 	local W: CFrame = set.world
 	local rich = Quality.allows(3)
-	local cut = Cutscene.begin(job, ctx.character)
-	local sw = Swarm.new(job.model, 200)
-	job.data.cut, job.data.swarm, job.data.set = cut, sw, set
 	local boy = Props.figure(set)
-
-	-- everything that never moves is placed once
-	set:show("Room")
-	set:show("Tele")
+	local function enter()
+		set:show("Room")
+		set:show("Tele")
+	end
 	for name, p in set.pieces do
 		if name == "RoomLampGlow" then
 			p.part.Material, p.part.Color, p.part.CastShadow = Enum.Material.Neon, rgb(255, 214, 150), false
@@ -186,9 +177,9 @@ local function build(job: Job, ctx: Ctx, kit: any)
 	end
 
 	------------------------------------------------------------------ light that falls through the slit, sky behind it
-	local function air(t: number)
+	local function air(t: number, clear: number?)
 		local fall = v3(0, -30, 24).Unit
-		local k = 1 - 0.6 * opened(t)
+		local k = clear or (1 - 0.6 * opened(t))
 		for i = 1, 5 do
 			local b = 0.55 + i * 0.13
 			local from = v3((i - 3) * 0.7, 9 + sin(b) * 15, -cos(b) * 15)
@@ -212,6 +203,37 @@ local function build(job: Job, ctx: Ctx, kit: any)
 		for _, g in { { "RoomGearA", 1.75, 7.7, -1, 1 }, { "RoomGearB", 1.75, 5.56, -0.7, -44 / 16 }, { "RoomGearC", -1.7, 7.7, -1, -1.4 } } :: { { any } } do
 			local c = v3(g[2], g[3], g[4])
 			set:move(g[1], cfn(c) * ang(a * 0.35 * g[5], 0, 0) * cfn(-c))
+		end
+	end
+
+	------------------------------------------------------------------ the two ends of his scarf hang down and follow the wind
+	local function scarf(t: number, wind: Vector3, size: number, water: boolean?) -- water: also its picture below y = 0
+		local body = boy.at.Torso
+		local side, back = body:VectorToWorldSpace(Vector3.xAxis), body:VectorToWorldSpace(Vector3.zAxis)
+		local strong = wind.Magnitude
+		for k = 0, 1 do
+			local n = 18
+			local c = body * (v3(if k == 1 then 0.34 else 0.06, 2.05, 0.66) * size)
+			local len = (if k == 1 then 2.5 else 3.1) / n * mix(0.45, 1, size)
+			local lastQ = c
+			for i = 0, n do
+				local f = i / n
+				local d = (v3(0, -1, 0) + wind + back * (0.5 * (1 - f) ^ 2 + (if strong < 0.01 then 0.04 else 0))).Unit
+				local w = (0.05 + 0.24 * min(1, strong)) * f
+				local a = t * (3 + 5 * min(1.6, strong)) - f * 7 + k * 1.7
+				local nrm = d:Cross(side)
+				nrm = if nrm.Magnitude > 0.05 then nrm.Unit else back
+				local q = c + nrm * sin(a) * w * 1.6 + side * sin(a * 0.7 + 1) * w
+				if i > 0 then
+					sw:bar(W * CFrame.lookAt((q + lastQ) / 2, q, nrm), v3(0.54, 0.1, (q - lastQ).Magnitude * 1.3) * v3(mix(0.4, 1, size), 1, 1), if i >= n - 1 then rgb(226, 214, 186) else RED, 0, true)
+					if water then
+						local f0, f1 = v3(1, -1, 1) * q, v3(1, -1, 1) * lastQ
+						sw:bar(W * CFrame.lookAt((f0 + f1) / 2, f0, v3(1, -1, 1) * nrm), v3(0.54, 0.1, (q - lastQ).Magnitude * 1.3), if i >= n - 1 then rgb(150, 142, 124) else rgb(126, 25, 23), 0, true)
+					end
+				end
+				lastQ = q
+				c += d * len
+			end
 		end
 	end
 
@@ -263,7 +285,6 @@ local function build(job: Job, ctx: Ctx, kit: any)
 		boy:pose(p :: any)
 		head = (boy.at.Head * cfn(0, 0.6 * size, 0)).Position
 
-		-- the two ends of the scarf hang down and follow the wind
 		if gone then
 			local s = t - T.shut -- the scarf is all that stays: it sails down and lies still
 			local fall = min(1, (s * 0.52) ^ 1.25)
@@ -284,29 +305,7 @@ local function build(job: Job, ctx: Ctx, kit: any)
 		if t >= T.inside and t < T.out then
 			return -- they would cover the lens
 		end
-		local body = boy.at.Torso
-		local side, back = body:VectorToWorldSpace(Vector3.xAxis), body:VectorToWorldSpace(Vector3.zAxis)
-		local strong = wind.Magnitude
-		for k = 0, 1 do
-			local n = 18
-			local c = body * (v3(if k == 1 then 0.34 else 0.06, 2.05, 0.66) * size)
-			local len = (if k == 1 then 2.5 else 3.1) / n * mix(0.45, 1, size)
-			local lastQ = c
-			for i = 0, n do
-				local f = i / n
-				local d = (v3(0, -1, 0) + wind + back * (0.5 * (1 - f) ^ 2 + (if strong < 0.01 then 0.04 else 0))).Unit
-				local w = (0.05 + 0.24 * min(1, strong)) * f
-				local a = t * (3 + 5 * min(1.6, strong)) - f * 7 + k * 1.7
-				local nrm = d:Cross(side)
-				nrm = if nrm.Magnitude > 0.05 then nrm.Unit else back
-				local q = c + nrm * sin(a) * w * 1.6 + side * sin(a * 0.7 + 1) * w
-				if i > 0 then
-					sw:bar(W * CFrame.lookAt((q + lastQ) / 2, q, nrm), v3(0.54, 0.1, (q - lastQ).Magnitude * 1.3) * v3(mix(0.4, 1, size), 1, 1), if i >= n - 1 then rgb(226, 214, 186) else RED, 0, true)
-				end
-				lastQ = q
-				c += d * len
-			end
-		end
+		scarf(t, wind, size)
 	end
 
 	------------------------------------------------------------------ papers and books that fly
@@ -431,10 +430,9 @@ local function build(job: Job, ctx: Ctx, kit: any)
 		end
 	end
 
-	------------------------------------------------------------------ the film
+	------------------------------------------------------------------ one frame
 	local hiding = false
-	Runner.every(job, function(j: Job, _dt: number): boolean?
-		local t = j.t
+	local function frame(t: number)
 		cut:bars(1)
 		him(t)
 		camera(t)
@@ -453,10 +451,29 @@ local function build(job: Job, ctx: Ctx, kit: any)
 				set:show("Tele")
 			end
 		end
+	end
+	return { enter = enter, frame = frame, boy = boy, scarf = scarf, gears = gears, stars = stars, air = air, moon = moon, desk = desk, key = key, rim = rim }
+end
+
+local function build(job: Job, ctx: Ctx, kit: any)
+	local asset = Props.find("StarPull")
+	local place = cfn(Char.feet(if ctx.cf then ctx.cf else CFrame.identity, ctx.character).Position + v3(0, 5000, 0)) -- the observatory: far above the map
+	local set = if asset and Quality.allows(2) then Props.open(asset, job.model, place) else nil
+	if not set then
+		Lite.build(job, ctx, kit)
+		return
+	end
+	local cut = Cutscene.begin(job, ctx.character)
+	local sw = Swarm.new(job.model, 200)
+	job.data.cut, job.data.swarm, job.data.set = cut, sw, set
+	local film = scene(job, set, cut, sw)
+	film.enter()
+	Runner.every(job, function(j: Job, _dt: number): boolean?
+		film.frame(j.t)
 		sw:flush()
-		cut:cover(rgb(0, 0, 0), max(1 - seg(t, 0, 0.4), seg(t, LIFE - 0.5, LIFE - 0.05)))
+		cut:cover(rgb(0, 0, 0), max(1 - seg(j.t, 0, 0.4), seg(j.t, LIFE - 0.5, LIFE - 0.05)))
 		return false
 	end)
 end
 
-return { kind = "burst", life = LIFE, build = build }
+return { kind = "burst", life = LIFE, build = build, scene = scene }

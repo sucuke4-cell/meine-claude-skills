@@ -56,6 +56,9 @@ CF.__sub = function(a, v) return cf(a.p - v, a.r) end
 CF.__index = function(t, k)
 	if k == "Position" then return t.p end
 	if k == "Rotation" then return cf(v3(), t.r) end
+	if k == "XVector" then return v3(t.r[1], t.r[4], t.r[7]) end
+	if k == "YVector" then return v3(t.r[2], t.r[5], t.r[8]) end
+	if k == "ZVector" then return v3(t.r[3], t.r[6], t.r[9]) end
 	if k == "RightVector" then return v3(t.r[1], t.r[4], t.r[7]) end
 	if k == "UpVector" then return v3(t.r[2], t.r[5], t.r[8]) end
 	if k == "LookVector" then return v3(-t.r[3], -t.r[6], -t.r[9]) end
@@ -71,6 +74,7 @@ function CF.Inverse(a)
 end
 function CF.ToObjectSpace(a, b) return a:Inverse() * b end
 function CF.PointToObjectSpace(a, v) return a:Inverse() * v end
+function CF.GetComponents(a) return a.p.X, a.p.Y, a.p.Z, table.unpack(a.r) end
 function CF.PointToWorldSpace(a, v) return a * v end
 function CF.VectorToObjectSpace(a, v) return rotV(a:Inverse().r, v) end
 function CF.VectorToWorldSpace(a, v) return rotV(a.r, v) end
@@ -101,7 +105,7 @@ M.CFrame = {
 		return cf(v3(), { c + x * x * d, x * y * d - z * s, x * z * d + y * s, y * x * d + z * s, c + y * y * d, y * z * d - x * s,
 			z * x * d - y * s, z * y * d + x * s, c + z * z * d })
 	end,
-	new = function(x, y, z) if type(x) == "table" then return cf(x) end return cf(v3(x, y, z)) end,
+	new = function(x, y, z, ...) if type(x) == "table" then return cf(x) end return cf(v3(x, y, z), if select("#", ...) == 9 then { ... } else nil) end,
 	Angles = angles,
 	lookAt = function(p, target, up)
 		local f = (target - p).Unit
