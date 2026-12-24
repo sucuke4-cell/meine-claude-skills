@@ -116,7 +116,7 @@ local function run(name, kind)
 	assert(h, name .. ": play returned nil (build error)")
 	local t = 0
 	local steps = 0
-	local maxT = if kind == "aura" then 3 else 8
+	local maxT = if kind == "aura" then 3 else (req(node("VfxEffects/" .. name)).life or 7) + 1
 	while t < maxT do
 		M.step(1 / 60); t += 1 / 60; steps += 1
 		if kind == "aura" and t >= 2 and not h.job.stopping then
@@ -133,7 +133,7 @@ local function run(name, kind)
 	end
 	character:Destroy()
 	local leaked = M.live - before
-	local ok = leaked == 0 and M.heartbeatCount() == 0 and M.renderCount() == 0 and M.colorEffects() == 0
+	local ok = leaked == 0 and M.heartbeatCount() == 0 and M.renderCount() == 0 and M.colorEffects() == 0 and M.guiCount() == 0
 		and cam.FieldOfView == fov0 and track.Speed == 1
 	print_(("%s %-15s ran %.2fs, made %d instances, leaked %d, heartbeat %d, renderstep %d, colorfx %d, fov %s, animSpeed %s")
 		:format(ok and "PASS" or "FAIL", name, t, M.created, leaked, M.heartbeatCount(), M.renderCount(),
@@ -203,6 +203,40 @@ do
 		print_(("PASS sounds IceSlam at %.2f / %.2f / %.2f s"):format(at.ice_slam_charge, at.ice_slam_hit, at.ice_slam_shatter))
 	end)
 	if not ok then print_("FAIL sounds: " .. tostring(err)); all = false end
+end
+-- cutscene: stopped in every scene, with an R6 figure: camera, light, figure and screen are given back, the actor's joints fit
+do
+	local ok, err = pcall(function()
+		local before, lighting, cam = M.live, M.game:GetService("Lighting"), M.workspace.CurrentCamera
+		cam.CameraType = "mine"; lighting.Ambient = "ours"
+		local most = 0
+		for _, stopAt in { 0.1, 5, 9, 12, 13, 15, 17, 18, 19, 23, 26, 27, 29, 33 } do
+			local character, root = M.characterR6()
+			local cf0 = cam.CFrame
+			local h = assert(kit.play("LastMinute", { character = character, seed = 1 }), "build error")
+			M.step(1 / 60)
+			local actor = h.job.data.actor
+			actor:pose(root.CFrame, {})
+			for _, p in character:GetChildren() do
+				if p:IsA("BasePart") then
+					local far = (actor.model:FindFirstChild(p.Name).CFrame.Position - p.CFrame.Position).Magnitude
+					assert(far < 0.01, p.Name .. " sits wrong by " .. far)
+				end
+			end
+			M.step(stopAt)
+			assert(h.job.alive, "step error at " .. stopAt)
+			assert(root.Anchored == true and cam.CameraType ~= "mine", "not taken over")
+			most = math.max(most, #h.job.data.swarm.parts)
+			assert(h.job.data.swarm.dropped == 0, "swarm too small at " .. stopAt .. ": " .. h.job.data.swarm.dropped)
+			kit.Runner.kill(h.job); M.step(1 / 60)
+			assert(cam.CameraType == "mine" and cam.CFrame == cf0 and lighting.Ambient == "ours" and not root.Anchored and M.guiCount() == 0, "not given back at " .. stopAt)
+			character:Destroy()
+		end
+		assert(M.live == before, "leaked " .. M.live - before)
+		cam.CameraType = nil; lighting.Ambient = nil
+		print_("PASS cutscene LastMinute stopped 14 times, at most " .. most .. " swarm parts")
+	end)
+	if not ok then print_("FAIL cutscene: " .. tostring(err)); all = false end
 end
 print_(all and "SMOKE TEST: ALL PASS" or "SMOKE TEST: FAILURES")
 ''')

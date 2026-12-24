@@ -5,6 +5,11 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-24 – Kino-Animationen mit eigenen Ideen gelernt**
+- Nutzer schickte ein Video und einen langen Prompt: daraus viel lernen, damit er nur noch „mach sowas in der Art“ sagen muss, für Filme und für Roblox.
+- Folge: `vfx-meister` hat Job 5 (`references/kino-sequenz.md`), das VfxKit die Bausteine `Cutscene`, `Swarm`, `Actor` und den Übungsfilm `LastMinute`. Bei so einem Wunsch: Idee selbst erfinden, 9 Bilder zeigen, dann Film. Nicht für Rain Catcher.
+- Offen: Test in Studio und auf dem Handy, zweiter Film mit anderer Bildwelt.
+
 **2026-12-24 – Eis-Schlag (Ice Slam): aufgehoben, nicht ins Spiel**
 - Nutzer: „so behalten und keine solche Fähigkeiten rein bringen ins Game, aber behalte das im Hinterkopf alles“. Der Ton passt.
 - Folge: Effekt, Bewegung und Ton bleiben im VfxKit und im Vault. Nicht einbauen, nicht hochladen, nicht immer wieder anbieten, bis der Nutzer es selbst sagt. Was schon im Spiel ist, bleibt.
