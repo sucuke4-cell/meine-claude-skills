@@ -74,6 +74,12 @@ Lies **`entscheidungen.md`** (in diesem Skill-Ordner) am Anfang jeder Sitzung bz
 | Roblox-Menü soll cool auf- und zugehen, Kaufen als großer Moment | `himo-cool-ui` (PRIVAT im Vault unter Tools/; nur Ideen und Regeln, bauen mit `fwjelaa-ui-builder`) |
 | Ganze Szene, Haus, Tempel, Auto, Drache oder Effekt-Film nach EINEM Bild 1:1 in Blender (mit fertigen Beispiel-Skripten) | `jelly-recreations` (PRIVAT im Vault unter Tools/) zusammen mit `bild-zu-3d` (Abschnitt 3c, Kamera zuerst) |
 | Figur modellieren: Körper, Gesicht, Haare, Kleidung, Rüstung, Skelett (R6, R15, Tiere) | `character-pack` (PRIVAT im Vault, liegt in `Tools/jelly-recreations/Techniques/Character Modeling/`) |
+| Laden, Haus, Straße, Raum oder Gegenstand für Roblox schön bauen („sieht billig aus“) | `stylized-3d-models` (PRIVAT im Vault unter Tools/), Planung der Fläche mit `map-atelier` |
+| Bilder von mehreren Seiten → ein Modell, das genau diese Bilder trägt | `art-to-3d-1to1` (öffentlich, GPL-3.0; dünne Teile extra bauen) |
+| Zwei Videos vergleichen, Schläge auf die Sekunde messen, Vorlage gegen Nachbau | `rbx-video-reference-match` (PRIVAT im Vault unter Tools/) |
+| Anime-Kleidung in 3D für R6-Figuren | `roblox-character-modeling` (PRIVAT im Vault unter Tools/; Beispiel-Figuren gehören anderen, nur üben) |
+| Nutzer will einen fertigen Prompt für eine andere KI | `4ghouls-prompter` (PRIVAT im Vault unter Tools/; `deep` nur auf Wunsch) |
+| Großes Modell oder Karte besonders gründlich prüfen | `bild-zu-3d` Abschnitt 4b (Prüfer mit frischem Blick) |
 | Simulator-Menüs (Shop, Inventar, Tagesbelohnung, Codes) | `folk-pet-sim-ui` (PRIVAT im Vault unter Tools/; als Vorlage, etwas verändern, in Rain Catcher nicht installieren) |
 | Roblox-Welt, Area, Bossarena planen, gestalten, verbessern oder nur prüfen | `map-atelier` (privat im Vault, `Tools/map-atelier/`) zusammen mit `bild-zu-3d` für einzigartige Modelle |
 | Neuer Roblox-Boss aus einem Satz, Bild oder Video (3D-Entwurf, drehbare Galerie, 3-Sekunden-Film, Kampf-Idee) | `boss-atelier` (privat im Vault, `.claude/skills/boss-atelier/`); Entwürfe sind Standfiguren ohne Skelett, für das Spiel danach `roblox-creatures` / `blender-rigging` |

@@ -1,3 +1,8 @@
+# AKTUELL (2026-12-24, nachts): Fünf neue Skills eingebaut
+- Öffentlich: `art-to-3d-1to1` (GPL). Privat im Vault: `stylized-3d-models`, `rbx-video-reference-match`, `roblox-character-modeling`, `4ghouls-prompter`. Von Sol-loop nur Ideen, jetzt in `bild-zu-3d` Abschnitt 4b.
+- Blender in der Cloud: `roblox/blender/cloud_blender.py` ersetzt das Programm `blender` (nur Cycles).
+- Noch nicht getestet: Import in Roblox Studio, Haare und Gesicht bei Figuren.
+
 # AKTUELL (2026-12-24, spät): Alle 8 Action-Übungen komplett überarbeitet
 - Neu und für jeden Action-Film Pflicht: `film_rt/finish.js` (Bildausschnitt, Bewegungsunschärfe, Treffer mit echten Feuer-Bildern) und der neue Mischer `shared/action_sfx.py` (echte Aufnahmen als Schichten). Skill `wordless-action-film` hat alles.
 - Private Ton-Bank bauen: Vault `Tools/jelly-recreations/film_sound_bank.py` (nur lokal, Töne nie ins öffentliche Repo).
