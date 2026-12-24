@@ -1,5 +1,5 @@
 # AKTUELL (2026-12-24, ganz neu): Film The Lamplighter (Lantern Bubble) und vier Sounds
-- Film 29 s mit eigenem Ton und vier SFX (dash, landing, water_wave, level_up) geschickt, Urteil des Nutzers abwarten. Rezepte: `video-studio/shared/sfx_recipes`. Programm: `roblox/vfx-kit/tools/film/lantern_bubble` (`film.js` Film, `stills.js` Bilder, `sfx_moves.js` vier Bewegungen). Nicht für Rain Catcher.
+- Film 29 s mit eigenem Ton und vier SFX (dash, landing, water_wave, level_up) geschickt, Nutzer: "Alles passt". Rezepte: `video-studio/shared/sfx_recipes`. Programm: `roblox/vfx-kit/tools/film/lantern_bubble` (`film.js` Film, `stills.js` Bilder, `sfx_moves.js` vier Bewegungen). Nicht für Rain Catcher.
 
 # AKTUELL (2026-12-24, neueste): Skill sfx-designer
 - Eigene Sounds aus vielen freien Aufnahmen: `skills/sfx-designer`, Werkzeug `video-studio/shared/sfx_designer.py`, drei Baupläne in `sfx_recipes/`. Hörprobe angehört: „Alle drei passen“.

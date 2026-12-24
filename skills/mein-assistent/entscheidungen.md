@@ -5,6 +5,8 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+- **2026-12-24, The Lamplighter und vier Sounds:** Nutzer: "Alles passt" (Film mit eigenem Ton, Dash, Landing, Water Wave, Level Up). Maßstab für neue Filme und SFX. Nur Übung, nicht für Rain Catcher.
+
 **2026-12-24 – Eigene SFX aus vielen veränderten Aufnahmen, als lernender Skill**
 - Nutzer: „einfach sounds zusammen verbinden … und die so viel verändert dad wir eigene sfx bauen“, daraus ein Skill, der immer mehr lernt. Der Roblox-Film „The Star That Looked Back“ passt („Es passt so“).
 - Folge: neuer Skill `sfx-designer` mit Bauplänen und Lernbuch. Nur freie Quellen (CC0, eigene Aufnahmen), nie Töne aus fremden Videos, auch nicht stark verändert.

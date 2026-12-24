@@ -35,7 +35,7 @@
 ## Open / weak
 1. All judgement here is measurement plus a recognition model; only the user listens. Round 1: "Alle drei passen", so its density, softness and the gap before the hit are the reference for new sounds.
 2. `BLACK HOLE`: 32 layers, the way there is dense from start to end; more single events would tell more.
-3. Whooshes, footsteps, landing, water and reward exist since round 2 (user has not judged them yet). Still missing: creature, fire, ice magic, user interface sounds.
+3. Whooshes, footsteps, landing, water and reward exist since rounds 2 and 3; user on film and four sounds: "Alles passt", so they are a reference too. Still missing: creature, fire, ice magic, user interface sounds.
 4. No own microphone recordings yet (the user could record keys, paper, a door with the phone).
 5. `earshot describe` crashes here for some files (segmentation fault); `sfx_designer.py hear` works.
 
