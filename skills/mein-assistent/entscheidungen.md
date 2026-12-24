@@ -622,3 +622,8 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 ## 2026-12-24 — Rain Catcher: Admin-Fenster und kleinere Handy-Anzeige
 - Nutzer will ein Admin-Fenster, das nur das eigene Konto benutzen kann. Claude soll es immer wieder zum Testen nehmen (z. B. Tore sperren und neu kaufen). Nach jedem Test den echten Spielstand zurückholen.
 - Die Anzeige am Handy war zu groß: Das Spiel muss gut sichtbar bleiben. Kleine Anzeige ganz oben, Mitte frei. Bei neuen Fenstern und Knöpfen immer auch die Handy-Ansicht ansehen.
+
+## 2026-12-24 — Rain Catcher: Auto-Klick und Knöpfe an der Seite
+- Nutzer will einen Auto-Klick, den Spieler selbst ein- und ausschalten.
+- Nicht alles oben: Menü-Knöpfe stehen an der Seite von unten nach oben (ersetzt „Kleine Anzeige ganz oben“). Klein bleiben und die Mitte frei halten gilt weiter.
+- Tränke oder andere Boosts gewünscht, aber erst Ideen zeigen und aussuchen lassen.
