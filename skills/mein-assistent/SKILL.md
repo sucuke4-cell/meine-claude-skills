@@ -124,6 +124,7 @@ Lies **`entscheidungen.md`** (in diesem Skill-Ordner) am Anfang jeder Sitzung bz
 | Übergänge, Kamera-Tricks, Video wirkt flach geschnitten | `cuts-and-camera` (cut_kit.js) |
 | Serie / Teil 2 / Figur kommt wieder | `character-bible` (cast/ + cast_kit.js) |
 | Geräusche, Schritte, Musik-Stimmungen | `sound-world` (foley.py) |
+| Eigene Sounds/SFX bauen (Effekt, Fähigkeit, Treffer), „SFX üben“ | `sfx-designer` (Baupläne, Lernbuch) |
 | Titel, Thumbnails, Beschreibungen, Hochladen auf YouTube/TikTok/Instagram/Facebook | `packaging-lab` |
 | Langes YouTube-Video / Sammlung aus mehreren Shorts / mehr Einnahmen | `compilation-maker` (compile.sh) |
 | Etwas flackert, ist kaputt, fehlt, schwebt oder „glitcht“ (Dächer, Wände, Texturen, Kamera) | `glitch-guard` (glitch_check.mjs: Code-Prüfung, Worker-Gleichheitstest, Szenen-Prüfung) |

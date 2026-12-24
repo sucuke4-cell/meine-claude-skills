@@ -30,6 +30,22 @@ Check: can you see WHY it happens (his hand does it)? Is the last picture a ques
 | hook | 1.5 | close: something moves by itself, cut on the sound | | the rhythm of the start |
 Keep brightness for the hit: get darker right before it. Biggest picture changes only 5-6 times.
 
+## 2b. Moves from four power scenes (2026-12-24, idea only, always own pictures)
+| Move | How it works | Use it for |
+|---|---|---|
+| Slanted cut-in | a tilted strip with a white edge over the running scene, face close-up inside, streaks behind, 0.6-0.7 s | "now it starts" without leaving the place |
+| Splinters as a door | white or black shards fill the picture -> one flat colour with a grey figure for 0.5 s -> shards fly off and another place is behind | change of place with no plain cut |
+| Inverted hit | 2-3 frames black and white swapped, only silhouette + ink rings, then colour | the ONE biggest hit |
+| Small numbers | thin measuring marks and target frame near hands or target, never readable text blocks | makes power look exact |
+| Two hands, two colours | two orbs, thin links between them, merge in the middle to a third colour | build-up in three clear steps |
+| Bubble | thin film with rainbow rim, dark or starry inside; opens from ONE point as a ragged growing hole with glitter on the edge, ends as drops | catch, shield, small world |
+| Shrink to one dot | the whole picture runs into one star, black, silence, then everything comes out of it | before the climax |
+| Day to night | the sky turns behind a growing object, a thin coloured line stays on the horizon, floor becomes a mirror | the world changes, not only the effect |
+| Creature of one material | clear outline first, slow wing beat with torn trailing edge, thin bright lines inside; small animals in the opposite colour circle it | auras, tier 4-5 |
+| Hero turns away | after the blast he stands with his back to it, sound falls to a low boom, calm for 2-3 s | shows size better than a second blast |
+| Back to the start | rubble flies back, last picture = first picture | short videos that loop |
+Rule of all four: calm, build, one flat picture (white or black), biggest moment, long calm. Two colours, third only at the climax.
+
 ## 3. Shots
 - One sentence per shot: who, what changes, where the eye goes. No two neighbours with the same size and angle.
 - Face at least 4 times (worried, straining, touching, relieved at the end). The reference never shows it, and you stop caring.
@@ -57,6 +73,7 @@ python3 $T/preview/record_cutscene.py LastMinute <luau> <tex> film.mp4 0-37@30 1
 Then a sheet of 5 pictures per second and look at ALL of them; `Q=1` = phone. Not Roblox itself: light and glow are imitated, Studio is the judge.
 
 ## 6. Sound
+Own sounds from bent recordings, each hit on its frame: skill `sfx-designer`.
 Real recordings, positions from the same time table. The rhythm of the first picture (tick) returns slowed, alone in the black, and as last sound. Silence is written as zeros. Print loudness per half second: rising, hole, highest at the burst, quiet end.
 
 ## 7. Five looks before showing it

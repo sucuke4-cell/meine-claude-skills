@@ -1,0 +1,55 @@
+---
+name: sfx-designer
+description: "Builds the user's OWN sound effects for effects, abilities, films and games: watches the picture frame by frame, takes many free everyday recordings (vacuum cleaner, zipper, ice, gong), bends, stretches, reverses and layers them until they are something new, puts every hit on its picture frame and measures the result. Every sound is a recipe file (JSON) and the skill keeps a learning book. Use when the user wants an own SFX, a sound for a VFX or ability, better impacts, or says 'Ton bauen', 'eigene Sounds', 'SFX üben'."
+---
+
+# SFX Designer: many everyday recordings become one new sound
+
+User's wish (2026-12-24): "einfach sounds zusammen verbinden … und die so viel verändert dass wir eigene sfx bauen … als skill machen und daraus immer mehr lernen".
+Tools: `video-studio/shared/sfx_designer.py` (fetch, scan, render, hear, mux), `sfx_reel.py` (video "how it was made"). Three worked recipes: `video-studio/shared/sfx_recipes/`. Read `references/lernbuch.md` first, add a round after every job.
+
+## 0. Sources: what we may use
+- Allowed: BigSoundBank (CC0: `sfx_designer.py fetch lib <numbers>`, search `https://bigsoundbank.com/search?q=zipper`, links end in `-s<number>.html`), own recordings (phone microphone), own synthesis. Private Sonniss pack: only for the user's own videos and games, never the files or anything made from them in the public repo.
+- **Changing a sound a lot does not make somebody else's recording ours.** Never take sound from TikTok, films, games or other creators, however much it is bent. Free sources first, then the change makes it unique.
+- No paid services without asking. Audio files never go into the repo, only recipes.
+
+## 1. Look before you listen
+1. Pictures of the clip as a sheet with frame numbers, plus the biggest frame-to-frame changes. Write the beat sheet: time, what is seen, how big (1-5), what it is made of.
+2. At most one or two short questions, only if unclear: style (game-like film sound is the default: real recordings + some magic) and whether there is music. Never add a bed of hiss, wind or hum without a visible source: the user dislikes it.
+
+## 2. Five jobs for one hit
+| Job | Time | Source ideas | Steps |
+|---|---|---|---|
+| crack | first 10-30 ms | explosion, firecracker, ice, whip | slower 0.5-0.6, low-pass 3-4.5 kHz |
+| punch | 0-0.3 s | bass drum | speed 0.45-0.75, distort 5-8 dB half mixed, low-pass 1.5-2 kHz |
+| weight | 0-1.5 s | tone falling 90 -> 35 Hz | light distortion so phones hear the overtones |
+| body | 0-1 s | thunder, mirror, splash, wind | distort, band around 500 Hz, closing filter |
+| tail and small things | 0.1-3 s | gong, cymbal, stones, glasses, paper | long reverb, grains, spread left and right |
+Before the hit: something that climbs (reversed gong, wind with opening filter, pulses that get faster), then **50-180 ms of nothing**. That gap makes the hit big, not more volume.
+
+## 3. Bend it until it is new (two steps minimum per layer, 4+ recordings per sound)
+`speed` (number or curve: size and age), `stretch` (1-4x; above 3 it turns into a soft cloud), `pitch`, `reverse`, `sweep` (filter that opens or closes), `distort`, `grains` (a swarm of tiny pieces that gets denser), `resonate` (any noise sings a chord), `tame` (takes out clicks and knocks), `morph` (two sources melt into a third), `flange`, `echo`, `trem`, `loop`, `width`, `env`.
+Everyday things that work: vacuum cleaner slow = pull of a hole; zipper stretched 8x = space tears; paper in grains = things fly past; ice at half speed = thick glass; didgeridoo = floor hum; rope sliding slow = a room groans; wind through `resonate` = choir of light. More in the learning book.
+
+## 4. The recipe
+```json
+{"title": "…", "length": 2.8, "lufs": -14, "names": {"2208": "ice cracking"}, "silence": [[1.6, 2.79]],
+ "beats": [{"name": "glass bursts", "t": 0.833, "jump": 8, "duck": 10, "breath": 0.05, "climb": 0.42}],
+ "layers": [{"name": "cracks", "sound": "GLASS SKY", "role": "they run and get faster", "at": 0.3, "gain": -19, "src": {"file": "2208", "start": 0.22, "dur": 0.3},
+   "chain": [{"op": "speed", "x": 0.5}, {"op": "lp", "f": 3600}], "rep": {"times": [0.27, 0.36, 0.44], "speeds": [0.5, 0.62], "pan": 0.9, "rise": 1}, "room": 0.35, "fade": [0.002, 0.1]}]}
+```
+`hit: true` = its first loud moment lands on `at`; `ends: true` = it ends on `at` (risers); `duck: true` = steps back for the beats; `gain` = level of its loudest moment; `room` / `hall` = short / long reverb; `rep` = many plays, never twice the same.
+
+## 5. Measure, never guess
+`render` checks: loudness, peak, every hit within one frame of its picture, stands out from what came before, audible on a phone (above 200 Hz), the way there climbs, real silence, not sharp or hissing, mono, number of recordings. All must be ok. A failed check is fixed in the recipe; change a check only when it measures the wrong thing, and write that down.
+Then `hear master.wav master.wav@1.6-4.2`: a recognition model says what it sounds like. "Explosion", "Breaking" are good. Animal, knock, typewriter, speech high in the list = change the layer (see the user's taste). It is a hint, not a pair of ears: say honestly that only the user can really listen.
+Look at the wave picture: flat from the start = something begins too early.
+
+## 6. The user's taste (always)
+Soft for the ear, no animal voices, no knocking or tapping, nothing squeaky, nothing that sounds like cheap AI, no endless hum or hiss. Ambience only with a visible source.
+
+## 7. Hand over
+Video with the picture (`mux`), or `sfx_reel.py` when the user should hear how it was made. For Roblox split it: way there, hit, tail as own files (the hit follows the animation), upload only after the user's OK. Text in videos English, talk German.
+
+## 8. Learn (every time, without being asked)
+Add a round to `references/lernbuch.md`: what was built, which source surprised, what failed and why, what the user said word for word, what is still weak. Good new layers become a line in the source table. "SFX üben" = take the weakest open point, build it, compare before and after.

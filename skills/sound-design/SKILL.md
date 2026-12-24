@@ -11,6 +11,8 @@ description: "Mixing rules for video audio: voice clarity, music ducking under n
 
 > Adapted from OpenMontage (github.com/OpenMontageInc/OpenMontage, AGPL-3.0; licence text in `licenses/openmontage-AGPL-3.0-LICENSE`). Changed for this user's free, code-rendered story-video pipeline: paid services and OpenMontage's own tools removed.
 
+Own effects from many bent recordings (impacts, magic, abilities): skill `sfx-designer`.
+
 ## Quick Reference Card
 
 ```

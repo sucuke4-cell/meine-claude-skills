@@ -5,6 +5,11 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-24 – Eigene SFX aus vielen veränderten Aufnahmen, als lernender Skill**
+- Nutzer: „einfach sounds zusammen verbinden … und die so viel verändert dad wir eigene sfx bauen“, daraus ein Skill, der immer mehr lernt. Der Roblox-Film „The Star That Looked Back“ passt („Es passt so“).
+- Folge: neuer Skill `sfx-designer` mit Bauplänen und Lernbuch. Nur freie Quellen (CC0, eigene Aufnahmen), nie Töne aus fremden Videos, auch nicht stark verändert.
+- Offen: Urteil des Nutzers zu den drei Hörproben (Schwarzes Loch, Glas, Stern).
+
 **2026-12-24 – Ganzer Film „The Star That Looked Back“ als Roblox-Code**
 - Nutzer: „gut dan mach das komplette video“, nachdem ihm der neue Sog gefallen hat.
 - Folge: `StarEye` spielt alle 51 Sekunden mit demselben Ton wie der Film. Zwei Modelle nötig: `StarPull.glb` und `StarEye.glb`. Handys bekommen die einfache Fassung.

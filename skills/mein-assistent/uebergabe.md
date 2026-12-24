@@ -1,3 +1,7 @@
+# AKTUELL (2026-12-24, neueste): Skill sfx-designer
+- Eigene Sounds aus vielen freien Aufnahmen: `skills/sfx-designer`, Werkzeug `video-studio/shared/sfx_designer.py`, drei Baupläne in `sfx_recipes/`. Hörprobe an den Nutzer geschickt, Urteil offen.
+- Neue Bild-Tricks in `vfx-meister/references/kino-sequenz.md` 2b, noch nicht geübt. Nicht für Rain Catcher.
+
 # AKTUELL (2026-12-24, später): get-references und vibecheck eingebaut
 - Beide öffentlich (MIT). Monster-Regeln auch in `roblox-creatures` 1b.
 - Rainy Town neu ist als Vorschau fertig (Vault „16 Rainy Town neu“). Die leichte Fassung fürs Spiel baut eine andere Sitzung, hier nicht anfassen.
