@@ -5,6 +5,12 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-24 – Rain Catcher: alle Welten und Boss-Arenen komplett neu**
+- Nutzer: alle Welten neu bauen, mit den neuen Skills, auf jedes Detail achten. Vorlage sind die Bildtafeln von ChatGPT. Das Glücksrad bleibt.
+- Warum: Qualität und World Building sollten deutlich besser werden.
+- Folge: sechs Welten und neun Arenen gebaut (Version 68, nicht veröffentlicht). Ersetzt die Regel, ChatGPTs Karte nicht zu ändern. Rückweg: Version 58.
+- Offen: echtes Handy, Controller, Töne, einige Kämpfe bis zum Ende.
+
 **2026-12-24 – Gute Teile des ChatGPT-Thumbnail-Prompts in `roblox-thumbnail-lab` übernommen**
 - Nutzer schickte eine PDF (Master-Prompt für Roblox-Thumbnails) und wählte „Gute Teile einbauen“. Übernommen in eigenen Worten: ein Bild = eine Idee, sieben Bildaufbauten, Liste gegen den KI-Look, Icon-Regeln, Prüfliste. Weggelassen: der feste bunte 2D-Garten-Stil und „nie Text“.
 - Datei: skills/roblox-thumbnail-lab/references/composition.md. Zuerst benutzt für drei Thumbnail-Vorschläge zu Rain Catcher (Vault „14 Thumbnails“, Skripte video-studio/roblox/thumbnails). Nutzer wählte Bild 2 (Gulpmaw) als Haupt-Thumbnail, nicht hochgeladen. Erstes Icon vom Nutzer abgelehnt („verbuged“): Spiel-Modelle nie ganz nah mit offenem Maul zeigen, Kopf dafür neu bauen und Nahaufnahmen prüfen. Zweite Fassung gebaut, dann vom Nutzer gestoppt („lass das mit dem icon“): nicht weitermachen, außer er fragt. Offen: ja (Thumbnail hochladen).
