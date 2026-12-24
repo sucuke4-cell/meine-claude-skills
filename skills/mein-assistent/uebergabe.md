@@ -1,6 +1,6 @@
 # AKTUELL (2026-12-24): Vorschau Schirm-Shop für Rain Catcher
 - Fertig: Film (6 s, mit Ton, nur an den Nutzer geschickt) und Bilder für PC und Handy. Vault „Rain Catcher/13 Schirm-Shop“, Dateien in `Games/RainCatcher/design/schirm_shop/`. Im Spiel nichts geändert.
-- Nächster Schritt: Nutzer sagt Ja oder wünscht Änderungen. Erst dann einbauen (Laptop mit Studio, alter Shop bleibt als Sicherung, Calm mode schaltet die Animation aus).
+- Stand: Nutzer hat Ja gesagt, eine ANDERE Sitzung baut es ein. Hier nichts am Spiel ändern. Wichtig beim Einbau: alter Shop bleibt als Sicherung, Calm mode schaltet die Animation aus.
 - Lehre für Menü-Vorschauen: das ganze Fenster als `pose(t)` in einer HTML-Seite. Eine Zeit steuert alles, so gibt es Bilder, Film und Handy-Ansicht aus derselben Datei, und die Zeiten lassen sich direkt nach Roblox übernehmen. Kleine Texte im Handy-Bild umrechnen: mindestens etwa 12 Pixel auf dem echten Bildschirm.
 
 # AKTUELL (2026-12-23, ganz neu): Neue Orte mit Menschen geübt
