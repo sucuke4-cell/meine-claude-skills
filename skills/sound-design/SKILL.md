@@ -162,6 +162,7 @@ A wind bed running under almost the whole 15-min video became annoying ("only wi
 ## earshot (since 2026-12-06: used for ALL effects, the user's decision)
 
 earshot (MIT, github.com/Leonxlnx/earshot; designs learned from CC0/public-domain recordings) makes far more natural effects than the hand-built `foley.py` synths: crows, wind in trees, crickets, footsteps on leaves/grass, door shuts, creaks, heartbeats, drones.
+- Effect films with big hits (since 2026-12-24, the user called the result perfect): layer REAL recordings from the private vault pack (skill `jelly-recreations`, list `Tonliste.md`): crack, body, low end, tail, with each loudest point moved onto the hit, and 0.2 s of real silence before it. earshot fills what is missing. Never copy those files into this public repo.
 - Installed automatically in every session at `~/earshot-venv/bin/earshot` (Default environment setup script; fallback `bash tools/setup_video_tools.sh`). Manual install (not on PyPI under that name): `python3 -m venv $VENV && $VENV/bin/pip install git+https://github.com/Leonxlnx/earshot.git`
 - Make a sound: `earshot make "<words>" --sound crow/caw --dur 2 --events 3 -o sfx/crow1.wav`
 - Per episode keep a `gen_sfx.sh` (env `EARSHOT` = path of the binary) that writes `sfx/*.wav`; `sfx/` is gitignored and rebuilt from the script. Example: episodes/scare1/gen_sfx.sh.

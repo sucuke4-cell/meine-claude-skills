@@ -5,6 +5,11 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-24 – Alle Töne aus dem privaten Paket behalten, echte Aufnahmen für Effekt-Filme**
+- Nutzer: „lass alle drinne, weil man kann immer alle gebrauchen, und ja, die Töne waren perfekt“ (Test-Film „Regen-Stopp“). Vorschlag war nur eine Auswahl von 60.
+- Folge: 329 Töne liegen privat im Vault. Effekt-Filme bekommen Treffer aus mehreren echten Aufnahmen, mit kurzer Stille davor. earshot bleibt für alles andere.
+- Regel: Die Ton-Dateien kommen nie in dieses öffentliche Repo.
+
 **2026-12-24 – Rain Catcher: neuer Kampf und Lucky Wheel eingebaut (Version 53)**
 - Nutzer: „Ja, einbauen“ nach der Vorschau. Warum: Vorher tippte man im Kampf nur, der Schirm hatte keinen Sinn.
 - Folge: Schirm schießt, fängt blaue Angriffe auf und hat eine von sechs Arten (richtige Art = 1,5-mal Schaden). Der Lucky Brolly kommt nur vom Rad.
