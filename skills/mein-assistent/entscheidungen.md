@@ -5,6 +5,12 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-24 – Rain Catcher: Schirm-Shop eingebaut (Version 55)**
+- Nutzer: „Ja mach das bitte“ und die Vorschau aus der anderen Sitzung übernehmen. Vorher kamen neuer Schuss und Handy-Ansicht ins Spiel (Version 54).
+- Folge: Der Shop hängt unter einem Regenschirm, mit Auftritt, Kauf-Moment und Wegwehen. „Calm mode“ schaltet die Bewegung aus.
+- Regel: Menüs dürfen eine kleine Geschichte haben, müssen aber mit einem Tipp übersprungen werden können. Gespeichert, nicht veröffentlicht.
+- Offen: echtes Handy, Controller.
+
 **2026-12-24 – Rain Catcher: neuer Kampf und Lucky Wheel eingebaut (Version 53)**
 - Nutzer: „Ja, einbauen“ nach der Vorschau. Warum: Vorher tippte man im Kampf nur, der Schirm hatte keinen Sinn.
 - Folge: Schirm schießt, fängt blaue Angriffe auf und hat eine von sechs Arten (richtige Art = 1,5-mal Schaden). Der Lucky Brolly kommt nur vom Rad.
