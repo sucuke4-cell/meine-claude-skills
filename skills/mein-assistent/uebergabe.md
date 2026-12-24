@@ -1,5 +1,5 @@
 # AKTUELL (2026-12-24, neueste): Skill sfx-designer
-- Eigene Sounds aus vielen freien Aufnahmen: `skills/sfx-designer`, Werkzeug `video-studio/shared/sfx_designer.py`, drei Baupläne in `sfx_recipes/`. Hörprobe an den Nutzer geschickt, Urteil offen.
+- Eigene Sounds aus vielen freien Aufnahmen: `skills/sfx-designer`, Werkzeug `video-studio/shared/sfx_designer.py`, drei Baupläne in `sfx_recipes/`. Hörprobe angehört: „Alle drei passen“.
 - Neue Bild-Tricks in `vfx-meister/references/kino-sequenz.md` 2b, noch nicht geübt. Nicht für Rain Catcher.
 
 # AKTUELL (2026-12-24, später): get-references und vibecheck eingebaut

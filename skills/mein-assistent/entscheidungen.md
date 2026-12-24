@@ -8,7 +8,8 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 **2026-12-24 – Eigene SFX aus vielen veränderten Aufnahmen, als lernender Skill**
 - Nutzer: „einfach sounds zusammen verbinden … und die so viel verändert dad wir eigene sfx bauen“, daraus ein Skill, der immer mehr lernt. Der Roblox-Film „The Star That Looked Back“ passt („Es passt so“).
 - Folge: neuer Skill `sfx-designer` mit Bauplänen und Lernbuch. Nur freie Quellen (CC0, eigene Aufnahmen), nie Töne aus fremden Videos, auch nicht stark verändert.
-- Offen: Urteil des Nutzers zu den drei Hörproben (Schwarzes Loch, Glas, Stern).
+- Nutzer nach dem Anhören: „Alle drei passen“. Diese Machart ist ab jetzt das Vorbild.
+- Offen: nein.
 
 **2026-12-24 – Ganzer Film „The Star That Looked Back“ als Roblox-Code**
 - Nutzer: „gut dan mach das komplette video“, nachdem ihm der neue Sog gefallen hat.

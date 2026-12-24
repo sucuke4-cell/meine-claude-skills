@@ -25,7 +25,7 @@
 - A big power scene: the loudest hit is followed by a low boom that takes 1.5 s to fall, and nothing else plays meanwhile.
 
 ## Open / weak
-1. Nobody but the user has listened. All judgement here is measurement plus a recognition model.
+1. All judgement here is measurement plus a recognition model; only the user listens. Round 1: "Alle drei passen", so its density, softness and the gap before the hit are the reference for new sounds.
 2. `BLACK HOLE`: 32 layers, the way there is dense from start to end; more single events would tell more.
 3. No whooshes for fast moves, no footsteps, no creature, no water magic yet.
 4. No own microphone recordings yet (the user could record keys, paper, a door with the phone).
