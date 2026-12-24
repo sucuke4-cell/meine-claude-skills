@@ -5,6 +5,11 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-24 – Roblox-Nachbau vom Film: so nah wie möglich ans Original**
+- Nutzer: Die erste Fassung vom „Sog“ aus Klötzen war zu grob. Alles tun, damit es an das Original herankommt.
+- Folge: `StarPull` nutzt jetzt echte 3D-Modelle aus dem Film, die Klotz-Fassung bleibt als `StarPullLite` für Handys. Filmszenen nie mehr aus Klötzen nachbauen.
+- Offen: Import und Test in Studio am Laptop, danach vielleicht der Rest des Films. Nur Effekt-Sammlung, nicht für Rain Catcher.
+
 **2026-12-24 – Töne: KI ist erlaubt, wenn es gut klingt; ElevenLabs bleibt weg**
 - Nutzer: nichts gegen KI-Töne, solange sie sich gut anhören. ElevenLabs lassen wir weg.
 - Warum: Der Gratis-Plan erlaubt laut den Regeln nur nicht-kommerzielle Nutzung (geprüft am 24.12.2026).

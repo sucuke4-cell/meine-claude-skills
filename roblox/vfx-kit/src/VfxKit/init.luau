@@ -20,9 +20,11 @@ local Sounds = require(script.Sounds)
 local Swarm = require(script.Swarm)
 local Actor = require(script.Actor)
 local Cutscene = require(script.Cutscene)
+local Props = require(script.Props)
 
 export type Job = Runner.Job
 export type Mood = Cutscene.Mood
+export type PropsPose = Props.Pose
 export type Ctx = {
 	cf: CFrame?, -- where (defaults to the character's root)
 	character: Model?, -- who (auras, combat)
@@ -55,6 +57,7 @@ local VfxKit = {
 	Swarm = Swarm,
 	Actor = Actor,
 	Cutscene = Cutscene,
+	Props = Props,
 }
 local registry: { [string]: Effect } = {}
 

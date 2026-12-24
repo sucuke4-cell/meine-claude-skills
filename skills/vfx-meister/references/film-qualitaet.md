@@ -42,3 +42,7 @@ Order: idea -> table of shots -> set -> hero -> each shot as ONE still -> light 
 
 ## 5. Quality check before showing (all yes)
 Idea in one sentence and understood without words · face seen in at least 4 shots · no neighbour shots with the same size · every picture has near, middle and far · no white area larger than a hand, except the one hit · black and silence before the reveal · last picture is a question · all frames seen at 4 per second · nothing slides, floats or passes through · honest line: what is film, what is Roblox.
+
+## From the film into Roblox (2026-12-24, StarPull)
+Never rebuild a film scene from blocks. Order: (1) export set, figure and loose things with an export module (`export_kit.js`: pivot in the middle of each piece, marker cubes, all pictures inside the GLB, dome and wall face inwards); (2) `Props.open` / `set:move` / `Props.figure` / `set:copies` in Luau with the numbers of the film; (3) endless flows = self-similar mesh cloud, copies scaled `exp(-k*u)`; glowing discs = `Swarm.flat`, arcs and light shafts = `Swarm.lane`; (4) preview with `tools/preview/film_cutscene.py`, side by side with the film; (5) light version for phones and missing models; (6) one import on the laptop, then the Studio test decides.
+Left out because Roblox cannot do it: mirror floor, drawing-by-light materials, colour fringes of the lens.

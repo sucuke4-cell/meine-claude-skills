@@ -19,9 +19,20 @@ export type Mood = {
 	clock: number?, -- time of day
 	fog: Color3?,
 	fogEnd: number?,
+	exposure: number?, -- 0 = normal
+	specular: number?, -- how much metal mirrors the sky, 0..1
+}
+export type Grade = {
+	bloom: number, -- strength
+	threshold: number?,
+	contrast: number?,
+	saturation: number?,
+	tint: Color3?,
+	focus: number?, -- sharp at this distance (studs); nil = everything sharp
+	blur: number?, -- how soft the far things get, 0..1
 }
 type State = {
-	pos: Vector3, at: Vector3, fov: number, roll: number, shake: number, coverColor: Color3, cover: number, bars: number, mood: Mood?, tag: string,
+	pos: Vector3, at: Vector3, fov: number, roll: number, shake: number, coverColor: Color3, cover: number, bars: number, mood: Mood?, tag: string, grade: Grade?,
 }
 export type Cut = typeof(setmetatable({} :: {
 	job: Job,
@@ -31,16 +42,17 @@ export type Cut = typeof(setmetatable({} :: {
 	bottom: Frame?,
 	sheet: Frame?,
 	walls: { Part },
+	effects: { Instance },
 	ended: boolean,
 }, Cutscene))
 
-local LIGHT_PROPS = { "Ambient", "OutdoorAmbient", "Brightness", "ClockTime", "FogColor", "FogEnd" }
+local LIGHT_PROPS = { "Ambient", "OutdoorAmbient", "Brightness", "ClockTime", "FogColor", "FogEnd", "ExposureCompensation", "EnvironmentSpecularScale" }
 local ROOM = 1400 -- half size of the empty space
 
 function Cutscene.begin(job: Job, character: Model?): Cut
 	local camera = Workspace.CurrentCamera :: Camera
 	local self: Cut = setmetatable({
-		job = job, camera = camera, walls = {}, ended = false,
+		job = job, camera = camera, walls = {}, effects = {}, ended = false,
 		state = { pos = Vector3.zero, at = Vector3.zero, fov = 60, roll = 0, shake = 0, coverColor = Color3.new(), cover = 0, bars = 0, tag = "" } :: State,
 	} :: any, Cutscene)
 
@@ -113,6 +125,9 @@ function Cutscene.begin(job: Job, character: Model?): Cut
 		if gui then
 			gui:Destroy()
 		end
+		for _, e in self.effects do
+			e:Destroy()
+		end
 	end)
 	return self
 end
@@ -155,6 +170,12 @@ function Cutscene.mood(self: Cut, mood: Mood, tag: string?)
 	if mood.clock then
 		Lighting.ClockTime = mood.clock
 	end
+	if mood.exposure then
+		Lighting.ExposureCompensation = mood.exposure
+	end
+	if mood.specular then
+		Lighting.EnvironmentSpecularScale = mood.specular
+	end
 	Lighting.FogColor = mood.fog or Color3.new()
 	Lighting.FogEnd = mood.fogEnd or 100000
 	if mood.void and #self.walls == 0 then
@@ -176,6 +197,24 @@ function Cutscene.mood(self: Cut, mood: Mood, tag: string?)
 			w.Color = mood.void
 		end
 	end
+end
+
+-- Film look of the picture: glow, contrast, colour, depth of field. Its own effects, gone at the end of the job.
+function Cutscene.grade(self: Cut, g: Grade)
+	self.state.grade = g
+	if #self.effects == 0 then
+		for _, class in { "BloomEffect", "ColorCorrectionEffect", "DepthOfFieldEffect" } do
+			local e = Instance.new(class :: any) :: Instance
+			e.Name = "VfxKit_Film"
+			e.Parent = Lighting
+			table.insert(self.effects, e)
+		end
+	end
+	local bloom, colour, dof = self.effects[1] :: BloomEffect, self.effects[2] :: ColorCorrectionEffect, self.effects[3] :: DepthOfFieldEffect
+	bloom.Intensity, bloom.Size, bloom.Threshold = g.bloom, 40, g.threshold or 1.2
+	colour.Contrast, colour.Saturation, colour.TintColor = g.contrast or 0, g.saturation or 0, g.tint or Color3.new(1, 1, 1)
+	dof.Enabled = g.focus ~= nil
+	dof.FocusDistance, dof.InFocusRadius, dof.NearIntensity, dof.FarIntensity = g.focus or 10, 4, 0, g.blur or 0.2
 end
 
 return Cutscene

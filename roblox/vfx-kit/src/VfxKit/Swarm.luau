@@ -13,6 +13,7 @@ Swarm.__index = Swarm
 
 type Slot = { part: Part, size: Vector3, color: Color3, tr: number, solid: boolean, shape: Enum.PartType }
 type Flat = { holder: Part, front: Attachment, back: Attachment, beam: Beam, name: string }
+type Lane = { holder: Part, a: Attachment, b: Attachment, beam: Beam, name: string, tr: number }
 type Sprite = { holder: Part, gui: BillboardGui, image: ImageLabel, name: string }
 export type Swarm = typeof(setmetatable({} :: {
 	parent: Instance,
@@ -26,6 +27,8 @@ export type Swarm = typeof(setmetatable({} :: {
 	spritesUsed: number,
 	flats: { Flat },
 	flatsUsed: number,
+	lanes: { Lane },
+	lanesUsed: number,
 	dropped: number, -- how many bars did not fit (0 = limit is big enough)
 }, Swarm))
 
@@ -34,7 +37,7 @@ local BLOCK = Enum.PartType.Block
 
 function Swarm.new(parent: Instance, limit: number): Swarm
 	return setmetatable({
-		parent = parent, limit = limit, slots = {}, parts = {}, frames = {}, used = 0, last = 0, sprites = {}, spritesUsed = 0, flats = {}, flatsUsed = 0, dropped = 0,
+		parent = parent, limit = limit, slots = {}, parts = {}, frames = {}, used = 0, last = 0, sprites = {}, spritesUsed = 0, flats = {}, flatsUsed = 0, lanes = {}, lanesUsed = 0, dropped = 0,
 	}, Swarm)
 end
 
@@ -200,6 +203,49 @@ function Swarm.flat(self: Swarm, cf: CFrame, size: number, color: Color3, tr: nu
 	f.holder.CFrame = cf
 end
 
+-- Curved ribbon of light that faces the camera (streams of stars, arcs, shafts of light): starts at a, leaves along a's right (X) by `bendA`,
+-- arrives at b coming from b's right by `bendB`. The picture runs from a to b by itself: long = studs per repeat, speed = repeats of 1 stud per second.
+-- Both ends fade out. textureName "" = plain.
+function Swarm.lane(self: Swarm, a: CFrame, b: CFrame, bendA: number, bendB: number, widthA: number, widthB: number, color: Color3, tr: number, textureName: string, long: number?, speed: number?, bright: number?)
+	if tr >= 0.98 then
+		return
+	end
+	self.lanesUsed += 1
+	local l = self.lanes[self.lanesUsed]
+	if not l then
+		local holder = Instance.new("Part")
+		holder.Anchored, holder.CanCollide, holder.CanQuery, holder.CanTouch, holder.CastShadow = true, false, false, false, false
+		holder.Size, holder.Transparency = Vector3.one * 0.1, 1
+		local a0, a1 = Instance.new("Attachment"), Instance.new("Attachment")
+		local beam = Instance.new("Beam")
+		beam.Attachment0, beam.Attachment1 = a0, a1
+		beam.FaceCamera, beam.Segments, beam.LightEmission, beam.LightInfluence = true, 14, 1, 0
+		beam.TextureMode = Enum.TextureMode.Wrap
+		a0.Parent, a1.Parent, beam.Parent = holder, holder, holder
+		holder.Parent = self.parent
+		l = { holder = holder, a = a0, b = a1, beam = beam, name = "?", tr = -1 }
+		self.lanes[self.lanesUsed] = l
+	end
+	if l.name ~= textureName then
+		l.name = textureName
+		l.beam.Texture = if textureName == "" then "" else Textures.get(textureName)
+	end
+	if math.abs(l.tr - tr) > 0.004 then
+		l.tr = tr
+		l.beam.Transparency = NumberSequence.new({
+			NumberSequenceKeypoint.new(0, 1), NumberSequenceKeypoint.new(0.22, tr), NumberSequenceKeypoint.new(0.82, tr), NumberSequenceKeypoint.new(1, 1),
+		})
+	end
+	l.holder.CFrame = a
+	l.b.CFrame = a:ToObjectSpace(b)
+	l.beam.CurveSize0, l.beam.CurveSize1 = bendA, bendB
+	l.beam.Width0, l.beam.Width1 = widthA, widthB
+	l.beam.Color = ColorSequence.new(color)
+	l.beam.TextureLength, l.beam.TextureSpeed = long or 1, speed or 0
+	l.beam.Brightness = bright or 1
+	l.beam.Enabled = true
+end
+
 -- End of the frame: move everything at once, park what was not used.
 function Swarm.flush(self: Swarm)
 	for i = self.used + 1, self.last do
@@ -214,6 +260,10 @@ function Swarm.flush(self: Swarm)
 	for i = self.flatsUsed + 1, #self.flats do
 		self.flats[i].beam.Enabled = false
 	end
+	for i = self.lanesUsed + 1, #self.lanes do
+		self.lanes[i].beam.Enabled = false
+	end
+	self.lanesUsed = 0
 	self.last, self.used, self.spritesUsed, self.flatsUsed = self.used, 0, 0, 0
 end
 
