@@ -18,7 +18,7 @@ local Figure = {}
 Figure.__index = Figure
 
 type Piece = { part: BasePart, rest: CFrame, size: Vector3 }
-export type Set = typeof(setmetatable({} :: { model: Instance, world: CFrame, pieces: { [string]: Piece }, parent: Instance }, Set))
+export type Set = typeof(setmetatable({} :: { model: Instance, world: CFrame, pieces: { [string]: Piece }, parent: Instance, loose: { BasePart } }, Set))
 export type Pose = {
 	pos: Vector3?, -- feet
 	rot: Vector3?, hip: Vector3?, head: Vector3?, -- turns in radians
@@ -85,7 +85,7 @@ function Props.open(asset: Instance, parent: Instance, world: CFrame): Set?
 		part.CFrame = AWAY
 	end
 	model.Parent = parent
-	return setmetatable({ model = model, world = world, pieces = pieces, parent = parent }, Set)
+	return setmetatable({ model = model, world = world, pieces = pieces, parent = parent, loose = {} }, Set)
 end
 
 function Set.move(self: Set, prefix: string, change: CFrame)
@@ -100,6 +100,32 @@ function Set.show(self: Set, prefix: string)
 	self:move(prefix, CFrame.identity)
 end
 
+-- Everything away, copies too: call it at every cut, then show what the next shot needs.
+function Set.clear(self: Set)
+	for _, p in self.pieces do
+		p.part.CFrame = AWAY
+	end
+	for _, p in self.loose do
+		p.CFrame = AWAY
+	end
+end
+
+function Set.paint(self: Set, prefix: string, color: Color3)
+	for name, p in self.pieces do
+		if string.sub(name, 1, #prefix) == prefix then
+			p.part.Color = color
+		end
+	end
+end
+
+function Set.fade(self: Set, prefix: string, tr: number)
+	for name, p in self.pieces do
+		if string.sub(name, 1, #prefix) == prefix and p.part.Transparency ~= tr then
+			p.part.Transparency = tr
+		end
+	end
+end
+
 -- n copies of a loose thing; returns a function that puts copy i at a place (axes of the set), or away when cf is nil.
 -- The copy turns and grows around its own middle; about = true: around the zero point of the model (star clouds).
 function Set.copies(self: Set, names: { string }, n: number, about: boolean?): ((i: number, cf: CFrame?, scale: number?, tr: number?) -> (), { BasePart })
@@ -111,6 +137,7 @@ function Set.copies(self: Set, names: { string }, n: number, about: boolean?): (
 		c.Parent = self.model
 		list[i] = { part = c, rest = if about then p.rest else p.rest.Rotation, size = p.size }
 		parts[i] = c
+		table.insert(self.loose, c)
 	end
 	return function(i: number, cf: CFrame?, scale: number?, tr: number?)
 		local p = list[i]
@@ -135,12 +162,20 @@ local PIVOT: { [string]: Vector3 } = {
 	RightLeg = Vector3.new(0.5, 2, 0), LeftLeg = Vector3.new(-0.5, 2, 0),
 }
 
-function Props.figure(set: Set): Figure
+-- twin = true: a second figure made of copies (for its picture in still water, see Figure.mirror).
+function Props.figure(set: Set, twin: boolean?): Figure
 	local limbs: { Limb } = {}
 	for name, pivot in PIVOT do
 		local list = {}
 		for n, p in set.pieces do
 			if string.sub(n, 1, #name + 5) == "Boy_" .. name .. "_" then
+				if twin then
+					local c = p.part:Clone()
+					c.CastShadow = false
+					c.Parent = set.model
+					table.insert(set.loose, c)
+					p = { part = c, rest = p.rest, size = p.size }
+				end
 				table.insert(list, p)
 			end
 		end
@@ -165,6 +200,7 @@ function Props.figure(set: Set): Figure
 			faces[look] = d
 		end
 	end
+	table.insert(set.loose, face)
 	face.Parent = set.model
 	return setmetatable({ set = set, limbs = limbs, face = face, faces = faces, at = {}, scale = Vector3.one }, Figure)
 end
@@ -188,6 +224,11 @@ function Figure.pose(self: Figure, p: Pose)
 	at.LeftArm = body * CFrame.new(Vector3.new(-1.5, 1.75, 0) * k) * turn(p.armL)
 	at.RightLeg = root * CFrame.new(Vector3.new(0.5, 2, 0) * k) * turn(p.legR)
 	at.LeftLeg = root * CFrame.new(Vector3.new(-0.5, 2, 0) * k) * turn(p.legL)
+	self:place(k, p.face)
+end
+
+function Figure.place(self: Figure, k: Vector3, look: string?)
+	local at = self.at
 	local world = self.set.world
 	local function put(piece: Piece, cf: CFrame, pivot: Vector3)
 		if self.scale ~= k then
@@ -204,9 +245,34 @@ function Figure.pose(self: Figure, p: Pose)
 	self.face.Size = Vector3.new(1.06 * k.X, 1.06 * k.Y, 0.02)
 	self.face.CFrame = world * at.Head * CFrame.new(Vector3.new(0, 0.6, -0.604) * k)
 	for name, d in self.faces do
-		d.Transparency = if name == (p.face or "calm") then 0 else 1
+		d.Transparency = if name == (look or "calm") then 0 else 1
 	end
 	self.scale = k
+end
+
+-- Arm turn that points from the shoulder to a place (axes of the set). Pose the figure once before, so that the shoulders are where they will be.
+function Figure.reach(self: Figure, right: boolean, to: Vector3): Vector3
+	local d = self.at.Torso:PointToObjectSpace(to) - Vector3.new(if right then 1.5 else -1.5, 1.75, 0)
+	d = d.Unit
+	return Vector3.new(math.atan2(-d.Z, -d.Y), 0, math.asin(math.clamp(d.X, -1, 1)))
+end
+
+function Figure.hand(self: Figure, right: boolean): Vector3
+	return (if right then self.at.RightArm else self.at.LeftArm) * Vector3.new(0, -1.75, 0)
+end
+
+-- A place seen in still water at height y. Good for everything whose left and right half look the same (figures, slices of a whale).
+function Props.mirror(cf: CFrame, y: number): CFrame
+	local px, py, pz, a, b, c, d, e, f, g, h, i = cf:GetComponents()
+	return CFrame.new(px, 2 * y - py, pz, -a, b, c, d, -e, -f, -g, h, i)
+end
+
+-- This figure becomes the picture of another one in still water.
+function Figure.mirror(self: Figure, of: Figure, y: number, look: string?)
+	for name, cf in of.at do
+		self.at[name] = Props.mirror(cf, y)
+	end
+	self:place(of.scale, look)
 end
 
 function Figure.hide(self: Figure)

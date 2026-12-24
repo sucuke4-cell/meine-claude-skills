@@ -5,6 +5,11 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-24 – Ganzer Film „The Star That Looked Back“ als Roblox-Code**
+- Nutzer: „gut dan mach das komplette video“, nachdem ihm der neue Sog gefallen hat.
+- Folge: `StarEye` spielt alle 51 Sekunden mit demselben Ton wie der Film. Zwei Modelle nötig: `StarPull.glb` und `StarEye.glb`. Handys bekommen die einfache Fassung.
+- Offen: Import, Test und Flüssigkeit in Studio am Laptop, Ton hochladen. Nur Effekt-Sammlung, nicht für Rain Catcher.
+
 **2026-12-24 – Roblox-Nachbau vom Film: so nah wie möglich ans Original**
 - Nutzer: Die erste Fassung vom „Sog“ aus Klötzen war zu grob. Alles tun, damit es an das Original herankommt.
 - Folge: `StarPull` nutzt jetzt echte 3D-Modelle aus dem Film, die Klotz-Fassung bleibt als `StarPullLite` für Handys. Filmszenen nie mehr aus Klötzen nachbauen.

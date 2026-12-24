@@ -160,6 +160,13 @@
        ]
       },
       {
+       "name": "StarEye",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/Effects/StarEye.luau"
+       ]
+      },
+      {
        "name": "StarPull",
        "className": "ModuleScript",
        "filePaths": [

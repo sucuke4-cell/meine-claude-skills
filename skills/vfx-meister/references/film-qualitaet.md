@@ -45,4 +45,15 @@ Idea in one sentence and understood without words · face seen in at least 4 sho
 
 ## From the film into Roblox (2026-12-24, StarPull)
 Never rebuild a film scene from blocks. Order: (1) export set, figure and loose things with an export module (`export_kit.js`: pivot in the middle of each piece, marker cubes, all pictures inside the GLB, dome and wall face inwards); (2) `Props.open` / `set:move` / `Props.figure` / `set:copies` in Luau with the numbers of the film; (3) endless flows = self-similar mesh cloud, copies scaled `exp(-k*u)`; glowing discs = `Swarm.flat`, arcs and light shafts = `Swarm.lane`; (4) preview with `tools/preview/film_cutscene.py`, side by side with the film; (5) light version for phones and missing models; (6) one import on the laptop, then the Studio test decides.
+
+**A whole film (2026-12-24, StarEye, 51 s, 24 shots, 390 lines of film.js -> 1 000 lines of Luau):**
+- One effect, one table `SHOTS`, one list `CUTS`. At every cut `set:clear()`, then show what this place needs. Keep the times of the film: its sound track fits without a change. Reuse a finished scene through its `scene()` function and a time map instead of copying it.
+- Shader pictures become textures: sky = 6 pictures around the lens, eye = layers (iris, pupil, eight lid steps), wall = strip that repeats. `Swarm.picture` shows them unlit and can be DARK, which additive cards cannot.
+- See-through things are drawn from far to near by their middle. Layers on one place need a small step in Z; a big plate under the lens counts as very near: cut it into four quarters. A big soft glow that cuts through a body shows a hard curve: push it behind the body or fully in front.
+- **Stars: meshes only for tiny ones (up to about 2 pixels), everything bigger is a soft round `Swarm.glow`.** Big star meshes look like confetti.
+- Still water: a second figure with `Figure.mirror`, sky upside down, a dark see-through plate, thin moving light streaks. The mirrored whale without ripples looked wrong: leave it out in wide shots.
+- Whale: 18 slices that each get a CFrame, black body, ForceField rim, stars nearly white, 7 soft glows BEHIND it, 60 twinkling crosses on the skin.
+- Room of light: no books, no short edges, no wall boards, lines 40 % visible, dark see-through furniture under them. All edges at once = wire fence.
+- Pictures in a GLB made by three.js canvas textures lie upside down in the file (`flipY`): set `flipY = false` for everything that Roblox shows by its picture id.
+
 Left out because Roblox cannot do it: mirror floor, drawing-by-light materials, colour fringes of the lens.
