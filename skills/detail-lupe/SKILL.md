@@ -22,6 +22,7 @@ Made on 2026-12-25 after the user circled an arm and a beard: "Ich hab dir mehrm
 ## Which skill for which part
 | Part | Skill |
 |---|---|
+| A whole new boss | `vfx-meister` → `references/boss-models.md` (method per part, mistakes with tests) |
 | Anatomy, body, muscles, skeleton motion | `creature-craft` (`references/skeleton-motion.md`), `werewolf-build`, `shard-beasts` |
 | Hands, grip, props | `vfx-meister` → `references/boss-design.md` "Hands", `hand-props` |
 | Real objects, roofs, weapons, furniture | `object-craft`, `bild-zu-3d` |
@@ -63,10 +64,11 @@ Speed: render the sheets in two halves at the same time, small scale (.6) for th
 - **Feet:** on the floor in every pose, heel up means turning around the ball of the foot, not around the heel.
 - **Weapon:** full length in the frame, thickness fits the hand, head does not cover the shoulder or the face.
 - **Rings, rivets, bands:** each has a place and touches the body; three rings on one wrist is clutter.
+- **Contact with the floor:** a soft dark spot under every foot, stick and heavy thing. Without it the figure floats. Paint the spot bright green for one test picture to see whether the floor hides it.
 - **Back side:** same care as the front.
 
 ## Effects: every layer alone
-Particles, trail, ring, shards, ground marks, smoke, light. For each: Is the shape readable? Soft edges and fading ends (no hard cut at the end of a trail)? Does it start where the attack starts (blade, hand, mouth)? Light core, body colour, dark contrast? Does it touch the ground with a mark, dust or snow? Different sizes and turns? Does it wash out the figure? Pieces that fly must be closed from all sides (no flat cut-off top). Symbols must be right (a clock has XII, numbers in the right order).
+Particles, trail, ring, shards, ground marks, smoke, light. For each: Is the shape readable? Soft edges and fading ends (no hard cut at the end of a trail)? Does it start where the attack starts (blade, hand, mouth)? Light core, body colour, dark contrast? Does it touch the ground with a mark, dust or snow? Different sizes and turns? Does it wash out the figure? Pieces that fly must be closed from all sides (no flat cut-off top). Glow, breath, beams and splinters stay beside or behind the face. A ground warning needs a colour the floor does not have. Symbols must be right (a clock has XII, numbers in the right order).
 
 ## Movement
 First `real-motion`: movement from real recordings, `koerper_check.py` clean on all frames. Ask per attack: who is hit, how high, how does he escape? Then:

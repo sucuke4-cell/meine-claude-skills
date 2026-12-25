@@ -55,5 +55,10 @@ Pass `natur` (the table) to the arm solver and leave `pole` out. Example: privat
 - Gravity of 9.8 for a giant: lanterns turned over. A stud of a giant is small, use about 60 to 130.
 - Solver started from an old answer can get stuck. If one moment stays bad, delete the cache and start fresh.
 
+## Bodies without legs, soft arms
+- `koerper_check.py` also takes snakes and floating figures (no `LegL` in the joints file): leg, foot and balance checks are left out, the rest stays.
+- Snakes, tentacles, tongues: check the curve itself (tightest bend, roll of the belly, distance to itself). A soft arm that is too long for its target gets shorter, never a kink.
+- Attack pose that fails BALANCE: take away lean first, then put the hip over the middle of the feet. Do not move the feet to where they look good.
+
 ## Credit (keep it with every copy)
 The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217. (CMU: free for research and commercial projects.) BVH conversion mirror: github.com/una-dinosauria/cmu-mocap.

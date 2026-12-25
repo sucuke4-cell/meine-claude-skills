@@ -1,5 +1,7 @@
 # Boss fights that do not feel the same (2026-12-25)
 
+Building the model and the pictures: `boss-models.md` (method per part, six pictures, table of mistakes with tests).
+
 User: every boss unique, no ability used twice, not the same structure, completely different attacks in rage at half health,
 a cutscene on entry and on rage, attacks must fit the creature (a werewolf has no water attack), details and fluidity.
 

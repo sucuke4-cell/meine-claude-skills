@@ -92,4 +92,4 @@ A new film gets a NEW picture world. Do not reuse clock, gears and brass.
 Preview first. Never "tested in Studio" before the laptop did it. No credits or paid tools without asking. Nothing invented (ids, Roblox properties). Explain to the user in simple German.
 
 ## Boss fights
-New boss, boss rework, rage mode or boss cutscene: read `references/boss-design.md` first.
+New boss, boss rework, rage mode or boss cutscene: read `references/boss-design.md` first, for the model and its pictures `references/boss-models.md`.

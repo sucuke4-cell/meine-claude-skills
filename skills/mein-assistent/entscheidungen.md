@@ -5,11 +5,17 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-25 – Sechs Bosse komplett neu, Nacht-Erlaubnis**
+- Nutzer zum Bewegungsfilm des Wardens und zu den Drencher-Bildern: „Ja es passt … mach alle anderen bösse komplett neu … schick mir wie immer erst die bilder … immer wieder die skilms verbessern tust wen du fehler findest“. Zum Gesicht des Glacier Brute: „muss gesicht nicht bleiben also kannst du das auch gerne ändern“ (hebt die alte Sperre auf).
+- Vor dem Schlafen: „hast du bei alles mein Erlaubnis … tuh alles was in deiner macht steht dafür“. Gilt fürs Weiterbauen ohne Zwischenfragen (Bilder, dann Filme, später Roblox-Code als eigene Dateien). Gilt nicht für Geld, Uploads, Veröffentlichen oder das laufende Spiel.
+- Folge: Wreckwalker, Glacier Brute, Voltara, Gulpmaw, Monsoon Queen und Captain Gumball neu gebaut, je sechs Bilder verschickt. Lehren in `vfx-meister/references/boss-models.md`.
+- Offen: ja (Antwort auf die sechs Bilder-Sätze steht aus). Die Filme laufen schon.
+
 **2026-12-25 – Rime Warden: Arm im Schlagbild unmöglich; alle Bewegungen sollen echt sein**
 - Nutzer: „Sieht immer noch viel zu komisch aus … ICH WILL DAS ALLE BEWEGUNGEN REALITÄT HAT UND DAS DIE BEWEGUNGEN SINN ERGEBEN DEN ICH WILL ALLES FLÜSSIG, verbesser alle deine skilms … auch wen es viele Versuche braucht“.
 - Grund: Die Pose war von Hand für die Kamera verbogen (Ellbogen auf Kopfhöhe, Schulter aus dem Körper).
 - Folge: neuer Skill `real-motion`. Bewegungen kommen ab jetzt aus echten Aufnahmen, jedes Bild wird gemessen. Nie mehr einen Körper für die Kamera verbiegen. Jede Attacke braucht einen Sinn (wen trifft sie, wie hoch, wie weicht man aus).
-- Offen: ja (Antwort auf den Bewegungsfilm steht aus).
+- Offen: nein (Bewegungsfilm: „Ja es passt“).
 
 **2026-12-25 – Rime Warden: fehlender Arm, komischer Bart; Skill für Details gewünscht**
 - Nutzer: „Der hat kein arm und sein bart oder was das ist sieht da einfach nur komisch aus … mehrmals gesagt dad du auf details und Kleinigkeiten achten sollst … mach wirklich ein skill wo du auch jeden Partikel achtest“.

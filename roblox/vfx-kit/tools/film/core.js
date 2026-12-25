@@ -37,9 +37,9 @@ const mcam = new THREE.PerspectiveCamera(); mcam.matrixAutoUpdate = false;
 const front = { uC: { value: V3(0, 0, 0) }, uR: { value: 0 }, uT: { value: 0 }, uNeb: { value: null }, uRefl: { value: refl.texture }, uRes: { value: new THREE.Vector2(W, H) }, uClip: { value: -1e4 }, uPx: { value: H } };
 const patch = (m, o = {}) => { m.onBeforeCompile = s => {
   Object.assign(s.uniforms, front, o.u || {});
-  s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 wP;varying vec3 wN;varying vec3 oP;').replace('#include <project_vertex>', `#include <project_vertex>
-  vec4 wq=vec4(transformed,1.);vec3 wn=objectNormal;\n#ifdef USE_INSTANCING\nwq=instanceMatrix*wq;wn=mat3(instanceMatrix)*wn;\n#endif\nwP=(modelMatrix*wq).xyz;wN=normalize(mat3(modelMatrix)*wn);oP=position;`);
-  s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\n${NOISE}\nvarying vec3 wP;varying vec3 wN;varying vec3 oP;uniform vec3 uC;uniform float uR,uT,uClip;uniform sampler2D uNeb,uRefl;uniform vec2 uRes;${o.head || ''}`)
+  s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 rest;attribute vec2 mask;varying vec2 vMk;varying vec3 wP;varying vec3 wN;varying vec3 oP;').replace('#include <project_vertex>', `#include <project_vertex>
+  vec4 wq=vec4(transformed,1.);vec3 wn=objectNormal;\n#ifdef USE_INSTANCING\nwq=instanceMatrix*wq;wn=mat3(instanceMatrix)*wn;\n#endif\nwP=(modelMatrix*wq).xyz;wN=normalize(mat3(modelMatrix)*wn);oP=rest.w<.5?rest.xyz:position;vMk=mask;`);
+  s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\n${NOISE}\nvarying vec2 vMk;varying vec3 wP;varying vec3 wN;varying vec3 oP;uniform vec3 uC;uniform float uR,uT,uClip;uniform sampler2D uNeb,uRefl;uniform vec2 uRes;${o.head || ''}`)
     .replace('#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>\nif(wP.y<uClip)discard;')
     .replace('#include <opaque_fragment>', `${o.body || ''}\n#include <opaque_fragment>
   ${o.noFront ? '' : `if(uR>0.){float ds=distance(wP,uC)+(vn(wP*1.7)-.5)*1.6;float k=smoothstep(uR,uR-1.2,ds);vec3 vd=normalize(cameraPosition-wP);float fr=pow(1.-abs(dot(vd,normalize(wN))),2.5);

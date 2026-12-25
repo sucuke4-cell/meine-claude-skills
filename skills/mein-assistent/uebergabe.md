@@ -1,3 +1,8 @@
+# AKTUELL (2026-12-25, tiefe Nacht): alle Bosse neu gebaut, jetzt kommen die Filme
+- Neue Modelle im Vault: `Modelle/{WreckwalkerNeu,GlacierBruteNeu,VoltaraNeu,GulpmawNeu,MonsoonQueenNeu,CaptainGumballNeu}/`, Bau `Games/RainCatcher/design/bosse_v3/*_neu/` mit `bau/kit.py` (harte Teile) und `bau/ton.py` (Ton-Methode), Figuren `film/<name>.js`, Bilder `film/<name>_bild.js` (`BOSS=arena|studio|lupe|fx`). Je sechs Bilder verschickt, Antwort steht aus. **Nicht im Spiel, nicht in Studio getestet, alte Modelle unverändert.**
+- Lehren: `skills/vfx-meister/references/boss-models.md`. `koerper_check.py` kann jetzt auch Bosse ohne Beine.
+- Danach: acht Boss-Filme mit echter Bewegung und Ton, einzeln schicken. Der Nutzer hat vor dem Schlafen erlaubt, ohne Zwischenfragen weiterzubauen (kein Geld, keine Uploads, nichts am laufenden Spiel).
+
 # AKTUELL (2026-12-25, nachts): Echte Bewegungen (Skill real-motion)
 - Neuer Skill `real-motion`: Aufnahmen laden (`laden.sh`), auf den Boss übertragen (`retarget.py`), Waffenweg berechnen (`waffe.py`), jedes Bild prüfen (`koerper_check.py`).
 - Vault `Games/RainCatcher/design/bosse_v3/film/`: `echt/warden_moves.py` (Bewegung), `echt/bewegung.js` (spielt sie ab), `echt/spieler.js` (Spieler), `warden_szene.js` (Arena, Effekte, Kameras; `BOSS=bild` = Standbilder), `echt/ton_warden.py` (Ton). `mensch.js` hat jetzt natürliche Ellbogen (`natur`), Drencher und Warden nutzen sie. Knochen ohne Bild: `BONES=datei node render.mjs …`.
