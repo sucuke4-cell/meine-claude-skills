@@ -1,3 +1,7 @@
+# AKTUELL (2026-12-25, neuestes): Rime Warden neu, danach acht Boss-Filme
+- Moor Shadow Fassung 2 ist freigegeben. Neuer Rime Warden: Vault `Modelle/RimeWardenNeu/RimeWardenNeu.glb`, Bauprogramm `Games/RainCatcher/design/bosse_v3/warden_neu/warden.py` (bpy), Gelenke, IK und Stoff `film/warden.js`, Bilder `film/warden_bild.js` (`BOSS=arena node render.mjs warden_bild.js out.jpg 0,1,2`). Bilder verschickt, Antwort steht aus. **Nicht im Spiel, nicht in Studio getestet, altes Modell unverändert.**
+- Danach: Filme mit Skelett und Ton für Drencher, Wreckwalker, Rime Warden, Glacier Brute, Voltara, Gulpmaw, Monsoon Queen, Captain Gumball, jeden einzeln schicken. Für das Spiel braucht der Warden eine leichtere Fassung (jetzt etwa 83.000 Dreiecke).
+
 # AKTUELL (2026-12-25, später): Moor Shadow Fassung 2 mit echtem Skelett
 - Wolf im Film hat jetzt Knochen, weiche Haut und feste Pfoten. Vault `Games/RainCatcher/design/bosse_v3/film`: `wolf.js` (Skelett), `wolf_poses.js` (Posen), `wolf_test.js` (Test), `moor.js` (Film). Antwort steht aus. **Nicht im Spiel, Modell-Datei unverändert, nicht in Studio getestet.**
 - Gefällt es: die anderen acht Bosse genauso, einer nach dem anderen.

@@ -5,10 +5,15 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-25 – Moor-Film v2 freigegeben, Rime Warden ganz neu**
+- Nutzer: „Ja es gefällt mir“, dasselbe Skelett und die lebendige Bewegung für alle anderen Bosse, ein Film nach dem anderen. Den Warden soll es komplett neu geben (alter: schwebende Robe ohne Beine), erst Bilder zeigen.
+- Regel: Bosse brauchen einen echten Körper mit Beinen und Gelenken und ein Zeichen, das zu ihren Attacken gehört. Eine schwebende Robe wirkt langweilig.
+- Offen: ja (Antwort auf die Warden-Bilder steht aus).
+
 **2026-12-25 – Moor-Shadow-Film: gut, aber der Wolf war zu steif**
 - Nutzer: „es war gut aber beim werwolf waren die Attacken viel zu steif und nicht flüssig genug“. Er wollte ein richtiges Skelett, feinere Attacken und dass alle passenden Skills benutzt werden.
 - Folge: Bosse bekommen für Filme immer ein echtes Skelett mit weicher Haut (`creature-craft/references/skeleton-motion.md`). Fassung 2 des Films ist gebaut. Erst wenn sie gefällt, folgen die anderen acht Bosse genauso.
-- Offen: ja (Antwort auf Fassung 2 steht aus).
+- Offen: nein (Fassung 2: „Ja es gefällt mir“, siehe Eintrag darüber).
 
 **2026-12-25 – Bosse in Rain Catcher: jeder einzigartig**
 - Nutzer: Alle Bosse kommen neu. Keine Fähigkeit doppelt, nicht gleich aufgebaut, bei halbem Leben Rage-Modus mit ganz anderen Attacken, Szene beim Betreten und beim Rage-Modus. Alles muss zum Wesen passen (Werwolf macht nichts mit Wasser). Qualität und Flüssigkeit vor Menge. Immer Bilder und Clips schicken.
