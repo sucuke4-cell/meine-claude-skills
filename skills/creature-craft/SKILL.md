@@ -119,3 +119,6 @@ What makes it read as a HARE (not a rabbit, not a chocolate Easter bunny) — le
 
 ## Dogs for block-avatar stories: dog_kit.js (2026-12-09)
 `makeDog({old, seed, scale, round})` in shared/dog_kit.js matches the block avatars: **blocky is the default** (the user preferred it), `round:true` for a soft look. Scale 0.82 sits right next to a 0.3 avatar (1.68 m). `userData.pose(t,{sit,lie,walk,wag,tilt,look,headDown,brows,tongue,tired,sleepy})`, `headP()`, `legs[i].hip/knee` (paw lift: hip.x −1.05, knee 0.35), `tag`. Close-ups of a paw or a hand on a post: frame from the side, wide enough to show who does it — a tight insert from behind only shows an arm.
+
+## Attacks look stiff?
+Read `references/skeleton-motion.md` first: real bones instead of rigid parts, order of a hit, planted feet, gaits, cameras and the strip check.

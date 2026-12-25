@@ -28,3 +28,4 @@ Stills: hero beside the boss, never in front; what the player does must be reada
 - Lightning or rain between camera and boss hides him: keep them behind or at the side.
 - Leg swing must follow the distance walked, not the time; then feet do not slide.
 - Text in films: paint it on the frames that need it, then encode. Eleven overlay streams in ffmpeg took over 2 minutes, painting 24 s.
+- A boss made of rigid parts looks stiff however good the effects are. Bend the body first: `creature-craft/references/skeleton-motion.md`.

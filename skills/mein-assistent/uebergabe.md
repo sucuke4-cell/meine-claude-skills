@@ -1,3 +1,7 @@
+# AKTUELL (2026-12-25, später): Moor Shadow Fassung 2 mit echtem Skelett
+- Wolf im Film hat jetzt Knochen, weiche Haut und feste Pfoten. Vault `Games/RainCatcher/design/bosse_v3/film`: `wolf.js` (Skelett), `wolf_poses.js` (Posen), `wolf_test.js` (Test), `moor.js` (Film). Antwort steht aus. **Nicht im Spiel, Modell-Datei unverändert, nicht in Studio getestet.**
+- Gefällt es: die anderen acht Bosse genauso, einer nach dem anderen.
+
 # AKTUELL (2026-12-25): alle neun Bosse neu, Vorschau
 - Entwurf im privaten Vault „Rain Catcher/27 Bosse neu“ (65 Attacken, Eingang, Rage). Moor Shadow als Film mit Ton (66 s), die anderen acht mit je drei Bildern. Antwort steht aus. **Nicht im Spiel, nicht in Studio getestet.**
 - Programm im Vault: `Games/RainCatcher/design/bosse_v3/film` (`moor.js` Film, `szenen.js` + `bilder.js` Bilder, `ton_moor.py` Ton, `render.mjs`). Nächster Schritt nach OK: Filme der anderen Bosse, dann ein Boss als Test im Spiel.

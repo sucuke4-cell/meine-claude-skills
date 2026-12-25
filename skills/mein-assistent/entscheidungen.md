@@ -5,6 +5,11 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-25 – Moor-Shadow-Film: gut, aber der Wolf war zu steif**
+- Nutzer: „es war gut aber beim werwolf waren die Attacken viel zu steif und nicht flüssig genug“. Er wollte ein richtiges Skelett, feinere Attacken und dass alle passenden Skills benutzt werden.
+- Folge: Bosse bekommen für Filme immer ein echtes Skelett mit weicher Haut (`creature-craft/references/skeleton-motion.md`). Fassung 2 des Films ist gebaut. Erst wenn sie gefällt, folgen die anderen acht Bosse genauso.
+- Offen: ja (Antwort auf Fassung 2 steht aus).
+
 **2026-12-25 – Bosse in Rain Catcher: jeder einzigartig**
 - Nutzer: Alle Bosse kommen neu. Keine Fähigkeit doppelt, nicht gleich aufgebaut, bei halbem Leben Rage-Modus mit ganz anderen Attacken, Szene beim Betreten und beim Rage-Modus. Alles muss zum Wesen passen (Werwolf macht nichts mit Wasser). Qualität und Flüssigkeit vor Menge. Immer Bilder und Clips schicken.
 - Nutzer zu den 186 Spiel-Tönen: „Alle Töne passen“. Hochladen ist damit noch nicht erlaubt, vorher fragen.
