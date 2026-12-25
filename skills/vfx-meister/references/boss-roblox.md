@@ -75,3 +75,15 @@ What stays the same for every boss: fight base, show base, clip player, host, vi
 | network test needs too long | 100 bones, 60 pictures a second | 30 pictures a second are enough for the test |
 
 Order that saved time: World and Fight first with test players (seconds per try), then pieces and Show, then single pictures of every attack, then the whole film once.
+
+## 8. Lessons from boss 4 (The Glacier Brute)
+| Seen | Reason | Test or repair |
+|---|---|---|
+| boss jumps for one frame in the middle of a clip | the clip goes over a cut of the film, two recordings meet there | print the biggest bone step per frame of every clip; split the clip at the border of the recordings |
+| a piece of the floor is there in the sums but not in the picture | the piece was missing in the list of solid things (`solid`) | pieces picture and one wide picture of every attack before the film |
+| "picture is full" when the effect pieces are made | many big pieces in one picture | several pictures (one per kind: ice, rock, snow, floor) |
+| the fight ends in the middle of a long scene | a danger that is always there (`always`) counted as "still in the air" | dangers with `always` do not count for the end of the fight |
+| two seconds of the film show only a wall of ice | the camera stood outside the wall that closed | look at the whole film as a sheet with two pictures a second; for attacks that close around the players film from above until they open |
+| the network test says "phone is late" | news on the way counted as an error | allow news that are younger than .45 s |
+| machine starts again in the middle of a long film | nothing | keep the frames, delete the newest three, go on (`KEEP=1`) |
+| packing a finished film takes minutes | film is packed twice (once by the renderer, once with sound) | pack the frames **once**, together with the sound |
