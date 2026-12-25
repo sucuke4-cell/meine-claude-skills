@@ -5,10 +5,15 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-25 – Rime Warden neu freigegeben, Drencher auch ganz neu**
+- Nutzer: „Ja es passt“, dann: The Drencher ebenfalls ändern, erst Bilder, auf Details, Grafik und Qualität achten.
+- Folge: Drencher als Regendieb (Glastank, Gullydeckel, Riesenschirm, Mund aus Abflussgitter), Rage = Riese aus Flutwasser.
+- Offen: ja (Antwort auf die Drencher-Bilder steht aus). Danach die acht Boss-Filme.
+
 **2026-12-25 – Moor-Film v2 freigegeben, Rime Warden ganz neu**
 - Nutzer: „Ja es gefällt mir“, dasselbe Skelett und die lebendige Bewegung für alle anderen Bosse, ein Film nach dem anderen. Den Warden soll es komplett neu geben (alter: schwebende Robe ohne Beine), erst Bilder zeigen.
 - Regel: Bosse brauchen einen echten Körper mit Beinen und Gelenken und ein Zeichen, das zu ihren Attacken gehört. Eine schwebende Robe wirkt langweilig.
-- Offen: ja (Antwort auf die Warden-Bilder steht aus).
+- Offen: nein (Warden: „Ja es passt“).
 
 **2026-12-25 – Moor-Shadow-Film: gut, aber der Wolf war zu steif**
 - Nutzer: „es war gut aber beim werwolf waren die Attacken viel zu steif und nicht flüssig genug“. Er wollte ein richtiges Skelett, feinere Attacken und dass alle passenden Skills benutzt werden.

@@ -29,3 +29,11 @@ Stills: hero beside the boss, never in front; what the player does must be reada
 - Leg swing must follow the distance walked, not the time; then feet do not slide.
 - Text in films: paint it on the frames that need it, then encode. Eleven overlay streams in ffmpeg took over 2 minutes, painting 24 s.
 - A boss made of rigid parts looks stiff however good the effects are. Bend the body first: `creature-craft/references/skeleton-motion.md`.
+
+## New boss body: lessons (2026-12-25, Rime Warden and Drencher)
+- Every big part must belong to one attack (tank on the back → flood, manhole lid → geysers, umbrella → boomerang, mirrors → beam). No decoration without a story.
+- Give each boss its own surface and colour family. Bright water with white veins reads as ice, so water stays dark with thin glowing lines.
+- Cloth: folds as |sin|^0.55 look like creases, plain sine rings look like muscles. Coat = short upper part plus 5–6 separate hanging panels that knees and wind can push.
+- Melted skins (voxel remesh): build them with the arms stretched out. If a hand touches the body in the rest pose, it melts to it and tears later.
+- Rage form: keep one or two signs of the old body (hat, mouth) so it is clearly the same boss.
+- Check from front, 3/4, side, back and face before any arena picture; look for swapped lining, parts poking through shields, and cropped weapons.
