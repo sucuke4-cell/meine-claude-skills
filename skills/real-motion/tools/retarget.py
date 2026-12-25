@@ -29,9 +29,10 @@ class Body:
         floor = min(np.percentile(W(a + 'ToeBase')[:, 1], 5) for a in ('Left', 'Right')); up = (W('LeftUpLeg') + W('RightUpLeg')) / 2; ankle0 = (P0[j('LeftFoot')][1] - P0[j('LeftToeBase')][1]) * k
         hip = up + V(0, J['FootL'][1] - ankle0 - floor, 0); rot = {b: Q.from_matrix(D(m)) for b, m in BODY.items()}; feet = {}; hands = {}
         for a, S in (('L', 'Left'), ('R', 'Right')):
-            m = 1 if a == 'L' else -1; Df = D(S + 'Foot') @ (Q.align_vectors([[0, 0, 1]], [[0, 0, 1]])[0]).as_matrix(); f = Df @ V(0, 0, 1); yaw = np.unwrap(np.arctan2(f[:, 0], f[:, 2])); pitch = -np.arcsin(np.clip(f[:, 1], -1, 1)); ball = W(S + 'ToeBase'); lat = rot['Hips'].as_matrix() @ V(1, 0, 0); lat[:, 1] = 0; lat /= np.linalg.norm(lat, axis=1)[:, None]
+            m = 1 if a == 'L' else -1; Df = D(S + 'Foot') @ (Q.align_vectors([[0, 0, 1]], [[0, 0, 1]])[0]).as_matrix(); f = Df @ V(0, 0, 1); yaw = np.arctan2(f[:, 0], f[:, 2]); l = Df @ V(1, 0, 0); ax = np.arctan2(-l[:, 2], l[:, 0]); st = np.clip((np.abs(f[:, 1]) - .6) / .25, 0, 1); st = st * st * (3 - 2 * st); dy = (yaw - ax + np.pi) % (2 * np.pi) - np.pi; yaw = np.unwrap(ax + (1 - st) * dy * (np.abs(dy) < np.pi / 2)); pitch = np.unwrap(np.arctan2(-f[:, 1], f[:, 0] * np.sin(yaw) + f[:, 2] * np.cos(yaw)))  # a foot that points straight up or down has no yaw of its own: take it from the foot's side axis (also when the sole looks up), else it flips by 180 deg
+            ball = W(S + 'ToeBase'); lat = rot['Hips'].as_matrix() @ V(1, 0, 0); lat[:, 1] = 0; lat /= np.linalg.norm(lat, axis=1)[:, None]
             ball = ball + lat * m * (J['LegL'][0] - np.linalg.norm(P0[j('LeftUpLeg')] - P0[j('RightUpLeg')]) / 2 * k) * wide; y = np.maximum(0, ball[:, 1] - floor); heel = W(S + 'Foot')[:, 1] - floor - ankle0; lift = np.maximum(0, np.minimum(y, np.maximum(heel, 0) + .0))
-            feet[a] = dict(p=np.stack([ball[:, 0] - np.sin(yaw) * s.toe, lift, ball[:, 2] - np.cos(yaw) * s.toe], 1), yaw=yaw, pitch=pitch)
+            tl = np.where(pitch < 0, (s.toe + .9) * np.cos(pitch) - .9, s.toe); feet[a] = dict(p=np.stack([ball[:, 0] - np.sin(yaw) * tl, lift, ball[:, 2] - np.cos(yaw) * tl], 1), yaw=yaw, pitch=pitch)
             ch = D('Spine1'); A = c.p(S + 'Arm') @ g.T; L = np.linalg.norm(P0[j(S + 'ForeArm')] - P0[j(S + 'Arm')]) + np.linalg.norm(P0[j(S + 'Hand')] - P0[j(S + 'ForeArm')]); hands[a] = np.einsum('nji,nj->ni', ch, c.p(S + 'Hand') @ g.T - A) / L
         fps = c.fps
 

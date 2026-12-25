@@ -1,17 +1,22 @@
 """Is every single frame of a movement possible for a real body? Measures against real people (natur.json) and joint limits.
-python3 koerper_check.py bones.json joints.json [--weapon BoneName] [--poses] [-v]     --poses = single pictures, no movement between them
+python3 koerper_check.py bones.json joints.json [--weapon BoneName] [--poses] [--cuts 11.4,16.6] [--rise] [-v]     --poses = single pictures, no movement between them; --cuts = the figure is set to a new place at these times (film cuts); --rise = he may come out of / sink into the floor (whole foot deeper than 1 stud is not counted)
 bones.json: list of {t, J: {bone: 4x4 world matrix, column order, turn away from the T-pose}, gap, two}; joints.json: rest place of each joint. +X = left of the figure, +Z = front.
 Faults: ELBOW (not where a real elbow would be), ELBOW HIGH, SHOULDER OUT, STRETCHED, TWIST, NECK, KNEE BACK, BALANCE, FOOT SLIDES, FOOT IN FLOOR, NOT HOLDING, WRIST, WEAPON IN BODY, WEAPON IN FLOOR, POP (a jump between two frames)."""
 import sys, os, json, numpy as np
 H = os.path.dirname(os.path.abspath(__file__)); A = sys.argv; F = json.load(open(A[1])); J = {k: np.array(v, float) for k, v in json.load(open(A[2])).items() if k != '_yaw'}; W = A[A.index('--weapon') + 1] if '--weapon' in A else None
 T = np.array([f['t'] for f in F]); ST = '--poses' in A; dt = np.median(np.diff(T)) if len(T) > 1 else 1; M = {k: np.array([f['J'][k] for f in F]).reshape(-1, 4, 4).transpose(0, 2, 1) for k in F[0]['J']}; P = {k: m[:, :3, 3] for k, m in M.items()}; R = {k: m[:, :3, :3] for k, m in M.items()}
+OK = np.ones(len(T), bool)
+if '--cuts' in A:
+    for c in A[A.index('--cuts') + 1].split(','): OK &= abs(T - float(c)) > 2.6 * dt
 from waffe import elbow, NAT as N; out = {}; info = {}
+DRY = np.ones(len(T), bool)
+if '--rise' in A: d = np.minimum(P['FootL'][:, 1] - J['FootL'][1], P['FootR'][:, 1] - J['FootR'][1]) < -1; DRY = ~np.convolve(d, np.ones(7), 'same').astype(bool)
 nrm = lambda v: v / (np.linalg.norm(v, axis=-1, keepdims=True) + 1e-9); ang = lambda a, b: np.degrees(np.arccos(np.clip((nrm(a) * nrm(b)).sum(-1), -1, 1)))
 def yaw(r): f = r[:, :, 2]; return np.degrees(np.arctan2(f[:, 0], f[:, 2]))
 def dyaw(a, b): return (yaw(a) - yaw(b) + 180) % 360 - 180
 def loc(r, v): return np.einsum('nji,nj->ni', r, v)
 def bad(name, v, lim, unit=''):
-    info[name] = (np.nanmin(v), np.nanmax(v), unit, lim); w = v > lim
+    k = OK & DRY if name.startswith('FOOT') else OK; info[name] = (np.nanmin(v[k]), np.nanmax(v[k]), unit, lim); w = (v > lim) & k
     if w.any(): out[name] = [(T[i], v[i]) for i in np.where(w)[0]]
 for s, m in (('L', 1), ('R', -1)):
     a, e, h = P['Arm' + s], P['Elb' + s], P['Hand' + s]; L = np.linalg.norm(J['Elb' + s] - J['Arm' + s]) + np.linalg.norm(J['Hand' + s] - J['Elb' + s]); q = loc(R['Chest'], h - a) / L * [m, 1, 1]; E = loc(R['Chest'], e - a) / L * [m, 1, 1]; d2 = ((q[:, None] - N[None, :, :3]) ** 2).sum(2); near = np.sqrt(d2.min(1)); w = np.exp(-d2 / .02) + 1e-9; e0 = elbow(q)[0]; sp = (w * N[None, :, 9]).sum(1) / w.sum(1); u = nrm(q); perp = lambda v: v - (v * u).sum(1)[:, None] * u
