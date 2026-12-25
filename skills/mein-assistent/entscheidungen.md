@@ -5,6 +5,12 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-25 – Alle acht Boss-Filme fertig (Nacht-Auftrag)**
+- Auftrag: „bei jeden Boss den film zu machen und mir dan schicken“ und „tuh alles was in deiner macht steht dafür“. Gebaut mit neuem Modell, echten Aufnahmen und eigenem Ton, je 60 bis 66 Sekunden, einzeln geschickt: Drencher, Wreckwalker, Rime Warden, Glacier Brute, Voltara, Gulpmaw, Monsoon Queen, Captain Gumball.
+- Lehren aus allen acht: `vfx-meister/references/boss-film.md`, Werkzeuge `roblox/vfx-kit/tools/film/boss/`.
+- Danach (gleiche Erlaubnis, „irgendwie im roblox Code alles … Grafik und Qualität … Bewegungen und Attacken, zu behalten“): Roblox-Probe mit einem Boss, The Drencher, nur als eigene Dateien im Entwurfs-Ordner. Nichts am laufenden Spiel, nichts hochgeladen.
+- Offen: ja (Antwort auf die Filme steht aus).
+
 **2026-12-25 – Sechs Bosse komplett neu, Nacht-Erlaubnis**
 - Nutzer zum Bewegungsfilm des Wardens und zu den Drencher-Bildern: „Ja es passt … mach alle anderen bösse komplett neu … schick mir wie immer erst die bilder … immer wieder die skilms verbessern tust wen du fehler findest“. Zum Gesicht des Glacier Brute: „muss gesicht nicht bleiben also kannst du das auch gerne ändern“ (hebt die alte Sperre auf).
 - Vor dem Schlafen: „hast du bei alles mein Erlaubnis … tuh alles was in deiner macht steht dafür“. Gilt fürs Weiterbauen ohne Zwischenfragen (Bilder, dann Filme, später Roblox-Code als eigene Dateien). Gilt nicht für Geld, Uploads, Veröffentlichen oder das laufende Spiel.
