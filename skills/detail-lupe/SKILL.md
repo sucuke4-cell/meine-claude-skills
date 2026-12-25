@@ -42,7 +42,7 @@ const PARTS = [['right hand', /^(HandR|FR|TR)/, ['front', 'side', 'inner', 'back
 const L = lupe(F, figure, PARTS, () => yaw);   // F = { THREE, V3, R, cam, look }
 L.show(i);                 // puts the camera on tile i; L.tiles.length = number of tiles
 L.visible(scene);          // per part: pixels, share that is not covered, share outside the frame
-L.dump({ visible, bend, grip, holds: [['R', 'Glaive']], mayHide: ['loot'], mayCut: [], mayFloat: ['Brolly'] });
+L.dump({ visible, bend, grip, holds: [['R', 'Glaive']], mayHide: ['loot'], mayCut: [], mayFloat: ['Brolly'], mustShow: { face: .4, beard: .35 } });
 ```
 `bend` = wrist angle in degrees, `grip` = how far the hand missed its target, `holds` = which hand must touch which bone. Working examples in the private vault: `bosse_v3/film/warden_bild.js` and `drencher_bild.js` (`BOSS=lupe`, `BOSS=fx`, `DUMP=file`).
 
@@ -52,6 +52,7 @@ Speed: render the sheets in two halves at the same time, small scale (.6) for th
 
 ## What to look for, part by part
 - **Silhouette:** in every hero picture count: two arms, two legs, head, weapon. Can a stranger point at each in one second? Dark arm in front of dark body or behind a bright weapon = not there.
+- **Shoulder armour and face:** in a strike the shoulder comes forward and its armour slides over eyes or beard. Take the shoulder back, tilt the armour, move the camera in front of the face (`mustShow`).
 - **Hands:** three joints per finger, thumb closes, fist sits on the handle, wrist straight, one piece from sleeve to knuckles. No tassel, ornament or strap in front of the hand.
 - **Beard, hair, fur:** strands start in a mass, bend, get thinner and end in different lengths; layers; one flow direction. Never a row of straight sticks, never alternating colours like a fence. It must not cover another main feature (clock, eyes, emblem).
 - **Face:** eyes readable from the hero camera, mouth, no plate cutting through another.

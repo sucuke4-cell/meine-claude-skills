@@ -42,6 +42,6 @@ for k, v in (H.get('bend') or {}).items(): v > (25 if any(k == q[0] for q in H.g
 for k, v in (H.get('grip') or {}).items(): v > .35 and bad.append(f'HAND {k} is {v:.2f} away from what it holds')
 for k, v in (H.get('visible') or {}).items():
     if not v['pixels'] and v['outside'] < 1: bad.append(f'EMPTY {k}: not a single pixel')
-    elif v['seen'] < .25 and k not in H.get('mayHide', []): bad.append(f'HIDDEN {k}: only {v["seen"] * 100:.0f}% can be seen')
+    elif v['seen'] < (H.get('mustShow') or {}).get(k, .25) and k not in H.get('mayHide', []): bad.append(f'HIDDEN {k}: only {v["seen"] * 100:.0f}% can be seen')
     if v['outside'] > .004 and k not in H.get('mayCut', []): bad.append(f'CUT {k}: {v["outside"] * 100:.0f}% outside the picture')
 print(f'{len(T)} triangles, {len(names)} parts, {N} pieces'); print('\n'.join('✗ ' + x for x in bad) if bad else '✓ nothing found'); sys.exit(bool(bad))
