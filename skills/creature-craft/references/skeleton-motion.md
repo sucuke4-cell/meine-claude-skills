@@ -32,3 +32,6 @@ They were right. More poses or more effects do not help a body that cannot bend.
 
 ## 5. Check
 Make strips of 6 pictures per strike, 0.06-0.1 s apart. Each picture must differ in hips AND chest AND hand. If only the arm changes, it is stiff.
+
+## 6. Two-legged bosses: use real recordings
+Do not write poses for humanoid bosses by hand. Skill `real-motion`: recordings of people, feet pinned, weapon path solved, every frame checked. The elbow comes from the place of the hand (`natur.json`), the shoulder blade helps at most 24 degrees. For four-legged ones the rules above stay.

@@ -1,3 +1,8 @@
+# AKTUELL (2026-12-25, nachts): Echte Bewegungen (Skill real-motion)
+- Neuer Skill `real-motion`: Aufnahmen laden (`laden.sh`), auf den Boss übertragen (`retarget.py`), Waffenweg berechnen (`waffe.py`), jedes Bild prüfen (`koerper_check.py`).
+- Vault `Games/RainCatcher/design/bosse_v3/film/`: `echt/warden_moves.py` (Bewegung), `echt/bewegung.js` (spielt sie ab), `echt/spieler.js` (Spieler), `warden_szene.js` (Arena, Effekte, Kameras; `BOSS=bild` = Standbilder), `echt/ton_warden.py` (Ton). `mensch.js` hat jetzt natürliche Ellbogen (`natur`), Drencher und Warden nutzen sie. Knochen ohne Bild: `BONES=datei node render.mjs …`.
+- Warden-Bewegungsfilm (15 s) verschickt, Antwort steht aus. Danach: die acht Boss-Filme auf diese Art, einer nach dem anderen.
+
 # AKTUELL (2026-12-25, abends): Skill detail-lupe, Rime Warden umgebaut
 - Neuer Skill `detail-lupe` (Lupe für jedes Teil, `teile_check.py` misst fehlende Arme, leere Griffe, schwebende Teile). Vor jedem Verschicken benutzen.
 - Rime Warden: `warden_neu/warden.py` nutzt jetzt `bau/kit.py` (neu: `lock`, `braid`, `fur`, `hand`), Film `film/warden.js` nutzt `film/mensch.js`. Griffe immer mit `now(pose)` rechnen, wenn Ort und Drehung feststehen. Bilder: `BOSS=arena|studio|lupe|fx node render.mjs warden_bild.js out.jpg 0,1,2`. Bilder verschickt, Antwort steht aus. **Nicht im Spiel, nicht in Studio getestet.**

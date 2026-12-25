@@ -5,6 +5,12 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-25 – Rime Warden: Arm im Schlagbild unmöglich; alle Bewegungen sollen echt sein**
+- Nutzer: „Sieht immer noch viel zu komisch aus … ICH WILL DAS ALLE BEWEGUNGEN REALITÄT HAT UND DAS DIE BEWEGUNGEN SINN ERGEBEN DEN ICH WILL ALLES FLÜSSIG, verbesser alle deine skilms … auch wen es viele Versuche braucht“.
+- Grund: Die Pose war von Hand für die Kamera verbogen (Ellbogen auf Kopfhöhe, Schulter aus dem Körper).
+- Folge: neuer Skill `real-motion`. Bewegungen kommen ab jetzt aus echten Aufnahmen, jedes Bild wird gemessen. Nie mehr einen Körper für die Kamera verbiegen. Jede Attacke braucht einen Sinn (wen trifft sie, wie hoch, wie weicht man aus).
+- Offen: ja (Antwort auf den Bewegungsfilm steht aus).
+
 **2026-12-25 – Rime Warden: fehlender Arm, komischer Bart; Skill für Details gewünscht**
 - Nutzer: „Der hat kein arm und sein bart oder was das ist sieht da einfach nur komisch aus … mehrmals gesagt dad du auf details und Kleinigkeiten achten sollst … mach wirklich ein skill wo du auch jeden Partikel achtest“.
 - Folge: Regel ab jetzt: vor jedem Verschicken `detail-lupe` (jedes Teil einzeln, jede Effekt-Schicht einzeln, Messung, reparieren bis nichts mehr übrig ist). Warden umgebaut (Arm, Hände, Bart mit Zöpfen, Dächer, Uhr, Effekte).

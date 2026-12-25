@@ -51,3 +51,4 @@ Stills: hero beside the boss, never in front; what the player does must be reada
 - Glove = one piece from flared rim to knuckles. No skin strip in the gap, no flat plate on a round back of the hand (bend the plate with the same formula).
 - Handle thickness and finger length must match: a thin stick in a giant hand leaves empty loops. Thicken the handle and shorten the fingers.
 - **Before sending any boss picture: skill `detail-lupe`** (every part and every effect layer alone, `teile_check.py` in every pose). Work out grips with the final position and turn of the body, otherwise the hand grabs into the air.
+- **Movement and poses of bosses: skill `real-motion`.** Still pictures are moments out of a checked movement, not separate poses. Trail, dust, cracks and sound use the same numbers as the movement (true way of the blade tip, contact times of the feet). Armour on the shoulder must not fold up with the shoulder blade, it hides the face.

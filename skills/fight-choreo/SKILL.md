@@ -89,3 +89,4 @@ Lessons:
   (`clamp((dist−1)×0.16, 0.35, 1.8)`); turn off the place's default Bloom/SunRays/DoF and `Sky.CelestialBodiesShown` (second white moon).
 - R6 contact distance ≈ 3.3–4.4 studs between torsos (arms 2 studs) — at 3.2 they overlapped; kicks need ≈ 2.5.
 - Rigid R6 legs: "kneel" with one leg forward + one back reads as splits → defeated pose = slumped sitting (both legs forward 1.15–1.35 rad, head down).
+- **Bosses with weapons:** take the strike from a real recording (skill `real-motion`, table of clips), let the solver find the weapon path, measure how far the blade passes from the player and set jump or roll to that moment. Write one line per attack: who is hit, how high, how he escapes.

@@ -12,7 +12,7 @@ Made on 2026-12-25 after the user circled an arm and a beard: "Ich hab dir mehrm
 ## Order of work
 1. **Pick the skills first** (table below) and read them before building, not after the complaint.
 2. **Build.** Every part gets its own design idea and shape. A part made from copies of one simple shape in a row (sticks, balls, plates) is a placeholder, not a part.
-3. **Measure** (`tools/teile_check.py`) in every hero pose, with the final position, turn and camera.
+3. **Is the body possible?** `real-motion/tools/koerper_check.py` for every pose (`--poses`) and every frame of a movement. Only then visibility. **Visible is not the same as right: never bend a pose for the camera, move the camera.** Also measure (`tools/teile_check.py`) in every hero pose, with the final position, turn and camera.
 4. **Magnifier** (`tools/lupe.js`): every part alone from 2 to 4 sides, open the sheet, write one line per part: what is wrong, or "ok".
 5. **Effects alone:** switch on one layer at a time, once far, once near.
 6. **Whole picture at full size** with the questions at the end of this file.
@@ -28,7 +28,7 @@ Made on 2026-12-25 after the user circled an arm and a beard: "Ich hab dir mehrm
 | Hair, fur, cloth, soles, small life | `fine-details`; in the vault `bosse_v3/bau/kit.py`: `lock`, `braid`, `fur`, `hand`, `sheet` |
 | Materials, light | `threejs-materials`, `threejs-lighting`, `world-realism` |
 | Effects, particles, attacks | `vfx-meister`, `roblox-vfx`, `roblox-vfx-flipbook` |
-| Movement | `motion-director`, `body-motion`, `fight-choreo` |
+| Movement | **`real-motion`** (first), `motion-director`, `body-motion`, `fight-choreo` |
 | Camera, cuts | `shot-guard`, `auto-frame`, `cuts-and-camera`, `cinematic-lens` |
 | Sound | `sfx-designer`, `sound-design` |
 | Flicker, broken surfaces | `glitch-guard` |
@@ -69,6 +69,7 @@ Speed: render the sheets in two halves at the same time, small scale (.6) for th
 Particles, trail, ring, shards, ground marks, smoke, light. For each: Is the shape readable? Soft edges and fading ends (no hard cut at the end of a trail)? Does it start where the attack starts (blade, hand, mouth)? Light core, body colour, dark contrast? Does it touch the ground with a mark, dust or snow? Different sizes and turns? Does it wash out the figure? Pieces that fly must be closed from all sides (no flat cut-off top). Symbols must be right (a clock has XII, numbers in the right order).
 
 ## Movement
+First `real-motion`: movement from real recordings, `koerper_check.py` clean on all frames. Ask per attack: who is hit, how high, how does he escape? Then:
 Look at every 3rd frame of each attack as a sheet, plus: feet do not slide, the hand stays on the weapon in **all** frames (dump at 5 or more moments per attack), body parts follow one after another, hair and cloth follow later, no pose stands completely still.
 
 ## Last look at full size

@@ -34,3 +34,6 @@ applyBlock(av, p); setBlockFace(av, faceFrame('smile', t, speaking(av), seed));
 
 ## Review step (before the full render)
 Render a 3–4 s test clip of the most complex shot at 30 fps (`RANGE=a-b`) and watch it at full speed; check: snaps? sliding feet? frozen characters? objects appearing from nothing? linear camera? Fix, then render the whole video. Example scene: `video-studio/episodes/_motiontest/scene.js`.
+
+## Humanoid bosses and fights
+Start with skill `real-motion` (real recordings + a check of every frame). This skill then adds easing, camera and rhythm. Never slow a whole clip down evenly: long load, fast strike, long stop.
