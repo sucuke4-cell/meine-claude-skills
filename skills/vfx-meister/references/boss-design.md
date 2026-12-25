@@ -50,3 +50,4 @@ Stills: hero beside the boss, never in front; what the player does must be reada
 - Wrist bend: measure it, keep it under about 20 degrees. In the solver, turn the fist around the handle until it points along the forearm, and let it lie up to 25 degrees across the handle (`auto` in the vault's `film/mensch.js`, `G.hold`). If it is still bent, the forearm runs parallel to the handle: move the hand forward, not the wrist.
 - Glove = one piece from flared rim to knuckles. No skin strip in the gap, no flat plate on a round back of the hand (bend the plate with the same formula).
 - Handle thickness and finger length must match: a thin stick in a giant hand leaves empty loops. Thicken the handle and shorten the fingers.
+- **Before sending any boss picture: skill `detail-lupe`** (every part and every effect layer alone, `teile_check.py` in every pose). Work out grips with the final position and turn of the body, otherwise the hand grabs into the air.

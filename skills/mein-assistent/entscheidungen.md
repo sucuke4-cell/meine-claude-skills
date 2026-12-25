@@ -5,6 +5,11 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-25 – Rime Warden: fehlender Arm, komischer Bart; Skill für Details gewünscht**
+- Nutzer: „Der hat kein arm und sein bart oder was das ist sieht da einfach nur komisch aus … mehrmals gesagt dad du auf details und Kleinigkeiten achten sollst … mach wirklich ein skill wo du auch jeden Partikel achtest“.
+- Folge: Regel ab jetzt: vor jedem Verschicken `detail-lupe` (jedes Teil einzeln, jede Effekt-Schicht einzeln, Messung, reparieren bis nichts mehr übrig ist). Warden umgebaut (Arm, Hände, Bart mit Zöpfen, Dächer, Uhr, Effekte).
+- Offen: ja (Antwort auf die neuen Bilder von Warden und Drencher steht aus).
+
 **2026-12-25 – Drencher: Handgelenk sah noch komisch aus**
 - Nutzer: „Sieht immer noch komisch an“ (Stelle zwischen Ärmel und Handschuh markiert, auf einem Zwischenbild).
 - Folge: Handschuh aus einem Guss, Faust dreht sich automatisch zum Unterarm, Knick höchstens etwa 15 Grad.

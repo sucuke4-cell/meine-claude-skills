@@ -1,3 +1,8 @@
+# AKTUELL (2026-12-25, abends): Skill detail-lupe, Rime Warden umgebaut
+- Neuer Skill `detail-lupe` (Lupe für jedes Teil, `teile_check.py` misst fehlende Arme, leere Griffe, schwebende Teile). Vor jedem Verschicken benutzen.
+- Rime Warden: `warden_neu/warden.py` nutzt jetzt `bau/kit.py` (neu: `lock`, `braid`, `fur`, `hand`), Film `film/warden.js` nutzt `film/mensch.js`. Griffe immer mit `now(pose)` rechnen, wenn Ort und Drehung feststehen. Bilder: `BOSS=arena|studio|lupe|fx node render.mjs warden_bild.js out.jpg 0,1,2`. Bilder verschickt, Antwort steht aus. **Nicht im Spiel, nicht in Studio getestet.**
+- Danach: Filme für alle acht Bosse, zuerst Drencher.
+
 # AKTUELL (2026-12-25, allerneuestes): Drencher neu, Rime Warden freigegeben
 - Neuer Drencher und Flutriese: Vault `Modelle/DrencherNeu/`, Bau `Games/RainCatcher/design/bosse_v3/drencher_neu/` mit Baukasten `bau/kit.py`, Film `film/mensch.js` (Gelenke für jeden Zweibeiner), `film/drencher.js`, Bilder `film/drencher_bild.js`. Bilder verschickt, Antwort steht aus. **Nicht im Spiel, nicht in Studio getestet, altes Modell unverändert.**
 - Danach: Filme für alle acht Bosse, zuerst Drencher, dann Wreckwalker und Rime Warden.
