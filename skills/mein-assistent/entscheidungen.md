@@ -5,6 +5,11 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-25 – Bosse in Rain Catcher: jeder einzigartig**
+- Nutzer: Alle Bosse kommen neu. Keine Fähigkeit doppelt, nicht gleich aufgebaut, bei halbem Leben Rage-Modus mit ganz anderen Attacken, Szene beim Betreten und beim Rage-Modus. Alles muss zum Wesen passen (Werwolf macht nichts mit Wasser). Qualität und Flüssigkeit vor Menge. Immer Bilder und Clips schicken.
+- Nutzer zu den 186 Spiel-Tönen: „Alle Töne passen“. Hochladen ist damit noch nicht erlaubt, vorher fragen.
+- Offen: ja (Vorschau verschickt, Antwort steht aus).
+
 - **2026-12-24, The Lamplighter und vier Sounds:** Nutzer: "Alles passt" (Film mit eigenem Ton, Dash, Landing, Water Wave, Level Up). Maßstab für neue Filme und SFX. Nur Übung, nicht für Rain Catcher.
 
 **2026-12-24 – Eigene SFX aus vielen veränderten Aufnahmen, als lernender Skill**

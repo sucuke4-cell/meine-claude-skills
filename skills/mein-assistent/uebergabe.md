@@ -1,3 +1,8 @@
+# AKTUELL (2026-12-25): alle neun Bosse neu, Vorschau
+- Entwurf im privaten Vault „Rain Catcher/27 Bosse neu“ (65 Attacken, Eingang, Rage). Moor Shadow als Film mit Ton (66 s), die anderen acht mit je drei Bildern. Antwort steht aus. **Nicht im Spiel, nicht in Studio getestet.**
+- Programm im Vault: `Games/RainCatcher/design/bosse_v3/film` (`moor.js` Film, `szenen.js` + `bilder.js` Bilder, `ton_moor.py` Ton, `render.mjs`). Nächster Schritt nach OK: Filme der anderen Bosse, dann ein Boss als Test im Spiel.
+- Die 186 Spiel-Töne sind freigegeben, aber noch nicht hochgeladen (vorher fragen).
+
 # AKTUELL (2026-12-24, neuestes): alle Spiel-SFX neu und Paper-Tide-Bilder
 - 186 neue Töne für Rain Catcher (9 Bosse mit jeder Attacke, Spieler, Menü, Welt; Regen bleibt) liegen im privaten Vault: `Games/RainCatcher/design/spiel_sfx_v2` (README mit Einbau, `GameSfx.luau`, 12 Ton-Blätter). Hörvideos geschickt, Antwort des Nutzers steht aus. **Nicht hochgeladen, nicht im Spiel, nicht in Studio getestet.** Hochladen nur nach seinem Ja.
 - Paper Tide: sechs Vorschau-Bilder (`roblox/vfx-kit/tools/film/paper_tide/stills.js`), Antwort steht aus. Film erst nach OK.
