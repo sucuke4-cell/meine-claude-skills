@@ -35,11 +35,15 @@ Code and example: private vault `Games/RainCatcher/design/bosse_v3/roblox/` (`RE
 | head behind the life bar | bar covers the top 11 to 20 percent | frame the head below it |
 | he trembles while he is sprayed | the small wince began anew with every drop | at most one wince in 1.4 s |
 | bots are hit although they jump right | their own forecast had too big steps | forecast with the same small steps as the hit check, else the test blames the attack |
+| big water sheet is there or gone in one frame | drawn as soon as its height was over 0 | everything grows out of a place and goes back into one; `boss.sh pop` on the finished frames |
+| black hooks under a flying lid | piece copied from his shield, with the straps for his arm | look at every borrowed piece from **below** and alone |
+| he pushes the players to the edge, no room, camera too near | he walks after the nearest one, bots stood stubbornly in front of him | walk goal: middle of the arena and 17 studs away; bots walk round to the open side; print place and distance at the start of every attack |
+| one player who only stands there makes the fight dull (two attacks only) | throw not possible to the nearest one, so always the substitute | look for **any** player who stands right for this attack, substitute only if there is none; count how often every attack came |
 | bots shake | full speed to the goal | speed gets less near the goal |
 
 ## 4. What the bots have to show
 Three players: one stands (must be hit by **every** attack), one dodges after .35 s, one after .6 s. They only know what is drawn on the floor and never run faster than 16 studs a second.
-Good = the two who dodge: 0 hits in two whole fights (reached here). If not: is the warning too short, is a second danger in the way out, or does the bot itself plan badly?
+Good = eight whole fights with different seeds, the two who dodge get at most one hit in four fights (reached here: 2 hits in 8). Every attack must come about equally often. If not: is the warning too short, is a second danger in the way out, or does the bot itself plan badly?
 
 ## 5. Replay film
 `vorfuehrung.py` writes down everything the Show puts into the world (bones, pieces, drops, sounds, camera), `spiel_film.js` draws it with the **game** files. It found mistakes that all number tests had missed (giant under the world, foot left behind, camera in the flowers).

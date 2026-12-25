@@ -7,6 +7,7 @@
 #   boss.sh probe <name> '<js>'                                              runs js inside build(), prints console.log (places, boxes, distances)
 #   boss.sh near <name> <from> <to>                                          what comes too close to the lens, whole film in seconds (near.js)
 #   boss.sh done <name> <out> <cols> <width> t t t                           finished frames of the big render as one sheet
+#   boss.sh pop <name> [cut,cut,..]                                         does something appear or vanish in one frame? (finished frames, sheet pop.jpg)
 #   boss.sh final <name> <out.mp4> [limit .75]                               frames + wav + titles.json, loudness
 H=$(cd "$(dirname "$0")" && pwd); : "${FILM:=$PWD}" "${WORK:=/tmp/film}"; mkdir -p "$WORK"; cd "$FILM" || exit 1; c=$1; n=$2; shift 2
 R() { node render.mjs "$@" 2>&1 | grep -v '^ready' | tail -12 | cut -c1-900; }
@@ -26,8 +27,9 @@ case $c in
  near) "$0" probe $n "$(sed "s/FROM/$1/;s/TO/$2/" "$H/near.js")";;
  done) o=$1; k=$2; w=$3; shift 3; d="$WORK/_f"; rm -rf "$d"; mkdir -p "$d"; i=0; for t in "$@"; do cp "$WORK/$n.mp4.f/$(python3 -c "print('%05d.jpg'%round($t*30))")" "$d/$(printf %03d $i).jpg"; i=$((i+1)); done
    ffmpeg -y -v error -framerate 1 -i "$d/%03d.jpg" -vf "scale=$w:-1,tile=${k}x$(((i+k-1)/k))" -frames:v 1 "$WORK/$o.jpg"; echo $o $i;;
+ pop) python3 "$H/pop.py" "$WORK/$n.mp4.f" 30 "$1" "$WORK/pop.jpg";;
  final) python3 "$H/titles.py" "$WORK/$n.mp4.f" "$WORK/$n.wav" "$WORK/_t.mp4" "$WORK/${n}_titles.json" || exit 1
    ffmpeg -y -v error -i "$WORK/_t.mp4" -i "$WORK/$n.wav" -map 0:v -map 1:a -c:v libx264 -crf 25 -preset medium -pix_fmt yuv420p -af "aresample=192000,alimiter=limit=${2:-0.75}:level=false:attack=2:release=60,aresample=48000" -c:a aac -b:a 224k -shortest -movflags +faststart "$1"
    ffmpeg -nostats -i "$1" -af ebur128=peak=true:framelog=quiet -f null - 2>&1 | grep -E 'I:|Peak:' | tail -2; ls -la "$1";;
- *) sed -n 2,11p "$0";;
+ *) sed -n 2,12p "$0";;
 esac

@@ -10,7 +10,7 @@ Films: Drencher, Wreckwalker, Rime Warden, Glacier Brute, Voltara, Gulpmaw, Mons
 3. **Takes** (`<boss>_moves.py`): one recording per beat, for non-human bodies a person who plays that animal. Take borders lie **exactly** on camera cuts.
 4. `boss.sh bones`: jumps only on camera cuts. `koerper_check.py` clean.
 5. Hands, tentacles, weapons, then cameras, then effects, then light. After every step sheets.
-6. **Whole film as 3 sheets** (`boss.sh all`, every .4 s) + 12 to 20 big frames + `boss.sh near`. Repair, repeat. Only then the big render.
+6. **Whole film as 3 sheets** (`boss.sh all`, every .4 s) + 12 to 20 big frames + `boss.sh near`. Repair, repeat. Only then the big render. After it `boss.sh pop`: finds water, props or light that appear or vanish in one frame.
 7. Sound from the same event times; contacts from the animation (`window.CONTACT`). Titles as JSON. Loudness about -16 LUFS, true peak under -1 dBFS.
 8. Look at finished frames at 9 moments, then send.
 

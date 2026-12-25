@@ -72,7 +72,7 @@ Particles, trail, ring, shards, ground marks, smoke, light. For each: Is the sha
 
 ## Movement
 First `real-motion`: movement from real recordings, `koerper_check.py` clean on all frames. Ask per attack: who is hit, how high, how does he escape? Then:
-Films: whole film as sheets with a picture every .4 s, plus `roblox/vfx-kit/tools/film/boss/boss.sh near` (finds everything that runs through the lens), plus big frames of every camera.
+Films: whole film as sheets with a picture every .4 s, plus `roblox/vfx-kit/tools/film/boss/boss.sh near` (finds everything that runs through the lens), plus `boss.sh pop` (something appears or vanishes in one frame), plus big frames of every camera.
 Look at every 3rd frame of each attack as a sheet, plus: feet do not slide, the hand stays on the weapon in **all** frames (dump at 5 or more moments per attack), body parts follow one after another, hair and cloth follow later, no pose stands completely still.
 
 ## Last look at full size
