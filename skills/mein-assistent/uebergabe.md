@@ -1,6 +1,6 @@
 # AKTUELL (2026-12-25, abends): Roblox-Proben der anderen Bosse, einer nach dem anderen
-- Der Nutzer hat die Drencher-Probe gut gefunden: "Ja passt dan mach die anderen genauso". Reihenfolge: Wreckwalker (fertig, Video geschickt), Rime Warden (fertig, Video geschickt), Glacier Brute (fertig, Video geschickt), Voltara (in Arbeit: Modell und Bewegungen fertig, Code folgt), Gulpmaw, Monsoon Queen, Captain Gumball. Der Werwolf gehört nicht dazu.
-- Alles liegt im Vault: `Games/RainCatcher/design/bosse_v3/roblox/<boss>/` (README dort, Abschnitt "Weitere Bosse"). Lehren: `skills/vfx-meister/references/boss-roblox.md` Abschnitt 7.
+- Der Nutzer hat die Drencher-Probe gut gefunden: "Ja passt dan mach die anderen genauso". Reihenfolge: Wreckwalker (fertig, Video geschickt), Rime Warden (fertig, Video geschickt), Glacier Brute (fertig, Video geschickt), Voltara (fertig, Video geschickt), Gulpmaw (in Arbeit: Farben, Knochen und Bewegungen fertig, Kampf-Code folgt), Monsoon Queen, Captain Gumball. Der Werwolf gehört nicht dazu.
+- Alles liegt im Vault: `Games/RainCatcher/design/bosse_v3/roblox/<boss>/` (README dort, Abschnitt "Weitere Bosse"). Lehren: `skills/vfx-meister/references/boss-roblox.md` Abschnitt 7 bis 9.
 - Regeln bleiben: nichts am laufenden Spiel, nichts hochladen, kein Geld. **Nicht in Studio getestet.**
 
 # AKTUELL (2026-12-25, morgens): alle acht Boss-Filme fertig, Roblox-Probe Drencher fertig (nur am Rechner)

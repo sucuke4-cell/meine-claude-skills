@@ -87,3 +87,19 @@ Order that saved time: World and Fight first with test players (seconds per try)
 | the network test says "phone is late" | news on the way counted as an error | allow news that are younger than .45 s |
 | machine starts again in the middle of a long film | nothing | keep the frames, delete the newest three, go on (`KEEP=1`) |
 | packing a finished film takes minutes | film is packed twice (once by the renderer, once with sound) | pack the frames **once**, together with the sound |
+
+## 9. Lessons from boss 5 (Voltara, a body of 78 studs that crawls)
+- **A very long body is a way, not a pose.** Server and phones share one module (`<Boss>Body`): a list of places, "how far is she on it" as a sum of time, and for every bone a place on that way (`rig.lead(self, bone)`). The clips only move the neck, the arms and the jaw. Bends have a smallest radius, so she never folds.
+- **Players change the attack with their water:** the server sees it, sends one small event with the time, and server and phones change *their copy of the job in the same way* (`World.short(job, t)`). Never send the new job.
+
+| Seen | Reason | Test or repair |
+|---|---|---|
+| warning signs hardly visible, white | the picture of the piece was grey and only tinted | signs and warnings carry their real, strong colour in the picture itself |
+| glowing parts look dull in the preview | the material did not arrive (name of an Enum) | check once in the picture that every Neon part glows |
+| see-through body has black spots | a shadow value above 1 became "not a number" in the colour sum | clamp every baked value to 0..1 before colours are made of it |
+| hips stop at one height | places are packed in 16 bits, he went higher | the packer gets a `span`, a test compares the highest point |
+| a mirrored line disappears | negative size of a part | turn it instead, sizes are always positive |
+| the camera of a cut scene stands behind the fence | he turned round before the scene, the scene is seen from his front | search the whole circle for a free place, keep inside `out` |
+| film shows an attack that was cut off by an event with the old movement | the list of movements was compared by number | compare the movement itself, a list can change |
+| `t >= 3.4` misses by nothing | seconds are sums of small steps | own times always with `t >= x - 1e-4` |
+| the film file is twice as big as the others | much rain and lightning | `-crf 28 -maxrate 6500k`; the picture stays clear |
