@@ -36,6 +36,9 @@ Code and example: private vault `Games/RainCatcher/design/bosse_v3/roblox/` (`RE
 | he trembles while he is sprayed | the small wince began anew with every drop | at most one wince in 1.4 s |
 | bots are hit although they jump right | their own forecast had too big steps | forecast with the same small steps as the hit check, else the test blames the attack |
 | big water sheet is there or gone in one frame | drawn as soon as its height was over 0 | everything grows out of a place and goes back into one; `boss.sh pop` on the finished frames |
+| body flashes up for one frame when one model is swapped for the other | a time test (`t < rise - 0.02`) and the clip change did not fall into the same frame | ask the thing itself (which clip is on?), never two clocks for one moment |
+| weapon hangs in the air when its owner sinks, then jumps to the new body | the swap handled the body only | everything he holds goes down with him and comes up with him; open the floor and make a splash at the place where it breaks through |
+| new splash is cut off just before the next hit | the mix goes quiet before every big hit | no quiet moment before a hit that has a lead-in; look at the wave picture of every place you changed |
 | black hooks under a flying lid | piece copied from his shield, with the straps for his arm | look at every borrowed piece from **below** and alone |
 | he pushes the players to the edge, no room, camera too near | he walks after the nearest one, bots stood stubbornly in front of him | walk goal: middle of the arena and 17 studs away; bots walk round to the open side; print place and distance at the start of every attack |
 | one player who only stands there makes the fight dull (two attacks only) | throw not possible to the nearest one, so always the substitute | look for **any** player who stands right for this attack, substitute only if there is none; count how often every attack came |

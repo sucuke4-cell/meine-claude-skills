@@ -5,6 +5,13 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-25 – Roblox-Probe mit The Drencher am Rechner fertig (Nacht-Auftrag)**
+- Auftrag: „wen es du es irgendwie im roblox Code alles dan noch schreiben musst später … versuch da auxh alles am Grafik und Qualität und genau das gleiche zählt sich für Bewegungen und Attacken, zu behalten“.
+- Entschieden (von Claude, unter der Nacht-Erlaubnis): erst EIN Boss als Muster, nur eigene Dateien im Entwurfs-Ordner. Leichtes Modell (32.750 Dreiecke), echte Bewegungen als Luau, Server entscheidet und jedes Handy zeichnet selbst.
+- Warum: So sieht der Nutzer erst an einem Boss, ob es ihm gefällt, bevor die anderen sieben dran sind. Das Spiel gehört gerade der anderen Sitzung.
+- Folge: Vorschau-Video aus dem echten Spiel-Code verschickt. Die Lehren stehen in `vfx-meister/references/boss-roblox.md`. **Nicht in Studio getestet, nichts hochgeladen.**
+- Offen: ja (Antwort steht aus, danach Studio-Test oder nächster Boss).
+
 **2026-12-25 – Alle acht Boss-Filme fertig (Nacht-Auftrag)**
 - Auftrag: „bei jeden Boss den film zu machen und mir dan schicken“ und „tuh alles was in deiner macht steht dafür“. Gebaut mit neuem Modell, echten Aufnahmen und eigenem Ton, je 60 bis 66 Sekunden, einzeln geschickt: Drencher, Wreckwalker, Rime Warden, Glacier Brute, Voltara, Gulpmaw, Monsoon Queen, Captain Gumball.
 - Lehren aus allen acht: `vfx-meister/references/boss-film.md`, Werkzeuge `roblox/vfx-kit/tools/film/boss/`.
