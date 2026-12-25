@@ -77,9 +77,11 @@ window.frame = t => {
   draw(t); const S = F.scene; R.setClearColor(0, 1);
   if (F.mirrorY !== null) { // mirror picture for the floor / water
     const y = F.mirrorY, M = new THREE.Matrix4().set(1, 0, 0, 0, 0, -1, 0, 2 * y, 0, 0, 1, 0, 0, 0, 0, 1); mcam.projectionMatrix.copy(cam.projectionMatrix); mcam.projectionMatrixInverse.copy(cam.projectionMatrixInverse);
+    // F.mirrorRes = 2: full size and smooth edges, for a shot in which the reflection is the picture (otherwise half size)
+    const mr = F.mirrorRes === 2 ? 2 : 1, mw = mr === 2 ? W : W >> 1; if (refl.width !== mw) { refl.samples = mr === 2 ? 4 : 0; refl.dispose(); refl.setSize(mw, mr === 2 ? H : H >> 1); }
     // reflect the camera and flip its own y so that the winding stays right; the shader flips it back
-    mcam.matrixWorld.multiplyMatrices(M, cam.matrixWorld).multiply(new THREE.Matrix4().makeScale(1, -1, 1)); mcam.matrixWorldInverse.copy(mcam.matrixWorld).invert(); mcam.matrixWorldAutoUpdate = false; front.uClip.value = y + .01; (F.mirrorHide || []).forEach(o => { o._v = o.visible; o.visible = false; });
-    R.setRenderTarget(refl); R.clear(); R.render(S, mcam); (F.mirrorHide || []).forEach(o => o.visible = o._v); front.uClip.value = -1e4; }
+    mcam.matrixWorld.multiplyMatrices(M, cam.matrixWorld).multiply(new THREE.Matrix4().makeScale(1, -1, 1)); mcam.matrixWorldInverse.copy(mcam.matrixWorld).invert(); mcam.matrixWorldAutoUpdate = false; front.uClip.value = y + .01; (F.mirrorHide || []).forEach(o => { o._v = o.visible; o.visible = false; }); (F.mirrorOnly || []).forEach(o => o.visible = true); // mirrorOnly: a ghost that only its reflection shows
+    R.setRenderTarget(refl); R.clear(); R.render(S, mcam); (F.mirrorHide || []).forEach(o => o.visible = o._v); (F.mirrorOnly || []).forEach(o => o.visible = false); front.uClip.value = -1e4; }
   R.setRenderTarget(main); R.clear(); R.render(S, cam);
   let src = main.texture, sw = W, sh = H; pyr.forEach((p, i) => { down.uniforms.a.value = src; down.uniforms.p.value.set(1 / sw, 1 / sh); down.uniforms.th.value = i ? 0 : F.bloomTh; run(down, p); src = p.texture; sw = p.width; sh = p.height; });
   let hi = pyr[6]; for (let i = 5; i >= 0; i--) { up.uniforms.a.value = hi.texture; up.uniforms.b.value = pyr[i].texture; up.uniforms.p.value.set(1 / hi.width, 1 / hi.height); run(up, pyu[i]); hi = pyu[i]; }

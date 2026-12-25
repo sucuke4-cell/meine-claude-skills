@@ -60,5 +60,12 @@ Pass `natur` (the table) to the arm solver and leave `pole` out. Example: privat
 - Snakes, tentacles, tongues: check the curve itself (tightest bend, roll of the belly, distance to itself). A soft arm that is too long for its target gets shorter, never a kink.
 - Attack pose that fails BALANCE: take away lean first, then put the hip over the middle of the feet. Do not move the feet to where they look good.
 
+## Whole films with many recordings (eight bosses)
+- One take per beat, borders exactly on camera cuts; inside a take `mix` with the feet one after the other. Then `roblox/vfx-kit/tools/film/boss/boss.sh bones <film> <out> "<cuts>" 0-15 15-30 …`: it lists every jump that is not a cut.
+- Animals: take a person who **plays** that animal (CMU subjects 54, 55 and neighbours: bear, gorilla, frog, cobra, dragon). Dance bosses: arabesque, curtsey, waltz turns, Indian dance. Clown and showman: cartoon walk, stirring dough (= crank), conducting (= moving cups), baseball (= frying pan), belly laugh. Falling on the back: a gymnast sits down and rolls.
+- Tentacles: the hand of the recording gives the wish place, a spring (w 8 to 15, damping .4 to .6) follows it, the wrap side is chosen once per grip and stays (`wahl`), grip place reached by gliding .3 to .5 s before the grab.
+- Crouching clips flip the yaw and pitch of the feet between two frames: take the smaller turn, smooth over 5 frames, then plant.
+- Neck nearly upright and head turned by angles flips the chest: turn with quaternions, not with a yaw/pitch pair.
+
 ## Credit (keep it with every copy)
 The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217. (CMU: free for research and commercial projects.) BVH conversion mirror: github.com/una-dinosauria/cmu-mocap.

@@ -78,6 +78,7 @@ node $T/cine/render.mjs scene.js tex sheet.jpg .5,1,2,3 640 360    # then: film.
 
 ## 5. FILM: a whole cinematic sequence, own idea
 Read `references/kino-sequenz.md` completely: own idea first, then the curve, shots, Roblox blocks, sound, five looks. Example: `roblox/vfx-kit/src/Effects/LastMinute.luau`. For a film that shall look as rich as a reference video read `references/film-qualitaet.md` too: renderer `roblox/vfx-kit/tools/film`, example `star_eye`, quality check at the end. The user wants quality and details, not many effects.
+**Film of a boss or monster** (skeleton, attacks, rage scene, 45 to 70 s): read `references/boss-film.md` first (order, camera, light, effects, sound, all mistakes of eight films) and check with `roblox/vfx-kit/tools/film/boss/boss.sh`.
 The user only says "mach sowas in der Art": do not ask for details, invent it (own thing, own rule, own sign, own 2 colours), say the idea in one sentence, show a sheet of 9 pictures, then the film.
 A new film gets a NEW picture world. Do not reuse clock, gears and brass.
 
