@@ -54,3 +54,24 @@ Tell the user what it is: "drawn from the real game code, not recorded in Roblox
 
 ## 6. Still to be seen in Studio (list it for the user)
 Import of bones and weights, `Model:ScaleTo` with bones, see-through water pieces, speed on a real phone.
+
+## 7. Lessons from boss 2 and 3 (one recipe for every boss)
+What stays the same for every boss: fight base, show base, clip player, host, view, tests, film, sound mixer. New per boss: World (pure sums), Fight (which attack, who is hit), Show (picture), loose pieces, cameras.
+
+| Seen | Reason | Test or repair |
+|---|---|---|
+| fine parts (nails, chain links, hair) have holes or black spots after baking | hundreds of tiny islands in the picture | join fine pieces first, then bake; keep the corners of the mesh **with** the picture (npz), never unwrap again |
+| bake ends with "Killed" | 15 GB of memory, three bakes at the same time | at most two; write the GLB (about 200 s) in the background |
+| a mesh has more than 20,000 triangles | fur and ropes | thin out per bone and material, look at it from the distance of the player |
+| something big stands before the lens (lantern, mirror, post) | cameras do not know the pieces | pieces fade out near the camera (gone at 7 to 9 studs, whole at 11 to 13); write down where posts stand **before** placing cut-scene cameras; film from the middle of the arena outwards |
+| a thing hangs in the air after the boss has burst | one function hid the mesh, another one showed it again in every frame | only one place decides if a mesh is seen; look at the last five seconds densely (4 pictures a second) |
+| boss turns on the spot when a clip with another direction begins | the clip ends turned or beside the root | after every attack take the root from the end of the clip, mix .3 to .5 s with steps |
+| cut scene begins in a normal attack | a number in the job had the name of a flag (`cut`, `turn`, `rage`) | reserved names stay reserved |
+| test players run into walls or do not find the safe place | they only know danger fields | the World gives them walls (`block`), a hint and a wish |
+| a wave is hit by its own reversal at once | it turned without a warning | every danger that changes its way is shown .9 s before |
+| all test fights look the same | the seed 1, 2, 3 .. gives almost the same first random number | multiply the seed with a big prime first; count how often every attack came |
+| run looks jerky | cycle finder took the two halves of one step | look for a cycle of 15 to 31 frames in the recording of the run, mix 5 frames |
+| painted highlight looks like a white lump | highlight on a small piece of glass | highlights small, or leave them to the light |
+| network test needs too long | 100 bones, 60 pictures a second | 30 pictures a second are enough for the test |
+
+Order that saved time: World and Fight first with test players (seconds per try), then pieces and Show, then single pictures of every attack, then the whole film once.
