@@ -5,6 +5,11 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-25 – Drencher: Hand am Schirm war komisch**
+- Nutzer: „Die hand ist komisch bein halten des Regenschirms also änder das bitte“.
+- Folge: Hände mit drei Fingergelenken und Daumen neu gebaut, Handgelenk gerade, Stulpe kürzer. Hände am Griff ab jetzt immer aus der Nähe prüfen, bevor Bilder rausgehen.
+- Offen: ja (Antwort steht aus).
+
 **2026-12-25 – Rime Warden neu freigegeben, Drencher auch ganz neu**
 - Nutzer: „Ja es passt“, dann: The Drencher ebenfalls ändern, erst Bilder, auf Details, Grafik und Qualität achten.
 - Folge: Drencher als Regendieb (Glastank, Gullydeckel, Riesenschirm, Mund aus Abflussgitter), Rage = Riese aus Flutwasser.

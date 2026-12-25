@@ -37,3 +37,12 @@ Stills: hero beside the boss, never in front; what the player does must be reada
 - Melted skins (voxel remesh): build them with the arms stretched out. If a hand touches the body in the rest pose, it melts to it and tears later.
 - Rage form: keep one or two signs of the old body (hat, mouth) so it is clearly the same boss.
 - Check from front, 3/4, side, back and face before any arena picture; look for swapped lining, parts poking through shields, and cropped weapons.
+
+### Hands that hold something (user complaint 2026-12-25: fist looked like a lump)
+- Three joints per finger, two for the thumb. Two finger joints cannot close around a handle.
+- Fist angles that work: about 1.05 / 1.0 / 1.05 rad per joint; thumb goes across the palm, then lies along the fingers.
+- Keep the wrist nearly straight: bring the forearm forward so hand and forearm point the same way. A hanging arm with a horizontal fist breaks the wrist and the sleeve swallows the thumb.
+- Free grip length must be longer than the hand; no cloth or hem over the fingers.
+- Claws sit over the fingertip like a thimble (slightly wider). Same radius as the finger gives ragged flickering edges.
+- Always render the hand close from 4 sides before sending any picture.
+- Blender speed: read all vertex positions and normals first, then write colours in one go. Writing while reading made one build take over 2 minutes, now 2 seconds.
