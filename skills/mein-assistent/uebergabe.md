@@ -1,7 +1,7 @@
 # AKTUELL (2026-12-25, morgens): alle acht Boss-Filme fertig, Roblox-Probe Drencher begonnen
 - Filme: Vault `Games/RainCatcher/design/bosse_v3/film/<name>_film.js`, Bewegungen `echt/<name>_moves.py`, Ton `echt/ton_<name>.py`, Notiz „Rain Catcher/27 Bosse neu“. Videos nur im Chat, nicht im Repo. Antwort des Nutzers steht aus. **Nicht im Spiel, nicht in Studio getestet.**
 - So entsteht ein Boss-Film: `skills/vfx-meister/references/boss-film.md` und `roblox/vfx-kit/tools/film/boss/boss.sh`.
-- Roblox-Probe (nur eigene Dateien, das laufende Spiel bleibt unverändert): Vault `Games/RainCatcher/design/bosse_v3/roblox/`.
+- Roblox-Probe Drencher **fertig am Rechner** (nur eigene Dateien, das laufende Spiel bleibt unverändert): Vault `Games/RainCatcher/design/bosse_v3/roblox/README.md` (Teile, Einbau, Tests, was nur in Studio geht). Modelle `Modelle/DrencherNeu/{Drencher,Schirm,Riese,DrencherFx}.glb`. Lehren: `skills/vfx-meister/references/boss-roblox.md`. Vorschau-Video verschickt, Antwort steht aus. **Nichts hochgeladen, nicht in Studio getestet.** Nächster Boss: gleiche Werkzeuge, neu sind nur World, Fight, Show.
 
 # AKTUELL (2026-12-25, tiefe Nacht): alle Bosse neu gebaut, jetzt kommen die Filme
 - Neue Modelle im Vault: `Modelle/{WreckwalkerNeu,GlacierBruteNeu,VoltaraNeu,GulpmawNeu,MonsoonQueenNeu,CaptainGumballNeu}/`, Bau `Games/RainCatcher/design/bosse_v3/*_neu/` mit `bau/kit.py` (harte Teile) und `bau/ton.py` (Ton-Methode), Figuren `film/<name>.js`, Bilder `film/<name>_bild.js` (`BOSS=arena|studio|lupe|fx`). Je sechs Bilder verschickt, Antwort steht aus. **Nicht im Spiel, nicht in Studio getestet, alte Modelle unverändert.**

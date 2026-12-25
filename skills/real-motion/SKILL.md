@@ -34,6 +34,11 @@ Made on 2026-12-25. The user circled an arm: the elbow stood at head height, the
 | heavy person walks | `17_08`, `17_09` | 0–4 |
 | tired, dragging walk | `104_41` | all |
 | long pole held wide, sweeping | `13_23`, `80_61` | all |
+| stands and breathes (loop) | `140_06` | cut 6 to 7 s where start and end look alike |
+| squats, sets something down | `69_70` | all |
+| washes or wrings something with both hands | `02_10` | all |
+
+A walk as an endless loop (`17_09`): cut one full pair of steps, turn it straight, take the forward way out of the hips and give it back as speed, mix the last .3 s into the start.
 
 Load: `bash tools/laden.sh folder 124_07 79_01 …`. Raw recordings stay in the scratch folder, not in the repo.
 

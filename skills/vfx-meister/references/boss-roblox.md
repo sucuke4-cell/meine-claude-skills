@@ -1,0 +1,49 @@
+# From a boss film to a boss that can run in Roblox (first pilot: The Drencher, 2026-12-25)
+
+Code and example: private vault `Games/RainCatcher/design/bosse_v3/roblox/` (`README.md` there is for the user). General parts, use them for every boss: `spiel_modell.py` (light model, baking),
+`packen.py` (movements), `luau/ClipRig.luau`, `luau/BossHost.luau` (server), `luau/BossView.luau` (client), `laufen.py` (runs Luau with a small stand-in for Roblox), `vorfuehrung.py` + `spiel_film.js`
+(the real code as a film), `ton_spiel.py` (sound from the events). **Everything was checked on the computer only, never in Studio.** Say that to the user every time.
+
+## 1. Order
+1. **Light model** (`kit.SPIEL`): under 20,000 triangles per mesh, at most 4 bones per point, 7 meshes by material. 162,000 became 32,750. Shape stays, small things go into the pictures.
+2. **Bake** colour, normal, rough, glow from the film model. View: 4 sides, both sleeves from near, plain colour, normals.
+3. **Movements**: the takes of the film, thinned out per bone (allowed error: .3 degrees for trunk and legs, .45 for arms, .9 for fingers), packed as text. 89 s (19 movements, body and giant) = 190 kB of Luau (limit 200,000 characters per module: two modules).
+4. **World** (pure sums, server and client): where every umbrella, boat, wave is at second t. **Fight** (server): which attack, who is hit, when open. **Show** (client): draws all of it out of (job, t).
+5. Tests: `rig.luau` (bones), `bots.luau` (fair?), `netz.luau` (delay, late guest, size of the mail). Then the replay film. Then look, repair, repeat.
+
+## 2. The rules that made it smooth
+- The server never moves a model. It sends "attack X began at server time Y" (a whole fight: about 8 kB per player). The client draws every frame new. A late guest sees the right picture at once.
+- One-time things (drops, sound, shaking) start when their moment passes, and only if it passed less than .4 s ago.
+- Change of a movement: mix the bones for .3 to .5 s, but let the **feet step over** one after the other to their new place. A plain mix makes them slide.
+- Feet that carry weight are held in the world (foot lock), the knee follows by two-bone sums.
+- Weapon thrown: the grip changes softly over .16 s between "in the fist" and "in the air".
+- Judge a hit by the moment the player saw: .3 s + ping behind. Else clean jumps count as hits.
+- Never the same attack twice in a row, also when a rule replaces one (somebody hides at his feet).
+
+## 3. Mistakes and their quick test
+| Seen | Reason | Test or repair |
+|---|---|---|
+| holes in a sleeve | hidden faces were cut by rays against four-sided faces; the exported triangles bend the other way | triangulate first, then cut; never cut islands of up to 6 faces inside a seen surface; count small loops in the edge (`loch.py`) |
+| grey spot in the middle of a round water sheet | all points of the picture meet in the middle, small versions of the picture mix it | lay the middle flat (a cap with its own flat piece of picture) |
+| cap or bottom missing | corner order looks inwards | turn every piece outwards by its normals after building (`face_out`) |
+| water crown looks like thorns | points made of triangles | a bent sheet, fingers and loose drops as see-through picture, `alphaMode: BLEND` in the GLB |
+| ring of waves shows steps | every piece had its own height and was too short for the outer edge | neighbours share the height at the seam (lean the piece), length = 2 (r + depth) tan(180/n) |
+| giant without legs sinks, his foot stays and is open at the top | foot hangs on the root bone, root stays on the floor | when the hips are deeper than 3 studs, the root goes with them |
+| giant falls through the world | fall formula had no end time | print the lowest and fastest bone per attack (`vorfuehrung.py` does) |
+| attack goes on although he has no life left | next step only asked at the end of a job | stop as soon as nothing shown is still in the air; nobody is hurt any more |
+| cutscene camera in a flower bed, behind a sign, inside a player | arena and places of the players not known | low cameras stay inside the ring, else go up over the beds (9 studs); players on a bow of 19 studs; view every cut with players |
+| head behind the life bar | bar covers the top 11 to 20 percent | frame the head below it |
+| he trembles while he is sprayed | the small wince began anew with every drop | at most one wince in 1.4 s |
+| bots are hit although they jump right | their own forecast had too big steps | forecast with the same small steps as the hit check, else the test blames the attack |
+| bots shake | full speed to the goal | speed gets less near the goal |
+
+## 4. What the bots have to show
+Three players: one stands (must be hit by **every** attack), one dodges after .35 s, one after .6 s. They only know what is drawn on the floor and never run faster than 16 studs a second.
+Good = the two who dodge: 0 hits in two whole fights (reached here). If not: is the warning too short, is a second danger in the way out, or does the bot itself plan badly?
+
+## 5. Replay film
+`vorfuehrung.py` writes down everything the Show puts into the world (bones, pieces, drops, sounds, camera), `spiel_film.js` draws it with the **game** files. It found mistakes that all number tests had missed (giant under the world, foot left behind, camera in the flowers).
+Tell the user what it is: "drawn from the real game code, not recorded in Roblox".
+
+## 6. Still to be seen in Studio (list it for the user)
+Import of bones and weights, `Model:ScaleTo` with bones, see-through water pieces, speed on a real phone.
