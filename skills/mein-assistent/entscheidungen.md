@@ -5,6 +5,11 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-25 – Drencher: Handgelenk sah noch komisch aus**
+- Nutzer: „Sieht immer noch komisch an“ (Stelle zwischen Ärmel und Handschuh markiert, auf einem Zwischenbild).
+- Folge: Handschuh aus einem Guss, Faust dreht sich automatisch zum Unterarm, Knick höchstens etwa 15 Grad.
+- Offen: ja (Antwort steht aus).
+
 **2026-12-25 – Drencher: Hand am Schirm war komisch**
 - Nutzer: „Die hand ist komisch bein halten des Regenschirms also änder das bitte“.
 - Folge: Hände mit drei Fingergelenken und Daumen neu gebaut, Handgelenk gerade, Stulpe kürzer. Hände am Griff ab jetzt immer aus der Nähe prüfen, bevor Bilder rausgehen.

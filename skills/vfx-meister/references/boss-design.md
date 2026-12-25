@@ -46,3 +46,7 @@ Stills: hero beside the boss, never in front; what the player does must be reada
 - Claws sit over the fingertip like a thimble (slightly wider). Same radius as the finger gives ragged flickering edges.
 - Always render the hand close from 4 sides before sending any picture.
 - Blender speed: read all vertex positions and normals first, then write colours in one go. Writing while reading made one build take over 2 minutes, now 2 seconds.
+- The user can see working pictures too. Judge the wrist itself (sleeve → wrist → glove), not only the fingers.
+- Wrist bend: measure it, keep it under about 20 degrees. In the solver, turn the fist around the handle until it points along the forearm, and let it lie up to 25 degrees across the handle (`auto` in the vault's `film/mensch.js`, `G.hold`). If it is still bent, the forearm runs parallel to the handle: move the hand forward, not the wrist.
+- Glove = one piece from flared rim to knuckles. No skin strip in the gap, no flat plate on a round back of the hand (bend the plate with the same formula).
+- Handle thickness and finger length must match: a thin stick in a giant hand leaves empty loops. Thicken the handle and shorten the fingers.
