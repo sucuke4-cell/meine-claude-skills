@@ -103,3 +103,20 @@ Order that saved time: World and Fight first with test players (seconds per try)
 | film shows an attack that was cut off by an event with the old movement | the list of movements was compared by number | compare the movement itself, a list can change |
 | `t >= 3.4` misses by nothing | seconds are sums of small steps | own times always with `t >= x - 1e-4` |
 | the film file is twice as big as the others | much rain and lightning | `-crf 28 -maxrate 6500k`; the picture stays clear |
+
+## 10. Lessons from boss 6 (Gulpmaw, swallows the players)
+- **Skin that stretches is a number, not a feeling.** Move the finished model through every clip and measure how much each edge grows (`dehn.py`: longest edge now / in rest). Above about 6 times it looks like chewing gum. Repair: let the weights of two neighbour bones flow over a wider strip of skin (`WEICH = {'Beine': 80}` in `stoff.py`), then measure again. Here 12 to 18 times became 4 to 6 times.
+- **Heavy and short legs: hop, do not walk.** A walk of a human on a toad slides. A hop is honest: both feet leave the floor, the way is only made in the air (`World.arc/pace` with `rig.hops`), dust and sound at the landing.
+- **Players that are carried** (sucked in, lifted by a bubble, swallowed): every phone moves its own character (`BossBody.new` with the sums `push`, `floor`, `block`). The server only checks that nobody is faster or farther than the sums allow.
+- **A room inside the boss** is a second arena at the same place: list what is hidden, what is shown, and when the screen is black; test `floor` with the falling player.
+- **Look players up by key** (`World.key(id)` = "p1"), never by number: a list that travels over the net changes its order.
+
+| Seen | Reason | Test or repair |
+|---|---|---|
+| thighs turned by half a turn between two pictures | the bone may twist freely about its own long axis | the packer keeps the twist near the one of the picture before |
+| the lamp on the rod lies beside its rod | the chain was led bone by bone, the last one was not | lead the whole chain, also the thing that hangs on it |
+| camera of an event looks at the wrong second | the job data in the film are those of the start | ask the sound list for the real moment (`ctx.snd(name, from, to)`) |
+
+## 11. Lessons from boss 7 (Monsoon Queen, dances and has no legs)
+- **Look at the turn of the hips of every clip before you use it.** Dancers turn all the time: a calm-looking piece of a recording made her whirl twice around while she only waited. Print heading per half second. Waiting and walking: less than 30 degrees. Search calm windows with a program (`ruhig.py`: heading, way of the hands, highest speed).
+- **The next movement begins where the last one ended**: place **and** heading (`Fight:after(root, clip)`, `World.next`). Two headings that are 180 degrees apart make the mix flip from one side to the other in one picture. The test prints the biggest step of both hands: a value above 3 studs per picture is a flip, not a fast arm.
