@@ -1,4 +1,11 @@
-# AKTUELL (2026-12-26, neueste): Offene Aufgaben gemerkt, noch nichts angefangen
+# AKTUELL (2026-12-26, neueste): Zwei eigene Skills für alle Spiele, zwei fremde Pakete privat abgelegt
+- Auftrag des Nutzers: aus Matrix Breach und Solar Rifle viel lernen und eigene Skills machen, auch für weitere Spiele.
+- Neu und öffentlich, komplett selbst geschrieben: `roblox-scene-kit` (Kit `roblox/scene-kit`, 45 Tests am Rechner bestanden) und `weapon-craft` (Bausatz, Prüfer, Beispiel Koi-Blaster).
+- Privat im Vault, ohne Lizenz, nie kopieren: `Tools/matrix-breach/` (ohne die 59 Sounds), `Modelle/SolarRifle/`.
+- **Nichts in Roblox Studio getestet, nichts hochgeladen, an keinem Spiel etwas geändert.** Der Koi-Blaster ist nur ein Beispiel, kein Auftrag zum Einbau.
+- Offen: Vom „Void Eclipse Sniper“ kamen nur README, parts.json und ein Bild. Für Modell und Skripte fehlt die ganze ZIP.
+
+# (2026-12-26, davor): Offene Aufgaben gemerkt, noch nichts angefangen
 - Der Nutzer will, dass alle Sitzungen diese Liste sehen: Vault `Rain Catcher/38 Offene Aufgaben.md`. **Kein Auftrag zum Bauen**, erst auf sein Wort warten.
 - Ideen: 1. Glacier Brute, drei kleine Sprünge im Körper beim Anrennen und Reiten. 2. Bosse flüssiger machen (Rime Warden, Gulpmaw, Monsoon Queen). 3. Etwas Neues, zuerst Bilder zeigen.
 - Nicht getestet: echtes Handy, zwei Spieler und echte Freunde, Controller, Töne anhören.
