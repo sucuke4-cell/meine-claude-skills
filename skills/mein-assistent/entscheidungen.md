@@ -7,8 +7,13 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 **2026-12-26 – Rain Catcher: alle acht neuen Bosse einbauen**
 - Nutzer: „Ja, alle einbauen“ (Gesichter privat hochladen, Bosse einschalten und testen, nichts veröffentlichen). Dazu: „wie immer will ich qualität bis hinzu bewegungs qualität“.
-- Folge/Regel: neue Bosse immer ganz durchspielen und die Bewegung messen (Füße, Sprünge, fehlende Teile), nicht nur Bilder ansehen. Schläft der Nutzer, gilt sein OK für nötige Schritte an der laufenden Arbeit. Geld, Veröffentlichen und Löschen von Spielerdaten bleiben ausgenommen.
+- Folge/Regel: neue Bosse immer ganz durchspielen und die Bewegung messen (Füße, Sprünge, fehlende Teile), nicht nur Bilder ansehen. Für diese eine Nacht gab der Nutzer sein OK für nötige Schritte an dieser Arbeit. Es gilt nicht für spätere Aufgaben, und nie für Geld, Veröffentlichen oder Spielerdaten.
 - Offen: ja (echtes Handy, zwei Spieler, Controller).
+
+**2026-12-26 – „Alle Skills benutzen“ heißt: sich Mühe geben und die Skills dabei verbessern**
+- Nutzer: „mach mit sfx effekte den die sind auch wichtig und als ich gesagt habe das du alle skills benjtzen sollst dan meinte ich auch das du dir da auch mühe geben sollst dabei damit du alles verbessern tust und auch die skills“.
+- Folge/Regel: Filme immer mit Tönen und Effekten. Am Ende jeder großen Arbeit die Lehren in die passenden Skills schreiben.
+- Offen: nein.
 
 **2026-12-26 – Kein alter Boss darf im Spiel zu sehen sein; alles kommt in den Vault**
 - Nutzer: „änder das wirklich überral mit dem gesichtern im spiel … ich will nicht das ein alter boss irgendwie noch im game zusehen ist“ und „ob du auch immer alles im vault speichern tust den ich hab immer gesagt das es eine pflicht ist“.
