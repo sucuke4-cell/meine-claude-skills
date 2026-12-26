@@ -5,6 +5,12 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-26 – Studio-Test der neuen Bosse vorbereiten**
+- Auftrag: „Studio-Test vorbereiten“ (Antwort auf die Frage nach Captain Gumball, damit sind alle acht Roblox-Proben angenommen).
+- Weg: eigene Test-Dateien, ein Boss je Datei, Modelle gepackt in der Datei. So braucht es kein Hochladen und das Spiel bleibt unberührt.
+- Folge/Regel: Test-Dateien nie veröffentlichen. Hochladen, Handy-Test und Einbau erst nach einem klaren Ja. Captain Gumball zuerst, er ist der schwerste.
+- Offen: ja (Bericht aus Studio).
+
 **2026-12-26 – Alle acht Bosse als Roblox-Probe am Rechner fertig**
 - Auftrag: „Ja passt dan mach die anderen genauso“ (Antwort auf die Drencher-Probe).
 - Gebaut: Wreckwalker, Rime Warden, Glacier Brute, Voltara, Gulpmaw, Monsoon Queen, Captain Gumball, je mit eigenem Video, einzeln geschickt. Der Werwolf bleibt, wie er ist.

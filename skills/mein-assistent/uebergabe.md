@@ -1,4 +1,9 @@
-# AKTUELL (2026-12-26): Alle acht Roblox-Proben der Bosse sind fertig (nur am Rechner)
+# AKTUELL (2026-12-26, später): Studio-Test der acht neuen Bosse ist vorbereitet
+- Auftrag des Nutzers: „Studio-Test vorbereiten“. Ergebnis: acht lokale Test-Dateien im Vault `Modelle/Studio-Test/<Boss> TEST.rbxl`, Anleitung `Ablauf/Boss-Test in Studio.md`, Technik `Games/RainCatcher/design/bosse_v3/roblox/studio_test/README.md`. Nichts hochgeladen, Spiel unverändert.
+- Am Rechner geprüft (Mini-Roblox öffnet die echte Datei und spielt ganze Kämpfe). **Noch nicht in Studio getestet.** Der Nutzer oder die Laptop-Sitzung öffnet zuerst „Captain Gumball TEST“, drückt ZUSCHAUEN und schickt den BERICHT.
+- Danach, nur mit dem Ja des Nutzers: Modelle, kleine Bilder und Töne hochladen und auf einem echten Handy testen. Die Test-Dateien nie veröffentlichen.
+
+# (2026-12-26): Alle acht Roblox-Proben der Bosse sind fertig (nur am Rechner)
 - Drencher, Wreckwalker, Rime Warden, Glacier Brute, Voltara, Gulpmaw, Monsoon Queen und jetzt auch Captain Gumball: je leichtes Modell mit Knochen, echte Bewegungen, Kampf-Logik, Effekte, Cutszenen, Wut-Phase, Tests, Ton und ein Vorschau-Video (einzeln geschickt). Der Werwolf (Moor Shadow) gehört nicht dazu.
 - Alles liegt im Vault: `Games/RainCatcher/design/bosse_v3/roblox/<boss>/` (README dort, Abschnitt "Weitere Bosse"), Modelle in `Modelle/<Name>Neu/`. Lehren: `skills/vfx-meister/references/boss-roblox.md` Abschnitt 7 bis 12.
 - **Nicht in Studio getestet, nichts hochgeladen, nichts im Spiel.** Der nächste Schritt (Studio-Test am Laptop oder Einbau) braucht das OK des Nutzers. Captain Gumball ist mit 155.363 Dreiecken der schwerste: zuerst auf einem Handy prüfen. Gulpmaw trifft auch gute Ausweicher etwa 1,3-mal je Kampf.

@@ -136,3 +136,16 @@ Order that saved time: World and Fight first with test players (seconds per try)
 - **A boss that doubles over needs the camera from the side**, 25 studs away, otherwise his hat fills the lens.
 - **Film cuts follow what happened** (the sound event "coins", "ouch"), not a time that was planned: the moment depends on the players.
 - **After deleting baked parts:** paint first (`TEIL=<Part> FERTIG=1`), then write the model (`FERTIG=1`).
+
+## 13. Test place for Studio without any upload
+Goal: the user opens one file, presses Play and one button, and sends one picture of a report. One `.rbxl` per boss (all in one file = far too big and slow).
+- **Models inside the file:** pack meshes and pictures of the GLB small (zstd, base64, StringValues below 200 000 letters, every piece a multiple of 4 letters), rebuild them on the client with `EditableMesh` (bones, weights) and `EditableImage`, freeze with `CreateDataModelContentAsync`, fall back to the editable mesh. Studio only, unpublished place only (`game.PlaceId == 0`), the scripts do nothing elsewhere.
+- **PNG or JPEG cannot be read by Luau:** an own small codec (8 x 8 DCT, whole-size colour planes) gave 36 to 43 dB at a quarter of the PNG size and unpacks a 1024 picture in under 0.1 s.
+- **One anchored part per rig.** Two anchored parts are never one assembly: the weld between them switches off, and skinned meshes only share bones while they are joined. Anchor the part with the bones, weld the rest to it (`Massless`), test with `AssemblyRootPart`.
+- **`Weld` with its own `C0` instead of `WeldConstraint`** when the model is put together outside of the world: the constraint had bugs there.
+- **Lune writes and reads real `.rbxl` files.** The strongest check without Studio: open the finished file, run its server and client script against each other in a small stand-in, compare every property that is set and every Enum with Roblox's own list, play whole fights, then compare the unpacked meshes with the GLB corner by corner.
+- **Test the test:** put two wrong properties and one wrong anchor in on purpose; the check has to find all three. An `errors` line in the report must turn the run red as well, or errors that the report catches go unseen.
+- A new helper in a shared module: look first whether the name exists (`ClipRig.hold` did, and the later one silently wins in Luau). The linter says `DuplicateFunction`.
+- With one player some attacks never come (throws need somebody who stands right). In the watch mode give the boss a place in front of him instead.
+- What no script can measure: whether the skin follows the bones. Ask the user for a picture in motion, and give a button with the other way of joining the bones.
+- Particles cannot use an EditableImage: take `rbxasset://textures/particles/...` for the test and say so.
