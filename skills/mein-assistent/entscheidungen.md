@@ -5,6 +5,11 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-26 – Werwolf neu gestalten, aber nur zum Ansehen**
+- Auftrag: „nur damit ich sehe wie du es machst und nicht damit ich es im game rein mache“.
+- Folge/Regel: Die Studie liegt getrennt. „Moor Shadow nie ändern“ gilt für das Spiel weiter.
+- Offen: ja (gefällt ihm das neue Aussehen?).
+
 **2026-12-26 – Die Laptop-Sitzung baut die acht neuen Bosse ins Spiel ein**
 - Auftrag: „die andere sitzung … wartet grade darauf das ich ihm alles schicke damit er das alles dan selber ins game einbauen tut“. Damit sind die neuen Bosse für den Einbau freigegeben.
 - Weg: fertiges Paket mit Schalter je Boss, Anleitung und einem Text, den der Nutzer selbst einfügt. Er enthält die Erlaubnis für private, kostenlose Uploads; der Nutzer kann den Satz löschen.

@@ -46,3 +46,14 @@ digitigrade, tail 4), idle/roar animations, Studio import.
 - **Ears** (user 2026-12-21: "they look like a leaf"): `K.cup_ear(base, up, opening, height, width, depth, ...)` = thick
   cupped ear: outer shell bulging BACK (fur colour) + shallower dark hollow facing forward-outward + light soft_fur tufts
   inside + fur at the base. Never flat `leaf` ears for mammals. Check with the `backq` head close-up.
+
+## Look study with real hair (2026-12-26, pictures only, never for Roblox)
+For pictures and films without a triangle limit: Blender hair curves instead of leaf tufts. Method that worked:
+- **Order**: head alone (3 views) → muscles as melted signed distances from joint tables → hands and feet as own finer clay → fur → props → poses. A new pose is only a new joint table. Show the user the steps (muscles, skin, fur) side by side.
+- **Fur by zones**: every bone has a length for the inner and the outer side (belly .12, mane 1.3, forearm back .6, tail 1.7 at 10.5 units height). Strands lean towards one leader per lock; lock width grows with the length.
+- **Short fur disappears** when the root is pushed a fixed depth into the skin: push only 6 % of the hair length.
+- **Colours**: hair in moonlight looks much lighter than its number. Black fur needs values around .006 to .03, else he is grey.
+- **Marking in the fur** (moon on the chest): own hair layer, short, almost no locks, else it looks like popcorn or a tooth necklace. Keep it below the jaw or nobody sees it.
+- **Eyes** from the side become ovals: turn them to the front and cut the top with the lid.
+- **Arena made for the game is too bright** for a dark beast: lamps .3, sky .3, glowing signs .13, then strong cold rim lights from behind.
+- **Prop on a chain**: never between camera and leg; the chain must be seen until its ring.

@@ -1,3 +1,8 @@
+# (2026-12-26, nachts): Werwolf-Studie fertig, nur zum Anschauen
+- Auftrag des Nutzers: Werwolf komplett neu aussehen lassen, „ich will nur sehen“. Bilder im Vault `Monster/Werwolf.md`, Bauprogramm `Games/RainCatcher/design/bosse_v3/wolf_studie/` (README dort).
+- **Nicht ins Spiel einbauen.** Der Moor Shadow im Spiel ist unverändert. Nur am Rechner gerendert, kein Roblox-Modell (echtes Haar). Rückmeldung des Nutzers steht noch aus.
+- Der Einbau der acht neuen Bosse läuft weiter in der Laptop-Sitzung (nächster Abschnitt).
+
 # AKTUELL (2026-12-26, abends): Einbau-Paket der acht neuen Bosse ist fertig, die Laptop-Sitzung baut ein
 - Auftrag des Nutzers: Die Sitzung „Rain Catcher Roblox-Simulator“ soll alles bekommen und selbst einbauen. Text zum Einfügen: Vault `Rain Catcher/34 Bosse Einbau.md`. Anleitung: `Games/RainCatcher/design/bosse_v3/roblox/EINBAU.md`, Liste der Uploads: `einbau/HOCHLADEN.md`.
 - Fertig: Töne (`toene/`, 8 Dateien), Verbindung zu `BossService` (`einbau/`, Schalter `Config.BOSS_V3`, alle aus), Code-Modell `RainCatcherBossesV3.rbxm`, Prüf-Programm `ImportCheck`. 48 Läufe mit dem echten Spiel-Code am Rechner ohne Fehler. **Nicht in Studio getestet, nichts hochgeladen, `src` unverändert.**
