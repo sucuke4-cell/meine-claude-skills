@@ -1,3 +1,8 @@
+# AKTUELL (2026-12-26, neueste): Offene Aufgaben gemerkt, noch nichts angefangen
+- Der Nutzer will, dass alle Sitzungen diese Liste sehen: Vault `Rain Catcher/38 Offene Aufgaben.md`. **Kein Auftrag zum Bauen**, erst auf sein Wort warten.
+- Ideen: 1. Glacier Brute, drei kleine Sprünge im Körper beim Anrennen und Reiten. 2. Bosse flüssiger machen (Rime Warden, Gulpmaw, Monsoon Queen). 3. Etwas Neues, zuerst Bilder zeigen.
+- Nicht getestet: echtes Handy, zwei Spieler und echte Freunde, Controller, Töne anhören.
+
 # (2026-12-26, danach): Skill-Film "New Skills" fertig, im Chat geschickt
 - Auftrag des Nutzers: gelernte Skills in einem kurzen Video zeigen, mit Tönen und Effekten, und dabei die Skills verbessern. 22,6 s, 16:9, in Blender gerechnet. Notiz: Vault `Videos/Skill-Film.md`, Bau-Dateien: Vault `Tools/skill-film/`.
 - Neu und öffentlich: `video-studio/blender_film/` (Effekte, Nachbearbeitung, `pair_check.py`). Lehren in `wordless-action-film`, `fight-choreo`, `sfx-designer`, `detail-lupe`.
