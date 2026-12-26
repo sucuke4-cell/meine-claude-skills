@@ -1,4 +1,11 @@
-# AKTUELL (2026-12-26, neueste): Eigenes Schwert "Moonmoth" gebaut, Film "DO NOT FEED" auf Wunsch noch nicht
+# AKTUELL (2026-12-26, neueste): Moonmoth hat Flügelschlag, Effekte, Film und Seite zum Ausprobieren
+- Auftrag des Nutzers: "Flügelschlag und Effekte" für das Falter-Schwert.
+- Fertig: 53 Gelenke (Flügel, Schwänze, Fühler), Flügelschlag nach echten Messwerten vom Mondfalter, Effekte (Flügelstaub, Lichtlinien, Mondring, Hieb als Falterflügel, kleine Falter), Film 15,6 s mit eigenem Ton, 3D-Seite mit Knöpfen.
+- Wo: `weapon-craft` (Kit: `region`, `rig`, `turntable.py --page`; Beispiel `examples/moonmoth_live/`, alles bauen mit `build.sh`), Tonrezept `video-studio/shared/sfx_recipes/moonmoth.json`, Vault `Modelle/Moonmoth/` (neue GLB, Texturen, Seite). Der Film liegt nur im Chat, nicht im Repo.
+- **Nicht in Roblox Studio getestet, nichts hochgeladen, in keinem Spiel. Kein echtes Handy getestet.** Der Ton ist nur gemessen, der Nutzer hat ihn noch nicht beurteilt.
+- Offen: Roblox-Version (Luau) erst nach dem OK des Nutzers. Film "DO NOT FEED" bleibt liegen, bis er es sagt.
+
+# (2026-12-26, davor): Eigenes Schwert "Moonmoth" gebaut, Film "DO NOT FEED" auf Wunsch noch nicht
 - Auftrag des Nutzers: Film noch **nicht** machen, stattdessen zeigen, wie jetzt eine Waffe entsteht.
 - Fertig: Moonmoth, ein Mondfalter als Großschwert (9 Teile, 46.052 Dreiecke, 7,1 Studs, vier Texturen). Vault `Modelle/Moonmoth/`, Bilder `Bilder/moonmoth*.jpg`, 3D-Ansicht zum Drehen `Moonmoth_3D.html`.
 - `weapon-craft` kann neu: Flügel, Bänder, Klingen, Fell, leuchtende Zeichnung, Zwillingsteile, Dreh-Seite.

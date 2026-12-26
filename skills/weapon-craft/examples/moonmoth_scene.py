@@ -1,7 +1,9 @@
-"""The show picture: the sword stands in a rock under a full moon. python moonmoth_scene.py FOLDER_OF_MOONMOTH OUT.png [scale] [samples]"""
+"""The show picture: the sword stands in a rock under a full moon. python moonmoth_scene.py FOLDER_OF_MOONMOTH OUT.png [scale] [samples]
+The same place for a film in the browser: python moonmoth_scene.py FOLDER_OF_MOONMOTH STAGE_FOLDER --stage   -> stage.glb with baked moonlight, pictures, stage.json"""
 import math, os, sys, numpy as np
 D = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [os.path.join(D, "..", "kit"), D, os.path.join(D, "..", "..", "..", "video-studio", "scene_kit")]
-import bpy; from mathutils import Vector as V, Matrix, noise
+STAGE = "--stage" in sys.argv; sys.argv = [a for a in sys.argv if a != "--stage"]
+import bpy, json; from mathutils import Vector as V, Matrix, noise
 from breach import mesh, glow, streaks, web, crack_mesh, lin
 import moonmoth_art as A
 from PIL import Image
@@ -44,7 +46,9 @@ buds = tuft_line(70, 5); streaks("stems", [(p - V((0, 0, .34)), p, .006) for p i
 # ------------------------------------------------------------ sky: moon with seas, thin clouds, stars, mountains
 def picture(name, a, strength):
     im = bpy.data.images.new(name, a.shape[1], a.shape[0], alpha=True, float_buffer=True); im.pixels.foreach_set(a[::-1].astype("f4").ravel()); im.pack(); m = bpy.data.materials.new(name); m.use_nodes = True; n = m.node_tree; n.nodes.clear(); N, L = n.nodes.new, n.links.new; t, e, tr, mx, o = N("ShaderNodeTexImage"), N("ShaderNodeEmission"), N("ShaderNodeBsdfTransparent"), N("ShaderNodeMixShader"), N("ShaderNodeOutputMaterial"); t.image = im; L(t.outputs[0], e.inputs[0]); e.inputs[1].default_value = strength; L(t.outputs[1], mx.inputs[0]); L(tr.outputs[0], mx.inputs[1]); L(e.outputs[0], mx.inputs[2]); L(mx.outputs[0], o.inputs[0]); return m
+CARDS = []
 def card(name, c, w, h, mat, X=(1, 0, 0), Z=(0, 0, 1)):
+    CARDS.append(dict(name=name, at=list(c), w=w, h=h, image=mat.name))
     c, X, Z = V(c), V(X), V(Z); o = mesh(name, [c - X * w - Z * h, c + X * w - Z * h, c + X * w + Z * h, c - X * w + Z * h], [(0, 1, 2, 3)], mat); o.data.uv_layers.new().data.foreach_set("uv", [0, 0, 1, 0, 1, 1, 0, 1]); o.visible_shadow = o.visible_diffuse = False; return o
 def fbm(n, seed, base=4, oct=6, sx=1.):
     q = np.random.RandomState(seed); a = np.zeros((n, n))
@@ -82,6 +86,26 @@ w = bpy.data.worlds.new("w"); sc.world = w; w.use_nodes = True; w.node_tree.node
 def area(p, at, e, s, c): l = bpy.data.lights.new("a", "AREA"); l.energy, l.size, l.color = e, s, lin(c)[:3]; o = bpy.data.objects.new("a", l); sc.collection.objects.link(o); o.location = p; o.rotation_euler = (V(at) - V(p)).to_track_quat("-Z", "Y").to_euler(); o.visible_camera = False
 area((3.5, 8, 11), (0, 0, 4), 2100, 3, "BFE9FF"); area((-6, -7, 8), (0, 0, 4.5), 420, 3, "D9ECFF"); area((5, -6, 3), (0, 0, 4), 110, 3, "FFE2BE"); area((-5, 4, 5), (0, 0, 5), 420, 2, "7DF5CF")
 l = bpy.data.lights.new("p", "POINT"); l.energy, l.color, l.shadow_soft_size = 26, lin("7DF5CF")[:3], .2; o = bpy.data.objects.new("p", l); o.location = tip + V((0, -.45, .35)); sc.collection.objects.link(o); o.visible_camera = o.visible_glossy = False
+if STAGE:
+    os.makedirs(OUT, exist_ok=True); keep = [o for o in bpy.data.objects if o.type == "MESH"]
+    for m in bpy.data.materials:
+        for t in (m.node_tree.nodes if m.use_nodes else []):
+            if t.type == "TEX_IMAGE" and t.image and m.name.split(".")[0] in ("moon", "halo", "cloud", "mist", "smallmoth"): a = np.empty(t.image.size[0] * t.image.size[1] * 4, "f4"); t.image.pixels.foreach_get(a); a = a.reshape(t.image.size[1], t.image.size[0], 4)[::-1]; Image.fromarray((np.clip(a, 0, 1) * 255).astype("u1")).save(f"{OUT}/{m.name}.png")
+    for x in [root] + [k for k in root.children_recursive]: bpy.data.objects.remove(x)
+    for x in list(bpy.data.objects):
+        if x.type == "MESH" and x.name.split(".")[0] in ("wing", "mbody", "dust", "stars", "buds", "stems", "moon", "halo", "cloud", "mist"): bpy.data.objects.remove(x)
+    bpy.data.objects.remove(o); cr = [x for x in bpy.data.objects if x.name.startswith("cracks")]; [setattr(x, "hide_render", True) for x in cr]
+    rocks = [x for x in bpy.data.objects if x.type == "MESH" and x.data.materials and x.data.materials[0] == ROCK]; bpy.ops.object.select_all(action="DESELECT"); [x.select_set(True) for x in rocks]; bpy.context.view_layer.objects.active = big; bpy.ops.object.join(); big.name = "Rocks"
+    bpy.ops.object.mode_set(mode="EDIT"); bpy.ops.mesh.select_all(action="SELECT"); bpy.ops.uv.smart_project(angle_limit=1.15, island_margin=.004); bpy.ops.object.mode_set(mode="OBJECT")
+    c = sc.cycles; sc.render.engine = "CYCLES"; c.samples = 48; c.use_denoising = False; sc.render.bake.margin = 6
+    im = bpy.data.images.new("rocks_lit", 1024, 1024, float_buffer=True); n = ROCK.node_tree; t = n.nodes.new("ShaderNodeTexImage"); t.image = im; n.nodes.active = t; bpy.ops.object.bake(type="COMBINED"); a = np.empty(1024 * 1024 * 4, "f4"); im.pixels.foreach_get(a); a = a.reshape(1024, 1024, 4)[::-1, :, :3]; import cv2; a = cv2.bilateralFilter(np.clip(a, 0, 1).astype("f4"), 5, .06, 2); Image.fromarray((np.clip(a, 0, 1) ** (1 / 2.2) * 255).astype("u1")).save(OUT + "/rocks.png")
+    g = bpy.data.objects["ground"]; g.data.color_attributes.new("Lit", "FLOAT_COLOR", "POINT"); g.data.color_attributes.active_color = g.data.color_attributes["Lit"]; g.data.materials[0].node_tree.nodes; bpy.ops.object.select_all(action="DESELECT"); g.select_set(True); bpy.context.view_layer.objects.active = g; gr = bpy.data.objects["grass"]; gr.hide_render = True; sc.render.bake.target = "VERTEX_COLORS"; c.samples = 128; bpy.ops.object.bake(type="COMBINED")
+    q = gr.data.color_attributes.new("Lit", "FLOAT_COLOR", "POINT")
+    for i, v_ in enumerate(gr.data.vertices): k = (0, 0, .55, .55, 1)[i % 5]; b = .75 + .5 * noise.noise(v_.co * .8); q.data[i].color = (*[(d_ * (1 - k) + l_ * k) * b for d_, l_ in zip((.006, .016, .024), (.045, .150, .150))], k)      # alpha = how far it swings
+    out = [big, g, gr] + cr + [x for x in bpy.data.objects if x.name.startswith("mountain")]; bpy.ops.object.select_all(action="DESELECT"); [x.select_set(True) for x in out]; plain = bpy.data.materials.new("plain")
+    for x in out: x.hide_render = False; x.data.materials.clear(); x.data.materials.append(plain)
+    bpy.ops.export_scene.gltf(filepath=OUT + "/stage.glb", export_format="GLB", use_selection=True, export_vertex_color="ACTIVE", export_all_vertex_colors=True, export_materials="NONE")
+    json.dump(dict(cards=[k for k in CARDS if k["name"] != "wing"], stars=[[round(x_, 3) for x_ in p] for p in stars], buds=[[round(x_, 3) for x_ in p] for p in buds], tip=list(tip), top=TOP), open(OUT + "/stage.json", "w")); print("STAGE OK"); sys.exit()
 cam = bpy.data.objects.new("c", bpy.data.cameras.new("c")); sc.collection.objects.link(cam); sc.camera = cam; cam.location = (0, -17.5, 2.6); cam.rotation_euler = (V((.05, 0, 4.0)) - cam.location).to_track_quat("-Z", "Y").to_euler(); cam.data.sensor_fit = "VERTICAL"; cam.data.angle = math.radians(29); cam.data.dof.use_dof = True; cam.data.dof.focus_distance = 17.4; cam.data.dof.aperture_fstop = 1.2
 R = sc.render; R.engine = "CYCLES"; c = sc.cycles; c.samples = SPP; c.use_denoising = True; c.transparent_max_bounces = 32; c.max_bounces = 6; c.sample_clamp_indirect = 5; R.resolution_x, R.resolution_y = int(1080 * SC), int(1440 * SC); sc.view_settings.view_transform = "AgX"; sc.view_settings.look = "AgX - High Contrast"; sc.view_settings.exposure = .25; R.filepath = OUT; bpy.ops.render.render(write_still=True)
 import cv2; im = cv2.imread(OUT).astype("f4") / 255; im = np.clip(im.mean(2, keepdims=True) + (im - im.mean(2, keepdims=True)) * 1.38, 0, 1); H, W = im.shape[:2]; k = H / 1440; hot = im * np.clip((im.max(2) - .68) / .32, 0, 1)[..., None] ** 1.5; gl = sum(cv2.GaussianBlur(hot, (0, 0), s * k) * w for s, w in ((4, .30), (16, .24), (60, .16))); im = 1 - (1 - im) * (1 - np.clip(gl, 0, 1) * .65); yy, xx = np.mgrid[-1:1:H * 1j, -1:1:W * 1j]; im *= (1 - .32 * np.clip(xx * xx * .6 + yy * yy * .7 - .35, 0, 2))[..., None]; cv2.imwrite(OUT, np.clip(im * 255, 0, 255).astype("u1")); print("OK")

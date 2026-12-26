@@ -29,7 +29,8 @@ def spot(name, root, edge, lift, place):                    # a real raised ring
     y, z, r = place; G = [on(root, edge, lift, u / (len(edge) - 1), v / 60, .028) for u in range(len(edge)) for v in range(8, 61)]; G2 = [((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2) for a, b in zip(G, G[53:])]; near = lambda p, q: min(G + G2, key=lambda k: math.hypot(k[1] - p, k[2] - q))[0]
     ring = [(near(y + r * 1.13 * math.cos(a), z + r * 1.13 * math.sin(a)), y + r * 1.13 * math.cos(a), z + r * 1.13 * math.sin(a)) for a in (2 * math.pi * i / 24 for i in range(25))]; return sweep(name, ring, .018, gold, 4)
 fs = spot("fs", A.FORE_ROOT, A.FORE, liftF, A.SPOTS["fore"]); hs = spot("hs", A.HIND_ROOT, A.HIND, liftH, A.SPOTS["hind"])
-n = len(A.TAIL); tx = [.165 + .11 * math.sin(i / (n - 1) * 5.2) * (i / (n - 1)) for i in range(n)]; tail = ribbon("tail", [(x, y, z) for x, (y, z) in zip(tx, A.TAIL)], A.TAILW, tailm, .022)
+n = len(A.TAIL); far0 = max(math.dist(p, A.HIND_ROOT) for p in A.HIND); rimx = min(math.dist(p, A.HIND_ROOT) for p in A.HIND if p[0] < .32 and .95 < p[1] < 1.3) / far0      # the tail starts inside the sheet of the wing and leaves it at the hem
+tx = [.055 + .15 * min(rimx, math.dist(p, A.HIND_ROOT) / far0) ** 1.5 + .11 * math.sin(i / (n - 1) * 5.2) * (i / (n - 1)) for i, p in enumerate(A.TAIL)]; tail = ribbon("tail", [(x, y, z) for x, (y, z) in zip(tx, A.TAIL)], A.TAILW, tailm, .022)
 bead = [turned("bead", [(-.045, .0), (-.03, .032), (0, .045), (.03, .032), (.045, .0)], 0, gold, 6)]
 for v in bead[0].data.vertices: v.co = (max(0, v.co.x) + tx[-1], v.co.y + A.TAIL[-1][0] - .02, v.co.z + A.TAIL[-1][1] + .02)
 
@@ -85,9 +86,14 @@ moonp = plate("crescent", q + q2, 0, .085, gold, .022); neck = turned("neck", [(
 holder = sweep("holder", [(.0, cy - .115 + .150 * math.cos(a), .150 * math.sin(a)) for a in (2 * math.pi * k / 24 for k in range(25))], .017, gold, 5, half=True); pin = [sweep("pin", [(.0, cy + .02, 0), (.0, cy + .12, 0)], .022, gold, 6, half=True)]
 drop = [plate("drop", s3([(cy + .29, .0), (cy + .29, 0), (cy + .20, .055), (cy + .115, 0), (cy + .115, 0), (cy + .20, -.055), (cy + .29, 0), (cy + .29, 0)], 3)[:-1], .07, .108, night, .012)]
 
-part("Blade", [blad, rings, domes]); part("Guard", [thorax, ruff, abdomen, head, eyes, glints, ricasso, inlay, sigil]); part("Antennae", ants, (0, 1.90, 0))
+region([tail, *bead], "tail")
+part("Blade", [blad, rings]); [part(f"Moon{i + 1}", [d], (0, A.MOONS[i][0], 0)) for i, d in enumerate(domes)]; part("Guard", [thorax, ruff, abdomen, head, eyes, glints, ricasso, inlay, sigil]); part("Antennae", ants, (0, 1.90, 0))
 part("WingUp", [fore, frim, fv, fs], (0, *A.FORE_ROOT)); part("TailUp", [hind, hrim, hv, hs, tail, bead], (0, *A.HIND_ROOT)); part("Grip", [grip, cord, coll, neck, moonp, holder, pin, drop]); part("Orb", [orb], (0, cy - .115, 0))
 point("Grip", 0, 0); point("HandLeft", -.55, 0); point("Tip", 5.62, 0); point("BladeStart", 2.3, 0); point("Core", A.MOONS[3][0], 0); point("Orb", cy - .115, 0); point("WingTipUp", *A.FORE[round(TIP * (len(A.FORE) - 1))], .43); point("WingTipLow", A.FORE[round(TIP * (len(A.FORE) - 1))][0], -1.99, .43)
 done = join_parts()
 if not QUICK: bake(done, OUT, "Moonmoth", 1024 if "--small" in sys.argv else 2048, {"Antennae": .7, "Orb": .6}, 10, {"cream": .36, "gold": .5, "mint": .45, "wrap": .5, "night": .55, "eye": .7})
-twin(done, "WingUp", "WingLow"); twin(done, "TailUp", "TailLow"); finish(done); export(OUT, "Moonmoth")
+twin(done, "WingUp", "WingLow"); twin(done, "TailUp", "TailLow"); finish(done)
+T = [(tx[i], *A.TAIL[i]) for i in range(0, len(A.TAIL), 6)]; T[-1] = (tx[-1], *A.TAIL[-1])
+rig(done, {"Fore": dict(part="WingUp", twin="WingLow", path=[(.075, 1.42, .14), (.13, 1.62, .74), (.26, 1.86, 1.32), (.44, 2.14, 1.95)]), "Hind": dict(part="TailUp", twin="TailLow", path=[(.055, 1.12, .13), (.08, .86, .70), (.17, .52, 1.30)]),
+           "Tail": dict(part="TailUp", twin="TailLow", region="tail", parent=("Hind", 2), path=T), "Ant": dict(part="Antennae", both=True, path=[tuple(ANT[0]), tuple(ANT[len(ANT) // 3]), tuple(ANT[2 * len(ANT) // 3]), tuple(ANT[-1])])})
+export(OUT, "Moonmoth")

@@ -6,7 +6,7 @@ from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 path = sys.argv[1]; want = sys.argv[sys.argv.index("--points") + 1].split(",") if "--points" in sys.argv else []
 bpy.ops.wm.read_factory_settings(use_empty=True); bpy.ops.import_scene.gltf(filepath=path); bpy.context.view_layer.update()
-O = [o for o in bpy.data.objects if o.type == "MESH"]; err, note = [], []; pieces, total = [], 0; sharp = {}
+O = [o for o in bpy.data.objects if o.type == "MESH" and not any("not_exported" in c.name for c in o.users_collection)]; err, note = [], []; pieces, total = [], 0; sharp = {}
 for o in O:
     n = sum(len(p.vertices) - 2 for p in o.data.polygons); total += n
     if n > 20000: err.append(f"{o.name}: {n} triangles, Roblox takes 20,000 per part")

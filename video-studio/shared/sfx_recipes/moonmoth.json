@@ -1,0 +1,3997 @@
+{
+"title": "Moonmoth: a sword wakes, beats its wings and cuts with moonlight",
+"length": 15.6,
+"lufs": -16,
+"fade_out": 0.9,
+"silence": [
+[
+9.06,
+9.17
+]
+],
+"names": {
+"2285": "thumb piano",
+"1787": "umbrella flap",
+"1788": "umbrella flap",
+"1789": "umbrella flap",
+"0152": "wind",
+"1022": "falling stones",
+"1305": "shovel",
+"1484": "gong",
+"2317": "cymbal",
+"2340": "bass drum",
+"1808": "explosion",
+"3180": "thunder",
+"3181": "thunder",
+"1109": "singing bowl",
+"0671": "newspaper torn",
+"1278": "sparkler",
+"2208": "ice cracking"
+},
+"beats": [
+{
+"name": "free from the rock",
+"t": 5.99,
+"jump": 6
+},
+{
+"name": "the cut",
+"t": 9.29,
+"jump": 10,
+"climb": null
+}
+],
+"layers": [
+{
+"name": "note",
+"sound": "MOONMOTH",
+"role": "moonlight sings (five notes)",
+"at": 0.35,
+"gain": -19,
+"src": {
+"file": "2285",
+"dur": 2.2
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.754
+},
+{
+"op": "lp",
+"f": 3000
+}
+],
+"fade": [
+0.012,
+1.2
+],
+"hall": 0.5,
+"pan": -0.3
+},
+{
+"name": "note",
+"sound": "MOONMOTH",
+"role": "moonlight sings (five notes)",
+"at": 1.35,
+"gain": -20,
+"src": {
+"file": "2285",
+"dur": 2.2
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.95004
+},
+{
+"op": "lp",
+"f": 3000
+}
+],
+"fade": [
+0.012,
+1.2
+],
+"hall": 0.5,
+"pan": 0.3
+},
+{
+"name": "breath",
+"sound": "MOONMOTH",
+"role": "wings breathe, cloth moves slowly",
+"at": 0.75,
+"gain": -20,
+"src": {
+"file": "1787",
+"start": 0.25,
+"dur": 0.7
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.55
+},
+{
+"op": "lp",
+"f": 1500
+}
+],
+"fade": [
+0.25,
+0.5
+],
+"room": 0.4
+},
+{
+"name": "breath2",
+"sound": "MOONMOTH",
+"role": "and back",
+"at": 1.75,
+"gain": -21,
+"src": {
+"file": "1788",
+"start": 0.12,
+"dur": 0.6
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.5
+},
+{
+"op": "lp",
+"f": 1400
+}
+],
+"fade": [
+0.25,
+0.5
+],
+"room": 0.4
+},
+{
+"name": "eyes",
+"sound": "MOONMOTH",
+"role": "the eyes open",
+"at": 2.35,
+"gain": -17,
+"src": {
+"file": "1109",
+"start": 2,
+"dur": 2.6
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.95
+},
+{
+"op": "env",
+"points": [
+[
+0,
+-20
+],
+[
+0.12,
+0
+],
+[
+2.4,
+-40
+]
+]
+},
+{
+"op": "lp",
+"f": 3200
+}
+],
+"fade": [
+0.03,
+1.2
+],
+"hall": 0.5
+},
+{
+"name": "note",
+"sound": "MOONMOTH",
+"role": "moonlight sings (five notes)",
+"at": 2.36,
+"gain": -19,
+"src": {
+"file": "2285",
+"dur": 2.2
+},
+"chain": [
+{
+"op": "speed",
+"x": 1.508
+},
+{
+"op": "lp",
+"f": 3000
+}
+],
+"fade": [
+0.012,
+1.2
+],
+"hall": 0.5
+},
+{
+"name": "note",
+"sound": "MOONMOTH",
+"role": "moonlight sings (five notes)",
+"at": 3.0,
+"gain": -18.0,
+"src": {
+"file": "2285",
+"dur": 2.2
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.754
+},
+{
+"op": "lp",
+"f": 3000
+}
+],
+"fade": [
+0.012,
+1.2
+],
+"hall": 0.5,
+"pan": 0.4
+},
+{
+"name": "note",
+"sound": "MOONMOTH",
+"role": "moonlight sings (five notes)",
+"at": 3.19,
+"gain": -17.5,
+"src": {
+"file": "2285",
+"dur": 2.2
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.8459880000000001
+},
+{
+"op": "lp",
+"f": 3000
+}
+],
+"fade": [
+0.012,
+1.2
+],
+"hall": 0.5,
+"pan": -0.4
+},
+{
+"name": "note",
+"sound": "MOONMOTH",
+"role": "moonlight sings (five notes)",
+"at": 3.38,
+"gain": -17.0,
+"src": {
+"file": "2285",
+"dur": 2.2
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.95004
+},
+{
+"op": "lp",
+"f": 3000
+}
+],
+"fade": [
+0.012,
+1.2
+],
+"hall": 0.5,
+"pan": 0.4
+},
+{
+"name": "note",
+"sound": "MOONMOTH",
+"role": "moonlight sings (five notes)",
+"at": 3.57,
+"gain": -16.5,
+"src": {
+"file": "2285",
+"dur": 2.2
+},
+"chain": [
+{
+"op": "speed",
+"x": 1.129492
+},
+{
+"op": "lp",
+"f": 3000
+}
+],
+"fade": [
+0.012,
+1.2
+],
+"hall": 0.5,
+"pan": -0.4
+},
+{
+"name": "note",
+"sound": "MOONMOTH",
+"role": "moonlight sings (five notes)",
+"at": 3.76,
+"gain": -16.0,
+"src": {
+"file": "2285",
+"dur": 2.2
+},
+"chain": [
+{
+"op": "speed",
+"x": 1.268228
+},
+{
+"op": "lp",
+"f": 3000
+}
+],
+"fade": [
+0.012,
+1.2
+],
+"hall": 0.5,
+"pan": 0.4
+},
+{
+"name": "note",
+"sound": "MOONMOTH",
+"role": "moonlight sings (five notes)",
+"at": 3.95,
+"gain": -15.5,
+"src": {
+"file": "2285",
+"dur": 2.2
+},
+"chain": [
+{
+"op": "speed",
+"x": 1.508
+},
+{
+"op": "lp",
+"f": 3000
+}
+],
+"fade": [
+0.012,
+1.2
+],
+"hall": 0.5,
+"pan": -0.4
+},
+{
+"name": "note",
+"sound": "MOONMOTH",
+"role": "moonlight sings (five notes)",
+"at": 4.14,
+"gain": -15.0,
+"src": {
+"file": "2285",
+"dur": 2.2
+},
+"chain": [
+{
+"op": "speed",
+"x": 1.6919760000000001
+},
+{
+"op": "lp",
+"f": 3000
+}
+],
+"fade": [
+0.012,
+1.2
+],
+"hall": 0.5,
+"pan": 0.4
+},
+{
+"name": "shiver",
+"sound": "MOONMOTH",
+"role": "wings tremble themselves warm",
+"at": 2.78,
+"gain": -25.0,
+"src": {
+"file": "1787",
+"start": 0.28,
+"dur": 0.3
+},
+"chain": [
+{
+"op": "speed",
+"x": 1.0
+},
+{
+"op": "lp",
+"f": 1700
+},
+{
+"op": "tame"
+}
+],
+"fade": [
+0.03,
+0.09
+],
+"room": 0.2,
+"pan": 0.35
+},
+{
+"name": "shiver",
+"sound": "MOONMOTH",
+"role": "wings tremble themselves warm",
+"at": 2.947,
+"gain": -24.375,
+"src": {
+"file": "1788",
+"start": 0.15,
+"dur": 0.3
+},
+"chain": [
+{
+"op": "speed",
+"x": 1.08
+},
+{
+"op": "lp",
+"f": 1700
+},
+{
+"op": "tame"
+}
+],
+"fade": [
+0.03,
+0.09
+],
+"room": 0.2,
+"pan": -0.35
+},
+{
+"name": "shiver",
+"sound": "MOONMOTH",
+"role": "wings tremble themselves warm",
+"at": 3.106,
+"gain": -23.778973509933778,
+"src": {
+"file": "1789",
+"start": 0.42,
+"dur": 0.3
+},
+"chain": [
+{
+"op": "speed",
+"x": 1.16
+},
+{
+"op": "lp",
+"f": 1700
+},
+{
+"op": "tame"
+}
+],
+"fade": [
+0.03,
+0.09
+],
+"room": 0.2,
+"pan": 0.35
+},
+{
+"name": "shiver",
+"sound": "MOONMOTH",
+"role": "wings tremble themselves warm",
+"at": 3.258,
+"gain": -23.20818095249751,
+"src": {
+"file": "1787",
+"start": 0.28,
+"dur": 0.3
+},
+"chain": [
+{
+"op": "speed",
+"x": 1.24
+},
+{
+"op": "lp",
+"f": 1700
+},
+{
+"op": "tame"
+}
+],
+"fade": [
+0.03,
+0.09
+],
+"room": 0.2,
+"pan": -0.35
+},
+{
+"name": "shiver",
+"sound": "MOONMOTH",
+"role": "wings tremble themselves warm",
+"at": 3.404,
+"gain": -22.65962916172754,
+"src": {
+"file": "1788",
+"start": 0.15,
+"dur": 0.3
+},
+"chain": [
+{
+"op": "speed",
+"x": 1.0
+},
+{
+"op": "lp",
+"f": 1700
+},
+{
+"op": "tame"
+}
+],
+"fade": [
+0.03,
+0.09
+],
+"room": 0.2,
+"pan": 0.35
+},
+{
+"name": "shiver",
+"sound": "MOONMOTH",
+"role": "wings tremble themselves warm",
+"at": 3.545,
+"gain": -22.13087725883316,
+"src": {
+"file": "1789",
+"start": 0.42,
+"dur": 0.3
+},
+"chain": [
+{
+"op": "speed",
+"x": 1.08
+},
+{
+"op": "lp",
+"f": 1700
+},
+{
+"op": "tame"
+}
+],
+"fade": [
+0.03,
+0.09
+],
+"room": 0.2,
+"pan": -0.35
+},
+{
+"name": "shiver",
+"sound": "MOONMOTH",
+"role": "wings tremble themselves warm",
+"at": 3.681,
+"gain": -21.6199031667653,
+"src": {
+"file": "1787",
+"start": 0.28,
+"dur": 0.3
+},
+"chain": [
+{
+"op": "speed",
+"x": 1.16
+},
+{
+"op": "lp",
+"f": 1700
+},
+{
+"op": "tame"
+}
+],
+"fade": [
+0.03,
+0.09
+],
+"room": 0.2,
+"pan": 0.35
+},
+{
+"name": "shiver",
+"sound": "MOONMOTH",
+"role": "wings tremble themselves warm",
+"at": 3.813,
+"gain": -21.12500905674755,
+"src": {
+"file": "1788",
+"start": 0.15,
+"dur": 0.3
+},
+"chain": [
+{
+"op": "speed",
+"x": 1.24
+},
+{
+"op": "lp",
+"f": 1700
+},
+{
+"op": "tame"
+}
+],
+"fade": [
+0.03,
+0.09
+],
+"room": 0.2,
+"pan": -0.35
+},
+{
+"name": "shiver",
+"sound": "MOONMOTH",
+"role": "wings tremble themselves warm",
+"at": 3.941,
+"gain": -20.64475266018895,
+"src": {
+"file": "1789",
+"start": 0.42,
+"dur": 0.3
+},
+"chain": [
+{
+"op": "speed",
+"x": 1.0
+},
+{
+"op": "lp",
+"f": 1700
+},
+{
+"op": "tame"
+}
+],
+"fade": [
+0.03,
+0.09
+],
+"room": 0.2,
+"pan": 0.35
+},
+{
+"name": "shiver",
+"sound": "MOONMOTH",
+"role": "wings tremble themselves warm",
+"at": 4.066,
+"gain": -20.17789627395989,
+"src": {
+"file": "1787",
+"start": 0.28,
+"dur": 0.3
+},
+"chain": [
+{
+"op": "speed",
+"x": 1.08
+},
+{
+"op": "lp",
+"f": 1700
+},
+{
+"op": "tame"
+}
+],
+"fade": [
+0.03,
+0.09
+],
+"room": 0.2,
+"pan": -0.35
+},
+{
+"name": "shiver",
+"sound": "MOONMOTH",
+"role": "wings tremble themselves warm",
+"at": 4.187,
+"gain": -19.72336817809872,
+"src": {
+"file": "1788",
+"start": 0.15,
+"dur": 0.3
+},
+"chain": [
+{
+"op": "speed",
+"x": 1.16
+},
+{
+"op": "lp",
+"f": 1700
+},
+{
+"op": "tame"
+}
+],
+"fade": [
+0.03,
+0.09
+],
+"room": 0.2,
+"pan": 0.35
+},
+{
+"name": "shiver",
+"sound": "MOONMOTH",
+"role": "wings tremble themselves warm",
+"at": 4.305,
+"gain": -19.28023295512716,
+"src": {
+"file": "1789",
+"start": 0.42,
+"dur": 0.3
+},
+"chain": [
+{
+"op": "speed",
+"x": 1.24
+},
+{
+"op": "lp",
+"f": 1700
+},
+{
+"op": "tame"
+}
+],
+"fade": [
+0.03,
+0.09
+],
+"room": 0.2,
+"pan": -0.35
+},
+{
+"name": "stone-hum",
+"sound": "MOONMOTH",
+"role": "the rock begins to glow",
+"at": 3.1,
+"gain": -24,
+"src": {
+"file": "1022",
+"start": 0.3,
+"dur": 1.0
+},
+"chain": [
+{
+"op": "stretch",
+"x": 3
+},
+{
+"op": "speed",
+"x": 0.5
+},
+{
+"op": "resonate",
+"notes": [
+73.4,
+110,
+146.8,
+220
+],
+"q": 40
+},
+{
+"op": "lp",
+"f": 900
+}
+],
+"fade": [
+1.0,
+0.5
+],
+"hall": 0.3
+},
+{
+"name": "wing",
+"sound": "MOONMOTH",
+"role": "big soft wing",
+"at": 4.43,
+"gain": -11.141506276418086,
+"src": {
+"file": "1787",
+"start": 0.25,
+"dur": 0.6
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.62
+},
+{
+"op": "lp",
+"f": 1900
+}
+],
+"fade": [
+0.07,
+0.4
+],
+"room": 0.25,
+"pan": -0.2
+},
+{
+"name": "air",
+"sound": "MOONMOTH",
+"role": "air pushed away",
+"at": 4.42,
+"gain": -14.141506276418086,
+"src": {
+"file": "0152",
+"start": 6.0,
+"dur": 0.9
+},
+"chain": [
+{
+"op": "speed",
+"x": [
+[
+0,
+0.8
+],
+[
+0.2,
+1.5
+],
+[
+0.6,
+0.6
+]
+]
+},
+{
+"op": "env",
+"points": [
+[
+0,
+-60
+],
+[
+0.15,
+0
+],
+[
+0.6,
+-60
+]
+]
+},
+{
+"op": "sweep",
+"f": [
+[
+0,
+500
+],
+[
+0.15,
+2200
+],
+[
+0.6,
+300
+]
+]
+}
+],
+"room": 0.2
+},
+{
+"name": "wing-weight",
+"sound": "MOONMOTH",
+"role": "you feel the push",
+"at": 4.51,
+"gain": -17.141506276418085,
+"src": {
+"file": "2340",
+"start": 0.05,
+"dur": 1
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.55
+},
+{
+"op": "lp",
+"f": 150
+}
+],
+"fade": [
+0.06,
+0.5
+]
+},
+{
+"name": "wing",
+"sound": "MOONMOTH",
+"role": "big soft wing",
+"at": 5.03,
+"gain": -10.75541259450356,
+"src": {
+"file": "1788",
+"start": 0.12,
+"dur": 0.6
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.68
+},
+{
+"op": "lp",
+"f": 1900
+}
+],
+"fade": [
+0.07,
+0.4
+],
+"room": 0.25,
+"pan": 0.2
+},
+{
+"name": "air",
+"sound": "MOONMOTH",
+"role": "air pushed away",
+"at": 5.02,
+"gain": -13.75541259450356,
+"src": {
+"file": "0152",
+"start": 7.3,
+"dur": 0.9
+},
+"chain": [
+{
+"op": "speed",
+"x": [
+[
+0,
+0.8
+],
+[
+0.2,
+1.5
+],
+[
+0.6,
+0.6
+]
+]
+},
+{
+"op": "env",
+"points": [
+[
+0,
+-60
+],
+[
+0.15,
+0
+],
+[
+0.6,
+-60
+]
+]
+},
+{
+"op": "sweep",
+"f": [
+[
+0,
+500
+],
+[
+0.15,
+2200
+],
+[
+0.6,
+300
+]
+]
+}
+],
+"room": 0.2
+},
+{
+"name": "wing-weight",
+"sound": "MOONMOTH",
+"role": "you feel the push",
+"at": 5.11,
+"gain": -16.75541259450356,
+"src": {
+"file": "2340",
+"start": 0.05,
+"dur": 1
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.55
+},
+{
+"op": "lp",
+"f": 150
+}
+],
+"fade": [
+0.06,
+0.5
+]
+},
+{
+"name": "wing",
+"sound": "MOONMOTH",
+"role": "big soft wing",
+"at": 5.563,
+"gain": -10.0,
+"src": {
+"file": "1789",
+"start": 0.38,
+"dur": 0.6
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.58
+},
+{
+"op": "lp",
+"f": 1900
+}
+],
+"fade": [
+0.07,
+0.4
+],
+"room": 0.25,
+"pan": 0
+},
+{
+"name": "air",
+"sound": "MOONMOTH",
+"role": "air pushed away",
+"at": 5.553,
+"gain": -13.0,
+"src": {
+"file": "0152",
+"start": 8.6,
+"dur": 0.9
+},
+"chain": [
+{
+"op": "speed",
+"x": [
+[
+0,
+0.8
+],
+[
+0.2,
+1.5
+],
+[
+0.6,
+0.6
+]
+]
+},
+{
+"op": "env",
+"points": [
+[
+0,
+-60
+],
+[
+0.15,
+0
+],
+[
+0.6,
+-60
+]
+]
+},
+{
+"op": "sweep",
+"f": [
+[
+0,
+500
+],
+[
+0.15,
+2200
+],
+[
+0.6,
+300
+]
+]
+}
+],
+"room": 0.2
+},
+{
+"name": "wing-weight",
+"sound": "MOONMOTH",
+"role": "you feel the push",
+"at": 5.643,
+"gain": -16.0,
+"src": {
+"file": "2340",
+"start": 0.05,
+"dur": 1
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.55
+},
+{
+"op": "lp",
+"f": 150
+}
+],
+"fade": [
+0.06,
+0.5
+]
+},
+{
+"name": "wing",
+"sound": "MOONMOTH",
+"role": "big soft wing",
+"at": 6.063,
+"gain": -10.0,
+"src": {
+"file": "1787",
+"start": 0.25,
+"dur": 0.6
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.62
+},
+{
+"op": "lp",
+"f": 1900
+}
+],
+"fade": [
+0.07,
+0.4
+],
+"room": 0.25,
+"pan": -0.2
+},
+{
+"name": "air",
+"sound": "MOONMOTH",
+"role": "air pushed away",
+"at": 6.053,
+"gain": -13.0,
+"src": {
+"file": "0152",
+"start": 9.9,
+"dur": 0.9
+},
+"chain": [
+{
+"op": "speed",
+"x": [
+[
+0,
+0.8
+],
+[
+0.2,
+1.5
+],
+[
+0.6,
+0.6
+]
+]
+},
+{
+"op": "env",
+"points": [
+[
+0,
+-60
+],
+[
+0.15,
+0
+],
+[
+0.6,
+-60
+]
+]
+},
+{
+"op": "sweep",
+"f": [
+[
+0,
+500
+],
+[
+0.15,
+2200
+],
+[
+0.6,
+300
+]
+]
+}
+],
+"room": 0.2
+},
+{
+"name": "wing-weight",
+"sound": "MOONMOTH",
+"role": "you feel the push",
+"at": 6.143,
+"gain": -16.0,
+"src": {
+"file": "2340",
+"start": 0.05,
+"dur": 1
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.55
+},
+{
+"op": "lp",
+"f": 150
+}
+],
+"fade": [
+0.06,
+0.5
+]
+},
+{
+"name": "wing",
+"sound": "MOONMOTH",
+"role": "big soft wing",
+"at": 6.523,
+"gain": -13.5,
+"src": {
+"file": "1788",
+"start": 0.12,
+"dur": 0.6
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.68
+},
+{
+"op": "lp",
+"f": 1500
+}
+],
+"fade": [
+0.1,
+0.4
+],
+"room": 0.25,
+"pan": 0.2
+},
+{
+"name": "air",
+"sound": "MOONMOTH",
+"role": "air pushed away",
+"at": 6.553,
+"gain": -16.5,
+"src": {
+"file": "0152",
+"start": 11.2,
+"dur": 0.9
+},
+"chain": [
+{
+"op": "speed",
+"x": [
+[
+0,
+0.8
+],
+[
+0.2,
+1.5
+],
+[
+0.6,
+0.6
+]
+]
+},
+{
+"op": "env",
+"points": [
+[
+0,
+-60
+],
+[
+0.15,
+0
+],
+[
+0.6,
+-60
+]
+]
+},
+{
+"op": "sweep",
+"f": [
+[
+0,
+500
+],
+[
+0.15,
+2200
+],
+[
+0.6,
+300
+]
+]
+}
+],
+"room": 0.2
+},
+{
+"name": "wing",
+"sound": "MOONMOTH",
+"role": "big soft wing",
+"at": 7.023,
+"gain": -14.384970693638108,
+"src": {
+"file": "1789",
+"start": 0.38,
+"dur": 0.6
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.58
+},
+{
+"op": "lp",
+"f": 1500
+}
+],
+"fade": [
+0.1,
+0.4
+],
+"room": 0.25,
+"pan": 0
+},
+{
+"name": "air",
+"sound": "MOONMOTH",
+"role": "air pushed away",
+"at": 7.053,
+"gain": -17.38497069363811,
+"src": {
+"file": "0152",
+"start": 12.5,
+"dur": 0.9
+},
+"chain": [
+{
+"op": "speed",
+"x": [
+[
+0,
+0.8
+],
+[
+0.2,
+1.5
+],
+[
+0.6,
+0.6
+]
+]
+},
+{
+"op": "env",
+"points": [
+[
+0,
+-60
+],
+[
+0.15,
+0
+],
+[
+0.6,
+-60
+]
+]
+},
+{
+"op": "sweep",
+"f": [
+[
+0,
+500
+],
+[
+0.15,
+2200
+],
+[
+0.6,
+300
+]
+]
+}
+],
+"room": 0.2
+},
+{
+"name": "wing",
+"sound": "MOONMOTH",
+"role": "big soft wing",
+"at": 7.557,
+"gain": -16.62149635608111,
+"src": {
+"file": "1787",
+"start": 0.25,
+"dur": 0.6
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.62
+},
+{
+"op": "lp",
+"f": 1500
+}
+],
+"fade": [
+0.1,
+0.4
+],
+"room": 0.25,
+"pan": -0.2
+},
+{
+"name": "air",
+"sound": "MOONMOTH",
+"role": "air pushed away",
+"at": 7.587,
+"gain": -19.62149635608111,
+"src": {
+"file": "0152",
+"start": 13.8,
+"dur": 0.9
+},
+"chain": [
+{
+"op": "speed",
+"x": [
+[
+0,
+0.8
+],
+[
+0.2,
+1.5
+],
+[
+0.6,
+0.6
+]
+]
+},
+{
+"op": "env",
+"points": [
+[
+0,
+-60
+],
+[
+0.15,
+0
+],
+[
+0.6,
+-60
+]
+]
+},
+{
+"op": "sweep",
+"f": [
+[
+0,
+500
+],
+[
+0.15,
+2200
+],
+[
+0.6,
+300
+]
+]
+}
+],
+"room": 0.2
+},
+{
+"name": "wing",
+"sound": "MOONMOTH",
+"role": "big soft wing",
+"at": 9.773,
+"gain": -19.00203313678385,
+"src": {
+"file": "1788",
+"start": 0.12,
+"dur": 0.6
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.68
+},
+{
+"op": "lp",
+"f": 1500
+}
+],
+"fade": [
+0.1,
+0.4
+],
+"room": 0.25,
+"pan": 0.2
+},
+{
+"name": "air",
+"sound": "MOONMOTH",
+"role": "air pushed away",
+"at": 9.803,
+"gain": -22.00203313678385,
+"src": {
+"file": "0152",
+"start": 15.1,
+"dur": 0.9
+},
+"chain": [
+{
+"op": "speed",
+"x": [
+[
+0,
+0.8
+],
+[
+0.2,
+1.5
+],
+[
+0.6,
+0.6
+]
+]
+},
+{
+"op": "env",
+"points": [
+[
+0,
+-60
+],
+[
+0.15,
+0
+],
+[
+0.6,
+-60
+]
+]
+},
+{
+"op": "sweep",
+"f": [
+[
+0,
+500
+],
+[
+0.15,
+2200
+],
+[
+0.6,
+300
+]
+]
+}
+],
+"room": 0.2
+},
+{
+"name": "wing",
+"sound": "MOONMOTH",
+"role": "big soft wing",
+"at": 10.323,
+"gain": -18.23892809569763,
+"src": {
+"file": "1789",
+"start": 0.38,
+"dur": 0.6
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.58
+},
+{
+"op": "lp",
+"f": 1500
+}
+],
+"fade": [
+0.1,
+0.4
+],
+"room": 0.25,
+"pan": 0
+},
+{
+"name": "air",
+"sound": "MOONMOTH",
+"role": "air pushed away",
+"at": 10.353,
+"gain": -21.23892809569763,
+"src": {
+"file": "0152",
+"start": 16.4,
+"dur": 0.9
+},
+"chain": [
+{
+"op": "speed",
+"x": [
+[
+0,
+0.8
+],
+[
+0.2,
+1.5
+],
+[
+0.6,
+0.6
+]
+]
+},
+{
+"op": "env",
+"points": [
+[
+0,
+-60
+],
+[
+0.15,
+0
+],
+[
+0.6,
+-60
+]
+]
+},
+{
+"op": "sweep",
+"f": [
+[
+0,
+500
+],
+[
+0.15,
+2200
+],
+[
+0.6,
+300
+]
+]
+}
+],
+"room": 0.2
+},
+{
+"name": "wing",
+"sound": "MOONMOTH",
+"role": "big soft wing",
+"at": 10.973,
+"gain": -19.26862405664354,
+"src": {
+"file": "1787",
+"start": 0.25,
+"dur": 0.6
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.62
+},
+{
+"op": "lp",
+"f": 1500
+}
+],
+"fade": [
+0.1,
+0.4
+],
+"room": 0.25,
+"pan": -0.2
+},
+{
+"name": "air",
+"sound": "MOONMOTH",
+"role": "air pushed away",
+"at": 11.003,
+"gain": -22.26862405664354,
+"src": {
+"file": "0152",
+"start": 17.700000000000003,
+"dur": 0.9
+},
+"chain": [
+{
+"op": "speed",
+"x": [
+[
+0,
+0.8
+],
+[
+0.2,
+1.5
+],
+[
+0.6,
+0.6
+]
+]
+},
+{
+"op": "env",
+"points": [
+[
+0,
+-60
+],
+[
+0.15,
+0
+],
+[
+0.6,
+-60
+]
+]
+},
+{
+"op": "sweep",
+"f": [
+[
+0,
+500
+],
+[
+0.15,
+2200
+],
+[
+0.6,
+300
+]
+]
+}
+],
+"room": 0.2
+},
+{
+"name": "wing",
+"sound": "MOONMOTH",
+"role": "big soft wing",
+"at": 11.657,
+"gain": -20.0483655831489,
+"src": {
+"file": "1788",
+"start": 0.12,
+"dur": 0.6
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.68
+},
+{
+"op": "lp",
+"f": 1500
+}
+],
+"fade": [
+0.1,
+0.4
+],
+"room": 0.25,
+"pan": 0.2
+},
+{
+"name": "air",
+"sound": "MOONMOTH",
+"role": "air pushed away",
+"at": 11.687,
+"gain": -23.0483655831489,
+"src": {
+"file": "0152",
+"start": 19.0,
+"dur": 0.9
+},
+"chain": [
+{
+"op": "speed",
+"x": [
+[
+0,
+0.8
+],
+[
+0.2,
+1.5
+],
+[
+0.6,
+0.6
+]
+]
+},
+{
+"op": "env",
+"points": [
+[
+0,
+-60
+],
+[
+0.15,
+0
+],
+[
+0.6,
+-60
+]
+]
+},
+{
+"op": "sweep",
+"f": [
+[
+0,
+500
+],
+[
+0.15,
+2200
+],
+[
+0.6,
+300
+]
+]
+}
+],
+"room": 0.2
+},
+{
+"name": "wing",
+"sound": "MOONMOTH",
+"role": "big soft wing",
+"at": 12.407,
+"gain": -20.584281954483295,
+"src": {
+"file": "1789",
+"start": 0.38,
+"dur": 0.6
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.58
+},
+{
+"op": "lp",
+"f": 1500
+}
+],
+"fade": [
+0.1,
+0.4
+],
+"room": 0.25,
+"pan": 0
+},
+{
+"name": "air",
+"sound": "MOONMOTH",
+"role": "air pushed away",
+"at": 12.437,
+"gain": -23.584281954483295,
+"src": {
+"file": "0152",
+"start": 20.3,
+"dur": 0.9
+},
+"chain": [
+{
+"op": "speed",
+"x": [
+[
+0,
+0.8
+],
+[
+0.2,
+1.5
+],
+[
+0.6,
+0.6
+]
+]
+},
+{
+"op": "env",
+"points": [
+[
+0,
+-60
+],
+[
+0.15,
+0
+],
+[
+0.6,
+-60
+]
+]
+},
+{
+"op": "sweep",
+"f": [
+[
+0,
+500
+],
+[
+0.15,
+2200
+],
+[
+0.6,
+300
+]
+]
+}
+],
+"room": 0.2
+},
+{
+"name": "wing",
+"sound": "MOONMOTH",
+"role": "big soft wing",
+"at": 13.173,
+"gain": -20.787841406380856,
+"src": {
+"file": "1787",
+"start": 0.25,
+"dur": 0.6
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.62
+},
+{
+"op": "lp",
+"f": 1500
+}
+],
+"fade": [
+0.1,
+0.4
+],
+"room": 0.25,
+"pan": -0.2
+},
+{
+"name": "air",
+"sound": "MOONMOTH",
+"role": "air pushed away",
+"at": 13.203,
+"gain": -23.787841406380856,
+"src": {
+"file": "0152",
+"start": 21.6,
+"dur": 0.9
+},
+"chain": [
+{
+"op": "speed",
+"x": [
+[
+0,
+0.8
+],
+[
+0.2,
+1.5
+],
+[
+0.6,
+0.6
+]
+]
+},
+{
+"op": "env",
+"points": [
+[
+0,
+-60
+],
+[
+0.15,
+0
+],
+[
+0.6,
+-60
+]
+]
+},
+{
+"op": "sweep",
+"f": [
+[
+0,
+500
+],
+[
+0.15,
+2200
+],
+[
+0.6,
+300
+]
+]
+}
+],
+"room": 0.2
+},
+{
+"name": "wing",
+"sound": "MOONMOTH",
+"role": "big soft wing",
+"at": 13.973,
+"gain": -20.926784803021707,
+"src": {
+"file": "1788",
+"start": 0.12,
+"dur": 0.6
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.68
+},
+{
+"op": "lp",
+"f": 1500
+}
+],
+"fade": [
+0.1,
+0.4
+],
+"room": 0.25,
+"pan": 0.2
+},
+{
+"name": "air",
+"sound": "MOONMOTH",
+"role": "air pushed away",
+"at": 14.003,
+"gain": -23.926784803021707,
+"src": {
+"file": "0152",
+"start": 22.900000000000002,
+"dur": 0.9
+},
+"chain": [
+{
+"op": "speed",
+"x": [
+[
+0,
+0.8
+],
+[
+0.2,
+1.5
+],
+[
+0.6,
+0.6
+]
+]
+},
+{
+"op": "env",
+"points": [
+[
+0,
+-60
+],
+[
+0.15,
+0
+],
+[
+0.6,
+-60
+]
+]
+},
+{
+"op": "sweep",
+"f": [
+[
+0,
+500
+],
+[
+0.15,
+2200
+],
+[
+0.6,
+300
+]
+]
+}
+],
+"room": 0.2
+},
+{
+"name": "wing",
+"sound": "MOONMOTH",
+"role": "big soft wing",
+"at": 14.773,
+"gain": -21.022365986225253,
+"src": {
+"file": "1789",
+"start": 0.38,
+"dur": 0.6
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.58
+},
+{
+"op": "lp",
+"f": 1500
+}
+],
+"fade": [
+0.1,
+0.4
+],
+"room": 0.25,
+"pan": 0
+},
+{
+"name": "air",
+"sound": "MOONMOTH",
+"role": "air pushed away",
+"at": 14.803,
+"gain": -24.022365986225253,
+"src": {
+"file": "0152",
+"start": 24.2,
+"dur": 0.9
+},
+"chain": [
+{
+"op": "speed",
+"x": [
+[
+0,
+0.8
+],
+[
+0.2,
+1.5
+],
+[
+0.6,
+0.6
+]
+]
+},
+{
+"op": "env",
+"points": [
+[
+0,
+-60
+],
+[
+0.15,
+0
+],
+[
+0.6,
+-60
+]
+]
+},
+{
+"op": "sweep",
+"f": [
+[
+0,
+500
+],
+[
+0.15,
+2200
+],
+[
+0.6,
+300
+]
+]
+}
+],
+"room": 0.2
+},
+{
+"name": "stone",
+"sound": "MOONMOTH",
+"role": "stones slip",
+"at": 4.99,
+"gain": -13,
+"src": {
+"file": "1022",
+"start": 0.2,
+"dur": 1.6
+},
+"chain": [
+{
+"op": "grains",
+"dur": 0.8,
+"n": 40,
+"size": 0.14,
+"speed": [
+0.5,
+0.75
+],
+"density": [
+[
+0,
+1
+],
+[
+0.25,
+0.8
+],
+[
+0.8,
+0.1
+]
+]
+},
+{
+"op": "lp",
+"f": 2400
+}
+],
+"room": 0.3,
+"fade": [
+0.03,
+0.4
+]
+},
+{
+"name": "crack",
+"sound": "MOONMOTH",
+"role": "the rock splits",
+"at": 5.0,
+"gain": -17,
+"src": {
+"file": "2208",
+"start": 0.05,
+"dur": 0.6
+},
+"chain": [
+{
+"op": "stretch",
+"x": 2
+},
+{
+"op": "speed",
+"x": 0.6
+},
+{
+"op": "lp",
+"f": 2400
+}
+],
+"room": 0.35,
+"fade": [
+0.03,
+0.5
+]
+},
+{
+"name": "grit",
+"sound": "MOONMOTH",
+"role": "small stones run",
+"at": 5.07,
+"gain": -21,
+"src": {
+"file": "1305",
+"start": 0.2,
+"dur": 1.2
+},
+"chain": [
+{
+"op": "grains",
+"dur": 0.7,
+"n": 16,
+"size": 0.07,
+"speed": [
+0.6,
+1.1
+],
+"density": [
+[
+0,
+1
+],
+[
+0.7,
+0.1
+]
+]
+},
+{
+"op": "lp",
+"f": 3000
+}
+],
+"room": 0.3
+},
+{
+"name": "stone",
+"sound": "MOONMOTH",
+"role": "stones slip",
+"at": 5.52,
+"gain": -11,
+"src": {
+"file": "1022",
+"start": 0.2,
+"dur": 1.6
+},
+"chain": [
+{
+"op": "grains",
+"dur": 0.8,
+"n": 40,
+"size": 0.14,
+"speed": [
+0.5,
+0.75
+],
+"density": [
+[
+0,
+1
+],
+[
+0.25,
+0.8
+],
+[
+0.8,
+0.1
+]
+]
+},
+{
+"op": "lp",
+"f": 2400
+}
+],
+"room": 0.3,
+"fade": [
+0.03,
+0.4
+]
+},
+{
+"name": "crack",
+"sound": "MOONMOTH",
+"role": "the rock splits",
+"at": 5.53,
+"gain": -15,
+"src": {
+"file": "2208",
+"start": 0.05,
+"dur": 0.6
+},
+"chain": [
+{
+"op": "stretch",
+"x": 2
+},
+{
+"op": "speed",
+"x": 0.6
+},
+{
+"op": "lp",
+"f": 2400
+}
+],
+"room": 0.35,
+"fade": [
+0.03,
+0.5
+]
+},
+{
+"name": "grit",
+"sound": "MOONMOTH",
+"role": "small stones run",
+"at": 5.6,
+"gain": -19,
+"src": {
+"file": "1305",
+"start": 0.2,
+"dur": 1.2
+},
+"chain": [
+{
+"op": "grains",
+"dur": 0.7,
+"n": 16,
+"size": 0.07,
+"speed": [
+0.6,
+1.1
+],
+"density": [
+[
+0,
+1
+],
+[
+0.7,
+0.1
+]
+]
+},
+{
+"op": "lp",
+"f": 3000
+}
+],
+"room": 0.3
+},
+{
+"name": "pop-drum",
+"sound": "MOONMOTH",
+"role": "free!",
+"at": 5.99,
+"gain": -6,
+"src": {
+"file": "2340",
+"dur": 2
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.5
+},
+{
+"op": "distort",
+"drive": 7,
+"mix": 0.5
+},
+{
+"op": "lp",
+"f": 1300
+}
+],
+"hit": true,
+"room": 0.15,
+"fade": [
+0.002,
+0.8
+]
+},
+{
+"name": "pop-stone",
+"sound": "MOONMOTH",
+"role": "the rock bursts",
+"at": 5.99,
+"gain": -8,
+"src": {
+"file": "1808",
+"dur": 0.4
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.6
+},
+{
+"op": "distort",
+"drive": 6,
+"mix": 0.4
+},
+{
+"op": "lp",
+"f": 2600
+}
+],
+"hit": true,
+"room": 0.35,
+"fade": [
+0.002,
+0.3
+]
+},
+{
+"name": "pop-ice",
+"sound": "MOONMOTH",
+"role": "edge breaks",
+"at": 5.99,
+"gain": -9,
+"src": {
+"file": "2208",
+"start": 0.22,
+"dur": 0.5
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.55
+},
+{
+"op": "lp",
+"f": 3400
+}
+],
+"hit": true,
+"room": 0.3,
+"fade": [
+0.002,
+0.3
+]
+},
+{
+"name": "pop-grit",
+"sound": "MOONMOTH",
+"role": "shards fall in the grass",
+"at": 6.11,
+"gain": -17,
+"src": {
+"file": "1022",
+"start": 0.2,
+"dur": 1.5
+},
+"chain": [
+{
+"op": "grains",
+"dur": 1.3,
+"n": 26,
+"size": 0.09,
+"speed": [
+0.7,
+1.2
+],
+"density": [
+[
+0,
+1
+],
+[
+0.6,
+0.6
+],
+[
+1.3,
+0.1
+]
+]
+},
+{
+"op": "lp",
+"f": 2800
+}
+],
+"room": 0.3
+},
+{
+"name": "draw",
+"sound": "MOONMOTH",
+"role": "the blade slides out and rings",
+"at": 5.99,
+"gain": -15,
+"src": {
+"file": "1484",
+"start": 0.05,
+"dur": 3
+},
+"chain": [
+{
+"op": "speed",
+"x": 1.5
+},
+{
+"op": "hp",
+"f": 300
+},
+{
+"op": "lp",
+"f": 3600
+}
+],
+"fade": [
+0.03,
+1.4
+],
+"hall": 0.4
+},
+{
+"name": "rise",
+"sound": "MOONMOTH",
+"role": "carried up",
+"at": 6.04,
+"gain": -13,
+"src": {
+"file": "0152",
+"start": 12,
+"dur": 2
+},
+"chain": [
+{
+"op": "speed",
+"x": [
+[
+0,
+0.8
+],
+[
+0.35,
+1.9
+],
+[
+0.9,
+0.7
+]
+]
+},
+{
+"op": "env",
+"points": [
+[
+0,
+-60
+],
+[
+0.3,
+0
+],
+[
+0.9,
+-60
+]
+]
+},
+{
+"op": "lp",
+"f": 2600
+}
+],
+"room": 0.2
+},
+{
+"name": "turn",
+"sound": "MOONMOTH",
+"role": "it turns in the air",
+"at": 6.45,
+"gain": -15,
+"src": {
+"file": "0152",
+"start": 16,
+"dur": 2.4
+},
+"chain": [
+{
+"op": "speed",
+"x": [
+[
+0,
+0.8
+],
+[
+0.5,
+2.1
+],
+[
+1.2,
+0.7
+]
+]
+},
+{
+"op": "env",
+"points": [
+[
+0,
+-60
+],
+[
+0.5,
+0
+],
+[
+1.2,
+-60
+]
+]
+},
+{
+"op": "lp",
+"f": 2400
+}
+],
+"pan": [
+[
+0,
+0.7
+],
+[
+1.2,
+-0.7
+]
+],
+"room": 0.25
+},
+{
+"name": "note",
+"sound": "MOONMOTH",
+"role": "moonlight sings (five notes)",
+"at": 7.55,
+"gain": -19,
+"src": {
+"file": "2285",
+"dur": 2.2
+},
+"chain": [
+{
+"op": "speed",
+"x": 1.268228
+},
+{
+"op": "lp",
+"f": 3000
+}
+],
+"fade": [
+0.012,
+1.2
+],
+"hall": 0.5
+},
+{
+"name": "note",
+"sound": "MOONMOTH",
+"role": "moonlight sings (five notes)",
+"at": 7.62,
+"gain": -22,
+"src": {
+"file": "2285",
+"dur": 2.2
+},
+"chain": [
+{
+"op": "speed",
+"x": 1.90008
+},
+{
+"op": "lp",
+"f": 3000
+}
+],
+"fade": [
+0.012,
+1.2
+],
+"hall": 0.5
+},
+{
+"name": "g-gong",
+"sound": "MOONMOTH",
+"role": "pulls the ear forward",
+"at": 9.04,
+"gain": -13,
+"src": {
+"file": "1484",
+"start": 0.1,
+"dur": 1.3
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.85
+},
+{
+"op": "reverse"
+},
+{
+"op": "lp",
+"f": 2400
+}
+],
+"ends": true,
+"fade": [
+0.8,
+0.012
+]
+},
+{
+"name": "g-choir",
+"sound": "MOONMOTH",
+"role": "the moon ring sings",
+"at": 7.95,
+"gain": -19,
+"src": {
+"file": "0152",
+"start": 8,
+"dur": 1.6
+},
+"chain": [
+{
+"op": "resonate",
+"notes": [
+130.8,
+196,
+261.6,
+392,
+523.3
+],
+"q": 90
+},
+{
+"op": "speed",
+"x": [
+[
+0,
+0.94
+],
+[
+1.09,
+1.2
+]
+]
+},
+{
+"op": "env",
+"points": [
+[
+0,
+-60
+],
+[
+0.98,
+0
+],
+[
+1.09,
+-3
+]
+]
+}
+],
+"hall": 0.2,
+"fade": [
+0.05,
+0.012
+]
+},
+{
+"name": "g-sparks",
+"sound": "MOONMOTH",
+"role": "flakes of light run to the blade",
+"at": 8.0,
+"gain": -20,
+"src": {
+"file": "1278",
+"start": 5,
+"dur": 6
+},
+"chain": [
+{
+"op": "grains",
+"dur": 1.03,
+"n": 60,
+"size": 0.04,
+"speed": [
+0.35,
+0.8
+],
+"density": [
+[
+0,
+0.1
+],
+[
+1.03,
+1
+]
+]
+},
+{
+"op": "lp",
+"f": 4000
+}
+],
+"room": 0.15,
+"fade": [
+0.05,
+0.01
+]
+},
+{
+"name": "g-air",
+"sound": "MOONMOTH",
+"role": "air drawn in",
+"at": 9.04,
+"gain": -15,
+"src": {
+"file": "0671",
+"start": 12.2,
+"dur": 1.2
+},
+"chain": [
+{
+"op": "stretch",
+"x": 3
+},
+{
+"op": "speed",
+"x": 1.6
+},
+{
+"op": "sweep",
+"f": [
+[
+0,
+300
+],
+[
+1.0,
+900
+],
+[
+2.2,
+3000
+]
+]
+},
+{
+"op": "env",
+"points": [
+[
+0,
+-60
+],
+[
+1.0,
+-26
+],
+[
+2.05,
+0
+],
+[
+2.1,
+-2
+]
+]
+}
+],
+"ends": true
+},
+{
+"name": "c-swish",
+"sound": "MOONMOTH",
+"role": "the blade is faster than the eye",
+"at": 9.3,
+"gain": -8,
+"src": {
+"file": "0152",
+"start": 20,
+"dur": 1.6
+},
+"chain": [
+{
+"op": "speed",
+"x": [
+[
+0,
+1.4
+],
+[
+0.1,
+2.6
+],
+[
+0.5,
+0.7
+]
+]
+},
+{
+"op": "distort",
+"drive": 8,
+"mix": 0.5
+},
+{
+"op": "env",
+"points": [
+[
+0,
+-40
+],
+[
+0.09,
+0
+],
+[
+0.5,
+-60
+]
+]
+},
+{
+"op": "lp",
+"f": 3800
+}
+],
+"hit": true,
+"pan": [
+[
+0,
+-0.6
+],
+[
+0.4,
+0.6
+]
+],
+"room": 0.2
+},
+{
+"name": "c-drum",
+"sound": "MOONMOTH",
+"role": "the punch",
+"at": 9.3,
+"gain": -3,
+"src": {
+"file": "2340",
+"dur": 2
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.45
+},
+{
+"op": "distort",
+"drive": 8,
+"mix": 0.5
+},
+{
+"op": "lp",
+"f": 1500
+}
+],
+"hit": true,
+"room": 0.15,
+"fade": [
+0.002,
+0.9
+]
+},
+{
+"name": "c-bite",
+"sound": "MOONMOTH",
+"role": "first instant",
+"at": 9.3,
+"gain": -9,
+"src": {
+"file": "1808",
+"dur": 0.3
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.65
+},
+{
+"op": "distort",
+"drive": 8,
+"mix": 0.4
+},
+{
+"op": "lp",
+"f": 3800
+}
+],
+"hit": true,
+"room": 0.3,
+"fade": [
+0.001,
+0.2
+]
+},
+{
+"name": "c-sub",
+"sound": "MOONMOTH",
+"role": "you feel it",
+"at": 9.3,
+"gain": -7,
+"src": {
+"gen": "tone",
+"f": [
+[
+0,
+95
+],
+[
+0.3,
+46
+],
+[
+1.5,
+34
+]
+],
+"dur": 1.5
+},
+"chain": [
+{
+"op": "distort",
+"drive": 5,
+"mix": 0.4
+}
+],
+"fade": [
+0.004,
+1.1
+]
+},
+{
+"name": "c-body",
+"sound": "MOONMOTH",
+"role": "light tears open",
+"at": 9.3,
+"gain": -9,
+"src": {
+"file": "3180",
+"start": 4.1,
+"dur": 2
+},
+"chain": [
+{
+"op": "distort",
+"drive": 12,
+"mode": "hard",
+"mix": 0.4
+},
+{
+"op": "band",
+"f": 480,
+"oct": 4
+},
+{
+"op": "sweep",
+"f": [
+[
+0,
+3600
+],
+[
+1.8,
+300
+]
+]
+}
+],
+"hall": 0.2,
+"fade": [
+0.004,
+1.3
+]
+},
+{
+"name": "c-ring",
+"sound": "MOONMOTH",
+"role": "the blade rings on",
+"at": 9.31,
+"gain": -15,
+"src": {
+"file": "1484",
+"start": 0.05,
+"dur": 4
+},
+"chain": [
+{
+"op": "speed",
+"x": 1.26
+},
+{
+"op": "hp",
+"f": 250
+},
+{
+"op": "lp",
+"f": 3400
+},
+{
+"op": "flange",
+"ms": 3,
+"f": 0.4
+}
+],
+"fade": [
+0.02,
+2.2
+],
+"hall": 0.5
+},
+{
+"name": "w-fly",
+"sound": "MOONMOTH",
+"role": "the wing of light flies away",
+"at": 9.6,
+"gain": -15,
+"src": {
+"file": "3181",
+"start": 2.6,
+"dur": 3
+},
+"chain": [
+{
+"op": "speed",
+"x": [
+[
+0,
+0.9
+],
+[
+2,
+0.6
+]
+]
+},
+{
+"op": "sweep",
+"f": [
+[
+0,
+1500
+],
+[
+2,
+250
+]
+]
+}
+],
+"fade": [
+0.2,
+1.4
+],
+"hall": 0.35
+},
+{
+"name": "w-sing",
+"sound": "MOONMOTH",
+"role": "it sings while it goes",
+"at": 9.55,
+"gain": -20,
+"src": {
+"file": "1109",
+"start": 2,
+"dur": 4
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.62
+},
+{
+"op": "env",
+"points": [
+[
+0,
+-60
+],
+[
+0.35,
+0
+],
+[
+1.9,
+-30
+]
+]
+},
+{
+"op": "lp",
+"f": 2200
+}
+],
+"hall": 0.5
+},
+{
+"name": "b-breath",
+"sound": "MOONMOTH",
+"role": "the light holds, then lets go",
+"at": 11.5,
+"gain": -18,
+"src": {
+"file": "2317",
+"dur": 2.5
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.7
+},
+{
+"op": "reverse"
+},
+{
+"op": "lp",
+"f": 2600
+}
+],
+"ends": true,
+"fade": [
+0.6,
+0.03
+]
+},
+{
+"name": "b-paper",
+"sound": "MOONMOTH",
+"role": "many small wings at once",
+"at": 11.48,
+"gain": -13,
+"src": {
+"file": "0671",
+"start": 12.2,
+"dur": 2
+},
+"chain": [
+{
+"op": "grains",
+"dur": 1.9,
+"n": 120,
+"size": 0.07,
+"speed": [
+0.8,
+1.4
+],
+"density": [
+[
+0,
+0.2
+],
+[
+0.35,
+1
+],
+[
+1.9,
+0.1
+]
+]
+},
+{
+"op": "lp",
+"f": 3400
+},
+{
+"op": "width",
+"x": 1.6
+}
+],
+"room": 0.3,
+"fade": [
+0.05,
+0.6
+]
+},
+{
+"name": "b-cloth",
+"sound": "MOONMOTH",
+"role": "and bigger ones",
+"at": 11.5,
+"gain": -15,
+"src": {
+"file": "1789",
+"start": 0.42,
+"dur": 0.45
+},
+"chain": [
+{
+"op": "grains",
+"dur": 2.2,
+"n": 50,
+"size": 0.1,
+"speed": [
+1.1,
+1.7
+],
+"density": [
+[
+0,
+0.2
+],
+[
+0.4,
+1
+],
+[
+2.2,
+0.1
+]
+]
+},
+{
+"op": "lp",
+"f": 2400
+}
+],
+"room": 0.3,
+"fade": [
+0.05,
+0.8
+]
+},
+{
+"name": "note",
+"sound": "MOONMOTH",
+"role": "moonlight sings (five notes)",
+"at": 11.46,
+"gain": -19,
+"src": {
+"file": "2285",
+"dur": 2.2
+},
+"chain": [
+{
+"op": "speed",
+"x": 2.536456
+},
+{
+"op": "lp",
+"f": 3000
+}
+],
+"fade": [
+0.012,
+1.2
+],
+"hall": 0.5,
+"pan": 0.6
+},
+{
+"name": "note",
+"sound": "MOONMOTH",
+"role": "moonlight sings (five notes)",
+"at": 11.56,
+"gain": -19,
+"src": {
+"file": "2285",
+"dur": 2.2
+},
+"chain": [
+{
+"op": "speed",
+"x": 1.90008
+},
+{
+"op": "lp",
+"f": 3000
+}
+],
+"fade": [
+0.012,
+1.2
+],
+"hall": 0.5,
+"pan": -0.6
+},
+{
+"name": "note",
+"sound": "MOONMOTH",
+"role": "moonlight sings (five notes)",
+"at": 11.64,
+"gain": -19,
+"src": {
+"file": "2285",
+"dur": 2.2
+},
+"chain": [
+{
+"op": "speed",
+"x": 2.258984
+},
+{
+"op": "lp",
+"f": 3000
+}
+],
+"fade": [
+0.012,
+1.2
+],
+"hall": 0.5,
+"pan": 0.6
+},
+{
+"name": "note",
+"sound": "MOONMOTH",
+"role": "moonlight sings (five notes)",
+"at": 11.74,
+"gain": -19,
+"src": {
+"file": "2285",
+"dur": 2.2
+},
+"chain": [
+{
+"op": "speed",
+"x": 1.508
+},
+{
+"op": "lp",
+"f": 3000
+}
+],
+"fade": [
+0.012,
+1.2
+],
+"hall": 0.5,
+"pan": -0.6
+},
+{
+"name": "note",
+"sound": "MOONMOTH",
+"role": "moonlight sings (five notes)",
+"at": 11.82,
+"gain": -19,
+"src": {
+"file": "2285",
+"dur": 2.2
+},
+"chain": [
+{
+"op": "speed",
+"x": 1.6919760000000001
+},
+{
+"op": "lp",
+"f": 3000
+}
+],
+"fade": [
+0.012,
+1.2
+],
+"hall": 0.5,
+"pan": 0.6
+},
+{
+"name": "note",
+"sound": "MOONMOTH",
+"role": "moonlight sings (five notes)",
+"at": 11.93,
+"gain": -19,
+"src": {
+"file": "2285",
+"dur": 2.2
+},
+"chain": [
+{
+"op": "speed",
+"x": 1.268228
+},
+{
+"op": "lp",
+"f": 3000
+}
+],
+"fade": [
+0.012,
+1.2
+],
+"hall": 0.5,
+"pan": -0.6
+},
+{
+"name": "note",
+"sound": "MOONMOTH",
+"role": "moonlight sings (five notes)",
+"at": 12.05,
+"gain": -19,
+"src": {
+"file": "2285",
+"dur": 2.2
+},
+"chain": [
+{
+"op": "speed",
+"x": 1.90008
+},
+{
+"op": "lp",
+"f": 3000
+}
+],
+"fade": [
+0.012,
+1.2
+],
+"hall": 0.5,
+"pan": 0.6
+},
+{
+"name": "note",
+"sound": "MOONMOTH",
+"role": "moonlight sings (five notes)",
+"at": 12.18,
+"gain": -19,
+"src": {
+"file": "2285",
+"dur": 2.2
+},
+"chain": [
+{
+"op": "speed",
+"x": 1.129492
+},
+{
+"op": "lp",
+"f": 3000
+}
+],
+"fade": [
+0.012,
+1.2
+],
+"hall": 0.5,
+"pan": -0.6
+},
+{
+"name": "note",
+"sound": "MOONMOTH",
+"role": "moonlight sings (five notes)",
+"at": 12.34,
+"gain": -19,
+"src": {
+"file": "2285",
+"dur": 2.2
+},
+"chain": [
+{
+"op": "speed",
+"x": 1.508
+},
+{
+"op": "lp",
+"f": 3000
+}
+],
+"fade": [
+0.012,
+1.2
+],
+"hall": 0.5,
+"pan": 0.6
+},
+{
+"name": "note",
+"sound": "MOONMOTH",
+"role": "moonlight sings (five notes)",
+"at": 12.55,
+"gain": -19,
+"src": {
+"file": "2285",
+"dur": 2.2
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.95004
+},
+{
+"op": "lp",
+"f": 3000
+}
+],
+"fade": [
+0.012,
+1.2
+],
+"hall": 0.5,
+"pan": -0.6
+},
+{
+"name": "note",
+"sound": "MOONMOTH",
+"role": "moonlight sings (five notes)",
+"at": 12.9,
+"gain": -17,
+"src": {
+"file": "2285",
+"dur": 2.2
+},
+"chain": [
+{
+"op": "speed",
+"x": 1.268228
+},
+{
+"op": "lp",
+"f": 3000
+}
+],
+"fade": [
+0.012,
+1.2
+],
+"hall": 0.5,
+"pan": 0.6
+},
+{
+"name": "note",
+"sound": "MOONMOTH",
+"role": "moonlight sings (five notes)",
+"at": 13.4,
+"gain": -17,
+"src": {
+"file": "2285",
+"dur": 2.2
+},
+"chain": [
+{
+"op": "speed",
+"x": 1.129492
+},
+{
+"op": "lp",
+"f": 3000
+}
+],
+"fade": [
+0.012,
+1.2
+],
+"hall": 0.5,
+"pan": -0.6
+},
+{
+"name": "note",
+"sound": "MOONMOTH",
+"role": "moonlight sings (five notes)",
+"at": 14.05,
+"gain": -17,
+"src": {
+"file": "2285",
+"dur": 2.2
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.8459880000000001
+},
+{
+"op": "lp",
+"f": 3000
+}
+],
+"fade": [
+0.012,
+1.2
+],
+"hall": 0.5,
+"pan": 0.6
+},
+{
+"name": "note",
+"sound": "MOONMOTH",
+"role": "moonlight sings (five notes)",
+"at": 14.8,
+"gain": -17,
+"src": {
+"file": "2285",
+"dur": 2.2
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.754
+},
+{
+"op": "lp",
+"f": 3000
+}
+],
+"fade": [
+0.012,
+1.2
+],
+"hall": 0.5,
+"pan": -0.6
+},
+{
+"name": "moths-by",
+"sound": "MOONMOTH",
+"role": "small moths pass close",
+"at": 12.7,
+"gain": -24,
+"src": {
+"file": "1788",
+"start": 0.14,
+"dur": 0.35
+},
+"chain": [
+{
+"op": "grains",
+"dur": 2.4,
+"n": 34,
+"size": 0.06,
+"speed": [
+1.3,
+1.8
+],
+"density": [
+[
+0,
+0.5
+],
+[
+1.2,
+1
+],
+[
+2.4,
+0.2
+]
+]
+},
+{
+"op": "lp",
+"f": 2600
+}
+],
+"pan": [
+[
+0,
+-0.8
+],
+[
+2.4,
+0.8
+]
+],
+"room": 0.3,
+"fade": [
+0.3,
+0.8
+]
+}
+]
+}

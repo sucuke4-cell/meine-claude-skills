@@ -331,7 +331,49 @@ def finish(done):
     bpy.context.view_layer.update(); return root
 
 
+def region(objs, name):
+    """Before join_parts(): marks pieces, so rig() can hang them on another chain than the rest of their part (the tail of a wing)."""
+    for o in objs: g = o.vertex_groups.new(name="reg_" + name); g.add(range(len(o.data.vertices)), 1, "REPLACE")
+
+
+def rig(done, chains):
+    """After finish(): bones, so thin things bend softly instead of folding like boards. chains = {"Fore": dict(part="WingUp", twin="WingLow", path=[(x, y, z), ...], region=None, parent=None)}
+    The path is the middle line of the upper front piece. Every chain exists four times: U / L = up / down, F / B = x > 0 / x < 0. Bone names: ForeUF1, ForeUF2 ... parent = ("Hind", 2) hangs a chain on bone 2 of another one."""
+    root = bpy.data.objects["Weapon"]; arm = bpy.data.objects.new("Rig", bpy.data.armatures.new("Rig")); bpy.context.scene.collection.objects.link(arm); arm.parent = root; bpy.context.view_layer.objects.active = arm; bpy.ops.object.mode_set(mode="EDIT"); E = arm.data.edit_bones
+    flip = lambda p, z, x: Vector((p[0] * x, p[1], p[2] * z)); base = E.new("Body"); base.head, base.tail = (0, 0, 0), (0, .5, 0); base.use_deform = False
+    for n, c in chains.items():
+        for a, z in (("U", 1), ("L", -1)):
+            for b, x in (("F", 1), ("B", -1)):
+                last = E[f"{c['parent'][0]}{a}{b}{c['parent'][1]}"] if c.get("parent") else base
+                for i in range(len(c["path"]) - 1): e = E.new(f"{n}{a}{b}{i + 1}"); e.head, e.tail = flip(c["path"][i], z, x), flip(c["path"][i + 1], z, x); e.parent = last; last = e
+    bpy.ops.object.mode_set(mode="OBJECT"); by = {}
+    for n, c in chains.items():
+        for key, a in ((c["part"], "U"), (c.get("twin"), "L")):
+            if key: by.setdefault(key, []).append((n, c, a))
+    for key, L in by.items():
+        o = done[key]; me = o.data; P = o.location.copy(); reg = {g.index: g.name[4:] for g in o.vertex_groups if g.name.startswith("reg_")}; todo = []
+        for v in me.vertices:
+            w = v.co + P; r = next((reg[g.group] for g in v.groups if g.group in reg and g.weight > .5), None); n, c, a = next((q for q in L if q[1].get("region") == r and (q[2] == "U" or len({k[2] for k in L}) == 1)), L[0])
+            if c.get("twin") == key: a = "L"
+            if c.get("both"): a = "U" if w.z > 0 else "L"
+            path = [Vector(p) for p in c["path"]]; q = Vector((abs(w.x), w.y, abs(w.z))); best = (9e9, 0)
+            for i, (s, t) in enumerate(zip(path, path[1:])):
+                d = t - s; u = (q - s).dot(d) / d.length_squared; k = max(0, min(1, u)); far = (s + d * k - q).length
+                if far < best[0]: best = (far, i + k)
+            m = len(path) - 1; s = best[1]; j = round(s); todo.append((v.index, n + a + ("F" if w.x >= 0 else "B"), s, j, m))
+        for g in list(o.vertex_groups): o.vertex_groups.remove(g)
+        for i, name, s, j, m in todo:                       # soft change of .4 of a bone on both sides of every joint
+            u = max(0, min(1, (s - j + .4) / .8)); u = u * u * (3 - 2 * u)
+            for k, f in (((j, 1 - u), (j + 1, u)) if 0 < j < m else ((max(1, min(m, int(s) + 1)), 1),)):
+                if f > 1e-4: (o.vertex_groups.get(f"{name}{k}") or o.vertex_groups.new(name=f"{name}{k}")).add([i], f, "REPLACE")
+        mw = o.matrix_world.copy(); o.parent = arm; o.matrix_world = mw; o.modifiers.new("Rig", "ARMATURE").object = arm
+    bpy.context.view_layer.update(); return arm
+
+
 def export(folder, name):
+    for o in bpy.data.objects:                             # the paint helpers are baked in; left in the file they would tint the item a second time
+        if o.type == "MESH" and o.data.materials and o.data.materials[0].name == name:
+            for a in list(o.data.color_attributes): o.data.color_attributes.remove(a)
     bpy.ops.object.select_all(action="SELECT"); kw = dict(use_selection=True)
     bpy.ops.export_scene.gltf(filepath=f"{folder}/{name}.glb", export_format="GLB", export_yup=True, **kw)
     bpy.data.orphans_purge(do_recursive=True)              # the drawings are baked in now
