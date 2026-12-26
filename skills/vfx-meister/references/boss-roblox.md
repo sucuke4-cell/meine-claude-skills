@@ -149,3 +149,15 @@ Goal: the user opens one file, presses Play and one button, and sends one pictur
 - With one player some attacks never come (throws need somebody who stands right). In the watch mode give the boss a place in front of him instead.
 - What no script can measure: whether the skin follows the bones. Ask the user for a picture in motion, and give a button with the other way of joining the bones.
 - Particles cannot use an EditableImage: take `rbxasset://textures/particles/...` for the test and say so.
+
+## 14. From the finished fight into a running game (hand-over package)
+Goal: another session with Studio builds it in without asking anything.
+- **20 MB per file is the limit for uploads** (Open Cloud Assets guide). Check it before writing the guide. Normal maps as PNG are the biggest block: JPEG q92 without colour subsampling, then colours of 2048 with q88, only then 1024, face last. Compare skin, bones and weights byte for byte and look at both pictures side by side.
+- **A switch per boss, all off.** The game stays as it is until somebody turns one on, and one word brings the old boss back. If a model or the code is missing, the old boss stays and the output says what is missing.
+- **Small hooks at fixed lines instead of a patch of whole files**, with `--check` and `--out`. It then fits before or after the packages of others. Test it on a copy of today's game **and** on a copy with the waiting packages; the order that works goes into the guide.
+- **Keep the owner of hearts, reward, saving.** The new code brings the fight, the old service keeps the rest. Look for everything that counts something at the old places (hits, dodges, blocks for a winner card), otherwise it silently stays zero.
+- **Run the game's own server and client files against the new fight** in the stand-in, with fixed plans: whole fight, freeze, late player, far away and back, empty arena, everybody out, test buttons, server hangs, an error in the middle. Reward exactly once.
+- **Freeze powers stop both sides at the same moment** (one message with time and length) and never inside a cut scene.
+- **The importer may turn the axes of every mesh** (here 180 degrees). Do not guess: compare the area-weighted middle of the skin with the middle of its box, vote over all pieces, write the turn as an attribute that the drawing code reads.
+- **Sounds as one sheet per boss** (all takes in a row, a table with start and length): 8 uploads instead of 200, and one id to enter.
+- The guide needs: order, list of files with the place for every id, how to check, how to undo, what is a proposal, what nobody has tested yet. The text the user pastes names the permission to upload in one own sentence, so the user can delete it; say so.

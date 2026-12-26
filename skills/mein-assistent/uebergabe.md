@@ -1,4 +1,10 @@
-# AKTUELL (2026-12-26, später): Studio-Test der acht neuen Bosse ist vorbereitet
+# AKTUELL (2026-12-26, abends): Einbau-Paket der acht neuen Bosse ist fertig, die Laptop-Sitzung baut ein
+- Auftrag des Nutzers: Die Sitzung „Rain Catcher Roblox-Simulator“ soll alles bekommen und selbst einbauen. Text zum Einfügen: Vault `Rain Catcher/34 Bosse Einbau.md`. Anleitung: `Games/RainCatcher/design/bosse_v3/roblox/EINBAU.md`, Liste der Uploads: `einbau/HOCHLADEN.md`.
+- Fertig: Töne (`toene/`, 8 Dateien), Verbindung zu `BossService` (`einbau/`, Schalter `Config.BOSS_V3`, alle aus), Code-Modell `RainCatcherBossesV3.rbxm`, Prüf-Programm `ImportCheck`. 48 Läufe mit dem echten Spiel-Code am Rechner ohne Fehler. **Nicht in Studio getestet, nichts hochgeladen, `src` unverändert.**
+- Reihenfolge am Laptop: Test-Dateien ansehen, Boss-Tore, Pass-Shop, Titel, Ladebild, dann die Bosse, einer nach dem anderen (Drencher zuerst). Nicht veröffentlichen.
+- Diese Sitzung ändert am Spiel weiter nichts selbst.
+
+# (2026-12-26, später): Studio-Test der acht neuen Bosse ist vorbereitet
 - Auftrag des Nutzers: „Studio-Test vorbereiten“. Ergebnis: acht lokale Test-Dateien im Vault `Modelle/Studio-Test/<Boss> TEST.rbxl`, Anleitung `Ablauf/Boss-Test in Studio.md`, Technik `Games/RainCatcher/design/bosse_v3/roblox/studio_test/README.md`. Nichts hochgeladen, Spiel unverändert.
 - Am Rechner geprüft (Mini-Roblox öffnet die echte Datei und spielt ganze Kämpfe). **Noch nicht in Studio getestet.** Der Nutzer oder die Laptop-Sitzung öffnet zuerst „Captain Gumball TEST“, drückt ZUSCHAUEN und schickt den BERICHT.
 - Danach, nur mit dem Ja des Nutzers: Modelle, kleine Bilder und Töne hochladen und auf einem echten Handy testen. Die Test-Dateien nie veröffentlichen.

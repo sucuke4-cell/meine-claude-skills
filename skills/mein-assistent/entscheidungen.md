@@ -5,6 +5,12 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-26 – Die Laptop-Sitzung baut die acht neuen Bosse ins Spiel ein**
+- Auftrag: „die andere sitzung … wartet grade darauf das ich ihm alles schicke damit er das alles dan selber ins game einbauen tut“. Damit sind die neuen Bosse für den Einbau freigegeben.
+- Weg: fertiges Paket mit Schalter je Boss, Anleitung und einem Text, den der Nutzer selbst einfügt. Er enthält die Erlaubnis für private, kostenlose Uploads; der Nutzer kann den Satz löschen.
+- Folge/Regel: Die alte Regel „Gulpmaw und Gesicht vom Glacier Brute nicht ändern“ gilt für die neuen Bosse nicht mehr. Moor Shadow bleibt gesperrt. Immer nur einen Boss einschalten, nicht veröffentlichen.
+- Offen: ja (Ergebnis aus Studio, Kampf-Länge, Belohnung).
+
 **2026-12-26 – Studio-Test der neuen Bosse vorbereiten**
 - Auftrag: „Studio-Test vorbereiten“ (Antwort auf die Frage nach Captain Gumball, damit sind alle acht Roblox-Proben angenommen).
 - Weg: eigene Test-Dateien, ein Boss je Datei, Modelle gepackt in der Datei. So braucht es kein Hochladen und das Spiel bleibt unberührt.
