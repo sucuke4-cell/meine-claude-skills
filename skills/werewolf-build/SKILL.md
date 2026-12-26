@@ -68,3 +68,8 @@ Private vault: `Games/RainCatcher/design/bosse_v3/wolf_studie/spiel_wolf.py` (mo
 - **Hanging chain without physics parts**: points with fixed distance, solved in the rig code. Measure the stretch: pulling both ends evenly gave 2.2 times the length in fast attacks; a last pass from top to bottom gives exactly 1.
 - **Test with the real motion code first**, then look at the joints from near in the wildest poses, front and back.
 - **Import check**: compare centre and size of every part with a table, try four turns, refuse everything that is more than .3 studs off. Test it with imports that are wrong on purpose.
+
+## Hair turntable for videos (26.12.2026)
+- Fur needs at least 14 samples, an ACCURATE denoiser prefilter and a close camera (wolf fills the frame). With 8 samples from far away the denoiser turns the hair into plastic.
+- Parent camera, lights and moon to one empty and turn that: every side gets the same rim light.
+- When the camera circles inside a set, set `clip_start` and compare neighbouring frames by numbers. A single frame inside a prop is easy to miss by eye.
