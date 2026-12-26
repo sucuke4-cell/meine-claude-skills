@@ -5,6 +5,11 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-26 – Skill-Pakete Roblox HQ, EXQ und R6 Full Kit ganz übernehmen**
+- Nutzer: „man kann immer alles gebrauchen“. Auch die Anime-Bewegungen, „den es ist sowieso im privaten“.
+- Folge/Regel: alles nur im privaten Vault. Anime-Figuren und ihre Bewegungen nur zum Üben, nie in ein veröffentlichtes Spiel oder Video (Regel „nichts 1:1 kopieren“ bleibt).
+- Offen: nein.
+
 **2026-12-26 – Der neue Werwolf kommt ins Spiel**
 - Nutzer: „der gefällt mir so gut das ich ihn in mein game jetzt haben will“. Er gibt das Paket selbst an die Laptop-Sitzung weiter, „halt wie bisher“.
 - Folge/Regel: „Moor Shadow nie ändern“ gilt nicht mehr für sein Aussehen (ersetzt den nächsten Eintrag). Attacken bleiben gleich. Der alte Wolf bleibt als Reserve. Nicht veröffentlichen.

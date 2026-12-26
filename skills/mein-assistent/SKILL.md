@@ -76,6 +76,9 @@ Lies **`entscheidungen.md`** (in diesem Skill-Ordner) am Anfang jeder Sitzung bz
 | Bild von Gegenstand, Tier, Gebäude, Fahrzeug → echtes 3D, von allen Seiten richtig, mit .blend, großem Bild und drehbarer Seite („mach das in 3D“, „wie ChatGPT“) | `bild-zu-3d` (photo3d.py, viewer.html; immer 8 Ansichten prüfen) |
 | R6-Figuren bewegen: Laufen, Schlag-Kombo, Kick, Dash, Idle, Tanz, Vorlage nachbauen | `xyzin-r6-animation` (öffentlich, MIT, von Xyzin) |
 | Waffen-Kampf und Parkour für R6 mit fertigen Bewegungen | `folk-combat-animation` (PRIVAT im Vault unter Tools/; übernehmen, nur kleine Änderungen) |
+| R6-Kampf, Zwischenszene, Kamera, steife Bewegung, Treffer ohne Wucht (26 Skills) | `exq-animation-skills` (PRIVAT im Vault unter Tools/; zuerst `exq-r6-motion-engine`) |
+| R6-Bewegung für ein Video in Blender, Posen-Regeln, Kampf mit zwei Figuren | `r6-full-kit` (PRIVAT im Vault unter Tools/; nicht für Rain Catcher; Anime-Sets nie veröffentlichen) |
+| Drache, NPC, Burg, Requisiten-Set, ganze Karte in Blender; fertiges Modell oder Animation mit Skript prüfen; Karte ruckelt | `roblox-hq-skills` (PRIVAT im Vault unter Tools/) |
 | Bewegung aus einem VIDEO als Roblox-Animation nachbauen (R6/R15), rutschende Füße oder Arme im Körper reparieren | `roblox-cinematic-video-animator` (PRIVAT im Vault unter Tools/; ohne Video lieber `make-anim`) |
 | Roblox-Menü soll cool auf- und zugehen, Kaufen als großer Moment | `himo-cool-ui` (PRIVAT im Vault unter Tools/; nur Ideen und Regeln, bauen mit `fwjelaa-ui-builder`) |
 | Ganze Szene, Haus, Tempel, Auto, Drache oder Effekt-Film nach EINEM Bild 1:1 in Blender (mit fertigen Beispiel-Skripten) | `jelly-recreations` (PRIVAT im Vault unter Tools/) zusammen mit `bild-zu-3d` (Abschnitt 3c, Kamera zuerst) |
