@@ -1,6 +1,6 @@
 # Moonmoth: Claude Opus 5.6, 1 prompt
 
-Video: `Moonmoth_erwacht.mp4` (15.6 s, 9:16) · Cover: `Moonmoth_cover.jpg` · Sound: own mix from 17 CC0 recordings (BigSoundBank) · built with `skills/weapon-craft/examples/moonmoth_live/`
+Video: `Moonmoth_1_prompt.mp4`, opening title made with `title.js` (15.6 s, 9:16) · Cover: `Moonmoth_cover.jpg` · Sound: own mix from 17 CC0 recordings (BigSoundBank) · built with `skills/weapon-craft/examples/moonmoth_live/`
 Truth check: the one prompt ("Flügelschlag und Effekte") made movement, effects, film and sound. The sword model came from an earlier prompt. The YouTube text says so.
 
 ## YouTube title
