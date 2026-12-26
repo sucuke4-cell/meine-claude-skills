@@ -795,3 +795,5 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 - 26.12.2026, Antwort auf die drei neuen Szenen: DRIZZLE, TEMPEST, Fenster und Garten passen. DOWNPOUR nicht, weil man nicht versteht, was zu sehen ist. Regel: Jedes kleine Bild muss auf einen Blick lesbar sein (ganzer Boss, eine klare Handlung, ruhiger Hintergrund). Klein ansehen, bevor es verschickt wird.
 - Töne gehören von Anfang an zu jedem neuen Fenster und jeder neuen Welt, nicht erst auf Nachfrage.
 - Jede Sitzung holt den neuesten Stand selbst (beide Repos, Tagebuch, Offene Aufgaben, neue Skills) und erledigt Funde anderer Sitzungen. Der Nutzer will nichts zwischen Sitzungen weitergeben.
+- 26.12.2026: OK "alles hochladen / Ordner freigeben, alles einbauen, testen und speichern, nichts veröffentlichen". Erledigt am 27.12.2026 (Version 109): Garten, Fenster, Töne, 17 leichte Boss-Dateien.
+- Regel für neue Boss-Effekte: Teile ohne Knochen hochladen, sonst ruckelt das Spiel. Bosse brauchen einen festen Körper, und die Kamera kommt näher, wenn der Boss davor steht.
