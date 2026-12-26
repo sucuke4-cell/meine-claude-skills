@@ -5,6 +5,9 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-27 – Musik für Rain Catcher freigegeben**
+„Musik passt“ · ruhige Musik mit Pausen, in denen nur der Regen zu hören ist, Boss-Musik mit derselben Melodie in Moll · Nutzer · Folge: dieser Stil gilt für weitere Musik im Spiel, Ja zum Hochladen dieser 4 Dateien und zum Einbau kam am selben Tag, andere Uploads weiter einzeln fragen · offen: Ausführung am Laptop
+
 **2026-12-26 – Film „DO NOT FEED“ noch nicht machen**
 - Nutzer: „ne mach den film noch nicht aber solange du daraus gelent hast passt es“. Er wollte stattdessen sehen, wie eine Waffe gebaut wird.
 - Folge/Regel: Film erst anfassen, wenn der Nutzer es selbst sagt. Bilder und Zeitplan bleiben liegen.

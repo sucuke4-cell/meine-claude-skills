@@ -1,0 +1,151 @@
+{
+"title": "Moonmoth flap_a",
+"length": 0.8,
+"names": {
+"0152": "wind",
+"1278": "sparkler",
+"1787": "umbrella flap",
+"3181": "thunder"
+},
+"lufs": -20,
+"fade_out": 0.15,
+"lead": 0.12,
+"layers": [
+{
+"name": "cloth",
+"sound": "MOONMOTH FLAP_A",
+"role": "the wing pushes the air",
+"at": 0.12,
+"gain": -8,
+"src": {
+"file": "1787",
+"start": 0.605,
+"dur": 0.5
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.72
+},
+{
+"op": "lp",
+"f": 2400
+}
+],
+"hit": true,
+"fade": [
+0.045,
+0.28
+],
+"room": 0.15
+},
+{
+"name": "air",
+"sound": "MOONMOTH FLAP_A",
+"role": "soft puff",
+"at": 0.12,
+"gain": -12,
+"src": {
+"file": "0152",
+"start": 3,
+"dur": 0.55
+},
+"chain": [
+{
+"op": "speed",
+"x": 1.2
+},
+{
+"op": "sweep",
+"f": [
+[
+0,
+500
+],
+[
+0.12,
+1500
+],
+[
+0.4,
+300
+]
+]
+}
+],
+"hit": true,
+"fade": [
+0.07,
+0.3
+]
+},
+{
+"name": "low",
+"sound": "MOONMOTH FLAP_A",
+"role": "weight of the wing",
+"at": 0.1,
+"gain": -17,
+"src": {
+"file": "3181",
+"start": 0.6,
+"dur": 0.4
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.8
+},
+{
+"op": "lp",
+"f": 420
+}
+],
+"fade": [
+0.06,
+0.25
+]
+},
+{
+"name": "dust",
+"sound": "MOONMOTH FLAP_A",
+"role": "wing dust",
+"at": 0.16,
+"gain": -27,
+"src": {
+"file": "1278",
+"start": 1,
+"dur": 3
+},
+"chain": [
+{
+"op": "grains",
+"dur": 0.4,
+"n": 12,
+"size": 0.05,
+"speed": [
+0.8,
+1.2
+],
+"density": [
+[
+0,
+1
+],
+[
+0.4,
+0.1
+]
+]
+},
+{
+"op": "lp",
+"f": 6000
+}
+],
+"fade": [
+0.02,
+0.2
+]
+}
+]
+}

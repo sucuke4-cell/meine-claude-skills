@@ -1,0 +1,389 @@
+{
+"title": "Moonmoth charge",
+"length": 4.0,
+"names": {
+"0152": "wind",
+"1109": "singing bowl",
+"1278": "sparkler",
+"1484": "gong",
+"2285": "thumb piano"
+},
+"lufs": -18,
+"fade_out": 0.6,
+"lead": 1.0,
+"layers": [
+{
+"name": "hum",
+"sound": "MOONMOTH CHARGE",
+"role": "moonlight gathers, then waits",
+"at": 0,
+"gain": -13,
+"src": {
+"file": "1109",
+"start": 2,
+"dur": 3.1
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.78
+},
+{
+"op": "trem",
+"f": [
+[
+0,
+2.5
+],
+[
+1,
+8
+],
+[
+4,
+6
+]
+],
+"depth": 0.4
+},
+{
+"op": "sweep",
+"f": [
+[
+0,
+350
+],
+[
+1,
+2600
+],
+[
+4,
+1500
+]
+]
+},
+{
+"op": "env",
+"points": [
+[
+0,
+-34
+],
+[
+0.5,
+-14
+],
+[
+1.0,
+0
+],
+[
+1.5,
+-5
+],
+[
+4,
+-9
+]
+]
+}
+],
+"fade": [
+0.05,
+0.6
+]
+},
+{
+"name": "air",
+"sound": "MOONMOTH CHARGE",
+"role": "air is pulled in",
+"at": 1.0,
+"gain": -14,
+"src": {
+"file": "0152",
+"start": 4,
+"dur": 0.85
+},
+"chain": [
+{
+"op": "reverse"
+},
+{
+"op": "speed",
+"x": 0.9
+},
+{
+"op": "sweep",
+"f": [
+[
+0,
+300
+],
+[
+0.9,
+1900
+]
+]
+},
+{
+"op": "env",
+"points": [
+[
+0,
+-26
+],
+[
+0.5,
+-9
+],
+[
+1,
+0
+]
+]
+}
+],
+"ends": true,
+"fade": [
+0.1,
+0.03
+],
+"pan": [
+[
+0,
+-0.5
+],
+[
+0.9,
+0.3
+]
+]
+},
+{
+"name": "gong",
+"sound": "MOONMOTH CHARGE",
+"role": "pull towards the cut",
+"at": 1.02,
+"gain": -14,
+"src": {
+"file": "1484",
+"start": 0.05,
+"dur": 0.95
+},
+"chain": [
+{
+"op": "reverse"
+},
+{
+"op": "speed",
+"x": 1.0
+},
+{
+"op": "lp",
+"f": 1700
+},
+{
+"op": "env",
+"points": [
+[
+0,
+-24
+],
+[
+0.5,
+-8
+],
+[
+1,
+0
+]
+]
+}
+],
+"ends": true,
+"fade": [
+0.1,
+0.03
+]
+},
+{
+"name": "dust",
+"sound": "MOONMOTH CHARGE",
+"role": "dust flies to the blade",
+"at": 1.0,
+"gain": -22,
+"src": {
+"file": "1278",
+"start": 1,
+"dur": 4
+},
+"chain": [
+{
+"op": "grains",
+"dur": 0.8,
+"n": 36,
+"size": 0.06,
+"speed": [
+0.7,
+1.2
+],
+"density": [
+[
+0,
+0.05
+],
+[
+0.95,
+1
+]
+]
+},
+{
+"op": "lp",
+"f": 5000
+}
+],
+"ends": true,
+"fade": [
+0.1,
+0.02
+]
+},
+{
+"name": "note",
+"sound": "MOONMOTH CHARGE",
+"role": "moonlight sings",
+"at": 0.06,
+"gain": -26,
+"src": {
+"file": "2285",
+"dur": 2
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.754
+},
+{
+"op": "lp",
+"f": 3000
+}
+],
+"fade": [
+0.02,
+1.0
+],
+"hall": 0.5,
+"pan": 0.35
+},
+{
+"name": "note",
+"sound": "MOONMOTH CHARGE",
+"role": "moonlight sings",
+"at": 0.25,
+"gain": -24,
+"src": {
+"file": "2285",
+"dur": 2
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.8459880000000001
+},
+{
+"op": "lp",
+"f": 3000
+}
+],
+"fade": [
+0.02,
+1.0
+],
+"hall": 0.5,
+"pan": -0.35
+},
+{
+"name": "note",
+"sound": "MOONMOTH CHARGE",
+"role": "moonlight sings",
+"at": 0.44,
+"gain": -22,
+"src": {
+"file": "2285",
+"dur": 2
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.95004
+},
+{
+"op": "lp",
+"f": 3000
+}
+],
+"fade": [
+0.02,
+1.0
+],
+"hall": 0.5,
+"pan": 0.35
+},
+{
+"name": "note",
+"sound": "MOONMOTH CHARGE",
+"role": "moonlight sings",
+"at": 0.6300000000000001,
+"gain": -20,
+"src": {
+"file": "2285",
+"dur": 2
+},
+"chain": [
+{
+"op": "speed",
+"x": 1.129492
+},
+{
+"op": "lp",
+"f": 3000
+}
+],
+"fade": [
+0.02,
+1.0
+],
+"hall": 0.5,
+"pan": -0.35
+},
+{
+"name": "note",
+"sound": "MOONMOTH CHARGE",
+"role": "moonlight sings",
+"at": 0.8200000000000001,
+"gain": -18,
+"src": {
+"file": "2285",
+"dur": 2
+},
+"chain": [
+{
+"op": "speed",
+"x": 1.268228
+},
+{
+"op": "lp",
+"f": 3000
+}
+],
+"fade": [
+0.02,
+1.0
+],
+"hall": 0.5,
+"pan": 0.35
+}
+]
+}

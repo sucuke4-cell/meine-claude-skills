@@ -31,7 +31,7 @@ Before the hit: something that climbs (reversed gong, wind with opening filter, 
 `speed` (number or curve: size and age), `stretch` (1-4x; above 3 it turns into a soft cloud), `pitch`, `reverse`, `sweep` (filter that opens or closes), `distort`, `grains` (a swarm of tiny pieces that gets denser), `resonate` (any noise sings a chord), `tame` (takes out clicks and knocks), `morph` (two sources melt into a third), `flange`, `echo`, `trem`, `loop`, `width`, `env`.
 **Stop before it loses its name:** real materials (water, stone, cloth, wood) stay at speed 0.8-1.1, only magic goes further. If `hear` says "explosion" to water, take out drum and deep tone first.
 Whole films: one small scale (5 notes) for everything that glows, quiet scenes at most about 15 dB under the hit so a phone still plays them, no two bright notes close together at the end (doorbell).
-Everyday things that work: vacuum cleaner slow = pull of a hole; zipper stretched 8x = space tears; paper in grains = things fly past; ice at half speed = thick glass; didgeridoo = floor hum; rope sliding slow = a room groans; wind through `resonate` = choir of light. More in the learning book.
+Everyday things that work: vacuum cleaner slow = pull of a hole; zipper stretched 8x = space tears; paper in grains = things fly past; ice at half speed = thick glass; fire = real crackling wood in front, flame and flutter 14 dB lower and dull (loud flame alone is heard as rain or eruption), speed 0.85-1.0; didgeridoo = floor hum; rope sliding slow = a room groans; wind through `resonate` = choir of light. More in the learning book.
 
 ## 4. The recipe
 ```json
@@ -44,7 +44,7 @@ Everyday things that work: vacuum cleaner slow = pull of a hole; zipper stretche
 
 ## 5. Measure, never guess
 `render` checks: loudness, peak, every hit within one frame of its picture, stands out from what came before, audible on a phone (above 200 Hz), the way there climbs, real silence, not sharp or hissing, mono, number of recordings. All must be ok. A failed check is fixed in the recipe; change a check only when it measures the wrong thing, and write that down.
-Then `hear master.wav master.wav@1.6-4.2`: a recognition model says what it sounds like. "Explosion", "Breaking" are good. Animal, knock, typewriter, speech high in the list = change the layer (see the user's taste). It is a hint, not a pair of ears: say honestly that only the user can really listen.
+Then `hear master.wav master.wav@1.6-4.2`: a recognition model says what it sounds like. "Explosion", "Breaking" are good. Animal, knock, typewriter, speech high in the list = change the layer (see the user's taste). It prints `| fine` or `| CHANGE: ...` for things the user dislikes. `compare a.wav b.wav ...` finds sounds of a set that are too much alike (above .97; two variants of one wing beat may be). `render` also says when a layer uses an almost silent piece of a recording: move `start`. It is a hint, not a pair of ears: say honestly that only the user can really listen.
 Look at the wave picture: flat from the start = something begins too early.
 
 ## 6. The user's taste (always)

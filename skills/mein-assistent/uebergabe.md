@@ -1,4 +1,27 @@
-# AKTUELL (2026-12-26, neueste): Moonmoth hat Flügelschlag, Effekte, Film und Seite zum Ausprobieren
+# AKTUELL (2026-12-27, neueste): 21 neue Musikstücke, für jede Welt und jeden Boss
+- Auftrag des Nutzers: "Mach eigene Musik für jede Welt und für jeden Boss".
+- Fertig: 5 Welten (Rainy Town behält ihr Stück) und 8 Bosse mit je Kampf und Wut (Drencher behält seins). Vault `Games/RainCatcher/design/musik_v1/` (README zuerst lesen), Notiz `Rain Catcher/40 Musik.md`.
+- **Noch nicht vom Nutzer freigegeben, kein Ja zum Hochladen dieser 21.** Das Ja vom selben Tag gilt nur für die ersten 4 Dateien und den Einbau.
+- `GameMusic.luau` ist erweitert und nimmt das freigegebene Stück der Stadt oder von Drencher, solange ein eigenes fehlt. Die Laptop-Sitzung kann also mit den 4 Dateien anfangen und das neue Skript nehmen.
+- Nur am Rechner geprüft (Skript 50 von 50 mit nachgebautem Roblox), nicht in Studio.
+
+# (2026-12-27, davor): Musik für Rain Catcher fertig und freigegeben ("Musik passt")
+- Auftrag des Nutzers: ruhige Hintergrundmusik, bei der man den Regen noch hört, und Boss-Musik.
+- Fertig im Vault: `Games/RainCatcher/design/musik_v1/` (README zuerst lesen): ruhige Musik 90 s, Boss, Boss-Wut, gewonnen, dazu `roblox/GameMusic.luau`. Notiz `Rain Catcher/40 Musik.md`.
+- **Vom Nutzer freigegeben am 27.12.2026. Nicht in `src`, nicht hochgeladen, nicht in Studio getestet.** Skript nur mit nachgebautem Roblox geprüft (23 von 23).
+- **Ja vom Nutzer am 27.12.2026: Laptop-Sitzung darf genau diese 4 Dateien zu Roblox hochladen und die Musik einbauen. Spiel veröffentlichen gehört nicht dazu.**
+- Nächster Schritt am Laptop, wenn der Nutzer „Bau die Musik ein“ schreibt: die 4 Dateien hochladen, danach baut die Laptop-Sitzung ein (5 Schritte in der README, eigener Schalter „Music“).
+- Mögliche Erweiterung, nur wenn er will: eigene Stücke pro Welt oder pro Boss. Film "DO NOT FEED" bleibt liegen.
+
+# (2026-12-26, davor): Roblox-Skripte für Moonmoth, Koi-Blaster schwimmt, neue Sounds
+- Auftrag des Nutzers: so viel wie möglich weiterarbeiten, immer wieder testen, alle Skills verbessern, auch SFX, alles schicken.
+- **Roblox-Version Moonmoth** (`weapon-craft/roblox/`, zuerst README lesen): allgemeines Knochen-Modul `LivingRig`, Schwert, Server, Client, Einbau-Hilfe, eine Datei für Studio (`pack.py`). 22 von 22 Prüfungen bestanden, aber **nur am Rechner mit Ersatz-Objekten, NICHT in Roblox Studio, nichts hochgeladen, in keinem Spiel.**
+- **Härtetest Koi-Blaster:** 24 Knochen, Schwimmbewegung, Wasserstrahl, Lotus, Film 13 s mit Ton (`examples/koi_live/`). Neu im Bausatz: `spine()` für Körper, die keine Flügel sind.
+- **Ton:** Feuer geübt, neun Einzel-Sounds, Koi-Film. `sfx_designer.py` kann `compare`, und `hear` meldet Fehler. Der Nutzer hat sie gehört: "Sounds passen" (26.12.2026). Hochladen zu Roblox trotzdem erst nach einem eigenen Ja.
+- Vault: `Modelle/Moonmoth/` (Effekt-Modell, Einbau-Datei), `Modelle/KoiBlaster/` (neue GLB mit Knochen). Filme liegen nur im Chat.
+- Nächster Schritt am Laptop, wenn der Nutzer will: in einer KOPIE eines Spiels importieren und nach der README testen. Film "DO NOT FEED" bleibt liegen, bis er es sagt.
+
+# (2026-12-26, davor): Moonmoth hat Flügelschlag, Effekte, Film und Seite zum Ausprobieren
 - Auftrag des Nutzers: "Flügelschlag und Effekte" für das Falter-Schwert.
 - Fertig: 53 Gelenke (Flügel, Schwänze, Fühler), Flügelschlag nach echten Messwerten vom Mondfalter, Effekte (Flügelstaub, Lichtlinien, Mondring, Hieb als Falterflügel, kleine Falter), Film 15,6 s mit eigenem Ton, 3D-Seite mit Knöpfen.
 - Wo: `weapon-craft` (Kit: `region`, `rig`, `turntable.py --page`; Beispiel `examples/moonmoth_live/`, alles bauen mit `build.sh`), Tonrezept `video-studio/shared/sfx_recipes/moonmoth.json`, Vault `Modelle/Moonmoth/` (neue GLB, Texturen, Seite). Der Film liegt nur im Chat, nicht im Repo.

@@ -85,6 +85,7 @@ butt = plate("butt", spline([(.02, -.42), (.02, -.42), (.03, -.52), (-.10, -.56)
 guard = sweep("guard", spline([(0, .52, .22), (0, .50, .06), (0, .38, -.06), (0, .20, -.07), (0, .06, -.02)], 5), .032, gold, 5, 1.2, half=True)
 trigger = plate("trigger", spline([(.30, .24), (.30, .24), (.27, .12), (.31, .02), (.31, .02), (.26, .02), (.215, .12), (.23, .24), (.23, .24)], 4), 0, .032, gold, .01)
 
+region(barbel, "barbel")
 part("Body", [skin, scale, crown, brow, cheek, jaw, eye_ring, eye, spark, cuff, cuff2, keel, ribs])
 part("Muzzle", [lips, throat, barbel], (0, 2.0, Z)); part("MuzzleGlow", [glow_in], (0, 1.98, Z)); part("Core", [core], (0, 1.16, Z)); part("Strip", [strip], (0, .6, .26))
 part("Gill", [gill, gillrim, gillmark], (0, 1.08, Z)); part("BackFin", [back, backr], (0, 1.0, 1.0)); part("SideFin", [side, sider], (0, .58, .39)); part("Tail", [tail, tailr], (0, -1.06, .60))
@@ -92,4 +93,9 @@ part("Grip", [grip, bands, butt, guard]); part("Trigger", [trigger], (0, .27, .2
 point("Grip", 0, 0); point("Muzzle", 2.2, Z); point("Core", 1.16, Z); point("HandLeft", .75, .24); point("Splash", -1.75, .60)
 os.makedirs(OUT, exist_ok=True); done = join_parts()
 if not QUICK: bake(done, OUT, "Koi", 512 if "--small" in sys.argv else 2048, {"Core": .5, "MuzzleGlow": .5, "Strip": .5, "Body": 1.1}, 10)
-finish(done); export(OUT, "KoiBlaster")
+finish(done)
+spine(done, {"Spine": dict(parts=["Body", "Tail"], path=[(0, -.38, .61), (0, -.62, .60), (0, -.86, .60), (0, -1.08, .60), (0, -1.38, .60), (0, -1.68, .60), (0, -1.98, .60)]),
+             "Back": dict(parts=["BackFin"], path=[(0, .30, 1.0), (0, .22, 1.17), (0, .12, 1.33), (0, .02, 1.50)]),
+             "Side": dict(parts=["SideFin"], path=[(.30, .60, .39), (.325, .34, .31), (.325, .10, .22), (.325, -.14, .13)], mirror=True),
+             "Barb": dict(parts=["Muzzle"], path=[(.19, 1.98, .50), (.27, 1.95, .39), (.33, 1.77, .33), (.35, 1.54, .35), (.37, 1.32, .30)], mirror=True, region="barbel")})
+export(OUT, "KoiBlaster")
