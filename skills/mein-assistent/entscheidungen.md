@@ -770,3 +770,8 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 - Tränke oder andere Boosts gewünscht, aber erst Ideen zeigen und aussuchen lassen.
 - Danach: Auf ALLEN Geräten nach rechts. Links ist der Daumen zum Laufen, dort nie Knöpfe hinlegen.
 - Die UI soll neu und viel lebendiger werden. Entwurf (Regenrohr, Glas-Knöpfe, Ente, Trank-Laden) gezeigt, Nutzer: „Ja, alles einbauen“.
+
+## 2026-12-26 — Rain Catcher: Wolkengarten und Fenster neu, Qualität beim ersten Mal
+- Nutzer: Wolkengarten, Topf-Fenster, Rain Buddies und Album-Seite sahen nicht gut aus, nicht voll, nicht lebendig. Das wurde schon mehrmals gesagt.
+- Regel: Jeden Entwurf vor dem Zeigen neben die besten eigenen Bilder legen. Keine flachen Karten, keine leeren Inseln. Fenster = 3D-Ding aus der Spielwelt mit bewegten Teilen.
+- Boss-Stufen: erst wählbar, wenn der Boss einmal besiegt wurde. Vorschau als Bild gewünscht.
