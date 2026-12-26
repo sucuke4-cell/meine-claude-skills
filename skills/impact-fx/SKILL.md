@@ -38,3 +38,5 @@ so the last frame of the overlay stayed until the end (scam1: "STEVE #14" frame 
 storyTools.begin() calls window.__fxReset() every frame, so every impact_fx layer starts hidden and only effects called in that frame show.
 Still: check a contact sheet with stills AFTER every effect's scene.
 
+## Hits that share one clock
+For a scene with many hits put all marks in one table and take shake, flash, black and slow motion from `film-scene-kit` (`video-studio/scene_kit`); `node check.mjs` finds hits without a sound and more than 3 flashes in a second.

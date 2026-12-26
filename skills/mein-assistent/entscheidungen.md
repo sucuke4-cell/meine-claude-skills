@@ -5,6 +5,11 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-26 – Skills müssen auch ohne Roblox gehen, für die Videos auf dem Kanal**
+- Nutzer: „es muss nicht direkt immer für roblox alles sein sondern auch allgemein … das ich die auch auserhalb von roblox studio verwenden kann“. Matrix Breach ist die Orientierung.
+- Folge/Regel: Neue Skills für Szene, Kamera, Licht und Effekte immer auch für three.js und Blender bauen oder einen Weg dafür nennen. Matrix Breach nur als Vorbild für Spannung und Technik, nie Figuren oder Geschichte übernehmen.
+- Offen: nein.
+
 **2026-12-26 – Aus geschickten Paketen lernen und eigene Skills für mehrere Spiele machen**
 - Nutzer: „du kannst daraus lernen und eigene skills machen und so auch für andere games es verwenden“. Er will später mehrere Spiele machen.
 - Folge/Regel: Fremde Pakete ohne Lizenz bleiben privat und dienen nur zum Lernen. Was in ein Spiel kommt, bauen wir neu mit eigenen Kits. Neue Kits so schreiben, dass sie in jedem Spiel laufen, nicht nur in Rain Catcher.

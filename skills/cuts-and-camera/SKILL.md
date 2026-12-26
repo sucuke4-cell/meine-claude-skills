@@ -40,3 +40,6 @@ In a point-of-view shot (camera at a character's eyes), hide that character for 
 
 ## Reaction inserts need ≥ 0.8 s (pets1, 2026-12-03)
 - A shot list that switches speaker ↔ listener at every line boundary produced 0.25 s listener inserts; qa.py flagged them as "single-frame pops" and they feel like glitches. Merge any shot shorter than 0.8 s into its neighbour (or hold the listener for a full beat after the line).
+
+## Tension scenes
+Breaking in steps, black before the bang, slow motion after the first instant: `film-scene-kit` (`video-studio/scene_kit`). Rule for neighbouring shots: angle at least 25 degrees different or size at least 1.6 times different.

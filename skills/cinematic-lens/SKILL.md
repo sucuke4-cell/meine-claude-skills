@@ -31,3 +31,4 @@ const dust = dustBurst({ pos: landingPoint, t0: vs('land'), size: 1.4 }); scene.
 - Render one still of a DOF shot first: the first frame of a page once came out wrong (WebGL warm-up), check stills from all workers.
 
 Related: `threejs-postprocessing`, `vfx`, `mood-skies`, `cuts-and-camera`, `fine-details`.
+Light moods that blend over time (exposure, fog colour, lamp strength as one table): `looks` in `film-scene-kit` (`video-studio/scene_kit`).

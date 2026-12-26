@@ -20,9 +20,15 @@ def lin(h):
     return (*[x / 12.92 if x <= .04045 else ((x + .055) / 1.055) ** 2.4 for x in c], 1)
 
 
+def ramp_(N, L, sock, a, b):                               # a..b becomes 0..1, straight
+    n = N("ShaderNodeMapRange"); n.clamp = False; L(sock, n.inputs[0]); n.inputs[1].default_value, n.inputs[2].default_value = a, b; return n.outputs[0]
+
+
 # ------------------------------------------------------------------ materials: painted by nodes, baked later
-def paint(name, base, deep, edge=None, rough=.4, metal=0., glow=0., vary=.12, grain=3.):
-    """base = the colour, deep = colour in gaps and under plates, edge = worn / lit rims. glow > 0 = light source."""
+def paint(name, base, deep, edge=None, rough=.4, metal=0., glow=0., vary=.12, grain=3., art=None):
+    """base = the colour, deep = colour in gaps and under plates, edge = worn / lit rims. glow > 0 = light source.
+    art = (picture file, y0, y1, z0, z1): your OWN drawing of the side view, laid over the shape from the side. Narrow faces keep `base`.
+    Fill the background of the drawing with the neighbouring colours, or its rim shows as a seam."""
     m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear(); N, L = nt.nodes.new, nt.links.new
     def mix(a, b, f):
         n = N("ShaderNodeMix"); n.data_type = "RGBA"; n.clamp_factor = True
@@ -39,6 +45,10 @@ def paint(name, base, deep, edge=None, rough=.4, metal=0., glow=0., vary=.12, gr
     noise.inputs["Scale"].default_value = grain; L(tex.outputs["Object"], noise.inputs["Vector"])
     tint = N("ShaderNodeVertexColor"); tint.layer_name = "tint"                       # optional second colour painted per corner, alpha = how much
     col = mix(lin(base), tint.outputs["Color"], tint.outputs["Alpha"])
+    if art:
+        f, y0, y1, z0, z1 = art; sep, xyz, im, nrm, side = N("ShaderNodeSeparateXYZ"), N("ShaderNodeCombineXYZ"), N("ShaderNodeTexImage"), N("ShaderNodeSeparateXYZ"), N("ShaderNodeMath"); L(tex.outputs["Object"], sep.inputs[0])
+        L(ramp_(N, L, sep.outputs[1], y0, y1), xyz.inputs[0]); L(ramp_(N, L, sep.outputs[2], z0, z1), xyz.inputs[1]); im.image = bpy.data.images.load(os.path.abspath(f), check_existing=True); im.extension = "EXTEND"; im.interpolation = "Cubic"; L(xyz.outputs[0], im.inputs[0])
+        L(geo.outputs["Normal"], nrm.inputs[0]); side.operation = "ABSOLUTE"; L(nrm.outputs[0], side.inputs[0]); drawn = N("ShaderNodeMath"); drawn.operation = "MULTIPLY"; L(ramp(side.outputs[0], .25, .55), drawn.inputs[0]); L(im.outputs[1], drawn.inputs[1]); col = mix(col, im.outputs[0], drawn.outputs[0])
     if vary: col = mix(col, lin(deep), ramp(noise.outputs["Fac"], .45, .8, 0, vary))
     if not glow: col = mix(lin(deep), col, ramp(ao.outputs["AO"], .2, .9))
     if edge:                                            # real edges only. "Pointiness" would call every small piece one single edge and wash the colour out

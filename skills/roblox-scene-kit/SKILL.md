@@ -56,3 +56,5 @@ The storyboard shows places, sizes, colours and camera of Parts. Meshes, particl
 - Reported by its author, not tested by us: Studio can hide hollow meshes that surround the camera; resizing one mesh inside a Humanoid model rebuilds the whole model.
 
 Tested 2026-12-26 on the computer with a stand-in for Roblox: type check, 45 tests and the example. **NOT tested in Roblox Studio.** First use in a game: try `SkyGate` in an empty place, then on a phone.
+
+The same for videos without Roblox (three.js, Blender): `film-scene-kit`.

@@ -191,3 +191,4 @@ and counts some cuts wrong in fast fights, so still look at a contact sheet. The
 - Anger read as sadness until frown, tilted lid and low brows came together.
 - Render: about 1.3 s per picture at 720x1280 with 3 workers, so about 2 hours for 90 s at 60 fps. 30 fps with 60 fps only in the fight halves it.
 - Next to learn: a second weapon or object in the hand during the fight, a 4-8 s one-take, a push-against-push moment, cloth that flies.
+- Since 2026-12-26 the clock, shake, looks, slow motion and camera check for Blender films are ready in `film-scene-kit` (`video-studio/scene_kit`); burst glass, suction and black hole too. Sparks, dust and glow stay in `blender_film/`.

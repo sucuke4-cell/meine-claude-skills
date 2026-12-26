@@ -64,3 +64,4 @@ References teach grammar only. No existing characters, brands, logos, melodies o
 - **Repeated frame:** one locked window/door frame that returns 3× (each time a bit closer, one thing different) builds dread better than new locations.
 - **Reverse through glass:** film the hero from where the threat will stand (outside the window). Keep curtains/frames out of the face (curtain open ≥ 0.8).
 - **Two-shot on a porch:** check posts/pillars between the camera and the midpoint of the two people; remove the prop or move the camera.
+- **From plan to code:** write the beat sheet as the mark table of `film-scene-kit` (`video-studio/scene_kit`). Picture, light and sound then read the same times, and its check runs before the first render.

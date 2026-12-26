@@ -94,3 +94,12 @@ Mistakes that happened: windows on the wrong side of the houses, drop on his hea
 
 ## 8. Long scenes
 New scenes with many shots, skip button or game events: use `roblox/scene-kit` (skill `roblox-scene-kit`). Its checker finds jerks, weak cuts and too many flashes before the first picture.
+
+## 9. Black hole and energy weapon beats (learned 2026-12-26 from a studied sniper pack, own words)
+- **Hole:** black ball, thin bright ring, streaky disc that turns, embers that fall in. Small hole at the muzzle while charging, it grows with the charge.
+- **Hit:** flash, burst, ball grows in about 0.14 s, pieces fly out and are braked, from 0.38 s they are pulled back in, collapse at about 0.86 s, one last ring.
+- **Rings:** radius fast at first, brightness falls quicker than the radius grows, so the ring never ends as a hard edge.
+- **Shot path:** two or three rings stay standing on the line for a moment. That shows speed better than a thicker beam.
+- **Drawing the weapon:** it becomes visible from the stock to the muzzle, not all at once.
+- Camera kick is returned as numbers. The game owns the camera.
+- For films outside Roblox: `film-scene-kit`.

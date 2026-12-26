@@ -5,7 +5,7 @@ description: "Designs and builds original fantasy weapons, blasters, staffs, too
 # Weapon craft
 
 Kit: `kit/weapon_kit.py` (build, paint, export), `kit/weapon_check.py` (check a GLB). Example: `examples/koi_blaster.py`, a koi carp that is a water blaster. Needs `bpy`, numpy, Pillow.
-After a picture 1:1: `bild-zu-3d`. Effects in Roblox: `roblox-vfx`. Before showing: `detail-lupe`. Never rebuild a weapon from another game or pack.
+After a picture 1:1: `bild-zu-3d`. Effects in Roblox: `roblox-vfx`. Before showing: `detail-lupe`. Never rebuild a weapon from another game or pack. For a video or film: render the `.blend` directly, the size limits for Roblox do not count there.
 
 ## 1. The idea first
 - **One thing IS the weapon**, not a decoration on a gun: the fish's mouth is the muzzle, the gill cover is the moving plate, the tail is the stock. Say it in one sentence.
@@ -25,6 +25,8 @@ After a picture 1:1: `bild-zu-3d`. Effects in Roblox: `roblox-vfx`. Before showi
 ## 3. Paint
 `paint(name, base, deep, edge, ...)` darkens gaps, lights real edges and varies the surface; `tint` adds gradients and patterns by place. `bake` writes Color, Roughness, Metalness, Emissive in one atlas.
 - Mirrored halves share the texture: twice the sharpness. `focus = {"Core": .5}` gives plain glowing parts less room.
+- **Rich look with few triangles:** draw the side view yourself (cracks, runes, light edges, dark gaps) and lay it over the shape: `paint(..., art=("side.png", y0, y1, z0, z1))`. Narrow faces keep the plain colour. A studied sniper reached a very detailed look with only 15,500 triangles this way. Weak point: from above and below there is no drawing, so build real depth there. Never use somebody else's picture. Test: `kit/test_art.py`.
+- A bright thin line on the outer edges makes a dark weapon readable. Every glowing piece is its own part, so the game can make it pulse.
 - Try with `--small` (512, 8 s), then once with 2048 (about 70 s).
 - Metal needs something to reflect: dark in the gaps, bright on the edges. Eyes are glowing slits, never painted on.
 

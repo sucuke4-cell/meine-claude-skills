@@ -87,3 +87,6 @@ Brief (silhouette + timing) → Proxy emitter → Sim/GN prototype
 | Fx Timing Brief | [FX Timing Brief Template](references/fx-timing-brief.md) | When needed |
 | Volume Domain Rules | [Volume Domain Rules](references/volume-domain-rules.md) | When needed |
 | Game Fx Export | [Game FX Export Patterns](references/game-fx-export.md) | When needed |
+
+## Our own time-driven effects
+Glass that cracks and bursts, suction, black hole, driven by one clock and without simulation: `film-scene-kit` (`video-studio/scene_kit`).

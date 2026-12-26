@@ -1,9 +1,16 @@
-# AKTUELL (2026-12-26, neueste): Zwei eigene Skills für alle Spiele, zwei fremde Pakete privat abgelegt
+# AKTUELL (2026-12-26, neueste): Skills auch für Videos ohne Roblox, Bilder zu "DO NOT FEED" warten auf das OK
+- Auftrag des Nutzers: an Matrix Breach orientieren, aber Skills so ausbauen, dass sie auch außerhalb von Roblox gehen, für die Videos auf seinem Kanal.
+- Neu und öffentlich, selbst geschrieben: `film-scene-kit` (`video-studio/scene_kit`): eine Uhr für Bild, Kamera, Licht und Ton in JavaScript und Python, Prüfer, Glas, schwarzes Loch. `weapon-craft` kann jetzt eigene Zeichnungen auf Modelle legen.
+- Eigene kurze Szene "DO NOT FEED" (Junge hält ein winziges schwarzes Loch im Marmeladenglas): **nur sechs Standbilder und ein Zeitplan (17,5 s).** Film erst bauen, wenn der Nutzer Ja sagt, und vorher die Humor-Frage stellen. Bilder: Vault `Bilder/do_not_feed_*.jpg`.
+- Void Eclipse liegt privat im Vault (`Modelle/VoidEclipse/`), keine Lizenz, nie kopieren.
+- Nicht getestet: fertiger bewegter Film mit dem Kit, three.js-Szene mit dem Kit, Roblox Studio.
+
+# (2026-12-26, davor): Zwei eigene Skills für alle Spiele, zwei fremde Pakete privat abgelegt
 - Auftrag des Nutzers: aus Matrix Breach und Solar Rifle viel lernen und eigene Skills machen, auch für weitere Spiele.
 - Neu und öffentlich, komplett selbst geschrieben: `roblox-scene-kit` (Kit `roblox/scene-kit`, 45 Tests am Rechner bestanden) und `weapon-craft` (Bausatz, Prüfer, Beispiel Koi-Blaster).
 - Privat im Vault, ohne Lizenz, nie kopieren: `Tools/matrix-breach/` (ohne die 59 Sounds), `Modelle/SolarRifle/`.
 - **Nichts in Roblox Studio getestet, nichts hochgeladen, an keinem Spiel etwas geändert.** Der Koi-Blaster ist nur ein Beispiel, kein Auftrag zum Einbau.
-- Offen: Vom „Void Eclipse Sniper“ kamen nur README, parts.json und ein Bild. Für Modell und Skripte fehlt die ganze ZIP.
+- Erledigt: „Void Eclipse Sniper“ ist inzwischen vollständig da (Eintrag oben).
 
 # (2026-12-26, davor): Offene Aufgaben gemerkt, noch nichts angefangen
 - Der Nutzer will, dass alle Sitzungen diese Liste sehen: Vault `Rain Catcher/38 Offene Aufgaben.md`. **Kein Auftrag zum Bauen**, erst auf sein Wort warten.

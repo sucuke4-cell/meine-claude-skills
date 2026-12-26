@@ -14,3 +14,4 @@ const boom = explosion({ position, t0: 12.4, size: 1.5 }); scene.add(boom);   //
 - **Scale:** the size is in metres for ~2.8 m avatars. Fire size 1 suits a campfire, 0.45 a fireplace.
 - **Night:** effects shine most against `mood-skies` night and `creature-craft` readable darkness.
 - **Test:** `episodes/_fx`.
+- **Black hole, suction, cracking glass, burst in steps:** recipes and the painted disc picture are in `film-scene-kit` (`video-studio/scene_kit`). Its curves (`steps`, `thrown`, `spiral`, `decay`) are plain JavaScript and fit every `renderAt(t)` scene.

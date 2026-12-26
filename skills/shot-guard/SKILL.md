@@ -35,3 +35,6 @@ Every frame of the smoke test also casts a ray from the camera toward the look p
 - Porch posts and rails between camera and actor ruin close-ups: put the camera on the open side, in front of the rail, and check the line camera→head against every post.
 - Orbits and close-ups around props (scarecrows) can end INSIDE the prop: pick.mjs on a bad still names the mesh at the centre; move the angle, don't shrink the prop.
 - A cuCam `dir` that shows the back of the head: turn the actor's look target toward the camera instead of fighting the angle.
+
+## Before anything is built
+`film-scene-kit` (`video-studio/scene_kit`): `check.mjs` finds gaps, jerks, a lost subject and weak cuts from the camera numbers alone, in a second, also for Blender. It does not see walls: this skill still runs on the finished scene.
