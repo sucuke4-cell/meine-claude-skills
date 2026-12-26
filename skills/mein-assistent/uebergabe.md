@@ -1,6 +1,6 @@
 # (2026-12-26, zuletzt): Drei neue Skill-Pakete im privaten Vault
 - `roblox-hq-skills` (11), `exq-animation-skills` (26), `r6-full-kit` (117 Bewegungen). Beschreibung und Testergebnis: Vault `Tools und Assets.md`. Keine Lizenz: nie in dieses Repo kopieren. Nicht in Studio getestet.
-- Offen und klein: `check_model.py` aus roblox-hq-skills meldet am neuen Moor Shadow 12 falsch gedrehte Kanten in `Head_Fur`. Noch nicht repariert, der Nutzer weiß es.
+- Erledigt: `check_model.py` aus roblox-hq-skills meldet am neuen Moor Shadow 12 falsch gedrehte Kanten in `Head_Fur`. **Nicht reparieren:** Der Nutzer sagt am 26.12.2026, der neue Wolf ist jetzt im Spiel und bleibt so.
 
 # AKTUELL (2026-12-26, nach der Werwolf-Studie): Neuer Moor Shadow ist fertig zum Einbauen
 - Auftrag des Nutzers: „der gefällt mir so gut das ich ihn in mein game jetzt haben will“. Er gibt den Text selbst an die Laptop-Sitzung weiter: Vault `Rain Catcher/36 Neuer Moor Shadow.md`. Anleitung: `Games/RainCatcher/design/bosse_v3/wolf_spiel/EINBAU.md`.
