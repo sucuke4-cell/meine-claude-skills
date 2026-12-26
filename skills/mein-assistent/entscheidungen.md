@@ -5,6 +5,11 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-26 – Rain Catcher: Freunde-Bonus, besonderes Wasser, seltener Regen und Wolkengarten kommen ins Spiel**
+- Nutzer: „Ja, Extras einbauen“ (alle vier bauen, testen, speichern, nichts veröffentlichen). Grundlage waren die gezeigten Bilder.
+- Folge/Regel: Diese Extras werden nie verkauft, auch keine besseren Chancen. Verdientes im Wolkengarten bleibt für immer, auch nach einem Rebirth. Der Garten ist keine Abkürzung zwischen den Welten.
+- Offen: ja (echte Freunde mit zweitem Konto, echtes Handy, Töne anhören).
+
 **2026-12-26 – Rain Catcher: alle acht neuen Bosse einbauen**
 - Nutzer: „Ja, alle einbauen“ (Gesichter privat hochladen, Bosse einschalten und testen, nichts veröffentlichen). Dazu: „wie immer will ich qualität bis hinzu bewegungs qualität“.
 - Folge/Regel: neue Bosse immer ganz durchspielen und die Bewegung messen (Füße, Sprünge, fehlende Teile), nicht nur Bilder ansehen. Für diese eine Nacht gab der Nutzer sein OK für nötige Schritte an dieser Arbeit. Es gilt nicht für spätere Aufgaben, und nie für Geld, Veröffentlichen oder Spielerdaten.
