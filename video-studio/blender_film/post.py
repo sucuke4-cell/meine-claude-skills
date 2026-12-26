@@ -28,7 +28,7 @@ def one(a):
         fade=min(1,(t+.02)/.25)*min(1,(22.6-t)/.45); im*=fade
     L=label(W,H,t)
     if L.getbbox():
-        l=np.asarray(L).astype('f4')/255; al=l[...,3:]; sh=cv2.GaussianBlur(al[...,0],(0,0),7*k)[...,None]; im=im*(1-.55*np.clip(sh*1.6,0,1)); im=im*(1-al)+l[...,2::-1]*al
+        l=np.asarray(L).astype('f4')/255; al=l[...,3:]*min(1,(22.6-t)/.45); sh=cv2.GaussianBlur(al[...,0],(0,0),7*k)[...,None]; im=im*(1-.55*np.clip(sh*1.6,0,1)); im=im*(1-al)+l[...,2::-1]*al
     cv2.imwrite(f'{out}/{i:04d}.png',(np.clip(im,0,1)*255+.5).astype('u1'))
 if __name__=='__main__':
     cv2.setNumThreads(1); src,out=sys.argv[1:3]; os.makedirs(out,exist_ok=True)

@@ -5,6 +5,11 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-26 – „Alle Skills benutzen“ heißt: sich Mühe geben und die Skills dabei verbessern**
+- Nutzer: „mach mit sfx effekte den die sind auch wichtig und als ich gesagt habe das du alle skills benjtzen sollst dan meinte ich auch das du dir da auch mühe geben sollst dabei damit du alles verbessern tust und auch die skills“.
+- Folge/Regel: Filme immer mit Tönen und Effekten. Am Ende jeder großen Arbeit die Lehren in die passenden Skills schreiben.
+- Offen: nein.
+
 **2026-12-26 – Kein alter Boss darf im Spiel zu sehen sein; alles kommt in den Vault**
 - Nutzer: „änder das wirklich überral mit dem gesichtern im spiel … ich will nicht das ein alter boss irgendwie noch im game zusehen ist“ und „ob du auch immer alles im vault speichern tust den ich hab immer gesagt das es eine pflicht ist“.
 - Folge/Regel: Bekommt ein Boss ein neues Aussehen, dann überall: Kampf, Lebensbalken, Album, Tore, Tafeln und Statuen. Am Ende jeder Arbeit prüfen, ob auch Werkzeuge, Notizen und Entscheidungen im Vault liegen, nicht nur Code und Bilder.
