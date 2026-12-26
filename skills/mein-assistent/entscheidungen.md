@@ -775,3 +775,5 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 - Nutzer: Wolkengarten, Topf-Fenster, Rain Buddies und Album-Seite sahen nicht gut aus, nicht voll, nicht lebendig. Das wurde schon mehrmals gesagt.
 - Regel: Jeden Entwurf vor dem Zeigen neben die besten eigenen Bilder legen. Keine flachen Karten, keine leeren Inseln. Fenster = 3D-Ding aus der Spielwelt mit bewegten Teilen.
 - Boss-Stufen: erst wählbar, wenn der Boss einmal besiegt wurde. Vorschau als Bild gewünscht.
+- OK vom Nutzer am 26.12.2026: neuer Wolkengarten und vier Fenster kommen ins Spiel, Bilder und Modelle dafür privat und kostenlos hochladen, nicht veröffentlichen.
+- Kritik an den Stufen-Bildern: Boss hielt seinen Schirm nicht, bei jeder Stufe war nur die Kamera näher. Regel: Jede Stufe braucht eine eigene Szene (andere Haltung, anderer Moment, anderes Licht), der Boss hält seine Waffe wirklich in der Hand.
