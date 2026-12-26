@@ -1,7 +1,7 @@
 # (2026-12-26, danach): Skill-Film "New Skills" fertig, im Chat geschickt
 - Auftrag des Nutzers: gelernte Skills in einem kurzen Video zeigen, mit Tönen und Effekten, und dabei die Skills verbessern. 22,6 s, 16:9, in Blender gerechnet. Notiz: Vault `Videos/Skill-Film.md`, Bau-Dateien: Vault `Tools/skill-film/`.
 - Neu und öffentlich: `video-studio/blender_film/` (Effekte, Nachbearbeitung, `pair_check.py`). Lehren in `wordless-action-film`, `fight-choreo`, `sfx-designer`, `detail-lupe`.
-- **Nicht veröffentlichen ohne Ja:** Burg-Teile und Drachen-Grundlage stammen aus dem Paket ohne Lizenz. Ton nur gemessen, Rückmeldung des Nutzers fehlt noch.
+- **Nicht veröffentlichen ohne Ja:** Burg-Teile und Drachen-Grundlage stammen aus dem Paket ohne Lizenz. Rückmeldung des Nutzers zum Film: „das passt“.
 
 # (2026-12-26, zuletzt): Drei neue Skill-Pakete im privaten Vault
 - `roblox-hq-skills` (11), `exq-animation-skills` (26), `r6-full-kit` (117 Bewegungen). Beschreibung und Testergebnis: Vault `Tools und Assets.md`. Keine Lizenz: nie in dieses Repo kopieren. Nicht in Studio getestet.
