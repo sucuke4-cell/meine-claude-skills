@@ -5,6 +5,21 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-26 – Kein alter Boss darf im Spiel zu sehen sein; alles kommt in den Vault**
+- Nutzer: „änder das wirklich überral mit dem gesichtern im spiel … ich will nicht das ein alter boss irgendwie noch im game zusehen ist“ und „ob du auch immer alles im vault speichern tust den ich hab immer gesagt das es eine pflicht ist“.
+- Folge/Regel: Bekommt ein Boss ein neues Aussehen, dann überall: Kampf, Lebensbalken, Album, Tore, Tafeln und Statuen. Am Ende jeder Arbeit prüfen, ob auch Werkzeuge, Notizen und Entscheidungen im Vault liegen, nicht nur Code und Bilder.
+- Offen: ja (acht neue Gesichter hochladen, sieben neue Bosse einzeln einschalten).
+
+**2026-12-26 – Moor Shadow: neues Aussehen und Blutmond**
+- Nutzer: „der gefällt mir so gut das ich ihn in mein game jetzt haben will“, danach „Ja, beides einbauen“ (Arena wird in der Wut rot, der zweite Mond am Himmel ist weg).
+- Folge/Regel: ersetzt „Moor Shadow nie ändern“ für sein Aussehen. Kampf und Attacken bleiben gleich.
+- Offen: nein.
+
+**2026-12-25 – Rain Catcher: Fortschritt und Schwierigkeit**
+- Nutzer: in alle neuen Gebiete kommt man nur, wenn man den Boss davor besiegt hat. Die Schwierigkeit kann man bei einem Boss erst wählen, wenn man ihn einmal besiegt hat.
+- Folge/Regel: keine Gebiete und keine Boss-Siege verkaufen. Echte Pässe oder Produkte erst nach einem Ja anlegen.
+- Offen: ja (Schwierigkeit kommt als Letztes).
+
 **2026-12-26 – Skill-Pakete Roblox HQ, EXQ und R6 Full Kit ganz übernehmen**
 - Nutzer: „man kann immer alles gebrauchen“. Auch die Anime-Bewegungen, „den es ist sowieso im privaten“.
 - Folge/Regel: alles nur im privaten Vault. Anime-Figuren und ihre Bewegungen nur zum Üben, nie in ein veröffentlichtes Spiel oder Video (Regel „nichts 1:1 kopieren“ bleibt).
