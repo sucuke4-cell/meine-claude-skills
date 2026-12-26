@@ -792,3 +792,6 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 - Boss-Stufen: erst wählbar, wenn der Boss einmal besiegt wurde. Vorschau als Bild gewünscht.
 - OK vom Nutzer am 26.12.2026: neuer Wolkengarten und vier Fenster kommen ins Spiel, Bilder und Modelle dafür privat und kostenlos hochladen, nicht veröffentlichen.
 - Kritik an den Stufen-Bildern: Boss hielt seinen Schirm nicht, bei jeder Stufe war nur die Kamera näher. Regel: Jede Stufe braucht eine eigene Szene (andere Haltung, anderer Moment, anderes Licht), der Boss hält seine Waffe wirklich in der Hand.
+- 26.12.2026, Antwort auf die drei neuen Szenen: DRIZZLE, TEMPEST, Fenster und Garten passen. DOWNPOUR nicht, weil man nicht versteht, was zu sehen ist. Regel: Jedes kleine Bild muss auf einen Blick lesbar sein (ganzer Boss, eine klare Handlung, ruhiger Hintergrund). Klein ansehen, bevor es verschickt wird.
+- Töne gehören von Anfang an zu jedem neuen Fenster und jeder neuen Welt, nicht erst auf Nachfrage.
+- Jede Sitzung holt den neuesten Stand selbst (beide Repos, Tagebuch, Offene Aufgaben, neue Skills) und erledigt Funde anderer Sitzungen. Der Nutzer will nichts zwischen Sitzungen weitergeben.
