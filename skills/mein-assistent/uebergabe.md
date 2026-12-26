@@ -1,8 +1,8 @@
-# AKTUELL (2026-12-27, neueste): Musik für Rain Catcher gebaut, wartet auf das Ohr des Nutzers
+# AKTUELL (2026-12-27, neueste): Musik für Rain Catcher fertig und freigegeben ("Musik passt")
 - Auftrag des Nutzers: ruhige Hintergrundmusik, bei der man den Regen noch hört, und Boss-Musik.
 - Fertig im Vault: `Games/RainCatcher/design/musik_v1/` (README zuerst lesen): ruhige Musik 90 s, Boss, Boss-Wut, gewonnen, dazu `roblox/GameMusic.luau`. Notiz `Rain Catcher/40 Musik.md`.
-- **Noch nicht vom Nutzer freigegeben. Nicht in `src`, nicht hochgeladen, nicht in Studio getestet.** Skript nur mit nachgebautem Roblox geprüft (23 von 23).
-- Nächster Schritt: Urteil abwarten. Dann vor den 4 Uploads fragen, danach baut die Laptop-Sitzung ein (5 Schritte in der README, eigener Schalter „Music“).
+- **Vom Nutzer freigegeben am 27.12.2026. Nicht in `src`, nicht hochgeladen, nicht in Studio getestet.** Skript nur mit nachgebautem Roblox geprüft (23 von 23).
+- Nächster Schritt: Ja für die 4 Uploads zu Roblox holen (fehlt noch), danach baut die Laptop-Sitzung ein (5 Schritte in der README, eigener Schalter „Music“).
 - Mögliche Erweiterung, nur wenn er will: eigene Stücke pro Welt oder pro Boss. Film "DO NOT FEED" bleibt liegen.
 
 # (2026-12-26, davor): Roblox-Skripte für Moonmoth, Koi-Blaster schwimmt, neue Sounds

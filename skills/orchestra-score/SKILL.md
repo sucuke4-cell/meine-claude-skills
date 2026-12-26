@@ -32,6 +32,7 @@ cd ~/lemo-opuscar && python3 -m venv .venv && .venv/bin/pip install -q -r requir
 - Instruments that belong to the world, not a generic piano+strings bed (film-director §2).
 
 ## Music for a GAME (learned on Rain Catcher, 2026-12-27)
+The user heard the result and approved it ("Musik passt", 2026-12-27).
 A film score plays once, game music plays for hours next to sounds that matter more.
 - **One theme for the whole game.** Take the tune the user already approved and turn it: calm = major, half as many notes, thumb piano / harp / clarinet / flute; boss = the same tune in minor on horns + trombone; rage = 10 % faster, a half step higher, bells and organ, a slow heavy part in the middle; win = 4 s of the bright tune. It belongs together and it is less work.
 - **Calm music ends.** ~90 s, then 50-90 s of only the world's own sound. An endless loop annoys.
