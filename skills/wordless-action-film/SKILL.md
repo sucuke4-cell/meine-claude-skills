@@ -1,6 +1,6 @@
 ---
 name: wordless-action-film
-description: Makes action short films WITHOUT words (about 60-90 s, Roblox block figures, film light, one small object, one big fight) with the user's own characters and stories, in the style family measured from three reference films. Holds the story recipe, a beat table with seconds, the exact hit recipe (wind-up, two-step comic impact frames, slow flight, dust), camera, light and sound rules, a kit (video-studio/film_rt/action_kit.js) and a measuring tool (video-studio/shared/action_check.py). Use when the user wants a fight film, an epic or anime-like Roblox short, 'genau so was' like One Bowl, Last Stop or Hedge Knight, impact frames, slow motion hits, or a video that works without a narrator. Not for narrated stories (story-video-studio) and not for effects inside a Roblox game (roblox-vfx).
+description: Makes action short films WITHOUT words (about 60-90 s, Roblox block figures, film light, one small object, one big fight) with the user's own characters and stories, in the style family measured from three reference films. Holds the story recipe, a beat table with seconds, the exact hit recipe (wind-up, two-step comic impact frames, slow flight, dust), camera, light and sound rules, a kit (video-studio/film_rt/action_kit.js, or video-studio/blender_film for Blender) and a measuring tool (video-studio/shared/action_check.py). Use when the user wants a fight film, an epic or anime-like Roblox short, 'genau so was' like One Bowl, Last Stop or Hedge Knight, impact frames, slow motion hits, or a video that works without a narrator. Not for narrated stories (story-video-studio) and not for effects inside a Roblox game (roblox-vfx).
 ---
 
 # Wordless action film
@@ -42,6 +42,16 @@ Own hero, own object, own place, every time. Measured numbers and scene notes: `
 6. Victim flies slowly (speed 0.15-0.25, about 0.4 s), then normal speed into something that breaks.
 7. Dust hangs 1-2 s. The hero holds the pose. No new event in this time.
 Photosensitivity: at most 3 flashes in one second, never a row of A-B-A-B.
+
+## Second way: the same film in Blender Cycles (kit `video-studio/blender_film/`, first film 2026-12-26, "skill reel", 22 s)
+Use it when light, stone, cloth and big creatures must look real. No GPU: about 5.5 s per picture at 1280x720 with 6 samples plus denoiser on 4 cores, so 22 s of film take about 50 minutes. For quick drills stay with three.js.
+1. **Choreography first, in grey blocks**, one key per beat, sheet after every change. Then `pair_check.py motion.npz`: on the first try the sheets looked good, but the runners went 1.4 studs through each other and a blade stood inside the hero for 8 frames.
+2. **Freeze, sparks and sound belong on the frame where the blades really touch** (`TOUCH` line), not on the frame you planned: it was 2 frames later, both times.
+3. **Every effect is a function of film time** (`fx.py`: sparks, dust, blade light, lightning). Any picture renders alone, two programs share the work, a stopped render simply goes on.
+4. Camera table: one line per shot (place, target, lens). Render every 15th picture small (2 minutes for the whole film) and list: cut heads, attacker hides the hit, empty first second. Three of eleven shots failed here, none later.
+5. Real light: low warm sun from the side, blue rim from behind, haze inside every material (`fogged`). The denoiser is fine with 6 samples on stone and steel.
+6. Ink pictures of the kick are cut out of the real pose: hero solid, victim grey, scarf the only colour, jagged star (round star with needles looks like clip art), 2 light + 2 dark, once per film.
+Mistakes: transparent bounces too low = dust becomes black lumps (set 96). Blade light of a parried blade looks like a red board: only for the one who strikes. Lightning thicker than a finger looks like tape. Hair locks need 12 sides and a smooth curve. `np.load` of an npz reads the disk at every access: wrap it in `dict()` (150 s became 2 s).
 
 ## Practise before a new film (order that worked)
 Put a reference strip and our strip side by side, name the ONE biggest gap, build a 6 s drill for only that, look at stills, foot check, small motion test (360x640, 24 fps, about 2 min), write the lesson here.

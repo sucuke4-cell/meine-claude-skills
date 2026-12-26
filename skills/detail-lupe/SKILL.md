@@ -29,6 +29,7 @@ Made on 2026-12-25 after the user circled an arm and a beard: "Ich hab dir mehrm
 | Hair, fur, cloth, soles, small life | `fine-details`; in the vault `bosse_v3/bau/kit.py`: `lock`, `braid`, `fur`, `hand`, `sheet` |
 | Materials, light | `threejs-materials`, `threejs-lighting`, `world-realism` |
 | Effects, particles, attacks | `vfx-meister`, `roblox-vfx`, `roblox-vfx-flipbook` |
+| Two figures in one fight (bodies or blades inside each other) | `video-studio/blender_film/pair_check.py` |
 | Movement | **`real-motion`** (first), `motion-director`, `body-motion`, `fight-choreo` |
 | Camera, cuts | `shot-guard`, `auto-frame`, `cuts-and-camera`, `cinematic-lens` |
 | Sound | `sfx-designer`, `sound-design` |
