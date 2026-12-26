@@ -1,5 +1,5 @@
 # AKTUELL (2026-12-26, nach der Werwolf-Studie): Neuer Moor Shadow ist fertig zum Einbauen
-- Auftrag des Nutzers: „der gefällt mir so gut das ich ihn in mein game jetzt haben will“. Er gibt den Text selbst an die Laptop-Sitzung weiter: Vault `Rain Catcher/35 Neuer Moor Shadow.md`. Anleitung: `Games/RainCatcher/design/bosse_v3/wolf_spiel/EINBAU.md`.
+- Auftrag des Nutzers: „der gefällt mir so gut das ich ihn in mein game jetzt haben will“. Er gibt den Text selbst an die Laptop-Sitzung weiter: Vault `Rain Catcher/36 Neuer Moor Shadow.md`. Anleitung: `Games/RainCatcher/design/bosse_v3/wolf_spiel/EINBAU.md`.
 - Fertig: `Modelle/MoorShadowNew/MoorShadowNew.glb` (gleiche Gelenke wie der alte Wolf, alte Attacken), `aufbauen.luau` (prüft den Import), `einbauen_wolf.py` (Kette schwingt, rote Wut; `--out` nimmt alles zurück).
 - **Nur am Rechner geprüft, nicht in Studio, nichts hochgeladen, `src` unverändert.** Fehler am Modell repariert die Cloud-Sitzung in `wolf_studie/spiel_wolf.py`.
 
