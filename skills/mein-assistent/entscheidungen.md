@@ -8,7 +8,7 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 **2026-12-26 – Werwolf neu gestalten, aber nur zum Ansehen**
 - Auftrag: „nur damit ich sehe wie du es machst und nicht damit ich es im game rein mache“.
 - Folge/Regel: Die Studie liegt getrennt. „Moor Shadow nie ändern“ gilt für das Spiel weiter.
-- Offen: ja (gefällt ihm das neue Aussehen?).
+- Offen: nein. Antwort des Nutzers am 26.12.2026: „Werwolf gefällt mir“. Das ist kein Ja für den Einbau ins Spiel.
 
 **2026-12-26 – Die Laptop-Sitzung baut die acht neuen Bosse ins Spiel ein**
 - Auftrag: „die andere sitzung … wartet grade darauf das ich ihm alles schicke damit er das alles dan selber ins game einbauen tut“. Damit sind die neuen Bosse für den Einbau freigegeben.
