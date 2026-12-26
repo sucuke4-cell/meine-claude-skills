@@ -91,3 +91,6 @@ Real recordings, positions from the same time table. The rhythm of the first pic
 ## 7. Five looks before showing it
 1 idea clear without words · 2 each stage as one still: good picture? · 3 only shapes (no glow): still readable? · 4 all frames small: hero lost, camera inside something, grey glow? · 5 sound curve and phone version.
 Mistakes that happened: windows on the wrong side of the houses, drop on his head like a light bulb, glow with normal blending gets a grey edge (use the coloured tone for big glows, white only small), rays of the crack over the face, camera inside his body at the end of the walk.
+
+## 8. Long scenes
+New scenes with many shots, skip button or game events: use `roblox/scene-kit` (skill `roblox-scene-kit`). Its checker finds jerks, weak cuts and too many flashes before the first picture.

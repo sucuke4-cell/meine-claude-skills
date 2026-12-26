@@ -5,6 +5,11 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-26 – Aus geschickten Paketen lernen und eigene Skills für mehrere Spiele machen**
+- Nutzer: „du kannst daraus lernen und eigene skills machen und so auch für andere games es verwenden“. Er will später mehrere Spiele machen.
+- Folge/Regel: Fremde Pakete ohne Lizenz bleiben privat und dienen nur zum Lernen. Was in ein Spiel kommt, bauen wir neu mit eigenen Kits. Neue Kits so schreiben, dass sie in jedem Spiel laufen, nicht nur in Rain Catcher.
+- Offen: nein.
+
 **2026-12-26 – Rain Catcher: Freunde-Bonus, besonderes Wasser, seltener Regen und Wolkengarten kommen ins Spiel**
 - Nutzer: „Ja, Extras einbauen“ (alle vier bauen, testen, speichern, nichts veröffentlichen). Grundlage waren die gezeigten Bilder.
 - Folge/Regel: Diese Extras werden nie verkauft, auch keine besseren Chancen. Verdientes im Wolkengarten bleibt für immer, auch nach einem Rebirth. Der Garten ist keine Abkürzung zwischen den Welten.
