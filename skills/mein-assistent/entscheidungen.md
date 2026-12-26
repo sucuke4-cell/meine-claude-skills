@@ -5,10 +5,15 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-26 – Rain Catcher: alle acht neuen Bosse einbauen**
+- Nutzer: „Ja, alle einbauen“ (Gesichter privat hochladen, Bosse einschalten und testen, nichts veröffentlichen). Dazu: „wie immer will ich qualität bis hinzu bewegungs qualität“.
+- Folge/Regel: neue Bosse immer ganz durchspielen und die Bewegung messen (Füße, Sprünge, fehlende Teile), nicht nur Bilder ansehen. Schläft der Nutzer, gilt sein OK für nötige Schritte an der laufenden Arbeit. Geld, Veröffentlichen und Löschen von Spielerdaten bleiben ausgenommen.
+- Offen: ja (echtes Handy, zwei Spieler, Controller).
+
 **2026-12-26 – Kein alter Boss darf im Spiel zu sehen sein; alles kommt in den Vault**
 - Nutzer: „änder das wirklich überral mit dem gesichtern im spiel … ich will nicht das ein alter boss irgendwie noch im game zusehen ist“ und „ob du auch immer alles im vault speichern tust den ich hab immer gesagt das es eine pflicht ist“.
 - Folge/Regel: Bekommt ein Boss ein neues Aussehen, dann überall: Kampf, Lebensbalken, Album, Tore, Tafeln und Statuen. Am Ende jeder Arbeit prüfen, ob auch Werkzeuge, Notizen und Entscheidungen im Vault liegen, nicht nur Code und Bilder.
-- Offen: ja (acht neue Gesichter hochladen, sieben neue Bosse einzeln einschalten).
+- Offen: nein (erledigt am selben Tag, siehe Eintrag darüber).
 
 **2026-12-26 – Moor Shadow: neues Aussehen und Blutmond**
 - Nutzer: „der gefällt mir so gut das ich ihn in mein game jetzt haben will“, danach „Ja, beides einbauen“ (Arena wird in der Wut rot, der zweite Mond am Himmel ist weg).
