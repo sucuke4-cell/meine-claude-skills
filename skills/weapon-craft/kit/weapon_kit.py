@@ -370,6 +370,37 @@ def rig(done, chains):
     bpy.context.view_layer.update(); return arm
 
 
+def spine(done, chains):
+    """After finish(): bones for everything that is not a pair of wings (fish, snake, dragon, cloth, whip). chains = {"Spine": dict(parts=["Body", "Tail"], path=[(x, y, z), ...], mirror=False, region=None, parent=None)}
+    One chain may run through several parts, so there is no step between them. What lies before its first point stays stiff (bone "Body"). mirror=True: a second chain for x < 0 (names SideF1.., SideB1..). region: only pieces marked with region() move, the rest of the part stays stiff."""
+    root = bpy.data.objects["Weapon"]; arm = bpy.data.objects.new("Rig", bpy.data.armatures.new("Rig")); bpy.context.scene.collection.objects.link(arm); arm.parent = root; bpy.context.view_layer.objects.active = arm; bpy.ops.object.mode_set(mode="EDIT"); E = arm.data.edit_bones
+    base = E.new("Body"); base.head, base.tail = (0, 0, 0), (0, .5, 0)
+    for n, c in chains.items():
+        for side, x in ((("F", 1), ("B", -1)) if c.get("mirror") else (("", 1),)):
+            last = E[c["parent"]] if c.get("parent") else base
+            for i, (p, q) in enumerate(zip(c["path"], c["path"][1:])): e = E.new(f"{n}{side}{i + 1}"); e.head, e.tail = (p[0] * x, *p[1:]), (q[0] * x, *q[1:]); e.parent = last; last = e
+    bpy.ops.object.mode_set(mode="OBJECT"); by = {}
+    for n, c in chains.items(): [by.setdefault(k, []).append((n, c)) for k in c["parts"]]
+    for key, L in by.items():
+        o = done[key]; P = o.location.copy(); reg = {g.index: g.name[4:] for g in o.vertex_groups if g.name.startswith("reg_")}; todo = []
+        for v in o.data.vertices:
+            w = v.co + P; r = next((reg[g.group] for g in v.groups if g.group in reg and g.weight > .5), None); hit = next(((n, c) for n, c in L if c.get("region") == r), None)
+            if not hit: todo.append((v.index, {"Body": 1.})); continue
+            n, c = hit; path = [Vector(p) for p in c["path"]]; q = Vector((abs(w.x), w.y, w.z)) if c.get("mirror") else w; best = (9e9, 0)
+            for i, (a, b) in enumerate(zip(path, path[1:])):
+                d = b - a; u = (q - a).dot(d) / d.length_squared; k = max(0, min(1, u)); far = (a + d * k - q).length
+                if far < best[0] - 1e-6: best = (far, i + (u if (i == 0 and u < 0) else k))
+            x = best[1]; m = len(path) - 1; name = lambda i: "Body" if i < 1 else f"{n}{('F' if w.x >= 0 else 'B') if c.get('mirror') else ''}{min(i, m)}"; j = round(x); u = max(0, min(1, (x - j + .45) / .9)); u = u * u * (3 - 2 * u); g = {}      # soft change on both sides of every joint, also at the first one
+            for i, f in ((j, 1 - u), (j + 1, u)): g[name(i)] = g.get(name(i), 0) + f
+            todo.append((v.index, g))
+        for g in list(o.vertex_groups): o.vertex_groups.remove(g)
+        for i, G in todo:
+            for k, f in G.items():
+                if f > 1e-4: (o.vertex_groups.get(k) or o.vertex_groups.new(name=k)).add([i], f, "REPLACE")
+        mw = o.matrix_world.copy(); o.parent = arm; o.matrix_world = mw; o.modifiers.new("Rig", "ARMATURE").object = arm
+    bpy.context.view_layer.update(); return arm
+
+
 def export(folder, name):
     for o in bpy.data.objects:                             # the paint helpers are baked in; left in the file they would tint the item a second time
         if o.type == "MESH" and o.data.materials and o.data.materials[0].name == name:

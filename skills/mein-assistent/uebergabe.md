@@ -1,4 +1,12 @@
-# AKTUELL (2026-12-26, neueste): Moonmoth hat Flügelschlag, Effekte, Film und Seite zum Ausprobieren
+# AKTUELL (2026-12-26, neueste): Roblox-Skripte für Moonmoth, Koi-Blaster schwimmt, neue Sounds
+- Auftrag des Nutzers: so viel wie möglich weiterarbeiten, immer wieder testen, alle Skills verbessern, auch SFX, alles schicken.
+- **Roblox-Version Moonmoth** (`weapon-craft/roblox/`, zuerst README lesen): allgemeines Knochen-Modul `LivingRig`, Schwert, Server, Client, Einbau-Hilfe, eine Datei für Studio (`pack.py`). 22 von 22 Prüfungen bestanden, aber **nur am Rechner mit Ersatz-Objekten, NICHT in Roblox Studio, nichts hochgeladen, in keinem Spiel.**
+- **Härtetest Koi-Blaster:** 24 Knochen, Schwimmbewegung, Wasserstrahl, Lotus, Film 13 s mit Ton (`examples/koi_live/`). Neu im Bausatz: `spine()` für Körper, die keine Flügel sind.
+- **Ton:** Feuer geübt, neun Einzel-Sounds, Koi-Film. `sfx_designer.py` kann `compare`, und `hear` meldet Fehler. Nur gemessen, der Nutzer hat noch nichts beurteilt.
+- Vault: `Modelle/Moonmoth/` (Effekt-Modell, Einbau-Datei), `Modelle/KoiBlaster/` (neue GLB mit Knochen). Filme liegen nur im Chat.
+- Nächster Schritt am Laptop, wenn der Nutzer will: in einer KOPIE eines Spiels importieren und nach der README testen. Film "DO NOT FEED" bleibt liegen, bis er es sagt.
+
+# (2026-12-26, davor): Moonmoth hat Flügelschlag, Effekte, Film und Seite zum Ausprobieren
 - Auftrag des Nutzers: "Flügelschlag und Effekte" für das Falter-Schwert.
 - Fertig: 53 Gelenke (Flügel, Schwänze, Fühler), Flügelschlag nach echten Messwerten vom Mondfalter, Effekte (Flügelstaub, Lichtlinien, Mondring, Hieb als Falterflügel, kleine Falter), Film 15,6 s mit eigenem Ton, 3D-Seite mit Knöpfen.
 - Wo: `weapon-craft` (Kit: `region`, `rig`, `turntable.py --page`; Beispiel `examples/moonmoth_live/`, alles bauen mit `build.sh`), Tonrezept `video-studio/shared/sfx_recipes/moonmoth.json`, Vault `Modelle/Moonmoth/` (neue GLB, Texturen, Seite). Der Film liegt nur im Chat, nicht im Repo.

@@ -11,7 +11,7 @@ local live: { [Instance]: any } = {}
 local function show(tool: Instance)
 	if live[tool] or not tool:IsDescendantOf(workspace) then return end
 	local ok, moth = pcall(Moonmoth.attach, tool, { fx = Storage:FindFirstChild("MoonmothFX"), sounds = SOUNDS })
-	if not ok then warn("Moonmoth:", moth) return end
+	if not ok then warn("Moonmoth:", moth); return end
 	live[tool] = moth
 	moth:equip()
 end

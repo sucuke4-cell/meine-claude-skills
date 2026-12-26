@@ -1,6 +1,6 @@
 ---
 name: weapon-craft
-description: "Designs and builds original fantasy weapons, blasters, staffs, tools and other hand items for ANY Roblox game in Blender by script (free): layered shapes, scales, fins, glow core, moving parts with pivots, painted textures in one atlas, attachment points, automatic check, living wings and tails with bones, own effects, a show film and a page to try it. Use for 'Waffe', 'Blaster', 'Schwert', 'Stab', 'Rifle', 'Tool', 'Item in der Hand', 'Skin für eine Waffe'."
+description: "Designs and builds original fantasy weapons, blasters, staffs, tools and other hand items for ANY Roblox game in Blender by script (free): layered shapes, scales, fins, glow core, moving parts with pivots, painted textures in one atlas, attachment points, automatic check, living wings, tails and bodies with bones, Roblox scripts, own effects, a show film and a page to try it. Use for 'Waffe', 'Blaster', 'Schwert', 'Stab', 'Rifle', 'Tool', 'Item in der Hand', 'Skin für eine Waffe'."
 ---
 # Weapon craft
 
@@ -22,6 +22,7 @@ After a picture 1:1: `bild-zu-3d`. Effects in Roblox: `roblox-vfx`. Before showi
 - **Wings, tails, blades, fur:** `fan` spreads a closed wing from a root to an outline (`lift` bends it, `thick` gives the folds between the veins), `ribbon` makes tails and cloth, `blade` a blade from widths and one cross-section (fuller, step, edge), `fur` lays tufts on a body like roof tiles. `twin(done, "WingUp", "WingLow")` after the bake copies a part to the other side with the same texture, so four wings cost the pixels of one.
 - **Own part** for everything that turns, slides, glows alone or falls off (`part(name, objects, pivot)`), with its real turning point.
 - **Bones for soft parts:** `region(objs, "tail")` before `part`, then after `finish` `rig(done, {"Fore": dict(part=..., twin=..., path=[root, ..., tip])})`. Every wing, tail and antenna gets its own chain (`ForeUF1` = chain + Up/Low + Front/Back + number), skin included. A part that only turns stiffly needs no bones.
+- **Everything that is no pair of wings** (fish, snake, dragon, whip, cloth): `spine(done, {"Spine": dict(parts=["Body", "Tail"], path=[...])})`. One chain may run through several parts, `mirror=True` makes a left and a right one, `region` moves only marked pieces. Example: `koi_blaster.py` (24 bones: body, back fin, side fins, barbels). The front half with the barrel stays stiff, else it cannot aim.
 - `point("Muzzle", ...)`, `Grip`, `HandLeft`, `Core` and so on: effects and hands hold on to these.
 
 ## 3. Paint
@@ -53,11 +54,26 @@ The checker finds parts over 20,000 triangles, floating pieces, empty triangles,
 - Page: `python kit/turntable.py X.glb X.html "Title" "Subtitle" NODE_FOLDER --page examples/moonmoth_live --picture wave=wave.png ...`. Test with phone and wide size and press every button.
 - Before the long render: a sheet every 0.1 s for each fast part, full-size crops of joints, and a script that measures jumps, crossing tails and the biggest change between two pictures.
 
-## 6. Effects plan for Roblox (one small module per weapon, same names for all)
+### Second example: `examples/koi_live/` (a fish that swims and shoots water)
+- `rig.js` = soft bones for ANY weapon (`turn`, `spring`, `chain`), `water.js` = pond that mirrors, rings, drops, connected jet, `lotus.js` = flower that opens. `sh examples/koi_live/build.sh WORK NODE PYTHON`.
+- **Swimming:** one wave runs from the head to the tail and grows on the way (head nearly still, tail tip a tenth of the length). Faster swimming = faster beat, not much wider. The body bends into the curve and leans, fins lag as springs and lie down at speed, barbels hang in the air.
+- **A jet is one tube through bits of water that each fly on their own.** Aim it with the calm direction of the barrel, not with the shaking body, or the recoil bends the water into a zigzag.
+- Recoil comes as a soft push of 0.09 s. One hard step whipped the tail 0.38 studs in a single picture; `check.mjs` finds this (jumps, swing, hits, height) in 10 s before the long render.
+
+## 6. Roblox version (`roblox/`, read `roblox/README.md` first)
+`LivingRig.luau` is general, `Moonmoth.luau` the example, server and client scripts are there, `pack.py` makes one file for Studio.
+- **Test without Studio:** the real script runs in plain Luau with stand-ins, is compared bone by bone with the film, and its result is drawn in the browser. This found: a wide Trail has hard corners (now bent Beams), wings going through the arm (grip turned by 90 degrees), a Beam that blinked in its first picture because its Transparency was set too late, a charge sound that clicked when stopped (now it fades).
+- The lint check must be read, not only the last line: a warning stopped the test script and the old pictures stayed. Look at the time of the files when a picture does not change.
+
+### Plan for every weapon (one small module per weapon, same names for all)
 `attach(model)`, `equip()`, `aim(on)`, `charge(0..1)`, `fire(hitPosition, hitNormal)`, `reload(seconds)`, `destroy()`. It only shows things. **The server checks distance, speed of fire and hits and decides the damage.** The camera kick comes back as numbers, so the game's camera stays the only owner. Fewer particles on weak phones.
 A shot has five beats: gather (core brighter, fins fold in), snap (one bright frame at the muzzle), travel, hit (follows the surface), settle (fins swing out, core dim). Each moving part follows its own pivot.
 
 ## Lessons
+- A gun shape seen from the front looks like a lamp on a stand: show it from the side or from behind at an angle.
+- Blue light on gold turns green: use nearly white light near metal.
+- Flat leaves with a low sun behind them blow out to white: high roughness, weak mirror.
+- Mirrored water needs full size and `multisample: 4`, else the shore has steps. Hills all around, so every camera has a horizon.
 - **Remove vertex colours before export**: three.js and Roblox multiply them over the finished texture.
 - A tail that lies on the wing gets a dark box in the baked light. Let it start inside the wing with a pointed end and leave at the hem.
 - Soft tails need a wall: keep every tail on its own side of the middle, else they pass through the grip.
@@ -75,4 +91,4 @@ A shot has five beats: gather (core brighter, fins fold in), snap (one bright fr
 - Wings must stay low where they enter the fur: bend them by the real distance from the root, not by the place in the grid.
 - Picture with moonlight: a bright moon behind the weapon makes everything pale. Moon darker than white, strong light from behind, weak light from the front, glow 1.5.
 
-Tested 2026-12-26 in Blender and, for film and page, in Chromium only (no real phone). **NOT in Roblox Studio**: import, bones, size in the hand and speed on phones are open.
+Tested 2026-12-26 in Blender, for films and page in Chromium, for the Roblox scripts in plain Luau with stand-ins (no real phone). **NOT in Roblox Studio**: import, bones, size in the hand and speed on phones are open.
