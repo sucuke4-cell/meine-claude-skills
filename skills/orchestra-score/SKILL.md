@@ -30,3 +30,14 @@ cd ~/lemo-opuscar && python3 -m venv .venv && .venv/bin/pip install -q -r requir
 - Voice ≈ 10 dB above the music (our finish_mix bed setting) and duck under key foley.
 - Low end: keep 20–120 Hz about −3 dB relative to the rest; no pad notes below MIDI 48 except the deliberate drone; basses need 2nd/3rd harmonics to be heard on phones.
 - Instruments that belong to the world, not a generic piano+strings bed (film-director §2).
+
+## Music for a GAME (learned on Rain Catcher, 2026-12-27)
+A film score plays once, game music plays for hours next to sounds that matter more.
+- **One theme for the whole game.** Take the tune the user already approved and turn it: calm = major, half as many notes, thumb piano / harp / clarinet / flute; boss = the same tune in minor on horns + trombone; rage = 10 % faster, a half step higher, bells and organ, a slow heavy part in the middle; win = 4 s of the bright tune. It belongs together and it is less work.
+- **Calm music ends.** ~90 s, then 50-90 s of only the world's own sound. An endless loop annoys.
+- **Leave the sound of the world free.** Rain lives above 2.5 kHz: low-pass every plucked instrument for itself (kalimba 1.7 k, harp 2.2 k, pizzicato and flute 2.6 k); a softer top on the whole mix is not enough. Mix with the REAL loop of the game at the REAL volumes. Target: music 3-4 LU over the rain, and in 0.5 s windows above 2.5 kHz the rain is in front > 75 % of the time and never covered for more than 2 s.
+- **Is the tune in front? Measure it.** Keep one track per instrument, compare the median of the tune with the rest without kick and bass. Before the check, solo clarinet and flute were 2-5 dB BELOW their strings, and nobody would have known from the loudness of the mix.
+- **Seamless loop with an intro in ONE file:** render intro + loop + the first bars of the loop again; loop from (intro + 8 beats) to (that + loop length), so the tail of the intro is gone at both ends. Both ends must be the SAME performance: the random seed of a note comes from its place IN THE LOOP (crc32 of time, instrument, pitch), for drum hits too (`S.seed` before `S.hit`). With free random numbers the ends differed by -8 dB, with this by -80 dB. Roblox: `PlaybackRegionsEnabled`, `LoopRegion` (not yet tried in Studio).
+- **Boss music leaves room:** a quiet part in the middle (pizzicato, marimba, clarinet) so attacks can be heard, music down to half for ~0.9 s at a warning, no dissonant hit at full force when the rage starts (it comes right after a quiet moment, 13 dB louder scares people).
+- **Speed:** cache notes on disk, `uniform_filter1d` instead of `np.convolve` for envelopes (3 min became under 1 min), one process per piece with `OMP_NUM_THREADS=1`.
+- `vcsl` (harp, marimba, tubular bells, toms, organ, glockenspiel; CC0) downloads itself on first use, 285 MB.

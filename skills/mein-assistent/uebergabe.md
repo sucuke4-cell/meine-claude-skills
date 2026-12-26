@@ -1,4 +1,11 @@
-# AKTUELL (2026-12-26, neueste): Roblox-Skripte für Moonmoth, Koi-Blaster schwimmt, neue Sounds
+# AKTUELL (2026-12-27, neueste): Musik für Rain Catcher gebaut, wartet auf das Ohr des Nutzers
+- Auftrag des Nutzers: ruhige Hintergrundmusik, bei der man den Regen noch hört, und Boss-Musik.
+- Fertig im Vault: `Games/RainCatcher/design/musik_v1/` (README zuerst lesen): ruhige Musik 90 s, Boss, Boss-Wut, gewonnen, dazu `roblox/GameMusic.luau`. Notiz `Rain Catcher/40 Musik.md`.
+- **Noch nicht vom Nutzer freigegeben. Nicht in `src`, nicht hochgeladen, nicht in Studio getestet.** Skript nur mit nachgebautem Roblox geprüft (23 von 23).
+- Nächster Schritt: Urteil abwarten. Dann vor den 4 Uploads fragen, danach baut die Laptop-Sitzung ein (5 Schritte in der README, eigener Schalter „Music“).
+- Mögliche Erweiterung, nur wenn er will: eigene Stücke pro Welt oder pro Boss. Film "DO NOT FEED" bleibt liegen.
+
+# (2026-12-26, davor): Roblox-Skripte für Moonmoth, Koi-Blaster schwimmt, neue Sounds
 - Auftrag des Nutzers: so viel wie möglich weiterarbeiten, immer wieder testen, alle Skills verbessern, auch SFX, alles schicken.
 - **Roblox-Version Moonmoth** (`weapon-craft/roblox/`, zuerst README lesen): allgemeines Knochen-Modul `LivingRig`, Schwert, Server, Client, Einbau-Hilfe, eine Datei für Studio (`pack.py`). 22 von 22 Prüfungen bestanden, aber **nur am Rechner mit Ersatz-Objekten, NICHT in Roblox Studio, nichts hochgeladen, in keinem Spiel.**
 - **Härtetest Koi-Blaster:** 24 Knochen, Schwimmbewegung, Wasserstrahl, Lotus, Film 13 s mit Ton (`examples/koi_live/`). Neu im Bausatz: `spine()` für Körper, die keine Flügel sind.
