@@ -1,4 +1,10 @@
-# AKTUELL (2026-12-26, neueste): Skills auch für Videos ohne Roblox, Bilder zu "DO NOT FEED" warten auf das OK
+# AKTUELL (2026-12-26, neueste): Eigenes Schwert "Moonmoth" gebaut, Film "DO NOT FEED" auf Wunsch noch nicht
+- Auftrag des Nutzers: Film noch **nicht** machen, stattdessen zeigen, wie jetzt eine Waffe entsteht.
+- Fertig: Moonmoth, ein Mondfalter als Großschwert (9 Teile, 46.052 Dreiecke, 7,1 Studs, vier Texturen). Vault `Modelle/Moonmoth/`, Bilder `Bilder/moonmoth*.jpg`, 3D-Ansicht zum Drehen `Moonmoth_3D.html`.
+- `weapon-craft` kann neu: Flügel, Bänder, Klingen, Fell, leuchtende Zeichnung, Zwillingsteile, Dreh-Seite.
+- **Nicht in Roblox Studio getestet, nichts hochgeladen, in keinem Spiel.** Für den Einbau braucht es ein Ja vom Nutzer. Offen: Effekte und Flügelschlag.
+
+# (2026-12-26, davor): Skills auch für Videos ohne Roblox, Bilder zu "DO NOT FEED" warten auf das OK
 - Auftrag des Nutzers: an Matrix Breach orientieren, aber Skills so ausbauen, dass sie auch außerhalb von Roblox gehen, für die Videos auf seinem Kanal.
 - Neu und öffentlich, selbst geschrieben: `film-scene-kit` (`video-studio/scene_kit`): eine Uhr für Bild, Kamera, Licht und Ton in JavaScript und Python, Prüfer, Glas, schwarzes Loch. `weapon-craft` kann jetzt eigene Zeichnungen auf Modelle legen.
 - Eigene kurze Szene "DO NOT FEED" (Junge hält ein winziges schwarzes Loch im Marmeladenglas): **nur sechs Standbilder und ein Zeitplan (17,5 s).** Film erst bauen, wenn der Nutzer Ja sagt, und vorher die Humor-Frage stellen. Bilder: Vault `Bilder/do_not_feed_*.jpg`.

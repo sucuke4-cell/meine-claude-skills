@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>__TITLE__</title>
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0;overflow:hidden;color:#eef6fb;font:15px/1.4 system-ui,"Segoe UI",sans-serif;background:#0c1426}
+body{background:radial-gradient(ellipse at 50% 45%,#33507a,#1a2b4a 52%,#0c1426)}canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+header{position:fixed;left:20px;top:16px;right:20px;pointer-events:none}h1{font-size:22px;margin:0}header p{margin:2px 0 0;opacity:.75}
+nav{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);display:flex;gap:6px;padding:6px;border-radius:14px;background:#0a1224d9;width:max-content;max-width:96vw}
+button{font:inherit;color:inherit;background:none;border:0;border-radius:9px;padding:9px 14px;cursor:pointer;min-height:44px}button:hover{background:#ffffff14}button[aria-pressed=true]{background:#1f8f78;color:#fff}button:focus-visible{outline:2px solid #f2ce79}
+#err{display:none;position:fixed;inset:40% 10% auto;text-align:center}
+</style></head><body><canvas id="c" aria-label="__TITLE__, drehbar mit Maus oder Finger"></canvas><header><h1>__TITLE__</h1><p>__SUB__</p></header>
+<nav><button id="spin" aria-pressed="true">Drehen</button><button id="light" aria-pressed="true">Leuchten</button><button id="reset">Ansicht zurück</button></nav>
+<p id="err">Dein Browser kann hier kein 3D anzeigen. Bitte in einem aktuellen Chrome, Edge oder Safari öffnen.</p>
+<script id="glb" type="text/plain">__GLB__</script><script>__JS__</script></body></html>

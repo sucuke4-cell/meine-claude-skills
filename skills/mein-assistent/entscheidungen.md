@@ -5,6 +5,11 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-26 – Film „DO NOT FEED“ noch nicht machen**
+- Nutzer: „ne mach den film noch nicht aber solange du daraus gelent hast passt es“. Er wollte stattdessen sehen, wie eine Waffe gebaut wird.
+- Folge/Regel: Film erst anfassen, wenn der Nutzer es selbst sagt. Bilder und Zeitplan bleiben liegen.
+- Offen: ja.
+
 **2026-12-26 – Skills müssen auch ohne Roblox gehen, für die Videos auf dem Kanal**
 - Nutzer: „es muss nicht direkt immer für roblox alles sein sondern auch allgemein … das ich die auch auserhalb von roblox studio verwenden kann“. Matrix Breach ist die Orientierung.
 - Folge/Regel: Neue Skills für Szene, Kamera, Licht und Effekte immer auch für three.js und Blender bauen oder einen Weg dafür nennen. Matrix Breach nur als Vorbild für Spannung und Technik, nie Figuren oder Geschichte übernehmen.

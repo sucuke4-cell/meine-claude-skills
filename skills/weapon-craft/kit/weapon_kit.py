@@ -25,10 +25,11 @@ def ramp_(N, L, sock, a, b):                               # a..b becomes 0..1, 
 
 
 # ------------------------------------------------------------------ materials: painted by nodes, baked later
-def paint(name, base, deep, edge=None, rough=.4, metal=0., glow=0., vary=.12, grain=3., art=None):
+def paint(name, base, deep, edge=None, rough=.4, metal=0., glow=0., vary=.12, grain=3., art=None, lit=None):
     """base = the colour, deep = colour in gaps and under plates, edge = worn / lit rims. glow > 0 = light source.
     art = (picture file, y0, y1, z0, z1): your OWN drawing of the side view, laid over the shape from the side. Narrow faces keep `base`.
-    Fill the background of the drawing with the neighbouring colours, or its rim shows as a seam."""
+    Fill the background of the drawing with the neighbouring colours, or its rim shows as a seam.
+    lit = second picture in the same frame: what glows, on black (runes, eye spots, veins)."""
     m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear(); N, L = nt.nodes.new, nt.links.new
     def mix(a, b, f):
         n = N("ShaderNodeMix"); n.data_type = "RGBA"; n.clamp_factor = True
@@ -49,6 +50,7 @@ def paint(name, base, deep, edge=None, rough=.4, metal=0., glow=0., vary=.12, gr
         f, y0, y1, z0, z1 = art; sep, xyz, im, nrm, side = N("ShaderNodeSeparateXYZ"), N("ShaderNodeCombineXYZ"), N("ShaderNodeTexImage"), N("ShaderNodeSeparateXYZ"), N("ShaderNodeMath"); L(tex.outputs["Object"], sep.inputs[0])
         L(ramp_(N, L, sep.outputs[1], y0, y1), xyz.inputs[0]); L(ramp_(N, L, sep.outputs[2], z0, z1), xyz.inputs[1]); im.image = bpy.data.images.load(os.path.abspath(f), check_existing=True); im.extension = "EXTEND"; im.interpolation = "Cubic"; L(xyz.outputs[0], im.inputs[0])
         L(geo.outputs["Normal"], nrm.inputs[0]); side.operation = "ABSOLUTE"; L(nrm.outputs[0], side.inputs[0]); drawn = N("ShaderNodeMath"); drawn.operation = "MULTIPLY"; L(ramp(side.outputs[0], .25, .55), drawn.inputs[0]); L(im.outputs[1], drawn.inputs[1]); col = mix(col, im.outputs[0], drawn.outputs[0])
+        if lit: im2 = N("ShaderNodeTexImage"); im2.image = bpy.data.images.load(os.path.abspath(lit), check_existing=True); im2.extension = "EXTEND"; L(xyz.outputs[0], im2.inputs[0]); lit_col = mix((0, 0, 0, 1), im2.outputs[0], ramp(side.outputs[0], .25, .55))
     if vary: col = mix(col, lin(deep), ramp(noise.outputs["Fac"], .45, .8, 0, vary))
     if not glow: col = mix(lin(deep), col, ramp(ao.outputs["AO"], .2, .9))
     if edge:                                            # real edges only. "Pointiness" would call every small piece one single edge and wash the colour out
@@ -57,6 +59,7 @@ def paint(name, base, deep, edge=None, rough=.4, metal=0., glow=0., vary=.12, gr
     chan = {"color": col, "rough": ramp(noise.outputs["Fac"], .3, .7, rough - .06, rough + .1), "metal": metal, "glow": glow}
     p, out = N("ShaderNodeBsdfPrincipled"), N("ShaderNodeOutputMaterial"); L(col, p.inputs["Base Color"]); L(chan["rough"], p.inputs["Roughness"]); p.inputs["Metallic"].default_value = metal
     if glow: L(col, p.inputs["Emission Color"]); p.inputs["Emission Strength"].default_value = glow
+    if lit: L(lit_col, p.inputs["Emission Color"]); p.inputs["Emission Strength"].default_value = 2.; r = N("NodeReroute"); r.name = "SRC_lit"; L(lit_col, r.inputs[0])
     L(p.outputs[0], out.inputs[0])
     e = N("ShaderNodeEmission"); e.name = "BAKE"; m["chan"] = json.dumps({"metal": metal, "glow": 1. if glow else 0.})
     for k in ("color", "rough"): r = N("NodeReroute"); r.name = "SRC_" + k; L(chan[k], r.inputs[0])
@@ -65,7 +68,9 @@ def paint(name, base, deep, edge=None, rough=.4, metal=0., glow=0., vary=.12, gr
 
 # ------------------------------------------------------------------ shapes
 def _new(name, bm, mat, smooth=35):
-    me = bpy.data.meshes.new(name); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(me); bm.free(); me.materials.append(mat)
+    me = bpy.data.meshes.new(name); bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    if all(e.is_manifold for e in bm.edges) and bm.calc_volume(signed=True) < 0: bmesh.ops.reverse_faces(bm, faces=bm.faces)      # Blender guesses wrong on shapes that end in a point; inside out = black texture
+    bm.to_mesh(me); bm.free(); me.materials.append(mat)
     o = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(o)
     me.polygons.foreach_set("use_smooth", [True] * len(me.polygons)); me.set_sharp_from_angle(angle=math.radians(smooth)); return o
 
@@ -166,6 +171,64 @@ def fin(name, root, tips, mat, thick=.06, wave=.05, across=5, scallop=.10):
     return _new(name, bm, mat, 30)
 
 
+def fan(name, root, edge, mat, lift=lambda u, v: 0., thick=lambda u, v: .03, nv=8):
+    """A wing, leaf or petal that stands free: closed sheet from the point root (y, z) to the outline edge [(y, z), ...]. lift(u, v) = distance from the mirror plane, thick(u, v) = half thickness;
+    u runs along the edge, v from root to edge. The mirrored half becomes a second sheet, so from the front the wings open like a book."""
+    bm = bmesh.new(); n = len(edge); G = []
+    for i, (y, z) in enumerate(edge):
+        u = i / (n - 1); line = []
+        for k in range(1, nv + 1):
+            v = (k / nv) ** .85; p = (root[0] + (y - root[0]) * v, root[1] + (z - root[1]) * v); c, t = lift(u, v), thick(u, v); line.append((bm.verts.new((max(c + t, .001), *p)), bm.verts.new((max(c - t, 0), *p))))
+        G.append(line)
+    a0 = (bm.verts.new((lift(.5, 0) + thick(.5, 0), *root)), bm.verts.new((max(lift(.5, 0) - thick(.5, 0), 0), *root)))
+    for i in range(n - 1):
+        A, B = G[i], G[i + 1]; bm.faces.new((a0[0], A[0][0], B[0][0])); bm.faces.new((a0[1], B[0][1], A[0][1])); bm.faces.new((A[-1][0], A[-1][1], B[-1][1], B[-1][0]))
+        for k in range(nv - 1): bm.faces.new((A[k][0], A[k + 1][0], B[k + 1][0], B[k][0])); bm.faces.new((A[k][1], B[k][1], B[k + 1][1], A[k + 1][1]))
+    for L in (G[0], G[-1]):
+        bm.faces.new((a0[0], a0[1], L[0][1], L[0][0]))
+        for k in range(nv - 1): bm.faces.new((L[k][0], L[k][1], L[k + 1][1], L[k + 1][0]))
+    return _new(name, bm, mat, 40)
+
+
+def ribbon(name, path, width, mat, thick=.02):
+    """A flat band through the points (x, y, z) that lies in the picture plane: tails, straps, tongues of flame. width = one per point."""
+    P = [Vector(p) for p in path]; bm = bmesh.new(); R = []; n = len(P)
+    for i, p in enumerate(P):
+        d = P[min(i + 1, n - 1)] - P[max(i - 1, 0)]; s = Vector((0, -d.z, d.y)).normalized() * max(width[i], .004); up = Vector((thick * min(1, width[i] / .05), 0, 0)); R.append([bm.verts.new(q) for q in (p - s, p + up, p + s, p - up)])
+    for a, b in zip(R, R[1:]):
+        for k in range(4): bm.faces.new((a[k], a[(k + 1) % 4], b[(k + 1) % 4], b[k]))
+    bm.faces.new(R[0]); bm.faces.new(R[-1]); return _new(name, bm, mat, 50)
+
+
+def blade(name, stations, profile, mat):
+    """stations = [(y, half width), ...] to the tip; profile = [(place across 0..1, half thickness), ...] from the middle to the cutting edge. Real bevels and a fuller."""
+    pr = [(-f, x) for f, x in profile[:0:-1]] + list(profile); bm = bmesh.new(); w0 = max(w for _, w in stations)
+    R = [[bm.verts.new((x * min(1, (w / w0) * 1.6 + .02), y, f * w)) for f, x in pr] for y, w in stations]
+    for a, b in zip(R, R[1:]):
+        for k in range(len(pr) - 1): bm.faces.new((a[k], a[k + 1], b[k + 1], b[k]))
+    low = [bm.verts.new((0, v.co.y, v.co.z)) for v in R[0]]
+    for k in range(len(pr) - 1): bm.faces.new((R[0][k + 1], R[0][k], low[k], low[k + 1]))
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-5); bmesh.ops.dissolve_degenerate(bm, dist=1e-6, edges=bm.edges[:]); return _new(name, bm, mat, 18)
+
+
+def fur(name, body, rows, length, width, mat, stand=.45, color=None):
+    """Pointed tufts in overlapping rows: rows = [(y, count, z middle), ...] from the tail to the head. Every tuft bends back and has its own length."""
+    tree = BVHTree.FromObject(body, bpy.context.evaluated_depsgraph_get()); bm = bmesh.new(); tint = bm.loops.layers.float_color.new("tint")
+    for r, (y, count, z) in enumerate(rows):
+        for k in range(count):
+            q = abs(math.sin(k * 12.9 + r * 78.2) * 43758.5) % 1; a = math.pi / 2 - math.pi * (k + (.25 if r % 2 else .75)) / count; hit, nor, *_ = tree.ray_cast(Vector((math.cos(a) * 3, y, z + math.sin(a) * 3)), Vector((-math.cos(a), 0, -math.sin(a))))
+            if hit is None: continue
+            back = Vector((0, -1, 0)); back = (back - nor * back.dot(nor)).normalized(); side = back.cross(nor); s = length * (.75 + .5 * q); w = width * (.85 + .3 * q); sway = side * (q - .5) * .35 * s; c = (*color(hit),) if color else (1, 1, 1, 0); R = []
+            for v, fat, up in ((-.12, .80, -.06), (.22, 1., .50), (.60, .50, .92)): p = hit + back * v * s + nor * up * stand * s + sway * v * v; R.append([bm.verts.new(p + side * w * fat), bm.verts.new(p + nor * w * fat * .6), bm.verts.new(p - side * w * fat)])
+            tip = bm.verts.new(hit + back * s + nor * .85 * stand * s + sway); F = [bm.faces.new(R[0][::-1])]
+            for a_, b_ in zip(R, R[1:]): F += [bm.faces.new((a_[i], a_[(i + 1) % 3], b_[(i + 1) % 3], b_[i])) for i in range(3)]
+            F += [bm.faces.new((R[-1][i], R[-1][(i + 1) % 3], tip)) for i in range(3)]
+            for f in F:
+                for l in f.loops: l[tint] = c
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=(0, 0, 0), plane_no=(1, 0, 0), clear_inner=True)
+    me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free(); me.materials.append(mat); o = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(o); me.polygons.foreach_set("use_smooth", [True] * len(me.polygons)); return o
+
+
 def rays(name, root, tips, mat, r=.03, out=.05):
     """The bones of a fin(): one tapering rod per ray, lying on its surface."""
     n = len(tips); R = spline([(0, *p) for p in root], 4); objs = []
@@ -208,8 +271,8 @@ def join_parts():
     return done
 
 
-def bake(done, folder, name, size=1024, focus={}, samples=12):
-    """One atlas for all parts. focus = {"Core": 1.6} gives a part more pixels per stud."""
+def bake(done, folder, name, size=1024, focus={}, samples=12, tiny={}):
+    """One atlas for all parts. focus = {"Core": 1.6} gives a part more pixels per stud. tiny = {"fur": .4}: the same per material, for hundreds of small pieces without a drawing."""
     os.makedirs(folder, exist_ok=True); sc = bpy.context.scene; objs = list(done.values())
     for o in objs:
         if "UVMap" not in o.data.uv_layers: o.data.uv_layers.new(name="UVMap")
@@ -218,6 +281,10 @@ def bake(done, folder, name, size=1024, focus={}, samples=12):
         k = focus.get(o.name, 1); L = o.data.uv_layers.active.data; area = sum(p.area for p in o.data.polygons)
         uva = sum(abs(sum(L[i].uv.x * L[j].uv.y - L[j].uv.x * L[i].uv.y for i, j in zip(p.loop_indices, list(p.loop_indices)[1:] + [p.loop_start]))) / 2 for p in o.data.polygons); s = k * math.sqrt(area / max(uva, 1e-9)) * .1
         for l in L: l.uv *= s
+        for p in o.data.polygons:
+            q = tiny.get(o.material_slots[p.material_index].material.name, 1)
+            if q != 1:
+                for i in p.loop_indices: L[i].uv *= q
     bpy.ops.object.select_all(action="DESELECT")
     for o in objs: o.select_set(True)
     bpy.context.view_layer.objects.active = objs[0]
@@ -230,6 +297,7 @@ def bake(done, folder, name, size=1024, focus={}, samples=12):
             for l in list(inp.links): nt.links.remove(l)
             if ch in ("Color", "Roughness"): nt.links.new(nt.nodes["SRC_" + ("color" if ch == "Color" else "rough")].outputs[0], inp)
             elif ch == "Emissive" and k["glow"]: nt.links.new(nt.nodes["SRC_color"].outputs[0], inp)
+            elif ch == "Emissive" and "SRC_lit" in nt.nodes: nt.links.new(nt.nodes["SRC_lit"].outputs[0], inp)
             else: inp.default_value = (*[k["metal"] if ch == "Metalness" else 0] * 3, 1)
             nt.links.new(e.outputs[0], out.inputs[0]); t = nt.nodes.get("TARGET") or nt.nodes.new("ShaderNodeTexImage"); t.name = "TARGET"; t.image = im; nt.nodes.active = t
         sc.cycles.samples = samples if ch == "Color" else 1
@@ -238,6 +306,13 @@ def bake(done, folder, name, size=1024, focus={}, samples=12):
     for ch, s in (("Color", "Base Color"), ("Roughness", "Roughness"), ("Metalness", "Metallic"), ("Emissive", "Emission Color")): t = nt.nodes.new("ShaderNodeTexImage"); t.image = imgs[ch]; nt.links.new(t.outputs[0], b.inputs[s])
     b.inputs["Emission Strength"].default_value = 1.6
     for o in objs: o.data.materials.clear(); o.data.materials.append(m); o.data.polygons.foreach_set("material_index", [0] * len(o.data.polygons))
+
+
+def twin(done, name, new):
+    """After bake(): the part once more, mirrored up and down. It shares the texture, so both are twice as sharp."""
+    o = done[name].copy(); o.data = done[name].data.copy(); bpy.context.scene.collection.objects.link(o); o.name = o.data.name = new; bm = bmesh.new(); bm.from_mesh(o.data)
+    for v in bm.verts: v.co.z = -v.co.z
+    bmesh.ops.reverse_faces(bm, faces=bm.faces[:]); bm.to_mesh(o.data); bm.free(); p = PARTS[name]["pivot"]; PARTS[new] = {"objs": [], "pivot": Vector((p.x, p.y, -p.z))}; done[new] = o
 
 
 def finish(done):
@@ -259,7 +334,10 @@ def finish(done):
 def export(folder, name):
     bpy.ops.object.select_all(action="SELECT"); kw = dict(use_selection=True)
     bpy.ops.export_scene.gltf(filepath=f"{folder}/{name}.glb", export_format="GLB", export_yup=True, **kw)
-    bpy.ops.wm.save_as_mainfile(filepath=f"{folder}/{name}.blend", compress=True)
+    bpy.data.orphans_purge(do_recursive=True)              # the drawings are baked in now
+    for i in bpy.data.images:                              # textures next to the .blend, so the folder can be moved
+        if i.source == "FILE" and i.filepath and os.path.exists(f"{folder}/{os.path.basename(i.filepath)}"): i.filepath = "//" + os.path.basename(i.filepath)
+    bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(f"{folder}/{name}.blend"), compress=True, relative_remap=False)
 
 
 def studio(size=(1500, 700), samples=32, world=("7F8CA3", .5), engine="CYCLES"):
