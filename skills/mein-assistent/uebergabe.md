@@ -1,3 +1,8 @@
+# AKTUELL (2026-12-26, nach der Werwolf-Studie): Neuer Moor Shadow ist fertig zum Einbauen
+- Auftrag des Nutzers: „der gefällt mir so gut das ich ihn in mein game jetzt haben will“. Er gibt den Text selbst an die Laptop-Sitzung weiter: Vault `Rain Catcher/35 Neuer Moor Shadow.md`. Anleitung: `Games/RainCatcher/design/bosse_v3/wolf_spiel/EINBAU.md`.
+- Fertig: `Modelle/MoorShadowNew/MoorShadowNew.glb` (gleiche Gelenke wie der alte Wolf, alte Attacken), `aufbauen.luau` (prüft den Import), `einbauen_wolf.py` (Kette schwingt, rote Wut; `--out` nimmt alles zurück).
+- **Nur am Rechner geprüft, nicht in Studio, nichts hochgeladen, `src` unverändert.** Fehler am Modell repariert die Cloud-Sitzung in `wolf_studie/spiel_wolf.py`.
+
 # (2026-12-26, nachts): Werwolf-Studie fertig, nur zum Anschauen
 - Auftrag des Nutzers: Werwolf komplett neu aussehen lassen, „ich will nur sehen“. Bilder im Vault `Monster/Werwolf.md`, Bauprogramm `Games/RainCatcher/design/bosse_v3/wolf_studie/` (README dort).
 - **Nicht ins Spiel einbauen.** Der Moor Shadow im Spiel ist unverändert. Nur am Rechner gerendert, kein Roblox-Modell (echtes Haar). Der Nutzer sagt: „Werwolf gefällt mir“ (kein Auftrag zum Einbau).

@@ -47,7 +47,7 @@ digitigrade, tail 4), idle/roar animations, Studio import.
   cupped ear: outer shell bulging BACK (fur colour) + shallower dark hollow facing forward-outward + light soft_fur tufts
   inside + fur at the base. Never flat `leaf` ears for mammals. Check with the `backq` head close-up.
 
-## Look study with real hair (2026-12-26, pictures only, never for Roblox)
+## Look study with real hair (2026-12-26, pictures only; game version: next section)
 For pictures and films without a triangle limit: Blender hair curves instead of leaf tufts. Method that worked:
 - **Order**: head alone (3 views) → muscles as melted signed distances from joint tables → hands and feet as own finer clay → fur → props → poses. A new pose is only a new joint table. Show the user the steps (muscles, skin, fur) side by side.
 - **Fur by zones**: every bone has a length for the inner and the outer side (belly .12, mane 1.3, forearm back .6, tail 1.7 at 10.5 units height). Strands lean towards one leader per lock; lock width grows with the length.
@@ -57,3 +57,14 @@ For pictures and films without a triangle limit: Blender hair curves instead of 
 - **Eyes** from the side become ovals: turn them to the front and cut the top with the lid.
 - **Arena made for the game is too bright** for a dark beast: lamps .3, sky .3, glowing signs .13, then strong cold rim lights from behind.
 - **Prop on a chain**: never between camera and leg; the chain must be seen until its ring.
+
+## Game version from the hair study (2026-12-26, checked on the computer, not yet in Studio)
+Private vault: `Games/RainCatcher/design/bosse_v3/wolf_studie/spiel_wolf.py` (model), `wolf_spiel/` (install package). What worked:
+- **Keep the joints of the old boss** and build the new clay around them (arms, legs, trunk as own closed shapes that overlap under the fur). Then every old attack works at once and the old model stays as a way back.
+- **One fur function, two uses**: the numbers of the hair study (length, direction, colour per point) paint thin strokes into the picture **and** place bent opaque locks (6 to 10 triangles). No see-through cards needed. 90,000 triangles, every mesh under 20,000.
+- **Short fur as tiny locks looks like lizard scales**: make body locks at least .3 long (10.5 units height) and narrow, or leave them out and only paint.
+- **Ground under long locks dark**, else every gap shines. Under a marking that can glow: dark as well, else white dots.
+- **Marking as an own part** (moon locks): it can turn to Neon in the rage. Take off `SurfaceAppearance` and `TextureID` for that.
+- **Hanging chain without physics parts**: points with fixed distance, solved in the rig code. Measure the stretch: pulling both ends evenly gave 2.2 times the length in fast attacks; a last pass from top to bottom gives exactly 1.
+- **Test with the real motion code first**, then look at the joints from near in the wildest poses, front and back.
+- **Import check**: compare centre and size of every part with a table, try four turns, refuse everything that is more than .3 studs off. Test it with imports that are wrong on purpose.

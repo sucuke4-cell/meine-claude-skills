@@ -5,6 +5,11 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-26 – Der neue Werwolf kommt ins Spiel**
+- Nutzer: „der gefällt mir so gut das ich ihn in mein game jetzt haben will“. Er gibt das Paket selbst an die Laptop-Sitzung weiter, „halt wie bisher“.
+- Folge/Regel: „Moor Shadow nie ändern“ gilt nicht mehr für sein Aussehen (ersetzt den nächsten Eintrag). Attacken bleiben gleich. Der alte Wolf bleibt als Reserve. Nicht veröffentlichen.
+- Offen: ja, bis er in Studio getestet ist.
+
 **2026-12-26 – Werwolf neu gestalten, aber nur zum Ansehen**
 - Auftrag: „nur damit ich sehe wie du es machst und nicht damit ich es im game rein mache“.
 - Folge/Regel: Die Studie liegt getrennt. „Moor Shadow nie ändern“ gilt für das Spiel weiter.
