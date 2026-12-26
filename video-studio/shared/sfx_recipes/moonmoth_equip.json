@@ -1,0 +1,179 @@
+{
+"title": "Moonmoth equip",
+"length": 1.6,
+"names": {
+"0152": "wind",
+"1109": "singing bowl",
+"1787": "umbrella flap",
+"1788": "umbrella flap",
+"2285": "thumb piano"
+},
+"lufs": -18,
+"fade_out": 0.4,
+"lead": 0.2,
+"layers": [
+{
+"name": "unfold",
+"sound": "MOONMOTH EQUIP",
+"role": "wings unfold",
+"at": 0.2,
+"gain": -10,
+"src": {
+"file": "1788",
+"start": 0.12,
+"dur": 0.6
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.75
+},
+{
+"op": "lp",
+"f": 2600
+}
+],
+"hit": true,
+"fade": [
+0.05,
+0.3
+],
+"room": 0.2
+},
+{
+"name": "unfold2",
+"sound": "MOONMOTH EQUIP",
+"role": "second pair of wings",
+"at": 0.34,
+"gain": -12,
+"src": {
+"file": "1787",
+"start": 0.53,
+"dur": 0.6
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.68
+},
+{
+"op": "lp",
+"f": 2200
+}
+],
+"hit": true,
+"fade": [
+0.05,
+0.3
+],
+"pan": 0.3
+},
+{
+"name": "glow",
+"sound": "MOONMOTH EQUIP",
+"role": "the moons light up",
+"at": 0.3,
+"gain": -17,
+"src": {
+"file": "1109",
+"start": 2,
+"dur": 1.2
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.95
+},
+{
+"op": "lp",
+"f": 2600
+}
+],
+"fade": [
+0.25,
+0.6
+],
+"hall": 0.4
+},
+{
+"name": "air",
+"sound": "MOONMOTH EQUIP",
+"role": "air moves",
+"at": 0.2,
+"gain": -17,
+"src": {
+"file": "0152",
+"start": 5,
+"dur": 0.7
+},
+"chain": [
+{
+"op": "speed",
+"x": 1.1
+},
+{
+"op": "lp",
+"f": 1200
+}
+],
+"fade": [
+0.15,
+0.4
+]
+},
+{
+"name": "note",
+"sound": "MOONMOTH EQUIP",
+"role": "moonlight sings",
+"at": 0.32,
+"gain": -17,
+"src": {
+"file": "2285",
+"dur": 2
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.754
+},
+{
+"op": "lp",
+"f": 3000
+}
+],
+"fade": [
+0.02,
+1.0
+],
+"hall": 0.5,
+"pan": -0.2
+},
+{
+"name": "note",
+"sound": "MOONMOTH EQUIP",
+"role": "moonlight sings",
+"at": 0.52,
+"gain": -18,
+"src": {
+"file": "2285",
+"dur": 2
+},
+"chain": [
+{
+"op": "speed",
+"x": 1.129492
+},
+{
+"op": "lp",
+"f": 3000
+}
+],
+"fade": [
+0.02,
+1.0
+],
+"hall": 0.5,
+"pan": 0.2
+}
+]
+}

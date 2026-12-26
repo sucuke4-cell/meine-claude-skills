@@ -3,6 +3,7 @@
   sfx_designer.py fetch lib 0722 1482 ...        recordings from BigSoundBank (CC0) into lib/<id>.ogg
   sfx_designer.py scan lib                        length, loudest moment, brightness of every source (pick with numbers)
   sfx_designer.py render recipe.json out/         -> out/master.wav, out/layers.json, out/sources.md and the checks (exit 1 when one fails)
+  sfx_designer.py compare a.wav b.wav ...      which sounds of a set are too much alike
   sfx_designer.py hear a.wav a.wav@0-1.5          a recognition model says what it sounds like (needs earshot's listen extra; one call at a time)
   sfx_designer.py mux picture.mp4 out/master.wav film.mp4
 Recipe: see skills/sfx-designer/SKILL.md. Times in seconds, levels in dB, pitch as speed factor (0.5 = one octave down)."""
@@ -103,8 +104,12 @@ def source(s, lib):
     if g == 'noise': return np.random.default_rng(s.get('seed', 1)).standard_normal((n, 2)) * .2
     raise SystemExit(f'unknown source {g}')
 
+QUIET = set()
 def layer(l, lib):
-    x = chain(source(l['src'], lib), l.get('chain', []), lib); a, b = l.get('fade', [.004, .05]); a, b = min(N(a), len(x) // 2), min(N(b), len(x) // 2); x = x.copy()
+    x = source(l['src'], lib)
+    if 'file' in l['src'] and 'dur' in l['src']:  # a piece cut before the first sound is silence, and the level step would blow it up to pure noise
+        w = load(f"{lib}/{l['src']['file']}.ogg"); q = 20 * np.log10((np.abs(x).max() + 1e-9) / (np.abs(w).max() + 1e-9)); q < -34 and l['name'] not in QUIET and (QUIET.add(l['name']), print(f"note: {l['name']} uses an almost silent piece of {l['src']['file']} ({q:.0f} dB): run scan and start later"))
+    x = chain(x, l.get('chain', []), lib); a, b = l.get('fade', [.004, .05]); a, b = min(N(a), len(x) // 2), min(N(b), len(x) // 2); x = x.copy()
     x[:a] *= np.linspace(0, 1, a)[:, None] ** 1.5; x[-b:] *= np.linspace(1, 0, b)[:, None] ** 1.5
     x -= x.mean(0); e = rms(x); x = x / (e.max() + 1e-9) * db(l['gain']); p = l.get('pan', 0)
     if isinstance(p, list): v = curve(p, len(x)); x = x * np.stack([1 - np.maximum(v, 0) * .8, 1 + np.minimum(v, 0) * .8], 1)
@@ -174,11 +179,13 @@ import sys, glob, soundfile as sf, torch
 from scipy.signal import resample_poly
 from transformers import ASTForAudioClassification as M, ASTFeatureExtractor as F
 P = [d for d in glob.glob('/root/.cache/earshot/hf/**/snapshots/*', recursive=True) if 'ast-fine' in d]; P = P[0] if P else 'MIT/ast-finetuned-audioset-10-10-0.4593'; fe, m = F.from_pretrained(P), M.from_pretrained(P).eval()
+BAD = 'knock tap typewriter animal bird dog cat whale cow insect frog snake rodent mosquito chicken doorbell ding-dong siren coin alarm vehicle car truck train aircraft engine squeak squeal whistle gunshot machine speech laughter grunt burp cough toilet drill sewing horse clip-clop'.split()   # what the user does not want to hear by accident
 for a in sys.argv[1:]:
     f, *t = a.split('@'); x, r = sf.read(f, always_2d=True); x = x.mean(1)
     if t: s, e = map(float, t[0].split('-')); x = x[int(s * r):int(e * r)]
     with torch.no_grad(): p = torch.sigmoid(m(**fe(resample_poly(x, 16000, r), sampling_rate=16000, return_tensors='pt')).logits[0])
-    v, i = p.topk(7); print(a, '|', ', '.join(f'{m.config.id2label[int(k)]} {q:.2f}' for q, k in zip(v, i)))
+    v, i = p.topk(12); T = [(m.config.id2label[int(k)], float(q)) for q, k in zip(v, i)]; bad = [f'{n} {q:.2f}' for n, q in T if q >= .06 and any(b in n.lower().replace(',', ' ').split() or ('-' in b and b in n.lower()) for b in BAD)]
+    print(a, '|', ', '.join(f'{n} {q:.2f}' for n, q in T[:6]), '| CHANGE: ' + ', '.join(bad) if bad else '| fine')
 '''
 def main():
     c, a = sys.argv[1], sys.argv[2:]
@@ -194,6 +201,14 @@ def main():
         r = check(y, info, rec, lib)
         for n, g, t in r: print('ok  ' if g else 'FAIL', n, '|', t)
         bad = sum(not g for _, g, _ in r); print(f'{len(info)} layers, {len(ids)} recordings, {len(r) - bad}/{len(r)} checks'); sys.exit(bad > 0)
-    elif c == 'hear': print(subprocess.run([os.path.expanduser('~/earshot-venv/bin/python'), '-W', 'ignore', '-c', HEAR, *a], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True).stdout)
+    elif c == 'hear':
+        q = subprocess.run([os.path.expanduser('~/earshot-venv/bin/python'), '-W', 'ignore', '-c', HEAR, *a], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True); print(q.stdout, end='')
+        if q.returncode: sys.exit('hear did NOT listen: ' + (q.stderr.strip().splitlines() or ['?'])[-1] + '\nonce per machine: ~/earshot-venv/bin/python -m pip install transformers torch scipy soundfile --extra-index-url https://download.pytorch.org/whl/cpu')
+    elif c == 'compare':  # which sounds of a set are too much alike: 1.00 = the same, above .97 give one of them its own material
+        def print_(p):
+            x = load(p).mean(1); x = x[np.argmax(np.abs(x) > np.abs(x).max() * .03):][:R * 3]; h = 1024; w = np.hanning(2 * h); k = np.geomspace(60, 12000, 33); f = np.fft.rfftfreq(2 * h, 1 / R); G = np.array([[(S[(f >= u) & (f < v)].sum()) for u, v in zip(k, k[1:])] for S in (np.abs(np.fft.rfft(x[i:i + 2 * h] * w)) ** 2 for i in range(0, max(1, len(x) - 2 * h), h))]); G = G / G.sum(1).max(); G = np.maximum(10 * np.log10(G + 1e-9), -60) + 60; return G
+        F_ = {p: print_(p) for p in a}; L_ = max(len(g) for g in F_.values()); V = {p: np.pad(g, ((0, L_ - len(g)), (0, 0))).ravel() for p, g in F_.items()}; Q = sorted(((float(V[p] @ V[q] / np.linalg.norm(V[p]) / np.linalg.norm(V[q])), p, q) for i, p in enumerate(a) for q in a[i + 1:]), reverse=True)
+        nm = lambda p: os.path.basename(os.path.dirname(os.path.abspath(p))) if p.endswith('master.wav') else os.path.basename(p)
+        for v, p, q in Q[:12]: print(f'{v:.2f}', 'TOO ALIKE' if v > .97 else '', nm(p), '<->', nm(q))
     elif c == 'mux': subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', a[0], '-i', a[1], '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', '-shortest', a[2]], check=True)
 if __name__ == '__main__': main()

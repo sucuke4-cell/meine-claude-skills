@@ -1,0 +1,295 @@
+{
+"title": "Moonmoth slash",
+"length": 2.0,
+"names": {
+"0152": "wind",
+"0671": "newspaper torn",
+"1787": "umbrella flap",
+"2285": "thumb piano",
+"2317": "cymbal",
+"2340": "bass drum"
+},
+"lufs": -15,
+"fade_out": 0.5,
+"lead": 0.3,
+"beats": [
+{
+"name": "the cut",
+"t": 0.3,
+"jump": 8
+}
+],
+"layers": [
+{
+"name": "swing",
+"sound": "MOONMOTH SLASH",
+"role": "air is cut",
+"at": 0.3,
+"gain": -8,
+"src": {
+"file": "0152",
+"start": 2.5,
+"dur": 0.9
+},
+"chain": [
+{
+"op": "speed",
+"x": [
+[
+0,
+1.8
+],
+[
+0.12,
+2.2
+],
+[
+0.5,
+0.8
+]
+]
+},
+{
+"op": "distort",
+"drive": 8,
+"mix": 0.6
+},
+{
+"op": "lp",
+"f": 3000
+}
+],
+"hit": true,
+"fade": [
+0.01,
+0.35
+],
+"pan": [
+[
+0,
+-0.5
+],
+[
+0.4,
+0.6
+]
+]
+},
+{
+"name": "cloth",
+"sound": "MOONMOTH SLASH",
+"role": "four wings follow",
+"at": 0.33,
+"gain": -8,
+"src": {
+"file": "1787",
+"start": 0.58,
+"dur": 0.5
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.8
+},
+{
+"op": "lp",
+"f": 2600
+}
+],
+"hit": true,
+"fade": [
+0.02,
+0.3
+],
+"pan": 0.3
+},
+{
+"name": "push",
+"sound": "MOONMOTH SLASH",
+"role": "weight of the blow",
+"at": 0.3,
+"gain": -12,
+"src": {
+"file": "2340",
+"dur": 0.9
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.6
+},
+{
+"op": "distort",
+"drive": 6,
+"mix": 0.5
+},
+{
+"op": "lp",
+"f": 1500
+}
+],
+"hit": true,
+"fade": [
+0.003,
+0.4
+]
+},
+{
+"name": "ice",
+"sound": "MOONMOTH SLASH",
+"role": "edge of moonlight, tears the air",
+"at": 0.3,
+"gain": -14,
+"src": {
+"file": "0671",
+"start": 0.3,
+"dur": 0.3
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.8
+},
+{
+"op": "distort",
+"drive": 6,
+"mix": 0.4
+},
+{
+"op": "lp",
+"f": 3600
+}
+],
+"hit": true,
+"fade": [
+0.002,
+0.2
+],
+"room": 0.3
+},
+{
+"name": "shine",
+"sound": "MOONMOTH SLASH",
+"role": "the crescent glows",
+"at": 0.4,
+"gain": -22,
+"src": {
+"file": "2317",
+"start": 0.3,
+"dur": 0.9
+},
+"chain": [
+{
+"op": "reverse"
+},
+{
+"op": "speed",
+"x": 0.55
+},
+{
+"op": "lp",
+"f": 1700
+}
+],
+"fade": [
+0.25,
+0.8
+],
+"hall": 0.4
+},
+{
+"name": "deep",
+"sound": "MOONMOTH SLASH",
+"role": "the ground feels it",
+"at": 0.3,
+"gain": -13,
+"src": {
+"gen": "tone",
+"f": [
+[
+0,
+96
+],
+[
+0.4,
+50
+],
+[
+0.9,
+40
+]
+],
+"dur": 0.9,
+"partials": [
+[
+1,
+1
+],
+[
+2,
+0.4
+],
+[
+3,
+0.2
+]
+]
+},
+"chain": [
+{
+"op": "env",
+"points": [
+[
+0,
+-60
+],
+[
+0.02,
+0
+],
+[
+0.9,
+-40
+]
+]
+},
+{
+"op": "distort",
+"drive": 4,
+"mix": 0.5
+}
+],
+"fade": [
+0.01,
+0.4
+]
+},
+{
+"name": "note",
+"sound": "MOONMOTH SLASH",
+"role": "moonlight sings",
+"at": 0.6,
+"gain": -25,
+"src": {
+"file": "2285",
+"dur": 2
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.95004
+},
+{
+"op": "lp",
+"f": 3000
+}
+],
+"fade": [
+0.02,
+1.0
+],
+"hall": 0.5,
+"pan": -0.2
+}
+]
+}
