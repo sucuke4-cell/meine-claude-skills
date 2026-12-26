@@ -2,7 +2,8 @@
 - Auftrag des Nutzers: ruhige Hintergrundmusik, bei der man den Regen noch hört, und Boss-Musik.
 - Fertig im Vault: `Games/RainCatcher/design/musik_v1/` (README zuerst lesen): ruhige Musik 90 s, Boss, Boss-Wut, gewonnen, dazu `roblox/GameMusic.luau`. Notiz `Rain Catcher/40 Musik.md`.
 - **Vom Nutzer freigegeben am 27.12.2026. Nicht in `src`, nicht hochgeladen, nicht in Studio getestet.** Skript nur mit nachgebautem Roblox geprüft (23 von 23).
-- Nächster Schritt: Ja für die 4 Uploads zu Roblox holen (fehlt noch), danach baut die Laptop-Sitzung ein (5 Schritte in der README, eigener Schalter „Music“).
+- **Ja vom Nutzer am 27.12.2026: Laptop-Sitzung darf genau diese 4 Dateien zu Roblox hochladen und die Musik einbauen. Spiel veröffentlichen gehört nicht dazu.**
+- Nächster Schritt am Laptop, wenn der Nutzer „Bau die Musik ein“ schreibt: die 4 Dateien hochladen, danach baut die Laptop-Sitzung ein (5 Schritte in der README, eigener Schalter „Music“).
 - Mögliche Erweiterung, nur wenn er will: eigene Stücke pro Welt oder pro Boss. Film "DO NOT FEED" bleibt liegen.
 
 # (2026-12-26, davor): Roblox-Skripte für Moonmoth, Koi-Blaster schwimmt, neue Sounds
