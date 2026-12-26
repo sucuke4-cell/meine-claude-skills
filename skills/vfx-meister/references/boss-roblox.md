@@ -124,3 +124,15 @@ Order that saved time: World and Fight first with test players (seconds per try)
 - **Ribbons, belts and rings that wind round a figure need an up direction of their own** (`rope(…, lean)`), otherwise the flat side turns to the camera edge-on and the ribbon vanishes. Put their centre on the hips, not on the root: a dancer leans.
 - **Elbows of long thin arms need a soft zone of weights** (at least the width of the arm on both sides), otherwise the sleeve breaks like cardboard.
 - **Quiet moments need a visible reason for the sound that stays.** Silence of zero sounds like a mistake; the visible rain, very soft, carries the pause.
+
+## 12. Lessons from boss 8 (Captain Gumball, eight arms, tools, party games)
+- **A test player must really play every rule to the end.** The golden gumball was never thrown back in all the test fights, because the clever player waited for a value nobody set. Check per attack: solved once, failed once, stood still once. A second set of players that does it **wrong on purpose** (runs at the red light, leaves the circle) proves that every attack can hit.
+- **An attack that never hits the one who stands still is decoration.** Aim the way of a bouncing ball: try 40 directions, count how near each comes to the player it means, take the best.
+- **Tools live in the show, not in the clip.** Stick, pan, lamp and trumpet are own pieces; the show puts them into the arm with a spring and tells the arm where to go. So the same recording can hold four different things.
+- **Arms without bones in the recording** (tentacles): one plan per arm (where to, how strong, which bend), springs in between, and one hook that is called once per picture **before** all arms are laid.
+- **Thin curls (moustache) need as many bones as an arm** and weights by the distance along the curl, not through the air. Otherwise the curl folds onto itself.
+- **Cloth and other height fields: check every triangle, not the mean.** 85 of 1008 triangles of a curtain were turned round and shone like bright strips. Sign of the normal per point, turn of the corners per triangle.
+- **Fire that is only white has too much glow.** Several cards on top of each other add up. Glow about 0.15, strong orange in the paint, and look at it on a **bright** floor.
+- **A boss that doubles over needs the camera from the side**, 25 studs away, otherwise his hat fills the lens.
+- **Film cuts follow what happened** (the sound event "coins", "ouch"), not a time that was planned: the moment depends on the players.
+- **After deleting baked parts:** paint first (`TEIL=<Part> FERTIG=1`), then write the model (`FERTIG=1`).

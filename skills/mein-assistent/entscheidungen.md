@@ -5,6 +5,12 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-26 – Alle acht Bosse als Roblox-Probe am Rechner fertig**
+- Auftrag: „Ja passt dan mach die anderen genauso“ (Antwort auf die Drencher-Probe).
+- Gebaut: Wreckwalker, Rime Warden, Glacier Brute, Voltara, Gulpmaw, Monsoon Queen, Captain Gumball, je mit eigenem Video, einzeln geschickt. Der Werwolf bleibt, wie er ist.
+- Folge/Regel: alles nur im Entwurfs-Ordner im Vault. Studio-Test, Hochladen und Einbau erst nach einem klaren Ja. Gemeinsame Bauart: `vfx-meister/references/boss-roblox.md`.
+- Offen: ja (Antwort des Nutzers, danach Studio-Test am Laptop).
+
 **2026-12-25 – Roblox-Probe mit The Drencher am Rechner fertig (Nacht-Auftrag)**
 - Auftrag: „wen es du es irgendwie im roblox Code alles dan noch schreiben musst später … versuch da auxh alles am Grafik und Qualität und genau das gleiche zählt sich für Bewegungen und Attacken, zu behalten“.
 - Entschieden (von Claude, unter der Nacht-Erlaubnis): erst EIN Boss als Muster, nur eigene Dateien im Entwurfs-Ordner. Leichtes Modell (32.750 Dreiecke), echte Bewegungen als Luau, Server entscheidet und jedes Handy zeichnet selbst.

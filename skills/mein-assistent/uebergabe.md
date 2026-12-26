@@ -1,5 +1,10 @@
-# AKTUELL (2026-12-25, abends): Roblox-Proben der anderen Bosse, einer nach dem anderen
-- Der Nutzer hat die Drencher-Probe gut gefunden: "Ja passt dan mach die anderen genauso". Reihenfolge: Wreckwalker (fertig, Video geschickt), Rime Warden (fertig, Video geschickt), Glacier Brute (fertig, Video geschickt), Voltara (fertig, Video geschickt), Gulpmaw (fertig, Video geschickt), Monsoon Queen (fertig, Video geschickt), Captain Gumball (in Arbeit: Bewegungen, Kampf-Logik und Effekt-Teile fertig, Show-Code folgt). Der Werwolf gehört nicht dazu.
+# AKTUELL (2026-12-26): Alle acht Roblox-Proben der Bosse sind fertig (nur am Rechner)
+- Drencher, Wreckwalker, Rime Warden, Glacier Brute, Voltara, Gulpmaw, Monsoon Queen und jetzt auch Captain Gumball: je leichtes Modell mit Knochen, echte Bewegungen, Kampf-Logik, Effekte, Cutszenen, Wut-Phase, Tests, Ton und ein Vorschau-Video (einzeln geschickt). Der Werwolf (Moor Shadow) gehört nicht dazu.
+- Alles liegt im Vault: `Games/RainCatcher/design/bosse_v3/roblox/<boss>/` (README dort, Abschnitt "Weitere Bosse"), Modelle in `Modelle/<Name>Neu/`. Lehren: `skills/vfx-meister/references/boss-roblox.md` Abschnitt 7 bis 12.
+- **Nicht in Studio getestet, nichts hochgeladen, nichts im Spiel.** Der nächste Schritt (Studio-Test am Laptop oder Einbau) braucht das OK des Nutzers. Captain Gumball ist mit 155.363 Dreiecken der schwerste: zuerst auf einem Handy prüfen. Gulpmaw trifft auch gute Ausweicher etwa 1,3-mal je Kampf.
+
+# (2026-12-25, abends): Roblox-Proben der anderen Bosse, einer nach dem anderen
+- Der Nutzer hat die Drencher-Probe gut gefunden: "Ja passt dan mach die anderen genauso". Reihenfolge: Wreckwalker (fertig, Video geschickt), Rime Warden (fertig, Video geschickt), Glacier Brute (fertig, Video geschickt), Voltara (fertig, Video geschickt), Gulpmaw (fertig, Video geschickt), Monsoon Queen (fertig, Video geschickt), Captain Gumball (fertig, Video geschickt). Der Werwolf gehört nicht dazu.
 - Alles liegt im Vault: `Games/RainCatcher/design/bosse_v3/roblox/<boss>/` (README dort, Abschnitt "Weitere Bosse"). Lehren: `skills/vfx-meister/references/boss-roblox.md` Abschnitt 7 bis 11.
 - Regeln bleiben: nichts am laufenden Spiel, nichts hochladen, kein Geld. **Nicht in Studio getestet.**
 
