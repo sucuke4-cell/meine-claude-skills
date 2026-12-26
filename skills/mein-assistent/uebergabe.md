@@ -2,7 +2,7 @@
 - Auftrag des Nutzers: so viel wie möglich weiterarbeiten, immer wieder testen, alle Skills verbessern, auch SFX, alles schicken.
 - **Roblox-Version Moonmoth** (`weapon-craft/roblox/`, zuerst README lesen): allgemeines Knochen-Modul `LivingRig`, Schwert, Server, Client, Einbau-Hilfe, eine Datei für Studio (`pack.py`). 22 von 22 Prüfungen bestanden, aber **nur am Rechner mit Ersatz-Objekten, NICHT in Roblox Studio, nichts hochgeladen, in keinem Spiel.**
 - **Härtetest Koi-Blaster:** 24 Knochen, Schwimmbewegung, Wasserstrahl, Lotus, Film 13 s mit Ton (`examples/koi_live/`). Neu im Bausatz: `spine()` für Körper, die keine Flügel sind.
-- **Ton:** Feuer geübt, neun Einzel-Sounds, Koi-Film. `sfx_designer.py` kann `compare`, und `hear` meldet Fehler. Nur gemessen, der Nutzer hat noch nichts beurteilt.
+- **Ton:** Feuer geübt, neun Einzel-Sounds, Koi-Film. `sfx_designer.py` kann `compare`, und `hear` meldet Fehler. Der Nutzer hat sie gehört: "Sounds passen" (26.12.2026). Hochladen zu Roblox trotzdem erst nach einem eigenen Ja.
 - Vault: `Modelle/Moonmoth/` (Effekt-Modell, Einbau-Datei), `Modelle/KoiBlaster/` (neue GLB mit Knochen). Filme liegen nur im Chat.
 - Nächster Schritt am Laptop, wenn der Nutzer will: in einer KOPIE eines Spiels importieren und nach der README testen. Film "DO NOT FEED" bleibt liegen, bis er es sagt.
 
