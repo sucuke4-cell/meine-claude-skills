@@ -1,13 +1,13 @@
 ---
 name: boss-motion
-description: "Rules with numbers for skeletons and movement of Roblox bosses, monsters, animals and people: how to audit a finished creature bone by bone, repair its recordings, add missing bones to a finished model, make it breathe, look at the player, blink and show feelings, give arms and legs a fair collision, and what a phone can carry. Built from a web search with sources (27 Dec 2026) and from a real audit of nine bosses. Use whenever a boss, creature or NPC gets a skeleton, an animation or a repair, when movement looks stiff, slides, floats, twists or snaps, when hands or feet go through the floor, when a player gets stuck in or flung by a boss, or when the user asks for a rig like Meshy."
+description: "Rules with numbers for skeletons and movement of Roblox bosses, monsters, animals and people: how an attack is built (sign, wind-up, strike, stop, way back) and measured, how to audit a finished creature bone by bone, repair its recordings, add missing bones to a finished model, make it breathe, look at the player, blink and show feelings, give arms and legs a fair collision, and what a phone can carry. Built from a web search with sources (27 Dec 2026) and from a real audit of nine bosses. Use whenever a boss, creature or NPC gets a skeleton, an animation or a repair, when an attack is made, timed or looks weak, when movement looks stiff, slides, floats, twists or snaps, when hands or feet go through the floor, when a player gets stuck in or flung by a boss, or when the user asks for a rig like Meshy."
 ---
 
 # Boss motion: skeleton, movement, life, collision
 
 The user's rule: a boss has to move like a living being, down to the last detail. A model that looks good and moves wrongly counts as broken.
 Division of work: `real-motion` = where movements come from (recordings of people). `creature-craft` = building the body. `blender-rigging` = rigging by hand in Blender. **This skill = the numbers, the audit, the repair and the living layer on top.**
-Look things up in `references/` (six reports with sources): 1 Roblox engine, 2 boss fights, 3 human bodies, 4 animals and invented creatures, 5 skeleton and skin, 6 procedural life with formulas. Read only the one you need.
+Look things up in `references/` (eight reports with sources): 1 Roblox engine, 2 boss fights, 3 human bodies, 4 animals and invented creatures, 5 skeleton and skin, 6 procedural life with formulas, 7 how an attack moves and how to measure it, 8 how creatures and giants attack (one part per kind of boss). Read only the one you need. **Any attack: 7 first, then the part of 8 for that creature.**
 
 ## The ten rules
 1. **Slow = big.** Time grows with the square root of size. Playback of a human recording for a giant of height H (player = 5): speed about (H/5)^-0.3. Starts slow, stops late, small parts quicker than big ones.
@@ -29,6 +29,18 @@ Look things up in `references/` (six reports with sources): 1 Roblox engine, 2 b
 5. **Say the rest live:** breathing, look, blink, fingers, shake are never in the recording.
 6. **Then the model:** missing bones and bad weights are added to the finished model, its look stays the same to the last digit.
 7. **Look again** at every repaired moment, then the whole fight as a film, old next to new.
+
+## Attacks (learned while 65 attacks of nine bosses were repaired, 27 Dec 2026)
+1. **A sign before every attack, 0.9 s ahead, in the last walk.** Each attack has its own small gesture (scrape, look up, pat the belly, hand to the weapon). Seven signs of one boss have to differ as black outlines; a boss that stoops makes them look alike, so use height and side.
+2. **Gather : strike = 3 : 1.** Hips move away from the target first, short trembling hold, strike with u^2 to u^3 (weapon) or fastest just before contact (bare fist), a stop of 0.05 to 0.12 s in contact (scaled with weight), body goes on 2 to 3 pictures, long way back.
+3. **Clip, damage zone, sound and sparks share one number.** Write the contacts of every attack into a list (second, bone, floor or player) and measure: is the hand there, is it fast, is it on the floor? Drops that came 0.5 s before the thunder were found that way, not by eye.
+4. **What he holds has to be seen in his hand.** Names of held things must be the same in recording and show, upper and lower case included: one letter hid an anchor and a mast for weeks without any error message. Let a check compare both lists; measure the distance from the thing to the middle of the fist.
+5. **Own blows go back into his body** (the arm stops, chest and head get the shake), a miss gets an own ending (empty snap, looks at the empty hand).
+6. **One feint per boss at most,** and only in an attack that is already known.
+7. **Order:** first round as written so everybody learns it, later mixed from a bag, never the same twice, two similar ones kept apart.
+8. **Fair:** warned at least 0.75 s before the damage (0.3 s hit even a perfect test player), aim fixed 0.25 s before, after a heavy attack an opening of 0.8 to 1.5 s.
+9. **Feet:** the body turns by steps between two blows; frozen or floating poses slide most (47 % -> 8 % by pinning the foot).
+10. **Look at every attack with everything on:** arena, players, zones, sparks, 9 pictures over the whole length. Faults that numbers did not show: hands without forearms after a change of skin, a sparkle in front of the face, a zone under the body.
 
 ## Skeleton
 - Meshy, Mixamo and the like give a body skeleton without face, tail, cloth or helper bones and only work with human-like bodies. A code skeleton with jaw, cloth and chains is already better; what is missing in practice: **face, half bones, twist bones, testing**.
