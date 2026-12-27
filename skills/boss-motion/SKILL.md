@@ -64,4 +64,13 @@ Look things up in `references/` (six reports with sources): 1 Roblox engine, 2 b
 ## Faults found in nine finished bosses (look for these first)
 Hands flat but wrist folded 120 degrees when the arm presses on the floor · hands under the floor in low poses · head through the floor in a leap · the same bow at every end of a walk · turning on the spot without steps · hand flips when the holding stops · both hands mirror each other · chest drum too fast to read · frozen rage walk · broken weapon whole again · hands inside the own gown or belly · neck bent in one joint · tentacle bends everywhere at once instead of a travelling bend · jaw not following the head · blink rhythm like a clock · a wince at every drop of damage.
 
+## Learned on the tenth boss (Baron Blackrain, 27.12.2026)
+- **A joint that flips in a recording** (the elbow turns 90 degrees from one picture to the next, common when an arm crosses the body): smoothing only smears it. Take the pose before and the pose after (about 0.5 s apart), draw one soft arc between them, then smooth the seam.
+- **A throw:** do not move the moment of release to the hand, move the hand: warp the clip in time until its fastest picture is the release (within 0.03 s). The effect code keeps its number.
+- **A foot that lifts and touches again at once** (he stops in the middle of a step): lock it where the player SEES it, not where the clip wants it. Otherwise it jumps more than a stud in one picture.
+- **Read the measuring tool before you repair:** "finger 120 degrees" was the sum of three joints of a closed fist, "talons 88 degrees turned" was a planned spin. Look at the pictures of that second first.
+- **Roblox takes at most 20 MB per model file.** Weigh the pictures early: relief maps as PNG and one big picture with holes (wings, fur) make up most of it. Relief as JPEG q92, the picture with holes at 1280 wide with colour steps of 3: from 37 to 19 MB, no difference to see side by side.
+- **Preview film with the very file that will be uploaded,** not with the bigger master.
+- **Rain, wind and hum beds:** measure the loudness of every second of the finished film. A quiet place in a recording makes a hole nobody hears while mixing. Use overlapping pieces.
+
 Example with all tools: private vault `Games/RainCatcher/design/bosse_v3/roblox/` (`nacharbeit.py`, `skelett.py`, `luau/ClipLife.luau`, `luau/BossBody.luau`, `pruefen/`), notes in `Rain Catcher/42 Skelett und Bewegung`.
