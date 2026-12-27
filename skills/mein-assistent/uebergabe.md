@@ -1,8 +1,8 @@
-# AKTUELL (2026-12-27, neueste): neuer Ton für „Boss besiegt“, Nutzer hat C gewählt
+# AKTUELL (2026-12-27, neueste): drei neue Töne einbauen (Boss besiegt, Belohnung, Minispiel), alles freigegeben
 - Nutzer: der jetzige Ton nach dem Sieg "geht mir auf die Nerven und ist nicht gut für die Ohren". Ursache: vier Töne gleichzeitig (`win`, `musik_gewonnen`, `treasure`, Platsch).
 - Drei weiche Vorschläge A, B, C im Vault `Games/RainCatcher/design/musik_v1/toene/sieg_neu_*.ogg`. **Ja vom Nutzer ("Ja C"): Laptop-Sitzung darf genau `sieg_neu_c.ogg` hochladen und einbauen**, nicht veröffentlichen.
 - Nächster Schritt am Laptop: hochladen, dann `python3 Games/RainCatcher/design/musik_v1/sieg_einbau.py <Nummer>`, dann in Studio einen Boss besiegen. Nur an einer Kopie des Codes geprüft, nicht in Studio.
-- Nutzer will den alten `win`-Ton auch an den anderen Stellen ersetzen ("Ja, auch dort ersetzen"). **Gewählt: 1 (Harfe, `win`) für Pässe und Belohnungen, 2 (gezupft, `game_win`) für Minispiele.** Beide in einer Datei `toene/belohnungen.ogg`. **Noch kein Ja zum Hochladen.** Einbau danach mit `sieg_einbau.py --belohnung <Nummer>`.
+- Nutzer will den alten `win`-Ton auch an den anderen Stellen ersetzen ("Ja, auch dort ersetzen"). **Gewählt: 1 (Harfe, `win`) für Pässe und Belohnungen, 2 (gezupft, `game_win`) für Minispiele.** Beide in einer Datei `toene/belohnungen.ogg`. **Ja vom Nutzer ("Ja, hochladen & einbauen"): genau diese Datei hochladen und einbauen**, nicht veröffentlichen. Einbau danach mit `sieg_einbau.py --belohnung <Nummer>`.
 - `GameMusic.luau` liegt schon in `src/ui` mit allen 20 Nummern (von der Laptop-Sitzung eingebaut).
 
 # (2026-12-27, davor): Musik entschieden, eine für alle Welten, jeder Boss eigene

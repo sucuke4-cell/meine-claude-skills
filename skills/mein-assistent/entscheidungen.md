@@ -6,7 +6,7 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 ---
 
 **2026-12-27 – Verschiedene Belohnungs-Töne in Rain Catcher**
-„dann haben wir nicht alles überall gleich kopiert“ · Ton 1 (Harfe) für Pässe und Belohnungen, Ton 2 (gezupft) für gewonnene Minispiele, Hörner nur beim Boss · Nutzer · Folge: verschiedene Arten von Belohnung bekommen eigene, aber gleich weiche Töne · offen: ja (Upload)
+„dann haben wir nicht alles überall gleich kopiert“ · Ton 1 (Harfe) für Pässe und Belohnungen, Ton 2 (gezupft) für gewonnene Minispiele, Hörner nur beim Boss · Nutzer · Folge: verschiedene Arten von Belohnung bekommen eigene, aber gleich weiche Töne; Ja zum Hochladen und Einbauen von `belohnungen.ogg` am selben Tag · offen: nein
 
 **2026-12-27 – Neuer Ton für „Boss besiegt“ in Rain Catcher: C (warme Hörner)**
 „Ja C“ · der alte ging auf die Nerven und war nicht gut für die Ohren (vier Töne gleichzeitig) · Nutzer · Folge: nur ein weicher Ton pro Moment, keine Trommelwirbel, Becken oder Jubel bei Belohnungen, die oft kommen; Upload dieser 1 Datei erlaubt · offen: nein
