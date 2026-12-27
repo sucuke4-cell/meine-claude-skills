@@ -1,4 +1,9 @@
-# AKTUELL (2026-12-27, neueste): Musik entschieden, eine für alle Welten, jeder Boss eigene
+# AKTUELL (2026-12-27, neueste): neuer Ton für „Boss besiegt“, Nutzer wählt noch
+- Nutzer: der jetzige Ton nach dem Sieg "geht mir auf die Nerven und ist nicht gut für die Ohren". Ursache: vier Töne gleichzeitig (`win`, `musik_gewonnen`, `treasure`, Platsch).
+- Drei weiche Vorschläge A, B, C im Vault `Games/RainCatcher/design/musik_v1/toene/sieg_neu_*.ogg`. **Noch nicht gewählt, kein Ja zum Hochladen.** Einbau in 4 kleinen Schritten: README dort, Abschnitt „Neuer Ton“.
+- `GameMusic.luau` liegt schon in `src/ui` mit allen 20 Nummern (von der Laptop-Sitzung eingebaut).
+
+# (2026-12-27, davor): Musik entschieden, eine für alle Welten, jeder Boss eigene
 - **Entscheidung des Nutzers:** die neuen Stücke passen alle, aber in ALLEN Welten läuft nur die Musik von Rainy Town (`musik_ruhig.ogg`). Grund: Lieder sollen sich beim Spielen nicht dauernd ändern. Die 5 Welten-Stücke in `toene/welten/` nicht einbauen, nicht hochladen.
 - Bosse: jeder hat Kampf und Wut (`toene/bosse/`, 16 Dateien, freigegeben; Drencher benutzt `musik_boss` und `musik_boss_wut`).
 - **Ja vom Nutzer am 27.12.2026: Laptop-Sitzung darf 20 Dateien hochladen und die Musik einbauen** (die ersten 4 und die 16 aus `toene/bosse/`). Nicht `probe_*`, nicht `toene/welten/`. Spiel veröffentlichen gehört nicht dazu.

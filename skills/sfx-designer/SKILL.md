@@ -48,6 +48,7 @@ Then `hear master.wav master.wav@1.6-4.2`: a recognition model says what it soun
 Look at the wave picture: flat from the start = something begins too early.
 
 ## 6. The user's taste (always)
+**"This sound is annoying" (2026-12-27): first search the code for everything that plays in that moment.** A boss win had four sounds at once with two different tunes. One sound per moment. Rewards that come often: 3-4 s, no drum roll, no cymbal, no cheering, under 3 % of the power at 2-6 kHz, about 8 LU quieter than the fight music's hits, and let the music fade 0.8 s before it starts.
 Soft for the ear, no animal voices, no knocking or tapping, nothing squeaky, nothing that sounds like cheap AI, no endless hum or hiss. Ambience only with a visible source.
 
 ## 7. Hand over
