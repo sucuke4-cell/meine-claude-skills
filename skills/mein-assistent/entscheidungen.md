@@ -809,3 +809,9 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 - Jede Sitzung holt den neuesten Stand selbst (beide Repos, Tagebuch, Offene Aufgaben, neue Skills) und erledigt Funde anderer Sitzungen. Der Nutzer will nichts zwischen Sitzungen weitergeben.
 - 26.12.2026: OK "alles hochladen / Ordner freigeben, alles einbauen, testen und speichern, nichts veröffentlichen". Erledigt am 27.12.2026 (Version 109): Garten, Fenster, Töne, 17 leichte Boss-Dateien.
 - Regel für neue Boss-Effekte: Teile ohne Knochen hochladen, sonst ruckelt das Spiel. Bosse brauchen einen festen Körper, und die Kamera kommt näher, wenn der Boss davor steht.
+
+## 2026-12-27 — Rain Catcher: Musik und Boss-Stufen
+- Bild DOWNPOUR passt. Boss-Stufen (DRIZZLE, DOWNPOUR, TEMPEST) sind im Spiel, Version 111, gespeichert, nicht veröffentlicht.
+- OK für den privaten, kostenlosen Upload der 20 Musik-Dateien und der Bilder für die Boss-Stufen (Drencher und Fensterteile). Erledigt.
+- Tor-Bilder der anderen acht Bosse: "Erst zeigen", danach hochladen und einbauen.
+- Eigene Entscheidung beim Bau: TEMPEST ist 1,2 mal so schnell statt 1,3, weil man sonst manchen Attacken nicht ausweichen kann. Jede Stufe hat im Kampf das Wetter aus ihrem Tor-Bild.
