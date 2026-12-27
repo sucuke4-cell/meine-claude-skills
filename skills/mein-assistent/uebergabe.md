@@ -2,7 +2,7 @@
 - Neu: `boss-monster-start` (Startpunkt, zuerst Internet und eigene Sammlung, dann bauen, messen, vergleichen) und `advanced-motion-reconstruction` (Bewegung aus einem Video; öffentliche Fassung ohne fremde Messdaten). Quelle ist der Vault, Kopie mit `scripts/public_copy.py`.
 - Neuer Hinweis-Satz am Anfang jeder Sitzung: `hooks/scripts/session-note.sh`.
 - Kick Kick Slam und Bewegungs-Set (Version 4): Filme liegen im Vault (`Animationen/Bewegungen Nachbau Filme`). Noch nicht in Studio getestet, wartet auf das Ja des Nutzers.
-- Nutzer muss einmal auf claude.ai unter Plugins „Synchronisieren“ antippen, sonst fehlen die neuen Skills in der Liste.
+- Der Nutzer hat am 27.12. auf claude.ai synchronisiert, geprüft: neue Sitzungen laden 1.25.0. Nach jeder neuen Version braucht es das wieder. Stand prüfen: `claude plugin list` nach einem frischen `claude -p`; die Liste in einer laufenden Sitzung bleibt alt.
 
 # (2026-12-27, davor): Baron Blackrain, FILM fertig und geschickt, wartet auf OK
 - Design Version 2 ist OK. Auf die Frage nach dem Film sagte der Nutzer „Ja, Film bauen“. Das Ja gilt nur für den Film.
