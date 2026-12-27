@@ -815,3 +815,4 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 - OK für den privaten, kostenlosen Upload der 20 Musik-Dateien und der Bilder für die Boss-Stufen (Drencher und Fensterteile). Erledigt.
 - Tor-Bilder der anderen acht Bosse: "Erst zeigen", danach hochladen und einbauen.
 - Eigene Entscheidung beim Bau: TEMPEST ist 1,2 mal so schnell statt 1,3, weil man sonst manchen Attacken nicht ausweichen kann. Jede Stufe hat im Kampf das Wetter aus ihrem Tor-Bild.
+- "ja passt": Tor-Bilder der acht Bosse und die drei kurzen Töne (Hörner für Boss besiegt, Harfe für Belohnungen, gezupft für Minispiele) privat hochgeladen und eingebaut. Version 112, gespeichert, nicht veröffentlicht.
