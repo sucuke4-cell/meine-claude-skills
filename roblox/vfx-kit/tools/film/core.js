@@ -41,12 +41,13 @@ const patch = (m, o = {}) => { m.onBeforeCompile = s => {
   vec4 wq=vec4(transformed,1.);vec3 wn=objectNormal;\n#ifdef USE_INSTANCING\nwq=instanceMatrix*wq;wn=mat3(instanceMatrix)*wn;\n#endif\nwP=(modelMatrix*wq).xyz;wN=normalize(mat3(modelMatrix)*wn);oP=rest.w<.5?rest.xyz:position;vMk=mask;`);
   s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\n${NOISE}\nvarying vec2 vMk;varying vec3 wP;varying vec3 wN;varying vec3 oP;uniform vec3 uC;uniform float uR,uT,uClip;uniform sampler2D uNeb,uRefl;uniform vec2 uRes;${o.head || ''}`)
     .replace('#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>\nif(wP.y<uClip)discard;')
-    .replace('#include <opaque_fragment>', `${o.body || ''}\n#include <opaque_fragment>
+    .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>\n${o.bump ? `vec3 bN=normalize(wN);{float bh=0.,fw=length(fwidth(oP));${o.bump}\nvec3 vx=dFdx(-vViewPosition),vy=dFdy(-vViewPosition),r1=cross(vy,normal),r2=cross(normal,vx);float de=dot(vx,r1)*faceDirection;vec3 gr=sign(de)*(dFdx(bh)*r1+dFdy(bh)*r2);normal=normalize(abs(de)*normal-gr+1e-12*normal);bN=normalize((vec4(normal,0.)*viewMatrix).xyz);}` : ''}`)
+    .replace('#include <opaque_fragment>', `${o.bump ? (o.body || '').replace(/\bwN\b/g, 'bN') : o.body || ''}\n#include <opaque_fragment>
   ${o.noFront ? '' : `if(uR>0.){float ds=distance(wP,uC)+(vn(wP*1.7)-.5)*1.6;float k=smoothstep(uR,uR-1.2,ds);vec3 vd=normalize(cameraPosition-wP);float fr=pow(1.-abs(dot(vd,normalize(wN))),2.5);
   vec2 nu=vec2(atan(-vd.z,-vd.x)/6.2832+.5,asin(clamp(-vd.y,-1.,1.))/3.1416+.5);vec3 sk=texture2D(uNeb,nu).rgb;
   vec3 st=sk*mix(.10,.42,smoothstep(11.5,13.,max(length(wP.xz),wP.y)))+vec3(.003,.008,.022)+vec3(.08,.24,.7)*fr*.32;gl_FragColor.rgb=mix(gl_FragColor.rgb,st,k*.96);
   float e=exp(-pow((ds-uR+.5)*2.2,2.));gl_FragColor.rgb+=(vec3(.2,.5,1.3)*.55+vec3(1.6,1.,.35)*pow(vn(wP*14.),5.)*2.2)*e;}`}`);
-}; m.customProgramCacheKey = () => (o.key || '') + (o.noFront ? 'n' : 'f'); return m; };
+}; m.customProgramCacheKey = () => (o.key || '') + (o.noFront ? 'n' : 'f') + (o.bump ? 'b' : ''); return m; };
 const std = (o, p) => patch(new THREE.MeshStandardMaterial(o), p);
 // ---------- points: tiny round lights, the big ones get a cross of light ----------
 // attributes: position, col, siz, sd. `move` is GLSL that may change p (position), s (size) and a (brightness); uniforms k0..k3 are free to use.
@@ -72,6 +73,7 @@ const glow = (col, size, b = 1) => { const s = new THREE.Sprite(new THREE.Sprite
 const F = { THREE, V3, C, clamp, mix, seg, ease, rnd, rng, R, W, H, bake, pass, run, NOISE, cam, front, patch, std, PT, LN, edges, sample, canvas, glow, glowT, RoundedBoxGeometry, mergeGeometries, post: fin.uniforms, mirrorY: null, scene: null, bloomTh: 1 };
 const look = (p, q, fov, roll = 0) => { cam.position.copy(p); cam.up.set(0, 1, 0); if (Math.abs(p.x - q.x) + Math.abs(p.z - q.z) < 1e-3) cam.up.set(0, 0, -1); cam.fov = fov; cam.lookAt(q); cam.rotateZ(roll); cam.updateProjectionMatrix(); cam.updateMatrixWorld(); }; F.look = look;
 const draw = await film.build(F);
+if (F.tiefe) { main.depthTexture = new THREE.DepthTexture(W, H, THREE.FloatType); main.depthTexture.format = THREE.DepthFormat; }
 window.frame = t => {
   const d = fin.uniforms; d.bloom.value = 1; d.expo.value = 1; d.ca.value = .008; d.vig.value = .5; d.fade.value = 1; d.flash.value = 0; d.t.value = t; d.sat.value = 1; d.rays.value = 0; d.scope.value = 0; d.flashC.value.set('#dfeaff'); d.tint.value.set(1, 1, 1); d.grain.value = .025; F.mirrorY = null; F.bloomTh = 1; front.uT.value = t; front.uR.value = 0; front.uClip.value = -1e4;
   draw(t); const S = F.scene; R.setClearColor(0, 1);
@@ -83,8 +85,10 @@ window.frame = t => {
     mcam.matrixWorld.multiplyMatrices(M, cam.matrixWorld).multiply(new THREE.Matrix4().makeScale(1, -1, 1)); mcam.matrixWorldInverse.copy(mcam.matrixWorld).invert(); mcam.matrixWorldAutoUpdate = false; front.uClip.value = y + .01; (F.mirrorHide || []).forEach(o => { o._v = o.visible; o.visible = false; }); (F.mirrorOnly || []).forEach(o => o.visible = true); // mirrorOnly: a ghost that only its reflection shows
     R.setRenderTarget(refl); R.clear(); R.render(S, mcam); (F.mirrorHide || []).forEach(o => o.visible = o._v); (F.mirrorOnly || []).forEach(o => o.visible = false); front.uClip.value = -1e4; }
   R.setRenderTarget(main); R.clear(); R.render(S, cam);
-  let src = main.texture, sw = W, sh = H; pyr.forEach((p, i) => { down.uniforms.a.value = src; down.uniforms.p.value.set(1 / sw, 1 / sh); down.uniforms.th.value = i ? 0 : F.bloomTh; run(down, p); src = p.texture; sw = p.width; sh = p.height; });
+  // F.nach = extra passes that need the depth of the picture (smoke, soft shadow in corners, lens): ({ main, cam, pass, run, HF, W, H }) -> texture. Set F.tiefe = true in build()
+  const pic = F.nach ? F.nach({ main, cam, pass, run, HF, W, H }) : main.texture;
+  let src = pic, sw = W, sh = H; pyr.forEach((p, i) => { down.uniforms.a.value = src; down.uniforms.p.value.set(1 / sw, 1 / sh); down.uniforms.th.value = i ? 0 : F.bloomTh; run(down, p); src = p.texture; sw = p.width; sh = p.height; });
   let hi = pyr[6]; for (let i = 5; i >= 0; i--) { up.uniforms.a.value = hi.texture; up.uniforms.b.value = pyr[i].texture; up.uniforms.p.value.set(1 / hi.width, 1 / hi.height); run(up, pyu[i]); hi = pyu[i]; }
-  d.a.value = main.texture; d.b.value = hi.texture; const b0 = d.bloom.value; d.bloom.value = b0 * .16; run(fin, null); return R.domElement.toDataURL('image/jpeg', .95);
+  d.a.value = pic; d.b.value = hi.texture; const b0 = d.bloom.value; d.bloom.value = b0 * .16; run(fin, null); return R.domElement.toDataURL('image/jpeg', .95);
 };
 window.READY = film.dur;

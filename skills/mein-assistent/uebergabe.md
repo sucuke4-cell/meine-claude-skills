@@ -1,4 +1,9 @@
-# AKTUELL (2026-12-27, neueste): neuer Boss Baron Blackrain, Referenz geschickt, wartet auf OK
+# AKTUELL (2026-12-27, neueste): Baron Blackrain VERSION 2 geschickt, wartet auf OK
+- Nutzer wollte ändern: schwarze Maske, Hut mit Bändern, fast alles schwarz, großer Federmantel, Nacht mit Mond, mehr schwarzer Rauch. Stil elegant und geheimnisvoll bleibt. Er will das Beste bis in kleine Details, alles mehrmals prüfen.
+- Vault: neue Arena `film/baron_dach.js`, Rauch und Licht in `film/baron_bild.js`. Werkzeug im Skill-Repo: `roblox/vfx-kit/tools/film/tiefe.js` (Rauch, weiche Schatten, Unschärfe), `core.js` mit `bump`.
+- Nur am Rechner geprüft, nicht in Studio, nichts hochgeladen. Film, Spiel-Version und Hochladen brauchen je ein eigenes Ja. Offen: Eingangs-Szene, Welt, Schirm.
+
+# (2026-12-27, davor): neuer Boss Baron Blackrain, Referenz geschickt, Nutzer wollte Änderungen
 - Nutzer schickte ein Bild (Mann im Anzug, Arm wird zu Raben) und will einen eigenen Boss mit Wasser für Rain Catcher. Gebaut: Entwurf mit Modell, drei Arena-Bildern und Referenzblatt.
 - Vault: Notiz `Monster/Baron Blackrain.md`, Code `Games/RainCatcher/design/bosse_v3/baron_neu/`, `film/baron*.js`, `film/rabe*.js`, Federn und Flügel `bau/feder.py`, Modelle `Modelle/BaronBlackrain/`.
 - Nur am Rechner geprüft. **Nicht** in Studio, nicht im Spiel, nichts hochgeladen. Film, Spiel-Version und Hochladen brauchen je ein eigenes Ja.

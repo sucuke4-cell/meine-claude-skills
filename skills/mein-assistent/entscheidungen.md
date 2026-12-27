@@ -5,6 +5,9 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-27 – Baron Blackrain soll dunkler und reicher werden (Version 2)**
+- Warum: Nutzer will „Erst etwas ändern“: schwarze Maske, Hut dazu, mehr Schwarz, mehr Federn, Nacht mit Mond, mehr schwarzer Rauch; der Stil bleibt elegant und geheimnisvoll. Dazu: Qualität bis in kleine Details, alles mehrmals durchgehen. · Wer: Nutzer · Regel: Bei wichtigen Figuren mehrere Prüf-Runden, am Ende auch am fertigen Modell in voller Feinheit. · offen: ja (OK zu Version 2 fehlt)
+
 **2026-12-27 – Neuer Boss nach Referenz-Bild, Thema Wasser**
 - Warum: Nutzer will einen Boss nach seinem Bild (Mann, dessen Arm zu Raben wird), passend zum Regen-Spiel. Vorschlag: Baron Blackrain, Körper = Schwarm aus Wasser-Raben. · Wer: Nutzer (Auftrag), Claude (Entwurf) · Regel: erst Referenz zeigen, dann Film, Spiel-Version und Hochladen nach je einem Ja. · offen: ja (OK zum Design fehlt)
 

@@ -69,6 +69,22 @@ Dark figure = bright mist behind it, dark sky only at the top edge. One warm lig
 ### An arm that turns into something else
 Forearm, black water sheets round the wrist, then the tail of the animal, all along one line. The sheets lie on the side of the camera. Keep the big animal side-on; from the front its head hides the body.
 
+### Night arena, thick smoke and close-ups (version 2 of the raven gentleman)
+| Look | Cause | Repair |
+|---|---|---|
+| orange light turns green on black cloth | light clamped per channel, red is cut first | clamp by the largest channel: `LI*=min(1.,2.2/max(LI.r,LI.g,LI.b))` |
+| smoke looks like fur | noise stretched too far, hard threshold | bend the space with large slow noise first, round billows (`abs(2n-1)`), only the last two octaves stretched, wide soft edge |
+| smoke looks like separate balls | balls joined too tightly | smooth union of about 1.5 studs, many balls along a curve, threads winding round it |
+| black smoke is a flat blob at night | too little light behind | strong moon colour + forward scatter, rim shows by itself; embers sit near the camera side of the cloud, shown only through noise |
+| stripes on a flat floor from corner shadow | depth too rough at a flat angle | bias grows with the angle and the distance, fade far away |
+| striped curtain flickers with dots | fine noise smaller than a pixel | fade the noise by `fwidth` to its mean |
+| moon is a white disc | bright value blooms | square the moon colour, keep it below 1, craters lit from one side |
+| talon ends blunt or twisted | strand helper loses its frame in a sharp bend | build it as a tube with a fixed side axis: angle runs 0 to 1.05 rad, radius `(1-v^1.9)^.8` |
+| loose feathers look like pills | both sides the same width | bare quill, narrow front vane, wide back vane with three splits, bent shaft |
+| crumbs only in the fine build | cut creases leave islands | run `teile_check` on the FULL build too, not only on `--quick`; `krumen=1500` |
+
+`roblox/vfx-kit/tools/film/tiefe.js` holds the passes (corner shadow, smoke volume with its own shadow, lens blur); `core.js` takes `bump` in `std()` for cloth weave, folds, leather grain and stone. A mantle of feathers is built flat and hung by a small thread net with collision; in rage it is hidden and "becomes" the wings.
+
 ## 5. Order that saved time
 Clay head first (face sheet, front and side) → body → hard parts → pose 0 in the studio → magnifier → three arena pictures small → checks (`koerper_check`, `teile_check`) → effects alone → large pictures → repair → send.
 Run the arena small (scale .35) until the pose is right. Two jobs at a time, four cores. `node --check` after every edit by script.
