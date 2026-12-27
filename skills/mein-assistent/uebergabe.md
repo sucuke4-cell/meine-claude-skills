@@ -1,7 +1,8 @@
 # AKTUELL (2026-12-27, neueste): Musik entschieden, eine für alle Welten, jeder Boss eigene
 - **Entscheidung des Nutzers:** die neuen Stücke passen alle, aber in ALLEN Welten läuft nur die Musik von Rainy Town (`musik_ruhig.ogg`). Grund: Lieder sollen sich beim Spielen nicht dauernd ändern. Die 5 Welten-Stücke in `toene/welten/` nicht einbauen, nicht hochladen.
 - Bosse: jeder hat Kampf und Wut (`toene/bosse/`, 16 Dateien, freigegeben; Drencher benutzt `musik_boss` und `musik_boss_wut`).
-- **Ja zum Hochladen gibt es nur für die ersten 4 Dateien und den Einbau.** Für die 16 Boss-Dateien erst fragen.
+- **Ja vom Nutzer am 27.12.2026: Laptop-Sitzung darf 20 Dateien hochladen und die Musik einbauen** (die ersten 4 und die 16 aus `toene/bosse/`). Nicht `probe_*`, nicht `toene/welten/`. Spiel veröffentlichen gehört nicht dazu.
+- Nächster Schritt am Laptop, wenn der Nutzer „Bau die Musik ein“ schreibt: hochladen, Nummern eintragen, einbauen (5 Schritte in der README), in Studio testen.
 - `Games/RainCatcher/design/musik_v1/roblox/GameMusic.luau` ist umgestellt: `calm` läuft beim Weltwechsel weiter, fehlt eine Boss-Nummer, spielt Drencher. Schritte in der README. Nur am Rechner geprüft (50 von 50), nicht in Studio, nichts in `src`.
 
 # (2026-12-27, davor): Musik für Rain Catcher fertig und freigegeben ("Musik passt")

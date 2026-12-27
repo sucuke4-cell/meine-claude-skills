@@ -6,7 +6,7 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 ---
 
 **2026-12-27 – Nur eine Musik für alle Welten in Rain Catcher**
-„Alle passen aber ich hab mich doch entschieden nur eine Musik zu haben in alle Welten“ · die Lieder sollen sich beim Spielen nicht dauernd ändern · Nutzer · Folge: überall die Musik von Rainy Town, Bosse behalten ihre eigene Musik, die 5 Welten-Stücke bleiben im Vorrat. Upload der 16 Boss-Dateien noch einzeln fragen · offen: ja (Upload)
+„Alle passen aber ich hab mich doch entschieden nur eine Musik zu haben in alle Welten“ · die Lieder sollen sich beim Spielen nicht dauernd ändern · Nutzer · Folge: überall die Musik von Rainy Town, Bosse behalten ihre eigene Musik, die 5 Welten-Stücke bleiben im Vorrat. Ja zum Hochladen und Einbauen der 16 Boss-Dateien kam am selben Tag, Veröffentlichen gehört nicht dazu · offen: nein
 
 **2026-12-27 – Musik für Rain Catcher freigegeben**
 „Musik passt“ · ruhige Musik mit Pausen, in denen nur der Regen zu hören ist, Boss-Musik mit derselben Melodie in Moll · Nutzer · Folge: dieser Stil gilt für weitere Musik im Spiel, Ja zum Hochladen dieser 4 Dateien und zum Einbau kam am selben Tag, andere Uploads weiter einzeln fragen · offen: Ausführung am Laptop
