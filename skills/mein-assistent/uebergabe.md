@@ -1,6 +1,7 @@
 # AKTUELL (2026-12-27, neueste): Baron Blackrain, zweite Runde mit den neuen Skills, wartet auf Ja zum Hochladen (Version 1.27.0)
 - Der Nutzer wollte alles noch einmal mit `boss-monster-start` und `advanced-motion-reconstruction` prüfen lassen. Neu: `roblox/baron/streng.py` misst mit der echten Haut (rutschen, einsinken, zucken). Behoben: Füße beim Fallen, Schultern beim Auftritt, CLOUDBURST und TALON DIVE mit eigenem Umriss, Lichtblitz, Wolken.
-- **Laptop-Sitzung:** `baron/geteilt.patch` ist neu (Fuß behält auch seine Drehung). `streng.py` passt auch für die anderen Bosse, nur `OFF` ändern.
+- **Laptop-Sitzung:** Der Fuß-Fehler ist schon in den gemeinsamen Dateien, `geteilt.patch` gibt es nicht mehr. Baron ist auch mit dem Stand vom 27.12., 21:57 geprüft. `streng.py` passt auch für die anderen Bosse, nur `OFF` ändern.
+- Neuer Film (87 s) geschickt. Bild: `Bilder/boss_v3_baron_blackrain_spiel.jpg`.
 
 # (2026-12-27, davor): Baron Blackrain, SPIEL-VERSION am Rechner fertig (Version 1.26.0)
 - Film ist OK, Ja zur Spiel-Version kam. Vorschau aus dem echten Spiel-Code geschickt. **Hochladen und Einbau brauchen je ein eigenes Ja.**
