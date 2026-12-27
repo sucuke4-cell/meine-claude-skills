@@ -1,0 +1,67 @@
+---
+name: boss-motion
+description: "Rules with numbers for skeletons and movement of Roblox bosses, monsters, animals and people: how to audit a finished creature bone by bone, repair its recordings, add missing bones to a finished model, make it breathe, look at the player, blink and show feelings, give arms and legs a fair collision, and what a phone can carry. Built from a web search with sources (27 Dec 2026) and from a real audit of nine bosses. Use whenever a boss, creature or NPC gets a skeleton, an animation or a repair, when movement looks stiff, slides, floats, twists or snaps, when hands or feet go through the floor, when a player gets stuck in or flung by a boss, or when the user asks for a rig like Meshy."
+---
+
+# Boss motion: skeleton, movement, life, collision
+
+The user's rule: a boss has to move like a living being, down to the last detail. A model that looks good and moves wrongly counts as broken.
+Division of work: `real-motion` = where movements come from (recordings of people). `creature-craft` = building the body. `blender-rigging` = rigging by hand in Blender. **This skill = the numbers, the audit, the repair and the living layer on top.**
+Look things up in `references/` (six reports with sources): 1 Roblox engine, 2 boss fights, 3 human bodies, 4 animals and invented creatures, 5 skeleton and skin, 6 procedural life with formulas. Read only the one you need.
+
+## The ten rules
+1. **Slow = big.** Time grows with the square root of size. Playback of a human recording for a giant of height H (player = 5): speed about (H/5)^-0.3. Starts slow, stops late, small parts quicker than big ones.
+2. **Order in every strike:** hips, chest, upper arm, forearm, hand, each 0.05 to 0.17 s later. Everything at the same moment = puppet. Left and right arm never alike.
+3. **Attack = wind-up, short hold, strike, stop, long return.** From the first movement to the damage 0.7 to 0.9 s (light), 1.0 to 1.3 (heavy), 1.3 to 1.8 (giant). The strike 0.12 to 0.45 s with at least three visible pictures. The return is the longest part.
+4. **A wind-up is an outline.** Black silhouettes of all attacks at 200 px side by side: each one must be recognisable.
+5. **Joints have limits.** Knee and elbow bend one way (0 to about 140), wrist 60 / 60 / 30, head 40 to 45 % of a head turn, the rest in the neck. No single spine bone does more than 60 % of a bend.
+6. **What carries weight stands still.** Slide of a planted foot or hand under 1 % of the height, nothing under the floor, the body's middle above the feet.
+7. **He turns with steps,** 30 to 60 degrees a second, never spins on the spot, never turns in the last 0.25 s before the damage.
+8. **He sees you.** Eyes first, head after, chest last; hold the aim before the strike; look away 1 to 2 s now and then. Never stare like a turret.
+9. **Nothing stands still for half a second.** Breath (in : out about 1 : 1.5 to 2), slow noise per bone, weight shift every 8 to 20 s, blink every 4 to 6 s (closing 0.1, opening 0.2).
+10. **Every hit is a small shake on top of the running movement,** not a new clip. A big wince only for big moments.
+
+## Work order for a finished boss
+1. **Audit, no repair yet.** One helper per one or two bosses. Dump all bones 30 times a second out of the real game code (whole fight, calm players), then measure: joint limits, jumps from picture to picture, floor, sliding, frozen time, what both hands do, where the head points, distance of hands to the own body. After that look at pictures of every attack from the player's side. Table sorted by *how much a player sees it*: move, second, number, exact repair.
+2. **Find the source of a fault before repairing it.** Three real ones: recordings read in the wrong order froze walk and idle of the rage phase; a big prop position was cut off silently; a piece that had broken came back because only a picture, not the state, was changed.
+3. **Repair in the recording, by code, repeatable:** small functions per clip (add an angle with soft begin and end, hold, smooth, hips lower, hand to a place, shift one bone in time). Never by hand in a file that gets built again.
+4. **Fades that get interrupted:** if a new movement starts while the last fade still runs, keep the mixed pose of the last picture and go on from there. Dropping it lets the hands jump by 1 to 3 studs.
+5. **Say the rest live:** breathing, look, blink, fingers, shake are never in the recording.
+6. **Then the model:** missing bones and bad weights are added to the finished model, its look stays the same to the last digit.
+7. **Look again** at every repaired moment, then the whole fight as a film, old next to new.
+
+## Skeleton
+- Meshy, Mixamo and the like give a body skeleton without face, tail, cloth or helper bones and only work with human-like bodies. A code skeleton with jaw, cloth and chains is already better; what is missing in practice: **face, half bones, twist bones, testing**.
+- Skin between two bones keeps only cos(half the angle) of its thickness: 90 degrees = 71 %, 120 = 50 %. Repainting cannot repair that, **bones can**. Half bone in a joint (takes half of the bend): 120 degrees = 87 %. Two twist bones in the forearm: 77 % becomes 97 %.
+- Half bone without repainting: weight w of the child at the joint: w <= 0.5: parent 1-2w, half 2w; else half 2-2w, child 2w-1.
+- Hard pieces (horn, metal, plank, button) hang 100 % on one bone. A soft body that is meant to be closed needs closed edges: look for open rims at throat, armpits, belt.
+- Face with few bones: jaw, 2 brows, upper lids, eyes that turn, throat or cheeks. If the brows are separate lumps of the mesh already, a new leaf bone is enough. A head bent 10 degrees down reads as an angry brow.
+- Roblox: 20,000 triangles per mesh, 4 bones per point, root without weights, unique names.
+
+## Life on top (all of it small)
+| Layer | Start value |
+|---|---|
+| Breath | chest back 1.5 degrees, head gives back 70 %; giant 4 to 5 s, tired x 2.5 |
+| Look | neck 0.2 / 0.3, head 0.5 of the angle; at most 60 to 70 degrees, 25 to 60 degrees a second for giants; off in strike, roar, fall |
+| Noise | sines of 3.1, 4.7, 7.3 s x size factor, 0.6 to 1 degree, fingers 2 to 3 |
+| Small hit | 3 degrees, 2.5 Hz, damping 0.45, over in half a second; roll at most 2 |
+| Feelings | in 0.12 s, out 0.5 s; angry: brows down and in, lids 60 to 70 % open; pain: shut 0.2 s; tired: lids half, jaw with the breath; glad when a player is hit |
+| Voice | jaw follows the loudness, he breathes in before he shouts |
+
+## Collision
+- The skinned mesh collides with nothing. Limbs as **capsules** (two bones and a radius) calculated on the player's own machine: whoever is inside slides out **sideways only**, at most 26 studs a second, 40 for fast limbs, never up, never down, never outside of the arena, off in cut scenes. Damage stays with the server.
+- Radius from the mesh: 80 to 90 % line of the distances of the points to the bone line, not the maximum (armour spikes).
+- Two limbs that push a player to and fro (he stands between the legs) make him tremble: as soon as the push turns round, he goes one way for 0.35 s, out from the middle of the boss.
+- The round body in the middle and the limbs share one speed limit, else both pushes add up.
+- Test: a player who walks into the nearest limb for 2.5 s and stands still for 2.5 s, through a whole fight, also in the second half of the boss. Good: 0 pictures outside, 0 thrown up, deepest rest under 1 stud, trembles 0 % while he stands still.
+
+## Roblox facts that cost time
+- Write only `Bone.Transform`, read `TransformedWorldCFrame`. Roughly 0.002 ms per write: fewer writes is the only lever; skip fingers and face when he is small on the screen.
+- A moving skinned model without a Humanoid may get its clusters built again and again: check `updateInvalidatedFastClusters` in the MicroProfiler (LibMP, `require("@rbx/LibMP")` in Studio). Measured with our Brute (73 bones, all moving, no Humanoid): built only when the model appears, `updateBones` is tiny. No Humanoid needed.
+- No colour, size or transparency changes per frame on the body.
+- Roblox gravity (196) is 5.6 times real gravity: a giant that falls with it looks like a toy. Let him fall with 28 to 45, attacks up to 75.
+
+## Faults found in nine finished bosses (look for these first)
+Hands flat but wrist folded 120 degrees when the arm presses on the floor · hands under the floor in low poses · head through the floor in a leap · the same bow at every end of a walk · turning on the spot without steps · hand flips when the holding stops · both hands mirror each other · chest drum too fast to read · frozen rage walk · broken weapon whole again · hands inside the own gown or belly · neck bent in one joint · tentacle bends everywhere at once instead of a travelling bend · jaw not following the head · blink rhythm like a clock · a wince at every drop of damage.
+
+Example with all tools: private vault `Games/RainCatcher/design/bosse_v3/roblox/` (`nacharbeit.py`, `skelett.py`, `luau/ClipLife.luau`, `luau/BossBody.luau`, `pruefen/`), notes in `Rain Catcher/42 Skelett und Bewegung`.
