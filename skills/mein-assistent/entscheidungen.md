@@ -5,6 +5,9 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-27 – Neuer Ton für „Boss besiegt“ in Rain Catcher: C (warme Hörner)**
+„Ja C“ · der alte ging auf die Nerven und war nicht gut für die Ohren (vier Töne gleichzeitig) · Nutzer · Folge: nur ein weicher Ton pro Moment, keine Trommelwirbel, Becken oder Jubel bei Belohnungen, die oft kommen; Upload dieser 1 Datei erlaubt · offen: nein
+
 **2026-12-27 – Nur eine Musik für alle Welten in Rain Catcher**
 „Alle passen aber ich hab mich doch entschieden nur eine Musik zu haben in alle Welten“ · die Lieder sollen sich beim Spielen nicht dauernd ändern · Nutzer · Folge: überall die Musik von Rainy Town, Bosse behalten ihre eigene Musik, die 5 Welten-Stücke bleiben im Vorrat. Ja zum Hochladen und Einbauen der 16 Boss-Dateien kam am selben Tag, Veröffentlichen gehört nicht dazu · offen: nein
 

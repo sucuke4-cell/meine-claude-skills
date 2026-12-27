@@ -1,6 +1,8 @@
-# AKTUELL (2026-12-27, neueste): neuer Ton für „Boss besiegt“, Nutzer wählt noch
+# AKTUELL (2026-12-27, neueste): neuer Ton für „Boss besiegt“, Nutzer hat C gewählt
 - Nutzer: der jetzige Ton nach dem Sieg "geht mir auf die Nerven und ist nicht gut für die Ohren". Ursache: vier Töne gleichzeitig (`win`, `musik_gewonnen`, `treasure`, Platsch).
-- Drei weiche Vorschläge A, B, C im Vault `Games/RainCatcher/design/musik_v1/toene/sieg_neu_*.ogg`. **Noch nicht gewählt, kein Ja zum Hochladen.** Einbau in 4 kleinen Schritten: README dort, Abschnitt „Neuer Ton“.
+- Drei weiche Vorschläge A, B, C im Vault `Games/RainCatcher/design/musik_v1/toene/sieg_neu_*.ogg`. **Ja vom Nutzer ("Ja C"): Laptop-Sitzung darf genau `sieg_neu_c.ogg` hochladen und einbauen**, nicht veröffentlichen.
+- Nächster Schritt am Laptop: hochladen, dann `python3 Games/RainCatcher/design/musik_v1/sieg_einbau.py <Nummer>`, dann in Studio einen Boss besiegen. Nur an einer Kopie des Codes geprüft, nicht in Studio.
+- Offen, Nutzer noch nicht entschieden: alter `win`-Ton an 7 anderen Stellen auch ersetzen?
 - `GameMusic.luau` liegt schon in `src/ui` mit allen 20 Nummern (von der Laptop-Sitzung eingebaut).
 
 # (2026-12-27, davor): Musik entschieden, eine für alle Welten, jeder Boss eigene
