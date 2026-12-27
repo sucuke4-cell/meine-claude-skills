@@ -1,4 +1,8 @@
-# AKTUELL (2026-12-27, neueste): Baron Blackrain, SPIEL-VERSION am Rechner fertig, wartet auf Ja zum Hochladen (Version 1.26.0)
+# AKTUELL (2026-12-27, neueste): Baron Blackrain, zweite Runde mit den neuen Skills, wartet auf Ja zum Hochladen (Version 1.27.0)
+- Der Nutzer wollte alles noch einmal mit `boss-monster-start` und `advanced-motion-reconstruction` prüfen lassen. Neu: `roblox/baron/streng.py` misst mit der echten Haut (rutschen, einsinken, zucken). Behoben: Füße beim Fallen, Schultern beim Auftritt, CLOUDBURST und TALON DIVE mit eigenem Umriss, Lichtblitz, Wolken.
+- **Laptop-Sitzung:** `baron/geteilt.patch` ist neu (Fuß behält auch seine Drehung). `streng.py` passt auch für die anderen Bosse, nur `OFF` ändern.
+
+# (2026-12-27, davor): Baron Blackrain, SPIEL-VERSION am Rechner fertig (Version 1.26.0)
 - Film ist OK, Ja zur Spiel-Version kam. Vorschau aus dem echten Spiel-Code geschickt. **Hochladen und Einbau brauchen je ein eigenes Ja.**
 - Vault: Code und Töne `Games/RainCatcher/design/bosse_v3/roblox/baron/`, Modelle `Modelle/BaronBlackrainNeu/` (19,4 MB), Notiz `Monster/Baron Blackrain.md`.
 - **Laptop-Sitzung:** zuerst `baron/EINBAU.md` lesen. Gemeinsame Dateien sind nicht geändert, alles Nötige liegt in `baron/geteilt.patch`. Darin steckt eine Reparatur für **alle** Bosse: Fuß springt beim Anhalten (`luau/ClipRig.luau`). Nur mit Baron und Rime Warden geprüft.

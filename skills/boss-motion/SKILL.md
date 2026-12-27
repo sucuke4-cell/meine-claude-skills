@@ -73,4 +73,12 @@ Hands flat but wrist folded 120 degrees when the arm presses on the floor · han
 - **Preview film with the very file that will be uploaded,** not with the bigger master.
 - **Rain, wind and hum beds:** measure the loudness of every second of the finished film. A quiet place in a recording makes a hole nobody hears while mixing. Use overlapping pieces.
 
-Example with all tools: private vault `Games/RainCatcher/design/bosse_v3/roblox/` (`nacharbeit.py`, `skelett.py`, `luau/ClipLife.luau`, `luau/BossBody.luau`, `pruefen/`), notes in `Rain Catcher/42 Skelett und Bewegung`.
+### Second round with strict checks (27.12.2026): everything was green and still wrong
+- **Measure with the real skin and with your own list of contacts,** never with the list the repair used. Per contact add up the way of the corner of the sole that carries the weight, in % of the height (target under 1). It found 14 to 24 % in the fall of a boss that all other checks had passed.
+- **He falls and kneels:** let the legs reach for their final places while he is still in the air (0.4 s before the landing). If the pose is only blended in after the touch-down, both feet slide into it and sink into the floor.
+- **One picture alone against its neighbours** (turn of this picture minus the middle of the ones before and after) finds a joint that snaps over. A limit on the largest step does not: it cannot tell speed from a fault.
+- **Two attacks look alike before the hit?** Change the outline, not the angle: one hand high and one low instead of both up; legs drawn up before a dive. Compare all pairs 0.45 s before the first damage.
+- **Whoever calls something down must pull it down:** the hand moves with the falling rain and is low when it lands, not 0.3 s later.
+- **Look at him from behind, from above and from the side, and at the half second of every explosion.** A light mesh that is only scaled up becomes a yellow egg: use a few big soft glowing particles for the flash. A cloud made of a mesh looks like a stone: soft particles round it.
+
+Example with all tools: private vault `Games/RainCatcher/design/bosse_v3/roblox/` (`nacharbeit.py`, `skelett.py`, `luau/ClipLife.luau`, `luau/BossBody.luau`, `pruefen/`, `baron/streng.py` = the strict checks), notes in `Rain Catcher/42 Skelett und Bewegung`.
