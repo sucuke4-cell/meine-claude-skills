@@ -5,6 +5,8 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-28 – Baron Blackrain: Ja zum privaten Hochladen** · Film der zweiten Runde gesehen, Antwort „Ja, privat hochladen“ · Nutzer · Gilt nur für die elf Dateien in `baron/EINBAU.md`. Einbauen und Veröffentlichen brauchen je ein eigenes Ja. Macht die Laptop-Sitzung · (offen: ja)
+
 **2026-12-27 – Baron Blackrain: Film OK, Ja zur Spiel-Version, Bewegungen und Moveset nach dem neuesten Stand**
 - Warum: Nutzer: „Ja und schau auch nach dem neustem Stand und verbesser alles wen es um Bewegungen geht … und wie immer will ich Qualität bis hinzu Grafik“. · Wer: Nutzer · Regel: Das Ja gilt nur für das Bauen am Rechner. Hochladen und Einbau brauchen je ein eigenes Ja. Bei Bossen immer zuerst den neuesten Stand holen (Skills, gemeinsamer Code, Angriffs-Wissen im Vault). · offen: ja (Hochladen, Arena, Welt, Schirm)
 

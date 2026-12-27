@@ -1,4 +1,9 @@
-# AKTUELL (2026-12-27, neueste): Baron Blackrain, zweite Runde mit den neuen Skills, wartet auf Ja zum Hochladen (Version 1.27.0)
+# AKTUELL (2026-12-28, neueste): Baron Blackrain, Ja zum privaten Hochladen ist da
+- Der Nutzer sagte in der Cloud-Sitzung „Ja, privat hochladen“. **Nur Hochladen**, Einbauen braucht ein eigenes Ja. Die Cloud kann nicht hochladen, das macht die **Laptop-Sitzung** in Studio.
+- Liste mit elf Dateien: Vault `Games/RainCatcher/design/bosse_v3/roblox/baron/EINBAU.md`, Punkt 2. Nummern danach in `baron/nummern.json`.
+- Danach offen: Arena für Roblox, Eingangs-Szene, Welt, Schirm als Belohnung.
+
+# (2026-12-27, davor): Baron Blackrain, zweite Runde mit den neuen Skills, wartet auf Ja zum Hochladen (Version 1.27.0)
 - Der Nutzer wollte alles noch einmal mit `boss-monster-start` und `advanced-motion-reconstruction` prüfen lassen. Neu: `roblox/baron/streng.py` misst mit der echten Haut (rutschen, einsinken, zucken). Behoben: Füße beim Fallen, Schultern beim Auftritt, CLOUDBURST und TALON DIVE mit eigenem Umriss, Lichtblitz, Wolken.
 - **Laptop-Sitzung:** Der Fuß-Fehler ist schon in den gemeinsamen Dateien, `geteilt.patch` gibt es nicht mehr. Baron ist auch mit dem Stand vom 27.12., 21:57 geprüft. `streng.py` passt auch für die anderen Bosse, nur `OFF` ändern.
 - Neuer Film (87 s) geschickt. Bild: `Bilder/boss_v3_baron_blackrain_spiel.jpg`.
