@@ -1,8 +1,8 @@
-# AKTUELL (2026-12-27, neueste): Moor Shadow SPIEL-VERSION fertig gebaut, wartet auf Ja zum Hochladen
+# AKTUELL (2026-12-27, neueste): Moor Shadow SPIEL-VERSION fertig, Ja zum Hochladen und Einbauen ist da, Laptop-Sitzung ist dran
 - Nutzer sagte „Ja, Spiel-Version bauen“. Fertig im Vault: `Games/RainCatcher/design/bosse_v3/wolf_einbau/` (Anleitung `EINBAU.md`), Modell `Modelle/MoorShadowAlive/`.
 - 58 Knochen, 11 Teile, Bewegung als Luau (`WolfMotion`), Knochen (`WolfRig`), 45 Töne in einer `.ogg` (`WolfSound`). Einbau mit `einbauen_leben.py`: 10 Stellen, 4 neue Dateien, ganz herausnehmbar.
 - Geprüft nur am Rechner an einer Kopie vom Spiel. **Nicht** in Studio, nicht am Handy. `Games/RainCatcher/src` ist unverändert.
-- **Es fehlt:** das Ja des Nutzers zum Hochladen von Modell und Ton (privat). Danach macht die Laptop-Sitzung den Einbau. Zuerst Schritt 3 der Anleitung: Biegt sich das Fell, wenn man einen Knochen dreht?
+- **Ja ist da** („Ja, hochladen & einbauen“): Modell und Ton privat hochladen, nichts veröffentlichen, bei Kosten fragen. Die Laptop-Sitzung macht den Einbau. Zuerst Schritt 3 der Anleitung: Biegt sich das Fell, wenn man einen Knochen dreht?
 
 # (2026-12-27, davor): Moor Shadow neue Bewegungen und Töne, Vorschau geschickt
 - Nutzer schickte 3 Videos eines Werwolfs und will Moveset, Bewegungen, Töne und Stimme von Moor Shadow verbessern. Erst Referenzen zeigen, dann bauen. Aus den Videos nur gemessen, nichts übernommen.
