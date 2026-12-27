@@ -5,6 +5,9 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-27 – Neuer Boss nach Referenz-Bild, Thema Wasser**
+- Warum: Nutzer will einen Boss nach seinem Bild (Mann, dessen Arm zu Raben wird), passend zum Regen-Spiel. Vorschlag: Baron Blackrain, Körper = Schwarm aus Wasser-Raben. · Wer: Nutzer (Auftrag), Claude (Entwurf) · Regel: erst Referenz zeigen, dann Film, Spiel-Version und Hochladen nach je einem Ja. · offen: ja (OK zum Design fehlt)
+
 **2026-12-27 – Ja zum Bauen der Spiel-Version vom neuen Moor Shadow**
 - Der Nutzer hat Film, Referenzblatt und Hörprobe gesehen: „Ja, Spiel-Version bauen“. · Wer: Nutzer · Regel: Das Ja gilt für das Bauen. Hochladen zu Roblox (Modell, Ton) braucht ein eigenes Ja. Der alte Wolf bleibt als Reserve. · Nachtrag 27.12.: Ja zum Hochladen kam („Ja, hochladen & einbauen“), privat, nichts veröffentlichen, bei Kosten fragen. · offen: nein
 

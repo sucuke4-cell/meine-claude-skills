@@ -1,4 +1,10 @@
-# AKTUELL (2026-12-27, neueste): Moor Shadow SPIEL-VERSION fertig, Ja zum Hochladen und Einbauen ist da, Laptop-Sitzung ist dran
+# AKTUELL (2026-12-27, neueste): neuer Boss Baron Blackrain, Referenz geschickt, wartet auf OK
+- Nutzer schickte ein Bild (Mann im Anzug, Arm wird zu Raben) und will einen eigenen Boss mit Wasser für Rain Catcher. Gebaut: Entwurf mit Modell, drei Arena-Bildern und Referenzblatt.
+- Vault: Notiz `Monster/Baron Blackrain.md`, Code `Games/RainCatcher/design/bosse_v3/baron_neu/`, `film/baron*.js`, `film/rabe*.js`, Federn und Flügel `bau/feder.py`, Modelle `Modelle/BaronBlackrain/`.
+- Nur am Rechner geprüft. **Nicht** in Studio, nicht im Spiel, nichts hochgeladen. Film, Spiel-Version und Hochladen brauchen je ein eigenes Ja.
+- Offen: Eingangs-Szene, Welt, Schirm als Belohnung. Moor Shadow (unten) ist seit Version 115 im Spiel.
+
+# (2026-12-27, davor): Moor Shadow SPIEL-VERSION fertig, Ja zum Hochladen und Einbauen ist da, Laptop-Sitzung ist dran
 - Nutzer sagte „Ja, Spiel-Version bauen“. Fertig im Vault: `Games/RainCatcher/design/bosse_v3/wolf_einbau/` (Anleitung `EINBAU.md`), Modell `Modelle/MoorShadowAlive/`.
 - 58 Knochen, 11 Teile, Bewegung als Luau (`WolfMotion`), Knochen (`WolfRig`), 45 Töne in einer `.ogg` (`WolfSound`). Einbau mit `einbauen_leben.py`: 10 Stellen, 4 neue Dateien, ganz herausnehmbar.
 - Geprüft nur am Rechner an einer Kopie vom Spiel. **Nicht** in Studio, nicht am Handy. `Games/RainCatcher/src` ist unverändert.

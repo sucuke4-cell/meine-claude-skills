@@ -1,13 +1,13 @@
 {
   "name": "meine-claude-skills",
   "owner": { "name": "sucuke4-cell" },
-  "metadata": { "description": "Persönliche Skills", "version": "1.23.4" },
+  "metadata": { "description": "Persönliche Skills", "version": "1.23.5" },
   "plugins": [
     {
       "name": "meine-skills",
       "source": "./",
       "description": "Alle persönlichen Skills in einem Paket.",
-      "version": "1.23.4",
+      "version": "1.23.5",
       "strict": false
     }
   ]

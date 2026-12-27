@@ -57,6 +57,18 @@ The attack picture shows **three things at once**: the face, the hand that does 
 | shader error with a whole number | `1*x` in GLSL when x is a float | write numbers with `toFixed(2)`; negative numbers in brackets |
 | figure falls over in an attack pose | lean plus wide step | `koerper_check.py --poses`: BALANCE under .13; less lean, hip over the feet |
 
+| feathers look like fish scales | few wide, round tiles | many narrow ones (half width about 1/5 of the length), pointed tip, fine barbs in the shader, two tones mixed |
+| black bird looks grey | rim light and sky mirror too strong | base colour near .01, rim only at grazing angles, faint oil sheen (blue, violet, petrol) |
+| folded wing sticks out | shoulder raised in the wrong frame | turn the shoulder first round the body axis (order ZXY), then fold: upper arm 1.15, elbow -2.45, wrist 2.5 |
+| crumbs near a thin shell cut from clay | tiny islands of marching cubes | throw away pieces with few corners, look at the list of sizes first |
+| face lost in a burst | sparks and drops cross it, beak points at the camera | keep a free circle round the head, turn a long beak 30 to 40 degrees to the side |
+
+### A black figure that still reads
+Dark figure = bright mist behind it, dark sky only at the top edge. One warm light on the body (weak point), everything else cold. Puddles that mirror the bright sky also need the dark mirror image of the figure, or they look like snow.
+
+### An arm that turns into something else
+Forearm, black water sheets round the wrist, then the tail of the animal, all along one line. The sheets lie on the side of the camera. Keep the big animal side-on; from the front its head hides the body.
+
 ## 5. Order that saved time
 Clay head first (face sheet, front and side) → body → hard parts → pose 0 in the studio → magnifier → three arena pictures small → checks (`koerper_check`, `teile_check`) → effects alone → large pictures → repair → send.
 Run the arena small (scale .35) until the pose is right. Two jobs at a time, four cores. `node --check` after every edit by script.
