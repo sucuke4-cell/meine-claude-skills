@@ -1,4 +1,10 @@
-# AKTUELL (2026-12-27, neueste): Baron Blackrain VERSION 2 geschickt, wartet auf OK
+# AKTUELL (2026-12-27, neueste): Baron Blackrain, FILM fertig und geschickt, wartet auf OK
+- Design Version 2 ist OK. Auf die Frage nach dem Film sagte der Nutzer „Ja, Film bauen“. Das Ja gilt nur für den Film.
+- Film 59 s (Auftritt, Verbeugung, Laternen-Diebstahl, alle fünf Attacken, Treffer, Rage). Vault: `Games/RainCatcher/design/bosse_v3/film/baron_film.js`, Bewegungen `film/echt/baron_moves.py`, Töne `film/echt/ton_baron.py`, Titel `film/echt/baron_titles.json`. Raben-Modell neu (`baron_neu/rabe.py`).
+- Nur am Rechner geprüft, nicht in Studio, nichts hochgeladen, nichts im Spiel geändert. Spiel-Version, Hochladen und Einbau brauchen je ein eigenes Ja. Offen: Eingangs-Szene, Welt, Schirm als Belohnung.
+- Laptop-Sitzung muss noch nichts tun.
+
+# (2026-12-27, davor): Baron Blackrain VERSION 2 geschickt, wartet auf OK
 - Nutzer wollte ändern: schwarze Maske, Hut mit Bändern, fast alles schwarz, großer Federmantel, Nacht mit Mond, mehr schwarzer Rauch. Stil elegant und geheimnisvoll bleibt. Er will das Beste bis in kleine Details, alles mehrmals prüfen.
 - Vault: neue Arena `film/baron_dach.js`, Rauch und Licht in `film/baron_bild.js`. Werkzeug im Skill-Repo: `roblox/vfx-kit/tools/film/tiefe.js` (Rauch, weiche Schatten, Unschärfe), `core.js` mit `bump`.
 - Nur am Rechner geprüft, nicht in Studio, nichts hochgeladen. Film, Spiel-Version und Hochladen brauchen je ein eigenes Ja. Offen: Eingangs-Szene, Welt, Schirm.

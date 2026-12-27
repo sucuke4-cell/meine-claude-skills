@@ -5,6 +5,9 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-27 – Baron Blackrain: Design OK, Ja zum Film**
+- Warum: Auf „Passt Baron Blackrain so, und soll ich als Nächstes den Film bauen?“ kam „Ja, Film bauen“. · Wer: Nutzer · Regel: Das Ja gilt nur für den Film. Spiel-Version, Hochladen und Einbau brauchen je ein eigenes Ja. Raben rufen im Film nur dort, wo der Spieler es braucht (keine Tierstimmen, ältere Regel). · offen: ja (OK zum Film fehlt)
+
 **2026-12-27 – Baron Blackrain soll dunkler und reicher werden (Version 2)**
 - Warum: Nutzer will „Erst etwas ändern“: schwarze Maske, Hut dazu, mehr Schwarz, mehr Federn, Nacht mit Mond, mehr schwarzer Rauch; der Stil bleibt elegant und geheimnisvoll. Dazu: Qualität bis in kleine Details, alles mehrmals durchgehen. · Wer: Nutzer · Regel: Bei wichtigen Figuren mehrere Prüf-Runden, am Ende auch am fertigen Modell in voller Feinheit. · offen: ja (OK zu Version 2 fehlt)
 

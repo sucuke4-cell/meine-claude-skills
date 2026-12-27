@@ -35,6 +35,8 @@
 | sink 1028, mud 0495, bubbles 1074, 0183 | speed 0.4-0.8 | gulp, wet steps, fat creature without any animal voice |
 | spring 2280, dice 0582, cork 0648 | speed 0.6-0.9 | giant gumballs, balls roll, pop |
 | arc weld 0952, 0950, firecracker 1997 | speed above 0.9 | lightning, whip of electricity (below 0.7 = "grunt") |
+| crow 3465 (long call 0.55-3.4 s) | speed 0.32-0.46, 15-26 Hz tremolo 0.55, low-pass 2.1 kHz, plus gurgle | deep wet voice of a raven lord, no bird any more |
+| wing beats 0476 + flag snap 1790 + leather air 0152 | speed 0.36-0.5 | one beat of a giant wing (air, feathers, push). Fast and high (0.7) = small bird |
 | waterfall 0219, 3 s | 5 Hz tremolo 0.35, end faded into start | water jet as a loop instead of a sound at every shot |
 
 | burning branches 0987 | speed 0.9, low-pass 3.7 kHz | camp fire close by, the wood carries the fire |

@@ -57,13 +57,29 @@ Every 1.2 to 2.5 s a new angle, change size and height, never two similar shots 
 | wave too low to read | height guessed | hero's height x 1.5 at least |
 | ground sign invisible | same colour as floor | yellow and black, turning, fills until the hit |
 
+| smoke like hard fur balls | every ball of the smoke equally dense | density per ball: it fades in and out by age, the shell is soft, total density limited |
+| smoke swallows the boss when he comes back | big old balls | more, smaller, short-lived balls (life under 1 s) |
+| sparks like yellow rice | one size near and far | thickness and length grow with camera distance, thin near the lens |
+| loose feathers like rulers | same width from root to tip | bare quill, vane grows slowly over the first third, three splits that follow the barbs, pointed tip |
+| long ribbon with a corner | place and height each linear | one easing for the drop (cosine), one for the way out (power 1.6), width turned sideways while it falls |
+| bird hangs under its wire | offset guessed, not scaled with the bird | compute the toes in the sitting pose, offset = that value x size of the bird |
+
+## 5b. Night films with a huge moon (Baron Blackrain, 27.12.2026)
+- The moon belongs to the shot: give the camera a point the moon must stand behind (`m`), not a direction. The boss then always has a bright outline although he is black.
+- Black figure on black night works with three things: moon behind him, wet shine lines, one warm light on the body (cage). No extra blue.
+- Everything small that comes nearer than about 2.5 studs to the lens is left out (feathers, drops, sparks), else a black blur fills the picture.
+- A shot longer than 2.5 s without a new thing gets split: hero low from the front, boss face from above, then wide again.
+- Boss drift: print hip place every .5 s before the first picture. A whirl or a flight walked him 12 studs away from all planned cameras.
+
 ## 6. Sound
+- Bird boss, but the user does not like animal voices: only calls the player needs (first one, call order) stay, soft and low; the rest are wing beats, coat, water.
 - Words that the user already said yes to, only put in new places. A tiny band from those words (harp, brass, drum) makes a boss his own; it **stops dead** when the story stops (RED LIGHT, before the rage).
 - Cut everything that still rings at the silence: `ENV` on the key **`chain`**. .06 s breath before each big hit. Count of layers does not matter (1000), levels do: quiet scenes -25, hits -8 dB.
 - Contacts of feet from the animation; hits set by hand must not double them: filter.
 - Never call an own variable like a sound word (`S W L H ST LP`).
 
 ## 7. Renderer
+- Checks in parallel: `render.mjs` starts 4 browsers by itself. Four checks at once = 16 browsers = nothing finishes. Give each `1` worker (last number). Bones only: switch cloth off (`leicht`), 480 skeletons then take under a minute.
 - Frames in parts, `KEEP=1` only when nothing changed. Whole film first tiny (.28), else a crash at second 50 costs an hour. The picture tool shows the old sheet when a render failed: read the "n frames" line.
 - `//` comment inside one-line code swallows the rest. Constants used before their line crash only at run time.
 - 4 cores, software light: 66 s in 1280x720 takes about an hour. Meanwhile write sound, titles, notes.
