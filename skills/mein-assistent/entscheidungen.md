@@ -5,6 +5,9 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-27 – Baron Blackrain: Film OK, Ja zur Spiel-Version, Bewegungen und Moveset nach dem neuesten Stand**
+- Warum: Nutzer: „Ja und schau auch nach dem neustem Stand und verbesser alles wen es um Bewegungen geht … und wie immer will ich Qualität bis hinzu Grafik“. · Wer: Nutzer · Regel: Das Ja gilt nur für das Bauen am Rechner. Hochladen und Einbau brauchen je ein eigenes Ja. Bei Bossen immer zuerst den neuesten Stand holen (Skills, gemeinsamer Code, Angriffs-Wissen im Vault). · offen: ja (Hochladen, Arena, Welt, Schirm)
+
 **2026-12-27 – Jede Sitzung kennt die Monster- und Bewegungs-Skills, schaut selbst im Internet nach und baut Vorlagen so genau wie möglich nach**
 - Warum: Nutzer: „dass du diese Skills in jeder Sitzung drinnen ist … wenn ich nach einem Monster oder Boss frage … dann auch alles im Internet nachschauen und es 1 zu 1 gleich kopieren“. · Wer: Nutzer (Wunsch), Claude (Grenze) · Regel: bei Monster, Boss, Bewegung, Effekt immer zuerst `boss-monster-start`. Genau nachbauen und messen. Fremde Figuren, Namen, Logos, Modelle, Töne und ganze Choreografien nur zum Üben im privaten Testprojekt; ins veröffentlichte Spiel kommt eine eigene Version (ältere Regel „nichts 1:1 kopieren“ gilt dort weiter). · offen: nein
 
