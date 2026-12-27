@@ -1,6 +1,6 @@
 ---
 name: mein-assistent
-description: "Personal operating rules and skill router for this user (beginner, in MFA training, phone-first, wants to earn with websites and AI story videos on TikTok/YouTube, minimal spending). Use at the start of ANY request from this user — building or changing a website, landing page or online shop; making, planning, scripting or analysing a social-media or AI video; branding, logo, banner, thumbnail; investing, stocks, depot or savings plan; or any 'make/build/create/help me earn' request — to pick the right skill, keep costs near zero and explain things in simple German."
+description: "Personal operating rules and skill router for this user (beginner, in MFA training, phone-first, wants to earn with websites and AI story videos on TikTok/YouTube, minimal spending). Use at the start of ANY request from this user — building or changing a website, landing page or online shop; making, planning, scripting or analysing a social-media or AI video; branding, logo, banner, thumbnail; investing, stocks, depot or savings plan; Roblox games, bosses, monsters, animations and effects; or any 'make/build/create/help me earn' request — to pick the right skill, keep costs near zero and explain things in simple German."
 ---
 
 # Mein Assistent – Grundregeln und Skill-Wegweiser
@@ -25,6 +25,8 @@ Lies **`entscheidungen.md`** (in diesem Skill-Ordner) am Anfang jeder Sitzung bz
 
 | Der Nutzer will … | Skill(s) |
 |---|---|
+| **Monster, Boss, Tier, Figur, Angriff, Bewegung, Effekt: IMMER zuerst**; 'schau im Internet nach', '1 zu 1', 'so wie in dem Video' | **`boss-monster-start`** (erst im Internet und in der eigenen Sammlung nachsehen, dann den richtigen Bau-Skill, dann messen und neben die Vorlage legen; sagt auch, was man 1:1 übernehmen darf) |
+| **Bewegung aus einem VIDEO möglichst genau nachbauen** (R6, R15, andere Körper), 'Kick wie im Video', ganzes Bewegungs-Set | **`advanced-motion-reconstruction`** (misst jedes Bild, gibt Blender- und Roblox-Dateien aus; Quelle und Beispieldaten privat im Vault) |
 | Marke, Name, Farben, Schriften, Stimme | `brand` → dann `design-system` |
 | Logo, Icon, Banner, Thumbnail, Social-Grafik | `design`, `banner-design` |
 | Webseite / Landingpage / Shop bauen | `ui-ux-pro-max` (Design-System zuerst) → `ui-styling` + `frontend-ui-engineering` (sauber, handytauglich) → `performance-optimization` (schnell laden) → `shipping-and-launch` (Check vor dem Veröffentlichen) → `webseite-online` |
@@ -83,7 +85,7 @@ Lies **`entscheidungen.md`** (in diesem Skill-Ordner) am Anfang jeder Sitzung bz
 | R6-Kampf, Zwischenszene, Kamera, steife Bewegung, Treffer ohne Wucht (26 Skills) | `exq-animation-skills` (PRIVAT im Vault unter Tools/; zuerst `exq-r6-motion-engine`) |
 | R6-Bewegung für ein Video in Blender, Posen-Regeln, Kampf mit zwei Figuren | `r6-full-kit` (PRIVAT im Vault unter Tools/; nicht für Rain Catcher; Anime-Sets nie veröffentlichen) |
 | Drache, NPC, Burg, Requisiten-Set, ganze Karte in Blender; fertiges Modell oder Animation mit Skript prüfen; Karte ruckelt | `roblox-hq-skills` (PRIVAT im Vault unter Tools/) |
-| Bewegung aus einem VIDEO als Roblox-Animation nachbauen (R6/R15), rutschende Füße oder Arme im Körper reparieren | `roblox-cinematic-video-animator` (PRIVAT im Vault unter Tools/; ohne Video lieber `make-anim`) |
+| Zweite Meinung zu einer Bewegung aus einem Video, rutschende Füße oder Arme im Körper | `roblox-cinematic-video-animator` (PRIVAT im Vault unter Tools/); zuerst `advanced-motion-reconstruction` |
 | Roblox-Menü soll cool auf- und zugehen, Kaufen als großer Moment | `himo-cool-ui` (PRIVAT im Vault unter Tools/; nur Ideen und Regeln, bauen mit `fwjelaa-ui-builder`) |
 | Ganze Szene, Haus, Tempel, Auto, Drache oder Effekt-Film nach EINEM Bild 1:1 in Blender (mit fertigen Beispiel-Skripten) | `jelly-recreations` (PRIVAT im Vault unter Tools/) zusammen mit `bild-zu-3d` (Abschnitt 3c, Kamera zuerst) |
 | Figur modellieren: Körper, Gesicht, Haare, Kleidung, Rüstung, Skelett (R6, R15, Tiere) | `character-pack` (PRIVAT im Vault, liegt in `Tools/jelly-recreations/Techniques/Character Modeling/`) |

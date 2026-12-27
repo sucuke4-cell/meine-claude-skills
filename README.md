@@ -1,6 +1,6 @@
 # Meine Claude-Skills
 
-Dein persönliches Skill-Paket: **71 Skills** in einem Ordner.
+Dein persönliches Skill-Paket: **175 Skills** in einem Ordner.
 
 ## Was drin ist
 
@@ -11,6 +11,7 @@ Dein persönliches Skill-Paket: **71 Skills** in einem Ordner.
 | | `story-video-studio`: macht fertige animierte Folgen (Ordner `video-studio/`) | neu, für dich |
 | | `rook-2d-studio`: lange 2D-Survival-Videos für den Kanal „Rook Survives“ (Rook + Pebble, Tageszähler, Taschenlampen-Licht, Sprecher Lewis, automatische Ton- und Logik-Kontrolle) | neu, für dich |
 | | `watch`: sieht Videos an und analysiert sie (nur Claude Code) | claude-video |
+| **Roblox: Monster & Bosse** | `boss-monster-start`: Startpunkt, sieht zuerst im Internet nach und wählt die Bau-Skills. `advanced-motion-reconstruction`: Bewegung aus einem Video für R6 und R15 nachbauen, mit Messung | neu, für dich |
 | **Webseiten & Design** | `ui-ux-pro-max`, `ui-styling`, `design-system`, `design`, `brand`, `banner-design`, `slides` | UI/UX Pro Max |
 | | `webseite-online`: kostenlos online stellen, Impressum, Link-in-Bio | neu, für dich |
 | **Code** | `ponytail`, `ponytail-review`, `ponytail-audit`, `ponytail-debt`, `ponytail-gain`, `ponytail-help`: Claude schreibt den einfachsten Code, der funktioniert | Ponytail |

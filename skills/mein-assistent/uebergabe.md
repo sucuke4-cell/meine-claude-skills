@@ -1,4 +1,10 @@
-# AKTUELL (2026-12-27, neueste): Baron Blackrain, FILM fertig und geschickt, wartet auf OK
+# AKTUELL (2026-12-27, neueste): Start-Skill für Monster und Bosse, Bewegungs-Skill jetzt überall (Version 1.25.0)
+- Neu: `boss-monster-start` (Startpunkt, zuerst Internet und eigene Sammlung, dann bauen, messen, vergleichen) und `advanced-motion-reconstruction` (Bewegung aus einem Video; öffentliche Fassung ohne fremde Messdaten). Quelle ist der Vault, Kopie mit `scripts/public_copy.py`.
+- Neuer Hinweis-Satz am Anfang jeder Sitzung: `hooks/scripts/session-note.sh`.
+- Kick Kick Slam und Bewegungs-Set (Version 4): Filme liegen im Vault (`Animationen/Bewegungen Nachbau Filme`). Noch nicht in Studio getestet, wartet auf das Ja des Nutzers.
+- Nutzer muss einmal auf claude.ai unter Plugins „Synchronisieren“ antippen, sonst fehlen die neuen Skills in der Liste.
+
+# (2026-12-27, davor): Baron Blackrain, FILM fertig und geschickt, wartet auf OK
 - Design Version 2 ist OK. Auf die Frage nach dem Film sagte der Nutzer „Ja, Film bauen“. Das Ja gilt nur für den Film.
 - Film 59 s (Auftritt, Verbeugung, Laternen-Diebstahl, alle fünf Attacken, Treffer, Rage). Vault: `Games/RainCatcher/design/bosse_v3/film/baron_film.js`, Bewegungen `film/echt/baron_moves.py`, Töne `film/echt/ton_baron.py`, Titel `film/echt/baron_titles.json`. Raben-Modell neu (`baron_neu/rabe.py`).
 - Nur am Rechner geprüft, nicht in Studio, nichts hochgeladen, nichts im Spiel geändert. Spiel-Version, Hochladen und Einbau brauchen je ein eigenes Ja. Offen: Eingangs-Szene, Welt, Schirm als Belohnung.

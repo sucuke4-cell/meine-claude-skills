@@ -5,6 +5,9 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-27 – Jede Sitzung kennt die Monster- und Bewegungs-Skills, schaut selbst im Internet nach und baut Vorlagen so genau wie möglich nach**
+- Warum: Nutzer: „dass du diese Skills in jeder Sitzung drinnen ist … wenn ich nach einem Monster oder Boss frage … dann auch alles im Internet nachschauen und es 1 zu 1 gleich kopieren“. · Wer: Nutzer (Wunsch), Claude (Grenze) · Regel: bei Monster, Boss, Bewegung, Effekt immer zuerst `boss-monster-start`. Genau nachbauen und messen. Fremde Figuren, Namen, Logos, Modelle, Töne und ganze Choreografien nur zum Üben im privaten Testprojekt; ins veröffentlichte Spiel kommt eine eigene Version (ältere Regel „nichts 1:1 kopieren“ gilt dort weiter). · offen: nein
+
 **2026-12-27 – Baron Blackrain: Design OK, Ja zum Film**
 - Warum: Auf „Passt Baron Blackrain so, und soll ich als Nächstes den Film bauen?“ kam „Ja, Film bauen“. · Wer: Nutzer · Regel: Das Ja gilt nur für den Film. Spiel-Version, Hochladen und Einbau brauchen je ein eigenes Ja. Raben rufen im Film nur dort, wo der Spieler es braucht (keine Tierstimmen, ältere Regel). · offen: ja (OK zum Film fehlt)
 
