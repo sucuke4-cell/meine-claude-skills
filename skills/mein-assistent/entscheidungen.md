@@ -5,6 +5,12 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-27 – Ja zum Bauen der Spiel-Version vom neuen Moor Shadow**
+- Der Nutzer hat Film, Referenzblatt und Hörprobe gesehen: „Ja, Spiel-Version bauen“. · Wer: Nutzer · Regel: Das Ja gilt für das Bauen. Hochladen zu Roblox (Modell, Ton) braucht ein eigenes Ja. Der alte Wolf bleibt als Reserve. · offen: ja (Ja zum Hochladen fehlt)
+
+**2026-12-27 – Moor Shadow darf wieder verändert werden: Bewegungen, Angriffe, Töne, Stimme**
+- Warum: Nutzer schickte drei Werwolf-Videos und will ihn "verbessern so gut es geht". Das löst die alte Regel ab, dass er bleibt, wie er ist. · Wer: Nutzer · Regel: erst Referenzen und Film zeigen, Einbau und Upload erst nach einem klaren Ja. · offen: ja (Ja zum Einbau fehlt)
+
 **2026-12-27 – Karten-Skill `handcrafted-map` angenommen, für andere Spiele, nicht für Simulatoren**
 „ich will noch mehrere Games bauen, deswegen will ich von allem mitnehmen“ · Test bestanden, sieht hochwertig aus · Nutzer · Folge: für neue Abenteuer-, Horror-, Fantasy- und Kampf-Spiele nehmen, in Rain Catcher und anderen Simulatoren bei `map-atelier` bleiben; nur privat im Vault (Lizenz) · offen: nein
 

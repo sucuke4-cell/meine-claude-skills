@@ -73,3 +73,22 @@ Private vault: `Games/RainCatcher/design/bosse_v3/wolf_studie/spiel_wolf.py` (mo
 - Fur needs at least 14 samples, an ACCURATE denoiser prefilter and a close camera (wolf fills the frame). With 8 samples from far away the denoiser turns the hair into plastic.
 - Parent camera, lights and moon to one empty and turn that: every side gets the same rim light.
 - When the camera circles inside a set, set `clip_start` and compare neighbouring frames by numbers. A single frame inside a prop is easy to miss by eye.
+
+## He moves: skeleton, gallop, attacks (27.12.2026)
+Private vault: `bosse_v3/wolf_leben/`. Measured from reference clips (numbers only, no pictures or sound taken over):
+- **Sprint = gallop on four legs**, .53 to .57 s per stride. Hands land as a pair (45 to 90 ms apart), feet as a pair about .27 s later. Hips highest while the hands push, back round when the hind legs swing in, long and flat at the push-off. Tail steep, one beat late.
+- **Heavy landing**: feet, hands .07 to .13 s later, deepest at .3 to .4 s, standing after 1.1 s, the tail whips last. **Jump on the spot**: crouch held .4 s, air .75 s.
+- **Howl and roar need a breath first**: dip and inhale .4 s, a short stop, then head back and mouth open.
+- **One skinned mesh with bones** instead of stiff limbs is the big step: back, neck, shoulders and tail bend. Compare old and new side by side at the same times, that convinces faster than words.
+- **Attacks keep the times of the game table** (t = 0 warning, t = w hit): then damage and warning rings stay right.
+- **Mistakes found by comparing bones frame by frame (60 fps)**: elbow flips when the arm is straight (keep its side, smooth it), fingers and toes jump at contact (smooth .05 s), a prop on a chain turns 180 degrees (carry its frame along the chain), a claw stroke over 60 degrees per frame looks like a cut (longer stroke).
+- **Slow motion belongs in the air**, never over the landing. Dust in front of the face hides the best moment: keep it low and thin.
+
+## Game version with bones for Roblox (27.12.2026, checked on the computer, not yet in Studio)
+Private vault: `bosse_v3/wolf_einbau/` (read its `EINBAU.md` first).
+- **Limits**: 20,000 triangles per mesh, 4 bones per point, bone names not equal to mesh names or R15 names. Import: Rig Type Custom, keep zero influence bones, do not merge.
+- **One skeleton for many meshes**: it sits in one anchored part, the other parts hang on it by welds. Move only this part and set `Bone.Transform` = inverse(rest place under the parent now) * wanted place. Read the rest place from the imported model, never assume bone axes.
+- **Film engine to game**: a film knows the future, a game does not. New in the game: attack before the first frame, warning cut short, freeze in the middle, attack after attack, 20 to 144 fps. Each of these broke something. Test them all in one hard test (jerk, foot slide, floor depth, NaN).
+- **When a move is cut**, keep the place he has and let the rest fade; never jump back.
+- **Setup script checks before it builds**: names, bone places, size, four turns, scale. Test it with faked imports (turned, small, one model per mesh, missing bone).
+- **Bones only on the body.** Effect parts stay without: Roblox rebuilds skinned parts when a colour or material changes.

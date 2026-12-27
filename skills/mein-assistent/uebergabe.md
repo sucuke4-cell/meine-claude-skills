@@ -1,4 +1,17 @@
-# AKTUELL (2026-12-27, neueste): Karten-Skill handcrafted-map eingebaut
+# AKTUELL (2026-12-27, neueste): Moor Shadow SPIEL-VERSION fertig gebaut, wartet auf Ja zum Hochladen
+- Nutzer sagte „Ja, Spiel-Version bauen“. Fertig im Vault: `Games/RainCatcher/design/bosse_v3/wolf_einbau/` (Anleitung `EINBAU.md`), Modell `Modelle/MoorShadowAlive/`.
+- 58 Knochen, 11 Teile, Bewegung als Luau (`WolfMotion`), Knochen (`WolfRig`), 45 Töne in einer `.ogg` (`WolfSound`). Einbau mit `einbauen_leben.py`: 10 Stellen, 4 neue Dateien, ganz herausnehmbar.
+- Geprüft nur am Rechner an einer Kopie vom Spiel. **Nicht** in Studio, nicht am Handy. `Games/RainCatcher/src` ist unverändert.
+- **Es fehlt:** das Ja des Nutzers zum Hochladen von Modell und Ton (privat). Danach macht die Laptop-Sitzung den Einbau. Zuerst Schritt 3 der Anleitung: Biegt sich das Fell, wenn man einen Knochen dreht?
+
+# (2026-12-27, davor): Moor Shadow neue Bewegungen und Töne, Vorschau geschickt
+- Nutzer schickte 3 Videos eines Werwolfs und will Moveset, Bewegungen, Töne und Stimme von Moor Shadow verbessern. Erst Referenzen zeigen, dann bauen. Aus den Videos nur gemessen, nichts übernommen.
+- Vault: `Games/RainCatcher/design/bosse_v3/wolf_leben/` (58 Knochen, `haut.py`, Motor `wolf2.js`, Posen und Angriffe `posen2.js`, Filme `film.js` und `vergleich.js`, Töne `toene.py`, Mischung `mischen.py`). Notiz: `Rain Catcher/36 Neuer Moor Shadow.md`.
+- Angriffe haben genau die Zeiten aus `Config.luau`, Schaden und Warnung bleiben gleich.
+- Nur in der Cloud geprüft. **Nicht** in Studio, nicht am Handy. `Games/RainCatcher/src` ist unverändert. **Noch kein Ja zum Einbauen und keins zum Hochladen.**
+- Nächster Schritt nach dem Ja: Spiel-Version mit Knochen (skinned MeshParts mit `Bone`), Bewegung als Luau, Töne als eine `.ogg` in den design-Ordner, Einbau-Paket für die Laptop-Sitzung. Upload zu Roblox braucht ein eigenes Ja.
+
+# (2026-12-27, davor): Karten-Skill handcrafted-map eingebaut
 - Privat im Vault: `Tools/handcrafted-map/` mit Zeiger in `.claude/skills/`. Baut aus einem Satz eine ganze Roblox-Karte in Blender und prüft sie selbst.
 - **Entscheidung des Nutzers:** für andere und neue Spiele, nicht für Simulatoren. Der Nutzer will noch mehrere Spiele bauen.
 - Getestet in der Cloud: zwei Beispiele, eine absichtlich kaputte Karte, eine eigene bunte Karte (`unsere-notizen/umbrella-meadow/`). Nicht getestet: Roblox Studio, Handy.
