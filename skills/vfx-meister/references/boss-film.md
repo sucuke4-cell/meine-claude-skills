@@ -83,3 +83,6 @@ Every 1.2 to 2.5 s a new angle, change size and height, never two similar shots 
 - Frames in parts, `KEEP=1` only when nothing changed. Whole film first tiny (.28), else a crash at second 50 costs an hour. The picture tool shows the old sheet when a render failed: read the "n frames" line.
 - `//` comment inside one-line code swallows the rest. Constants used before their line crash only at run time.
 - 4 cores, software light: 66 s in 1280x720 takes about an hour. Meanwhile write sound, titles, notes.
+
+## Loose pieces near the lens (2026-12-27, Baron film)
+A single falling feather 5 studs in front of the camera looked like a long tail hanging under a raven behind it. Fix: per shot a minimum lens distance for loose pieces (`quills.weit = 14` in close-ups). Always look at close-ups every 3rd frame, a sheet every 12th frame shows it only by luck. Re-render only that shot: delete its frames, start the render with `KEEP=1`.
