@@ -72,5 +72,9 @@ Pass `natur` (the table) to the arm solver and leave `pole` out. Example: privat
 - Crouching clips flip the yaw and pitch of the feet between two frames: take the smaller turn, smooth over 5 frames, then plant.
 - Neck nearly upright and head turned by angles flips the chest: turn with quaternions, not with a yaw/pitch pair.
 
+## Learning a gait from a video (27.12.2026)
+- Cut one stride into 16 frames, write down which paw touches when, how high hips and head are, how the back bends. Feed only these numbers as curves over the phase (0 to 1). Check: sheet of own strides beside the reference, foot sliding 0.
+- Every contact time goes into a list for the sound.
+
 ## Credit (keep it with every copy)
 The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217. (CMU: free for research and commercial projects.) BVH conversion mirror: github.com/una-dinosauria/cmu-mocap.

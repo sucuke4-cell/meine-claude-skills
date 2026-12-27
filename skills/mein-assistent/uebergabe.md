@@ -1,4 +1,11 @@
-# AKTUELL (2026-12-27, neueste): Karten-Skill handcrafted-map eingebaut
+# AKTUELL (2026-12-27, neueste): Moor Shadow neue Bewegungen und Töne, VORSCHAU geschickt, wartet auf Ja
+- Nutzer schickte 3 Videos eines Werwolfs und will Moveset, Bewegungen, Töne und Stimme von Moor Shadow verbessern. Erst Referenzen zeigen, dann bauen. Aus den Videos nur gemessen, nichts übernommen.
+- Vault: `Games/RainCatcher/design/bosse_v3/wolf_leben/` (58 Knochen, `haut.py`, Motor `wolf2.js`, Posen und Angriffe `posen2.js`, Filme `film.js` und `vergleich.js`, Töne `toene.py`, Mischung `mischen.py`). Notiz: `Rain Catcher/36 Neuer Moor Shadow.md`.
+- Angriffe haben genau die Zeiten aus `Config.luau`, Schaden und Warnung bleiben gleich.
+- Nur in der Cloud geprüft. **Nicht** in Studio, nicht am Handy. `Games/RainCatcher/src` ist unverändert. **Noch kein Ja zum Einbauen und keins zum Hochladen.**
+- Nächster Schritt nach dem Ja: Spiel-Version mit Knochen (skinned MeshParts mit `Bone`), Bewegung als Luau, Töne als eine `.ogg` in den design-Ordner, Einbau-Paket für die Laptop-Sitzung. Upload zu Roblox braucht ein eigenes Ja.
+
+# (2026-12-27, davor): Karten-Skill handcrafted-map eingebaut
 - Privat im Vault: `Tools/handcrafted-map/` mit Zeiger in `.claude/skills/`. Baut aus einem Satz eine ganze Roblox-Karte in Blender und prüft sie selbst.
 - **Entscheidung des Nutzers:** für andere und neue Spiele, nicht für Simulatoren. Der Nutzer will noch mehrere Spiele bauen.
 - Getestet in der Cloud: zwei Beispiele, eine absichtlich kaputte Karte, eine eigene bunte Karte (`unsere-notizen/umbrella-meadow/`). Nicht getestet: Roblox Studio, Handy.
