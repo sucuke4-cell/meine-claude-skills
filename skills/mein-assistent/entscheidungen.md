@@ -826,3 +826,5 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 - Eigene Entscheidung beim Bau: TEMPEST ist 1,2 mal so schnell statt 1,3, weil man sonst manchen Attacken nicht ausweichen kann. Jede Stufe hat im Kampf das Wetter aus ihrem Tor-Bild.
 - "ja passt": Tor-Bilder der acht Bosse und die drei kurzen Töne (Hörner für Boss besiegt, Harfe für Belohnungen, gezupft für Minispiele) privat hochgeladen und eingebaut. Version 112, gespeichert, nicht veröffentlicht.
 - Fehler-Runde, Version 114 (gespeichert, nicht veröffentlicht). Eigene Entscheidung: Wer aus einem Boss-Kampf läuft und zurückkommt, behält seine übrigen Herzen (vorher waren sie wieder voll).
+- "Ja, hochladen und einbauen": Moor Shadow mit Knochen und eigener Stimme ist im Spiel (Version 115, gespeichert, nicht veröffentlicht). Hilfsordner `rc-upload` ist für den ganzen Auftrag freigegeben, am Ende wieder wegnehmen.
+- Neuer Auftrag: Bei allen anderen acht Bossen Körper, Bewegungen und alles, was dazugehört, so genau prüfen wie beim Wolf. Jeder Boss bekommt eigene, passende Monster-Töne, damit der Kampf echter und epischer ist.
