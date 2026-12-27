@@ -5,6 +5,9 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-27 – Karten-Skill `handcrafted-map` angenommen, für andere Spiele, nicht für Simulatoren**
+„ich will noch mehrere Games bauen, deswegen will ich von allem mitnehmen“ · Test bestanden, sieht hochwertig aus · Nutzer · Folge: für neue Abenteuer-, Horror-, Fantasy- und Kampf-Spiele nehmen, in Rain Catcher und anderen Simulatoren bei `map-atelier` bleiben; nur privat im Vault (Lizenz) · offen: nein
+
 **2026-12-27 – Verschiedene Belohnungs-Töne in Rain Catcher**
 „dann haben wir nicht alles überall gleich kopiert“ · Ton 1 (Harfe) für Pässe und Belohnungen, Ton 2 (gezupft) für gewonnene Minispiele, Hörner nur beim Boss · Nutzer · Folge: verschiedene Arten von Belohnung bekommen eigene, aber gleich weiche Töne; Ja zum Hochladen und Einbauen von `belohnungen.ogg` am selben Tag · offen: nein
 

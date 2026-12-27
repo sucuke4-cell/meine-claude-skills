@@ -1,4 +1,11 @@
-# AKTUELL (2026-12-27, neueste): drei neue Töne einbauen (Boss besiegt, Belohnung, Minispiel), alles freigegeben
+# AKTUELL (2026-12-27, neueste): Karten-Skill handcrafted-map eingebaut
+- Privat im Vault: `Tools/handcrafted-map/` mit Zeiger in `.claude/skills/`. Baut aus einem Satz eine ganze Roblox-Karte in Blender und prüft sie selbst.
+- **Entscheidung des Nutzers:** für andere und neue Spiele, nicht für Simulatoren. Der Nutzer will noch mehrere Spiele bauen.
+- Getestet in der Cloud: zwei Beispiele, eine absichtlich kaputte Karte, eine eigene bunte Karte (`unsere-notizen/umbrella-meadow/`). Nicht getestet: Roblox Studio, Handy.
+- Neu gelernt: Der schnelle Blender-Renderer EEVEE läuft jetzt auch in der Cloud, mit `VK_ICD_FILENAMES=/opt/lavapipe/lvp_icd.json` vor dem Befehl. Bilder in 6 bis 30 Sekunden.
+- Nächster Schritt: Wenn der Nutzer ein neues Spiel nennt, damit einen ersten Karten-Entwurf bauen und Bilder zeigen.
+
+# (2026-12-27, davor): drei neue Töne (Boss besiegt, Belohnung, Minispiel), ERLEDIGT, im Spiel seit Version 112
 - Nutzer: der jetzige Ton nach dem Sieg "geht mir auf die Nerven und ist nicht gut für die Ohren". Ursache: vier Töne gleichzeitig (`win`, `musik_gewonnen`, `treasure`, Platsch).
 - Drei weiche Vorschläge A, B, C im Vault `Games/RainCatcher/design/musik_v1/toene/sieg_neu_*.ogg`. **Ja vom Nutzer ("Ja C"): Laptop-Sitzung darf genau `sieg_neu_c.ogg` hochladen und einbauen**, nicht veröffentlichen.
 - Nächster Schritt am Laptop: hochladen, dann `python3 Games/RainCatcher/design/musik_v1/sieg_einbau.py <Nummer>`, dann in Studio einen Boss besiegen. Nur an einer Kopie des Codes geprüft, nicht in Studio.
