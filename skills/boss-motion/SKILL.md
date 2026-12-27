@@ -42,6 +42,16 @@ Look things up in `references/` (eight reports with sources): 1 Roblox engine, 2
 9. **Feet:** the body turns by steps between two blows; frozen or floating poses slide most (47 % -> 8 % by pinning the foot).
 10. **Look at every attack with everything on:** arena, players, zones, sparks, 9 pictures over the whole length. Faults that numbers did not show: hands without forearms after a change of skin, a sparkle in front of the face, a zone under the body.
 
+## Twitches: the last strict check (27 Dec 2026)
+Films at normal speed hide a joint that jumps for one single picture, the user still feels it as "komisch". After everything else is done, measure every joint against the bone before it, picture by picture (30 a second):
+1. **A joint has to gather speed.** Limit the change of the turning speed, not the speed: about 390 rad/s per second, for all limbs and fingers, as the **very last step** of the pose (after foot pinning, hands on the floor, held things). Elbows went from 140 degrees in one picture to at most 40, and no strike moved by more than 0.03 s. Clear the memory at a hard cut.
+2. **Ropes, tentacles, hair, tongues, sails:** their direction is mostly right, but the side they show is worked out anew in every picture and flips as soon as the strand is straight or folds back. Carry the side on from the last picture by the shortest turn and let it follow softly (at most 5 rad/s). One boss had 13,341 flips in a fight, afterwards 28. When the root of the figure turns, turn the memory with it.
+3. **Twist bones and a forearm that rolls with the hand:** an angle jumps from +180 to -180. Keep the nearer one of the two and limit its speed.
+4. **Feet that lift and touch again at once** keep the place where they are seen.
+5. **Movement and camera of a cut need the same clock** (same tiny tolerance), else the new pose shows for one picture in the old camera.
+6. Jumps out of water, holes, shells: blend the height over 0.3 s instead of switching it.
+7. Not every big number is a fault: camera cuts, hit-stops and really fast strikes (three pictures getting faster) stay. Look at the pictures before and after before repairing.
+
 ## Skeleton
 - Meshy, Mixamo and the like give a body skeleton without face, tail, cloth or helper bones and only work with human-like bodies. A code skeleton with jaw, cloth and chains is already better; what is missing in practice: **face, half bones, twist bones, testing**.
 - Skin between two bones keeps only cos(half the angle) of its thickness: 90 degrees = 71 %, 120 = 50 %. Repainting cannot repair that, **bones can**. Half bone in a joint (takes half of the bend): 120 degrees = 87 %. Two twist bones in the forearm: 77 % becomes 97 %.
