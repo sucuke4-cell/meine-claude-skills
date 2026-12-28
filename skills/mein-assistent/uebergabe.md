@@ -1,8 +1,14 @@
-# AKTUELL (2026-12-28, Laptop-Sitzung): MoveKit in Studio getestet, Baron im Spiel (Version 121)
+# AKTUELL (2026-12-28, Laptop-Sitzung, mittags): MoveKit ist privat hochgeladen, in keinem Spiel
+- **92 Dateien** (28 Effekt-Bilder, 62 Oberflächen, 201 Formen in einer Datei, Ton), privat und kostenlos. Alle Nummern sind eingetragen, `out/` ist neu gebaut, `tools/check.sh` ohne Fehler, alle 39 Attacken in Studio mit den echten Dateien gespielt.
+- **Formen ändern:** `tools/shapes.py` ruft am Ende `tools/shapes_glb.py` auf (nur numpy, schreibt alle 201 Formen, schon gegengedreht, weil Roblox beim Hochladen um 180 Grad dreht). **Eine geänderte Form zeigt in Studio weiter die alte Fassung, bis sie neu hochgeladen ist.** Zum Ansehen ihre Zeile in `Shapes.IDS` vorübergehend löschen.
+- `Shapes.luau`: kommt eine Nummer nicht, wird die Form aus den Daten gebaut. `Kit.warm` lädt alle Formen gleichzeitig.
+- **Noch kein Ja:** sechs Himmels-Bilder für Star Tide (`roblox/move-kit/UPLOAD.md`), Einbau in ein Spiel.
+
+# (2026-12-28, davor, Laptop-Sitzung): MoveKit in Studio getestet, Baron im Spiel (Version 121)
 - **MoveKit:** alle 39 Attacken in Studio mit echten Bildern und Ton gespielt (vorläufige Nummern, nichts hochgeladen). Viele Fehler behoben, Messwerte: `skills/vfx-meister/references/roblox-messwerte.md`. `tools/check.sh` ohne Fehler.
 - **Beams stehen, sie liegen nicht:** obere Bildkante am ersten Punkt. `Easel.flat` und das Film-Werkzeug sind angepasst. Star Tide, `Aura.slash` und `Aura.blade` bitte damit neu ansehen, einzeln in Studio noch nicht geprüft.
 - **Rain Catcher Version 121:** Baron Blackrain mit Dach-Arena ist eingebaut und getestet, gespeichert, nicht veröffentlicht.
-- Hochladen vom MoveKit: neue Bild-Dateien, Liste `roblox/move-kit/UPLOAD.md`. Die Laptop-Sitzung fragt vorher.
+- Hochladen vom MoveKit: erledigt, siehe oben.
 
 # (2026-12-28, davor): Star Tide wird neu gebaut, eigener Blockheld und echte VFX
 - Neu: Figur `h_*` (`roblox/move-kit/tools/shapes_hero.py`, Looks `storm`, `rainy`, `night` in `Doll.luau`), `Doll.power` (Augen, Strähne, Nähte leuchten), `MoveKit/Aura.luau` (body, eyes, crackle, burst, wave, blade, slash, galaxy), simulierte Bilder `vfx-kit/textures/sim_*.png`.

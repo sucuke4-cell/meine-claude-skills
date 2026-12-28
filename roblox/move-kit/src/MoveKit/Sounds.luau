@@ -97,4 +97,4 @@ local list: { [string]: { any } } = {
 	pillar = { 171.981, 2.600, 0.921 },
 	pour_big = { 174.781, 2.321, 0.794 },
 }
-return { id = "", list = list }
+return { id = "rbxassetid://71275683420211", list = list }

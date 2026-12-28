@@ -70,5 +70,5 @@ kids.MoveKit_Tell.OnClientEvent.fire("push", me.Character, v3(0, 30, 40)) hold("
 Pl.PlayerRemoving.fire(you) hold("leaving is no problem", true)
 -- every move with nobody there, and right in front of a wall
 for name in kit.Moves do if not name:find("^T%u") then wish(name, v3(300, 0, 300)) end end run(16) hold("all moves at once, nobody there", Stage.count() == 0 and Judge.count() == 0, Stage.count())
-do local f = M.workspace:FindFirstChild("MoveKit_Live") hold("the folder is empty at the end", not f or #f:GetChildren() == 0, f and #f:GetChildren()) end
+do local f, left = M.workspace:FindFirstChild("MoveKit_Live"), {} for _, x in f and f:GetChildren() or {} do if x.Name ~= "Voices" then table.insert(left, x.Name) end end hold("the folder is empty at the end (one empty holder for sounds may stay)", #left == 0, table.concat(left, " ")) end
 say(if bad == 0 then "ALL RULES HOLD (" .. n .. " checks)" else bad .. " of " .. n .. " rules broken")

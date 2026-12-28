@@ -1,7 +1,7 @@
 """Our own 3D shapes for MoveKit, calculated from formulas (signed distance fields), nothing modelled by others.
     python3 tools/shapes.py [name ...]      -> src/Shapes/<name>.luau (for EditableMesh, works in Studio without an upload), out/shapes.json (film), out/shapes.glb (upload)
 Every shape: sizes in studs, front = -Z, up = +Y, vertex shade 0..1 = dirt and shadow in the corners (the part's Color gives the colour)."""
-import sys, os, json, struct, base64
+import sys, os, json, base64, subprocess
 import numpy as np
 from skimage.measure import marching_cubes
 from scipy.ndimage import map_coordinates
@@ -502,17 +502,6 @@ def luau(n, w, f, N, c):
     lo, hi = w.min(0), w.max(0); q = np.round((w - lo) / (hi - lo + 1e-9) * 65535).astype('<u2'); nn = np.round(clip(N, -1, 1) * 127).astype('i1'); cc = np.round(c * 255).astype('u1'); assert len(w) < 65535
     data = b''.join(q[i].tobytes() + nn[i].tobytes() + cc[i:i + 1].tobytes() for i in range(len(w))) + f.astype('<u2').tobytes(); r = lambda v: ', '.join(f'{x:.4f}' for x in v)
     open(f'{ROOT}/src/Shapes/{n}.luau', 'w').write(f'-- made by tools/shapes.py, do not edit\nreturn {{ v = {len(w)}, f = {len(f)}, lo = {{ {r(lo)} }}, hi = {{ {r(hi)} }}, d = "{base64.b64encode(data).decode()}" }}\n')
-def glb(ms, out):
-    b, views, acc, meshes, nodes = b'', [], [], [], []
-    for i, (n, w, f, N, c) in enumerate(ms):
-        ids = []
-        for a, ct, ty, tg in ((w, 5126, 'VEC3', 34962), (N, 5126, 'VEC3', 34962), (np.repeat(c[:, None], 3, 1).astype('f4'), 5126, 'VEC3', 34962), (f.reshape(-1).astype('<u4'), 5125, 'SCALAR', 34963)):
-            views.append(dict(buffer=0, byteOffset=len(b), byteLength=a.nbytes, target=tg)); e = dict(bufferView=len(views) - 1, componentType=ct, count=len(a), type=ty)
-            if len(ids) == 0: e.update(min=[float(x) for x in w.min(0)], max=[float(x) for x in w.max(0)])
-            acc.append(e); ids.append(len(acc) - 1); b += a.tobytes()
-        meshes.append(dict(name=n, primitives=[dict(attributes=dict(POSITION=ids[0], NORMAL=ids[1], COLOR_0=ids[2]), indices=ids[3])])); nodes.append(dict(name=n, mesh=i, translation=[(i % 7) * 4.5, 0, (i // 7) * 6.]))
-    j = json.dumps(dict(asset=dict(version='2.0'), scene=0, scenes=[dict(nodes=list(range(len(nodes))))], nodes=nodes, meshes=meshes, accessors=acc, bufferViews=views, buffers=[dict(byteLength=len(b))])).encode(); j += b' ' * (-len(j) % 4)
-    open(out, 'wb').write(struct.pack('<III', 0x46546C67, 2, 28 + len(j) + len(b)) + struct.pack('<II', len(j), 0x4E4F534A) + j + struct.pack('<II', len(b), 0x004E4942) + b)
 if __name__ == '__main__':
     want = sys.argv[1:] or list(S)
     with ProcessPoolExecutor() as ex: ms = list(ex.map(build, want))
@@ -522,4 +511,4 @@ if __name__ == '__main__':
     json.dump(J, open(p, 'w'), separators=(',', ':')); z = {}
     for n in J: q = A(J[n]['p']).reshape(-1, 3); z[n] = [round(float(x), 4) for x in [*(q.max(0) - q.min(0)), *((q.max(0) + q.min(0)) / 2)]]
     json.dump(z, open(f'{ROOT}/out/sizes.json', 'w'))
-    if not sys.argv[1:]: glb(ms, f'{ROOT}/out/shapes.glb')
+    subprocess.run([sys.executable, '-B', f'{ROOT}/tools/shapes_glb.py'], check=True)

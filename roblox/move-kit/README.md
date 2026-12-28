@@ -1,18 +1,18 @@
 # MoveKit: our own building kit for playable moves
 
-A move (attack, spell, summoned creature) is a short list. Each line names a **piece** and when it plays. 50 pieces, 23 materials, 87 own shapes, 19 own surfaces, 95 own sounds, 39 finished moves.
+A move (attack, spell, summoned creature) is a short list. Each line names a **piece** and when it plays. 50 pieces, 23 materials, 201 own shapes, 19 own surfaces, 95 own sounds, 39 finished moves.
 Everything here is ours: code, shapes (computed in `tools/shapes.py`), pictures (`tools/pictures.py`), moves. Free to use in the user's games.
 Sounds are built from recordings of [BigSoundBank](https://bigsoundbank.com) (CC0). Several body movements are cleaned recordings of real people: *the data used in this project was obtained from mocap.cs.cmu.edu, the database was created with funding from NSF EIA-0196217*. Keep that line in the credits of a game.
 
-**Honest state:** checked with an imitation of Roblox (types, compile, every move from click to end, server rules, every shape built). **Played in Roblox Studio on 2026-12-28:** all 39 moves with real pictures, 20 surfaces and sound (temporary ids, nothing uploaded), no red line, mostly 47 to 58 frames per second on a laptop while recording; button, key with mouse aim, death in the middle of a move and the simulated phone work. **Not yet on a real phone, not yet with two players.** The pictures and films in this repo come from our preview and were made before that test: in Studio line pictures now stand upright, craters are dark earth and the light is Realistic.
+**Honest state:** checked with an imitation of Roblox (types, compile, every move from click to end, server rules, every shape built). **Played in Roblox Studio on 2026-12-28:** all 39 moves with the uploaded pictures, 20 surfaces, 201 shapes and sound, no red line, mostly 47 to 60 frames per second on a laptop (`MirrorMob` 30 to 44); button, key with mouse aim, death in the middle of a move and the simulated phone work. **Not yet on a real phone, not yet with two players.** The pictures and films in this repo come from our preview and were made before that test: in Studio line pictures now stand upright, craters are dark earth and the light is Realistic.
 
-## Try it (nothing is uploaded)
+## Try it
 
 1. Download `out/MoveKit_TestWorld.rbxlx`, open it in Roblox Studio, press Play.
 2. Right side: the list of moves. Tap one, or press its key and aim with the mouse. The dummies stand up again after 2.5 s.
 3. Look at the Output window. Red lines are mistakes: copy them to Claude.
 
-Shapes are built from data while Studio runs (EditableMesh). Pictures without an id show a simpler stand-in, so fire, smoke, water and foam look **plainer** than in our preview until the pictures are uploaded. Without uploads the surfaces fall back to Roblox materials, and there is **no sound**.
+Pictures, surfaces, shapes and sound come from the user's Roblox account (uploaded privately, see [UPLOAD.md](UPLOAD.md)). Signed in with another account Roblox does not hand them out: shapes are then built from data while Studio runs (EditableMesh), fire, smoke, water and foam look **plainer**, surfaces fall back to Roblox materials, and there is **no sound**.
 
 ## Into your own game
 
@@ -21,10 +21,10 @@ Drag `out/MoveKit.rbxmx` into Studio. It holds three folders; move what is insid
 - Give every monster that may be hit the tag `MoveTarget` (it needs a Humanoid and a HumanoidRootPart). Players are always targets.
 - Send a wish from your own button: `ReplicatedStorage.MoveKit_Wish:FireServer("AnchorDrop", aimPosition)`.
 - Your own rules (teams, safe zones), in a server script: `Judge.mayHit = function(caster, victim) return ... end`; `Judge.mayHelp` for healing.
-- **Sound:** upload `MoveKit.ogg` (made by `tools/sounds.py`, 177 s, one file for everything), then `Kit.setup{ sounds = "rbxassetid://..." }`. Every piece already knows its sounds and when they play; `mute = true` in a cue switches one off, `Voice.volume` sets all.
-- **Surfaces:** upload the pictures in `surfaces/`, write the ids into `surfaces/ids.json` (`{ "stone_c": "rbxassetid://..." }`), run `tools/build_place.py`: it writes MaterialVariants named `MK_...`.
+- **Sound:** already uploaded for the user's games. For another account upload `MoveKit.ogg` (made by `tools/sounds.py`, 177 s, one file for everything), then `Kit.setup{ sounds = "rbxassetid://..." }`. Every piece already knows its sounds and when they play; `mute = true` in a cue switches one off, `Voice.volume` sets all.
+- **Surfaces:** already uploaded for the user's games. For another account upload the pictures in `surfaces/`, write the ids into `surfaces/ids.json` (`{ "stone_c": "rbxassetid://..." }`), run `tools/build_place.py`: it writes MaterialVariants named `MK_...`.
 - **All uploads in one list:** [UPLOAD.md](UPLOAD.md); `tools/put_ids.py` writes the numbers to their places.
-- **Before you publish:** upload `out/shapes.glb` and the pictures, write the ids into `Shapes.IDS` and `PictureIds.luau`. EditableMesh needs a special permission in a published game ("Allow Mesh / Image APIs") and takes memory on phones.
+- **Before you publish:** in the user's own games nothing more is needed, the ids are inside. For another account upload `out/shapes.glb` and the pictures and write the ids into `Shapes.IDS` and `PictureIds.luau`: EditableMesh needs a special permission in a published game ("Allow Mesh / Image APIs") and takes memory on phones.
 
 ## Write a move
 

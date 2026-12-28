@@ -40,7 +40,7 @@ local function req(m)
 	cache[m.__path] = fn()
 	return cache[m.__path]
 end
-env = setmetatable({ game = M.game, workspace = M.workspace, Instance = M.Instance, Vector3 = M.Vector3, Vector2 = M.Vector2, CFrame = M.CFrame, Color3 = M.Color3, NumberSequence = M.NumberSequence, NumberSequenceKeypoint = M.NumberSequenceKeypoint, ColorSequence = M.ColorSequence, ColorSequenceKeypoint = M.ColorSequenceKeypoint, NumberRange = M.NumberRange, RaycastParams = { new = function() return {} end }, Random = M.Random, Enum = M.Enum, typeof = kind, require = req, task = { wait = function() end }, warn = function(...) say("WARN", ...) end, print = function() end }, { __index = _G })
+env = setmetatable({ game = M.game, workspace = M.workspace, Instance = M.Instance, Vector3 = M.Vector3, Vector2 = M.Vector2, CFrame = M.CFrame, Color3 = M.Color3, NumberSequence = M.NumberSequence, NumberSequenceKeypoint = M.NumberSequenceKeypoint, ColorSequence = M.ColorSequence, ColorSequenceKeypoint = M.ColorSequenceKeypoint, NumberRange = M.NumberRange, RaycastParams = { new = function() return {} end }, Random = M.Random, Enum = M.Enum, typeof = kind, require = req, task = { wait = function() end, spawn = function(f, ...) f(...) end }, warn = function(...) say("WARN", ...) end, print = function() end }, { __index = _G })
 local kit = req(node("MoveKit"))
 kit.Pictures.use(PICTURES)
 kit.Shapes.load = function(name) local b = assert(SHAPES[name], "[MoveKit] no shape called " .. tostring(name)) return { size = M.Vector3.new(b[1], b[2], b[3]), middle = M.Vector3.new(b[4], b[5], b[6]) } end

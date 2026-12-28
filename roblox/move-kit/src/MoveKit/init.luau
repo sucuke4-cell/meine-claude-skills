@@ -47,8 +47,20 @@ end
 -- Gets all pictures and shapes ready in the background, so that nothing flashes white or has to be built in the middle of a fight. Client only: task.spawn(Kit.warm)
 function Kit.warm()
 	Kit.Pictures.warm()
+	local open = 0
 	for _, name in Kit.Shapes.names() do
-		Kit.Shapes.load(name)
+		if Kit.Shapes.IDS[name] then -- it only has to come over the net: many at once
+			open += 1
+			task.spawn(function()
+				Kit.Shapes.load(name)
+				open -= 1
+			end)
+		else
+			Kit.Shapes.load(name)
+		end
+		task.wait()
+	end
+	while open > 0 do
 		task.wait()
 	end
 end

@@ -52,6 +52,11 @@ Facts retold, no code copied. **We have not measured any of this ourselves.** "A
 - A `.rbxlx` without the Lighting attribute `RBX_LightingTechnologyUnifiedMigration = true` opens with LightingStyle Soft, whatever the file says.
 - Built-in Fabric and Leather swallow about half of the light at night; SmoothPlastic does not.
 - Phone check: `UserInputService.PreferredInput == Enum.PreferredInput.Touch` plus its changed signal. In the simulator keyboard and mouse stay enabled, so the old checks fail.
+- **GLB import turns every mesh by 180 degrees around the upright axis** (x and z negated); size, vertex colours and faces stay exact. Turn the data the other way before the upload (`roblox/move-kit/tools/shapes_glb.py`).
+- 201 uploaded meshes through `AssetService:CreateMeshPartAsync(Content.fromUri(id))`: about 2 s all at once. Keep a way to build a shape from its data for the case that Roblox refuses an id.
+- Upload through the Studio tools works only while a place of the own experience is open, not in a local file. `get_permissions` shows `upload_directories: []` even while a folder is released: look into the settings window.
+- "No asset content representation found while do_not_fallback_to_baseline is set to true" in the output is harmless, the picture appears.
+- One sound file with many `PlaybackRegion`s: 25 at the same time played fine (`PlaybackLoudness` 160 to 450).
 
 ## Do not copy
 Black/white/red full-screen flips every 1/24 s: dangerous for people with epilepsy (the common web rule is at most 3 flashes per second, saturated red is worst). At most one soft flash per hit, and an off switch.

@@ -1,21 +1,27 @@
-# Upload list (private, needs Roblox Studio)
+# Upload list (private): done on 2026-12-28
 
-The user said yes on 2026-12-28 to a **private** upload of everything in this list. Not covered: publishing a game, building it into Rain Catcher, anything that costs Robux (stop and ask).
+Everything the kit needs is uploaded **privately and free** to the user's Roblox account (user's words: "Hochladen, nicht ins Spiel"). Not covered by that yes: publishing a game, building it into Rain Catcher, anything that costs Robux (stop and ask).
 
-| What | Files | How many | Upload as |
+| What | Files | How many | Where the numbers stand |
 |---|---|---|---|
-| Pictures of the effects | every name with an empty number in `src/MoveKit/PictureIds.luau`, the path stands behind it | 28 | Image |
-| Surfaces | `surfaces/*.jpg` | 62 | Image |
-| Shapes | `out/shapes.glb`, one import, do not turn or scale, keep the names | 83 meshes in 1 file | Model or meshes |
-| Sound | `MoveKit.ogg` (177 s), private vault `Assets/MoveKit/` | 1 | Audio |
+| Pictures of the effects | `../vfx-kit/textures/` and `pictures/` | 28 new, 35 in use | `src/MoveKit/PictureIds.luau` |
+| Surfaces | `surfaces/*.jpg` | 62 (20 surfaces) | `surfaces/ids.json` |
+| Shapes | `out/shapes.glb`, model 116788826693042, revision 2 | 201 meshes in 1 file | `src/MoveKit/Shapes.luau` |
+| Sound | `MoveKit.ogg` (177 s), private vault `Assets/MoveKit/` | 1, id 71275683420211 | `src/MoveKit/Sounds.luau` |
 
-**Changed on 2026-12-28 after the Studio test:** `band_core`, `band_fire`, `band_soft`, `band_water` now stand upright (a Beam puts the top edge at Attachment0), new are `band_blade` and `band_bolt`; use only the files of this state. The laptop session asks the user once more before uploading.
+**Checked afterwards in Studio with the real numbers:** 201 of 201 shapes come from Roblox in about 2 s, right size and right way round; all 35 pictures load; all 39 moves without a red line and with sound, mostly 47 to 60 frames per second (`MirrorMob` 30 to 44). Not checked: real phone, two players.
+
+**Private means:** only games of this account get the files. In somebody else's game Roblox refuses them; then `Shapes.luau` builds every shape from its data (slower, needs "Allow Mesh / Image APIs"), pictures and sound are missing.
+
+**Not uploaded, no yes yet:** six pictures of the sky in `../vfx-kit/textures/` for StarTideAura: `galaxy_arms`, `star_river`, `tide_foam`, `tide_pool`, `comet`, `star_panel` (numbers go into `vfx-kit/src/VfxKit/Textures.luau`). Ask first.
+
+## Next time something new has to go up
+
+1. Pull both repos. `python3 tools/put_ids.py` lists what is missing. **Ask the user first**, never pay.
+2. Open a place of the user's own experience in Studio. In a local file the upload is refused ("Scope 'asset:read' has not been granted").
+3. **Pictures:** the Studio tool `upload_image` takes a list of `http://127.0.0.1:<port>/name.png` addresses, so a small local server (`python3 -m http.server`) is enough, no folder release needed.
+4. **Shapes and sound:** `open_cloud_invoke` (Assets API) needs the folder released in Studio (Assistant Settings, MCP Permissions, Local file access). Take the release away afterwards and **look into that window**: `get_permissions` shows an empty `upload_directories` even while a folder is released.
+5. **Roblox turns every mesh of a GLB by 180 degrees around the upright axis** (x and z change their sign). `tools/shapes_glb.py` turns the data the other way before, so everything arrives right. Size, vertex colours and faces stay exact. A changed file replaces the same model (PATCH), but the mesh ids inside change: read them again.
+6. Write the numbers into `{ "band_fire": 123, "stone_c": 456, "palm": 789, "MoveKit": 1011 }` (names without ending, for shapes the **mesh** id), then `python3 tools/put_ids.py ids.json`. It writes every number to its place and builds `out/` again.
+7. `tools/check.sh`, then open `out/MoveKit_TestWorld.rbxlx`, Play, try the moves. "No asset content representation found" in the output is only a note from Roblox.
 **Look first, upload later:** `StudioService:PromptImportFilesAsync` + `File:GetTemporaryId()` give working ids until Studio is closed. Never commit those (`rbxtemp://`).
-
-**New since that yes, so still without one:** the shapes `moon`, `d_brow`, `d_smile`, `d_grin` (they are now also inside `out/shapes.glb`, 87 meshes) and six pictures of the sky in `../vfx-kit/textures/` for StarTideAura: `galaxy_arms`, `star_river`, `tide_foam`, `tide_pool`, `comet`, `star_panel` (numbers go into `vfx-kit/src/VfxKit/Textures.luau`). Ask first.
-
-1. Pull both repos. `python3 tools/put_ids.py` lists what is still missing. Look first whether a picture is already in the inventory.
-2. If the audio quota or the limit for uploads is reached: do the rest and note what is left. Never pay.
-3. Write the numbers into a file `{ "band_fire": 123, "stone_c": 456, "palm": 789, "MoveKit": 1011 }` (picture, surface and mesh names without ending; for shapes the **mesh** id, not the model id), then `python3 tools/put_ids.py ids.json`. It writes every number to its place and builds `out/` again. Can be done in several parts.
-4. Open `out/MoveKit_TestWorld.rbxlx`, Play, try ten moves. Look at: red lines in Output, brightness of the shapes (they carry vertex colours, an import may lose them: then empty `Shapes.IDS` again and say so), surfaces of stone, gold and scales, whether the sounds come at the right moment, big things in front of the camera.
-5. Commit and push. Write the result into `skills/mein-assistent/uebergabe.md`.
