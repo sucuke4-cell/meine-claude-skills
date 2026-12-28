@@ -101,6 +101,9 @@ local LABELS = {
 	StarEye = "9  The Star That Looked Back (51 s film)",
 	StormAura = "Storm Aura (loop)",
 	StarTideAura = "Star Tide (loop)",
+	FireBreath = "Fire Breath",
+	FrostBreath = "Frost Breath",
+	StormBreath = "Storm Breath",
 }
 local auraButtons: { [string]: TextButton } = {}
 

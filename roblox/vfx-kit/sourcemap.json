@@ -28,6 +28,13 @@
        ]
       },
       {
+       "name": "Breath",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/VfxKit/Breath.luau"
+       ]
+      },
+      {
        "name": "Build",
        "className": "ModuleScript",
        "filePaths": [
@@ -139,6 +146,20 @@
        ]
       },
       {
+       "name": "FireBreath",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/Effects/FireBreath.luau"
+       ]
+      },
+      {
+       "name": "FrostBreath",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/Effects/FrostBreath.luau"
+       ]
+      },
+      {
        "name": "FrostSpecial",
        "className": "ModuleScript",
        "filePaths": [
@@ -192,6 +213,13 @@
        "className": "ModuleScript",
        "filePaths": [
         "src/Effects/StormAura.luau"
+       ]
+      },
+      {
+       "name": "StormBreath",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/Effects/StormBreath.luau"
        ]
       },
       {

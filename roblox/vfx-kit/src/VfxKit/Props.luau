@@ -38,8 +38,8 @@ end
 -- The picture of an imported mesh, wherever the importer put it.
 local function picture(p: BasePart): string
 	local s = p:FindFirstChildOfClass("SurfaceAppearance")
-	if s and s.ColorMap ~= "" then
-		return s.ColorMap
+	if s and (s :: any).ColorMap ~= "" then
+		return (s :: any).ColorMap
 	end
 	return if p:IsA("MeshPart") then p.TextureID else ""
 end

@@ -3,8 +3,8 @@
 The model works with preview/play.mjs, vfx_score.py, vfx_to_luau.py and verify_luau.py. --tex copies our textures there for the preview.
 Recipe: {"name":"VioletStorm","color":"#8a4dff","dark":"#12002e","seed":1,"blocks":[{"block":"ground","size":16}, {"block":"limbs"}, ...]}
 Every block takes: color, power (brightness x), size (studs), amount (rate x), speed. Raw layer: {"block":"layer","at":[x,y,z],"tex":"shard", <any ParticleEmitter property>}.
-Blocks: ground limbs glow sparks embers smoke curtain flare storm suction portal lightning slashes burst (element: ice, fire) blow (a whole hit as big as a house, earth and stones) combo pose (style: float, power, cast)"""
-import json, sys, re, os, math, random, shutil
+Blocks: rim (aura that hugs the body: "style" fire, shadow, storm, star, frost, holy, "level" rare epic legendary mythic secret; "phone": true at the top = lighter) ground limbs glow sparks embers smoke curtain flare storm suction portal lightning slashes burst (element: ice, fire) blow (a whole hit as big as a house, earth and stones) combo pose (style: float, power, cast)"""
+import json, sys, re, os, math, random, shutil, colorsys
 HERE = os.path.dirname(os.path.abspath(__file__)); KIT = os.path.dirname(HERE)
 KNOWN = re.findall(r'^\t(\w+) = "(?:rbxassetid://(\d+))?"', open(KIT + '/src/VfxKit/Textures.luau').read(), re.M); IDS = {n: 'rbxassetid://' + i if i else f'vfxkit://{k}' for k, (n, i) in enumerate(KNOWN)}   # vfxkit:// = drawn, not uploaded yet: preview only
 R = json.load(open(sys.argv[1])); rnd = random.Random(R.get('seed', 1)); I = {}; ONE = [1, 0, 0, 0, 1, 0, 0, 0, 1]
@@ -24,11 +24,14 @@ z = [0.]
 def ease(c):   # two-point growth of a burst -> fast out, soft stop in 7 points (measured in 110 strong effects: they use 6-12 points, not 2)
     if len(c) != 2 or c[1][1] <= c[0][1]: return c
     return [[t, round(c[0][1] + (c[1][1] - c[0][1]) * (1 - 2 ** (-9 * t)) / (1 - 2 ** -9), 4)] for t in (0, .07, .15, .27, .45, .7, 1)]
+CALM = R.get('calm', True); THIN = ('spark_streak', 'glint_star4', 'flip_bolt_4x4', 'flip_arcs_4x4', 'web_electric', 'lightning_strip', 'dust_ring', 'star_field', 'ring_thin')
 def layer(at, name, tex, color, life=(1, 1), rate=5, size=2., tr=IN, power=5., **p):
     z[0] += .001; c = color if isinstance(color, list) else [color, color]; burst = p.pop('burst', None)
     size = FLAT(size) if isinstance(size, (int, float)) else size; size = ease(size) if burst else size; tex = tex if tex in IDS else sys.exit(f'unknown texture {tex}; we have: {", ".join(IDS)}')
     d = dict(Texture=IDS[tex], Color=[[k / (len(c) - 1), *rgb(h)] for k, h in enumerate(c)], Lifetime=list(life), Rate=rate, Size=[[*k, 0][:3] for k in size], Transparency=[[*k, 0][:3] for k in tr], Brightness=power, LightEmission=1, LightInfluence=0, ZOffset=z[0], Speed=[.001, .001], SpreadAngle=[0, 0], Orientation=0, EmissionDirection=1, LockedToPart=True, Rotation=[0, 360], RotSpeed=[0, 0], Acceleration=[0, 0, 0], Drag=0, TimeScale=1, Squash=[[0, 0, 0], [1, 0, 0]], FlipbookLayout=2 if 'flip' in tex else 0, FlipbookMode=1 if 'flip' in tex else 0, FlipbookBlendFrames='flip' in tex and 'bolt' not in tex, FlipbookFramerate=[1, 1], Enabled=not burst, AttributesSerialize=dict(EmitCount=burst[0], EmitDelay=burst[1]) if burst else {})
-    d.update({k: ([list(x) if isinstance(x, (list, tuple)) else x for x in v] if isinstance(v, (list, tuple)) else v) for k, v in p.items()}); return add('ParticleEmitter', name, at, **d)
+    d.update({k: ([list(x) if isinstance(x, (list, tuple)) else x for x in v] if isinstance(v, (list, tuple)) else v) for k, v in p.items()})
+    if CALM and not burst and d['LightEmission'] == 1 and max(k[1] for k in d['Size']) > 1.4 and tex not in THIN: d['LightEmission'] = .35; d['Brightness'] = min(d['Brightness'], 1.25)   # big glowing layers pile up to pure white in Studio (measured 2026-12-28): let them cover instead of add, then the colour stays
+    return add('ParticleEmitter', name, at, **d)
 def ground(b, c, dk, s, pw, am, sp):
     a = spot(*b.get('at', [0, .12, 0])); f = dict(Orientation=3); w = '#ffffff'
     layer(a, 'ink', 'nebula', dk, (1.6, 2), 3 * am, GROW(s * 1.15), SOFT(.85), 1, LightEmission=0, RotSpeed=[-30, 30], **f)
@@ -48,6 +51,36 @@ def limbs(b, c, dk, s, pw, am, sp):
         layer(i, 'tint', 'glow_soft', dk, (1, 1), 4, 3 * s * q, SOFT(.55), 1, LightEmission=0, ZOffset=.7)
         layer(i, 'rise', 'spark_streak', mix(c, '#ffffff', .35), (.35, .7), 2.2 * am, [[0, .5 * s], [.3, 1.5 * s], [1, .2 * s]], SOFT(.9), 5 * pw, LockedToPart=False, Orientation=2, Rotation=[0, 0], Speed=[5 * sp, 12 * sp], SpreadAngle=[12, 12], Drag=2.5, Squash=[[0, 1], [1, 2.4]], ZOffset=.95)
         layer(i, 'shell', 'glow_soft', c, (.8, 1), 3, 2.6 * s * q, SOFT(.35), 1.6 * pw, ZOffset=-1)
+LEVEL = dict(rare=1, epic=2, legendary=3, mythic=4, secret=5); QUIET = {1: (.42, .84), 2: (.6, .9), 3: (.8, .95), 4: (1, 1), 5: (1.1, 1.06)}   # rarity: (particles, size). A high level gets MORE LAYERS, not only more of the same
+def shift(h, d, sat=1, val=1):   # same colour, other hue: fire goes yellow in the core and red at the edge, never just lighter and darker
+    hh, l, s = colorsys.rgb_to_hls(*rgb(h)); return '#' + ''.join('%02x' % round(255 * min(1, max(0, x))) for x in colorsys.hls_to_rgb((hh + d) % 1, min(1, l * val), min(1, s * sat)))
+def rim(b, c, dk, s, pw, am, sp):   # aura that hugs the body: many small pieces BEHIND every limb, so the figure stays free. "style": fire, shadow, storm, star, frost, holy; "level": rare .. secret
+    st = b.get('style', 'fire'); n = LEVEL[b.get('level', R.get('level', 'mythic'))]; q, big = QUIET[n]; s *= big; w = '#ffffff'; sty = dict(fire=(.052, -.04), shadow=(.03, -.03), storm=(.03, -.035), star=(-.06, .05), frost=(-.05, .04), holy=(.015, -.03)); up, dn = sty.get(st) or sys.exit('rim: style is one of ' + ', '.join(sty))
+    hot = b.get('hot', mix(shift(c, up), w, .22)); deep = b.get('deep', shift(c, dn, 1.1, .72)); f = dict(LockedToPart=True, Rotation=[0, 360]); HARD = [[0, .15], [.12, 0], [.75, .1], [1, 1]]; ph = .55 if R.get('phone') else 1; wide = 1.16 if R.get('phone') else 1
+    for name, i in LIMB.items():
+        x, y, zz = I[i]['props']['size'] if name != 'Head' else (1.25, 1.25, 1.25); a = 2 * (x * y + y * zz + x * zz) / 10 * q * am * ph * .74; s1 = s * wide * 1.12   # as many pieces as the limb has skin
+        body = lambda nm, tex, col, rate, life, size, em, br, z1, rise, **k: layer(i, nm, tex, col, life, rate * a, [[0, size[0] * s1], [.35, size[1] * s1], [1, size[2] * s1]], k.pop('tr', HARD), br * pw, LightEmission=em, ZOffset=z1, Speed=[.4 * sp, 1.1 * sp], Acceleration=[0, rise * sp, 0], RotSpeed=[-35, 35], **{**f, **k})
+        if st == 'fire':
+            body('fire edge', 'flip_puff_4x4', [c, deep], 24, (.6, .95), (1.05, 1.3, 1.0), .15, 1.1, -2.3, 2.6); body('fire', 'flip_puff_4x4', [hot, hot, c], 26, (.5, .8), (.74, .9, .6), .35, 1.25, -1.9, 2)
+        elif st == 'shadow':
+            body('dark', 'flip_puff_4x4', [dk, dk], 24, (.7, 1.1), (1.15, 1.45, 1.15), 0, 1, -2.4, 2); body('burning edge', 'flip_puff_4x4', [hot, c, deep], 26, (.45, .75), (.72, .86, .55), .5, 1.35, -1.8, 2)
+        elif st == 'storm':
+            body('charge', 'flip_puff_4x4', [deep, dk], 15, (.5, .8), (.9, 1.15, 1), .25, .8, -2.2, .8, tr=[[0, .5], [.7, .65], [1, 1]]); body('arcs', 'flip_arcs_4x4', [c, deep], 15, (.22, .4), (1.75, 1.85, 1.85), .85, 2.1, -1.2, 0, tr=[[0, 0], [1, 0]]); body('hot arcs', 'flip_arcs_4x4', [mix(hot, w, .4), hot], 2.2, (.12, .22), (1, 1, 1), 1, 3, .4, 0, tr=[[0, 0], [1, 0]])
+        elif st == 'star':
+            body('night', 'flip_puff_4x4', [dk, dk], 15, (.8, 1.2), (1.15, 1.4, 1.15), 0, 1, -2.5, .5); body('cloud', 'flip_stardust_4x4', [deep, c, deep], 19, (.9, 1.4), (1.4, 1.7, 1.8), .4, 1.45, -2, .3, tr=IN); body('stars', 'flip_stardust_4x4', [mix(hot, w, .5), hot], 7, (.9, 1.5), (1.3, 1.5, 1.6), .9, 1.8, -1.4, .2, tr=IN)
+        elif st == 'frost':
+            body('ice cloud', 'flip_puff_4x4', [deep, shift(deep, .02, 1, .8)], 13, (.8, 1.2), (1, 1.32, 1.15), 0, 1, -2.5, -.5, tr=[[0, .4], [.5, .1], [1, 1]]); body('cold', 'flip_mist_4x4', [c, mix(c, deep, .5)], 20, (.8, 1.2), (1.2, 1.6, 1.8), .15, 1.3, -2.2, -.9, tr=SOFT(1)); body('breath', 'flip_mist_4x4', [mix(hot, w, .4), c], 18, (.6, .9), (.85, 1.15, 1.25), .4, 1.6, -1.8, -1.2, tr=SOFT(.95))
+        else:   # holy: a thin line of light around the body, no fire
+            body('halo', 'glow_soft', [c, deep], 13, (.7, 1), (1.35, 1.45, 1.35), .45, 1.05, -2.3, 0, tr=SOFT(.62)); body('line', 'glow_soft', [hot, c], 30, (.5, .7), (.62, .68, .6), .6, 1.35, -1.6, 0, tr=SOFT(.85))
+        if n >= 4 and st in ('fire', 'shadow') and name in ('Torso', 'Head', 'Left Arm', 'Right Arm'): body('tall flame', 'flip_puff_4x4', [c, c, deep], 15, (.6, .95), (.7, .72, .2), .3, 1.15, -2.5, 4.6)   # copies the BRIGHT flame, a tall dark one is a black blob
+        if n >= 2 and st != 'storm': layer(i, 'motes', 'glow_soft', [mix(hot, w, .5), c], (.8, 1.5), 1.6 * a, [[0, 0], [.2, .085 * s1], [1, 0]], [[0, 0], [1, 0]], 3.4 * pw, ZOffset=.2, LockedToPart=False, Speed=[.4, 1.4], SpreadAngle=[70, 70], Acceleration=[0, (-1.2 if st == 'frost' else 2) * sp, 0], Drag=.8)
+    z1 = part('RimZone', ROOT, [0, 2.6, 0], [4.4, 5, 2.6], 1); k = q * am * ph; g = dict(LockedToPart=True, Rotation=[0, 0])
+    if n >= 3:   # one accent that fits the element
+        if st in ('fire', 'shadow'): layer(z1, 'embers', 'spark_streak', [mix(hot, w, .4), c], (.4, .8), 9 * k, [[0, .1], [.2, .3], [1, 0]], [[0, 0], [1, 0]], 3.2 * pw, Orientation=2, Rotation=[-90, -90], LockedToPart=False, Speed=[2.5 * sp, 6 * sp], SpreadAngle=[24, 24], Drag=1.2, Squash=[[0, .5], [1, .9]], ZOffset=-.5)
+        elif st == 'frost': layer(z1, 'ice', 'shard', [mix(c, w, .7), c], (1, 1.8), 7 * k, [[0, 0], [.2, .17], [1, .08]], [[0, 0], [.8, .1], [1, 1]], 1.7 * pw, LightEmission=.4, Rotation=[0, 360], RotSpeed=[-140, 140], LockedToPart=False, Speed=[.2, .8], Acceleration=[0, -2.2, 0], ZOffset=-.4)
+        else: layer(z1, 'glints', 'glint_star4', [mix(hot, w, .6), hot], (.35, .7), (6 if st != 'storm' else 3) * k, [[0, 0], [.4, .42 * s], [1, 0]], [[0, 0], [1, 0]], 3 * pw, ZOffset=.6, Speed=[.1, .5], **g)
+    if n >= 5:   # top level: light on the floor and slow rays behind the back
+        layer(spot(0, .1, 0), 'floor light', 'glow_soft', c, (1.4, 1.4), 2.5, 3.6 * s, SOFT(.42), .9 * pw, Orientation=3, LightEmission=.5); layer(spot(0, 3.2, .8), 'back rays', 'rays_burst', [c, deep], (2.4, 2.4), 1.2, 3.9 * s, SOFT(.4), 1.1 * pw, LightEmission=.6, RotSpeed=[-14, 14], ZOffset=-3)
 def glow(b, c, dk, s, pw, am, sp):
     a = spot(*b.get('at', [0, 3, 0])); layer(a, 'big glow', 'glow_soft', c, (2, 2), 2, s * 1.4, SOFT(.22), 1.3 * pw, ZOffset=-2); layer(a, 'inner glow', 'glow_soft', mix(c, '#ffffff', .2), (1.4, 1.4), 3, s * .7, SOFT(.25), 2 * pw, ZOffset=-1.6); layer(a, 'rays', 'rays_burst', c, (1.8, 1.8), 1.5, s * 1.3, SOFT(.4), 1.6 * pw, RotSpeed=[-25, 25], ZOffset=-1.8); layer(a, 'wisps', 'flip_wisp_ring_4x4', c, (1.2, 1.6), 1.5 * am, s * .95, SOFT(.6), 2.4 * pw, RotSpeed=[-60, 60], ZOffset=-1.7)
 def sparks(b, c, dk, s, pw, am, sp):
@@ -207,7 +240,7 @@ def combo(b, c, dk, s, pw, am, sp):   # three sword cuts, each bigger: call fx:E
         layer(a, f'sparks{k}', 'spark_streak', mix(c, w, .5), (.25, .6), 5, [[0, 1.1], [1, .1]], [[0, 0], [1, 0]], 14 * pw, Orientation=2, Rotation=[0, 0], EmissionDirection=5, Speed=[18 * sp, 45 * sp], SpreadAngle=[70, 70], Drag=5, Squash=FLAT(1.2), burst=(max(1, round((9 + 6 * k) * am)), t + .04), **f); layer(a, f'dots{k}', 'glow_soft', mix(c, w, .6), (.5, 1), 5, [[0, .28], [1, 0]], [[0, 0], [1, 0]], 26 * pw, EmissionDirection=5, Speed=[6 * sp, 20 * sp], SpreadAngle=[80, 80], Drag=3, burst=(max(1, round((7 + 5 * k) * am)), t + .04), **f)
     layer(a, 'last star', 'star_impact', mix(c, w, .5), (.14, .14), 5, [[0, s * .3], [1, s * .55]], [[0, 0], [1, .6]], 1.6 * pw, LightEmission=.5, Rotation=[20, 20], ZOffset=1.3, burst=(1, t + .03)); layer(a, 'last crackle', 'flip_bolt_4x4', mix(c, w, .4), (.2, .4), 5, s * .6, [[0, 0], [1, .6]], 3 * pw, ZOffset=1.2, burst=(2, t + .08)); layer(a, 'last debris', 'shard', [c, dk], (.5, 1), 5, [[0, .5], [1, 0]], [[0, 0], [1, 0]], 2.5 * pw, EmissionDirection=5, Speed=[14 * sp, 30 * sp], SpreadAngle=[70, 70], Acceleration=[0, -40, 0], RotSpeed=[-400, 400], burst=(max(1, round(12 * am)), t + .04), **f)
     e = spot(P[0], .12, P[2]); layer(e, 'last wave', 'swirl_ring', c, (.45, .45), 5, [[0, s * .3], [.2, s], [1, s * 1.5]], [[0, 0], [1, 1]], 1.8 * pw, Orientation=3, burst=(1, t + .06)); layer(e, 'last dust', 'flip_smoke_4x4', dk, (.7, 1.2), 5, [[0, s * .12], [1, s * .4]], SOFT(.7), 1, LightEmission=0, Speed=[8, 16], SpreadAngle=[90, 90], Drag=4, burst=(8, t + .06), **f)
-SIZE = dict(ground=16, limbs=1, glow=9, sparks=9, embers=10, smoke=9, curtain=16, flare=9, storm=16, suction=6, portal=10, lightning=8, slashes=10, burst=9, blow=26, combo=8, pose=1)
+SIZE = dict(ground=16, limbs=1, rim=1, glow=9, sparks=9, embers=10, smoke=9, curtain=16, flare=9, storm=16, suction=6, portal=10, lightning=8, slashes=10, burst=9, blow=26, combo=8, pose=1)
 for b in R['blocks']:
     k = b['block']; c = b.get('color', R.get('color', '#4aa8ff')); dk = b.get('dark', R.get('dark', mix(c, '#000000', .85)))
     if k == 'layer': e = {x: v for x, v in b.items() if x not in ('block', 'at', 'tex', 'color', 'name')}; layer(spot(*b.get('at', [0, 3, 0])), b.get('name', 'layer'), b['tex'], c, **{dict(Lifetime='life', Rate='rate', Size='size', Transparency='tr', Brightness='power').get(x, x): v for x, v in e.items()}); continue

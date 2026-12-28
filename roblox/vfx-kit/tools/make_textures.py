@@ -1,6 +1,6 @@
 """Make VfxKit's own VFX textures (white/greyscale on transparent; colour comes from code).
 
-    python3 tools/make_textures.py [--set2]   -> textures/*.png + textures/_sheet.png (contact sheet)
+    python3 tools/make_textures.py [--set2 | --set3 | --set4]   -> textures/*.png + textures/_sheet.png (contact sheet)
 Upload the PNGs in Studio (Asset Manager / Bulk Import) and paste the ids into src/VfxKit/Textures.luau.
 Rules: soft edges (no hard cut-outs), alpha carries the shape, RGB stays white so Color tints it,
 power-of-two sizes, flipbooks 1024 x 1024 with spacing between frames.
@@ -454,6 +454,62 @@ def star_panel(n=512):      # one of eight cloths of an umbrella made of night s
 SET3 = (galaxy_arms, star_river, tide_foam, tide_pool, comet, star_panel)
 
 
+# --- fourth set (2026-12-28): pictures for auras that hug the body. They are made for a CROWD: 20 on top of each other must look like one mass, never like stickers ---
+def flip_puff_4x4():      # a shapeless lick of fire: swells fast, tears into rags from below, gone at the end
+    f, g = tile(256, 3, 201, 5), tile(256, 5, 202, 4)
+    def fr(x, y, t):
+        y = y + .16 * t; q = sample(g, x * .45 + .1, y * .45 + t * .55); k = sample(f, x * .42 + (q - .5) * .35, y * .38 + t * .75); grow = .30 + .5 * smooth(0, .3, t) - .12 * t; r = np.hypot(x * (1.05 + .25 * smooth(.2, -.6, y)), y * .92)
+        ins = grow - r + (k - .5) * 1.1 + (q - .5) * .55 + (sample(g, x * .9 + .3, y * .8 + t * 1.1) - .5) * .28 - .55 * smooth(.45, 1, t) * (1.25 - k) - .25 * smooth(.35, 1, t) * smooth(-.4, .6, y); ins = np.minimum(ins, .9 - np.maximum(abs(x), abs(y)))
+        return np.maximum(smooth(0, .07, ins), .3 * smooth(-.16, .03, ins)) * smooth(0, .06, t + .02) * (1 - smooth(.9, 1, t)), .52 + .48 * smooth(.0, .26, ins + (sample(g, x * .7 + .5, y * .6 + t * .9) - .5) * .75)
+    frames("flip_puff_4x4", fr)
+
+
+def flip_arcs_4x4():      # a small nest of lightning: every picture has a NEW path, thin and hot, ends run out before the border
+    def fr(x, y, t):
+        k = round(t * 15); rng = np.random.default_rng(700 + k); c = x.shape[0]; S = 4; im = Image.new("L", (c * S, c * S)); d = ImageDraw.Draw(im); fat = (1.25, 1, 1, .8)[k % 4] * (.6 if k > 12 else 1)
+        def bolt(p, a, L, w, depth):      # big bends first, small teeth on top: teeth alone look like fur
+            n = max(3, int(L / .1)); bend = rng.normal(0, .5); pts = [p]
+            for i in range(n):
+                if rng.random() < .3: bend = rng.normal(0, .75)
+                b = a + bend + rng.normal(0, .42); q = (p[0] + math.cos(b) * L / n, p[1] + math.sin(b) * L / n)
+                if max(abs(q[0]), abs(q[1])) > .84: break
+                p = q; pts.append(p)
+                if depth and rng.random() < .24: bolt(p, b + rng.choice((-1, 1)) * rng.uniform(.5, 1.1), L * rng.uniform(.3, .5), w * .6, depth - 1)
+            for i in range(len(pts) - 1): d.line([tuple((v * .92 + 1) * c * S / 2 for v in q) for q in pts[i:i + 2]], fill=255, width=max(1, round(w * S * fat * (1 - .75 * i / len(pts)))))
+        a0 = rng.uniform(0, 6.28)
+        for j in range(3): a = a0 + j * 2.09 + rng.normal(0, .35); bolt((math.cos(a) * .06, math.sin(a) * .06), a, rng.uniform(.75, 1.15), 3.6, 2)
+        im = im.resize((c, c), Image.LANCZOS); core = np.asarray(im) / 255.; soft = np.asarray(im.filter(ImageFilter.GaussianBlur(5))) / 255.; return (core * 1.15 + .9 * soft) * (1 if k < 13 else (.75, .45, 0)[k - 13])
+    frames("flip_arcs_4x4", fr)
+
+
+def flip_stardust_4x4():      # a thin cloud full of stars that twinkle one after the other (endless loop)
+    f, g = tile(256, 3, 221, 5), tile(256, 4, 222, 4); rng = np.random.default_rng(223); st = [(*(rng.normal(0, .36, 2)), rng.uniform(.010, .021), rng.uniform(0, 1), rng.random() ** 2) for _ in range(46)]
+    def fr(x, y, t):
+        t = t * 15 / 16; u = .10 * math.cos(6.2832 * t), .10 * math.sin(6.2832 * t); k = sample(f, x * .36 + u[0] + .2 * sample(g, x * .3 - u[1], y * .3), y * .36 + u[1]); r = np.hypot(x, y); al = .42 * smooth(.42, .78, k + .16 * (1 - r)) * smooth(.92, .15, r)
+        for sx, sy, w, ph, big in st:
+            if max(abs(sx), abs(sy)) > .8: continue
+            on = max(0, math.cos(6.2832 * (t - ph))) ** 3; dx, dy = x - sx, y - sy; al = al + on * (np.exp(-(dx * dx + dy * dy) / (w * w)) * 1.3 + (big > .55) * .9 * (np.exp(-abs(dx) / .05 - abs(dy) / .007) + np.exp(-abs(dy) / .05 - abs(dx) / .007)))
+        return al, .8 + .2 * smooth(.2, .6, al)
+    frames("flip_stardust_4x4", fr)
+
+
+def flip_mist_4x4():      # cold breath: soft veils that sink and thin out, with a few sharp ice needles inside
+    f, g = tile(256, 3, 241, 5), tile(256, 6, 242, 3); rng = np.random.default_rng(243); nd = [(*(rng.normal(0, .3, 2)), rng.uniform(0, 3.14), rng.uniform(.06, .13), rng.uniform(.15, .7)) for _ in range(9)]
+    def fr(x, y, t):
+        q = sample(g, x * .3, y * .3 - t * .2); k = sample(f, x * .34 + (q - .5) * .4, y * .3 - t * .35); r = np.hypot(x, y * 1.05) / (.45 + .42 * t ** .6); al = .75 * smooth(1.02, .15, r + (k - .5) * 1.1) * smooth(.3 + .3 * t, .62 + .3 * t, k + .22) * smooth(0, .12, t + .02) * (1 - t ** 2)
+        for sx, sy, a, L, at in nd:
+            on = max(0, 1 - abs(t - at) / .22); dy = y - sy - .12 * (t - at); dx = x - sx; al = np.maximum(al, on * smooth(1, .55, abs(dx * math.cos(a) + dy * math.sin(a)) / L + abs(-dx * math.sin(a) + dy * math.cos(a)) / .016))
+        return al, .8 + .2 * smooth(.3, .8, al)
+    frames("flip_mist_4x4", fr)
+
+
+def soft_band(w=256, h=128):      # light around a beam: the same everywhere along X, soft towards both edges, so short pieces join without a step
+    y = np.linspace(-1, 1, h)[:, None] * np.ones((1, w)); save("soft_band", (.75 * np.exp(-(y / .34) ** 2) + .45 * np.exp(-(y / .10) ** 2)) * smooth(1, .7, abs(y)))
+
+
+SET4 = (soft_band, flip_puff_4x4, flip_arcs_4x4, flip_stardust_4x4, flip_mist_4x4)
+
+
 def contact_sheet():
     names = sorted(f for f in os.listdir(OUT) if f.endswith(".png") and not f.startswith("_"))
     cell = 220
@@ -473,8 +529,8 @@ def contact_sheet():
 
 
 if __name__ == "__main__":
-    for fn in SET3 if "--set3" in sys.argv else SET2 if "--set2" in sys.argv else (glow_soft, glint_star4, spark_streak, ring_thin, ring_runes, slash_crescent, smoke_puff,
-               lightning_strip, energy_noise, star_field, shard, flip_explosion_4x4, emoji_sparkle, *SET2, *SET3):
+    for fn in SET4 if "--set4" in sys.argv else SET3 if "--set3" in sys.argv else SET2 if "--set2" in sys.argv else (glow_soft, glint_star4, spark_streak, ring_thin, ring_runes, slash_crescent, smoke_puff,
+               lightning_strip, energy_noise, star_field, shard, flip_explosion_4x4, emoji_sparkle, *SET2, *SET3, *SET4):
         fn()
     contact_sheet()
     print("textures:", sorted(os.listdir(OUT)))

@@ -5,6 +5,8 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-28 – Fremde VFX-Pakete werden zu eigenen gemacht** · „vermisch doch einfach den skill mit unsere vfx skill … die fremde bilder sind egal weil wir benutzen die dan zum lernen … wir ändern das so viel ab das es klappen wird auch auf handys und auch wen manche zu grell sind, machen wir die viel besser“ · Nutzer · Regel: fremde Bilder nur zum Lernen, eigener Code und eigene Bilder; jede Aura hat eine Handy-Fassung und wird in der Studio-Ansicht auf „zu grell“ geprüft · (offen: Bilder hochladen, Studio)
+
 **2026-12-28 – Aura-Verwandlung als Cutscene, Bewegungen wie ein Superschurke** · „eine cutszene und richtig krass … die transformationsbewegungen ändern … viel ernster … wie so ein supervillain, Feuer, Blitze, Ausbruch, Aufflammen“ · Nutzer · Regel: Verwandlungen ernst, langsam, kalter Blick, keine niedlichen Gesichter; Effekte groß · Danach: „Ja, privat hochladen“ (fünf Bilder und `AuraKit.ogg`, privat, kostenlos). Kein Ja für: Einbau in ein Spiel, Veröffentlichen, Robux · (offen: Upload durch die Laptop-Sitzung)
 
 **2026-12-28 – Galaxie gehört in die Aura hinein, nicht als Scheibe über den Spieler** · „nicht über dem spieler … sondern das es sich so zusammen vermischen tut mit der aura weil es sieht komisch aus“ · Nutzer · Regel: ein Thema (Galaxie, Eis, Blätter) kommt in das Material vom Effekt, nie als eigenes Bild daneben · (offen: neuer Film geschickt, OK steht aus)

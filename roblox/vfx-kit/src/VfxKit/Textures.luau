@@ -63,6 +63,12 @@ Textures.ids = {
 	tide_pool = "", -- the lake itself, a dark sheet
 	comet = "", -- falling star, head on the right
 	star_panel = "", -- one of eight cloths of the umbrella of stars
+	-- fifth set, drawn 2026-12-28 for auras that hug the body, NOT uploaded yet
+	soft_band = "", -- soft light around a beam (every lightning uses it)
+	flip_puff_4x4 = "", -- shapeless lick of fire, made to overlap
+	flip_arcs_4x4 = "", -- nest of thin lightning, a new path in every picture
+	flip_stardust_4x4 = "", -- cloud with twinkling stars (loop)
+	flip_mist_4x4 = "", -- cold breath with ice needles
 }
 
 local warned: { [string]: boolean } = {}

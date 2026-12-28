@@ -24,6 +24,8 @@ server-validated replication.
 | `tools/ForgeAudit.luau` | read-only scan of a Studio place for VFX Forge leftovers |
 | `src/VfxKit/Char.luau`, `Lightning.luau` | character helpers (root, hand, feet, speed, hit-stop), pooled lightning bolts |
 | `src/Effects/*.luau` | demos: BrainrotAura, CosmicAura, StarTideAura (our galaxy aura), SwordCombo, FrostSpecial, Transformation, StormAura, IceSlam, LastMinute (37 s film), StarPull (9.6 s, from imported 3D models), StarEye (the whole 51 s film "The Star That Looked Back", 24 shots, needs both models), StarPullLite (the same from plain parts: phones, or models missing) |
+| `src/VfxKit/Breath.luau`, `src/Effects/{Fire,Frost,Storm}Breath.luau` | breath attack out of a mouth or hand in three materials (3.4 s). Five new pictures are not uploaded yet (`flip_puff/arcs/stardust/mist_4x4`, `soft_band`): until then fire and frost are mostly empty in a game |
+| `tools/aura_check.py`, `tools/picture_check.py` | measure an aura (burnt white, figure hidden, seen by day, particles alive) and a flipbook picture (cut edge, grey, popping, loop) |
 | `src/VfxKit/Props.luau`, `assets/StarPull.json`, `assets/StarEye.json` | imported 3D models for cutscenes: finds zero point, turn and scale by marker cubes; copies, block figure with faces, pictures inside the GLB |
 | `tools/film/export_glb.mjs` + `star_eye/export_kit.js` (room, boy), `star_eye/export_film.js` (sky, eye, fall, glass, whale, burst, room of light) | turns a film set into one GLB for Roblox (max 20 000 triangles per mesh); `tools/ImportStarPull.luau` puts it in its place in Studio |
 | `tools/preview/film_cutscene.py` | plays the Luau code in the mock and draws it with shadows, metal and bloom (`sheet.jpg 1,4.5` or `film.mp4 0-9.6@30`); not Studio |

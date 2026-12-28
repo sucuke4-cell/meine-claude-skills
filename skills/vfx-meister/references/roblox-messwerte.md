@@ -58,5 +58,9 @@ Facts retold, no code copied. **We have not measured any of this ourselves.** "A
 - "No asset content representation found while do_not_fallback_to_baseline is set to true" in the output is harmless, the picture appears.
 - One sound file with many `PlaybackRegion`s: 25 at the same time played fine (`PlaybackLoudness` 160 to 450).
 
+## Colours: compared with 8 real Studio pictures of auras (2026-12-28)
+- Overlapping particles add up **as written** (screen values), not as light, and are cut hard at white. Three pieces of `#8a4dff` with `LightEmission` 1 are already white-pink. That is what `studio=1` in `play.mjs` shows.
+- `Size` is half the side: confirmed again on these pictures.
+
 ## Do not copy
 Black/white/red full-screen flips every 1/24 s: dangerous for people with epilepsy (the common web rule is at most 3 flashes per second, saturated red is worst). At most one soft flash per hit, and an off switch.

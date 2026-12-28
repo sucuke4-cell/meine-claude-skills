@@ -6,7 +6,8 @@ NOT Roblox: light, bloom and particle details are imitated (Size drawn as half t
 director.js (optional) = the body of  (K, t, hero) => {...}  for camera, floor, light and figure. It may export HAND(t) = [x, y, z] of the right hand
 as a line  //HAND [[t,x,y,z],...]  which the mock then follows.
 FIG=figure.json (environment, from anim_figure.py) = play the packed animation too: the mock hand follows it, holds the prop of Anims.prop, and the
-scene draws the figure. CAM="x, y, z" (environment) overrides the camera, DAY=1 = daylight."""
+scene draws the figure. PICS=1 = show our own pictures that are not uploaded yet (in the game they are empty until then).
+CAM="x, y, z" (environment) overrides the camera, DAY=1 = daylight."""
 import json, math, os, re, subprocess, sys, tempfile
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 name, luau, out = sys.argv[1:4]; quality = int(sys.argv[4]) if len(sys.argv) > 4 else 2; director = open(sys.argv[5], encoding="utf-8").read() if len(sys.argv) > 5 else ""
@@ -16,8 +17,9 @@ fig = json.load(open(os.environ["FIG"])) if os.environ.get("FIG") else None
 if fig: hand = [[f / 60, *p["RightHand"]] for f, p in enumerate(fig["f"])]
 subprocess.run([sys.executable, os.path.join(ROOT, "tools/smoke/build_smoke.py")], check=True, stdout=subprocess.DEVNULL)
 src = open(os.path.join(ROOT, "out/smoke.luau"), encoding="utf-8").read(); head = src[:src.index("local function run(name, kind)")]
-lua = head + "\nlocal HAND = {" + ",".join("{" + ",".join(map(str, h)) + "}" for h in hand) + "}\n" + f'local NAME, Q = "{name}", {quality}\nM.workspace.CurrentCamera.CFrame = M.CFrame.new({cam})\n' + r'''
+lua = head + "\nlocal HAND = {" + ",".join("{" + ",".join(map(str, h)) + "}" for h in hand) + "}\n" + f'local NAME, Q = "{name}", {quality}\nlocal PICS = {"true" if os.environ.get("PICS") else "false"}\nM.workspace.CurrentCamera.CFrame = M.CFrame.new({cam})\n' + r'''
 kit.setQuality(Q)
+if PICS then for name, i in kit.Textures.ids do if i == "" then kit.Textures.ids[name] = "pic://" .. name end end end
 local function n(x) return string.format("%.3f", x) end
 local function plainv(v) if type(v) == "number" then return n(v) elseif type(v) == "boolean" then return tostring(v) elseif type(v) == "string" then return '"' .. v .. '"' end
 	if v.__t == "Color3" then return "[" .. n(v.R) .. "," .. n(v.G) .. "," .. n(v.B) .. "]" elseif v.__t == "Vector3" then return "[" .. n(v.X) .. "," .. n(v.Y) .. "," .. n(v.Z) .. "]" elseif v.__t == "Vector2" then return "[" .. n(v.X) .. "," .. n(v.Y) .. "]" elseif v.__t == "EnumItem" then return '"' .. v.Name .. '"' end
@@ -27,8 +29,8 @@ local function mat(c) local r = c.r return table.concat({ n(c.p.X), n(c.p.Y), n(
 local ids, count = {}, 0
 local function id(o) if not ids[o] then count += 1; ids[o] = count end return ids[o] end
 local function num(v, d) if v == nil then return d end if type(v) == "number" then return v end return d end
-local function wcf(o) local p = o.Parent if o.ClassName == "Attachment" then return wcf(p) * o.CFrame end return o.CFrame end
-local function props(e) local o = {} for _, k in { "Texture", "Color", "Size", "Transparency", "Lifetime", "Speed", "SpreadAngle", "Drag", "Acceleration", "Rotation", "RotSpeed", "ZOffset", "LightEmission", "Orientation", "Squash", "EmissionDirection", "Shape" } do local v = rawget(e, k) if v ~= nil then table.insert(o, '"' .. k .. '":' .. plainv(v)) end end return "{" .. table.concat(o, ",") .. "}" end
+local function wcf(o) local p = o.Parent if o.ClassName == "Attachment" then local at = rawget(o, "Position") return wcf(p) * (if at then M.CFrame.new(at) else o.CFrame) end return o.CFrame end
+local function props(e) local o = {} for _, k in { "Texture", "Color", "Size", "Transparency", "Lifetime", "Speed", "SpreadAngle", "Drag", "Acceleration", "Rotation", "RotSpeed", "ZOffset", "LightEmission", "Brightness", "Orientation", "Squash", "EmissionDirection", "Shape", "FlipbookLayout", "FlipbookMode" } do local v = rawget(e, k) if v ~= nil then table.insert(o, '"' .. k .. '":' .. plainv(v)) end end return "{" .. table.concat(o, ",") .. "}" end
 local character, root = M.character()
 local rh = character:FindFirstChild("RightHand")
 rh.CFrame = M.CFrame.new(0, 0, 0)
@@ -55,7 +57,7 @@ while h.job.alive and t < 12 do
 			local s = o.Size local c = rawget(o, "Color") or M.Color3.new(.64, .64, .65)
 			table.insert(parts, "[" .. id(o) .. ',"' .. (if o.ClassName == "Part" then (rawget(o, "Shape") and o.Shape.Name or "Block") else o.ClassName) .. '",' .. mat(o.CFrame) .. "," .. n(s.X) .. "," .. n(s.Y) .. "," .. n(s.Z) .. "," .. n(c.R) .. "," .. n(c.G) .. "," .. n(c.B) .. "," .. n(num(rawget(o, "Transparency"), 0)) .. "," .. (if o.Material and o.Material.Name == "Neon" then 1 else 0) .. "]")
 		elseif o.ClassName == "Beam" and o.Enabled ~= false and o.Attachment0 then
-			table.insert(beams, "[" .. id(o) .. "," .. plainv(o.Texture or "") .. ",[" .. mat(wcf(o.Attachment0)) .. "],[" .. mat(wcf(o.Attachment1)) .. "]," .. n(num(o.Width0, 1)) .. "," .. plainv(o.Color) .. "," .. plainv(o.Transparency) .. "]")
+			table.insert(beams, "[" .. id(o) .. "," .. plainv(o.Texture or "") .. ",[" .. mat(wcf(o.Attachment0)) .. "],[" .. mat(wcf(o.Attachment1)) .. "]," .. n(num(o.Width0, 1)) .. "," .. plainv(o.Color) .. "," .. plainv(o.Transparency) .. "," .. (if o.FaceCamera == false then 0 else 1) .. "," .. n(num(o.Width1, 1)) .. "," .. n(num(o.LightEmission, 0)) .. "," .. n(num(o.Brightness, 1)) .. "]")
 		elseif o.ClassName == "PointLight" then table.insert(beams, '["light",' .. mat(wcf(o.Parent)) .. "," .. plainv(o.Color) .. "," .. n(num(o.Brightness, 0)) .. "," .. n(num(o.Range, 8)) .. "]")
 		elseif o.ClassName == "ParticleEmitter" then
 			local e = o._emitted or 0
@@ -80,7 +82,7 @@ for l in r.stdout.splitlines():
     else: warn.append(l)
 if r.returncode or not F or warn: print("PROBLEM", r.stderr[-1500:], *warn[:10], sep="\n")
 if not F: sys.exit(1)
-tx = open(os.path.join(ROOT, "src/VfxKit/Textures.luau"), encoding="utf-8").read(); names = {i: k for k, i in re.findall(r'(\w+) = "(rbxassetid://\d+)"', tx)}
+tx = open(os.path.join(ROOT, "src/VfxKit/Textures.luau"), encoding="utf-8").read(); names = {i: k for k, i in re.findall(r'(\w+) = "(rbxassetid://\d+)"', tx)}; names.update({'pic://' + k: k for k in re.findall(r'^\t(\w+) = ""', tx, re.M)})
 pre = (re.search(r"//PRE ([\d.]+)", director) or [0, "0"])[1]; day = "true" if os.environ.get("DAY") else "false"
 body = open(os.path.join(ROOT, "tools/preview/replay_scene.js"), encoding="utf-8").read()
 open(out, "w", encoding="utf-8").write("const FR=[" + ",\n".join(F) + "];\nconst EM=[" + ",\n".join(Em) + "];\nconst TEX=" + json.dumps(names) + ";\nconst PRE=" + pre + ";\nconst DAY=" + day + ";\nconst FIG=" + (json.dumps(fig, separators=(",", ":")) if fig else "null") + ",PROP=[" + ",".join(Pr) + "],CAMV=" + repr(round(math.atan2(*[float(cam.split(",")[i]) for i in (2, 0)]), 4)) + ";\nconst DIRECT=(K,t)=>{" + director + "\n};\n" + body)

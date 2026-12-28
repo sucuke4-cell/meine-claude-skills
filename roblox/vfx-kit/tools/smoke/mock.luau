@@ -139,7 +139,7 @@ M.UDim = { new = plain("UDim") }
 M.UDim2 = { new = plain("UDim2"), fromOffset = plain("UDim2"), fromScale = plain("UDim2") }
 M.Random = { new = function(seed)
 	local s = math.floor((seed or 1) % 2147483647) + 1
-	return { NextNumber = function(self, a, b)
+	return { NextInteger = function(self, a, b) return math.min(b, a + math.floor(self:NextNumber() * (b - a + 1))) end, NextNumber = function(self, a, b)
 		s = (s * 16807) % 2147483647
 		local u = s / 2147483647
 		if a then return a + (b - a) * u end
