@@ -324,6 +324,8 @@ function Easel.dress(m: any, props: any)
 		end
 		m.LightInfluence = if hot < 0.5 then 0.6 else 0
 	end
+	-- Roblox lays the LEFT side of a picture along the flight, our pictures point UP (seen in Studio, 28.12.2026: sparks flew sideways, flames foot first)
+	m.Rotation = NumberRange.new(if props.Orientation == Enum.ParticleOrientation.VelocityParallel then -90 else 0)
 	for k, v in props do
 		if k == "Texture" then
 			m.Texture = Pictures.get(v)

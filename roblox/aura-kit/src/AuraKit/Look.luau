@@ -104,10 +104,10 @@ Look.shots = {
 		f.Speed = NR(l.tall * 0.5 * u, l.tall * 0.9 * u)
 		return f
 	end,
-	-- a long flame that licks outwards when it flares up; its top points where it flies
+	-- a long flame that licks outwards when it flares up; its top points where it flies. Not brighter: three lie on top of each other, that was a white block with a straight edge in Studio (28.12.2026)
 	tongue = function(u, l, day)
-		local f = Look.fire(l.tall * 1.1 * u, 0.62, day, { see = if l.galaxy then 0.3 else 0.08, add = l.add, bright = if l.galaxy then 0.85 else 1.5, pic = flame(l), last = l.galaxy and VEIL, wide = 7, z = -0.4, fps = 40, up = 5, drag = 2.4 })
-		f.Speed, f.Orientation, f.RotSpeed, f.Rotation = NR(l.tall * 0.35 * u, l.tall * 0.8 * u), Enum.ParticleOrientation.VelocityParallel, NR(0), NR(0)
+		local f = Look.fire(l.tall * 1.1 * u, 0.62, day, { see = 0.3, add = l.add, bright = if l.galaxy then 0.85 else 0.95, pic = flame(l), last = l.galaxy and VEIL, wide = 7, z = -0.4, fps = 40, up = 5, drag = 2.4 })
+		f.Speed, f.Orientation, f.RotSpeed, f.Rotation = NR(l.tall * 0.35 * u, l.tall * 0.8 * u), Enum.ParticleOrientation.VelocityParallel, NR(0), NR(-90)
 		return f
 	end,
 	palm = function(u, l, day) return Look.palm(u, day) end,
