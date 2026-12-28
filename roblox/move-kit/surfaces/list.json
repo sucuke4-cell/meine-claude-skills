@@ -1,0 +1,97 @@
+{
+"stone": {
+"base": "Slate",
+"studs": 7,
+"metal": false
+},
+"earth": {
+"base": "Ground",
+"studs": 6,
+"metal": false
+},
+"lava": {
+"base": "Basalt",
+"studs": 7,
+"metal": false
+},
+"ice": {
+"base": "Ice",
+"studs": 8,
+"metal": false
+},
+"iron": {
+"base": "Metal",
+"studs": 6,
+"metal": true
+},
+"gold": {
+"base": "Metal",
+"studs": 6,
+"metal": true
+},
+"wood": {
+"base": "Wood",
+"studs": 5,
+"metal": false
+},
+"planks": {
+"base": "WoodPlanks",
+"studs": 8,
+"metal": false
+},
+"scales": {
+"base": "SmoothPlastic",
+"studs": 4,
+"metal": false
+},
+"hide": {
+"base": "SmoothPlastic",
+"studs": 5,
+"metal": false
+},
+"bone": {
+"base": "SmoothPlastic",
+"studs": 5,
+"metal": false
+},
+"cloth": {
+"base": "Fabric",
+"studs": 1.7,
+"metal": false
+},
+"leather": {
+"base": "Leather",
+"studs": 1.9,
+"metal": false
+},
+"flesh": {
+"base": "Rubber",
+"studs": 5,
+"metal": false
+},
+"cobble": {
+"base": "Cobblestone",
+"studs": 9,
+"metal": false
+},
+"brick": {
+"base": "Brick",
+"studs": 8,
+"metal": false
+},
+"rooftile": {
+"base": "CeramicTiles",
+"studs": 7,
+"metal": false
+},
+"plaster": {
+"base": "Plaster",
+"studs": 9,
+"metal": false
+},
+"leaf": {
+"base": "Grass",
+"studs": 5,
+"metal": false
+}
+}

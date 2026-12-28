@@ -1,6 +1,7 @@
 -- Figures: things that are put together from several shapes and move: a hand with fifteen joints, an arm, a tentacle, a serpent, a guard of stone.
 local Num = require(script.Parent.Num)
 local V3, A, R = Vector3.new, CFrame.Angles, math.rad
+local Acting = require(script.Parent.Acting)
 local Figures = {}
 
 -- cf = wrist (fingers to -Z, back of the hand up). k = length of the palm. curl 0 open .. 1 fist, number or one per finger { thumb, index, middle, ring, little }.
@@ -117,12 +118,13 @@ function Figures.guard(e: any, at: CFrame, k: number, q: any, row: any, o: any?)
 		e:shape(shape or "stoneblock", cf, V3(x, y, z) * k, c, row.mat, tr)
 	end
 	local W = CFrame.new
-	local hip = at * W(0, (2.55 + q.y) * k, 0) * A(R(-q.lean * 0.4), R(q.turn * 0.45), 0)
+	local new = q.full -- a whole-body pose: turns instead of angles, feet with their own places
+	local hip = if new then at * W(q.pos.X * 2.25 * k, (2.55 + q.pos.Y * 2.25) * k, q.pos.Z * 2.25 * k) * q.hip else at * W(0, (2.55 + q.y) * k, 0) * A(R(-q.lean * 0.4), R(q.turn * 0.45), 0)
 	box(hip, 1.5, 0.75, 1.0, dark)
-	local chest = hip * W(0, 0.35 * k, 0) * A(R(-q.lean * 0.6), R(q.turn * 0.55), 0)
+	local chest = hip * W(0, 0.35 * k, 0) * (if new then q.waist else A(R(-q.lean * 0.6), R(q.turn * 0.55), 0))
 	box(chest * W(0, 0.95 * k, 0), 2.35, 1.7, 1.35, col)
 	box(chest * W(0, 0.2 * k, 0), 1.45, 0.6, 1.0, dark)
-	local head = chest * W(0, 1.85 * k, -0.1 * k) * A(R(q.nod + q.lean * 0.6), R(-q.turn * 0.85), 0)
+	local head = chest * W(0, 1.85 * k, -0.1 * k) * (if new then q.neck else A(R(q.nod + q.lean * 0.6), R(-q.turn * 0.85), 0))
 	e:shape("mask", head * W(0, 0.5 * k, 0), 0.98 * k, col:Lerp(row.light, 0.2), row.mat, tr)
 	local eye = o and o.eyes or row.light
 	for _, s in { -1, 1 } do
@@ -137,18 +139,25 @@ function Figures.guard(e: any, at: CFrame, k: number, q: any, row: any, o: any?)
 	local hand = hip
 	for side, s in { r = 1, l = -1 } do
 		local a, l = q[side .. "a"], q[side .. "l"]
-		local sh = chest * W(1.42 * s * k, 1.4 * k, 0) * A(R(a[1]), 0, R(a[2] * s))
+		local sh = chest * W(1.42 * s * k, 1.4 * k, 0) * (if new then a else A(R(a[1]), 0, R(a[2] * s)))
 		box(sh * W(0, 0.05 * k, 0), 1.15, 1.0, 1.2, col:Lerp(row.light, 0.12)) -- shoulder
 		box(sh * W(0, -0.75 * k, 0), 0.66, 1.15, 0.7, dark)
-		local el = sh * W(0, -1.25 * k, 0) * A(R(a[3]), 0, 0)
+		local el = sh * W(0, -1.25 * k, 0) * A(if new then q[side .. "e"] else R(a[3]), 0, 0)
 		box(el * W(0, -0.62 * k, 0), 0.92, 1.35, 0.95, col)
 		box(el * W(0, -1.5 * k, 0), 0.85, 0.75, 0.9, col:Lerp(dark, 0.4)) -- fist
 		if side == "r" then
 			hand = el * W(0, -1.5 * k, 0)
 		end
-		local th = hip * W(0.48 * s * k, -0.25 * k, 0) * A(R(l[1] + q.lean * 0.35), 0, R(l[2] * s))
+		local th, bend = hip * W(0.48 * s * k, -0.25 * k, 0), 0
+		if new then
+			local ankle = at:Inverse() * th -- where the hip joint is, then the way to the ankle, both seen from the hips
+			local turn, b = Acting.leg(Vector3.zero, ankle.Rotation:Inverse() * (V3(0.48 * s, 0.12, 0) + q[side .. "f"] * 2.2 - ankle.Position / k), ankle.Rotation:Inverse() * (A(0, q[side .. "y"], 0) * V3(0, 0, -1)), 1.05, 1.13)
+			th, bend = th * turn, b
+		else
+			th, bend = th * A(R(l[1] + q.lean * 0.35), 0, R(l[2] * s)), R(l[3])
+		end
 		box(th * W(0, -0.5 * k, 0), 0.8, 1.1, 0.85, dark)
-		local kn = th * W(0, -1.05 * k, 0) * A(R(-l[3]), 0, 0)
+		local kn = th * W(0, -1.05 * k, 0) * A(-bend, 0, 0)
 		box(kn * W(0, -0.55 * k, 0), 0.85, 1.2, 0.95, col)
 		box(kn * W(0, -1.15 * k, -0.18 * k), 0.95, 0.42, 1.35, col:Lerp(dark, 0.3))
 	end

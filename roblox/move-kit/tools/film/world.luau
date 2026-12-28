@@ -120,13 +120,15 @@ local function person(name, at, look, o)
 	if not o.r6 or true then
 		for _, s in { -1, 1 } do local p = M.Instance.new("Part"); p.Name = "Eye"; p.Size = v3(.16, .26, .06); p.Color = M.Color3.new(.05, .05, .07); p.Material = M.Enum.Material.SmoothPlastic; p.Transparency = 0; p.CFrame = CF.new(0, 0, 0); p.Parent = m; table.insert(face, { p, CF.new(.26 * s, .08, -.6) }) end
 	end
-	local hum = M.Instance.new("Humanoid"); hum.Health = 1000; hum.MaxHealth = 1000; hum.Parent = m
+	local hum = M.Instance.new("Humanoid"); hum.Health = 1000; hum.MaxHealth = 1000; hum.MoveDirection = v3(0, 0, 0); hum.Parent = m
 	hum.TakeDamage = function(self, n) self.Health = math.max(0, self.Health - n); table.insert(W.said, { t = W.now, who = name, hurt = n }) end
 	m.Parent = ws
 	local P = { Name = name, Character = m, root = root, joints = joints, parts = parts, face = face, vel = nil, hum = hum }
 	function P.solve(self)
 		for _, j in self.joints do rawset(j.Part1, "CFrame", j.Part0.CFrame * j.C0 * j.Transform * j.C1:Inverse()) end
-		for _, f in self.face do f[1].CFrame = self.parts.Head.CFrame * f[2] end
+		local wear = m:FindFirstChild("Clothes")
+		if wear then for _, p in wear:GetChildren() do local w = p:FindFirstChild("Weld") if w then rawset(p, "CFrame", w.Part0.CFrame * w.C0) end end
+		else for _, f in self.face do f[1].CFrame = self.parts.Head.CFrame * f[2] end end
 	end
 	P:solve()
 	return P
@@ -140,7 +142,11 @@ end
 function W.step(dt, camera)
 	W.now += dt
 	for _, P in W.all do
-		for _, j in P.joints do j.Transform = CF.identity end
+		P.root.AssemblyLinearVelocity = P.vel or v3(0, 0, 0)
+		local t, A = W.now + #P.Name * 1.7, CF.Angles -- how everybody stands: breathes, shifts the weight, looks about
+		local b, s = math.sin(t * 1.9), math.sin(t * .55)
+		local pose = { Waist = A(.012 + .022 * b, .05 * s, .02 * s), Neck = A(-.02 * b, .1 * math.sin(t * .8) + .06 * math.sin(t * 1.7), 0), RightShoulder = A(.04 + .03 * b, 0, .07 + .012 * b), LeftShoulder = A(-.02 + .03 * math.sin(t * 1.9 - .3), 0, -.07 - .012 * b), RightElbow = A(.16 + .04 * math.sin(t * 1.9 - .5), 0, 0), LeftElbow = A(.2 + .04 * math.sin(t * 1.9 - .7), 0, 0) }
+		for _, j in P.joints do j.Transform = if j.ClassName == "Motor6D" and pose[j.Name] then pose[j.Name] else CF.identity end
 	end
 	for _, c in table.clone(services.RunService.PreSimulation.list) do c.fn(dt) end
 	for _, P in W.all do

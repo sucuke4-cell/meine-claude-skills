@@ -4,6 +4,7 @@
 local Workspace = game:GetService("Workspace")
 local Shapes = require(script.Parent.Shapes)
 local Pictures = require(script.Parent.Pictures)
+local Skins = require(script.Parent.Skins)
 
 local Easel = {}
 Easel.__index = Easel
@@ -113,9 +114,10 @@ function Easel.part(e: Easel, kind: string, cf: CFrame, size: Vector3, color: Co
 		s.color = color
 		p.Color = color
 	end
-	if s.mat ~= mat then
-		s.mat = mat
-		p.Material = mat
+	if s.mat ~= mat or s.skinned ~= color and mat == Enum.Material.Metal then
+		s.mat, s.skinned = mat, color
+		local under, skin = Skins.pick(kind, mat :: Enum.Material, color)
+		p.Material, p.MaterialVariant = under, skin
 		p.CastShadow = mat ~= Enum.Material.Neon and mat ~= Enum.Material.ForceField
 	end
 	if s.tr ~= see then

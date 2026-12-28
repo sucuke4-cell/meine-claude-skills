@@ -469,7 +469,7 @@ return {
 			if c.step > 1 and walk > 0 and walk < 1 then
 				local a = math.sin(walk * math.pi)
 				q = table.clone(q)
-				q.ll, q.rl, q.y = { 48 * a, 6, 34 * a }, { -40 * a, 6, 26 * a }, q.y - 0.12 * a
+				q.lf, q.rf, q.pos = V3(0, 0.24 * a, -0.42 * a), V3(0, 0.03 * a, 0.36 * a), q.pos - V3(0, 0.07 * a, 0)
 			end
 			local now = Ground.under(c.home + c.dir * c.step * walk)
 			p:skirt("step", c.hit - 0.12, Ground.under(c.home + c.dir * c.step), S * 1.6, g.color:Lerp(row.dust, 0.5), 8)

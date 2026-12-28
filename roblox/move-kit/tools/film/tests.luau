@@ -1,6 +1,21 @@
 -- One small move for every piece, only for the film tool and the checks (never in the game).
 local C = Color3.fromRGB
 return {
+	-- the body alone, one per pose
+	PThrow = { cues = { { piece = "act", pose = "throw" } } },
+	PPush = { cues = { { piece = "act", pose = "push" } } },
+	PHold = { cues = { { piece = "act", pose = "hold" } } },
+	PSlam = { cues = { { piece = "act", pose = "slam" } } },
+	PStomp = { cues = { { piece = "act", pose = "stomp" } } },
+	PRaise = { cues = { { piece = "act", pose = "raise" } } },
+	PPoint = { cues = { { piece = "act", pose = "point" } } },
+	PSweep = { cues = { { piece = "act", pose = "sweep" } } },
+	PPull = { cues = { { piece = "act", pose = "pull" } } },
+	PRoar = { cues = { { piece = "act", pose = "roar" } } },
+	PFloat = { cues = { { piece = "act", pose = "float" } } },
+	PDraw = { cues = { { piece = "act", pose = "draw" } } },
+	PKick = { cues = { { piece = "act", pose = "kick" } } },
+	PRide = { cues = { { piece = "act", pose = "ride" } } },
 	TShot = { stuff = "fire", cues = { { piece = "act", pose = "throw" }, { piece = "shot", when = "act.go" } } },
 	TIce = { stuff = "ice", cues = { { piece = "act", pose = "raise" }, { piece = "shot", when = "act.go", path = "ring", count = 5, size = 1.6, damage = 8 } } },
 	TRain = { stuff = "stone", cues = { { piece = "act", pose = "raise" }, { piece = "shot", when = "act.go", path = "rain", count = 8, size = 3, spread = 12, stuff = "lava" } } },

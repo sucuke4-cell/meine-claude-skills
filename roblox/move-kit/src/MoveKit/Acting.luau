@@ -1,80 +1,115 @@
--- Acting: what the caster's (and a victim's) body does. Poses are lists of keys in degrees, laid over the running animation by turning the joints.
--- Works for R15 and R6 (elbows and knees are left out there). Nothing to upload.
+-- Acting: what the caster's (and a victim's) body does, laid over the running animation by turning the joints. Works for R15 and R6. Nothing to upload.
+-- Whole-body poses (throw push point raise slam kick duck getup = real people, the others set by hand) are baked in Recorded.luau by tools/acting.py;
+-- the feet stay where they stand: the legs are solved for every body size. Loose poses (held, hang, fling) are angles in degrees:
 -- fwd = arm or leg to the front, out = away from the body, bend = elbow or knee, lean = body forward, turn = to the left, y = height of the hips.
 local Num = require(script.Parent.Num)
+local Recorded = require(script.Parent.Recorded)
+local Doll = require(script.Parent.Doll)
 local Acting = {}
+local OPEN = { "open", "open" }
 local R = math.rad
--- One key: { t, lean, turn, nod, y, ra = {fwd, out, bend}, la = ..., rl = {fwd, out, bend}, ll = ... }
-local P: { [string]: any } = {
-	throw = { go = 0.36, stop = 0.95, { 0, 0, 0, 0, 0 }, { 0.2, -10, -38, 4, -0.25, ra = { -52, 34, 70 }, la = { 62, 20, 20 }, rl = { -16, 8, 14 }, ll = { 26, 6, 18 } }, { 0.31, -13, -44, 6, -0.3, ra = { -62, 40, 78 }, la = { 70, 24, 16 }, rl = { -20, 8, 16 }, ll = { 30, 6, 20 } }, { 0.38, 17, 30, -6, -0.4, ra = { 104, 6, 8 }, la = { -34, 26, 40 }, rl = { -30, 6, 20 }, ll = { 34, 4, 40 } }, { 0.52, 22, 38, -8, -0.45, ra = { 72, -14, 14 }, la = { -42, 28, 46 }, rl = { -34, 6, 24 }, ll = { 36, 4, 44 } }, { 0.95, 0, 0, 0, 0 } },
-	push = { go = 0.34, stop = 1.0, { 0, 0, 0, 0, 0 }, { 0.24, -8, 0, 6, -0.35, ra = { 36, 14, 112 }, la = { 36, 14, 112 }, rl = { -24, 8, 20 }, ll = { 22, 6, 30 } }, { 0.36, 18, 0, -8, -0.55, ra = { 92, 4, 4 }, la = { 92, 4, 4 }, rl = { -38, 8, 14 }, ll = { 40, 6, 52 } }, { 0.75, 14, 0, -6, -0.5, ra = { 88, 6, 10 }, la = { 88, 6, 10 }, rl = { -36, 8, 14 }, ll = { 38, 6, 50 } }, { 1.0, 0, 0, 0, 0 } },
-	hold = { go = 0.5, stop = 3.2, { 0, 0, 0, 0, 0 }, { 0.3, 4, -26, 0, -0.5, ra = { -20, 24, 96 }, la = { 30, 18, 86 }, rl = { -26, 10, 26 }, ll = { 28, 8, 38 } }, { 0.5, 16, 0, -4, -0.6, ra = { 90, 4, 2 }, la = { 86, 0, 8 }, rl = { -40, 9, 14 }, ll = { 42, 7, 54 } }, { 2.8, 19, 0, -5, -0.66, ra = { 91, 4, 6 }, la = { 87, 0, 12 }, rl = { -42, 9, 14 }, ll = { 44, 7, 58 } }, { 3.2, 0, 0, 0, 0 } },
-	slam = { go = 0.5, stop = 1.35, { 0, 0, 0, 0, 0 }, { 0.3, -14, 0, 14, 0.15, ra = { 168, 8, 26 }, la = { 168, 8, 26 }, rl = { -10, 6, 8 }, ll = { 12, 6, 12 } }, { 0.42, -17, 0, 16, 0.22, ra = { 176, 8, 32 }, la = { 176, 8, 32 }, rl = { -12, 6, 10 }, ll = { 14, 6, 14 } }, { 0.5, 44, 0, -18, -1.15, ra = { 62, 8, 4 }, la = { 62, 8, 4 }, rl = { 62, 14, 104 }, ll = { 44, 14, 96 } }, { 0.9, 40, 0, -10, -1.1, ra = { 58, 9, 6 }, la = { 58, 9, 6 }, rl = { 60, 14, 102 }, ll = { 42, 14, 94 } }, { 1.35, 0, 0, 0, 0 } },
-	stomp = { go = 0.42, stop = 1.0, { 0, 0, 0, 0, 0 }, { 0.3, -8, 0, 4, 0, ra = { -20, 44, 50 }, la = { -20, 44, 50 }, rl = { 88, 10, 96 }, ll = { -4, 4, 6 } }, { 0.42, 14, 0, -10, -0.5, ra = { 20, 52, 30 }, la = { 20, 52, 30 }, rl = { 26, 12, 38 }, ll = { 20, 10, 46 } }, { 0.65, 12, 0, -6, -0.45, ra = { 14, 48, 30 }, la = { 14, 48, 30 }, rl = { 24, 12, 36 }, ll = { 18, 10, 42 } }, { 1.0, 0, 0, 0, 0 } },
-	raise = { go = 0.42, stop = 1.5, { 0, 0, 0, 0, 0 }, { 0.26, 24, 0, -16, -0.7, ra = { 30, 20, 40 }, la = { 30, 20, 40 }, rl = { 40, 10, 70 }, ll = { 30, 10, 66 } }, { 0.46, -13, 0, 18, 0.1, ra = { 150, 26, 18 }, la = { 150, 26, 18 }, rl = { -6, 8, 4 }, ll = { 8, 8, 8 } }, { 1.1, -15, 0, 20, 0.12, ra = { 156, 28, 14 }, la = { 156, 28, 14 }, rl = { -6, 8, 4 }, ll = { 8, 8, 8 } }, { 1.5, 0, 0, 0, 0 } },
-	point = { go = 0.24, stop = 1.0, { 0, 0, 0, 0, 0 }, { 0.14, -4, -24, 0, 0, ra = { 40, 30, 110 }, la = { -10, 12, 20 } }, { 0.25, 8, 20, -2, -0.1, ra = { 96, 2, 0 }, la = { -24, 18, 34 }, rl = { -14, 4, 8 }, ll = { 16, 4, 14 } }, { 0.7, 7, 18, -2, -0.1, ra = { 94, 2, 2 }, la = { -22, 18, 32 }, rl = { -14, 4, 8 }, ll = { 16, 4, 14 } }, { 1.0, 0, 0, 0, 0 } },
-	sweep = { go = 0.3, stop = 0.9, { 0, 0, 0, 0, 0 }, { 0.22, 6, 58, 0, -0.35, ra = { 74, -44, 40 }, la = { -14, 30, 40 }, rl = { 14, 10, 28 }, ll = { -14, 12, 18 } }, { 0.34, 14, -40, 0, -0.45, ra = { 82, 52, 6 }, la = { -30, 36, 46 }, rl = { -24, 12, 18 }, ll = { 30, 10, 40 } }, { 0.5, 12, -56, 0, -0.42, ra = { 66, 78, 14 }, la = { -34, 38, 48 }, rl = { -26, 12, 18 }, ll = { 30, 10, 40 } }, { 0.9, 0, 0, 0, 0 } },
-	pull = { go = 0.45, stop = 1.5, { 0, 0, 0, 0, 0 }, { 0.25, 20, 0, -4, -0.3, ra = { 96, 8, 6 }, la = { 90, 8, 10 }, rl = { -20, 8, 14 }, ll = { 30, 6, 34 } }, { 0.55, -24, -14, 10, -0.75, ra = { 36, 18, 104 }, la = { 50, 16, 92 }, rl = { 36, 10, 74 }, ll = { 26, 12, 30 } }, { 1.15, -27, -16, 10, -0.82, ra = { 30, 20, 112 }, la = { 46, 18, 98 }, rl = { 38, 10, 80 }, ll = { 28, 12, 32 } }, { 1.5, 0, 0, 0, 0 } },
-	roar = { go = 0.45, stop = 1.9, { 0, 0, 0, 0, 0 }, { 0.32, 22, 0, -22, -0.45, ra = { 40, -18, 100 }, la = { 40, -18, 100 }, rl = { 24, 12, 50 }, ll = { 24, 12, 50 } }, { 0.5, -20, 0, 30, -0.3, ra = { 8, 78, 26 }, la = { 8, 78, 26 }, rl = { -4, 18, 24 }, ll = { 4, 18, 24 } }, { 1.5, -22, 0, 32, -0.34, ra = { 6, 82, 30 }, la = { 6, 82, 30 }, rl = { -4, 18, 26 }, ll = { 4, 18, 26 } }, { 1.9, 0, 0, 0, 0 } },
-	float = { go = 0.6, stop = 3.4, { 0, 0, 0, 0, 0 }, { 0.3, 18, 0, -12, -0.7, ra = { 18, 14, 40 }, la = { 18, 14, 40 }, rl = { 40, 8, 74 }, ll = { 40, 8, 74 } }, { 0.8, -8, 0, 10, 4.4, ra = { 20, 52, 30 }, la = { 20, 52, 30 }, rl = { -10, 5, 18 }, ll = { 14, 5, 44 } }, { 2.9, -6, 0, 8, 5.2, ra = { 26, 60, 24 }, la = { 26, 60, 24 }, rl = { -12, 5, 22 }, ll = { 16, 5, 48 } }, { 3.4, 0, 0, 0, 0 } },
-	draw = { go = 0.5, stop = 1.3, { 0, 0, 0, 0, 0 }, { 0.3, 24, 50, -6, -0.6, ra = { 38, -46, 60 }, la = { 22, 4, 60 }, rl = { 36, 10, 66 }, ll = { -18, 10, 24 } }, { 0.48, 27, 56, -6, -0.66, ra = { 36, -50, 62 }, la = { 22, 4, 62 }, rl = { 38, 10, 70 }, ll = { -20, 10, 26 } }, { 0.56, 12, -46, 0, -0.5, ra = { 92, 74, 2 }, la = { -20, 24, 60 }, rl = { 34, 10, 52 }, ll = { -34, 10, 14 } }, { 1.0, 10, -48, 0, -0.5, ra = { 84, 80, 6 }, la = { -20, 24, 60 }, rl = { 34, 10, 52 }, ll = { -34, 10, 14 } }, { 1.3, 0, 0, 0, 0 } },
-	kick = { go = 0.36, stop = 0.95, { 0, 0, 0, 0, 0 }, { 0.22, -6, -26, 0, -0.2, ra = { -30, 40, 50 }, la = { 40, 30, 50 }, rl = { -34, 6, 82 }, ll = { 6, 6, 20 } }, { 0.36, -22, 16, 14, 0.05, ra = { 40, 52, 30 }, la = { -36, 46, 40 }, rl = { 98, 2, 4 }, ll = { -6, 6, 12 } }, { 0.52, -16, 18, 10, 0, ra = { 34, 50, 34 }, la = { -30, 44, 40 }, rl = { 76, 2, 24 }, ll = { -6, 6, 14 } }, { 0.95, 0, 0, 0, 0 } },
-	ride = { go = 0.3, stop = 3, { 0, 0, 0, 0, 0 }, { 0.3, 14, -58, 0, -0.9, ra = { 30, 66, 20 }, la = { 20, 70, 20 }, rl = { 34, 24, 62 }, ll = { 26, 26, 58 } }, { 2.6, 16, -62, 0, -0.95, ra = { 34, 72, 16 }, la = { 14, 62, 24 }, rl = { 36, 24, 66 }, ll = { 28, 26, 60 } }, { 3, 0, 0, 0, 0 } },
-}
-Acting.poses = P
-local LIMBS = { "ra", "la", "rl", "ll" }
-local ZERO = { 0, 0, 0 }
+local V3, CF, A = Vector3.new, CFrame.new, CFrame.Angles
+Acting.poses = Recorded
+-- One picture = 36 numbers of two letters each: hips 3, turns of hips waist neck arms wrists 21, elbows 2, feet 2 x 5 (place, yaw, pitch).
+local function digit(c: number): number
+	return c - 35 - (if c > 92 then 1 else 0) - (if c > 96 then 1 else 0)
+end
+local function spin(x: number, y: number, z: number): CFrame
+	local v = V3(x, y, z)
+	local m = v.Magnitude
+	return if m < 1e-4 then CFrame.identity else CFrame.fromAxisAngle(v / m, m)
+end
+local function picture(p: any, i: number): any
+	local list = p.list
+	if not list then
+		list = {}
+		p.list = list
+	end
+	local f = list[i]
+	if f then
+		return f
+	end
+	local n: { number } = {}
+	for k = 0, 35 do
+		local at = (i * 36 + k) * 2 + 1
+		local x, y = string.byte(p.data, at, at + 1)
+		n[k + 1] = (digit(x) * 90 + digit(y) - 4045) / 700
+	end
+	f = { pos = V3(n[1], n[2], n[3]), hip = spin(n[4], n[5], n[6]), waist = spin(n[7], n[8], n[9]), neck = spin(n[10], n[11], n[12]), ra = spin(n[13], n[14], n[15]), la = spin(n[16], n[17], n[18]), rw = spin(n[19], n[20], n[21]), lw = spin(n[22], n[23], n[24]) }
+	f.re, f.le = n[25], n[26]
+	f.rf, f.lf = V3(n[27], n[28], n[29]), V3(n[32], n[33], n[34])
+	f.ry, f.rp, f.ly, f.lp = n[30], n[31], n[35], n[36]
+	list[i] = f
+	return f
+end
+local TURNS, PLACES, NUMBERS = { "hip", "waist", "neck", "ra", "la", "rw", "lw" }, { "pos", "rf", "lf" }, { "re", "le", "ry", "rp", "ly", "lp" }
 -- The pose at time t, with small life in it: nobody ever freezes.
 function Acting.at(name: string, t: number, stretch: number?): any
-	local list = P[name]
+	local list = Recorded[name]
 	assert(list, "[MoveKit] no pose called " .. name)
 	if stretch and stretch > 0 and t > list.go + 0.12 then -- a longer hold: time runs slower between the blow and the end
 		local tail = list.stop - 0.45
 		t = if t < tail + stretch then list.go + 0.12 + (t - list.go - 0.12) * (tail - list.go - 0.12) / math.max(0.05, tail + stretch - list.go - 0.12) else t - stretch
 	end
-	local a, b = list[1], list[#list]
-	for i = 2, #list do
-		if t < list[i][1] then
-			a, b = list[i - 1], list[i]
-			break
-		end
-		a = list[i]
+	local x = math.clamp(t * 30, 0, list.count - 1.001)
+	local i = math.floor(x)
+	local a, b, k = picture(list, i), picture(list, i + 1), x - i
+	local out: any = { full = true, weight = Num.soft(Num.part(t, 0, 0.13)) * (1 - Num.soft(Num.part(t, list.stop - 0.26, list.stop))) }
+	for _, n in TURNS do
+		out[n] = a[n]:Lerp(b[n], k)
 	end
-	local span = b[1] - a[1]
-	local k = if span > 0 then math.clamp((t - a[1]) / span, 0, 1) else 1
-	k = if span < 0.13 then k ^ 1.6 else Num.soft(k) -- the blow itself gets faster and faster
-	local out: any = { lean = 0, turn = 0, nod = 0, y = 0, weight = Num.part(t, 0, 0.08) * (1 - Num.part(t, list.stop - 0.12, list.stop)) }
-	out.lean, out.turn, out.nod, out.y = Num.mix(a[2], b[2], k), Num.mix(a[3], b[3], k), Num.mix(a[4], b[4], k), Num.mix(a[5], b[5], k)
-	local strain = if t > list.go and t < list.stop - 0.3 then 1 else 0.3
-	for n, l in LIMBS do
-		local u, v = a[l] or ZERO, b[l] or ZERO
-		local q = {}
-		for i = 1, 3 do
-			q[i] = Num.mix(u[i], v[i], k) + strain * math.sin(t * 47 + n * 2 + i) * 0.9
-		end
-		out[l] = q
+	for _, n in PLACES do
+		out[n] = a[n]:Lerp(b[n], k)
 	end
-	out.lean += math.sin(t * 5) * 1.2
+	for _, n in NUMBERS do
+		out[n] = Num.mix(a[n], b[n], k)
+	end
+	-- muscles under load tremble a little
+	local strain = R(if t > list.go and t < list.stop - 0.3 then 1.1 else 0.3)
+	out.ra *= A(strain * math.sin(t * 47), 0, strain * math.sin(t * 53 + 1))
+	out.la *= A(strain * math.sin(t * 49 + 2), 0, strain * math.sin(t * 44 + 3))
+	out.waist *= A(R(0.8) * math.sin(t * 5), 0, 0)
+	out.name, out.grab = name, list.hands
+	for _, m in list.mood do
+		if t >= m[1] then
+			out.mood = m[2]
+		end
+	end
+	if out.weight < 0.5 then
+		out.grab = nil
+	end
 	return out
+end
+-- Two bones that reach from the hip joint to the ankle (both in the space of the hips). Gives the turn of the thigh and the bend of the knee.
+function Acting.leg(from: Vector3, to: Vector3, front: Vector3, l1: number, l2: number): (CFrame, number)
+	local d = to - from
+	local far = math.clamp(d.Magnitude, math.abs(l1 - l2) + 0.02, (l1 + l2) * 0.9995)
+	local down = if d.Magnitude > 0.01 then d.Unit else V3(0, -1, 0)
+	local c1 = math.clamp((l1 * l1 + far * far - l2 * l2) / (2 * l1 * far), -1, 1)
+	local c2 = math.clamp((l1 * l1 + l2 * l2 - far * far) / (2 * l1 * l2), -1, 1)
+	local side = down:Cross(front)
+	side = if side.Magnitude > 0.05 then side.Unit else Vector3.xAxis
+	local up = -down
+	return CFrame.fromMatrix(Vector3.zero, side, up, side:Cross(up)) * A(math.acos(c1), 0, 0), math.pi - math.acos(c2)
 end
 -- What a victim does. kind: "held" kicks and struggles, "duck" shields the face, "hang" is limp.
 function Acting.victim(kind: string, t: number, seed: number): any
 	local s, c = math.sin, math.cos
 	if kind == "held" then
 		local tired = 1 - 0.5 * Num.part(t, 0.5, 4)
-		return { weight = Num.part(t, 0, 0.15), lean = -8 + 9 * s(t * 7 + seed), turn = 14 * s(t * 5.3 + seed), nod = 12 * s(t * 6), y = 0, ra = { 74 + 38 * tired * s(t * 11 + seed), 52, 40 + 30 * s(t * 13) }, la = { 70 + 40 * tired * s(t * 10.2 + seed + 2), 54, 44 + 30 * c(t * 12) }, rl = { 26 * tired * s(t * 9 + seed), 10, 44 + 26 * s(t * 9.6) }, ll = { -26 * tired * s(t * 9.4 + seed), 10, 44 + 26 * c(t * 9) } }
+		return { mood = if t % 1.6 < 1 then "effort" else "shock", grab = OPEN, weight = Num.part(t, 0, 0.15), lean = -8 + 9 * s(t * 7 + seed), turn = 14 * s(t * 5.3 + seed), nod = 12 * s(t * 6), y = 0, ra = { 74 + 38 * tired * s(t * 11 + seed), 52, 40 + 30 * s(t * 13) }, la = { 70 + 40 * tired * s(t * 10.2 + seed + 2), 54, 44 + 30 * c(t * 12) }, rl = { 26 * tired * s(t * 9 + seed), 10, 44 + 26 * s(t * 9.6) }, ll = { -26 * tired * s(t * 9.4 + seed), 10, 44 + 26 * c(t * 9) } }
 	elseif kind == "hang" then
-		return { weight = Num.part(t, 0, 0.2), lean = 16, turn = 6 * s(t * 2), nod = -30, y = 0, ra = { 10, 14, 16 }, la = { 8, 16, 14 }, rl = { 10 + 6 * s(t * 3), 5, 20 }, ll = { -4 + 6 * c(t * 3), 5, 26 } }
+		return { mood = "pain", weight = Num.part(t, 0, 0.2), lean = 16, turn = 6 * s(t * 2), nod = -30, y = 0, ra = { 10, 14, 16 }, la = { 8, 16, 14 }, rl = { 10 + 6 * s(t * 3), 5, 20 }, ll = { -4 + 6 * c(t * 3), 5, 26 } }
 	end
-	if kind == "fling" then -- thrown backwards through the air, then on the knees and up again
-		local air = 1 - Num.soft(Num.part(t, 0.5, 0.75))
-		local w = Num.part(t, 0, 0.07) * (1 - Num.soft(Num.part(t, 0.75, 1.1)))
-		return { weight = w, lean = -34 * air + 30 * (1 - air), turn = 24 * s(seed * 9), nod = -26 * air, y = -0.9 * (1 - air), ra = { 96 * air + 30 + 26 * s(t * 17 + seed), 58 * air + 14, 34 }, la = { 88 * air + 34 + 26 * c(t * 15 + seed), 62 * air + 14, 30 }, rl = { 58 + 16 * s(t * 12), 14, 34 + 50 * (1 - air) }, ll = { 34 - 16 * s(t * 12), 14, 26 + 60 * (1 - air) } }
+	if kind == "fling" then -- thrown backwards through the air
+		return { mood = "shock", grab = OPEN, weight = Num.soft(Num.part(t, 0, 0.1)), lean = -34, turn = 24 * s(seed * 9), nod = -22, y = 0, ra = { 118 + 26 * s(t * 17 + seed), 66, 34 + 14 * s(t * 14) }, la = { 112 + 26 * c(t * 15 + seed), 70, 30 + 14 * c(t * 13) }, rl = { 62 + 16 * s(t * 12), 14, 40 + 12 * s(t * 11) }, ll = { 34 - 16 * s(t * 12), 14, 30 + 12 * c(t * 10) } }
+	elseif kind == "land" then -- on the back, shaken, then up again as people really get up
+		return Acting.at("getup", math.max(0, t - 0.12) * (0.94 + 0.12 * (seed % 1)))
 	end
-	local k = Num.over(Num.part(t, 0.06, 0.2), 0.08) * (1 - Num.soft(Num.part(t, 0.75 + seed % 1 * 0.3, 1.5)))
-	return { weight = k, lean = 26, turn = 18 * (seed % 2 - 0.5), nod = -14, y = -0.55, ra = { 118, -8, 86 }, la = { 104, -4, 94 }, rl = { 40, 8, 62 }, ll = { 10, 10, 50 } }
+	return Acting.at("duck", t * (0.94 + 0.12 * (seed % 1)))
 end
 local NAMES = {
+	rw = { "RightWrist" }, lw = { "LeftWrist" }, rt = { "RightAnkle" }, lt = { "LeftAnkle" },
 	hip = { "Root", "RootJoint" }, waist = { "Waist" }, neck = { "Neck" }, ra = { "RightShoulder", "Right Shoulder" }, la = { "LeftShoulder", "Left Shoulder" }, re = { "RightElbow" }, le = { "LeftElbow" },
 	rl = { "RightHip", "Right Hip" }, ll = { "LeftHip", "Left Hip" }, rk = { "RightKnee" }, lk = { "LeftKnee" },
 }
@@ -104,12 +139,87 @@ local function set(j: any, want: CFrame, w: number)
 		j.Transform = j.Transform:Lerp(c:Inverse() * want * c, w)
 	end
 end
-function Acting.apply(model: Instance, q: any)
-	local r, w = Acting.rig(model), q.weight
-	if w <= 0.001 then
+-- Where a joint sits in its upper and in its lower part (their places without turns).
+local function ends(j: any): (Vector3, Vector3)
+	if j.ClassName == "Motor6D" then
+		return j.C0.Position, j.C1.Position
+	end
+	return j.Attachment0.Position, j.Attachment1.Position
+end
+local function legs(r: any): any
+	local m = r.legs
+	if not m then
+		m = {}
+		local r0, r1 = ends(r.hip)
+		m.hip = r0 - r1 -- middle of the lower torso, seen from the root
+		for _, s in { "r", "l" } do
+			local h0, h1 = ends(r[s .. "l"])
+			local k0, k1 = ends(r[s .. "k"])
+			local a0, a1 = ends(r[s .. "t"])
+			local foot = r[s .. "t"].Part1 or (r[s .. "t"].Attachment1 and r[s .. "t"].Attachment1.Parent)
+			m[s] = { at = h0, l1 = (k0 - h1).Magnitude, l2 = (a0 - k1).Magnitude, sole = if foot then a1.Y + foot.Size.Y / 2 else 0.25 }
+		end
+		m.floor = m.hip.Y + m.r.at.Y - m.r.l1 - m.r.l2 -- the ankle of a straight leg
+		r.legs = m
+	end
+	return m
+end
+local function full(r: any, q: any, w: number)
+	local r6 = r.waist == nil
+	if r6 or not (r.rk and r.lk and r.rt and r.lt and r.rl and r.ll) then -- no knees: legs show at their feet, elbows go into the shoulders
+		local tall = 1.95
+		local hip = CF(q.pos.X, if q.pos.Y > 0 then q.pos.Y * tall else q.pos.Y * 0.6, q.pos.Z) * q.hip * CFrame.identity:Lerp(q.waist, if r6 then 0.85 else 0)
+		set(r.hip, hip, w)
+		set(r.waist, q.waist, w)
+		set(r.neck, q.neck, w)
+		for s, m in { r = 1, l = -1 } do
+			local bend = q[s .. "e"]
+			set(r[s .. "a"], if r6 then q[s .. "a"] * A(bend * 0.4, 0, 0) else q[s .. "a"], w)
+			set(r[s .. "e"], A(bend, 0, 0), w)
+			local d = q[s .. "f"] * tall - V3(0, tall, 0) - q.pos * tall * V3(1, 0.2, 1)
+			local turn = Acting.leg(Vector3.zero, hip.Rotation:Inverse() * d, hip.Rotation:Inverse() * V3(0, 0, -1), tall / 2, tall / 2)
+			set(r[s .. "l"], hip.Rotation:Inverse() * CFrame.identity:Lerp(hip.Rotation * turn, 0.85), w)
+		end
 		return
 	end
-	local A = CFrame.Angles
+	local m = legs(r)
+	local long = m.r.l1 + m.r.l2
+	local hip = CF(q.pos * long) * q.hip
+	set(r.hip, hip, w)
+	set(r.waist, q.waist, w)
+	set(r.neck, q.neck, w)
+	local back = hip:Inverse()
+	for s, side in { r = 1, l = -1 } do
+		set(r[s .. "a"], q[s .. "a"], w)
+		set(r[s .. "e"], A(q[s .. "e"], 0, 0), w)
+		set(r[s .. "w"], q[s .. "w"], w)
+		local l = m[s]
+		-- in the space of the lower torso as it stands without a turn; the foot takes a real step when the pose begins and ends
+		local step = 0.5 * w * (1 - w) * math.min(1, V3(q[s .. "f"].X, 0, q[s .. "f"].Z).Magnitude * 2)
+		local ankle = V3(l.at.X, m.floor - m.hip.Y, l.at.Z) + (q[s .. "f"] + V3(0, step, 0)) * long
+		local yaw = A(0, q[s .. "y"], 0)
+		local thigh, bend = Acting.leg(l.at, back * ankle, back:VectorToWorldSpace(yaw * V3(0, 0, -1)), l.l1, l.l2)
+		set(r[s .. "l"], thigh, w)
+		set(r[s .. "k"], A(-bend, 0, 0), w)
+		set(r[s .. "t"], (hip.Rotation * thigh * A(-bend, 0, 0)):Inverse() * yaw * A(q[s .. "p"], 0, 0), w)
+	end
+end
+function Acting.apply(model: Instance, q: any)
+	local r, w = Acting.rig(model), q.weight
+	local doll = Doll.get(model)
+	if doll and w > 0.05 then
+		Doll.mood(model, q.mood or "focus")
+		if q.grab then
+			Doll.hands(model, q.grab[1], q.grab[2])
+		end
+	end
+	if w <= 0.001 or not r.hip then
+		return
+	end
+	if q.full then
+		full(r, q, w)
+		return
+	end
 	local r6 = r.waist == nil
 	local bow = A(R(-q.lean), R(q.turn), 0)
 	set(r.hip, CFrame.new(0, q.y, 0) * (if r6 then bow else A(R(-q.lean * 0.35), R(q.turn * 0.45), 0)), w)

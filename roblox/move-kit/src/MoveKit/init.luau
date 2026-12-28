@@ -9,6 +9,8 @@ local Kit = {
 	Shapes = require(script.Shapes),
 	Pictures = require(script.Pictures),
 	Stuff = require(script.Stuff),
+	Voice = require(script.Voice),
+	Sounds = require(script.Sounds),
 	Acting = require(script.Acting),
 	Ground = require(script.Ground),
 	Moves = require(script.Moves),
@@ -25,6 +27,10 @@ function Kit.setup(o: any)
 	if o.pictures then
 		Kit.Pictures.use(o.pictures)
 	end
+	if o.sounds then -- the id of the uploaded MoveKit.ogg
+		(Kit.Sounds :: any).id = o.sounds
+	end
+	Kit.Voice.preload()
 	Kit.Judge.moves = Kit.Moves
 	for name, move in Kit.Moves do
 		for _, sentence in Kit.Score.check(name, move) do

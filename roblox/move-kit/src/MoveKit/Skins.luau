@@ -1,0 +1,26 @@
+-- Skins: which surface a thing wears. Every surface is a MaterialVariant called "MK_<name>" (made from surfaces/ by tools/build_place.py, sits in
+-- MaterialService). Without uploaded pictures Roblox shows the plain material below it, so nothing breaks.
+local M = Enum.Material
+local Skins = {}
+-- name = material below it (a variant only works on its own material)
+local BASE: { [string]: Enum.Material } = {
+	stone = M.Slate, earth = M.Ground, lava = M.Basalt, ice = M.Ice, iron = M.Metal, gold = M.Metal, wood = M.Wood, planks = M.WoodPlanks, scales = M.SmoothPlastic, hide = M.SmoothPlastic,
+	bone = M.SmoothPlastic, cloth = M.Fabric, leather = M.Leather, flesh = M.Rubber, cobble = M.Cobblestone, brick = M.Brick, rooftile = M.CeramicTiles, plaster = M.Plaster, leaf = M.Grass,
+}
+Skins.base = BASE
+local BY_MATERIAL = { Slate = "stone", Ground = "earth", Basalt = "lava", Ice = "ice", Metal = "iron", Wood = "wood", WoodPlanks = "planks", Fabric = "cloth", Leather = "leather", Rubber = "flesh", Cobblestone = "cobble", Brick = "brick", CeramicTiles = "rooftile", Plaster = "plaster", Grass = "leaf", Limestone = "bone" }
+-- Creatures keep their skin whatever stuff the move has, as long as they are not made of light, glass or metal.
+local BY_SHAPE = { eelhead = "scales", eeljaw = "scales", eellink = "scales", shark = "hide", claw = "bone", horn = "bone", fingertip = "flesh", finger = "flesh", palm = "flesh", forearm = "flesh", sucker = "flesh", leaf = "leaf", giantchest = "leather", cauldron = "iron", anvil = "iron", anchor = "iron", chainlink = "iron", bathtub = "" }
+local SOFT = { SmoothPlastic = true, Plastic = true, Rubber = true, Leather = true, Limestone = true }
+function Skins.pick(kind: string, mat: Enum.Material, color: Color3): (Enum.Material, string)
+	local own: string? = if string.byte(kind, 1) == 64 then BY_SHAPE[string.sub(kind, 2)] else nil
+	local name = if own and (SOFT[mat.Name] or own == "iron" and mat == M.Metal) then own else BY_MATERIAL[mat.Name]
+	if not name or name == "" then
+		return mat, ""
+	end
+	if name == "iron" and color.R > color.B * 1.7 then
+		name = "gold"
+	end
+	return BASE[name], "MK_" .. name
+end
+return Skins

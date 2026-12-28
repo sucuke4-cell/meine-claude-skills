@@ -318,6 +318,140 @@ def eye():                                                # looks to -Z; the sli
     def f(P):
         x, y, z = P; r = ln(x, y); s = np.where((r < .42) & (z < 0), .62 + .3 * np.sin(np.arctan2(y, x) * 23) * clip(r * 3, 0, 1), 1.); s = np.where((abs(x) < .1 * np.sqrt(clip(1 - (y / .36) ** 2, 0, 1))) & (z < 0), .02, s); s = np.where((abs(r - .43) < .03) & (z < 0), .15, s); return su(ell(P, (0, 0, 0), (1, 1, 1)), ell(P, (0, 0, -.62), (.5, .5, .5)), .08), s
     return field(f, [-1.2] * 3, [1.2] * 3, 90, 3400, .1)
+# ---- people: every piece fits the joints of an R15 body (origin = middle of that body part, front = -Z)
+def _fold(P, k=.02, f=9., a=0.): return k * np.sin(P[1] * f + 2.2 * np.sin(P[0] * 3.1 + a) + 1.7 * np.sin(P[2] * 2.7 + a)) + k * .5 * np.sin(P[1] * f * 2.1 + P[0] * 5 + a * 3)
+@shape
+def d_head():
+    def f(P):
+        x = abs(P[0]); d = box(P, (0, .1, .02), (.56, .5, .54), .3); d = su(d, box(P, (0, -.3, -.06), (.44, .3, .46), .24), .16)               # skull, jaw
+        d = su(d, ell((x, P[1], P[2]), (.33, -.2, -.42), (.2, .17, .16)), .14); d = su(d, ell(P, (0, -.5, -.42), (.17, .12, .14)), .1)              # cheeks, chin
+        d = ss(d, ell((x, P[1], P[2]), (.27, .06, -.66), (.17, .15, .12)), .08); d = su(d, cap(P, (0, .04, -.55), (0, -.12, -.63), .035, .065), .05)   # eye sockets, nose
+        d = su(d, cap((x, P[1], P[2]), (.12, .2, -.55), (.4, .19, -.5), .045, .03), .06)                                                              # brow bone
+        ear = ss(ell((x, P[1], P[2]), (.6, -.04, .06), (.08, .19, .14)), ell((x, P[1], P[2]), (.68, -.03, .03), (.05, .11, .08)), .04); d = su(d, ear, .03); d = su(d, cap(P, (0, -.5, .06), (0, -.72, .06), .28), .08)
+        return d, 1 - .12 * np.exp(-((x - .27) ** 2 + (P[1] - .06) ** 2) / .02)
+    return field(f, (-.75, -.8, -.75), (.75, .7, .7), 96, 1300, .35)
+@shape
+def d_hair_a():                                           # short and wild, swept to one side
+    def f(P):
+        d = ss(box(P, (0, .2, .06), (.63, .52, .6), .32), box(P, (0, -.18, -.3), (.8, .46, .56), .1), .06); r = np.random.default_rng(4)
+        for i in range(26):
+            a, h = r.uniform(-2.7, 2.7), r.uniform(.15, .62); b = A([np.sin(a) * .5, h, np.cos(a) * .48 + .04]); o = A([np.sin(a) * .5 + .28, .16 + .25 * r.random(), np.cos(a) * .42]); d = su(d, cap(P, b, b + o * r.uniform(.45, .8), .15, .02), .05)
+        for i in range(7): x = -.48 + i * .15; d = su(d, cap(P, (x, .5, -.42), (x + .17, .2 + .06 * (i % 2), -.63), .12, .025), .04)               # fringe
+        for s in (-1, 1): d = su(d, cap(P, (s * .58, .2, -.16), (s * .6, -.16, -.2), .1, .03), .04)
+        return d + .012 * np.sin(P[0] * 34 + P[1] * 16 + 3 * np.sin(P[2] * 5)), .72 + .3 * np.sin(P[0] * 34 + P[1] * 16 + 3 * np.sin(P[2] * 5)) ** 2
+    return field(f, (-1.1, -.45, -1.05), (1.25, 1.35, 1.15), 120, 1500, .5)
+@shape
+def d_hair_b():                                           # long, tied into a tail
+    def f(P):
+        d = ss(box(P, (0, .2, .08), (.64, .5, .6), .32), box(P, (0, -.16, -.32), (.8, .44, .54), .12), .05); d = su(d, ell(P, (0, .34, .78), (.16, .17, .14)), .04)
+        d = su(d, path(P, [(0, .34, .8), (.03, .42, 1.12), (.02, .05, 1.36), (-.05, -.5, 1.3), (.04, -.95, 1.12)], [.13, .24, .27, .2, .02], .08), .03)
+        for s in (-1, 1): d = su(d, path(P, [(s * .1, .62, -.44), (s * .42, .42, -.6), (s * .6, .02, -.42), (s * .6, -.42, -.3)], [.1, .13, .09, .015], .06), .05)
+        q = np.sin(P[0] * 30 + 6 * np.sin(P[1] * 2.4) + P[2] * 9); return d + .012 * q, .72 + .3 * q * q
+    return field(f, (-.85, -1.1, -.85), (.85, .95, 1.75), 120, 1500, .5)
+@shape
+def d_hair_c():                                           # flat cap with a brim, hair below
+    def f(P):
+        d = su(ell(P, (0, .46, .06), (.86, .34, .84)), box(P, (0, .36, .04), (.63, .16, .61), .12), .08); d = np.maximum(d, -(P[1] - .24)); d = su(d, ell(rot(mv(P, 0, .3, -.66), 'x', -12), (0, 0, 0), (.48, .05, .34)), .05); d = np.minimum(d, ell(P, (0, .8, .06), (.09, .05, .09)))
+        seam = abs(np.sin(np.arctan2(P[0], P[2] - .06) * 3)); return d + .014 * (seam < .12), .82 + .18 * (seam > .12) + .1 * noise(P, 9, 2)
+    return field(f, (-1, .1, -1.2), (1, .95, 1.05), 110, 1000, .5)
+@shape
+def d_hair_d():                                           # hair under the cap
+    def f(P):
+        q = np.sin(P[0] * 32 + 3 * np.sin(P[1] * 3) + P[2] * 14); d = ss(box(P, (0, .06, .1), (.63, .44, .57), .28), box(P, (0, -.2, -.66), (.5, .7, .5), .1), .05); d = np.maximum(d, P[1] - .4); return d + .014 * q + .03 * np.sin(P[0] * 9) * (P[1] < -.1), .7 + .3 * q * q
+    return field(f, (-.85, -.6, -.7), (.85, .5, .85), 90, 900, .5)
+@shape
+def d_chest():                                            # jacket, open collar, seam and pockets; the shoulders are part of the sleeves
+    def f(P):
+        x = abs(P[0]); d = box(P, (0, 0, 0), (.9, .8, .5), .3); d = su(d, ell((x, P[1], P[2]), (.42, .26, -.4), (.42, .36, .16)), .16); d = su(d, box(P, (0, -.68, 0), (.9, .2, .53), .16), .06); d = su(d, ell((x, P[1], P[2]), (.86, .5, 0), (.36, .3, .4)), .2)
+        d = d - _fold(P, .012, 8); d = np.where(P[2] < 0, ss(d, box(P, (0, -.02, -.6), (.022, .85, .12), .01), .03), d); d = ss(d, box((x, P[1], P[2]), (.46, -.33, -.6), (.24, .012, .16), .005), .02); d = su(d, box((x, P[1], P[2]), (.46, -.27, -.52), (.25, .06, .04), .03), .015); return d, 1 - .1 * (x < .04)
+    return field(f, (-1.15, -1.05, -.8), (1.15, 1, .8), 110, 1300, .45)
+@shape
+def d_collar():
+    def f(P):
+        r = ln(P[0] / 1.25, P[2] + .02); y = P[1] - .8 - .16 * clip(P[2] * 2, -1, 1); d = np.maximum(abs(r - .43 - .12 * (y + .1)) - .055, abs(y) - .2); d = ss(d, cap(P, (0, .9, -.9), (0, .62, -.4), .06, .15), .06); x = abs(P[0]); return su(d, np.maximum(ell((x, P[1], P[2]), (.27, .55, -.57), (.17, .3, .06)), .12 - x), .03) - .02
+    return field(f, (-1, .1, -.95), (1, 1.35, .8), 90, 700, .5)
+@shape
+def d_hips():
+    def f(P): x = abs(P[0]); d = su(box(P, (0, .02, 0), (.92, .3, .5), .2), ell((x, P[1], P[2]), (.48, -.2, .02), (.46, .26, .5)), .1); return d - _fold(P, .012, 11)
+    return field(f, (-1.1, -.6, -.75), (1.1, .5, .75), 76, 600, .4)
+@shape
+def d_belt():
+    def f(P): d = np.maximum(box(P, (0, .2, 0), (.985, .11, .565), .19), abs(P[1] - .2) - .1) - .012; x = abs(P[0]); d = np.minimum(d, box((x, P[1], P[2]), (.7, .1, -.5), (.16, .24, .15), .05)); return np.minimum(d, box((x, P[1], P[2]), (.7, .24, -.56), (.18, .09, .15), .03))
+    return field(f, (-1.15, -.3, -.8), (1.15, .5, .75), 100, 800, .5)
+@shape
+def d_buckle(): return field(lambda P: ss(box(P, (0, .2, -.6), (.17, .14, .05), .03), box(P, (0, .2, -.6), (.1, .075, .2), .02), .01), (-.3, -.05, -.75), (.3, .45, -.45), 50, 220)
+@shape
+def d_uarm():                                             # sleeve with a round shoulder
+    def f(P): d = su(cap(P, (0, .3, 0), (0, -.44, 0), .37, .3), ell(P, (-.04, .32, 0), (.44, .38, .43)), .12); return d - _fold(P, .018, 12, 1.) - .02 * (abs(P[1] - .02) < .025)
+    return field(f, (-.7, -.95, -.7), (.7, .95, .7), 76, 700, .45)
+@shape
+def d_larm():
+    def f(P): d = cap(P, (0, .34, .02), (0, -.44, 0), .3, .28); return d - _fold(P, .024, 13, 2.) * clip((P[1] + .3) * 3, 0, 1)
+    return field(f, (-.6, -.85, -.6), (.6, .85, .6), 70, 560, .45)
+@shape
+def d_cuff():
+    def f(P): r = ln(P[0], P[2]); d = np.maximum(abs(r - .31) - .06, abs(P[1] + .4) - .12) - .02; return d - .008 * np.sin(np.arctan2(P[0], P[2]) * 24)
+    return field(f, (-.6, -.65, -.6), (.6, -.15, .6), 76, 460, .4)
+def _hand(P, bend, spread):                                # right hand, arm above, palm to -X (towards the body), thumb to the front
+    d = su(box(P, (0, .02, 0), (.17, .24, .29), .14), cap(P, (0, .2, 0), (0, .1, 0), .24), .08); base = -.2
+    for i, z in enumerate((-.21, -.07, .07, .2)):
+        a = A([.02, base, z]); l = (.2, .23, .22, .17)[i]; p = [a]
+        for k in range(3): t = np.radians(bend[k]) if k == 0 else t + np.radians(bend[k]); q = p[-1] + A([-np.sin(t), -np.cos(t), (z * spread) * (k == 0)]) * l * (1, .8, .62)[k]; p.append(q)
+        d = su(d, path(P, p, [.085, .08, .074, .062], .02), .035)
+    t = [A([-.06, .06, -.27]), A([-.13, -.1, -.4]), A([-.2 - .1 * (bend[1] > 40), -.24, -.36 + .16 * (bend[1] > 40)])]; return su(d, path(P, t, [.1, .09, .07], .04), .05)
+@shape
+def d_hand(): return field(lambda P: _hand(P, (12, 16, 14), .5), (-.6, -.95, -.65), (.4, .4, .5), 96, 900, .55)
+@shape
+def d_open(): return field(lambda P: _hand(P, (-6, 4, 4), 1.3), (-.5, -1.05, -.7), (.4, .4, .6), 96, 900, .55)
+@shape
+def d_fist(): return field(lambda P: _hand(P, (78, 88, 62), .1), (-.6, -.6, -.65), (.4, .4, .5), 90, 800, .55)
+def _left(f): w, t, n, c = f(); return w * A([-1, 1, 1]), t[:, ::-1], n * A([-1, 1, 1]), c
+@shape
+def d_uarm_l(): return _left(d_uarm)
+@shape
+def d_hand_l(): return _left(d_hand)
+@shape
+def d_open_l(): return _left(d_open)
+@shape
+def d_fist_l(): return _left(d_fist)
+@shape
+def d_uleg():
+    def f(P): d = su(cap(P, (0, .3, 0), (0, -.42, 0), .45, .38), ell(P, (0, .2, .06), (.46, .5, .46)), .1); return d - _fold(P, .018, 9, 3.) - .012 * (abs(abs(P[0]) - .4) < .02)
+    return field(f, (-.65, -.95, -.65), (.65, .95, .65), 72, 620, .45)
+@shape
+def d_lleg():
+    def f(P): d = su(cap(P, (0, .34, 0), (0, -.3, .02), .39, .34), ell(P, (0, .3, -.2), (.28, .24, .22)), .1); return d - _fold(P, .024, 13, 4.) * clip(P[1] * 3 + .6, 0, 1)
+    return field(f, (-.6, -.8, -.6), (.6, .85, .6), 72, 560, .45)
+@shape
+def d_boot():                                             # shaft with a turned-down edge and laces, sits on the lower leg
+    def f(P):
+        r = ln(P[0], P[2]); d = cap(P, (0, .02, .02), (0, -.6, .02), .4, .37); d = np.maximum(d, P[1] - .04); d = su(d, np.maximum(abs(r - .41) - .06, abs(P[1] - .0) - .11) - .02, .03)
+        for i in range(4): y = -.16 - .13 * i; d = su(d, cap(P, (-.13, y, -.36), (.13, y + .05, -.36), .028), .015)
+        return d
+    return field(f, (-.6, -.75, -.6), (.6, .25, .6), 84, 700, .5)
+@shape
+def d_foot():
+    def f(P): d = su(box(P, (0, .02, .1), (.37, .19, .37), .15), ell(P, (0, -.02, -.4), (.39, .2, .36)), .16); d = np.maximum(d, -P[1] - .09); return su(d, cap(P, (0, .3, .1), (0, .1, .1), .33), .08) - .01 * (abs(P[2] + .32 + .1 * abs(P[0])) < .02)
+    return field(f, (-.6, -.3, -.95), (.6, .5, .65), 80, 600, .4)
+@shape
+def d_sole():
+    return field(lambda P: np.maximum(su(box(P, (0, -.12, .1), (.4, .2, .42), .18), ell(P, (0, -.12, -.4), (.43, .3, .4)), .1), abs(P[1] + .13) - .055), (-.6, -.3, -.95), (.6, .05, .65), 90, 420, .3)
+@shape
+def d_scarf():                                            # the wound part; the ends are d_scarfend
+    def f(P):
+        t = np.arctan2(P[0], P[2]); r = ln(P[0] / 1.18, P[2]); d = None
+        for k, (y, R, w) in enumerate(((.02, .52, .15), (.2, .47, .13), (-.12, .5, .12))): e = ln(r - R - .03 * np.sin(t * 5 + k), (P[1] - y - .06 * np.sin(t + k * 2)) * .8) - w - .012 * np.sin(t * 30 + k); d = e if d is None else su(d, e, .03)
+        return su(d, ell(P, (.24, -.08, -.6), (.17, .17, .14)), .05)
+    return field(f, (-1, -.5, -.95), (1, .55, .9), 96, 900, .55)
+@shape
+def d_scarfend():                                         # one link, hangs from 0 to -1 (Y), wool ribs
+    def f(P): d = box(P, (0, -.5, 0), (.21, .56, .055), .05); return d - .014 * np.sin(P[0] * 60), .8 + .2 * np.cos(P[0] * 60)
+    return field(f, (-.35, -1.15, -.15), (.35, .15, .15), 90, 260, .3)
+@shape
+def d_brolly():                                           # closed umbrella on the back
+    def f(P):
+        t = np.arctan2(P[0], P[2]); r = ln(P[0], P[2]); y = P[1]; R = np.interp(y.ravel(), [-1.5, -1.3, .2, .75, .95], [.02, .06, .19, .13, .03]).reshape(y.shape) if hasattr(y, 'ravel') else .1; d = np.maximum((r - R * (1 + .16 * np.sin(t * 8 + y * 3))) * .8, np.maximum(y - .95, -1.5 - y)); d = su(d, cap(P, (0, .9, 0), (0, 1.35, 0), .045), .02); return su(d, path(P, [(0, 1.3, 0), (0, 1.55, 0), (.12, 1.68, 0), (.26, 1.6, 0), (.27, 1.46, 0)], [.055] * 5, .03), .02), .7 + .3 * np.sin(t * 8 + y * 3)
+    return field(f, (-.4, -1.7, -.35), (.45, 1.85, .35), 120, 800, .4)
 def build(n):
     w, f, N, c = S[n](); a = np.linalg.norm(np.cross(w[f[:, 1]] - w[f[:, 0]], w[f[:, 2]] - w[f[:, 0]]), axis=1); f = f[a > 1e-9]; k = np.linalg.norm(N, axis=1); N = np.where(k[:, None] > .5, N / (k[:, None] + 1e-9), A([0, 1., 0]))      # no faces without an area, no arrows without a length: Roblox refuses both
     return n, w.astype(np.float32), f.astype(np.int32), N.astype(np.float32), c.astype(np.float32)

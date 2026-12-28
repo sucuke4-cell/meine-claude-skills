@@ -13,7 +13,7 @@ function Score.add(list: { [string]: any })
 	end
 end
 
-local WORDS = { piece = true, at = true, when = true, each = true, place = true, as = true, color = true, stuff = true, from = true, to = true, who = true }
+local WORDS = { piece = true, at = true, when = true, each = true, place = true, as = true, color = true, stuff = true, from = true, to = true, who = true, mute = true }
 -- Finds spelling mistakes before anybody plays the move. Returns a list of sentences, empty = fine.
 function Score.check(name: string, move: any): { string }
 	local bad, names = {}, {}

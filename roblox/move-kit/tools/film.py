@@ -65,6 +65,7 @@ if OPT.people ~= "none" then
 end
 if OPT.wall then W.box(v3(0, 8, -26), v3(60, 16, 3), C(120, 104, 96), M.Enum.Material.Brick) end
 local J, St = kit.Judge, kit.Stage
+if OPT.people ~= "r6" then local Doll = req(node("MoveKit/Doll")) for i, P in W.all do Doll.dress(P.Character, ({ "keeper", "red", "green", "ochre" })[i]) for _, f in P.face do f[1]:Destroy() end end end
 local fact = {}
 J.tell = function(what, ...)
 	if what == "cast" then
@@ -73,6 +74,8 @@ J.tell = function(what, ...)
 	elseif what == "fact" then St.fact(...) table.insert(fact, (select(3, ...)))
 	elseif what == "push" then local m, v = ... W.push(m, v) if St.pushed then St.pushed(m, v) end end
 end
+local t = 0
+kit.Voice.heard = function(name, at, loud, speed, life) say(string.format('N ["%s",%.3f,%.2f,%.2f,%.2f,%.3f,%.3f,%.3f]', name, t, at.X, at.Y, at.Z, loud, speed, life or 0)) end
 math.randomseed(7)
 local cam = M.CFrame.lookAt(v3(4.5, 8.5, 31), v3(0, 4.5, -8))
 local function n(x) return string.format("%.3f", x) end
@@ -86,10 +89,17 @@ local function id(o) if not ids[o] then count += 1; ids[o] = count end return id
 local function solid(o, out) local s, c, f = o.Size, o.Color, o.CFrame if (o.Transparency or 0) > .985 or (rawget(o, "LocalTransparencyModifier") or 0) > .985 or f.p.Y < -900 then return false end
 	if s.X <= 0 or s.Y <= 0 or s.Z <= 0 then say("WARN size below zero " .. o.Name) end
 	local k = if o.Name:sub(1, 1) == "@" then o.Name elseif o.ClassName == "WedgePart" then "WedgePart" else (rawget(o, "Shape") and o.Shape.Name or "Block")
-	table.insert(out, "[" .. id(o) .. ',"' .. k .. '",' .. mat(f) .. "," .. n(s.X) .. "," .. n(s.Y) .. "," .. n(s.Z) .. "," .. n(c.R) .. "," .. n(c.G) .. "," .. n(c.B) .. "," .. n(o.Transparency or 0) .. ',"' .. o.Material.Name .. '"]') return true end
+	table.insert(out, "[" .. id(o) .. ',"' .. k .. '",' .. mat(f) .. "," .. n(s.X) .. "," .. n(s.Y) .. "," .. n(s.Z) .. "," .. n(c.R) .. "," .. n(c.G) .. "," .. n(c.B) .. "," .. n(o.Transparency or 0) .. ',"' .. o.Material.Name .. '","' .. (rawget(o, "MaterialVariant") or "") .. '"]') return true end
 local KEYS = { "Texture", "Color", "Size", "Transparency", "Lifetime", "Speed", "SpreadAngle", "Drag", "Acceleration", "Rotation", "RotSpeed", "ZOffset", "LightEmission", "Brightness", "Orientation", "Squash", "EmissionDirection", "Shape", "ShapeStyle", "ShapeInOut", "FlipbookLayout", "FlipbookMode" }
+if MOVE == "stage" then -- the place itself, once
+	local fn = loadstring(SQUARE, "square") setfenv(fn, env)
+	local f = fn().build(M.workspace)
+	local out, lamps = {}, {}
+	for _, o in f:GetDescendants() do if o:IsA("BasePart") then solid(o, out) elseif o.ClassName == "PointLight" then table.insert(lamps, "[" .. n(o.Parent.CFrame.p.X) .. "," .. n(o.Parent.CFrame.p.Y) .. "," .. n(o.Parent.CFrame.p.Z) .. "," .. n(o.Color.R) .. "," .. n(o.Color.G) .. "," .. n(o.Color.B) .. "," .. n(o.Brightness) .. "," .. n(o.Range) .. "]") end end
+	say('F {"p":[' .. table.concat(out, ",") .. '],"l":[' .. table.concat(lamps, ",") .. "]}")
+	return
+end
 local dt, accum, peak, peakb, dust = 1 / 30, {}, 0, 0, 0
-local fps, t = 30, 0
 local shot, why = J.cast(me, me.Character, MOVE, v3(0, 0, 14 - OPT.far))
 assert(shot, why)
 if OPT.long == 0 then OPT.long = 16 end
@@ -97,7 +107,7 @@ while t < OPT.long do
 	J.step()
 	W.step(dt, cam)
 	local out, beams, lamps = {}, {}, {}
-	for _, P in W.all do for _, o in P.Character:GetChildren() do if o.CFrame then solid(o, out) end end end
+	for _, P in W.all do for _, o in P.Character:GetDescendants() do if o:IsA("BasePart") then solid(o, out) end end end
 	if OPT.wall then solid(W.boxes[2].part, out) end
 	local base, bn = #out, 0
 	local live = M.workspace:FindFirstChild("MoveKit_Live")
@@ -122,7 +132,7 @@ while t < OPT.long do
 	local c = M.workspace.CurrentCamera
 	say('F {"p":[' .. table.concat(out, ",") .. '],"b":[' .. table.concat(beams, ",") .. '],"l":[' .. table.concat(lamps, ",") .. '],"cam":[' .. mat(c.CFrame) .. "," .. n(c.FieldOfView) .. '],"post":' .. post .. "}")
 	t += dt
-	if St.count() == 0 and J.count() == 0 then break end
+	if St.count() == 0 and J.count() == 0 and #M.game:GetService("RunService").PreSimulation.list == 0 then break end
 end
 local hurt = {}
 for _, s in W.said do table.insert(hurt, s.who .. " -" .. s.hurt .. " @" .. string.format("%.2f", s.t - 1000)) end
@@ -132,7 +142,7 @@ def lua(v): return "nil" if v is None else ("true" if v is True else "false" if 
 def bundle():
     kit = os.path.join(ROOT, "../vfx-kit"); shapes = json.load(open(os.path.join(ROOT, "out/sizes.json")))
     tx = [f[:-4] for f in sorted(os.listdir(os.path.join(kit, "textures"))) if f.endswith(".png") and f[0] != "_"] + [f[:-4] for f in sorted(os.listdir(os.path.join(ROOT, "pictures")))]
-    s = ["local MOCK = " + quote(open(os.path.join(kit, "tools/smoke/mock.luau"), encoding="utf-8").read()), "local WORLD = " + quote(read("tools/film/world.luau")), "local TESTS = " + quote(read("tools/film/tests.luau")), "local SOURCES = {}"]
+    s = ["local MOCK = " + quote(open(os.path.join(kit, "tools/smoke/mock.luau"), encoding="utf-8").read()), "local WORLD = " + quote(read("tools/film/world.luau")), "local TESTS = " + quote(read("tools/film/tests.luau")), "local SQUARE = " + quote(read("src/Place/Square.luau")), "local SOURCES = {}"]
     s += [f'SOURCES["{k}"] = ' + quote(read(p)) for k, p in sources().items()]
     s.append("local PICTURES = {" + ",".join(f'["{x}"]="{x}"' for x in tx) + "}"); s.append("local SHAPES = {" + ",".join(f'["{k}"]={{{",".join(map(str, v))}}}' for k, v in shapes.items()) + "}")
     return "\n".join(s) + HEAD
@@ -140,15 +150,17 @@ def run(luau, code):
     with tempfile.NamedTemporaryFile("w", suffix=".luau", delete=False, encoding="utf-8") as f: f.write(code)
     r = subprocess.run([luau, "--codegen", f.name], capture_output=True, text=True); os.unlink(f.name); return r
 def one(luau, out, head, move, opt):
-    r = run(luau, head + "local MOVE = " + lua(move) + "\nlocal OPT = {" + ",".join(f"{k}={lua(v)}" for k, v in opt.items()) + "}\n" + PLAY); F, E, P, where, info, warn = [], [], [], {}, "", []
+    r = run(luau, head + "local MOVE = " + lua(move) + "\nlocal OPT = {" + ",".join(f"{k}={lua(v)}" for k, v in opt.items()) + "}\n" + PLAY); F, E, P, where, info, warn, N = [], [], [], {}, "", [], []
     for l in r.stdout.splitlines():
         if l[:2] == "F ": F.append(l[2:])
         elif l[:2] == "E ": E.append(json.loads(l[2:]))
         elif l[:2] == "P ": n, d = l[2:].split(" ", 1); where[int(n)] = len(P); P.append(d)
+        elif l[:2] == "N ": N.append(json.loads(l[2:]))
         elif l[:2] == "I ": info = l[2:]
         else: warn.append(l)
+    if move == "stage": open(os.path.join(out, "stage.json"), "w").write("".join(F)); return "stage: " + str(F[0].count('","')//2 if F else 0) + " parts" + r.stderr[-900:] + "".join(warn[:5])
     for e in E: e[5] = where[e[5]]
-    if F: open(os.path.join(out, move + ".json"), "w").write('{"fps":30,"frames":[' + ",\n".join(F) + '],"emits":' + json.dumps(E) + ',"props":[' + ",".join(P) + "]}")
+    if F: open(os.path.join(out, move + ".json"), "w").write('{"fps":30,"frames":[' + ",\n".join(F) + '],"sounds":' + json.dumps(N) + ',"emits":' + json.dumps(E) + ',"props":[' + ",".join(P) + "]}")
     return f"{move}: {len(F)} frames, {info}" + ("\n  PROBLEM " + r.stderr[-900:] if r.returncode else "") + "".join("\n  " + w for w in warn[:8])
 def main():
     a = sys.argv[1:]; opt = {"far": 26.0, "long": 0, "people": None, "wall": False}
@@ -164,5 +176,5 @@ def main():
     os.makedirs(out, exist_ok=True)
     if moves == ["all"]: moves = run(luau, head + 'for k in kit.Moves do say(k) end').stdout.split()
     with ThreadPoolExecutor(4) as ex:
-        for s in ex.map(lambda m: one(luau, out, head, m, opt), moves): print(s)
+        for s in ex.map(lambda m: one(luau, out, head, m, opt), [*moves, *([] if "stage" in moves else ["stage"])]): print(s)
 if __name__ == "__main__": main()
