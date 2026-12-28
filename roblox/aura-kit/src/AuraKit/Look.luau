@@ -8,11 +8,12 @@ local WHITE = Color3.new(1, 1, 1)
 local Look = {}
 Look.color = { hot = C(214, 240, 255), blue = C(110, 170, 255), violet = C(142, 104, 255), deep = C(70, 76, 255), dust = C(176, 176, 226) }
 
--- Strength of the three levels. rise = seconds of gathering before the burst, ball = size of the burst, tall = height of the big fire (body heights / 5.2 studs)
+-- Strength of the three levels. rise = seconds of gathering before the burst, ball = size of the burst, tall = height of the big fire (body heights / 5.2 studs), flare = seconds until
+-- it flares up again, strike = seconds between two bolts into the floor (0 = none)
 Look.levels = {
-	{ rise = 0.75, ball = 4.6, tall = 6.2, wave = 8, bolts = 1, eyes = 0.65, floor = 0.4, glow = 0.55 },
-	{ rise = 1.15, ball = 7, tall = 8.6, wave = 13, bolts = 3, eyes = 1, floor = 0.62, glow = 0.9, stones = 7 },
-	{ rise = 1.55, ball = 9.5, tall = 10.8, wave = 18, bolts = 4, eyes = 1, floor = 0.5, glow = 0.8, stones = 9, add = 0.55, hover = 1.7, galaxy = 1 },
+	{ rise = 0.75, ball = 6.5, tall = 8.4, wave = 10, bolts = 3, flare = 2.2, strike = 0, eyes = 0.65, floor = 0.4, glow = 0.55 },
+	{ rise = 1.15, ball = 9.5, tall = 10, wave = 17, bolts = 4, flare = 2, strike = 1.5, eyes = 1, floor = 0.62, glow = 0.9, stones = 7 },
+	{ rise = 1.55, ball = 13, tall = 12.5, wave = 24, bolts = 5, flare = 1.7, strike = 0.85, eyes = 1, floor = 0.5, glow = 0.8, stones = 9, add = 0.55, hover = 1.7, galaxy = 1 },
 }
 -- Where small flames sit: part, height of the flame, how far above the middle of the part. R15 and R6.
 Look.limbs = {
@@ -36,17 +37,17 @@ end
 -- The rows that follow the whole body. at(state) = where the next particle is born (seen from the middle of the body, right / up / towards the camera),
 -- rate for the levels 1, 2, 3. tier = still drawn from far away. when = "run" "stand" "floor": only then.
 Look.rows = {
-	back = { tier = 1, rate = { 7, 7.5, 7.5 }, at = function(r) return V3(2.3 * r(), -0.35 + 0.8 * r(), -0.5) end, make = function(u, l, day) return Look.fire(l.tall * u, 0.72, day, { see = 0.3, add = l.add, z = -1.7, bright = 1.12, tilt = 9, fps = 34 }) end },
+	back = { tier = 1, wild = 1.3, rate = { 9, 8.5, 7.5 }, at = function(r) return V3(2.3 * r(), -0.35 + 0.8 * r(), -0.5) end, make = function(u, l, day) return Look.fire(l.tall * u, 0.72, day, { see = 0.3, add = l.add, z = -1.7, bright = 1.12, tilt = 9, fps = 34 }) end },
 	-- the pale heart of the fire: close to the body, so that he stands in front of light and his outline is clear
 	heart = { tier = 1, rate = { 7, 7, 5 }, at = function(r) return V3(1.7 * r(), 0.3 + 1.2 * r(), -0.4) end, make = function(u, l, day) return Look.fire((2.2 + l.tall * 0.27) * u, 0.5, day, { see = 0.32, add = l.add, z = -1, bright = 1.2, tilt = 12, wide = 13, fps = 38, color = C(222, 236, 255), last = Look.color.blue, up = 11 }) end },
-	right = { tier = 2, rate = { 0, 5, 5 }, at = function(r) return V3(1.8 + 0.7 * r(), -1.4 + 0.7 * r(), -0.3) end, make = function(u, l, day) return Look.fire(l.tall * 0.66 * u, 0.6, day, { see = 0.45, add = l.add, z = -1.3, bright = 1, tilt = 16 }) end },
-	left = { tier = 2, rate = { 0, 5, 5 }, at = function(r) return V3(-1.8 + 0.7 * r(), -1.4 + 0.7 * r(), -0.3) end, make = function(u, l, day) return Look.fire(l.tall * 0.66 * u, 0.6, day, { see = 0.45, add = l.add, z = -1.3, bright = 1, tilt = 16 }) end },
+	right = { tier = 2, wild = 2, rate = { 3.5, 6, 5 }, at = function(r) return V3(1.8 + 0.7 * r(), -1.4 + 0.7 * r(), -0.3) end, make = function(u, l, day) return Look.fire(l.tall * 0.66 * u, 0.6, day, { see = 0.45, add = l.add, z = -1.3, bright = 1, tilt = 16 }) end },
+	left = { tier = 2, wild = 2, rate = { 3.5, 6, 5 }, at = function(r) return V3(-1.8 + 0.7 * r(), -1.4 + 0.7 * r(), -0.3) end, make = function(u, l, day) return Look.fire(l.tall * 0.66 * u, 0.6, day, { see = 0.45, add = l.add, z = -1.3, bright = 1, tilt = 16 }) end },
 	-- dark smoke behind the light: without it nothing can shine
 	smoke = { tier = 2, rate = { 4, 10, 13 }, at = function(r) return V3(4.6 * r(), 0.2 + 3 * r(), -1.6) end, make = function(u, l, day)
 		local k = l.tall / 8 * u
 		return { Texture = "sim_smoke_8x8", Color = cs({ 0, C(70, 62, 112) }, { 1, C(30, 26, 52) }), Size = ns({ 0, 1.8 * k, 0.4 }, { 0.4, 3.6 * k, 0.9 }, { 1, 5.6 * k, 1.3 }), Squash = ns({ 0, 0.2 }, { 1, 0.75 }), Transparency = ns({ 0, 1 }, { 0.32, 0.5 - 0.1 * day }, { 0.6, 0.62 - 0.08 * day }, { 1, 1 }), Lifetime = NR(1, 1.6), Speed = NR(2, 5), SpreadAngle = V2(24, 24), Rotation = NR(0, 360), RotSpeed = NR(-25, 25), Acceleration = V3(0, 7, 0), LightEmission = 0, Brightness = 1, ZOffset = -3.2, VelocityInheritance = 0.92, Drag = 1.2 }
 	end },
-	embers = { tier = 2, rate = { 9, 22, 24 }, at = function(r) return V3(4.4 * r(), -1.2 + 3.2 * r(), 4.4 * r()) end, make = function(u, l)
+	embers = { tier = 2, wild = 1.5, rate = { 14, 24, 24 }, at = function(r) return V3(4.4 * r(), -1.2 + 3.2 * r(), 4.4 * r()) end, make = function(u, l)
 		return { Texture = "spark_streak", Color = cs({ 0, WHITE }, { 0.4, Look.color.hot }, { 1, Look.color.violet }), Size = ns({ 0, 0.05 }, { 0.2, 0.2 * u, 0.13 }, { 1, 0.02 }), Transparency = ns({ 0, 0 }, { 0.7, 0.15 }, { 1, 1 }), Lifetime = NR(0.5, 1.2), Speed = NR(4, 13), SpreadAngle = V2(38, 38), Orientation = Enum.ParticleOrientation.VelocityParallel, Squash = ns({ 0, 0.7 }, { 1, 0.1 }), Acceleration = V3(0, 9, 0), Drag = 1.4, LightEmission = 1, Brightness = 2.6, VelocityInheritance = 0.5 }
 	end },
 	-- thin threads of light that curl round him, like ink in water
@@ -69,6 +70,12 @@ Look.rows = {
 -- Rows that only answer something (Emit): a foot that lands, a jump.
 Look.shots = {
 	print = function(u, l, day) return Look.fire(1.7 * u, 0.62, day, { see = 0.25, bright = 1.1, wide = 4, up = 1.5, keep = 0 }) end, -- a foot leaves a flame behind
+	-- a long flame that licks outwards when it flares up; its top points where it flies
+	tongue = function(u, l, day)
+		local f = Look.fire(l.tall * 0.95 * u, 0.62, day, { see = 0.08, add = l.add, bright = 1.5, wide = 7, z = -0.4, fps = 40, up = 5, drag = 2.4 })
+		f.Speed, f.Orientation, f.RotSpeed, f.Rotation = NR(l.tall * 0.35 * u, l.tall * 0.8 * u), Enum.ParticleOrientation.VelocityParallel, NR(0), NR(0)
+		return f
+	end,
 	kick = function(u) return { Texture = "spark_streak", Color = cs({ 0, WHITE }, { 0.4, Look.color.hot }, { 1, Look.color.violet }), Size = ns({ 0, 0.3 * u, 0.1 }, { 1, 0 }), Transparency = ns({ 0, 0 }, { 0.8, 0.2 }, { 1, 1 }), Lifetime = NR(0.2, 0.5), Speed = NR(6, 20), SpreadAngle = V2(62, 62), Drag = 3, Acceleration = V3(0, -30, 0), Orientation = Enum.ParticleOrientation.VelocityParallel, Squash = ns({ 0, 1.2 }, { 1, 0.5 }), LightEmission = 1, Brightness = 2.6, VelocityInheritance = 0.25 } end,
 	ring = function(u, l, day) return { Texture = "sim_ring_8x8", Color = cs({ 0, WHITE }, { 1, C(150, 146, 255) }), Size = ns({ 0, 0.8 * u }, { 0.4, 2 * u }, { 1, 2.6 * u }), Transparency = ns({ 0, 0.1 }, { 0.6, 0.4 }, { 1, 1 }), Lifetime = NR(0.42), Speed = NR(0.01), Rotation = NR(0, 360), Orientation = Enum.ParticleOrientation.VelocityPerpendicular, LightEmission = 0.6 - 0.4 * day, Brightness = 1.1, VelocityInheritance = 0 } end,
 }

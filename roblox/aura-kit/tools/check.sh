@@ -1,6 +1,6 @@
 #!/bin/bash
 # Everything that can be checked without Roblox Studio, about half a minute:   tools/check.sh <folder with luau, luau-lsp, luau-compile, globalTypes.d.luau>
-# 1 the files are built  2 types  3 compiles  4 the rules (tools/tests.luau, 50 checks)  5 three plays run without a warning and stay in the budget  6 every picture is in the list for uploading
+# 1 the files are built  2 types  3 compiles  4 the rules (tools/tests.luau, 55 checks)  5 three plays run without a warning and stay in the budget  6 every picture is in the list for uploading
 L="${1:-$LUAU_TOOLS}"; cd "$(dirname "$0")/.." || exit 1
 export PYTHONDONTWRITEBYTECODE=1 PYTHONUTF8=1 LUAU="$L/luau"; T=$(mktemp -d); trap 'rm -rf "$T"' EXIT; bad=0
 python3 tools/build.py --map "$T/map.json" || exit 1

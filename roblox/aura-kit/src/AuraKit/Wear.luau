@@ -7,13 +7,14 @@ local Judge = require(script.Parent.Judge)
 local Look = require(script.Parent.Look)
 local Moment = require(script.Parent.Moment)
 local Stance = require(script.Parent.Stance)
-local Easel, Pen, Num, Ground, Aura, Doll, Lens, Voice, Sounds = Parts.Easel, Parts.Pen, Parts.Num, Parts.Ground, Parts.Aura, Parts.Doll, Parts.Lens, Parts.Voice, Parts.Sounds
+local Ear = require(script.Parent.Ear)
+local Easel, Pen, Num, Ground, Aura, Doll, Lens = Parts.Easel, Parts.Pen, Parts.Num, Parts.Ground, Parts.Aura, Parts.Doll, Parts.Lens
 local V3, CF, A, C, R = Vector3.new, CFrame.new, CFrame.Angles, Color3.fromRGB, math.rad
 local WHITE = Color3.new(1, 1, 1)
 local part, soft = Num.part, Num.soft
 local Wear = {}
 Wear.__index = Wear
-Wear.settings = { shake = true, sound = 0.8, stance = true, day = nil :: number? } -- day: 0 night, 1 day, nil = the clock of the game decides
+Wear.settings = { shake = true, sound = 1, stance = true, day = nil :: number? } -- day: 0 night, 1 day, nil = the clock of the game decides
 
 local function random(): number
 	return math.random() - 0.5
@@ -41,7 +42,7 @@ function Wear.new(model: Model, home: Instance): any
 	local w = setmetatable({
 		model = model, root = root, hum = hum, home = home, folder = f, easel = easel, pen = Pen.new(easel, "", 1 + math.floor(math.random() * 90)), u = u,
 		legs = if model:FindFirstChild("Torso") then 3 * u else root.Size.Y / 2 + hum.HipHeight, -- from the middle of the root down to the floor
-		limbs = {}, rows = {}, shots = {}, feet = {}, hands = {}, seats = {}, hums = {}, notes = {}, born = Workspace:GetServerTimeNow(),
+		limbs = {}, rows = {}, shots = {}, feet = {}, hands = {}, seats = {}, hums = {}, notes = {}, hits = {}, seed = math.random(1, 900), beat = -1, hit = 0, heard = 0, ran = 0, born = Workspace:GetServerTimeNow(),
 		tier = 3, k = 0, shown = 0, high = 0, go = 0, bank = 0, still = 1, calm = 0, air = 0, fall = 0, seen = "", burnt = 0, day = daylight(),
 	}, Wear)
 	w:read(true)
@@ -64,24 +65,14 @@ function Wear.read(w: any, first: boolean?)
 		return
 	end
 	local L, r = to, w.rise
-	local function note(t: number, name: string, loud: number, speed: number, life: number?)
-		table.insert(w.notes, { t = at + t, name = name, loud = loud, speed = speed, life = life })
+	Ear.hush(w.gather) -- he changed his mind while he gathered
+	w.gather = nil
+	local function note(t: number, name: string, loud: number)
+		table.insert(w.notes, { t = at + t, name = name, loud = loud })
 	end
 	if to > from then
-		note(0, "charge", 0.5 + 0.12 * L, 1.35 - 0.16 * L)
-		note(0, "rumble_loop", 0.3 + 0.2 * L, 0.85, r)
-		note(r * 0.35, "whirl_loop", 0.5, 1.1, r * 0.6)
-		note(r, "star_burst", 0.55 + 0.32 * L, 0.98 - 0.12 * L)
-		note(r + 0.01, "wave", 0.45 + 0.25 * L, 1.05 - 0.08 * L)
-		if L >= 2 then
-			note(r, "quake", 0.4 * L, 0.8)
-			note(r + 0.05, "stone_break", 0.3 * L, 0.85)
-			note(r + 0.8, "stone_hit", 0.35, 1.2)
-		end
-		if L >= 3 then
-			note(r + 0.35, "harp3", 0.5, 0.8)
-			note(r + 0.7, "harp5", 0.45, 0.9)
-		end
+		note(0, "charge" .. L, 1)
+		note(r, "burst" .. L, 1)
 		if Wear.settings.shake then
 			local mid = w.root.Position
 			local wishes: { any } = {}
@@ -92,12 +83,11 @@ function Wear.read(w: any, first: boolean?)
 					table.insert(wishes, { t = i * 0.16, life = 0.16, shake = 0.05 + 0.13 * i * 0.16 / r })
 				end
 			end
-			table.insert(wishes, { t = r, life = 0.3, shake = 0.24 + 0.22 * L, at = mid, reach = 16 + 14 * L })
+			table.insert(wishes, { t = r, life = 0.3 + 0.06 * L, shake = 0.3 + 0.3 * L, at = mid, reach = 16 + 14 * L })
 			Lens.add(wishes, at)
 		end
 	elseif to == 0 then
-		note(0, "fire_break", 0.35, 1.1)
-		note(0.24, "light_break", 0.4, 0.75)
+		note(0, "off", 0.6 + 0.13 * from)
 		if not first then
 			Moment.off(w.home, at, w:mid(), w:view(), w.u)
 		end
@@ -303,27 +293,49 @@ local function crawl(w: any, now: number, view: Vector3, n: number)
 		end
 	end
 end
--- Sounds that stay with him
-local function hum(w: any, name: string, loud: number, speed: number)
-	local h = w.hums[name]
-	if not h then
-		h = { loud = 0 }
-		w.hums[name] = h
-		local row = Sounds.list[name]
-		if Sounds.id ~= "" and row then
-			local s = Instance.new("Sound")
-			s.Name, s.SoundId, s.Volume, s.PlaybackSpeed, s.PlaybackRegionsEnabled = "AuraHum", Sounds.id, 0, speed, true
-			s.PlaybackRegion, s.LoopRegion, s.Looped = NumberRange.new(row[1], row[1] + row[2]), NumberRange.new(row[1], row[1] + row[2]), true
-			s.RollOffMode, s.RollOffMinDistance, s.RollOffMaxDistance = Enum.RollOffMode.InverseTapered, 12, 90
-			s.Parent = w.root
-			s:Play()
-			h.sound, h.full = s, row[3] * 2.2
+-- Lightning that jumps from him into the floor: a thick bolt that strikes twice, a flash on the stones, sparks. Every strike that is seen is heard.
+local function strike(w: any, now: number, floor: any, view: Vector3, loud: number)
+	if not floor.hit or #w.hits > 5 then
+		return
+	end
+	local a = math.random() * 6.283
+	local side = Vector3.yAxis:Cross(view)
+	local d = (side * math.cos(a) + view * math.sin(a) * 0.9).Unit
+	local far = (3 + 4.5 * math.random()) * w.u * (0.8 + 0.12 * w.level)
+	local spot = Ground.under(floor.p + d * far + V3(0, 2, 0), 1)
+	if not spot.hit or math.abs(spot.p.Y - floor.p.Y) > 4 * w.u then
+		return
+	end
+	table.insert(w.hits, { t = now, from = d * 0.7 * w.u + V3(0, (random() * 2 + 0.6) * w.u, 0), to = spot, seed = math.random(1, 9999), wide = (0.13 + 0.035 * w.level) * w.u })
+	shoot(w, "kick", spot.p + spot.n * 0.15, 9 + 3 * w.level)
+	if loud > 0 and now - w.heard > 0.3 then
+		w.heard = now
+		Ear.play(w.home, "zap", spot.p, loud * Wear.settings.sound)
+	end
+end
+local function strikes(w: any, now: number, mid: Vector3)
+	for i = #w.hits, 1, -1 do
+		local h = w.hits[i]
+		local t = now - h.t
+		if t > 0.42 then
+			table.remove(w.hits, i)
+			continue
 		end
+		local pen = Pen.new(w.easel, "h" .. h.seed % 6, h.seed)
+		pen.t = t
+		local color = if h.seed % 3 == 0 then Look.color.violet else Look.color.blue
+		pen:bolt(0, 0.14, mid + h.from, h.to.p, h.wide, color, { wild = 0.1, step = 1, forks = 3, z = 0.6 })
+		pen:bolt(0.17, 0.17, mid + h.from, h.to.p, h.wide * 0.7, color, { wild = 0.13, step = 1, forks = 2, z = 0.6 })
+		w.easel:flat("glow_soft", Ground.frame(h.to, Vector3.zAxis, 0.08), (2.6 + 5 * t) * w.u, Look.color.blue, 0.35 + 0.65 * math.min(1, t / 0.42), { glow = 1, bright = 1.6, z = 0.15 })
 	end
-	h.loud, h.speed = loud, speed
-	if h.sound then
-		h.sound.Volume = math.min(3, h.full * loud * Voice.volume)
-	end
+end
+-- Every few seconds the fire flares up: 0..1, up in a tenth of a second, down in half a second. The beat comes from the clock and his own number, so it needs no message.
+local function flaring(w: any, now: number, level: number): (number, number, number)
+	local every = Look.level(level).flare
+	local x = (now + w.seed * 0.37) / every
+	local beat = math.floor(x)
+	local t = (x - beat - 0.45 * Num.hash(beat, w.seed)) * every
+	return if t < 0 then 0 else math.min(1, t / 0.1) * math.exp(-math.max(0, t - 0.1) * 3.4), if t >= 0 then beat else beat - 1, t
 end
 
 function Wear.draw(w: any, now: number, dt: number): boolean -- false = nothing left to see
@@ -399,14 +411,18 @@ function Wear.draw(w: any, now: number, dt: number): boolean -- false = nothing 
 		if n.t <= now then
 			table.remove(w.notes, i)
 			if now - n.t < 0.4 then
-				Voice.play(w.home, n.name, mid, n.loud * Wear.settings.sound, n.speed, n.life)
+				local made = Ear.play(w.home, n.name, mid, n.loud * Wear.settings.sound, 1)
+				if n.t < w.at + w.rise then
+					w.gather = made
+				end
 			end
 		end
 	end
 	if not grounded then
 		if w.air == 0 and v.Y > 20 and k > 0.4 and tier >= 2 then -- jumps off
 			shoot(w, "ring", floor.p + floor.n * 0.1, 2, floor.n)
-			shoot(w, "kick", foot, 14)
+			shoot(w, "kick", foot, 14 + 6 * level)
+			Ear.play(w.home, "jump", foot, (0.5 + 0.15 * level) * Wear.settings.sound)
 		end
 		w.air += dt
 		w.fall = math.min(w.fall, v.Y)
@@ -414,8 +430,12 @@ function Wear.draw(w: any, now: number, dt: number): boolean -- false = nothing 
 		if w.air > 0.14 and w.fall < -24 and k > 0.4 and tier >= 2 then
 			local force = part(-w.fall, 24, 110) * (if level >= 2 then 1 else 0.5)
 			Moment.land(w.home, now, foot, force, u)
-			Voice.play(w.home, "giant_step", foot, (0.25 + 0.7 * force) * Wear.settings.sound, 1.15 - 0.3 * force)
-			Voice.play(w.home, "wind_hit", foot, 0.5 * Wear.settings.sound, 1.1)
+			Ear.play(w.home, if force > 0.55 then "land2" else "land1", foot, (0.55 + 0.45 * force) * Wear.settings.sound)
+			if force > 0.55 then
+				for _ = 1, 1 + level do
+					strike(w, now, floor, view, 0)
+				end
+			end
 			if Wear.settings.shake and force > 0.25 then
 				Lens.add({ { t = 0, life = 0.15, shake = 0.5 * force, at = foot, reach = 18 } }, now)
 			end
@@ -423,6 +443,44 @@ function Wear.draw(w: any, now: number, dt: number): boolean -- false = nothing 
 		w.air, w.fall = 0, 0
 	end
 
+	-- he flares up
+	local flare = 0
+	if k > 0.7 and not rising and to > 0 and (w.late or t > rise + 0.9) then
+		local beat, since
+		flare, beat, since = flaring(w, now, level)
+		if w.beat < 0 and since > 0.1 then
+			flare = 0 -- came in the middle of one: not this time
+		end
+		if beat ~= w.beat and (w.beat >= 0 or since < 0.1 or since > 0.8) then
+			if since >= 0 and since < 0.1 and tier >= 2 then
+				w.flares = (w.flares or 0) + 1
+				for i = 1, 2 + level do
+					local s = if i % 2 == 0 then 1 else -1
+					local lean = 0.35 + 0.75 * math.random()
+					local out = view:Cross(Vector3.yAxis) * s
+					shoot(w, "tongue", mid + out * 0.9 * u + V3(0, (random() * 2.4 - 0.4) * u, 0) - view * 0.7 * u, 1, (out * lean + Vector3.yAxis).Unit)
+				end
+				shoot(w, "kick", mid, 8 + 5 * level)
+				Ear.play(w.home, "flare", mid, (0.5 + 0.16 * level) * Wear.settings.sound)
+				if tier == 3 and level >= 2 then
+					for _ = 1, level - 1 do
+						strike(w, now, floor, view, 0)
+					end
+				end
+			end
+			w.beat = beat
+		end
+	else
+		w.beat = -1
+	end
+	-- lightning into the floor: on its own beat, faster and faster while he gathers
+	if tier == 3 and up < 7 * u and k > 0.35 and l.strike > 0 and not rising and (w.late or t > rise + 0.7) or rising and to >= 2 and t > 0.35 * rise and tier == 3 then
+		if now > w.hit then
+			local x = if rising then part(t, 0, rise) else 0
+			w.hit = now + (if rising then Num.mix(0.4, 0.09, x) else l.strike * (0.5 + math.random()))
+			strike(w, now, floor, view, if rising then 0 else 0.5 + 0.12 * level)
+		end
+	end
 	-- the fire: small ones on every limb, the big ones round the body
 	local own = if w:own() then 1 - 0.3 * w.go else 1 -- his own view stays free while he runs
 	-- rising it hangs below him, falling it goes along: otherwise a pillar of fire stands in the air above him
@@ -434,7 +492,7 @@ function Wear.draw(w: any, now: number, dt: number): boolean -- false = nothing 
 			w.built = nil -- a new arm or leg (the avatar has just been changed): it gets its fire in the next picture
 			continue
 		end
-		local rate = if tier >= 2 and not (first and (name == "Head" or string.find(name, "Torso"))) then 6 * k * Easel.detail * (if tier == 3 then 1 else 0.6) else 0
+		local rate = if tier >= 2 and not (first and (name == "Head" or string.find(name, "Torso"))) then 6 * k * Easel.detail * (if tier == 3 then 1 else 0.6) * (1 + 0.8 * flare) else 0
 		flow(s, rate, tail)
 		if rate > 0 then
 			place(s, b.CFrame * V3(b.Size.X * 0.9 * random(), b.Size.Y * 0.85 * random(), b.Size.Z * 0.5 * random()) + V3(0, s.lift * u, 0))
@@ -443,7 +501,7 @@ function Wear.draw(w: any, now: number, dt: number): boolean -- false = nothing 
 	local side = Vector3.yAxis:Cross(view)
 	for name, s in w.rows do
 		local row = Look.rows[name]
-		local rate = row.rate[level] * k * Easel.detail * own
+		local rate = row.rate[level] * k * Easel.detail * own * (1 + (if row.wild then row.wild * flare else 0))
 		if name == "smoke" then
 			rate *= 1 - 0.6 * w.go -- he would run into his own smoke
 		end
@@ -463,7 +521,7 @@ function Wear.draw(w: any, now: number, dt: number): boolean -- false = nothing 
 
 	-- drawn light
 	local pulse = 0.93 + 0.07 * math.sin(now * 23) * math.sin(now * 7.1)
-	local glow = l.glow * math.min(k, 1.15)
+	local glow = l.glow * math.min(k, 1.15) * (1 + 0.45 * flare)
 	if not first then
 		local eye = if cam then cam.CFrame.Position - mid else view
 		local face = CFrame.lookAt(mid - view * 2.4 * u, mid - view * 2.4 * u + (if eye.Magnitude > 0.1 then eye.Unit else view)) * A(R(90), 0, 0)
@@ -489,7 +547,8 @@ function Wear.draw(w: any, now: number, dt: number): boolean -- false = nothing 
 			end
 			Doll.wind(model, if k > 0.1 then V3(20 * math.sin(now * 5), 70 + 20 * math.sin(now * 9), 0) - flat * 5 else nil)
 		end
-		Aura.crackle(p, mid, 3 * u, math.min(k, 1.3) * (if rising then 0.5 + 0.7 * t / rise else 1), view, { n = l.bolts, wide = u })
+		Aura.crackle(p, mid, 3 * u, math.min(k, 1.3) * (if rising then 0.6 + 1.1 * t / rise else 1 + 0.6 * flare), view, { n = l.bolts, wide = u * (1.1 + 0.5 * flare) })
+		strikes(w, now, mid)
 		if level >= 2 then
 			crawl(w, now, view, if level >= 3 then 2 else 1)
 			ribbons(w, now, soft(part(speed, 8, 15)) * math.min(k, 1))
@@ -517,12 +576,29 @@ function Wear.draw(w: any, now: number, dt: number): boolean -- false = nothing 
 		end)
 		e:flat("glow_soft", CFrame.lookAt(mid, mid + view) * A(R(90), 0, 0), (3 + 5 * x - 6 * soft(part(t, rise - 0.15, rise))) * u, Look.color.hot, 1 - 0.3 * x * x, { glow = 1, z = -1 })
 	end
-	if Wear.settings.sound > 0 then
-		hum(w, "fire_loop", (0.42 + 0.16 * level) * math.min(k, 1.2) * Wear.settings.sound, 0.72)
-		if level >= 3 then
-			hum(w, "whirl_loop", 0.36 * w.high * Wear.settings.sound, 0.8)
+	-- what one hears of it all the time: loud when it breaks loose, then it steps back; running, falling and flaring bring it up again
+	local want: { [string]: { number } } = {}
+	local loud = Wear.settings.sound * (if w:own() then 1 else 0.7)
+	if loud > 0 and tier >= 2 and to + from > 0 then
+		local fresh = if w.late or rising then 0 else math.exp(-math.max(0, t - rise - 0.5) * 0.6)
+		local busy = math.max(w.go, if w.air > 0.05 then 0.8 else 0)
+		local under = if to > from and not w.late and t >= rise and t < rise + 0.45 then 0.25 else 1 -- the blast stands alone
+		if k > 0.1 then
+			want["core" .. level] = { loud * under * math.min(k, 1) * (0.62 + 0.4 * fresh + 0.25 * busy + 0.45 * flare), 1 + 0.07 * busy + 0.05 * flare }
+		end
+		if busy > 0.05 then
+			want.air = { loud * under * busy * math.min(k, 1) * (0.55 + 0.15 * level), 0.86 + 0.2 * busy + 0.1 * math.clamp(-v.Y / 60, -1, 1) }
+		end
+		if w.high > 0.05 then
+			want.void = { loud * w.high * 0.85, 1 }
 		end
 	end
+	Ear.loops(w.hums, root, want, dt, if rising then 24 else 3)
+	if w.go > 0.5 and not w.runs and grounded and k > 0.5 and now - w.ran > 1.2 then
+		w.ran = now
+		Ear.play(w.home, "go", mid, (0.45 + 0.15 * level) * loud)
+	end
+	w.runs = w.go > (if w.runs then 0.25 else 0.5)
 	e:close()
 	return true
 end
@@ -553,11 +629,8 @@ function Wear.close(w: any)
 			a:Destroy()
 		end)
 	end
-	for _, h in w.hums do
-		if h.sound then
-			h.sound:Destroy()
-		end
-	end
+	Ear.stop(w.hums)
+	Ear.hush(w.gather)
 	if w.burnt ~= 0 and Doll.get(w.model) then
 		Doll.power(w.model, 0, Look.color.blue)
 		Doll.wind(w.model, nil)

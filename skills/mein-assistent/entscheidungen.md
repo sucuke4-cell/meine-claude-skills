@@ -5,6 +5,8 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-28 – Aura: eigene Töne statt Feuer-Geräusch, alle Stufen stärker und wilder** · „dieses feuer ton da passt einfach nicht zu sfx … wir haben ja extra ein skill erstellt für sfx“, „Stärker und wilder“, „Ausbruch mit mehr Wucht“ · Nutzer · Regel: Töne für etwas Neues immer mit `sfx-designer` selbst bauen, nicht fertige aus einem anderen Kit nehmen · (offen: Film geschickt, OK steht aus)
+
 **2026-12-28 – Aura Star Tide: Aussehen gut, als echter Roblox-Code gebaut** · „kannst du es dan in roblox code bauen und dir richtig mühe geben bei dieser aura“ · Nutzer · Kit `roblox/aura-kit/`, drei Stufen, für Spieler, Monster und Statuen. Kein Ja für: Bilder hochladen, Einbau in ein Spiel, großer Star-Tide-Film · (offen: ja)
 
 **2026-12-28 – Figuren: eigene klassische Roblox-Blockfiguren, nicht aus einem fremden Skill** · „bleib einfach bei roblox charaktere“, „das du selber ein charakter machst und nicht ein von dem skill … halt wie immer“ · Nutzer · Eckiger Körper, runder Blockkopf, flaches Gesicht, keine Nase, keine Finger, dazu echte Haare, Stofffalten, Naht, Schal. Gebaut als `Doll`-Looks `storm`, `rainy`, `night` (`move-kit/tools/shapes_hero.py`). Die knetartige Doll-Figur nicht mehr für neue Filme nehmen · (offen: Bilder gezeigt, OK steht aus)

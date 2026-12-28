@@ -63,14 +63,29 @@ function Moment.burst(home: Instance, zero: number, mid: Vector3, foot: Vector3,
 	local stone = { bit = { "rock1", "rock2", "rock3" }, color = spot.color, light = spot.color:Lerp(WHITE, 0.28), dark = spot.color:Lerp(Color3.new(), 0.5), mat = spot.mat, tr = 0, dust = spot.color:Lerp(Look.color.dust, 0.6), glow = 0 }
 	Moment.start(home, zero, if near and level >= 2 then 3.4 else 1.4, function(p, t)
 		if t < 0.6 then
-			Aura.ball(p, 0, mid, size, view, { core = Moment.flashes })
+			Aura.ball(p, 0, mid, size, view, { core = false })
+			if Moment.flashes then
+				p:burst("flash", 0, 1, CF(mid - view * 2 * u), nil, function()
+					return { Texture = "glow_soft", Color = ColorSequence.new(C(206, 228, 255)), Size = ns({ 0, size * 0.75 }, { 1, size * 1.2 }), Transparency = ns({ 0, 0.4 }, { 0.3, 0.8 }, { 1, 1 }), Lifetime = NR(0.26), Speed = NR(0), LightEmission = 1, Brightness = 1.2, ZOffset = -2.4 }
+				end)
+			end
+			p:burst("pillar", 0, 4 + 3 * level, CF(foot + V3(0, 1.4 * u, 0) - view * 1.4 * u), V3(2.6 + level, 0.6, 1.4) * u, function() -- the fire shoots up
+				return { Texture = "sim_flame_8x8", FlipbookMode = Enum.ParticleFlipbookMode.Loop, FlipbookFramerate = NR(34, 46), FlipbookStartRandom = true, Color = cs({ 0, WHITE }, { 0.4, C(190, 220, 255) }, { 1, Look.color.violet }), Size = ns({ 0, size * 0.35, size * 0.1 }, { 0.25, size * 1.05, size * 0.2 }, { 1, size * 0.8, size * 0.2 }), Transparency = ns({ 0, 0.4 }, { 0.15, 0.1 }, { 0.6, 0.35 }, { 1, 1 }), Lifetime = NR(0.45, 0.95), Speed = NR(size * 0.8, size * 2.1), SpreadAngle = Vector2.new(16, 16), Drag = 2.6, Rotation = NR(-16, 16), LightEmission = 0.7, Brightness = 1.4, ZOffset = -1.8 }
+			end)
 			if near then
 				Aura.wave(p, "w", 0, spot, l.wave * u)
+				for i = 1, 2 + 2 * level do -- lightning in all directions into the floor, one after the other
+					local d = Num.dir(Num.ring(i, 2 + 2 * level, p.seed + 11, 0.5))
+					local far = l.wave * (0.32 + 0.3 * Num.hash(i, p.seed + 5)) * u
+					local q = Pen.new(p.e, p.key .. "r" .. i, i * 37 + p.seed)
+					q.t = t
+					q:bolt(0.03 * (i % 4), 0.2 + 0.12 * Num.hash(i, 8), mid + d * 0.6 * u, spot.p + d * far + V3(0, 0.1, 0), (0.12 + 0.05 * level) * u, if i % 3 == 0 then Look.color.violet else Look.color.blue, { wild = 0.09, step = 2.4, forks = 2 })
+				end
 			end
 		end
 		if near and level >= 2 then
 			gaps(p, spot, l.wave * 0.72 * u, 3.2)
-			p:stones("st", 0, spot, 5 + 4 * level, l.wave * 0.85 * u, 4 * level * u, (0.32 + 0.16 * level) * u, stone, { stay = 0.8 })
+			p:stones("st", 0, spot, 6 + 5 * level, l.wave * 0.85 * u, 5 * level * u, (0.32 + 0.16 * level) * u, stone, { stay = 0.8 })
 		end
 		if near and level >= 3 then
 			p:slabs(0, spot, 4.2 * u, 11, 2.1, 24)

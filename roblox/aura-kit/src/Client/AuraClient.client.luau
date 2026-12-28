@@ -7,7 +7,7 @@ local UserInputService = game:GetService("UserInputService")
 local Players = game:GetService("Players")
 local Aura = require(ReplicatedStorage:WaitForChild("AuraKit") :: ModuleScript) :: any
 local wish = ReplicatedStorage:WaitForChild("AuraKit_Wish") :: RemoteEvent
-Aura.start({ shapes = ReplicatedStorage:WaitForChild("MoveKit_Shapes") }) -- sounds = "rbxassetid://..." once MoveKit.ogg is uploaded
+Aura.start({ shapes = ReplicatedStorage:WaitForChild("MoveKit_Shapes") }) -- sounds = "rbxassetid://..." once AuraKit.ogg is uploaded (silent until then)
 
 local KEY, HOLD = Enum.KeyCode.G, 0.45
 local me = Players.LocalPlayer

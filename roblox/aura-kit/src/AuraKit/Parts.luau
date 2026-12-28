@@ -1,4 +1,4 @@
--- Parts: the tested pieces of MoveKit this aura is built with (drawing without leftovers, floor, body, camera, sound). MoveKit lies beside AuraKit.
+-- Parts: the tested pieces of MoveKit this aura is built with (drawing without leftovers, floor, body, camera). MoveKit lies beside AuraKit.
 local Kit = script.Parent.Parent:WaitForChild("MoveKit") :: any
 return {
 	Easel = require(Kit.Easel) :: any,
@@ -12,6 +12,4 @@ return {
 	Acting = require(Kit.Acting) :: any,
 	Doll = require(Kit.Doll) :: any,
 	Lens = require(Kit.Lens) :: any,
-	Voice = require(Kit.Voice) :: any,
-	Sounds = require(Kit.Sounds) :: any,
 }

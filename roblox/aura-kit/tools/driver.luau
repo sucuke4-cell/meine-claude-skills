@@ -145,7 +145,7 @@ if set then
 	for _, o in set:GetDescendants() do if o:IsA("BasePart") and not glass[o] then solid(o, out) end end
 	say('S {"p":[' .. table.concat(out, ",") .. '],"l":[' .. table.concat(lamps, ",") .. "]}")
 end
-kit.Voice.heard = function(name, at, loud, speed, life) say(string.format('N ["%s",%.3f,%.2f,%.2f,%.2f,%.3f,%.3f,%.3f]', name, t, at.X, at.Y, at.Z, loud, speed, life or 0)) end
+Kit.Ear.heard = function(name, at, loud, speed) say(string.format('N ["%s",%.3f,%.2f,%.2f,%.2f,%.3f,%.3f]', name, t, at.X, at.Y, at.Z, loud, speed)) end
 math.randomseed(7)
 say("I " .. n(play.length) .. " " .. n(play.length))
 local accum, dust, peak, alive, load = {}, 0, { parts = 0, beams = 0, lamps = 0, emitters = 0, alive = 0 }, {}, {}
@@ -188,7 +188,7 @@ for f = 0, math.floor(play.length * FPS) do
 	local now = 0 for i = #alive, 1, -1 do if alive[i][1] < t then alive[i] = alive[#alive] alive[#alive] = nil else now += alive[i][2] end end
 	for k, v in { parts = #out - base, beams = #beams, lamps = #lamps, emitters = on, alive = now } do peak[k] = math.max(peak[k], v) end
 	if f % 15 == 0 then table.insert(load, now) end
-	if f % 30 == 0 then for m, w in Kit.worn do for name, h in w.hums do if h.loud > 0.01 then local p = w.root.Position say(string.format('N ["%s",%.3f,%.2f,%.2f,%.2f,%.3f,%.3f,1.0]', name, t, p.X, p.Y, p.Z, h.loud * 1.6, h.speed)) end end end end
+	for m, w in Kit.worn do local p = w.root.Position for name, h in w.hums do say(string.format('H ["%s%s","%s",%d,%.2f,%.2f,%.2f,%.4f,%.4f]', m.Name, name, name, f, p.X, p.Y, p.Z, h.loud, h.speed)) end end
 	say('F {"p":[' .. table.concat(out, ",") .. '],"b":[' .. table.concat(beams, ",") .. '],"l":[' .. table.concat(lamps, ",") .. '],"cam":[0,0,0,1,0,0,0,1,0,0,0,1,70],"post":null}')
 	local c = M.workspace.CurrentCamera
 	say('V {"t":' .. n(t) .. ',"shot":' .. shot .. ',"v":[' .. mat(c.CFrame) .. "," .. n(c.FieldOfView) .. ',0,30],"x":{"post":null,"pace":1,"sun":1,"flash":[0,1,1,1]}}')

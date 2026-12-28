@@ -6,7 +6,7 @@ import json, os, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); MK = os.path.join(os.path.dirname(ROOT), "move-kit"); sys.dont_write_bytecode = True; sys.path.insert(0, os.path.join(MK, "tools"))
 import build_place as b
 # what the aura needs of MoveKit; the 39 moves, the target and the rest stay out
-NEED = "Easel Pen Num Ground Pictures PictureIds Shapes Skins Stuff Aura Acting Recorded Doll Lens Voice Sounds".split(); SHAPES = "rock1 rock2 rock3 slab".split()
+NEED = "Easel Pen Num Ground Pictures PictureIds Shapes Skins Stuff Aura Acting Recorded Doll Lens".split(); SHAPES = "rock1 rock2 rock3 slab".split()
 def read(p): return open(p, encoding="utf-8").read()
 INIT = "-- Only the pieces AuraKit needs. If your game has the whole MoveKit already, use that one and leave this folder out.\nreturn {}\n"
 def mods(d, names): return "".join(b.item("ModuleScript", n, read(f"{d}/{n}.luau")) for n in names)

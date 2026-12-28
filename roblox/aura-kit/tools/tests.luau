@@ -17,9 +17,14 @@ return function(X)
 	-- the key
 	X.key(true) run(0.1) X.key(false) hold("one tap: level 1", level(me) == 1) run(0.1) hold("it is drawn", Kit.count() == 1 and fires(me) > 8, fires(me))
 	X.key(true) X.key(false) hold("tapping like mad changes nothing", level(me) == 1) run(2) hold("small and quiet: no galaxy, no hovering", me.Character:FindFirstChild("Head").CFrame.p.Y < 5.3)
+	Kit.Tones.id = if Kit.Tones.id == "" then "rbxassetid://1" else Kit.Tones.id
+	do local q = Kit.worn[me.Character] local f0 = q.flares or 0 run(8) hold("the fire flares up every few seconds", (q.flares or 0) - f0 >= 2 and (q.flares or 0) - f0 <= 5, (q.flares or 0) - f0) hold("one loop of energy, no more", q.hums.core1 ~= nil and q.hums.air == nil and q.hums.void == nil) end
+	local said = {} Kit.Ear.heard = function(name) table.insert(said, name) end
 	X.key(true) run(0.1) X.key(false) run(3) hold("second tap: level 2", level(me) == 2)
+	do local one, two = 0, 0 for _, s in said do if s == "charge2" then one += 1 elseif s == "burst2" then two += 1 end end hold("one sound for the gathering, one for the blast", one == 1 and two == 1, table.concat(said, " ")) end
+	do local q = Kit.worn[me.Character] hold("the energy of level 2 alone", q.hums.core2 ~= nil and q.hums.core1 == nil) end Kit.Ear.heard = nil
 	X.key(true) run(0.1) X.key(false) run(4) hold("third tap: level 3, he hangs in the air", level(me) == 3 and me.parts.Head.CFrame.p.Y > 5.6, me.parts.Head.CFrame.p.Y) hold("his real body stays where it is", math.abs(me.root.CFrame.p.Y - 3) < 0.01)
-	X.key(true) run(0.1) X.key(false) hold("fourth tap: off", level(me) == 0) run(5) hold("and everything is put away", Kit.count() == 0 and live() <= 1 and select(2, fires(me)) == 0, Kit.count() .. " " .. live() .. " " .. select(2, fires(me))) hold("the clock of the pictures stands still", #Run.PreSimulation.list == 0)
+	X.key(true) run(0.1) X.key(false) hold("fourth tap: off", level(me) == 0) run(5) hold("no sound stays", (function() for _, o in me.Character:GetDescendants() do if o.ClassName == "Sound" then return false end end return true end)()) hold("and everything is put away", Kit.count() == 0 and live() <= 1 and select(2, fires(me)) == 0, Kit.count() .. " " .. live() .. " " .. select(2, fires(me))) hold("the clock of the pictures stands still", #Run.PreSimulation.list == 0)
 	hold("he stands on the floor again", me.parts.Head.CFrame.p.Y < 5.3, me.parts.Head.CFrame.p.Y)
 	X.key(true) run(0.1) X.key(false) run(1) X.key(true) run(0.7) hold("holding the key: off", level(me) == 0) X.key(false) hold("letting go does not switch it on again", level(me) == 0) run(4)
 	X.UI.InputBegan.fire({ KeyCode = M.Enum.KeyCode.G, UserInputType = M.Enum.UserInputType.Keyboard }, true) X.UI.InputEnded.fire({ KeyCode = M.Enum.KeyCode.G }) hold("a G in the chat is only a letter", level(me) == 0) run(1)

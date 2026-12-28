@@ -13,8 +13,10 @@ local Parts = require(script.Parts)
 local Look = require(script.Look)
 local Moment = require(script.Moment)
 local Wear = require(script.Wear)
-local Judge, Easel, Voice = AuraKit.Judge, Parts.Easel, Parts.Voice
-AuraKit.Look, AuraKit.Wear, AuraKit.Moment, AuraKit.Parts = Look, Wear, Moment, Parts
+local Ear = require(script.Ear)
+local Tones = require(script.Tones) :: any
+local Judge, Easel = AuraKit.Judge, Parts.Easel
+AuraKit.Look, AuraKit.Wear, AuraKit.Moment, AuraKit.Parts, AuraKit.Ear, AuraKit.Tones = Look, Wear, Moment, Parts, Ear, Tones
 AuraKit.settings = Wear.settings :: any
 AuraKit.settings.most = 4 -- so many people burn in full detail, the nearest ones; phones 2
 AuraKit.settings.flashes = true
@@ -70,7 +72,7 @@ local before = 0
 local function draw(dt: number)
 	local now = Workspace:GetServerTimeNow()
 	Easel.look(true)
-	local heard = Voice.step()
+	local heard = Ear.step()
 	Moment.flashes = AuraKit.settings.flashes
 	if now - before > 0.25 or now < before then
 		before = now
@@ -152,7 +154,7 @@ local function remove(model: Instance)
 	put(model)
 end
 
--- o.shapes = the folder MoveKit_Shapes, o.sounds = id of the uploaded MoveKit.ogg, o.pictures = more { name = "rbxassetid://..." }
+-- o.shapes = the folder MoveKit_Shapes, o.sounds = id of the uploaded AuraKit.ogg, o.pictures = more { name = "rbxassetid://..." }
 function AuraKit.start(o: any?)
 	if o and o.shapes then
 		Parts.Shapes.setup(o.shapes)
@@ -162,14 +164,14 @@ function AuraKit.start(o: any?)
 		Parts.Pictures.use(o.pictures)
 	end
 	if o and o.sounds then
-		Parts.Sounds.id = o.sounds
+		Tones.id = o.sounds
 	end
 	local function fit() -- phones: fewer particles, no lamps
 		Easel.detail = if UserInputService.PreferredInput == Enum.PreferredInput.Touch then 0.55 else 1
 	end
 	fit()
 	UserInputService:GetPropertyChangedSignal("PreferredInput"):Connect(fit)
-	Voice.preload()
+	Ear.preload()
 	task.spawn(Parts.Pictures.warm)
 	for _, n in { "rock1", "rock2", "rock3", "slab" } do
 		task.spawn(Parts.Shapes.load, n)

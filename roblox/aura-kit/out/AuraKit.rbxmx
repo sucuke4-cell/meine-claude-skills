@@ -1,5 +1,5 @@
 <roblox version="4">
-<Item class="Folder" referent="R96"><Properties><string name="Name">AuraKit_Package</string></Properties><Item class="Folder" referent="R93"><Properties><string name="Name">into ReplicatedStorage</string></Properties><Item class="ModuleScript" referent="R70"><Properties><string name="Name">AuraKit</string><ProtectedString name="Source">-- AuraKit: an aura one can wear in the game. Three levels, for players, monsters, statues, on R15 and R6, big and small.
+<Item class="Folder" referent="R96"><Properties><string name="Name">AuraKit_Package</string></Properties><Item class="Folder" referent="R93"><Properties><string name="Name">into ReplicatedStorage</string></Properties><Item class="ModuleScript" referent="R72"><Properties><string name="Name">AuraKit</string><ProtectedString name="Source">-- AuraKit: an aura one can wear in the game. Three levels, for players, monsters, statues, on R15 and R6, big and small.
 --   server:  require(ReplicatedStorage.AuraKit).Judge.set(body, 2)        client: require(ReplicatedStorage.AuraKit).start({ shapes = ReplicatedStorage.MoveKit_Shapes })
 --   AuraKit.settings.shake / sound / stance / day / flashes / most        see README.md
 local CollectionService = game:GetService("CollectionService")
@@ -14,8 +14,10 @@ local Parts = require(script.Parts)
 local Look = require(script.Look)
 local Moment = require(script.Moment)
 local Wear = require(script.Wear)
-local Judge, Easel, Voice = AuraKit.Judge, Parts.Easel, Parts.Voice
-AuraKit.Look, AuraKit.Wear, AuraKit.Moment, AuraKit.Parts = Look, Wear, Moment, Parts
+local Ear = require(script.Ear)
+local Tones = require(script.Tones) :: any
+local Judge, Easel = AuraKit.Judge, Parts.Easel
+AuraKit.Look, AuraKit.Wear, AuraKit.Moment, AuraKit.Parts, AuraKit.Ear, AuraKit.Tones = Look, Wear, Moment, Parts, Ear, Tones
 AuraKit.settings = Wear.settings :: any
 AuraKit.settings.most = 4 -- so many people burn in full detail, the nearest ones; phones 2
 AuraKit.settings.flashes = true
@@ -71,7 +73,7 @@ local before = 0
 local function draw(dt: number)
 	local now = Workspace:GetServerTimeNow()
 	Easel.look(true)
-	local heard = Voice.step()
+	local heard = Ear.step()
 	Moment.flashes = AuraKit.settings.flashes
 	if now - before &gt; 0.25 or now &lt; before then
 		before = now
@@ -153,7 +155,7 @@ local function remove(model: Instance)
 	put(model)
 end
 
--- o.shapes = the folder MoveKit_Shapes, o.sounds = id of the uploaded MoveKit.ogg, o.pictures = more { name = "rbxassetid://..." }
+-- o.shapes = the folder MoveKit_Shapes, o.sounds = id of the uploaded AuraKit.ogg, o.pictures = more { name = "rbxassetid://..." }
 function AuraKit.start(o: any?)
 	if o and o.shapes then
 		Parts.Shapes.setup(o.shapes)
@@ -163,14 +165,14 @@ function AuraKit.start(o: any?)
 		Parts.Pictures.use(o.pictures)
 	end
 	if o and o.sounds then
-		Parts.Sounds.id = o.sounds
+		Tones.id = o.sounds
 	end
 	local function fit() -- phones: fewer particles, no lamps
 		Easel.detail = if UserInputService.PreferredInput == Enum.PreferredInput.Touch then 0.55 else 1
 	end
 	fit()
 	UserInputService:GetPropertyChangedSignal("PreferredInput"):Connect(fit)
-	Voice.preload()
+	Ear.preload()
 	task.spawn(Parts.Pictures.warm)
 	for _, n in { "rock1", "rock2", "rock3", "slab" } do
 		task.spawn(Parts.Shapes.load, n)
@@ -186,7 +188,158 @@ function AuraKit.count(): number -- how many burn on this screen
 end
 AuraKit.worn = worn -- body -&gt; its fire (read only)
 return AuraKit
-</ProtectedString></Properties><Item class="ModuleScript" referent="R63"><Properties><string name="Name">Judge</string><ProtectedString name="Source">-- Judge: the server half. Says who burns and how strong. The whole state is one attribute on the body, so everybody sees it, also who joins later.
+</ProtectedString></Properties><Item class="ModuleScript" referent="R63"><Properties><string name="Name">Ear</string><ProtectedString name="Source">-- Ear: everything one hears of the aura. Own sounds (tools/sounds.py), all in one file, see Tones.luau. Once: play(), as long as he burns: loops().
+-- One moment = one sound. The energy breathes, it never hums evenly: every loop swells and falls, and its loudness follows what he does.
+local ContentProvider = game:GetService("ContentProvider")
+local Workspace = game:GetService("Workspace")
+local Tones = require(script.Parent.Tones) :: any
+local Ear = { volume = 1, most = 16, reach = 170, heard = nil :: any }
+
+local TAKES = { zap = 4, flare = 4 } -- several takes of the same thing: never the same one twice in a row
+local last: { [string]: number } = {}
+local live: { any } = {}
+local host: BasePart? = nil
+local function stand(parent: Instance): BasePart
+	local h = host
+	if not h or not h.Parent then
+		local p = Instance.new("Part")
+		p.Name, p.Anchored, p.CanCollide, p.CanQuery, p.CanTouch, p.Transparency, p.Size = "Voices", true, false, false, false, 1, Vector3.one
+		p.CFrame = CFrame.identity
+		p.Parent = parent
+		host = p
+		return p
+	end
+	return h
+end
+local function make(row: any, speed: number): Sound
+	local s = Instance.new("Sound")
+	s.SoundId, s.PlaybackSpeed, s.PlaybackRegionsEnabled = Tones.id, speed, true
+	s.PlaybackRegion = NumberRange.new(row[1], row[1] + row[2])
+	s.RollOffMode, s.RollOffMaxDistance = Enum.RollOffMode.InverseTapered, Ear.reach
+	return s
+end
+-- Returns something hush() can stop.
+function Ear.play(parent: Instance, name: string, at: Vector3, loud: number, speed: number?): any
+	local n = TAKES[name]
+	if n then
+		local i = math.random(1, n - 1)
+		if i &gt;= (last[name] or n) then
+			i += 1
+		end
+		last[name] = i
+		name ..= i
+	end
+	local k = speed or 0.95 + 0.1 * math.random()
+	if Ear.heard then
+		Ear.heard(name, at, loud, k)
+	end
+	local row = Tones.list[name]
+	if Tones.id == "" or not row or loud * Ear.volume &lt;= 0 then
+		return nil
+	end
+	local cam = Workspace.CurrentCamera
+	if cam and (cam.CFrame.Position - at).Magnitude &gt; Ear.reach then
+		return nil
+	end
+	if #live &gt;= Ear.most then -- the quietest makes room
+		local worst = 1
+		for i, v in live do
+			if v.full &lt; live[worst].full then
+				worst = i
+			end
+		end
+		if live[worst].full &gt; loud * row[3] then
+			return nil
+		end
+		live[worst].seat:Destroy()
+		table.remove(live, worst)
+	end
+	local seat, s = Instance.new("Attachment"), make(row, k)
+	seat.CFrame = CFrame.new(at)
+	s.Volume, s.RollOffMinDistance = math.min(3, row[3] * loud * Ear.volume), 26
+	seat.Parent = stand(parent)
+	s.Parent = seat
+	s:Play()
+	local v = { seat = seat, sound = s, full = s.Volume, ends = Workspace:GetServerTimeNow() + row[2] / k + 0.1 }
+	table.insert(live, v)
+	return v
+end
+function Ear.hush(v: any) -- fades instead of cutting, a cut clicks
+	if v and v.seat.Parent and not v.fade then
+		v.fade = Workspace:GetServerTimeNow()
+	end
+end
+-- Once per picture. Returns how many are still heard.
+function Ear.step(): number
+	local now = Workspace:GetServerTimeNow()
+	for i = #live, 1, -1 do
+		local v = live[i]
+		local k = if v.fade then 1 - (now - v.fade) / 0.12 else 1
+		if now &gt; v.ends or k &lt;= 0 or not v.seat.Parent then
+			v.seat:Destroy()
+			table.remove(live, i)
+		elseif v.fade then
+			v.sound.Volume = v.full * k
+		end
+	end
+	return #live
+end
+
+-- The loops of one body. bag = his table, want = { name = { loud, speed } }, `down` = how fast they may fall (1/s)
+function Ear.loops(bag: any, root: Instance, want: { [string]: { number } }, dt: number, down: number)
+	for name in want do
+		if not bag[name] then
+			bag[name] = { loud = 0, speed = want[name][2] }
+		end
+	end
+	for name, h in bag do
+		local w = want[name]
+		local to = if w then w[1] else 0
+		h.loud += (to - h.loud) * (1 - math.exp(-dt * (if to &gt; h.loud then 5 else down)))
+		if w then
+			h.speed += (w[2] - h.speed) * (1 - math.exp(-dt * 4))
+		end
+		if h.loud &lt; 0.004 and to == 0 then
+			if h.sound then
+				h.sound:Destroy()
+			end
+			bag[name] = nil
+			continue
+		end
+		local row = Tones.list[name]
+		if not h.sound and Tones.id ~= "" and row then
+			local s = make(row, h.speed)
+			s.Name, s.Volume, s.LoopRegion, s.Looped, s.RollOffMinDistance = "AuraHum", 0, NumberRange.new(row[1], row[1] + row[2]), true, 14
+			s.Parent = root
+			s:Play()
+			h.sound = s
+		end
+		if h.sound then
+			h.sound.Volume = math.min(3, row[3] * h.loud * Ear.volume)
+			h.sound.PlaybackSpeed = h.speed
+		end
+	end
+end
+function Ear.stop(bag: any)
+	for name, h in bag do
+		if h.sound then
+			h.sound:Destroy()
+		end
+		bag[name] = nil
+	end
+end
+function Ear.preload()
+	if Tones.id ~= "" then
+		local s = Instance.new("Sound")
+		s.SoundId = Tones.id
+		task.spawn(function()
+			ContentProvider:PreloadAsync({ s })
+		end)
+	end
+end
+return Ear
+</ProtectedString></Properties></Item>
+<Item class="ModuleScript" referent="R64"><Properties><string name="Name">Judge</string><ProtectedString name="Source">-- Judge: the server half. Says who burns and how strong. The whole state is one attribute on the body, so everybody sees it, also who joins later.
 --   Judge.set(body, 2)        level 0 (off) .. 3, for players, monsters, statues ... from any server script
 --   Judge.allowed = function(player, level) return level &lt;= 1 or hasPass(player) end        the highest level somebody may have
 local CollectionService = game:GetService("CollectionService")
@@ -275,7 +428,7 @@ function Judge.serve(remote: RemoteEvent) -- called once by AuraServer
 end
 return Judge
 </ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="R64"><Properties><string name="Name">Look</string><ProtectedString name="Source">-- Look: what the aura is made of. One row = one small fire, smoke or spark that burns while the aura is on. Everything is seen as "the body burns", so
+<Item class="ModuleScript" referent="R65"><Properties><string name="Name">Look</string><ProtectedString name="Source">-- Look: what the aura is made of. One row = one small fire, smoke or spark that burns while the aura is on. Everything is seen as "the body burns", so
 -- the rows sit on the limbs and move with every animation. Change numbers here; Wear.luau only switches the rows on and off.
 local Parts = require(script.Parent.Parts)
 local Pen = Parts.Pen
@@ -285,11 +438,12 @@ local WHITE = Color3.new(1, 1, 1)
 local Look = {}
 Look.color = { hot = C(214, 240, 255), blue = C(110, 170, 255), violet = C(142, 104, 255), deep = C(70, 76, 255), dust = C(176, 176, 226) }
 
--- Strength of the three levels. rise = seconds of gathering before the burst, ball = size of the burst, tall = height of the big fire (body heights / 5.2 studs)
+-- Strength of the three levels. rise = seconds of gathering before the burst, ball = size of the burst, tall = height of the big fire (body heights / 5.2 studs), flare = seconds until
+-- it flares up again, strike = seconds between two bolts into the floor (0 = none)
 Look.levels = {
-	{ rise = 0.75, ball = 4.6, tall = 6.2, wave = 8, bolts = 1, eyes = 0.65, floor = 0.4, glow = 0.55 },
-	{ rise = 1.15, ball = 7, tall = 8.6, wave = 13, bolts = 3, eyes = 1, floor = 0.62, glow = 0.9, stones = 7 },
-	{ rise = 1.55, ball = 9.5, tall = 10.8, wave = 18, bolts = 4, eyes = 1, floor = 0.5, glow = 0.8, stones = 9, add = 0.55, hover = 1.7, galaxy = 1 },
+	{ rise = 0.75, ball = 6.5, tall = 8.4, wave = 10, bolts = 3, flare = 2.2, strike = 0, eyes = 0.65, floor = 0.4, glow = 0.55 },
+	{ rise = 1.15, ball = 9.5, tall = 10, wave = 17, bolts = 4, flare = 2, strike = 1.5, eyes = 1, floor = 0.62, glow = 0.9, stones = 7 },
+	{ rise = 1.55, ball = 13, tall = 12.5, wave = 24, bolts = 5, flare = 1.7, strike = 0.85, eyes = 1, floor = 0.5, glow = 0.8, stones = 9, add = 0.55, hover = 1.7, galaxy = 1 },
 }
 -- Where small flames sit: part, height of the flame, how far above the middle of the part. R15 and R6.
 Look.limbs = {
@@ -313,17 +467,17 @@ end
 -- The rows that follow the whole body. at(state) = where the next particle is born (seen from the middle of the body, right / up / towards the camera),
 -- rate for the levels 1, 2, 3. tier = still drawn from far away. when = "run" "stand" "floor": only then.
 Look.rows = {
-	back = { tier = 1, rate = { 7, 7.5, 7.5 }, at = function(r) return V3(2.3 * r(), -0.35 + 0.8 * r(), -0.5) end, make = function(u, l, day) return Look.fire(l.tall * u, 0.72, day, { see = 0.3, add = l.add, z = -1.7, bright = 1.12, tilt = 9, fps = 34 }) end },
+	back = { tier = 1, wild = 1.3, rate = { 9, 8.5, 7.5 }, at = function(r) return V3(2.3 * r(), -0.35 + 0.8 * r(), -0.5) end, make = function(u, l, day) return Look.fire(l.tall * u, 0.72, day, { see = 0.3, add = l.add, z = -1.7, bright = 1.12, tilt = 9, fps = 34 }) end },
 	-- the pale heart of the fire: close to the body, so that he stands in front of light and his outline is clear
 	heart = { tier = 1, rate = { 7, 7, 5 }, at = function(r) return V3(1.7 * r(), 0.3 + 1.2 * r(), -0.4) end, make = function(u, l, day) return Look.fire((2.2 + l.tall * 0.27) * u, 0.5, day, { see = 0.32, add = l.add, z = -1, bright = 1.2, tilt = 12, wide = 13, fps = 38, color = C(222, 236, 255), last = Look.color.blue, up = 11 }) end },
-	right = { tier = 2, rate = { 0, 5, 5 }, at = function(r) return V3(1.8 + 0.7 * r(), -1.4 + 0.7 * r(), -0.3) end, make = function(u, l, day) return Look.fire(l.tall * 0.66 * u, 0.6, day, { see = 0.45, add = l.add, z = -1.3, bright = 1, tilt = 16 }) end },
-	left = { tier = 2, rate = { 0, 5, 5 }, at = function(r) return V3(-1.8 + 0.7 * r(), -1.4 + 0.7 * r(), -0.3) end, make = function(u, l, day) return Look.fire(l.tall * 0.66 * u, 0.6, day, { see = 0.45, add = l.add, z = -1.3, bright = 1, tilt = 16 }) end },
+	right = { tier = 2, wild = 2, rate = { 3.5, 6, 5 }, at = function(r) return V3(1.8 + 0.7 * r(), -1.4 + 0.7 * r(), -0.3) end, make = function(u, l, day) return Look.fire(l.tall * 0.66 * u, 0.6, day, { see = 0.45, add = l.add, z = -1.3, bright = 1, tilt = 16 }) end },
+	left = { tier = 2, wild = 2, rate = { 3.5, 6, 5 }, at = function(r) return V3(-1.8 + 0.7 * r(), -1.4 + 0.7 * r(), -0.3) end, make = function(u, l, day) return Look.fire(l.tall * 0.66 * u, 0.6, day, { see = 0.45, add = l.add, z = -1.3, bright = 1, tilt = 16 }) end },
 	-- dark smoke behind the light: without it nothing can shine
 	smoke = { tier = 2, rate = { 4, 10, 13 }, at = function(r) return V3(4.6 * r(), 0.2 + 3 * r(), -1.6) end, make = function(u, l, day)
 		local k = l.tall / 8 * u
 		return { Texture = "sim_smoke_8x8", Color = cs({ 0, C(70, 62, 112) }, { 1, C(30, 26, 52) }), Size = ns({ 0, 1.8 * k, 0.4 }, { 0.4, 3.6 * k, 0.9 }, { 1, 5.6 * k, 1.3 }), Squash = ns({ 0, 0.2 }, { 1, 0.75 }), Transparency = ns({ 0, 1 }, { 0.32, 0.5 - 0.1 * day }, { 0.6, 0.62 - 0.08 * day }, { 1, 1 }), Lifetime = NR(1, 1.6), Speed = NR(2, 5), SpreadAngle = V2(24, 24), Rotation = NR(0, 360), RotSpeed = NR(-25, 25), Acceleration = V3(0, 7, 0), LightEmission = 0, Brightness = 1, ZOffset = -3.2, VelocityInheritance = 0.92, Drag = 1.2 }
 	end },
-	embers = { tier = 2, rate = { 9, 22, 24 }, at = function(r) return V3(4.4 * r(), -1.2 + 3.2 * r(), 4.4 * r()) end, make = function(u, l)
+	embers = { tier = 2, wild = 1.5, rate = { 14, 24, 24 }, at = function(r) return V3(4.4 * r(), -1.2 + 3.2 * r(), 4.4 * r()) end, make = function(u, l)
 		return { Texture = "spark_streak", Color = cs({ 0, WHITE }, { 0.4, Look.color.hot }, { 1, Look.color.violet }), Size = ns({ 0, 0.05 }, { 0.2, 0.2 * u, 0.13 }, { 1, 0.02 }), Transparency = ns({ 0, 0 }, { 0.7, 0.15 }, { 1, 1 }), Lifetime = NR(0.5, 1.2), Speed = NR(4, 13), SpreadAngle = V2(38, 38), Orientation = Enum.ParticleOrientation.VelocityParallel, Squash = ns({ 0, 0.7 }, { 1, 0.1 }), Acceleration = V3(0, 9, 0), Drag = 1.4, LightEmission = 1, Brightness = 2.6, VelocityInheritance = 0.5 }
 	end },
 	-- thin threads of light that curl round him, like ink in water
@@ -346,6 +500,12 @@ Look.rows = {
 -- Rows that only answer something (Emit): a foot that lands, a jump.
 Look.shots = {
 	print = function(u, l, day) return Look.fire(1.7 * u, 0.62, day, { see = 0.25, bright = 1.1, wide = 4, up = 1.5, keep = 0 }) end, -- a foot leaves a flame behind
+	-- a long flame that licks outwards when it flares up; its top points where it flies
+	tongue = function(u, l, day)
+		local f = Look.fire(l.tall * 0.95 * u, 0.62, day, { see = 0.08, add = l.add, bright = 1.5, wide = 7, z = -0.4, fps = 40, up = 5, drag = 2.4 })
+		f.Speed, f.Orientation, f.RotSpeed, f.Rotation = NR(l.tall * 0.35 * u, l.tall * 0.8 * u), Enum.ParticleOrientation.VelocityParallel, NR(0), NR(0)
+		return f
+	end,
 	kick = function(u) return { Texture = "spark_streak", Color = cs({ 0, WHITE }, { 0.4, Look.color.hot }, { 1, Look.color.violet }), Size = ns({ 0, 0.3 * u, 0.1 }, { 1, 0 }), Transparency = ns({ 0, 0 }, { 0.8, 0.2 }, { 1, 1 }), Lifetime = NR(0.2, 0.5), Speed = NR(6, 20), SpreadAngle = V2(62, 62), Drag = 3, Acceleration = V3(0, -30, 0), Orientation = Enum.ParticleOrientation.VelocityParallel, Squash = ns({ 0, 1.2 }, { 1, 0.5 }), LightEmission = 1, Brightness = 2.6, VelocityInheritance = 0.25 } end,
 	ring = function(u, l, day) return { Texture = "sim_ring_8x8", Color = cs({ 0, WHITE }, { 1, C(150, 146, 255) }), Size = ns({ 0, 0.8 * u }, { 0.4, 2 * u }, { 1, 2.6 * u }), Transparency = ns({ 0, 0.1 }, { 0.6, 0.4 }, { 1, 1 }), Lifetime = NR(0.42), Speed = NR(0.01), Rotation = NR(0, 360), Orientation = Enum.ParticleOrientation.VelocityPerpendicular, LightEmission = 0.6 - 0.4 * day, Brightness = 1.1, VelocityInheritance = 0 } end,
 }
@@ -358,7 +518,7 @@ function Look.level(n: number): any
 end
 return Look
 </ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="R65"><Properties><string name="Name">Moment</string><ProtectedString name="Source">-- Moment: things that happen once and are over: the burst, a landing, the fire that goes out. Each has its own easel and takes everything along when it ends.
+<Item class="ModuleScript" referent="R66"><Properties><string name="Name">Moment</string><ProtectedString name="Source">-- Moment: things that happen once and are over: the burst, a landing, the fire that goes out. Each has its own easel and takes everything along when it ends.
 local Parts = require(script.Parent.Parts)
 local Look = require(script.Parent.Look)
 local Easel, Pen, Num, Ground, Aura = Parts.Easel, Parts.Pen, Parts.Num, Parts.Ground, Parts.Aura
@@ -423,14 +583,29 @@ function Moment.burst(home: Instance, zero: number, mid: Vector3, foot: Vector3,
 	local stone = { bit = { "rock1", "rock2", "rock3" }, color = spot.color, light = spot.color:Lerp(WHITE, 0.28), dark = spot.color:Lerp(Color3.new(), 0.5), mat = spot.mat, tr = 0, dust = spot.color:Lerp(Look.color.dust, 0.6), glow = 0 }
 	Moment.start(home, zero, if near and level &gt;= 2 then 3.4 else 1.4, function(p, t)
 		if t &lt; 0.6 then
-			Aura.ball(p, 0, mid, size, view, { core = Moment.flashes })
+			Aura.ball(p, 0, mid, size, view, { core = false })
+			if Moment.flashes then
+				p:burst("flash", 0, 1, CF(mid - view * 2 * u), nil, function()
+					return { Texture = "glow_soft", Color = ColorSequence.new(C(206, 228, 255)), Size = ns({ 0, size * 0.75 }, { 1, size * 1.2 }), Transparency = ns({ 0, 0.4 }, { 0.3, 0.8 }, { 1, 1 }), Lifetime = NR(0.26), Speed = NR(0), LightEmission = 1, Brightness = 1.2, ZOffset = -2.4 }
+				end)
+			end
+			p:burst("pillar", 0, 4 + 3 * level, CF(foot + V3(0, 1.4 * u, 0) - view * 1.4 * u), V3(2.6 + level, 0.6, 1.4) * u, function() -- the fire shoots up
+				return { Texture = "sim_flame_8x8", FlipbookMode = Enum.ParticleFlipbookMode.Loop, FlipbookFramerate = NR(34, 46), FlipbookStartRandom = true, Color = cs({ 0, WHITE }, { 0.4, C(190, 220, 255) }, { 1, Look.color.violet }), Size = ns({ 0, size * 0.35, size * 0.1 }, { 0.25, size * 1.05, size * 0.2 }, { 1, size * 0.8, size * 0.2 }), Transparency = ns({ 0, 0.4 }, { 0.15, 0.1 }, { 0.6, 0.35 }, { 1, 1 }), Lifetime = NR(0.45, 0.95), Speed = NR(size * 0.8, size * 2.1), SpreadAngle = Vector2.new(16, 16), Drag = 2.6, Rotation = NR(-16, 16), LightEmission = 0.7, Brightness = 1.4, ZOffset = -1.8 }
+			end)
 			if near then
 				Aura.wave(p, "w", 0, spot, l.wave * u)
+				for i = 1, 2 + 2 * level do -- lightning in all directions into the floor, one after the other
+					local d = Num.dir(Num.ring(i, 2 + 2 * level, p.seed + 11, 0.5))
+					local far = l.wave * (0.32 + 0.3 * Num.hash(i, p.seed + 5)) * u
+					local q = Pen.new(p.e, p.key .. "r" .. i, i * 37 + p.seed)
+					q.t = t
+					q:bolt(0.03 * (i % 4), 0.2 + 0.12 * Num.hash(i, 8), mid + d * 0.6 * u, spot.p + d * far + V3(0, 0.1, 0), (0.12 + 0.05 * level) * u, if i % 3 == 0 then Look.color.violet else Look.color.blue, { wild = 0.09, step = 2.4, forks = 2 })
+				end
 			end
 		end
 		if near and level &gt;= 2 then
 			gaps(p, spot, l.wave * 0.72 * u, 3.2)
-			p:stones("st", 0, spot, 5 + 4 * level, l.wave * 0.85 * u, 4 * level * u, (0.32 + 0.16 * level) * u, stone, { stay = 0.8 })
+			p:stones("st", 0, spot, 6 + 5 * level, l.wave * 0.85 * u, 5 * level * u, (0.32 + 0.16 * level) * u, stone, { stay = 0.8 })
 		end
 		if near and level &gt;= 3 then
 			p:slabs(0, spot, 4.2 * u, 11, 2.1, 24)
@@ -474,7 +649,7 @@ function Moment.count(): number
 end
 return Moment
 </ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="R66"><Properties><string name="Name">Parts</string><ProtectedString name="Source">-- Parts: the tested pieces of MoveKit this aura is built with (drawing without leftovers, floor, body, camera, sound). MoveKit lies beside AuraKit.
+<Item class="ModuleScript" referent="R67"><Properties><string name="Name">Parts</string><ProtectedString name="Source">-- Parts: the tested pieces of MoveKit this aura is built with (drawing without leftovers, floor, body, camera). MoveKit lies beside AuraKit.
 local Kit = script.Parent.Parent:WaitForChild("MoveKit") :: any
 return {
 	Easel = require(Kit.Easel) :: any,
@@ -488,11 +663,9 @@ return {
 	Acting = require(Kit.Acting) :: any,
 	Doll = require(Kit.Doll) :: any,
 	Lens = require(Kit.Lens) :: any,
-	Voice = require(Kit.Voice) :: any,
-	Sounds = require(Kit.Sounds) :: any,
 }
 </ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="R67"><Properties><string name="Name">Poses</string><ProtectedString name="Source">-- Made by tools/poses.py, do not edit. gather: a real recording, somebody bends down and scoops. burst: the body is thrown open.
+<Item class="ModuleScript" referent="R68"><Properties><string name="Name">Poses</string><ProtectedString name="Source">-- Made by tools/poses.py, do not edit. gather: a real recording, somebody bends down and scoops. burst: the body is thrown open.
 -- The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217.
 local P: { [string]: any } = {
 	gather = { go = 0.2, stop = 2.4, free = false, mood = { { 0, "effort" } }, count = 73, hands = { "fist", "fist" }, data = "OGORO{NhNvOmNTOzOxQYO|O~UYPKR,UYOKMlOKOzOXPHOzP(TjT{P6P-P#HkOzObP*OuL{OBOCOFP'NCNwOhN^O~OyQgOyP#V&lt;PWRpUXO&lt;MBOFOzONPGOzP-T]T{P6P-P#HmOxObP*OuLsOEOBO:P/N%NxOfNaP&amp;OxQ{OvP%W*P|T1UUNwLGO=OzOJOxOzP=TET{P7P-O}HjOnOcP+OuLzODO@O,P6McNyOcNcP*OwR3OrP(WuQEUGV6NRK;O;OzOQOQOzPMT/ToP8P-O|HcO^OdP+OtLxOBO&gt;NyP=M;NzO]NlP/OxRGOnP*XdQRV+W'NDJ]OLOzO]OMOzPMSyTUP8P-O{HcO[OeP+OsL}O:O&lt;NjPCM$NzO[NnP4OwRVOkP+Y@QWVKWuNDJ8OSOzOnOKOzPLSaT&gt;P8P-O{HeO]OgP+OsM7O0O;NYPHL]N{OXNsP6OwRlOkP-Z$QuW$XdNDImO[OzO|OVOzPBSGT+P9P.OzHfOWOgP+OrM5O*O;NIPLLDN{OVNyP8OwRzOkP.ZAR&gt;W]Y@N?IKOZOzOtOYOzP0S,SnP:P.OzHhOXOgP+OrM)O-O;N9POL6NzOUNjP=OvS4OhP1ZwR^XVZ$N#HtOHOzO^OjOzOrRqSSP:P-OzHfOVOgP+OsM)O*O&lt;N*PQL'NzOUNWP?OrSNOhP4[RRoYFZAMXH:OEOzOPOfOzO|ReS8P:P,OzHdOXOiP.OrM+N}O=MvPRKtNzOTNKPDOpSaOeP6]'RfZ'ZwM9G@OGOzOSOIOzP@RcR|P;P,OzHkOXOjP0OqM=NmO&gt;MgPTKdN{OVN?PFOlStOeP8]HRlZs[RM)FPOMOzOTOEOzPMRdRoP&lt;P-OyHcONOjP1OpM9N[O?MVPUKbNyOUN-PIOlT$OdP:]uRX[6]'M2EqOYOzOTODOzPPReRmP=P.OwHUONOlP2OoMANMOAMIPUKZNyOVN#PMOiT-ObP;^*RM[i]HM,E%OhOzO_OGOzPURgRnP=P.OwHVOMOmP5OnM@NCOAM&lt;PUKNNzOVN'PMOhT0OaP&lt;^4RB]%]uM&gt;DbOpOzOeOUOzPTRiRoP=P.OwHVOHOnP7OmM&lt;N;OCM0PTK]NxOWMoPPOhT2O_P=^BR6].^*MID/OsOzOeOhOzPBRjRqP&lt;P.OwHUOEOoP9OmMCN3OCM%PTK[NyOWMkPQOgT3O^P=^VR*]/^4MTCsOvOzOiOrOzP7RgRsP=P.OwHTOHOoP:OlM?N*OCLvPTKYNyOVMkPROiT3O]P=^_Q}]2^BMbCjOyOzOpOsOzP9RfRtP=P.OwHROJOpP;OlM;N%ODLmPSKeNwOWM^PTOiT0O[P&lt;^hQy]-^VMnCiO{OzOsOvOzP4ReRqP&lt;P.OwHTOJOpP=OlM8MzOELePRKlNwOVMVPSOjT.O[P&lt;^uQs[|^_MwCfO}OzOuOyOzP,RaRpP&lt;P.OwHTOGOrP&gt;OkM8MtOELZPQKdNyOWMbPQOiT,O[P&lt;^zQr[p^hM{CkO~OzOyOzOzP)R[RoP&lt;P.OvHOOGOsP?OjMMMkOELTPQKwNwOXMMPQOiT,O]P&lt;_$Qr[c^uN%CxO|OzP$O}OzP#RYRjP&lt;P.OvHMOGOtP@OjMRMgOFLOPPKwNxOXMMPPOiT*O]P&lt;^zQ{[e^zN&amp;D(O{OzP)O|OzOzRXRgP&lt;P.OvHKOGOuP@OiMRMbOFLKPPK|NxOZMJPNOhT,O_P;^xR&amp;[^_$N&amp;D5OzOzP%OzOzOtRWReP&lt;P.OuHJOCOuPAOiMUM_OFLIPPL#NxOZMHPMOhT-OaP;^xR*[Z^zMyD3OwOzP)OxOzOnRWRcP;P/OuHLOFOuPBOjMSM_OFLGPOL'NwO[MCPJOhT-OcP;^xR8[P^xMrD9OuOzP*OuOzOqRXRcP;P/OvHPOHOuPBOjMTMaOFLEPOL)NwO[MBPIOhT/OeP;^yR&gt;[J^xMnD&lt;OtOzP&amp;OrOzOlRYRcP;P/OvHPOIOvPBOjMUM_OFLEPOL*NwO[M@PGOhT0OfP;^}RF[E^xM_DFO{OzO~OqOzOpR[RdP;P/OvHPOIOvPAOjMWM^OFLEPOL)NwO[MFPGOhT+OfP:^vRB[9^yMXDLP,OzOvOpOzP#R[ReP;P/OuHPOHOvPAOjMYM]OELEPOL)NwO]MPPJOjT%OdP9^lR5[)^}MPDQP)OzOxO{OzO|R]RfP;P.OuHNOGOvPAOjMZM[OELEPOL*NvO]MRPIOjT#OdP8^iR6Zy^vMTD^OzOzO{P2OzOvR_RgP;P.OuHNOEOvPAOjMZM[OELEPOL*NvO]MRPIOjT#OdP8^lR4Zv^lMcDoOmOzP(P,OzOmRaRhP;P.OuHNOEOvPAOjMZM[OELFPOL/NvO]MIPDOiT(OiP9^vRKZq^iMbD{P%OzOzOyOzO~RcRjP;P.OuHQODOvPAOjMYM^OELGPOL2NuO[MTPJOlSxOcP7^aR+Z^^lMdD~P-OzOmOiOzP$RfRkP;P/OvHOOEOvPAOjMYM^ODLHPOL2NuO[MTPJOlSxOcP7^dR)ZY^vMKE'OwOzO}P'OzOuRhRmP;P/OvHOOEOvPAOjMYM^ODLIPOL3NvO]MUPHOlSxOeP7^bR/ZP^aMmE9OzOzP&amp;P4OzP'RkRpP:P/OvHLOEOvPAOjMZM_ODLJPOL3NvO^MZPHOlSvOfP6^YR1ZE^dMoE=OyOzO|OuOzOxRnRrP:P/OvHLOFOuPAOjM[MaODLKPOL3NvO^MZPHOlSvOfP6^]R/ZB^bMiEFOzOzOzOyOzOqRqRuP:P0OvHLOFOuP@OjM[MaODLLPPL4NvO_M_PGOkSrOfP6^UR.Z7^YMgEQOzOzOzOxOzOyRtRxP:P0OvHNOHOuP@OjM_MaODLMPPL4NvO_M_PGOkSrOfP6^XR+Z2^]MiETOjOzP)OyOzOoRwR{P:P0OvHNOHOuP@OjM_MaODLNPPL2NuO_MYPBOjSxOlP6^gRCZ*^UMjEaOjOzP)OyOzOoRzR~P;P/OvHOOJOuP@OjM_MbODLOPPL2NuO_MYPBOjSxOlP6^jR@Z%^XMmEfO~OzOuObOzOzR~S&amp;P;P/OvHOOJOuP@OjM_MbOCLPPPL2NuO_McPCOkSsOkP6^]R6Yr^gMSEnO~OzOuObOzOzS%S)P;P/OvHOOKOtP?OjMXMfOCLQPPL2NuO_McPCOkSsOkP6^aR3Yo^jMVEsO}OzOvP%OzP#S)S-P;P/OvHOOKOtP?OjMXMfOCLRPPL2NuO_MlPDOlSoOjP5^QR+Yh^]MbF&amp;O}OzOvP$OzP$S-S1P;P/OvHNOIOtP?OjMNMjOCLSPPL2NuO_MlPDOlSoOjP5^TR'Yf^aMeF)OtOzOuP%OzOyS1S4P;P/OvHNOIOtP?OkMNMjOBLTPOL2NuO_MlPDOlSoOjP5^VR#Yc^QMmF0OtOzO~O~OzOzS6S9P;P.OvHNOIOsP?OkMNMjOBLVPOL7NuO_MhPBOlSpOlP5^SR.Y[^TMqF2OtOzO~OqOzP#S:S=P;P.OvHNOGOsP?OkMHMlOBLWPOL7NuO_MhPBOlSpOlP5^UR*YX^VMuF5OsOzO~OpOzOtS&gt;SAP;P.OvHNOGOsP?OkMHMlOBLXPOL9NtOaMgP?OkSqOoP5^TR4YQ^SMjF;OsOzO~OpOzOtSCSFP;P.OvHOOGOsP?OkMHMmOBLZPOL9NtOaMgP?OkSqOoP5^VR1YO^UMnF&gt;P'OzOoOoOzP$SGSJP;P.OvHOOGOsP?OkMHMmOBL[POL;NtO_MrPCOnShOkP4^?QwYF^TMdFEP'OzOoOoOzP$SLSOP;P.OvHOOJOsP?OkMIMnOBL^POL;NtO_MrPCOnShOkP4^AQsYD^VMgFGOtOzO|P-OzP#SQSTP;P.OvHOOJOsP?OkMIMnOBL_POLANsO_MpPAOnShOmP3^;QyY=^?M}FPOtOzO|P-OzP#SVSXP;P.OvHOOJOrP&gt;OkMGMqOALbPOLANsO_MpPAOnShOmP3^=QvY&lt;^AN%FROrOzO|OrOzOvS[S_P;P.OvHOOJOrP&gt;OlMGMqOALdPOLENrOaMmP@OmSiOoP3^:Q|Y6^;M{FYOrOzO|OrOzOvScSeP;P.OvHQOMOrP&gt;OlMDMsOALfPOLENrOaMmP@OmSiOoP3^;QyY5^=M~FZOrOzO~OnOzOxSiSkP;P-OwHQOMOrP&gt;OlMDMsO@LhPOLBNsOaMsP=OmSgOqP3^4R'Y0^:MxFbOrOzP#OnOzOxSoSqP;P-OwHSOROrP&gt;OlM@MvO@LjPOLBNsOaMsP=OmSgOqP3^4R$Y.^;M{FcO|OzOtOpOzO{SvSwP;P-OwHSOROqP=OlM@MvO?LlPOL&gt;NsO_N%P?OoS_OoP2]~QtY(^4MqFhP,OzOpOmOzP'S|S}P;P-OwHSOPOqP=OlM&gt;MzO?LoPOLANsO^N-PAOqSWOlP2]iQeX~^4MtFjO|OzOtP$OzP'T'T(P;P.OwHROJOqP=OlM?N#O&gt;LqPOLANsO^N-PAOqSWOlP2]iQdY#]~N$FpOeOzP0P6OzOqT/T/P:P.OwHROJOqP=OlM?N#O&gt;LtPOLENsO_N#P:OoS_OsP3]qR)Xz]iN3FvOjOzP2O}OzOxT6T6P:P.OwHROMOpP=OmM&lt;N(O&gt;LwPOLHNsOaN'P:OoSZOsP2]bR+Xx]iN4FuOtOzO{OXOzOoT&gt;T&gt;P:P.OwHROROpP=OmM5N,O&gt;LyPOLHNsOaN'P:OoSZOsP2]bR*X{]qMoFzO|OzOrOcOzOlTFTEP:P.OwHROROoP&lt;OmM5N,O&gt;L|POLINrOaN1P=OpSSOpP2]JQuXy]bMmF|O|OzOrOtOzO~TMTMP:P.OwHVOSOoP&lt;OmM/N/O=M#POLINrOaN1P=OpSSOpP2]IQtX|]bMnFyOpOzP#P$OzO|TUTVP:P.OxHVOSOoP;OmM/N/O=M&amp;POLKNrObN2P&lt;OpSTOrP1]CQ|Xx]JN#F{O~OzOwP#OzP*T]T^P:P.OxHYOSOoP;OnM2N2O=M)POLONrOaN8P@OrSLOnP0]-QhXu]IN$FxO|OzOpOmOzO}TfTgP:P.OxHUOSOoP;OnM9N4O=M+PNLONrOaN8P@OrSLOnP0]-QfXy]CMxF|OgOzP*P&amp;OzOqTnToP:P-OxHUOSOoP:OnM9N4O=M.PNLSNqObN2P:OqSROsP1]0R#Xy]-N0G#OnOzP(P#OzP#TvTxP:P-OxHQOSOoP:OnM&lt;N6O=M2PNLUNqOcN6P;OpSOOrP1]$QyX{]-N2F{OuOzOuO_OzOsT}U$P:P-OxHSOUOoP9OoM;N9O=M5PNLUNqOcN6P;OpSOOrP1]$QwY#]0MuF{OnOzOwOSOzO^U(U,P:P-OxHSOUOoP9OoM;N9" },
@@ -500,7 +673,7 @@ local P: { [string]: any } = {
 }
 return P
 </ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="R68"><Properties><string name="Name">Stance</string><ProtectedString name="Source">-- Stance: what the body does while the aura rises and burns. Laid over Roblox's own animation by turning the joints (MoveKit/Acting), R15 and R6, nothing to upload.
+<Item class="ModuleScript" referent="R69"><Properties><string name="Name">Stance</string><ProtectedString name="Source">-- Stance: what the body does while the aura rises and burns. Laid over Roblox's own animation by turning the joints (MoveKit/Acting), R15 and R6, nothing to upload.
 -- gather = a real recording (bends down, scoops), burst = thrown open; the calm stances are calculated and never stand still.
 local Parts = require(script.Parent.Parts)
 local Poses = require(script.Parent.Poses) :: any
@@ -557,7 +730,37 @@ function Stance.play(model: Model, pose: any)
 end
 return Stance
 </ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="R69"><Properties><string name="Name">Wear</string><ProtectedString name="Source">-- Wear: one burning body on this screen. draw() runs once per picture, act() after the animations. The state comes from Judge (one attribute), the rows from Look.
+<Item class="ModuleScript" referent="R70"><Properties><string name="Name">Tones</string><ProtectedString name="Source">-- Made by tools/sounds.py. One file holds every sound of the aura: { starts at second, length, volume, loop? }. Put the id of the uploaded AuraKit.ogg into `id`; empty = silent.
+-- Recordings: BigSoundBank.com by Joseph Sardin, CC0.
+local list: { [string]: { any } } = {
+	charge1 = { 0.100, 0.640, 0.398 },
+	charge2 = { 0.990, 1.040, 0.562 },
+	charge3 = { 2.280, 1.440, 0.709 },
+	burst1 = { 3.970, 1.700, 0.951 },
+	burst2 = { 5.920, 2.500, 1.334 },
+	burst3 = { 8.670, 3.900, 1.683 },
+	core1 = { 12.820, 5.333, 0.159, true },
+	core2 = { 18.403, 6.316, 0.200, true },
+	core3 = { 24.969, 7.273, 0.224, true },
+	air = { 32.492, 4.000, 0.282, true },
+	void = { 36.742, 6.500, 0.178, true },
+	flare1 = { 43.492, 1.100, 0.355 },
+	zap1 = { 44.842, 0.450, 0.314 },
+	flare2 = { 45.542, 1.100, 0.355 },
+	zap2 = { 46.892, 0.600, 0.301 },
+	flare3 = { 47.742, 1.100, 0.355 },
+	zap3 = { 49.092, 0.400, 0.310 },
+	flare4 = { 49.742, 1.100, 0.355 },
+	zap4 = { 51.092, 0.700, 0.268 },
+	go = { 52.042, 1.300, 0.447 },
+	jump = { 53.592, 1.100, 0.503 },
+	land1 = { 54.942, 1.000, 0.501 },
+	land2 = { 56.192, 2.000, 1.128 },
+	off = { 58.442, 1.800, 0.355 },
+}
+return { id = "", list = list }
+</ProtectedString></Properties></Item>
+<Item class="ModuleScript" referent="R71"><Properties><string name="Name">Wear</string><ProtectedString name="Source">-- Wear: one burning body on this screen. draw() runs once per picture, act() after the animations. The state comes from Judge (one attribute), the rows from Look.
 local Lighting = game:GetService("Lighting")
 local Players = game:GetService("Players")
 local Workspace = game:GetService("Workspace")
@@ -566,13 +769,14 @@ local Judge = require(script.Parent.Judge)
 local Look = require(script.Parent.Look)
 local Moment = require(script.Parent.Moment)
 local Stance = require(script.Parent.Stance)
-local Easel, Pen, Num, Ground, Aura, Doll, Lens, Voice, Sounds = Parts.Easel, Parts.Pen, Parts.Num, Parts.Ground, Parts.Aura, Parts.Doll, Parts.Lens, Parts.Voice, Parts.Sounds
+local Ear = require(script.Parent.Ear)
+local Easel, Pen, Num, Ground, Aura, Doll, Lens = Parts.Easel, Parts.Pen, Parts.Num, Parts.Ground, Parts.Aura, Parts.Doll, Parts.Lens
 local V3, CF, A, C, R = Vector3.new, CFrame.new, CFrame.Angles, Color3.fromRGB, math.rad
 local WHITE = Color3.new(1, 1, 1)
 local part, soft = Num.part, Num.soft
 local Wear = {}
 Wear.__index = Wear
-Wear.settings = { shake = true, sound = 0.8, stance = true, day = nil :: number? } -- day: 0 night, 1 day, nil = the clock of the game decides
+Wear.settings = { shake = true, sound = 1, stance = true, day = nil :: number? } -- day: 0 night, 1 day, nil = the clock of the game decides
 
 local function random(): number
 	return math.random() - 0.5
@@ -600,7 +804,7 @@ function Wear.new(model: Model, home: Instance): any
 	local w = setmetatable({
 		model = model, root = root, hum = hum, home = home, folder = f, easel = easel, pen = Pen.new(easel, "", 1 + math.floor(math.random() * 90)), u = u,
 		legs = if model:FindFirstChild("Torso") then 3 * u else root.Size.Y / 2 + hum.HipHeight, -- from the middle of the root down to the floor
-		limbs = {}, rows = {}, shots = {}, feet = {}, hands = {}, seats = {}, hums = {}, notes = {}, born = Workspace:GetServerTimeNow(),
+		limbs = {}, rows = {}, shots = {}, feet = {}, hands = {}, seats = {}, hums = {}, notes = {}, hits = {}, seed = math.random(1, 900), beat = -1, hit = 0, heard = 0, ran = 0, born = Workspace:GetServerTimeNow(),
 		tier = 3, k = 0, shown = 0, high = 0, go = 0, bank = 0, still = 1, calm = 0, air = 0, fall = 0, seen = "", burnt = 0, day = daylight(),
 	}, Wear)
 	w:read(true)
@@ -623,24 +827,14 @@ function Wear.read(w: any, first: boolean?)
 		return
 	end
 	local L, r = to, w.rise
-	local function note(t: number, name: string, loud: number, speed: number, life: number?)
-		table.insert(w.notes, { t = at + t, name = name, loud = loud, speed = speed, life = life })
+	Ear.hush(w.gather) -- he changed his mind while he gathered
+	w.gather = nil
+	local function note(t: number, name: string, loud: number)
+		table.insert(w.notes, { t = at + t, name = name, loud = loud })
 	end
 	if to &gt; from then
-		note(0, "charge", 0.5 + 0.12 * L, 1.35 - 0.16 * L)
-		note(0, "rumble_loop", 0.3 + 0.2 * L, 0.85, r)
-		note(r * 0.35, "whirl_loop", 0.5, 1.1, r * 0.6)
-		note(r, "star_burst", 0.55 + 0.32 * L, 0.98 - 0.12 * L)
-		note(r + 0.01, "wave", 0.45 + 0.25 * L, 1.05 - 0.08 * L)
-		if L &gt;= 2 then
-			note(r, "quake", 0.4 * L, 0.8)
-			note(r + 0.05, "stone_break", 0.3 * L, 0.85)
-			note(r + 0.8, "stone_hit", 0.35, 1.2)
-		end
-		if L &gt;= 3 then
-			note(r + 0.35, "harp3", 0.5, 0.8)
-			note(r + 0.7, "harp5", 0.45, 0.9)
-		end
+		note(0, "charge" .. L, 1)
+		note(r, "burst" .. L, 1)
 		if Wear.settings.shake then
 			local mid = w.root.Position
 			local wishes: { any } = {}
@@ -651,12 +845,11 @@ function Wear.read(w: any, first: boolean?)
 					table.insert(wishes, { t = i * 0.16, life = 0.16, shake = 0.05 + 0.13 * i * 0.16 / r })
 				end
 			end
-			table.insert(wishes, { t = r, life = 0.3, shake = 0.24 + 0.22 * L, at = mid, reach = 16 + 14 * L })
+			table.insert(wishes, { t = r, life = 0.3 + 0.06 * L, shake = 0.3 + 0.3 * L, at = mid, reach = 16 + 14 * L })
 			Lens.add(wishes, at)
 		end
 	elseif to == 0 then
-		note(0, "fire_break", 0.35, 1.1)
-		note(0.24, "light_break", 0.4, 0.75)
+		note(0, "off", 0.6 + 0.13 * from)
 		if not first then
 			Moment.off(w.home, at, w:mid(), w:view(), w.u)
 		end
@@ -862,27 +1055,49 @@ local function crawl(w: any, now: number, view: Vector3, n: number)
 		end
 	end
 end
--- Sounds that stay with him
-local function hum(w: any, name: string, loud: number, speed: number)
-	local h = w.hums[name]
-	if not h then
-		h = { loud = 0 }
-		w.hums[name] = h
-		local row = Sounds.list[name]
-		if Sounds.id ~= "" and row then
-			local s = Instance.new("Sound")
-			s.Name, s.SoundId, s.Volume, s.PlaybackSpeed, s.PlaybackRegionsEnabled = "AuraHum", Sounds.id, 0, speed, true
-			s.PlaybackRegion, s.LoopRegion, s.Looped = NumberRange.new(row[1], row[1] + row[2]), NumberRange.new(row[1], row[1] + row[2]), true
-			s.RollOffMode, s.RollOffMinDistance, s.RollOffMaxDistance = Enum.RollOffMode.InverseTapered, 12, 90
-			s.Parent = w.root
-			s:Play()
-			h.sound, h.full = s, row[3] * 2.2
+-- Lightning that jumps from him into the floor: a thick bolt that strikes twice, a flash on the stones, sparks. Every strike that is seen is heard.
+local function strike(w: any, now: number, floor: any, view: Vector3, loud: number)
+	if not floor.hit or #w.hits &gt; 5 then
+		return
+	end
+	local a = math.random() * 6.283
+	local side = Vector3.yAxis:Cross(view)
+	local d = (side * math.cos(a) + view * math.sin(a) * 0.9).Unit
+	local far = (3 + 4.5 * math.random()) * w.u * (0.8 + 0.12 * w.level)
+	local spot = Ground.under(floor.p + d * far + V3(0, 2, 0), 1)
+	if not spot.hit or math.abs(spot.p.Y - floor.p.Y) &gt; 4 * w.u then
+		return
+	end
+	table.insert(w.hits, { t = now, from = d * 0.7 * w.u + V3(0, (random() * 2 + 0.6) * w.u, 0), to = spot, seed = math.random(1, 9999), wide = (0.13 + 0.035 * w.level) * w.u })
+	shoot(w, "kick", spot.p + spot.n * 0.15, 9 + 3 * w.level)
+	if loud &gt; 0 and now - w.heard &gt; 0.3 then
+		w.heard = now
+		Ear.play(w.home, "zap", spot.p, loud * Wear.settings.sound)
+	end
+end
+local function strikes(w: any, now: number, mid: Vector3)
+	for i = #w.hits, 1, -1 do
+		local h = w.hits[i]
+		local t = now - h.t
+		if t &gt; 0.42 then
+			table.remove(w.hits, i)
+			continue
 		end
+		local pen = Pen.new(w.easel, "h" .. h.seed % 6, h.seed)
+		pen.t = t
+		local color = if h.seed % 3 == 0 then Look.color.violet else Look.color.blue
+		pen:bolt(0, 0.14, mid + h.from, h.to.p, h.wide, color, { wild = 0.1, step = 1, forks = 3, z = 0.6 })
+		pen:bolt(0.17, 0.17, mid + h.from, h.to.p, h.wide * 0.7, color, { wild = 0.13, step = 1, forks = 2, z = 0.6 })
+		w.easel:flat("glow_soft", Ground.frame(h.to, Vector3.zAxis, 0.08), (2.6 + 5 * t) * w.u, Look.color.blue, 0.35 + 0.65 * math.min(1, t / 0.42), { glow = 1, bright = 1.6, z = 0.15 })
 	end
-	h.loud, h.speed = loud, speed
-	if h.sound then
-		h.sound.Volume = math.min(3, h.full * loud * Voice.volume)
-	end
+end
+-- Every few seconds the fire flares up: 0..1, up in a tenth of a second, down in half a second. The beat comes from the clock and his own number, so it needs no message.
+local function flaring(w: any, now: number, level: number): (number, number, number)
+	local every = Look.level(level).flare
+	local x = (now + w.seed * 0.37) / every
+	local beat = math.floor(x)
+	local t = (x - beat - 0.45 * Num.hash(beat, w.seed)) * every
+	return if t &lt; 0 then 0 else math.min(1, t / 0.1) * math.exp(-math.max(0, t - 0.1) * 3.4), if t &gt;= 0 then beat else beat - 1, t
 end
 
 function Wear.draw(w: any, now: number, dt: number): boolean -- false = nothing left to see
@@ -958,14 +1173,18 @@ function Wear.draw(w: any, now: number, dt: number): boolean -- false = nothing 
 		if n.t &lt;= now then
 			table.remove(w.notes, i)
 			if now - n.t &lt; 0.4 then
-				Voice.play(w.home, n.name, mid, n.loud * Wear.settings.sound, n.speed, n.life)
+				local made = Ear.play(w.home, n.name, mid, n.loud * Wear.settings.sound, 1)
+				if n.t &lt; w.at + w.rise then
+					w.gather = made
+				end
 			end
 		end
 	end
 	if not grounded then
 		if w.air == 0 and v.Y &gt; 20 and k &gt; 0.4 and tier &gt;= 2 then -- jumps off
 			shoot(w, "ring", floor.p + floor.n * 0.1, 2, floor.n)
-			shoot(w, "kick", foot, 14)
+			shoot(w, "kick", foot, 14 + 6 * level)
+			Ear.play(w.home, "jump", foot, (0.5 + 0.15 * level) * Wear.settings.sound)
 		end
 		w.air += dt
 		w.fall = math.min(w.fall, v.Y)
@@ -973,8 +1192,12 @@ function Wear.draw(w: any, now: number, dt: number): boolean -- false = nothing 
 		if w.air &gt; 0.14 and w.fall &lt; -24 and k &gt; 0.4 and tier &gt;= 2 then
 			local force = part(-w.fall, 24, 110) * (if level &gt;= 2 then 1 else 0.5)
 			Moment.land(w.home, now, foot, force, u)
-			Voice.play(w.home, "giant_step", foot, (0.25 + 0.7 * force) * Wear.settings.sound, 1.15 - 0.3 * force)
-			Voice.play(w.home, "wind_hit", foot, 0.5 * Wear.settings.sound, 1.1)
+			Ear.play(w.home, if force &gt; 0.55 then "land2" else "land1", foot, (0.55 + 0.45 * force) * Wear.settings.sound)
+			if force &gt; 0.55 then
+				for _ = 1, 1 + level do
+					strike(w, now, floor, view, 0)
+				end
+			end
 			if Wear.settings.shake and force &gt; 0.25 then
 				Lens.add({ { t = 0, life = 0.15, shake = 0.5 * force, at = foot, reach = 18 } }, now)
 			end
@@ -982,6 +1205,44 @@ function Wear.draw(w: any, now: number, dt: number): boolean -- false = nothing 
 		w.air, w.fall = 0, 0
 	end
 
+	-- he flares up
+	local flare = 0
+	if k &gt; 0.7 and not rising and to &gt; 0 and (w.late or t &gt; rise + 0.9) then
+		local beat, since
+		flare, beat, since = flaring(w, now, level)
+		if w.beat &lt; 0 and since &gt; 0.1 then
+			flare = 0 -- came in the middle of one: not this time
+		end
+		if beat ~= w.beat and (w.beat &gt;= 0 or since &lt; 0.1 or since &gt; 0.8) then
+			if since &gt;= 0 and since &lt; 0.1 and tier &gt;= 2 then
+				w.flares = (w.flares or 0) + 1
+				for i = 1, 2 + level do
+					local s = if i % 2 == 0 then 1 else -1
+					local lean = 0.35 + 0.75 * math.random()
+					local out = view:Cross(Vector3.yAxis) * s
+					shoot(w, "tongue", mid + out * 0.9 * u + V3(0, (random() * 2.4 - 0.4) * u, 0) - view * 0.7 * u, 1, (out * lean + Vector3.yAxis).Unit)
+				end
+				shoot(w, "kick", mid, 8 + 5 * level)
+				Ear.play(w.home, "flare", mid, (0.5 + 0.16 * level) * Wear.settings.sound)
+				if tier == 3 and level &gt;= 2 then
+					for _ = 1, level - 1 do
+						strike(w, now, floor, view, 0)
+					end
+				end
+			end
+			w.beat = beat
+		end
+	else
+		w.beat = -1
+	end
+	-- lightning into the floor: on its own beat, faster and faster while he gathers
+	if tier == 3 and up &lt; 7 * u and k &gt; 0.35 and l.strike &gt; 0 and not rising and (w.late or t &gt; rise + 0.7) or rising and to &gt;= 2 and t &gt; 0.35 * rise and tier == 3 then
+		if now &gt; w.hit then
+			local x = if rising then part(t, 0, rise) else 0
+			w.hit = now + (if rising then Num.mix(0.4, 0.09, x) else l.strike * (0.5 + math.random()))
+			strike(w, now, floor, view, if rising then 0 else 0.5 + 0.12 * level)
+		end
+	end
 	-- the fire: small ones on every limb, the big ones round the body
 	local own = if w:own() then 1 - 0.3 * w.go else 1 -- his own view stays free while he runs
 	-- rising it hangs below him, falling it goes along: otherwise a pillar of fire stands in the air above him
@@ -993,7 +1254,7 @@ function Wear.draw(w: any, now: number, dt: number): boolean -- false = nothing 
 			w.built = nil -- a new arm or leg (the avatar has just been changed): it gets its fire in the next picture
 			continue
 		end
-		local rate = if tier &gt;= 2 and not (first and (name == "Head" or string.find(name, "Torso"))) then 6 * k * Easel.detail * (if tier == 3 then 1 else 0.6) else 0
+		local rate = if tier &gt;= 2 and not (first and (name == "Head" or string.find(name, "Torso"))) then 6 * k * Easel.detail * (if tier == 3 then 1 else 0.6) * (1 + 0.8 * flare) else 0
 		flow(s, rate, tail)
 		if rate &gt; 0 then
 			place(s, b.CFrame * V3(b.Size.X * 0.9 * random(), b.Size.Y * 0.85 * random(), b.Size.Z * 0.5 * random()) + V3(0, s.lift * u, 0))
@@ -1002,7 +1263,7 @@ function Wear.draw(w: any, now: number, dt: number): boolean -- false = nothing 
 	local side = Vector3.yAxis:Cross(view)
 	for name, s in w.rows do
 		local row = Look.rows[name]
-		local rate = row.rate[level] * k * Easel.detail * own
+		local rate = row.rate[level] * k * Easel.detail * own * (1 + (if row.wild then row.wild * flare else 0))
 		if name == "smoke" then
 			rate *= 1 - 0.6 * w.go -- he would run into his own smoke
 		end
@@ -1022,7 +1283,7 @@ function Wear.draw(w: any, now: number, dt: number): boolean -- false = nothing 
 
 	-- drawn light
 	local pulse = 0.93 + 0.07 * math.sin(now * 23) * math.sin(now * 7.1)
-	local glow = l.glow * math.min(k, 1.15)
+	local glow = l.glow * math.min(k, 1.15) * (1 + 0.45 * flare)
 	if not first then
 		local eye = if cam then cam.CFrame.Position - mid else view
 		local face = CFrame.lookAt(mid - view * 2.4 * u, mid - view * 2.4 * u + (if eye.Magnitude &gt; 0.1 then eye.Unit else view)) * A(R(90), 0, 0)
@@ -1048,7 +1309,8 @@ function Wear.draw(w: any, now: number, dt: number): boolean -- false = nothing 
 			end
 			Doll.wind(model, if k &gt; 0.1 then V3(20 * math.sin(now * 5), 70 + 20 * math.sin(now * 9), 0) - flat * 5 else nil)
 		end
-		Aura.crackle(p, mid, 3 * u, math.min(k, 1.3) * (if rising then 0.5 + 0.7 * t / rise else 1), view, { n = l.bolts, wide = u })
+		Aura.crackle(p, mid, 3 * u, math.min(k, 1.3) * (if rising then 0.6 + 1.1 * t / rise else 1 + 0.6 * flare), view, { n = l.bolts, wide = u * (1.1 + 0.5 * flare) })
+		strikes(w, now, mid)
 		if level &gt;= 2 then
 			crawl(w, now, view, if level &gt;= 3 then 2 else 1)
 			ribbons(w, now, soft(part(speed, 8, 15)) * math.min(k, 1))
@@ -1076,12 +1338,29 @@ function Wear.draw(w: any, now: number, dt: number): boolean -- false = nothing 
 		end)
 		e:flat("glow_soft", CFrame.lookAt(mid, mid + view) * A(R(90), 0, 0), (3 + 5 * x - 6 * soft(part(t, rise - 0.15, rise))) * u, Look.color.hot, 1 - 0.3 * x * x, { glow = 1, z = -1 })
 	end
-	if Wear.settings.sound &gt; 0 then
-		hum(w, "fire_loop", (0.42 + 0.16 * level) * math.min(k, 1.2) * Wear.settings.sound, 0.72)
-		if level &gt;= 3 then
-			hum(w, "whirl_loop", 0.36 * w.high * Wear.settings.sound, 0.8)
+	-- what one hears of it all the time: loud when it breaks loose, then it steps back; running, falling and flaring bring it up again
+	local want: { [string]: { number } } = {}
+	local loud = Wear.settings.sound * (if w:own() then 1 else 0.7)
+	if loud &gt; 0 and tier &gt;= 2 and to + from &gt; 0 then
+		local fresh = if w.late or rising then 0 else math.exp(-math.max(0, t - rise - 0.5) * 0.6)
+		local busy = math.max(w.go, if w.air &gt; 0.05 then 0.8 else 0)
+		local under = if to &gt; from and not w.late and t &gt;= rise and t &lt; rise + 0.45 then 0.25 else 1 -- the blast stands alone
+		if k &gt; 0.1 then
+			want["core" .. level] = { loud * under * math.min(k, 1) * (0.62 + 0.4 * fresh + 0.25 * busy + 0.45 * flare), 1 + 0.07 * busy + 0.05 * flare }
+		end
+		if busy &gt; 0.05 then
+			want.air = { loud * under * busy * math.min(k, 1) * (0.55 + 0.15 * level), 0.86 + 0.2 * busy + 0.1 * math.clamp(-v.Y / 60, -1, 1) }
+		end
+		if w.high &gt; 0.05 then
+			want.void = { loud * w.high * 0.85, 1 }
 		end
 	end
+	Ear.loops(w.hums, root, want, dt, if rising then 24 else 3)
+	if w.go &gt; 0.5 and not w.runs and grounded and k &gt; 0.5 and now - w.ran &gt; 1.2 then
+		w.ran = now
+		Ear.play(w.home, "go", mid, (0.45 + 0.15 * level) * loud)
+	end
+	w.runs = w.go &gt; (if w.runs then 0.25 else 0.5)
 	e:close()
 	return true
 end
@@ -1112,11 +1391,8 @@ function Wear.close(w: any)
 			a:Destroy()
 		end)
 	end
-	for _, h in w.hums do
-		if h.sound then
-			h.sound:Destroy()
-		end
-	end
+	Ear.stop(w.hums)
+	Ear.hush(w.gather)
 	if w.burnt ~= 0 and Doll.get(w.model) then
 		Doll.power(w.model, 0, Look.color.blue)
 		Doll.wind(w.model, nil)
@@ -1128,7 +1404,7 @@ return Wear
 </Item>
 <Item class="ModuleScript" referent="R87"><Properties><string name="Name">MoveKit</string><ProtectedString name="Source">-- Only the pieces AuraKit needs. If your game has the whole MoveKit already, use that one and leave this folder out.
 return {}
-</ProtectedString></Properties><Item class="ModuleScript" referent="R71"><Properties><string name="Name">Easel</string><ProtectedString name="Source">-- Easel: what one running move shows. Every frame the pieces SAY what is visible now; the easel takes finished parts, beams and lamps from its store,
+</ProtectedString></Properties><Item class="ModuleScript" referent="R73"><Properties><string name="Name">Easel</string><ProtectedString name="Source">-- Easel: what one running move shows. Every frame the pieces SAY what is visible now; the easel takes finished parts, beams and lamps from its store,
 -- moves all of them in one call and puts away what nobody asked for. So nothing is created in a fight after the first use and nothing is left behind.
 -- Particles are the exception: burst() fires once when the clock passes its moment, stream() while it is asked for.
 local Players = game:GetService("Players")
@@ -1566,7 +1842,7 @@ function Easel.longest(e: Easel): number -- how long the last particles may stil
 end
 return Easel
 </ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="R72"><Properties><string name="Name">Pen</string><ProtectedString name="Source">-- Pen: the strokes that many pieces share (flash, ring, cracks, stones that land, plates of the floor, earth, smoke, fire, sparks, lightning ...).
+<Item class="ModuleScript" referent="R74"><Properties><string name="Name">Pen</string><ProtectedString name="Source">-- Pen: the strokes that many pieces share (flash, ring, cracks, stones that land, plates of the floor, earth, smoke, fire, sparks, lightning ...).
 -- A pen belongs to one cue of one move. `at` = seconds after the cue began, positions in the world, sizes in studs as you see them.
 local Ground = require(script.Parent.Ground)
 local Num = require(script.Parent.Num)
@@ -1950,7 +2226,7 @@ function Pen.blow(p: Pen, name: string, at: number, spot: any, size: number, row
 end
 return Pen
 </ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="R73"><Properties><string name="Name">Num</string><ProtectedString name="Source">-- Num: small maths that everything shares. All of it is a pure function, so every screen gets the same picture from (time, seed).
+<Item class="ModuleScript" referent="R75"><Properties><string name="Name">Num</string><ProtectedString name="Source">-- Num: small maths that everything shares. All of it is a pure function, so every screen gets the same picture from (time, seed).
 local Num = {}
 local clamp = math.clamp
 
@@ -2015,7 +2291,7 @@ function Num.curve(a: Vector3, b: Vector3, c: Vector3, k: number): Vector3
 end
 return Num
 </ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="R74"><Properties><string name="Name">Ground</string><ProtectedString name="Source">-- Ground: where is the floor, what is it made of, how far does it go. Never a person, never our own parts.
+<Item class="ModuleScript" referent="R76"><Properties><string name="Name">Ground</string><ProtectedString name="Source">-- Ground: where is the floor, what is it made of, how far does it go. Never a person, never our own parts.
 local Workspace = game:GetService("Workspace")
 local Players = game:GetService("Players")
 local CollectionService = game:GetService("CollectionService")
@@ -2090,7 +2366,7 @@ function Ground.frame(g: Spot, along: Vector3, lift: number?): CFrame
 end
 return Ground
 </ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="R75"><Properties><string name="Name">Pictures</string><ProtectedString name="Source">-- Pictures: names of our own drawn and calculated pictures. The ids stand in PictureIds.luau (written by tools/build_place.py), more may come with Pictures.use(table).
+<Item class="ModuleScript" referent="R77"><Properties><string name="Name">Pictures</string><ProtectedString name="Source">-- Pictures: names of our own drawn and calculated pictures. The ids stand in PictureIds.luau (written by tools/build_place.py), more may come with Pictures.use(table).
 local ContentProvider = game:GetService("ContentProvider")
 local RunService = game:GetService("RunService")
 local Workspace = game:GetService("Workspace")
@@ -2164,7 +2440,7 @@ function Pictures.get(name: string): string
 end
 return Pictures
 </ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="R76"><Properties><string name="Name">PictureIds</string><ProtectedString name="Source">-- Every picture the kit uses, with its Roblox id. "" = not uploaded yet, a simpler one stands in. Written by tools/build_place.py, ids typed here are kept.
+<Item class="ModuleScript" referent="R78"><Properties><string name="Name">PictureIds</string><ProtectedString name="Source">-- Every picture the kit uses, with its Roblox id. "" = not uploaded yet, a simpler one stands in. Written by tools/build_place.py, ids typed here are kept.
 return {
 	band_blade = "rbxassetid://102575226410917",
 	band_bolt = "rbxassetid://117633715920303",
@@ -2210,7 +2486,7 @@ return {
 	whirl = "rbxassetid://90092879673097",
 }
 </ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="R77"><Properties><string name="Name">Shapes</string><ProtectedString name="Source">-- Shapes: our own meshes. An uploaded id is used first; without one the shape is built from its data (EditableMesh, works in Studio at once).
+<Item class="ModuleScript" referent="R79"><Properties><string name="Name">Shapes</string><ProtectedString name="Source">-- Shapes: our own meshes. An uploaded id is used first; without one the shape is built from its data (EditableMesh, works in Studio at once).
 -- The ids below belong to the user's account (uploaded privately 28.12.2026). In somebody else's game Roblox does not hand them out: then every shape is built from its data.
 local AssetService = game:GetService("AssetService")
 local Shapes = {}
@@ -2586,7 +2862,7 @@ function Shapes.names(): { string }
 end
 return Shapes
 </ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="R78"><Properties><string name="Name">Skins</string><ProtectedString name="Source">-- Skins: which surface a thing wears. Every surface is a MaterialVariant called "MK_&lt;name&gt;" (made from surfaces/ by tools/build_place.py, sits in
+<Item class="ModuleScript" referent="R80"><Properties><string name="Name">Skins</string><ProtectedString name="Source">-- Skins: which surface a thing wears. Every surface is a MaterialVariant called "MK_&lt;name&gt;" (made from surfaces/ by tools/build_place.py, sits in
 -- MaterialService). Without uploaded pictures Roblox shows the plain material below it, so nothing breaks.
 local MaterialService = game:GetService("MaterialService")
 local M = Enum.Material
@@ -2625,7 +2901,7 @@ function Skins.pick(kind: string, mat: Enum.Material, color: Color3): (Enum.Mate
 end
 return Skins
 </ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="R79"><Properties><string name="Name">Stuff</string><ProtectedString name="Source">-- Stuff: what things are made of. One row = colour, dark, light, material, how clear, what breaks off, dust. A piece asks for a row by name and
+<Item class="ModuleScript" referent="R81"><Properties><string name="Name">Stuff</string><ProtectedString name="Source">-- Stuff: what things are made of. One row = colour, dark, light, material, how clear, what breaks off, dust. A piece asks for a row by name and
 -- never needs to know what it is. Any move may give its own colour; then the row's dark and light follow it.
 local C = Color3.fromRGB
 local M = Enum.Material
@@ -2688,7 +2964,7 @@ function Stuff.names(): { string }
 end
 return Stuff
 </ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="R80"><Properties><string name="Name">Aura</string><ProtectedString name="Source">-- Aura: energy that looks real. Flames, bursts and smoke come from a fluid simulation (vfx-kit/tools/sim_textures.py), nothing has an outline.
+<Item class="ModuleScript" referent="R82"><Properties><string name="Name">Aura</string><ProtectedString name="Source">-- Aura: energy that looks real. Flames, bursts and smoke come from a fluid simulation (vfx-kit/tools/sim_textures.py), nothing has an outline.
 -- Built like the good ones: the same few emitters on EVERY limb, a big fire behind the body, dark smoke behind that, lightning, light on the floor.
 -- One family of colours: dark violet smoke, blue flames, white core. All functions draw one picture and take the pen of the beat.
 local Num = require(script.Parent.Num)
@@ -2896,7 +3172,7 @@ function Aura.galaxy(p: any, cf: CFrame, size: number, spin: number, k: number)
 end
 return Aura
 </ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="R81"><Properties><string name="Name">Acting</string><ProtectedString name="Source">-- Acting: what the caster's (and a victim's) body does, laid over the running animation by turning the joints. Works for R15 and R6. Nothing to upload.
+<Item class="ModuleScript" referent="R83"><Properties><string name="Name">Acting</string><ProtectedString name="Source">-- Acting: what the caster's (and a victim's) body does, laid over the running animation by turning the joints. Works for R15 and R6. Nothing to upload.
 -- Whole-body poses (throw push point raise slam kick duck getup = real people, the others set by hand) are baked in Recorded.luau by tools/acting.py;
 -- the feet stay where they stand: the legs are solved for every body size. Loose poses (held, hang, fling) are angles in degrees:
 -- fwd = arm or leg to the front, out = away from the body, bend = elbow or knee, lean = body forward, turn = to the left, y = height of the hips.
@@ -3143,7 +3419,7 @@ function Acting.apply(model: Instance, q: any)
 end
 return Acting
 </ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="R82"><Properties><string name="Name">Recorded</string><ProtectedString name="Source">-- Made by tools/acting.py, do not edit. Body language, 30 pictures a second. Real recordings: throw, push, point, raise, slam, kick, duck, getup.
+<Item class="ModuleScript" referent="R84"><Properties><string name="Name">Recorded</string><ProtectedString name="Source">-- Made by tools/acting.py, do not edit. Body language, 30 pictures a second. Real recordings: throw, push, point, raise, slam, kick, duck, getup.
 -- The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217.
 local R: { [string]: any } = {
 	draw = { go = 0.5, stop = 1.3, count = 40, free = false, hands = { "fist", "fist" }, mood = { { 0, "focus" }, { 0.48, "effort" }, { 0.8, "focus" } }, data = "OyO3P-OPQ*O}OJPdP$PQN&lt;OnQ?P%O&amp;PhO}O?O&amp;OzPiO4OzP1R/R1P8P*P'P$OUO]PLP@P*N_OwO&amp;P?OKQ7O~O@PvP'PYN#OiQ^P+NaPyO~O=NEOzQONYOzPIRWR[P&lt;P5OwP4O&gt;OQPwQ%POMoOsNaPXO&gt;QZP$O%QHP1PoM?OWRPP@MeQLP$O8MgOzR?MzOzPhSjSpPBP;OgPLO:OAQ1Q~Q(McOpN&lt;PuO0R$P(NdQ{P@Q%LaOASCPbLfQ~P'O5N(OzR=N(OzPrU%U.PIP;OSPgOFO0Q0S(QbN-OmMzQ2O$RCP+NJRHPOQ2L5O-T%Q)KuRIP)O2NTOzQzNFOzPqV-V8POP4OCP~OZN}PtT$R8NpOjMaQCNwR]P.N5RlPaQ;KsNvTRQJK6RjP+O1NyOzQSNeOzPjW%W1PSP)O8Q2OoNrPHTbR[OUOjMJQHNoRrP1N$S-PoQAK]NfTrQiJ_S$P,O0O&lt;OzQ-O'OzP^WlWvPTOzO5Q7OzNoOzTtRgOzOjM9QHNiS&amp;P4MrSCP|QEKMNWU&amp;R#J7S1P-O0OZOzPdOHOzPQXFXMPTOzO5Q7OzNoOzTtRgOzOjM,QHNdS3P6MhSTQ*QHKCNLU(R/IwS5P-O0O{OzPAOjOzPFXoXpPSOzO5Q8OzNpP%TvRiOfOiL}QMN_S&gt;P7M^SeQ4QJK;NCTyR3I_S4P,O4P5OzP)O}OzP?Y-Y'PPOzO2Q=OzNrP.U(RuOTOhLsQRN[SGP9MUSqQ=QLK5N;TdR1IJS0P+O:P:OzOvP%OzP6YAY5PKOzO/QDOzNtP-U;S(ObOhLlQVNYSLP:MOS|QCQMK1N5TLR,I9S+P)OAO{OzOhO{OzOxYRY@PGOzO-QIOzNvP#UGS3OvOhLjQVNbS$P5MJT;QJQMK5N8T=R(I/S#P(OFN8OzOCP&amp;OzNTY_YHPGOzO-QIOzNvOzUHS4OzOmLtQ&gt;N|QOP'MZT$Q-QMKtNaU0R*J1REP*O)K[OzM1P~OzLKY?YAP_PWO_P_NNNoQ*T.RAMaOyM.PgO9OROxN5R'PEQANNO[X+Q&lt;M_PUP%MyMEOzJPQ^OzL%W%XaQ7P4PqN}OeN^PEQ=PLOWO{M@PgOCMyOsNeOROtQ(R%P&lt;ZsN;QvN&lt;OWLWR(OzJPQ[OzMMS5WIQ;PSQ5NjNON_PKPyP7NSP+MHQ(OELuOpNsMIOWPtT/PR[2JdU=LSN}KfQyOzJPQJOzO1PrVAQFQ#T3MQNVNxPpNuNvNZP/MLQ2OGLSOoNwL+OGPlTvPXZ@H5WaKNNRK&gt;PbOzJyP|OzOuP8U_QJOzU8M)OzO$OzN1NJOzP/MOQ2OHLOOoNyKkOEPhU&amp;PXYoG?XWK1NEK5P#OzNRP5OzP#P3UCQJOzU8M(OzO$OzN0NIOzP/MRQ1OJLMOoN|KjOFPfU'PVYeG8XeK5NGK6OsOzOaOhOzO~P8UCQIOzU8M&amp;OzO$OzN/NFOzP/MTQ1OKLIOpO#KgOGPcU*PUYZG:XmK:NIK8OrOzO]OcOzP#P&gt;UGQIOzU7M$OzO$OzN-NBOzP/MVQ0OLLEOpO%KaOGPaU.PTYLG9X{K=NKK:OpOzOWOfOzP#PFUJQHOzU6L~OzO$OzN+N=OzP/MWQ.OMLBOpO'KZOHP_U1PTY&lt;G:Y.KANMK;OmOzO^OgOzO~PPUMQGOzU5L{OzO$OzN)N8OzP/MYQ-OML@OpO(KVOHP]U3PSY+G@Y=KENOK=OjOzOgOgOzO}P[UPQGOzU4LxOzO%OzN(N3OzP/M[Q-ONL&gt;OpO*KSOIP[U4PRXuGJYJKJNQK?OiOzOnOfOzO}PiUTQFOzU3LvOzO%OzN&amp;N/OzP.M^Q,OPL=OpO,KQOJPYU5PQXcGVYWKPNTKBOhOzOtOfOzO}PvUWQFOzU3LuOzO%OzN%N-OzP.MaQ,OQL&lt;OqO.KPOKPWU6POXMGgYeKWNWKEOiOzOyOfOzO}Q&amp;UZQFOzU3LuOzO%OzN%N-OzP.MdQ,ORL=OqO0KNOMPUU7PNX9GyYqK_N[KHOiOzP&amp;OgOzO|Q1U]QFOzU3LuOzO%OzN%N-OzP.MiQ,OTLBOrO3KNOOPSU6PKX%H2YzKhNaKLOgOzP@OlOzO{Q;U^QFP/U0LwOJO%P&amp;N&amp;N.O_P.MpQ&amp;OWLMOrO7KRORPQU1PHWkHTY|KtNgKTO_OzPtOuOzOxQCUZQ@PVTqM+NHO(P:N1N8O)P,M{PwOYLaOsO;KaOUPNU'PDWQI0YoL*NpKcOWOzQQP%OzOuQKUPQ6PxT&gt;MJMnO.PJNDNJNfP*N,PiO]LxOuO@KvOZPLTrP@W2IzYPLCN|KvOQOzR*P0OzOrQSU&gt;Q)Q/SWMtMaO6PTN]NdN]P(N&lt;PXOaM9OvOEL6OaPJTXP;VhJtX}LcO.L2OPOzRTP8OzOoQZU$PvQ4RmNDMvO&gt;PVNyO#NjP&amp;NNPIOeMZOwOKLYOgPFT8P5V5KtX;M+O=LOOUOzRvP=OzOlQcT^PhQ)R&amp;NpNGOFPQO8O&lt;O(P$NdP=OhN$OxOQM'OlPBSiP0URLsWDMSOLLrObOzS2P&gt;OzOiQjT7PZPlQEO9O$OMPDOOOROHP#NzP4OlNLOyOWMSOqP=S2P*TeMmV&lt;N%OZM;OvOzSAP&lt;OzOeQqShPRPGPwOSOVORP3OaOdOfO~O5P0OpNwOyOaN)OtP7RJP%SiNZU'NUOhMdP5OzSFP7OzObQxS7POOzPhO^OzOTOzOgOjOzO~OLP0OtOBOzOhNbOxP/QXO}RdO;SbO-OqN2PWOzS1P1OzO]Q~RaPOOzPhO^OzOTOzOgOjOzO~OaP0OvOXOzOoO:OyP)PtO{Q]ObRAO^OxNZPeOzR5P1OzO[R(R+POOzPhO^OzOTOzOgOjOzO~OgP0OvOYOzOrOROzP'P]O{Q$OpQUO{OzNsPcOzQLP3OzO_R-Q_POOzPhO^OzOTOzOgOjOz" },
@@ -3165,7 +3441,7 @@ local R: { [string]: any } = {
 }
 return R
 </ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="R83"><Properties><string name="Name">Doll</string><ProtectedString name="Source">-- Doll: dresses any R15 figure in our own clothes: head with a face that shows feelings, hair, jacket, hands with fingers, boots, a scarf that flies.
+<Item class="ModuleScript" referent="R85"><Properties><string name="Name">Doll</string><ProtectedString name="Source">-- Doll: dresses any R15 figure in our own clothes: head with a face that shows feelings, hair, jacket, hands with fingers, boots, a scarf that flies.
 -- Only on this screen (shapes built in Studio are not copied to other screens), so every client dresses the figures it sees. For test worlds, films, NPCs.
 -- Doll.dress(model, "keeper")   Doll.mood(model, "shock", 1)   Doll.hands(model, "fist", "open")
 local RunService = game:GetService("RunService")
@@ -3612,7 +3888,7 @@ function Doll.start()
 end
 return Doll
 </ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="R84"><Properties><string name="Name">Lens</string><ProtectedString name="Source">-- Lens: camera and air. Pieces only list what they wish ({ t, shake, back, up, side, wide, dark, slow ... }); this sums the wishes for the current moment.
+<Item class="ModuleScript" referent="R86"><Properties><string name="Name">Lens</string><ProtectedString name="Source">-- Lens: camera and air. Pieces only list what they wish ({ t, shake, back, up, side, wide, dark, slow ... }); this sums the wishes for the current moment.
 -- It is laid over Roblox's own camera after it has moved and taken off again before the next frame, so nothing ever adds up.
 local RunService = game:GetService("RunService")
 local Lighting = game:GetService("Lighting")
@@ -3751,364 +4027,6 @@ function Lens.add(wishes: { any }, zero: number)
 	end
 end
 return Lens
-</ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="R85"><Properties><string name="Name">Voice</string><ProtectedString name="Source">-- Voice: every piece is heard. The rules below say which sound belongs to which mark of a piece and to which stuff (fire, ice, wood ...), so a new move
--- has its sound at once and a blow is always heard exactly when it lands. All sounds lie in one file (see Sounds.luau, made by tools/sounds.py).
-local ContentProvider = game:GetService("ContentProvider")
-local Workspace = game:GetService("Workspace")
-local Num = require(script.Parent.Num)
-local Sounds = require(script.Parent.Sounds) :: any
-local Voice = { volume = 0.85, most = 26, reach = 190, heard = nil :: any }
-
-local FAMILY = { stone = "stone", earth = "stone", bone = "stone", ice = "ice", frost = "ice", crystal = "ice", fire = "fire", lava = "fire", melt = "fire", water = "water", slime = "slime", ink = "slime", poison = "slime", flesh = "slime",
-	gold = "metal", iron = "metal", light = "light", shadow = "shadow", storm = "storm", wood = "wood", paper = "leaf", leaf = "leaf", flower = "leaf" }
-local LOOP = { fire = "fire_loop", water = "water_loop", slime = "bubble_loop", storm = "storm_loop", shadow = "shadow_loop", leaf = "paper_loop", stone = "rumble_loop", ice = "wind_loop", light = "storm_loop", metal = "rumble_loop", wood = "wind_loop" }
-
--- One rule = { mark (or seconds, or "0"), sound ($start $hit $break $loop = the sound of the stuff), how loud (1), usual size (bigger things sound deeper), until (mark: a loop runs that long), before (seconds the sound starts earlier) }
-type Rule = { any }
-local function by(key: string, table: { [any]: { Rule } }): (any) -&gt; { Rule }
-	return function(c)
-		return table[c[key]] or table.other or {}
-	end
-end
-local rules: { [string]: any } = {
-	act = by("pose", {
-		throw = { { "go", "cast1", 0.8 } }, push = { { "go", "cast2", 0.9 } }, sweep = { { "go", "cast3" } }, slam = { { "go", "cast3" } }, pull = { { "go", "cast1" } }, point = { { "go", "cast2", 0.6 } },
-		raise = { { "0", "cast3", 0.5 }, { "go", "cast1", 0.7 } }, stomp = { { "go", "giant_step", 0.4, 2 } }, kick = { { "go", "cast2" } }, draw = { { "go", "slash3", 0.6 } }, roar = { { "0", "growl", 0.35, 2 } }, other = {},
-	}),
-	carry = by("what", { brolly = { { "0", "umbrella" } }, sword = { { "0", "metal_start", 0.5 } }, staff = { { "0", "wood_start", 0.5 } }, other = { { "0", "cast2", 0.5 } } }),
-	warn = { { "0", "tick", 0.7 }, { "full", "tick", 0.5 } },
-	hunt = { { "0", "eye", 0.45 }, { "0", "shadow_loop", 0.5, 8, "lock" }, { "lock", "snap" } },
-	harm = function(c)
-		return if c.damage &lt; 0 then { { "0", "heal" } } else {}
-	end,
-	blow = function(c)
-		return { { "hit", "$hit", 1, 18 }, { "hit", "giant_step", if c.size &gt; 17 then 0.8 else 0.35, 20 }, { "hit", "wind_hit", 0.4, 18 } }
-	end,
-	surge = { { "0", "$start", 1, 26 }, { "0", "wind_hit", 0.8, 26 }, { "0", "$loop", 0.9, 26, 1.6 } },
-	splash = { { "hit", "$hit", 1, 14 } },
-	fall = function(c)
-		local heavy = c.what == "anchor" or c.what == "anvil" or c.what == "cauldron" or c.what == "bathtub"
-		return { { "hit", "fall", 1, 4, false, 0.78 }, if c.chain then { "0", "chain", 0.6 } else { "0", "cast_big", 0.5 }, { "hit", if heavy or c.what == "sword" then "metal_hit" else "$hit", 1, 4 }, { "hit", "giant_step", 1, 4 }, { "hit", "stone_hit", 0.7, 4 },
-			if c.fire then { "hit", "fire_hit", 1, 6 } else { "hit", "wind_hit", 0.5 }, { "gone", if heavy then "metal_break" else "$break", 0.7 } }
-	end,
-	swing = { { "0", "chain", 1 }, { "hit", "spin", 1, 3, false, 0.85 }, { "hit", "metal_hit", 1, 2.6 }, { "hit", "giant_step", 0.9, 3 }, { "gone", "chain", 0.5 } },
-	change = function(c)
-		return { { "0", if c.stuff.name == "ice" then "freeze" elseif c.stuff.name == "gold" then "coins" else "$start" }, { "done", "$break", 0.6 }, { "back", "$break", 0.9 } }
-	end,
-	erupt = function(c)
-		if c.form == "field" then
-			return { { "0", "leaf_start" }, { "up", "heal", 0.8 }, { "down", "$break", 0.6 } }
-		end
-		local tall = c.form == "stairs" or c.form == "wall" or c.form == "ring"
-		return { { "0", "dig", 0.7, 9 }, { "up", if tall then "pillar" else "$hit", 1, 9, false, if tall then 0.3 else 0.02 }, { "up", "giant_step", 0.4, 9 }, { "down", "$break", 1, 9 } }
-	end,
-	topple = function(c)
-		return if c.mode == "bridge" then { { "0", "wood_start" }, { "land", "$break", 0.8, 11 }, { "last", "$hit", 0.7, 11 } }
-			else { { "0", "pillar", 1, 11 }, { "land", "$hit", 0.75, 11 }, { "last", "giant_step", 1.1, 11 }, { "last", "$hit", 1.1, 11 }, { "last", "quake", 0.7, 11 } }
-	end,
-	ray = { { "0", "charge" }, { "out", "ray", 1, 4 }, { "out", "ray_loop", 1, 4, "done" }, { "hit", "$hit", 0.8, 4 }, { "done", "$break", 0.8 } },
-	breath = { { "0", "$start" }, { "0", "breath_loop", 1, 9, "done" }, { "0", "$loop", 1.3, 9, "done" } },
-	bolt = function(c)
-		return { if c.judge then { "hit", "charge", 0.7, 12, false, 0.85 } else { "hit", "storm_start", 0.35, 12, false, 0.2 }, { "hit", "$hit", 1, 10 }, { "hit", "giant_step", if c.size &gt; 13 then 0.8 else 0.2, 14 } }
-	end,
-	cuts = { { "cut", "slash", 0.9, 13 }, { "last", "slash_big", 1, 13 }, { "last", "$hit", 0.5, 13 } },
-	crescent = { { "go", "slash_big", 0.8, 11 }, { "go", "$start", 0.5 }, { "land", "$hit", 0.6, 11 } },
-	rip = { { "0", "dig", 1, 5 }, { "open", "stone_hit", 1, 5 }, { "open", "$start", 1 }, { "open", "$loop", 1, 5, "shut" }, { "shut", "stone_break", 1, 5 }, { "shut", "quake", 0.5 } },
-	pool = { { "0", "$start", 0.8, 9 }, { "0", "bubble_loop", 0.9, 9, "dry" }, { "0", "$loop", 0.7, 9, "dry" } },
-	wave = { { "0", "rumble_loop", 1, 15, "crash" }, { "crash", "wave", 1.1, 16, false, 1.35 }, { "crash", "water_hit", 1.1, 22 }, { "crash", "giant_step", 0.7, 15 } },
-	drain = function(c)
-		return { { "0", if c.plug then "snap" else "water_start" }, { "0", "drain", 1, 14 }, { "open", "whirl_loop", 1, 14, "shut" }, { "open", "water_loop", 1.2, 14, "shut" }, { "shut", "water_hit", 1, 14 } }
-	end,
-	pour = function(c)
-		return { { "0", "chain", 0.7 }, { "0", "metal_start", 0.6 }, { "land", "pour_big", 1, 6 }, { "land", if c.stuff.name == "melt" or c.stuff.name == "gold" then "coins_big" else "$hit", 0.8 }, { "land", "$loop", 1, 6, "done" }, { "done", "$break", 0.6 } }
-	end,
-	bubble = function(c)
-		return { { "0", if c.mode == "shield" then "charge" else "water_start", 0.7, 8 }, { "0", "light_start", 0.7, 8 }, { "caught", "slime_start", 0.8 }, { "pop", "water_break", 1, 8 }, { "pop", "light_break", 0.8 } }
-	end,
-	block = { { "caught", "freeze" }, { "crack", "$hit" }, { "crack", "$break", 0.8 } },
-	cage = { { "0", "dig", 0.8, 6 }, { "0", "$start", 1 }, { "shut", "$hit", 1, 6 }, { "shut", "chain_tight", 0.7 }, { "open", "$break", 1 } },
-	tether = function(c)
-		local soft = c.kind == "vine" or c.kind == "rope"
-		return { { "0", if soft then "rope" elseif c.kind == "bolt" then "storm_start" else "chain" }, { "caught", if soft then "rope" elseif c.kind == "bolt" then "storm_hit" else "chain_tight" }, { "caught", "hurt", 0.5 }, { "back", "spin", 0.4 } }
-	end,
-	grasp = { { "0", "dig", 1, 5 }, { "caught", "grab" }, { "caught", "$hit", 0.5, 5 }, { "drop", "$break", 1, 5 }, { "drop", "body_fall" } },
-	shot = function(c)
-		local big = c.size &gt; 2.8
-		return { { "go", if big then "shot_big" else "shot", 1, 2.4 }, { "go", "$start", 0.45, 2 }, if c.path == "rain" then { "land", "fall", 0.35, 2, false, 0.75 } else { "land", "wind_hit", 0.25 }, { "land", "$hit", if big then 1 else 0.7, 2.4 } }
-	end,
-	swarm = function(c)
-		if c.what == "sword" then
-			return { { "0", "light_start" }, { "0", "metal_start", 0.7 }, { "full", "slash3" }, { "land", "slash", 0.7, 1.4 }, { "land", "metal_break", 0.7 }, { "last", "metal_hit", 0.7 } }
-		elseif c.what == "bird" then
-			return { { "0", "flock" }, { "0", "flock_loop", 1, 1.4, "last" }, { "land", "leaf_hit", 0.7 }, { "last", "$break", 1 } }
-		elseif c.what == "coin" then
-			return { { "0", "coins" }, { "land", "coins", 0.6 }, { "last", "coins_big", 0.8 } }
-		end
-		return { { "0", if c.what == "paper" then "book" else "$start" }, { "0", "paper_loop", 1, 1.4, "last" }, { "land", "$break", 0.6 }, { "full", "$start", 0.7 }, { "last", "$hit", 0.8 } }
-	end,
-	toss = { { "0", "$start" }, { "0", "$loop", 0.6, 1, 2 } },
-	scatter = by("what", { coin = { { "0", "coins_big" } }, note = { { "0", "harp", 1 }, { 0.09, "harp", 0.9 }, { 0.18, "harp", 0.9 }, { 0.3, "harp", 0.8 }, { 0.44, "harp", 0.7 } }, splinter = { { "0", "ice_break" }, { "0", "light_break", 0.6 } }, paper = { { "0", "book" }, { "0", "leaf_break" } },
-		other = { { "0", "leaf_hit", 0.8 }, { 0.1, "leaf_break", 1 } } }),
-	vortex = { { "0", "wind_hit", 1, 6 }, { "0", "whirl_loop", 1.1, 6, "done" }, { "0", "$loop", 0.8, 6, "done" }, { "caught", "cast_big", 0.8 }, { "done", "wind_hit", 1, 6 } },
-	rift = { { "0", "gate", 1, 9 }, { "open", "shadow_loop", 1, 9, "shut" }, { "shut", "$break", 1, 9 } },
-	well = { { "0", "gate", 1, 5 }, { "open", "whirl_loop", 0.9, 5, "burst" }, { "open", "shadow_loop", 1.2, 5, "burst" }, { "burst", "charge", 1, 5, false, 0.9 }, { "burst", "star_burst", 1.1, 5 } },
-	dash = { { "gone", "blink" }, { "there", "cast2", 0.7 } },
-	weather = by("kind", { rain = { { "0", "water_loop", 1.1, 26, "off" } }, snow = { { "0", "wind_loop", 0.8, 26, "off" } }, other = { { "0", "wind_loop", 0.55, 20, "off" } } }),
-	aura = { { "0", "$start", 1, 5 }, { "full", "$hit", 0.4, 5 }, { "0", "$loop", 1, 5, "off" }, { "off", "$break", 0.8, 5 } },
-	afire = { { "touch", "$start", 0.8 }, { "touch", "$loop", 1, 1, "off" } },
-	fist = function(c)
-		local m = c.mode
-		if m == "flick" then
-			return { { "show", "shadow_start", 0.7 }, { "0", "giant_rise", 0.6, 9 }, { "hit", "snap", 1.6, 4 }, { "hit", "wind_hit", 1.2, 9 }, { "hit", "stone_hit", 0.8, 9 } }
-		elseif m == "snatch" then
-			return { { "0", "shadow_start", 0.8 }, { "0", "cast_big", 1, 5 }, { "caught", "grab", 1.2, 2 }, { "caught", "shadow_loop", 1.2, 5, "drop" }, { "caught", "rumble_loop", 0.9, 5, "drop" }, { "drop", "$hit", 1, 6 }, { "drop", "giant_step", 1, 7 }, { "hit", "$break", 0.6 }, { "gone", "shadow_break", 0.8 } }
-		end
-		return { { "hit", "fall", 1.1, 8, false, 0.78 }, { "0", "cast_big", 0.8, 5 }, { "hit", "$hit", 1.1, 8 }, { "hit", "giant_step", 1.2, 7 }, { "hit", "wind_hit", 0.7, 8 }, { "gone", "$break", 0.7, 8 } }
-	end,
-	arms = { { "0", "slime_start" }, { "0", "dig", 0.8, 9 }, { "up", "water_break", 0.7 }, { "strike", "cast_big", 0.6, 1, false, 0.16 }, { "strike", "$hit", 1, 9 }, { "strike", "giant_step", 0.45, 9 }, { "caught", "grab" }, { "gone", "$break", 1 } },
-	serpent = { { "0", "quake", 0.8 }, { "up", "roar", 1, 4 }, { "0", "$loop", 1.1, 4, "gone" }, { "bite", "wind_hit", 0.8, 6, false, 0.25 }, { "bite", "bite", 1.1, 4 }, { "bite", "$hit", 1, 6 }, { "gone", "$break", 1 } },
-	shark = { { "0", "water_loop", 1.6, 5, "jump" }, { "0", "rumble_loop", 0.7, 5, "jump" }, { "jump", "water_hit", 1, 6 }, { "jump", "roar", 0.7, 3 }, { "bite", "bite", 1.2, 5 }, { "gone", "water_hit", 0.9, 9 } },
-	giant = { { "0", "giant_rise", 1, 5 }, { "0", "$start", 0.7, 9 }, { "hit", "cast_big", 1, 3, false, 0.3 }, { "hit", "$hit", 1.1, 9 }, { "hit", "giant_step", 1.3, 7 }, { "hit", "quake", 0.8 }, { "gone", "$break", 1, 7 } },
-	twin = function(c)
-		return if c.mode == "giant" then { { "0", "giant_rise", 0.8, 5 }, { "0", "$start", 0.8 }, { "strike", "cast_big", 1, 3, false, 0.3 }, { "strike", "$hit", 1, 8 }, { "strike", "giant_step", 1.2, 7 }, { "gone", "$break" } }
-			else { { "up", "blink" }, { "0", "$start", 0.6 }, { "strike", "cast_big", 0.9, 1 }, { "strike", "hurt", 1 }, { "gone", "$break", 0.9 } }
-	end,
-	guards = { { "0", "dig", 1, 4 }, { "up", "$start", 0.6 }, { "strike", "slash", 1 }, { "strike", "metal_break", 0.6 }, { "gone", "$break", 1 } },
-	eye = { { "0", "eye", 1.2, 8 }, { "open", "gate", 0.5, 8 }, { "look", "charge", 0.9 }, { "look", "ray_loop", 0.8, 8, "shut" }, { "shut", "shadow_break", 1.2 } },
-}
-Voice.rules = rules
-
-local HARP = 0
-local function word(name: string, c: any, i: number): string?
-	if string.sub(name, 1, 1) == "$" then
-		local f = FAMILY[c.stuff.name] or "stone"
-		name = if name == "$loop" then LOOP[f] else f .. "_" .. string.sub(name, 2)
-	elseif name == "slash" then
-		name = "slash" .. (1 + (i + c.seed) % 3)
-	elseif name == "harp" then
-		HARP += 1
-		name = "harp" .. (1 + (HARP * 2 + c.seed) % 5)
-	end
-	return if Sounds.list[name] then name else nil
-end
-
--- What cue c sounds like: a list of { t (seconds of the move), name, at, loud, speed, life }. only = just this mark (somebody was caught), its newest moment.
-function Voice.notes(c: any, only: string?): { any }
-	local r = rules[c.def.name]
-	if c.mute then
-		return {}
-	end
-	if type(r) == "function" then
-		r = r(c)
-	end
-	local out = {}
-	for _, rule in r or {} do
-		local mark, name, loud, usual, stop, before = rule[1], rule[2], rule[3] or 1, rule[4], rule[5], rule[6] or 0
-		if only and mark ~= only then
-			continue
-		end
-		local times: any = if type(mark) == "number" then { mark } elseif mark == "0" then { 0 } else c.marks[mark]
-		local first = if only and times then #times else 1
-		local size = c.size or c.radius or c.wide
-		local k = if usual and type(size) == "number" then math.clamp((usual / size) ^ 0.35, 0.72, 1.3) else 1
-		local last = -9
-		for i, t in times or {} do
-			if i &gt;= first and t - last &gt; 0.07 and #out &lt; 60 then -- many at once are one sound to the ear
-				last = t
-				local n = word(name, c, i)
-				if n then
-					local spot = c.spots[mark] and (c.spots[mark][i] or c.spots[mark][1]) or (if c.def.home == "self" then c.feet else c.at)
-					local life = if type(stop) == "string" then (c.marks[stop] and c.marks[stop][#c.marks[stop]] or c.stop) - t elseif stop then stop else nil
-					local many = if times and #times &gt; 3 then 0.8 else 1
-					table.insert(out, { t = c.t + t - before, name = n, at = spot, loud = loud * many * (if size and usual then math.clamp((size / usual) ^ 0.3, 0.75, 1.25) else 1), speed = k * (1 + (Num.hash(i * 3 + #out, c.seed) - 0.5) * 0.11), life = life })
-				end
-			end
-		end
-	end
-	return out
-end
-
-local live: { any } = {}
-local host: BasePart? = nil
-local function stand(parent: Instance): BasePart
-	local h = host
-	if not h or not h.Parent then
-		h = Instance.new("Part")
-		local p = h :: BasePart
-		p.Name, p.Anchored, p.CanCollide, p.CanQuery, p.CanTouch, p.Transparency, p.Size = "Voices", true, false, false, false, 1, Vector3.one
-		p.CFrame = CFrame.identity
-		p.Parent = parent
-		host = p
-	end
-	return h :: BasePart
-end
-function Voice.play(parent: Instance, name: string, at: Vector3, loud: number, speed: number, life: number?): ()
-	if Voice.heard then
-		Voice.heard(name, at, loud, speed, life)
-	end
-	local row = Sounds.list[name]
-	if Sounds.id == "" or not row or Voice.volume &lt;= 0 then
-		return
-	end
-	local cam = Workspace.CurrentCamera
-	if cam and (cam.CFrame.Position - at).Magnitude &gt; Voice.reach then
-		return
-	end
-	if #live &gt;= Voice.most then -- the quietest makes room
-		local worst = 1
-		for i, v in live do
-			if v.loud &lt; live[worst].loud then
-				worst = i
-			end
-		end
-		if live[worst].loud &gt; loud * row[3] then
-			return
-		end
-		live[worst].seat:Destroy()
-		table.remove(live, worst)
-	end
-	local seat, sound = Instance.new("Attachment"), Instance.new("Sound")
-	seat.CFrame = CFrame.new(at)
-	sound.SoundId, sound.Volume, sound.PlaybackSpeed = Sounds.id, math.min(3, row[3] * loud * Voice.volume * 2.2), speed
-	sound.PlaybackRegionsEnabled = true
-	sound.PlaybackRegion = NumberRange.new(row[1], row[1] + row[2])
-	sound.RollOffMode, sound.RollOffMinDistance, sound.RollOffMaxDistance = Enum.RollOffMode.InverseTapered, 22, Voice.reach
-	if row[4] then
-		sound.LoopRegion, sound.Looped = NumberRange.new(row[1], row[1] + row[2]), true
-	end
-	seat.Parent = stand(parent)
-	sound.Parent = seat
-	sound:Play()
-	local stop = if row[4] then life or 2 else row[2] / speed
-	table.insert(live, { seat = seat, sound = sound, loud = loud * row[3], full = sound.Volume, born = Workspace:GetServerTimeNow(), stop = stop, loop = row[4] })
-end
--- Once per frame: loops swell and fade, finished ones go. Returns how many are still heard.
-function Voice.step(): number
-	local now = Workspace:GetServerTimeNow()
-	for i = #live, 1, -1 do
-		local v = live[i]
-		local k = now - v.born
-		if k &gt; v.stop + 0.35 or not v.seat.Parent then
-			v.seat:Destroy()
-			table.remove(live, i)
-		elseif v.loop then
-			v.sound.Volume = v.full * math.clamp(k / 0.18, 0, 1) * math.clamp((v.stop + 0.3 - k) / 0.45, 0, 1)
-		end
-	end
-	return #live
-end
-function Voice.preload()
-	if Sounds.id ~= "" then
-		local s = Instance.new("Sound")
-		s.SoundId = Sounds.id
-		task.spawn(function()
-			ContentProvider:PreloadAsync({ s })
-		end)
-	end
-end
-return Voice
-</ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="R86"><Properties><string name="Name">Sounds</string><ProtectedString name="Source">-- Made by tools/sounds.py. One file holds every sound: { starts at second, length, volume, loop? }. Put the id of the uploaded MoveKit.ogg into `id`; empty = silent.
--- Recordings: BigSoundBank.com by Joseph Sardin, CC0.
-local list: { [string]: { any } } = {
-	cast1 = { 0.100, 2.600, 0.355 },
-	cast2 = { 2.900, 0.673, 0.533 },
-	cast3 = { 3.773, 0.632, 0.422 },
-	cast_big = { 4.605, 0.920, 0.562 },
-	fire_start = { 5.726, 1.049, 1.148 },
-	fire_hit = { 6.975, 1.475, 1.635 },
-	fire_break = { 8.650, 1.035, 1.305 },
-	fire_loop = { 9.885, 2.600, 1.096, true },
-	water_start = { 12.685, 1.226, 0.447 },
-	water_hit = { 14.111, 1.994, 1.554 },
-	water_break = { 16.305, 1.597, 0.614 },
-	water_loop = { 18.103, 2.600, 0.259, true },
-	wave = { 20.903, 2.451, 0.794 },
-	stone_start = { 23.554, 2.600, 0.692 },
-	stone_hit = { 26.354, 1.932, 1.000 },
-	stone_break = { 28.485, 1.401, 0.637 },
-	quake = { 30.086, 2.600, 0.612 },
-	ice_start = { 32.886, 1.401, 0.858 },
-	ice_hit = { 34.487, 1.818, 1.344 },
-	ice_break = { 36.505, 1.452, 0.787 },
-	light_start = { 38.157, 1.446, 0.355 },
-	light_hit = { 39.803, 1.838, 0.883 },
-	light_break = { 41.841, 1.080, 0.709 },
-	metal_start = { 43.120, 2.600, 0.447 },
-	metal_hit = { 45.920, 2.022, 0.891 },
-	metal_break = { 48.143, 1.000, 0.627 },
-	wood_start = { 49.343, 2.338, 1.221 },
-	wood_hit = { 51.881, 1.442, 1.530 },
-	wood_break = { 53.523, 1.305, 1.865 },
-	leaf_start = { 55.028, 1.236, 0.316 },
-	leaf_hit = { 56.464, 1.185, 0.584 },
-	leaf_break = { 57.849, 1.422, 0.304 },
-	paper_loop = { 59.472, 2.600, 0.243, true },
-	shadow_start = { 62.272, 1.165, 0.562 },
-	shadow_hit = { 63.636, 1.730, 0.891 },
-	shadow_break = { 65.567, 0.928, 0.355 },
-	shadow_loop = { 66.695, 2.600, 0.224, true },
-	storm_start = { 69.495, 1.083, 1.652 },
-	storm_hit = { 70.777, 2.600, 2.980 },
-	storm_break = { 73.577, 0.654, 1.168 },
-	storm_loop = { 74.431, 2.600, 0.572, true },
-	slime_start = { 77.231, 1.463, 0.398 },
-	slime_hit = { 78.894, 2.064, 0.765 },
-	slime_break = { 81.157, 1.011, 0.487 },
-	bubble_loop = { 82.369, 2.600, 0.200, true },
-	wind_loop = { 85.169, 2.600, 0.224, true },
-	wind_hit = { 87.969, 1.090, 0.562 },
-	spin = { 89.258, 1.390, 0.565 },
-	charge = { 90.848, 1.393, 0.562 },
-	fall = { 92.441, 1.244, 0.447 },
-	ray = { 93.886, 1.351, 3.052 },
-	ray_loop = { 95.436, 2.600, 1.355, true },
-	breath_loop = { 98.236, 2.600, 0.447, true },
-	slash1 = { 101.036, 0.607, 1.190 },
-	slash2 = { 101.843, 0.650, 1.323 },
-	slash3 = { 102.693, 0.605, 0.983 },
-	slash_big = { 103.498, 1.197, 1.429 },
-	shot = { 104.895, 0.732, 0.398 },
-	shot_big = { 105.827, 1.077, 0.631 },
-	chain = { 107.104, 2.521, 0.691 },
-	chain_tight = { 109.826, 2.600, 0.631 },
-	rope = { 112.626, 2.317, 0.832 },
-	umbrella = { 115.143, 0.658, 1.307 },
-	coins = { 116.002, 1.530, 1.368 },
-	coins_big = { 117.732, 2.273, 3.159 },
-	roar = { 120.205, 1.844, 1.000 },
-	growl = { 122.249, 1.558, 0.501 },
-	bite = { 124.007, 0.871, 1.656 },
-	dig = { 125.079, 2.600, 0.890 },
-	rumble_loop = { 127.879, 2.600, 0.355, true },
-	giant_step = { 130.679, 2.288, 1.000 },
-	giant_rise = { 133.167, 2.600, 1.079 },
-	blink = { 135.967, 0.797, 0.501 },
-	freeze = { 136.964, 1.739, 0.889 },
-	grab = { 138.902, 1.337, 0.743 },
-	eye = { 140.439, 2.600, 0.631 },
-	tick = { 143.239, 0.572, 0.482 },
-	drain = { 144.011, 1.933, 0.708 },
-	flock = { 146.144, 2.181, 0.830 },
-	flock_loop = { 148.525, 2.600, 0.364, true },
-	whirl_loop = { 151.325, 2.600, 0.398, true },
-	gate = { 154.125, 1.531, 0.631 },
-	star_burst = { 155.856, 1.577, 1.122 },
-	harp1 = { 157.633, 1.131, 0.355 },
-	harp2 = { 158.964, 1.175, 0.623 },
-	harp3 = { 160.339, 0.994, 0.531 },
-	harp4 = { 161.533, 0.866, 0.600 },
-	harp5 = { 162.599, 0.946, 0.464 },
-	heal = { 163.745, 1.936, 1.293 },
-	body_fall = { 165.880, 0.881, 0.475 },
-	hurt = { 166.961, 2.600, 0.719 },
-	snap = { 169.761, 0.530, 1.131 },
-	book = { 170.492, 1.290, 0.543 },
-	pillar = { 171.981, 2.600, 0.921 },
-	pour_big = { 174.781, 2.321, 0.794 },
-}
-return { id = "rbxassetid://71275683420211", list = list }
 </ProtectedString></Properties></Item>
 </Item>
 <Item class="Folder" referent="R92"><Properties><string name="Name">MoveKit_Shapes</string></Properties><Item class="ModuleScript" referent="R88"><Properties><string name="Name">rock1</string><ProtectedString name="Source">-- made by tools/shapes.py, do not edit
