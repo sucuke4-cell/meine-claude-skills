@@ -247,6 +247,28 @@ def flower():
 def brolly():                                             # open umbrella, tip at y = 0, handle to y = -2.6 (our hero prop)
     n, m = 48, 10; a, s = np.meshgrid(np.arange(n + 1) / n * 6.283, np.linspace(0, 1, m), indexing='ij'); ch = np.cos(np.pi / 8) / np.cos((a % (np.pi / 4)) - np.pi / 8); R = s * 1.55 * (ch * .92 + .08); top = sheet(np.cos(a) * R, -.16 - .85 * s ** 2.1 + .1 * s ** 3 * abs(np.sin(a * 4)), np.sin(a) * R, np.where((a // (np.pi / 4)) % 2 < 1, 1, .72) * (1 - .12 * s))
     return join(top, field(lambda P: np.minimum(cap(P, (0, 0, 0), (0, -2.4, 0), .04), path(P, [(0, -2.35, 0), (0, -2.62, .06), (0, -2.66, .22), (0, -2.52, .3)], [.065] * 4, .02)), (-.2, -2.85, -.2), (.2, .1, .5), 110, 300, .1))
+@shape
+def moon():                                               # the moon, 1 wide: seas, craters with rims and rays, more triangles where the rims are
+    r = np.random.default_rng(12); U = lambda v: v / np.linalg.norm(v, axis=-1, keepdims=True); n = 130; c = U(r.normal(size=(n, 3))); R = np.r_[.34, .27, .22, .2, .17, .15, .14, .12, np.sort(.05 + .13 * r.uniform(size=n - 8) ** 2.6)[::-1]]
+    c[:8] = U(A([(.25, .3, -.9), (-.55, -.25, -.8), (.6, -.45, -.65), (-.35, .65, -.65), (.9, .25, -.2), (-.9, .15, -.35), (.1, -.85, -.5), (.3, .4, .85)]))
+    near = lambda q: np.arccos(clip(q @ c.T, -1, 1)) / R
+    q = U(r.normal(size=(170000, 3))); d = near(q); w = .5 + 1.6 * np.exp(-((d - 1) / .16) ** 2).max(1) + .7 * (d < 1).any(1); q = q[r.uniform(size=len(q)) < w / w.max() * .5]
+    for _ in range(3):                                    # spread them evenly: points that sit too close are taken out
+        from scipy.spatial import cKDTree
+        k = cKDTree(q); gone = np.zeros(len(q), bool); g = .0165 + .0245 * (1 - clip(np.exp(-((near(q) - 1) / .2) ** 2).max(1) + .45 * (near(q) < 1).any(1), 0, 1))
+        for i, m in enumerate(k.query_ball_point(q, g)):
+            if not gone[i]: gone[[x for x in m if x != i]] = True
+        q = q[~gone]
+    f = ConvexHull(q).simplices.copy(); P = q.T; d = near(q); sea = clip((noise(P * 1., 1.1, 31) + .1) * 2.2, 0, 1); h = .012 * noise(P * 1., 5, 7) * (1 - .6 * sea) - .012 * sea; tone = .96 - .42 * sea + .07 * noise(P * 1., 7, 5)
+    for i in np.argsort(-R):
+        x = d[:, i]; k = R[i] ** .8 * .3; bowl = np.where(x < 1, k * (-.72 + .95 * x ** 2.6), k * .23 * np.exp(-(x - 1) * 4.2)); mid = k * .34 * np.exp(-(x / .16) ** 2) * (R[i] > .13); inside = clip((1.06 - x) * 9, 0, 1); h = h * (1 - inside * .75) + bowl + mid
+        tone = tone * (1 - inside * .34) + .2 * np.exp(-((x - 1.02) / .1) ** 2)
+        if i in (0, 3, 5, 9, 12):
+            t = np.cross(c[i], [.3, 1, .2]); t /= np.linalg.norm(t); b = np.cross(c[i], t); a = np.arctan2(q @ b, q @ t); tone = tone + .22 * np.maximum(0, np.sin(a * 7 + i) * .6 + np.sin(a * 13 + 2 * i) * .5) * np.exp(-(x - 1) * .75) * (x > 1)
+    w = q * (.5 + h * .5)[:, None]; N = np.zeros_like(w); fn = np.cross(w[f[:, 1]] - w[f[:, 0]], w[f[:, 2]] - w[f[:, 0]]); bad = (fn * w[f].mean(1)).sum(1) < 0; f[bad] = f[bad][:, ::-1]; fn[bad] *= -1
+    for k in range(3): np.add.at(N, f[:, k], fn)
+    N /= np.linalg.norm(N, axis=1, keepdims=True); tone = tone * (1 + 1.7 * ((N - q) @ U(A([.5, .75, .3])))) # slopes lit from one side, so the craters read in any light
+    return w, f, N, clip(tone, .22, 1)
 # ---- water
 @shape
 def wave():                                               # one house-high breaker, 1 wide (x), 1 tall, its hollow to -Z, bright = foam
@@ -454,6 +476,18 @@ def d_scarf():                                            # the wound part; the 
 def d_scarfend():                                         # one link, hangs from 0 to -1 (Y), wool ribs
     def f(P): d = box(P, (0, -.5, 0), (.21, .56, .055), .05); return d - .014 * np.sin(P[0] * 60), .8 + .2 * np.cos(P[0] * 60)
     return field(f, (-.35, -1.15, -.15), (.35, .15, .15), 90, 260, .3)
+@shape
+def d_brow():                                             # an eyebrow, 1 wide: thick at the nose (-X), thin outside, a soft arch, combed hairs
+    def f(P): x = clip(P[0], -.5, .5); w = .13 * (1 - .62 * (x + .5) ** 1.6); y = .1 - .5 * (x + .02) ** 2; h = .02 * np.sin((P[0] * 1.6 + P[1]) * 46); return (ln(P[0] - x * .9, (P[1] - y) * 1., P[2] * .8) - w - h) * .8, .85 + 6 * h
+    return field(f, (-.7, -.3, -.3), (.7, .4, .3), 110, 260, .2)
+@shape
+def d_smile():                                            # a laughing mouth, 1 wide: straight above, round below, the corners pulled up
+    def f(P): y = P[1] - .55 * P[0] ** 2; return np.maximum(np.maximum(ln(P[0] * .92, y * 1.15) - .46, y - .05), abs(P[2]) - .1) - .03
+    return field(f, (-.62, -.6, -.2), (.62, .4, .2), 110, 260, .1)
+@shape
+def d_grin():                                             # its upper teeth
+    def f(P): y = P[1] - .55 * P[0] ** 2; return np.maximum(np.maximum(abs(P[0]) - .37, abs(y + .035) - .06), abs(P[2]) - .1) - .02
+    return field(f, (-.5, -.2, -.2), (.5, .3, .2), 90, 200, .1)
 @shape
 def d_brolly():                                           # closed umbrella on the back
     def f(P):

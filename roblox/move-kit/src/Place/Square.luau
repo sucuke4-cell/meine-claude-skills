@@ -75,6 +75,7 @@ local function lantern(f: CFrame, k: number, bright: number) -- hangs from f
 		end
 	end
 	part(f * CF(0, -1.46 * k, 0), V3(0.9, 0.14, 0.9) * k, IRON, M.Metal, nil, false)
+	g.Name = "LampGlass" -- scenes find it by its lamp and may dim it
 	light(g, C(255, 176, 92), bright, 34)
 end
 local function post(at: Vector3, turn: number)

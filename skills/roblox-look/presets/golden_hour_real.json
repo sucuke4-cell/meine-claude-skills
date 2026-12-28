@@ -1,0 +1,131 @@
+{
+  "name": "golden_hour_real",
+  "label": "Golden hour (realistic)",
+  "genres": [
+    "realistic",
+    "city",
+    "roleplay",
+    "open world",
+    "racing"
+  ],
+  "mood": "Low warm sun, long crisp shadows and a warm haze.",
+  "budget": "pc_high",
+  "lighting": {
+    "LightingStyle": "Realistic",
+    "PrioritizeLightingQuality": true,
+    "Brightness": 2.6,
+    "ExposureCompensation": 0,
+    "EnvironmentDiffuseScale": 1,
+    "EnvironmentSpecularScale": 1,
+    "Ambient": "#000000",
+    "OutdoorAmbient": "#605C58",
+    "ColorShift_Top": "#FFD6AA",
+    "ColorShift_Bottom": "#28324A",
+    "ShadowSoftness": 0.08,
+    "GlobalShadows": true,
+    "ClockTime": 17.4,
+    "GeographicLatitude": 35
+  },
+  "sun": {
+    "body": "sun",
+    "elevation": 11,
+    "angle_to_main_axis": 40
+  },
+  "sky": {
+    "CelestialBodiesShown": true,
+    "SunAngularSize": 11,
+    "MoonAngularSize": 10,
+    "StarCount": 0
+  },
+  "clouds": {
+    "Enabled": false
+  },
+  "atmosphere": {
+    "Density": 0.32,
+    "Offset": 0.22,
+    "Color": "#CDAC8C",
+    "Decay": "#687080",
+    "Glare": 0.35,
+    "Haze": 1.6
+  },
+  "bloom": {
+    "Enabled": true,
+    "Intensity": 0.45,
+    "Size": 24,
+    "Threshold": 0.94
+  },
+  "sun_rays": {
+    "Enabled": true,
+    "Intensity": 0.06,
+    "Spread": 0.65
+  },
+  "color_grade": {
+    "Enabled": true,
+    "Brightness": 0,
+    "Contrast": 0.08,
+    "Saturation": 0.05,
+    "TintColor": "#FFF6EA"
+  },
+  "depth_of_field": {
+    "Enabled": true,
+    "NearIntensity": 0,
+    "FarIntensity": 0.15,
+    "FocusDistance": 40,
+    "InFocusRadius": 30
+  },
+  "wind": {
+    "GlobalWind": [
+      6,
+      0,
+      3
+    ]
+  },
+  "terrain": {
+    "Decoration": true,
+    "GrassLength": 0.6
+  },
+  "sky_paint": {
+    "zenith": "#4F78B5",
+    "horizon": "#F2B27A",
+    "ground": "#9E8C80",
+    "glow": "#FFD08A",
+    "glow_size": 22,
+    "glow_strength": 1.2,
+    "horizon_height": 0.22,
+    "clouds": "wispy",
+    "cloud_cover": 0.35,
+    "cloud_color": "#FFE2C2",
+    "cloud_shade": "#B88A7A",
+    "cloud_scale": 1.0,
+    "stars": 0.0,
+    "star_color": "#FFFFFF",
+    "bands": 0,
+    "seed": 81,
+    "panorama_prompt": "A 360-degree equirectangular panorama, 2:1, of only the sky. Horizon perfectly level across the middle. No ground, buildings, trees, people or text. Left and right edges join seamlessly. Golden hour sky: the sun low in the exact center about 11 degrees above the horizon, warm orange glow around it, golden cumulus clouds, cooler blue higher up."
+  },
+  "particles": {
+    "kind": "dust",
+    "rate": 22,
+    "color": "#FFECCD",
+    "size": [
+      0.03,
+      0.06
+    ],
+    "lifetime": [
+      6,
+      11
+    ],
+    "light_emission": 0.2,
+    "light_influence": 1
+  },
+  "fill_lights": {
+    "enabled": true,
+    "mode": "shade",
+    "brightness": 0.45,
+    "color": "#D6C4B2",
+    "range": 40,
+    "spacing": 34,
+    "under_canopy": false
+  },
+  "notes": "Pairs with the roblox-detail add-on (contact shadows; scans and weathering for full realism)."
+}

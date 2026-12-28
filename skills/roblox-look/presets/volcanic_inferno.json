@@ -1,0 +1,122 @@
+{
+  "name": "volcanic_inferno",
+  "label": "Volcanic inferno",
+  "genres": [
+    "fantasy",
+    "boss arena",
+    "dungeon",
+    "survival"
+  ],
+  "mood": "Red-black sky, ash in the air, hot orange light from below.",
+  "budget": "balanced",
+  "lighting": {
+    "LightingStyle": "Realistic",
+    "PrioritizeLightingQuality": false,
+    "Brightness": 1.4,
+    "ExposureCompensation": 0.3,
+    "EnvironmentDiffuseScale": 1,
+    "EnvironmentSpecularScale": 0.6,
+    "Ambient": "#120604",
+    "OutdoorAmbient": "#4A1E14",
+    "ColorShift_Top": "#FF6A3A",
+    "ColorShift_Bottom": "#FF4A1A",
+    "ShadowSoftness": 0.2,
+    "GlobalShadows": true,
+    "ClockTime": 18.8,
+    "GeographicLatitude": 30
+  },
+  "sun": {
+    "body": "sun",
+    "elevation": 4,
+    "angle_to_main_axis": 30
+  },
+  "sky": {
+    "CelestialBodiesShown": true,
+    "SunAngularSize": 10,
+    "MoonAngularSize": 0,
+    "StarCount": 0
+  },
+  "clouds": {
+    "Enabled": false
+  },
+  "atmosphere": {
+    "Density": 0.5,
+    "Offset": 0.1,
+    "Color": "#6E2A1A",
+    "Decay": "#1A0806",
+    "Glare": 0.8,
+    "Haze": 2.6
+  },
+  "bloom": {
+    "Enabled": true,
+    "Intensity": 0.8,
+    "Size": 34,
+    "Threshold": 0.8
+  },
+  "sun_rays": {
+    "Enabled": true,
+    "Intensity": 0.05,
+    "Spread": 0.7
+  },
+  "color_grade": {
+    "Enabled": true,
+    "Brightness": -0.02,
+    "Contrast": 0.18,
+    "Saturation": 0.05,
+    "TintColor": "#FFE6DC"
+  },
+  "depth_of_field": {
+    "Enabled": false
+  },
+  "wind": {
+    "GlobalWind": [
+      3,
+      1,
+      2
+    ]
+  },
+  "sky_paint": {
+    "zenith": "#120404",
+    "horizon": "#872D1A",
+    "ground": "#2A0A06",
+    "glow": "#FF6A2A",
+    "glow_size": 30,
+    "glow_strength": 1.4,
+    "horizon_height": 0.18,
+    "clouds": "storm",
+    "cloud_cover": 0.7,
+    "cloud_color": "#5A1A10",
+    "cloud_shade": "#1A0604",
+    "cloud_scale": 1.0,
+    "stars": 0.0,
+    "star_color": "#FFFFFF",
+    "bands": 0,
+    "seed": 151,
+    "panorama_prompt": "A 360-degree equirectangular panorama, 2:1, of only the sky. Horizon perfectly level across the middle. No ground, buildings, trees, people or text. Left and right edges join seamlessly. Volcanic sky: churning black and dark red ash clouds, glowing orange underneath from lava light, a dim red sun in the exact center."
+  },
+  "particles": {
+    "kind": "embers",
+    "rate": 18,
+    "color": "#FF7A2A",
+    "size": [
+      0.05,
+      0.12
+    ],
+    "lifetime": [
+      3,
+      6
+    ],
+    "light_emission": 1,
+    "light_influence": 0
+  },
+  "fill_lights": {
+    "enabled": true,
+    "mode": "grid",
+    "brightness": 0.5,
+    "color": "#FF5A2A",
+    "range": 40,
+    "spacing": 36,
+    "under_canopy": false
+  },
+  "notes": "ColorShift_Bottom is orange so undersides catch lava light. Add real PointLights near lava."
+}

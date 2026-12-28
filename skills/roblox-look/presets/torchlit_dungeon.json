@@ -1,0 +1,114 @@
+{
+  "name": "torchlit_dungeon",
+  "label": "Torch-lit dungeon",
+  "genres": [
+    "dungeon",
+    "rpg",
+    "mmo",
+    "cave",
+    "horror lite"
+  ],
+  "mood": "Cold dark stone broken by warm pools of torchlight and drifting embers.",
+  "budget": "balanced",
+  "lighting": {
+    "LightingStyle": "Realistic",
+    "PrioritizeLightingQuality": false,
+    "Brightness": 0.5,
+    "ExposureCompensation": 0.35,
+    "EnvironmentDiffuseScale": 0.3,
+    "EnvironmentSpecularScale": 0.6,
+    "Ambient": "#120C0A",
+    "OutdoorAmbient": "#1A1614",
+    "ColorShift_Top": "#FFB070",
+    "ColorShift_Bottom": "#1A1010",
+    "ShadowSoftness": 0.15,
+    "GlobalShadows": true,
+    "ClockTime": 0.0,
+    "GeographicLatitude": 45
+  },
+  "sun": {
+    "body": "moon",
+    "elevation": 30,
+    "angle_to_main_axis": 40
+  },
+  "sky": {
+    "CelestialBodiesShown": false
+  },
+  "clouds": {
+    "Enabled": false
+  },
+  "atmosphere": {
+    "Density": 0.45,
+    "Offset": 0.05,
+    "Color": "#2A1E16",
+    "Decay": "#0A0605",
+    "Glare": 0,
+    "Haze": 2.0
+  },
+  "bloom": {
+    "Enabled": true,
+    "Intensity": 0.6,
+    "Size": 30,
+    "Threshold": 0.82
+  },
+  "sun_rays": {
+    "Enabled": false
+  },
+  "color_grade": {
+    "Enabled": true,
+    "Brightness": -0.02,
+    "Contrast": 0.18,
+    "Saturation": -0.15,
+    "TintColor": "#FFF0E0"
+  },
+  "depth_of_field": {
+    "Enabled": false
+  },
+  "wind": {
+    "GlobalWind": [
+      1,
+      0,
+      0
+    ]
+  },
+  "sky_paint": {
+    "zenith": "#050404",
+    "horizon": "#1A120E",
+    "ground": "#050404",
+    "glow": "#3A2A1E",
+    "glow_size": 20,
+    "glow_strength": 0.2,
+    "horizon_height": 0.18,
+    "clouds": "none",
+    "stars": 0.0,
+    "star_color": "#FFFFFF",
+    "bands": 0,
+    "seed": 481,
+    "panorama_prompt": "A 360-degree equirectangular panorama, 2:1, of only the sky. Horizon perfectly level across the middle. No ground, buildings, trees, people or text. Left and right edges join seamlessly. Almost black sky with the faintest warm brown at the horizon."
+  },
+  "particles": {
+    "kind": "embers",
+    "rate": 6,
+    "color": "#FF9A4A",
+    "size": [
+      0.04,
+      0.08
+    ],
+    "lifetime": [
+      2,
+      4
+    ],
+    "light_emission": 1,
+    "light_influence": 0
+  },
+  "fill_lights": {
+    "enabled": true,
+    "mode": "grid",
+    "brightness": 0.5,
+    "color": "#FF9A50",
+    "range": 30,
+    "spacing": 26,
+    "under_canopy": true
+  },
+  "notes": "Torches are the light: warm PointLights at brightness 1-1.5 and range 16-20, with shadows only on the few nearest the player."
+}

@@ -1,0 +1,125 @@
+{
+  "name": "arcane_twilight",
+  "label": "Arcane twilight",
+  "genres": [
+    "fantasy",
+    "magic",
+    "wizard",
+    "rpg",
+    "mystery"
+  ],
+  "mood": "Violet and blue dusk, glowing motes, everything faintly magical.",
+  "budget": "balanced",
+  "lighting": {
+    "LightingStyle": "Realistic",
+    "PrioritizeLightingQuality": false,
+    "Brightness": 1.6,
+    "ExposureCompensation": 0.35,
+    "EnvironmentDiffuseScale": 1,
+    "EnvironmentSpecularScale": 0.8,
+    "Ambient": "#0E0A20",
+    "OutdoorAmbient": "#3A3466",
+    "ColorShift_Top": "#B49CFF",
+    "ColorShift_Bottom": "#1A2A66",
+    "ShadowSoftness": 0.15,
+    "GlobalShadows": true,
+    "ClockTime": 19.2,
+    "GeographicLatitude": 35
+  },
+  "sun": {
+    "body": "sun",
+    "elevation": -2,
+    "angle_to_main_axis": 40
+  },
+  "sky": {
+    "CelestialBodiesShown": true,
+    "SunAngularSize": 0,
+    "MoonAngularSize": 14,
+    "StarCount": 1200
+  },
+  "clouds": {
+    "Enabled": false
+  },
+  "atmosphere": {
+    "Density": 0.42,
+    "Offset": 0.12,
+    "Color": "#5A4A9A",
+    "Decay": "#141032",
+    "Glare": 0.4,
+    "Haze": 2.0
+  },
+  "bloom": {
+    "Enabled": true,
+    "Intensity": 0.75,
+    "Size": 34,
+    "Threshold": 0.8
+  },
+  "sun_rays": {
+    "Enabled": false
+  },
+  "color_grade": {
+    "Enabled": true,
+    "Brightness": 0,
+    "Contrast": 0.1,
+    "Saturation": 0.1,
+    "TintColor": "#F0E8FF"
+  },
+  "depth_of_field": {
+    "Enabled": false
+  },
+  "wind": {
+    "GlobalWind": [
+      3,
+      0,
+      2
+    ]
+  },
+  "terrain": {
+    "Decoration": true,
+    "GrassLength": 0.7
+  },
+  "sky_paint": {
+    "zenith": "#120E30",
+    "horizon": "#7A5AC8",
+    "ground": "#24183E",
+    "glow": "#C8A0FF",
+    "glow_size": 20,
+    "glow_strength": 0.9,
+    "horizon_height": 0.18,
+    "clouds": "wispy",
+    "cloud_cover": 0.35,
+    "cloud_color": "#6A5AA8",
+    "cloud_shade": "#1E1640",
+    "cloud_scale": 1.0,
+    "stars": 0.5,
+    "star_color": "#E6DCFF",
+    "bands": 0,
+    "seed": 301,
+    "panorama_prompt": "A 360-degree equirectangular panorama, 2:1, of only the sky. Horizon perfectly level across the middle. No ground, buildings, trees, people or text. Left and right edges join seamlessly. Magical twilight: deep indigo overhead, glowing violet band at the horizon, thin luminous clouds, first stars."
+  },
+  "particles": {
+    "kind": "spores",
+    "rate": 14,
+    "color": "#B8A0FF",
+    "size": [
+      0.05,
+      0.1
+    ],
+    "lifetime": [
+      5,
+      9
+    ],
+    "light_emission": 0.9,
+    "light_influence": 0.1
+  },
+  "fill_lights": {
+    "enabled": true,
+    "mode": "grid",
+    "brightness": 0.45,
+    "color": "#7A6AE0",
+    "range": 40,
+    "spacing": 36,
+    "under_canopy": true
+  },
+  "notes": ""
+}

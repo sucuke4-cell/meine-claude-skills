@@ -1,0 +1,127 @@
+{
+  "name": "teal_orange_cinematic",
+  "label": "Teal and orange cinematic",
+  "genres": [
+    "cinematic",
+    "action",
+    "shooter",
+    "heist",
+    "roleplay"
+  ],
+  "mood": "Warm orange light against teal shadows with punchy contrast: the blockbuster grade.",
+  "budget": "balanced",
+  "lighting": {
+    "LightingStyle": "Realistic",
+    "PrioritizeLightingQuality": false,
+    "Brightness": 2.8,
+    "ExposureCompensation": 0,
+    "EnvironmentDiffuseScale": 1,
+    "EnvironmentSpecularScale": 1,
+    "Ambient": "#000000",
+    "OutdoorAmbient": "#3E6A72",
+    "ColorShift_Top": "#FFC890",
+    "ColorShift_Bottom": "#1A4A58",
+    "ShadowSoftness": 0.1,
+    "GlobalShadows": true,
+    "ClockTime": 17.0,
+    "GeographicLatitude": 35
+  },
+  "sun": {
+    "body": "sun",
+    "elevation": 18,
+    "angle_to_main_axis": 40
+  },
+  "sky": {
+    "CelestialBodiesShown": true,
+    "SunAngularSize": 12,
+    "MoonAngularSize": 10,
+    "StarCount": 0
+  },
+  "clouds": {
+    "Enabled": false
+  },
+  "atmosphere": {
+    "Density": 0.3,
+    "Offset": 0.2,
+    "Color": "#D8B898",
+    "Decay": "#3A6A78",
+    "Glare": 0.4,
+    "Haze": 1.4
+  },
+  "bloom": {
+    "Enabled": true,
+    "Intensity": 0.4,
+    "Size": 24,
+    "Threshold": 0.94
+  },
+  "sun_rays": {
+    "Enabled": true,
+    "Intensity": 0.05,
+    "Spread": 0.6
+  },
+  "color_grade": {
+    "Enabled": true,
+    "Brightness": -0.02,
+    "Contrast": 0.22,
+    "Saturation": 0.1,
+    "TintColor": "#FFF4EA"
+  },
+  "depth_of_field": {
+    "Enabled": false
+  },
+  "wind": {
+    "GlobalWind": [
+      5,
+      0,
+      2
+    ]
+  },
+  "terrain": {
+    "Decoration": true,
+    "GrassLength": 0.6
+  },
+  "sky_paint": {
+    "zenith": "#2E6A8A",
+    "horizon": "#F0B080",
+    "ground": "#5A6A70",
+    "glow": "#FFC48A",
+    "glow_size": 22,
+    "glow_strength": 1.1,
+    "horizon_height": 0.18,
+    "clouds": "wispy",
+    "cloud_cover": 0.3,
+    "cloud_color": "#FFE0C0",
+    "cloud_shade": "#4A7A88",
+    "cloud_scale": 1.0,
+    "stars": 0.0,
+    "star_color": "#FFFFFF",
+    "bands": 0,
+    "seed": 311,
+    "panorama_prompt": "A 360-degree equirectangular panorama, 2:1, of only the sky. Horizon perfectly level across the middle. No ground, buildings, trees, people or text. Left and right edges join seamlessly. Cinematic late-afternoon sky: teal-blue overhead, warm orange glow near the horizon, thin clouds."
+  },
+  "particles": {
+    "kind": "dust",
+    "rate": 14,
+    "color": "#FFE0C0",
+    "size": [
+      0.03,
+      0.06
+    ],
+    "lifetime": [
+      6,
+      10
+    ],
+    "light_emission": 0.2,
+    "light_influence": 1
+  },
+  "fill_lights": {
+    "enabled": true,
+    "mode": "shade",
+    "brightness": 0.35,
+    "color": "#5A9AA8",
+    "range": 40,
+    "spacing": 34,
+    "under_canopy": false
+  },
+  "notes": "The teal comes from OutdoorAmbient and ColorShift_Bottom, the orange from ColorShift_Top."
+}

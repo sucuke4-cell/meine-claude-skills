@@ -60,4 +60,7 @@ Alle übernommenen Skills stehen unter der MIT-Lizenz, siehe [`licenses/`](licen
 - Xyzin's R6 Animation von Xyzin: https://github.com/XyzinNyan/Xyzins-R6-Animation-skill (MIT, `skills/xyzin-r6-animation`)
 - Art to 3D, 1:1 (Autor im Paket nicht genannt): GPL-3.0-or-later, Lizenz in `skills/art-to-3d-1to1/LICENSE.txt`. Geändert: Abschnitt „Our test results“.
 - get-references und vibecheck (flabagizza): MIT, Lizenz in `skills/get-references/LICENSE` und `skills/vibecheck/LICENSE`. Geändert: Abschnitt „House rules“, in get-references auch `mesh_report`.
+- sound-effects von den sfx-skill-Mitwirkenden: https://github.com/owoevan-dev/sfx-skill (MIT, Lizenzen in `skills/sound-effects/`)
+- roblox-look von den Roblox-Look-Kit-Mitwirkenden: MIT, Lizenz in `skills/roblox-look/LICENSE`
+- building-expert von 1rct3ryx PRODUCTIONS: MIT, Lizenz in `skills/building-expert/LICENSE`. Geändert: zwei Beispielbilder weggelassen.
 - BMAD Method von BMad Code, LLC: https://github.com/bmad-code-org/BMAD-METHOD (6.13.0-next; Module core-tools, method, founder, toolsmith). „BMad“ ist eine Marke von BMad Code, LLC, siehe `licenses/bmad-method-TRADEMARK.md`; dieses Paket ist kein offizielles BMad-Produkt.

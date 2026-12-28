@@ -1,0 +1,125 @@
+{
+  "name": "dark_fantasy_moonlit",
+  "label": "Dark fantasy: moonlit night",
+  "genres": [
+    "dark fantasy",
+    "mmo",
+    "rpg",
+    "souls-like",
+    "medieval"
+  ],
+  "mood": "Cold blue moonlight, deep fog, crisp moon shadows, warm torches standing out.",
+  "budget": "balanced",
+  "lighting": {
+    "LightingStyle": "Realistic",
+    "PrioritizeLightingQuality": false,
+    "Brightness": 1.8,
+    "ExposureCompensation": 0.4,
+    "EnvironmentDiffuseScale": 1,
+    "EnvironmentSpecularScale": 0.8,
+    "Ambient": "#06080E",
+    "OutdoorAmbient": "#1C2436",
+    "ColorShift_Top": "#8FA6D6",
+    "ColorShift_Bottom": "#0C1020",
+    "ShadowSoftness": 0.12,
+    "GlobalShadows": true,
+    "ClockTime": 0.0,
+    "GeographicLatitude": 45
+  },
+  "sun": {
+    "body": "moon",
+    "elevation": 20,
+    "angle_to_main_axis": 40
+  },
+  "sky": {
+    "CelestialBodiesShown": true,
+    "SunAngularSize": 0,
+    "MoonAngularSize": 14,
+    "StarCount": 1500
+  },
+  "clouds": {
+    "Enabled": false
+  },
+  "atmosphere": {
+    "Density": 0.55,
+    "Offset": 0.1,
+    "Color": "#263A40",
+    "Decay": "#0A0E18",
+    "Glare": 0.2,
+    "Haze": 3.0
+  },
+  "bloom": {
+    "Enabled": true,
+    "Intensity": 0.6,
+    "Size": 30,
+    "Threshold": 0.85
+  },
+  "sun_rays": {
+    "Enabled": false
+  },
+  "color_grade": {
+    "Enabled": true,
+    "Brightness": -0.02,
+    "Contrast": 0.25,
+    "Saturation": -0.45,
+    "TintColor": "#E6EEFF"
+  },
+  "depth_of_field": {
+    "Enabled": false
+  },
+  "wind": {
+    "GlobalWind": [
+      4,
+      0,
+      2
+    ]
+  },
+  "terrain": {
+    "Decoration": true,
+    "GrassLength": 0.7
+  },
+  "sky_paint": {
+    "zenith": "#050812",
+    "horizon": "#22343C",
+    "ground": "#0E1422",
+    "glow": "#B8C8F0",
+    "glow_size": 9,
+    "glow_strength": 0.6,
+    "horizon_height": 0.18,
+    "clouds": "wispy",
+    "cloud_cover": 0.35,
+    "cloud_color": "#3A4660",
+    "cloud_shade": "#0E1422",
+    "cloud_scale": 1.0,
+    "stars": 0.4,
+    "star_color": "#DCE6FF",
+    "bands": 0,
+    "seed": 111,
+    "panorama_prompt": "A 360-degree equirectangular panorama, 2:1, of only the sky. Horizon perfectly level across the middle. No ground, buildings, trees, people or text. Left and right edges join seamlessly. Dark fantasy night: near-black blue sky, a large pale moon in the exact center, thin cold mist clouds lit by moonlight, faint stars."
+  },
+  "particles": {
+    "kind": "spores",
+    "rate": 6,
+    "color": "#BFD4FF",
+    "size": [
+      0.04,
+      0.08
+    ],
+    "lifetime": [
+      6,
+      10
+    ],
+    "light_emission": 0.5,
+    "light_influence": 0.4
+  },
+  "fill_lights": {
+    "enabled": true,
+    "mode": "grid",
+    "brightness": 0.35,
+    "color": "#5C78B8",
+    "range": 45,
+    "spacing": 40,
+    "under_canopy": true
+  },
+  "notes": "Keep an ambient floor so players can read the ground. Torches: warm PointLights, Shadows only on the few nearest the player."
+}

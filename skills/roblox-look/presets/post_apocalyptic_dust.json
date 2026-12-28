@@ -1,0 +1,117 @@
+{
+  "name": "post_apocalyptic_dust",
+  "label": "Dusty apocalypse",
+  "genres": [
+    "post-apocalyptic",
+    "survival",
+    "zombie",
+    "war"
+  ],
+  "mood": "Brown-grey dust and a washed-out sun; everything tired and dry.",
+  "budget": "balanced",
+  "lighting": {
+    "LightingStyle": "Realistic",
+    "PrioritizeLightingQuality": false,
+    "Brightness": 2.2,
+    "ExposureCompensation": 0,
+    "EnvironmentDiffuseScale": 1,
+    "EnvironmentSpecularScale": 0.5,
+    "Ambient": "#14100C",
+    "OutdoorAmbient": "#6A6254",
+    "ColorShift_Top": "#F0DCC0",
+    "ColorShift_Bottom": "#3A342C",
+    "ShadowSoftness": 0.35,
+    "GlobalShadows": true,
+    "ClockTime": 15.0,
+    "GeographicLatitude": 35
+  },
+  "sun": {
+    "body": "sun",
+    "elevation": 30,
+    "angle_to_main_axis": 40
+  },
+  "sky": {
+    "CelestialBodiesShown": true,
+    "SunAngularSize": 16,
+    "MoonAngularSize": 0,
+    "StarCount": 0
+  },
+  "clouds": {
+    "Enabled": false
+  },
+  "atmosphere": {
+    "Density": 0.5,
+    "Offset": 0.2,
+    "Color": "#A8967E",
+    "Decay": "#4E463C",
+    "Glare": 0.4,
+    "Haze": 2.6
+  },
+  "bloom": {
+    "Enabled": true,
+    "Intensity": 0.3,
+    "Size": 24,
+    "Threshold": 0.95
+  },
+  "sun_rays": {
+    "Enabled": true,
+    "Intensity": 0.06,
+    "Spread": 0.6
+  },
+  "color_grade": {
+    "Enabled": true,
+    "Brightness": -0.02,
+    "Contrast": 0.06,
+    "Saturation": -0.35,
+    "TintColor": "#FFF2E2"
+  },
+  "depth_of_field": {
+    "Enabled": false
+  },
+  "wind": {
+    "GlobalWind": [
+      8,
+      0,
+      3
+    ]
+  },
+  "terrain": {
+    "Decoration": true,
+    "GrassLength": 0.4
+  },
+  "sky_paint": {
+    "zenith": "#8A8478",
+    "horizon": "#C8B496",
+    "ground": "#8A7C68",
+    "glow": "#F4E2C0",
+    "glow_size": 34,
+    "glow_strength": 0.9,
+    "horizon_height": 0.18,
+    "clouds": "storm",
+    "cloud_cover": 0.55,
+    "cloud_color": "#B4A48C",
+    "cloud_shade": "#6A5E50",
+    "cloud_scale": 1.0,
+    "stars": 0.0,
+    "star_color": "#FFFFFF",
+    "bands": 0,
+    "seed": 361,
+    "panorama_prompt": "A 360-degree equirectangular panorama, 2:1, of only the sky. Horizon perfectly level across the middle. No ground, buildings, trees, people or text. Left and right edges join seamlessly. Dusty apocalyptic sky: brown-grey haze, a pale washed-out sun, smeared dirty clouds."
+  },
+  "particles": {
+    "kind": "dust",
+    "rate": 30,
+    "color": "#C8B496",
+    "size": [
+      0.04,
+      0.09
+    ],
+    "lifetime": [
+      5,
+      9
+    ],
+    "light_emission": 0.1,
+    "light_influence": 1
+  },
+  "notes": "The brown sibling of toxic_wasteland (green)."
+}

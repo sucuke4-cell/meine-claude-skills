@@ -120,7 +120,7 @@ local function person(name, at, look, o)
 	if not o.r6 or true then
 		for _, s in { -1, 1 } do local p = M.Instance.new("Part"); p.Name = "Eye"; p.Size = v3(.16, .26, .06); p.Color = M.Color3.new(.05, .05, .07); p.Material = M.Enum.Material.SmoothPlastic; p.Transparency = 0; p.CFrame = CF.new(0, 0, 0); p.Parent = m; table.insert(face, { p, CF.new(.26 * s, .08, -.6) }) end
 	end
-	local hum = M.Instance.new("Humanoid"); hum.Health = 1000; hum.MaxHealth = 1000; hum.MoveDirection = v3(0, 0, 0); hum.Parent = m
+	local hum = M.Instance.new("Humanoid"); hum.Health = 1000; hum.MaxHealth = 1000; hum.MoveDirection = v3(0, 0, 0); hum.HipHeight = 2; hum.RigType = M.Enum.HumanoidRigType.R15; hum.Parent = m
 	hum.TakeDamage = function(self, n) self.Health = math.max(0, self.Health - n); table.insert(W.said, { t = W.now, who = name, hurt = n }) end
 	m.Parent = ws
 	local P = { Name = name, Character = m, root = root, joints = joints, parts = parts, face = face, vel = nil, hum = hum }

@@ -1,4 +1,13 @@
-# AKTUELL (2026-12-28, neueste): MoveKit in hoher Qualität (Version 1.32.0)
+# AKTUELL (2026-12-28, neueste): eigener Cutscene-Skill und Aura „Star Tide“ (Version 1.33.0)
+- **`cutscene-studio`** (Skill und Kit `roblox/cutscene-studio/`, README lesen): eine Datei pro Szene, Werkzeug `tools/studio.py` (new, check, test, still, board, film, place). Beispiele `MoonCatch` (32 s) und `StarTide` (16 s). Eigener Code, ohne Werbung. KomaCutscenes nur als Link im Vault, nie Code daraus nehmen.
+- **`StarTideAura`** im `vfx-kit`: eigene Galaxie-Aura, von null entworfen (die Lizenz der Galactic Aura verbietet auch veränderte Kopien). Sechs neue Bilder.
+- Im `move-kit` dazu: Mond, bessere Gesichter (Augenbraue, Lächeln, Grinsen), gebogene Bänder im Film-Werkzeug.
+- Geprüft: alle drei `tools/check.sh` ohne Fehler (Typen, Übersetzen, Szenen bis zum Ende, übersprungen, gestoppt). **Nicht in Studio, nicht am Handy.**
+- **Laptop-Sitzung, nächster Schritt:** `roblox/cutscene-studio/out/MoonCatch.rbxlx` und `StarTide.rbxlx` öffnen, Play, rote Zeilen melden. Danach weiter mit dem Hochladen des MoveKit (Ja ist da, siehe unten).
+- **Noch kein Ja:** Hochladen von sechs Himmels-Bildern und vier neuen Formen (Liste in `roblox/move-kit/UPLOAD.md`), Einbau in Rain Catcher.
+- Neue Regel: keine Werbung für andere, nirgends (`entscheidungen.md`).
+
+# (2026-12-28, davor): MoveKit in hoher Qualität (Version 1.32.0)
 - Ort: `roblox/move-kit/` (README lesen). Neu gegenüber 1.31.0: eigene Figuren mit Kleidern, Fingern und Gesicht (`Doll`), Bewegungen aus echten Aufnahmen (`Recorded`), 19 Oberflächen (`surfaces/`), Nacht-Marktplatz als Testwelt (`Square`), 95 Töne mit Regeln pro Baustein (`Voice`, `Sounds`, `tools/sounds.py`), 83 Formen, bessere Effekte, große Dinge vor der Kamera werden durchsichtig, Getroffene fallen und stehen echt auf.
 - Film mit Kamerafahrten und Ton: `tools/cut.py` + `tools/film/trailer.json`.
 - Geprüft mit `tools/check.sh`: Typen, Übersetzen, 129 Abläufe, 37 Server-Regeln, 83 Formen. **Nicht in Studio, nicht am Handy, Töne nie in Roblox gehört.**

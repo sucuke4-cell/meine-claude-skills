@@ -1,0 +1,123 @@
+{
+  "name": "horror_fog",
+  "label": "Horror fog",
+  "genres": [
+    "horror",
+    "survival horror",
+    "mystery"
+  ],
+  "mood": "Dense sickly fog, almost no sky, desaturated and dim. You can't see far, on purpose.",
+  "budget": "balanced",
+  "lighting": {
+    "LightingStyle": "Realistic",
+    "PrioritizeLightingQuality": false,
+    "Brightness": 1.0,
+    "ExposureCompensation": 0.2,
+    "EnvironmentDiffuseScale": 0.8,
+    "EnvironmentSpecularScale": 0.4,
+    "Ambient": "#050605",
+    "OutdoorAmbient": "#1E221E",
+    "ColorShift_Top": "#9AA898",
+    "ColorShift_Bottom": "#0A0C0A",
+    "ShadowSoftness": 0.3,
+    "GlobalShadows": true,
+    "ClockTime": 23.0,
+    "GeographicLatitude": 50
+  },
+  "sun": {
+    "body": "moon",
+    "elevation": 25,
+    "angle_to_main_axis": 40
+  },
+  "sky": {
+    "CelestialBodiesShown": true,
+    "SunAngularSize": 0,
+    "MoonAngularSize": 0,
+    "StarCount": 0
+  },
+  "clouds": {
+    "Enabled": false
+  },
+  "atmosphere": {
+    "Density": 0.7,
+    "Offset": 0.1,
+    "Color": "#4A5248",
+    "Decay": "#141814",
+    "Glare": 0,
+    "Haze": 3.0
+  },
+  "bloom": {
+    "Enabled": true,
+    "Intensity": 0.3,
+    "Size": 24,
+    "Threshold": 0.9
+  },
+  "sun_rays": {
+    "Enabled": false
+  },
+  "color_grade": {
+    "Enabled": true,
+    "Brightness": -0.04,
+    "Contrast": 0.12,
+    "Saturation": -0.55,
+    "TintColor": "#EEF5EA"
+  },
+  "depth_of_field": {
+    "Enabled": false
+  },
+  "wind": {
+    "GlobalWind": [
+      2,
+      0,
+      1
+    ]
+  },
+  "terrain": {
+    "Decoration": true,
+    "GrassLength": 0.6
+  },
+  "sky_paint": {
+    "zenith": "#0E110E",
+    "horizon": "#3E463C",
+    "ground": "#1A1E1A",
+    "glow": "#7A8A78",
+    "glow_size": 30,
+    "glow_strength": 0.3,
+    "horizon_height": 0.18,
+    "clouds": "storm",
+    "cloud_cover": 0.9,
+    "cloud_color": "#2E342C",
+    "cloud_shade": "#121612",
+    "cloud_scale": 1.0,
+    "stars": 0.0,
+    "star_color": "#FFFFFF",
+    "bands": 0,
+    "seed": 131,
+    "panorama_prompt": "A 360-degree equirectangular panorama, 2:1, of only the sky. Horizon perfectly level across the middle. No ground, buildings, trees, people or text. Left and right edges join seamlessly. Oppressive foggy night sky: no stars or moon visible, thick murky gray-green overcast, slightly lighter haze at the horizon."
+  },
+  "particles": {
+    "kind": "ash",
+    "rate": 10,
+    "color": "#9AA096",
+    "size": [
+      0.04,
+      0.08
+    ],
+    "lifetime": [
+      7,
+      12
+    ],
+    "light_emission": 0,
+    "light_influence": 1
+  },
+  "fill_lights": {
+    "enabled": true,
+    "mode": "grid",
+    "brightness": 0.2,
+    "color": "#6E7A6C",
+    "range": 35,
+    "spacing": 45,
+    "under_canopy": false
+  },
+  "notes": "Atmosphere density does the scaring. Give players a flashlight (SpotLight with Shadows) as the one strong light."
+}

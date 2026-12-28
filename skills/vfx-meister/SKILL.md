@@ -4,6 +4,8 @@ description: "Learns Roblox VFX from finished files and gets better every round.
 ---
 # vfx-meister – learn, copy, create, improve
 
+**No advertising:** no Discord, links, "made by" or foreign names in the scene, in object names, descriptions or the final message (user rule, 2026-12-28). A credit only where a licence demands it, in the README.
+
 The user (beginner, German, on the phone) wants this skill to grow until the effects are really good. So **every use ends with the improve loop**.
 Read `references/lernbuch.md` first (open weak points, what the user liked), then only the job you need. Tools: `T=roblox/vfx-kit/tools` (details: `$T/README.md`).
 Luau tools (`luau`, `luau-compile`, `luau-lsp`) come from the luau-lang/luau and JohnnyMorganz/luau-lsp releases on GitHub; put them in one scratch folder.

@@ -1,0 +1,117 @@
+{
+  "name": "brainrot_candy",
+  "label": "Brainrot candy: pastel dream",
+  "genres": [
+    "brainrot",
+    "simulator",
+    "hangout",
+    "pet game",
+    "kawaii"
+  ],
+  "mood": "Soft pastel pinks and lilacs, gentle shadows, a dreamy pink haze, and petals in the air.",
+  "budget": "mobile_first",
+  "lighting": {
+    "LightingStyle": "Soft",
+    "PrioritizeLightingQuality": false,
+    "Brightness": 2.6,
+    "ExposureCompensation": 0.25,
+    "EnvironmentDiffuseScale": 0.6,
+    "EnvironmentSpecularScale": 0.4,
+    "Ambient": "#5A4A66",
+    "OutdoorAmbient": "#947BA0",
+    "ColorShift_Top": "#FFE3F1",
+    "ColorShift_Bottom": "#6C5A9E",
+    "GlobalShadows": true,
+    "ClockTime": 15.0,
+    "GeographicLatitude": 20
+  },
+  "sun": {
+    "body": "sun",
+    "elevation": 42,
+    "angle_to_main_axis": 30
+  },
+  "sky": {
+    "CelestialBodiesShown": true,
+    "SunAngularSize": 16,
+    "MoonAngularSize": 10,
+    "StarCount": 0
+  },
+  "clouds": {
+    "Enabled": false
+  },
+  "atmosphere": {
+    "Density": 0.28,
+    "Offset": 0.15,
+    "Color": "#FFD6EC",
+    "Decay": "#C7B6FF",
+    "Glare": 0.3,
+    "Haze": 1.2
+  },
+  "bloom": {
+    "Enabled": true,
+    "Intensity": 0.5,
+    "Size": 32,
+    "Threshold": 0.88
+  },
+  "sun_rays": {
+    "Enabled": true,
+    "Intensity": 0.04,
+    "Spread": 0.6
+  },
+  "color_grade": {
+    "Enabled": true,
+    "Brightness": 0.04,
+    "Contrast": 0.04,
+    "Saturation": 0.15,
+    "TintColor": "#FFF2F8"
+  },
+  "depth_of_field": {
+    "Enabled": false
+  },
+  "wind": {
+    "GlobalWind": [
+      5,
+      0,
+      3
+    ]
+  },
+  "terrain": {
+    "Decoration": true,
+    "GrassLength": 0.4
+  },
+  "sky_paint": {
+    "zenith": "#8EC5FF",
+    "horizon": "#FFD1EC",
+    "ground": "#FFE4F3",
+    "glow": "#FFF0F7",
+    "glow_size": 18,
+    "glow_strength": 0.9,
+    "horizon_height": 0.18,
+    "clouds": "puffy",
+    "cloud_cover": 0.5,
+    "cloud_color": "#FFFFFF",
+    "cloud_shade": "#F2C4E3",
+    "cloud_scale": 1.0,
+    "stars": 0.0,
+    "star_color": "#FFFFFF",
+    "bands": 0,
+    "seed": 23,
+    "panorama_prompt": "A 360-degree equirectangular panorama, 2:1, of only the sky. Horizon perfectly level across the middle. No ground, buildings, trees, people or text. Left and right edges join seamlessly. Pastel candy sky: soft baby blue overhead fading to cotton-candy pink at the horizon, round puffy white clouds with pink undersides, dreamy and gentle."
+  },
+  "particles": {
+    "kind": "petals",
+    "rate": 8,
+    "color": "#FFB8D9",
+    "size": [
+      0.12,
+      0.2
+    ],
+    "lifetime": [
+      4,
+      7
+    ],
+    "light_emission": 0.2,
+    "light_influence": 0.8
+  },
+  "notes": "Soft lighting style on purpose: it reads as gentle and toy-like. Switch to Realistic if shadows look too flat."
+}

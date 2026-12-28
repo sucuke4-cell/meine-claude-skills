@@ -28,7 +28,7 @@ local function node(path)
 	local up, name = path:match("^(.*)/([^/]+)$")
 	local n = { __path = path, Name = name or path, ClassName = "ModuleScript" }
 	nodes[path] = n
-	n.Parent = up and node(up)
+	n.Parent = if up then node(up) else setmetatable({}, { __index = function(_, k) return if SOURCES[k] then node(k) else nil end })
 	n.GetChildren = function() local o = {} for k in SOURCES do if k:match("^(.*)/[^/]+$") == path then table.insert(o, node(k)) end end table.sort(o, function(a, b) return a.Name < b.Name end) return o end
 	return setmetatable(n, { __index = function(_, k) local c = path .. "/" .. tostring(k) if SOURCES[c] or c == "MoveKit/Pieces" then return node(c) end return nil end })
 end

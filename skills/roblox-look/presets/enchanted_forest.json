@@ -1,0 +1,127 @@
+{
+  "name": "enchanted_forest",
+  "label": "Enchanted forest",
+  "genres": [
+    "fantasy",
+    "forest",
+    "adventure",
+    "fairy",
+    "rpg"
+  ],
+  "mood": "Emerald shade, soft mist, sun breaking through leaves, glowing motes drifting.",
+  "budget": "balanced",
+  "lighting": {
+    "LightingStyle": "Realistic",
+    "PrioritizeLightingQuality": false,
+    "Brightness": 2.2,
+    "ExposureCompensation": 0.25,
+    "EnvironmentDiffuseScale": 1,
+    "EnvironmentSpecularScale": 0.5,
+    "Ambient": "#06120C",
+    "OutdoorAmbient": "#3E6A50",
+    "ColorShift_Top": "#FFF0C0",
+    "ColorShift_Bottom": "#14402C",
+    "ShadowSoftness": 0.2,
+    "GlobalShadows": true,
+    "ClockTime": 15.5,
+    "GeographicLatitude": 30
+  },
+  "sun": {
+    "body": "sun",
+    "elevation": 35,
+    "angle_to_main_axis": 40
+  },
+  "sky": {
+    "CelestialBodiesShown": true,
+    "SunAngularSize": 12,
+    "MoonAngularSize": 0,
+    "StarCount": 0
+  },
+  "clouds": {
+    "Enabled": false
+  },
+  "atmosphere": {
+    "Density": 0.45,
+    "Offset": 0.1,
+    "Color": "#8AC8A0",
+    "Decay": "#2A5A48",
+    "Glare": 0.5,
+    "Haze": 2.2
+  },
+  "bloom": {
+    "Enabled": true,
+    "Intensity": 0.6,
+    "Size": 32,
+    "Threshold": 0.85
+  },
+  "sun_rays": {
+    "Enabled": true,
+    "Intensity": 0.18,
+    "Spread": 0.85
+  },
+  "color_grade": {
+    "Enabled": true,
+    "Brightness": 0.02,
+    "Contrast": 0.06,
+    "Saturation": 0.12,
+    "TintColor": "#EEFFF2"
+  },
+  "depth_of_field": {
+    "Enabled": false
+  },
+  "wind": {
+    "GlobalWind": [
+      3,
+      0,
+      1
+    ]
+  },
+  "terrain": {
+    "Decoration": true,
+    "GrassLength": 0.9
+  },
+  "sky_paint": {
+    "zenith": "#5A9AB0",
+    "horizon": "#ABD9B4",
+    "ground": "#3E5A48",
+    "glow": "#FFF6C8",
+    "glow_size": 22,
+    "glow_strength": 1.0,
+    "horizon_height": 0.18,
+    "clouds": "wispy",
+    "cloud_cover": 0.3,
+    "cloud_color": "#F0FFF0",
+    "cloud_shade": "#9AC0A8",
+    "cloud_scale": 1.0,
+    "stars": 0.0,
+    "star_color": "#FFFFFF",
+    "bands": 0,
+    "seed": 281,
+    "panorama_prompt": "A 360-degree equirectangular panorama, 2:1, of only the sky. Horizon perfectly level across the middle. No ground, buildings, trees, people or text. Left and right edges join seamlessly. Soft sky glimpsed above a magical forest: hazy blue-green, warm light, thin mist."
+  },
+  "particles": {
+    "kind": "spores",
+    "rate": 14,
+    "color": "#D8FFB0",
+    "size": [
+      0.05,
+      0.1
+    ],
+    "lifetime": [
+      5,
+      9
+    ],
+    "light_emission": 0.7,
+    "light_influence": 0.3
+  },
+  "fill_lights": {
+    "enabled": true,
+    "mode": "shade",
+    "brightness": 0.4,
+    "color": "#7ACC9A",
+    "range": 40,
+    "spacing": 30,
+    "under_canopy": true
+  },
+  "notes": "Fill lights run under the canopy so the forest floor stays readable."
+}

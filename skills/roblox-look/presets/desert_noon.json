@@ -1,0 +1,114 @@
+{
+  "name": "desert_noon",
+  "label": "Desert noon",
+  "genres": [
+    "desert",
+    "western",
+    "survival",
+    "racing",
+    "egypt"
+  ],
+  "mood": "Scorching overhead sun, bleached colors, hot dusty haze.",
+  "budget": "balanced",
+  "lighting": {
+    "LightingStyle": "Realistic",
+    "PrioritizeLightingQuality": false,
+    "Brightness": 3.6,
+    "ExposureCompensation": 0,
+    "EnvironmentDiffuseScale": 1,
+    "EnvironmentSpecularScale": 0.5,
+    "Ambient": "#2A1E14",
+    "OutdoorAmbient": "#9A846A",
+    "ColorShift_Top": "#FFF0D6",
+    "ColorShift_Bottom": "#7A5A3A",
+    "ShadowSoftness": 0.12,
+    "GlobalShadows": true,
+    "ClockTime": 12.8,
+    "GeographicLatitude": 25
+  },
+  "sun": {
+    "body": "sun",
+    "elevation": 75,
+    "angle_to_main_axis": 35
+  },
+  "sky": {
+    "CelestialBodiesShown": true,
+    "SunAngularSize": 10,
+    "MoonAngularSize": 10,
+    "StarCount": 0
+  },
+  "clouds": {
+    "Enabled": false
+  },
+  "atmosphere": {
+    "Density": 0.32,
+    "Offset": 0.3,
+    "Color": "#E8CFA6",
+    "Decay": "#B8946A",
+    "Glare": 0.6,
+    "Haze": 1.8
+  },
+  "bloom": {
+    "Enabled": true,
+    "Intensity": 0.4,
+    "Size": 24,
+    "Threshold": 0.95
+  },
+  "sun_rays": {
+    "Enabled": true,
+    "Intensity": 0.05,
+    "Spread": 0.5
+  },
+  "color_grade": {
+    "Enabled": true,
+    "Brightness": 0.02,
+    "Contrast": 0.1,
+    "Saturation": -0.05,
+    "TintColor": "#FFF4E2"
+  },
+  "depth_of_field": {
+    "Enabled": false
+  },
+  "wind": {
+    "GlobalWind": [
+      9,
+      0,
+      3
+    ]
+  },
+  "sky_paint": {
+    "zenith": "#4C8ACC",
+    "horizon": "#F2DEC0",
+    "ground": "#E6CCA6",
+    "glow": "#FFFFF0",
+    "glow_size": 14,
+    "glow_strength": 1.1,
+    "horizon_height": 0.18,
+    "clouds": "none",
+    "cloud_cover": 0,
+    "cloud_color": "#FFFFFF",
+    "cloud_shade": "#FFFFFF",
+    "cloud_scale": 1.0,
+    "stars": 0.0,
+    "star_color": "#FFFFFF",
+    "bands": 0,
+    "seed": 181,
+    "panorama_prompt": "A 360-degree equirectangular panorama, 2:1, of only the sky. Horizon perfectly level across the middle. No ground, buildings, trees, people or text. Left and right edges join seamlessly. Desert noon sky: hard pale blue fading to dusty sand-colored haze at the horizon, no clouds, blinding small sun."
+  },
+  "particles": {
+    "kind": "dust",
+    "rate": 26,
+    "color": "#E8D2A8",
+    "size": [
+      0.04,
+      0.09
+    ],
+    "lifetime": [
+      5,
+      9
+    ],
+    "light_emission": 0.1,
+    "light_influence": 1
+  },
+  "notes": "Short shadows from a high sun; move the sun lower for a western-sunset variant."
+}

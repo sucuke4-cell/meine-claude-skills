@@ -1,0 +1,109 @@
+{
+  "name": "film_noir",
+  "label": "Film noir",
+  "genres": [
+    "noir",
+    "detective",
+    "mystery",
+    "horror",
+    "cinematic"
+  ],
+  "mood": "Black and white, hard single-direction light, deep shadows.",
+  "budget": "balanced",
+  "lighting": {
+    "LightingStyle": "Realistic",
+    "PrioritizeLightingQuality": false,
+    "Brightness": 2.4,
+    "ExposureCompensation": 0,
+    "EnvironmentDiffuseScale": 0.5,
+    "EnvironmentSpecularScale": 0.6,
+    "Ambient": "#000000",
+    "OutdoorAmbient": "#202020",
+    "ColorShift_Top": "#FFFFFF",
+    "ColorShift_Bottom": "#000000",
+    "ShadowSoftness": 0.05,
+    "GlobalShadows": true,
+    "ClockTime": 17.8,
+    "GeographicLatitude": 50
+  },
+  "sun": {
+    "body": "sun",
+    "elevation": 12,
+    "angle_to_main_axis": 50
+  },
+  "sky": {
+    "CelestialBodiesShown": false
+  },
+  "clouds": {
+    "Enabled": false
+  },
+  "atmosphere": {
+    "Density": 0.35,
+    "Offset": 0.1,
+    "Color": "#9A9A9A",
+    "Decay": "#2A2A2A",
+    "Glare": 0,
+    "Haze": 1.6
+  },
+  "bloom": {
+    "Enabled": true,
+    "Intensity": 0.35,
+    "Size": 24,
+    "Threshold": 0.9
+  },
+  "sun_rays": {
+    "Enabled": false
+  },
+  "color_grade": {
+    "Enabled": true,
+    "Brightness": -0.02,
+    "Contrast": 0.35,
+    "Saturation": -1.0,
+    "TintColor": "#FFFFFF"
+  },
+  "depth_of_field": {
+    "Enabled": false
+  },
+  "wind": {
+    "GlobalWind": [
+      3,
+      0,
+      1
+    ]
+  },
+  "sky_paint": {
+    "zenith": "#2A2A2A",
+    "horizon": "#8A8A8A",
+    "ground": "#1A1A1A",
+    "glow": "#FFFFFF",
+    "glow_size": 18,
+    "glow_strength": 0.8,
+    "horizon_height": 0.18,
+    "clouds": "streaks",
+    "cloud_cover": 0.3,
+    "cloud_color": "#6A6A6A",
+    "cloud_shade": "#1E1E1E",
+    "cloud_scale": 1.0,
+    "stars": 0.0,
+    "star_color": "#FFFFFF",
+    "bands": 0,
+    "seed": 431,
+    "panorama_prompt": "A 360-degree equirectangular panorama, 2:1, of only the sky. Horizon perfectly level across the middle. No ground, buildings, trees, people or text. Left and right edges join seamlessly. Dramatic black-and-white sky: dark at the top, bright band near the horizon, long streaks of cloud."
+  },
+  "particles": {
+    "kind": "none",
+    "rate": 0,
+    "color": "#FFFFFF",
+    "size": [
+      0,
+      0
+    ],
+    "lifetime": [
+      0,
+      0
+    ],
+    "light_emission": 0,
+    "light_influence": 0
+  },
+  "notes": "Saturation -1 removes all color. Hard shadows (0.05) and a low sun give long, striped shadows."
+}

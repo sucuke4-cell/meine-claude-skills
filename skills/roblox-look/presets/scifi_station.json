@@ -1,0 +1,120 @@
+{
+  "name": "scifi_station",
+  "label": "Sci-fi station",
+  "genres": [
+    "sci-fi",
+    "space",
+    "shooter",
+    "lab"
+  ],
+  "mood": "Clean cool light, glossy surfaces, bright accent lights, a starfield outside.",
+  "budget": "balanced",
+  "lighting": {
+    "LightingStyle": "Realistic",
+    "PrioritizeLightingQuality": false,
+    "Brightness": 1.6,
+    "ExposureCompensation": 0.3,
+    "EnvironmentDiffuseScale": 1,
+    "EnvironmentSpecularScale": 1,
+    "Ambient": "#0E1218",
+    "OutdoorAmbient": "#3A4658",
+    "ColorShift_Top": "#DDEBFF",
+    "ColorShift_Bottom": "#1A2638",
+    "ShadowSoftness": 0.2,
+    "GlobalShadows": true,
+    "ClockTime": 0.0,
+    "GeographicLatitude": 0
+  },
+  "sun": {
+    "body": "moon",
+    "elevation": 60,
+    "angle_to_main_axis": 30
+  },
+  "sky": {
+    "CelestialBodiesShown": true,
+    "SunAngularSize": 0,
+    "MoonAngularSize": 0,
+    "StarCount": 3000
+  },
+  "clouds": {
+    "Enabled": false
+  },
+  "atmosphere": {
+    "Density": 0.2,
+    "Offset": 0.0,
+    "Color": "#2A3448",
+    "Decay": "#0A0E16",
+    "Glare": 0,
+    "Haze": 0.6
+  },
+  "bloom": {
+    "Enabled": true,
+    "Intensity": 0.7,
+    "Size": 30,
+    "Threshold": 0.8
+  },
+  "sun_rays": {
+    "Enabled": false
+  },
+  "color_grade": {
+    "Enabled": true,
+    "Brightness": 0,
+    "Contrast": 0.12,
+    "Saturation": -0.05,
+    "TintColor": "#EEF6FF"
+  },
+  "depth_of_field": {
+    "Enabled": false
+  },
+  "wind": {
+    "GlobalWind": [
+      0,
+      0,
+      0
+    ]
+  },
+  "sky_paint": {
+    "zenith": "#02030A",
+    "horizon": "#0E1430",
+    "ground": "#02030A",
+    "glow": "#6A8AFF",
+    "glow_size": 12,
+    "glow_strength": 0.4,
+    "horizon_height": 0.18,
+    "clouds": "none",
+    "cloud_cover": 0,
+    "cloud_color": "#FFFFFF",
+    "cloud_shade": "#FFFFFF",
+    "cloud_scale": 1.0,
+    "stars": 0.9,
+    "star_color": "#E6EEFF",
+    "bands": 0,
+    "seed": 221,
+    "panorama_prompt": "A 360-degree equirectangular panorama, 2:1, of only the sky. Horizon perfectly level across the middle. No ground, buildings, trees, people or text. Left and right edges join seamlessly. Deep space: black starfield with a faint blue nebula band across the middle, a distant planet glow in the exact center."
+  },
+  "particles": {
+    "kind": "none",
+    "rate": 0,
+    "color": "#FFFFFF",
+    "size": [
+      0,
+      0
+    ],
+    "lifetime": [
+      0,
+      0
+    ],
+    "light_emission": 0,
+    "light_influence": 0
+  },
+  "fill_lights": {
+    "enabled": true,
+    "mode": "grid",
+    "brightness": 0.4,
+    "color": "#9AB8FF",
+    "range": 40,
+    "spacing": 36,
+    "under_canopy": false
+  },
+  "notes": "Indoor-heavy maps: light mostly comes from your own PointLights and SurfaceLights."
+}

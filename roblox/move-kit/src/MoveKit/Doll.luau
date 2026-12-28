@@ -47,7 +47,7 @@ end
 -- How a face looks: brow height, brow tilt (inner end down = +), eye opening, mouth width, mouth opening, teeth, corners up
 local MOODS = {
 	calm = { 0, 0, 1, 1, 0, 0, 0.1 }, focus = { -0.05, 0.3, 0.78, 0.8, 0, 0, -0.1 }, effort = { -0.07, 0.42, 0.66, 1.15, 0.45, 1, -0.2 }, shout = { -0.05, 0.44, 0.92, 1.05, 1.15, 0.6, 0 },
-	shock = { 0.1, -0.22, 1.22, 0.62, 0.95, 0, -0.1 }, pain = { -0.02, -0.3, 0.12, 1.1, 0.8, 1, -0.3 }, shut = { -0.06, 0.24, 0.08, 0.9, 0.2, 1, -0.2 }, smile = { 0.05, -0.05, 0.9, 1.15, 0.28, 1, 0.5 }, tired = { 0.02, -0.18, 0.5, 0.8, 0.25, 0, -0.2 },
+	shock = { 0.1, -0.22, 1.22, 0.62, 0.95, 0, -0.1 }, pain = { -0.02, -0.3, 0.12, 1.1, 0.8, 1, -0.3 }, shut = { -0.06, 0.24, 0.08, 0.9, 0.2, 1, -0.2 }, smile = { 0.035, -0.12, 0.86, 1.15, 0.3, 1, 0.5 }, tired = { 0.02, -0.18, 0.5, 0.8, 0.25, 0, -0.2 },
 }
 local LINKS, LONG = 5, 0.42 -- of the scarf
 
@@ -112,10 +112,12 @@ function Doll.dress(model: Model, look: any): State
 		d[s .. "iris"] = piece(d, "Ball", "Head", l.eyes, skin, CF(x, 0.05, -0.575))
 		d[s .. "pupil"] = piece(d, "Ball", "Head", C(18, 14, 20), skin, CF(x, 0.05, -0.6))
 		d[s .. "shine"] = piece(d, "Ball", "Head", WHITE, M.Neon, CF(x, 0.1, -0.61))
-		d[s .. "brow"] = piece(d, "Block", "Head", l.hair, skin, CF(x, 0.3, -0.58))
+		d[s .. "brow"] = piece(d, "@d_brow", "Head", l.hair:Lerp(Color3.new(0, 0, 0), 0.25), skin, CF(x, 0.3, -0.58))
 	end
 	d.mouth = piece(d, "Ball", "Head", C(92, 30, 34), skin)
 	d.teeth = piece(d, "Block", "Head", C(246, 242, 234), skin)
+	d.laugh = piece(d, "@d_smile", "Head", C(92, 30, 34), skin) -- shown while the corners are up
+	d.grin = piece(d, "@d_grin", "Head", C(246, 242, 234), skin)
 	if l.scarf then
 		piece(d, "@d_scarf", "UpperTorso", l.scarf, cloth, CF(0, 0.74, 0.02), 1)
 		for n = 1, 2 do
@@ -198,11 +200,17 @@ function Doll.face(d: State, dt: number)
 		put(d[s .. "iris"], V3(0.17, 0.225 * math.min(open, 1.05), 0.09), CF(x + look, 0.045, -0.565))
 		put(d[s .. "pupil"], V3(0.095, 0.135 * math.min(open, 1.05), 0.06), CF(x + look, 0.045, -0.598))
 		put(d[s .. "shine"], V3(0.05, 0.055 * math.min(open, 1), 0.03), CF(x + look + 0.035, 0.045 + 0.055 * open, -0.622))
-		put(d[s .. "brow"], V3(0.29, 0.075, 0.085), CF(x, 0.285 + up + 0.03 * (open - 1), -0.59) * A(0, 0, tilt * (if s == "r" then 1 else -1)))
+		-- the thick end of the brow points to the nose on both sides
+		put(d[s .. "brow"], V3(0.33, 0.1, 0.1), CF(x, 0.27 + up + 0.03 * (open - 1), -0.585) * A(0, if s == "r" then 0 else math.pi, tilt * 1))
 	end
 	local h = 0.034 + 0.2 * gap
-	put(d.mouth, V3(0.26 * wide, h, 0.07), CF(0, -0.31 - 0.03 * gap + corner * 0.01, -0.585))
-	put(d.teeth, V3(0.17 * wide, math.max(0.02, 0.05 * teeth * math.min(1, gap * 2)), 0.05), CF(0, -0.31 - 0.03 * gap + h * 0.32, -0.598))
+	local happy = math.clamp((corner - 0.15) * 4, 0, 1)
+	put(d.mouth, V3(0.26 * wide * (1 - happy) + 0.01, h * (1 - happy) + 0.005, 0.07), CF(0, -0.31 - 0.03 * gap + corner * 0.01, -0.585 + 0.08 * happy))
+	put(d.teeth, V3(0.17 * wide * (1 - happy) + 0.01, math.max(0.02, 0.05 * teeth * math.min(1, gap * 2)) * (1 - happy) + 0.003, 0.05), CF(0, -0.31 - 0.03 * gap + h * 0.32, -0.598 + 0.1 * happy))
+	local w = 0.36 * wide * math.max(0.05, happy)
+	local tall = w * (0.34 + 0.9 * gap)
+	put(d.laugh, V3(w, tall, 0.07), CF(0, -0.31, -0.575 + 0.12 * (1 - happy)))
+	put(d.grin, V3(w * 0.78, tall * 0.42, 0.05), CF(0, -0.31 + tall * 0.2, -0.592 + 0.14 * (1 - happy)))
 end
 -- The scarf: points on a string with air and weight, held away from the back.
 local function fly(d: State, dt: number)

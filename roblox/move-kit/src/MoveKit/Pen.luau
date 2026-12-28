@@ -211,7 +211,7 @@ function Pen.skirt(p: Pen, name: string, at: number, spot: any, r: number, color
 		local d, h = Num.dir(a), Num.hash(i, p.seed + 31)
 		local s = r * (0.2 + 0.14 * h)
 		p:burst(name .. "sk" .. i, at + 0.03 * h, 1, CFrame.lookAt(spot.p + d * r * 0.26 + V3(0, s * 0.42, 0), spot.p + d * r * 2 + V3(0, s * 0.5, 0)), nil, function()
-			if i % 3 ~= 0 then -- most puffs are thin and wide: hard balls alone look like popcorn
+			if i % 3 ~= 0 or (o and o.thin) then -- most puffs are thin and wide: hard balls alone look like popcorn
 				return { Texture = "flip_smoke_4x4", Color = cs({ 0, color:Lerp(WHITE, 0.05) }, { 1, color:Lerp(BLACK, 0.12) }), Size = ns({ 0, s * 0.7 }, { 0.3, s * 1.5 }, { 1, s * 2.1 }), Transparency = ns({ 0, 0.3 }, { 0.5, 0.5 }, { 1, 1 }), Lifetime = NumberRange.new(0.7, 1.15), Speed = NumberRange.new(r * 1.5, r * 2.1), Drag = 3.4, Acceleration = V3(0, 2, 0), Rotation = NumberRange.new(0, 360), RotSpeed = NumberRange.new(-40, 40), LightEmission = 0.05 }
 			end
 			return { Texture = "flip_billow_4x4", Color = cs({ 0, color:Lerp(WHITE, 0.12) }, { 1, color:Lerp(BLACK, 0.18) }), Size = ns({ 0, s * 0.45 }, { 0.3, s * 0.95 }, { 1, s * 1.25 }), Transparency = ns({ 0, 0.1 }, { 0.5, 0.42 }, { 1, 1 }), Lifetime = NumberRange.new(0.75 + 0.35 * h), Speed = NumberRange.new(r * (1.9 + 0.9 * h) * (o and o.speed or 1)), Drag = 4.2, EmissionDirection = Enum.NormalId.Front, Squash = ns({ 0, -0.55 }, { 1, -0.4 }), Rotation = NumberRange.new(-14 + 28 * h), RotSpeed = NumberRange.new(-20, 20), LightEmission = o and o.glow or 0 }
