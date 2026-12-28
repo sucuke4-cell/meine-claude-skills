@@ -1,4 +1,11 @@
-# AKTUELL (2026-12-28, neueste): vfx-meister kann spielbare Angriffe (Version 1.30.0)
+# AKTUELL (2026-12-28, neueste): MoveKit, eigener Baukasten für spielbare Attacken (Version 1.31.0)
+- Ort: `roblox/move-kit/` (README lesen). 50 Bausteine, 39 eigene Attacken, 54 eigene Formen, Server, Handy-Liste, Testwelt `out/MoveKit_TestWorld.rbxlx`. Alles eigener Code, gegen das Paket des Kollegen verglichen (nur übliche Roblox-Zeilen gleich).
+- Geprüft mit `tools/check.sh` (15 Sekunden): Typen, Übersetzen, 115 Abläufe, 37 Server-Regeln, 54 Formen. **Nicht in Studio geöffnet, nicht am Handy.** Das ist der nächste Schritt.
+- **Laptop-Sitzung:** (1) Testwelt öffnen, Play, rote Zeilen im Output melden. Achtung: Farbe der EditableMesh-Formen und Größe der Partikel vergleichen. (2) **Ja zum privaten Hochladen ist da** (Antwort „ja passt“ auf genau diese Frage) für fünf Bilder in `roblox/vfx-kit/textures/`: `flip_blast_4x4`, `flip_billow_4x4`, `flip_rock_4x4`, `crack_floor`, `ring_wave`. Nummern in `roblox/vfx-kit/src/VfxKit/Textures.luau`, dann `python tools/build_place.py` im move-kit. Vorher prüfen, ob die Bilder schon oben sind.
+- **Noch kein Ja:** die übrigen Bilder aus `src/MoveKit/PictureIds.luau` (alle mit leerer Nummer) und `out/shapes.glb`. Bis dahin zeigt das Spiel einfachere Ersatz-Bilder.
+- Nichts davon ist im Rain Catcher. Einbau braucht ein eigenes Ja.
+
+# (2026-12-28, davor): vfx-meister kann spielbare Angriffe (Version 1.30.0)
 - Neu im Skill: `references/spielbare-moves.md` (14 Teile), Messgerät `move_check.py`, Baustein `blow` in `vfx_recipe.py`, `blast_textures.py` mit fünf eigenen Bildern. Für jeden Angriff und Boss-Treffer zuerst dort lesen. Vault-Notiz: `VFX/11 Spielbare Angriffe.md`.
 - Quelle war ein privates Paket eines Kollegen. Lizenz verbietet Weitergabe: nie Code, Bilder oder Sätze daraus in ein Repo.
 - **Laptop-Sitzung, wenn Zeit ist:** (1) Größen-Test für `Size` (Teil 10 der Anleitung, eine Minute). (2) Die fünf Bilder hochladen, aber **erst nach einem Ja des Nutzers**: `flip_blast_4x4`, `flip_billow_4x4`, `flip_rock_4x4`, `crack_floor`, `ring_wave` in `roblox/vfx-kit/textures/`. Nummern in `src/VfxKit/Textures.luau`.

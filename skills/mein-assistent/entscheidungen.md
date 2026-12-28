@@ -5,6 +5,10 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-28 – Alles aus dem Paket übernehmen, aber mit eigenem Code (MoveKit)** · „ja passt das einzige was ich nocj will ist das du wirklich auch alles übernohmen hast aber mit eigenen code“ · Nutzer · Eigener Baukasten `roblox/move-kit/` mit eigenen Ideen, Formen und Bildern. Nichts aus dem Paket kopieren, auch später nicht · (offen: Test in Studio)
+
+**2026-12-28 – Fünf Effekt-Bilder: Ja zum privaten Hochladen** · „ja passt“ auf die Frage, ob die Laptop-Sitzung sie privat hochladen soll · Nutzer · Gilt nur für `flip_blast_4x4`, `flip_billow_4x4`, `flip_rock_4x4`, `crack_floor`, `ring_wave`. Andere Bilder und die Formen brauchen ein eigenes Ja · (offen: ja)
+
 **2026-12-28 – Paket des Kollegen: Lehren ja, Kopie nein** · „ja schreib es … so detailliert wie möglich damit es wirklich 1 zu 1 ist“ · Nutzer · Gleiche Güte und alle Lehren, aber eigene Worte, eigener Code, eigene Bilder, weil die Lizenz Weitergabe verbietet und das Skill-Repo öffentlich ist. Vor dem Hochladen Wort für Wort verglichen · (offen: nein)
 
 **2026-12-28 – Dach-Arena „Lantern Rooftops“: Bilder OK, Ja zum privaten Hochladen** · Antwort „Ja, privat hochladen“ · Nutzer · Gilt nur für die acht Dateien in `baron_arena/EINBAU.md`. Einbauen und Veröffentlichen brauchen je ein eigenes Ja. Macht die Laptop-Sitzung · (offen: ja)

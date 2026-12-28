@@ -2808,7 +2808,7 @@ return {
 		end,
 	},
 	scatter = {
-		say = "Light things fly apart and tumble down: petals, leaves, paper, coins, notes, splinters. way: burst (all round), fountain (up), whirl (round a place), rain of them = weather.",
+		say = "Light the pieces fly away and roll down: petals, leaves, paper, coins, notes, splinters. way: burst (all round), fountain (up), whirl (round a place), rain of them = weather.",
 		set = { what = "petal", count = 34, way = "burst", size = 1, speed = 26, time = 1.8, radius = 6, rainbow = false },
 		stuff = "flower",
 		marks = { "off" },
@@ -3267,7 +3267,7 @@ local pieces: { [string]: any } = {
 		end,
 	},
 	harm = {
-		say = "Nothing you see: whoever stands there is hurt or healed (damage below 0), once or every few moments.",
+		say = "Nothing you see: who stands there loses health or gets some back (damage below 0), once or every few moments.",
 		set = { radius = 8, damage = 10, push = 0, lift = 0, every = 0, time = 0, high = 12, caster = false },
 		marks = { "touch" },
 		plan = function(c)
@@ -3307,7 +3307,7 @@ local pieces: { [string]: any } = {
 		end,
 	},
 	film = {
-		say = "One short film shot (1 to 1.6 s) of the big moment; the camera stands still and lets things rise or fall. Only for moves with a long cooldown.",
+		say = "One short film shot (1 to 1.6 s) of the big moment; the camera stands still and lets things rise or fall. Only for moves one waits long for.",
 		set = { angle = 60, far = 34, high = 9, look = 8, time = 1.3 },
 		plan = function(c, s)
 			c.stop = c.time
@@ -3678,7 +3678,7 @@ return {
 		end,
 	},
 	shark = {
-		say = "A fin cuts through the floor as if it were water, races to the aim, then the shark jumps out with open mouth and falls back in.",
+		say = "A fin cuts through the ground as if it were water, races to the aim, then the shark jumps out with open mouth and falls back in.",
 		set = { size = 5, time = 0.95, damage = 36, push = 34, high = 9 },
 		stuff = "water",
 		marks = { "jump", "bite", "gone" },
@@ -4112,7 +4112,7 @@ return {
 	},
 }
 </ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="R96"><Properties><string name="Name">Blasts</string><ProtectedString name="Source">-- Pieces that go off at one place: the heavy blow, the wave that runs out over the floor, the splash.
+<Item class="ModuleScript" referent="R96"><Properties><string name="Name">Blasts</string><ProtectedString name="Source">-- Pieces that go off at one place: the heavy blow, the wave that spreads on the ground, the splash.
 local Kit = script.Parent.Parent
 local Ground = require(Kit.Ground)
 local Num = require(Kit.Num)
@@ -4141,7 +4141,7 @@ return {
 		end,
 	},
 	surge = {
-		say = "A wave that runs out over the floor, all round or in a fan (arc). Fire burns on behind it, water runs, ice and stone stand up for a moment. float = seconds: whoever it touches hangs in the air so long (ghost fire).",
+		say = "A wave that spreads on the ground, all round or in a fan (arc). Fire burns on behind it, water runs, ice and stone stand up for a moment. float = seconds: whoever it touches hangs in the air so long (ghost fire).",
 		set = { radius = 30, time = 0.85, arc = 360, tall = 7, damage = 18, push = 38, lift = 24, burn = 1.2, float = 0 },
 		stuff = "fire",
 		home = "self",

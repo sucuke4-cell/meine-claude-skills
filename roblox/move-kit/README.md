@@ -1,6 +1,6 @@
 # MoveKit: our own building kit for playable moves
 
-A move (attack, spell, summoned creature) is a short list. Each line names a **piece** and when it plays. 50 pieces, 24 materials, 54 own shapes, 39 finished moves.
+A move (attack, spell, summoned creature) is a short list. Each line names a **piece** and when it plays. 50 pieces, 23 materials, 54 own shapes, 39 finished moves.
 Everything here is ours: code, shapes (computed in `tools/shapes.py`), pictures (`tools/pictures.py`), moves. Free to use in the user's games.
 
 **Honest state:** checked with an imitation of Roblox (types, compile, every move from click to end, server rules, every shape built). **Not yet opened in Roblox Studio, not yet on a phone.** The pictures in this repo come from our preview, not from the game.
@@ -38,7 +38,7 @@ MyMove = {
 ```
 
 Put it into `src/MoveKit/Moves.luau`. Words every line knows: `at` (seconds), `when` ("piece.mark"), `each` (once per caught person), `place` (self, aim, hand ...), `as` (a second name), `color`, `stuff`, `from`, `to`.
-All pieces with settings and marks: [docs/pieces.md](docs/pieces.md). All moves: [docs/moves.md](docs/moves.md). A typing mistake is reported at the start ("there is no piece called ...").
+Pictures of all moves: `docs/moves_1.jpg` to `moves_4.jpg`. All pieces with settings and marks: [docs/pieces.md](docs/pieces.md). All moves: [docs/moves.md](docs/moves.md). A typing mistake is reported at the start ("there is no piece called ...").
 
 Good moves in short: one clear picture nobody has seen a hundred times; the body begins; something heavy arrives; then the consequence stays for a moment. One big thing, not five. The rules with numbers: `skills/vfx-meister/references/spielbare-moves.md`.
 

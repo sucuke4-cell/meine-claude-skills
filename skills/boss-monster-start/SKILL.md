@@ -39,6 +39,7 @@ A picture in your head is not a reference. Even "just a quick crab" gets three s
 | Movement without a video | `real-motion` (recordings of people), `xyzin-r6-animation` for R6 players |
 | Skeleton, life, look, collision, repair | `boss-motion` |
 | Effects | `vfx-meister` (rebuild a finished effect; **attacks and hits: its `references/spielbare-moves.md`** + `move_check.py`), `roblox-vfx` |
+| **Whole attack that works (hit, server, camera, effect)** | **`roblox/move-kit/` (own kit, `README.md`)**: giant hand, serpent, wave, prison, lightning, mark that hunts a player ... |
 | Entrance, cut scene | `roblox-scene-kit`, `fight-choreo` |
 | Sound | `sfx-designer`, then `sound-design` |
 | Weapon in the hand | `weapon-craft` |

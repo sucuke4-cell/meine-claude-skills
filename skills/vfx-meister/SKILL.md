@@ -43,6 +43,7 @@ python3 $T/vfx_recipe.py my.json my_model.json --tex tex && python3 $T/vfx_score
 node $T/preview/play.mjs my_model.json tex out "r=9" .5,1,1.5,2
 ```
 **An attack, ultimate, trap or boss hit that a player sees:** read `references/spielbare-moves.md` first (plan sheet, clock, mass, layers of a blow, fire, light, floor, camera, fairness) and measure with `$T/move_check.py`. For anything bigger than a sword hit take the block `blow`, not `burst`.
+**A move that works in a game (body, hits, server, camera):** do not start from zero. `roblox/move-kit/` is our own kit: 50 pieces, 39 example moves, a move is a list of 3-8 lines. Read its `README.md`, copy the nearest move from `docs/moves.md`, look at it with `tools/film.py`, then run `tools/check.sh`. Not yet seen in Studio.
 Blocks: ground limbs glow sparks embers smoke curtain flare storm suction portal lightning slashes (loop) burst (`"element": "ice"` or `"fire"`) blow (a hit as big as a house: thrown earth, stones that land, cracks, pressure ring; `earth` = colour of the ground) combo (3 sword cuts) pose (`"style"`: float, power, cast; R6), plus `layer` for anything special. 4-6 blocks are enough.
 3. **Look at the pictures yourself, large.** The score only measures the build: a blown-out white portal once got 9/10. Check: no white blob, no square edges, figure visible, clear silhouette, dark behind light, eye knows where to look.
    Bursts: also film night and day with `real=1` and run `move_check.py` (commands at the top of `spielbare-moves.md`).
