@@ -241,6 +241,7 @@ local workspace = new("Workspace")
 workspace.CurrentCamera = new("Camera")
 workspace.CurrentCamera.FieldOfView = 70
 workspace.CurrentCamera.CFrame = cf(v3(0, 10, 20))
+workspace.CurrentCamera.Focus = cf(v3(0, 4, 8)) -- where the player stands, as in Roblox
 local services = {
 	RunService = {
 		Heartbeat = signal(heartbeat),
