@@ -27,3 +27,15 @@ Instanced meshes: 1 draw call per floor type, so 500+ houses are cheap. Keep rad
 
 Demo: `video-studio/episodes/_styletest/scene.js` (first 5 s: aerial + street view).
 - Encoding: always cap the bitrate (`-crf 22 -maxrate 8M -bufsize 16M`). Big detailed worlds otherwise produce 150 MB+ files that GitHub rejects (100 MB limit); 8 Mbit/s is plenty for TikTok/Shorts.
+
+## A boss arena for Roblox, built from code (learned 2026-12-28)
+Checked in a computer preview only, not yet in Studio.
+- **One list of places for everything.** One script writes the pieces (GLB) and one table "piece, place, turn, size". The Luau builder and the preview both read that table. A test compares both positions, so the picture that the user sees is the arena that gets built.
+- **Three shapes that come back everywhere** (for a raven lord: umbrella, raven, drop lantern) make a place feel designed. About 70 % quiet colour, 25 % second colour, 5 % bright accent.
+- **Layers of depth:** fight floor, railing with small things, near roofs with chimneys, two or three rows of houses that get higher and simpler, flat silhouettes, moon. One landmark off the middle line.
+- **Measure, do not guess:** nothing visible inside the fight circle, way in free up to 7 studs, wall closed all round except at the gate, highest floor stone below the height at which floor effects lie (otherwise the stones hide them), triangles per mesh, MB per file, number of parts.
+- **Budget:** many parts, few different meshes. Spend triangles on what stands within about 60 studs. Turned balusters eat them first.
+- **Night:** few real lights plus glowing windows. If light roofs look like snow under the moon, darken the roof picture, not the moon. A name sign needs its own small lamp on the side that players come from.
+- **Every piece alone under the magnifier** (front, near). It found what the whole picture hid: a coil of rope with a gap, floating pillar caps, barrel hoops that were only a skin.
+- Roblox drops glow pictures inside a GLB. Save them as separate files and list which mesh gets which.
+- Last test: let the real recorded fight run inside the arena and look from the player's camera.

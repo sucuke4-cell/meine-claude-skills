@@ -1,4 +1,10 @@
-# AKTUELL (2026-12-28, neueste): Baron Blackrain, Ja zum privaten Hochladen ist da
+# AKTUELL (2026-12-28, neueste): Dach-Arena „Lantern Rooftops“ als Datei fertig, wartet auf OK (Version 1.29.1)
+- Der Nutzer sagte „Ja, Arena bauen“: **nur Dateien und Bilder**. Hochladen und Einbauen brauchen je ein eigenes Ja.
+- Vault: `Games/RainCatcher/design/bosse_v3/baron_arena/` (Code, `EINBAU.md`), Modelle `Modelle/LanternRooftops/` (14 MB, 622 Teile, 199.628 Dreiecke). `pruefen.py` sauber, Barons echter Kampf in der Vorschau darin gezeigt. **Nicht** in Studio, nicht am Handy.
+- **Laptop-Sitzung, nach dem Ja:** acht Dateien hochladen, Leucht-Bilder von Hand setzen (gehen beim Import verloren). Offen: Welt, Eingangs-Szene, Schirm als Belohnung.
+- Baron selbst ist hochgeladen (elf Dateien, privat).
+
+# (2026-12-28, davor): Baron Blackrain, Ja zum privaten Hochladen ist da
 - Der Nutzer sagte in der Cloud-Sitzung „Ja, privat hochladen“. **Nur Hochladen**, Einbauen braucht ein eigenes Ja. Die Cloud kann nicht hochladen, das macht die **Laptop-Sitzung** in Studio.
 - Liste mit elf Dateien: Vault `Games/RainCatcher/design/bosse_v3/roblox/baron/EINBAU.md`, Punkt 2. Nummern danach in `baron/nummern.json`.
 - Danach offen: Arena für Roblox, Eingangs-Szene, Welt, Schirm als Belohnung.
