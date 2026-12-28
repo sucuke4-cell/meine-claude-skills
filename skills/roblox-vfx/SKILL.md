@@ -45,7 +45,7 @@ Particle Lifetime max 20 s; Rate max 400/s (100/s mobile); flipbook ≤ 30 fps (
 max 255 per client; Trail.Lifetime is a number; Beam TextureMode Wrap/Static/Stretch.
 
 ## An aura people wear in the game: AuraKit (2026-12-28)
-`roblox/aura-kit/` (README first): blue-violet star fire in three levels, server rules, key and phone button, distance steps, R15 and R6, reacts to running, jumping, landing. **For a new wearable aura copy this kit and change `Look.luau`** (colours, levels, layers), do not start from zero. `tools/aura.py` shows pictures and film from the real code, `tools/check.sh` tries 50 rules. Not yet in Studio; three pictures (threads, cracks) are not uploaded.
+`roblox/aura-kit/` (README first): blue-violet star fire in three levels, server rules, key and phone button, distance steps, R15 and R6, reacts to running, jumping, landing. **For a new wearable aura copy this kit and change `Look.luau`** (colours, levels, layers), do not start from zero. `tools/aura.py` shows pictures and film from the real code, `tools/check.sh` tries 55 rules, `tools/sounds.py` builds its own sounds (sfx-designer). Not yet in Studio; three pictures (threads, cracks) and the sound file are not uploaded, silent until then.
 
 ## Demos (run without errors in Studio, 2026-12-21; textures uploaded)
 BrainrotAura (T2), CosmicAura (T4), SwordCombo (T3-4), FrostSpecial (T4), Transformation → StormAura (T5).
