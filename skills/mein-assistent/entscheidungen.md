@@ -5,6 +5,10 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-28 – In jeder Sitzung alle passenden Skills benutzen, privat und öffentlich** · „wen du neue skills hast dan heissg es nicht das du dan nur die verwenden sollst sondern alle skills die du hast und nötig sind“ · Nutzer · Liste `Alle Skills.md` im Vault, Regel 0b in diesem Skill, Hinweis beim Start jeder Sitzung · (offen: nein)
+
+**2026-12-28 – Aura Star Tide, erste Fassung, abgelehnt** · zu wenig Mühe bei der Bewegung, „low quality“, so in kein Spiel · Nutzer · Neu bauen in der Qualität von Baron/MoveKit, zuerst zeigen · (offen: ja)
+
 **2026-12-28 – Keine Werbung für andere** · „ich will keine werbung machen für sein diskord und schau das bei cutszenes allgemin sowas wie werbung vom den nicht drinnen ist“ · Nutzer · Gilt überall: Cutscenes, Videos, Spiele, Beschreibungen, Skills, Abschluss-Texte. Nennung nur, wo eine Lizenz sie verlangt, dann in README oder Credits · (offen: nein)
 
 **2026-12-28 – Cutscenes und Galaxie-Aura als eigene Skills** · „wir machen es als unser eigenes skill und galaktic aura machen wir den skill bissien anderns und machen es genauso zu unserem skill“ · Nutzer · Beide Lizenzen verbieten eine geänderte Kopie, darum von null gebaut: Kit `cutscene-studio` und Effekt `StarTideAura`. Nie Code oder Bilder aus den Paketen nehmen · (offen: Test in Studio)

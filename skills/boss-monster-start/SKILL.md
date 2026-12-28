@@ -30,6 +30,8 @@ A picture in your head is not a reference. Even "just a quick crab" gets three s
 - YouTube and TikTok often block the cloud. Then ask the user for a screen recording, 60 fps, whole figure in the picture. That is the best reference anyway.
 
 ## 3. Which skill for what
+**Several, not one** (user rule, 2026-12-28): choose from every row that touches the task, plus the private ones in the vault note `Alle Skills.md` (for effects and movement: `hand-drawn-vfx`, `exq-animation-skills`, `r6-full-kit`, `folk-combat-animation`, `vfx-vorlagen`, fwjelaa). A figure under an effect always needs a performance of its own: gather, burst, recover, idle that lives.
+
 | Work | Skill |
 |---|---|
 | Pictures of the real thing, monster rules | `get-references` (section 6b); the first questions only if the request leaves them open |

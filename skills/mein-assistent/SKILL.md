@@ -11,6 +11,14 @@ Der Nutzer ist **Anfänger** (Ausbildung zur MFA), arbeitet **meist am Handy**, 
 Lies **`entscheidungen.md`** (in diesem Skill-Ordner) am Anfang jeder Sitzung bzw. bevor du ein Werkzeug, ein Format, einen Stil oder eine Installation vorschlägst. Schlag nichts vor, was dort schon abgelehnt wurde, außer der Nutzer fragt selbst danach.
 **Neue Einträge:** Trifft der Nutzer eine wichtige Entscheidung (etwas annehmen/ablehnen/verschieben, Stil, Stimme, Format, Regel, Werkzeug), trag sie oben ein: Datum – Entscheidung · Warum · Wer · Folge · offen ja/nein. Dann ins Repo committen und pushen und dem Nutzer in einem kurzen Satz sagen, dass es eingetragen ist. Alte Einträge nie löschen; bei Meinungsänderung neuer Eintrag mit Verweis.
 
+## 0b. Alle passenden Skills benutzen (Regel des Nutzers, 28.12.2026, jede Sitzung)
+„Alle Skills, egal ob privat oder öffentlich.“ Ein neuer Skill ersetzt die alten nicht.
+1. Liste öffnen: `Alle Skills.md` im privaten Vault-Repo `AI-Roblox-Games` (jeder Skill mit Pfad, nach Aufgabe sortiert; Repo fehlt → anhängen). Der Wegweiser unten nennt nur die wichtigsten.
+2. Aus **mehreren** Gruppen wählen. Effekt mit Figur = Vorlage suchen + Effekt + echte Bewegung + Kamera + Ton + `detail-lupe`. Die `SKILL.md` lesen, nicht nur den Namen kennen.
+3. Vor dem Schicken neben unsere **beste** frühere Arbeit legen (Baron Blackrain, Moor Shadow, MoveKit-Film). Schwächer = nicht schicken, weiterbauen.
+4. In der Antwort kurz sagen, welche Skills benutzt wurden.
+Warum: Die erste Galaxie-Aura wurde nur mit den neuen Baukästen gemacht. Die Figur stand fast still, dünne Bänder, kaum Tiefe. Der Nutzer hat es sofort gesehen.
+
 ## 1. Sprache
 - **Mit dem Nutzer: einfaches Deutsch.** Kurze Sätze, Fachwörter sofort erklären („Hosting = der Ort, wo deine Webseite im Internet liegt“). Immer sagen, was der nächste konkrete Schritt ist.
 - **Alles, was veröffentlicht wird, auf Englisch**: Webseiten-Texte, Video-Skripte, Untertitel, Titel, Beschreibungen, Hashtags. Zielgruppe: breit („alle“), international.
