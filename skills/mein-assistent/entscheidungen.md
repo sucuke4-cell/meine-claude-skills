@@ -5,6 +5,10 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-28 – Immer höchste Qualität, bis ins Detail** · „ich will das du immer alles in hoher qualität machst … grafik und bewegunsschäfre … animationen plus sfx und vfx … für meine videos plus noch für meine gamws“ · Nutzer · Gilt für ALLES (Videos, Spiele, Modelle, Töne): nie eine einfache Fassung schicken, alles mehrmals durchgehen, jedes Teil unter die Lupe, ehrlich sagen, was nicht getestet ist · (offen: nein, Dauerregel)
+
+**2026-12-28 – MoveKit: Ja zum privaten Hochladen der 17 Bilder und der ersten Formen** · „ja passt“ auf „Soll die Laptop-Sitzung auch die übrigen 17 Bilder und die 3D-Formen privat zu Roblox hochladen?“ · Nutzer · Gilt für die 17 Bilder ohne Nummer (Liste in `uebergabe.md`) und `out/shapes.glb` im Stand von Commit `7277f36`. **Nicht** für die neuen Oberflächen, neuen Formen und die Ton-Datei: dafür neu fragen. Einbauen und Veröffentlichen je ein eigenes Ja · (offen: ja)
+
 **2026-12-28 – Alles aus dem Paket übernehmen, aber mit eigenem Code (MoveKit)** · „ja passt das einzige was ich nocj will ist das du wirklich auch alles übernohmen hast aber mit eigenen code“ · Nutzer · Eigener Baukasten `roblox/move-kit/` mit eigenen Ideen, Formen und Bildern. Nichts aus dem Paket kopieren, auch später nicht · (offen: Test in Studio)
 
 **2026-12-28 – Fünf Effekt-Bilder: Ja zum privaten Hochladen** · „ja passt“ auf die Frage, ob die Laptop-Sitzung sie privat hochladen soll · Nutzer · Gilt nur für `flip_blast_4x4`, `flip_billow_4x4`, `flip_rock_4x4`, `crack_floor`, `ring_wave`. Andere Bilder und die Formen brauchen ein eigenes Ja · (offen: ja)

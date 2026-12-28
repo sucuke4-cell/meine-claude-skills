@@ -81,5 +81,11 @@ Pass `natur` (the table) to the arm solver and leave `pole` out. Example: privat
 - Smooth everything that can switch in one frame: hip height, hit reaction, shoulder at release, finger height above the floor.
 - Run the same move at 20, 30, 60, 100 and 144 fps and compare the bones with the film version.
 
+## Block figures in a game (MoveKit, 28.12.2026)
+- `roblox/move-kit/tools/acting.py` turns recordings into 14 short poses with key frames (`Recorded.luau`) for R15 and R6. Feet have their own places and are solved with two bones, hands get finger poses, the eyes look at the target before the body turns.
+- Block bodies are short and thick: take about 70 % of the recorded bend of the back, else the chest goes through the hips. Without a waist (R6) the hips take most of it.
+- **Somebody who is hit:** fold round the blow (.1 to .3 s), open, tip onto the back while flying, arms wheel, legs run on air, land on the back, shake the head, get up like in the recording. Never one frozen flying pose.
+- **A blend must not pass through standing.** The next pose starts with weight 0, so keep drawing the old one under it for .14 s. The mistake is only one frame long: look at pictures .05 s apart round every landing.
+
 ## Credit (keep it with every copy)
 The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217. (CMU: free for research and commercial projects.) BVH conversion mirror: github.com/una-dinosauria/cmu-mocap.

@@ -1,9 +1,10 @@
 # MoveKit: our own building kit for playable moves
 
-A move (attack, spell, summoned creature) is a short list. Each line names a **piece** and when it plays. 50 pieces, 23 materials, 54 own shapes, 39 finished moves.
+A move (attack, spell, summoned creature) is a short list. Each line names a **piece** and when it plays. 50 pieces, 23 materials, 83 own shapes, 19 own surfaces, 95 own sounds, 39 finished moves.
 Everything here is ours: code, shapes (computed in `tools/shapes.py`), pictures (`tools/pictures.py`), moves. Free to use in the user's games.
+Sounds are built from recordings of [BigSoundBank](https://bigsoundbank.com) (CC0). Several body movements are cleaned recordings of real people: *the data used in this project was obtained from mocap.cs.cmu.edu, the database was created with funding from NSF EIA-0196217*. Keep that line in the credits of a game.
 
-**Honest state:** checked with an imitation of Roblox (types, compile, every move from click to end, server rules, every shape built). **Not yet opened in Roblox Studio, not yet on a phone.** The pictures in this repo come from our preview, not from the game.
+**Honest state:** checked with an imitation of Roblox (types, compile, every move from click to end, server rules, every shape built). **Not yet opened in Roblox Studio, not yet on a phone.** The pictures and films in this repo come from our preview, not from the game.
 
 ## Try it (nothing is uploaded)
 
@@ -11,7 +12,7 @@ Everything here is ours: code, shapes (computed in `tools/shapes.py`), pictures 
 2. Right side: the list of moves. Tap one, or press its key and aim with the mouse. The dummies stand up again after 2.5 s.
 3. Look at the Output window. Red lines are mistakes: copy them to Claude.
 
-Shapes are built from data while Studio runs (EditableMesh). Pictures without an id show a simpler stand-in, so fire, smoke, water and foam look **plainer** than in our preview until the pictures are uploaded.
+Shapes are built from data while Studio runs (EditableMesh). Pictures without an id show a simpler stand-in, so fire, smoke, water and foam look **plainer** than in our preview until the pictures are uploaded. Without uploads the surfaces fall back to Roblox materials, and there is **no sound**.
 
 ## Into your own game
 
@@ -20,6 +21,8 @@ Drag `out/MoveKit.rbxmx` into Studio. It holds three folders; move what is insid
 - Give every monster that may be hit the tag `MoveTarget` (it needs a Humanoid and a HumanoidRootPart). Players are always targets.
 - Send a wish from your own button: `ReplicatedStorage.MoveKit_Wish:FireServer("AnchorDrop", aimPosition)`.
 - Your own rules (teams, safe zones), in a server script: `Judge.mayHit = function(caster, victim) return ... end`; `Judge.mayHelp` for healing.
+- **Sound:** upload `MoveKit.ogg` (made by `tools/sounds.py`, 177 s, one file for everything), then `Kit.setup{ sounds = "rbxassetid://..." }`. Every piece already knows its sounds and when they play; `mute = true` in a cue switches one off, `Voice.volume` sets all.
+- **Surfaces:** upload the pictures in `surfaces/`, write the ids into `surfaces/ids.json` (`{ "stone_c": "rbxassetid://..." }`), run `tools/build_place.py`: it writes MaterialVariants named `MK_...`.
 - **Before you publish:** upload `out/shapes.glb` and the pictures, write the ids into `Shapes.IDS` and `PictureIds.luau`. EditableMesh needs a special permission in a published game ("Allow Mesh / Image APIs") and takes memory on phones.
 
 ## Write a move
@@ -50,7 +53,10 @@ Good moves in short: one clear picture nobody has seen a hundred times; the body
 | `Judge` (server) | cooldown, range, who is hit, who is held, solid walls, dash without going through walls. Believes nothing the player sends except name and aim |
 | `Stage` (screen) | draws every frame only from the time, so any moment can be tested and filmed |
 | `Easel`, `Pen` | parts, pictures, bands, particles, light, all with a limit; cleared away at the end |
-| `Acting` | 14 body poses for R6 and R15, victims that get hit, get carried and stagger |
+| `Acting`, `Recorded` | 14 body poses for R6 and R15, half of them from recordings of real people; victims fold round the blow, tumble, land on the back and get up |
+| `Doll` | our own figure for tests and films: clothes, hair, fingers, eyes that look, faces that change |
+| `Voice`, `Sounds` | which sound, when, how loud, from where; at most 26 at once |
+| `Skins` | our surfaces, falls back to Roblox materials |
 | `Lens` | camera and air. `Lens.on = false` switches it off (offer this in your settings) |
 | `Stuff` | what something is made of: colours, smoke, chips, glow |
 
@@ -60,7 +66,7 @@ Good moves in short: one clear picture nobody has seen a hundred times; the body
 bash tools/check.sh <folder with luau, luau-lsp, luau-compile, globalTypes.d.luau>
 ```
 
-About 15 seconds, all in parallel. It also writes the two Studio files again. New shape: a function in `tools/shapes.py`, then run it. New picture: `tools/pictures.py`. Look at a move without Roblox: `tools/film.py` (records) + `tools/film/render.mjs` (pictures and films). After a new piece: `python3 tools/docs.py`.
+About 35 seconds, all in parallel. It also writes the two Studio files again. New shape: a function in `tools/shapes.py`, then run it. New picture: `tools/pictures.py`. Look at a move without Roblox: `tools/film.py` (records) + `tools/film/render.mjs` (pictures and films). A whole film with moving cameras and sound: `tools/cut.py` (first `--still`, then the long run; example `tools/film/trailer.json`). After a new piece: `python3 tools/docs.py`.
 
 ## What it can do, by wish
 
@@ -82,5 +88,5 @@ About 15 seconds, all in parallel. It also writes the two Studio files again. Ne
 
 - Real slow motion of the whole game (Roblox has none).
 - Change into another whole figure (only into a material). No talking giant face, only the eye.
-- No sounds are included: put your own ids into the `sound` piece.
+- Big things between camera and player turn clear (`Easel.veil`), tested only in our preview.
 - Heaviest move: EelCall (about 370 beams for a moment). Phones draw fewer forks, particles and no lamps, but nobody has measured it on a phone yet.
