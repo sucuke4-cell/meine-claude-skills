@@ -5,6 +5,8 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-28 – Paket des Kollegen: Lehren ja, Kopie nein** · „ja schreib es … so detailliert wie möglich damit es wirklich 1 zu 1 ist“ · Nutzer · Gleiche Güte und alle Lehren, aber eigene Worte, eigener Code, eigene Bilder, weil die Lizenz Weitergabe verbietet und das Skill-Repo öffentlich ist. Vor dem Hochladen Wort für Wort verglichen · (offen: nein)
+
 **2026-12-28 – Dach-Arena „Lantern Rooftops“: Bilder OK, Ja zum privaten Hochladen** · Antwort „Ja, privat hochladen“ · Nutzer · Gilt nur für die acht Dateien in `baron_arena/EINBAU.md`. Einbauen und Veröffentlichen brauchen je ein eigenes Ja. Macht die Laptop-Sitzung · (offen: ja)
 
 **2026-12-28 – Baron Blackrain: Ja zum Bau seiner Dach-Arena** · Frage war „nur als Dateien, erst Bilder zeigen, nichts hochladen“, Antwort „Ja, Arena bauen“ · Nutzer · Gilt nur für das Bauen. Hochladen und Einbauen brauchen je ein eigenes Ja · (offen: nein, OK am 2026-12-28)

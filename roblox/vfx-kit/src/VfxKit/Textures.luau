@@ -50,6 +50,12 @@ Textures.ids = {
 	flip_ice_4x4 = "", -- ice crystals out of the ground
 	frost_floor = "", -- frost flower on the floor
 	flip_fireball_4x4 = "", -- billowing fireball
+	-- third set, computed 2026-12-28 by tools/blast_textures.py, NOT uploaded yet (grey light and dark is in the picture)
+	flip_blast_4x4 = "", -- earth thrown up out of the ground
+	flip_billow_4x4 = "", -- heavy ball of smoke that rolls
+	flip_rock_4x4 = "", -- broken stone, one full turn (loop)
+	crack_floor = "", -- wandering cracks with a hole, seen from above
+	ring_wave = "", -- pressure wave, hard thin front, torn streaks behind
 }
 
 local warned: { [string]: boolean } = {}

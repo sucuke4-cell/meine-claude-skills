@@ -7,6 +7,7 @@
 | Aura on the body | 4 | darker body for light characters |
 | Ground rings | 4 | cracks and floating stones as meshes |
 | Portal | 4 | another world visible inside (picture of a place) |
+| Big blow (`blow`) | 4 | see it in Studio; water, wood and metal versions; lamp and camera kick as Luau |
 | Hit / burst | 4 | squash-and-stretch on rings and smoke; hit from the side; more elements (lightning, water, earth, wind) |
 | Storm | 4 | from the side the ceiling is only a line; bolts that hit the ground |
 | Black hole | 4 | start and collapse animation |
@@ -19,8 +20,8 @@
 | Character pose for an aura | 3 | R15 version, start pose that leads into the loop, more styles |
 
 ## Open weak points (top = practise next)
-1. The 22 new pictures (+ the 16 of `cine`) are not uploaded to Roblox yet (laptop): without them the own effects are mostly empty in a game.
-2. Player and Studio have never been compared side by side.
+1. The 22 new pictures (+ 5 of `blast_textures.py`, + the 16 of `cine`) are not uploaded to Roblox yet (laptop): without them the own effects are mostly empty in a game.
+2. Player and Studio have never been compared side by side. First thing to test: a 10 stud part next to `disc_solid` with `Size` 5 (half or whole side?), and `FlipbookFramerate` 0 for the stones that lie still.
 3. `combo` always faces the camera: needs flat cards or a sword attachment so the cut follows the blade.
 4. `pose` is R6 only and starts abruptly; R15 needs its own joints.
 5. Elements: only ice and fire so far. All ice clusters are the same shape (one picture).
@@ -29,6 +30,7 @@
 8. `storm`: 133 layers is a lot for phones, use `--mobile`.
 
 ## Rounds
+- **2026-12-28, round 22 (user: "ja schreib es und wen es geht so detailliert wie möglich damit es wirklich 1 zu 1 ist"):** a colleague's private teaching pack was read as text and its LESSONS written down in own words in `spielbare-moves.md` (licence forbids copies: no code, picture or sentence of it here, checked with a word-by-word comparison). Turned into tools at once: `move_check.py` found that our ice, fire and frost hits fill only 8 to 9 % of a player's screen. New block `blow` with five calculated pictures (thrown earth, rolling smoke, turning stone, cracks, pressure ring): 26 %, by day 16 %. Four rounds. What was wrong on the way: (1) gas simulation for earth gave a jellyfish, single strands on their own arcs gave earth; (2) dust with random turn and squash looked like little trees or pancakes; (3) the soft old ring picture was mud at 60 studs, a hard thin front stays sharp; (4) tilted pictures showed their straight foot by day: worn away in the picture; (5) stones changed picture on landing: whole number of turns per flight; (6) recipe and model with the same file name: the test showed the old state three times. All 9 examples unchanged byte for byte. Not seen in Studio, pictures not uploaded.
 - **2026-12-24, round 21, six preview pictures for *Paper Tide* (`tools/film/paper_tide`, own idea: a night watchman, a red paper crane, a ray that folds itself from a big sheet):** (1) paper looks folded through three things together: real zigzag geometry with hard faces, light line on ridges and dark one in valleys, thin visible edge; on small sheets crease lines at .25 or they become stripes. (2) Light THROUGH paper: front light down to 40 %, a warm spot where eye, paper and lamp line up; more brightness everywhere only burns it out. (3) A flat creature needs its surface and both eyes towards the camera; aim it with two directions (back to camera, nose to target), not three angles. (4) Eyes: pure black pupil plus own small bright highlights, a glossy pupil turns milky. (5) `deleteAttribute('normal')` before `computeVertexNormals()` when a mesh gets more points per frame, or new parts turn black. (6) Move loose sheets by their place on the screen so none covers the main figure. Folding as motion is not tested yet.
 - **2026-12-24, round 20, film *The Lamplighter* (29 s, `tools/film/lantern_bubble`; user: "schau dir nochmal die videos an … qualität, bewegungen, referenzen, grafik, effekte"):** first measured the reference videos again (movement and time, see `kino-sequenz.md` 2c), then built the film from it. What worked: birth with a neck and a wobble that dies away; many bubbles on a golden-angle spiral instead of random places; a story turn at the end (the giver's own lantern is dark, one bubble comes back); the face seen THROUGH the floating light; every drop of the burst flies to a real window and that window switches on when it arrives. Mistakes found by looking at strips of a small 15 fps preview: ring in front of the eye, two neighbouring shots from the same side, near bubbles hid the hero, light too strong in close-ups (lantern 0.3x), legs cut off in the last crane shot. Rule: **preview the whole film small (0.3 size, 15 fps, 100 s) before the full render**, then re-render only the wrong frames (`KEEP=1`, delete the wrong pictures).
 - Also `lantern_bubble/sfx_moves.js`: four short moves (dash, landing, water wave, level up) to practise sound on. Tool fixes: move code of points and lines has its own scope now (no more "redefinition of w"), odd picture heights no longer stop the mp4.

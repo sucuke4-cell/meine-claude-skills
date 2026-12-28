@@ -1,5 +1,7 @@
 # Learn, rebuild and design effects (no Studio needed)
 Skill: `skills/vfx-meister`. All steps for a new file in one go: `bash tools/learn.sh file.rbxm work <luau folder> "r=10"`.
+Weak attack? `move_check.py <film or frames> --hit s --day film2 --sheet out.jpg` measures size on the screen, flash, standstill, dead ending, cut off top, flicker, daylight and prints FIX lines (7 self-tests with drawn films passed). `blast_textures.py out all` calculates our own smoke, earth, stone, crack and ring pictures (numba; about 20 s each for smoke and earth). `play.mjs` options new: `real=1` = Size drawn as half the side, `cyc=9` = longer cycle for bursts.
+
 Own effect: `vfx_recipe.py` (blocks + our pictures) → `vfx_score.py` → `preview/play.mjs` → `vfx_to_luau.py` → `verify_luau.py`.
 
 Single steps:

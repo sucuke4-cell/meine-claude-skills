@@ -42,8 +42,10 @@ Say once that rights must be cleared before a game with a copied effect is publi
 python3 $T/vfx_recipe.py my.json my_model.json --tex tex && python3 $T/vfx_score.py my_model.json
 node $T/preview/play.mjs my_model.json tex out "r=9" .5,1,1.5,2
 ```
-Blocks: ground limbs glow sparks embers smoke curtain flare storm suction portal lightning slashes (loop) burst (`"element": "ice"` or `"fire"`) combo (3 sword cuts) pose (`"style"`: float, power, cast; R6), plus `layer` for anything special. 4-6 blocks are enough.
+**An attack, ultimate, trap or boss hit that a player sees:** read `references/spielbare-moves.md` first (plan sheet, clock, mass, layers of a blow, fire, light, floor, camera, fairness) and measure with `$T/move_check.py`. For anything bigger than a sword hit take the block `blow`, not `burst`.
+Blocks: ground limbs glow sparks embers smoke curtain flare storm suction portal lightning slashes (loop) burst (`"element": "ice"` or `"fire"`) blow (a hit as big as a house: thrown earth, stones that land, cracks, pressure ring; `earth` = colour of the ground) combo (3 sword cuts) pose (`"style"`: float, power, cast; R6), plus `layer` for anything special. 4-6 blocks are enough.
 3. **Look at the pictures yourself, large.** The score only measures the build: a blown-out white portal once got 9/10. Check: no white blob, no square edges, figure visible, clear silhouette, dark behind light, eye knows where to look.
+   Bursts: also film night and day with `real=1` and run `move_check.py` (commands at the top of `spielbare-moves.md`).
 4. Fix the weakest thing, render again. At least 2 rounds before the user sees it.
 5. Show a picture or a 3 s video, wait for the OK. Then `vfx_to_luau.py` + `verify_luau.py`.
 Pictures marked "not uploaded yet" are empty in the Luau: they need an upload on the laptop, then the id goes into `src/VfxKit/Textures.luau`.
@@ -84,7 +86,7 @@ A new film gets a NEW picture world. Do not reuse clock, gears and brass.
 
 ## 6. IMPROVE LOOP (after every use, also after small ones)
 1. `references/lernbuch.md`: one dated line = what was made, what was weak, what was changed. User feedback word for word.
-2. Put the lesson where it works by itself: block in `vfx_recipe.py` > picture in `make_textures.py` > rule in `pro-effects.md` > note. A lesson that only stands in the log is not learned yet.
+2. Put the lesson where it works by itself: block in `vfx_recipe.py` > picture in `make_textures.py` or `blast_textures.py` (calculated smoke, earth, stone, cracks) > rule in `pro-effects.md` > note. A lesson that only stands in the log is not learned yet.
 3. A changed block: render the 4 examples again; none may get worse.
 4. Update the skill level table in the log honestly. Commit and push; Tagebuch entry in the vault.
 "VFX üben" from the user: take the top open point of the log, one practice round (build, look, fix block or picture, render the examples), show before and after.

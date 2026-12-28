@@ -1,4 +1,10 @@
-# AKTUELL (2026-12-28, neueste): Dach-Arena „Lantern Rooftops“, Ja zum privaten Hochladen ist da (Version 1.29.1)
+# AKTUELL (2026-12-28, neueste): vfx-meister kann spielbare Angriffe (Version 1.30.0)
+- Neu im Skill: `references/spielbare-moves.md` (14 Teile), Messgerät `move_check.py`, Baustein `blow` in `vfx_recipe.py`, `blast_textures.py` mit fünf eigenen Bildern. Für jeden Angriff und Boss-Treffer zuerst dort lesen. Vault-Notiz: `VFX/11 Spielbare Angriffe.md`.
+- Quelle war ein privates Paket eines Kollegen. Lizenz verbietet Weitergabe: nie Code, Bilder oder Sätze daraus in ein Repo.
+- **Laptop-Sitzung, wenn Zeit ist:** (1) Größen-Test für `Size` (Teil 10 der Anleitung, eine Minute). (2) Die fünf Bilder hochladen, aber **erst nach einem Ja des Nutzers**: `flip_blast_4x4`, `flip_billow_4x4`, `flip_rock_4x4`, `crack_floor`, `ring_wave` in `roblox/vfx-kit/textures/`. Nummern in `src/VfxKit/Textures.luau`.
+- Nicht in Studio gesehen. Weiter offen: Baron-Arena hochladen (nächster Abschnitt).
+
+# (2026-12-28, davor): Dach-Arena „Lantern Rooftops“, Ja zum privaten Hochladen ist da (Version 1.29.1)
 - Bilder gesehen, Antwort in der Cloud-Sitzung: „Ja, privat hochladen“. **Nur Hochladen** (acht Dateien). Einbauen braucht ein eigenes Ja.
 - Vault: `Games/RainCatcher/design/bosse_v3/baron_arena/` (Code, `EINBAU.md`), Modelle `Modelle/LanternRooftops/` (14 MB, 622 Teile, 199.628 Dreiecke). `pruefen.py` sauber, Barons echter Kampf in der Vorschau darin gezeigt. **Nicht** in Studio, nicht am Handy.
 - **Laptop-Sitzung:** acht Dateien hochladen (Liste: `baron_arena/EINBAU.md`, Punkt 2), Nummern in `baron_arena/nummern.json`. Beim Einbau später: Leucht-Bilder setzen (gehen beim Import verloren). Offen: Welt, Eingangs-Szene, Schirm als Belohnung.

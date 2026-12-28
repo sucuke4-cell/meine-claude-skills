@@ -4,7 +4,7 @@ Source: comments in the player of the free SNAPLINE packs (read 2026-12-24). Its
 Facts retold, no code copied. **We have not measured any of this ourselves.** "Assumed" = the author did not measure it either. When a line decides something, test it in Studio first.
 
 ## Particles
-- `Size` = HALF the side: Size 5 draws 10 x 10 studs. Taking it as the full side covers 4x the area and drowns the effect in white.
+- `Size` = HALF the side: Size 5 draws 10 x 10 studs. (2026-12-28: a second, independent source says the same. `play.mjs` shows it this way only with `real=1`.) Taking it as the full side covers 4x the area and drowns the effect in white.
 - `RotSpeed`: drawn angle = Rotation + RotSpeed x (Lifetime - age). The picture is born already turned and turns the other way. To get "start at r, turn by w": RotSpeed = -w, Rotation = r + w x Lifetime.
 - `VelocityParallel` lays the top of the picture at 90 degrees to the flight. For a picture that points up: Rotation -90 (the sign is assumed), RotSpeed 0.
 - `FacingCameraWorldUp` stands parallel to the screen, not towards the eye; big bubbles beside the middle look shifted. Fix: a one-segment Beam as a panel, turned to the camera every frame.
