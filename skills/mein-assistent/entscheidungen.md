@@ -873,3 +873,5 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 - "A": Baron Blackrain privat hochladen (elf Dateien, kostenlos), nicht einbauen, nicht veröffentlichen. Erledigt. Neun Boss-Modelle mit neuen Skeletten sind im Spiel (Version 118, gespeichert, nicht veröffentlicht).
 - Neuer Auftrag: mit den neuesten Skills nochmal alle Bosse durchgehen (Bewegungen, Grafik, Attacken, Qualität, Flüssigkeit) und dazu im Internet nach Videos suchen. Eigene Entscheidungen: nur ansehen und messen, nichts herunterladen; Schaden bleibt gleich; erst Film Vorher/Neu, dann auf das Ja warten.
 - Eigene Entscheidung: Windows-Schutz (Smart App Control) nicht abschalten, wenn er das Prüf-Programm sperrt. Dann laufen die Prüfungen in Studio.
+- "ja passt": dritte Runde bei allen neun Bossen eingebaut, in Studio getestet, gespeichert (Version 119, nicht veröffentlicht). Acht Dateien der Dach-Arena "Lantern Rooftops" privat und kostenlos hochgeladen, nicht eingebaut.
+- Eigene Entscheidung: Große Dinge, die im Boss-Kampf vor der Kamera stehen, werden fast durchsichtig. Gefahr, Ziele und was der Boss hält bleiben immer sichtbar.
