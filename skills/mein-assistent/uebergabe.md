@@ -1,7 +1,8 @@
 # AKTUELL (2026-12-28, Cloud-Sitzung, spät): Aura Version 4, jede Verwandlung ist jetzt eine Cutscene
 - Wunsch: „eine cutszene und richtig krass“, Bewegungen „viel ernster … wie so ein supervillain“, Feuer, Blitze, Ausbruch, Aufflammen größer, alle Stufen.
 - Neu: `Scene.luau` (Kamera, schwarze Balken, Licht, SKIP-Knopf), neue Bewegungen (`tools/poses.py`, `VILLAIN`), Blitze vom Himmel, Feuersäule, Aufflammen beim Sammeln, neue Töne dazu. Die Szene sieht nur der Spieler selbst. Taste, Sprung, Knopf, Treffer oder Tod beenden sie sofort.
-- **Achtung Laptop-Sitzung:** im Kampf steht man sonst mehrere Sekunden still. Dafür gibt es `Judge.skip` und `settings.scene` (README). `AuraKit.ogg` ist neu (71 s): nur diese Fassung hochladen, die alte passt nicht mehr. Es fehlen weiter fünf Bilder und die Ton-Datei, **noch kein Ja**.
+- **Achtung Laptop-Sitzung:** im Kampf steht man sonst mehrere Sekunden still. Dafür gibt es `Judge.skip` und `settings.scene` (README). `AuraKit.ogg` ist neu (71 s): nur diese Fassung hochladen, die alte passt nicht mehr.
+- **OFFEN für die Laptop-Sitzung, Ja ist da („Ja, privat hochladen“, 28.12.2026):** fünf Bilder und `AuraKit.ogg` (Vault `Assets/AuraKit/`) privat und kostenlos hochladen, Nummern eintragen, Testwelt in Studio ansehen. Liste und genauer Umfang: `roblox/aura-kit/UPLOAD.md`.
 - Geprüft: 80 Regeln und vier Abläufe in der Nachahmung. Nicht: Studio, Handy, zwei Spieler. Kein Ja für den Einbau in ein Spiel.
 
 # (2026-12-28, davor, Cloud-Sitzung, nachts): Aura Stufe 3, die Galaxie steckt jetzt im Feuer

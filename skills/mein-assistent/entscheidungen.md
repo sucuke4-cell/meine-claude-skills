@@ -5,7 +5,7 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
-**2026-12-28 – Aura-Verwandlung als Cutscene, Bewegungen wie ein Superschurke** · „eine cutszene und richtig krass … die transformationsbewegungen ändern … viel ernster … wie so ein supervillain, Feuer, Blitze, Ausbruch, Aufflammen“ · Nutzer · Regel: Verwandlungen ernst, langsam, kalter Blick, keine niedlichen Gesichter; Effekte groß · (offen: neuer Film geschickt, OK steht aus)
+**2026-12-28 – Aura-Verwandlung als Cutscene, Bewegungen wie ein Superschurke** · „eine cutszene und richtig krass … die transformationsbewegungen ändern … viel ernster … wie so ein supervillain, Feuer, Blitze, Ausbruch, Aufflammen“ · Nutzer · Regel: Verwandlungen ernst, langsam, kalter Blick, keine niedlichen Gesichter; Effekte groß · Danach: „Ja, privat hochladen“ (fünf Bilder und `AuraKit.ogg`, privat, kostenlos). Kein Ja für: Einbau in ein Spiel, Veröffentlichen, Robux · (offen: Upload durch die Laptop-Sitzung)
 
 **2026-12-28 – Galaxie gehört in die Aura hinein, nicht als Scheibe über den Spieler** · „nicht über dem spieler … sondern das es sich so zusammen vermischen tut mit der aura weil es sieht komisch aus“ · Nutzer · Regel: ein Thema (Galaxie, Eis, Blätter) kommt in das Material vom Effekt, nie als eigenes Bild daneben · (offen: neuer Film geschickt, OK steht aus)
 
