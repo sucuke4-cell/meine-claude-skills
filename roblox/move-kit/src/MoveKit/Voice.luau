@@ -108,7 +108,7 @@ local rules: { [string]: any } = {
 		if m == "flick" then
 			return { { "show", "shadow_start", 0.7 }, { "0", "giant_rise", 0.6, 9 }, { "hit", "snap", 1.6, 4 }, { "hit", "wind_hit", 1.2, 9 }, { "hit", "stone_hit", 0.8, 9 } }
 		elseif m == "snatch" then
-			return { { "0", "shadow_start", 0.8 }, { "0", "cast_big", 1, 5 }, { "caught", "grab", 1.2, 2 }, { "hit", "$break", 0.6 }, { "gone", "shadow_break", 0.8 } }
+			return { { "0", "shadow_start", 0.8 }, { "0", "cast_big", 1, 5 }, { "caught", "grab", 1.2, 2 }, { "caught", "shadow_loop", 1.2, 5, "drop" }, { "caught", "rumble_loop", 0.9, 5, "drop" }, { "drop", "$hit", 1, 6 }, { "drop", "giant_step", 1, 7 }, { "hit", "$break", 0.6 }, { "gone", "shadow_break", 0.8 } }
 		end
 		return { { "hit", "fall", 1.1, 8, false, 0.78 }, { "0", "cast_big", 0.8, 5 }, { "hit", "$hit", 1.1, 8 }, { "hit", "giant_step", 1.2, 7 }, { "hit", "wind_hit", 0.7, 8 }, { "gone", "$break", 0.7, 8 } }
 	end,

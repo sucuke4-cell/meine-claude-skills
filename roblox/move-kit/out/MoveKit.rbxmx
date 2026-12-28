@@ -3400,7 +3400,7 @@ local rules: { [string]: any } = {
 		if m == "flick" then
 			return { { "show", "shadow_start", 0.7 }, { "0", "giant_rise", 0.6, 9 }, { "hit", "snap", 1.6, 4 }, { "hit", "wind_hit", 1.2, 9 }, { "hit", "stone_hit", 0.8, 9 } }
 		elseif m == "snatch" then
-			return { { "0", "shadow_start", 0.8 }, { "0", "cast_big", 1, 5 }, { "caught", "grab", 1.2, 2 }, { "hit", "$break", 0.6 }, { "gone", "shadow_break", 0.8 } }
+			return { { "0", "shadow_start", 0.8 }, { "0", "cast_big", 1, 5 }, { "caught", "grab", 1.2, 2 }, { "caught", "shadow_loop", 1.2, 5, "drop" }, { "caught", "rumble_loop", 0.9, 5, "drop" }, { "drop", "$hit", 1, 6 }, { "drop", "giant_step", 1, 7 }, { "hit", "$break", 0.6 }, { "gone", "shadow_break", 0.8 } }
 		end
 		return { { "hit", "fall", 1.1, 8, false, 0.78 }, { "0", "cast_big", 0.8, 5 }, { "hit", "$hit", 1.1, 8 }, { "hit", "giant_step", 1.2, 7 }, { "hit", "wind_hit", 0.7, 8 }, { "gone", "$break", 0.7, 8 } }
 	end,
@@ -4335,7 +4335,7 @@ return {
 		say = "A giant hand from the sky. mode slam (a fist falls), palm (flat, squashes), flick (a finger snaps somebody away), swat (sweeps from the side), clap (two hands), snatch (comes down, closes round one person, carries him up and throws him down).",
 		set = { mode = "slam", size = 9, wait = 0.55, stay = 0.8, damage = 34, push = 52, lift = 40, claws = false, hold = 1.7 },
 		stuff = "stone",
-		marks = { "show", "hit", "gone", "caught" },
+		marks = { "show", "hit", "gone", "caught", "drop" },
 		plan = function(c)
 			c.hit = c.wait + (if c.mode == "flick" then 0.34 else 0.2)
 			c.stop = c.hit + c.stay + 1.6
@@ -4355,6 +4355,7 @@ return {
 				z.r, z.t1, z.hold, z.till, z.mark, z.after, z.throw, z.throwup, z.damage = c.size * 0.6, c.hit + 0.12, c.hold, true, "caught", c.damage, 30, -46, c.damage * 0.3
 				c.stop = c.hit + c.stay + 1.6
 				c.marks.gone = c.hit + c.stay
+				c.marks.drop = c.hit + c.hold + 0.12
 			end
 			c.palm = function(t: number): Vector3 -- where the middle of the closed hand is
 				local up = Num.soft(Num.part(t, c.hit + 0.18, c.hit + 0.75)) * (1 - 0.35 * Num.into(Num.part(t, c.hit + c.hold - 0.18, c.hit + c.hold), 2))

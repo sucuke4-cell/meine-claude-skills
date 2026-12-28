@@ -66,7 +66,7 @@ Good moves in short: one clear picture nobody has seen a hundred times; the body
 bash tools/check.sh <folder with luau, luau-lsp, luau-compile, globalTypes.d.luau>
 ```
 
-About 35 seconds, all in parallel. It also writes the two Studio files again. New shape: a function in `tools/shapes.py`, then run it. New picture: `tools/pictures.py`. Look at a move without Roblox: `tools/film.py` (records) + `tools/film/render.mjs` (pictures and films). A whole film with moving cameras and sound: `tools/cut.py` (first `--still`, then the long run; example `tools/film/trailer.json`). After a new piece: `python3 tools/docs.py`.
+About 35 seconds, all in parallel. It also writes the two Studio files again. New shape: a function in `tools/shapes.py`, then run it. New picture: `tools/pictures.py`. The four pages of pictures: `tools/gallery.py`. Look at a move without Roblox: `tools/film.py` (records) + `tools/film/render.mjs` (pictures and films). A whole film with moving cameras and sound: `tools/cut.py` (first `--still`, then the long run; example `tools/film/trailer.json`). After a new piece: `python3 tools/docs.py`.
 
 ## What it can do, by wish
 
