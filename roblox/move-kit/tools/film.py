@@ -64,7 +64,9 @@ if OPT.people ~= "none" then
 	end
 end
 if OPT.wall then W.box(v3(0, 8, -26), v3(60, 16, 3), C(120, 104, 96), M.Enum.Material.Brick) end
+if not OPT.wall then W.kerb = true for _, q in { { 0, -57, 150, 26 }, { 0, 74, 150, 26 }, { -62, 8, 26, 106 }, { 62, 8, 26, 106 } } do W.box(v3(q[1], 0.25, q[2]), v3(q[3], 0.5, q[4]), C(170, 166, 172), M.Enum.Material.Slate) end end
 local J, St = kit.Judge, kit.Stage
+St.veil = OPT.veil; M.game:GetService("Players").LocalPlayer = me
 if OPT.people ~= "r6" then local Doll = req(node("MoveKit/Doll")) for i, P in W.all do Doll.dress(P.Character, ({ "keeper", "red", "green", "ochre" })[i]) for _, f in P.face do f[1]:Destroy() end end end
 local fact = {}
 J.tell = function(what, ...)
@@ -90,7 +92,7 @@ local function solid(o, out) local s, c, f = o.Size, o.Color, o.CFrame if (o.Tra
 	if s.X <= 0 or s.Y <= 0 or s.Z <= 0 then say("WARN size below zero " .. o.Name) end
 	local k = if o.Name:sub(1, 1) == "@" then o.Name elseif o.ClassName == "WedgePart" then "WedgePart" else (rawget(o, "Shape") and o.Shape.Name or "Block")
 	table.insert(out, "[" .. id(o) .. ',"' .. k .. '",' .. mat(f) .. "," .. n(s.X) .. "," .. n(s.Y) .. "," .. n(s.Z) .. "," .. n(c.R) .. "," .. n(c.G) .. "," .. n(c.B) .. "," .. n(o.Transparency or 0) .. ',"' .. o.Material.Name .. '","' .. (rawget(o, "MaterialVariant") or "") .. '"]') return true end
-local KEYS = { "Texture", "Color", "Size", "Transparency", "Lifetime", "Speed", "SpreadAngle", "Drag", "Acceleration", "Rotation", "RotSpeed", "ZOffset", "LightEmission", "Brightness", "Orientation", "Squash", "EmissionDirection", "Shape", "ShapeStyle", "ShapeInOut", "FlipbookLayout", "FlipbookMode" }
+local KEYS = { "LightInfluence", "Texture", "Color", "Size", "Transparency", "Lifetime", "Speed", "SpreadAngle", "Drag", "Acceleration", "Rotation", "RotSpeed", "ZOffset", "LightEmission", "Brightness", "Orientation", "Squash", "EmissionDirection", "Shape", "ShapeStyle", "ShapeInOut", "FlipbookLayout", "FlipbookMode" }
 if MOVE == "stage" then -- the place itself, once
 	local fn = loadstring(SQUARE, "square") setfenv(fn, env)
 	local f = fn().build(M.workspace)
@@ -163,9 +165,10 @@ def one(luau, out, head, move, opt):
     if F: open(os.path.join(out, move + ".json"), "w").write('{"fps":30,"frames":[' + ",\n".join(F) + '],"sounds":' + json.dumps(N) + ',"emits":' + json.dumps(E) + ',"props":[' + ",".join(P) + "]}")
     return f"{move}: {len(F)} frames, {info}" + ("\n  PROBLEM " + r.stderr[-900:] if r.returncode else "") + "".join("\n  " + w for w in warn[:8])
 def main():
-    a = sys.argv[1:]; opt = {"far": 26.0, "long": 0, "people": None, "wall": False}
+    a = sys.argv[1:]; opt = {"veil": False, "far": 26.0, "long": 0, "people": None, "wall": False}
     for k in ("people", "far", "long"):
         if "--" + k in a: i = a.index("--" + k); v = a[i + 1]; opt[k] = v if k == "people" else float(v); del a[i:i + 2]
+    if "--veil" in a: a.remove("--veil"); opt["veil"] = True  # as the player sees it: big things in front of him turn clear
     if "--wall" in a: a.remove("--wall"); opt["wall"] = True
     luau, out, moves = a[0], a[1], a[2:]; head = bundle()
     if moves == ["shapes"]: # every shape file, built the way Roblox builds it

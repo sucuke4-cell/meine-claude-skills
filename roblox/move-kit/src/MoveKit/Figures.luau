@@ -161,10 +161,20 @@ function Figures.guard(e: any, at: CFrame, k: number, q: any, row: any, o: any?)
 		box(kn * W(0, -0.55 * k, 0), 0.85, 1.2, 0.95, col)
 		box(kn * W(0, -1.15 * k, -0.18 * k), 0.95, 0.42, 1.35, col:Lerp(dark, 0.3))
 	end
-	if row.glow > 0.3 then -- the seams burn
-		e:part("Block", chest * W(0, 0.95 * k, -0.62 * k) * A(0, 0, 0.6), V3(0.12, 1.1, 0.1) * k, row.light, Enum.Material.Neon, 0)
-		e:part("Block", chest * W(0.3 * k, 1.05 * k, -0.64 * k) * A(0, 0, -0.9), V3(0.09, 0.8, 0.1) * k, row.light, Enum.Material.Neon, 0)
-		e:part("Block", hip * W(0, 0.38 * k, 0), V3(1.25, 0.14, 0.9) * k, row.light, Enum.Material.Neon, 0)
+	if row.glow > 0.3 then -- fire inside: it shows between the ribs, in the waist and through cracks that jump from corner to corner
+		e:part("Ball", chest * W(0, 0.02 * k, 0), V3(1.36, 0.62, 0.92) * k, row.light, Enum.Material.Neon, 0)
+		for side = -1, 1, 2 do
+			local z = 0.69 * side * k
+			local way = { { -0.55, 1.62 }, { -0.2, 1.3 }, { -0.34, 1.02 }, { 0.1, 0.8 }, { 0.02, 0.5 } }
+			for i = 1, 4 do
+				local p, q2 = chest * V3(way[i][1] * side * k, way[i][2] * k, z), chest * V3(way[i + 1][1] * side * k, way[i + 1][2] * k, z)
+				e:part("Block", Num.face((p + q2) / 2, q2 - p), V3(0.13 - 0.02 * i, 0.06, (q2 - p).Magnitude / k * 1.1) * k, row.light, Enum.Material.Neon, 0)
+				if i == 2 or i == 3 then
+					local tip = p + chest.RightVector * (0.46 * k * (if i == 2 then -side else side)) + chest.UpVector * 0.12 * k
+					e:part("Block", Num.face((p + tip) / 2, tip - p), V3(0.07, 0.05, (tip - p).Magnitude / k) * k, row.light, Enum.Material.Neon, 0)
+				end
+			end
+		end
 	end
 	return hand * A(R(-90), 0, 0) -- grip: a blade points along -Z of it
 end

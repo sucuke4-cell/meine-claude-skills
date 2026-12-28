@@ -299,23 +299,43 @@ return {
 			local a, b = c.a + V3(0, 3, 0), c.b + V3(0, 3, 0)
 			local far = (b - a).Magnitude
 			local look = if far > 0.5 then Num.flat(b - a) else Vector3.zAxis
-			for i = 1, c.ghosts do
+			if not c.body and s.caster then -- the caster as he left: his real clothes and hair, only the big parts
+				c.body, c.ghostsOf = {}, {}
+				local root = s.caster:FindFirstChild("HumanoidRootPart")
+				for _, d in s.caster:GetDescendants() do
+					if root and d:IsA("BasePart") and d ~= root and d.Transparency < 0.95 and d.Size.Magnitude > 0.95 * root.Size.X / 2 then
+						table.insert(c.body, { part = d, rel = root.CFrame:ToObjectSpace(d.CFrame) })
+					end
+				end
+				for i = 1, c.ghosts do
+					local set = {}
+					for _, q in c.body do
+						local g = q.part:Clone()
+						for _, x in g:GetChildren() do
+							if not x:IsA("DataModelMesh") then
+								x:Destroy()
+							end
+						end
+						g.Anchored, g.CanCollide, g.CanQuery, g.CanTouch, g.CastShadow = true, false, false, false, false
+						g.Color, g.Material, g.MaterialVariant, g.Transparency = col, Enum.Material.Neon, "", 1
+						g.Parent = s.folder
+						table.insert(set, g)
+					end
+					c.ghostsOf[i] = set
+				end
+			end
+			for i, set in c.ghostsOf or {} do
 				local k = (i - 1) / c.ghosts
 				local born = c.time * k
-				local see = 0.35 + 0.65 * Num.part(t, born + 0.05, born + 0.4)
-				if t >= born and see < 0.98 then
-					local cf = CFrame.lookAt(a:Lerp(b, k), a:Lerp(b, k) + look) * A(math.rad(-18), 0, 0)
-					local swing = 0.7 * (if i % 2 == 0 then 1 else -1)
-					local function limb(x: number, y: number, w: number, h: number, turn: number)
-						p.e:part("Block", cf * CFrame.new(x, y + h / 2, 0) * A(turn, 0, 0) * CFrame.new(0, -h / 2, 0), V3(w, h, w), col, Enum.Material.ForceField, see * 0.7)
-						p.e:part("Block", cf * CFrame.new(x, y + h / 2, 0) * A(turn, 0, 0) * CFrame.new(0, -h / 2, 0), V3(w, h, w) * 0.9, c.stuff.dark, Enum.Material.SmoothPlastic, see)
+				local see = if t < born then 1 else 0.45 + 0.55 * Num.part(t, born + 0.04, born + 0.42)
+				if see < 1 then
+					local at = a:Lerp(b, k)
+					local cf = CFrame.lookAt(at, at + look) * A(math.rad(-20), 0, 0)
+					for j, g in set do
+						g.CFrame = cf * c.body[j].rel
+						g.Transparency = see
+						g.Color = col:Lerp(c.stuff.dark, 0.55 * Num.part(t, born, born + 0.4))
 					end
-					limb(0, 0, 1.9, 2, 0)
-					limb(0, 1.6, 1.1, 1.1, 0)
-					limb(1.45, 0, 0.85, 2, swing)
-					limb(-1.45, 0, 0.85, 2, -swing)
-					limb(0.5, -2, 0.9, 2, -swing)
-					limb(-0.5, -2, 0.9, 2, swing)
 				end
 			end
 			local k = Num.part(t, 0, c.time)
@@ -345,6 +365,12 @@ return {
 			end
 		end,
 		finish = function(_, c)
+			for _, set in c.ghostsOf or {} do
+				for _, g in set do
+					g:Destroy()
+				end
+			end
+			c.ghostsOf = nil
 			for d in c.hidden or {} do
 				d.LocalTransparencyModifier = 0
 			end

@@ -198,14 +198,20 @@ return {
 					local wind = if hit then Num.soft(Num.part(t, hit - 0.5, hit - 0.14)) * (1 - Num.part(t, hit - 0.14, hit)) else 0
 					local goal = if hit then c.spots.strike[i] else g.p
 					local pts, n = {}, 11
+					local lastStand, lastFlat = root, root
 					for q = 0, n do
 						local k = q / n
 						local sway = V3(math.sin(t * 2.6 + i * 1.9 - k * 3.2), 0, math.cos(t * 2.2 + i * 2.3 - k * 3)) * L * 0.17 * k
 						local stand = root + V3(0, L * (k - 0.12 * k * k), 0) + sway - d * L * 0.16 * math.sin(k * 2.4) + d * L * 0.5 * wind * k * k
 						local pos = stand
-						if slap > 0 then -- lies along the floor with its tip on the goal
+						if slap > 0 then -- lies along the floor with its tip on the goal. Directions are blended piece by piece: blended places would fold the arm
 							local flat = root:Lerp(goal, k * 1.12) + V3(0, math.sin(k * math.pi) * L * 0.2 + 0.5, 0)
-							pos = stand:Lerp(flat, slap)
+							if q > 0 then
+								local s1, s2 = stand - lastStand, flat - lastFlat
+								local whip = math.clamp(slap * 1.35 - 0.35 * k, 0, 1) -- the root goes first, the tip cracks after it
+								pos = pts[q] + s1.Unit:Lerp(s2.Unit, whip).Unit * (s1.Magnitude + (s2.Magnitude - s1.Magnitude) * whip)
+							end
+							lastStand, lastFlat = stand, flat
 						end
 						if prey then -- winds round the prey
 							local w = k * 7 + i * 6.283 / c.count + t * 1.5
@@ -586,11 +592,16 @@ return {
 					if x[2].Parent then
 						local rel = root.CFrame:ToObjectSpace(x[2].CFrame)
 						x[1].CFrame = at * (rel - rel.Position + rel.Position * K)
-						x[1].Transparency = c.clear + (1 - c.clear) * fade
+						x[1].Transparency = math.max(c.clear + (1 - c.clear) * fade, p.e.veil(x[1].CFrame, x[1].Size))
 					end
 				end
 				local g = Ground.under(m.a)
-				p.e:flat("puddle", Ground.frame(g, Num.dir(i * 2.1), 0.1), 6.5 * K * math.min(1, rise * 2) * (1 - Num.part(t, 0.5, 0.9)), row.dark, 0.1, { glow = 0, z = 0.2 })
+				local wide = 6.5 * K * math.min(1, rise * 2) * (1 - Num.part(t, 0.5, 0.9))
+				if row.glow > 0.4 then -- light has no puddle, it shines out of the floor
+					p.e:flat("glow_soft", Ground.frame(g, Num.dir(i * 2.1), 0.1), wide * 1.2, row.color, 0.35, { glow = 1, z = 0.2 })
+				else
+					p.e:flat("puddle", Ground.frame(g, Num.dir(i * 2.1), 0.1), wide, row.dark, 0.1, { glow = 0, z = 0.2 })
+				end
 				p:mist("m" .. i, if rise < 1 or fade > 0 and fade < 1 then 34 else 0, CFrame.new(pos), V3(2.2, 5, 1.4) * K, 2.4 * K, row.dust, 5, 0.25)
 				if k > 0 and t < c.hit + 0.15 and c.mode ~= "giant" then
 					local pts = {}
@@ -696,7 +707,7 @@ return {
 	},
 	eye = {
 		say = "A great eye opens in the sky, looks about, finds the target and stares: everything it looks at is burnt (stare) or only marked.",
-		set = { size = 8, high = 20, time = 2.6, stare = true, damage = 8, every = 0.2 },
+		set = { size = 10, high = 20, time = 2.6, stare = true, damage = 8, every = 0.2 },
 		stuff = "crystal",
 		marks = { "open", "look", "shut" },
 		plan = function(c, s)
@@ -735,22 +746,36 @@ return {
 					p.e:part("Ball", f * CFrame.new(0, 0, -S * 0.035), V3(S * (0.1 + 0.05 * math.sin(t * 9)), S * 0.36, S * 0.1), Color3.new(0.02, 0.01, 0.03), Enum.Material.SmoothPlastic, 0)
 					p.e:part("Ball", f * CFrame.new(-S * 0.11, S * 0.12, -S * 0.06), V3(1, 1, 0.5) * S * 0.09, WHITE, Enum.Material.Neon, 0)
 				end
-				for q = -1, 1, 2 do -- lids of the same stuff
-					for i = 1, 7 do
-						local a = (i - 4) * 0.36
-						local cf = socket * A(q * (0.1 + 0.95 * gap), a, 0) * CFrame.new(0, 0, -S * 0.5)
-						p.e:shape("slab", cf * A(math.pi / 2, 0, 0), V3(S * 0.2, S * 0.3, S * 0.3), row.dark:Lerp(row.color, 0.12 * (i % 3)), Enum.Material.Slate, 0)
-						p.e:shape("claw", socket * A(q * (0.02 + 0.8 * gap), a, 0) * CFrame.new(0, 0, -S * 0.55) * A(q * 0.9, 0, 0), S * 0.2, row.dark, Enum.Material.SmoothPlastic, 0)
+				local flesh = row.dark:Lerp(Color3.fromRGB(74, 66, 86), 0.55)
+				for q = -1, 1, 2 do -- two lids, the upper one opens further and follows the look a little
+					local tilt = q * (if q > 0 then 0.62 else 0.42) * gap + (if q > 0 then 0.04 * math.sin(t * 3) * gap else 0)
+					local cf = socket * A(tilt, 0, if q > 0 then 0 else math.pi)
+					p.e:shape("lid", cf, S * 0.5, flesh, Enum.Material.Slate, 0)
+					for i = 1, 9 do -- lashes of horn
+						local a = (i - 5) * 0.27
+						p.e:shape("claw", cf * A(0, a, 0) * CFrame.new(0, -0.02 * S, -S * 0.57) * A(0.5 + 0.1 * math.sin(i * 2.3), 0, 0), S * (0.13 + 0.05 * math.sin(i * 1.7)), row.dark:Lerp(row.color, 0.35), Enum.Material.SmoothPlastic, 0)
 					end
+				end
+				for i = 1, 7 do -- veins run to the iris
+					local a = i / 7 * 6.283 + Num.hash(i, c.seed)
+					local pts = {}
+					for z = 0, 3 do
+						local w = 0.62 + 0.2 * z
+						local b2 = a + 0.16 * math.sin(z * 2.4 + i)
+						pts[z + 1] = (ball * CFrame.new(math.cos(b2) * math.sin(w) * S * 0.497, math.sin(b2) * math.sin(w) * S * 0.497, -math.cos(w) * S * 0.497)).Position
+					end
+					p.e:band("spark_streak", pts, function(k: number)
+						return S * (0.012 + 0.03 * k)
+					end, Color3.fromRGB(150, 30, 60), 0.2, { glow = 0, z = 0.1 })
 				end
 				for i = 1, 12 do -- torn stone hangs round it
 					local a = i / 12 * 6.283 + t * 0.4
 					local z = socket * CFrame.new(math.cos(a) * S * (0.85 + 0.2 * Num.hash(i, 3)), math.sin(a) * S * 0.72, S * 0.12)
 					p.e:shape(ROCKS[1 + i % 3], z * A(t + i, i, t * 0.7), S * (0.1 + 0.16 * Num.hash(i, c.seed)) * open, row.dark:Lerp(row.color, 0.25), Enum.Material.Slate, 0)
 				end
-				p.e:flat("rays_burst", socket * CFrame.new(0, 0, S * 0.4) * A(math.pi / 2, 0, 0) * A(0, t * 0.5, 0), S * 3.4 * open, c.color, 0.55, { glow = 1 })
-				p.e:flat("glow_soft", socket * CFrame.new(0, 0, S * 0.45) * A(math.pi / 2, 0, 0), S * 3 * open, c.color, 0.5, { glow = 1 })
-				p.e:lamp(c.pos + s.dir * -S, c.color, 5 * open, 40)
+				p.e:flat("rays_burst", socket * CFrame.new(0, 0, S * 0.4) * A(math.pi / 2, 0, 0) * A(0, t * 0.5, 0), S * 3.4 * open, c.color, 0.8, { glow = 1 })
+				p.e:flat("glow_soft", socket * CFrame.new(0, 0, S * 0.45) * A(math.pi / 2, 0, 0), S * 3 * open, c.color, 0.78, { glow = 1 })
+				p.e:lamp(c.pos + s.dir * -S, c.color:Lerp(WHITE, 0.4), 2.6 * open, 34)
 			end
 			if t > c.look and t < c.time + 0.1 then
 				local tip = Ground.under(goal)
@@ -760,13 +785,13 @@ return {
 				local pts = { from, from:Lerp(tip.p, 0.33), from:Lerp(tip.p, 0.66), tip.p }
 				if c.stare then
 					p.e:band("glow_soft", pts, function(u: number)
-						return S * (0.3 + 0.45 * u) * n * beat
+						return S * (0.05 + 0.6 * u) * n * beat
 					end, c.color, 0.5, { glow = 1, bright = 1.2 })
 					p.e:band("band_fire", pts, function(u: number)
-						return S * (0.16 + 0.24 * u) * n * beat
+						return S * (0.05 + 0.32 * u) * n * beat
 					end, c.color:Lerp(WHITE, 0.2), 0.1, { glow = 0.8, bright = 1.9 })
 					p.e:band("spark_streak", pts, function(u: number)
-						return S * (0.1 + 0.12 * u) * n
+						return S * (0.03 + 0.17 * u) * n
 					end, WHITE, 0, { glow = 1, bright = 2.4 })
 					p:mist("burn", 26, CFrame.new(tip.p + V3(0, 0.6, 0)), V3(3, 0.3, 3), 4, c.color:Lerp(WHITE, 0.4), 9, 0.3)
 					p:floorlight(tip, 8, c.color, n)

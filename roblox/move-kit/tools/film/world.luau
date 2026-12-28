@@ -153,8 +153,9 @@ function W.step(dt, camera)
 		if P.vel and not P.root.Anchored then
 			P.vel -= v3(0, 90 * dt, 0)
 			local p = P.root.CFrame + P.vel * dt
-			if p.p.Y <= 3 and P.vel.Y < 0 then
-				p = CF.new(0, 3 - p.p.Y, 0) * p
+			local low = if W.kerb and (math.abs(p.p.X) > 48.5 or p.p.Z < -43.5 or p.p.Z > 60.5) then 3.5 else 3 -- the pavement round the square is half a stud higher
+			if p.p.Y < low - 0.3 or p.p.Y <= low and P.vel.Y < 0 then
+				p = CF.new(0, low - p.p.Y, 0) * p
 				P.vel = v3(P.vel.X * .8, 0, P.vel.Z * .8)
 				if P.vel.Magnitude < 2 then P.vel = nil end
 			end

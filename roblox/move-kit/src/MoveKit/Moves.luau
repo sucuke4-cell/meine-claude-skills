@@ -337,7 +337,7 @@ return {
 			{ piece = "act", pose = "raise", hold = 0.5 },
 			{ piece = "tether", kind = "vine", roots = 4, pull = false, at = 0.35, hold = 1.7 },
 			{ piece = "erupt", at = 0.9, form = "field", stuff = "flower", size = 5.5, damage = 0, push = 0, lift = 0, stay = 1.8, place = "aim" },
-			{ piece = "blow", at = 2.35, place = "aim", stuff = "flower", size = 15, damage = 16 },
+			{ piece = "blow", at = 2.35, place = "aim", stuff = "flower", size = 15, damage = 16, pure = true },
 			{ piece = "scatter", at = 2.35, place = "aim", what = "petal", count = 40 },
 		},
 	},

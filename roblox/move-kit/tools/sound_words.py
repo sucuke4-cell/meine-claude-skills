@@ -76,9 +76,9 @@ def paws(t, n=5, g=-17, step=.11): return [H('1837', .5, .3, t, g, LP(1500), rep
 SCALE = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21]
 def box(t, i=0, g=-15, base=0, p=0., f='1867'): s = SCALE[i % 10] + base; return [H(f, .04 if f == '1867' else .08, 1.6, t, g, S(2 ** (s / 12)), LP(4600), pan=p, room=.3, hall=.12, fade=[.006, .8])]
 def kal(t, i=0, g=-13, base=0, p=0.): return box(t, i, g, base - 5, p, '2285')
-def pearl(t, g=-15, k=.8, p=0.): return [H('2240', .03, .9, t, g, S(k), LP(4600), pan=p, room=.35, fade=[.003, .4])]
-def glint(t, g=-20, k=.6, p=0.): return [H('1333', 0, .6, t, g, S(k), LP(5200), {'op': 'echo', 's': .11, 'n': 3, 'fb': .45}, pan=p, hall=.25, fade=[.004, .3])]
-def shimmer(t0, d=1., g=-22, k=.45): return [L('2088', .2, d * k + .3, t0, g, S(k), LP(5600), fade=[d * .3, d * .4], hall=.3)]
+def pearl(t, g=-15, k=.8, p=0.): return [H('2240', .03, .9, t, g, S(k), HP(200), LP(4600), pan=p, room=.35, fade=[.003, .4])]
+def glint(t, g=-20, k=.6, p=0.): return [H('1333', 0, .6, t, g, S(k), HP(220), LP(5200), {'op': 'echo', 's': .11, 'n': 3, 'fb': .45}, pan=p, hall=.25, fade=[.004, .3])]
+def shimmer(t0, d=1., g=-22, k=.45): return [L('2088', .2, d * k + .3, t0, g, S(k), HP(220), LP(5600), fade=[d * .3, d * .4], hall=.3)]
 def sing(t0, d, g=-18, a=.5, b=1.): return [L('1109', 13, d * max(a, b) + .3, t0, g, S([[0, a], [d, b]]), LP(1900), ENV((0, -30), (d * .7, 0), (d, -22)), hall=.2, fade=[.06, .1])]
 def snap(t, g=-9, k=.8, p=0.): return [H('1787', .3, .7, t, g, S(k), LP(3200), pan=p, room=.15, fade=[.004, .3]), H('1788', .14, .4, t, g - 2, S(k * 1.1), LP(3600), pan=p, fade=[.002, .2])]  # an umbrella opens
 def ribbon(t, g=-10, k=.8, p=0.): return [H('2950', .15, .35, t, g - 2, S(k * .7), LP(3800), pan=p, room=.25), H('0573', 9.3, .6, t - .03, g, S(k * 1.3), LP(3600), pan=p, fade=[.02, .25])]

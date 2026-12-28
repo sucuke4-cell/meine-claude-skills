@@ -20,9 +20,9 @@ local function puddle(p: any, g: any, r: number, row: any, see: number, turn: nu
 	local cf = Ground.frame(g, Vector3.zAxis, 0.1) * A(0, turn, 0)
 	local hot = row.glow > 0.5
 	p.e:flat("puddle", cf * CFrame.new(0, -0.03, 0), r * 2.16, row.dark, see * 0.9 + 0.1, { glow = 0, z = 0.1 })
-	p.e:flat("puddle", cf, r * 2, body, see * 0.85 + 0.15 * (1 - row.tr), { glow = if hot then 0.5 else 0, bright = if hot then 1.5 else 1.05, z = 0.16 })
-	p.e:flat("foam_lace", cf * CFrame.new(0, 0.03, 0) * A(0, t * 0.12, 0), r * 1.7, foam, 1 - (1 - see) * 0.6, { glow = if hot then 1 else 0.3, bright = 1.3, z = 0.2 })
-	p.e:flat("foam_lace", cf * CFrame.new(0, 0.05, 0) * A(0, 2 - t * 0.16, 0), r * 1.35, foam, 1 - (1 - see) * 0.4, { glow = if hot then 1 else 0.3, z = 0.22 })
+	p.e:flat("puddle", cf, r * 2, if hot then body else body:Lerp(row.dark, 0.45), see * 0.85 + 0.15 * (1 - row.tr), { glow = if hot then 0.5 else 0, bright = if hot then 1.5 else 1.05, z = 0.16 })
+	p.e:flat("foam_lace", cf * CFrame.new(0, 0.03, 0) * A(0, t * 0.12, 0), r * 1.7, foam, 1 - (1 - see) * 0.42, { glow = if hot then 1 else 0.3, bright = 1.3, z = 0.2 })
+	p.e:flat("foam_lace", cf * CFrame.new(0, 0.05, 0) * A(0, 2 - t * 0.16, 0), r * 1.35, foam, 1 - (1 - see) * 0.25, { glow = if hot then 1 else 0.3, z = 0.22 })
 end
 return {
 	pool = {
@@ -113,9 +113,11 @@ return {
 				local H = c.tall * up * (1 - fall)
 				local z0 = Ground.under(mid).p - V3(0, 0.35, 0)
 				local whole = CFrame.lookAt(z0, z0 + s.dir) * A(math.rad(-14 * fall - 2 * math.sin(t * 4)), 0, 0)
-				p.e:shape("swell", whole, V3(c.wide * 1.06, H * (1 + 0.03 * math.sin(t * 6)), H * (1.05 + 0.9 * fall)), body:Lerp(row.light, 0.12), if row.glow > 0.5 then row.mat else Enum.Material.SmoothPlastic, row.tr * 0.25)
-				p.e:shape("swell", whole * CFrame.new(math.sin(t * 2) * 0.8, 0, H * 0.34), V3(c.wide * 0.98, H * 0.86, H * 1.15), row.dark:Lerp(body, 0.45), if row.glow > 0.5 then row.mat else Enum.Material.SmoothPlastic, 0)
+				p.e:shape("swell", whole, V3(c.wide * 1.06, H * (1 + 0.03 * math.sin(t * 6)), H * (1.05 + 0.9 * fall)), body:Lerp(row.light, 0.42), if row.glow > 0.5 then row.mat else Enum.Material.SmoothPlastic, 0)
+				p.e:shape("swell", whole * CFrame.new(math.sin(t * 2) * 0.8, 0, H * 0.34), V3(c.wide * 0.98, H * 0.86, H * 1.15), body:Lerp(row.light, 0.16), if row.glow > 0.5 then row.mat else Enum.Material.SmoothPlastic, 0)
 				p.e:shape("froth", whole * CFrame.new(0, H * 0.015, 0), V3(c.wide * 1.06, H * (1 + 0.03 * math.sin(t * 6)), H * (1.05 + 0.9 * fall)), foam, if row.glow > 0.5 then Enum.Material.Neon else Enum.Material.SmoothPlastic, 0)
+				p.e:lamp((whole * CFrame.new(0, H * 0.55, -H * 0.75)).Position, body:Lerp(foam, 0.55), 3 * up * (1 - fall), H * 2.4)
+				p.e:lamp((whole * CFrame.new(0, H * 0.8, H * 1.6)).Position, body:Lerp(foam, 0.45), 2.2 * up * (1 - fall), H * 2.2)
 				for i = 1, n do
 					local q = (i - (n + 1) / 2) / (n / 2)
 					local h = H * (1 - 0.62 * math.abs(q) ^ 2.2)
@@ -127,13 +129,13 @@ return {
 						return { Texture = "flip_smoke_4x4", Color = Pen.cs({ 0, foam }, { 1, foam:Lerp(body, 0.35) }), Size = Pen.ns({ 0, 1.1, 0.4 }, { 0.4, 2, 0.5 }, { 1, 2.6 }), Transparency = Pen.ns({ 0, 0.05 }, { 0.6, 0.25 }, { 1, 1 }), Lifetime = NumberRange.new(0.5, 0.95), Speed = NumberRange.new(6, 16), EmissionDirection = Enum.NormalId.Front, SpreadAngle = Vector2.new(25, 25), Acceleration = V3(0, -30, 0), Rotation = NumberRange.new(0, 360), LightEmission = if row.glow > 0.5 then 0.5 else 0.1 }
 					end)
 					p:stream("foot" .. i, 12 * (1 - fall) * up, CFrame.lookAt(g.p + V3(0, 0.8, 0) + s.dir * h * 0.35, g.p + s.dir * 99 + V3(0, 12, 0)), V3(w, 0.6, 1), function()
-						return { Texture = "flip_billow_4x4", Color = Pen.cs({ 0, foam }, { 1, foam:Lerp(body, 0.4) }), Size = Pen.ns({ 0, 0.9 }, { 0.4, 1.9 }, { 1, 2.4 }), Transparency = Pen.ns({ 0, 0 }, { 0.6, 0.15 }, { 1, 1 }), Lifetime = NumberRange.new(0.4, 0.7), Speed = NumberRange.new(10, 24), EmissionDirection = Enum.NormalId.Front, SpreadAngle = Vector2.new(20, 14), Drag = 1.5, Acceleration = V3(0, -34, 0), Rotation = NumberRange.new(-30, 30) }
+						return { Texture = "flip_smoke_4x4", Color = Pen.cs({ 0, foam }, { 1, foam:Lerp(body, 0.4) }), Size = Pen.ns({ 0, 1.2 }, { 0.4, 2.6 }, { 1, 3.4 }), Transparency = Pen.ns({ 0, 0.05 }, { 0.6, 0.25 }, { 1, 1 }), Lifetime = NumberRange.new(0.4, 0.7), Speed = NumberRange.new(10, 24), EmissionDirection = Enum.NormalId.Front, SpreadAngle = Vector2.new(20, 14), Drag = 1.5, Acceleration = V3(0, -34, 0), Rotation = NumberRange.new(-30, 30) }
 					end)
 				end
 				for _, q in { -1, 1 } do -- both ends break into spray
 					local z = mid + side * q * c.wide * 0.47
 					p:stream("end" .. q, 34 * up * (1 - fall), CFrame.lookAt(Ground.under(z).p + V3(0, H * 0.22, 0) - s.dir * H * 0.15, z + side * q * 60 + s.dir * 30 + V3(0, 26, 0)), V3(H * 0.9, H * 0.35, 2), function()
-						return { Texture = "flip_billow_4x4", Color = Pen.cs({ 0, foam }, { 1, foam:Lerp(body, 0.45) }), Size = Pen.ns({ 0, 1.2, 0.4 }, { 0.5, 2.6, 0.6 }, { 1, 3.2 }), Transparency = Pen.ns({ 0, 0.05 }, { 0.55, 0.25 }, { 1, 1 }), Lifetime = NumberRange.new(0.45, 0.8), Speed = NumberRange.new(4, 13), EmissionDirection = Enum.NormalId.Front, SpreadAngle = Vector2.new(40, 30), Acceleration = V3(0, -26, 0), Rotation = NumberRange.new(0, 360) }
+						return { Texture = "flip_smoke_4x4", Color = Pen.cs({ 0, foam }, { 1, foam:Lerp(body, 0.45) }), Size = Pen.ns({ 0, 1.2, 0.4 }, { 0.5, 2.6, 0.6 }, { 1, 3.2 }), Transparency = Pen.ns({ 0, 0.05 }, { 0.55, 0.25 }, { 1, 1 }), Lifetime = NumberRange.new(0.45, 0.8), Speed = NumberRange.new(4, 13), EmissionDirection = Enum.NormalId.Front, SpreadAngle = Vector2.new(40, 30), Acceleration = V3(0, -26, 0), Rotation = NumberRange.new(0, 360) }
 					end)
 				end
 				p:stream("drops", 60 * up * (1 - fall), CFrame.lookAt(mid + V3(0, c.tall * 0.9, 0), mid + s.dir * 90 + V3(0, 45, 0)), V3(c.wide * 0.9, 1, 1), function()
@@ -178,7 +180,7 @@ return {
 			if c.plug and t < 1.5 then -- it jumps out, turns over and falls down behind the caster
 				local u = Num.part(t, 0, 1.3)
 				local S = c.radius * 0.17
-				local pos = g.p + (s.feet - s.dir * 6 - g.p) * u + V3(0, 4 * 15 * u * (1 - u) + S * 0.3, 0)
+				local pos = g.p + (s.feet + s.dir * 1 + s.dir:Cross(Vector3.yAxis) * 10 - g.p) * u + V3(0, 4 * 15 * u * (1 - u) + S * 0.3, 0)
 				local cf = CFrame.new(pos) * A(0, 0, u * 7) * A(u * 5, 0, 0)
 				p.e:part("Cylinder", cf * A(0, 0, math.pi / 2), V3(S * 0.9, S * 2, S * 2), Color3.fromRGB(196, 58, 48), Enum.Material.SmoothPlastic, 0)
 				p.e:part("Cylinder", cf * CFrame.new(0, S * 0.5, 0) * A(0, 0, math.pi / 2), V3(S * 0.35, S * 2.5, S * 2.5), Color3.fromRGB(226, 84, 66), Enum.Material.SmoothPlastic, 0)

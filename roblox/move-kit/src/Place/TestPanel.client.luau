@@ -10,6 +10,31 @@ local tell = ReplicatedStorage:WaitForChild("MoveKit_Tell") :: RemoteEvent
 local me = Players.LocalPlayer
 local SIGN = { One = "1", Two = "2", Three = "3", Four = "4", Five = "5", Six = "6", Seven = "7", Eight = "8", Nine = "9", Zero = "0", Minus = "-", Equals = "=", LeftBracket = "[", RightBracket = "]", Semicolon = ";", Quote = "'", Comma = ",", Period = ".", BackSlash = "\\" }
 
+-- everybody with a body of 15 parts gets clothes, a face and hands
+local function wear(m: Model, look: string)
+	local hum = m:WaitForChild("Humanoid", 8) :: Humanoid?
+	if hum and hum.RigType == Enum.HumanoidRigType.R15 and m:WaitForChild("Head", 8) then
+		task.wait(0.4) -- until the body is complete
+		Kit.Doll.dress(m, look)
+		Kit.Doll.start()
+	end
+end
+local LOOKS, count = { "red", "green", "ochre" }, 0
+local function someone(m: Instance)
+	count += 1
+	task.spawn(wear, m :: Model, LOOKS[1 + count % 3])
+end
+for _, m in CollectionService:GetTagged(Kit.Ground.TAG) do
+	someone(m)
+end
+CollectionService:GetInstanceAddedSignal(Kit.Ground.TAG):Connect(someone)
+me.CharacterAdded:Connect(function(c)
+	wear(c, "keeper")
+end)
+if me.Character then
+	task.spawn(wear, me.Character, "keeper")
+end
+
 local function ahead(range: number): Vector3? -- nearest target in front, else a point on the floor
 	local root = me.Character and me.Character:FindFirstChild("HumanoidRootPart") :: BasePart?
 	local cam = workspace.CurrentCamera

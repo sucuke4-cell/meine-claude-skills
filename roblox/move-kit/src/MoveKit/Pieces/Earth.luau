@@ -22,6 +22,7 @@ local function grown(p: any, name: string, cf: CFrame, w: number, h: number, col
 		p.e:shape(name, cf, V3(w, h, w), col, row.mat, row.tr)
 	end
 end
+local PIPS: any = { { { 0, 0 } }, { { -1, -1 }, { 1, 1 } }, { { -1, -1 }, { 0, 0 }, { 1, 1 } }, { { -1, -1 }, { 1, 1 }, { -1, 1 }, { 1, -1 } }, { { -1, -1 }, { 1, 1 }, { -1, 1 }, { 1, -1 }, { 0, 0 } }, { { -1, -1 }, { 1, 1 }, { -1, 1 }, { 1, -1 }, { -1, 0 }, { 1, 0 } } } -- eyes of a die
 return {
 	erupt = {
 		say = "Things shoot out of the floor and stay a while. form: row (from the caster to the aim, bigger and bigger), crown (one big, others lean out round it), field, wall (across the way, really blocks), ring (a cage round the spot, holds), stairs (steps one can walk up), blades (a fan like a hand).",
@@ -198,7 +199,7 @@ return {
 			else
 				local reach = c.size * 0.95
 				-- every slab is taller than the one before; the gaps grow with them
-				c.n = math.clamp(math.floor((far - 3) / (c.size * 0.36)), 4, 10)
+				c.n = math.clamp(math.floor((far - 3) / (c.size * 0.16)), 5, 12)
 				c.tall, c.way = {}, { 3 }
 				local sum = 0
 				for i = 1, c.n do
@@ -251,10 +252,24 @@ return {
 					local k = Num.into(Num.part(t, at, at + c.fall * (if i == c.n then 1.9 else 1.6)), 2)
 					local jolt = if k >= 1 then math.exp(-(t - at - c.fall * 1.6) * 9) * math.sin((t - at) * 40) * 3 else 0
 					local cf = CFrame.lookAt(base.p - V3(0, down * 3, 0), base.p - V3(0, down * 3, 0) + c.dir) * A(math.rad(-(rest * k + jolt)), 0, (h - 0.5) * 0.05)
-					p.e:shape(c.what, cf * CFrame.new(0, tall / 2 * up - tall * (1 - up) * 0.5, 0.6), V3(c.wide * z * (0.9 + 0.15 * h), tall, 1.4 * z), col, row.mat, row.tr)
-					p.e:shape(c.what, cf * CFrame.new(0, tall * 0.62 * up - tall * (1 - up) * 0.5, 0.6 - 0.72 * z), V3(c.wide * z * 0.6, tall * 0.42, 0.5 * z), col:Lerp(row.dark, 0.35), row.mat, row.tr)
+					p.e:shape(c.what, cf * CFrame.new(0, tall / 2 * up - tall * (1 - up) * 0.5, 0.6), V3(c.wide * z * (0.9 + 0.15 * h), tall, 1.55 * z), col, row.mat, row.tr)
+					-- a groove and pips on both faces: one more on every stone, so one sees at once what this is
+					local wide, glow = c.wide * z * (0.9 + 0.15 * h), 0.25 + 0.75 * Num.part(t, at - 0.05, at + 0.1) * (1 - Num.part(t, at + 0.5, at + 1.1))
+					local pip = row.light:Lerp(Color3.fromRGB(255, 214, 140), 0.7)
+					for face = -1, 1, 2 do
+						local f = cf * CFrame.new(0, tall / 2 * up - tall * (1 - up) * 0.5, 0.6 + face * 0.84 * z)
+						p.e:part("Block", f, V3(wide * 0.8, 0.09 * z * 2, 0.1), row.dark, Enum.Material.SmoothPlastic, 0)
+						for half = 0, 1 do
+							local many = if half == 0 then math.min(i, 6) else math.max(1, math.min(i - 6, 6))
+							for _, d in PIPS[many] do
+								p.e:part("Cylinder", f * CFrame.new(d[1] * wide * 0.26, (if half == 0 then 1 else -1) * tall * 0.25 + d[2] * tall * 0.14, 0) * A(0, math.pi / 2, 0), V3(0.16, 0.8 * z, 0.8 * z), row.dark:Lerp(pip, glow), Enum.Material.Neon, 0)
+							end
+						end
+					end
 					p:skirt("u" .. i, 0.02 * i, base, c.wide * 0.6, base.color:Lerp(row.dust, 0.5), 5)
 					if i < c.n then
+						p:flash("k" .. i, at + c.fall * 1.5, base.p + c.dir * gap * 0.9 + V3(0, tall * 0.7, 0), 3.4 * z, pip)
+						p:mist("k" .. i, if t > at + c.fall * 1.4 and t < at + c.fall * 1.4 + 0.16 then 40 else 0, CFrame.new(base.p + c.dir * gap * 0.6 + V3(0, 0.6, 0)), V3(c.wide * z, 0.6, gap * 0.6), 4 * z, base.color:Lerp(row.dust, 0.6), 7, 0.3)
 						p:sparks("k" .. i, at + c.fall * 1.5, base.p + c.dir * gap + V3(0, tall * 0.6, 0), 7, 26, row.light)
 					end
 				end

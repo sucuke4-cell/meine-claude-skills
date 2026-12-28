@@ -7,10 +7,12 @@ local Acting = require(script.Parent.Acting)
 local Easel = require(script.Parent.Easel)
 local Ground = require(script.Parent.Ground)
 local Lens = require(script.Parent.Lens)
+local Num = require(script.Parent.Num)
 local Pen = require(script.Parent.Pen)
 local Score = require(script.Parent.Score)
 local Voice = require(script.Parent.Voice)
 local Stage = {}
+local DARK = { arms = true, grasp = true, twin = true, swarm = true, guards = true, erupt = true, fist = true, cage = true, giant = true }
 local running: { [number]: any } = {}
 local count = 0
 local link: { RBXScriptConnection } = {}
@@ -92,9 +94,16 @@ local function finish(id: number)
 end
 Stage.finish = finish
 
+-- Big things between the camera and the own player turn clear (see Easel.veil).
+local function look()
+	local me = Players.LocalPlayer and Players.LocalPlayer.Character
+	local head, cam = me and me:FindFirstChild("Head") :: BasePart?, Workspace.CurrentCamera
+	Easel.eye = if Stage.veil and head and cam and (cam.CFrame.Position - head.Position).Magnitude < 60 then { cam.CFrame.Position, head.Position } else nil
+end
 local function draw()
 	local now = Workspace:GetServerTimeNow()
 	Voice.step()
+	look()
 	for id, s in running do
 		local t = now - s.zero
 		local rest = s.stop + 0.1
@@ -115,6 +124,11 @@ local function draw()
 					end
 					pen.t, pen.t0 = k, c.t
 					c.def.draw(pen, c, k, s)
+					if (c.stuff.name == "ink" or c.stuff.name == "shadow") and DARK[c.def.name] then -- black on black is nothing: violet light from behind
+						local on = Num.part(k, 0, 0.3) * (1 - Num.part(k, c.stop - 0.4, c.stop))
+						s.easel:lamp(c.at + Vector3.new(0, 7, 0) + s.dir * 7, c.stuff.light, 3.4 * on, 30)
+						s.easel:lamp(c.at + Vector3.new(0, 4, 0) - s.dir * 11, c.stuff.light:Lerp(Color3.new(1, 1, 1), 0.3), 1.6 * on, 26)
+					end
 				elseif k > c.stop then
 					undo(s, c)
 				end
@@ -175,6 +189,9 @@ local function act()
 			if down and hum and hum.MoveDirection.Magnitude > 0.1 and now - down > 0.25 then -- whoever wants to run gets up at once
 				landed[m] = now - 2
 			elseif down then
+				if now - down < 0.14 then
+					Acting.apply(m, Acting.victim("fling", k, p % 7))
+				end
 				Acting.apply(m, Acting.victim("land", now - down + 0.12, p % 7))
 			else
 				Acting.apply(m, Acting.victim("fling", k, p % 7))
@@ -250,6 +267,7 @@ function Stage.pushed(m: any, v: Vector3) -- somebody was thrown: arms and legs 
 		end
 	end
 end
+Stage.veil = true -- false for films with their own cameras
 function Stage.get(id: number): any
 	return running[id]
 end

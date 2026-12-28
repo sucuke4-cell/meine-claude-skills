@@ -123,11 +123,15 @@ function Score.solve(shot: any): any
 	for n, cue in s.move.cues do
 		table.insert(open, { n = n, cue = cue })
 	end
+	table.sort(open, function(a, b) -- in the order of the clock, because a later leap starts where an earlier one ended
+		local x, y = if a.cue.when then 1e6 else a.cue.at or 0, if b.cue.when then 1e6 else b.cue.at or 0
+		return if x == y then a.n < b.n else x < y
+	end)
 	local moved = true
 	while moved and #open > 0 do
 		moved = false
-		for k = #open, 1, -1 do
-			local o = open[k]
+		for _, o in table.clone(open) do
+			local k = table.find(open, o) :: number
 			local cue = o.cue
 			if not cue.when then
 				start(s, o.n, cue, cue.at or 0)

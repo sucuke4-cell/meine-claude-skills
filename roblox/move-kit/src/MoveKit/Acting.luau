@@ -102,9 +102,18 @@ function Acting.victim(kind: string, t: number, seed: number): any
 		return { mood = "pain", weight = Num.part(t, 0, 0.2), lean = 16, turn = 6 * s(t * 2), nod = -30, y = 0, ra = { 10, 14, 16 }, la = { 8, 16, 14 }, rl = { 10 + 6 * s(t * 3), 5, 20 }, ll = { -4 + 6 * c(t * 3), 5, 26 } }
 	end
 	if kind == "fling" then -- thrown backwards through the air
-		return { mood = "shock", grab = OPEN, weight = Num.soft(Num.part(t, 0, 0.1)), lean = -34, turn = 24 * s(seed * 9), nod = -22, y = 0, ra = { 118 + 26 * s(t * 17 + seed), 66, 34 + 14 * s(t * 14) }, la = { 112 + 26 * c(t * 15 + seed), 70, 30 + 14 * c(t * 13) }, rl = { 62 + 16 * s(t * 12), 14, 40 + 12 * s(t * 11) }, ll = { 34 - 16 * s(t * 12), 14, 30 + 12 * c(t * 10) } }
+		-- the hips are hit first: they fold round the blow, then the body opens, tips onto its back, arms wheel, legs run on air; never the same twice
+		local fold = 1 - Num.soft(Num.part(t, 0.06, 0.3))
+		local v = 0.85 + 0.3 * (seed * 7.3 % 1)
+		local w = t * 13 * v + seed
+		local wide = 0.75 + 0.25 * s(t * 5 + seed)
+		return { mood = "shock", grab = OPEN, weight = Num.soft(Num.part(t, 0, 0.08)), lean = 38 * fold - 30 * (1 - fold), turn = 20 * s(seed * 9) + 16 * s(t * 6.1 + seed), nod = 26 * fold - 20 * (1 - fold) + 6 * s(w * 0.7), y = 0, tip = 52 * Num.soft(Num.part(t, 0.12, 0.85)), ra = { 96 + 52 * s(w), 48 + 30 * wide, 34 + 24 * s(w - 0.9) }, la = { 96 + 52 * s(w + 2.4), 52 + 30 * wide, 34 + 24 * s(w + 1.5) }, rl = { 40 + 30 * s(w * 0.8 + 1), 12, 46 + 30 * s(w * 0.8 + 2.2) }, ll = { 40 - 30 * s(w * 0.8 + 1), 14, 46 - 30 * s(w * 0.8 + 2.2) } }
 	elseif kind == "land" then -- on the back, shaken, then up again as people really get up
-		return Acting.at("getup", math.max(0, t - 0.12) * (0.94 + 0.12 * (seed % 1)))
+		local pose = Acting.at("getup", math.max(0, t - 0.12) * (0.94 + 0.12 * (seed % 1)))
+		if t < 0.6 then
+			pose.weight = Num.soft(Num.part(t, 0.1, 0.24)) -- out of the flight into the fall, never through standing
+		end
+		return pose
 	end
 	return Acting.at("duck", t * (0.94 + 0.12 * (seed % 1)))
 end
@@ -222,7 +231,7 @@ function Acting.apply(model: Instance, q: any)
 	end
 	local r6 = r.waist == nil
 	local bow = A(R(-q.lean), R(q.turn), 0)
-	set(r.hip, CFrame.new(0, q.y, 0) * (if r6 then bow else A(R(-q.lean * 0.35), R(q.turn * 0.45), 0)), w)
+	set(r.hip, CFrame.new(0, q.y, 0) * A(R(q.tip or 0), 0, 0) * (if r6 then bow else A(R(-q.lean * 0.35), R(q.turn * 0.45), 0)), w)
 	set(r.waist, A(R(-q.lean * 0.65), R(q.turn * 0.55), 0), w)
 	set(r.neck, A(R(q.nod + q.lean * 0.6), R(-q.turn * 0.85), 0), w) -- the head stays on the target
 	for side, s in { r = 1, l = -1 } do

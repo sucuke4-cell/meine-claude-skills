@@ -182,16 +182,18 @@ return {
 					local r = S * 0.52 * w[2] * (0.35 + 0.65 * out)
 					local cf = CFrame.new(sp.p - V3(0, 0.2, 0)) * CFrame.Angles(0, w[4] + p.seed, 0)
 					local see = row.tr + 0.75 * Num.part(k, 0.6, 1)
-					p.e:shape("splashcrown", cf, V3(r, S * 0.62 * w[3] * h * c.high, r), row.color:Lerp(row.light, 0.5), row.mat, see)
-					p.e:shape("splashcrown", cf * CFrame.Angles(0, 0.35, 0), V3(r * 0.86, S * 0.5 * w[3] * h * c.high, r * 0.86), row.light, row.mat, math.min(0.98, see + 0.25))
+					p.e:shape("splashcrown", cf, V3(r, S * 0.62 * w[3] * h * c.high, r), row.color:Lerp(row.light, 0.42), Enum.Material.SmoothPlastic, math.min(0.98, see + 0.12))
+					p.e:shape("splashcrown", cf * CFrame.Angles(0, 0.35, 0), V3(r * 0.86, S * 0.5 * w[3] * h * c.high, r * 0.86), row.light, Enum.Material.SmoothPlastic, math.min(0.98, see + 0.3))
+					p.e:shape("splashcrown", cf * CFrame.Angles(0, 0.17, 0), V3(r * 1.03, S * 0.66 * w[3] * h * c.high, r * 1.03), row.light:Lerp(Color3.new(1, 1, 1), 0.5), Enum.Material.ForceField, math.min(0.98, see + 0.1)) -- light on the thin rim
 				end
 			end
 			local k = Num.part(t, 0.16, 1.05)
 			if k > 0 and k < 1 then
 				local h = S * 1.05 * c.high * 4 * k * (1 - k)
-				p.e:shape("tongue", CFrame.new(sp.p) * CFrame.Angles(0, p.seed, 0), V3(S * 0.34 * (1 - 0.6 * k), h, S * 0.34 * (1 - 0.6 * k)), row.color:Lerp(row.light, 0.3), row.mat, row.tr)
+				p.e:shape("tongue", CFrame.new(sp.p) * CFrame.Angles(0, p.seed, 0), V3(S * 0.34 * (1 - 0.6 * k), h, S * 0.34 * (1 - 0.6 * k)), row.color:Lerp(row.light, 0.4), Enum.Material.SmoothPlastic, row.tr + 0.1)
 				p.e:shape("blob", CFrame.new(sp.p + V3(S * 0.06, h * 1.12, 0)), S * 0.045 * (1 + 0.2 * math.sin(t * 30)), row.color:Lerp(row.light, 0.4), row.mat, row.tr)
 			end
+			p.e:lamp(sp.p + V3(0, S * 0.55, 0), row.light, 2.4 * (1 - Num.part(t, 0.35, 1.1)), S * 2)
 			p:column("up", 0, sp.p, S * 0.62 * c.high, row.light:Lerp(row.color, 0.25), { life = 0.8 })
 			p:drops("d", 0.02, CFrame.new(sp.p + V3(0, 1, 0)), V3(S * 0.3, 0.4, S * 0.3), 60, S * 3.1, row.color, S * 0.035, 46)
 			p:bits("b", 0.03, CFrame.new(sp.p + V3(0, 1.4, 0)), V3(S * 0.4, 0.5, S * 0.4), 16, S * 1.7, S * 0.035, { bit = { "blob" }, color = row.color, light = row.light, mat = row.mat, tr = row.tr }, { life = 1.1 })

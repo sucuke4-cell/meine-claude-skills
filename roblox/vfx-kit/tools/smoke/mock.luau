@@ -125,8 +125,11 @@ M.Color3.fromRGB = function(r, g, b) return M.Color3.new(r / 255, g / 255, b / 2
 M.Color3.fromHSV = function(h, s, v) return M.Color3.new(v, v, v) end
 M.NumberSequence = { new = plain("NumberSequence") }
 M.NumberSequenceKeypoint = { new = plain("NumberSequenceKeypoint") }
-M.ColorSequence = { new = plain("ColorSequence") }
-M.ColorSequenceKeypoint = { new = plain("ColorSequenceKeypoint") }
+M.ColorSequence = { new = function(a, b) -- one colour, two colours or a list of keypoints; .Keypoints as in Roblox
+	local list = if a.R then { { Time = 0, Value = a }, { Time = 1, Value = b or a } } else a
+	return { __t = "ColorSequence", a, b, Keypoints = list }
+end }
+M.ColorSequenceKeypoint = { new = function(t, c) return { __t = "ColorSequenceKeypoint", t, c, Time = t, Value = c } end }
 M.NumberRange = { new = plain("NumberRange") }
 M.UDim = { new = plain("UDim") }
 M.UDim2 = { new = plain("UDim2"), fromOffset = plain("UDim2"), fromScale = plain("UDim2") }

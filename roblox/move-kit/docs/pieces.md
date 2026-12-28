@@ -39,7 +39,7 @@ Written by `tools/docs.py` from the code. Every cue may also use `at`, `when`, `
 | `giant` | A colossus rises behind the caster and does what the caster does (pose), ten times as big. Made of any stuff; half clear if you like (ghost), with horns or a sword. | `size = 5`, `pose = "slam"`, `rise = 0.7`, `stay = 0.9`, `damage = 40`, `push = 60`, `lift = 44`, `radius = 12`, `ghost = 0`, `sword = false`, `horns = false` | up, hit, gone | stone |
 | `twin` | Copies of the caster's own body, with his real clothes, that move exactly as he moves: a row beside him (beside), a circle round the aim (round) or one giant behind him (giant). They leap and strike at the end (mark strike). | `mode = "beside"`, `count = 4`, `size = 1`, `time = 1`, `skin = false`, `clear = 0.15`, `damage = 12`, `push = 30`, `stay = 0.35` | up, strike, gone | shadow |
 | `guards` | Small guards of any stuff climb out of the floor, run to the aim, strike and crumble. | `count = 5`, `size = 1`, `speed = 30`, `damage = 8`, `push = 18`, `sword = true` | up, strike, gone | stone |
-| `eye` | A great eye opens in the sky, looks about, finds the target and stares: everything it looks at is burnt (stare) or only marked. | `size = 8`, `high = 20`, `time = 2.6`, `stare = true`, `damage = 8`, `every = 0.2` | open, look, shut | crystal |
+| `eye` | A great eye opens in the sky, looks about, finds the target and stares: everything it looks at is burnt (stare) or only marked. | `size = 10`, `high = 20`, `time = 2.6`, `stare = true`, `damage = 8`, `every = 0.2` | open, look, shut | crystal |
 
 ## Blasts
 

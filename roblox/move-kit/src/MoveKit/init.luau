@@ -11,6 +11,7 @@ local Kit = {
 	Stuff = require(script.Stuff),
 	Voice = require(script.Voice),
 	Sounds = require(script.Sounds),
+	Doll = require(script.Doll), -- clothes, face and hands for block people (a screen thing)
 	Acting = require(script.Acting),
 	Ground = require(script.Ground),
 	Moves = require(script.Moves),

@@ -1,26 +1,20 @@
--- The test world: floor, ramp, stairs, walls and dummies that stand up again. Only for trying moves; leave it out of your game.
+-- The test world: a town square at night (Square), a ramp, steps, and dummies that stand up again. Only for trying moves; leave it out of your game.
 local CollectionService = game:GetService("CollectionService")
-local Lighting = game:GetService("Lighting")
 local Players = game:GetService("Players")
+local Square = require(script.Square)
 local V3 = Vector3.new
-local function block(at: Vector3, size: Vector3, color: Color3, mat: Enum.Material, turn: CFrame?): Part
+Square.build(workspace)
+Square.air(nil) -- "day" for daylight
+local function plank(at: Vector3, size: Vector3, turn: CFrame)
 	local p = Instance.new("Part")
-	p.Anchored, p.Size, p.CFrame, p.Color, p.Material = true, size, CFrame.new(at) * (turn or CFrame.identity), color, mat
+	p.Anchored, p.Size, p.CFrame, p.Color, p.Material, p.MaterialVariant = true, size, CFrame.new(at) * turn, Color3.fromRGB(132, 92, 60), Enum.Material.WoodPlanks, "MK_planks"
 	p.TopSurface, p.BottomSurface = Enum.SurfaceType.Smooth, Enum.SurfaceType.Smooth
 	p.Parent = workspace
-	return p
 end
-local grey, brick, wood = Color3.fromRGB(124, 120, 116), Color3.fromRGB(128, 96, 82), Color3.fromRGB(126, 88, 56)
-block(V3(0, -4, 0), V3(420, 8, 420), grey, Enum.Material.Slate)
-block(V3(70, 4, -40), V3(40, 2, 40), brick, Enum.Material.Brick, CFrame.Angles(0, 0, math.rad(14))) -- a slope
-for i = 1, 8 do
-	block(V3(-70, i, -30 - i * 4), V3(26, 2 * i, 4), wood, Enum.Material.WoodPlanks) -- steps
+plank(V3(40, 2.4, -14), V3(14, 1, 26), CFrame.Angles(math.rad(12), 0, 0)) -- a ramp: moves must lie on it, not in it
+for i = 1, 6 do
+	plank(V3(-40, i * 0.75, -8 - i * 3.2), V3(14, 1.5 * i, 3.2), CFrame.identity) -- steps
 end
-block(V3(0, 9, -110), V3(90, 18, 4), brick, Enum.Material.Brick) -- a wall
-block(V3(-110, 9, 0), V3(4, 18, 90), brick, Enum.Material.Brick)
-Lighting.ClockTime = 19.2
-Lighting.Brightness = 2
-Lighting.OutdoorAmbient = Color3.fromRGB(96, 100, 128)
 
 local function dummy(at: Vector3, rig: Enum.HumanoidRigType, name: string)
 	local d = Instance.new("HumanoidDescription")
@@ -55,6 +49,6 @@ local function dummy(at: Vector3, rig: Enum.HumanoidRigType, name: string)
 		end
 	end)
 end
-for i, at in { V3(0, 3, -26), V3(8, 3, -30), V3(-14, 3, -36), V3(24, 3, -20), V3(70, 14, -40), V3(-26, 3, -14) } do
+for i, at in { V3(0, 3, -26), V3(8, 3, -30), V3(-14, 3, -36), V3(24, 3, -20), V3(40, 6, -14), V3(-26, 3, -14) } do
 	task.spawn(dummy, at, if i % 2 == 0 then Enum.HumanoidRigType.R15 else Enum.HumanoidRigType.R6, "Dummy" .. i)
 end

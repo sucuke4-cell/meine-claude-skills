@@ -66,6 +66,21 @@ function Easel.close(e: Easel)
 	end
 end
 
+-- How clear a big thing must be so that it never hides the own player from his camera: 0 = not in the way .. 0.82 = the look goes right through it.
+Easel.eye = nil :: any
+function Easel.veil(cf: CFrame, size: Vector3): number
+	local eye = Easel.eye
+	if not eye or math.max(size.X, size.Y, size.Z) < 3.2 then
+		return 0
+	end
+	local a, b = cf:PointToObjectSpace(eye[1]), cf:PointToObjectSpace(eye[2])
+	local near, half = 9, size / 2
+	for i = 0, 6 do
+		local p = a:Lerp(b, i / 7)
+		near = math.min(near, V3(math.max(0, math.abs(p.X) - half.X), math.max(0, math.abs(p.Y) - half.Y), math.max(0, math.abs(p.Z) - half.Z)).Magnitude)
+	end
+	return 0.82 * (1 - math.clamp(near / 2.5, 0, 1))
+end
 -- A solid thing. kind = "Block" "Ball" "Cylinder" (lies along X) "Wedge", or "@name" of one of our shapes.
 function Easel.part(e: Easel, kind: string, cf: CFrame, size: Vector3, color: Color3, mat: Enum.Material?, tr: number?)
 	local see = tr or 0
@@ -104,6 +119,9 @@ function Easel.part(e: Easel, kind: string, cf: CFrame, size: Vector3, color: Co
 	if s.info then
 		cf = cf * CFrame.new(s.info.middle * size)
 		size = s.info.size * size
+	end
+	if Easel.eye then
+		see = math.max(see, Easel.veil(cf, size))
 	end
 	size = V3(math.max(size.X, 0.03), math.max(size.Y, 0.03), math.max(size.Z, 0.03))
 	if s.size ~= size then
@@ -239,6 +257,15 @@ local function dust(e: Easel, key: string, props: any): any
 		invisible(box)
 		box.Transparency, box.Name = 1, "Dust"
 		m.Enabled, m.Rate, m.LightInfluence = false, 0, 0
+		-- Dust, smoke and foam take the light of the place (grey at night, golden beside a fire); whatever burns or shines keeps its own
+		local soft = (props.LightEmission or 0) <= 0.12 and (string.find(props.Texture, "smoke") or string.find(props.Texture, "billow"))
+		if soft and props.Color and (props.Brightness or 1) < 1.3 then
+			local hot = 0
+			for _, q in props.Color.Keypoints do
+				hot = math.max(hot, math.max(q.Value.R, q.Value.G, q.Value.B) - math.min(q.Value.R, q.Value.G, q.Value.B))
+			end
+			m.LightInfluence = if hot < 0.5 then 0.6 else 0
+		end
 		for k, v in props do
 			if k == "Texture" then
 				m.Texture = Pictures.get(v)
