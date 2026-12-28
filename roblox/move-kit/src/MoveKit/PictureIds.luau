@@ -1,0 +1,32 @@
+-- Every picture the kit uses, with its Roblox id. "" = not uploaded yet, a simpler one stands in. Written by tools/build_place.py, ids typed here are kept.
+return {
+	band_core = "", -- upload move-kit/pictures/band_core.png
+	band_fire = "", -- upload move-kit/pictures/band_fire.png
+	band_soft = "", -- upload move-kit/pictures/band_soft.png
+	band_water = "", -- upload move-kit/pictures/band_water.png
+	crack_floor = "", -- upload vfx-kit/textures/crack_floor.png
+	disc_solid = "", -- upload vfx-kit/textures/disc_solid.png
+	dust_ring = "", -- upload vfx-kit/textures/dust_ring.png
+	energy_noise = "rbxassetid://91192963672476",
+	flip_billow_4x4 = "", -- upload vfx-kit/textures/flip_billow_4x4.png
+	flip_blast_4x4 = "", -- upload vfx-kit/textures/flip_blast_4x4.png
+	flip_fireball_4x4 = "", -- upload vfx-kit/textures/flip_fireball_4x4.png
+	flip_flame_4x4 = "", -- upload vfx-kit/textures/flip_flame_4x4.png
+	flip_smoke_4x4 = "", -- upload vfx-kit/textures/flip_smoke_4x4.png
+	foam_lace = "", -- upload move-kit/pictures/foam_lace.png
+	frost_floor = "", -- upload vfx-kit/textures/frost_floor.png
+	glint_star4 = "rbxassetid://122578504510899",
+	glow_soft = "rbxassetid://81942951803126",
+	lightning_strip = "rbxassetid://73444821021063",
+	nebula = "", -- upload vfx-kit/textures/nebula.png
+	puddle = "", -- upload move-kit/pictures/puddle.png
+	rays_burst = "", -- upload vfx-kit/textures/rays_burst.png
+	ring_runes = "rbxassetid://77075872540663",
+	ring_thin = "rbxassetid://103591573946565",
+	ring_wave = "", -- upload vfx-kit/textures/ring_wave.png
+	spark_streak = "rbxassetid://119797909105449",
+	star_field = "rbxassetid://104392579741925",
+	star_impact = "", -- upload vfx-kit/textures/star_impact.png
+	vortex = "", -- upload vfx-kit/textures/vortex.png
+	whirl = "", -- upload move-kit/pictures/whirl.png
+}

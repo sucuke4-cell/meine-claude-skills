@@ -1,0 +1,42 @@
+-- MoveKit: our own building kit for moves you can play: attacks, spells, creatures. A move is a list of cues (see Moves.luau), a cue names a piece
+-- (see the folder Pieces) and its settings. This file only opens the kit.
+local Kit = {
+	Score = require(script.Score),
+	Stage = require(script.Stage),
+	Judge = require(script.Judge),
+	Lens = require(script.Lens),
+	Easel = require(script.Easel),
+	Shapes = require(script.Shapes),
+	Pictures = require(script.Pictures),
+	Stuff = require(script.Stuff),
+	Acting = require(script.Acting),
+	Ground = require(script.Ground),
+	Moves = require(script.Moves),
+}
+for _, m in script.Pieces:GetChildren() do
+	Kit.Score.add((require :: any)(m))
+end
+-- o.shapes = the folder with our shapes, o.pictures = more { name = "rbxassetid://..." }
+function Kit.setup(o: any)
+	if o.shapes then
+		Kit.Shapes.setup(o.shapes)
+	end
+	Kit.Pictures.use(require(script.PictureIds) :: any)
+	if o.pictures then
+		Kit.Pictures.use(o.pictures)
+	end
+	Kit.Judge.moves = Kit.Moves
+	for name, move in Kit.Moves do
+		for _, sentence in Kit.Score.check(name, move) do
+			warn("[MoveKit] " .. sentence)
+		end
+	end
+end
+-- Builds all shapes in the background, so that nothing has to be built in the middle of a fight.
+function Kit.warm()
+	for _, name in Kit.Shapes.names() do
+		Kit.Shapes.load(name)
+		task.wait()
+	end
+end
+return Kit

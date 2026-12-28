@@ -1,0 +1,289 @@
+-- Easel: what one running move shows. Every frame the pieces SAY what is visible now; the easel takes finished parts, beams and lamps from its store,
+-- moves all of them in one call and puts away what nobody asked for. So nothing is created in a fight after the first use and nothing is left behind.
+-- Particles are the exception: burst() fires once when the clock passes its moment, stream() while it is asked for.
+local Workspace = game:GetService("Workspace")
+local Shapes = require(script.Parent.Shapes)
+local Pictures = require(script.Parent.Pictures)
+
+local Easel = {}
+Easel.__index = Easel
+Easel.detail = 1 -- 0.5 for weak phones: fewer particles, no lamps
+local AWAY = CFrame.new(0, -4000, 0)
+local V3 = Vector3.new
+
+local function invisible(p: BasePart)
+	p.Anchored, p.CanCollide, p.CanTouch, p.CanQuery, p.CastShadow, p.Massless = true, false, false, false, false, true
+end
+
+function Easel.new(parent: Instance)
+	local host = Instance.new("Part")
+	invisible(host)
+	host.Size, host.Transparency, host.CFrame, host.Name = V3(1, 1, 1), 1, CFrame.identity, "Host"
+	host.Parent = parent
+	return setmetatable({ parent = parent, host = host, t = 0, before = -1, parts = {}, beams = {}, lamps = {}, dust = {}, fired = {}, moved = {}, frames = {}, usedBeams = 0, usedLamps = 0, usedParts = {} }, Easel)
+end
+export type Easel = any
+
+function Easel.open(e: Easel, t: number)
+	e.before, e.t = e.t, t
+	e.usedBeams, e.usedLamps = 0, 0
+	for k in e.usedParts do
+		e.usedParts[k] = 0
+	end
+	table.clear(e.moved)
+	table.clear(e.frames)
+end
+
+function Easel.close(e: Easel)
+	for kind, list in e.parts do
+		for i = (e.usedParts[kind] or 0) + 1, #list do
+			local s = list[i]
+			if s.on then
+				s.on = false
+				table.insert(e.moved, s.part)
+				table.insert(e.frames, AWAY)
+			end
+		end
+	end
+	for i = e.usedBeams + 1, #e.beams do
+		if e.beams[i].on then
+			e.beams[i].on = false
+			e.beams[i].beam.Enabled = false
+		end
+	end
+	for i = e.usedLamps + 1, #e.lamps do
+		e.lamps[i].light.Enabled = false
+	end
+	for _, d in e.dust do
+		if d.live and d.asked ~= e.t then
+			d.live = false
+			d.emitter.Enabled = false
+		end
+	end
+	if #e.moved > 0 then
+		Workspace:BulkMoveTo(e.moved, e.frames, Enum.BulkMoveMode.FireCFrameChanged)
+	end
+end
+
+-- A solid thing. kind = "Block" "Ball" "Cylinder" (lies along X) "Wedge", or "@name" of one of our shapes.
+function Easel.part(e: Easel, kind: string, cf: CFrame, size: Vector3, color: Color3, mat: Enum.Material?, tr: number?)
+	local see = tr or 0
+	if see > 0.985 or size.X < 0.02 and size.Y < 0.02 then
+		return
+	end
+	local list = e.parts[kind]
+	if not list then
+		list = {}
+		e.parts[kind] = list
+	end
+	local n = (e.usedParts[kind] or 0) + 1
+	e.usedParts[kind] = n
+	local s = list[n]
+	if not s then
+		local p: any
+		local d: any = nil
+		if string.sub(kind, 1, 1) == "@" then
+			d = Shapes.load(string.sub(kind, 2))
+			p = if d.part then d.part:Clone() else Instance.new("Part")
+		elseif kind == "Wedge" then
+			p = Instance.new("WedgePart")
+		else
+			p = Instance.new("Part")
+			p.Shape = (Enum.PartType :: any)[kind]
+		end
+		invisible(p)
+		p.Name = kind
+		p.CastShadow = true
+		s = { part = p, info = d, on = false }
+		list[n] = s
+		p.Parent = e.parent
+	end
+	local p = s.part
+	mat = mat or Enum.Material.SmoothPlastic
+	if s.info then
+		cf = cf * CFrame.new(s.info.middle * size)
+		size = s.info.size * size
+	end
+	size = V3(math.max(size.X, 0.03), math.max(size.Y, 0.03), math.max(size.Z, 0.03))
+	if s.size ~= size then
+		s.size = size
+		p.Size = size
+	end
+	if s.color ~= color then
+		s.color = color
+		p.Color = color
+	end
+	if s.mat ~= mat then
+		s.mat = mat
+		p.Material = mat
+		p.CastShadow = mat ~= Enum.Material.Neon and mat ~= Enum.Material.ForceField
+	end
+	if s.tr ~= see then
+		s.tr = see
+		p.Transparency = see
+	end
+	s.on = true
+	table.insert(e.moved, p)
+	table.insert(e.frames, cf)
+end
+-- One of our shapes in its own size times k (number or Vector3).
+function Easel.shape(e: Easel, name: string, cf: CFrame, k: any, color: Color3, mat: Enum.Material?, tr: number?)
+	e:part("@" .. name, cf, if type(k) == "number" then V3(k, k, k) else k, color, mat, tr)
+end
+
+local function beam(e: Easel): any
+	local n = e.usedBeams + 1
+	e.usedBeams = n
+	local s = e.beams[n]
+	if not s then
+		local a, b, m = Instance.new("Attachment"), Instance.new("Attachment"), Instance.new("Beam")
+		a.Parent, b.Parent = e.host, e.host
+		m.Attachment0, m.Attachment1, m.Segments, m.TextureSpeed, m.LightInfluence, m.CurveSize0, m.CurveSize1 = a, b, 1, 0, 0, 0, 0
+		m.TextureMode = Enum.TextureMode.Stretch
+		m.Parent = e.host
+		s = { a = a, b = b, beam = m, on = false }
+		e.beams[n] = s
+	end
+	if not s.on then
+		s.on = true
+		s.beam.Enabled = true
+	end
+	return s
+end
+local function dress(s: any, pic: string, color: Color3, t0: number, t1: number, o: any)
+	local m, key = s.beam, pic .. string.format("%.2f %.2f %.2f %.2f %.2f %.2f", color.R, color.G, color.B, t0, t1, o and o.bright or 1)
+	if s.key ~= key then
+		s.key = key
+		m.Texture = Pictures.get(pic)
+		m.Color = ColorSequence.new(color)
+		m.Transparency = NumberSequence.new(math.clamp(t0, 0, 1), math.clamp(t1, 0, 1))
+		m.Brightness = o and o.bright or 1
+	end
+	m.LightEmission = o and o.glow or 1
+	m.ZOffset = o and o.z or 0
+end
+-- A flat picture. It lies in the X/Z plane of cf (its top edge towards -Z). size = width, o.long = length, o.glow 0 covers, 1 adds light.
+function Easel.flat(e: Easel, pic: string, cf: CFrame, size: number, color: Color3, tr: number, o: any?)
+	if tr > 0.985 or size < 0.05 then
+		return
+	end
+	local s, long = beam(e), o and o.long or size
+	s.a.CFrame = CFrame.fromMatrix(cf * V3(0, 0, -long / 2), cf.ZVector, cf.XVector, cf.YVector)
+	s.b.CFrame = CFrame.fromMatrix(cf * V3(0, 0, long / 2), cf.ZVector, cf.XVector, cf.YVector)
+	s.beam.FaceCamera = false
+	s.beam.Width0, s.beam.Width1 = size, size
+	s.beam.TextureLength = 1
+	dress(s, pic, color, tr, tr, o)
+end
+-- A band is made of several beams and every beam shows the whole picture: longer lines use pictures that run on without a seam.
+local LONG = { glow_soft = "band_soft", spark_streak = "band_core", energy_noise = "band_fire" }
+-- A picture along a line of points. width and tr: number or function(k 0..1). o.up = the band lies flat with this side up, else it turns to the camera.
+function Easel.band(e: Easel, pic: string, pts: { Vector3 }, width: any, color: Color3, tr: any, o: any?)
+	local n = #pts
+	pic = if n > 2 then LONG[pic] or pic else pic
+	local wide = if type(width) == "function" then width else function()
+		return width
+	end
+	local see = if type(tr) == "function" then tr else function()
+		return tr
+	end
+	for i = 1, n - 1 do
+		local p, q = pts[i], pts[i + 1]
+		local d = q - p
+		local k0, k1 = (i - 1) / (n - 1), i / (n - 1)
+		local t0, t1 = see(k0), see(k1)
+		if d.Magnitude > 0.02 and (t0 < 0.985 or t1 < 0.985) then
+			local s = beam(e)
+			local x = d.Unit
+			local up = o and o.up or (if math.abs(x.Y) > 0.95 then Vector3.xAxis else Vector3.yAxis)
+			local y = up:Cross(x).Unit
+			-- each piece a little too long, so that no gap opens in a bend
+			local more = x * math.min(0.05 * d.Magnitude, 0.12)
+			s.a.CFrame = CFrame.fromMatrix(p - more, x, y, x:Cross(y))
+			s.b.CFrame = CFrame.fromMatrix(q + more, x, y, x:Cross(y))
+			s.beam.FaceCamera = not (o and o.up)
+			s.beam.Width0, s.beam.Width1 = wide(k0), wide(k1)
+			s.beam.TextureLength = 1
+			dress(s, pic, color, t0, t1, o)
+		end
+	end
+end
+function Easel.lamp(e: Easel, pos: Vector3, color: Color3, bright: number, range: number)
+	if bright <= 0.02 or Easel.detail < 0.6 then
+		return
+	end
+	local n = e.usedLamps + 1
+	if n > 5 then
+		return -- lamps add up to a white sheet: one budget for the whole move
+	end
+	e.usedLamps = n
+	local s = e.lamps[n]
+	if not s then
+		local a, l = Instance.new("Attachment"), Instance.new("PointLight")
+		l.Brightness, l.Shadows = 0, false
+		a.Parent = e.host
+		l.Parent = a
+		s = { at = a, light = l }
+		e.lamps[n] = s
+	end
+	s.at.CFrame = CFrame.new(pos)
+	s.light.Enabled, s.light.Color, s.light.Brightness, s.light.Range = true, color, bright, math.min(range, 60)
+end
+
+local function dust(e: Easel, key: string, props: any): any
+	local d = e.dust[key]
+	if not d then
+		local box, m = Instance.new("Part"), Instance.new("ParticleEmitter")
+		invisible(box)
+		box.Transparency, box.Name = 1, "Dust"
+		m.Enabled, m.Rate, m.LightInfluence = false, 0, 0
+		for k, v in props do
+			if k == "Texture" then
+				m.Texture = Pictures.get(v)
+				if string.find(v, "_4x4") and Pictures.own(v) then
+					m.FlipbookLayout = Enum.ParticleFlipbookLayout.Grid4x4
+					m.FlipbookMode = Enum.ParticleFlipbookMode.OneShot
+				end
+			else
+				(m :: any)[k] = v
+			end
+		end
+		m.Parent = box
+		box.Parent = e.parent
+		d = { box = box, emitter = m, live = false }
+		e.dust[key] = d
+	end
+	return d
+end
+-- Fires n particles once, at the moment `at` of the move's clock. The box says where they start.
+function Easel.burst(e: Easel, key: string, at: number, n: number, cf: CFrame, size: Vector3?, props: any)
+	if e.t < at or e.fired[key] then
+		return
+	end
+	e.fired[key] = true
+	if e.t - at > 0.35 then
+		return -- joined late: this moment is over
+	end
+	local d = dust(e, key, props)
+	d.box.Size, d.box.CFrame = size or V3(0.1, 0.1, 0.1), cf
+	d.emitter:Emit(math.max(1, math.floor(n * Easel.detail + 0.5)))
+end
+-- Particles for as long as it is asked for (every frame).
+function Easel.stream(e: Easel, key: string, rate: number, cf: CFrame, size: Vector3?, props: any)
+	local d = dust(e, key, props)
+	d.asked = e.t
+	d.box.Size, d.box.CFrame = size or V3(0.1, 0.1, 0.1), cf
+	d.emitter.Rate = rate * Easel.detail
+	if not d.live then
+		d.live = true
+		d.emitter.Enabled = true
+	end
+end
+function Easel.longest(e: Easel): number -- how long the last particles may still fly
+	local far = 0
+	for _, d in e.dust do
+		far = math.max(far, d.emitter.Lifetime.Max)
+	end
+	return far
+end
+return Easel

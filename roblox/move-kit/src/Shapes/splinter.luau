@@ -1,0 +1,2 @@
+-- made by tools/shapes.py, do not edit
+return { v = 24, f = 8, lo = { -0.1200, -0.5000, -0.0500 }, hi = { 0.1300, 0.5000, 0.0700 }, d = "4XqZmQAA4u+GqBSuAABVleLvhqgAADNzqmri74ao//+ZmVWVPPiQrhSuAABVlTz4kK7hepmZAAA8+JCu4Xr//6pqwQ6Su+F6mZkAAMEOkrsAADNzqmrBDpK7//+ZmVWVPA6Ru+F6mZkAADwOkbvhev//qmo8DpG7AAAzc6pqzPFzqhSuAABVlczxc6pcjwCA///M8XOqXI8AgP//OvhxrhSuAABVlTr4ca7//5mZVZU6+HGuXI8AgP//xA1vuuF6//+qasQNb7oAADNzqmrEDW+6//+ZmVWVJhJ4vuF6//+qaiYSeL5cjwCA//8mEni+AAABAAIAAwAEAAUABgAHAAgACQAKAAsADAANAA4ADwAQABEAEgATABQAFQAWABcA" }
