@@ -400,6 +400,60 @@ def flip_fireball_4x4():      # billowing fireball: bright lumps, dark cracks th
 SET2 = (swirl_arc, swirl_ring, rays_burst, web_electric, dust_ring, nebula, flip_smoke_4x4, flip_flame_4x4, flip_wisp_ring_4x4, flip_bolt_4x4, flip_shock_4x4, star_impact, flip_curtain_4x4, flip_skin_4x4, vortex, disc_streak, flip_crown_4x4, flip_slash_4x4, disc_solid, flip_ice_4x4, frost_floor, flip_fireball_4x4)
 
 
+# --- third set (2026-12-28): the night sky, for the Star Tide aura ---
+def grains(n, seed, count, big, wrap=False):      # stars of very different brightness: most faint, a few with a small halo
+    rng = np.random.default_rng(seed); out = np.zeros((n, n)); y, x = np.mgrid[0:n, 0:n]
+    for _ in range(count):
+        m = rng.pareto(2.2) + .25; m = min(m, 4); px, py = rng.random(2) * n; w = big * n / 1024 * (.7 + .5 * m); k = int(w * 6) + 2; xs, ys = np.arange(int(px) - k, int(px) + k + 1), np.arange(int(py) - k, int(py) + k + 1)
+        g = min(1, m * .45) * (np.exp(-((xs[None] - px) ** 2 + (ys[:, None] - py) ** 2) / w ** 2) + .18 * np.exp(-((xs[None] - px) ** 2 + (ys[:, None] - py) ** 2) / (w * 2.6) ** 2))
+        if wrap: out[np.ix_(ys % n, xs % n)] += g
+        else: ok = (ys >= 0) & (ys < n), (xs >= 0) & (xs < n); out[np.ix_(ys[ok[0]], xs[ok[1]])] += g[np.ix_(*ok)]
+    return np.clip(out, 0, 1)
+
+
+def galaxy_arms(n=1024):      # a galaxy from above: two winding arms with side branches, dust lanes on the inner edge, clumps of young stars, a soft heart
+    r, a = polar(n); f, g = tile(n, 5, 71, 6), tile(n, 9, 72, 6); x, y = grid(n); warp = .3 * (f - .5) * (.4 + r) + .05 * np.sin(3 * a + 5 * r); turn = 3.1 * np.log(np.maximum(r, .02) / .09) + warp * 2.2
+    arm = lambda p, w: np.exp(-((((a - turn - p + np.pi / 2) % np.pi) - np.pi / 2) / w) ** 2); fil = np.clip((g - .34) * 2.6, 0, 1)
+    body = .85 * arm(0, .5) * (.3 + .95 * fil) + .5 * arm(.95, .36) * fil ** 1.5; lane = arm(-.36, .13) * np.clip((tile(n, 14, 73, 4) - .3) * 2.4, 0, 1); body = body * (1 - .8 * lane)
+    fade = smooth(1.0, .5, r + .16 * (f - .5)) * smooth(.02, .2, r); heart = .95 * np.exp(-(r / .11) ** 1.4) + .3 * np.exp(-(r / .24) ** 2); st = grains(n, 74, 900, 1.5) * np.clip(body * 1.5 + .12, 0, 1) * smooth(1, .75, r)
+    save("galaxy_arms", np.clip(1 - np.exp(-1.6 * body * fade - heart) + st, 0, 1))
+
+
+def star_river(n=1024):      # the milky way as a ribbon, runs along X without a seam: bright flow, dark rifts that split it, threads that leave it, stars
+    f, g, h = tile(n, 3, 81, 6), tile(n, 6, 82, 6), tile(n, 4, 83, 5); y = np.linspace(-1, 1, n)[:, None]; k = np.linspace(0, 2 * np.pi, n, endpoint=False)[None]; mid = .13 * np.sin(k + .8) + .05 * np.sin(2 * k + 2) + .02 * np.sin(5 * k) + .05 * (h - .5); q = y - mid
+    flow = np.exp(-(q / .3) ** 2) * (.35 + 1.1 * np.clip((g - .3) * 2, 0, 1)); rift = np.exp(-((q - .3 * (f - .5)) / .055) ** 2) * np.clip((h - .3) * 3, 0, 1); halo = .28 * np.exp(-(q / .5) ** 2) * (.5 + f)
+    thread = sum(k * np.exp(-((q - o - .32 * (np.roll(z, s, 1) - .5)) / .016) ** 2) * np.clip((np.roll(g, s, 1) - .36) * 4, 0, 1) for o, k, z, s in ((-.3, .8, f, 0), (.34, .7, h, 210), (.08, .7, g, 480), (-.13, .55, f, 700))); edge = smooth(1, .72, abs(y))
+    save("star_river", np.clip((1 - np.exp(-.95 * flow * (1 - .85 * rift) - halo - thread)) * edge + 1.4 * grains(n, 84, 620, 2.4, True) * np.exp(-(q / .55) ** 2) * edge, 0, 1))
+
+
+def tide_foam(n=1024):      # the shore of a round lake: three broken lines of foam, lace towards the middle, drops outside
+    r, a = polar(n); f, g = tile(n, 6, 91, 5), tile(n, 14, 92, 5); w = r + .03 * (f - .5) + .022 * np.sin(a * 3 + 1) + .016 * np.sin(a * 5 + 3) + .01 * np.sin(a * 9 + 2); out = 0
+    for R, wd, k, s in ((.86, .006, .8, 0), (.81, .005, .5, 130), (.73, .004, .3, 300)): e = w + .03 * (np.roll(g, s, 0) - .5) - R; out = out + k * (np.exp(-(e / wd) ** 2) + .4 * np.exp(-np.maximum(-e, 0) / .07) * (e < 0) * np.clip((np.roll(g, s, 1) - .42) * 4, 0, 1)) * np.clip((np.roll(f, s, 1) - .4) * 5, .06, 1)
+    lace = np.exp(-(abs(g - .5) / .018) ** 2) * smooth(.45, .78, w) * smooth(.88, .8, w) * .16
+    save("tide_foam", np.clip((1 - np.exp(-1.5 * out - lace)) * smooth(1, .93, r) + grains(n, 93, 500, 1.4) * smooth(.6, .85, r) * smooth(1, .92, r) * .8, 0, 1))
+
+
+def tide_pool(n=512):      # the water itself: an even dark sheet with a soft, uneven shore
+    r, a = polar(n); f = tile(n, 6, 91, 4); w = r + .03 * (f - .5) + .022 * np.sin(a * 3 + 1) + .016 * np.sin(a * 5 + 3) + .01 * np.sin(a * 9 + 2); save("tide_pool", smooth(.9, .74, w))
+
+
+def comet(n=512):      # a falling star: hot head on the right, a tail that splits into threads
+    x, y = grid(n); f = tile(n, 7, 95, 4); L = np.clip((.82 - x) / 1.75, 0, 1); wd = .012 + .1 * L ** .8; q = y + .1 * (f - .5) * L
+    tail = 1.5 * np.exp(-(q / wd) ** 2) * (1 - L) ** 1.3 * (x < .84); thr = sum(np.exp(-((q - o * L) / .009) ** 2) * (1 - L) ** 1.3 for o in (-.16, -.07, .09, .18)) * (x < .8) * .6; head = np.exp(-(((x - .8) / .07) ** 2 + (y / .05) ** 2)) * 1.4 + .3 * np.exp(-(((x - .78) / .16) ** 2 + (y / .13) ** 2))
+    save("comet", np.clip(1 - np.exp(-1.5 * tail - thr - 1.6 * head), 0, 1) * smooth(1, .9, abs(x)) * smooth(1, .85, abs(y)))
+
+
+
+def star_panel(n=512):      # one of eight cloths of an umbrella made of night sky: X from the top to the rim, ribs of light along both edges, a hem that swings inwards, a star at each tip
+    x, y = grid(n); u = (x + 1) / 2; f, g = tile(n, 3, 101, 5), tile(n, 6, 102, 5); hem = .93 - .11 * (1 - y ** 2); inside = smooth(.012, 0, u - hem); e = 1 - abs(y)
+    cloud = .1 + .5 * np.clip((f - .36) * 2.6, 0, 1) * np.clip((g - .25) * 2, 0, 1); rib = np.exp(-(e / .03) ** 2) + .35 * np.exp(-e / .1); line = np.exp(-((u - hem) / .009) ** 2) + .4 * np.exp(-np.maximum(hem - u, 0) / .035) * inside
+    tip = 1.3 * np.exp(-((u - .925) ** 2 / .0007 + e ** 2 / .012)) + .5 * np.exp(-abs(u - .925) / .012 - e / .5) + .5 * np.exp(-abs(u - .925) / .05 - e / .03)
+    save("star_panel", np.clip((cloud * (.45 + .75 * u) + rib * .8) * inside + line * .9 + tip + grains(n, 104, 150, 1.5) * inside, 0, 1) * smooth(0, .02, u) * smooth(1, .985, u))
+
+
+SET3 = (galaxy_arms, star_river, tide_foam, tide_pool, comet, star_panel)
+
+
 def contact_sheet():
     names = sorted(f for f in os.listdir(OUT) if f.endswith(".png") and not f.startswith("_"))
     cell = 220
@@ -419,8 +473,8 @@ def contact_sheet():
 
 
 if __name__ == "__main__":
-    for fn in SET2 if "--set2" in sys.argv else (glow_soft, glint_star4, spark_streak, ring_thin, ring_runes, slash_crescent, smoke_puff,
-               lightning_strip, energy_noise, star_field, shard, flip_explosion_4x4, emoji_sparkle, *SET2):
+    for fn in SET3 if "--set3" in sys.argv else SET2 if "--set2" in sys.argv else (glow_soft, glint_star4, spark_streak, ring_thin, ring_runes, slash_crescent, smoke_puff,
+               lightning_strip, energy_noise, star_field, shard, flip_explosion_4x4, emoji_sparkle, *SET2, *SET3):
         fn()
     contact_sheet()
     print("textures:", sorted(os.listdir(OUT)))

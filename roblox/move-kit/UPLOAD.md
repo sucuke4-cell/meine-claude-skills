@@ -9,6 +9,8 @@ The user said yes on 2026-12-28 to a **private** upload of everything in this li
 | Shapes | `out/shapes.glb`, one import, do not turn or scale, keep the names | 83 meshes in 1 file | Model or meshes |
 | Sound | `MoveKit.ogg` (177 s), private vault `Assets/MoveKit/` | 1 | Audio |
 
+**New since that yes, so still without one:** the shapes `moon`, `d_brow`, `d_smile`, `d_grin` (they are now also inside `out/shapes.glb`, 87 meshes) and six pictures of the sky in `../vfx-kit/textures/` for StarTideAura: `galaxy_arms`, `star_river`, `tide_foam`, `tide_pool`, `comet`, `star_panel` (numbers go into `vfx-kit/src/VfxKit/Textures.luau`). Ask first.
+
 1. Pull both repos. `python3 tools/put_ids.py` lists what is still missing. Look first whether a picture is already in the inventory.
 2. If the audio quota or the limit for uploads is reached: do the rest and note what is left. Never pay.
 3. Write the numbers into a file `{ "band_fire": 123, "stone_c": 456, "palm": 789, "MoveKit": 1011 }` (picture, surface and mesh names without ending; for shapes the **mesh** id, not the model id), then `python3 tools/put_ids.py ids.json`. It writes every number to its place and builds `out/` again. Can be done in several parts.

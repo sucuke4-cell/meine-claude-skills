@@ -56,6 +56,13 @@ Textures.ids = {
 	flip_rock_4x4 = "", -- broken stone, one full turn (loop)
 	crack_floor = "", -- wandering cracks with a hole, seen from above
 	ring_wave = "", -- pressure wave, hard thin front, torn streaks behind
+	-- fourth set, drawn 2026-12-28 for StarTideAura, NOT uploaded yet
+	galaxy_arms = "", -- a galaxy from above
+	star_river = "", -- the milky way as a ribbon (Beams, runs without a seam)
+	tide_foam = "", -- shore of a round lake
+	tide_pool = "", -- the lake itself, a dark sheet
+	comet = "", -- falling star, head on the right
+	star_panel = "", -- one of eight cloths of the umbrella of stars
 }
 
 local warned: { [string]: boolean } = {}

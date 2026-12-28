@@ -7,6 +7,9 @@ description: "Builds cutscenes, intros, boss entrances, unlock and gacha moments
 Kit: `roblox/scene-kit/` (`src/SceneKit`, example `demo/SkyGate.luau`, tools). Our own code, free for every game. Client only: the server decides when a scene starts and what it gives.
 Effects inside the scene: `roblox-vfx`. Story and shots: `vfx-meister` → `references/kino-sequenz.md`. A scene already built on `VfxKit.Cutscene` stays there; new and long scenes use SceneKit.
 
+People who walk and act, effects and sound in one file, finished film: `cutscene-studio` (stands on this kit).
+**No advertising:** no Discord, links, "made by" or foreign names in the scene, in object names, descriptions or the final message (user rule, 2026-12-28). A credit only where a licence demands it, in the README.
+
 ## The one rule
 Every picture is a function of the time `t`. No tweens, no waiting, no memory of the frame before. Then any second can be frozen, repeated, measured and skipped. Random things use `Ease.hash(id)`, never `math.random`.
 

@@ -5,6 +5,10 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-28 – Keine Werbung für andere** · „ich will keine werbung machen für sein diskord und schau das bei cutszenes allgemin sowas wie werbung vom den nicht drinnen ist“ · Nutzer · Gilt überall: Cutscenes, Videos, Spiele, Beschreibungen, Skills, Abschluss-Texte. Nennung nur, wo eine Lizenz sie verlangt, dann in README oder Credits · (offen: nein)
+
+**2026-12-28 – Cutscenes und Galaxie-Aura als eigene Skills** · „wir machen es als unser eigenes skill und galaktic aura machen wir den skill bissien anderns und machen es genauso zu unserem skill“ · Nutzer · Beide Lizenzen verbieten eine geänderte Kopie, darum von null gebaut: Kit `cutscene-studio` und Effekt `StarTideAura`. Nie Code oder Bilder aus den Paketen nehmen · (offen: Test in Studio)
+
 **2026-12-28 – MoveKit: Ja zum privaten Hochladen von allem** · „Ja, privat hochladen“, nachdem erklärt wurde, was Hochladen heißt · Nutzer · Gilt für die Liste in `roblox/move-kit/UPLOAD.md` (Bilder, Oberflächen, Formen im neuen Stand, Ton-Datei), nur in sein eigenes Konto, nur kostenlos. Einbauen und Veröffentlichen je ein eigenes Ja · (offen: ja, macht die Laptop-Sitzung)
 
 **2026-12-28 – Immer höchste Qualität, bis ins Detail** · „ich will das du immer alles in hoher qualität machst … grafik und bewegunsschäfre … animationen plus sfx und vfx … für meine videos plus noch für meine gamws“ · Nutzer · Gilt für ALLES (Videos, Spiele, Modelle, Töne): nie eine einfache Fassung schicken, alles mehrmals durchgehen, jedes Teil unter die Lupe, ehrlich sagen, was nicht getestet ist · (offen: nein, Dauerregel)

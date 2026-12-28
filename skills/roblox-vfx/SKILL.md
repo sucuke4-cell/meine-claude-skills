@@ -46,6 +46,7 @@ max 255 per client; Trail.Lifetime is a number; Beam TextureMode Wrap/Static/Str
 
 ## Demos (run without errors in Studio, 2026-12-21; textures uploaded)
 BrainrotAura (T2), CosmicAura (T4), SwordCombo (T3-4), FrostSpecial (T4), Transformation → StormAura (T5).
+**StarTideAura** (T5, 2026-12-28, our own galaxy aura: lake of stars, two ribbons of milky way, umbrella of night sky, falling stars; tint with `color` and `accent`, size with `scale`). Checked in the imitation, **not yet in Studio**; six new pictures not uploaded, plainer ones stand in. Film: `roblox/cutscene-studio/scenes/StarTide.luau`.
 Directional flat shapes (slashes): use `Build.glowCard`, never VelocityPerpendicular particles (Roblox picks their
 in-plane rotation). Card textures point to +Z: turn the card half a turn to point forward. Decal cards are lit by the scene
 (dark ink reads best on bright ground).

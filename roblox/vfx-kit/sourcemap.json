@@ -181,6 +181,13 @@
        ]
       },
       {
+       "name": "StarTideAura",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/Effects/StarTideAura.luau"
+       ]
+      },
+      {
        "name": "StormAura",
        "className": "ModuleScript",
        "filePaths": [

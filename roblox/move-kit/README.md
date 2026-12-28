@@ -1,6 +1,6 @@
 # MoveKit: our own building kit for playable moves
 
-A move (attack, spell, summoned creature) is a short list. Each line names a **piece** and when it plays. 50 pieces, 23 materials, 83 own shapes, 19 own surfaces, 95 own sounds, 39 finished moves.
+A move (attack, spell, summoned creature) is a short list. Each line names a **piece** and when it plays. 50 pieces, 23 materials, 87 own shapes, 19 own surfaces, 95 own sounds, 39 finished moves.
 Everything here is ours: code, shapes (computed in `tools/shapes.py`), pictures (`tools/pictures.py`), moves. Free to use in the user's games.
 Sounds are built from recordings of [BigSoundBank](https://bigsoundbank.com) (CC0). Several body movements are cleaned recordings of real people: *the data used in this project was obtained from mocap.cs.cmu.edu, the database was created with funding from NSF EIA-0196217*. Keep that line in the credits of a game.
 

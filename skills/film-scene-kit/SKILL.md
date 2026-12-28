@@ -4,6 +4,8 @@ description: "Tension scenes for channel VIDEOS and any film made in code, witho
 ---
 # Film scene kit
 
+**No advertising:** no Discord, links, "made by" or foreign names in the scene, in object names, descriptions or the final message (user rule, 2026-12-28). A credit only where a licence demands it, in the README.
+
 Folder `video-studio/scene_kit/`. The sister of `roblox-scene-kit`: same idea, no Roblox needed.
 
 | File | What |
