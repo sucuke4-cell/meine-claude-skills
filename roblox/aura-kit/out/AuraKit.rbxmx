@@ -435,6 +435,7 @@ local Pen = Parts.Pen
 local C, V3, V2 = Color3.fromRGB, Vector3.new, Vector2.new
 local ns, cs, NR = Pen.ns, Pen.cs, NumberRange.new
 local WHITE = Color3.new(1, 1, 1)
+local VEIL = C(206, 186, 255)
 local Look = {}
 Look.color = { hot = C(214, 240, 255), blue = C(110, 170, 255), violet = C(142, 104, 255), deep = C(70, 76, 255), dust = C(176, 176, 226) }
 
@@ -443,7 +444,7 @@ Look.color = { hot = C(214, 240, 255), blue = C(110, 170, 255), violet = C(142, 
 Look.levels = {
 	{ rise = 0.75, ball = 6.5, tall = 8.4, wave = 10, bolts = 3, flare = 2.2, strike = 0, eyes = 0.65, floor = 0.4, glow = 0.55 },
 	{ rise = 1.15, ball = 9.5, tall = 10, wave = 17, bolts = 4, flare = 2, strike = 1.5, eyes = 1, floor = 0.62, glow = 0.9, stones = 7 },
-	{ rise = 1.55, ball = 13, tall = 12.5, wave = 24, bolts = 5, flare = 1.7, strike = 0.85, eyes = 1, floor = 0.5, glow = 0.8, stones = 9, add = 0.55, hover = 1.7, galaxy = 1 },
+	{ rise = 1.55, ball = 13, tall = 12.5, wave = 24, bolts = 5, flare = 1.7, strike = 0.85, eyes = 1, floor = 0.5, glow = 0.8, stones = 9, add = 0.55, hover = 1.7, galaxy = true },
 }
 -- Where small flames sit: part, height of the flame, how far above the middle of the part. R15 and R6.
 Look.limbs = {
@@ -452,26 +453,31 @@ Look.limbs = {
 	{ "Torso", 2.5, 1 }, { "Right Arm", 1.8, 0.9 }, { "Left Arm", 1.8, 0.9 }, { "Right Leg", 1.6, 0.3 }, { "Left Leg", 1.6, 0.3 },
 }
 
+-- Level 3 burns with a galaxy IN the flames (no picture behind him): the same tongues, but of blue gas, pink clouds, dark dust and rising stars. Until that picture
+-- is uploaded it is the usual flame.
+local function flame(l: any): string
+	return if l.galaxy and Parts.Pictures.own("sim_starfire_8x8") then "sim_starfire_8x8" else "sim_flame_8x8"
+end
 -- One kind of simulated flame. tall = studs. The picture carries the colour, `color` only tints it. day = 0 night .. 1 noon: light added to a bright sky is
 -- nothing, so by day the flame covers a little.
 function Look.fire(tall: number, life: number, day: number, o: any): any
 	local see = (o.see or 0.1) * (1 - 0.45 * day)
 	return {
-		Texture = "sim_flame_8x8", FlipbookMode = Enum.ParticleFlipbookMode.Loop, FlipbookFramerate = NR(o.fps or 30, (o.fps or 30) * 1.35), FlipbookStartRandom = true,
+		Texture = o.pic or "sim_flame_8x8", FlipbookMode = Enum.ParticleFlipbookMode.Loop, FlipbookFramerate = NR(o.fps or 30, (o.fps or 30) * 1.35), FlipbookStartRandom = true,
 		Color = cs({ 0, WHITE }, { 0.5, o.color or WHITE }, { 1, o.last or Look.color.violet }), Size = ns({ 0, tall * 0.55, tall * 0.12 }, { 0.3, tall, tall * 0.2 }, { 1, tall * 0.8, tall * 0.2 }),
 		Transparency = ns({ 0, 1 }, { 0.16, see }, { 0.6, see + 0.12 }, { 1, 1 }), Lifetime = NR(life * 0.75, life * 1.2), Speed = NR(tall * 0.12, tall * 0.4), SpreadAngle = V2(o.wide or 10, o.wide or 10),
 		Rotation = NR(-(o.tilt or 14), o.tilt or 14), RotSpeed = NR(-10, 10), Acceleration = V3(0, o.up or 7, 0), LightEmission = (o.add or 0.8) * (1 - 0.5 * day), Brightness = o.bright or 1.5, ZOffset = o.z or 0,
 		VelocityInheritance = o.keep or 0.96, Drag = o.drag or 1.1,
 	}
 end
--- The rows that follow the whole body. at(state) = where the next particle is born (seen from the middle of the body, right / up / towards the camera),
--- rate for the levels 1, 2, 3. tier = still drawn from far away. when = "run" "stand" "floor": only then.
+-- The rows that follow the whole body. at(random, now) = where the next particle is born (seen from the middle of the body, right / up / towards the camera),
+-- rate for the levels 1, 2, 3. tier = still drawn from far away. calm = fades while he runs. needs = stays off until this picture is uploaded (a stand-in would be white fog). when = "run" "stand" "floor": only then.
 Look.rows = {
-	back = { tier = 1, wild = 1.3, rate = { 9, 8.5, 7.5 }, at = function(r) return V3(2.3 * r(), -0.35 + 0.8 * r(), -0.5) end, make = function(u, l, day) return Look.fire(l.tall * u, 0.72, day, { see = 0.3, add = l.add, z = -1.7, bright = 1.12, tilt = 9, fps = 34 }) end },
+	back = { tier = 1, wild = 1.3, rate = { 9, 8.5, 8.5 }, at = function(r) return V3(2.3 * r(), -0.35 + 0.8 * r(), -0.5) end, make = function(u, l, day) return Look.fire(l.tall * u, 0.72, day, { see = 0.3, add = l.add, z = -1.7, pic = flame(l), last = l.galaxy and VEIL, bright = 1.12, tilt = 9, fps = 34 }) end },
 	-- the pale heart of the fire: close to the body, so that he stands in front of light and his outline is clear
 	heart = { tier = 1, rate = { 7, 7, 5 }, at = function(r) return V3(1.7 * r(), 0.3 + 1.2 * r(), -0.4) end, make = function(u, l, day) return Look.fire((2.2 + l.tall * 0.27) * u, 0.5, day, { see = 0.32, add = l.add, z = -1, bright = 1.2, tilt = 12, wide = 13, fps = 38, color = C(222, 236, 255), last = Look.color.blue, up = 11 }) end },
-	right = { tier = 2, wild = 2, rate = { 3.5, 6, 5 }, at = function(r) return V3(1.8 + 0.7 * r(), -1.4 + 0.7 * r(), -0.3) end, make = function(u, l, day) return Look.fire(l.tall * 0.66 * u, 0.6, day, { see = 0.45, add = l.add, z = -1.3, bright = 1, tilt = 16 }) end },
-	left = { tier = 2, wild = 2, rate = { 3.5, 6, 5 }, at = function(r) return V3(-1.8 + 0.7 * r(), -1.4 + 0.7 * r(), -0.3) end, make = function(u, l, day) return Look.fire(l.tall * 0.66 * u, 0.6, day, { see = 0.45, add = l.add, z = -1.3, bright = 1, tilt = 16 }) end },
+	right = { tier = 2, wild = 2, rate = { 3.5, 6, 5 }, at = function(r) return V3(1.8 + 0.7 * r(), -1.4 + 0.7 * r(), -0.3) end, make = function(u, l, day) return Look.fire(l.tall * 0.66 * u, 0.6, day, { see = 0.45, add = l.add, z = -1.3, pic = flame(l), last = l.galaxy and VEIL, bright = if l.galaxy then 0.8 else 1, tilt = 16 }) end },
+	left = { tier = 2, wild = 2, rate = { 3.5, 6, 5 }, at = function(r) return V3(-1.8 + 0.7 * r(), -1.4 + 0.7 * r(), -0.3) end, make = function(u, l, day) return Look.fire(l.tall * 0.66 * u, 0.6, day, { see = 0.45, add = l.add, z = -1.3, pic = flame(l), last = l.galaxy and VEIL, bright = if l.galaxy then 0.8 else 1, tilt = 16 }) end },
 	-- dark smoke behind the light: without it nothing can shine
 	smoke = { tier = 2, rate = { 4, 10, 13 }, at = function(r) return V3(4.6 * r(), 0.2 + 3 * r(), -1.6) end, make = function(u, l, day)
 		local k = l.tall / 8 * u
@@ -484,9 +490,16 @@ Look.rows = {
 	threads = { tier = 3, rate = { 1.2, 2.6, 3.2 }, at = function(r) return V3(2.6 * r(), 0.2 + 3.4 * r(), 0.4) end, make = function(u, l, day)
 		return { Texture = "sim_wisp_8x8", Color = cs({ 0, WHITE }, { 1, Look.color.blue }), Size = ns({ 0, 1.3 * u, 0.3 }, { 0.5, 2.3 * u, 0.5 }, { 1, 2.9 * u, 0.5 }), Transparency = ns({ 0, 1 }, { 0.15, 0.25 }, { 0.7, 0.4 }, { 1, 1 }), Lifetime = NR(0.7, 1.1), Speed = NR(1, 4), SpreadAngle = V2(40, 40), Rotation = NR(0, 360), RotSpeed = NR(-60, 60), Acceleration = V3(0, 5, 0), LightEmission = 1 - 0.4 * day, Brightness = 1.6, ZOffset = 0.3, VelocityInheritance = 0.9, Drag = 1.5 }
 	end },
-	-- stars that rise out of the floor (level 3)
-	stars = { tier = 2, rate = { 0, 0, 7 }, at = function(r) return V3(11 * r(), -2.6 + 1.5 * r(), 11 * r()) end, make = function(u)
-		return { Texture = "glint_star4", Color = cs({ 0, WHITE }, { 1, C(168, 176, 255) }), Size = ns({ 0, 0 }, { 0.2, 0.2 * u, 0.12 }, { 0.5, 0.08 * u, 0.04 }, { 0.75, 0.18 * u, 0.1 }, { 1, 0 }), Transparency = ns({ 0, 0 }, { 1, 0.2 }), Lifetime = NR(1.4, 2.6), Speed = NR(1.2, 3.2), SpreadAngle = V2(12, 12), Rotation = NR(0, 90), RotSpeed = NR(-40, 40), LightEmission = 1, Brightness = 2.2, VelocityInheritance = 0 }
+	-- level 3, the galaxy in the fire: pieces of a spiral arm that are born inside the flames, turn, climb with them and go out
+	dust = { tier = 2, needs = "sim_stardust_8x8", rate = { 0, 0, 5.5 }, at = function(r) return V3(2.5 * r(), 0.7 + 2.4 * r(), -0.7) end, make = function(u, l, day)
+		return { Texture = "sim_stardust_8x8", Color = cs({ 0, WHITE }, { 1, VEIL }), Size = ns({ 0, 3.4 * u, 0.6 }, { 0.5, 6 * u, 1 }, { 1, 7.4 * u, 1 }), Transparency = ns({ 0, 1 }, { 0.15, 0.1 + 0.1 * day }, { 0.7, 0.2 }, { 1, 1 }), Lifetime = NR(1.1, 1.8), Speed = NR(1.5, 4), SpreadAngle = V2(16, 16), Rotation = NR(0, 360), RotSpeed = NR(20, 60), Acceleration = V3(0, 3.5, 0), LightEmission = 0.75 * (1 - 0.6 * day), Brightness = 1.5, ZOffset = -0.9, VelocityInheritance = 0.94, Drag = 0.9 }
+	end },
+	-- two arms of stars and gas (only while he stands: in the wind they would be loose threads) that wind round him from the floor up into the tips of the flames
+	arm1 = { tier = 2, needs = "sim_stardust_8x8", calm = true, rate = { 0, 0, 22 }, at = function(r, now) return Look.arm(r, now, 0) end, make = function(u, l, day) return Look.gas(u, day) end },
+	arm2 = { tier = 2, needs = "sim_stardust_8x8", calm = true, rate = { 0, 0, 22 }, at = function(r, now) return Look.arm(r, now, 0.5) end, make = function(u, l, day) return Look.gas(u, day) end },
+	-- stars that rise in the fire
+	stars = { tier = 2, wild = 1, rate = { 0, 0, 15 }, at = function(r) return V3(3 * r(), -0.8 + 2.6 * r(), 2 * r()) end, make = function(u)
+		return { Texture = "glint_star4", Color = cs({ 0, WHITE }, { 1, C(196, 190, 255) }), Size = ns({ 0, 0 }, { 0.2, 0.26 * u, 0.18 }, { 0.5, 0.1 * u, 0.06 }, { 0.75, 0.24 * u, 0.14 }, { 1, 0 }), Transparency = ns({ 0, 0 }, { 1, 0.2 }), Lifetime = NR(0.9, 1.9), Speed = NR(1.5, 5), SpreadAngle = V2(16, 16), Rotation = NR(0, 90), RotSpeed = NR(-40, 40), Acceleration = V3(0, 3, 0), LightEmission = 1, Brightness = 2.2, VelocityInheritance = 0.92 }
 	end },
 	-- on the floor: a soft wave every second or two, low haze that creeps outwards
 	pulse = { tier = 3, when = "floor", rate = { 0, 0.65, 0.65 }, at = function() return V3(0, 0.14, 0) end, make = function(u, l, day)
@@ -497,12 +510,22 @@ Look.rows = {
 		return { Texture = "sim_smoke_8x8", Color = cs({ 0, C(120, 118, 190) }, { 1, C(58, 52, 96) }), Size = ns({ 0, 1 * u }, { 0.5, 2.1 * u, 0.4 }, { 1, 3 * u, 0.4 }), Transparency = ns({ 0, 1 }, { 0.25, 0.62 }, { 0.6, 0.74 }, { 1, 1 }), Lifetime = NR(1.1, 1.7), Speed = NR(0.4, 1.6), SpreadAngle = V2(88, 88), Rotation = NR(0, 360), RotSpeed = NR(-20, 20), Squash = ns({ 0, -0.45 }, { 1, -0.45 }), LightEmission = 0.1, ZOffset = -0.6, VelocityInheritance = 0 }
 	end },
 }
+-- Where an arm of the galaxy is now: it starts wide over the floor, winds up round the body and gets narrow in the tips (2.4 s from the floor to the top)
+function Look.arm(r: () -&gt; number, now: number, half: number): (Vector3, number)
+	local h = (now / 2.4 + half) % 1
+	local a, far = -now * 4.2 + half * 2 * math.pi, 3.6 * (1 - h) ^ 0.7 + 0.5
+	local x, z = math.cos(a) * far, math.sin(a) * far
+	return V3(x + 0.25 * r(), -2.5 + 7.6 * h + 0.3 * r(), z), if z &gt; 0 and math.abs(x) &lt; 2.3 then 0 else 1 -- never across his body
+end
+function Look.gas(u: number, day: number): any
+	return { Texture = "sim_stardust_8x8", Color = cs({ 0, WHITE }, { 1, VEIL }), Size = ns({ 0, 1 * u, 0.2 }, { 0.3, 1.8 * u, 0.3 }, { 1, 2.4 * u, 0.4 }), Transparency = ns({ 0, 0.5 }, { 0.1, 0 }, { 0.6, 0.2 }, { 1, 1 }), Lifetime = NR(1, 1.35), Speed = NR(0.2, 0.8), SpreadAngle = V2(30, 30), Rotation = NR(0, 360), RotSpeed = NR(30, 80), Acceleration = V3(0, 1.2, 0), LightEmission = 0.85 * (1 - 0.6 * day), Brightness = 1.8, VelocityInheritance = 0.94, Drag = 1 }
+end
 -- Rows that only answer something (Emit): a foot that lands, a jump.
 Look.shots = {
 	print = function(u, l, day) return Look.fire(1.7 * u, 0.62, day, { see = 0.25, bright = 1.1, wide = 4, up = 1.5, keep = 0 }) end, -- a foot leaves a flame behind
 	-- a long flame that licks outwards when it flares up; its top points where it flies
 	tongue = function(u, l, day)
-		local f = Look.fire(l.tall * 0.95 * u, 0.62, day, { see = 0.08, add = l.add, bright = 1.5, wide = 7, z = -0.4, fps = 40, up = 5, drag = 2.4 })
+		local f = Look.fire(l.tall * 0.95 * u, 0.62, day, { see = 0.08, add = l.add, bright = 1.5, pic = flame(l), last = l.galaxy and VEIL, wide = 7, z = -0.4, fps = 40, up = 5, drag = 2.4 })
 		f.Speed, f.Orientation, f.RotSpeed, f.Rotation = NR(l.tall * 0.35 * u, l.tall * 0.8 * u), Enum.ParticleOrientation.VelocityParallel, NR(0), NR(0)
 		return f
 	end,
@@ -1270,12 +1293,16 @@ function Wear.draw(w: any, now: number, dt: number): boolean -- false = nothing 
 		if name == "smoke" then
 			rate *= 1 - 0.6 * w.go -- he would run into his own smoke
 		end
-		if row.tier &gt; tier or first and name ~= "embers" or row.when == "floor" and (not grounded or w.calm &lt; 0.4 or rising) then
+		if row.calm then
+			rate *= calm
+		end
+		if row.tier &gt; tier or row.needs and not Parts.Pictures.own(row.needs) or first and name ~= "embers" or row.when == "floor" and (not grounded or w.calm &lt; 0.4 or rising) then
 			rate = 0
 		end
-		flow(s, rate, tail)
+		local q, on = row.at(random, now)
+		flow(s, rate * (on or 1), tail)
 		if rate &gt; 0 then
-			local q = row.at(random) * u
+			q *= u
 			if row.when == "floor" then
 				place(s, floor.p + V3(q.X, q.Y, q.Z), floor.n)
 			else
@@ -1326,13 +1353,6 @@ function Wear.draw(w: any, now: number, dt: number): boolean -- false = nothing 
 		end
 	elseif w.stones then
 		stones(w, dt, now, false, floor, 0, 0)
-	end
-	if l.galaxy and tier &gt;= 2 and not first then
-		local up2 = mid + V3(0, 2.9 * u, 0) - view * 7 * u
-		local open = if w.late then k else soft(part(t, rise + 0.1, rise + 1.2)) * math.min(k, 1)
-		if to == 3 or from == 3 then
-			Aura.galaxy(p, CFrame.lookAt(up2, up2 + view) * A(R(90), 0, 0) * A(R(-22), 0, R(16)), 24 * u, -now * 0.35 % (2 * math.pi), (if to == 3 then open else k) * (1 - 0.8 * w.go))
-		end
 	end
 	if rising then -- light and dust are pulled in from all sides
 		local x = part(t, 0, rise)
@@ -2386,7 +2406,7 @@ end
 -- Until a picture is uploaded, a simpler one that already has an id stands in for it (no flipbook, no bands).
 local STAND_IN = {
 	flip_smoke_4x4 = "glow_soft", flip_billow_4x4 = "glow_soft", flip_blast_4x4 = "glow_soft", flip_fireball_4x4 = "glow_soft", flip_flame_4x4 = "glow_soft",
-	sim_flame_8x8 = "glow_soft", sim_burst_8x8 = "glow_soft", sim_smoke_8x8 = "glow_soft", sim_wisp_8x8 = "energy_noise", sim_ring_8x8 = "ring_thin", sim_galaxy = "vortex", sim_blade = "glow_soft", sim_slash1 = "slash_crescent", sim_slash2 = "slash_crescent", sim_slash3 = "slash_crescent", sim_slash4 = "slash_crescent",
+	sim_flame_8x8 = "glow_soft", sim_burst_8x8 = "glow_soft", sim_smoke_8x8 = "glow_soft", sim_wisp_8x8 = "energy_noise", sim_starfire_8x8 = "glow_soft", sim_stardust_8x8 = "nebula", sim_ring_8x8 = "ring_thin", sim_galaxy = "vortex", sim_blade = "glow_soft", sim_slash1 = "slash_crescent", sim_slash2 = "slash_crescent", sim_slash3 = "slash_crescent", sim_slash4 = "slash_crescent",
 	band_bolt = "spark_streak", band_blade = "glow_soft", band_soft = "glow_soft", band_core = "spark_streak", band_fire = "energy_noise", band_water = "energy_noise", foam_lace = "ring_thin", puddle = "glow_soft", whirl = "ring_thin",
 	disc_solid = "glow_soft", ring_wave = "ring_thin", dust_ring = "ring_thin", star_impact = "glint_star4", rays_burst = "ring_runes", nebula = "glow_soft", vortex = "ring_thin", frost_floor = "glow_soft", crack_floor = "", sim_crack = "", sim_gaps = "",
 }
@@ -2481,6 +2501,8 @@ return {
 	sim_slash3 = "", -- upload vfx-kit/textures/sim_slash3.png
 	sim_slash4 = "", -- upload vfx-kit/textures/sim_slash4.png
 	sim_smoke_8x8 = "rbxassetid://135386775979776",
+	sim_stardust_8x8 = "", -- upload vfx-kit/textures/sim_stardust_8x8.png
+	sim_starfire_8x8 = "", -- upload vfx-kit/textures/sim_starfire_8x8.png
 	sim_wisp_8x8 = "", -- upload vfx-kit/textures/sim_wisp_8x8.png
 	spark_streak = "rbxassetid://119797909105449",
 	star_field = "rbxassetid://104392579741925",

@@ -61,6 +61,13 @@ return function(X)
 	local most = 0 for i = 1, 12 do J.set(me.Character, 1 + i % 3) run(1.2) most = math.max(most, live()) end run(4) local a = live() for i = 1, 24 do J.set(me.Character, 1 + i % 3) run(1.2) end run(4) hold("changing 36 times does not pile up", live() <= a * 1.5 + 20, a .. " -> " .. live()) hold("one body, one set of emitters", select(2, fires(me)) < 40, select(2, fires(me)))
 	-- settings
 	Kit.settings.stance = false J.set(me.Character, 0) run(3) J.set(me.Character, 3) run(4) hold("without stances he stays on his feet", me.parts.Head.CFrame.p.Y < 5.3) Kit.settings.stance = true
+	-- the galaxy lives in the fire: no plate behind him, and no fog while its pictures are missing
+	do local P = X.mk.Pictures local own = P.own J.set(me.Character, 0) run(3)
+		P.own = function(name) return true end J.set(me.Character, 3) run(5) local q = Kit.worn[me.Character] local plates = 0
+		for _, o in M.workspace:FindFirstChild("MoveKit_Live"):GetDescendants() do if o.ClassName == "Beam" and o.Texture == P.get("sim_galaxy") and o.Enabled then plates += 1 end end
+		hold("level 3: stars and gas in the flames", q.rows.dust.live and q.rows.stars.live and q.rows.back.m.Texture == P.get("sim_starfire_8x8")) hold("no galaxy plate above him", plates == 0, plates)
+		P.own = function(name) return not string.find(name, "sim_star") and own(name) end J.set(me.Character, 0) run(3) J.set(me.Character, 3) run(5) q = Kit.worn[me.Character]
+		hold("pictures not uploaded yet: the usual fire, no white fog", not q.rows.dust.live and not q.rows.arm1.live and q.rows.back.m.Texture == P.get("sim_flame_8x8")) P.own = own end
 	J.set(me.Character, 0) run(4) X.Pl.PlayerRemoving.fire(you) hold("leaving is no problem", true)
 	say(if bad == 0 then "ALL RULES HOLD (" .. n .. " checks)" else bad .. " of " .. n .. " rules broken")
 end

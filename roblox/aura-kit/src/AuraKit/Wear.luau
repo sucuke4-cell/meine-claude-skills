@@ -508,12 +508,16 @@ function Wear.draw(w: any, now: number, dt: number): boolean -- false = nothing 
 		if name == "smoke" then
 			rate *= 1 - 0.6 * w.go -- he would run into his own smoke
 		end
-		if row.tier > tier or first and name ~= "embers" or row.when == "floor" and (not grounded or w.calm < 0.4 or rising) then
+		if row.calm then
+			rate *= calm
+		end
+		if row.tier > tier or row.needs and not Parts.Pictures.own(row.needs) or first and name ~= "embers" or row.when == "floor" and (not grounded or w.calm < 0.4 or rising) then
 			rate = 0
 		end
-		flow(s, rate, tail)
+		local q, on = row.at(random, now)
+		flow(s, rate * (on or 1), tail)
 		if rate > 0 then
-			local q = row.at(random) * u
+			q *= u
 			if row.when == "floor" then
 				place(s, floor.p + V3(q.X, q.Y, q.Z), floor.n)
 			else
@@ -564,13 +568,6 @@ function Wear.draw(w: any, now: number, dt: number): boolean -- false = nothing 
 		end
 	elseif w.stones then
 		stones(w, dt, now, false, floor, 0, 0)
-	end
-	if l.galaxy and tier >= 2 and not first then
-		local up2 = mid + V3(0, 2.9 * u, 0) - view * 7 * u
-		local open = if w.late then k else soft(part(t, rise + 0.1, rise + 1.2)) * math.min(k, 1)
-		if to == 3 or from == 3 then
-			Aura.galaxy(p, CFrame.lookAt(up2, up2 + view) * A(R(90), 0, 0) * A(R(-22), 0, R(16)), 24 * u, -now * 0.35 % (2 * math.pi), (if to == 3 then open else k) * (1 - 0.8 * w.go))
-		end
 	end
 	if rising then -- light and dust are pulled in from all sides
 		local x = part(t, 0, rise)

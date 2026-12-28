@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Real smoke, fire and energy: a small fluid simulation (air that moves, heat that rises, whirls) filmed into 8 x 8 flipbooks for ParticleEmitters.
-  python3 tools/sim_textures.py <folder> [names]      names: flame burst smoke wisp ring  and galaxy blade (one picture) slash (four)  (each about 20 s, one process each)
+  python3 tools/sim_textures.py <folder> [names]      names: flame burst smoke wisp ring starfire stardust  and galaxy blade (one picture) slash (four)  (each about 20 s, one process each)
 2048 px (256 per picture) for films; Roblox shows 1024. Our own code and pictures. Use: FlipbookLayout Grid8x8, LightEmission 1 for light, 0 for smoke."""
 import os, sys, numpy as np
 from concurrent.futures import ProcessPoolExecutor
@@ -114,7 +114,41 @@ def crack(out, n=1024, seed=9):                             # broken floor with 
     wide = (.0018 + .0056 * end ** 1.6 * (.5 + lot)) * stay + 1e-5; line = np.exp(-(gap / wide) ** 2) * stay; halo = gaussian_filter(line, 7) * 1.5 + gaussian_filter(line, 26) * 1.6; heat = np.clip(line * (.55 + .5 * end) + halo * .42 * end ** .5, 0, 1)
     Image.fromarray(np.clip(light(heat), 0, 255).astype(np.uint8)).save(out.replace('_8x8', '')); dark = np.exp(-(gap / (wide * 1.7)) ** 2) * stay
     Image.fromarray((np.dstack([np.ones((n, n, 3)), np.clip(dark, 0, 1)]) * 255).astype(np.uint8)).save(out.replace('crack_8x8', 'gaps'))
-ALL = dict(crack=crack, slash=slash, blade=blade, galaxy=galaxy, flame=flame, burst=burst, smoke=puff, wisp=wisp, ring=ring)
+COSMOS = [(0, (14, 6, 52)), (.2, (44, 22, 140)), (.42, (74, 62, 236)), (.66, (104, 150, 255)), (.86, (186, 218, 255)), (1, (255, 250, 240))]
+class Stars:                                                 # points of light that swim along in the moving air and twinkle; born anew where `where` allows it
+    def __init__(s, a, k, where): s.a, s.k = a, k; s.r = np.random.default_rng(77); s.p = np.zeros((k, 2)); s.big = s.r.uniform(0, 1, k) ** 5; s.ph = s.r.uniform(0, 6.28, k); s.age = s.r.uniform(0, 1, k); s.new(np.ones(k, bool), where)
+    def new(s, m, where): q = np.maximum(where, 0).ravel().astype(np.float64); i = s.r.choice(q.size, int(m.sum()), p=q / q.sum()); s.p[m] = np.stack([i % s.a.n, i // s.a.n], -1) + s.r.uniform(-.5, .5, (int(m.sum()), 2))
+    def move(s, dt=1.): x, y = s.p.T; at = [y, x]; s.p[:, 0] += dt * map_coordinates(s.a.u, at, order=1, mode='nearest'); s.p[:, 1] += dt * map_coordinates(s.a.v, at, order=1, mode='nearest')
+    def draw(s, t, up=2):                                    # `up` times finer than the air, so that a star stays a point
+        n = s.a.n * up; m = np.zeros((n, n), f32); x, y = (s.p * up).T; i, j = x.round().astype(int), y.round().astype(int); ok = (i > 1) & (j > 1) & (i < n - 2) & (j < n - 2); tw = .55 + .45 * np.sin(t * .5 + s.ph); np.add.at(m, (j[ok], i[ok]), ((.5 + 4.5 * s.big) * tw)[ok]); return gaussian_filter(m, .85) * 2.4 + gaussian_filter(m * (m > 2.2), 2.1) * 2.1
+def cosmos(T, hue, pts, a=1., stops=COSMOS):                 # gas of a galaxy: dark violet at the edge, blue arms, warm where it is thickest, pink clouds, dark dust, stars on top
+    T, hue = (np.asarray(Image.fromarray(q.astype(f32)).resize(pts.shape, Image.BICUBIC)) for q in (T, hue)); T = np.clip(T, 0, 1); pink = np.clip(hue * .75 - .35, 0, 1)[..., None] * np.clip(T * 2.2, 0, 1)[..., None]; dust = np.clip(-hue * .8 - .55, 0, .75)
+    c = ramp(T, stops); c = c * (1 - .85 * pink) + .85 * pink * np.array([255, 84, 190]) * (.45 + .75 * T[..., None]); dust = dust * 1.1; c = c * (1 - dust)[..., None] + dust[..., None] * np.array([52, 30, 150]); al = np.clip(T * 1.9, 0, 1) ** 1.15 * (1 - .45 * dust); st = 1 - np.exp(-1.5 * pts * np.clip(T * 7 - .12, 0, 1)); c = c + (255 - c) * st[..., None]; return np.dstack([c, 255 * np.clip(np.maximum(al, st), 0, 1) * a])
+def starfire(out, n=288, seed=31):                           # the flame again, but a galaxy burns in it: same tongue, colours of gas clouds, stars that rise with it (loop)
+    a = Air(n, seed); F = []; N = 64; over = 16; pre = 60; c = n / 2; hue = a.noise(13) * .7 + a.noise(5) * .45; S = None
+    for i in range(pre + N + over):
+        for _ in range(3):
+            t = (i * 3 + _) / 3; g = np.exp(-(abs(a.x - c - 6 * np.sin(t * .16)) / (n * .15)) ** 3 - ((a.y - n * .86) / (n * .045)) ** 2); m = np.clip(.86 + .4 * np.sin(a.x * .11 + t * .37) * np.sin(t * .27 + a.x * .05), 0, 1.3)
+            a.T = np.maximum(a.T, (g * m).astype(f32)); a.u += (.3 * a.noise(18) * g).astype(f32); a.u -= .0011 * (a.x - c) * np.clip(a.T * 4, 0, 1); a.step(1.0, rise=.1, whirl=.16, cool=.9885, drag=.991); a.T = np.maximum(0, a.T - .0014)
+            hue = a.move(hue, 1., 1); fresh = np.clip(g * 1.4, 0, 1); hue = hue * (1 - .12 * fresh) + .12 * fresh * (1.25 * np.sin(t * .13 + a.x * .045) + .55 * np.sin(t * .31 - a.x * .09))
+            if S is None and t > 30: S = Stars(a, 210, a.T + .001)
+            if S: S.move(); q = map_coordinates(a.T, S.p.T[::-1], order=1, mode='constant'); S.age += .006 + .02 * (q < .05); old = (S.age > 1) | (q < .015); S.age[old] = 0; S.new(old, a.T * np.clip((a.y / n - .3) * 2, .15, 1) + 1e-6)
+        if i >= pre:
+            foot = np.clip((n * .885 - a.y) / (n * .07), 0, 1) ** 1.3; F.append(cosmos(np.clip(gaussian_filter(a.T, .7) * 1.04, 0, 1) ** 1.12 * foot, hue, S.draw(i)))
+    for j in range(over): k = j / over; F[j] = F[j] * k + F[N + j] * (1 - k)
+    sheet(F[:N], out, crop=(.17, .27, .66))
+def stardust(out, n=512, seed=36):                           # a piece of a spiral arm: threads of gas full of stars that wind up, spread and go out. Computed directly, not with the air
+    a = Air(n, seed); c = n / 2; X, Y = (a.x - c) / c, (a.y - c) / c; big, mid, low, fine, h1, h2 = (a.noise(q) for q in (46, 20, 34, 6, 40, 13)); R = a.r; k = 230; F = []
+    sr, sa, sb, sp = R.uniform(0, 1, k) ** .7 * .62, R.uniform(0, 6.283, k), R.uniform(0, 1, k) ** 5, R.uniform(0, 6.28, k)
+    def at(f, x, y): return map_coordinates(f, [((y + 1) * c) % n, ((x + 1) * c) % n], order=1, mode='wrap')
+    for i in range(64):
+        t = i / 63; g = 1 / (.78 + .34 * t ** .6); x, y = X * g, Y * g; r = np.hypot(x, y); wind = (.5 + 2.1 * t) * np.exp(-(r / .42) ** 1.5); co, si = np.cos(wind), np.sin(wind); x, y = x * co + y * si, y * co - x * si
+        wx, wy = at(low, x, y + .2 * t) * .085, at(big, x + .3, y - .17 * t) * .085; p, q = x + wx, y + wy; n1, n2, n3 = at(mid, p, q), at(big, p + .11, q - .06 * t), at(fine, p + .04 * t, q)
+        thread = np.exp(-abs(n1 + .25 * n3) * 2.6) * .85 + np.exp(-abs(n2 + .12 * n3) * 3.4) * .6; env = np.exp(-((r + .06 * at(low, x, y)) / .47) ** 2.6); body = np.clip(.34 + .30 * at(low, p * 1.3, q * 1.3) + .16 * n1 + .10 * n3, 0, 1); T = np.clip(env * (thread * (.55 + .16 * n2) + body * .75) - .04 - .30 * t ** 2, 0, 1)
+        v = (.5 + 2.1 * t) * np.exp(-(sr / .42) ** 1.5); px, py = sr * np.cos(sa + v) / g, sr * np.sin(sa + v) / g; m = np.zeros((n, n), f32); ix, iy = ((px + 1) * c).astype(int), ((py + 1) * c).astype(int); np.add.at(m, (iy.clip(2, n - 3), ix.clip(2, n - 3)), (.5 + 4.5 * sb) * (.55 + .45 * np.sin(i * .5 + sp)))
+        pts = gaussian_filter(m, .85) * 2.6 + gaussian_filter(m * (m > 2.2), 2) * 3.4; F.append(cosmos(gaussian_filter(np.clip(T, 0, 1), .6), at(h1, p, q) * .8 + at(h2, p, q) * .5, pts * np.clip((.8 - np.hypot(X, Y)) * 5, 0, 1), min(1, (i + 1) / 9) * min(1, (64 - i) / 30)))
+    sheet(F, out)
+ALL = dict(starfire=starfire, stardust=stardust, crack=crack, slash=slash, blade=blade, galaxy=galaxy, flame=flame, burst=burst, smoke=puff, wisp=wisp, ring=ring)
 def one(a): ALL[a[0]](f'{a[1]}/sim_{a[0]}_8x8.png'); return a[0]
 if __name__ == '__main__':
     os.environ['OMP_NUM_THREADS'] = '1'; names = sys.argv[2:] or list(ALL)

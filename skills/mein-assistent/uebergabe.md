@@ -1,4 +1,9 @@
-# AKTUELL (2026-12-28, Cloud-Sitzung, abends): AuraKit Version 2, eigene Töne, stärkere Effekte
+# AKTUELL (2026-12-28, Cloud-Sitzung, nachts): Aura Stufe 3, die Galaxie steckt jetzt im Feuer
+- Wunsch: keine Galaxie-Scheibe über dem Spieler, sondern „zusammen vermischen mit der aura“. Die Scheibe ist weg. Neu: Sternen-Feuer (`sim_starfire_8x8`), Sternenstaub (`sim_stardust_8x8`), zwei Spiralarme um den Körper (`Look.luau`: Zeilen `dust`, `arm1`, `arm2`, `stars`). Stufe 1 und 2 und alle Töne sind gleich geblieben.
+- **Achtung Laptop-Sitzung:** bis die zwei neuen Bilder oben sind, brennt Stufe 3 in Studio absichtlich mit dem normalen blauen Feuer. Es fehlen jetzt fünf Bilder und die Ton-Datei (`roblox/aura-kit/UPLOAD.md`), **noch kein Ja**.
+- Geprüft: 58 Regeln in der Nachahmung, auch mit der Bildgröße von Roblox (1024). Nicht: Studio, Handy, zwei Spieler. Kein Ja für den Einbau in ein Spiel.
+
+# (2026-12-28, davor, Cloud-Sitzung): AuraKit Version 2, eigene Töne, stärkere Effekte
 - Der Nutzer fand das Feuer-Geräusch unpassend und wollte alles „stärker und wilder“. Neu: `Ear.luau` (Ton-Spieler), `Tones.luau` (Liste), `tools/sounds.py` (baut die 21 Töne), `tools/ear.py` (Film-Ton wie im Spiel). MoveKit-Töne werden hier nicht mehr benutzt.
 - Neue Effekte: Aufflammen alle 2 Sekunden, Blitze in den Boden, Feuersäule und Rundum-Blitze beim Ausbruch.
 - **Achtung Laptop-Sitzung:** in Studio ist die Aura **stumm**, bis `AuraKit.ogg` hochgeladen ist und die Nummer in `Tones.luau` steht. Dafür fehlt das Ja (drei Bilder + eine Ton-Datei). Auf dem Handy die vielen Blitz-Bänder beim Ausbruch ansehen (264 Beams für ein Drittel einer Sekunde).
