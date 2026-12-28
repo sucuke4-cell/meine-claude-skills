@@ -211,10 +211,10 @@ function Pen.skirt(p: Pen, name: string, at: number, spot: any, r: number, color
 		local d, h = Num.dir(a), Num.hash(i, p.seed + 31)
 		local s = r * (0.2 + 0.14 * h)
 		p:burst(name .. "sk" .. i, at + 0.03 * h, 1, CFrame.lookAt(spot.p + d * r * 0.26 + V3(0, s * 0.42, 0), spot.p + d * r * 2 + V3(0, s * 0.5, 0)), nil, function()
-			if i % 2 == 0 then -- every second puff is thin and wide: hard balls alone look like popcorn
+			if i % 3 ~= 0 then -- most puffs are thin and wide: hard balls alone look like popcorn
 				return { Texture = "flip_smoke_4x4", Color = cs({ 0, color:Lerp(WHITE, 0.05) }, { 1, color:Lerp(BLACK, 0.12) }), Size = ns({ 0, s * 0.7 }, { 0.3, s * 1.5 }, { 1, s * 2.1 }), Transparency = ns({ 0, 0.3 }, { 0.5, 0.5 }, { 1, 1 }), Lifetime = NumberRange.new(0.7, 1.15), Speed = NumberRange.new(r * 1.5, r * 2.1), Drag = 3.4, Acceleration = V3(0, 2, 0), Rotation = NumberRange.new(0, 360), RotSpeed = NumberRange.new(-40, 40), LightEmission = 0.05 }
 			end
-			return { Texture = "flip_billow_4x4", Color = cs({ 0, color:Lerp(WHITE, 0.12) }, { 1, color:Lerp(BLACK, 0.18) }), Size = ns({ 0, s * 0.45 }, { 0.3, s * 0.95 }, { 1, s * 1.25 }), Transparency = ns({ 0, 0 }, { 0.6, 0.12 }, { 1, 1 }), Lifetime = NumberRange.new(0.75 + 0.35 * h), Speed = NumberRange.new(r * (1.9 + 0.9 * h) * (o and o.speed or 1)), Drag = 4.2, EmissionDirection = Enum.NormalId.Front, Squash = ns({ 0, -0.55 }, { 1, -0.4 }), Rotation = NumberRange.new(-14 + 28 * h), RotSpeed = NumberRange.new(-20, 20), LightEmission = o and o.glow or 0 }
+			return { Texture = "flip_billow_4x4", Color = cs({ 0, color:Lerp(WHITE, 0.12) }, { 1, color:Lerp(BLACK, 0.18) }), Size = ns({ 0, s * 0.45 }, { 0.3, s * 0.95 }, { 1, s * 1.25 }), Transparency = ns({ 0, 0.1 }, { 0.5, 0.42 }, { 1, 1 }), Lifetime = NumberRange.new(0.75 + 0.35 * h), Speed = NumberRange.new(r * (1.9 + 0.9 * h) * (o and o.speed or 1)), Drag = 4.2, EmissionDirection = Enum.NormalId.Front, Squash = ns({ 0, -0.55 }, { 1, -0.4 }), Rotation = NumberRange.new(-14 + 28 * h), RotSpeed = NumberRange.new(-20, 20), LightEmission = o and o.glow or 0 }
 		end)
 	end
 end
@@ -287,8 +287,17 @@ function Pen.bolt(p: Pen, at: number, life: number, a: Vector3, b: Vector3, wide
 	if Easel.detail > 0.6 then
 		p.e:band("glow_soft", { pts[1], pts[2 + n // 3], pts[1 + n - n // 3], pts[n + 1] }, wide * 5, color, 0.62 + 0.38 * fade, { glow = 1, bright = 1.2 })
 	end
-	p.e:band("lightning_strip", pts, wide * 3.2, color, 0.1 + 0.9 * fade, { glow = 1, bright = 2.4 * flick })
-	p.e:band("spark_streak", pts, wide * 0.9, color:Lerp(WHITE, 0.72), fade, { glow = 1, bright = 3 * flick })
+	-- both ends run out to a point, a band cut off square looks like a stick
+	local tip = o and o.ends or 0.16
+	local function slim(k: number): number
+		return 0.12 + 0.88 * math.min(1, k / tip, (1 - k) / tip)
+	end
+	p.e:band("lightning_strip", pts, function(k: number)
+		return wide * 3.2 * slim(k)
+	end, color, 0.1 + 0.9 * fade, { glow = 1, bright = 2.4 * flick })
+	p.e:band("spark_streak", pts, function(k: number)
+		return wide * 0.9 * slim(k)
+	end, color:Lerp(WHITE, 0.72), fade, { glow = 1, bright = 3 * flick })
 	for f = 1, if Easel.detail > 0.6 then o and o.forks or 3 else 1 do
 		local i = 2 + math.floor(Num.hash(f, beat + p.seed) * (n - 2))
 		local from = pts[i]
@@ -296,7 +305,7 @@ function Pen.bolt(p: Pen, at: number, life: number, a: Vector3, b: Vector3, wide
 		local len = long * (0.1 + 0.16 * Num.hash(f, beat + 3))
 		local side = s1 * (Num.hash(f, beat) - 0.5) * len * 0.3
 		p.e:band("lightning_strip", { from, from + d * len * 0.5 + side, from + d * len }, function(k: number)
-			return wide * 1.7 * (1 - 0.7 * k)
+			return wide * 1.7 * (1 - 0.95 * k)
 		end, color, function(k: number)
 			return 0.25 + 0.75 * math.max(k * 0.8, fade)
 		end, { glow = 1, bright = 2 })

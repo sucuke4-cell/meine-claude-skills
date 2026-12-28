@@ -19,6 +19,7 @@ local function puddle(p: any, g: any, r: number, row: any, see: number, turn: nu
 	local body, foam = skin(row)
 	local cf = Ground.frame(g, Vector3.zAxis, 0.1) * A(0, turn, 0)
 	local hot = row.glow > 0.5
+	foam = if hot then foam else foam:Lerp(body, 0.3)
 	p.e:flat("puddle", cf * CFrame.new(0, -0.03, 0), r * 2.16, row.dark, see * 0.9 + 0.1, { glow = 0, z = 0.1 })
 	p.e:flat("puddle", cf, r * 2, if hot then body else body:Lerp(row.dark, 0.45), see * 0.85 + 0.15 * (1 - row.tr), { glow = if hot then 0.5 else 0, bright = if hot then 1.5 else 1.05, z = 0.16 })
 	p.e:flat("foam_lace", cf * CFrame.new(0, 0.03, 0) * A(0, t * 0.12, 0), r * 1.7, foam, 1 - (1 - see) * 0.42, { glow = if hot then 1 else 0.3, bright = 1.3, z = 0.2 })
@@ -114,7 +115,7 @@ return {
 				local z0 = Ground.under(mid).p - V3(0, 0.35, 0)
 				local whole = CFrame.lookAt(z0, z0 + s.dir) * A(math.rad(-14 * fall - 2 * math.sin(t * 4)), 0, 0)
 				p.e:shape("swell", whole, V3(c.wide * 1.06, H * (1 + 0.03 * math.sin(t * 6)), H * (1.05 + 0.9 * fall)), body:Lerp(row.light, 0.42), if row.glow > 0.5 then row.mat else Enum.Material.SmoothPlastic, 0)
-				p.e:shape("swell", whole * CFrame.new(math.sin(t * 2) * 0.8, 0, H * 0.34), V3(c.wide * 0.98, H * 0.86, H * 1.15), body:Lerp(row.light, 0.16), if row.glow > 0.5 then row.mat else Enum.Material.SmoothPlastic, 0)
+				p.e:shape("swell", whole * CFrame.new(math.sin(t * 2) * 0.8, 0, H * 0.8), V3(c.wide * 0.98, H * 0.86, H * 1.15), body:Lerp(row.light, 0.16), if row.glow > 0.5 then row.mat else Enum.Material.SmoothPlastic, 0)
 				p.e:shape("froth", whole * CFrame.new(0, H * 0.015, 0), V3(c.wide * 1.06, H * (1 + 0.03 * math.sin(t * 6)), H * (1.05 + 0.9 * fall)), foam, if row.glow > 0.5 then Enum.Material.Neon else Enum.Material.SmoothPlastic, 0)
 				p.e:lamp((whole * CFrame.new(0, H * 0.55, -H * 0.75)).Position, body:Lerp(foam, 0.55), 3 * up * (1 - fall), H * 2.4)
 				p.e:lamp((whole * CFrame.new(0, H * 0.8, H * 1.6)).Position, body:Lerp(foam, 0.45), 2.2 * up * (1 - fall), H * 2.2)

@@ -24,7 +24,7 @@ return {
 		say = "A giant hand from the sky. mode slam (a fist falls), palm (flat, squashes), flick (a finger snaps somebody away), swat (sweeps from the side), clap (two hands), snatch (comes down, closes round one person, carries him up and throws him down).",
 		set = { mode = "slam", size = 9, wait = 0.55, stay = 0.8, damage = 34, push = 52, lift = 40, claws = false, hold = 1.7 },
 		stuff = "stone",
-		marks = { "show", "hit", "gone", "caught" },
+		marks = { "show", "hit", "gone", "caught", "drop" },
 		plan = function(c)
 			c.hit = c.wait + (if c.mode == "flick" then 0.34 else 0.2)
 			c.stop = c.hit + c.stay + 1.6
@@ -44,6 +44,7 @@ return {
 				z.r, z.t1, z.hold, z.till, z.mark, z.after, z.throw, z.throwup, z.damage = c.size * 0.6, c.hit + 0.12, c.hold, true, "caught", c.damage, 30, -46, c.damage * 0.3
 				c.stop = c.hit + c.stay + 1.6
 				c.marks.gone = c.hit + c.stay
+				c.marks.drop = c.hit + c.hold + 0.12
 			end
 			c.palm = function(t: number): Vector3 -- where the middle of the closed hand is
 				local up = Num.soft(Num.part(t, c.hit + 0.18, c.hit + 0.75)) * (1 - 0.35 * Num.into(Num.part(t, c.hit + c.hold - 0.18, c.hit + c.hold), 2))

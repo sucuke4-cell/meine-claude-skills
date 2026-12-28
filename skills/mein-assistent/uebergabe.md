@@ -1,4 +1,11 @@
-# AKTUELL (2026-12-28, neueste): MoveKit, eigener Baukasten für spielbare Attacken (Version 1.31.0)
+# AKTUELL (2026-12-28, neueste): MoveKit in hoher Qualität (Version 1.32.0)
+- Ort: `roblox/move-kit/` (README lesen). Neu gegenüber 1.31.0: eigene Figuren mit Kleidern, Fingern und Gesicht (`Doll`), Bewegungen aus echten Aufnahmen (`Recorded`), 19 Oberflächen (`surfaces/`), Nacht-Marktplatz als Testwelt (`Square`), 95 Töne mit Regeln pro Baustein (`Voice`, `Sounds`, `tools/sounds.py`), 83 Formen, bessere Effekte, große Dinge vor der Kamera werden durchsichtig, Getroffene fallen und stehen echt auf.
+- Film mit Kamerafahrten und Ton: `tools/cut.py` + `tools/film/trailer.json`.
+- Geprüft mit `tools/check.sh`: Typen, Übersetzen, 129 Abläufe, 37 Server-Regeln, 83 Formen. **Nicht in Studio, nicht am Handy, Töne nie in Roblox gehört.**
+- **Laptop-Sitzung, nächster Schritt: hochladen.** Der Nutzer hat am 28.12.2026 „Ja, privat hochladen“ gesagt, für **alles** in `roblox/move-kit/UPLOAD.md`: 21 Effekt-Bilder, 59 Oberflächen-Bilder, `out/shapes.glb` (neuer Stand, 83 Formen), `MoveKit.ogg` (Vault `Assets/MoveKit/`). Schritt für Schritt steht dort, `tools/put_ids.py` trägt die Nummern ein. Danach Testwelt öffnen und ansehen.
+- **Kein Ja** für: Einbau in Rain Catcher, Veröffentlichen, alles, was Robux kostet.
+
+# (2026-12-28, davor): MoveKit, eigener Baukasten für spielbare Attacken (Version 1.31.0)
 - Ort: `roblox/move-kit/` (README lesen). 50 Bausteine, 39 eigene Attacken, 54 eigene Formen, Server, Handy-Liste, Testwelt `out/MoveKit_TestWorld.rbxlx`. Alles eigener Code, gegen das Paket des Kollegen verglichen (nur übliche Roblox-Zeilen gleich).
 - Geprüft mit `tools/check.sh` (15 Sekunden): Typen, Übersetzen, 115 Abläufe, 37 Server-Regeln, 54 Formen. **Nicht in Studio geöffnet, nicht am Handy.** Das ist der nächste Schritt.
 - **Laptop-Sitzung:** (1) Testwelt öffnen, Play, rote Zeilen im Output melden. Achtung: Farbe der EditableMesh-Formen und Größe der Partikel vergleichen. (2) **Ja zum privaten Hochladen ist da** (Antwort „ja passt“ auf genau diese Frage) für fünf Bilder in `roblox/vfx-kit/textures/`: `flip_blast_4x4`, `flip_billow_4x4`, `flip_rock_4x4`, `crack_floor`, `ring_wave`. Nummern in `roblox/vfx-kit/src/VfxKit/Textures.luau`, dann `python tools/build_place.py` im move-kit. Vorher prüfen, ob die Bilder schon oben sind.
