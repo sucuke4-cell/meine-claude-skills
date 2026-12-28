@@ -48,6 +48,8 @@ def play(name, dump=True, tool="driver.luau"):
     if r.returncode or not J["plan"]: sys.exit("the scene does not run:\n" + "\n".join(J["warn"][:9]) + r.stderr[-1800:])
     for e in J["emits"]: e[5] = where[e[5]]
     for w in J["warn"][:9]: print("  " + w)
+    P = J["plan"]  # the last picture before a cut is marked: nobody slides into the next shot (pictures are in story time, the plan in screen time)
+    for i in {int(p["t"] * 30 + 1e-3) for p, q in zip(P, P[1:]) if p["shot"] != q["shot"]}: J["frames"][i] = '{"cut":1,' + J["frames"][i].lstrip()[1:]
     if dump:
         d = os.path.join(WORK, os.path.basename(name).replace(".luau", "")); os.makedirs(d, exist_ok=True); J["dir"] = d; open(d + "/stage.json", "w").write(stage)
         open(d + "/scene.json", "w").write('{"fps":30,"frames":[' + ",\n".join(J["frames"]) + '],"sounds":[],"emits":' + json.dumps(J["emits"]) + ',"props":[' + ",".join(J["props"]) + "]}"); J["frames"] = len(J["frames"])

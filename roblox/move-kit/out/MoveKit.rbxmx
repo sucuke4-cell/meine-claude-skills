@@ -303,7 +303,6 @@ return Acting
 <Item class="ModuleScript" referent="R260"><Properties><string name="Name">Aura</string><ProtectedString name="Source">-- Aura: energy that looks real. Flames, bursts and smoke come from a fluid simulation (vfx-kit/tools/sim_textures.py), nothing has an outline.
 -- Built like the good ones: the same few emitters on EVERY limb, a big fire behind the body, dark smoke behind that, lightning, light on the floor.
 -- One family of colours: dark violet smoke, blue flames, white core. All functions draw one picture and take the pen of the beat.
-local Easel = require(script.Parent.Easel)
 local Num = require(script.Parent.Num)
 local Pen = require(script.Parent.Pen)
 local Ground = require(script.Parent.Ground)
