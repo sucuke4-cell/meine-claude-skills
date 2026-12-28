@@ -15,7 +15,7 @@ Pl.PlayerAdded, Pl.PlayerRemoving, Pl.LocalPlayer = sig(), sig(), me
 local said, kids = {}, { MoveKit = node("MoveKit"), MoveKit_Shapes = { GetChildren = function() return {} end } }
 local RS = { FindFirstChild = function(_, n) return kids[n] end, WaitForChild = function(_, n) return assert(kids[n], n) end }
 W.services.ReplicatedStorage = RS
-W.services.UserInputService = { TouchEnabled = false, KeyboardEnabled = true }
+W.services.UserInputService = { PreferredInput = M.Enum.PreferredInput.KeyboardAndMouse, GetPropertyChangedSignal = function() return sig() end }
 local new = M.Instance.new
 env.Instance = { new = function(c) if c ~= "RemoteEvent" then return new(c) end
 	local r = { ClassName = c, OnServerEvent = sig(), OnClientEvent = sig() }

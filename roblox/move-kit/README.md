@@ -4,7 +4,7 @@ A move (attack, spell, summoned creature) is a short list. Each line names a **p
 Everything here is ours: code, shapes (computed in `tools/shapes.py`), pictures (`tools/pictures.py`), moves. Free to use in the user's games.
 Sounds are built from recordings of [BigSoundBank](https://bigsoundbank.com) (CC0). Several body movements are cleaned recordings of real people: *the data used in this project was obtained from mocap.cs.cmu.edu, the database was created with funding from NSF EIA-0196217*. Keep that line in the credits of a game.
 
-**Honest state:** checked with an imitation of Roblox (types, compile, every move from click to end, server rules, every shape built). **Not yet opened in Roblox Studio, not yet on a phone.** The pictures and films in this repo come from our preview, not from the game.
+**Honest state:** checked with an imitation of Roblox (types, compile, every move from click to end, server rules, every shape built). **Played in Roblox Studio on 2026-12-28:** all 39 moves with real pictures, 20 surfaces and sound (temporary ids, nothing uploaded), no red line, mostly 47 to 58 frames per second on a laptop while recording; button, key with mouse aim, death in the middle of a move and the simulated phone work. **Not yet on a real phone, not yet with two players.** The pictures and films in this repo come from our preview and were made before that test: in Studio line pictures now stand upright, craters are dark earth and the light is Realistic.
 
 ## Try it (nothing is uploaded)
 
@@ -68,7 +68,7 @@ Good moves in short: one clear picture nobody has seen a hundred times; the body
 bash tools/check.sh <folder with luau, luau-lsp, luau-compile, globalTypes.d.luau>
 ```
 
-About 35 seconds, all in parallel. It also writes the two Studio files again. New shape: a function in `tools/shapes.py`, then run it. New picture: `tools/pictures.py`. The four pages of pictures: `tools/gallery.py`. Look at a move without Roblox: `tools/film.py` (records) + `tools/film/render.mjs` (pictures and films). A whole film with moving cameras and sound: `tools/cut.py` (first `--still`, then the long run; example `tools/film/trailer.json`). After a new piece: `python3 tools/docs.py`.
+About one minute, all in parallel. It also writes the two Studio files again. New shape: a function in `tools/shapes.py`, then run it. New picture: `tools/pictures.py`. The four pages of pictures: `tools/gallery.py`. Look at a move without Roblox: `tools/film.py` (records) + `tools/film/render.mjs` (pictures and films). A whole film with moving cameras and sound: `tools/cut.py` (first `--still`, then the long run; example `tools/film/trailer.json`). After a new piece: `python3 tools/docs.py`.
 
 ## What it can do, by wish
 
@@ -90,5 +90,6 @@ About 35 seconds, all in parallel. It also writes the two Studio files again. Ne
 
 - Real slow motion of the whole game (Roblox has none).
 - Change into another whole figure (only into a material). No talking giant face, only the eye.
-- Big things between camera and player turn clear (`Easel.veil`), tested only in our preview.
-- Heaviest move: EelCall (about 370 beams for a moment). Phones draw fewer forks, particles and no lamps, but nobody has measured it on a phone yet.
+- Big things, smoke and thrown people between camera and player turn clear (`Easel.veil`, `Easel.settle`, `fade` in `Stage`).
+- Heaviest move: EelCall (about 370 beams for a moment). Phones draw fewer forks, particles and no lamps, but nobody has measured it on a real phone yet.
+- All pictures stay on the graphics card (35 tiny, nearly clear beams in front of the camera). `Pictures.keep = false` stops that outside of fights.

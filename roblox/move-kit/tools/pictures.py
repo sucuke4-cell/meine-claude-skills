@@ -1,5 +1,6 @@
 """Own pictures for MoveKit, calculated (white with alpha; the code gives the colour).   python tools/pictures.py  -> pictures/*.png
-band_*  run without a seam from left to right, because a band is made of many beams and every beam shows the whole picture."""
+band_*  run without a seam from TOP to BOTTOM: a Roblox beam lays the top edge of its picture at Attachment0 and the bottom edge at Attachment1 (measured in Studio),
+        and a band is made of many beams where every beam shows the whole picture. They are drawn lying down here and turned when saved."""
 import os
 import numpy as np
 from PIL import Image
@@ -15,6 +16,7 @@ def noise(h, w, cells, octs=4, wrap=("wrap", "wrap")):  # soft noise 0..1, seaml
 stretch = 1.0
 def save(name, a, v=None):
     a = np.clip(a, 0, 1); v = np.ones_like(a) if v is None else np.clip(v, 0, 1)
+    if name.startswith("band_"): a, v = a.T, v.T
     Image.fromarray(np.dstack([(v * 255).astype(np.uint8)] * 3 + [(a * 255).astype(np.uint8)])).save(os.path.join(OUT, name + ".png"), optimize=True)
 def smooth(x, a, b): x = np.clip((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x)
 H, W = 128, 512; y = np.abs(np.linspace(-1, 1, H))[:, None] * np.ones((1, W))
@@ -25,6 +27,10 @@ edge = y + (n - .5) * 1.1  # torn into licks that run along
 save("band_fire", smooth(1 - edge, .22, .5) * smooth(1 - y, 0, .1), .55 + .6 * smooth(n * .6 + m * .4, .35, .7) * (1 - .4 * y))
 stretch = 7.0; n = noise(H, W, 26); f = np.abs(n - .5) * 2
 save("band_water", smooth(1 - y, 0, .14) * (.35 + .65 * smooth(1 - f, .72, .95)), .7 + .3 * smooth(1 - f, .7, .95))
+# the bolt and the blade of vfx-kit lie on their side: turned, so that they run along the line
+KIT = os.path.join(os.path.dirname(OUT), "../vfx-kit/textures")
+for new, old in (("band_bolt", "lightning_strip"), ("band_blade", "sim_blade")):
+    Image.open(os.path.join(KIT, old + ".png")).convert("RGBA").transpose(Image.Transpose.TRANSPOSE).save(os.path.join(OUT, new + ".png"), optimize=True)
 # round, torn at the rim: a puddle, and foam like lace
 stretch = 1.0; N = 512; g = np.linspace(-1, 1, N); X, Y = np.meshgrid(g, g); r, a = np.hypot(X, Y), np.arctan2(Y, X)
 rim = .8 + .09 * np.sin(3 * a + 1) + .05 * np.sin(5 * a + 2.2) + .035 * np.sin(9 * a) + .03 * np.sin(14 * a + .7)

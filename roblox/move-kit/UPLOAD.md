@@ -4,10 +4,13 @@ The user said yes on 2026-12-28 to a **private** upload of everything in this li
 
 | What | Files | How many | Upload as |
 |---|---|---|---|
-| Pictures of the effects | every name with an empty number in `src/MoveKit/PictureIds.luau`, the path stands behind it | 21 | Image |
-| Surfaces | `surfaces/*.jpg` | 59 | Image |
+| Pictures of the effects | every name with an empty number in `src/MoveKit/PictureIds.luau`, the path stands behind it | 28 | Image |
+| Surfaces | `surfaces/*.jpg` | 62 | Image |
 | Shapes | `out/shapes.glb`, one import, do not turn or scale, keep the names | 83 meshes in 1 file | Model or meshes |
 | Sound | `MoveKit.ogg` (177 s), private vault `Assets/MoveKit/` | 1 | Audio |
+
+**Changed on 2026-12-28 after the Studio test:** `band_core`, `band_fire`, `band_soft`, `band_water` now stand upright (a Beam puts the top edge at Attachment0), new are `band_blade` and `band_bolt`; use only the files of this state. The laptop session asks the user once more before uploading.
+**Look first, upload later:** `StudioService:PromptImportFilesAsync` + `File:GetTemporaryId()` give working ids until Studio is closed. Never commit those (`rbxtemp://`).
 
 **New since that yes, so still without one:** the shapes `moon`, `d_brow`, `d_smile`, `d_grin` (they are now also inside `out/shapes.glb`, 87 meshes) and six pictures of the sky in `../vfx-kit/textures/` for StarTideAura: `galaxy_arms`, `star_river`, `tide_foam`, `tide_pool`, `comet`, `star_panel` (numbers go into `vfx-kit/src/VfxKit/Textures.luau`). Ask first.
 

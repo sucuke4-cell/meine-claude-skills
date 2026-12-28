@@ -41,5 +41,17 @@ Facts retold, no code copied. **We have not measured any of this ourselves.** "A
 - **Black hole:** black ball, bright rim twice, 7 discs of different size on one plane, each fainter than the last, 16 thin light threads (1-3 studs wide) that bend slowly.
 - **Time freeze:** at each big hit the effect runs at 40 % for 0.2 s.
 
+## Measured in Studio on 2026-12-28 (MoveKit, 39 moves with real pictures)
+- **Beam picture:** its TOP edge lies at Attachment0, the bottom edge at Attachment1. `FaceCamera = false`: the left edge is at +Y of the attachment; `true`: on the other side. Pictures for lines, bolts and blades must stand upright.
+- **Plain white or coloured plate instead of the picture:** the card gets a picture only when it is drawn. `PreloadAsync` alone is not enough, drawing it for the first eight seconds was not safe either (once a square for 0.3 s, 21 s after joining). Keep every picture drawn, 0.03 studs wide, transparency 0.98, 6 studs in front of the camera. Three fresh starts and 72 s of waiting then showed no plate. Hide a beam for its first two frames as a second net.
+- `PreloadAsync` with bare ids reports failure for some pictures; give it the Beam or Decal itself.
+- `ParticleEmitter.Transparency` also changes particles that are already flying: smoke can clear away while the camera comes closer.
+- Pictures with a solid middle (cracks, discs) in black at full strength read as a hole. Use dark earth, 0.3 transparent, and fade; never shrink them to a dot.
+- People thrown at the camera fill the screen: `LocalTransparencyModifier` by distance (12 to 5 studs), set back to 0 at the end.
+- Test pictures and sounds without uploading: `StudioService:PromptImportFilesAsync`, `File:GetTemporaryId()`. The ids live as long as Studio runs, also in another place file.
+- A `.rbxlx` without the Lighting attribute `RBX_LightingTechnologyUnifiedMigration = true` opens with LightingStyle Soft, whatever the file says.
+- Built-in Fabric and Leather swallow about half of the light at night; SmoothPlastic does not.
+- Phone check: `UserInputService.PreferredInput == Enum.PreferredInput.Touch` plus its changed signal. In the simulator keyboard and mouse stay enabled, so the old checks fail.
+
 ## Do not copy
 Black/white/red full-screen flips every 1/24 s: dangerous for people with epilepsy (the common web rule is at most 3 flashes per second, saturated red is worst). At most one soft flash per hit, and an off switch.

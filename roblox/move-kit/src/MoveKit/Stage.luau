@@ -98,6 +98,7 @@ Stage.finish = finish
 local function look()
 	local me = Players.LocalPlayer and Players.LocalPlayer.Character
 	local head, cam = me and me:FindFirstChild("Head") :: BasePart?, Workspace.CurrentCamera
+	Easel.frame += 1
 	Easel.eye = if Stage.veil and head and cam and (cam.CFrame.Position - head.Position).Magnitude < 60 then { cam.CFrame.Position, head.Position } else nil
 end
 local function draw()
@@ -151,6 +152,20 @@ local function draw()
 		end
 	end
 end
+-- Somebody thrown right through the camera would be a red wall for a moment: near the lens he turns clear.
+local faded: { [any]: number } = {}
+local function fade(m: any, to: number)
+	local was = faded[m]
+	if math.abs((was or 0) - to) < 0.04 and (to > 0 or not was) then
+		return
+	end
+	faded[m] = if to > 0 then to else nil
+	for _, x in m:GetDescendants() do
+		if x:IsA("BasePart") or x:IsA("Decal") then
+			x.LocalTransparencyModifier = to
+		end
+	end
+end
 -- After the animations have run: the caster acts, the held struggle, bystanders duck.
 local function act()
 	local now = Workspace:GetServerTimeNow()
@@ -178,9 +193,16 @@ local function act()
 		local down = landed[m]
 		if not m.Parent or (down and now - down > 1.95) then
 			flung[m], landed[m] = nil, nil
-		elseif not busy[m] then
+			fade(m, 0)
+			continue
+		end
+		local root, cam = rootOf(m), Workspace.CurrentCamera
+		if root and cam and Players.LocalPlayer and m ~= Players.LocalPlayer.Character then
+			fade(m, 0.88 * (1 - math.clamp(((cam.CFrame.Position - root.Position).Magnitude - 5) / 7, 0, 1)))
+		end
+		if not busy[m] then
 			busy[m] = true
-			local root, hum = rootOf(m), m:FindFirstChildOfClass("Humanoid")
+			local hum = m:FindFirstChildOfClass("Humanoid")
 			if not down and k > 0.15 and root and (root.AssemblyLinearVelocity.Y > -4 and k > 0.35 and Ground.under(root.Position).p.Y > root.Position.Y - 4.2 or k > 3) then
 				landed[m] = now
 				down = now

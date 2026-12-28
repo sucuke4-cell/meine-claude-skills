@@ -96,14 +96,16 @@ return {
 					Figures.arm(p.e, cf.Position, cf.Position - down * K * 2.2 + c.dir * K * 0.6, K * 0.42 * born, row, { up = c.dir })
 				elseif c.mode == "flick" then
 					local slide = 1 - Num.out(Num.part(t, 0, 0.35))
-					local pos = g.p + V3(0, K * 0.62, 0) - c.dir * K * (1.62 + 2 * slide + gone * 2.4) + breathe
-					local cf = Num.face(pos, c.dir, side) * A(0, 0, 0)
+					-- The hand reaches in from the side, palm to the caster: so he sees finger and thumb, and the finger snaps away from him.
+					local reach = (c.dir * 0.5 - side * 0.86).Unit
+					local pos = g.p + V3(0, K * 0.62, 0) - reach * K * (1.62 + 2 * slide + gone * 2.4) + breathe
+					local cf = Num.face(pos, reach, c.dir)
 					local load = Num.soft(Num.part(t, 0.25, c.wait))
 					local snap = Num.over(Num.part(t, H - 0.05, H + 0.03), 0.1)
 					local index = 0.72 * load * (1 - snap) + 0.0
 					local shake = if t > c.wait and t < H - 0.05 then math.sin(t * 90) * 0.015 else 0
 					Figures.hand(p.e, cf, K * born, { 0.75 - 0.5 * snap, index + shake, 0.8, 0.88, 0.94 }, row, o)
-					Figures.arm(p.e, cf.Position, cf.Position - c.dir * K * 2 + V3(0, K * 0.9, 0), K * 0.42 * born, row)
+					Figures.arm(p.e, cf.Position, cf.Position - reach * K * 1.9 + V3(0, K * 0.75, 0), K * 0.42 * born, row, { up = c.dir })
 				elseif c.mode == "swat" then
 					local k = Num.part(t, H - 0.12, H + 0.15)
 					local wind = Num.soft(Num.part(t, 0.1, c.wait))
@@ -322,7 +324,7 @@ return {
 				local n = d.Unit:Cross(up).Unit:Cross(d.Unit)
 				pts[i + 1] = z + n * c.size * 0.62
 			end
-			p.e:band("lightning_strip", pts, c.size * 0.5, c.color:Lerp(WHITE, 0.3), function(k: number)
+			p.e:band("band_bolt", pts, c.size * 0.5, c.color:Lerp(WHITE, 0.3), function(k: number)
 				return 0.1 + 0.5 * k + 0.3 * math.sin(t * 30 + k * 20) ^ 2
 			end, { glow = 1, bright = 2.2 })
 			local head = c.way(x)
@@ -386,16 +388,17 @@ return {
 				local d = path(math.min(1, k + 0.02)) - path(math.max(0, k - 0.02))
 				local cf = CFrame.lookAt(z, z + Num.flat(d, c.dir)) * A(0, 0, 0.2 * math.sin(t * 12))
 				p.e:shape("shark", cf * CFrame.new(0, -S * 0.62 + S * 0.24 * Num.part(t, 0, 0.2), 0), S * 0.5, gray.color, Enum.Material.SmoothPlastic, 0)
-				for q = -1, 1, 2 do -- the bow wave
+				local grown = Num.part(k, 0.01, 0.22) -- the bow wave grows out of the fin; at the start it would be a bar across the feet
+				for q = -1, 1, 2 do
 					local pts = {}
 					for i = 0, 7 do
 						local u = i / 7
-						pts[i + 1] = path(math.max(0, k - u * 0.32)) + side * q * u * S * 0.9 + V3(0, 0.35 * (1 - u), 0)
+						pts[i + 1] = path(math.max(0, k - u * 0.32 * grown)) + side * q * u * S * 0.9 * grown + V3(0, 0.35 * (1 - u), 0)
 					end
 					p.e:band("band_water", pts, function(u: number)
-						return S * (0.34 + 0.2 * u)
+						return S * (0.34 + 0.2 * u) * grown
 					end, row.light, function(u: number)
-						return 0.05 + 0.95 * u
+						return 1 - (0.95 - 0.95 * u) * grown
 					end, { glow = 0.2, bright = 1.4, up = Vector3.yAxis })
 				end
 				p:stream("spray", 60, cf * CFrame.new(0, 0.4, -S * 0.3), V3(S * 0.5, 0.3, S * 0.5), function()

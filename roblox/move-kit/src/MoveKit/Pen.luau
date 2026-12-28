@@ -78,8 +78,8 @@ function Pen.cracks(p: Pen, at: number, spot: any, r: number, color: Color3?, st
 	end
 	local grow = Num.out(t / 0.16, 2)
 	local cf = Ground.frame(spot, Vector3.zAxis, 0.1) * CFrame.Angles(0, (p.seed * 1.7 + at) % 6.28, 0)
-	local away = Num.part(t, S * 0.72, S)
-	p.e:flat("crack_floor", cf, 2 * r * (0.35 + 0.65 * grow), Color3.new(0.05, 0.04, 0.04), away, { glow = 0, z = 0.22 })
+	local away = Num.soft(Num.part(t, S * 0.5, S))
+	p.e:flat("crack_floor", cf, 2 * r * (0.35 + 0.65 * grow), Color3.fromRGB(34, 25, 22), 0.28 + 0.72 * away, { glow = 0, z = 0.22 }) -- burnt earth, not a black hole: the picture has a solid middle
 	if color then
 		local cool = Num.part(t, 0.05, S * 0.75)
 		p.e:flat("crack_floor", cf + V3(0, 0.05, 0), 2 * r * (0.34 + 0.63 * grow), WHITE:Lerp(color, Num.soft(cool * 3)):Lerp(BLACK, cool ^ 2 * 0.6), cool ^ 1.5, { glow = 0.9, bright = 2.6 * (1 - cool) + 0.5, z = 0.35 })
@@ -178,9 +178,14 @@ function Pen.slabs(p: Pen, at: number, spot: any, r: number, n: number, stay: nu
 			p.e:shape("slab", cf, V3(w * 0.72, w * 0.62, w * 0.62), spot.color:Lerp(BLACK, 0.05 + 0.25 * h1), spot.mat, 0)
 		end
 	end
-	local hole = Num.out(Num.part(t, 0, 0.12)) * (1 - Num.part(t, stay * 0.72, stay + 0.2))
-	if hole > 0.02 then
-		p.e:flat("disc_solid", Ground.frame(spot, Vector3.zAxis, 0.09), 2 * r * 0.93 * hole, Color3.new(0.045, 0.035, 0.035), 0, { glow = 0, z = 0.2 })
+	-- the hole: dark earth with a deep middle, no black plate. It closes by fading, not by shrinking to a dot.
+	local shut = Num.soft(Num.part(t, stay * 0.66, stay + 0.2))
+	if shut < 0.98 then
+		local wide = 2 * r * Num.out(Num.part(t, 0, 0.12)) * (1 - 0.2 * shut)
+		local earth = spot.color:Lerp(Color3.fromRGB(96, 70, 52), 0.6):Lerp(BLACK, 0.5)
+		p.e:flat("glow_soft", Ground.frame(spot, Vector3.zAxis, 0.08), wide * 1.5, BLACK, 1 - 0.45 * (1 - shut), { glow = 0, z = 0.18 })
+		p.e:flat("disc_solid", Ground.frame(spot, Vector3.zAxis, 0.09), wide * 0.88, earth, 1 - 0.86 * (1 - shut), { glow = 0, z = 0.2 })
+		p.e:flat("glow_soft", Ground.frame(spot, Vector3.zAxis, 0.1), wide * 0.9, BLACK, 1 - 0.72 * (1 - shut), { glow = 0, z = 0.22 })
 	end
 end
 
@@ -292,7 +297,7 @@ function Pen.bolt(p: Pen, at: number, life: number, a: Vector3, b: Vector3, wide
 	local function slim(k: number): number
 		return 0.12 + 0.88 * math.min(1, k / tip, (1 - k) / tip)
 	end
-	p.e:band("lightning_strip", pts, function(k: number)
+	p.e:band("band_bolt", pts, function(k: number)
 		return wide * 3.2 * slim(k)
 	end, color, 0.1 + 0.9 * fade, { glow = 1, bright = 2.4 * flick })
 	p.e:band("spark_streak", pts, function(k: number)
@@ -304,7 +309,7 @@ function Pen.bolt(p: Pen, at: number, life: number, a: Vector3, b: Vector3, wide
 		local d = (x + (s1 * (Num.hash(f, beat + 5) - 0.5) + s2 * (Num.hash(f, beat + 9) - 0.5)) * 2.4).Unit
 		local len = long * (0.1 + 0.16 * Num.hash(f, beat + 3))
 		local side = s1 * (Num.hash(f, beat) - 0.5) * len * 0.3
-		p.e:band("lightning_strip", { from, from + d * len * 0.5 + side, from + d * len }, function(k: number)
+		p.e:band("band_bolt", { from, from + d * len * 0.5 + side, from + d * len }, function(k: number)
 			return wide * 1.7 * (1 - 0.95 * k)
 		end, color, function(k: number)
 			return 0.25 + 0.75 * math.max(k * 0.8, fade)

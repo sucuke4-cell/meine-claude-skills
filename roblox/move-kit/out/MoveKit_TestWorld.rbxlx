@@ -1,5 +1,5 @@
 <roblox version="4">
-<Item class="Workspace" referent="R5"><Properties><string name="Name">Workspace</string></Properties><Item class="SpawnLocation" referent="R4"><Properties><string name="Name">Spawn</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>0</X><Y>0.5</Y><Z>14</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>10</X><Y>1</Y><Z>10</Z></Vector3></Properties></Item>
+<Item class="Workspace" referent="R5"><Properties><string name="Name">Workspace</string></Properties><Item class="SpawnLocation" referent="R4"><Properties><string name="Name">Spawn</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>0</X><Y>-0.5</Y><Z>14</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>10</X><Y>1</Y><Z>10</Z></Vector3><float name="Transparency">1</float></Properties></Item>
 </Item>
 <Item class="ReplicatedStorage" referent="R242"><Properties><string name="Name">ReplicatedStorage</string></Properties><Item class="ModuleScript" referent="R240"><Properties><string name="Name">MoveKit</string><ProtectedString name="Source">-- MoveKit: our own building kit for moves you can play: attacks, spells, creatures. A move is a list of cues (see Moves.luau), a cue names a piece
 -- (see the folder Pieces) and its settings. This file only opens the kit.
@@ -47,8 +47,9 @@ function Kit.setup(o: any)
 		end
 	end
 end
--- Builds all shapes in the background, so that nothing has to be built in the middle of a fight.
+-- Gets all pictures and shapes ready in the background, so that nothing flashes white or has to be built in the middle of a fight. Client only: task.spawn(Kit.warm)
 function Kit.warm()
+	Kit.Pictures.warm()
 	for _, name in Kit.Shapes.names() do
 		Kit.Shapes.load(name)
 		task.wait()
@@ -386,7 +387,7 @@ function Aura.eyes(p: any, head: any, k: number, view: Vector3, color: Color3?)
 		local look = CFrame.lookAt(at, at + view) * A(R(90), 0, 0)
 		e:flat("glow_soft", look, 0.7, c, 1 - 0.3 * live, { glow = 1, bright = 1.2, z = 0.2 })
 		local side = head.CFrame.RightVector * s
-		e:band("sim_blade", { at - side * 0.06, at + side * (1.1 + 0.5 * live) + V3(0, 0.2, 0) }, 0.62, c, 1 - 0.75 * live, { glow = 1, bright = 1.2, z = 0.25 })
+		e:band("band_blade", { at - side * 0.06, at + side * (1.1 + 0.5 * live) + V3(0, 0.2, 0) }, 0.62, c, 1 - 0.75 * live, { glow = 1, bright = 1.2, z = 0.25 })
 	end
 end
 
@@ -458,7 +459,7 @@ function Aura.blade(p: any, a: Vector3, b: Vector3, k: number, view: Vector3)
 	local tip = a + dir * long * k
 	e:band("glow_soft", { a - dir * 0.6, tip + dir * 0.8 }, 2.6, C(86, 96, 255), 0.35, { glow = 1, bright = 1.3 })
 	local live = 1 + 0.12 * math.sin(p.t * 61) * math.sin(p.t * 37)
-	e:band("sim_blade", { a - dir * 0.5, tip + dir * 0.9 }, 3.6 * live, C(150, 180, 255), 0, { glow = 1, bright = 1.7 })
+	e:band("band_blade", { a - dir * 0.5, tip + dir * 0.9 }, 3.6 * live, C(150, 180, 255), 0, { glow = 1, bright = 1.7 })
 	local along = CFrame.lookAt(mid, mid + dir) * A(R(90), 0, 0) -- Y runs along the blade
 	p:stream("blade", 34 * k, along, V3(0.2, long * 0.9, 0.2), function()
 		return fire(2.3, 0.36, { see = 0.15, bright = 1.4, wide = 26, tilt = 40, acc = V3(0, 9, 0) })
@@ -846,7 +847,8 @@ function Doll.face(d: State, dt: number)
 	end
 	open = math.max(0.06, open * math.clamp(lid, 0, 1))
 	if d.look.block then
-		return flatFace(d, up, tilt, open, wide, gap, teeth, corner)
+		flatFace(d, up, tilt, open, wide, gap, teeth, corner)
+		return
 	end
 	-- the eyes wander a little, both the same way
 	local look = 0.035 * math.sin(d.t * 0.9 + d.seed) + 0.02 * math.sin(d.t * 2.3 + d.seed * 2)
@@ -1011,6 +1013,9 @@ function Easel.close(e: Easel)
 			d.live = false
 			d.emitter.Enabled = false
 		end
+		if d.flew and e.t - d.flew &lt; d.life then
+			Easel.settle(d)
+		end
 	end
 	if #e.moved &gt; 0 then
 		Workspace:BulkMoveTo(e.moved, e.frames, Enum.BulkMoveMode.FireCFrameChanged)
@@ -1025,12 +1030,14 @@ function Easel.veil(cf: CFrame, size: Vector3): number
 		return 0
 	end
 	local a, b = cf:PointToObjectSpace(eye[1]), cf:PointToObjectSpace(eye[2])
-	local near, half = 9, size / 2
+	local near, lens, half = 9, 9, size / 2
 	for i = 0, 6 do
 		local p = a:Lerp(b, i / 7)
-		near = math.min(near, V3(math.max(0, math.abs(p.X) - half.X), math.max(0, math.abs(p.Y) - half.Y), math.max(0, math.abs(p.Z) - half.Z)).Magnitude)
+		local d = V3(math.max(0, math.abs(p.X) - half.X), math.max(0, math.abs(p.Y) - half.Y), math.max(0, math.abs(p.Z) - half.Z)).Magnitude
+		near = math.min(near, d)
+		lens = if i == 0 then d else lens -- how far from the camera itself: a giant's shoe right in front of it fills the picture
 	end
-	return 0.82 * (1 - math.clamp(near / 2.5, 0, 1))
+	return math.max(0.82 * (1 - math.clamp(near / 2.5, 0, 1)), 0.88 * (1 - math.clamp((lens - 2) / 6, 0, 1)))
 end
 -- A solid thing. kind = "Block" "Ball" "Cylinder" (lies along X) "Wedge", or "@name" of one of our shapes.
 function Easel.part(e: Easel, kind: string, cf: CFrame, size: Vector3, color: Color3, mat: Enum.Material?, tr: number?)
@@ -1040,6 +1047,9 @@ function Easel.part(e: Easel, kind: string, cf: CFrame, size: Vector3, color: Co
 	end
 	local list = e.parts[kind]
 	if not list then
+		if string.byte(kind, 1) == 64 and not Shapes.now(string.sub(kind, 2)) then -- "@name": one of our shapes
+			return -- still being built (only right after the start): rather nothing than a grey block
+		end
 		list = {}
 		e.parts[kind] = list
 	end
@@ -1049,8 +1059,8 @@ function Easel.part(e: Easel, kind: string, cf: CFrame, size: Vector3, color: Co
 	if not s then
 		local p: any
 		local d: any = nil
-		if string.sub(kind, 1, 1) == "@" then
-			d = Shapes.load(string.sub(kind, 2))
+		if string.byte(kind, 1) == 64 then
+			d = Shapes.now(string.sub(kind, 2))
 			p = if d.part then d.part:Clone() else Instance.new("Part")
 		elseif kind == "Wedge" then
 			p = Instance.new("WedgePart")
@@ -1104,7 +1114,7 @@ end
 
 -- The glowing edge of one of our shapes ("name_rim" = the same shape a little thicker, turned inside out). cf and full = middle and size of the part it goes round.
 function Easel.rim(e: Easel, name: string, cf: CFrame, full: Vector3, color: Color3, tr: number)
-	local own = Shapes.load(name)
+	local own = Shapes.info(name)
 	local k = full / own.size
 	e:part("@" .. name .. "_rim", cf * CFrame.new(-own.middle * k), k, color, Enum.Material.Neon, tr)
 
@@ -1129,7 +1139,24 @@ local function beam(e: Easel): any
 	end
 	return s
 end
+-- Roblox throws a picture off the graphics card when nobody has drawn it for a while, and the next beam with it is a white plate for one frame
+-- (measured in Studio, also for loaded pictures). So a picture that was away for a second is drawn nearly clear for its first two frames. Pictures.warm keeps them all on the card, this is the second net.
+Easel.frame = 0 -- counted by the Stage
+local seen: { [string]: { last: number, since: number } } = {}
+local function ready(pic: string): boolean
+	local f = Easel.frame
+	local r = seen[pic]
+	if not r or f - r.last &gt; 60 then
+		r = { last = f, since = f }
+		seen[pic] = r
+	end
+	r.last = f
+	return f - r.since &gt;= 2 and not Pictures.busy
+end
 local function dress(s: any, pic: string, color: Color3, t0: number, t1: number, o: any)
+	if not ready(pic) then
+		t0, t1 = 0.98, 0.98
+	end
 	local m, key = s.beam, pic .. string.format("%.2f %.2f %.2f %.2f %.2f %.2f", color.R, color.G, color.B, t0, t1, o and o.bright or 1)
 	if s.key ~= key then
 		s.key = key
@@ -1143,23 +1170,34 @@ local function dress(s: any, pic: string, color: Color3, t0: number, t1: number,
 end
 -- A flat picture. It lies in the X/Z plane of cf (left edge of the picture towards -Z, top edge towards -X). size = width, o.long = length, o.glow 0 covers, 1 adds light.
 function Easel.flat(e: Easel, pic: string, cf: CFrame, size: number, color: Color3, tr: number, o: any?)
-	if tr &gt; 0.985 or size &lt; 0.05 then
-		return
+	if tr &gt; 0.985 or size &lt; 0.05 or Pictures.get(pic) == "" then
+		return -- a beam without a picture would be a solid plate on the floor
 	end
 	local s, long = beam(e), o and o.long or size
-	s.a.CFrame = CFrame.fromMatrix(cf * V3(0, 0, -long / 2), cf.ZVector, cf.XVector, cf.YVector)
-	s.b.CFrame = CFrame.fromMatrix(cf * V3(0, 0, long / 2), cf.ZVector, cf.XVector, cf.YVector)
+	-- A beam lays the top edge of its picture at Attachment0, the bottom edge at Attachment1 and the left edge at +Y (measured in Studio)
+	s.a.CFrame = CFrame.fromMatrix(cf * V3(-size / 2, 0, 0), cf.XVector, -cf.ZVector, cf.YVector)
+	s.b.CFrame = CFrame.fromMatrix(cf * V3(size / 2, 0, 0), cf.XVector, -cf.ZVector, cf.YVector)
 	s.beam.FaceCamera = false
-	s.beam.Width0, s.beam.Width1 = size, size
+	s.beam.Width0, s.beam.Width1 = long, long
 	s.beam.TextureLength = 1
 	dress(s, pic, color, tr, tr, o)
 end
 -- A band is made of several beams and every beam shows the whole picture: longer lines use pictures that run on without a seam.
 local LONG = { glow_soft = "band_soft", spark_streak = "band_core", energy_noise = "band_fire" }
--- A picture along a line of points. width and tr: number or function(k 0..1). o.up = the band lies flat with this side up, else it turns to the camera.
+local function more(u: Vector3, v: Vector3, w: number): number -- half the width times the tangent of half the angle
+	local a, b = u.Magnitude, v.Magnitude
+	if a &lt; 0.01 or b &lt; 0.01 then
+		return 0
+	end
+	return math.min(w / 2 * u:Cross(v).Magnitude / math.max(0.2, a * b + u:Dot(v)), 0.2 * math.min(a, b)) + 0.01
+end
+-- A picture along a line of points (top edge of the picture = first point, so pictures for lines stand upright: tools/pictures.py). width and tr: number or function(k 0..1). o.up = the band lies flat with this side up, else it turns to the camera.
 function Easel.band(e: Easel, pic: string, pts: { Vector3 }, width: any, color: Color3, tr: any, o: any?)
 	local n = #pts
 	pic = if n &gt; 2 then LONG[pic] or pic else pic
+	if Pictures.get(pic) == "" then
+		return
+	end
 	local wide = if type(width) == "function" then width else function()
 		return width
 	end
@@ -1171,15 +1209,20 @@ function Easel.band(e: Easel, pic: string, pts: { Vector3 }, width: any, color: 
 		local d = q - p
 		local k0, k1 = (i - 1) / (n - 1), i / (n - 1)
 		local t0, t1 = see(k0), see(k1)
+		if Easel.eye then -- a broad line right in front of the camera would be a white sheet
+			local near = 0.8 * (1 - math.clamp((((p + q) / 2 - Easel.eye[1]).Magnitude - 2) / 9, 0, 1)) * math.clamp(wide((k0 + k1) / 2) - 0.4, 0, 1)
+			t0, t1 = 1 - (1 - t0) * (1 - near), 1 - (1 - t1) * (1 - near)
+		end
 		if d.Magnitude &gt; 0.02 and (t0 &lt; 0.985 or t1 &lt; 0.985) then
 			local s = beam(e)
 			local x = d.Unit
 			local up = o and o.up or (if math.abs(x.Y) &gt; 0.95 then Vector3.xAxis else Vector3.yAxis)
 			local y = up:Cross(x).Unit
-			-- each piece a little too long, so that no gap opens in a bend
-			local more = x * math.min(0.05 * d.Magnitude, 0.12)
-			s.a.CFrame = CFrame.fromMatrix(p - more, x, y, x:Cross(y))
-			s.b.CFrame = CFrame.fromMatrix(q + more, x, y, x:Cross(y))
+			-- in a bend each piece is just so much longer that no gap opens outside; on a straight line they only touch, or every seam would show as a bright bar
+			local a = more(if i &gt; 1 then p - pts[i - 1] else d, d, wide(k0))
+			local b = more(d, if i &lt; n - 1 then pts[i + 2] - q else d, wide(k1))
+			s.a.CFrame = CFrame.fromMatrix(p - x * a, x, y, x:Cross(y))
+			s.b.CFrame = CFrame.fromMatrix(q + x * b, x, y, x:Cross(y))
 			s.beam.FaceCamera = not (o and o.up)
 			s.beam.Width0, s.beam.Width1 = wide(k0), wide(k1)
 			s.beam.TextureLength = 1
@@ -1206,7 +1249,8 @@ function Easel.lamp(e: Easel, pos: Vector3, color: Color3, bright: number, range
 		e.lamps[n] = s
 	end
 	s.at.CFrame = CFrame.new(pos)
-	s.light.Enabled, s.light.Color, s.light.Brightness, s.light.Range = true, color, bright, math.min(range, 60)
+	-- Roblox lamps burn out fast (a 5 near a pale floor is a white sheet): the wishes 0..8 of the pieces are pressed into 0..2
+	s.light.Enabled, s.light.Color, s.light.Brightness, s.light.Range = true, color, 2 * (1 - math.exp(-bright / 3)), math.min(range, 60)
 end
 
 local function dust(e: Easel, key: string, props: any): any
@@ -1241,10 +1285,47 @@ local function dust(e: Easel, key: string, props: any): any
 		end
 		m.Parent = box
 		box.Parent = e.parent
-		d = { box = box, emitter = m, live = false }
+		d = { box = box, emitter = m, live = false, props = props }
 		e.dust[key] = d
 	end
 	return d
+end
+-- A cloud or a flash that fills the picture of the own camera: 1 = far enough away .. 0.25 = right in front of it.
+function Easel.clear(pos: Vector3, props: any): number
+	local eye = Easel.eye
+	if not eye or typeof(props.Size) ~= "NumberSequence" then
+		return 1
+	end
+	local big = 0
+	for _, q in props.Size.Keypoints do
+		big = math.max(big, q.Value)
+	end
+	if big &lt; 4 then
+		return 1
+	end
+	return math.clamp(1.45 - 0.9 * big / math.max((pos - eye[1]).Magnitude, 1), 0.25, 1)
+end
+-- Such a cloud becomes see-through, and the player finds himself in it.
+local function see(d: any, props: any, thin: number)
+	if thin == 1 and not d.thin then
+		return
+	end
+	d.thin = thin
+	local way = if typeof(props.Transparency) == "NumberSequence" then props.Transparency.Keypoints else { { Time = 0, Value = 0 }, { Time = 1, Value = 0 } }
+	local list = {}
+	for i, q in way do
+		list[i] = NumberSequenceKeypoint.new(q.Time, 1 - (1 - q.Value) * thin ^ 1.25)
+	end
+	d.emitter.Transparency = NumberSequence.new(list)
+end
+-- The camera flies on while a cloud hangs in the air (a jump lands right behind it): measured, a new Transparency
+-- also counts for particles that are already flying. So every cloud follows the camera until it is gone, softly.
+function Easel.settle(d: any)
+	local now = d.thin or 1
+	local goal = Easel.clear(d.box.Position, d.props)
+	if math.abs(goal - now) &gt; 0.04 then
+		see(d, d.props, now + math.clamp(goal - now, -0.5, 0.12)) -- clear at once, back softly
+	end
 end
 -- Fires n particles once, at the moment `at` of the move's clock. The box says where they start.
 function Easel.burst(e: Easel, key: string, at: number, n: number, cf: CFrame, size: Vector3?, props: any)
@@ -1255,15 +1336,22 @@ function Easel.burst(e: Easel, key: string, at: number, n: number, cf: CFrame, s
 	if e.t - at &gt; 0.35 then
 		return -- joined late: this moment is over
 	end
+	local thin = Easel.clear(cf.Position, props)
 	local d = dust(e, key, props)
+	see(d, props, thin)
+	d.flew, d.life = e.t, d.emitter.Lifetime.Max
 	d.box.Size, d.box.CFrame = size or V3(0.1, 0.1, 0.1), cf
-	d.emitter:Emit(math.max(1, math.floor(n * Easel.detail + 0.5)))
+	d.emitter:Emit(math.max(1, math.floor(n * (0.4 + 0.6 * thin) * Easel.detail + 0.5)))
 end
 -- Particles for as long as it is asked for (every frame).
 function Easel.stream(e: Easel, key: string, rate: number, cf: CFrame, size: Vector3?, props: any)
 	local d = dust(e, key, props)
 	d.asked = e.t
 	d.box.Size, d.box.CFrame = size or V3(0.1, 0.1, 0.1), cf
+	local thin = Easel.clear(cf.Position, d.props)
+	if thin ~= (d.thin or 1) and math.abs(thin - (d.thin or 1)) &gt; 0.08 then
+		see(d, d.props, thin)
+	end
 	d.emitter.Rate = rate * Easel.detail
 	if not d.live then
 		d.live = true
@@ -2514,8 +2602,8 @@ function Pen.cracks(p: Pen, at: number, spot: any, r: number, color: Color3?, st
 	end
 	local grow = Num.out(t / 0.16, 2)
 	local cf = Ground.frame(spot, Vector3.zAxis, 0.1) * CFrame.Angles(0, (p.seed * 1.7 + at) % 6.28, 0)
-	local away = Num.part(t, S * 0.72, S)
-	p.e:flat("crack_floor", cf, 2 * r * (0.35 + 0.65 * grow), Color3.new(0.05, 0.04, 0.04), away, { glow = 0, z = 0.22 })
+	local away = Num.soft(Num.part(t, S * 0.5, S))
+	p.e:flat("crack_floor", cf, 2 * r * (0.35 + 0.65 * grow), Color3.fromRGB(34, 25, 22), 0.28 + 0.72 * away, { glow = 0, z = 0.22 }) -- burnt earth, not a black hole: the picture has a solid middle
 	if color then
 		local cool = Num.part(t, 0.05, S * 0.75)
 		p.e:flat("crack_floor", cf + V3(0, 0.05, 0), 2 * r * (0.34 + 0.63 * grow), WHITE:Lerp(color, Num.soft(cool * 3)):Lerp(BLACK, cool ^ 2 * 0.6), cool ^ 1.5, { glow = 0.9, bright = 2.6 * (1 - cool) + 0.5, z = 0.35 })
@@ -2614,9 +2702,14 @@ function Pen.slabs(p: Pen, at: number, spot: any, r: number, n: number, stay: nu
 			p.e:shape("slab", cf, V3(w * 0.72, w * 0.62, w * 0.62), spot.color:Lerp(BLACK, 0.05 + 0.25 * h1), spot.mat, 0)
 		end
 	end
-	local hole = Num.out(Num.part(t, 0, 0.12)) * (1 - Num.part(t, stay * 0.72, stay + 0.2))
-	if hole &gt; 0.02 then
-		p.e:flat("disc_solid", Ground.frame(spot, Vector3.zAxis, 0.09), 2 * r * 0.93 * hole, Color3.new(0.045, 0.035, 0.035), 0, { glow = 0, z = 0.2 })
+	-- the hole: dark earth with a deep middle, no black plate. It closes by fading, not by shrinking to a dot.
+	local shut = Num.soft(Num.part(t, stay * 0.66, stay + 0.2))
+	if shut &lt; 0.98 then
+		local wide = 2 * r * Num.out(Num.part(t, 0, 0.12)) * (1 - 0.2 * shut)
+		local earth = spot.color:Lerp(Color3.fromRGB(96, 70, 52), 0.6):Lerp(BLACK, 0.5)
+		p.e:flat("glow_soft", Ground.frame(spot, Vector3.zAxis, 0.08), wide * 1.5, BLACK, 1 - 0.45 * (1 - shut), { glow = 0, z = 0.18 })
+		p.e:flat("disc_solid", Ground.frame(spot, Vector3.zAxis, 0.09), wide * 0.88, earth, 1 - 0.86 * (1 - shut), { glow = 0, z = 0.2 })
+		p.e:flat("glow_soft", Ground.frame(spot, Vector3.zAxis, 0.1), wide * 0.9, BLACK, 1 - 0.72 * (1 - shut), { glow = 0, z = 0.22 })
 	end
 end
 
@@ -2728,7 +2821,7 @@ function Pen.bolt(p: Pen, at: number, life: number, a: Vector3, b: Vector3, wide
 	local function slim(k: number): number
 		return 0.12 + 0.88 * math.min(1, k / tip, (1 - k) / tip)
 	end
-	p.e:band("lightning_strip", pts, function(k: number)
+	p.e:band("band_bolt", pts, function(k: number)
 		return wide * 3.2 * slim(k)
 	end, color, 0.1 + 0.9 * fade, { glow = 1, bright = 2.4 * flick })
 	p.e:band("spark_streak", pts, function(k: number)
@@ -2740,7 +2833,7 @@ function Pen.bolt(p: Pen, at: number, life: number, a: Vector3, b: Vector3, wide
 		local d = (x + (s1 * (Num.hash(f, beat + 5) - 0.5) + s2 * (Num.hash(f, beat + 9) - 0.5)) * 2.4).Unit
 		local len = long * (0.1 + 0.16 * Num.hash(f, beat + 3))
 		local side = s1 * (Num.hash(f, beat) - 0.5) * len * 0.3
-		p.e:band("lightning_strip", { from, from + d * len * 0.5 + side, from + d * len }, function(k: number)
+		p.e:band("band_bolt", { from, from + d * len * 0.5 + side, from + d * len }, function(k: number)
 			return wide * 1.7 * (1 - 0.95 * k)
 		end, color, function(k: number)
 			return 0.25 + 0.75 * math.max(k * 0.8, fade)
@@ -2815,6 +2908,8 @@ return Pen
 </ProtectedString></Properties></Item>
 <Item class="ModuleScript" referent="R27"><Properties><string name="Name">PictureIds</string><ProtectedString name="Source">-- Every picture the kit uses, with its Roblox id. "" = not uploaded yet, a simpler one stands in. Written by tools/build_place.py, ids typed here are kept.
 return {
+	band_blade = "", -- upload move-kit/pictures/band_blade.png
+	band_bolt = "", -- upload move-kit/pictures/band_bolt.png
 	band_core = "", -- upload move-kit/pictures/band_core.png
 	band_fire = "", -- upload move-kit/pictures/band_fire.png
 	band_soft = "", -- upload move-kit/pictures/band_soft.png
@@ -2832,14 +2927,12 @@ return {
 	frost_floor = "", -- upload vfx-kit/textures/frost_floor.png
 	glint_star4 = "rbxassetid://122578504510899",
 	glow_soft = "rbxassetid://81942951803126",
-	lightning_strip = "rbxassetid://73444821021063",
 	nebula = "", -- upload vfx-kit/textures/nebula.png
 	puddle = "", -- upload move-kit/pictures/puddle.png
 	rays_burst = "", -- upload vfx-kit/textures/rays_burst.png
 	ring_runes = "rbxassetid://77075872540663",
 	ring_thin = "rbxassetid://103591573946565",
 	ring_wave = "", -- upload vfx-kit/textures/ring_wave.png
-	sim_blade = "", -- upload vfx-kit/textures/sim_blade.png
 	sim_burst_8x8 = "", -- upload vfx-kit/textures/sim_burst_8x8.png
 	sim_flame_8x8 = "", -- upload vfx-kit/textures/sim_flame_8x8.png
 	sim_galaxy = "", -- upload vfx-kit/textures/sim_galaxy.png
@@ -2853,6 +2946,9 @@ return {
 }
 </ProtectedString></Properties></Item>
 <Item class="ModuleScript" referent="R28"><Properties><string name="Name">Pictures</string><ProtectedString name="Source">-- Pictures: names of our own drawn and calculated pictures. The ids stand in PictureIds.luau (written by tools/build_place.py), more may come with Pictures.use(table).
+local ContentProvider = game:GetService("ContentProvider")
+local RunService = game:GetService("RunService")
+local Workspace = game:GetService("Workspace")
 local Pictures = {}
 local ids: { [string]: string } = {}
 local told: { [string]: boolean } = {}
@@ -2867,9 +2963,49 @@ end
 local STAND_IN = {
 	flip_smoke_4x4 = "glow_soft", flip_billow_4x4 = "glow_soft", flip_blast_4x4 = "glow_soft", flip_fireball_4x4 = "glow_soft", flip_flame_4x4 = "glow_soft",
 	sim_flame_8x8 = "glow_soft", sim_burst_8x8 = "glow_soft", sim_smoke_8x8 = "glow_soft", sim_wisp_8x8 = "energy_noise", sim_ring_8x8 = "ring_thin", sim_galaxy = "vortex", sim_blade = "glow_soft", sim_slash1 = "slash_crescent", sim_slash2 = "slash_crescent", sim_slash3 = "slash_crescent", sim_slash4 = "slash_crescent",
-	band_soft = "glow_soft", band_core = "spark_streak", band_fire = "energy_noise", band_water = "energy_noise", foam_lace = "ring_thin", puddle = "glow_soft", whirl = "ring_thin",
+	band_bolt = "spark_streak", band_blade = "glow_soft", band_soft = "glow_soft", band_core = "spark_streak", band_fire = "energy_noise", band_water = "energy_noise", foam_lace = "ring_thin", puddle = "glow_soft", whirl = "ring_thin",
 	disc_solid = "glow_soft", ring_wave = "ring_thin", dust_ring = "ring_thin", star_impact = "glint_star4", rays_burst = "ring_runes", nebula = "glow_soft", vortex = "ring_thin", frost_floor = "glow_soft", crack_floor = "",
 }
+-- Fetches all pictures at the start and then keeps drawing each one, tiny and nearly clear, in front of the camera. Fetching alone is not enough (measured in Studio):
+-- the graphics card gets a picture only when it is drawn, and until then a beam is a plain plate. Drawing them for the first eight seconds only was not safe either: once,
+-- 21 s after joining, a ring on the floor was a square for 0.3 s. Kept alive, three fresh starts and 72 s of waiting showed no plate (cost: 35 tiny beams). Yields about eight seconds, client only. Pictures.keep = false stops the drawing (saves memory outside of fights).
+Pictures.keep = true
+Pictures.busy = false -- true while the first drawing is still going on: beams stay hidden until then
+local host: Part? = nil
+function Pictures.warm()
+	if host then
+		return
+	end
+	local box = Instance.new("Part")
+	host = box
+	Pictures.busy = true
+	box.Name, box.Anchored, box.CanCollide, box.CanQuery, box.CanTouch, box.CastShadow = "MoveKit_warm", true, false, false, false, false
+	box.Transparency, box.Size = 1, Vector3.one * 0.1
+	local list: { Instance } = {}
+	for _, id in ids do
+		local a, b, m = Instance.new("Attachment"), Instance.new("Attachment"), Instance.new("Beam")
+		local i = #list -- side by side: on one spot they would add up to a white dot
+		a.Position = Vector3.new((i % 8) * 0.4 - 1.4, (i // 8) * 0.4 - 0.8, 0)
+		b.Position = a.Position + Vector3.new(0.03, 0, 0)
+		m.Attachment0, m.Attachment1, m.Texture = a, b, id
+		m.Width0, m.Width1, m.Segments, m.FaceCamera, m.Transparency = 0.03, 0.03, 1, true, NumberSequence.new(0.98)
+		a.Parent, b.Parent, m.Parent = box, box, box
+		table.insert(list, m) -- the beam itself: PreloadAsync fails for some of the bare ids
+	end
+	RunService:BindToRenderStep("MoveKit_warm", Enum.RenderPriority.Last.Value, function()
+		local camera = Workspace.CurrentCamera
+		if camera and Pictures.keep then
+			box.CFrame = camera.CFrame * CFrame.new(0, 0, -6)
+		end
+		local where = if Pictures.keep then Workspace else nil
+		if box.Parent ~= where then
+			box.Parent = where
+		end
+	end)
+	ContentProvider:PreloadAsync(list)
+	task.wait(8) -- right after joining everything loads at once, one and a half seconds were not enough
+	Pictures.busy = false
+end
 function Pictures.own(name: string): boolean -- is the real picture there?
 	return ids[name] ~= nil
 end
@@ -3155,27 +3291,51 @@ function Shapes.read(d: any): (Info, { Vector3 }, { Vector3 }, { number }, { { n
 	return { size = size, middle = (lo + hi) / 2 }, V, N, C, F
 end
 
+-- Hard work is cut into slices, so that no picture of the game has to wait for it.
+local sliceAt = 0
+local function breathe()
+	if os.clock() - sliceAt &gt; 0.004 then
+		task.wait()
+		sliceAt = os.clock()
+	end
+end
 local function build(name: string, d: any): Info
+	breathe()
 	local info, V, N, C, F = Shapes.read(d)
 	local id = Shapes.IDS[name]
+	local em: any = nil
 	local ok, part = pcall(function(): MeshPart
 		if id then
 			return AssetService:CreateMeshPartAsync(Content.fromUri(id), { CollisionFidelity = Enum.CollisionFidelity.Box })
 		end
-		local em = AssetService:CreateEditableMesh()
+		em = AssetService:CreateEditableMesh()
+		assert(em, "no memory left for shapes that can be edited")
 		local v, n, c = {}, {}, {}
 		for i, p in V do
 			v[i] = em:AddVertex(p - info.middle)
 			n[i] = em:AddNormal(N[i])
 			c[i] = em:AddColor(Color3.new(C[i], C[i], C[i]), 1)
+			if i % 64 == 0 then
+				breathe()
+			end
 		end
-		for _, f in F do
+		for i, f in F do
 			local face = em:AddTriangle(v[f[1]], v[f[2]], v[f[3]])
 			em:SetFaceNormals(face, { n[f[1]], n[f[2]], n[f[3]] })
 			em:SetFaceColors(face, { c[f[1]], c[f[2]], c[f[3]] })
+			if i % 64 == 0 then
+				breathe()
+			end
 		end
-		return AssetService:CreateMeshPartAsync(Content.fromObject(em), { CollisionFidelity = Enum.CollisionFidelity.Box })
+		-- An editable mesh is dear, and all of them together have a small budget: in Studio (28.12.2026) most of our 201 shapes got nothing.
+		-- So the finished shape becomes fixed data and the editable copy goes at once.
+		local result, fixed = AssetService:CreateDataModelContentAsync(Content.fromObject(em))
+		assert(result == Enum.CreateContentResult.Success, tostring(result))
+		return AssetService:CreateMeshPartAsync(fixed, { CollisionFidelity = Enum.CollisionFidelity.Box })
 	end)
+	if em then
+		em:Destroy()
+	end
 	if ok then
 		part.Name = name
 		info.part = part
@@ -3185,15 +3345,41 @@ local function build(name: string, d: any): Info
 	return info
 end
 
-function Shapes.load(name: string): Info -- may take a moment, call it while loading (MoveKit.warm)
-	local r = ready[name]
-	if r then
-		return r
-	end
+local function source(name: string): any
 	local m = folder and folder:FindFirstChild(name)
 	assert(m and m:IsA("ModuleScript"), "[MoveKit] no shape called " .. name)
-	r = build(name, (require :: any)(m))
-	ready[name] = r
+	return (require :: any)(m)
+end
+local asked: { [string]: boolean } = {}
+function Shapes.load(name: string): Info -- waits until the shape is there (MoveKit.warm, Doll); never call it while a picture is drawn
+	while asked[name] and not ready[name] do -- somebody else is building it right now
+		task.wait()
+	end
+	local r = ready[name]
+	if not r then
+		local d = source(name)
+		asked[name] = true
+		r = build(name, d)
+		ready[name] = r
+	end
+	return r
+end
+function Shapes.now(name: string): Info? -- for drawing: the shape if it is there, else nil, and it is built in the background
+	if not ready[name] and not asked[name] then
+		task.spawn(Shapes.load, name)
+	end
+	local r = ready[name]
+	return if r and r.part then r else nil
+end
+local sizes: { [string]: Info } = {}
+function Shapes.info(name: string): Info -- only how big it is, at once
+	local r = sizes[name]
+	if not r then
+		local d = source(name)
+		local lo, hi = Vector3.new(d.lo[1], d.lo[2], d.lo[3]), Vector3.new(d.hi[1], d.hi[2], d.hi[3])
+		r = { size = hi - lo, middle = (lo + hi) / 2 }
+		sizes[name] = r
+	end
 	return r
 end
 function Shapes.names(): { string }
@@ -3210,6 +3396,7 @@ return Shapes
 </ProtectedString></Properties></Item>
 <Item class="ModuleScript" referent="R32"><Properties><string name="Name">Skins</string><ProtectedString name="Source">-- Skins: which surface a thing wears. Every surface is a MaterialVariant called "MK_&lt;name&gt;" (made from surfaces/ by tools/build_place.py, sits in
 -- MaterialService). Without uploaded pictures Roblox shows the plain material below it, so nothing breaks.
+local MaterialService = game:GetService("MaterialService")
 local M = Enum.Material
 local Skins = {}
 -- name = material below it (a variant only works on its own material)
@@ -3222,6 +3409,9 @@ local BY_MATERIAL = { Slate = "stone", Ground = "earth", Basalt = "lava", Ice = 
 -- Creatures keep their skin whatever stuff the move has, as long as they are not made of light, glass or metal.
 local BY_SHAPE: { [string]: string } = { h_chest = "jersey", h_shirt = "jersey", h_hem = "jersey", h_band = "jersey", h_hips = "jersey", h_uarm = "jersey", h_larm = "jersey", h_cuff = "jersey", h_uleg = "jersey", h_lleg = "jersey", h_scarf = "jersey", h_ribbon = "jersey", h_ribbonend = "jersey", eelhead = "scales", eeljaw = "scales", eellink = "scales", shark = "hide", claw = "bone", horn = "bone", fingertip = "flesh", finger = "flesh", palm = "flesh", forearm = "flesh", sucker = "flesh", leaf = "leaf", giantchest = "leather", cauldron = "iron", anvil = "iron", anchor = "iron", chainlink = "iron", bathtub = "" }
 local SOFT = { SmoothPlastic = true, Plastic = true, Rubber = true, Leather = true, Limestone = true }
+-- Roblox' own Fabric and Leather swallow half of the light (seen in Studio: a blue coat turns black at night). Without our surface clothes are plain.
+local DARK = { cloth = true, jersey = true, leather = true }
+local bare: { [string]: boolean } = {}
 function Skins.pick(kind: string, mat: Enum.Material, color: Color3): (Enum.Material, string)
 	local own: string? = if string.byte(kind, 1) == 64 then BY_SHAPE[string.sub(kind, 2)] else nil
 	local name = if own and (SOFT[mat.Name] or own == "jersey" and mat == M.Fabric or own == "iron" and mat == M.Metal) then own else BY_MATERIAL[mat.Name]
@@ -3230,6 +3420,14 @@ function Skins.pick(kind: string, mat: Enum.Material, color: Color3): (Enum.Mate
 	end
 	if name == "iron" and color.R &gt; color.B * 1.7 then
 		name = "gold"
+	end
+	if DARK[name] then
+		if bare[name] == nil then
+			bare[name] = MaterialService:FindFirstChild("MK_" .. name) == nil
+		end
+		if bare[name] then
+			return M.SmoothPlastic, ""
+		end
 	end
 	return BASE[name], "MK_" .. name
 end
@@ -3436,6 +3634,7 @@ Stage.finish = finish
 local function look()
 	local me = Players.LocalPlayer and Players.LocalPlayer.Character
 	local head, cam = me and me:FindFirstChild("Head") :: BasePart?, Workspace.CurrentCamera
+	Easel.frame += 1
 	Easel.eye = if Stage.veil and head and cam and (cam.CFrame.Position - head.Position).Magnitude &lt; 60 then { cam.CFrame.Position, head.Position } else nil
 end
 local function draw()
@@ -3489,6 +3688,20 @@ local function draw()
 		end
 	end
 end
+-- Somebody thrown right through the camera would be a red wall for a moment: near the lens he turns clear.
+local faded: { [any]: number } = {}
+local function fade(m: any, to: number)
+	local was = faded[m]
+	if math.abs((was or 0) - to) &lt; 0.04 and (to &gt; 0 or not was) then
+		return
+	end
+	faded[m] = if to &gt; 0 then to else nil
+	for _, x in m:GetDescendants() do
+		if x:IsA("BasePart") or x:IsA("Decal") then
+			x.LocalTransparencyModifier = to
+		end
+	end
+end
 -- After the animations have run: the caster acts, the held struggle, bystanders duck.
 local function act()
 	local now = Workspace:GetServerTimeNow()
@@ -3516,9 +3729,16 @@ local function act()
 		local down = landed[m]
 		if not m.Parent or (down and now - down &gt; 1.95) then
 			flung[m], landed[m] = nil, nil
-		elseif not busy[m] then
+			fade(m, 0)
+			continue
+		end
+		local root, cam = rootOf(m), Workspace.CurrentCamera
+		if root and cam and Players.LocalPlayer and m ~= Players.LocalPlayer.Character then
+			fade(m, 0.88 * (1 - math.clamp(((cam.CFrame.Position - root.Position).Magnitude - 5) / 7, 0, 1)))
+		end
+		if not busy[m] then
 			busy[m] = true
-			local root, hum = rootOf(m), m:FindFirstChildOfClass("Humanoid")
+			local hum = m:FindFirstChildOfClass("Humanoid")
 			if not down and k &gt; 0.15 and root and (root.AssemblyLinearVelocity.Y &gt; -4 and k &gt; 0.35 and Ground.under(root.Position).p.Y &gt; root.Position.Y - 4.2 or k &gt; 3) then
 				landed[m] = now
 				down = now
@@ -4974,14 +5194,16 @@ return {
 					Figures.arm(p.e, cf.Position, cf.Position - down * K * 2.2 + c.dir * K * 0.6, K * 0.42 * born, row, { up = c.dir })
 				elseif c.mode == "flick" then
 					local slide = 1 - Num.out(Num.part(t, 0, 0.35))
-					local pos = g.p + V3(0, K * 0.62, 0) - c.dir * K * (1.62 + 2 * slide + gone * 2.4) + breathe
-					local cf = Num.face(pos, c.dir, side) * A(0, 0, 0)
+					-- The hand reaches in from the side, palm to the caster: so he sees finger and thumb, and the finger snaps away from him.
+					local reach = (c.dir * 0.5 - side * 0.86).Unit
+					local pos = g.p + V3(0, K * 0.62, 0) - reach * K * (1.62 + 2 * slide + gone * 2.4) + breathe
+					local cf = Num.face(pos, reach, c.dir)
 					local load = Num.soft(Num.part(t, 0.25, c.wait))
 					local snap = Num.over(Num.part(t, H - 0.05, H + 0.03), 0.1)
 					local index = 0.72 * load * (1 - snap) + 0.0
 					local shake = if t &gt; c.wait and t &lt; H - 0.05 then math.sin(t * 90) * 0.015 else 0
 					Figures.hand(p.e, cf, K * born, { 0.75 - 0.5 * snap, index + shake, 0.8, 0.88, 0.94 }, row, o)
-					Figures.arm(p.e, cf.Position, cf.Position - c.dir * K * 2 + V3(0, K * 0.9, 0), K * 0.42 * born, row)
+					Figures.arm(p.e, cf.Position, cf.Position - reach * K * 1.9 + V3(0, K * 0.75, 0), K * 0.42 * born, row, { up = c.dir })
 				elseif c.mode == "swat" then
 					local k = Num.part(t, H - 0.12, H + 0.15)
 					local wind = Num.soft(Num.part(t, 0.1, c.wait))
@@ -5200,7 +5422,7 @@ return {
 				local n = d.Unit:Cross(up).Unit:Cross(d.Unit)
 				pts[i + 1] = z + n * c.size * 0.62
 			end
-			p.e:band("lightning_strip", pts, c.size * 0.5, c.color:Lerp(WHITE, 0.3), function(k: number)
+			p.e:band("band_bolt", pts, c.size * 0.5, c.color:Lerp(WHITE, 0.3), function(k: number)
 				return 0.1 + 0.5 * k + 0.3 * math.sin(t * 30 + k * 20) ^ 2
 			end, { glow = 1, bright = 2.2 })
 			local head = c.way(x)
@@ -5264,16 +5486,17 @@ return {
 				local d = path(math.min(1, k + 0.02)) - path(math.max(0, k - 0.02))
 				local cf = CFrame.lookAt(z, z + Num.flat(d, c.dir)) * A(0, 0, 0.2 * math.sin(t * 12))
 				p.e:shape("shark", cf * CFrame.new(0, -S * 0.62 + S * 0.24 * Num.part(t, 0, 0.2), 0), S * 0.5, gray.color, Enum.Material.SmoothPlastic, 0)
-				for q = -1, 1, 2 do -- the bow wave
+				local grown = Num.part(k, 0.01, 0.22) -- the bow wave grows out of the fin; at the start it would be a bar across the feet
+				for q = -1, 1, 2 do
 					local pts = {}
 					for i = 0, 7 do
 						local u = i / 7
-						pts[i + 1] = path(math.max(0, k - u * 0.32)) + side * q * u * S * 0.9 + V3(0, 0.35 * (1 - u), 0)
+						pts[i + 1] = path(math.max(0, k - u * 0.32 * grown)) + side * q * u * S * 0.9 * grown + V3(0, 0.35 * (1 - u), 0)
 					end
 					p.e:band("band_water", pts, function(u: number)
-						return S * (0.34 + 0.2 * u)
+						return S * (0.34 + 0.2 * u) * grown
 					end, row.light, function(u: number)
-						return 0.05 + 0.95 * u
+						return 1 - (0.95 - 0.95 * u) * grown
 					end, { glow = 0.2, bright = 1.4, up = Vector3.yAxis })
 				end
 				p:stream("spray", 60, cf * CFrame.new(0, 0.4, -S * 0.3), V3(S * 0.5, 0.3, S * 0.5), function()
@@ -6656,7 +6879,7 @@ return {
 		end,
 		draw = function(p, c, t)
 			local col = c.color
-			local function cut(at: number, key: string, i: number, size: number, life: number)
+			local function cut(at: number, key: string, i: number, size: number, life: number, slim: number)
 				local k = (t - at) / life
 				if k &lt; 0 or k &gt;= 1 then
 					return
@@ -6679,20 +6902,20 @@ return {
 				end
 				local function wide(m: number): (number) -&gt; number
 					return function(q: number)
-						return size * m * math.sin(math.clamp(q, 0.02, 0.98) * math.pi) ^ 0.7 * thin
+						return size * m * slim * math.sin(math.clamp(q, 0.02, 0.98) * math.pi) ^ 0.7 * thin
 					end
 				end
 				p.e:band("glow_soft", pts, wide(0.2), col, see(0.55), { glow = 1, bright = 1.4 })
 				p.e:band("spark_streak", pts, wide(0.13), col, see(0), { glow = 0.6, bright = 1.8 })
-				p.e:band("spark_streak", pts, wide(0.05), WHITE, see(0), { glow = 1, bright = 3 })
+				p.e:band("spark_streak", pts, wide(0.05), WHITE, see(0), { glow = 1, bright = 2.2 })
 			end
 			for i, at in c.marks.cut do
-				cut(at, "c" .. i, i, c.size * (0.8 + 0.5 * Num.hash(i, 9)), 0.24)
+				cut(at, "c" .. i, i, c.size * (0.8 + 0.5 * Num.hash(i, 9)), 0.24, 1)
 				p:sparks("s" .. i, at + 0.03, c.mid, 5, 40, col, Num.dir(i * 2.4))
 			end
 			local L = c.time + 0.22
 			for q = 1, 2 do
-				cut(L, "l" .. q, 40 + q, c.size * 1.9, 0.45)
+				cut(L, "l" .. q, 40 + q, c.size * 1.6, 0.45, 0.5) -- long and thin: a broad one burns out to a white sheet
 			end
 			p:flash("last", L, c.mid, c.size * 0.9, col)
 			p:ring(L, Ground.under(c.at), c.size * 1.2, col, 0.4)
@@ -6820,7 +7043,8 @@ return {
 					local g = Ground.under((a + b) / 2)
 					local cf = Ground.frame(g, b - a, 0.09)
 					local long = (b - a).Magnitude * 1.25
-					p.e:flat("disc_solid", cf, w2 * 1.25, Color3.new(0.05, 0.03, 0.03), 0, { long = long * 1.5, glow = 0 })
+					p.e:flat("glow_soft", cf, w2 * 2.1, BLACK, 0.05, { long = long * 1.9, glow = 0 })
+					p.e:flat("disc_solid", cf, w2 * 0.95, g.color:Lerp(BLACK, 0.85), 0.1, { long = long * 1.2, glow = 0 })
 					if row.glow &gt; 0.2 then
 						local beat = 0.8 + 0.2 * math.sin(t * 13 + i * 1.7)
 						p.e:flat("nebula", cf * CFrame.new(0, 0.03, 0), w2 * 1.05, hot, 1 - 0.95 * open * beat, { long = long * 1.35, glow = 0.7, bright = 2.6, z = 0.2 })
@@ -7176,6 +7400,7 @@ return {
 </ProtectedString></Properties></Item>
 <Item class="ModuleScript" referent="R14"><Properties><string name="Name">Shells</string><ProtectedString name="Source">-- Pieces that hold somebody or keep something out: bubble, block of ice, cage, rope and chain, hands out of the floor.
 local Kit = script.Parent.Parent
+local Easel = require(Kit.Easel)
 local Figures = require(Kit.Figures)
 local Ground = require(Kit.Ground)
 local Num = require(Kit.Num)
@@ -7236,8 +7461,18 @@ return {
 						return 1 - 0.65 * math.sin(k * math.pi)
 					end, { glow = 0.7, bright = 1.5 })
 				end
-				p.e:part("Ball", CFrame.new(mid + V3(-0.24, 0.31, 0.24) * S), V3(0.16, 0.11, 0.13) * S, WHITE, Enum.Material.Neon, 0.35)
-				p.e:part("Ball", CFrame.new(mid + V3(0.3, -0.26, 0.26) * S), V3(0.07, 0.05, 0.07) * S, WHITE, Enum.Material.Neon, 0.5)
+				-- the light of a window on the skin: two bent strokes on the side of the camera
+				local look = CFrame.lookAt(mid, if Easel.eye then Easel.eye[1] else mid + V3(0, 0.4, 1))
+				for q, h in { { 2.0, 2.75, 0.05, 0.12 }, { 5.35, 5.75, 0.028, 0.35 } } do
+					local pts = {}
+					for i = 0, 5 do
+						local w = h[1] + (h[2] - h[1]) * i / 5
+						pts[i + 1] = (look * CFrame.new(-math.cos(w) * S * 0.38, math.sin(w) * S * 0.38, -S * 0.32)).Position
+					end
+					p.e:band("band_soft", pts, function(k: number)
+						return S * h[3] * (0.25 + math.sin(k * math.pi))
+					end, WHITE, h[4], { glow = 0.6, bright = 1.4, z = 0.1 })
+				end
 				if row.wet then
 					for i = 1, 6 do -- small bubbles rise inside
 						local k = (t * 0.7 + Num.hash(i, c.seed)) % 1
@@ -7305,8 +7540,8 @@ return {
 					end
 					p:mist("cold" .. n, 10, base * CFrame.new(0, 1, 0), V3(6, 1, 6), 5, WHITE, 2, 0.55)
 					if late &gt; 0 then -- it cracks before it breaks
-p.e:band("lightning_strip", { (base * CFrame.new(-0.6, 0.6, -2.35)).Position, (base * CFrame.new(0.3, 2.6, -2.45)).Position, (base * CFrame.new(-0.3, 5.4, -1.9)).Position }, 1.1 * late, WHITE, 0.1, { glow = 1, bright = 2 })
-						p.e:band("lightning_strip", { (base * CFrame.new(0.3, 2.6, -2.45)).Position, (base * CFrame.new(1.7, 4.2, -1.7)).Position }, 0.8 * late, WHITE, 0.2, { glow = 1, bright = 2 })
+p.e:band("band_bolt", { (base * CFrame.new(-0.6, 0.6, -2.35)).Position, (base * CFrame.new(0.3, 2.6, -2.45)).Position, (base * CFrame.new(-0.3, 5.4, -1.9)).Position }, 1.1 * late, WHITE, 0.1, { glow = 1, bright = 2 })
+						p.e:band("band_bolt", { (base * CFrame.new(0.3, 2.6, -2.45)).Position, (base * CFrame.new(1.7, 4.2, -1.7)).Position }, 0.8 * late, WHITE, 0.2, { glow = 1, bright = 2 })
 					end
 				end
 				p:flash("in" .. n, h.t, pos, 8, row.light)
@@ -7473,7 +7708,7 @@ p.e:band("lightning_strip", { (base * CFrame.new(-0.6, 0.6, -2.35)).Position, (b
 						pts[i + 1] = pos + V3(math.cos(w) * 1.7, (i / 15 - 0.45) * 2.8, math.sin(w) * 1.3)
 					end
 					if c.kind == "bolt" then
-						p.e:band("lightning_strip", pts, 0.9, c.color, 0.1, { glow = 1, bright = 2 })
+						p.e:band("band_bolt", pts, 0.9, c.color, 0.1, { glow = 1, bright = 2 })
 					else
 						for i = 1, 15 do
 							local v = pts[i + 1] - pts[i]
@@ -8699,10 +8934,11 @@ local function light(at: BasePart, color: Color3, bright: number, range: number,
 	l.Parent = at
 	lampCount += 1
 end
-local TIMBER, IRON, WARM, PALE = C(74, 50, 36), C(44, 46, 54), C(255, 196, 112), C(168, 162, 152)
+local TIMBER, IRON, PALE = C(74, 50, 36), C(44, 46, 54), C(168, 162, 152)
+local GLOW = C(255, 164, 84) -- Neon turns paler in Roblox: this one looks like candle light
 
 local function window(f: CFrame, w: number, h: number, lit: boolean, shutter: Color3?, box: boolean?)
-	part(f * CF(0, 0, 0.02), V3(w, h, 0.14), if lit then WARM else C(34, 44, 66), if lit then M.Neon else M.Glass, nil, false)
+	part(f * CF(0, 0, 0.02), V3(w, h, 0.14), if lit then GLOW else C(34, 44, 66), if lit then M.Neon else M.Glass, nil, false)
 	for s = -1, 1, 2 do
 		part(f * CF(s * (w / 2 + 0.12), 0, -0.1), V3(0.26, h + 0.5, 0.36), TIMBER, M.Wood, nil, false)
 		if shutter then
@@ -8725,7 +8961,7 @@ local function lantern(f: CFrame, k: number, bright: number) -- hangs from f
 	part(f * CF(0, -0.12 * k, 0), V3(0.1, 0.3, 0.1) * k, IRON, M.Metal, nil, false)
 	part(f * CF(0, -0.36 * k, 0), V3(1, 0.16, 1) * k, IRON, M.Metal, nil, false)
 	part(f * CF(0, -0.24 * k, 0), V3(0.6, 0.16, 0.6) * k, IRON, M.Metal, nil, false)
-	local g = part(f * CF(0, -0.92 * k, 0), V3(0.62, 0.92, 0.62) * k, WARM, M.Neon, nil, false)
+	local g = part(f * CF(0, -0.92 * k, 0), V3(0.62, 0.92, 0.62) * k, GLOW, M.Neon, nil, false)
 	for x = -1, 1, 2 do
 		for z = -1, 1, 2 do
 			part(f * CF(x * 0.37 * k, -0.92 * k, z * 0.37 * k), V3(0.1, 1, 0.1) * k, IRON, M.Metal, nil, false)
@@ -8745,7 +8981,7 @@ local function post(at: Vector3, turn: number)
 	end
 	part(f * CF(0, 11.4, -1) * A(0, 0, 0), V3(0.24, 0.24, 2.6), IRON, M.Metal, nil, false)
 	part(f * CF(0, 10.6, -0.8) * A(45, 0, 0), V3(0.18, 0.18, 1.9), IRON, M.Metal, nil, false)
-	lantern(f * CF(0, 11.3, -2.1), 1.25, 1.5)
+	lantern(f * CF(0, 11.3, -2.1), 1.25, 0.75)
 end
 -- A timber house. f = middle of its front at the ground, looking to -Z (towards the square).
 local function house(f: CFrame, w: number, d: number, floors: number, wall: Color3, roof: Color3, o: any)
@@ -8807,7 +9043,7 @@ local function house(f: CFrame, w: number, d: number, floors: number, wall: Colo
 		end
 		part(g * CF(0, 8.2, -0.1), V3(4.8, 0.7, 0.9), TIMBER, M.Wood, nil, false)
 		part(g * CF(1.1, 4.2, -0.3), V3(0.3, 0.3, 0.3), C(214, 168, 74), M.Metal, "Ball", false)
-		lantern(g * CF(-2.9, 8.6, -0.9), 0.8, 0.9)
+		lantern(g * CF(-2.9, 8.6, -0.9), 0.8, 0.55)
 		part(g * CF(-2.9, 8.7, -0.4), V3(0.14, 0.14, 1.2), IRON, M.Metal, nil, false)
 	end
 	if o.awning then
@@ -8874,7 +9110,7 @@ local function tower(f: CFrame)
 	-- the clock: ten past ten
 	local g = f * CF(0, 41, -7.9)
 	part(g * A(0, 90, 0), V3(0.7, 11.4, 11.4), dark, M.Slate, "Cylinder", false)
-	part(g * CF(0, 0, -0.25) * A(0, 90, 0), V3(0.7, 10.2, 10.2), C(255, 226, 168), M.Neon, "Cylinder", false)
+	part(g * CF(0, 0, -0.25) * A(0, 90, 0), V3(0.7, 10.2, 10.2), C(206, 160, 92), M.Neon, "Cylinder", false)
 	for i = 0, 11 do
 		part(g * CF(0, 0, -0.68) * A(0, 0, i * 30) * CF(0, 4.3, 0), V3(if i % 3 == 0 then 0.5 else 0.24, if i % 3 == 0 then 1.2 else 0.8, 0.12), C(50, 36, 30), M.SmoothPlastic, nil, false)
 	end
@@ -8983,7 +9219,7 @@ function Square.build(parent: Instance): Instance
 			for y = 0, 1 do
 				if rng:NextNumber() &lt; 0.5 then
 					for s = -1, 1, 2 do
-						part(at * CF(x * w * 0.3, h * (0.42 + 0.38 * y), s * (d / 2 + 0.05)), V3(2.1, 3, 0.2), WARM, M.Neon, nil, false)
+						part(at * CF(x * w * 0.3, h * (0.42 + 0.38 * y), s * (d / 2 + 0.05)), V3(2.1, 3, 0.2), GLOW, M.Neon, nil, false)
 					end
 				end
 			end
@@ -9005,9 +9241,10 @@ function Square.build(parent: Instance): Instance
 end
 function Square.air(hour: string?)
 	local night = hour ~= "day"
-	Lighting.ClockTime, Lighting.GeographicLatitude = if night then 21.5 else 15.5, 24
-	Lighting.Brightness, Lighting.ExposureCompensation = if night then 1.6 else 2.6, 0.1
-	Lighting.Ambient, Lighting.OutdoorAmbient = if night then C(38, 42, 62) else C(70, 70, 78), if night then C(66, 74, 110) else C(126, 130, 140)
+	-- the moon stands behind the player, high on the left: it lights the fronts of the houses and the back of the own figure
+	Lighting.ClockTime, Lighting.GeographicLatitude = if night then 22.5 else 15.5, if night then 80 else 24
+	Lighting.Brightness, Lighting.ExposureCompensation = 2.6, if night then 0.45 else 0.1
+	Lighting.Ambient, Lighting.OutdoorAmbient = if night then C(104, 112, 150) else C(70, 70, 78), if night then C(120, 132, 184) else C(126, 130, 140)
 	Lighting.EnvironmentDiffuseScale, Lighting.EnvironmentSpecularScale, Lighting.ShadowSoftness = 1, 1, 0.25
 	local function effect(class: string): any
 		local e = Lighting:FindFirstChild("Square" .. class) or Instance.new(class)
@@ -9029,16 +9266,19 @@ return Square
 </Item>
 </Item>
 <Item class="MaterialService" referent="R1"><Properties><string name="Name">MaterialService</string></Properties></Item>
-<Item class="StarterPlayer" referent="R248"><Properties><string name="Name">StarterPlayer</string></Properties><Item class="StarterPlayerScripts" referent="R247"><Properties><string name="Name">StarterPlayerScripts</string></Properties><Item class="LocalScript" referent="R3"><Properties><string name="Name">MoveKitClient</string><ProtectedString name="Source">-- The screen half: draws what the server tells, and throws the own body when it is hit. Keys and buttons are in the test world, not here.
+<Item class="Lighting" referent="R246"><Properties><string name="Name">Lighting</string><token name="Technology">5</token><token name="LightingStyle">0</token><bool name="PrioritizeLightingQuality">true</bool><bool name="GlobalShadows">true</bool><float name="EnvironmentDiffuseScale">1</float><float name="EnvironmentSpecularScale">1</float><float name="ShadowSoftness">0.25</float><BinaryString name="AttributesSerialize">AQAAACYAAABSQlhfTGlnaHRpbmdUZWNobm9sb2d5VW5pZmllZE1pZ3JhdGlvbgMB</BinaryString></Properties></Item>
+<Item class="StarterPlayer" referent="R249"><Properties><string name="Name">StarterPlayer</string></Properties><Item class="StarterPlayerScripts" referent="R248"><Properties><string name="Name">StarterPlayerScripts</string></Properties><Item class="LocalScript" referent="R3"><Properties><string name="Name">MoveKitClient</string><ProtectedString name="Source">-- The screen half: draws what the server tells, and throws the own body when it is hit. Keys and buttons are in the test world, not here.
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local UserInputService = game:GetService("UserInputService")
 local Players = game:GetService("Players")
 local Kit = require(ReplicatedStorage:WaitForChild("MoveKit") :: ModuleScript) :: any
 local tell = ReplicatedStorage:WaitForChild("MoveKit_Tell") :: RemoteEvent
 Kit.setup({ shapes = ReplicatedStorage:WaitForChild("MoveKit_Shapes") })
-if UserInputService.TouchEnabled and not UserInputService.KeyboardEnabled then
-	Kit.Easel.detail = 0.55 -- phones: fewer particles, no lamps
+local function fit() -- phones: fewer particles, no lamps
+	Kit.Easel.detail = if UserInputService.PreferredInput == Enum.PreferredInput.Touch then 0.55 else 1
 end
+fit()
+UserInputService:GetPropertyChangedSignal("PreferredInput"):Connect(fit)
 task.spawn(Kit.warm)
 
 local function push(who: Model, v: Vector3, soft: boolean?)
@@ -9076,7 +9316,7 @@ tell.OnClientEvent:Connect(function(kind: string, ...: any)
 	end
 end)
 </ProtectedString></Properties></Item>
-<Item class="LocalScript" referent="R246"><Properties><string name="Name">TestPanel</string><ProtectedString name="Source">-- The panel of the test world: every move with its key. Keyboard: press the key, the mouse aims. Phone: tap a move, it goes for the nearest dummy ahead.
+<Item class="LocalScript" referent="R247"><Properties><string name="Name">TestPanel</string><ProtectedString name="Source">-- The panel of the test world: every move with its key. Keyboard: press the key, the mouse aims. Phone: tap a move, it goes for the nearest dummy ahead.
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local UserInputService = game:GetService("UserInputService")
 local RunService = game:GetService("RunService")
@@ -9165,11 +9405,11 @@ order.Parent = list
 local words = Instance.new("TextLabel")
 words.Size, words.Position, words.AnchorPoint = UDim2.new(0.6, 0, 0, 40), UDim2.new(0.5, 0, 1, -14), Vector2.new(0.5, 1)
 words.BackgroundTransparency, words.TextColor3, words.Font, words.TextSize, words.TextWrapped, words.TextStrokeTransparency = 1, Color3.new(1, 1, 1), Enum.Font.GothamMedium, 18, true, 0.5
-words.Text = "Press a key or tap a move."
 words.Parent = gui
 
 local ready: { [string]: number } = {}
 local bars: { [string]: Frame } = {}
+local letters: { TextLabel } = {}
 local function go(name: string, touch: boolean)
 	local move = Kit.Moves[name]
 	local aim = if touch then ahead(move.range) else pointed()
@@ -9198,12 +9438,23 @@ for name, move in Kit.Moves do
 			k.Size, k.Position, k.BackgroundTransparency, k.Text = UDim2.new(0, 30, 1, 0), UDim2.new(1, -32, 0, 0), 1, SIGN[move.key] or move.key
 			k.TextColor3, k.Font, k.TextSize = Color3.fromRGB(170, 190, 255), Enum.Font.GothamBold, 15
 			k.Parent = row
+			table.insert(letters, k)
 		end
 	end
 	row.Activated:Connect(function(input)
 		go(name, true) -- the button is where the mouse is, so it always aims ahead
 	end)
 end
+local function fit() -- a phone has no keys, and its jump button needs the lower corner
+	local touch = UserInputService.PreferredInput == Enum.PreferredInput.Touch
+	list.Size = UDim2.new(0, if touch then 200 else 230, if touch then 0.5 else 0.62, 0)
+	words.Text = if touch then "Tap a move." else "Press a key or tap a move."
+	for _, k in letters do
+		k.Visible = not touch
+	end
+end
+fit()
+UserInputService:GetPropertyChangedSignal("PreferredInput"):Connect(fit)
 gui.Parent = me:WaitForChild("PlayerGui")
 UserInputService.InputBegan:Connect(function(input, taken)
 	local name = keys[input.KeyCode]

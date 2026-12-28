@@ -66,10 +66,12 @@ end
 W.box(v3(0, -5, 0), v3(400, 10, 400), M.Color3.fromRGB(128, 122, 120), M.Enum.Material.Slate).Name = "Floor"
 local render = {}
 local services = {
+	MaterialService = { FindFirstChild = function() return true end }, -- the films show the surfaces
 	RunService = { Heartbeat = signal(), PreRender = signal(), PreSimulation = signal(), Stepped = signal(), BindToRenderStep = function(_, n, _, fn) render[n] = fn end, UnbindFromRenderStep = function(_, n) render[n] = nil end, IsServer = function() return true end, IsClient = function() return true end },
 	CollectionService = { GetTagged = function() return table.clone(W.tagged) end },
 	Players = { GetPlayers = function() return W.people end, GetPlayerFromCharacter = function(_, m) for _, P in W.people do if P.Character == m then return P end end return nil end },
 	AssetService = {},
+	ContentProvider = { PreloadAsync = function() end },
 	Lighting = M.game:GetService("Lighting"),
 	Workspace = ws,
 }

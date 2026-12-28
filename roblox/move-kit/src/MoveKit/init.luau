@@ -44,8 +44,9 @@ function Kit.setup(o: any)
 		end
 	end
 end
--- Builds all shapes in the background, so that nothing has to be built in the middle of a fight.
+-- Gets all pictures and shapes ready in the background, so that nothing flashes white or has to be built in the middle of a fight. Client only: task.spawn(Kit.warm)
 function Kit.warm()
+	Kit.Pictures.warm()
 	for _, name in Kit.Shapes.names() do
 		Kit.Shapes.load(name)
 		task.wait()

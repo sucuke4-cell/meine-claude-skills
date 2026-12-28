@@ -44,6 +44,7 @@ env = setmetatable({ game = M.game, workspace = M.workspace, Instance = M.Instan
 local kit = req(node("MoveKit"))
 kit.Pictures.use(PICTURES)
 kit.Shapes.load = function(name) local b = assert(SHAPES[name], "[MoveKit] no shape called " .. tostring(name)) return { size = M.Vector3.new(b[1], b[2], b[3]), middle = M.Vector3.new(b[4], b[5], b[6]) } end
+kit.Shapes.now, kit.Shapes.info = kit.Shapes.load, kit.Shapes.load
 local tests = loadstring(TESTS, "tests")
 setfenv(tests, env)
 for k, v in tests() do kit.Moves[k] = v end
@@ -154,21 +155,23 @@ def run(luau, code):
 def one(luau, out, head, move, opt):
     r = run(luau, head + "local MOVE = " + lua(move) + "\nlocal OPT = {" + ",".join(f"{k}={lua(v)}" for k, v in opt.items()) + "}\n" + PLAY); F, E, P, where, info, warn, N = [], [], [], {}, "", [], []
     for l in r.stdout.splitlines():
+        if opt["dry"] and l[:2] in ("F ", "E ", "P ", "N "): F += [""] if l[0] == "F" else []; continue
         if l[:2] == "F ": F.append(l[2:])
         elif l[:2] == "E ": E.append(json.loads(l[2:]))
         elif l[:2] == "P ": n, d = l[2:].split(" ", 1); where[int(n)] = len(P); P.append(d)
         elif l[:2] == "N ": N.append(json.loads(l[2:]))
         elif l[:2] == "I ": info = l[2:]
         else: warn.append(l)
-    if move == "stage": open(os.path.join(out, "stage.json"), "w").write("".join(F)); return "stage: " + str(F[0].count('","')//2 if F else 0) + " parts" + r.stderr[-900:] + "".join(warn[:5])
+    if move == "stage" and not opt["dry"]: open(os.path.join(out, "stage.json"), "w").write("".join(F)); return "stage: " + str(F[0].count('","')//2 if F else 0) + " parts" + r.stderr[-900:] + "".join(warn[:5])
     for e in E: e[5] = where[e[5]]
-    if F: open(os.path.join(out, move + ".json"), "w").write('{"fps":30,"frames":[' + ",\n".join(F) + '],"sounds":' + json.dumps(N) + ',"emits":' + json.dumps(E) + ',"props":[' + ",".join(P) + "]}")
+    if F and not opt["dry"]: open(os.path.join(out, move + ".json"), "w").write('{"fps":30,"frames":[' + ",\n".join(F) + '],"sounds":' + json.dumps(N) + ',"emits":' + json.dumps(E) + ',"props":[' + ",".join(P) + "]}")
     return f"{move}: {len(F)} frames, {info}" + ("\n  PROBLEM " + r.stderr[-900:] if r.returncode else "") + "".join("\n  " + w for w in warn[:8])
 def main():
-    a = sys.argv[1:]; opt = {"veil": False, "far": 26.0, "long": 0, "people": None, "wall": False}
+    a = sys.argv[1:]; opt = {"veil": False, "far": 26.0, "long": 0, "people": None, "wall": False, "dry": False}
     for k in ("people", "far", "long"):
         if "--" + k in a: i = a.index("--" + k); v = a[i + 1]; opt[k] = v if k == "people" else float(v); del a[i:i + 2]
     if "--veil" in a: a.remove("--veil"); opt["veil"] = True  # as the player sees it: big things in front of him turn clear
+    if "--dry" in a: a.remove("--dry"); opt["dry"] = True  # only run and judge, write no film files (for check.sh)
     if "--wall" in a: a.remove("--wall"); opt["wall"] = True
     luau, out, moves = a[0], a[1], a[2:]; head = bundle()
     if moves == ["shapes"]: # every shape file, built the way Roblox builds it
@@ -178,6 +181,6 @@ def main():
         r = run(luau, head + 'SOURCES.SERVER, SOURCES.CLIENT = SOURCES_SERVER, SOURCES_CLIENT\n' + read("tools/film/rules.luau")); print((r.stdout + r.stderr[-1500:]).strip()); return
     os.makedirs(out, exist_ok=True)
     if moves == ["all"]: moves = run(luau, head + 'for k in kit.Moves do say(k) end').stdout.split()
-    with ThreadPoolExecutor(4) as ex:
+    with ThreadPoolExecutor(max(4, (os.cpu_count() or 6) * 2 // 3)) as ex:
         for s in ex.map(lambda m: one(luau, out, head, m, opt), [*moves, *([] if "stage" in moves else ["stage"])]): print(s)
 if __name__ == "__main__": main()

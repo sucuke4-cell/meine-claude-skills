@@ -1,4 +1,10 @@
-# AKTUELL (2026-12-28, neueste): Star Tide wird neu gebaut, eigener Blockheld und echte VFX
+# AKTUELL (2026-12-28, Laptop-Sitzung): MoveKit in Studio getestet, Baron im Spiel (Version 121)
+- **MoveKit:** alle 39 Attacken in Studio mit echten Bildern und Ton gespielt (vorläufige Nummern, nichts hochgeladen). Viele Fehler behoben, Messwerte: `skills/vfx-meister/references/roblox-messwerte.md`. `tools/check.sh` ohne Fehler.
+- **Beams stehen, sie liegen nicht:** obere Bildkante am ersten Punkt. `Easel.flat` und das Film-Werkzeug sind angepasst. Star Tide, `Aura.slash` und `Aura.blade` bitte damit neu ansehen, einzeln in Studio noch nicht geprüft.
+- **Rain Catcher Version 121:** Baron Blackrain mit Dach-Arena ist eingebaut und getestet, gespeichert, nicht veröffentlicht.
+- Hochladen vom MoveKit: neue Bild-Dateien, Liste `roblox/move-kit/UPLOAD.md`. Die Laptop-Sitzung fragt vorher.
+
+# (2026-12-28, davor): Star Tide wird neu gebaut, eigener Blockheld und echte VFX
 - Neu: Figur `h_*` (`roblox/move-kit/tools/shapes_hero.py`, Looks `storm`, `rainy`, `night` in `Doll.luau`), `Doll.power` (Augen, Strähne, Nähte leuchten), `MoveKit/Aura.luau` (body, eyes, crackle, burst, wave, blade, slash, galaxy), simulierte Bilder `vfx-kit/textures/sim_*.png`.
 - Ansehen: Szenen `HeroSheet` (Figur) und `AuraLook` (Effekte, 9 s) in `roblox/cutscene-studio/scenes/`.
 - **Wartet auf das OK des Nutzers.** Danach: beides in `StarTide.luau` einbauen (dort sind noch alte Figur und `Tide.*`), dann `Tide.luau`, `shapes_tide.py` und die `*_rim`-Formen entfernen.

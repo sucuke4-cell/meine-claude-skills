@@ -341,7 +341,8 @@ function Doll.face(d: State, dt: number)
 	end
 	open = math.max(0.06, open * math.clamp(lid, 0, 1))
 	if d.look.block then
-		return flatFace(d, up, tilt, open, wide, gap, teeth, corner)
+		flatFace(d, up, tilt, open, wide, gap, teeth, corner)
+		return
 	end
 	-- the eyes wander a little, both the same way
 	local look = 0.035 * math.sin(d.t * 0.9 + d.seed) + 0.02 * math.sin(d.t * 2.3 + d.seed * 2)

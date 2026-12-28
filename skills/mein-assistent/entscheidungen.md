@@ -883,3 +883,5 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 - Eigene Entscheidung: Windows-Schutz (Smart App Control) nicht abschalten, wenn er das Prüf-Programm sperrt. Dann laufen die Prüfungen in Studio.
 - "ja passt": dritte Runde bei allen neun Bossen eingebaut, in Studio getestet, gespeichert (Version 119, nicht veröffentlicht). Acht Dateien der Dach-Arena "Lantern Rooftops" privat und kostenlos hochgeladen, nicht eingebaut.
 - Eigene Entscheidung: Große Dinge, die im Boss-Kampf vor der Kamera stehen, werden fast durchsichtig. Gefahr, Ziele und was der Boss hält bleiben immer sichtbar.
+- "A": Baron Blackrain mit Dach-Arena ins Spiel einbauen, testen, speichern, nicht veröffentlichen. Erledigt (Version 121). Eigene Entscheidungen: Extra-Boss im Splash Carnival mit eigenem Tor, Schirm schützt vor Federn und Regensäulen, noch keine Schirm-Belohnung, Musik vorerst vom Moor Shadow.
+- "teste es mal aus diese movekit aber its nicht für mein game sondern einfach nur zum testen": MoveKit nur in seiner Testwelt getestet, nichts hochgeladen, nichts ins Rain Catcher. Hochladen wird noch einmal gefragt.

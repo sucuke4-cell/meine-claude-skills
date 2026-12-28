@@ -82,7 +82,7 @@ function Aura.eyes(p: any, head: any, k: number, view: Vector3, color: Color3?)
 		local look = CFrame.lookAt(at, at + view) * A(R(90), 0, 0)
 		e:flat("glow_soft", look, 0.7, c, 1 - 0.3 * live, { glow = 1, bright = 1.2, z = 0.2 })
 		local side = head.CFrame.RightVector * s
-		e:band("sim_blade", { at - side * 0.06, at + side * (1.1 + 0.5 * live) + V3(0, 0.2, 0) }, 0.62, c, 1 - 0.75 * live, { glow = 1, bright = 1.2, z = 0.25 })
+		e:band("band_blade", { at - side * 0.06, at + side * (1.1 + 0.5 * live) + V3(0, 0.2, 0) }, 0.62, c, 1 - 0.75 * live, { glow = 1, bright = 1.2, z = 0.25 })
 	end
 end
 
@@ -154,7 +154,7 @@ function Aura.blade(p: any, a: Vector3, b: Vector3, k: number, view: Vector3)
 	local tip = a + dir * long * k
 	e:band("glow_soft", { a - dir * 0.6, tip + dir * 0.8 }, 2.6, C(86, 96, 255), 0.35, { glow = 1, bright = 1.3 })
 	local live = 1 + 0.12 * math.sin(p.t * 61) * math.sin(p.t * 37)
-	e:band("sim_blade", { a - dir * 0.5, tip + dir * 0.9 }, 3.6 * live, C(150, 180, 255), 0, { glow = 1, bright = 1.7 })
+	e:band("band_blade", { a - dir * 0.5, tip + dir * 0.9 }, 3.6 * live, C(150, 180, 255), 0, { glow = 1, bright = 1.7 })
 	local along = CFrame.lookAt(mid, mid + dir) * A(R(90), 0, 0) -- Y runs along the blade
 	p:stream("blade", 34 * k, along, V3(0.2, long * 0.9, 0.2), function()
 		return fire(2.3, 0.36, { see = 0.15, bright = 1.4, wide = 26, tilt = 40, acc = V3(0, 9, 0) })

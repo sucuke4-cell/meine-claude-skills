@@ -60,6 +60,9 @@ function Easel.close(e: Easel)
 			d.live = false
 			d.emitter.Enabled = false
 		end
+		if d.flew and e.t - d.flew < d.life then
+			Easel.settle(d)
+		end
 	end
 	if #e.moved > 0 then
 		Workspace:BulkMoveTo(e.moved, e.frames, Enum.BulkMoveMode.FireCFrameChanged)
@@ -74,12 +77,14 @@ function Easel.veil(cf: CFrame, size: Vector3): number
 		return 0
 	end
 	local a, b = cf:PointToObjectSpace(eye[1]), cf:PointToObjectSpace(eye[2])
-	local near, half = 9, size / 2
+	local near, lens, half = 9, 9, size / 2
 	for i = 0, 6 do
 		local p = a:Lerp(b, i / 7)
-		near = math.min(near, V3(math.max(0, math.abs(p.X) - half.X), math.max(0, math.abs(p.Y) - half.Y), math.max(0, math.abs(p.Z) - half.Z)).Magnitude)
+		local d = V3(math.max(0, math.abs(p.X) - half.X), math.max(0, math.abs(p.Y) - half.Y), math.max(0, math.abs(p.Z) - half.Z)).Magnitude
+		near = math.min(near, d)
+		lens = if i == 0 then d else lens -- how far from the camera itself: a giant's shoe right in front of it fills the picture
 	end
-	return 0.82 * (1 - math.clamp(near / 2.5, 0, 1))
+	return math.max(0.82 * (1 - math.clamp(near / 2.5, 0, 1)), 0.88 * (1 - math.clamp((lens - 2) / 6, 0, 1)))
 end
 -- A solid thing. kind = "Block" "Ball" "Cylinder" (lies along X) "Wedge", or "@name" of one of our shapes.
 function Easel.part(e: Easel, kind: string, cf: CFrame, size: Vector3, color: Color3, mat: Enum.Material?, tr: number?)
@@ -89,6 +94,9 @@ function Easel.part(e: Easel, kind: string, cf: CFrame, size: Vector3, color: Co
 	end
 	local list = e.parts[kind]
 	if not list then
+		if string.byte(kind, 1) == 64 and not Shapes.now(string.sub(kind, 2)) then -- "@name": one of our shapes
+			return -- still being built (only right after the start): rather nothing than a grey block
+		end
 		list = {}
 		e.parts[kind] = list
 	end
@@ -98,8 +106,8 @@ function Easel.part(e: Easel, kind: string, cf: CFrame, size: Vector3, color: Co
 	if not s then
 		local p: any
 		local d: any = nil
-		if string.sub(kind, 1, 1) == "@" then
-			d = Shapes.load(string.sub(kind, 2))
+		if string.byte(kind, 1) == 64 then
+			d = Shapes.now(string.sub(kind, 2))
 			p = if d.part then d.part:Clone() else Instance.new("Part")
 		elseif kind == "Wedge" then
 			p = Instance.new("WedgePart")
@@ -153,7 +161,7 @@ end
 
 -- The glowing edge of one of our shapes ("name_rim" = the same shape a little thicker, turned inside out). cf and full = middle and size of the part it goes round.
 function Easel.rim(e: Easel, name: string, cf: CFrame, full: Vector3, color: Color3, tr: number)
-	local own = Shapes.load(name)
+	local own = Shapes.info(name)
 	local k = full / own.size
 	e:part("@" .. name .. "_rim", cf * CFrame.new(-own.middle * k), k, color, Enum.Material.Neon, tr)
 
@@ -178,7 +186,24 @@ local function beam(e: Easel): any
 	end
 	return s
 end
+-- Roblox throws a picture off the graphics card when nobody has drawn it for a while, and the next beam with it is a white plate for one frame
+-- (measured in Studio, also for loaded pictures). So a picture that was away for a second is drawn nearly clear for its first two frames. Pictures.warm keeps them all on the card, this is the second net.
+Easel.frame = 0 -- counted by the Stage
+local seen: { [string]: { last: number, since: number } } = {}
+local function ready(pic: string): boolean
+	local f = Easel.frame
+	local r = seen[pic]
+	if not r or f - r.last > 60 then
+		r = { last = f, since = f }
+		seen[pic] = r
+	end
+	r.last = f
+	return f - r.since >= 2 and not Pictures.busy
+end
 local function dress(s: any, pic: string, color: Color3, t0: number, t1: number, o: any)
+	if not ready(pic) then
+		t0, t1 = 0.98, 0.98
+	end
 	local m, key = s.beam, pic .. string.format("%.2f %.2f %.2f %.2f %.2f %.2f", color.R, color.G, color.B, t0, t1, o and o.bright or 1)
 	if s.key ~= key then
 		s.key = key
@@ -192,23 +217,34 @@ local function dress(s: any, pic: string, color: Color3, t0: number, t1: number,
 end
 -- A flat picture. It lies in the X/Z plane of cf (left edge of the picture towards -Z, top edge towards -X). size = width, o.long = length, o.glow 0 covers, 1 adds light.
 function Easel.flat(e: Easel, pic: string, cf: CFrame, size: number, color: Color3, tr: number, o: any?)
-	if tr > 0.985 or size < 0.05 then
-		return
+	if tr > 0.985 or size < 0.05 or Pictures.get(pic) == "" then
+		return -- a beam without a picture would be a solid plate on the floor
 	end
 	local s, long = beam(e), o and o.long or size
-	s.a.CFrame = CFrame.fromMatrix(cf * V3(0, 0, -long / 2), cf.ZVector, cf.XVector, cf.YVector)
-	s.b.CFrame = CFrame.fromMatrix(cf * V3(0, 0, long / 2), cf.ZVector, cf.XVector, cf.YVector)
+	-- A beam lays the top edge of its picture at Attachment0, the bottom edge at Attachment1 and the left edge at +Y (measured in Studio)
+	s.a.CFrame = CFrame.fromMatrix(cf * V3(-size / 2, 0, 0), cf.XVector, -cf.ZVector, cf.YVector)
+	s.b.CFrame = CFrame.fromMatrix(cf * V3(size / 2, 0, 0), cf.XVector, -cf.ZVector, cf.YVector)
 	s.beam.FaceCamera = false
-	s.beam.Width0, s.beam.Width1 = size, size
+	s.beam.Width0, s.beam.Width1 = long, long
 	s.beam.TextureLength = 1
 	dress(s, pic, color, tr, tr, o)
 end
 -- A band is made of several beams and every beam shows the whole picture: longer lines use pictures that run on without a seam.
 local LONG = { glow_soft = "band_soft", spark_streak = "band_core", energy_noise = "band_fire" }
--- A picture along a line of points. width and tr: number or function(k 0..1). o.up = the band lies flat with this side up, else it turns to the camera.
+local function more(u: Vector3, v: Vector3, w: number): number -- half the width times the tangent of half the angle
+	local a, b = u.Magnitude, v.Magnitude
+	if a < 0.01 or b < 0.01 then
+		return 0
+	end
+	return math.min(w / 2 * u:Cross(v).Magnitude / math.max(0.2, a * b + u:Dot(v)), 0.2 * math.min(a, b)) + 0.01
+end
+-- A picture along a line of points (top edge of the picture = first point, so pictures for lines stand upright: tools/pictures.py). width and tr: number or function(k 0..1). o.up = the band lies flat with this side up, else it turns to the camera.
 function Easel.band(e: Easel, pic: string, pts: { Vector3 }, width: any, color: Color3, tr: any, o: any?)
 	local n = #pts
 	pic = if n > 2 then LONG[pic] or pic else pic
+	if Pictures.get(pic) == "" then
+		return
+	end
 	local wide = if type(width) == "function" then width else function()
 		return width
 	end
@@ -220,15 +256,20 @@ function Easel.band(e: Easel, pic: string, pts: { Vector3 }, width: any, color: 
 		local d = q - p
 		local k0, k1 = (i - 1) / (n - 1), i / (n - 1)
 		local t0, t1 = see(k0), see(k1)
+		if Easel.eye then -- a broad line right in front of the camera would be a white sheet
+			local near = 0.8 * (1 - math.clamp((((p + q) / 2 - Easel.eye[1]).Magnitude - 2) / 9, 0, 1)) * math.clamp(wide((k0 + k1) / 2) - 0.4, 0, 1)
+			t0, t1 = 1 - (1 - t0) * (1 - near), 1 - (1 - t1) * (1 - near)
+		end
 		if d.Magnitude > 0.02 and (t0 < 0.985 or t1 < 0.985) then
 			local s = beam(e)
 			local x = d.Unit
 			local up = o and o.up or (if math.abs(x.Y) > 0.95 then Vector3.xAxis else Vector3.yAxis)
 			local y = up:Cross(x).Unit
-			-- each piece a little too long, so that no gap opens in a bend
-			local more = x * math.min(0.05 * d.Magnitude, 0.12)
-			s.a.CFrame = CFrame.fromMatrix(p - more, x, y, x:Cross(y))
-			s.b.CFrame = CFrame.fromMatrix(q + more, x, y, x:Cross(y))
+			-- in a bend each piece is just so much longer that no gap opens outside; on a straight line they only touch, or every seam would show as a bright bar
+			local a = more(if i > 1 then p - pts[i - 1] else d, d, wide(k0))
+			local b = more(d, if i < n - 1 then pts[i + 2] - q else d, wide(k1))
+			s.a.CFrame = CFrame.fromMatrix(p - x * a, x, y, x:Cross(y))
+			s.b.CFrame = CFrame.fromMatrix(q + x * b, x, y, x:Cross(y))
 			s.beam.FaceCamera = not (o and o.up)
 			s.beam.Width0, s.beam.Width1 = wide(k0), wide(k1)
 			s.beam.TextureLength = 1
@@ -255,7 +296,8 @@ function Easel.lamp(e: Easel, pos: Vector3, color: Color3, bright: number, range
 		e.lamps[n] = s
 	end
 	s.at.CFrame = CFrame.new(pos)
-	s.light.Enabled, s.light.Color, s.light.Brightness, s.light.Range = true, color, bright, math.min(range, 60)
+	-- Roblox lamps burn out fast (a 5 near a pale floor is a white sheet): the wishes 0..8 of the pieces are pressed into 0..2
+	s.light.Enabled, s.light.Color, s.light.Brightness, s.light.Range = true, color, 2 * (1 - math.exp(-bright / 3)), math.min(range, 60)
 end
 
 local function dust(e: Easel, key: string, props: any): any
@@ -290,10 +332,47 @@ local function dust(e: Easel, key: string, props: any): any
 		end
 		m.Parent = box
 		box.Parent = e.parent
-		d = { box = box, emitter = m, live = false }
+		d = { box = box, emitter = m, live = false, props = props }
 		e.dust[key] = d
 	end
 	return d
+end
+-- A cloud or a flash that fills the picture of the own camera: 1 = far enough away .. 0.25 = right in front of it.
+function Easel.clear(pos: Vector3, props: any): number
+	local eye = Easel.eye
+	if not eye or typeof(props.Size) ~= "NumberSequence" then
+		return 1
+	end
+	local big = 0
+	for _, q in props.Size.Keypoints do
+		big = math.max(big, q.Value)
+	end
+	if big < 4 then
+		return 1
+	end
+	return math.clamp(1.45 - 0.9 * big / math.max((pos - eye[1]).Magnitude, 1), 0.25, 1)
+end
+-- Such a cloud becomes see-through, and the player finds himself in it.
+local function see(d: any, props: any, thin: number)
+	if thin == 1 and not d.thin then
+		return
+	end
+	d.thin = thin
+	local way = if typeof(props.Transparency) == "NumberSequence" then props.Transparency.Keypoints else { { Time = 0, Value = 0 }, { Time = 1, Value = 0 } }
+	local list = {}
+	for i, q in way do
+		list[i] = NumberSequenceKeypoint.new(q.Time, 1 - (1 - q.Value) * thin ^ 1.25)
+	end
+	d.emitter.Transparency = NumberSequence.new(list)
+end
+-- The camera flies on while a cloud hangs in the air (a jump lands right behind it): measured, a new Transparency
+-- also counts for particles that are already flying. So every cloud follows the camera until it is gone, softly.
+function Easel.settle(d: any)
+	local now = d.thin or 1
+	local goal = Easel.clear(d.box.Position, d.props)
+	if math.abs(goal - now) > 0.04 then
+		see(d, d.props, now + math.clamp(goal - now, -0.5, 0.12)) -- clear at once, back softly
+	end
 end
 -- Fires n particles once, at the moment `at` of the move's clock. The box says where they start.
 function Easel.burst(e: Easel, key: string, at: number, n: number, cf: CFrame, size: Vector3?, props: any)
@@ -304,15 +383,22 @@ function Easel.burst(e: Easel, key: string, at: number, n: number, cf: CFrame, s
 	if e.t - at > 0.35 then
 		return -- joined late: this moment is over
 	end
+	local thin = Easel.clear(cf.Position, props)
 	local d = dust(e, key, props)
+	see(d, props, thin)
+	d.flew, d.life = e.t, d.emitter.Lifetime.Max
 	d.box.Size, d.box.CFrame = size or V3(0.1, 0.1, 0.1), cf
-	d.emitter:Emit(math.max(1, math.floor(n * Easel.detail + 0.5)))
+	d.emitter:Emit(math.max(1, math.floor(n * (0.4 + 0.6 * thin) * Easel.detail + 0.5)))
 end
 -- Particles for as long as it is asked for (every frame).
 function Easel.stream(e: Easel, key: string, rate: number, cf: CFrame, size: Vector3?, props: any)
 	local d = dust(e, key, props)
 	d.asked = e.t
 	d.box.Size, d.box.CFrame = size or V3(0.1, 0.1, 0.1), cf
+	local thin = Easel.clear(cf.Position, d.props)
+	if thin ~= (d.thin or 1) and math.abs(thin - (d.thin or 1)) > 0.08 then
+		see(d, d.props, thin)
+	end
 	d.emitter.Rate = rate * Easel.detail
 	if not d.live then
 		d.live = true

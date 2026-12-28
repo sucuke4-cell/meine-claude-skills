@@ -250,7 +250,7 @@ return {
 		end,
 		draw = function(p, c, t)
 			local col = c.color
-			local function cut(at: number, key: string, i: number, size: number, life: number)
+			local function cut(at: number, key: string, i: number, size: number, life: number, slim: number)
 				local k = (t - at) / life
 				if k < 0 or k >= 1 then
 					return
@@ -273,20 +273,20 @@ return {
 				end
 				local function wide(m: number): (number) -> number
 					return function(q: number)
-						return size * m * math.sin(math.clamp(q, 0.02, 0.98) * math.pi) ^ 0.7 * thin
+						return size * m * slim * math.sin(math.clamp(q, 0.02, 0.98) * math.pi) ^ 0.7 * thin
 					end
 				end
 				p.e:band("glow_soft", pts, wide(0.2), col, see(0.55), { glow = 1, bright = 1.4 })
 				p.e:band("spark_streak", pts, wide(0.13), col, see(0), { glow = 0.6, bright = 1.8 })
-				p.e:band("spark_streak", pts, wide(0.05), WHITE, see(0), { glow = 1, bright = 3 })
+				p.e:band("spark_streak", pts, wide(0.05), WHITE, see(0), { glow = 1, bright = 2.2 })
 			end
 			for i, at in c.marks.cut do
-				cut(at, "c" .. i, i, c.size * (0.8 + 0.5 * Num.hash(i, 9)), 0.24)
+				cut(at, "c" .. i, i, c.size * (0.8 + 0.5 * Num.hash(i, 9)), 0.24, 1)
 				p:sparks("s" .. i, at + 0.03, c.mid, 5, 40, col, Num.dir(i * 2.4))
 			end
 			local L = c.time + 0.22
 			for q = 1, 2 do
-				cut(L, "l" .. q, 40 + q, c.size * 1.9, 0.45)
+				cut(L, "l" .. q, 40 + q, c.size * 1.6, 0.45, 0.5) -- long and thin: a broad one burns out to a white sheet
 			end
 			p:flash("last", L, c.mid, c.size * 0.9, col)
 			p:ring(L, Ground.under(c.at), c.size * 1.2, col, 0.4)
@@ -414,7 +414,8 @@ return {
 					local g = Ground.under((a + b) / 2)
 					local cf = Ground.frame(g, b - a, 0.09)
 					local long = (b - a).Magnitude * 1.25
-					p.e:flat("disc_solid", cf, w2 * 1.25, Color3.new(0.05, 0.03, 0.03), 0, { long = long * 1.5, glow = 0 })
+					p.e:flat("glow_soft", cf, w2 * 2.1, BLACK, 0.05, { long = long * 1.9, glow = 0 })
+					p.e:flat("disc_solid", cf, w2 * 0.95, g.color:Lerp(BLACK, 0.85), 0.1, { long = long * 1.2, glow = 0 })
 					if row.glow > 0.2 then
 						local beat = 0.8 + 0.2 * math.sin(t * 13 + i * 1.7)
 						p.e:flat("nebula", cf * CFrame.new(0, 0.03, 0), w2 * 1.05, hot, 1 - 0.95 * open * beat, { long = long * 1.35, glow = 0.7, bright = 2.6, z = 0.2 })

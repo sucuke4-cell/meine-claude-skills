@@ -42,10 +42,11 @@ local function light(at: BasePart, color: Color3, bright: number, range: number,
 	l.Parent = at
 	lampCount += 1
 end
-local TIMBER, IRON, WARM, PALE = C(74, 50, 36), C(44, 46, 54), C(255, 196, 112), C(168, 162, 152)
+local TIMBER, IRON, PALE = C(74, 50, 36), C(44, 46, 54), C(168, 162, 152)
+local GLOW = C(255, 164, 84) -- Neon turns paler in Roblox: this one looks like candle light
 
 local function window(f: CFrame, w: number, h: number, lit: boolean, shutter: Color3?, box: boolean?)
-	part(f * CF(0, 0, 0.02), V3(w, h, 0.14), if lit then WARM else C(34, 44, 66), if lit then M.Neon else M.Glass, nil, false)
+	part(f * CF(0, 0, 0.02), V3(w, h, 0.14), if lit then GLOW else C(34, 44, 66), if lit then M.Neon else M.Glass, nil, false)
 	for s = -1, 1, 2 do
 		part(f * CF(s * (w / 2 + 0.12), 0, -0.1), V3(0.26, h + 0.5, 0.36), TIMBER, M.Wood, nil, false)
 		if shutter then
@@ -68,7 +69,7 @@ local function lantern(f: CFrame, k: number, bright: number) -- hangs from f
 	part(f * CF(0, -0.12 * k, 0), V3(0.1, 0.3, 0.1) * k, IRON, M.Metal, nil, false)
 	part(f * CF(0, -0.36 * k, 0), V3(1, 0.16, 1) * k, IRON, M.Metal, nil, false)
 	part(f * CF(0, -0.24 * k, 0), V3(0.6, 0.16, 0.6) * k, IRON, M.Metal, nil, false)
-	local g = part(f * CF(0, -0.92 * k, 0), V3(0.62, 0.92, 0.62) * k, WARM, M.Neon, nil, false)
+	local g = part(f * CF(0, -0.92 * k, 0), V3(0.62, 0.92, 0.62) * k, GLOW, M.Neon, nil, false)
 	for x = -1, 1, 2 do
 		for z = -1, 1, 2 do
 			part(f * CF(x * 0.37 * k, -0.92 * k, z * 0.37 * k), V3(0.1, 1, 0.1) * k, IRON, M.Metal, nil, false)
@@ -88,7 +89,7 @@ local function post(at: Vector3, turn: number)
 	end
 	part(f * CF(0, 11.4, -1) * A(0, 0, 0), V3(0.24, 0.24, 2.6), IRON, M.Metal, nil, false)
 	part(f * CF(0, 10.6, -0.8) * A(45, 0, 0), V3(0.18, 0.18, 1.9), IRON, M.Metal, nil, false)
-	lantern(f * CF(0, 11.3, -2.1), 1.25, 1.5)
+	lantern(f * CF(0, 11.3, -2.1), 1.25, 0.75)
 end
 -- A timber house. f = middle of its front at the ground, looking to -Z (towards the square).
 local function house(f: CFrame, w: number, d: number, floors: number, wall: Color3, roof: Color3, o: any)
@@ -150,7 +151,7 @@ local function house(f: CFrame, w: number, d: number, floors: number, wall: Colo
 		end
 		part(g * CF(0, 8.2, -0.1), V3(4.8, 0.7, 0.9), TIMBER, M.Wood, nil, false)
 		part(g * CF(1.1, 4.2, -0.3), V3(0.3, 0.3, 0.3), C(214, 168, 74), M.Metal, "Ball", false)
-		lantern(g * CF(-2.9, 8.6, -0.9), 0.8, 0.9)
+		lantern(g * CF(-2.9, 8.6, -0.9), 0.8, 0.55)
 		part(g * CF(-2.9, 8.7, -0.4), V3(0.14, 0.14, 1.2), IRON, M.Metal, nil, false)
 	end
 	if o.awning then
@@ -217,7 +218,7 @@ local function tower(f: CFrame)
 	-- the clock: ten past ten
 	local g = f * CF(0, 41, -7.9)
 	part(g * A(0, 90, 0), V3(0.7, 11.4, 11.4), dark, M.Slate, "Cylinder", false)
-	part(g * CF(0, 0, -0.25) * A(0, 90, 0), V3(0.7, 10.2, 10.2), C(255, 226, 168), M.Neon, "Cylinder", false)
+	part(g * CF(0, 0, -0.25) * A(0, 90, 0), V3(0.7, 10.2, 10.2), C(206, 160, 92), M.Neon, "Cylinder", false)
 	for i = 0, 11 do
 		part(g * CF(0, 0, -0.68) * A(0, 0, i * 30) * CF(0, 4.3, 0), V3(if i % 3 == 0 then 0.5 else 0.24, if i % 3 == 0 then 1.2 else 0.8, 0.12), C(50, 36, 30), M.SmoothPlastic, nil, false)
 	end
@@ -326,7 +327,7 @@ function Square.build(parent: Instance): Instance
 			for y = 0, 1 do
 				if rng:NextNumber() < 0.5 then
 					for s = -1, 1, 2 do
-						part(at * CF(x * w * 0.3, h * (0.42 + 0.38 * y), s * (d / 2 + 0.05)), V3(2.1, 3, 0.2), WARM, M.Neon, nil, false)
+						part(at * CF(x * w * 0.3, h * (0.42 + 0.38 * y), s * (d / 2 + 0.05)), V3(2.1, 3, 0.2), GLOW, M.Neon, nil, false)
 					end
 				end
 			end
@@ -348,9 +349,10 @@ function Square.build(parent: Instance): Instance
 end
 function Square.air(hour: string?)
 	local night = hour ~= "day"
-	Lighting.ClockTime, Lighting.GeographicLatitude = if night then 21.5 else 15.5, 24
-	Lighting.Brightness, Lighting.ExposureCompensation = if night then 1.6 else 2.6, 0.1
-	Lighting.Ambient, Lighting.OutdoorAmbient = if night then C(38, 42, 62) else C(70, 70, 78), if night then C(66, 74, 110) else C(126, 130, 140)
+	-- the moon stands behind the player, high on the left: it lights the fronts of the houses and the back of the own figure
+	Lighting.ClockTime, Lighting.GeographicLatitude = if night then 22.5 else 15.5, if night then 80 else 24
+	Lighting.Brightness, Lighting.ExposureCompensation = 2.6, if night then 0.45 else 0.1
+	Lighting.Ambient, Lighting.OutdoorAmbient = if night then C(104, 112, 150) else C(70, 70, 78), if night then C(120, 132, 184) else C(126, 130, 140)
 	Lighting.EnvironmentDiffuseScale, Lighting.EnvironmentSpecularScale, Lighting.ShadowSoftness = 1, 1, 0.25
 	local function effect(class: string): any
 		local e = Lighting:FindFirstChild("Square" .. class) or Instance.new(class)

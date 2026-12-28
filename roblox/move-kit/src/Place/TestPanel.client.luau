@@ -87,11 +87,11 @@ order.Parent = list
 local words = Instance.new("TextLabel")
 words.Size, words.Position, words.AnchorPoint = UDim2.new(0.6, 0, 0, 40), UDim2.new(0.5, 0, 1, -14), Vector2.new(0.5, 1)
 words.BackgroundTransparency, words.TextColor3, words.Font, words.TextSize, words.TextWrapped, words.TextStrokeTransparency = 1, Color3.new(1, 1, 1), Enum.Font.GothamMedium, 18, true, 0.5
-words.Text = "Press a key or tap a move."
 words.Parent = gui
 
 local ready: { [string]: number } = {}
 local bars: { [string]: Frame } = {}
+local letters: { TextLabel } = {}
 local function go(name: string, touch: boolean)
 	local move = Kit.Moves[name]
 	local aim = if touch then ahead(move.range) else pointed()
@@ -120,12 +120,23 @@ for name, move in Kit.Moves do
 			k.Size, k.Position, k.BackgroundTransparency, k.Text = UDim2.new(0, 30, 1, 0), UDim2.new(1, -32, 0, 0), 1, SIGN[move.key] or move.key
 			k.TextColor3, k.Font, k.TextSize = Color3.fromRGB(170, 190, 255), Enum.Font.GothamBold, 15
 			k.Parent = row
+			table.insert(letters, k)
 		end
 	end
 	row.Activated:Connect(function(input)
 		go(name, true) -- the button is where the mouse is, so it always aims ahead
 	end)
 end
+local function fit() -- a phone has no keys, and its jump button needs the lower corner
+	local touch = UserInputService.PreferredInput == Enum.PreferredInput.Touch
+	list.Size = UDim2.new(0, if touch then 200 else 230, if touch then 0.5 else 0.62, 0)
+	words.Text = if touch then "Tap a move." else "Press a key or tap a move."
+	for _, k in letters do
+		k.Visible = not touch
+	end
+end
+fit()
+UserInputService:GetPropertyChangedSignal("PreferredInput"):Connect(fit)
 gui.Parent = me:WaitForChild("PlayerGui")
 UserInputService.InputBegan:Connect(function(input, taken)
 	local name = keys[input.KeyCode]

@@ -123,7 +123,11 @@ M.Color3 = {
 }
 M.Color3.fromRGB = function(r, g, b) return M.Color3.new(r / 255, g / 255, b / 255) end
 M.Color3.fromHSV = function(h, s, v) return M.Color3.new(v, v, v) end
-M.NumberSequence = { new = plain("NumberSequence") }
+M.NumberSequence = { new = function(a, b) -- one number, two numbers or a list of keypoints; .Keypoints as in Roblox
+	local list = {}
+	if type(a) == "number" then list = { { Time = 0, Value = a }, { Time = 1, Value = b or a } } else for i, k in a do list[i] = { Time = k[1], Value = k[2], Envelope = k[3] or 0 } end end
+	return { __t = "NumberSequence", a, b, Keypoints = list }
+end }
 M.NumberSequenceKeypoint = { new = plain("NumberSequenceKeypoint") }
 M.ColorSequence = { new = function(a, b) -- one colour, two colours or a list of keypoints; .Keypoints as in Roblox
 	local list = if a.R then { { Time = 0, Value = a }, { Time = 1, Value = b or a } } else a

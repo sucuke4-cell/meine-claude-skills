@@ -9,8 +9,8 @@ python3 tools/build_place.py > "$T/build" || { cat "$T/build"; exit 1; }
 python3 tools/sourcemap.py "$T/map.json"
 files=$(find src tools/film/tests.luau -name "*.luau" -not -path "*/Shapes/*")
 ( "$L/luau-lsp" analyze --definitions=@roblox="$L/globalTypes.d.luau" --sourcemap="$T/map.json" $(echo $files | tr ' ' '\n' | grep "^src") > "$T/types" 2>&1; echo $? > "$T/types.code" ) &
-( for f in $files src/Shapes/*.luau; do "$L/luau-compile" --binary "$f" > /dev/null 2>&1 || echo "DOES NOT COMPILE $f"; done > "$T/compile" ) &
-( python3 tools/film.py "$L/luau" "$T/film" all > "$T/run" 2>&1 ) &
+( "$L/luau-compile" --binary $files src/Shapes/*.luau 2>&1 > /dev/null | head -20 > "$T/compile" ) & # all files in one go: 0.5 s instead of 40
+( python3 tools/film.py "$L/luau" "$T/film" all --dry > "$T/run" 2>&1 ) &
 ( python3 tools/film.py "$L/luau" - judge > "$T/judge" 2>&1 ) &
 ( python3 tools/film.py "$L/luau" - shapes > "$T/shapes" 2>&1 ) &
 ( python3 -c 'import numpy' 2> /dev/null && python3 tools/facing.py > "$T/facing" 2>&1 || { [ -s "$T/facing" ] || echo 'NOT CHECKED: which way the shapes face (pip install numpy)' > "$T/facing"; } ) &
@@ -19,7 +19,7 @@ wait
 bad=0
 grep -v "^\[INFO\]\|^\[WARN\]" "$T/types"; [ "$(cat "$T/types.code")" = 0 ] || { echo "TYPES: problems"; bad=1; }
 [ -s "$T/compile" ] && { cat "$T/compile"; bad=1; }
-moves=$(grep -c "frames," "$T/run"); wrong=$(grep -E "PROBLEM|WARN|left [1-9]|: 0 frames" "$T/run"); [ -n "$wrong" ] && { echo "$wrong"; bad=1; }
+moves=$(grep "frames," "$T/run" | grep -vc "^stage"); wrong=$(grep -E "PROBLEM|WARN|left [1-9]|: 0 frames" "$T/run"); [ -n "$wrong" ] && { echo "$wrong"; bad=1; }
 [ "$moves" -gt 60 ] || { echo "MOVES: only $moves ran"; tail -5 "$T/run"; bad=1; }
 grep -q "^ALL RULES HOLD" "$T/judge" || { cat "$T/judge"; bad=1; }
 grep -q "^SHAPES LOAD" "$T/shapes" || { cat "$T/shapes"; bad=1; }

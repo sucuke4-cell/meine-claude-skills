@@ -1,5 +1,7 @@
 -- Every picture the kit uses, with its Roblox id. "" = not uploaded yet, a simpler one stands in. Written by tools/build_place.py, ids typed here are kept.
 return {
+	band_blade = "", -- upload move-kit/pictures/band_blade.png
+	band_bolt = "", -- upload move-kit/pictures/band_bolt.png
 	band_core = "", -- upload move-kit/pictures/band_core.png
 	band_fire = "", -- upload move-kit/pictures/band_fire.png
 	band_soft = "", -- upload move-kit/pictures/band_soft.png
@@ -17,14 +19,12 @@ return {
 	frost_floor = "", -- upload vfx-kit/textures/frost_floor.png
 	glint_star4 = "rbxassetid://122578504510899",
 	glow_soft = "rbxassetid://81942951803126",
-	lightning_strip = "rbxassetid://73444821021063",
 	nebula = "", -- upload vfx-kit/textures/nebula.png
 	puddle = "", -- upload move-kit/pictures/puddle.png
 	rays_burst = "", -- upload vfx-kit/textures/rays_burst.png
 	ring_runes = "rbxassetid://77075872540663",
 	ring_thin = "rbxassetid://103591573946565",
 	ring_wave = "", -- upload vfx-kit/textures/ring_wave.png
-	sim_blade = "", -- upload vfx-kit/textures/sim_blade.png
 	sim_burst_8x8 = "", -- upload vfx-kit/textures/sim_burst_8x8.png
 	sim_flame_8x8 = "", -- upload vfx-kit/textures/sim_flame_8x8.png
 	sim_galaxy = "", -- upload vfx-kit/textures/sim_galaxy.png

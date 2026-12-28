@@ -1,5 +1,6 @@
 -- Pieces that hold somebody or keep something out: bubble, block of ice, cage, rope and chain, hands out of the floor.
 local Kit = script.Parent.Parent
+local Easel = require(Kit.Easel)
 local Figures = require(Kit.Figures)
 local Ground = require(Kit.Ground)
 local Num = require(Kit.Num)
@@ -60,8 +61,18 @@ return {
 						return 1 - 0.65 * math.sin(k * math.pi)
 					end, { glow = 0.7, bright = 1.5 })
 				end
-				p.e:part("Ball", CFrame.new(mid + V3(-0.24, 0.31, 0.24) * S), V3(0.16, 0.11, 0.13) * S, WHITE, Enum.Material.Neon, 0.35)
-				p.e:part("Ball", CFrame.new(mid + V3(0.3, -0.26, 0.26) * S), V3(0.07, 0.05, 0.07) * S, WHITE, Enum.Material.Neon, 0.5)
+				-- the light of a window on the skin: two bent strokes on the side of the camera
+				local look = CFrame.lookAt(mid, if Easel.eye then Easel.eye[1] else mid + V3(0, 0.4, 1))
+				for q, h in { { 2.0, 2.75, 0.05, 0.12 }, { 5.35, 5.75, 0.028, 0.35 } } do
+					local pts = {}
+					for i = 0, 5 do
+						local w = h[1] + (h[2] - h[1]) * i / 5
+						pts[i + 1] = (look * CFrame.new(-math.cos(w) * S * 0.38, math.sin(w) * S * 0.38, -S * 0.32)).Position
+					end
+					p.e:band("band_soft", pts, function(k: number)
+						return S * h[3] * (0.25 + math.sin(k * math.pi))
+					end, WHITE, h[4], { glow = 0.6, bright = 1.4, z = 0.1 })
+				end
 				if row.wet then
 					for i = 1, 6 do -- small bubbles rise inside
 						local k = (t * 0.7 + Num.hash(i, c.seed)) % 1
@@ -129,8 +140,8 @@ return {
 					end
 					p:mist("cold" .. n, 10, base * CFrame.new(0, 1, 0), V3(6, 1, 6), 5, WHITE, 2, 0.55)
 					if late > 0 then -- it cracks before it breaks
-p.e:band("lightning_strip", { (base * CFrame.new(-0.6, 0.6, -2.35)).Position, (base * CFrame.new(0.3, 2.6, -2.45)).Position, (base * CFrame.new(-0.3, 5.4, -1.9)).Position }, 1.1 * late, WHITE, 0.1, { glow = 1, bright = 2 })
-						p.e:band("lightning_strip", { (base * CFrame.new(0.3, 2.6, -2.45)).Position, (base * CFrame.new(1.7, 4.2, -1.7)).Position }, 0.8 * late, WHITE, 0.2, { glow = 1, bright = 2 })
+p.e:band("band_bolt", { (base * CFrame.new(-0.6, 0.6, -2.35)).Position, (base * CFrame.new(0.3, 2.6, -2.45)).Position, (base * CFrame.new(-0.3, 5.4, -1.9)).Position }, 1.1 * late, WHITE, 0.1, { glow = 1, bright = 2 })
+						p.e:band("band_bolt", { (base * CFrame.new(0.3, 2.6, -2.45)).Position, (base * CFrame.new(1.7, 4.2, -1.7)).Position }, 0.8 * late, WHITE, 0.2, { glow = 1, bright = 2 })
 					end
 				end
 				p:flash("in" .. n, h.t, pos, 8, row.light)
@@ -297,7 +308,7 @@ p.e:band("lightning_strip", { (base * CFrame.new(-0.6, 0.6, -2.35)).Position, (b
 						pts[i + 1] = pos + V3(math.cos(w) * 1.7, (i / 15 - 0.45) * 2.8, math.sin(w) * 1.3)
 					end
 					if c.kind == "bolt" then
-						p.e:band("lightning_strip", pts, 0.9, c.color, 0.1, { glow = 1, bright = 2 })
+						p.e:band("band_bolt", pts, 0.9, c.color, 0.1, { glow = 1, bright = 2 })
 					else
 						for i = 1, 15 do
 							local v = pts[i + 1] - pts[i]

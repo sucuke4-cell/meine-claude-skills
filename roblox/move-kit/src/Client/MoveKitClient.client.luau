@@ -5,9 +5,11 @@ local Players = game:GetService("Players")
 local Kit = require(ReplicatedStorage:WaitForChild("MoveKit") :: ModuleScript) :: any
 local tell = ReplicatedStorage:WaitForChild("MoveKit_Tell") :: RemoteEvent
 Kit.setup({ shapes = ReplicatedStorage:WaitForChild("MoveKit_Shapes") })
-if UserInputService.TouchEnabled and not UserInputService.KeyboardEnabled then
-	Kit.Easel.detail = 0.55 -- phones: fewer particles, no lamps
+local function fit() -- phones: fewer particles, no lamps
+	Kit.Easel.detail = if UserInputService.PreferredInput == Enum.PreferredInput.Touch then 0.55 else 1
 end
+fit()
+UserInputService:GetPropertyChangedSignal("PreferredInput"):Connect(fit)
 task.spawn(Kit.warm)
 
 local function push(who: Model, v: Vector3, soft: boolean?)

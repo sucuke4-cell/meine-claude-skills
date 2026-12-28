@@ -39,13 +39,19 @@ def surfaces():  # surfaces/ids.json = { "stone_c": "rbxassetid://123", ... }: o
 def write(name, body):
     p = os.path.join(ROOT, "out", name)
     open(p, "w", encoding="utf-8").write('<roblox version="4">\n' + body + "</roblox>\n"); print(f"{name}: {os.path.getsize(p) / 1e6:.2f} MB")
+# Studio takes a file without the mark RBX_LightingTechnologyUnifiedMigration for an old place and turns its light into the flat Soft style while opening,
+# whatever LightingStyle says (measured 2026-12-28 with a file Studio saved itself). The BinaryString below is that one attribute, true.
+LIGHT = ('<token name="Technology">5</token><token name="LightingStyle">0</token><bool name="PrioritizeLightingQuality">true</bool><bool name="GlobalShadows">true</bool>'
+         '<float name="EnvironmentDiffuseScale">1</float><float name="EnvironmentSpecularScale">1</float><float name="ShadowSoftness">0.25</float>'
+         '<BinaryString name="AttributesSerialize">AQAAACYAAABSQlhfTGlnaHRpbmdUZWNobm9sb2d5VW5pZmllZE1pZ3JhdGlvbgMB</BinaryString>')
 if __name__ == "__main__":
     a, b = ids(); print(f"pictures: {a} of {b} have an id")
     service, variants = surfaces()
     server, client = script("Script", "src/Server/MoveKitServer.server.luau"), script("LocalScript", "src/Client/MoveKitClient.client.luau")
-    spawn = item("SpawnLocation", "Spawn", None, "", '<bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>0</X><Y>0.5</Y><Z>14</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>10</X><Y>1</Y><Z>10</Z></Vector3>')
+    spawn = item("SpawnLocation", "Spawn", None, "", '<bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>0</X><Y>-0.5</Y><Z>14</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>10</X><Y>1</Y><Z>10</Z></Vector3><float name="Transparency">1</float>')
     write("MoveKit_TestWorld.rbxlx", item("Workspace", "Workspace", None, spawn) + item("ReplicatedStorage", "ReplicatedStorage", None, kit())
           + item("ServerScriptService", "ServerScriptService", None, server + script("Script", "src/Place/TestWorld.server.luau", item("ModuleScript", "Square", read("src/Place/Square.luau"))))
           + service
+          + item("Lighting", "Lighting", None, "", LIGHT)
           + item("StarterPlayer", "StarterPlayer", None, item("StarterPlayerScripts", "StarterPlayerScripts", None, client + script("LocalScript", "src/Place/TestPanel.client.luau"))))
     write("MoveKit.rbxmx", item("Folder", "MoveKit_Package", None, item("Folder", "into ReplicatedStorage", None, kit()) + item("Folder", "into ServerScriptService", None, server) + item("Folder", "into StarterPlayerScripts", None, client) + (item("Folder", "into MaterialService", None, variants) if variants else "")))
