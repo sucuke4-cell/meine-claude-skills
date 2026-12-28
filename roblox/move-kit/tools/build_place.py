@@ -35,7 +35,7 @@ def surfaces():  # surfaces/ids.json = { "stone_c": "rbxassetid://123", ... }: o
         if not known.get(name + "_c"): continue
         maps = "".join(f'<Content name="{k}"><url>{escape(known[f"{name}_{s}"])}</url></Content>' for k, s in (("ColorMap", "c"), ("NormalMap", "n"), ("RoughnessMap", "r"), ("MetalnessMap", "m")) if known.get(f"{name}_{s}"))
         out += item("MaterialVariant", "MK_" + name, None, "", f'<token name="BaseMaterial">{BASE[r["base"]]}</token><float name="StudsPerTile">{r["studs"]}</float>{maps}')
-    print(f"surfaces: {out.count('MaterialVariant')//2} of {len(rows)} are uploaded"); return item("MaterialService", "MaterialService", None, out), out
+    print(f"surfaces: {out.count('class="MaterialVariant"')} of {len(rows)} are uploaded"); return item("MaterialService", "MaterialService", None, out), out
 def write(name, body):
     p = os.path.join(ROOT, "out", name)
     open(p, "w", encoding="utf-8").write('<roblox version="4">\n' + body + "</roblox>\n"); print(f"{name}: {os.path.getsize(p) / 1e6:.2f} MB")

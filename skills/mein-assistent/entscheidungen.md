@@ -5,6 +5,8 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-28 – MoveKit: Ja zum privaten Hochladen von allem** · „Ja, privat hochladen“, nachdem erklärt wurde, was Hochladen heißt · Nutzer · Gilt für die Liste in `roblox/move-kit/UPLOAD.md` (Bilder, Oberflächen, Formen im neuen Stand, Ton-Datei), nur in sein eigenes Konto, nur kostenlos. Einbauen und Veröffentlichen je ein eigenes Ja · (offen: ja, macht die Laptop-Sitzung)
+
 **2026-12-28 – Immer höchste Qualität, bis ins Detail** · „ich will das du immer alles in hoher qualität machst … grafik und bewegunsschäfre … animationen plus sfx und vfx … für meine videos plus noch für meine gamws“ · Nutzer · Gilt für ALLES (Videos, Spiele, Modelle, Töne): nie eine einfache Fassung schicken, alles mehrmals durchgehen, jedes Teil unter die Lupe, ehrlich sagen, was nicht getestet ist · (offen: nein, Dauerregel)
 
 **2026-12-28 – MoveKit: Ja zum privaten Hochladen der 17 Bilder und der ersten Formen** · „ja passt“ auf „Soll die Laptop-Sitzung auch die übrigen 17 Bilder und die 3D-Formen privat zu Roblox hochladen?“ · Nutzer · Gilt für die 17 Bilder ohne Nummer (Liste in `uebergabe.md`) und `out/shapes.glb` im Stand von Commit `7277f36`. **Nicht** für die neuen Oberflächen, neuen Formen und die Ton-Datei: dafür neu fragen. Einbauen und Veröffentlichen je ein eigenes Ja · (offen: ja)

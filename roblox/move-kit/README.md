@@ -23,6 +23,7 @@ Drag `out/MoveKit.rbxmx` into Studio. It holds three folders; move what is insid
 - Your own rules (teams, safe zones), in a server script: `Judge.mayHit = function(caster, victim) return ... end`; `Judge.mayHelp` for healing.
 - **Sound:** upload `MoveKit.ogg` (made by `tools/sounds.py`, 177 s, one file for everything), then `Kit.setup{ sounds = "rbxassetid://..." }`. Every piece already knows its sounds and when they play; `mute = true` in a cue switches one off, `Voice.volume` sets all.
 - **Surfaces:** upload the pictures in `surfaces/`, write the ids into `surfaces/ids.json` (`{ "stone_c": "rbxassetid://..." }`), run `tools/build_place.py`: it writes MaterialVariants named `MK_...`.
+- **All uploads in one list:** [UPLOAD.md](UPLOAD.md); `tools/put_ids.py` writes the numbers to their places.
 - **Before you publish:** upload `out/shapes.glb` and the pictures, write the ids into `Shapes.IDS` and `PictureIds.luau`. EditableMesh needs a special permission in a published game ("Allow Mesh / Image APIs") and takes memory on phones.
 
 ## Write a move
