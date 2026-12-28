@@ -42,3 +42,6 @@ Whatever is seen depends on the second alone. So any moment can be drawn, repeat
 ## Scenes
 - **Moon Catch** (32 s): the moon falls on the town, a small man with an umbrella has another opinion.
 - **Star Tide** (16 s): shows our aura of the same name.
+
+## Scenes for looking
+- `HeroSheet`: a figure from all sides, faces, three colours. `AuraLook`: standing fire, burst, hovering with a galaxy, burning blade (9 s, with sound). Render them before a new figure or effect goes into a film.

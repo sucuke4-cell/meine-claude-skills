@@ -6,6 +6,7 @@ local Body = require(script.Parent.Body)
 local Camera = require(script.Parent.Camera)
 local Clock = require(script.Parent.Clock)
 local Stage = require(script.Parent.Stage)
+local Takes = require(script.Parent.Takes)
 local CF = CFrame.new
 local Show = {}
 Show.__index = Show
@@ -75,7 +76,7 @@ function Show.new(scene: any, o: any): any
 			if p.ClassName == "PointLight" then table.insert(d.lamps, { light = p, glass = p.Parent, bright = p.Brightness, color = p.Parent.Color, at = p.Parent.Position }) end
 		end
 	end
-	d.show = { Body = Body, Clock = Clock }
+	d.show = { Body = Body, Clock = Clock, Takes = Takes }
 	d.live = {}
 	if scene.setup then scene.setup(d) end
 	return d
@@ -126,13 +127,37 @@ function Show.person(d: any, a: any, t: number)
 			end
 		end
 	end
+	-- recordings of real people: the next one grows over the one before, never through standing
+	local take, tw = nil :: any, 0
+	for _, act in c.acts or {} do
+		local p = act.take and Takes[act.take]
+		if p then
+			local pace, k = act.pace or 1, t - act.at
+			local long = act.last or p.stop / pace
+			if k > 0 and k < long then
+				local into, out = act.into or 0.15, act.out or 0.3
+				local u = math.min(1, k / into)
+				u = u * u * (3 - 2 * u)
+				local pose = Body.take(p, (act.from or 0) + k * pace)
+				if act.strain then -- muscles under load tremble
+					local z = act.strain(k) * 0.02
+					pose = table.clone(pose)
+					pose.ra *= CFrame.Angles(z * math.sin(t * 61), 0, z * math.sin(t * 53 + 1)); pose.la *= CFrame.Angles(z * math.sin(t * 57 + 2), 0, z * math.sin(t * 64 + 3))
+					pose.waist *= CFrame.Angles(z * 0.6 * math.sin(t * 59 + 1), 0, z * 0.5 * math.sin(t * 47)); pose.neck *= CFrame.Angles(z * 0.7 * math.sin(t * 67), 0, 0)
+				end
+				if tw > 0 then take = Body.mix(take, pose, u) else take = pose end
+				local v = math.min(1, (long - k) / out)
+				tw = math.max(tw * (1 - u), u * v * v * (3 - 2 * v))
+			end
+		end
+	end
 	local base = CF(at) * CFrame.Angles(0, yaw, 0)
 	local slide = nil
 	if c.move then -- jumps, being pushed: moves the whole person away from where his feet were planted
 		local m = c.move(t, d)
 		if m then base = m * base; slide = m end
 	end
-	local o: any = { way = a.way, t = t, slide = slide }
+	local o: any = { way = a.way, t = t, slide = slide, take = take, takew = tw }
 	local eyes = key(c.eyes, t)
 	if eyes and eyes[2] then
 		local since = math.clamp((t - eyes[1]) / 0.28, 0, 1)

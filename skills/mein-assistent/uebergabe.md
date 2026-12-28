@@ -1,4 +1,11 @@
-# AKTUELL (2026-12-28, neueste): eigener Cutscene-Skill und Aura „Star Tide“ (Version 1.33.0)
+# AKTUELL (2026-12-28, neueste): Star Tide wird neu gebaut, eigener Blockheld und echte VFX
+- Neu: Figur `h_*` (`roblox/move-kit/tools/shapes_hero.py`, Looks `storm`, `rainy`, `night` in `Doll.luau`), `Doll.power` (Augen, Strähne, Nähte leuchten), `MoveKit/Aura.luau` (body, eyes, crackle, burst, wave, blade, slash, galaxy), simulierte Bilder `vfx-kit/textures/sim_*.png`.
+- Ansehen: Szenen `HeroSheet` (Figur) und `AuraLook` (Effekte, 9 s) in `roblox/cutscene-studio/scenes/`.
+- **Wartet auf das OK des Nutzers.** Danach: beides in `StarTide.luau` einbauen (dort sind noch alte Figur und `Tide.*`), dann `Tide.luau`, `shapes_tide.py` und die `*_rim`-Formen entfernen.
+- **In Studio ansehen:** Beams zeigen Bilder in der Vorschau liegend (links = erster Punkt, oben = -X). Stimmt das in Studio nicht, liegen `Aura.slash` und `Aura.blade` verdreht.
+- Kein Ja: Hochladen der neuen Bilder und Formen, Einbau in ein Spiel.
+
+# (2026-12-28, davor): eigener Cutscene-Skill und Aura „Star Tide“ (Version 1.33.0)
 - **`cutscene-studio`** (Skill und Kit `roblox/cutscene-studio/`, README lesen): eine Datei pro Szene, Werkzeug `tools/studio.py` (new, check, test, still, board, film, place). Beispiele `MoonCatch` (32 s) und `StarTide` (16 s). Eigener Code, ohne Werbung. KomaCutscenes nur als Link im Vault, nie Code daraus nehmen.
 - **`StarTideAura`** im `vfx-kit`: eigene Galaxie-Aura, von null entworfen (die Lizenz der Galactic Aura verbietet auch veränderte Kopien). Sechs neue Bilder.
 - Im `move-kit` dazu: Mond, bessere Gesichter (Augenbraue, Lächeln, Grinsen), gebogene Bänder im Film-Werkzeug.

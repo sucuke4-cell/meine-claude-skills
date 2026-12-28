@@ -72,6 +72,9 @@ def bone():
 @surface('Fabric', 1.7, 1.5)
 def cloth():
     n = 64; u, v = np.sin(X * np.pi * 2 * n / 2), np.sin(Y * np.pi * 2 * n / 2); over = ((np.floor(X * n) + np.floor(Y * n)) % 2) > 0; h = np.where(over, abs(u) * .9, abs(v) * .9) * .5 + .3 * fbm(8, seed=3); return h, .74 + .2 * np.where(over, abs(u), abs(v)) + .14 * (fbm(6, seed=5) - .5), np.full((N, N), .92), None
+@surface('Fabric', 1.5, .5)
+def jersey():                                              # fine sweatshirt cloth: tiny ribs, soft worn spots; for clothes seen from near
+    rib = abs(np.sin(X * np.pi * 96)) ** .7; loop = abs(np.sin(Y * np.pi * 96 + (np.floor(X * 96) % 2) * np.pi / 2)) ** .8; w = fbm(9, seed=72); return .10 * rib * loop + .30 * fbm(6, seed=71), .84 + .08 * rib * loop + .08 * (w - .5), .84 + .08 * w, None
 @surface('Leather', 1.9, 1.6)
 def leather():
     a, b, i = cells(34, seed=8, wx=(fbm(6, seed=1) - .5) * .04); c = 1 - step(0, .22, b - a); w = cracks(4, 9, .05, .2); h = .5 * (1 - c) + .3 * fbm(6, seed=2) - .3 * w; return h, .8 + .14 * unit(h) - .16 * c + .1 * w, .52 + .22 * c, None

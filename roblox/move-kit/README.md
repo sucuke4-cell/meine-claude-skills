@@ -55,7 +55,8 @@ Good moves in short: one clear picture nobody has seen a hundred times; the body
 | `Stage` (screen) | draws every frame only from the time, so any moment can be tested and filmed |
 | `Easel`, `Pen` | parts, pictures, bands, particles, light, all with a limit; cleared away at the end |
 | `Acting`, `Recorded` | 14 body poses for R6 and R15, half of them from recordings of real people; victims fold round the blow, tumble, land on the back and get up |
-| `Doll` | our own figure for tests and films: clothes, hair, fingers, eyes that look, faces that change |
+| `Doll` | our own figures for tests and films. **Block figures `storm`, `rainy`, `night` are the standard** (classic Roblox body, real hair, folds, faces that change); `Doll.power` makes eyes, seams and hair burn |
+| `Aura` | energy that looks real: flames on every limb, smoke, lightning, burst, floor wave, burning blade, slash, galaxy (pictures from `vfx-kit/tools/sim_textures.py`) |
 | `Voice`, `Sounds` | which sound, when, how loud, from where; at most 26 at once |
 | `Skins` | our surfaces, falls back to Roblox materials |
 | `Lens` | camera and air. `Lens.on = false` switches it off (offer this in your settings) |

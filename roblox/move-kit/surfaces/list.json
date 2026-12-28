@@ -59,6 +59,11 @@
 "studs": 1.7,
 "metal": false
 },
+"jersey": {
+"base": "Fabric",
+"studs": 1.5,
+"metal": false
+},
 "leather": {
 "base": "Leather",
 "studs": 1.9,

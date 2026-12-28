@@ -151,6 +151,14 @@ function Easel.shape(e: Easel, name: string, cf: CFrame, k: any, color: Color3, 
 	e:part("@" .. name, cf, if type(k) == "number" then V3(k, k, k) else k, color, mat, tr)
 end
 
+-- The glowing edge of one of our shapes ("name_rim" = the same shape a little thicker, turned inside out). cf and full = middle and size of the part it goes round.
+function Easel.rim(e: Easel, name: string, cf: CFrame, full: Vector3, color: Color3, tr: number)
+	local own = Shapes.load(name)
+	local k = full / own.size
+	e:part("@" .. name .. "_rim", cf * CFrame.new(-own.middle * k), k, color, Enum.Material.Neon, tr)
+
+end
+
 local function beam(e: Easel): any
 	local n = e.usedBeams + 1
 	e.usedBeams = n
@@ -182,7 +190,7 @@ local function dress(s: any, pic: string, color: Color3, t0: number, t1: number,
 	m.LightEmission = o and o.glow or 1
 	m.ZOffset = o and o.z or 0
 end
--- A flat picture. It lies in the X/Z plane of cf (its top edge towards -Z). size = width, o.long = length, o.glow 0 covers, 1 adds light.
+-- A flat picture. It lies in the X/Z plane of cf (left edge of the picture towards -Z, top edge towards -X). size = width, o.long = length, o.glow 0 covers, 1 adds light.
 function Easel.flat(e: Easel, pic: string, cf: CFrame, size: number, color: Color3, tr: number, o: any?)
 	if tr > 0.985 or size < 0.05 then
 		return
@@ -272,6 +280,9 @@ local function dust(e: Easel, key: string, props: any): any
 				if string.find(v, "_4x4") and Pictures.own(v) then
 					m.FlipbookLayout = Enum.ParticleFlipbookLayout.Grid4x4
 					m.FlipbookMode = Enum.ParticleFlipbookMode.OneShot
+				elseif string.find(v, "_8x8") and Pictures.own(v) then -- the simulated ones (Aura)
+					m.FlipbookLayout = Enum.ParticleFlipbookLayout.Grid8x8
+					m.FlipbookMode = props.FlipbookMode or Enum.ParticleFlipbookMode.OneShot
 				end
 			else
 				(m :: any)[k] = v

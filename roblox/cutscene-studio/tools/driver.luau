@@ -25,7 +25,7 @@ local function solid(o, out) local s, c, f = o.Size, o.Color, o.CFrame if (o.Tra
 	if f.p.X ~= f.p.X then error("broken place of " .. o.Name) end
 	local k = if o.Name:sub(1, 1) == "@" then o.Name elseif o.ClassName == "WedgePart" then "WedgePart" else (rawget(o, "Shape") and o.Shape.Name or "Block")
 	table.insert(out, "[" .. id(o) .. ',"' .. k .. '",' .. mat(f) .. "," .. n(s.X) .. "," .. n(s.Y) .. "," .. n(s.Z) .. "," .. n(c.R) .. "," .. n(c.G) .. "," .. n(c.B) .. "," .. n(o.Transparency or 0) .. ',"' .. o.Material.Name .. '","' .. (rawget(o, "MaterialVariant") or "") .. '"]') end
-local KEYS = { "LightInfluence", "Texture", "Color", "Size", "Transparency", "Lifetime", "Speed", "SpreadAngle", "Drag", "Acceleration", "Rotation", "RotSpeed", "ZOffset", "LightEmission", "Brightness", "Orientation", "Squash", "EmissionDirection", "Shape", "ShapeStyle", "ShapeInOut", "FlipbookLayout", "FlipbookMode" }
+local KEYS = { "LightInfluence", "Texture", "Color", "Size", "Transparency", "Lifetime", "Speed", "SpreadAngle", "Drag", "Acceleration", "Rotation", "RotSpeed", "ZOffset", "LightEmission", "Brightness", "Orientation", "Squash", "EmissionDirection", "Shape", "ShapeStyle", "ShapeInOut", "FlipbookLayout", "FlipbookMode", "FlipbookFramerate", "FlipbookStartRandom", "Radial" }
 local glass = {}
 if place then
 	local out, lamps = {}, {}
@@ -141,7 +141,7 @@ for f = 0, math.floor(clock.long * FPS) do
 	local town = {}
 	if scene.lamps then for i, l in show.lamps do town[i] = n(scene.lamps(s, i, l.at, show)) end end
 	local sky = if scene.sky then scene.sky(s, show) else nil
-	say('V {"t":' .. n(s) .. ',"shot":' .. shot .. ',"v":[' .. mat(cam.CFrame) .. "," .. n(cam.FieldOfView) .. "," .. n((show.blur or 0)) .. "," .. n(show.focus or 30) .. '],"x":{"post":' .. post .. ',"pace":' .. n(clock:speed(t)) .. ',"sun":' .. n((sc.look and sc.look.shown.Lighting and sc.look.shown.Lighting.Brightness or L0) / L0) .. ',"flash":[' .. n(k) .. "," .. n(tone.R) .. "," .. n(tone.G) .. "," .. n(tone.B) .. ']'
+	say('V {"t":' .. n(s) .. ',"shot":' .. shot .. ',"v":[' .. mat(cam.CFrame) .. "," .. n(cam.FieldOfView) .. "," .. n((show.blur or 0)) .. "," .. n(show.focus or 30) .. '],"x":{"post":' .. post .. ',"pace":' .. n(clock:speed(t)) .. (if scene.rain then ',"rain":' .. n(scene.rain(s)) else "") .. ',"sun":' .. n((sc.look and sc.look.shown.Lighting and sc.look.shown.Lighting.Brightness or L0) / L0) .. ',"flash":[' .. n(k) .. "," .. n(tone.R) .. "," .. n(tone.G) .. "," .. n(tone.B) .. ']'
 		.. (if #town > 0 then ',"town":[' .. table.concat(town, ",") .. "]" else "") .. (if sky then ',"sky":{"cover":' .. n(sky.cover or 0) .. ',"stars":' .. n(sky.stars or 1) .. ',"hole":[' .. (if sky.hole then n(sky.hole[1].X) .. "," .. n(sky.hole[1].Y) .. "," .. n(sky.hole[1].Z) .. "," .. n(sky.hole[2]) else "0,1,0,-1") .. "]}" else "") .. "}}")
 end
 -- feet: how far does a foot slide while it stands?

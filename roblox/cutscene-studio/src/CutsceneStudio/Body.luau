@@ -101,6 +101,51 @@ function Body.blend(a: any, b: any, w: number): any
 	return o
 end
 
+-- ---- recorded acting: Takes.luau, played by an act { at, take = "land", into, out, pace } ---------------------------------------------------------------
+-- One picture = 36 numbers of two letters each: hips 3, turns of hips waist neck arms wrists 21, elbows 2, feet 2 x 5 (place, yaw, pitch). One leg = 1.
+local function digit(c: number): number return c - 35 - (if c > 92 then 1 else 0) - (if c > 96 then 1 else 0) end
+local function spin(x: number, y: number, z: number): CFrame
+	local v = V3(x, y, z)
+	local m = v.Magnitude
+	return if m < 1e-4 then CFrame.identity else CFrame.fromAxisAngle(v / m, m)
+end
+local function picture(p: any, i: number): any
+	p.list = p.list or {}
+	local f = p.list[i]
+	if not f then
+		local n: { number } = {}
+		for k = 0, 35 do
+			local at = (i * 36 + k) * 2 + 1
+			local x, y = string.byte(p.data, at, at + 1)
+			n[k + 1] = (digit(x) * 90 + digit(y) - 4045) / 700
+		end
+		f = { pos = V3(n[1], n[2], n[3]), hip = spin(n[4], n[5], n[6]), waist = spin(n[7], n[8], n[9]), neck = spin(n[10], n[11], n[12]), ra = spin(n[13], n[14], n[15]), la = spin(n[16], n[17], n[18]), rw = spin(n[19], n[20], n[21]), lw = spin(n[22], n[23], n[24]),
+			re = n[25], le = n[26], rf = V3(n[27], n[28], n[29]), ry = n[30], rp = n[31], lf = V3(n[32], n[33], n[34]), ly = n[35], lp = n[36] }
+		p.list[i] = f
+	end
+	return f
+end
+local TURNS, SPOTS, NUMBERS = { "hip", "waist", "neck", "ra", "la", "rw", "lw" }, { "pos", "rf", "lf" }, { "re", "le", "ry", "rp", "ly", "lp" }
+function Body.mix(a: any, b: any, k: number): any -- from one recorded pose to another
+	if not a or k >= 1 then return b elseif not b or k <= 0 then return a end
+	local o = {}
+	for _, n in TURNS do o[n] = a[n]:Lerp(b[n], k) end
+	for _, n in SPOTS do o[n] = a[n]:Lerp(b[n], k) end
+	for _, n in NUMBERS do o[n] = a[n] + (b[n] - a[n]) * k end
+	return o
+end
+function Body.take(p: any, t: number): any -- the pose of a recording at second t, between two pictures
+	local x = math.clamp(t * 30, 0, p.count - 1.001)
+	local i = math.floor(x)
+	return Body.mix(picture(p, i), picture(p, i + 1), math.max(1e-4, x - i))
+end
+function Body.way(p: any, t: number): number -- how far a recording that travels has come, in legs
+	if not p.way then return 0 end
+	local x = math.clamp(t * 30, 0, p.count - 1.001)
+	local i = math.floor(x)
+	return p.way[i + 1] + (p.way[i + 2] - p.way[i + 1]) * (x - i)
+end
+
 -- ---- where he walks -------------------------------------------------------------------------------------------------------------------------------
 -- plan = { stand = { Vector3, degrees }, { at, go = { Vector3, ... }, speed = 3.4, step = 1.6 }, { at, face = degrees, time = 0.6 }, ... } -> place(t), feet(t)
 local function level(v: Vector3): number return math.atan2(-v.X, -v.Z) end
@@ -241,6 +286,12 @@ function Body.put(b: any, base: CFrame, q: any, o: any)
 	want.RightShoulder, want.LeftShoulder = A(R(q.r1), 0, R(q.r2)) * A(0, R(q.r4), 0), A(R(q.l1), 0, R(-q.l2)) * A(0, R(-q.l4), 0)
 	want.RightElbow, want.LeftElbow = A(R(math.max(0, q.r3)), 0, 0), A(R(math.max(0, q.l3)), 0, 0)
 	want.RightWrist, want.LeftWrist = CFrame.identity, CFrame.identity
+	local take, tw = o.take, o.takew or 0
+	if take and tw > 0 then -- a recording lies over the words
+		want.Root = want.Root:Lerp(CF(take.pos * b.leg) * take.hip, tw)
+		for n, k in { Waist = "waist", Neck = "neck", RightShoulder = "ra", LeftShoulder = "la", RightWrist = "rw", LeftWrist = "lw" } do want[n] = want[n]:Lerp(take[k], tw) end
+		want.RightElbow, want.LeftElbow = want.RightElbow:Lerp(A(math.max(0, take.re), 0, 0), tw), want.LeftElbow:Lerp(A(math.max(0, take.le), 0, 0), tw)
+	end
 	local function place(n: string)
 		local j = J[n]
 		cf[j.b] = cf[j.a] * j.c0 * twist(j, want[n] or CFrame.identity) * j.c1:Inverse()
@@ -268,7 +319,7 @@ function Body.put(b: any, base: CFrame, q: any, o: any)
 		end
 		place(n .. "Shoulder"); place(n .. "Elbow")
 		if reach and reach[4] and reach[3] > 0 then
-			want[n .. "Wrist"] = CFrame.identity:Lerp(cf[wr.a].Rotation:Inverse() * reach[4].Rotation, reach[3])
+			want[n .. "Wrist"] = want[n .. "Wrist"]:Lerp(cf[wr.a].Rotation:Inverse() * reach[4].Rotation, reach[3])
 		end
 		place(n .. "Wrist")
 		-- legs: from the hip to the foot on the floor
@@ -283,6 +334,14 @@ function Body.put(b: any, base: CFrame, q: any, o: any)
 		-- the foot turns over its toes or its heel, never through the floor
 		local pitch = tip + q[f .. "5"]
 		local ankle = foot * V3(0, b.sole, 0) + V3(0, math.abs(math.sin(R(pitch))) * 0.42, 0)
+		if take and tw > 0 then
+			local f = if s == "r" then take.rf else take.lf
+			local ry, rp = if s == "r" then take.ry else take.ly, if s == "r" then take.rp else take.lp
+			ankle = ankle:Lerp(base * (V3(b.hipx * x, b.sole, 0) + f * b.leg), tw)
+			foot = CF(foot.Position) * foot.Rotation:Lerp(base.Rotation * A(0, ry, 0) * A(rp, 0, 0), tw)
+			local front = CFrame.Angles(0, yaw, 0):Lerp(base.Rotation * A(0, ry, 0), tw).LookVector
+			yaw = math.atan2(-front.X, -front.Z)
+		end
 		local body = cf[h.a]
 		local from = body * h.c0.Position
 		local turn, bend = two(Vector3.zero, body:VectorToObjectSpace(ankle - from), body:VectorToObjectSpace(CFrame.Angles(0, yaw, 0) * V3(x * 0.12, 0, -1)), b.thigh, b.shank)

@@ -14,7 +14,7 @@ V3.__mul = function(a, b)
 	if type(b) == "number" then return v3(a.X * b, a.Y * b, a.Z * b) end
 	return v3(a.X * b.X, a.Y * b.Y, a.Z * b.Z)
 end
-V3.__div = function(a, b) return v3(a.X / b, a.Y / b, a.Z / b) end
+V3.__div = function(a, b) if type(b) == "table" then return v3(a.X / b.X, a.Y / b.Y, a.Z / b.Z) end return v3(a.X / b, a.Y / b, a.Z / b) end
 V3.__unm = function(a) return v3(-a.X, -a.Y, -a.Z) end
 V3.__eq = function(a, b) return a.X == b.X and a.Y == b.Y and a.Z == b.Z end
 V3.__index = function(t, k)

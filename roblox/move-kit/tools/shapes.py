@@ -32,7 +32,7 @@ def mv(P, x, y, z): return (P[0] - x, P[1] - y, P[2] - z)
 def field(fn, lo, hi, n=84, tris=900, shade=.5):
     lo, hi = A(lo, float), A(hi, float); h = (hi - lo).max() / n; dim = np.ceil((hi - lo) / h).astype(int) + 1
     P = np.meshgrid(*[lo[i] + np.arange(dim[i]) * h for i in range(3)], indexing='ij'); D = fn(P); shadefn = None
-    if isinstance(D, tuple): D, shadefn = D
+    if isinstance(D, tuple): D, shadefn = D; shadefn = shadefn + 0. * P[0]
     D = D + 0 * P[0]; b = np.ones(D.shape, bool); b[1:-1, 1:-1, 1:-1] = False; D[b] = np.maximum(D[b], h * .5)
     v, f, _, _ = marching_cubes(D, 0); f = f[:, ::-1]
     v, f = fs.simplify(v.astype(np.float32), f.astype(np.int32), target_reduction=clip(1 - tris / len(f), 0, .98)); f = np.asarray(f, int)
@@ -493,6 +493,8 @@ def d_brolly():                                           # closed umbrella on t
     def f(P):
         t = np.arctan2(P[0], P[2]); r = ln(P[0], P[2]); y = P[1]; R = np.interp(y.ravel(), [-1.5, -1.3, .2, .75, .95], [.02, .06, .19, .13, .03]).reshape(y.shape) if hasattr(y, 'ravel') else .1; d = np.maximum((r - R * (1 + .16 * np.sin(t * 8 + y * 3))) * .8, np.maximum(y - .95, -1.5 - y)); d = su(d, cap(P, (0, .9, 0), (0, 1.35, 0), .045), .02); return su(d, path(P, [(0, 1.3, 0), (0, 1.55, 0), (.12, 1.68, 0), (.26, 1.6, 0), (.27, 1.46, 0)], [.055] * 5, .03), .02), .7 + .3 * np.sin(t * 8 + y * 3)
     return field(f, (-.4, -1.7, -.35), (.45, 1.85, .35), 120, 800, .4)
+import shapes_hero; shapes_hero.add(globals())  # the classic block hero
+import shapes_tide; shapes_tide.add(globals())  # waves, pillar, cut and galaxy of the Star Tide, rain that can stand still
 def build(n):
     w, f, N, c = S[n](); a = np.linalg.norm(np.cross(w[f[:, 1]] - w[f[:, 0]], w[f[:, 2]] - w[f[:, 0]]), axis=1); f = f[a > 1e-9]; k = np.linalg.norm(N, axis=1); N = np.where(k[:, None] > .5, N / (k[:, None] + 1e-9), A([0, 1., 0]))      # no faces without an area, no arrows without a length: Roblox refuses both
     return n, w.astype(np.float32), f.astype(np.int32), N.astype(np.float32), c.astype(np.float32)

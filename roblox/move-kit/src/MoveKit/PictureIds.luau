@@ -24,6 +24,12 @@ return {
 	ring_runes = "rbxassetid://77075872540663",
 	ring_thin = "rbxassetid://103591573946565",
 	ring_wave = "", -- upload vfx-kit/textures/ring_wave.png
+	sim_blade = "", -- upload vfx-kit/textures/sim_blade.png
+	sim_burst_8x8 = "", -- upload vfx-kit/textures/sim_burst_8x8.png
+	sim_flame_8x8 = "", -- upload vfx-kit/textures/sim_flame_8x8.png
+	sim_galaxy = "", -- upload vfx-kit/textures/sim_galaxy.png
+	sim_ring_8x8 = "", -- upload vfx-kit/textures/sim_ring_8x8.png
+	sim_smoke_8x8 = "", -- upload vfx-kit/textures/sim_smoke_8x8.png
 	spark_streak = "rbxassetid://119797909105449",
 	star_field = "rbxassetid://104392579741925",
 	star_impact = "", -- upload vfx-kit/textures/star_impact.png
