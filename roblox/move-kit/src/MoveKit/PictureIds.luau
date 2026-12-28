@@ -26,10 +26,17 @@ return {
 	ring_thin = "rbxassetid://103591573946565",
 	ring_wave = "rbxassetid://122348708047442",
 	sim_burst_8x8 = "rbxassetid://124633915759359",
+	sim_crack = "", -- upload vfx-kit/textures/sim_crack.png
 	sim_flame_8x8 = "rbxassetid://106226340527449",
 	sim_galaxy = "rbxassetid://117253344522373",
+	sim_gaps = "", -- upload vfx-kit/textures/sim_gaps.png
 	sim_ring_8x8 = "rbxassetid://130563195450403",
+	sim_slash1 = "", -- upload vfx-kit/textures/sim_slash1.png
+	sim_slash2 = "", -- upload vfx-kit/textures/sim_slash2.png
+	sim_slash3 = "", -- upload vfx-kit/textures/sim_slash3.png
+	sim_slash4 = "", -- upload vfx-kit/textures/sim_slash4.png
 	sim_smoke_8x8 = "rbxassetid://135386775979776",
+	sim_wisp_8x8 = "", -- upload vfx-kit/textures/sim_wisp_8x8.png
 	spark_streak = "rbxassetid://119797909105449",
 	star_field = "rbxassetid://104392579741925",
 	star_impact = "rbxassetid://87562882143960",

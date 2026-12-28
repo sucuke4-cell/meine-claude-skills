@@ -73,22 +73,24 @@ function Aura.body(p: any, model: any, k: number, view: Vector3, o: any?)
 end
 
 -- Burning eyes: a small light on each eye, a long thin ray to the side, a trail that stays when the head moves. head = the head part
-function Aura.eyes(p: any, head: any, k: number, view: Vector3, color: Color3?)
+-- spot = where the right eye sits in the head (X mirrored for the left one), nil = our own figures
+function Aura.eyes(p: any, head: any, k: number, view: Vector3, color: Color3?, spot: Vector3?)
 	if not head or k <= 0.02 or head.CFrame.LookVector:Dot(view) < 0.15 then return end
 	local e, c = p.e, color or Aura.color.blue
+	local eye, u = spot or V3(0.235, -0.02, -0.72), if spot then math.max(0.3, spot.X / 0.235) else 1
 	local live = k * (0.85 + 0.15 * math.sin(p.t * 47) * math.sin(p.t * 19))
 	for s = -1, 1, 2 do
-		local at = head.CFrame * V3(0.235 * s, -0.02, -0.72)
+		local at = head.CFrame * V3(eye.X * s, eye.Y, eye.Z)
 		local look = CFrame.lookAt(at, at + view) * A(R(90), 0, 0)
-		e:flat("glow_soft", look, 0.7, c, 1 - 0.3 * live, { glow = 1, bright = 1.2, z = 0.2 })
+		e:flat("glow_soft", look, 0.7 * u, c, 1 - 0.3 * live, { glow = 1, bright = 1.2, z = 0.2 })
 		local side = head.CFrame.RightVector * s
-		e:band("band_blade", { at - side * 0.06, at + side * (1.1 + 0.5 * live) + V3(0, 0.2, 0) }, 0.62, c, 1 - 0.75 * live, { glow = 1, bright = 1.2, z = 0.25 })
+		e:band("band_blade", { at - side * 0.06 * u, at + (side * (1.1 + 0.5 * live) + V3(0, 0.2, 0)) * u }, 0.62 * u, c, 1 - 0.75 * live, { glow = 1, bright = 1.2, z = 0.25 })
 	end
 end
 
 -- Lightning that jumps round him: every tenth of a second somewhere else, three sizes.
 function Aura.crackle(p: any, mid: Vector3, r: number, k: number, view: Vector3, o: any?)
-	local n = o and o.n or 4
+	local n, thick = o and o.n or 4, o and o.wide or 1
 	for i = 1, n do
 		local rate = 7 + 3 * Num.hash(i, 3)
 		local x = p.t * rate + i * 0.37
@@ -99,7 +101,7 @@ function Aura.crackle(p: any, mid: Vector3, r: number, k: number, view: Vector3,
 			local d0 = (side * math.cos(a) + V3(0, math.sin(a), 0) + view * (b - 0.6)).Unit
 			local a1 = a + (0.5 + 0.9 * b) * (if b > 0.5 then 1 else -1)
 			local d1 = (side * math.cos(a1) + V3(0, math.sin(a1) * 1.1, 0) + view * (0.5 - b)).Unit
-			local big = ({ 0.2, 0.12, 0.08 })[1 + i % 3]
+			local big = ({ 0.2, 0.12, 0.08 })[1 + i % 3] * thick
 			local q = Pen.new(p.e, p.key .. "z" .. i, i * 31 + beat)
 			q.t = u / rate
 			q:bolt(0, 1 / rate, mid + d0 * r * (0.55 + 0.3 * b), mid + d1 * r * (0.9 + 0.5 * b), big, if i % 3 == 0 then Aura.color.violet else Aura.color.blue, { wild = 0.12, step = 0.7, forks = 2 })
@@ -109,24 +111,29 @@ end
 
 -- The moment the power breaks loose. size = studs, view as above. Everything once, at `at` of the pen's clock.
 function Aura.burst(p: any, at: number, mid: Vector3, size: number, view: Vector3, o: any?)
-	local back = if o and o.back then o.back else 2.4
 	local spot = Ground.under(mid, 1)
+	Aura.ball(p, at, mid, size, view, o)
+	if spot.hit then Aura.wave(p, "w", at, spot, size * 1.7) end
+end
+-- The same without the floor. o.back = how far behind him (2.4), o.core = false: without the white light in the first moment
+function Aura.ball(p: any, at: number, mid: Vector3, size: number, view: Vector3, o: any?)
+	local back = if o and o.back then o.back else 2.4
 	for i, l in { { 1, 0, 0.95, 0.0 }, { 0.72, 70, 0.8, 0.05 }, { 0.8, 200, 1.15, 0.1 } } do -- the ball that tears open
 		p:burst("ball" .. i, at + l[4], 1, CF(mid - view * back * (0.6 + i * 0.5)), nil, function()
 			return { Texture = "sim_burst_8x8", Color = cs({ 0, C(206, 228, 255) }, { 0.3, C(160, 196, 255) }, { 1, C(176, 160, 255) }), Size = ns({ 0, size * 0.75 * l[1] }, { 0.25, size * 1.25 * l[1] }, { 1, size * 1.55 * l[1] }), Transparency = ns({ 0, 0 }, { 0.6, 0.1 }, { 1, 1 }), Lifetime = NR(l[3]), Speed = NR(0.5), Rotation = NR(l[2]), RotSpeed = NR(-14, 14), LightEmission = 0.3, Brightness = 1.05, ZOffset = -back }
 		end)
 	end
-	p:burst("core", at, 1, CF(mid - view * back), nil, function()
-		return { Texture = "glow_soft", Color = ColorSequence.new(C(196, 222, 255)), Size = ns({ 0, size * 1.1 }, { 1, size * 2 }), Transparency = ns({ 0, 0.35 }, { 0.3, 0.8 }, { 1, 1 }), Lifetime = NR(0.3), Speed = NR(0), LightEmission = 1, Brightness = 1.2, ZOffset = -back - 1 }
-	end)
+	if not o or o.core ~= false then p:burst("core", at, 1, CF(mid - view * back), nil, function()
+		return { Texture = "glow_soft", Color = ColorSequence.new(C(196, 222, 255)), Size = ns({ 0, size * 1.1 }, { 1, size * 2 }), Transparency = ns({ 0, 0.5 }, { 0.3, 0.84 }, { 1, 1 }), Lifetime = NR(0.3), Speed = NR(0), LightEmission = 1, Brightness = 1.2, ZOffset = -back - 1 }
+	end) end
 	p:burst("shards", at, 90, CF(mid), V3(2, 2, 2), function() -- long needles of light in all directions
 		return { Texture = "spark_streak", Color = cs({ 0, WHITE }, { 0.35, Aura.color.hot }, { 1, Aura.color.violet }), Size = ns({ 0, size * 0.09, size * 0.04 }, { 0.5, size * 0.06, size * 0.02 }, { 1, 0 }), Transparency = ns({ 0, 0 }, { 0.7, 0.1 }, { 1, 1 }), Lifetime = NR(0.35, 1.1), Speed = NR(size * 1.2, size * 5), Shape = Enum.ParticleEmitterShape.Sphere, SpreadAngle = Vector2.new(0, 0), Drag = 3.4, Orientation = Enum.ParticleOrientation.VelocityParallel, Squash = ns({ 0, 2.4 }, { 1, 0.6 }), LightEmission = 1, Brightness = 3 }
 	end)
-	if spot.hit then Aura.wave(p, "w", at, spot, size * 1.7) end
 	p:lamp(at, mid - V3(0, 8, 0) + view * 3, C(170, 196, 255), 0.9, 50, 0.6)
 end
--- Pressure wave over the floor: a bright torn front, a ring of light, dust that rolls out behind it.
-function Aura.wave(p: any, name: string, at: number, spot: any, r: number)
+-- Pressure wave over the floor: a bright torn front, a ring of light, dust that rolls out behind it. o.few = a small one with less dust
+function Aura.wave(p: any, name: string, at: number, spot: any, r: number, o: any?)
+	local n = if o and o.few then 11 else 20
 	local flat = Ground.frame(spot, Vector3.zAxis, 0.35)
 	for i, l in { { 1, 0.75, 0 }, { 0.7, 0.95, 0.07 } } do
 		p:burst(name .. "ring" .. i, at + l[3], 1, flat * A(0, i * 2, 0), nil, function()
@@ -136,8 +143,8 @@ function Aura.wave(p: any, name: string, at: number, spot: any, r: number)
 	p:burst(name .. "thin", at, 1, flat, nil, function()
 		return { Texture = "ring_wave", Color = cs({ 0, WHITE }, { 1, Aura.color.blue }), Size = ns({ 0, 1 }, { 0.5, r * 2.2 }, { 1, r * 2.9 }), Transparency = ns({ 0, 0.1 }, { 0.5, 0.45 }, { 1, 1 }), Lifetime = NR(0.5), Speed = NR(0.01), EmissionDirection = Enum.NormalId.Top, Orientation = Enum.ParticleOrientation.VelocityPerpendicular, LightEmission = 1, Brightness = 1.8 }
 	end)
-	for i = 1, 20 do
-		local d = Num.dir(Num.ring(i, 20, p.seed + 3, 0.7))
+	for i = 1, n do
+		local d = Num.dir(Num.ring(i, n, p.seed + 3, 0.7))
 		local h = Num.hash(i, p.seed)
 		p:burst(name .. "roll" .. i, at + 0.04 * h, 1, CFrame.lookAt(spot.p + d * r * 0.16 + V3(0, r * 0.05, 0), spot.p + d * r * 3 + V3(0, r * 0.16, 0)), nil, function()
 			local s = r * (0.1 + 0.07 * h)
@@ -193,7 +200,7 @@ function Aura.galaxy(p: any, cf: CFrame, size: number, spin: number, k: number)
 	if k <= 0.02 then return end
 	local e = p.e
 	local s = size * (0.4 + 0.6 * k)
-	for _, l in { { "sim_galaxy", 1, 0, WHITE, 0, 1.5 }, { "sim_galaxy", 1.04, 0.05, C(120, 150, 255), 0.62, 1.3 }, { "glow_soft", 1.5, 0, C(64, 60, 255), 0.88, 1 }, { "glow_soft", 0.3, 0, C(255, 226, 190), 0.65, 1.2 } } do
+	for _, l in { { "sim_galaxy", 1, 0, WHITE, 0, 1.5 }, { "sim_galaxy", 1.04, 0.05, C(120, 150, 255), 0.62, 1.3 }, { "glow_soft", 1.5, 0, C(64, 60, 255), 0.93, 1 }, { "glow_soft", 0.3, 0, C(255, 226, 190), 0.65, 1.2 } } do
 		e:flat(l[1], cf * CF(0, l[3] * size, 0) * A(0, spin - 2 * (1 - k), 0), s * l[2], l[4], 1 - (1 - l[5]) * k, { glow = 1, bright = l[6], z = -2 })
 	end
 end

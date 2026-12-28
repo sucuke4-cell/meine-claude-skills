@@ -11,9 +11,9 @@ def ids():
     lists = [open(p, encoding="utf-8").read() for p in (os.path.join(VFX, "src/VfxKit/Textures.luau"), path) if os.path.exists(p)]
     known = {}
     for t in lists: known.update({k: v for k, v in re.findall(r'(\w+) = "(rbxassetid://\d+)"', t)})
-    code = "".join(open(f, encoding="utf-8").read() for f in glob.glob(os.path.join(ROOT, "src/MoveKit/**/*.luau"), recursive=True) if "PictureIds" not in f and not f.endswith("Pictures.luau"))
+    code = "".join(open(f, encoding="utf-8").read() for f in glob.glob(os.path.join(ROOT, "src/MoveKit/**/*.luau"), recursive=True) + glob.glob(os.path.join(os.path.dirname(ROOT), "aura-kit/src/AuraKit/*.luau")) if "PictureIds" not in f and not f.endswith("Pictures.luau"))
     have = own | {f[:-4] for f in os.listdir(os.path.join(VFX, "textures")) if f.endswith(".png")}
-    used = sorted(n for n in set(re.findall(r'"([a-z0-9_]+)"', code)) if n in have)
+    said = set(re.findall(r'"([a-z0-9_]+)"', code)); used = sorted(n for n in have if n in said or (n[-1].isdigit() and "_8x8" not in n and "_4x4" not in n and n.rstrip("0123456789") in said))  # "sim_slash" .. 1
     s = "-- Every picture the kit uses, with its Roblox id. \"\" = not uploaded yet, a simpler one stands in. Written by tools/build_place.py, ids typed here are kept.\nreturn {\n"
     s += "".join(f'\t{n} = "{known.get(n, "")}",{"" if n in known else " -- upload " + ("move-kit/pictures/" if n in own else "vfx-kit/textures/") + n + ".png"}\n' for n in used) + "}\n"
     open(path, "w", encoding="utf-8").write(s); return sum(n in known for n in used), len(used)

@@ -1,6 +1,7 @@
 -- Easel: what one running move shows. Every frame the pieces SAY what is visible now; the easel takes finished parts, beams and lamps from its store,
 -- moves all of them in one call and puts away what nobody asked for. So nothing is created in a fight after the first use and nothing is left behind.
 -- Particles are the exception: burst() fires once when the clock passes its moment, stream() while it is asked for.
+local Players = game:GetService("Players")
 local Workspace = game:GetService("Workspace")
 local Shapes = require(script.Parent.Shapes)
 local Pictures = require(script.Parent.Pictures)
@@ -188,7 +189,18 @@ local function beam(e: Easel): any
 end
 -- Roblox throws a picture off the graphics card when nobody has drawn it for a while, and the next beam with it is a white plate for one frame
 -- (measured in Studio, also for loaded pictures). So a picture that was away for a second is drawn nearly clear for its first two frames. Pictures.warm keeps them all on the card, this is the second net.
-Easel.frame = 0 -- counted by the Stage
+Easel.frame = 0 -- counted by look(), once per picture, no matter how many kits draw (MoveKit, AuraKit)
+local looked = -1
+function Easel.look(veil: boolean) -- veil: big things between the camera and the own player become see-through
+	local now = os.clock()
+	if now - looked > 0.003 or now < looked then
+		looked = now
+		Easel.frame += 1
+	end
+	local me = Players.LocalPlayer
+	local head, cam = me and me.Character and me.Character:FindFirstChild("Head"), Workspace.CurrentCamera
+	Easel.eye = if veil and head and cam and (cam.CFrame.Position - head.Position).Magnitude < 60 then { cam.CFrame.Position, head.Position } else nil
+end
 local seen: { [string]: { last: number, since: number } } = {}
 local function ready(pic: string): boolean
 	local f = Easel.frame
@@ -300,36 +312,46 @@ function Easel.lamp(e: Easel, pos: Vector3, color: Color3, bright: number, range
 	s.light.Enabled, s.light.Color, s.light.Brightness, s.light.Range = true, color, 2 * (1 - math.exp(-bright / 3)), math.min(range, 60)
 end
 
+-- Gives an emitter its look. Names of our pictures become ids, films get their grid, dust takes the light of the place (LightInfluence).
+function Easel.dress(m: any, props: any)
+	-- Dust, smoke and foam take the light of the place (grey at night, golden beside a fire); whatever burns or shines keeps its own
+	local soft = (props.LightEmission or 0) <= 0.12 and (string.find(props.Texture, "smoke") or string.find(props.Texture, "billow"))
+	m.LightInfluence = 0
+	if soft and props.Color and (props.Brightness or 1) < 1.3 then
+		local hot = 0
+		for _, q in props.Color.Keypoints do
+			hot = math.max(hot, math.max(q.Value.R, q.Value.G, q.Value.B) - math.min(q.Value.R, q.Value.G, q.Value.B))
+		end
+		m.LightInfluence = if hot < 0.5 then 0.6 else 0
+	end
+	for k, v in props do
+		if k == "Texture" then
+			m.Texture = Pictures.get(v)
+			if string.find(v, "_4x4") and Pictures.own(v) then
+				m.FlipbookLayout = Enum.ParticleFlipbookLayout.Grid4x4
+				m.FlipbookMode = Enum.ParticleFlipbookMode.OneShot
+			elseif string.find(v, "_8x8") and Pictures.own(v) then -- the simulated ones (Aura)
+				m.FlipbookLayout = Enum.ParticleFlipbookLayout.Grid8x8
+				m.FlipbookMode = props.FlipbookMode or Enum.ParticleFlipbookMode.OneShot
+			end
+		elseif k ~= "FlipbookMode" then
+			m[k] = v
+		end
+	end
+end
+function Easel.emitter(props: any): any -- a new emitter that is still off
+	local m = Instance.new("ParticleEmitter")
+	m.Enabled, m.Rate = false, 0
+	Easel.dress(m, props)
+	return m
+end
 local function dust(e: Easel, key: string, props: any): any
 	local d = e.dust[key]
 	if not d then
-		local box, m = Instance.new("Part"), Instance.new("ParticleEmitter")
+		local box = Instance.new("Part")
 		invisible(box)
 		box.Transparency, box.Name = 1, "Dust"
-		m.Enabled, m.Rate, m.LightInfluence = false, 0, 0
-		-- Dust, smoke and foam take the light of the place (grey at night, golden beside a fire); whatever burns or shines keeps its own
-		local soft = (props.LightEmission or 0) <= 0.12 and (string.find(props.Texture, "smoke") or string.find(props.Texture, "billow"))
-		if soft and props.Color and (props.Brightness or 1) < 1.3 then
-			local hot = 0
-			for _, q in props.Color.Keypoints do
-				hot = math.max(hot, math.max(q.Value.R, q.Value.G, q.Value.B) - math.min(q.Value.R, q.Value.G, q.Value.B))
-			end
-			m.LightInfluence = if hot < 0.5 then 0.6 else 0
-		end
-		for k, v in props do
-			if k == "Texture" then
-				m.Texture = Pictures.get(v)
-				if string.find(v, "_4x4") and Pictures.own(v) then
-					m.FlipbookLayout = Enum.ParticleFlipbookLayout.Grid4x4
-					m.FlipbookMode = Enum.ParticleFlipbookMode.OneShot
-				elseif string.find(v, "_8x8") and Pictures.own(v) then -- the simulated ones (Aura)
-					m.FlipbookLayout = Enum.ParticleFlipbookLayout.Grid8x8
-					m.FlipbookMode = props.FlipbookMode or Enum.ParticleFlipbookMode.OneShot
-				end
-			else
-				(m :: any)[k] = v
-			end
-		end
+		local m = Easel.emitter(props)
 		m.Parent = box
 		box.Parent = e.parent
 		d = { box = box, emitter = m, live = false, props = props }
