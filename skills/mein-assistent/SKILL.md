@@ -92,6 +92,13 @@ Lies **`entscheidungen.md`** (in diesem Skill-Ordner) am Anfang jeder Sitzung bz
 | Laden, Haus, Straße, Raum oder Gegenstand für Roblox schön bauen („sieht billig aus“) | `stylized-3d-models` (PRIVAT im Vault unter Tools/), Planung der Fläche mit `map-atelier` |
 | Bilder von mehreren Seiten → ein Modell, das genau diese Bilder trägt | `art-to-3d-1to1` (öffentlich, GPL-3.0; dünne Teile extra bauen) |
 | Etwas bauen, das echt aussehen muss, und es fehlen Vorlagen („sieht falsch aus“, „such Referenzen“) | `get-references` (MIT; Monster-Regeln in Abschnitt 6b), danach der passende Bau-Skill |
+| Spiel-Sound selbst bauen (Knöpfe, Retro, Magie, Treffer, Regen, Kreaturen-Stimme) mit Hör-Seite | `sfx-designer` (unser), zweiter Weg `sound-effects` (öffentlich, MIT) |
+| Licht, Himmel, Nebel, Farben eines Roblox-Spiels („sieht langweilig aus“) | `roblox-look` (öffentlich, MIT; 47 Looks, altes Licht lässt sich zurückholen) |
+| Haus nach EINEM Bild genau in Blender nachbauen | `building-expert` (öffentlich, MIT) mit `bild-zu-3d` |
+| Effekt oder Bewegung soll **gezeichnet** aussehen (Comic, Anime, Tuschestrich) | `hand-drawn-vfx` (PRIVAT im Vault) |
+| Ganze Oberfläche für ein neues Spiel (HUD, alle Menüs) | `make-ui-template` + `game-ui-design` (PRIVAT im Vault) |
+| Zweiter Weg für Boss, Riese, Vierbeiner, Voxel-Pet, R6-Figur mit Muskeln, echte Aufnahme auf R6/R15 | `roblox-boss-maker`, `roblox-sculpt-forge`, `quadruped-rig-anim`, `sqilh-voxel-model`, `r6-character`, `real_footage_to_r6_r15` (alle PRIVAT im Vault, `Tools/`) |
+| Fertige R6-Bewegungen (Ruhe, Laufen, Springen, Klettern) | Vault `Animationen/Vorlagen/` (Macher unbekannt: nicht veröffentlichen) |
 | Roblox-Sound nach Gefühl („moderner“, „edler“, „mach die Töne besser“) | `vibecheck` (MIT), dann `sound-design`; zuerst eigene Ton-Sammlung, nichts Kostenpflichtiges ohne Ja |
 | Zwei Videos vergleichen, Schläge auf die Sekunde messen, Vorlage gegen Nachbau | `rbx-video-reference-match` (PRIVAT im Vault unter Tools/) |
 | Anime-Kleidung in 3D für R6-Figuren | `roblox-character-modeling` (PRIVAT im Vault unter Tools/; Beispiel-Figuren gehören anderen, nur üben) |

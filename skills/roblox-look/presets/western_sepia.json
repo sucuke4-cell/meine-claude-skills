@@ -1,0 +1,114 @@
+{
+  "name": "western_sepia",
+  "label": "Western sepia",
+  "genres": [
+    "western",
+    "cowboy",
+    "desert",
+    "roleplay",
+    "frontier"
+  ],
+  "mood": "Dusty low gold sun, dry haze and a sepia-toned grade.",
+  "budget": "balanced",
+  "lighting": {
+    "LightingStyle": "Realistic",
+    "PrioritizeLightingQuality": false,
+    "Brightness": 2.8,
+    "ExposureCompensation": 0,
+    "EnvironmentDiffuseScale": 1,
+    "EnvironmentSpecularScale": 0.5,
+    "Ambient": "#140C06",
+    "OutdoorAmbient": "#7A6650",
+    "ColorShift_Top": "#FFD69A",
+    "ColorShift_Bottom": "#4A3A2E",
+    "ShadowSoftness": 0.12,
+    "GlobalShadows": true,
+    "ClockTime": 17.6,
+    "GeographicLatitude": 32
+  },
+  "sun": {
+    "body": "sun",
+    "elevation": 14,
+    "angle_to_main_axis": 40
+  },
+  "sky": {
+    "CelestialBodiesShown": true,
+    "SunAngularSize": 14,
+    "MoonAngularSize": 10,
+    "StarCount": 0
+  },
+  "clouds": {
+    "Enabled": false
+  },
+  "atmosphere": {
+    "Density": 0.4,
+    "Offset": 0.2,
+    "Color": "#E0BE8E",
+    "Decay": "#8A6A50",
+    "Glare": 0.7,
+    "Haze": 2.0
+  },
+  "bloom": {
+    "Enabled": true,
+    "Intensity": 0.4,
+    "Size": 26,
+    "Threshold": 0.92
+  },
+  "sun_rays": {
+    "Enabled": true,
+    "Intensity": 0.08,
+    "Spread": 0.65
+  },
+  "color_grade": {
+    "Enabled": true,
+    "Brightness": 0.01,
+    "Contrast": 0.12,
+    "Saturation": -0.25,
+    "TintColor": "#FFEAD0"
+  },
+  "depth_of_field": {
+    "Enabled": false
+  },
+  "wind": {
+    "GlobalWind": [
+      8,
+      0,
+      2
+    ]
+  },
+  "sky_paint": {
+    "zenith": "#6A8AAE",
+    "horizon": "#F2C690",
+    "ground": "#C4A47E",
+    "glow": "#FFD08A",
+    "glow_size": 24,
+    "glow_strength": 1.2,
+    "horizon_height": 0.18,
+    "clouds": "streaks",
+    "cloud_cover": 0.25,
+    "cloud_color": "#F4D2A8",
+    "cloud_shade": "#A88866",
+    "cloud_scale": 1.0,
+    "stars": 0.0,
+    "star_color": "#FFFFFF",
+    "bands": 0,
+    "seed": 321,
+    "panorama_prompt": "A 360-degree equirectangular panorama, 2:1, of only the sky. Horizon perfectly level across the middle. No ground, buildings, trees, people or text. Left and right edges join seamlessly. Frontier sky at the end of the day: dusty pale blue, warm gold haze near the horizon, long thin clouds."
+  },
+  "particles": {
+    "kind": "dust",
+    "rate": 28,
+    "color": "#E6C89A",
+    "size": [
+      0.04,
+      0.09
+    ],
+    "lifetime": [
+      5,
+      9
+    ],
+    "light_emission": 0.1,
+    "light_influence": 1
+  },
+  "notes": ""
+}

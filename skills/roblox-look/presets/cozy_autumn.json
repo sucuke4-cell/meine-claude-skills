@@ -1,0 +1,121 @@
+{
+  "name": "cozy_autumn",
+  "label": "Cozy autumn",
+  "genres": [
+    "cozy",
+    "farming",
+    "village",
+    "story"
+  ],
+  "mood": "Warm late-afternoon light, amber leaves drifting, soft and calm.",
+  "budget": "balanced",
+  "lighting": {
+    "LightingStyle": "Realistic",
+    "PrioritizeLightingQuality": false,
+    "Brightness": 2.4,
+    "ExposureCompensation": 0.1,
+    "EnvironmentDiffuseScale": 1,
+    "EnvironmentSpecularScale": 0.5,
+    "Ambient": "#1E140C",
+    "OutdoorAmbient": "#7A6450",
+    "ColorShift_Top": "#FFC080",
+    "ColorShift_Bottom": "#3A3048",
+    "ShadowSoftness": 0.4,
+    "GlobalShadows": true,
+    "ClockTime": 16.5,
+    "GeographicLatitude": 45
+  },
+  "sun": {
+    "body": "sun",
+    "elevation": 18,
+    "angle_to_main_axis": 40
+  },
+  "sky": {
+    "CelestialBodiesShown": true,
+    "SunAngularSize": 14,
+    "MoonAngularSize": 10,
+    "StarCount": 0
+  },
+  "clouds": {
+    "Enabled": false
+  },
+  "atmosphere": {
+    "Density": 0.32,
+    "Offset": 0.2,
+    "Color": "#E2BC8E",
+    "Decay": "#8E8296",
+    "Glare": 0.4,
+    "Haze": 1.4
+  },
+  "bloom": {
+    "Enabled": true,
+    "Intensity": 0.4,
+    "Size": 26,
+    "Threshold": 0.92
+  },
+  "sun_rays": {
+    "Enabled": true,
+    "Intensity": 0.07,
+    "Spread": 0.65
+  },
+  "color_grade": {
+    "Enabled": true,
+    "Brightness": 0.01,
+    "Contrast": 0,
+    "Saturation": 0.2,
+    "TintColor": "#FFF2E2"
+  },
+  "depth_of_field": {
+    "Enabled": true,
+    "NearIntensity": 0,
+    "FarIntensity": 0.12,
+    "FocusDistance": 40,
+    "InFocusRadius": 30
+  },
+  "wind": {
+    "GlobalWind": [
+      5,
+      0,
+      2
+    ]
+  },
+  "terrain": {
+    "Decoration": true,
+    "GrassLength": 0.6
+  },
+  "sky_paint": {
+    "zenith": "#6A8EC0",
+    "horizon": "#F4C48E",
+    "ground": "#C4A486",
+    "glow": "#FFD49A",
+    "glow_size": 22,
+    "glow_strength": 1.0,
+    "horizon_height": 0.18,
+    "clouds": "puffy",
+    "cloud_cover": 0.35,
+    "cloud_color": "#FFE8CE",
+    "cloud_shade": "#C49A7E",
+    "cloud_scale": 1.0,
+    "stars": 0.0,
+    "star_color": "#FFFFFF",
+    "bands": 0,
+    "seed": 191,
+    "panorama_prompt": "A 360-degree equirectangular panorama, 2:1, of only the sky. Horizon perfectly level across the middle. No ground, buildings, trees, people or text. Left and right edges join seamlessly. Cozy autumn afternoon sky: soft blue fading to warm amber at the horizon, gentle golden puffy clouds."
+  },
+  "particles": {
+    "kind": "petals",
+    "rate": 6,
+    "color": "#E0862E",
+    "size": [
+      0.12,
+      0.22
+    ],
+    "lifetime": [
+      5,
+      9
+    ],
+    "light_emission": 0,
+    "light_influence": 1
+  },
+  "notes": "The petal particles are tinted as falling leaves."
+}

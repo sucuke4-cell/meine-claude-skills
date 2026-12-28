@@ -1,0 +1,123 @@
+{
+  "name": "halloween_spooky",
+  "label": "Halloween spooky",
+  "genres": [
+    "halloween",
+    "event",
+    "horror lite",
+    "candy"
+  ],
+  "mood": "Purple night, huge orange moon glow, playful-spooky rather than scary.",
+  "budget": "mobile_first",
+  "lighting": {
+    "LightingStyle": "Soft",
+    "PrioritizeLightingQuality": false,
+    "Brightness": 1.8,
+    "ExposureCompensation": 0.45,
+    "EnvironmentDiffuseScale": 1,
+    "EnvironmentSpecularScale": 0.5,
+    "Ambient": "#120A1E",
+    "OutdoorAmbient": "#3A2858",
+    "ColorShift_Top": "#FFB070",
+    "ColorShift_Bottom": "#24104A",
+    "GlobalShadows": true,
+    "ClockTime": 0.3,
+    "GeographicLatitude": 30
+  },
+  "sun": {
+    "body": "moon",
+    "elevation": 30,
+    "angle_to_main_axis": 35
+  },
+  "sky": {
+    "CelestialBodiesShown": true,
+    "SunAngularSize": 0,
+    "MoonAngularSize": 22,
+    "StarCount": 800
+  },
+  "clouds": {
+    "Enabled": false
+  },
+  "atmosphere": {
+    "Density": 0.35,
+    "Offset": 0.1,
+    "Color": "#5A3478",
+    "Decay": "#160A26",
+    "Glare": 0.3,
+    "Haze": 1.6
+  },
+  "bloom": {
+    "Enabled": true,
+    "Intensity": 0.7,
+    "Size": 32,
+    "Threshold": 0.8
+  },
+  "sun_rays": {
+    "Enabled": false
+  },
+  "color_grade": {
+    "Enabled": true,
+    "Brightness": 0,
+    "Contrast": 0.12,
+    "Saturation": 0.2,
+    "TintColor": "#FFF0E6"
+  },
+  "depth_of_field": {
+    "Enabled": false
+  },
+  "wind": {
+    "GlobalWind": [
+      4,
+      0,
+      2
+    ]
+  },
+  "terrain": {
+    "Decoration": true,
+    "GrassLength": 0.5
+  },
+  "sky_paint": {
+    "zenith": "#120626",
+    "horizon": "#6A2E8A",
+    "ground": "#24103A",
+    "glow": "#FF9A3C",
+    "glow_size": 16,
+    "glow_strength": 1.1,
+    "horizon_height": 0.18,
+    "clouds": "toon",
+    "cloud_cover": 0.35,
+    "cloud_color": "#4E2A6E",
+    "cloud_shade": "#1E0E34",
+    "cloud_scale": 1.0,
+    "stars": 0.0,
+    "star_color": "#FFFFFF",
+    "bands": 0,
+    "seed": 141,
+    "panorama_prompt": "A 360-degree equirectangular panorama, 2:1, of only the sky. Horizon perfectly level across the middle. No ground, buildings, trees, people or text. Left and right edges join seamlessly. Cartoon Halloween night: deep purple sky, a huge glowing orange moon in the exact center, chunky cartoon clouds with purple shading, a few stars."
+  },
+  "particles": {
+    "kind": "fireflies",
+    "rate": 8,
+    "color": "#FFB24A",
+    "size": [
+      0.08,
+      0.14
+    ],
+    "lifetime": [
+      3,
+      6
+    ],
+    "light_emission": 1,
+    "light_influence": 0
+  },
+  "fill_lights": {
+    "enabled": true,
+    "mode": "grid",
+    "brightness": 0.45,
+    "color": "#8A4CC8",
+    "range": 40,
+    "spacing": 38,
+    "under_canopy": false
+  },
+  "notes": "Works for seasonal events on top of any brainrot or simulator map."
+}

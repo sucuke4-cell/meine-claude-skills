@@ -1,0 +1,121 @@
+{
+  "name": "brainrot_neon",
+  "label": "Brainrot neon: night club",
+  "genres": [
+    "brainrot",
+    "obby",
+    "hangout",
+    "club",
+    "arcade"
+  ],
+  "mood": "Night lobby lit by neon. Deep purple air, glossy floors, strong bloom and cyan sparkles.",
+  "budget": "balanced",
+  "lighting": {
+    "LightingStyle": "Realistic",
+    "PrioritizeLightingQuality": false,
+    "Brightness": 1.4,
+    "ExposureCompensation": 0.35,
+    "EnvironmentDiffuseScale": 1,
+    "EnvironmentSpecularScale": 1,
+    "Ambient": "#140C26",
+    "OutdoorAmbient": "#2A1E4A",
+    "ColorShift_Top": "#9A7CFF",
+    "ColorShift_Bottom": "#1C0F3A",
+    "ShadowSoftness": 0.15,
+    "GlobalShadows": true,
+    "ClockTime": 0.5,
+    "GeographicLatitude": 30
+  },
+  "sun": {
+    "body": "moon",
+    "elevation": 45,
+    "angle_to_main_axis": 30
+  },
+  "sky": {
+    "CelestialBodiesShown": true,
+    "SunAngularSize": 0,
+    "MoonAngularSize": 12,
+    "StarCount": 2500
+  },
+  "clouds": {
+    "Enabled": false
+  },
+  "atmosphere": {
+    "Density": 0.35,
+    "Offset": 0.05,
+    "Color": "#3A1F6B",
+    "Decay": "#12082A",
+    "Glare": 0,
+    "Haze": 1.5
+  },
+  "bloom": {
+    "Enabled": true,
+    "Intensity": 1.0,
+    "Size": 36,
+    "Threshold": 0.75
+  },
+  "sun_rays": {
+    "Enabled": false
+  },
+  "color_grade": {
+    "Enabled": true,
+    "Brightness": 0,
+    "Contrast": 0.18,
+    "Saturation": 0.35,
+    "TintColor": "#F3E9FF"
+  },
+  "depth_of_field": {
+    "Enabled": false
+  },
+  "wind": {
+    "GlobalWind": [
+      3,
+      0,
+      1
+    ]
+  },
+  "sky_paint": {
+    "zenith": "#0B0420",
+    "horizon": "#3B1670",
+    "ground": "#1A0B33",
+    "glow": "#B26BFF",
+    "glow_size": 10,
+    "glow_strength": 0.5,
+    "horizon_height": 0.18,
+    "clouds": "streaks",
+    "cloud_cover": 0.25,
+    "cloud_color": "#4B2A7A",
+    "cloud_shade": "#1A0B33",
+    "cloud_scale": 1.0,
+    "stars": 0.6,
+    "star_color": "#E8DDFF",
+    "bands": 0,
+    "seed": 37,
+    "panorama_prompt": "A 360-degree equirectangular panorama, 2:1, of only the sky. Horizon perfectly level across the middle. No ground, buildings, trees, people or text. Left and right edges join seamlessly. Night sky for a neon club: near-black violet overhead, glowing purple and magenta near the horizon, thin dark cloud streaks, scattered stars."
+  },
+  "particles": {
+    "kind": "sparkles",
+    "rate": 14,
+    "color": "#7CF7FF",
+    "size": [
+      0.06,
+      0.12
+    ],
+    "lifetime": [
+      2,
+      4
+    ],
+    "light_emission": 0.9,
+    "light_influence": 0.1
+  },
+  "fill_lights": {
+    "enabled": true,
+    "mode": "grid",
+    "brightness": 0.6,
+    "color": "#8C5CFF",
+    "range": 40,
+    "spacing": 36,
+    "under_canopy": false
+  },
+  "notes": "Needs real neon or emissive surfaces to carry it: signs, floor strips, item pads. Bloom does the rest."
+}

@@ -1,0 +1,119 @@
+{
+  "name": "storybook_day",
+  "label": "Storybook day",
+  "genres": [
+    "adventure",
+    "rpg",
+    "story",
+    "cozy"
+  ],
+  "mood": "Warm afternoon in a picture book: soft gold light, gentle shade, painterly clouds.",
+  "budget": "balanced",
+  "lighting": {
+    "LightingStyle": "Soft",
+    "PrioritizeLightingQuality": false,
+    "Brightness": 2.4,
+    "ExposureCompensation": 0.1,
+    "EnvironmentDiffuseScale": 0.8,
+    "EnvironmentSpecularScale": 0.4,
+    "Ambient": "#2E2A26",
+    "OutdoorAmbient": "#7E7466",
+    "ColorShift_Top": "#FFE7C2",
+    "ColorShift_Bottom": "#3E4A6A",
+    "GlobalShadows": true,
+    "ClockTime": 15.5,
+    "GeographicLatitude": 35
+  },
+  "sun": {
+    "body": "sun",
+    "elevation": 32,
+    "angle_to_main_axis": 40
+  },
+  "sky": {
+    "CelestialBodiesShown": true,
+    "SunAngularSize": 16,
+    "MoonAngularSize": 10,
+    "StarCount": 0
+  },
+  "clouds": {
+    "Enabled": true,
+    "Cover": 0.45,
+    "Density": 0.6,
+    "Color": "#FFF4E6"
+  },
+  "atmosphere": {
+    "Density": 0.25,
+    "Offset": 0.2,
+    "Color": "#F3DCC0",
+    "Decay": "#A9B7D6",
+    "Glare": 0.4,
+    "Haze": 1.0
+  },
+  "bloom": {
+    "Enabled": true,
+    "Intensity": 0.35,
+    "Size": 24,
+    "Threshold": 0.95
+  },
+  "sun_rays": {
+    "Enabled": true,
+    "Intensity": 0.06,
+    "Spread": 0.6
+  },
+  "color_grade": {
+    "Enabled": true,
+    "Brightness": 0.02,
+    "Contrast": 0.05,
+    "Saturation": 0.1,
+    "TintColor": "#FFF6EA"
+  },
+  "depth_of_field": {
+    "Enabled": false
+  },
+  "wind": {
+    "GlobalWind": [
+      6,
+      0,
+      2
+    ]
+  },
+  "terrain": {
+    "Decoration": true,
+    "GrassLength": 0.6
+  },
+  "sky_paint": {
+    "zenith": "#5E9BE0",
+    "horizon": "#F6E2C4",
+    "ground": "#EADBC6",
+    "glow": "#FFE9B8",
+    "glow_size": 20,
+    "glow_strength": 0.9,
+    "horizon_height": 0.18,
+    "clouds": "puffy",
+    "cloud_cover": 0.45,
+    "cloud_color": "#FFF9F0",
+    "cloud_shade": "#D9C2A6",
+    "cloud_scale": 1.0,
+    "stars": 0.0,
+    "star_color": "#FFFFFF",
+    "bands": 0,
+    "seed": 41,
+    "panorama_prompt": "A 360-degree equirectangular panorama, 2:1, of only the sky. Horizon perfectly level across the middle. No ground, buildings, trees, people or text. Left and right edges join seamlessly. Storybook afternoon: warm blue sky fading to soft cream at the horizon, painterly puffy clouds touched with gold."
+  },
+  "particles": {
+    "kind": "dust",
+    "rate": 8,
+    "color": "#FFE9C4",
+    "size": [
+      0.04,
+      0.08
+    ],
+    "lifetime": [
+      6,
+      10
+    ],
+    "light_emission": 0.2,
+    "light_influence": 1
+  },
+  "notes": "Uses Roblox's 3D clouds as well as painted ones; turn clouds off if they clash."
+}

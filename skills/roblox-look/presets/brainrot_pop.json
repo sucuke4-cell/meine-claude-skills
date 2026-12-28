@@ -1,0 +1,118 @@
+{
+  "name": "brainrot_pop",
+  "label": "Brainrot pop: bright cartoon day",
+  "genres": [
+    "brainrot",
+    "simulator",
+    "tycoon",
+    "obby",
+    "hangout"
+  ],
+  "mood": "Sunny, saturated and loud. Colors pop off a deep blue sky, shade is soft lavender instead of gray, and rare items glow.",
+  "budget": "mobile_first",
+  "lighting": {
+    "LightingStyle": "Realistic",
+    "PrioritizeLightingQuality": false,
+    "Brightness": 3.0,
+    "ExposureCompensation": 0.15,
+    "EnvironmentDiffuseScale": 1,
+    "EnvironmentSpecularScale": 0.5,
+    "Ambient": "#3A3550",
+    "OutdoorAmbient": "#7C799E",
+    "ColorShift_Top": "#FFF2D6",
+    "ColorShift_Bottom": "#3B4A8C",
+    "ShadowSoftness": 0.22,
+    "GlobalShadows": true,
+    "ClockTime": 14.2,
+    "GeographicLatitude": 25
+  },
+  "sun": {
+    "body": "sun",
+    "elevation": 50,
+    "angle_to_main_axis": 35
+  },
+  "sky": {
+    "CelestialBodiesShown": true,
+    "SunAngularSize": 14,
+    "MoonAngularSize": 10,
+    "StarCount": 0
+  },
+  "clouds": {
+    "Enabled": false
+  },
+  "atmosphere": {
+    "Density": 0.2,
+    "Offset": 0.1,
+    "Color": "#BFD8FF",
+    "Decay": "#9CB6FF",
+    "Glare": 0.2,
+    "Haze": 0.6
+  },
+  "bloom": {
+    "Enabled": true,
+    "Intensity": 0.6,
+    "Size": 28,
+    "Threshold": 0.9
+  },
+  "sun_rays": {
+    "Enabled": true,
+    "Intensity": 0.05,
+    "Spread": 0.5
+  },
+  "color_grade": {
+    "Enabled": true,
+    "Brightness": 0.03,
+    "Contrast": 0.12,
+    "Saturation": 0.28,
+    "TintColor": "#FFF8F0"
+  },
+  "depth_of_field": {
+    "Enabled": false
+  },
+  "wind": {
+    "GlobalWind": [
+      8,
+      0,
+      2
+    ]
+  },
+  "terrain": {
+    "Decoration": true,
+    "GrassLength": 0.5
+  },
+  "sky_paint": {
+    "zenith": "#2F8BFF",
+    "horizon": "#BDE6FF",
+    "ground": "#D4ECFF",
+    "glow": "#FFF4C8",
+    "glow_size": 14,
+    "glow_strength": 0.8,
+    "horizon_height": 0.18,
+    "clouds": "toon",
+    "cloud_cover": 0.35,
+    "cloud_color": "#FFFFFF",
+    "cloud_shade": "#B9C9F2",
+    "cloud_scale": 1.2,
+    "stars": 0.0,
+    "star_color": "#FFFFFF",
+    "bands": 0,
+    "seed": 11,
+    "panorama_prompt": "A 360-degree equirectangular panorama, 2:1, of only the sky. Horizon perfectly level across the middle. No ground, buildings, trees, people or text. Left and right edges join seamlessly. Bright cartoon midday: deep saturated blue at the top fading to pale sky blue at the horizon, big chunky white cartoon clouds with flat lavender shading, a small warm sun."
+  },
+  "particles": {
+    "kind": "sparkles",
+    "rate": 10,
+    "color": "#FFF6C8",
+    "size": [
+      0.08,
+      0.16
+    ],
+    "lifetime": [
+      2,
+      4
+    ],
+    "light_emission": 0.6,
+    "light_influence": 0.3
+  },
+  "notes": "Made for brainrot and simulator games played mostly on phones. Pair with neon or emissive materials on rare items so bloom picks them out."
+}

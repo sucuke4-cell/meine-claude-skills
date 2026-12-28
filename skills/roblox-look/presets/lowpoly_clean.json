@@ -1,0 +1,111 @@
+{
+  "name": "lowpoly_clean",
+  "label": "Low-poly clean",
+  "genres": [
+    "low poly",
+    "minimal",
+    "puzzle",
+    "casual",
+    "obby"
+  ],
+  "mood": "Calm, clean and flat: soft pastel gradient sky, no clutter, gentle contrast.",
+  "budget": "mobile_first",
+  "lighting": {
+    "LightingStyle": "Soft",
+    "PrioritizeLightingQuality": false,
+    "Brightness": 2.2,
+    "ExposureCompensation": 0.15,
+    "EnvironmentDiffuseScale": 0.7,
+    "EnvironmentSpecularScale": 0.2,
+    "Ambient": "#3A3F4A",
+    "OutdoorAmbient": "#7E8698",
+    "ColorShift_Top": "#FFF5E8",
+    "ColorShift_Bottom": "#4A5A7A",
+    "GlobalShadows": true,
+    "ClockTime": 14.5,
+    "GeographicLatitude": 30
+  },
+  "sun": {
+    "body": "sun",
+    "elevation": 45,
+    "angle_to_main_axis": 40
+  },
+  "sky": {
+    "CelestialBodiesShown": true,
+    "SunAngularSize": 0,
+    "MoonAngularSize": 0,
+    "StarCount": 0
+  },
+  "clouds": {
+    "Enabled": false
+  },
+  "atmosphere": {
+    "Density": 0.25,
+    "Offset": 0.3,
+    "Color": "#DDE7F2",
+    "Decay": "#B9C7DD",
+    "Glare": 0,
+    "Haze": 0.8
+  },
+  "bloom": {
+    "Enabled": true,
+    "Intensity": 0.2,
+    "Size": 20,
+    "Threshold": 1.0
+  },
+  "sun_rays": {
+    "Enabled": false
+  },
+  "color_grade": {
+    "Enabled": true,
+    "Brightness": 0.02,
+    "Contrast": 0.0,
+    "Saturation": 0.05,
+    "TintColor": "#FFFFFF"
+  },
+  "depth_of_field": {
+    "Enabled": false
+  },
+  "wind": {
+    "GlobalWind": [
+      3,
+      0,
+      1
+    ]
+  },
+  "sky_paint": {
+    "zenith": "#7FB2E5",
+    "horizon": "#EAF2F8",
+    "ground": "#EEF3F7",
+    "glow": "#FFF7EA",
+    "glow_size": 25,
+    "glow_strength": 0.5,
+    "horizon_height": 0.18,
+    "clouds": "none",
+    "cloud_cover": 0,
+    "cloud_color": "#FFFFFF",
+    "cloud_shade": "#FFFFFF",
+    "cloud_scale": 1.0,
+    "stars": 0.0,
+    "star_color": "#FFFFFF",
+    "bands": 0,
+    "seed": 61,
+    "panorama_prompt": "A 360-degree equirectangular panorama, 2:1, of only the sky. Horizon perfectly level across the middle. No ground, buildings, trees, people or text. Left and right edges join seamlessly. Minimal flat gradient sky: soft blue at the top to near-white at the horizon, no clouds, no sun disc."
+  },
+  "particles": {
+    "kind": "none",
+    "rate": 0,
+    "color": "#FFFFFF",
+    "size": [
+      0,
+      0
+    ],
+    "lifetime": [
+      0,
+      0
+    ],
+    "light_emission": 0,
+    "light_influence": 0
+  },
+  "notes": "No sun disc and no clouds on purpose; let the shapes and colors of the world carry it."
+}

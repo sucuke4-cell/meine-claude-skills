@@ -1,0 +1,125 @@
+{
+  "name": "cyberpunk_rain",
+  "label": "Cyberpunk rain",
+  "genres": [
+    "cyberpunk",
+    "sci-fi",
+    "city",
+    "roleplay",
+    "shooter"
+  ],
+  "mood": "Rainy neon night: magenta and cyan light on wet streets, heavy haze.",
+  "budget": "pc_high",
+  "lighting": {
+    "LightingStyle": "Realistic",
+    "PrioritizeLightingQuality": true,
+    "Brightness": 1.2,
+    "ExposureCompensation": 0.4,
+    "EnvironmentDiffuseScale": 1,
+    "EnvironmentSpecularScale": 1,
+    "Ambient": "#0A0614",
+    "OutdoorAmbient": "#241A3A",
+    "ColorShift_Top": "#7AE0FF",
+    "ColorShift_Bottom": "#3A0E4A",
+    "ShadowSoftness": 0.15,
+    "GlobalShadows": true,
+    "ClockTime": 22.5,
+    "GeographicLatitude": 35
+  },
+  "sun": {
+    "body": "moon",
+    "elevation": 30,
+    "angle_to_main_axis": 40
+  },
+  "sky": {
+    "CelestialBodiesShown": true,
+    "SunAngularSize": 0,
+    "MoonAngularSize": 0,
+    "StarCount": 0
+  },
+  "clouds": {
+    "Enabled": false
+  },
+  "atmosphere": {
+    "Density": 0.45,
+    "Offset": 0.05,
+    "Color": "#3A2A5A",
+    "Decay": "#0E0818",
+    "Glare": 0,
+    "Haze": 2.4
+  },
+  "bloom": {
+    "Enabled": true,
+    "Intensity": 1.0,
+    "Size": 38,
+    "Threshold": 0.72
+  },
+  "sun_rays": {
+    "Enabled": false
+  },
+  "color_grade": {
+    "Enabled": true,
+    "Brightness": 0,
+    "Contrast": 0.2,
+    "Saturation": 0.25,
+    "TintColor": "#F0ECFF"
+  },
+  "depth_of_field": {
+    "Enabled": true,
+    "NearIntensity": 0,
+    "FarIntensity": 0.2,
+    "FocusDistance": 50,
+    "InFocusRadius": 30
+  },
+  "wind": {
+    "GlobalWind": [
+      4,
+      0,
+      2
+    ]
+  },
+  "sky_paint": {
+    "zenith": "#08040E",
+    "horizon": "#4A1A5A",
+    "ground": "#14081E",
+    "glow": "#FF4AC8",
+    "glow_size": 30,
+    "glow_strength": 0.6,
+    "horizon_height": 0.18,
+    "clouds": "storm",
+    "cloud_cover": 0.8,
+    "cloud_color": "#2A1A3A",
+    "cloud_shade": "#0E0816",
+    "cloud_scale": 1.0,
+    "stars": 0.0,
+    "star_color": "#FFFFFF",
+    "bands": 0,
+    "seed": 211,
+    "panorama_prompt": "A 360-degree equirectangular panorama, 2:1, of only the sky. Horizon perfectly level across the middle. No ground, buildings, trees, people or text. Left and right edges join seamlessly. Cyberpunk night sky: low heavy rain clouds glowing magenta and cyan from city lights below, no stars."
+  },
+  "particles": {
+    "kind": "rain",
+    "rate": 90,
+    "color": "#C8D8FF",
+    "size": [
+      0.12,
+      0.2
+    ],
+    "lifetime": [
+      0.6,
+      1.0
+    ],
+    "light_emission": 0.3,
+    "light_influence": 0.6
+  },
+  "fill_lights": {
+    "enabled": true,
+    "mode": "grid",
+    "brightness": 0.5,
+    "color": "#B04AFF",
+    "range": 40,
+    "spacing": 34,
+    "under_canopy": false
+  },
+  "notes": "Wet glossy ground does most of the work (roblox-detail's weathered extra, prep_scan.py --wet). Signs need emissive materials."
+}

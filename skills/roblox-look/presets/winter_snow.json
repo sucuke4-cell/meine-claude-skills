@@ -1,0 +1,114 @@
+{
+  "name": "winter_snow",
+  "label": "Winter snow",
+  "genres": [
+    "winter",
+    "christmas",
+    "survival",
+    "ski",
+    "event"
+  ],
+  "mood": "Bright cold day: blue shade, white glare, drifting snow.",
+  "budget": "balanced",
+  "lighting": {
+    "LightingStyle": "Realistic",
+    "PrioritizeLightingQuality": false,
+    "Brightness": 2.6,
+    "ExposureCompensation": 0.2,
+    "EnvironmentDiffuseScale": 1,
+    "EnvironmentSpecularScale": 0.6,
+    "Ambient": "#18202E",
+    "OutdoorAmbient": "#7A8AA6",
+    "ColorShift_Top": "#FFF6EC",
+    "ColorShift_Bottom": "#4A6A9E",
+    "ShadowSoftness": 0.25,
+    "GlobalShadows": true,
+    "ClockTime": 12.5,
+    "GeographicLatitude": 60
+  },
+  "sun": {
+    "body": "sun",
+    "elevation": 20,
+    "angle_to_main_axis": 40
+  },
+  "sky": {
+    "CelestialBodiesShown": true,
+    "SunAngularSize": 12,
+    "MoonAngularSize": 10,
+    "StarCount": 0
+  },
+  "clouds": {
+    "Enabled": false
+  },
+  "atmosphere": {
+    "Density": 0.35,
+    "Offset": 0.25,
+    "Color": "#DCE8F6",
+    "Decay": "#9AB2D2",
+    "Glare": 0.3,
+    "Haze": 1.6
+  },
+  "bloom": {
+    "Enabled": true,
+    "Intensity": 0.45,
+    "Size": 26,
+    "Threshold": 0.9
+  },
+  "sun_rays": {
+    "Enabled": true,
+    "Intensity": 0.05,
+    "Spread": 0.6
+  },
+  "color_grade": {
+    "Enabled": true,
+    "Brightness": 0.02,
+    "Contrast": 0.08,
+    "Saturation": -0.05,
+    "TintColor": "#F4F9FF"
+  },
+  "depth_of_field": {
+    "Enabled": false
+  },
+  "wind": {
+    "GlobalWind": [
+      5,
+      0,
+      2
+    ]
+  },
+  "sky_paint": {
+    "zenith": "#6A9AD6",
+    "horizon": "#EAF2FA",
+    "ground": "#F2F6FA",
+    "glow": "#FFF8EE",
+    "glow_size": 22,
+    "glow_strength": 0.8,
+    "horizon_height": 0.18,
+    "clouds": "wispy",
+    "cloud_cover": 0.35,
+    "cloud_color": "#FFFFFF",
+    "cloud_shade": "#B8C8DE",
+    "cloud_scale": 1.0,
+    "stars": 0.0,
+    "star_color": "#FFFFFF",
+    "bands": 0,
+    "seed": 171,
+    "panorama_prompt": "A 360-degree equirectangular panorama, 2:1, of only the sky. Horizon perfectly level across the middle. No ground, buildings, trees, people or text. Left and right edges join seamlessly. Crisp winter sky: pale icy blue, thin high wispy clouds, low bright sun, cold and clear."
+  },
+  "particles": {
+    "kind": "snow",
+    "rate": 40,
+    "color": "#FFFFFF",
+    "size": [
+      0.1,
+      0.2
+    ],
+    "lifetime": [
+      6,
+      10
+    ],
+    "light_emission": 0.1,
+    "light_influence": 1
+  },
+  "notes": "Snow reflects a lot: if white ground clips, lower ExposureCompensation before Brightness."
+}

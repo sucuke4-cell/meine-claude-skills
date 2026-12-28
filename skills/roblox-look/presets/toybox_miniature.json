@@ -1,0 +1,122 @@
+{
+  "name": "toybox_miniature",
+  "label": "Toybox miniature",
+  "genres": [
+    "toy",
+    "simulator",
+    "tycoon",
+    "kids",
+    "brainrot"
+  ],
+  "mood": "Bright saturated colors with blur near and far, so the world looks like a tabletop model.",
+  "budget": "balanced",
+  "lighting": {
+    "LightingStyle": "Realistic",
+    "PrioritizeLightingQuality": false,
+    "Brightness": 3.0,
+    "ExposureCompensation": 0.15,
+    "EnvironmentDiffuseScale": 1,
+    "EnvironmentSpecularScale": 0.7,
+    "Ambient": "#2A2440",
+    "OutdoorAmbient": "#7A7AA8",
+    "ColorShift_Top": "#FFF2DE",
+    "ColorShift_Bottom": "#3A4A9A",
+    "ShadowSoftness": 0.05,
+    "GlobalShadows": true,
+    "ClockTime": 12.8,
+    "GeographicLatitude": 30
+  },
+  "sun": {
+    "body": "sun",
+    "elevation": 70,
+    "angle_to_main_axis": 35
+  },
+  "sky": {
+    "CelestialBodiesShown": true,
+    "SunAngularSize": 14,
+    "MoonAngularSize": 10,
+    "StarCount": 0
+  },
+  "clouds": {
+    "Enabled": false
+  },
+  "atmosphere": {
+    "Density": 0.05,
+    "Offset": 0.1,
+    "Color": "#CFE2FF",
+    "Decay": "#A8BEFF",
+    "Glare": 0.2,
+    "Haze": 0
+  },
+  "bloom": {
+    "Enabled": true,
+    "Intensity": 0.45,
+    "Size": 26,
+    "Threshold": 0.9
+  },
+  "sun_rays": {
+    "Enabled": true,
+    "Intensity": 0.04,
+    "Spread": 0.5
+  },
+  "color_grade": {
+    "Enabled": true,
+    "Brightness": 0.03,
+    "Contrast": 0.15,
+    "Saturation": 0.45,
+    "TintColor": "#FFFAF2"
+  },
+  "depth_of_field": {
+    "Enabled": true,
+    "NearIntensity": 0.5,
+    "FarIntensity": 0.6,
+    "FocusDistance": 30,
+    "InFocusRadius": 10
+  },
+  "wind": {
+    "GlobalWind": [
+      4,
+      0,
+      2
+    ]
+  },
+  "terrain": {
+    "Decoration": true,
+    "GrassLength": 0.4
+  },
+  "sky_paint": {
+    "zenith": "#3A8CFF",
+    "horizon": "#D6ECFF",
+    "ground": "#E4F2FF",
+    "glow": "#FFF6D0",
+    "glow_size": 14,
+    "glow_strength": 0.8,
+    "horizon_height": 0.18,
+    "clouds": "toon",
+    "cloud_cover": 0.3,
+    "cloud_color": "#FFFFFF",
+    "cloud_shade": "#BCCCF0",
+    "cloud_scale": 1.2,
+    "stars": 0.0,
+    "star_color": "#FFFFFF",
+    "bands": 0,
+    "seed": 411,
+    "panorama_prompt": "A 360-degree equirectangular panorama, 2:1, of only the sky. Horizon perfectly level across the middle. No ground, buildings, trees, people or text. Left and right edges join seamlessly. Bright toy-like sky: saturated blue with chunky white cartoon clouds."
+  },
+  "particles": {
+    "kind": "none",
+    "rate": 0,
+    "color": "#FFFFFF",
+    "size": [
+      0,
+      0
+    ],
+    "lifetime": [
+      0,
+      0
+    ],
+    "light_emission": 0,
+    "light_influence": 0
+  },
+  "notes": "The tilt-shift blur is depth of field, so it only shows on higher graphics. Use dof_focus.client.luau so the blur follows what players look at."
+}

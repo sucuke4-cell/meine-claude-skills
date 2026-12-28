@@ -1,0 +1,118 @@
+{
+  "name": "industrial_amber",
+  "label": "Industrial amber",
+  "genres": [
+    "industrial",
+    "sci-fi",
+    "factory",
+    "underground",
+    "retro-futurism"
+  ],
+  "mood": "Harsh sodium-amber light, cold blue-grey shade and smoky air.",
+  "budget": "balanced",
+  "lighting": {
+    "LightingStyle": "Realistic",
+    "PrioritizeLightingQuality": false,
+    "Brightness": 1.0,
+    "ExposureCompensation": 0.3,
+    "EnvironmentDiffuseScale": 0.8,
+    "EnvironmentSpecularScale": 0.8,
+    "Ambient": "#140E08",
+    "OutdoorAmbient": "#2E3438",
+    "ColorShift_Top": "#FFB060",
+    "ColorShift_Bottom": "#1E2A34",
+    "ShadowSoftness": 0.2,
+    "GlobalShadows": true,
+    "ClockTime": 22.0,
+    "GeographicLatitude": 40
+  },
+  "sun": {
+    "body": "moon",
+    "elevation": 30,
+    "angle_to_main_axis": 40
+  },
+  "sky": {
+    "CelestialBodiesShown": false
+  },
+  "clouds": {
+    "Enabled": false
+  },
+  "atmosphere": {
+    "Density": 0.5,
+    "Offset": 0.05,
+    "Color": "#6A5038",
+    "Decay": "#141210",
+    "Glare": 0,
+    "Haze": 2.4
+  },
+  "bloom": {
+    "Enabled": true,
+    "Intensity": 0.6,
+    "Size": 30,
+    "Threshold": 0.82
+  },
+  "sun_rays": {
+    "Enabled": false
+  },
+  "color_grade": {
+    "Enabled": true,
+    "Brightness": -0.02,
+    "Contrast": 0.15,
+    "Saturation": -0.1,
+    "TintColor": "#FFF0E0"
+  },
+  "depth_of_field": {
+    "Enabled": false
+  },
+  "wind": {
+    "GlobalWind": [
+      2,
+      0,
+      1
+    ]
+  },
+  "sky_paint": {
+    "zenith": "#0E0C0A",
+    "horizon": "#4A3424",
+    "ground": "#14100C",
+    "glow": "#FF9A40",
+    "glow_size": 30,
+    "glow_strength": 0.5,
+    "horizon_height": 0.18,
+    "clouds": "storm",
+    "cloud_cover": 0.7,
+    "cloud_color": "#3A2A1E",
+    "cloud_shade": "#120E0A",
+    "cloud_scale": 1.0,
+    "stars": 0.0,
+    "star_color": "#FFFFFF",
+    "bands": 0,
+    "seed": 391,
+    "panorama_prompt": "A 360-degree equirectangular panorama, 2:1, of only the sky. Horizon perfectly level across the middle. No ground, buildings, trees, people or text. Left and right edges join seamlessly. Smoggy industrial night: black-brown smoke clouds lit orange from below by factory lights."
+  },
+  "particles": {
+    "kind": "ash",
+    "rate": 12,
+    "color": "#B49070",
+    "size": [
+      0.04,
+      0.08
+    ],
+    "lifetime": [
+      6,
+      10
+    ],
+    "light_emission": 0.2,
+    "light_influence": 1
+  },
+  "fill_lights": {
+    "enabled": true,
+    "mode": "grid",
+    "brightness": 0.55,
+    "color": "#FFA050",
+    "range": 40,
+    "spacing": 30,
+    "under_canopy": true
+  },
+  "notes": "Sodium-orange lamps are part of the look; this preset sets the air and the shade around them."
+}

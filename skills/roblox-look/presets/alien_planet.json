@@ -1,0 +1,117 @@
+{
+  "name": "alien_planet",
+  "label": "Alien planet",
+  "genres": [
+    "sci-fi",
+    "space",
+    "exploration",
+    "survival"
+  ],
+  "mood": "Wrong-colored sky, tinted fog and two-tone light: clearly not Earth.",
+  "budget": "balanced",
+  "lighting": {
+    "LightingStyle": "Realistic",
+    "PrioritizeLightingQuality": false,
+    "Brightness": 2.2,
+    "ExposureCompensation": 0.2,
+    "EnvironmentDiffuseScale": 1,
+    "EnvironmentSpecularScale": 0.6,
+    "Ambient": "#0A1418",
+    "OutdoorAmbient": "#3A6A6E",
+    "ColorShift_Top": "#FFB0E0",
+    "ColorShift_Bottom": "#1A5A5A",
+    "ShadowSoftness": 0.2,
+    "GlobalShadows": true,
+    "ClockTime": 16.0,
+    "GeographicLatitude": 10
+  },
+  "sun": {
+    "body": "sun",
+    "elevation": 28,
+    "angle_to_main_axis": 40
+  },
+  "sky": {
+    "CelestialBodiesShown": true,
+    "SunAngularSize": 30,
+    "MoonAngularSize": 26,
+    "StarCount": 400
+  },
+  "clouds": {
+    "Enabled": false
+  },
+  "atmosphere": {
+    "Density": 0.45,
+    "Offset": 0.15,
+    "Color": "#4AC0B0",
+    "Decay": "#5A1A6A",
+    "Glare": 0.6,
+    "Haze": 2.2
+  },
+  "bloom": {
+    "Enabled": true,
+    "Intensity": 0.55,
+    "Size": 30,
+    "Threshold": 0.85
+  },
+  "sun_rays": {
+    "Enabled": true,
+    "Intensity": 0.08,
+    "Spread": 0.7
+  },
+  "color_grade": {
+    "Enabled": true,
+    "Brightness": 0,
+    "Contrast": 0.12,
+    "Saturation": 0.2,
+    "TintColor": "#F4FFFC"
+  },
+  "depth_of_field": {
+    "Enabled": false
+  },
+  "wind": {
+    "GlobalWind": [
+      4,
+      0,
+      2
+    ]
+  },
+  "terrain": {
+    "Decoration": true,
+    "GrassLength": 0.6
+  },
+  "sky_paint": {
+    "zenith": "#3A1A6A",
+    "horizon": "#4AD0B8",
+    "ground": "#1A3A3A",
+    "glow": "#FFB0E8",
+    "glow_size": 30,
+    "glow_strength": 1.2,
+    "horizon_height": 0.18,
+    "clouds": "wispy",
+    "cloud_cover": 0.4,
+    "cloud_color": "#E89AD8",
+    "cloud_shade": "#3A5A7A",
+    "cloud_scale": 1.0,
+    "stars": 0.15,
+    "star_color": "#FFE8FF",
+    "bands": 0,
+    "seed": 441,
+    "panorama_prompt": "A 360-degree equirectangular panorama, 2:1, of only the sky. Horizon perfectly level across the middle. No ground, buildings, trees, people or text. Left and right edges join seamlessly. Alien sky: violet overhead, glowing teal horizon, pink sun, a large planet hanging in the sky, a few stars."
+  },
+  "particles": {
+    "kind": "spores",
+    "rate": 12,
+    "color": "#8AFFE0",
+    "size": [
+      0.05,
+      0.1
+    ],
+    "lifetime": [
+      6,
+      10
+    ],
+    "light_emission": 0.6,
+    "light_influence": 0.4
+  },
+  "notes": "SunAngularSize 30 and MoonAngularSize 26 put two big bodies in the sky; swap MoonTextureId for a planet."
+}

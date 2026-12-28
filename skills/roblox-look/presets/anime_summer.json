@@ -1,0 +1,121 @@
+{
+  "name": "anime_summer",
+  "label": "Anime summer",
+  "genres": [
+    "anime",
+    "slice of life",
+    "school",
+    "battle",
+    "open world"
+  ],
+  "mood": "Hard bright summer light, deep blue sky and towering white clouds, crisp shadows.",
+  "budget": "balanced",
+  "lighting": {
+    "LightingStyle": "Realistic",
+    "PrioritizeLightingQuality": false,
+    "Brightness": 3.2,
+    "ExposureCompensation": 0.1,
+    "EnvironmentDiffuseScale": 1,
+    "EnvironmentSpecularScale": 0.25,
+    "Ambient": "#1E2840",
+    "OutdoorAmbient": "#6E7EA6",
+    "ColorShift_Top": "#FFF7E8",
+    "ColorShift_Bottom": "#2C4C8C",
+    "ShadowSoftness": 0,
+    "GlobalShadows": true,
+    "ClockTime": 13.0,
+    "GeographicLatitude": 30
+  },
+  "sun": {
+    "body": "sun",
+    "elevation": 60,
+    "angle_to_main_axis": 35
+  },
+  "sky": {
+    "CelestialBodiesShown": true,
+    "SunAngularSize": 12,
+    "MoonAngularSize": 10,
+    "StarCount": 0
+  },
+  "clouds": {
+    "Enabled": true,
+    "Cover": 0.55,
+    "Density": 0.9,
+    "Color": "#FFFFFF"
+  },
+  "atmosphere": {
+    "Density": 0.22,
+    "Offset": 0.25,
+    "Color": "#CFE6FF",
+    "Decay": "#8FB4F2",
+    "Glare": 0.3,
+    "Haze": 0.8
+  },
+  "bloom": {
+    "Enabled": true,
+    "Intensity": 0.45,
+    "Size": 24,
+    "Threshold": 0.92
+  },
+  "sun_rays": {
+    "Enabled": true,
+    "Intensity": 0.08,
+    "Spread": 0.55
+  },
+  "color_grade": {
+    "Enabled": true,
+    "Brightness": 0.02,
+    "Contrast": 0.2,
+    "Saturation": 0.2,
+    "TintColor": "#F4FBFF"
+  },
+  "depth_of_field": {
+    "Enabled": false
+  },
+  "wind": {
+    "GlobalWind": [
+      7,
+      0,
+      3
+    ]
+  },
+  "terrain": {
+    "Decoration": true,
+    "GrassLength": 0.7
+  },
+  "sky_paint": {
+    "zenith": "#1D6FE0",
+    "horizon": "#C9E8FF",
+    "ground": "#DDEFFF",
+    "glow": "#FFFBEA",
+    "glow_size": 12,
+    "glow_strength": 0.9,
+    "horizon_height": 0.18,
+    "clouds": "toon",
+    "cloud_cover": 0.4,
+    "cloud_color": "#FFFFFF",
+    "cloud_shade": "#9FB7E6",
+    "cloud_scale": 1.6,
+    "stars": 0.0,
+    "star_color": "#FFFFFF",
+    "bands": 0,
+    "seed": 53,
+    "panorama_prompt": "A 360-degree equirectangular panorama, 2:1, of only the sky. Horizon perfectly level across the middle. No ground, buildings, trees, people or text. Left and right edges join seamlessly. Anime summer sky: vivid deep blue, huge towering cumulus clouds with crisp edges and blue-gray shading, bright small sun."
+  },
+  "particles": {
+    "kind": "none",
+    "rate": 0,
+    "color": "#FFFFFF",
+    "size": [
+      0,
+      0
+    ],
+    "lifetime": [
+      0,
+      0
+    ],
+    "light_emission": 0,
+    "light_influence": 0
+  },
+  "notes": "Crisp shadow edges and cool shade are what make it read as anime. Keep outlines (Highlight) for characters only."
+}

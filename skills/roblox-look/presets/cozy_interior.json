@@ -1,0 +1,121 @@
+{
+  "name": "cozy_interior",
+  "label": "Cozy interior",
+  "genres": [
+    "roleplay",
+    "house",
+    "school",
+    "cafe",
+    "hangout"
+  ],
+  "mood": "Warm indoor light: golden lamps, soft shade, late sun through the windows.",
+  "budget": "mobile_first",
+  "lighting": {
+    "LightingStyle": "Realistic",
+    "PrioritizeLightingQuality": false,
+    "Brightness": 1.2,
+    "ExposureCompensation": 0.25,
+    "EnvironmentDiffuseScale": 0.5,
+    "EnvironmentSpecularScale": 0.4,
+    "Ambient": "#4A3A2C",
+    "OutdoorAmbient": "#6A6460",
+    "ColorShift_Top": "#FFE4C4",
+    "ColorShift_Bottom": "#3A2E28",
+    "ShadowSoftness": 0.3,
+    "GlobalShadows": true,
+    "ClockTime": 16.0,
+    "GeographicLatitude": 35
+  },
+  "sun": {
+    "body": "sun",
+    "elevation": 30,
+    "angle_to_main_axis": 40
+  },
+  "sky": {
+    "CelestialBodiesShown": true,
+    "SunAngularSize": 12,
+    "MoonAngularSize": 10,
+    "StarCount": 0
+  },
+  "clouds": {
+    "Enabled": false
+  },
+  "atmosphere": {
+    "Density": 0.2,
+    "Offset": 0.2,
+    "Color": "#E8D6C0",
+    "Decay": "#8A8898",
+    "Glare": 0.2,
+    "Haze": 0.6
+  },
+  "bloom": {
+    "Enabled": true,
+    "Intensity": 0.45,
+    "Size": 26,
+    "Threshold": 0.9
+  },
+  "sun_rays": {
+    "Enabled": false
+  },
+  "color_grade": {
+    "Enabled": true,
+    "Brightness": 0.02,
+    "Contrast": 0.04,
+    "Saturation": 0.1,
+    "TintColor": "#FFF0E2"
+  },
+  "depth_of_field": {
+    "Enabled": false
+  },
+  "wind": {
+    "GlobalWind": [
+      2,
+      0,
+      1
+    ]
+  },
+  "sky_paint": {
+    "zenith": "#7AA2D0",
+    "horizon": "#F2D6B4",
+    "ground": "#C8B8A4",
+    "glow": "#FFE2B8",
+    "glow_size": 20,
+    "glow_strength": 0.8,
+    "horizon_height": 0.18,
+    "clouds": "puffy",
+    "cloud_cover": 0.3,
+    "cloud_color": "#FFF6EC",
+    "cloud_shade": "#D4BCA4",
+    "cloud_scale": 1.0,
+    "stars": 0.0,
+    "star_color": "#FFFFFF",
+    "bands": 0,
+    "seed": 471,
+    "panorama_prompt": "A 360-degree equirectangular panorama, 2:1, of only the sky. Horizon perfectly level across the middle. No ground, buildings, trees, people or text. Left and right edges join seamlessly. Warm late-afternoon sky seen through a window: soft blue fading to golden cream, a few gentle clouds."
+  },
+  "particles": {
+    "kind": "dust",
+    "rate": 4,
+    "color": "#FFE8C8",
+    "size": [
+      0.02,
+      0.04
+    ],
+    "lifetime": [
+      8,
+      12
+    ],
+    "light_emission": 0.1,
+    "light_influence": 1
+  },
+  "fill_lights": {
+    "enabled": true,
+    "mode": "grid",
+    "brightness": 0.4,
+    "color": "#FFC890",
+    "range": 24,
+    "spacing": 20,
+    "under_canopy": true
+  },
+  "notes": "Ambient is the indoor light here. Lamps (PointLights, shadows on only for one or two hero lamps) do the rest."
+}

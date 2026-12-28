@@ -1,0 +1,117 @@
+{
+  "name": "toxic_wasteland",
+  "label": "Toxic wasteland",
+  "genres": [
+    "post-apocalyptic",
+    "survival",
+    "zombie",
+    "sci-fi"
+  ],
+  "mood": "Sickly green haze, a dim yellow sun, floating spores.",
+  "budget": "balanced",
+  "lighting": {
+    "LightingStyle": "Realistic",
+    "PrioritizeLightingQuality": false,
+    "Brightness": 2.0,
+    "ExposureCompensation": 0.1,
+    "EnvironmentDiffuseScale": 1,
+    "EnvironmentSpecularScale": 0.5,
+    "Ambient": "#0C1006",
+    "OutdoorAmbient": "#4A5634",
+    "ColorShift_Top": "#E8F0A0",
+    "ColorShift_Bottom": "#2A3418",
+    "ShadowSoftness": 0.3,
+    "GlobalShadows": true,
+    "ClockTime": 15.0,
+    "GeographicLatitude": 35
+  },
+  "sun": {
+    "body": "sun",
+    "elevation": 25,
+    "angle_to_main_axis": 40
+  },
+  "sky": {
+    "CelestialBodiesShown": true,
+    "SunAngularSize": 16,
+    "MoonAngularSize": 0,
+    "StarCount": 0
+  },
+  "clouds": {
+    "Enabled": false
+  },
+  "atmosphere": {
+    "Density": 0.5,
+    "Offset": 0.15,
+    "Color": "#8A9A4A",
+    "Decay": "#2A3218",
+    "Glare": 0.5,
+    "Haze": 2.4
+  },
+  "bloom": {
+    "Enabled": true,
+    "Intensity": 0.4,
+    "Size": 26,
+    "Threshold": 0.9
+  },
+  "sun_rays": {
+    "Enabled": true,
+    "Intensity": 0.08,
+    "Spread": 0.6
+  },
+  "color_grade": {
+    "Enabled": true,
+    "Brightness": -0.02,
+    "Contrast": 0.1,
+    "Saturation": -0.2,
+    "TintColor": "#F4FFE6"
+  },
+  "depth_of_field": {
+    "Enabled": false
+  },
+  "wind": {
+    "GlobalWind": [
+      6,
+      0,
+      3
+    ]
+  },
+  "terrain": {
+    "Decoration": true,
+    "GrassLength": 0.4
+  },
+  "sky_paint": {
+    "zenith": "#4A5A2E",
+    "horizon": "#A9B662",
+    "ground": "#5A6234",
+    "glow": "#F0F2A0",
+    "glow_size": 28,
+    "glow_strength": 1.0,
+    "horizon_height": 0.18,
+    "clouds": "storm",
+    "cloud_cover": 0.6,
+    "cloud_color": "#9AA866",
+    "cloud_shade": "#3A4422",
+    "cloud_scale": 1.0,
+    "stars": 0.0,
+    "star_color": "#FFFFFF",
+    "bands": 0,
+    "seed": 161,
+    "panorama_prompt": "A 360-degree equirectangular panorama, 2:1, of only the sky. Horizon perfectly level across the middle. No ground, buildings, trees, people or text. Left and right edges join seamlessly. Toxic sky: murky olive-green haze, a pale sickly yellow sun in the exact center, heavy smoggy clouds."
+  },
+  "particles": {
+    "kind": "spores",
+    "rate": 12,
+    "color": "#C8E07A",
+    "size": [
+      0.05,
+      0.1
+    ],
+    "lifetime": [
+      6,
+      10
+    ],
+    "light_emission": 0.4,
+    "light_influence": 0.6
+  },
+  "notes": ""
+}

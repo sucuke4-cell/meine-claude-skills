@@ -1,0 +1,124 @@
+{
+  "name": "clear_night_real",
+  "label": "Clear night (realistic)",
+  "genres": [
+    "realistic",
+    "city",
+    "roleplay",
+    "open world"
+  ],
+  "mood": "Cool moonlit night that stays readable: blue shade, a soft glow around the moon, stars.",
+  "budget": "balanced",
+  "lighting": {
+    "LightingStyle": "Realistic",
+    "PrioritizeLightingQuality": false,
+    "Brightness": 1.2,
+    "ExposureCompensation": 0.5,
+    "EnvironmentDiffuseScale": 1,
+    "EnvironmentSpecularScale": 0.8,
+    "Ambient": "#06080C",
+    "OutdoorAmbient": "#1E2634",
+    "ColorShift_Top": "#9CB0D8",
+    "ColorShift_Bottom": "#0C1220",
+    "ShadowSoftness": 0.15,
+    "GlobalShadows": true,
+    "ClockTime": 1.0,
+    "GeographicLatitude": 40
+  },
+  "sun": {
+    "body": "moon",
+    "elevation": 40,
+    "angle_to_main_axis": 40
+  },
+  "sky": {
+    "CelestialBodiesShown": true,
+    "SunAngularSize": 0,
+    "MoonAngularSize": 12,
+    "StarCount": 2000
+  },
+  "clouds": {
+    "Enabled": false
+  },
+  "atmosphere": {
+    "Density": 0.35,
+    "Offset": 0.1,
+    "Color": "#2A3448",
+    "Decay": "#0A0E16",
+    "Glare": 0.1,
+    "Haze": 1.8
+  },
+  "bloom": {
+    "Enabled": true,
+    "Intensity": 0.5,
+    "Size": 28,
+    "Threshold": 0.85
+  },
+  "sun_rays": {
+    "Enabled": false
+  },
+  "color_grade": {
+    "Enabled": true,
+    "Brightness": 0,
+    "Contrast": 0.1,
+    "Saturation": -0.2,
+    "TintColor": "#EEF2FF"
+  },
+  "depth_of_field": {
+    "Enabled": false
+  },
+  "wind": {
+    "GlobalWind": [
+      4,
+      0,
+      2
+    ]
+  },
+  "terrain": {
+    "Decoration": true,
+    "GrassLength": 0.6
+  },
+  "sky_paint": {
+    "zenith": "#04070E",
+    "horizon": "#1C2A44",
+    "ground": "#0A0E16",
+    "glow": "#C8D4F0",
+    "glow_size": 8,
+    "glow_strength": 0.5,
+    "horizon_height": 0.18,
+    "clouds": "wispy",
+    "cloud_cover": 0.2,
+    "cloud_color": "#2A3650",
+    "cloud_shade": "#0A0E18",
+    "cloud_scale": 1.0,
+    "stars": 0.5,
+    "star_color": "#E6ECFF",
+    "bands": 0,
+    "seed": 451,
+    "panorama_prompt": "A 360-degree equirectangular panorama, 2:1, of only the sky. Horizon perfectly level across the middle. No ground, buildings, trees, people or text. Left and right edges join seamlessly. Clear night: deep blue-black sky, a bright moon in the exact center, faint city glow along the horizon, stars."
+  },
+  "particles": {
+    "kind": "none",
+    "rate": 0,
+    "color": "#FFFFFF",
+    "size": [
+      0,
+      0
+    ],
+    "lifetime": [
+      0,
+      0
+    ],
+    "light_emission": 0,
+    "light_influence": 0
+  },
+  "fill_lights": {
+    "enabled": true,
+    "mode": "grid",
+    "brightness": 0.35,
+    "color": "#6A84C0",
+    "range": 45,
+    "spacing": 40,
+    "under_canopy": false
+  },
+  "notes": "The night half of a realistic day/night cycle."
+}

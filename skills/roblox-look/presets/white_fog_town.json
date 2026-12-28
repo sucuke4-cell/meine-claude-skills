@@ -1,0 +1,108 @@
+{
+  "name": "white_fog_town",
+  "label": "White fog town",
+  "genres": [
+    "horror",
+    "mystery",
+    "survival horror",
+    "psychological"
+  ],
+  "mood": "Thick pale fog and faded colors; you can only see a few meters.",
+  "budget": "balanced",
+  "lighting": {
+    "LightingStyle": "Realistic",
+    "PrioritizeLightingQuality": false,
+    "Brightness": 1.6,
+    "ExposureCompensation": 0.2,
+    "EnvironmentDiffuseScale": 1,
+    "EnvironmentSpecularScale": 0.3,
+    "Ambient": "#2A2A2A",
+    "OutdoorAmbient": "#8A8A88",
+    "ColorShift_Top": "#E8E6E0",
+    "ColorShift_Bottom": "#4A4A4A",
+    "ShadowSoftness": 0.7,
+    "GlobalShadows": true,
+    "ClockTime": 13.0,
+    "GeographicLatitude": 45
+  },
+  "sun": {
+    "body": "sun",
+    "elevation": 40,
+    "angle_to_main_axis": 40
+  },
+  "sky": {
+    "CelestialBodiesShown": false
+  },
+  "clouds": {
+    "Enabled": false
+  },
+  "atmosphere": {
+    "Density": 0.78,
+    "Offset": 0,
+    "Color": "#D8D6D0",
+    "Decay": "#9A9894",
+    "Glare": 0,
+    "Haze": 4.0
+  },
+  "bloom": {
+    "Enabled": true,
+    "Intensity": 0.3,
+    "Size": 24,
+    "Threshold": 0.95
+  },
+  "sun_rays": {
+    "Enabled": false
+  },
+  "color_grade": {
+    "Enabled": true,
+    "Brightness": 0.03,
+    "Contrast": -0.1,
+    "Saturation": -0.6,
+    "TintColor": "#F4F2EE"
+  },
+  "depth_of_field": {
+    "Enabled": false
+  },
+  "wind": {
+    "GlobalWind": [
+      2,
+      0,
+      1
+    ]
+  },
+  "sky_paint": {
+    "zenith": "#CFCDC8",
+    "horizon": "#E2E0DA",
+    "ground": "#C8C6C0",
+    "glow": "#F0EEE8",
+    "glow_size": 60,
+    "glow_strength": 0.3,
+    "horizon_height": 0.18,
+    "clouds": "none",
+    "cloud_cover": 0,
+    "cloud_color": "#FFFFFF",
+    "cloud_shade": "#FFFFFF",
+    "cloud_scale": 1.0,
+    "stars": 0.0,
+    "star_color": "#FFFFFF",
+    "bands": 0,
+    "seed": 381,
+    "panorama_prompt": "A 360-degree equirectangular panorama, 2:1, of only the sky. Horizon perfectly level across the middle. No ground, buildings, trees, people or text. Left and right edges join seamlessly. Blank white-grey fog sky, no features at all."
+  },
+  "particles": {
+    "kind": "ash",
+    "rate": 14,
+    "color": "#DCDAD4",
+    "size": [
+      0.04,
+      0.08
+    ],
+    "lifetime": [
+      7,
+      12
+    ],
+    "light_emission": 0,
+    "light_influence": 1
+  },
+  "notes": "The daytime counterpart to horror_fog: dread from what you can't see."
+}

@@ -1,0 +1,108 @@
+{
+  "name": "pitch_black",
+  "label": "Pitch black",
+  "genres": [
+    "horror",
+    "survival horror",
+    "stealth",
+    "flashlight"
+  ],
+  "mood": "Almost no light at all: only flashlights, lamps and glowing things show the way.",
+  "budget": "balanced",
+  "lighting": {
+    "LightingStyle": "Realistic",
+    "PrioritizeLightingQuality": false,
+    "Brightness": 0.3,
+    "ExposureCompensation": 0,
+    "EnvironmentDiffuseScale": 0.2,
+    "EnvironmentSpecularScale": 0.3,
+    "Ambient": "#020203",
+    "OutdoorAmbient": "#08090C",
+    "ColorShift_Top": "#3A4050",
+    "ColorShift_Bottom": "#000000",
+    "ShadowSoftness": 0.3,
+    "GlobalShadows": true,
+    "ClockTime": 0.0,
+    "GeographicLatitude": 50
+  },
+  "sun": {
+    "body": "moon",
+    "elevation": 20,
+    "angle_to_main_axis": 40
+  },
+  "sky": {
+    "CelestialBodiesShown": false
+  },
+  "clouds": {
+    "Enabled": false
+  },
+  "atmosphere": {
+    "Density": 0.55,
+    "Offset": 0,
+    "Color": "#050608",
+    "Decay": "#000000",
+    "Glare": 0,
+    "Haze": 2.0
+  },
+  "bloom": {
+    "Enabled": true,
+    "Intensity": 0.6,
+    "Size": 28,
+    "Threshold": 0.8
+  },
+  "sun_rays": {
+    "Enabled": false
+  },
+  "color_grade": {
+    "Enabled": true,
+    "Brightness": -0.02,
+    "Contrast": 0.15,
+    "Saturation": -0.4,
+    "TintColor": "#F2F4FF"
+  },
+  "depth_of_field": {
+    "Enabled": false
+  },
+  "wind": {
+    "GlobalWind": [
+      1,
+      0,
+      0
+    ]
+  },
+  "sky_paint": {
+    "zenith": "#020203",
+    "horizon": "#07080B",
+    "ground": "#020203",
+    "glow": "#101418",
+    "glow_size": 10,
+    "glow_strength": 0.1,
+    "horizon_height": 0.18,
+    "clouds": "none",
+    "cloud_cover": 0,
+    "cloud_color": "#FFFFFF",
+    "cloud_shade": "#FFFFFF",
+    "cloud_scale": 1.0,
+    "stars": 0.0,
+    "star_color": "#FFFFFF",
+    "bands": 0,
+    "seed": 371,
+    "panorama_prompt": "A 360-degree equirectangular panorama, 2:1, of only the sky. Horizon perfectly level across the middle. No ground, buildings, trees, people or text. Left and right edges join seamlessly. Pure black night sky with no stars or moon."
+  },
+  "particles": {
+    "kind": "dust",
+    "rate": 8,
+    "color": "#8A8A90",
+    "size": [
+      0.03,
+      0.06
+    ],
+    "lifetime": [
+      6,
+      10
+    ],
+    "light_emission": 0,
+    "light_influence": 1
+  },
+  "notes": "Dark on purpose, so the audit will warn about a near-black night. Give players a light (a SpotLight with shadows on the character) and keep key paths readable with small glowing guides."
+}
