@@ -29,7 +29,7 @@ local function make(row: any, speed: number): Sound
 	return s
 end
 -- Returns something hush() can stop.
-function Ear.play(parent: Instance, name: string, at: Vector3, loud: number, speed: number?): any
+function Ear.play(parent: Instance, name: string, at: Vector3, loud: number, speed: number?, from: number?): any -- from = seconds into the sound
 	local n = TAKES[name]
 	if n then
 		local i = math.random(1, n - 1)
@@ -65,6 +65,12 @@ function Ear.play(parent: Instance, name: string, at: Vector3, loud: number, spe
 		table.remove(live, worst)
 	end
 	local seat, s = Instance.new("Attachment"), make(row, k)
+	if from and from > 0 then
+		if from > row[2] - 0.2 then
+			return nil
+		end
+		s.PlaybackRegion = NumberRange.new(row[1] + from, row[1] + row[2])
+	end
 	seat.CFrame = CFrame.new(at)
 	s.Volume, s.RollOffMinDistance = math.min(3, row[3] * loud * Ear.volume), 26
 	seat.Parent = stand(parent)

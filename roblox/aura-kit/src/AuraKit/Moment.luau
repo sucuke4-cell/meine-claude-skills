@@ -5,6 +5,7 @@ local Easel, Pen, Num, Ground, Aura = Parts.Easel, Parts.Pen, Parts.Num, Parts.G
 local V3, CF, C, NR = Vector3.new, CFrame.new, Color3.fromRGB, NumberRange.new
 local ns, cs = Pen.ns, Pen.cs
 local WHITE = Color3.new(1, 1, 1)
+local Workspace = game:GetService("Workspace")
 local Moment = {}
 Moment.flashes = true -- false: no white core in the burst (for people who cannot stand flashes)
 local list: { any } = {}
@@ -29,6 +30,8 @@ function Moment.step(now: number): number
 		m.easel:open(t)
 		if t >= 0 and t <= m.long then
 			m.pen.t = t
+			local cam = Workspace.CurrentCamera
+			m.pen.view = if cam then cam.CFrame.LookVector * -1 else V3(0, 0, 1)
 			local ok, err = pcall(m.draw, m.pen, t)
 			if not ok then
 				warn("[AuraKit] " .. tostring(err))
@@ -62,6 +65,34 @@ function Moment.burst(home: Instance, zero: number, mid: Vector3, foot: Vector3,
 	local near = spot.hit and foot.Y - spot.p.Y < 4 * u
 	local stone = { bit = { "rock1", "rock2", "rock3" }, color = spot.color, light = spot.color:Lerp(WHITE, 0.28), dark = spot.color:Lerp(Color3.new(), 0.5), mat = spot.mat, tr = 0, dust = spot.color:Lerp(Look.color.dust, 0.6), glow = 0 }
 	Moment.start(home, zero, if near and level >= 2 then 3.4 else 1.4, function(p, t)
+		-- a pillar of fire up into the sky, and the sky strikes back
+		local tower = 0.35 * level
+		if level >= 2 and t < tower then
+			local wide = l.tall * 0.5 * u
+			p:stream("tower", 34, CF(foot + V3(0, 2 * u, 0) - view * 1.2 * u), V3(2.2, 1, 1) * u, function()
+				return { Texture = Look.flame(l), FlipbookMode = Enum.ParticleFlipbookMode.Loop, FlipbookFramerate = NR(38, 50), FlipbookStartRandom = true, Color = cs({ 0, WHITE }, { 0.4, C(200, 222, 255) }, { 1, Look.color.violet }), Size = ns({ 0, wide * 0.7, wide * 0.1 }, { 0.3, wide * 1.3, wide * 0.2 }, { 1, wide * 1.7, wide * 0.3 }), Transparency = ns({ 0, 0.6 }, { 0.12, 0.05 }, { 0.6, 0.3 }, { 1, 1 }), Lifetime = NR(0.6, 1), Speed = NR(wide * 5, wide * (6 + 2.5 * level)), SpreadAngle = Vector2.new(2.5, 2.5), Drag = 0.6, Rotation = NR(-9, 9), LightEmission = 0.8, Brightness = 1.7, ZOffset = -2 }
+			end)
+			local fade = Num.soft(Num.part(t, tower * 0.4, tower))
+			local top = foot + V3(0, 16 * level * u + 90 * u * Num.out(Num.part(t, 0, 0.25)), 0)
+			p.e:band("glow_soft", { foot, foot:Lerp(top, 0.4), top }, 11 * u * (1 - 0.6 * fade), Look.color.blue, 0.45 + 0.55 * fade, { glow = 1, bright = 1.5, z = -2.5 })
+		end
+		if level >= 2 and near then
+			local many = if Easel.detail > 0.6 then 4 * level - 5 else level
+			for i = 1, many do
+				local at = 0.08 + 0.115 * i + 0.05 * Num.hash(i, p.seed)
+				if t >= at and t < at + 0.24 then
+					local d = Num.dir(Num.ring(i * 3 % many + 1, many, p.seed + 4, 0.7))
+					local far = l.wave * (0.3 + 0.45 * Num.hash(i, p.seed + 9)) * u
+					local hit = spot.p + d * far
+					if d:Dot(view) < 0.45 or far > 1e3 then -- not in front of him
+						local q = Pen.new(p.e, p.key .. "sky" .. i % 3, i * 41 + p.seed)
+						q.t = t
+						q:bolt(at, 0.24, hit + V3(d.X * 9, 62, d.Z * 9) * u, hit, (0.3 + 0.12 * level) * u, if i % 3 == 0 then Look.color.violet else Look.color.blue, { wild = 0.06, step = 5, forks = 3 })
+						p.e:flat("glow_soft", Ground.frame(spot, Vector3.zAxis, 0.1) + (hit - spot.p), (7 + 20 * (t - at)) * u, Look.color.hot, 0.2 + 0.8 * Num.part(t, at, at + 0.24), { glow = 1, bright = 1.8, z = 0.2 })
+					end
+				end
+			end
+		end
 		if t < 0.6 then
 			Aura.ball(p, 0, mid, size, view, { core = false })
 			if Moment.flashes then
@@ -122,6 +153,25 @@ function Moment.off(home: Instance, zero: number, mid: Vector3, view: Vector3, u
 		p:burst("sparks", 0.26, 26, CF(mid), V3(1.4, 3, 1.4) * u, function()
 			return { Texture = "spark_streak", Color = cs({ 0, WHITE }, { 0.4, Look.color.hot }, { 1, Look.color.violet }), Size = ns({ 0, 0.32 * u, 0.12 }, { 1, 0 }), Transparency = ns({ 0, 0 }, { 0.8, 0.2 }, { 1, 1 }), Lifetime = NR(0.5, 1.1), Speed = NR(3, 12), SpreadAngle = Vector2.new(80, 80), Acceleration = V3(0, -26, 0), Drag = 1, Orientation = Enum.ParticleOrientation.VelocityParallel, Squash = ns({ 0, 1 }, { 1, 0.4 }), LightEmission = 1, Brightness = 2.4 }
 		end)
+	end)
+end
+-- He closes his fist: the light in it is crushed
+function Moment.fist(home: Instance, zero: number, hand: BasePart, u: number)
+	Moment.start(home, zero, 0.5, function(p, t)
+		if not hand.Parent then
+			return
+		end
+		local at = hand.Position
+		p.e:flat("glint_star4", CFrame.lookAt(at, at + p.view) * CFrame.Angles(math.rad(90), 0, 0), (3.6 - 6 * t) * u, WHITE, 0.1 + 0.9 * Num.part(t, 0.05, 0.4), { glow = 1, bright = 2, z = 1 })
+		p.e:flat("glow_soft", CFrame.lookAt(at, at + p.view) * CFrame.Angles(math.rad(90), 0, 0), (2.4 + 6 * t) * u, Look.color.blue, 0.4 + 0.6 * Num.part(t, 0, 0.5), { glow = 1, bright = 1.4, z = 0.6 })
+		p:burst("crush", 0, 34, CF(at), V3(0.5, 0.5, 0.5) * u, function()
+			return { Texture = "spark_streak", Color = cs({ 0, WHITE }, { 0.4, Look.color.hot }, { 1, Look.color.violet }), Size = ns({ 0, 0.3 * u, 0.12 }, { 1, 0 }), Transparency = ns({ 0, 0 }, { 0.8, 0.2 }, { 1, 1 }), Lifetime = NR(0.25, 0.6), Speed = NR(8, 26), SpreadAngle = Vector2.new(180, 180), Acceleration = V3(0, -20, 0), Drag = 2.5, Orientation = Enum.ParticleOrientation.VelocityParallel, Squash = ns({ 0, 1.4 }, { 1, 0.4 }), LightEmission = 1, Brightness = 2.6 }
+		end)
+		for i = 1, 4 do
+			local q = Pen.new(p.e, "f" .. i, i * 23 + p.seed)
+			q.t = t
+			q:bolt(0.02 * i, 0.3, at, at + (Num.dir(i * 1.6 + p.seed) * 1.6 + V3(0, 1.3 * math.sin(i * 2.3), 0)) * u, 0.09 * u, if i % 2 == 0 then Look.color.blue else Look.color.hot, { wild = 0.2, step = 0.5, forks = 1, z = 0.8 })
+		end
 	end)
 end
 function Moment.count(): number

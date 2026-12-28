@@ -16,7 +16,7 @@ env.Instance = { new = function(c)
 		return setmetatable(r, { __newindex = function(t, k, v) if k == "Parent" then W.store[t.Name] = t end rawset(t, k, v) end })
 	end
 	local o = make(c)
-	if c == "TextButton" then rawset(o, "InputBegan", sig()) rawset(o, "InputEnded", sig()) end
+	if c == "TextButton" then rawset(o, "InputBegan", sig()) rawset(o, "InputEnded", sig()) rawset(o, "Activated", sig()) end
 	return o
 end }
 local queue = {}
@@ -35,11 +35,12 @@ CS.GetInstanceRemovedSignal = function(_, k) return of(removed, k) end
 W.store = { MoveKit = node("MoveKit"), AuraKit = node("AuraKit"), MoveKit_Shapes = { GetChildren = function() return {} end } }
 W.services.ReplicatedStorage = { FindFirstChild = function(_, n) return W.store[n] end, WaitForChild = function(_, n) return assert(W.store[n], n) end }
 rawset(node("AuraKit"), "Parent", W.services.ReplicatedStorage)
-local UI = { PreferredInput = M.Enum.PreferredInput.KeyboardAndMouse, InputBegan = sig(), InputEnded = sig(), changed = sig() }
+local UI = { PreferredInput = M.Enum.PreferredInput.KeyboardAndMouse, InputBegan = sig(), InputEnded = sig(), changed = sig(), JumpRequest = sig() }
 UI.GetPropertyChangedSignal = function() return UI.changed end
 W.services.UserInputService = UI
 W.services.TweenService = { Create = function() return { Play = function() end } end }
-env.TweenInfo = { new = function() return {} end } env.UDim2, env.UDim = M.UDim2, M.UDim
+env.TweenInfo = { new = function() return {} end } local function dim(a, b, c, d) return { X = { Scale = a or 0, Offset = b or 0 }, Y = { Scale = c or 0, Offset = d or 0 } } end
+env.UDim2, env.UDim = { new = dim, fromScale = function(x, y) return dim(x, 0, y, 0) end, fromOffset = function(x, y) return dim(0, x, 0, y) end }, M.UDim
 local Pl = W.services.Players
 Pl.PlayerAdded, Pl.PlayerRemoving = sig(), sig()
 W.services.RunService.IsClient = function() return true end
@@ -73,6 +74,7 @@ Pl.LocalPlayer = names[play.me or play.people[1].name]
 local function script(name) local f = assert(loadstring(SOURCES[name], name)) setfenv(f, env) f() end
 local Kit = req(node("AuraKit"))
 kit.Acting.poses.aura_run = req(node("RUN"))
+if not TESTS_ONLY and not play.scene then Kit.settings.scene = false end -- plays with a camera of their own
 if play.setup then play.setup(Kit, names) end
 script("SERVER") script("CLIENT")
 kit.Pictures.use(PICTURES) -- the film has every picture
@@ -111,7 +113,10 @@ local function step(cam, fov)
 	for _, c in table.clone(Run.PreSimulation.list) do c.fn(dt) end
 	for _, P in all do if not P.gone then P:solve() end end
 	for _, c in table.clone(Run.Heartbeat.list) do c.fn(dt) end
-	M.workspace.CurrentCamera.CFrame, M.workspace.CurrentCamera.FieldOfView = cam, fov
+	local C1 = M.workspace.CurrentCamera -- the order of Roblox: Lens takes its shaking off (199), the camera moves (200), Lens shakes (201)
+	if W.render.MoveKitLensFirst then W.render.MoveKitLensFirst() end
+	if C1.CameraType ~= M.Enum.CameraType.Scriptable then C1.CFrame, C1.FieldOfView = cam, fov end
+	if W.render.AuraScene then W.render.AuraScene() end
 	if W.render.MoveKitLensLast then W.render.MoveKitLensLast() end
 	for _, c in table.clone(Run.PreRender.list) do c.fn(dt) end
 	for _, P in all do if not P.gone then P:solve() end end
@@ -120,7 +125,7 @@ local function key(down) (if down then UI.InputBegan else UI.InputEnded).fire({ 
 local function ask(P, level) if P == Pl.LocalPlayer and level == "key" then key(true) key(false) elseif P.def.player == false then Kit.Judge.set(P.Character, level) else wish.OnServerEvent.fire(P, level) end end
 
 if TESTS_ONLY then
-	loadstring(TESTS_ONLY, "tests")()({ M = M, W = W, Kit = Kit, mk = kit, step = step, dt = dt, all = all, names = names, Pl = Pl, UI = UI, CS = CS, wish = wish, key = key, person = person, say = say, script = script, env = env, sig = sig, clock = function(x) t = x or t return t end, removed = removed })
+	loadstring(TESTS_ONLY, "tests")()({ M = M, W = W, Kit = Kit, mk = kit, step = step, dt = dt, all = all, names = names, Pl = Pl, UI = UI, CS = CS, wish = wish, key = key, person = person, say = say, script = script, env = env, sig = sig, home = names.Me and names.Me.def.path, clock = function(x) t = x or t return t end, removed = removed })
 	return
 end
 
@@ -133,10 +138,10 @@ local function val(v) if type(v) == "number" then return n(v) elseif type(v) == 
 local function mat(c) local r = c.r return table.concat({ n(c.p.X), n(c.p.Y), n(c.p.Z), n(r[1]), n(r[2]), n(r[3]), n(r[4]), n(r[5]), n(r[6]), n(r[7]), n(r[8]), n(r[9]) }, ",") end
 local ids, count, props = {}, 0, {}
 local function id(o) if not ids[o] then count += 1; ids[o] = count end return ids[o] end
-local function solid(o, out) local s, c, f = o.Size, o.Color, o.CFrame if (o.Transparency or 0) > .985 or f.p.Y < -900 then return end
+local function solid(o, out, black) local s, c, f = o.Size, if black then C(4, 4, 10) else o.Color, o.CFrame if (o.Transparency or 0) > .985 or f.p.Y < -900 then return end
 	if f.p.X ~= f.p.X then error("broken place of " .. o.Name) end
 	local k = if o.Name:sub(1, 1) == "@" then o.Name elseif o.ClassName == "WedgePart" then "WedgePart" else (rawget(o, "Shape") and o.Shape.Name or "Block")
-	table.insert(out, "[" .. id(o) .. ',"' .. k .. '",' .. mat(f) .. "," .. n(s.X) .. "," .. n(s.Y) .. "," .. n(s.Z) .. "," .. n(c.R) .. "," .. n(c.G) .. "," .. n(c.B) .. "," .. n(o.Transparency or 0) .. ',"' .. o.Material.Name .. '","' .. (rawget(o, "MaterialVariant") or "") .. '"]') end
+	table.insert(out, "[" .. id(o) .. ',"' .. k .. '",' .. mat(f) .. "," .. n(s.X) .. "," .. n(s.Y) .. "," .. n(s.Z) .. "," .. n(c.R) .. "," .. n(c.G) .. "," .. n(c.B) .. "," .. n(o.Transparency or 0) .. ',"' .. (if black then "SmoothPlastic" else o.Material.Name) .. '","' .. (rawget(o, "MaterialVariant") or "") .. '"]') end
 local KEYS = { "LightInfluence", "Texture", "Color", "Size", "Transparency", "Lifetime", "Speed", "SpreadAngle", "Drag", "Acceleration", "Rotation", "RotSpeed", "ZOffset", "LightEmission", "Brightness", "Orientation", "Squash", "EmissionDirection", "Shape", "ShapeStyle", "ShapeInOut", "FlipbookLayout", "FlipbookMode", "FlipbookFramerate", "FlipbookStartRandom", "Radial" }
 local glass = {}
 if set then
@@ -159,7 +164,9 @@ for f = 0, math.floor(play.length * FPS) do
 	local out, beams, lamps = {}, {}, {}
 	for g in glass do solid(g, out) end
 	local list = {}
-	for _, P in all do if not P.gone then for _, o in P.Character:GetDescendants() do if o:IsA("BasePart") then if not (P.hidden) then solid(o, out) end elseif o.ClassName == "ParticleEmitter" then table.insert(list, { o, P }) end end end end
+	local film = Kit.Scene.on()
+	local black = film and film.shade.Enabled
+	for _, P in all do if not P.gone then for _, o in P.Character:GetDescendants() do if o:IsA("BasePart") then if not (P.hidden) then solid(o, out, black and P == Pl.LocalPlayer) end elseif o.ClassName == "ParticleEmitter" then table.insert(list, { o, P }) end end end end
 	local base, on = #out, 0
 	local live = M.workspace:FindFirstChild("MoveKit_Live")
 	for _, o in if live then live:GetDescendants() else {} do
@@ -191,6 +198,16 @@ for f = 0, math.floor(play.length * FPS) do
 	for m, w in Kit.worn do local p = w.root.Position for name, h in w.hums do say(string.format('H ["%s%s","%s",%d,%.2f,%.2f,%.2f,%.4f,%.4f]', m.Name, name, name, f, p.X, p.Y, p.Z, h.loud, h.speed)) end end
 	say('F {"p":[' .. table.concat(out, ",") .. '],"b":[' .. table.concat(beams, ",") .. '],"l":[' .. table.concat(lamps, ",") .. '],"cam":[0,0,0,1,0,0,0,1,0,0,0,1,70],"post":null}')
 	local c = M.workspace.CurrentCamera
-	say('V {"t":' .. n(t) .. ',"shot":' .. shot .. ',"v":[' .. mat(c.CFrame) .. "," .. n(c.FieldOfView) .. ',0,30],"x":{"post":null,"pace":1,"sun":1,"flash":[0,1,1,1]}}')
+	local post, flash, bar, blur, far = "null", "[0,1,1,1]", 0, 0, 30
+	if film then -- what the scene does to the picture
+		local q, g, d = film.color, film.screen, film.depth
+		post = "[" .. table.concat({ n(q.Brightness), n(q.Contrast), n(q.Saturation), n(q.TintColor.R), n(q.TintColor.G), n(q.TintColor.B) }, ",") .. "]"
+		local w = 1 - g.white.BackgroundTransparency
+		flash = if g.black.BackgroundTransparency == 0 then "[1,0,0,0]" elseif w > 0 then "[" .. n(w) .. ",0.89,0.93,1]" else flash
+		bar = g.top.Size.Y.Scale
+		if d.Enabled then blur, far = d.FarIntensity, d.FocusDistance end
+		shot = 100 * film.level + film.shot
+	end
+	say('V {"t":' .. n(t) .. ',"shot":' .. shot .. ',"v":[' .. mat(c.CFrame) .. "," .. n(c.FieldOfView) .. "," .. n(blur) .. "," .. n(far) .. '],"x":{"post":' .. post .. ',"pace":1,"sun":1,"flash":' .. flash .. ',"bar":' .. n(bar) .. "}}")
 end
 say(string.format("D most at once: parts %d, beams %d, lamps %d, emitters on %d, particles alive %d", peak.parts, peak.beams, peak.lamps, peak.emitters, peak.alive) .. " | alive every half second " .. table.concat(load, " "))

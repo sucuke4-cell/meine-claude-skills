@@ -143,7 +143,7 @@ def keys(name, o):
         spot = []
         for k in A:
             H = E(np.array([-k[0] * .35]), np.array([k[1] * .45]))[0]; hipj = V(0, 1 + k[3] / LEG, 0) + H @ V(m * HALF, 0, 0); th = Q.from_euler('XZ', [rad(k[c]), rad(k[c + 1] * m)]).as_matrix(); kn = hipj + th @ V(0, -L1, 0); an = kn + th @ turn('X', -rad(k[c + 2])) @ V(0, -L2, 0); spot.append(an - V(m * HALF, 0, 0))
-        spot = np.array(spot); air = [o.get('free') and i > 1 and i < len(K) - 2 or (spot[i][1] > .25) for i in range(len(K))]; spot[:, 1] = [p[1] if a else 0 for p, a in zip(spot, air)]
+        spot = np.array(spot); lo_, hi_ = o.get('aloft', (2, len(K) - 3)); air = [o.get('free') and lo_ <= i <= hi_ or (spot[i][1] > .25) for i in range(len(K))]; spot[:, 1] = [p[1] if a else 0 for p, a in zip(spot, air)]
         F = np.zeros((len(T), 3)); pitch = np.zeros(len(T)); yaw = np.zeros(len(T))
         ya = [rad(k[1] * .3 - 9 * m * min(1, abs(k[3]))) for k in A]
         for n, x in enumerate(T + .03):

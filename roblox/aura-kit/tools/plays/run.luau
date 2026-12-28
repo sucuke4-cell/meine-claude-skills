@@ -20,7 +20,7 @@ return { length = 24.5, people = { { name = "Hero", look = "storm", path = funct
 		local y = 0 for _, j in JUMPS do local k = t - j[1] if k > 0 then y = math.max(y, j[2] * k - 98 * k * k) end end
 		return V3(x, y, z), yaw or 0
 	end } },
-	events = { { 0.2, "Hero", 2 }, { 11, "Hero", 3 }, { 23, "Hero", 0 } },
+	events = { { -1, function(Kit, names) Kit.Judge.set(names.Hero.Character, 2, 9) end }, { 11, function(Kit, names) Kit.Judge.set(names.Hero.Character, 3, 4) end }, { 23, "Hero", 0 } },
 	camera = function(t, names, Kit)
 		local root = names.Hero.root.Position
 		local c = names.cam or { a = 0 } names.cam = c

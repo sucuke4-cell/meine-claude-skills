@@ -1,5 +1,5 @@
 -- The screen half: draws every aura and gives the own one a key (G) and a round button.
--- Tap = next level, at the highest one = off. Hold = off at once.
+-- Tap = next level, at the highest one = off. Hold = off at once. While the transformation is shown as a film, the key, the jump and SKIP end the film.
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local TweenService = game:GetService("TweenService")
@@ -61,14 +61,19 @@ local function show()
 	TweenService:Create(edge, TweenInfo.new(0.25), { Transparency = if n > 0 then 0 else 0.45, Thickness = 2 + n * 0.6 }):Play()
 end
 local down: number? = nil
+local only = false
 local function press()
+	only = Aura.Scene.on() ~= nil -- while the film runs a tap only ends it
+	Aura.Scene.stop()
 	down = os.clock()
 	TweenService:Create(button, TweenInfo.new(0.1), { BackgroundTransparency = 0 }):Play()
 end
 local function free()
 	if down then
 		down = nil
-		wish:FireServer((level() + 1) % (Aura.Judge.most + 1))
+		if not only then
+			wish:FireServer((level() + 1) % (Aura.Judge.most + 1))
+		end
 	end
 	TweenService:Create(button, TweenInfo.new(0.2), { BackgroundTransparency = 0.25 }):Play()
 end
@@ -95,6 +100,12 @@ UserInputService.InputEnded:Connect(function(input)
 		free()
 	end
 end)
+UserInputService.JumpRequest:Connect(function()
+	Aura.Scene.stop()
+end)
+Aura.Scene.changed = function(on: boolean)
+	gui.Enabled = not on
+end
 RunService.Heartbeat:Connect(function()
 	if down and os.clock() - down > HOLD then
 		down = nil

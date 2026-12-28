@@ -9,12 +9,17 @@ local VEIL = C(206, 186, 255)
 local Look = {}
 Look.color = { hot = C(214, 240, 255), blue = C(110, 170, 255), violet = C(142, 104, 255), deep = C(70, 76, 255), dust = C(176, 176, 226) }
 
--- Strength of the three levels. rise = seconds of gathering before the burst, ball = size of the burst, tall = height of the big fire (body heights / 5.2 studs), flare = seconds until
--- it flares up again, strike = seconds between two bolts into the floor (0 = none)
+-- Strength of the three levels. ball = size of the burst, tall = height of the big fire (body heights / 5.2 studs), flare = seconds until it flares up again,
+-- strike = seconds between two bolts into the floor. The transformation, in seconds from the start: rise = the burst, over = the body is his own again, fire = how strong it burns
+-- while he gathers, surge = it flares up, eye = how his eyes burn, palm = a flame in his hand, lift = stones leave the floor, storm = first bolts, pull = light is sucked in from .. to. Poses: tools/poses.py, camera: Scene.luau, sound: tools/sounds.py.
 Look.levels = {
-	{ rise = 0.75, ball = 6.5, tall = 8.4, wave = 10, bolts = 3, flare = 2.2, strike = 0, eyes = 0.65, floor = 0.4, glow = 0.55 },
-	{ rise = 1.15, ball = 9.5, tall = 10, wave = 17, bolts = 4, flare = 2, strike = 1.5, eyes = 1, floor = 0.62, glow = 0.9, stones = 7 },
-	{ rise = 1.55, ball = 13, tall = 12.5, wave = 24, bolts = 5, flare = 1.7, strike = 0.85, eyes = 1, floor = 0.5, glow = 0.8, stones = 9, add = 0.55, hover = 1.7, galaxy = true },
+	{ rise = 2.4, over = 4.4, ball = 9, tall = 10.5, wave = 14, bolts = 4, flare = 1.9, strike = 2.2, eyes = 0.75, floor = 0.5, glow = 0.7,
+		fire = { { 0, 0 }, { 1.95, 0 }, { 2.1, 0.45 }, { 2.26, 0.7 }, { 2.33, 0.05 } }, storm = 2.05, pull = { 1.5, 2.3 }, palm = { 1.2, 2.02 }, surge = { 2.1 }, eye = { { 0, 0 }, { 2, 0 }, { 2.16, 1.5 } } },
+	{ rise = 3.2, over = 5.4, ball = 13.5, tall = 13, wave = 23, bolts = 5, flare = 1.6, strike = 0.95, eyes = 1, floor = 0.7, glow = 1, stones = 10,
+		fire = { { 0, 1 }, { 0.6, 0.6 }, { 1.75, 1.5 }, { 2.3, 1.15 }, { 2.95, 1.7 }, { 3.08, 0.1 } }, lift = 0.7, storm = 1, pull = { 2.35, 3.1 }, surge = { 0.9, 1.4, 1.8 }, eye = { { 0, 1 }, { 0.4, 0.1 }, { 1.95, 0.1 }, { 2.08, 1.6 }, { 3.2, 1.2 } } },
+	{ rise = 6, over = 9.6, ball = 19, tall = 16, wave = 34, bolts = 6, flare = 1.35, strike = 0.55, eyes = 1, floor = 0.6, glow = 0.95, stones = 14, add = 0.55, hover = 1.7, galaxy = true,
+		fire = { { 0, 1 }, { 0.8, 0.45 }, { 1.8, 0.35 }, { 2.5, 0.6 }, { 4.3, 1.6 }, { 4.7, 1.7 }, { 5.6, 0.5 }, { 5.84, 0.02 } }, lift = 2.6, storm = 2.6, pull = { 4.6, 5.8 }, surge = { 2.6, 3.3, 3.9, 4.5 }, fist = 8.32,
+		eye = { { 0, 1 }, { 0.45, 0 }, { 1.2, 0 }, { 1.3, 1.8 }, { 1.9, 1.1 }, { 3.6, 0.8 }, { 4.7, 1 }, { 5.8, 2 }, { 6, 1.5 } } },
 }
 -- Where small flames sit: part, height of the flame, how far above the middle of the part. R15 and R6.
 Look.limbs = {
@@ -25,9 +30,10 @@ Look.limbs = {
 
 -- Level 3 burns with a galaxy IN the flames (no picture behind him): the same tongues, but of blue gas, pink clouds, dark dust and rising stars. Until that picture
 -- is uploaded it is the usual flame.
-local function flame(l: any): string
+function Look.flame(l: any): string
 	return if l.galaxy and Parts.Pictures.own("sim_starfire_8x8") then "sim_starfire_8x8" else "sim_flame_8x8"
 end
+local flame = Look.flame
 -- One kind of simulated flame. tall = studs. The picture carries the colour, `color` only tints it. day = 0 night .. 1 noon: light added to a bright sky is
 -- nothing, so by day the flame covers a little.
 function Look.fire(tall: number, life: number, day: number, o: any): any
@@ -43,11 +49,11 @@ end
 -- The rows that follow the whole body. at(random, now) = where the next particle is born (seen from the middle of the body, right / up / towards the camera),
 -- rate for the levels 1, 2, 3. tier = still drawn from far away. calm = fades while he runs. needs = stays off until this picture is uploaded (a stand-in would be white fog). when = "run" "stand" "floor": only then.
 Look.rows = {
-	back = { tier = 1, wild = 1.3, rate = { 9, 8.5, 8.5 }, at = function(r) return V3(2.3 * r(), -0.35 + 0.8 * r(), -0.5) end, make = function(u, l, day) return Look.fire(l.tall * u, 0.72, day, { see = 0.3, add = l.add, z = -1.7, pic = flame(l), last = l.galaxy and VEIL, bright = 1.12, tilt = 9, fps = 34 }) end },
+	back = { back = true, tier = 1, wild = 1.3, rate = { 9, 8.5, 8.5 }, at = function(r) return V3(2.3 * r(), -0.35 + 0.8 * r(), -0.5) end, make = function(u, l, day) return Look.fire(l.tall * u, 0.72, day, { see = 0.3, add = l.add, z = -1.7, pic = flame(l), last = l.galaxy and VEIL, bright = 1.12, tilt = 9, fps = 34 }) end },
 	-- the pale heart of the fire: close to the body, so that he stands in front of light and his outline is clear
-	heart = { tier = 1, rate = { 7, 7, 5 }, at = function(r) return V3(1.7 * r(), 0.3 + 1.2 * r(), -0.4) end, make = function(u, l, day) return Look.fire((2.2 + l.tall * 0.27) * u, 0.5, day, { see = 0.32, add = l.add, pic = flame(l), z = -1, bright = if l.galaxy then 0.95 else 1.2, tilt = 12, wide = 13, fps = 38, color = C(222, 236, 255), last = Look.color.blue, up = 11 }) end },
-	right = { tier = 2, wild = 2, rate = { 3.5, 6, 5 }, at = function(r) return V3(1.8 + 0.7 * r(), -1.4 + 0.7 * r(), -0.3) end, make = function(u, l, day) return Look.fire(l.tall * 0.66 * u, 0.6, day, { see = 0.45, add = l.add, z = -1.3, pic = flame(l), last = l.galaxy and VEIL, bright = if l.galaxy then 0.72 else 1, tilt = 16 }) end },
-	left = { tier = 2, wild = 2, rate = { 3.5, 6, 5 }, at = function(r) return V3(-1.8 + 0.7 * r(), -1.4 + 0.7 * r(), -0.3) end, make = function(u, l, day) return Look.fire(l.tall * 0.66 * u, 0.6, day, { see = 0.45, add = l.add, z = -1.3, pic = flame(l), last = l.galaxy and VEIL, bright = if l.galaxy then 0.72 else 1, tilt = 16 }) end },
+	heart = { back = true, tier = 1, rate = { 7, 7, 5 }, at = function(r) return V3(1.7 * r(), 0.3 + 1.2 * r(), -0.4) end, make = function(u, l, day) return Look.fire((2.2 + l.tall * 0.27) * u, 0.5, day, { see = 0.32, add = l.add, pic = flame(l), z = -1, bright = if l.galaxy then 0.95 else 1.2, tilt = 12, wide = 13, fps = 38, color = C(222, 236, 255), last = Look.color.blue, up = 11 }) end },
+	right = { back = true, tier = 2, wild = 2, rate = { 3.5, 6, 5 }, at = function(r) return V3(1.8 + 0.7 * r(), -1.4 + 0.7 * r(), -0.3) end, make = function(u, l, day) return Look.fire(l.tall * 0.66 * u, 0.6, day, { see = 0.45, add = l.add, z = -1.3, pic = flame(l), last = l.galaxy and VEIL, bright = if l.galaxy then 0.72 else 1, tilt = 16 }) end },
+	left = { back = true, tier = 2, wild = 2, rate = { 3.5, 6, 5 }, at = function(r) return V3(-1.8 + 0.7 * r(), -1.4 + 0.7 * r(), -0.3) end, make = function(u, l, day) return Look.fire(l.tall * 0.66 * u, 0.6, day, { see = 0.45, add = l.add, z = -1.3, pic = flame(l), last = l.galaxy and VEIL, bright = if l.galaxy then 0.72 else 1, tilt = 16 }) end },
 	-- dark smoke behind the light: without it nothing can shine
 	smoke = { tier = 2, rate = { 4, 10, 13 }, at = function(r) return V3(4.6 * r(), 0.2 + 3 * r(), -1.6) end, make = function(u, l, day)
 		local k = l.tall / 8 * u
@@ -93,11 +99,21 @@ end
 -- Rows that only answer something (Emit): a foot that lands, a jump.
 Look.shots = {
 	print = function(u, l, day) return Look.fire(1.7 * u, 0.62, day, { see = 0.25, bright = 1.1, wide = 4, up = 1.5, keep = 0 }) end, -- a foot leaves a flame behind
+	jet = function(u, l, day) -- the whole fire shoots up once
+		local f = Look.fire(l.tall * 1.35 * u, 0.6, day, { see = 0.2, add = l.add, bright = if l.galaxy then 1 else 1.3, pic = flame(l), last = l.galaxy and VEIL, wide = 5, tilt = 7, z = -1.9, fps = 42, up = 14 })
+		f.Speed = NR(l.tall * 0.5 * u, l.tall * 0.9 * u)
+		return f
+	end,
 	-- a long flame that licks outwards when it flares up; its top points where it flies
 	tongue = function(u, l, day)
-		local f = Look.fire(l.tall * 0.95 * u, 0.62, day, { see = if l.galaxy then 0.3 else 0.08, add = l.add, bright = if l.galaxy then 0.85 else 1.5, pic = flame(l), last = l.galaxy and VEIL, wide = 7, z = -0.4, fps = 40, up = 5, drag = 2.4 })
+		local f = Look.fire(l.tall * 1.1 * u, 0.62, day, { see = if l.galaxy then 0.3 else 0.08, add = l.add, bright = if l.galaxy then 0.85 else 1.5, pic = flame(l), last = l.galaxy and VEIL, wide = 7, z = -0.4, fps = 40, up = 5, drag = 2.4 })
 		f.Speed, f.Orientation, f.RotSpeed, f.Rotation = NR(l.tall * 0.35 * u, l.tall * 0.8 * u), Enum.ParticleOrientation.VelocityParallel, NR(0), NR(0)
 		return f
+	end,
+	palm = function(u, l, day) return Look.palm(u, day) end,
+	blaze = function(u, l, day) -- the wave on the floor when it flares up
+		local r = l.wave * 0.62 * u
+		return { Texture = "sim_ring_8x8", Color = cs({ 0, WHITE }, { 0.4, C(170, 200, 255) }, { 1, C(120, 110, 220) }), Size = ns({ 0, r * 0.2 }, { 0.3, r * 0.75 }, { 1, r }), Transparency = ns({ 0, 0.05 }, { 0.5, 0.45 }, { 1, 1 }), Lifetime = NR(0.6), Speed = NR(0.01), Rotation = NR(0, 360), Orientation = Enum.ParticleOrientation.VelocityPerpendicular, LightEmission = 0.7 - 0.4 * day, Brightness = 1.4, VelocityInheritance = 0 }
 	end,
 	kick = function(u) return { Texture = "spark_streak", Color = cs({ 0, WHITE }, { 0.4, Look.color.hot }, { 1, Look.color.violet }), Size = ns({ 0, 0.3 * u, 0.1 }, { 1, 0 }), Transparency = ns({ 0, 0 }, { 0.8, 0.2 }, { 1, 1 }), Lifetime = NR(0.2, 0.5), Speed = NR(6, 20), SpreadAngle = V2(62, 62), Drag = 3, Acceleration = V3(0, -30, 0), Orientation = Enum.ParticleOrientation.VelocityParallel, Squash = ns({ 0, 1.2 }, { 1, 0.5 }), LightEmission = 1, Brightness = 2.6, VelocityInheritance = 0.25 } end,
 	ring = function(u, l, day) return { Texture = "sim_ring_8x8", Color = cs({ 0, WHITE }, { 1, C(150, 146, 255) }), Size = ns({ 0, 0.8 * u }, { 0.4, 2 * u }, { 1, 2.6 * u }), Transparency = ns({ 0, 0.1 }, { 0.6, 0.4 }, { 1, 1 }), Lifetime = NR(0.42), Speed = NR(0.01), Rotation = NR(0, 360), Orientation = Enum.ParticleOrientation.VelocityPerpendicular, LightEmission = 0.6 - 0.4 * day, Brightness = 1.1, VelocityInheritance = 0 } end,
@@ -105,6 +121,10 @@ Look.shots = {
 -- The small flame on one limb
 function Look.limb(tall: number, day: number, add: number?): any
 	return Look.fire(tall, 0.46, day, { see = 0.4, add = add, z = -0.55, bright = 1.1, wide = 14, color = C(206, 206, 255), up = 8, drag = 1.6 })
+end
+-- The flame he holds in his hand
+function Look.palm(u: number, day: number): any
+	return Look.fire(1.9 * u, 0.42, day, { see = 0.2, bright = 1.2, z = 0.7, wide = 6, fps = 40, up = 6, tilt = 8, keep = 0 })
 end
 function Look.level(n: number): any
 	return Look.levels[math.clamp(math.floor(n + 0.5), 1, #Look.levels)]

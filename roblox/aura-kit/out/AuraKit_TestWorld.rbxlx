@@ -1,9 +1,9 @@
 <roblox version="4">
 <Item class="Workspace" referent="R6"><Properties><string name="Name">Workspace</string></Properties><Item class="SpawnLocation" referent="R5"><Properties><string name="Name">Spawn</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>0</X><Y>-0.5</Y><Z>14</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>10</X><Y>1</Y><Z>10</Z></Vector3><float name="Transparency">1</float></Properties></Item>
 </Item>
-<Item class="ReplicatedStorage" referent="R37"><Properties><string name="Name">ReplicatedStorage</string></Properties><Item class="ModuleScript" referent="R16"><Properties><string name="Name">AuraKit</string><ProtectedString name="Source">-- AuraKit: an aura one can wear in the game. Three levels, for players, monsters, statues, on R15 and R6, big and small.
+<Item class="ReplicatedStorage" referent="R38"><Properties><string name="Name">ReplicatedStorage</string></Properties><Item class="ModuleScript" referent="R17"><Properties><string name="Name">AuraKit</string><ProtectedString name="Source">-- AuraKit: an aura one can wear in the game. Three levels, for players, monsters, statues, on R15 and R6, big and small.
 --   server:  require(ReplicatedStorage.AuraKit).Judge.set(body, 2)        client: require(ReplicatedStorage.AuraKit).start({ shapes = ReplicatedStorage.MoveKit_Shapes })
---   AuraKit.settings.shake / sound / stance / day / flashes / most        see README.md
+--   AuraKit.settings.shake / sound / stance / scene / day / flashes / most        see README.md
 local CollectionService = game:GetService("CollectionService")
 local RunService = game:GetService("RunService")
 local UserInputService = game:GetService("UserInputService")
@@ -17,12 +17,14 @@ local Look = require(script.Look)
 local Moment = require(script.Moment)
 local Wear = require(script.Wear)
 local Ear = require(script.Ear)
+local Scene = require(script.Scene)
 local Tones = require(script.Tones) :: any
 local Judge, Easel = AuraKit.Judge, Parts.Easel
-AuraKit.Look, AuraKit.Wear, AuraKit.Moment, AuraKit.Parts, AuraKit.Ear, AuraKit.Tones = Look, Wear, Moment, Parts, Ear, Tones
+AuraKit.Look, AuraKit.Wear, AuraKit.Moment, AuraKit.Parts, AuraKit.Ear, AuraKit.Tones, AuraKit.Scene = Look, Wear, Moment, Parts, Ear, Tones, Scene
 AuraKit.settings = Wear.settings :: any
 AuraKit.settings.most = 4 -- so many people burn in full detail, the nearest ones; phones 2
 AuraKit.settings.flashes = true
+Scene.settings = AuraKit.settings
 local near = { 70, 140, 280 } -- studs: everything / no small things / only the big fire / nothing
 
 local home: Folder? = nil
@@ -221,7 +223,7 @@ local function make(row: any, speed: number): Sound
 	return s
 end
 -- Returns something hush() can stop.
-function Ear.play(parent: Instance, name: string, at: Vector3, loud: number, speed: number?): any
+function Ear.play(parent: Instance, name: string, at: Vector3, loud: number, speed: number?, from: number?): any -- from = seconds into the sound
 	local n = TAKES[name]
 	if n then
 		local i = math.random(1, n - 1)
@@ -257,6 +259,12 @@ function Ear.play(parent: Instance, name: string, at: Vector3, loud: number, spe
 		table.remove(live, worst)
 	end
 	local seat, s = Instance.new("Attachment"), make(row, k)
+	if from and from &gt; 0 then
+		if from &gt; row[2] - 0.2 then
+			return nil
+		end
+		s.PlaybackRegion = NumberRange.new(row[1] + from, row[1] + row[2])
+	end
 	seat.CFrame = CFrame.new(at)
 	s.Volume, s.RollOffMinDistance = math.min(3, row[3] * loud * Ear.volume), 26
 	seat.Parent = stand(parent)
@@ -347,9 +355,13 @@ return Ear
 local CollectionService = game:GetService("CollectionService")
 local Players = game:GetService("Players")
 local Workspace = game:GetService("Workspace")
+-- Judge.skip = function(player, level) return if level == 3 then 4 else 0 end      starts that many seconds into the transformation (in a fight nobody wants to wait)
 local Judge = { TAG = "Aura", most = 3, wait = 0.6 }
 function Judge.allowed(player: any, level: number): boolean
 	return true
+end
+function Judge.skip(player: any, level: number): number
+	return 0
 end
 -- "before level time": before = level that burned until then, time = server time of the change
 function Judge.read(body: Instance): (number, number, number)
@@ -364,7 +376,7 @@ function Judge.level(body: Instance): number
 	local _, now = Judge.read(body)
 	return now
 end
-function Judge.set(body: Instance, level: number): boolean
+function Judge.set(body: Instance, level: number, skip: number?): boolean
 	local hum = body:FindFirstChildOfClass("Humanoid")
 	local goal = math.clamp(math.floor(level), 0, Judge.most)
 	if goal &gt; 0 and hum and hum.Health &lt;= 0 then
@@ -374,7 +386,7 @@ function Judge.set(body: Instance, level: number): boolean
 	if now == goal then
 		return false
 	end
-	body:SetAttribute("Aura", string.format("%d %d %.3f", now, goal, Workspace:GetServerTimeNow()))
+	body:SetAttribute("Aura", string.format("%d %d %.3f", now, goal, Workspace:GetServerTimeNow() - math.max(0, skip or 0)))
 	if not CollectionService:HasTag(body, Judge.TAG) then
 		CollectionService:AddTag(body, Judge.TAG)
 	end
@@ -395,7 +407,7 @@ function Judge.wish(player: any, level: any): boolean
 	if not body or level &gt; 0 and not Judge.allowed(player, level) then
 		return false
 	end
-	if not Judge.set(body, level) then
+	if not Judge.set(body, level, if level &gt; Judge.level(body) then Judge.skip(player, level) else 0) then
 		return false
 	end
 	last[player] = now
@@ -441,12 +453,17 @@ local VEIL = C(206, 186, 255)
 local Look = {}
 Look.color = { hot = C(214, 240, 255), blue = C(110, 170, 255), violet = C(142, 104, 255), deep = C(70, 76, 255), dust = C(176, 176, 226) }
 
--- Strength of the three levels. rise = seconds of gathering before the burst, ball = size of the burst, tall = height of the big fire (body heights / 5.2 studs), flare = seconds until
--- it flares up again, strike = seconds between two bolts into the floor (0 = none)
+-- Strength of the three levels. ball = size of the burst, tall = height of the big fire (body heights / 5.2 studs), flare = seconds until it flares up again,
+-- strike = seconds between two bolts into the floor. The transformation, in seconds from the start: rise = the burst, over = the body is his own again, fire = how strong it burns
+-- while he gathers, surge = it flares up, eye = how his eyes burn, palm = a flame in his hand, lift = stones leave the floor, storm = first bolts, pull = light is sucked in from .. to. Poses: tools/poses.py, camera: Scene.luau, sound: tools/sounds.py.
 Look.levels = {
-	{ rise = 0.75, ball = 6.5, tall = 8.4, wave = 10, bolts = 3, flare = 2.2, strike = 0, eyes = 0.65, floor = 0.4, glow = 0.55 },
-	{ rise = 1.15, ball = 9.5, tall = 10, wave = 17, bolts = 4, flare = 2, strike = 1.5, eyes = 1, floor = 0.62, glow = 0.9, stones = 7 },
-	{ rise = 1.55, ball = 13, tall = 12.5, wave = 24, bolts = 5, flare = 1.7, strike = 0.85, eyes = 1, floor = 0.5, glow = 0.8, stones = 9, add = 0.55, hover = 1.7, galaxy = true },
+	{ rise = 2.4, over = 4.4, ball = 9, tall = 10.5, wave = 14, bolts = 4, flare = 1.9, strike = 2.2, eyes = 0.75, floor = 0.5, glow = 0.7,
+		fire = { { 0, 0 }, { 1.95, 0 }, { 2.1, 0.45 }, { 2.26, 0.7 }, { 2.33, 0.05 } }, storm = 2.05, pull = { 1.5, 2.3 }, palm = { 1.2, 2.02 }, surge = { 2.1 }, eye = { { 0, 0 }, { 2, 0 }, { 2.16, 1.5 } } },
+	{ rise = 3.2, over = 5.4, ball = 13.5, tall = 13, wave = 23, bolts = 5, flare = 1.6, strike = 0.95, eyes = 1, floor = 0.7, glow = 1, stones = 10,
+		fire = { { 0, 1 }, { 0.6, 0.6 }, { 1.75, 1.5 }, { 2.3, 1.15 }, { 2.95, 1.7 }, { 3.08, 0.1 } }, lift = 0.7, storm = 1, pull = { 2.35, 3.1 }, surge = { 0.9, 1.4, 1.8 }, eye = { { 0, 1 }, { 0.4, 0.1 }, { 1.95, 0.1 }, { 2.08, 1.6 }, { 3.2, 1.2 } } },
+	{ rise = 6, over = 9.6, ball = 19, tall = 16, wave = 34, bolts = 6, flare = 1.35, strike = 0.55, eyes = 1, floor = 0.6, glow = 0.95, stones = 14, add = 0.55, hover = 1.7, galaxy = true,
+		fire = { { 0, 1 }, { 0.8, 0.45 }, { 1.8, 0.35 }, { 2.5, 0.6 }, { 4.3, 1.6 }, { 4.7, 1.7 }, { 5.6, 0.5 }, { 5.84, 0.02 } }, lift = 2.6, storm = 2.6, pull = { 4.6, 5.8 }, surge = { 2.6, 3.3, 3.9, 4.5 }, fist = 8.32,
+		eye = { { 0, 1 }, { 0.45, 0 }, { 1.2, 0 }, { 1.3, 1.8 }, { 1.9, 1.1 }, { 3.6, 0.8 }, { 4.7, 1 }, { 5.8, 2 }, { 6, 1.5 } } },
 }
 -- Where small flames sit: part, height of the flame, how far above the middle of the part. R15 and R6.
 Look.limbs = {
@@ -457,9 +474,10 @@ Look.limbs = {
 
 -- Level 3 burns with a galaxy IN the flames (no picture behind him): the same tongues, but of blue gas, pink clouds, dark dust and rising stars. Until that picture
 -- is uploaded it is the usual flame.
-local function flame(l: any): string
+function Look.flame(l: any): string
 	return if l.galaxy and Parts.Pictures.own("sim_starfire_8x8") then "sim_starfire_8x8" else "sim_flame_8x8"
 end
+local flame = Look.flame
 -- One kind of simulated flame. tall = studs. The picture carries the colour, `color` only tints it. day = 0 night .. 1 noon: light added to a bright sky is
 -- nothing, so by day the flame covers a little.
 function Look.fire(tall: number, life: number, day: number, o: any): any
@@ -475,11 +493,11 @@ end
 -- The rows that follow the whole body. at(random, now) = where the next particle is born (seen from the middle of the body, right / up / towards the camera),
 -- rate for the levels 1, 2, 3. tier = still drawn from far away. calm = fades while he runs. needs = stays off until this picture is uploaded (a stand-in would be white fog). when = "run" "stand" "floor": only then.
 Look.rows = {
-	back = { tier = 1, wild = 1.3, rate = { 9, 8.5, 8.5 }, at = function(r) return V3(2.3 * r(), -0.35 + 0.8 * r(), -0.5) end, make = function(u, l, day) return Look.fire(l.tall * u, 0.72, day, { see = 0.3, add = l.add, z = -1.7, pic = flame(l), last = l.galaxy and VEIL, bright = 1.12, tilt = 9, fps = 34 }) end },
+	back = { back = true, tier = 1, wild = 1.3, rate = { 9, 8.5, 8.5 }, at = function(r) return V3(2.3 * r(), -0.35 + 0.8 * r(), -0.5) end, make = function(u, l, day) return Look.fire(l.tall * u, 0.72, day, { see = 0.3, add = l.add, z = -1.7, pic = flame(l), last = l.galaxy and VEIL, bright = 1.12, tilt = 9, fps = 34 }) end },
 	-- the pale heart of the fire: close to the body, so that he stands in front of light and his outline is clear
-	heart = { tier = 1, rate = { 7, 7, 5 }, at = function(r) return V3(1.7 * r(), 0.3 + 1.2 * r(), -0.4) end, make = function(u, l, day) return Look.fire((2.2 + l.tall * 0.27) * u, 0.5, day, { see = 0.32, add = l.add, pic = flame(l), z = -1, bright = if l.galaxy then 0.95 else 1.2, tilt = 12, wide = 13, fps = 38, color = C(222, 236, 255), last = Look.color.blue, up = 11 }) end },
-	right = { tier = 2, wild = 2, rate = { 3.5, 6, 5 }, at = function(r) return V3(1.8 + 0.7 * r(), -1.4 + 0.7 * r(), -0.3) end, make = function(u, l, day) return Look.fire(l.tall * 0.66 * u, 0.6, day, { see = 0.45, add = l.add, z = -1.3, pic = flame(l), last = l.galaxy and VEIL, bright = if l.galaxy then 0.72 else 1, tilt = 16 }) end },
-	left = { tier = 2, wild = 2, rate = { 3.5, 6, 5 }, at = function(r) return V3(-1.8 + 0.7 * r(), -1.4 + 0.7 * r(), -0.3) end, make = function(u, l, day) return Look.fire(l.tall * 0.66 * u, 0.6, day, { see = 0.45, add = l.add, z = -1.3, pic = flame(l), last = l.galaxy and VEIL, bright = if l.galaxy then 0.72 else 1, tilt = 16 }) end },
+	heart = { back = true, tier = 1, rate = { 7, 7, 5 }, at = function(r) return V3(1.7 * r(), 0.3 + 1.2 * r(), -0.4) end, make = function(u, l, day) return Look.fire((2.2 + l.tall * 0.27) * u, 0.5, day, { see = 0.32, add = l.add, pic = flame(l), z = -1, bright = if l.galaxy then 0.95 else 1.2, tilt = 12, wide = 13, fps = 38, color = C(222, 236, 255), last = Look.color.blue, up = 11 }) end },
+	right = { back = true, tier = 2, wild = 2, rate = { 3.5, 6, 5 }, at = function(r) return V3(1.8 + 0.7 * r(), -1.4 + 0.7 * r(), -0.3) end, make = function(u, l, day) return Look.fire(l.tall * 0.66 * u, 0.6, day, { see = 0.45, add = l.add, z = -1.3, pic = flame(l), last = l.galaxy and VEIL, bright = if l.galaxy then 0.72 else 1, tilt = 16 }) end },
+	left = { back = true, tier = 2, wild = 2, rate = { 3.5, 6, 5 }, at = function(r) return V3(-1.8 + 0.7 * r(), -1.4 + 0.7 * r(), -0.3) end, make = function(u, l, day) return Look.fire(l.tall * 0.66 * u, 0.6, day, { see = 0.45, add = l.add, z = -1.3, pic = flame(l), last = l.galaxy and VEIL, bright = if l.galaxy then 0.72 else 1, tilt = 16 }) end },
 	-- dark smoke behind the light: without it nothing can shine
 	smoke = { tier = 2, rate = { 4, 10, 13 }, at = function(r) return V3(4.6 * r(), 0.2 + 3 * r(), -1.6) end, make = function(u, l, day)
 		local k = l.tall / 8 * u
@@ -525,11 +543,21 @@ end
 -- Rows that only answer something (Emit): a foot that lands, a jump.
 Look.shots = {
 	print = function(u, l, day) return Look.fire(1.7 * u, 0.62, day, { see = 0.25, bright = 1.1, wide = 4, up = 1.5, keep = 0 }) end, -- a foot leaves a flame behind
+	jet = function(u, l, day) -- the whole fire shoots up once
+		local f = Look.fire(l.tall * 1.35 * u, 0.6, day, { see = 0.2, add = l.add, bright = if l.galaxy then 1 else 1.3, pic = flame(l), last = l.galaxy and VEIL, wide = 5, tilt = 7, z = -1.9, fps = 42, up = 14 })
+		f.Speed = NR(l.tall * 0.5 * u, l.tall * 0.9 * u)
+		return f
+	end,
 	-- a long flame that licks outwards when it flares up; its top points where it flies
 	tongue = function(u, l, day)
-		local f = Look.fire(l.tall * 0.95 * u, 0.62, day, { see = if l.galaxy then 0.3 else 0.08, add = l.add, bright = if l.galaxy then 0.85 else 1.5, pic = flame(l), last = l.galaxy and VEIL, wide = 7, z = -0.4, fps = 40, up = 5, drag = 2.4 })
+		local f = Look.fire(l.tall * 1.1 * u, 0.62, day, { see = if l.galaxy then 0.3 else 0.08, add = l.add, bright = if l.galaxy then 0.85 else 1.5, pic = flame(l), last = l.galaxy and VEIL, wide = 7, z = -0.4, fps = 40, up = 5, drag = 2.4 })
 		f.Speed, f.Orientation, f.RotSpeed, f.Rotation = NR(l.tall * 0.35 * u, l.tall * 0.8 * u), Enum.ParticleOrientation.VelocityParallel, NR(0), NR(0)
 		return f
+	end,
+	palm = function(u, l, day) return Look.palm(u, day) end,
+	blaze = function(u, l, day) -- the wave on the floor when it flares up
+		local r = l.wave * 0.62 * u
+		return { Texture = "sim_ring_8x8", Color = cs({ 0, WHITE }, { 0.4, C(170, 200, 255) }, { 1, C(120, 110, 220) }), Size = ns({ 0, r * 0.2 }, { 0.3, r * 0.75 }, { 1, r }), Transparency = ns({ 0, 0.05 }, { 0.5, 0.45 }, { 1, 1 }), Lifetime = NR(0.6), Speed = NR(0.01), Rotation = NR(0, 360), Orientation = Enum.ParticleOrientation.VelocityPerpendicular, LightEmission = 0.7 - 0.4 * day, Brightness = 1.4, VelocityInheritance = 0 }
 	end,
 	kick = function(u) return { Texture = "spark_streak", Color = cs({ 0, WHITE }, { 0.4, Look.color.hot }, { 1, Look.color.violet }), Size = ns({ 0, 0.3 * u, 0.1 }, { 1, 0 }), Transparency = ns({ 0, 0 }, { 0.8, 0.2 }, { 1, 1 }), Lifetime = NR(0.2, 0.5), Speed = NR(6, 20), SpreadAngle = V2(62, 62), Drag = 3, Acceleration = V3(0, -30, 0), Orientation = Enum.ParticleOrientation.VelocityParallel, Squash = ns({ 0, 1.2 }, { 1, 0.5 }), LightEmission = 1, Brightness = 2.6, VelocityInheritance = 0.25 } end,
 	ring = function(u, l, day) return { Texture = "sim_ring_8x8", Color = cs({ 0, WHITE }, { 1, C(150, 146, 255) }), Size = ns({ 0, 0.8 * u }, { 0.4, 2 * u }, { 1, 2.6 * u }), Transparency = ns({ 0, 0.1 }, { 0.6, 0.4 }, { 1, 1 }), Lifetime = NR(0.42), Speed = NR(0.01), Rotation = NR(0, 360), Orientation = Enum.ParticleOrientation.VelocityPerpendicular, LightEmission = 0.6 - 0.4 * day, Brightness = 1.1, VelocityInheritance = 0 } end,
@@ -537,6 +565,10 @@ Look.shots = {
 -- The small flame on one limb
 function Look.limb(tall: number, day: number, add: number?): any
 	return Look.fire(tall, 0.46, day, { see = 0.4, add = add, z = -0.55, bright = 1.1, wide = 14, color = C(206, 206, 255), up = 8, drag = 1.6 })
+end
+-- The flame he holds in his hand
+function Look.palm(u: number, day: number): any
+	return Look.fire(1.9 * u, 0.42, day, { see = 0.2, bright = 1.2, z = 0.7, wide = 6, fps = 40, up = 6, tilt = 8, keep = 0 })
 end
 function Look.level(n: number): any
 	return Look.levels[math.clamp(math.floor(n + 0.5), 1, #Look.levels)]
@@ -550,6 +582,7 @@ local Easel, Pen, Num, Ground, Aura = Parts.Easel, Parts.Pen, Parts.Num, Parts.G
 local V3, CF, C, NR = Vector3.new, CFrame.new, Color3.fromRGB, NumberRange.new
 local ns, cs = Pen.ns, Pen.cs
 local WHITE = Color3.new(1, 1, 1)
+local Workspace = game:GetService("Workspace")
 local Moment = {}
 Moment.flashes = true -- false: no white core in the burst (for people who cannot stand flashes)
 local list: { any } = {}
@@ -574,6 +607,8 @@ function Moment.step(now: number): number
 		m.easel:open(t)
 		if t &gt;= 0 and t &lt;= m.long then
 			m.pen.t = t
+			local cam = Workspace.CurrentCamera
+			m.pen.view = if cam then cam.CFrame.LookVector * -1 else V3(0, 0, 1)
 			local ok, err = pcall(m.draw, m.pen, t)
 			if not ok then
 				warn("[AuraKit] " .. tostring(err))
@@ -607,6 +642,34 @@ function Moment.burst(home: Instance, zero: number, mid: Vector3, foot: Vector3,
 	local near = spot.hit and foot.Y - spot.p.Y &lt; 4 * u
 	local stone = { bit = { "rock1", "rock2", "rock3" }, color = spot.color, light = spot.color:Lerp(WHITE, 0.28), dark = spot.color:Lerp(Color3.new(), 0.5), mat = spot.mat, tr = 0, dust = spot.color:Lerp(Look.color.dust, 0.6), glow = 0 }
 	Moment.start(home, zero, if near and level &gt;= 2 then 3.4 else 1.4, function(p, t)
+		-- a pillar of fire up into the sky, and the sky strikes back
+		local tower = 0.35 * level
+		if level &gt;= 2 and t &lt; tower then
+			local wide = l.tall * 0.5 * u
+			p:stream("tower", 34, CF(foot + V3(0, 2 * u, 0) - view * 1.2 * u), V3(2.2, 1, 1) * u, function()
+				return { Texture = Look.flame(l), FlipbookMode = Enum.ParticleFlipbookMode.Loop, FlipbookFramerate = NR(38, 50), FlipbookStartRandom = true, Color = cs({ 0, WHITE }, { 0.4, C(200, 222, 255) }, { 1, Look.color.violet }), Size = ns({ 0, wide * 0.7, wide * 0.1 }, { 0.3, wide * 1.3, wide * 0.2 }, { 1, wide * 1.7, wide * 0.3 }), Transparency = ns({ 0, 0.6 }, { 0.12, 0.05 }, { 0.6, 0.3 }, { 1, 1 }), Lifetime = NR(0.6, 1), Speed = NR(wide * 5, wide * (6 + 2.5 * level)), SpreadAngle = Vector2.new(2.5, 2.5), Drag = 0.6, Rotation = NR(-9, 9), LightEmission = 0.8, Brightness = 1.7, ZOffset = -2 }
+			end)
+			local fade = Num.soft(Num.part(t, tower * 0.4, tower))
+			local top = foot + V3(0, 16 * level * u + 90 * u * Num.out(Num.part(t, 0, 0.25)), 0)
+			p.e:band("glow_soft", { foot, foot:Lerp(top, 0.4), top }, 11 * u * (1 - 0.6 * fade), Look.color.blue, 0.45 + 0.55 * fade, { glow = 1, bright = 1.5, z = -2.5 })
+		end
+		if level &gt;= 2 and near then
+			local many = if Easel.detail &gt; 0.6 then 4 * level - 5 else level
+			for i = 1, many do
+				local at = 0.08 + 0.115 * i + 0.05 * Num.hash(i, p.seed)
+				if t &gt;= at and t &lt; at + 0.24 then
+					local d = Num.dir(Num.ring(i * 3 % many + 1, many, p.seed + 4, 0.7))
+					local far = l.wave * (0.3 + 0.45 * Num.hash(i, p.seed + 9)) * u
+					local hit = spot.p + d * far
+					if d:Dot(view) &lt; 0.45 or far &gt; 1e3 then -- not in front of him
+						local q = Pen.new(p.e, p.key .. "sky" .. i % 3, i * 41 + p.seed)
+						q.t = t
+						q:bolt(at, 0.24, hit + V3(d.X * 9, 62, d.Z * 9) * u, hit, (0.3 + 0.12 * level) * u, if i % 3 == 0 then Look.color.violet else Look.color.blue, { wild = 0.06, step = 5, forks = 3 })
+						p.e:flat("glow_soft", Ground.frame(spot, Vector3.zAxis, 0.1) + (hit - spot.p), (7 + 20 * (t - at)) * u, Look.color.hot, 0.2 + 0.8 * Num.part(t, at, at + 0.24), { glow = 1, bright = 1.8, z = 0.2 })
+					end
+				end
+			end
+		end
 		if t &lt; 0.6 then
 			Aura.ball(p, 0, mid, size, view, { core = false })
 			if Moment.flashes then
@@ -669,6 +732,25 @@ function Moment.off(home: Instance, zero: number, mid: Vector3, view: Vector3, u
 		end)
 	end)
 end
+-- He closes his fist: the light in it is crushed
+function Moment.fist(home: Instance, zero: number, hand: BasePart, u: number)
+	Moment.start(home, zero, 0.5, function(p, t)
+		if not hand.Parent then
+			return
+		end
+		local at = hand.Position
+		p.e:flat("glint_star4", CFrame.lookAt(at, at + p.view) * CFrame.Angles(math.rad(90), 0, 0), (3.6 - 6 * t) * u, WHITE, 0.1 + 0.9 * Num.part(t, 0.05, 0.4), { glow = 1, bright = 2, z = 1 })
+		p.e:flat("glow_soft", CFrame.lookAt(at, at + p.view) * CFrame.Angles(math.rad(90), 0, 0), (2.4 + 6 * t) * u, Look.color.blue, 0.4 + 0.6 * Num.part(t, 0, 0.5), { glow = 1, bright = 1.4, z = 0.6 })
+		p:burst("crush", 0, 34, CF(at), V3(0.5, 0.5, 0.5) * u, function()
+			return { Texture = "spark_streak", Color = cs({ 0, WHITE }, { 0.4, Look.color.hot }, { 1, Look.color.violet }), Size = ns({ 0, 0.3 * u, 0.12 }, { 1, 0 }), Transparency = ns({ 0, 0 }, { 0.8, 0.2 }, { 1, 1 }), Lifetime = NR(0.25, 0.6), Speed = NR(8, 26), SpreadAngle = Vector2.new(180, 180), Acceleration = V3(0, -20, 0), Drag = 2.5, Orientation = Enum.ParticleOrientation.VelocityParallel, Squash = ns({ 0, 1.4 }, { 1, 0.4 }), LightEmission = 1, Brightness = 2.6 }
+		end)
+		for i = 1, 4 do
+			local q = Pen.new(p.e, "f" .. i, i * 23 + p.seed)
+			q.t = t
+			q:bolt(0.02 * i, 0.3, at, at + (Num.dir(i * 1.6 + p.seed) * 1.6 + V3(0, 1.3 * math.sin(i * 2.3), 0)) * u, 0.09 * u, if i % 2 == 0 then Look.color.blue else Look.color.hot, { wild = 0.2, step = 0.5, forks = 1, z = 0.8 })
+		end
+	end)
+end
 function Moment.count(): number
 	return #list
 end
@@ -690,17 +772,327 @@ return {
 	Lens = require(Kit.Lens) :: any,
 }
 </ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="R12"><Properties><string name="Name">Poses</string><ProtectedString name="Source">-- Made by tools/poses.py, do not edit. gather: a real recording, somebody bends down and scoops. burst: the body is thrown open.
+<Item class="ModuleScript" referent="R12"><Properties><string name="Name">Poses</string><ProtectedString name="Source">-- Made by tools/poses.py, do not edit. The three transformations of the villain: poses set by hand, breath and sway from a recording of a standing person.
 -- The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217.
 local P: { [string]: any } = {
-	gather = { go = 0.2, stop = 2.4, free = false, mood = { { 0, "effort" } }, count = 73, hands = { "fist", "fist" }, data = "OGORO{NhNvOmNTOzOxQYO|O~UYPKR,UYOKMlOKOzOXPHOzP(TjT{P6P-P#HkOzObP*OuL{OBOCOFP'NCNwOhN^O~OyQgOyP#V&lt;PWRpUXO&lt;MBOFOzONPGOzP-T]T{P6P-P#HmOxObP*OuLsOEOBO:P/N%NxOfNaP&amp;OxQ{OvP%W*P|T1UUNwLGO=OzOJOxOzP=TET{P7P-O}HjOnOcP+OuLzODO@O,P6McNyOcNcP*OwR3OrP(WuQEUGV6NRK;O;OzOQOQOzPMT/ToP8P-O|HcO^OdP+OtLxOBO&gt;NyP=M;NzO]NlP/OxRGOnP*XdQRV+W'NDJ]OLOzO]OMOzPMSyTUP8P-O{HcO[OeP+OsL}O:O&lt;NjPCM$NzO[NnP4OwRVOkP+Y@QWVKWuNDJ8OSOzOnOKOzPLSaT&gt;P8P-O{HeO]OgP+OsM7O0O;NYPHL]N{OXNsP6OwRlOkP-Z$QuW$XdNDImO[OzO|OVOzPBSGT+P9P.OzHfOWOgP+OrM5O*O;NIPLLDN{OVNyP8OwRzOkP.ZAR&gt;W]Y@N?IKOZOzOtOYOzP0S,SnP:P.OzHhOXOgP+OrM)O-O;N9POL6NzOUNjP=OvS4OhP1ZwR^XVZ$N#HtOHOzO^OjOzOrRqSSP:P-OzHfOVOgP+OsM)O*O&lt;N*PQL'NzOUNWP?OrSNOhP4[RRoYFZAMXH:OEOzOPOfOzO|ReS8P:P,OzHdOXOiP.OrM+N}O=MvPRKtNzOTNKPDOpSaOeP6]'RfZ'ZwM9G@OGOzOSOIOzP@RcR|P;P,OzHkOXOjP0OqM=NmO&gt;MgPTKdN{OVN?PFOlStOeP8]HRlZs[RM)FPOMOzOTOEOzPMRdRoP&lt;P-OyHcONOjP1OpM9N[O?MVPUKbNyOUN-PIOlT$OdP:]uRX[6]'M2EqOYOzOTODOzPPReRmP=P.OwHUONOlP2OoMANMOAMIPUKZNyOVN#PMOiT-ObP;^*RM[i]HM,E%OhOzO_OGOzPURgRnP=P.OwHVOMOmP5OnM@NCOAM&lt;PUKNNzOVN'PMOhT0OaP&lt;^4RB]%]uM&gt;DbOpOzOeOUOzPTRiRoP=P.OwHVOHOnP7OmM&lt;N;OCM0PTK]NxOWMoPPOhT2O_P=^BR6].^*MID/OsOzOeOhOzPBRjRqP&lt;P.OwHUOEOoP9OmMCN3OCM%PTK[NyOWMkPQOgT3O^P=^VR*]/^4MTCsOvOzOiOrOzP7RgRsP=P.OwHTOHOoP:OlM?N*OCLvPTKYNyOVMkPROiT3O]P=^_Q}]2^BMbCjOyOzOpOsOzP9RfRtP=P.OwHROJOpP;OlM;N%ODLmPSKeNwOWM^PTOiT0O[P&lt;^hQy]-^VMnCiO{OzOsOvOzP4ReRqP&lt;P.OwHTOJOpP=OlM8MzOELePRKlNwOVMVPSOjT.O[P&lt;^uQs[|^_MwCfO}OzOuOyOzP,RaRpP&lt;P.OwHTOGOrP&gt;OkM8MtOELZPQKdNyOWMbPQOiT,O[P&lt;^zQr[p^hM{CkO~OzOyOzOzP)R[RoP&lt;P.OvHOOGOsP?OjMMMkOELTPQKwNwOXMMPQOiT,O]P&lt;_$Qr[c^uN%CxO|OzP$O}OzP#RYRjP&lt;P.OvHMOGOtP@OjMRMgOFLOPPKwNxOXMMPPOiT*O]P&lt;^zQ{[e^zN&amp;D(O{OzP)O|OzOzRXRgP&lt;P.OvHKOGOuP@OiMRMbOFLKPPK|NxOZMJPNOhT,O_P;^xR&amp;[^_$N&amp;D5OzOzP%OzOzOtRWReP&lt;P.OuHJOCOuPAOiMUM_OFLIPPL#NxOZMHPMOhT-OaP;^xR*[Z^zMyD3OwOzP)OxOzOnRWRcP;P/OuHLOFOuPBOjMSM_OFLGPOL'NwO[MCPJOhT-OcP;^xR8[P^xMrD9OuOzP*OuOzOqRXRcP;P/OvHPOHOuPBOjMTMaOFLEPOL)NwO[MBPIOhT/OeP;^yR&gt;[J^xMnD&lt;OtOzP&amp;OrOzOlRYRcP;P/OvHPOIOvPBOjMUM_OFLEPOL*NwO[M@PGOhT0OfP;^}RF[E^xM_DFO{OzO~OqOzOpR[RdP;P/OvHPOIOvPAOjMWM^OFLEPOL)NwO[MFPGOhT+OfP:^vRB[9^yMXDLP,OzOvOpOzP#R[ReP;P/OuHPOHOvPAOjMYM]OELEPOL)NwO]MPPJOjT%OdP9^lR5[)^}MPDQP)OzOxO{OzO|R]RfP;P.OuHNOGOvPAOjMZM[OELEPOL*NvO]MRPIOjT#OdP8^iR6Zy^vMTD^OzOzO{P2OzOvR_RgP;P.OuHNOEOvPAOjMZM[OELEPOL*NvO]MRPIOjT#OdP8^lR4Zv^lMcDoOmOzP(P,OzOmRaRhP;P.OuHNOEOvPAOjMZM[OELFPOL/NvO]MIPDOiT(OiP9^vRKZq^iMbD{P%OzOzOyOzO~RcRjP;P.OuHQODOvPAOjMYM^OELGPOL2NuO[MTPJOlSxOcP7^aR+Z^^lMdD~P-OzOmOiOzP$RfRkP;P/OvHOOEOvPAOjMYM^ODLHPOL2NuO[MTPJOlSxOcP7^dR)ZY^vMKE'OwOzO}P'OzOuRhRmP;P/OvHOOEOvPAOjMYM^ODLIPOL3NvO]MUPHOlSxOeP7^bR/ZP^aMmE9OzOzP&amp;P4OzP'RkRpP:P/OvHLOEOvPAOjMZM_ODLJPOL3NvO^MZPHOlSvOfP6^YR1ZE^dMoE=OyOzO|OuOzOxRnRrP:P/OvHLOFOuPAOjM[MaODLKPOL3NvO^MZPHOlSvOfP6^]R/ZB^bMiEFOzOzOzOyOzOqRqRuP:P0OvHLOFOuP@OjM[MaODLLPPL4NvO_M_PGOkSrOfP6^UR.Z7^YMgEQOzOzOzOxOzOyRtRxP:P0OvHNOHOuP@OjM_MaODLMPPL4NvO_M_PGOkSrOfP6^XR+Z2^]MiETOjOzP)OyOzOoRwR{P:P0OvHNOHOuP@OjM_MaODLNPPL2NuO_MYPBOjSxOlP6^gRCZ*^UMjEaOjOzP)OyOzOoRzR~P;P/OvHOOJOuP@OjM_MbODLOPPL2NuO_MYPBOjSxOlP6^jR@Z%^XMmEfO~OzOuObOzOzR~S&amp;P;P/OvHOOJOuP@OjM_MbOCLPPPL2NuO_McPCOkSsOkP6^]R6Yr^gMSEnO~OzOuObOzOzS%S)P;P/OvHOOKOtP?OjMXMfOCLQPPL2NuO_McPCOkSsOkP6^aR3Yo^jMVEsO}OzOvP%OzP#S)S-P;P/OvHOOKOtP?OjMXMfOCLRPPL2NuO_MlPDOlSoOjP5^QR+Yh^]MbF&amp;O}OzOvP$OzP$S-S1P;P/OvHNOIOtP?OjMNMjOCLSPPL2NuO_MlPDOlSoOjP5^TR'Yf^aMeF)OtOzOuP%OzOyS1S4P;P/OvHNOIOtP?OkMNMjOBLTPOL2NuO_MlPDOlSoOjP5^VR#Yc^QMmF0OtOzO~O~OzOzS6S9P;P.OvHNOIOsP?OkMNMjOBLVPOL7NuO_MhPBOlSpOlP5^SR.Y[^TMqF2OtOzO~OqOzP#S:S=P;P.OvHNOGOsP?OkMHMlOBLWPOL7NuO_MhPBOlSpOlP5^UR*YX^VMuF5OsOzO~OpOzOtS&gt;SAP;P.OvHNOGOsP?OkMHMlOBLXPOL9NtOaMgP?OkSqOoP5^TR4YQ^SMjF;OsOzO~OpOzOtSCSFP;P.OvHOOGOsP?OkMHMmOBLZPOL9NtOaMgP?OkSqOoP5^VR1YO^UMnF&gt;P'OzOoOoOzP$SGSJP;P.OvHOOGOsP?OkMHMmOBL[POL;NtO_MrPCOnShOkP4^?QwYF^TMdFEP'OzOoOoOzP$SLSOP;P.OvHOOJOsP?OkMIMnOBL^POL;NtO_MrPCOnShOkP4^AQsYD^VMgFGOtOzO|P-OzP#SQSTP;P.OvHOOJOsP?OkMIMnOBL_POLANsO_MpPAOnShOmP3^;QyY=^?M}FPOtOzO|P-OzP#SVSXP;P.OvHOOJOrP&gt;OkMGMqOALbPOLANsO_MpPAOnShOmP3^=QvY&lt;^AN%FROrOzO|OrOzOvS[S_P;P.OvHOOJOrP&gt;OlMGMqOALdPOLENrOaMmP@OmSiOoP3^:Q|Y6^;M{FYOrOzO|OrOzOvScSeP;P.OvHQOMOrP&gt;OlMDMsOALfPOLENrOaMmP@OmSiOoP3^;QyY5^=M~FZOrOzO~OnOzOxSiSkP;P-OwHQOMOrP&gt;OlMDMsO@LhPOLBNsOaMsP=OmSgOqP3^4R'Y0^:MxFbOrOzP#OnOzOxSoSqP;P-OwHSOROrP&gt;OlM@MvO@LjPOLBNsOaMsP=OmSgOqP3^4R$Y.^;M{FcO|OzOtOpOzO{SvSwP;P-OwHSOROqP=OlM@MvO?LlPOL&gt;NsO_N%P?OoS_OoP2]~QtY(^4MqFhP,OzOpOmOzP'S|S}P;P-OwHSOPOqP=OlM&gt;MzO?LoPOLANsO^N-PAOqSWOlP2]iQeX~^4MtFjO|OzOtP$OzP'T'T(P;P.OwHROJOqP=OlM?N#O&gt;LqPOLANsO^N-PAOqSWOlP2]iQdY#]~N$FpOeOzP0P6OzOqT/T/P:P.OwHROJOqP=OlM?N#O&gt;LtPOLENsO_N#P:OoS_OsP3]qR)Xz]iN3FvOjOzP2O}OzOxT6T6P:P.OwHROMOpP=OmM&lt;N(O&gt;LwPOLHNsOaN'P:OoSZOsP2]bR+Xx]iN4FuOtOzO{OXOzOoT&gt;T&gt;P:P.OwHROROpP=OmM5N,O&gt;LyPOLHNsOaN'P:OoSZOsP2]bR*X{]qMoFzO|OzOrOcOzOlTFTEP:P.OwHROROoP&lt;OmM5N,O&gt;L|POLINrOaN1P=OpSSOpP2]JQuXy]bMmF|O|OzOrOtOzO~TMTMP:P.OwHVOSOoP&lt;OmM/N/O=M#POLINrOaN1P=OpSSOpP2]IQtX|]bMnFyOpOzP#P$OzO|TUTVP:P.OxHVOSOoP;OmM/N/O=M&amp;POLKNrObN2P&lt;OpSTOrP1]CQ|Xx]JN#F{O~OzOwP#OzP*T]T^P:P.OxHYOSOoP;OnM2N2O=M)POLONrOaN8P@OrSLOnP0]-QhXu]IN$FxO|OzOpOmOzO}TfTgP:P.OxHUOSOoP;OnM9N4O=M+PNLONrOaN8P@OrSLOnP0]-QfXy]CMxF|OgOzP*P&amp;OzOqTnToP:P-OxHUOSOoP:OnM9N4O=M.PNLSNqObN2P:OqSROsP1]0R#Xy]-N0G#OnOzP(P#OzP#TvTxP:P-OxHQOSOoP:OnM&lt;N6O=M2PNLUNqOcN6P;OpSOOrP1]$QyX{]-N2F{OuOzOuO_OzOsT}U$P:P-OxHSOUOoP9OoM;N9O=M5PNLUNqOcN6P;OpSOOrP1]$QwY#]0MuF{OnOzOwOSOzO^U(U,P:P-OxHSOUOoP9OoM;N9" },
-	burst = { go = 0.1, stop = 4.6, free = true, mood = { { 0, "shout" } }, count = 139, hands = { "open", "open" }, data = "OyNdO{O.OzOzMCOzOzQzOzOzM]PRSeM8O8L&amp;Q1OzO^Q.OzP&gt;[3[&gt;PmP6OpOEOLO(P:P+PQOCOyN|P1OHOzOzMgOzOzQsOzOzM)PlTBLgN{KCQiOzN[Q[OzQLZEZMQ&amp;OzP)OdOzNpOzPIP4OzOzO]PpP2OzOzN~OzOzQAOzOzL,QcVGL%N)I3RnOzLFR]OzSvX)X,Q(PEP{OfOzNpP]QMP2OzO{P4RQPlOzOzP]OzOzPBOzOzK~RjY&lt;L9M0F0ScOzKJSTOzTsU(U/Q+QMS2OlOPNqRDT(P,N2O|PHSAQ#O{OzQdOzOzOiOzOzL=SQ[WLiLZCeRqOzLyRmOzS1RERWQ,R#T9OoNkNrS6UAP)LcO|PHSGQ'O}OzQzOzOzOgOwO{LTSg]WM-LUBaPrOzNaQ(OzQ:Q6QMQ+R,TAOpN[NsSKUHP*LAO|PFSRQ*P$OzQ~O}OyOqOsO}LnSZ^#MHLjB8OhOzO:P0OzP[Q8QKQ'R&gt;TROqN=NwSyUXP+KdO|PFSbQ-P'OyR(P%OxOxOnP#M/SC^BMhM)AvObOzODP0OzPQQLQUQ#RTThOsMrN|TQUmP-KAO|PFSnQ/P(OyR.P(OwO~OjP&amp;MMS'^^N&amp;MDA[OlOzOPP3OzPDQZQXP{RiTyOuMNO$U&amp;U~P/KAO|PFSuQ/P)OyR0P+OvP%OgP'MfRk^oN7MWALOqOzOdP)OzP0QgQWPyRtU'OvM;O&amp;UAV,P0KAO|PFSuQ/P(OyR1P+OvP&amp;OgP'MtRY^tN&lt;M_AHOtOzOsOzOzO|QpQWPyRtU(OvM:O&amp;UBV-P0KAO|PFStQ/P'OyR0P*OvP&amp;OiP&amp;M|RN^uN&lt;M_AJOwOzOxOsOzOvQxQWPyRsU&amp;OvM=O&amp;UCV,P0KAO}PFSsQ.P%OyR0P)OwP&amp;OlP%N'RE^tN:M]AMOyOzOyOoOzOtR#QXPyRpU$OuMAO'UCV+P/KAO}PFSqQ.O~OzR0P&amp;OwP&amp;OpP#N-R&lt;^sN9M]APO{OzOzOlOzOrR)Q[PyRmT}OsMHO(UDV)P-KAO}PFSoQ.O|OzR/P$OxP%OtO}N3R3^qN7M[AUO|OzO{OiOzOqR0Q_PyRhTyOqMPO)UEV'P+KAO~PFSmQ-OxOzR.O|OyP%OyOzN9R+^nN6MZAZO}OzO|OgOzOoR6QdPyRcTuOoMYO*UFV$P)KAO~PFSjQ-OuOzR-OyOzP%P#OxN&gt;R$^kN4MYAcO~OzO}OeOzOnR&lt;QhPyR]TpOmMdO+UGU~P'KAP#PFShQ,OrO{R,OuO|P$P)OuNBQy^gN1MXAiO~OzO~OdOzOmRAQmPyRVTkOkMoO-UHU{P%KAP#PFSeQ+OnO{R+OqO}P$P/OrNFQs^cN/MXAqO~OzP#OdOzOlRGQrPyRPTfOiMyO.UIUxP#KAP$PFSbQ+OkO{R*OmO~P#P5OpNJQm^]N-MWAxO~OzP#OcOzOlRLQwPzRJTaOgN'O/UJUvO}KAP%PFS_Q*OhO{R)OiP#O~P:OmNNQg^WN*MVB$O}OzP$OdOzOlRRQ}PzRDTZOdN1O1UKUsOzKAP%PFS[Q)OeO|R(OeP$O~P@OkNQQa^RN(MVB,O|OzP$OeOzOlRWR'PzR?TUObN:O2ULUqOxKAP%PFSYQ)OcO|R&amp;OaP%O}PDOiNUQZ^MN&amp;MVB4O{OzP$OfOzOlR]R-PzR;TQOaNBO3UMUnOwKAP&amp;PFSWQ(OaO|R%O]P&amp;O|PHOhNXQT^GN$MUB;OyOzP%OhOzOmRdR2PzR7TNO^NIO4UNUmOuKAP&amp;PFSVQ'O^O|R$OZP&amp;O|PKOfN]QO^BM~MVBCOwOzP%OkOzOmRiR8PzR3TKO]NNO5UNUkOtKAP&amp;PFSUQ'O^O|Q~OXP'O{PMOfNaQI^&lt;M}MVBIOuOzP%OnOzOnRnR=PzR1TJO[NRO5UOUjOsKAP&amp;PFSTQ&amp;O^O|Q}OWP'OzPNOfNeQD^7M|MWBPOrOzP%OrOzOpRtRBPzR1TIO[NSO5UOUjOsKAP&amp;PFSTQ%O_O|Q|OWP'OzPMOfNiQ&gt;^1M{MXBUOnOzP%OvOzOqRyRFPzR0THO[NTO5UNUiOsKAP&amp;PFSSQ$ObO|QzOYP'OyPKOgNmQ8^,M|MZBZOkOzP&amp;OyOzOrS#RKPzR/TFO]NVO6ULUhOtKAP&amp;PFSQQ#OdO{QyO[P&amp;OxPGOiNqQ3^&amp;M}M^BaOhOzP'O|OzOsS)ROPzR-TBO^NYO6UHUfOuKAP&amp;PFSNP~OhO{QwO_P%OwPBOkNuQ.]|N#McBeOfOzP(P#OzOsS/RSPyR*T&gt;OaN_O6UCUcOwKAP&amp;PFSKP}OkO{QuOdP$OwP&lt;OnNxQ)]vN&amp;MgBiOdOzP)P%OzOtS4RWPyR&amp;T8OcNfO6U=U_OyKAP&amp;PFSGP|OoO{QsOhP#OvP5OqN|Q%]oN)MmBmObOzP*P&amp;OzOuS:R[PxQ~T1OfNlO6U7UZO|KAP&amp;PFSCP{OtOzQqOmO}OuP.OtO#P|]iN.MsBqOaOzP*P(OzOuS@RbPwQzT*OiNsO7U/UVP#KAP%PFS?PzOxOzQoOrO|OtP&amp;OwO&amp;Px]aN2MyBuOaOzP+P(OzOvSFRfPvQuT#OlNzO7U(UQP&amp;KAP%PFS;PyO}OzQmOwO{OrOzOzO)Ps]XN8N%ByO_OzP,P)OzOvSLRjPvQqSwOoO%O7T|ULP)KAP%PFS6PwP%OzQjO}OyOqOrO}O-Po]PN=N,B|OaOzP,P(OzOvSQRnPuQlSoOrO,O7TtUHP,KAP%PFS2PvP*OyQhP&amp;OxOpOjP$O0Pj]HNCN4C%OaOzP,P(OzOvSWRrPtQgShOuO2O8TlUCP/KAP%PFS.PuP.OyQfP,OwOoObP&amp;O4Pf]@NIN&lt;C)OcOzP-P'OzOvS^RvPsQcS_OxO8O8TeU?P2KAP%PFS*PsP1OyQcP0OvOnOYP)O7Pa]7NPNDC.OdOzP-P%OzOuSdRzPrQ^SXOzO=O8T]U;P4KAP$PFS'PrP4OyQaP5OuOlOSP+O;PZ].NVNLC3OfOzP-P#OzOuSiR~PrQYSRO|OBO8TVU7P6KAP$PFS$PpP7OyQ]P9OtOkONP,O@PU]$N^NUC8OiOzP-O}OzOtSnS&amp;PqQVSMO~OFO9TQU5P8KBP$PFR~PoP9OyQYP&lt;OsOjOJP-ODPP[vNfN^C&gt;OlOzP-OzOzOsSsS*PqQTSIP$OHO9TMU2P:KBP$PFR}PnP9OxQVP&gt;OsOhOGP-OIPK[lNlNgCEOoOzP,OwOzOrSxS.PqQRSFP%OJO9TJU1P;KCP$PFR|PlP9OyQTP?OsOgOFP-ONPE[aNsNoCLOrOzP,OtOzOpS}S2PqQRSEP%OKO9TIU0P;KCP$PFR{PjP8OyQQP?OsOfOGP-OTP?[SNyNwCTOuOzP.OqOzOmT%S6PqQQSEP%OKO9THU.P;KDP$PFRyPhP7OyQNP&gt;OsOdOIP,O]P8[DO$O#CaOxOzP0OnOzOjT)S9PpQPSCP$OLO9TDU(P:KEP$PFRtPfP4OyQJP&lt;OtObOMP*OfP/[3O,O-CnOyOzP2OlOzOfT.S=PpQOSAP#ONO9T=TzP9KIP$PFRnPcP1OyQEP9OuO_OQP(OpP&amp;Z{O4O7C~O{OzP4OiOzOcT3SAPpQMS=O}OPO9T4TmP7KNP$PFRgPaP.OyQAP6OvO]OWP&amp;O{OyZdO&gt;OAD3O|OzP5OgOzO_T7SDPoQJS9O{OSO:T)T[P5KWP$PFR^P]P*OyQ&lt;P2OwOZO_P$P+OoZJOHOKDFO}OzP6OfOzO[T&lt;SGPoQGS4OyOVO:SxTHP3KeP$PFRTPZP&amp;OzQ7P-OwOWOgO~P8OfZ0OROVD[O}OzP6OdOzOYTASKPnQDS/OvOYO:SjT4P0KtP#PFRJPWO}OzQ2P(OxOUOoO|PFO[YrO^OcDrO}OzP6OcOzOWTESNPmQAS)OsO^O:SYSyP-L,P#PFR@PTOyOzQ-O~OyOROwO{PTORYUOjOmE-O}OzP5ObOzOVTJSQPlQ=S#OpObO;SJSbP*LCP#PFR5PQOtOzQ(OyOzOOP$OyPdOIY9OvOwEDO}OzP5ObOzOUTNSUPlQ:RxOmOeO;S9SHP'L]P#PFR*POOoOzQ#OsO{OMP-OwPsOBXzP&amp;P$E]O}OzP4ObOzOUTSSXPkQ6RrOjOhO;S)S/P$LzP#PFQ{PLOkO{PzOmO|OJP6OvQ%O;X^P2P-EuO|OzP2ObOzOUTWS[PjQ2RlOgOkO&lt;RtRsO}M:P#PFQqPJOfO{PuOhO|OHP&gt;OuQ3O5XCP&gt;P5F1O{OzP1ObOzOUT[SaPjQ.ReOdOmO&lt;RdRYOzMVP#PFQgPHObO{PqObO}OFPFOtQAO0X+PIP=FHO{OzP/OcOzOVTaSdPiQ+R^OaOpO=RSRCOwMtP#PFQ]PFO]O{PmO[O}ODPNOtQNO+WpPUPCF_OzOzP-OdOzOXTdSgPhQ(RXO]OrO=RER.OtN1O~PFQSPDOYO{PiOWO~OBPUOsQYO(WYPbPIFuOzOzP+OeOzOZTgSkPhQ%RSOZOsO=R8QwOrNGO~PFQLPBOVO{PfORO~O@P[OsQeO%WGPlPOG-OyOzP)OfOzO^TiSnPgP~RNOXOtO=R-QfOpNZO~PFQFPAOTO{PdOOO~O?PbOsQnO#W8PvPSG?OyOzP'OhOzObTlSrPgP|RKOVOuO&gt;R#QVOnNkO~PFQAPAORO{PaOLO~O=PeOsQuN}W,P~PWGOOxOzP%OjOzOfTnSvPfPzRHOUOvO&gt;QxQKOmNvO~PFQ&gt;P@ORO{P_OJO~O=PhOsQyN|W$Q*PZG^OxOzO~OlOzOkToSyPfPyRFOTOvO&gt;QsQEOlN}O~PFQ=P@ORO{P^OIO~O&lt;PhOsQ{N{V|Q0P^GkOxOzO|OoOzOoTpS}PfPyRFOSOvO&gt;QrQBOkO#O~PFQ=P@OSO{P^OIO~O&lt;PgOsQ|N{V{Q6PaGtOxOzO|OqOzOsTpT%PfPyRFOTOvO&gt;QrQBOlO#O~PFQ=P@OUO{P_OJO~O&lt;PeOsQ{N|V|Q;PcG}OxOzO}OsOzOuToT)PfPzRGOTOvO&gt;QrQBOlO#O~PFQ&gt;PAOWO{P_OLO~O&lt;PaOtQyN|V~Q@PeH*OxOzO~OtOzOwTnT.PfP{RHOVOvO&gt;QrQAOnN~O~PFQ&gt;PAOZO{P_OPO~O&lt;PZOtQvN}W%QEPgH3OxOzP#OuOzOxTkT3PfP|RJOXOuO&gt;QsQAOpN}O~PFQ?PAO_O{PaOSO~O&lt;PSOuQsN~W(QJPhH;OxOzP$OvOzOzThT9PfP}RLOZOuO&gt;QtQ@OrN|O~PFQ?PAOdO{PaOXO}O&lt;PLOuQoO#W,QOPjHDOxOzP%OwOzO|TeT?PfQ#RNO^OtO?QtQ@OuN{O~PFQ@PAOiOzPaO^O}O=PCOvQkO%W1QTPkHLOxOzP%OxOzO}TaTEPfQ%RQOaOsO?QuQ?OwNzP#PFQAPBOnOzPbOeO|O=P;OwQgO&amp;W6QXPmHTOxOzP%OxOzO~TZTKPfQ'RTOeOrO?QvQ?OzNyP#PFQBPBOsOzPbOkO|O=P1OxQbO(W;Q]PnH[OxOzP&amp;OxOzP#TUTQPfQ)RWOhOqO@QwQ&gt;O~NwP#PFQCPBOxOzPcOqO{O=P(OyQ[O*W@QcPoHdOxOzP%OyOzP$TPTWPfQ+R[OkOpO@QxQ=P%NvP#PFQCPCO}OzPdOwOzO&gt;OzOzQVO,WEQgPpHkOyOzP%OyOzP%TKT_PeQ-R_OoOnO@QyQ&lt;P)NtP#PFQDPCP&amp;OzPdO}OzO&gt;OqO{QQO.WKQjPqHrOyOzP%OyOzP%TFTfPeQ/RcOrOmO@QzQ&lt;P,NsP#PFQEPCP+OzPeP'OyO&gt;OgO|QLO0WPQnPrHwOyOzP$OyOzP%TATkPeQ1RfOuOkOAQ{Q;P/NqP#PFQFPDP/OzPeP-OxO&gt;O^O}QGO2WUQqPsH}OyOzP$OyOzP%T&lt;TqPeQ3RiOxOjOAQ|Q:P2NpP#PFQGPDP3OyPfP3OxO?OTO~QCO3WZQtPsI&amp;OyOzP#OyOzP%T7TvPeQ5RlO{OhOAQ}Q:P5NnP#PFQGPDP7OyPfP8OwO?OMP#Q?O5W_QvPtI*OyOzO~OyOzP$T3TzPeQ7RoO~OgOBQ~Q9P8NmP#PFQHPDP:OyPgP&lt;OwO?OGP$Q&lt;O7WdQxPtI.OzOzO}OyOzP#T/T~PeQ9RqP$OfOBQ~Q8P:NlP#PFQIPDP&lt;OyPgP@OvO?OAP$Q9O8WgQzPuI1OzOzO}OyOzO~T+U&amp;PeQ:RsP&amp;OeOBR#Q8P&lt;NkP#PFQIPDP&gt;OyPgPCOvO@O=P%Q6O9WjQ{PuI3O{OzO|OyOzO}T(U)PeQ;RtP(OdOBR#Q8P&gt;NjP#PFQIPDP?OyPgPEOvO@O;P%Q5O:WlQ|PuI4O{OzO{OyOzO{T&amp;U+PeQ;RuP)OdOBR$Q7P?NjP#PFQIPDP?OyPgPFOvO@O:P%Q4O:WmQ}PuI5O|OzOzOxOzOzT%U,PeQ&lt;RvP)OcOBR$Q7P?NjP#PFQIPDP&gt;OyPgPFOvO@O;P%Q4O:WmQ}PuI5O}OzOyOyOzOxT%U,PeQ;RuP)OdOBR$Q7P?NjP#PFQIPDP&lt;OyPgPEOvO?O&gt;P%Q4O:WlQ|PuI4O~OzOxOyOzOvT%U,PeQ;RtP(OdOBR#Q8P&gt;NjP#PFQHPDP9OyPgPCOvO&gt;OBP$Q5O:WjQzPuI2P$OzOxOyOzOuT&amp;U*PeQ9RrP&amp;OeOBR#Q8P&lt;NkP#PFQGPDP6OyPgP@OvO=OGP$Q5O:WhQxPtI/P%OzOwOzOzOtT'U'PeQ8RoP%OfOBR#Q8P;NlP#PFQFPDP2OyPfP&lt;OwO&lt;ONP#Q7O9WeQuPsI+P%OzOwOzOzOsT(U$PeQ6RlO~OhOBQ~Q8P8NmP#PFQEPCP.OzPfP7OwO:OUO~Q8O9WaQrPrI&amp;P&amp;OzOvO{OzOsT*T|PeQ4RiO|OjOAQ}Q9P6NnP#PFQDPCP*OzPeP2OxO7O^O}Q:O8W]QnPqH}P&amp;OzOvO{OzOsT-TxPeQ2ReOyOkOAQ}Q9P3NoP#PFQCPBP%OzPdP-OxO5OgO|Q&lt;O7WXQjPpHwP&amp;OzOvO|OzOsT/TsPfQ/RaOvOmOAQ|Q9P0NpP#PFQAPBO}OzPdP'OyO2OpO{Q&gt;O7WTQfPoHpP%OzOvO|OzOtT2TnPfQ-R[OsOoOAQ{Q:P-NqP#PFQ@PAOxOzPcO~OzO0OxOzQAO6WPQbPnHjP$OzOuO|OzOtT5ThPfQ*RVOpOpO@QzQ:P*NsP#PFQ?PAOtOzPbOxOzO-P%OyQDO5WLQ]PmHcP#OzOuO}OzOuT8TcPfQ(RROmOrO@QyQ;P'NtP#PFQ&gt;P@OpOzPaOsO{O*P-OyQGO3WHQYPlHYO~OzOvO}OzOwT&lt;T[PfQ%RNOjOsO@QyQ;P$NuP#PFQ&lt;P?OlOzP^OnO{O'P4OxQKO2WDQUPkHRO}OzOvO~OzOxT?TVPfQ#RKOhOtO@QxQ;O}NvP#PFQ;P?OiOzP]OiO|O$P:OxQOO0WAQRPkHKO{OzOvO~OzOyTCTQPfP}RHOeOuO@QwQ&lt;O{NwP#PFQ;P&gt;OgOzP[OfO|N|P@OxQSO/W&gt;QOPjHCOyOzOvP#OzO{TGTLPfP{REOcOvO?QwQ&lt;OyNxP#PFQ:P=OeOzPYObO|NyPDOxQWO-W;QMPjH&lt;OvOzOwP$OzO}TKTGPfPzRCObOvO?QvQ&lt;OxNxP#PFQ9P&lt;OdOzPXO_O|NvPFOxQ[O+W:QKPjH5OtOzOxP%OzP#TNTCPfPyRAOaOvO?QvQ&lt;OwNyP#PFQ9P;OdOzPVO^O|NsPGOxQbO(W9QJPjH/OpOzOwP&amp;OzP$TRT?PfPyRAO_OvO?QvQ&lt;OvNyP#PFQ9P8OeOzPTO^O|NqPGOxQkO$W9QKPlH(OhOzOsP'OzP'TVT=PfPyR@O_OwO?QwQ;OwNwP#PFQ6P5OfOzPOO_O|NoPEOyR$NuW:QQPpG~OZOzOjP&amp;OzP*TZT:PfPxR?OaOwO@QzQ6OwNrP#PFQ3P0OhOzPHObO{NmPBOzRFNcW&lt;Q]PwGwONOzO_P&amp;OzP-TbT8PfPvR&lt;OaOwOAR#Q.OxNkP$PFQ.P*OjOzP?OdO{NlP?OzRuNHW?QmQ%GpODOzOWP&amp;OzP/ThT5PfPsR8OaOxOCR*Q$OyN_P$PFQ(P$OlOzP4OfOzNkP;O{SNN*WAR$Q1GhO&gt;OzOQP&amp;OzP1ToT3PePoR3ObOyOER1PtO{NRP%PFP}OyOoOzP(OiOzNkP6O{T/MdWBR8Q&gt;GaO:OzOMP&amp;OzP2TvT0PePkR,OcOzOGR:PgO|NDP%PFPuOrOqOzOwOlOzNlP1O|TpM&gt;WBRMQMGYO9OzOJP&amp;OzP2T~T.PePeR$OdOzOIRBPXO~N5P&amp;PFPmOkOsOzOjOoOzNmP-O|UTLsWARdQ]GRO:OzOIP&amp;OzP1U)T,PdP]QuOeOzOKRKPKP$N&amp;P&amp;PFPdOdOvOzO[OrOzNnP)O|V9LJW&gt;RxQlGLO=OzOJP%OzP/U0T*PcPSQjOfOzOMRSP&gt;P%MsP'P&gt;PZO]OwOzONOuOzNpP%O{VwL%W9S/QzGGOCOzOLP%OzP-U6T(PbPJQZOhOzONRZP3P&amp;MfP'P4PQOVOyOzOBOwOzNsO~O{WRK]W2S?R*GBOJOzOQP%OzP*U;T'PaP?QKOjOzOPRcP)P(MYP'P)PIOQOzOzO8OyOzNwO{OzX'K&gt;W,SKR3G=OTOzOWP$OzP&amp;U@T&amp;P_P4Q:OkOzOQRgO~P(MQP'OxPAOMOzOzO/OzOzN|OzOzXNK&amp;W%SRR:G9O_OzObP$OzO}UCT%P^P&amp;Q'OnOzORRjOzP)MMP&amp;OrP&lt;OIOzOzO'OzOzO%OzOzXlJqVzSUR=G5OjOzOjP%OzOyUDT%P^O|PwOoOtORRjOyP)MLP'OwP;OFOzOzN|OzOzO+OzOzY&amp;JeVsSTR&gt;G1OoOzOpP%OzOwUET$P^P%PuOoOfORRkOyP)MKP'O|P:OBOzOzNvOzOzO1OzOzY;JYVkSRR&gt;G-OoOzOsP&amp;OzOvUET%P^P)PrOoOXORRlOxP)MIP'P$P8O?OzOzNpOzOzO8OzOzYPJQVaSPR=G)OoOzOvP&amp;OzOvUET%P^P-PnOoOOORRmOvP)MFP'P(P6O;OzOzNiOzOzO=OzOzYhJJVSSLR&lt;G%OoOzOyP'OzOuUET%P^P1PiOoOIORRoOtP)MCP'P+P3O8OzOzNcOzOzOCOzOzY~JEVGSHR;F}OpOzO{P'OzOtUET%P^P3PdOoOFOSRqOqP)M?P'P-P0O5OzOzN[OzOzOIOzOzZ7JCV9SCR8FyOpOzO~P(OzOsUET%P^P5P]OoOFOSRtOoP)M;P'P.P,O2OzOzNUOzOzONOzOzZLJBV*S&lt;R5FuOpOzP%P(OzOrUET%P^P6PUOoOHOTRvOlP)M6P(P.P)O/OzOzNOOzOzOTOzOzZcJCUvS5R1FqOpOzP(P)OzOqUET%P^P6PNOoOLOTRyOiP)M1P(P-P%O,OzOzNJOzOzOYOzOzZwJFUeS,R,FnOqOzP*P)OzOpUET%P^P5PHOoOROUR|OeP)M,P(P+O~O*OzOzNEOzOzO_OzOz[/JKUQR~R&amp;FjOrOzP-P*OzOoUET%P^P3PBOoOXOUS#ObP)M'P(P)O{O'OzOzN@OzOzOdOzOz[BJRU?RrQ{FfOrOzP0P*OzOnUET%P^P0P&lt;OoObOVS&amp;O^P)L~P(P%OxO%OzOzN;OzOzOiOzOz[TJ]U,RfQrFbOsOzP3P+OzOlUET%P^P-P7OoOiOVS)OZP)LzP(O}OvN~OzOzN7OzOzOmOzOz[gJiTuRVQiF^OtOzP5P+OzOkUET%P^P(P4OoOpOVS+OWP)LuP)OxOtN|OzOzN3OzOzOqOzOz[wJwTbRFQ^FZOuOzP8P,OzOjUET%P^P$P1OoOuOWS.OTP)LqP)OsOsN{OzOzN/OzOzOtOzOz])K*TKR5QQFVOvOzP:P-OzOhUET%P^O{P0OoOyOWS0ORP)LnP)OrOrNyOzOzN,OzOzOwOzOz]6K&lt;T7Q~QDFTOwOzP=P-OzOgUET%P^OzP0OoOzOWS1OPP)LkP)OrOrNxOzOzN)OzOzOzOzOz]AKOS~QjQ6FQOyOzP?P.OzOeUET%P^OzP0OoOzOXS3ONP)LiP)OrOqNvOzOzN&amp;OzOzO|OzOz]KKfSiQQQ'FOOzOzP@P.OzOeUET%P^OzP0OoOzOXS4OMP)LgP)OrOqNvOzOzN$OzOzO~OzOz]RK{SSQ;PtFNO{OzP8P*OzOiUET%P^OzP0OoOzOXS4OMP)LgP)OrOqNvOzOzN#OzOzO~OzOz]UL+SHQ.PjFMO{OzP1P'OzOnUET%P^OzP0OoOzOXS4OMP)Lg" },
+	up1 = { go = 0.1, stop = 4.4, free = false, mood = { { 0, "cold" } }, count = 133, hands = { "open", "loose" }, data = "OzOtP'OsOrOzS%OpP.M.OvOXLJP0OCM6O(Q1OyOzOwOzOzP#Q,Q+P7OzP+OyOzOaP#P,OzOlOzOsP(OrOqOzS$OnP.M*O~OgLKP5OEM7O)Q-OxOzOtOxOzP&amp;Q/Q-P8OzP+OxOzO_P'P.OyO^OzOpP)OoOnOzR{OjP.LsP*OfLLP:OJM&lt;O)Q%OwOzOqOwOzP)Q6Q3P;OzP+OuOzO[P,P1OxOSOzOmP+OlOjOzRvOiP1LdP/OlLNP:OMM@O(PvOwOzOqOwOzP)Q&gt;Q9P&gt;OzP,OrOzOXP/P5OvOMOzOjP-OiOgOzRpOfP0LUP7OpLRPAORMFO%PoOvOzOrOwOzP(QFQ?PBOzP,OmOzOTP2P:OtOKOzOgP/OfOdOzRjObP1LJP=OuLUPDOWMKO#PgOvOzOqOwOzP&amp;QMQDPFOzP,OiOzOPP3P@OrOLOzOdP1OdOaOzRgO]P1L=PEOwLVP@O^MON|PaOwOzOqOwOzP%QTQJPJOzP,OdOzOLP3PFOpOPOzObP3OaO]OzRbOXP1L4PKP#LYPBOdMTNzPYOwOzOrOxOzP%QZQOPNOzP-O_OzOHP2PKOnOUOzO^P5O^OZOyR]OUP1L*POP(L[PEOhMWNwPSOxOzOsOyOzP$QcQTPQOzP-OZOzOEP0PPOlO^OzO[P7O[OWOyRXOQP0K~PUP1L^PJOmMZNvPOOvOzOsOyOzP#QiQXPUOzP-OVOzOAP-PUOkOfOzOYP8OYOUOyRTOMP2KvP[P3LbPIOoM]NuPHOuOzOtOzOzP#QnQ^PWOzP.OSOzO&gt;P)PYOiOnOzOWP9OWOSOyRPOKP2KmP^P2LePEOsM_NrPEOwOzOtO|OzO~QtQbPYOzP.OQOzO=P%P[OhOtOzOUP9OUOQOyRPOJP2KgPaP4LdP@OuM[NuP@OyOzOuO{OzO~QxQfPZOzP.OPOzO&lt;O|P^OhOyOzOSP9OTOOOyRMOEP0KbPeP:LdP?OzM^N{P@OyOzOvO{OzO}Q}QiPZOzP.OPOzO&lt;OzP^OhOzOzORP9OSOMOyRFOCP/K^PiP:LhP&lt;O|MdNxP=OvOzOzOzOzO|R%QlPZOzP.OPOzO&lt;OzP^OhOzOzOQP9OQOLOyR&lt;OBP.KaPkP@LtP?O|MnNtP;OxOzOyO{OzO|R)QnPZOzP.OPOzO&lt;OzP^OhOzOzOOP9OPOKOyR:OAP.K]PmPBLrP0O}MnNwP9O~OzOvP$OzO~R,QpPZOzP.OPOzO&lt;OzP^OhOzOzONP9OOOJOyR4O?P+K]PqPDLsP#P$MmO&amp;P8O~OzOwP*OzP%R/QrPZOzP.OOOzO&lt;OzP^OgOzOzOMP:ONOIOyR/O=P(K]PtPJLuOuP'MjO/P4P#OzOxP,OzP(R2QsPZOzP-ONOzO&lt;OzP^OgOzOzOMP:OMOHOyR*O=P'K[PtPPLvOjP(MgO5P/P#OzOzP-OzP+R3QtPZOzP-OMOzO&lt;OzP_OfOzOzOLP:OLOGOxR%O?P%KYPuPPLxOfP(MbOFP'O~OzO|P0OzP0R5QuPZOzP-OLOzO&lt;OzP_OeOzOzOKP:OLOGOxQzOAO|KXPsPSL}OZP*M^OXO}P%OzO|P5OzP4R6QvPZOzP,OJOzO&lt;OzPaOeOzOzOJP:OKOFOxQtODOyKYPsPSL|OOP+MROxOtP&amp;OzO}P8OzP8R8QwPZOzP,OIOzO&lt;OzPaOdOzOzOIP:OJOEOxQlOJOsKWPlPSM$ONP-MKP5OmP&amp;OzP#P7OzP6R9QwPZOzP,OGOzO&lt;OzPaOcOzOzOIP:OJODOxQbOQOlKYPgPNM'OVP1MEP@OhP(OzO}P:OzP2R;QxPZOzP+OGOzO&lt;OzPbOcOzOzOHP:OIOCOxQNO[OcKbP_PKM2OXP9MEPEOfP(OzOyP=OzP-R&lt;QyPZOzP+OFOzO&lt;OzPbOcOzOzOHP:OIOBOxQ&gt;OeOZKcP_P&lt;M:OYPBMAP;OfO{OvOzP?OzP(R?QzPZOzP+OFOzO&lt;OzPbOcOzOzOHP:OIOAOxQ&lt;OjOOK[PZP4M=OnPMM,P5OkOpOVOzPCOzP&amp;RAQ{PZOzP+OFOzO&lt;OzPbOcOzOzOHP:OIO?OxQ/OpOLKaPVP*MLOwPSL{O~OiOZN|OuPLOzO~REQ}PZOzP+OFOzO&lt;OzPbObOzOzOHP:OJO=OxQ(OhOHKbP^P#MfP(P]L^OjOlO*N/OiPSOzO{RQR#P[OzP,OEOzO;OzPcOaOzOzOHP;OLO:OxPyOkOIKjP[OvN5P'PbLBO=OhNMM/ONPWOzO|RtR&amp;P]OzP,OCOzO:OzPeO^OzOzOHP&lt;ONO6OxPpObOLKsPfOpNmOzPfK{NgOaM|L&amp;O2PZOzO}SOR*P^OzP,O@OzO9OzPhOZOzOzOHP&gt;OPO3OxPgOXOPK}PmOgOOOxPiKWN+OTMeJrNrPWOzP$T&gt;R0PaOzP-O=OzO7OzPkOWOzOzOHP?ORO/OxPZOVOYL0PrO[P4OlPiK6MGOBM^IbNSPQOzP'U:R5PcOzP.O9OzO5OzPnOSOzOzOHP@OTO,OxPROROeL&lt;PwOPPsO[PiJtLqO.M_HSN?PIOzP)V&lt;R&lt;PdOzP.O6OzO4OzPqOPOzOzOHPAOVO(OxPEOJOpLNQ*ODQWOXPhJ]LMNuMnGMN1P@OzP(WARBPfOzP/O3OzO2OzPtOMOzOzOHPBOXO%OxP&lt;O?O|L_Q5O:R5OTPhJHL=NbN-FSN-P:OzP(XCRIPgOzP/O1OzO1OzPvOKOzOzOHPBOYO#OxP+O9P-LxQ:O2RoOEPiJ?L3NHNKElN=P7OzP*Y=ROPgOzP/O0OzO1OzPwOKOzOzOHPBOZN}OxOvO-P:M7QFO)S?OAPgJ6L/N/NbE=NrP3OzP1Z*RUPgOzP/O0OzO1OzPwOKOzOzOHPBOZN|OxObN~PDMQQSO'ScOVPqJ9L3MpO$E,OOP'OzP;ZaRYPgOzP/O0OzO1OzPwOKOzOzOHPBOZN{OxOLNsPMMnQ_O*SxOlP{JHL5MMOJE+OtOrOzPE[$R^PgOzP/O0OzO1OzPwOKOzOzOHPBOZN{OxO;NjPRN'QcO0T,O}Q/JeL3M/OaE,O}O_OzPM[0RbPgOzP/O0OzO1OzPwOJOzOzOHPBOZNzOxO*NdPXN&lt;QhO4TAP(Q7K2L7LiOdE.OpOMOzPR[4RdPgOzP/O0OzO1OzPwOJOzOzOHPBOZNzOxNuN[P]NOQcO8TbP,Q?KhLLLJOaE0OaOCOzPS[7RfPgOzP/O/OzO1OzPwOJOzOzOHPBOZNzOxNjNRP_N[QmO&lt;U&amp;P.QBLBLrL3O^E3OTO;OzPT[;RgPgOzP0O.OzO1OzPvOJOzOzOGPBOYNzOxNZNIPbNmQnOBUNP-Q@M)MGK{OVE7OQO5OzPR[=RhPgOzP0O.OzO1OzPvOIOzOzOGPBOYNyOxNPN@PbNvQzOGUxP4QBMlN+KoOOE;OKO4OzPN[?RiPgOzP0O-OzO1OzPvOIOzOzOGPBOYNyOxNEN:P^O#R#OSVLP4QCNRNeKhOJEAOGO4OzPJ[ARkPgOzP0O-OzO1OzPvOIOzOzOGPBOXNyOxN?N6PYO&amp;R'OXVzP8QGO6O&lt;KeOBEGOIO3OzPF[CRlPgOzP0O,OzO1OzPvOHOzOzOFPBOXNxOxN9N4PTO(R+OaWMP&lt;QOOtOfKdO&gt;ENOGO6OzPA[ERmPgOzP1O,OzO1OzPuOHOzOzOFPBOWNxOxN3N1PMO-R.OiX#PAQXPNP0KhO=EVOFO:OzP;[GRoPgOzP1O+OzO1OzPuOHOzOzOEPBOWNwOxN5N.PDO/R/OsXMPIQfP{PNKpO?E_OAO;OzP5[KRpPgOzP1O+OzO1OzPuOHOzOzOEPBOVNwOxN2N1P&lt;O0R+OxX|PGQmQMPaKuOCEjO&lt;O:OzP0[ORsPgOzP1O+OzO1OzPuOHOzOzOCPBOUNvOxN0N2P3O0R*O~YJPEQqQzPoK}OOEtO:O?OzP-[URvPgOzP1O+OzO1OzPuOHOzOzO?PFOQNtOwN2N8P,O+R%O}YhP&lt;QgR?PwL'OYF#O6OJOzP)[cR|PhOzP3O)OzO.P/P|OIOHOxO6POOLNrOwN/N&lt;P#O1Q}P'YuP8QQRQP}L,OJF0O&amp;OQOzP&amp;])S0PlOzP;O#OzO'P=Q4OJO1OwO)P]OFNoOvN&amp;N@OvOLQwP4Y~P7Q3RVP~L.O9F?NiOTOzO}]nSPPrOzPENvOzNzP?QMOLO;OvNwPiO@NlOvM{NCOmOOR#P1YyP6PgRIPyL-O=FMNXOYOzOx^lS|PwOzPNNoOzNqP7QgONOWOuNjPpO;NiOuMtNFOeOaR#P4YkP1P7R6PvL.OIG$NVOaOzOu_oTNPyOzPTNjOzNlP&amp;QuOPOtOuN_PqO8NfOuMkNJOZOrR$P&gt;Y^P+OfR$PvL6OaH0NjOiOzOsafTyPzOzPTNjOzNlOzQvOPOzOuNXPqO6NcOuMhNJOSO|R'PHYGP%O7QnPzL@P$IYO'OtOzOrbAU;PzOzPTNjOzNlOzQvOPOzOuNTPqO4N_OtMiNKOKP%R&amp;PYY0OzNoQZP}LOP;K-O7P%OzOqb[UMPyOzPUNhOzNlOzQxOOOzOuNPPsO2N[OtMgNMOCP2R&amp;PqXwOsNLQKP~L]P@LHO?P,OzOobiUYPyOzPVNeOzNlOzQzONOzOuNMPtO0NXOtMfNNO&lt;P4R(Q'X_OoN/Q7PzLfP;M8OFP.OzOnbsUfPyOzPXNaOzNmOzQ}OLOzOuNJPvO/NUOsMdNOO5P;R*Q@XJOlMsQ#PuLmP7MeOPP0OzOpb~UpPxOzPYN[OzNmOzR$OKOzOuNGPxO-NSOsMaNMO.PCR/QSX7OnMbPkPqLpP5N2O^P/OzOqc+UzPwOzP[NWOzNmOzR(OIOzOuNEPyO,NQOsMZNNO)PPR.QfX(OqMWP[PiLoP2NXOlP/OzOrc3V&amp;PwOzP]NTOzNmOzR*OHOzOuNCPyO,NOOsMYNLO'PWR0QoWuOtMTPGPdLlP0N}OwP3OzOwc9V,PwOzP]NROzNnOzR+OHOzOuNBPyO,NPOsMWNFN~PoR)R&amp;WfO|MYP4PhLlP0O&gt;P)P1OzP%c=V1PwOzP]NROzNnOzR+OHOzOuNBPyO5NdOuMRN?N~PlR.QtWXO}MdP*PiLeQ(OVPpP5OzPHc?V3PwOzP]NROzNnOzR+OHOzOuNCP{OMO;OxMeNPO,PlQNQeVeOXN_OyPfLTTAOkRJPTOzQ1bbV+Q'P:PKNsO3NcP&gt;R@OgO)OvNFP~OpP&amp;OzN6O&lt;OAPAPHQ:TEO#Q&gt;OvPYL-UEOvRzQ+OzQn^sUZQ@P?P)OSO@NKPDRmPFO8OwNHQ$P/P[OyNtPAONOvO*P|Q.OTTdOuPPKQUFOzQyQDOzQiXjTjQSP)OkP'OoN:P+S2PtOnOwNJQ%P=PtOxOHQ+OMOYN:P|NaPyW(OpPGK%UFOzPIQ%OzQ'SeSxQUOzOhP,OzN8OzS5PyOzOwNHQ&amp;PCPzOxO[QAOLOMN#P|MeQeWgOlP?JeRIOzOnPAOzPGQ*SOQUOzOhP-OzN8OzS8P{OzOwNDQ)PHP~OwOfQEOLO@M|PyMIQlWVO^P9JTOoOzP;OtOzP1PrSPQTOzOiP1OzN9OzSAQ&amp;OzOvN?Q,PKQ%OwOnQHOLO5MvP}M;QgW:OQP2JJOIOzPEOiOzP(Q9SaQROzOiP5OzN9OzSIQ-OzOvN;Q-PMQ'OwOuQKOMO+MvP|M)QaV}OEP-JDO^OzPAOkOzO{QUSqQROzOiP6OzN9OzSLQ0OzOvN:Q-PMQ'OwOtQMOQO%MqPxL~QUVfOAP'J?OmOzP:OoOzOqQjS}QROzOiP6OzN9O}SLQ0OrOvN;Q,PLQ%OwOtQKOVN{MwPvLzQKVSO&gt;P$J@OuOzP4OtOzOiQxT'QQOzOiP6OzN:P)SIQ.OXOwN&gt;Q*PJQ#OwOtQEOXNuN%PwLwQBVFO7O~JFOtOzP3OuOzOcR)T)QPOzOiP5OzN&lt;P1SCQ,OEOwNAQ'PIP|OwOnQBO^NuN*PrM#Q1V6O:OyJNOrOzP3OuOzO]R6T,QOOzOiP4OzN&gt;P7S;Q(O:OwNEQ#PGPyOwOiQ;ObNsN0PrM*Q)V)O7OtJWOrOzP2OuOzOXRBT.QMOzOiP3OzN@P;S0Q#O6OwNJP{PDPvOxOgQ5OfNoN9PoM.P~UvO3OnJcOoOzP0OtOzOWROT0QLOzOiP2OzNCP=S%PzO8OxNOPwPBPrOxO]Q.OkNpNBPkM&gt;PuUiO8OpJqOnOzP/OrOzOXR[T2QJOzOhP0OzNEP=RvPtO?OxNUPsP@PnOxOYQ&amp;OnNpNLPkMIPkUZO;OrK#OnOzP.OqOzOYRhT3QHOzOhP/OzNHP;RkPoOJOxNZPoP=PkOxOOPzOsNqNSPgM[P_UKOBOwK/OlOzP,OrOzOZRsT4QFOzOhP.OzNJP6RaPkOWOxNaPlP;PgOyOKPrOuNoNYPeMlPTU?OGOzK?OjOzP*OqOzO[R~T6QEOzOhP-OzNLP0RWPgOeOyNfPjP8PdOyODPjOxNoNePcM~PJU3OMP%KMOiOzP(OrOzO^S+T7QDOzOhP,OzNNP(RQPdOpOyNkPiP7PaOyO?PcO{NrNjPaN4P&gt;U%OTP)KXOmOzP&amp;OpOzOcS4T8QDOzOhP,OzNNO|RNPcOyOyNoPiP5P^OyO7P]O}NvNmP_NBP3TxOaP-KfOpOzP#OrOzOfS&lt;T9QDOzOhP,OzNNOzRNPcOzOyNrPiP4P[OyO3PUO~NyNwP]NMP+TqOeP1KqOrOzO~OsOzOiSCT:QDOzOhP,OzNNOzRNPcOzOyNtPiP3PZOyO0PQO~NxNwP^NTP%TlOjP2KxOuOzO|OsOzOnSIT&lt;QDOzOhP,OzNNOzRNPcOzOyNuPiP2PYOyO/PNP#NxN|P]NVO|TgOkP2K|OyOzO|OsOzOqSNT=QDOzOhP,OzNOOzRNPcOzOyNwPiP2PXOyO,PJP%NyO#P[NXOxTcOoP1K}OzOzO|OsOzOsSST?QCOzOhP,OzNOOzRMPbOzOyNxPiP1PWOyO)PGP'NyO&amp;PZNZOtT^OsP/K|OyOzO|OsOzOvSWT@QCOzOhP,OzNPOzRKPaOzOyNyPhP0PWOyO(PGP)N|O&amp;PZNZOrTXOvP+KyOvOzO|OqOzOwS[TBQBOzOiP+OzNQOzRHPaOzOyNzPgP0PVOyO'PDP,N{O*PXN^OqTTOyP)KvOuOzO{OpOzOySaTDQAOzOjP+OzNROzRFP_OzOyNzPfP0PVOyO'PDP.NyO)PUN^OqTQO}P(KsOuOzOzOpOzO{SeTFQ@OzOjP+OzNSOzRCP]OzOyN{PeP/PUOyO&amp;PCP0NzO.PUNaOpTNP'P*KqOqOzOzOpOzO{ShTHQ?OzOkP+OzNTOzR?P[OzOyN|PeP/PUOyO'PDP3NzO,PUNfOnTJP+P*KnOpOzOzOrOzO|SlTIQ&gt;OzOlP*OzNUOzR&lt;PZOzOyN|PdP.PTOyO&amp;PEP3N{O0PSNjOiTHP0P-KoOnOzO|OqOzO}SoTKQ=OzOmP*OzNVOzR9PYOzOyN}PcP.PTOyO#PEP4N}O0PQNtOgTCP8P2KnOnOzO}OsOzO~SrTMQ&lt;OzOmP*OzNWOzR6PXOzOyN~PbP.PSOyN|PGP5O%O1PONzOdT?P&gt;P6KmOqOzO~OxOzP#SuTNQ;OzOnP)OzNXOzR3PWOzOyN~PbP-PSOyN}PHP5O$O/PLN|OdT;P?P:KlOpOzP#OxOzP#SxTPQ:OzOnP)OzNYOzR1PVOzOyO#PaP-PROyN|PLP6O%O.PFO%O^T6PCP:KjOoOzP$OuOzP$SzTQQ:OzOoP)OzNZOzR/PUOzOyO$PaP,PROyNxPOP6O'O1PCO,O[T1PJP;KhOrOzP$OvOzP$S|TRQ:OzOoP)OzNZOzR/PUOzOyO%PaP,PQOyNxPQP4O'O1PEO.OZT0PMP&gt;KiOmOzP$OxOzP#S~TSQ:OzOoP)OzNZOzR.PUOzOyO&amp;PaP,PQOzNvPSP4O(O2P?O&lt;OVT(PPP?KgOkOzP'OzOzO}T#TTQ:OzOoP)OzNZOzR.PUOzOyO'PaP+PPOzNvPUP2O+O2P@OAOVT$PQPDKlOqOzP(O|OzO|T$TUQ:OzOoP)OzNZOzR.PUOzOyO(PaP*POOzNvPUP0O,O2P@OFOXS{PPPIKpOpOzP*O|OzO{T$TUQ:OzOoP)OzNZOzR.PUOzOyO)PaP*PNOzNtPWP.O/O3P=OOOYSsPSPMKtOqOzP-O~OzOyT$TUQ9O~OoP)OmN[P'R-PUO^OyO+P^P)PMOzNsPYP,O2O2P&gt;OUOZSkPSPOKyOoOzP.O~OzOwT$TTQ7P&amp;OoP)OaN]P0R*PTOCOyO-P]P)PLOzNpPWP)O:O7P?OfO[SbPWPSL$OlOzP/P%OzOvS~TRQ4P+OpP)OUNbP9R$PRO-OyO/PYP(PKOzNnPVP(O&lt;O7P=OuO]STPUPWL*OnOzP2P(OzOtS{TNQ0P.OpP(OMNfP@QyPPNyOyO1PVP(PIOzNoPUP%O&gt;O6P@P$OaSGPTPVL0OlOzP5P)OzOrSwTIQ+P1OqP(OHNkPGQpPMNnOyO3PSP'PHOzNlPPO~OCO:P?P8OjS;PTP[L8OmOzP6P+OzOqSrTBQ&amp;P4OqP'OENpPLQfPJNhOyO6POP'PGOzNlPOOzOGO:PAPDOrS/PRPYL@OqOzP7P,OzOpSlT;P|P5OrP'OENvPPQYPGNhOzO8PLP&amp;PEOzNmPOOvOIO7PBPNOxS#PRPZLKOuOzP7P.OzOqSeT2PvP6OsP&amp;OGN|PQQNPCNlOzO;PHP%PDOzNiPPOrORO7PAP]O}RtPVP[LVOxOzP8P0OzOrS]T(PpP6OtP&amp;OKO'PQQBP@NtOzO&gt;PDP%PBOzNjPQOoOXO2PBPdP(RhPUP_LbOzOzP8P/OzOrSSSyPjP5OtP&amp;OPO-PPQ7P=O#OzOAPAP$P@OzNiPROkOcO1PEPpP-RZP[PeLnP$OzP8P1OzOrSJSmPdP4OuP%OVO3PLQ,P9O0OzODP=P#P?OzNgPTOhOmO2PCPtP0RMP_PjL{P+OzP9P6OzOqS@S_P^P1OvP%O^O9PGP~P6O&gt;OzOGP:P#P=OzNgPVOdOtO/PCPuP6RAP^PlM+P0OzP9P9OzOoS5SPPXP.OvP$OfO&gt;P@PuP4OMOzOJP8O~P;OzNfPSOaO}O2P@PuP&lt;R4P^PsM8P0OzP9P;OzOnS)SBPTP+OwP$OlOBP9PmP2O[OzONP6O~P9OzNhPQOXP$O1PAPwP@R(PWPxMHP.OzP:P&gt;OzOlRyS2PQP&amp;OwP$OrOEP0PhP0OiOzOQP5O}P7OzNfPMOUP-O7P&lt;P{PGQtPUP~MVP4OzP&lt;P?OzOiRlR~POO~OxP$OwOGP'PdP/OsOzOUP5O|P5OzNfPGOOP2O8P&gt;PyPOQfPQQ(MiP&lt;OzP=PBOzOfR^RnPOOzOxP#OzOGOzPcP.OzOzOYP5O|P3OzNfPCOJP:O5P@PsPNQSPJQ,M|PFOzP&gt;PDOzOdROR[POOzOxP#OzOGOzPcP.OzOzO]P5O{P1OzNfP&gt;OEPDO5P&lt;PfPKQ@PDQ/N3PNOzP&gt;PBOzObRARIPOOzOxP#OzOGOzPcP.OzOzObP5OzP/OzNeP:O?PKO1P8PVPDQ/PCQ2NIPTOzP=P=OzO_R2R8POOzOxP#OzOGOzPcP.OzOzOeP5OzP.OzNhP5O7PPO'P6P@P=P|PAQ2NbPXOzP9P6OzOcR#R%POOzOxP#OzOGOzPcP.OzOzOfP5OzP.OzNhP.O3PRO%P/P*P1PnPBQ1NqPXOzP4P2OzOgQsQtPOOzOxP#OzOGOzPcP.Oz" },
+	up2 = { go = 0.1, stop = 5.4, free = false, mood = { { 0, "cold" } }, count = 163, hands = { "open", "open" }, data = "OzOhP(OmP#OzS1P7P9LxOtONM$P5OOM?N|PkOwOzOrOzOzP*Q)Q'P8P%P+OzOfO_P-P.O{OJOzOdP+OkP$OzS/P7P8LsOvONM)P;OTMCN{PeOwNhOkO{Q&amp;P3Q+Q(P&lt;P,P+OyOQOZP=P6O}N|OzOYP/OgP&amp;OzS'P:P7L]OrOBM6PBOfMPNxPQOwMPObO}R2P&gt;Q/Q*PBP2P*OxODOSPKPCP$N^OzOOP5ObP(OzRyP@P8LKOjO=MDPCOuM^NtP;OwL6OaP#SAP&gt;Q4Q-PKP6P*OwO=OKPUPTP)NMOzOEP&lt;O[P*OzRpPDP7L=OgO7MSPKP)MmNpP*OxJxObP#TPP&lt;Q9Q0PTP:P)OuO&lt;OAP]PiP.NJOzO=PCOWP,OzRgPFP7L1ObO2MdPOP8MzNlOuOyI^OaP$U_P9Q&gt;Q2P_P;P)OsO@O7PaP~P3NSOzO5PJOSP.OzRaPHP6L$O^O+MoPLPHN)NfOfO{HIOaP%VkP8QCQ5PjP:P(OqOGO-P^Q6P8NfOzO-PPOPP/OzRXPJP5KwOYO*M|PMPWN5NdOUO{G:OaP&amp;WsP7QGQ9PtP7P(OpOQO#PWQJP&gt;N}OzO&amp;PVOMP0O{RRPMP5KmOVO(N+PQPfN?N^OFO|F4ObP'XuP6QLQ&lt;P}P3P'OnO^NvPMQ[PBO:OzN|P[OJP2O{RMPMP4KeOSO*N5PVPuNGN[O:O|E8O_P'YpP5QQQ@Q(P-P'OmOiNoP@QkPFOSOzNwP_OHP3O{RIPNP6K]ORO&amp;N@PTQ#NONZO*O{DIO^P'ZbP4QVQCQ,P&amp;P&amp;OlOsNjP0QuPHOjOyNsPaOFP3O{REPPP5KUONN|NJPQQ/NUNVNzO|CkO^P([HP4Q[QGQ.O{P&amp;OlOyNhO|QyPIOyOyNpPaOEP4O{REPSP6KQOJNzNPPKQ:NXNYNnO}C@O_P&amp;]$P5QbQKQ.OzP&amp;OlOzNhOzQyPIOzOyNmPaOEP4O{RCPQP3KNOJN|NVPJQGNaN_NfO|C*OaP$]LP5QgQOQ.OzP&amp;OlOzNhOzQyPIOzOyNlPaOEP4O{R&gt;PQP3KNOJNxNbPFQPNiN]NYOwC'O_O~]hP6QmQSQ.OzP&amp;OlOzNhOzQyPIOzOyNkPaOEP4O{R6PRP2KROJNzNrPIQYNvNXNPOyC'ObO~]qP5QrQWQ/OzP'OlOzNhOzQyPIOzOyNkPbOEP4O{R7PRP1KQOINzNuP9QbNyN[NFO~C'OeP']qP2QwQ[Q0OzP'OlOzNfOzQxPIOzOyNjPbOFP4O{R3PRP/KSOKNzN{P+QkN|NiN?O}C'OfP,]qP/Q|QbQ2OzP)OlOzNdOzQxPJOzOyNiPcOFP4O{R1PQP-KSOLO#O%O|QrN|NtN6O{C'OgP.]qP0R$QgQ5OzP*OkOzNbOzQxPJOzOyNiPcOGP4O{R/PSP,KTOLO(O*OqQxN}N|N+OyC'OhP1]qP2R)QlQ7OzP+OkOzN^OzQxPJOzOyNiPcOGP4O{R,PUP*KTOMO*O/OlR#N}O3M{OvC'OhP6]pP4R.QqQ9OzP,OkOzN[OzQxPJOzOyNhPdOHP4O{R'PXP&amp;KSOLO1O7ObR+O$OIMqOxC'OiP=]pP4R4QwQ:OzP-OkOzN[OzQxPJOzOyNhPdOIP4O{R$P]P#KVOMO6O;OSR2N}OmMdOwC'OiPB]pP7R9Q}Q:OzP-OkOzNZOzQxPJOzOyNhPdOJP4O{QzPeOyKWOHO&lt;OAOQR&gt;O$P.MWOvC'OhP&gt;]pP:R@R'Q:OzP-OkOzNZOzQxPJOzOyNhPcOKP4O{QrPmOsK]OFO&gt;ODOWRNO'P@MMOzC'OdP;]pP:RGR/Q:OzP-OkOzNZO}QxPJOpOyNiPcOMP3O{QcPwOlKjOAOCOOOTRfO0PMMDO~C(OYP6]pP9ROR7Q:OzP,OkOzNZP%QwPIOeOyNkPbOOP2O{QUQ$OgKpOEO=OXOPR~O4PLM;OwC(OOP2]pP8RZR@Q:OzP,OkOzNZP(QuPHOZOyNmPaORP1O{QWQ)OZKqOFO@OYOcS?O(PNM4OrC(OEP0]pP6RgRKQ;OzP+OjOzNYP,QsPFOROyNoP^OUP0OzQOQ0OYK|OFOAOfOfSWO#PFM%OuC(O&lt;P1]qP.RtRWQ;OzP*OjOzNYP/QoPDOLOyNrP]OYP.OzQMQ(OTL(OPOHOuOnSrNgP@LsOyC(O4P2]qP&amp;S'RfQ&lt;OzP(OjOzNXP1QlPBOGOyNuPZO^P,OzQGQ,OWL7OQOJP)OeT,NPP$L]P)C(O-P3]qO}S6RsQ=OzP'OjOzNWP4QhP?OCOyNxPXOcP*OzQCQ$OZLGO[OQP;OPTAN-O_LAP3C(O*P5]qOzSGS&amp;Q&gt;OzP%OiOzNWP5QdP&lt;OAOzN|PUOgP(OzQ&gt;PzObLYOeOUPHOBTXMfO:K~P&lt;C(O-P5]qO}SXS5Q?OzP#OiOzNVP7Q^P9OAOzO$PSOlP&amp;OzQ8PyOlLrOiOXPNO&amp;ToMDNnKUPHC)O.P5]qP)SlSEQ@OzO}OhOzNUP8QXP5OAOzO(PQOpP$OzQ5PwOvM,OlOZPONdU)M'NQK.PKC)O-P3]pP4T#SVQAOzO|OhOzNTP8QTP2OCOzO,PNOuO~OzQ.PpP&amp;MHOzOZPTNMU?LpNFJcPNC)O,P0]pP=T6SiQBOzOzOhOzNSP8QOP.OFOzO1PLOzO{OzQ+PeP4MfP'O[PTN8UVL_NLJ&lt;PTC)O*P.]pPETJSzQCOzOxOgOzNRP8QJP+OJOzO5PJO~OyOzP}P^PBN0P)O]PZMtUnL^NXIrPSC)O+P0]pPJT_T/QDOzOvOgOzNRP7QEP(OOOzO9PHP'OwOzPsPPPQN[P1O[PbM^V%LXNmIHPEC(O5P3]pPTTsTAQEOzOtOfOzNQP5QAP$OTOzO&gt;PFP,OuOzPhPCP]O-P;OaPcMbV=LaO-H|P9C(O=P5]pPiU+TRQEOzOsOfOzNPP4Q&lt;O}OYOzOBPDP0OrOzP[P5PjO[PBOiPfMdVRLoOEHKP4C(O8P1]oP}U?TeQFOzOqOfOzNOP1Q8O{OaOzOFPBP5OpOzPRP)PpP)PCOrPoMeVpM+OWGyP/C(O0P-]nQ6URTvQGOzOpOeOzNOP/Q5OxOfOzOJP@P9OnOzPKO|PwPQPDOyQ#M]W)MROjGEP)C)O'P*]nQIUgU*QHOzOoOeOzNNP,Q2OvOkOzONP?P=OlOzPBOqP|PvP;O}Q?MVW?N.P+FuP#C)NzP,]mQVUyU;QHOzOnOeOzNNP(Q/OtOpOzORP&gt;P@OjOzP&gt;OeP~Q5PCP&amp;QbMPWSNmPRFMOxC)NvP.]lQbV/UJQHOzOmOeOzNMP%Q-OsOtOzOUP&gt;PCOiOzP7OXQ%QRPBP+R0MJWeO_Q'F,OnC)NuP/]lQjV@UYQIOzOlOeOzNMO}Q,OrOxOzOXP&gt;PFOgO{P4OLQ%QkPLP1RWMNWxPVQ]EpOfC)NsP.]lQiVPUiQIOzOlOeOzNMOzQ,OrOzOzOZP&gt;PIOfO{P/OEQ#Q~PPP&lt;S-MNX/QPR1E^O]C)NrP)]lQcV_UvQIOzOlOeOzNMOzQ,OrOzOzO^P&gt;PKOeO{P.O?P{R.PSPASXMWXDRFRWEPOTC)NvO~]mQXVnV&amp;QIOzOlOeOzNMOzQ,OrOzOzO_P&gt;PLOeO{P+O&lt;PwR8PWPGT*MdX^S8RuEFONC)NxOy]nQKVzV1QIOzOlOeOzNMOzQ,OrOzOzOaP&gt;PMOdO{P)O9PpRCPZPPTVMrXxT#S1EBOLC)N}Ou]nQ&lt;W)V;QIOzOlOeOzNMOzQ,OrOzOzObP&gt;PMOdO{P,O8PgRHP[PZU#N*Y9T[SAECOLC)O$Ol]oQ.W2VCQIOzOlOeOzNMOzQ,OrOzOzObP&gt;PMOdO{P*O;P_RIPXPaUMN5YPU;SDEDONC)O'Od]oQ#W9VJQIOzOlOeOzNMOzQ,OrOzOzOaP&gt;PLOdO{P(O?PVRGPWPiUyNAYeUsSDEGOWC(O.Ob]oPwW?VPQIOzOnOdOzNMOzQ,OrOzOzO_P?PLOdO{P+OFPPR&lt;PUPjV@NDYnVIS=ELOeC(O8Oc]pPnWDVTQIOzOpOdOzNMOzQ,OsOzOzO]P?PKOdO{P-OMPIR0PRPqV_NCYsVzS7EWOgC(O&gt;Oe]pPbWHVXQIOzOqOcOzNMOzQ,OtOzOzO[P@PJOdO{P,OTPCR0PFP~W&amp;NCYsWIS3EfOgC(OCOh]pPQWKV]QIOzOsOcOzNMOzQ,OtOzOzOYP@PHOdO{P.O[P=QuPQP|WCNCYmWiS.EvOmC(OPOn]pP@WOVbQIOzOsOcOzNMOzQ,OtOzOzOWP@PEOeO{P.OeP8QcPNQ#WZN=Y]X&amp;S-F/OoC'ObOt]qP+WSVeQIOzOsOcOzNMOzQ,OtOzOzOTP@P?OfOzP'OmP1QDPMQ,WuN4YHX9S2FMOrC'OzOv]qOnWWViQIOzOsObOzNMOzQ.OvOzOzOQPAP7OgOzOzOrP,PmPPQ0X'N(Y'XAS8FlOyC'P4Ox]pOYW[VnQHOzOsObOzNMOzQ0OxOzOzONPBP0OhOzOpOyP%P+PNQ4X-MxXcX@S&lt;G0P#C(P@O{]pOOWaVrQHOzOrObOzNMOzQ2O{OzOzOKPBP*OiOzObP%OzOPPKQ7X/MhX?X&gt;SBGNP(C(PAO~]pOMWeVvQHOzOrObOzNMOzQ4O|OzOzOIPBP&amp;OjOzOWP+OuN|PKQ2X,MZW}X3SDGdP,C(P&lt;P$]pOSWiVzQHOzOrObOzNMOzQ4O|OzOzOGPBP$OjOzOQP1OpNgPJQ/X'MMWeX'SHGvP.CAP6P(]UO]WmV~QHOzOrObOzNMOzQ4O|OzOzOGPCP#OjOzOMP3OkNcPJQ&amp;W}MFWSWuSNH%P,D-P3P([kOcWqW%QHOzOsObOzNMOzQ4O|OzOzOFPCP#OjOzOHP7OhNePEPvWsM&gt;WIWjSQH*P)E:P1P*Z]OgWtW(QHOzOuOaOzNMOzQ4O}OzOzOFPDO~OjOzOGP8OgNaPDPcWiM;WEWYSUH.P&amp;FbP-P/Y6OjWvW+QHOzOwOaOzNMOzQ4O}OzOzOFPDO}OjOzOEP6ObNkP;PbWbM=WHWKScH5O}H9P*P-W^OpWyW.QHOzOxOaOzNMOzQ4O}OzOzOEPEO{OjOzO?P4OcNdPFPAW_M&gt;WJWESlH8OzIrP(P)V&amp;OsW|W1QHOzOyOaOzNMOzQ4O}OzOzODPEOyOjOzO=P6OaNnP7P=WWM=WPW?SqH@OzKGP.P(TOOnX$W5QHOzOyOaOzNMOzQ4O}OzOyO?PFOuOlOzO6P9O_NiP:P'WTM&lt;WNW&gt;SrHPOoLiPBP$S/OZX*W;QGOzOyO_OzNMP+Q6P#OOOxO/PLOmOpOzO,P:OaNyP4OsWUMJW$W?SjI'OTMnP[OyR*O&lt;X=WMQDOzO{O[OzNMPDQHP,NoOvNqPXOdOvOzNzP=O_O:P-OmW_MkUvW=SQJ7O;NLPjOmQJO'XkW{Q&gt;OzO~OVOzNMPUQgP=NROsNNPgOWO~OzNePBOaOdO~OgWlN8T;W&gt;S*KsO1N_P_OcQ8O/YTXgQ7OzP&amp;OOOzNMP]R.PPNXOqN)PuOLP*OzNNPIOdP1OwO^WlNjREW6RRMkO3NkP8OYQ-ORZOYbQ/OzP*OIOzNLPWRRPfNxOoM^Q%OBP1O{N8PPOfP]OjO]WeO&gt;PHW,QwOiO8NuOcOOQ#P#[RZeQ)OzP-OCOzNLPHRsPwODOmM&lt;Q-O9P7O{N%PWOjQ&amp;OcOVWQOkNTVwQ&lt;QXO&lt;O#O:OGPuPE]S[fQ%OzP/O@OzNLP1S+Q'OiOmL}Q/O2P&lt;O|MnPbOqQDOSONWBP/L|ViPaS)OBO,O0OAPlPN^J][Q$OzP0O?OzNLOzS0Q)OzOmLlQ/O/P@O|MbPgOwQUOPOKW/PFKxV[P6T&amp;OUO4ODOHPdP=_/^@Q$OzP0O?OzNLOzS0Q)OzOmLdQ/O-PAO|M^PfO{QXOROIVxPQKMVUO|THOnO&lt;OdOZPZP#_T^gQ$OzP0O?OzNLOzS0Q)OzOmL^Q/O+PCO|MUPiP#Q]OPOAVtPQKEV]OkTKO~ODOxOlPROp_e^vQ#OzP0O?OzNMOzS0Q*OzOmLYQ0O)PEO|MPPgP'Q^ONO&gt;VnPXKDVeOYTEP(OKP$OsPKOl_m^~Q#OzP0O?OzNMOzS1Q,OzOmLUQ0O'PGO|MNPhP,QYOMO7VgP_KCVfOHTCP&amp;OQP$OsPEOs_u_)P~OzP1O?OzNNOzS2Q.OzOlLQQ1O%PHO|MFPgP0QZOMO1VfPhK@VmO;TEP%OWO}OrP?Ox_}_1P}OzP1O?OzNOOzS4Q1OzOlLMQ1O$PJO}MDPfP3QZONO.V^PmK=VoO1TGP%O^OzOrP9Oxa(_9P|OzP1O?OzNOOzS5Q4OzOlLJQ2O#PKO}M=PdP9QZOLO&amp;V]PsK7VvO'TFP$OdOzOtP4Oya/_?P{OzP2O?OzNPOzS7Q7OzOlLGQ3N}PLO}M;PcP;QVOIN}VWPwK5VxN}TIO}OhOyOtP0O{a4_EPzOzP2O?OzNQOzS8Q9OzOlLDQ3N}PMO}M6P_P?QSOKNxVUP{K1V|NwTJO|OlOuOuP,O{a:_JPyOzP2O?OzNROzS9Q&lt;OzOlLBQ4N|PNO}M4P^PCQTOHNrVRPzK)V~NqTKO~OoOuOtP)O|a&gt;_OPxOzP2O?OzNROzS:Q&gt;OzOlLAQ4N{POO}M.P^PEQUOGNnVQP}K(W)NlTMP%OrOwOvP&amp;O{aB_RPxOzP3O?OzNSOzS;Q?OzOlL?Q4N{POO}M+PZPFQUOLNjVLQ#K&amp;W*NiTOP%OuOxOwP#OxaD_UPxOzP3O?OzNSOzS;Q?OzOlL&gt;Q4NzPOO}M)PXPGQSOINhVGQ&amp;K'W/NfTOP$OwOyOwO}OvaG_WPxOzP3O?OzNSOzS;Q?OzOlL&gt;Q4N~PMO}M'PYPHQQOKNfV@Q&amp;K&amp;W/NcTMOwOxP*OyO|O]aH_YPxOzP3O?OzNSOzS;Q?OzOlLKQ3O7P@O|M*PXPHQIOVNiV2PrKKW)NsT&amp;PCOyPRPjO{NnaD_UP{P*P3O?OTNPP+S9Q;OSOoLwQ,ObP&amp;OzMSPGPAQ-OwNwUROxM_VCOlQvREOzOvS)OzNO_I^eQ=P?P7O=O.N:P@R~PsO+OsM[Q$P6OeOzNMP#P;PhPNO&amp;SvNiRMTJPoMAT_OzN:TYOzOB[R[,QhP=P;O;OJMyP&gt;R_PAOHOvN&lt;PzPZOPO|OPORP&gt;PKQ&amp;N|QzNpX+QzPLH+UFOzMLTzOzPdWAWAR%P$P&gt;O:OuMgP$RKP#OuOvNZPzPlOKO|P5O8PEPAQ:NpP^Ot[uP9O,DaT_OzN#SzOzQ*SZS~R&amp;OzP&gt;O:OzMfOzRJO~OzOuN[P{PsONO|PLO4PIPGQ&gt;NlP,PZ]yOVN&gt;CjQUOzOYQ^OzP,QiR&gt;R'OzP&gt;O:OzMdOzRNP$OzOuNSP~PxOSO|PXO:PKPOQ3NkOnPx]^O&lt;N'D%P$OzPRPFOzOHQKR$R)OzP&gt;O&lt;OzMaOzRWP*OzOtNLQ%P|OWO|PdO@PKPUQ-NlOWQ+]:O*MzDGOmOzPVP6OzOGQKR#R+OzP=O=OzM[OzRbP1OzOtNFQ&amp;P~O]O|PjOFPKP^Q%NlOKQ9[wN{MvDeOrOzPOP;OzONQFQxR,OzP=O&gt;OzMYOzRfP3OzOtNAQ&amp;P}ObO|PkONPKPfPzNmO@Q;[ZNxMzD|OrOzPMP;OzORQ@QsR,OzP=O&gt;OyMYO{RfP3OxOtN&gt;Q'P{OfO{PkOUPKPdPpNoO:Q9[=NwN(E7OgOzPSP2OzOPQ?QrR+O~P&lt;O?OmMZP%RgP5OfOtN;Q'PwOkO{PfOaPKP^PfNmO8Q0ZwN|N2EPOYOzP[P(OzOJQEQxR)P&amp;P;OAOdM^P*RkP8OVOtN8Q(PqOqO{PYOjPIPUP_NpO9Q&amp;ZPO)N&gt;EoOROzPdO~OzOCQQR)R&amp;P)P:ODO]MbP/RoP&lt;OMOtN5Q*PjOvOzPOOtPGPIPSNvO6PyZ+O.NMF6OEOzPlO{OzO&gt;QdR&lt;Q~P+P8OHOYMfP2RuPBOIOtN2Q+PcO|OzPAO~PFP;PINtOAPoYVO3N]FYO?OzPrOxOzO;QyRSQyP-P5OLOYMjP4R{PHOIOtN/Q-PYP&amp;OzP5P+PCP-P=NxOBPeY*O8NrG)OBOzPsOwOzO9R6RpQtP-P3OQO]MoP5S&amp;POOMOtN,Q.PQP+OzP(P5P@OwP1NyOEP]XXO:O(GSO?OzPuOuOzO;RQS2QoP,P1OUObMsP3S-PVOTOtN*Q0PIP0OyOsP&gt;P&gt;OgP'NwOLPTX)O@O9G}O@OzPuOtOzO?RoSPQkP*P.OYOhMxP1S3P]O^OtN(Q1PBP5OyOePIP=OUOvNxOPPLWWOCOGHIO&gt;OzPqOqOzOCS0SrQgP(P-O^OnM{P-S8PcOhOtN&amp;Q2P;P:OyOSPOP:OIOqNxObPGW,OHOVHqO=OzPkOqOzOISLT4QdP$P+OaOtM~P(S=PgOpOtN$Q2P5P&gt;OyOEPTP8O:OfNuOqPBV^OHOfI6OAOzPeOqOzOPSiTQQbO}P*OcOxN$O~S?PjOwOtN#Q2P0PAOzO&lt;PZP6O,O[NwO|PAV9OGOkISOCOzP[OpOzOXT%TmQbOzP*OcOzN$OzS?PjOzOtM~Q2P,PCOzO1PZP3O#OWNuP2PGUvOFOwImOHOzPPOpOzOcT9U&amp;QbOzP*OcOzN$OzS?PjOzOtM~Q2P+PEOzO-P_P0NyORNxP;PMUaOEOxI~OQOzPDOqOzOmTIU7QbOzP*OcOzN$OzS?PjOzOtM~Q2P*PFOzO,PeP,NtOJNzPAPSUPODOzJ.O[OzP:OvOzOwTSUBQbOzP*OcOzN$OzS?PjOzOtM~Q2P)PGOzO'PiP(NwOEN{PIPWUGOGO}J5OeOzP7OzOzO|TYUHQbOzP*OdOzN$OzS?PjOzOtN#Q2P)PHOzO)PlP&amp;NyO&lt;N}PIPaU?OEP$J9OgOzP5OzOzP#T^ULQbOzP)OdOzN%OzS&gt;PjOzOtN#Q1P(PHOzO'PqO~N}O6O%PMPfU8OJP(J&gt;OlOzP4OzOzP%TcUPQaOzP)OeOzN%OzS=PjOzOtN$Q0P(PIOzO%PvO{O#O3O%PJPhU1OLP.JCOsOzP5O~OzP%TgUTQaOzP(OfOzN&amp;OzS&lt;PjOzOtN%Q0P'PJOzO&amp;P{OwO$O+O&amp;PDPmU+OIP0JFOxOzP3P$OzP$TkUXQaOzP'OgOzN'OzS;PjOzOtN%Q/P'PKOzO$P{OtO&amp;O)O%P&gt;PqU%OGP8JJOwOzP1P%OzP$TnU]Q_OzP&amp;OhOzN(OzS9PjOzOuN'Q.P&amp;PKOzO'P}OmO#O#O(P9PuT~O&gt;P=JPOuOzP0P'OzP#TrUaQ_OzP%OjOzN)OzS7PjOzOuN(Q-P&amp;PLOzO%P|OjO#O#O%P6PyTwO9PEJSO|OzP1P'OzO}TuUdQ^OzP#OkOzN*OzS6PjOzOuN)Q,P&amp;PMOzO%PyOeN}N{O*P-P~TrO0PKJYP(OzP/P)OzO{TxUgQ^OzO~OlOzN+OzS4PkOzOuN*Q+P%PMOzO&amp;PxO_N}NrO.O}PyTkO&amp;PQJbP2OzP,P+OzOzT{UjQ]OzO}OnOzN,OzS3PkOzOuN,Q*P%PNOzO'PwOYO$NlO-OkPpTcNxPVJjP;OzP*P(OzOxT}UmQ]OzO|OoOzN-OzS1PkOzOuN-Q)P%PNOzO&amp;PvOSO#NbO-OVPbT[NrPZJsPAOzP'P#OzOuU$UoQ[OzO{OpOzN-OzS0PkOzOuN/Q)P$POOzO)PtOLN~NQO0O=PPTWNlPZK$PFOzP#OzOzOqU&amp;UqQ[OzO{OpOzN.OzS/PkOzOvN1Q(P$POOzO(PnOGN~NLO-O*P&lt;TONhPZK.PFOzO|OzOzOkU'UsQ[OzOzOqOzN.OzS.PkOzOvN3Q(P$POOzO'PgO@O&amp;NDO/NtP,TLNbPYK=PNOzOyO{OzOeU)UtQ[OzOzOqOzN/OzS.PkOzOvN4Q(P#POOzO(PZO8O&amp;N=O1NVOtTLNWPVKOPXOzOvOyOzO_U*UuQ[OzOzOqOzN/OzS.PkOzOvN6Q(P#POOzO&amp;PQO2O+N4O7N=OaTKNRPNKaPYOzOwOwOzOWU+UvQ[OzOzOqOzN/OzS.PkOzOvN8Q(O~POOzO'PEO+O-N2O=MzOSTONHP=KqPXOzOvOvOzOPU,UwQ[OzOzOqOzN/OzS.PkOzOvN:Q(O~POOzO(P1O#O-N6OGMaOQTWN;P2L)PROzOvOuOzONU,UwQ[OzOzOqOzN/OzS.PkOzOvN&lt;Q(O}POOzO(O}NzO/N4OOMIOMT^N3P$L&lt;PNOzOwOuOzOQU,UxQZP$O{OqOiN/P-S,PkOKOvN?Q&amp;O}POOzO&amp;OlNwO0N5OUM7OKTbN/O{LNPIOzOxOuOzOQU,UwQZP*O}OrOUN0P=S&amp;PjN{OvNAQ$O|POOzO'O]NwO0N7OXM&amp;OLTdN(OpL^PCOzOvOtOzOPU+UwQXP/P$OsOFN3PLRyPhNROwNDP}O|POOzO$OMNvO5N&lt;O]LxOHTeN(OgLoPBOzOtOuOzOYU*UvQVP5P)OtO:N6PZRlPfN4OwNHPzO{POOzO$OBNwO7N8OeLlO@TeN'OlL|P=OzOsOyOzOdU)UtQTP9P.OuO1N:PiRZPdMxOxNKPvOzPOOzN|O8NwOAN7OmLjO6TdN(OqM/P7OzOtO}OzO_U'UsQQP=P5OwO+N&gt;PsRIPbMiOxNOPqOzPOOzN|O.NyOKN5OwLeO.TbM~OmM:P4OzOtO~OzO[U%UqQNP@P&lt;OyO(NBP|R5P^MaOyNTPmOyPNOzN{O+NyOTN/P%LcN}T_M|OaMEP,OzOtP$OzOcU#UnQKPCPCO{O(NGQ%Q|PZMaOzNXPhOxPNOzNxN~NyOWN4P'LiNwT^M{OeMQP'OzOuP&amp;OzOhT|UlQHPDPKO}O+NMQ)QgPWMgOzN^PcOxPNOzNyN~N{OSN0OzLmNkTXMxO]MUP$OzOuP)OzOfTyUhQEPDPSP#O0NRQ)QOPTMtO{NdP]OwPMOzNxN{O#OVN*O~LqNgTUMqOVM]O{OzOuP(OzOdTvUeQAPCPZP%O6NWQ'Q9PQN)O|NiPWOvPMOzNvNzN~OaN(P)L}N^TTMqOLMeOxOzOvP&amp;OzOgTrUaQ&gt;PAPdP'O&gt;N]P~Q#PNN=O|NnPSOvPLOzNrN}O(OjM|P&amp;M+NYTNMsOBMeOyOzOxP&amp;OzOkTnU[Q;P?PkP(OGNcPwPkPKNTO}NtPOOuPLOzNrN}O,OoMvP)M1NYTIMrOCMhOuOzO{P%OzOnTjUWQ8P;PrP*OPNgPmPWPHNnO}NyPKOtPKOzNvN~O1OpMpP*M7N^TDMnO;MiOrOzO{O~OzOpTeURQ6P7PxP,OZNkPbPFPFO*O~O#PHOsPKOzNvO'O6OoMlP'M@N_T&gt;MrO:MhOrOzO|O}OzOtT_UMQ4P2P}P-OeNoPRP8PDOAO~O)PEOrPJOzNwO)O9OwMhP+MHNeT;MuO8MjOqOzP#O}OzOwTYUHQ2P,Q%P.OmNqPCP-PBOUO~O0PDOrPIOzNtO.OBP%MbP)MTNkT0M}O&gt;MeOoOzP$O}OzO|TSUBQ1P&amp;Q'P/OsNsP3P&amp;PAOiO~O6PCOqPHOzNvO0ODP*M^P.M^NuT.N%OEMfOoOzP$O~OzO{TMU&lt;Q1O|Q(P/OyNtP#O~P@OwO~O=PCOpPHOzNtO2OIP2M]P/MkN}T'N,OLMfOoOzP&amp;P#OzO|TGU6Q1OzQ)P/OzNtOzO~P@OzO~OCPCOoPGOzNuO4ONP9MZP1MvO-S~N/OXMgOoOzP'P%OzO}T@U0Q1OzQ)P/OzNtOzO~P@OzO~OJPCOnPFOzNuO:OOPAMUP5N#O4SzN4ObMlOnOzP)P&amp;OzO|T:U)Q1OzQ)P/OzNtOzO~P@OzO~OQPCOnPEOzNuO:OSPDMUP4N3O?SqN8OmMlOlOzP*P(OzO{T2T~Q1OzQ)P/OzNtOzO~P@OzO~OWPCOmPDOzNwO&gt;OTPMMRP9N?ODSjN9OqMpOeOzP(P+OzO~T+TvQ1OzQ)P/OzNtOzO~P@OzO~OXPCOmPDOzNuOBOYPPMNP:NUOHSaN:O~MmO[OzP&amp;P,OzP&amp;T&amp;TqQ1OzQ)P/OzNtOzO~P@Oz" },
+	up3 = { go = 0.1, stop = 9.6, free = true, mood = { { 0, "cold" } }, count = 289, hands = { "open", "open" }, data = "OzOtP(OrP$OzS]OmP;LiOnOUMFPdO9MLNpP}O/OzO|O}OzP#QmQ(P8OzP+OzOzO_P'P-O{O^OzOrP*OqP%OzS[OnP:LhOsObMWPiO9MKNpPzNMPDP%P#OzP&amp;R.Q)P;OzP*OzOzO[P0P4O}OIOzOoP-OnP'OzSWOqP9L[OqOcN-PmO9MLNqPtMbPnP.P%OzP*R~Q,P@OzP(O{OzOVP6P&gt;P%O@OzOkP0OkP)OzSQOwP:LTOlOiNfPkO7MKNoPjM]Q;P9P$OzP*SzQ0PGOzP'O|OzOOP9PJP)OAOzOgP4OhP+OzSKO{P9LOOkOnOAPqO7MNNmPdMlQfP?O}OzP)TnQ4PMOzP%O|OzOIP8PVP.OKOzOcP7OeP-OzSEO~P9LKOiOtOyPrO5MPNjP]MxR2P?O|OzP'UXQ8PSOzP#O}OzOCP4PcP2OYOzO^P:OcP/OzSBP$P8LEOhOwPPPnO2MQNfPXN)RXPDO{OzP'V=Q=PWOzO~O}OzO&gt;P,PlP5OjOzOYP&lt;O_P1OzS&lt;P&amp;P7LBOgP$Q-PoO/MTNePSN8R}PKOzOzP&amp;VvQCPZOzO~O~OzO&lt;P#PqP7OvOzOVP&lt;O]P3OzS8P)P7L&gt;OeP)QdPsO,MUNaPNNIS@PMOyOzP%WGQHP[OzO}O~OzO;OzPrP8OzOzORP&lt;OZP4OzS4P*P6L&lt;OeP4R=PyO)MVN^PJNYSYPIOxOzP&amp;WkQNP[OzO}O~OzO;OzPrP8OzOzONP&lt;OXP6O{S1P+P7L:OeP8RwPxNzMWN]PDNgSoPLOwOzP%X&amp;QTP[OzO}O~OzO;O~PrP8OlOzOJP&gt;OVP7O{S-P.P7L5ObP8SWPzNfMYNXP@NkS{PZOuOzP&amp;X2Q[P]OzO}O}OzO:P-PxP9ONOzOEPAOSP8O{S,P1P7L4O^P=T=Q$N;MWNZP:NkT#PqOpOzP'X;QfPaOzO{O}OzO7P6Q&amp;P;O=OzO@PEOQP:O{S(P1P4L2O^PDU(Q:M]M]NbP8NmT#Q)OlOzP&amp;XDQpPdOzOzO|OzO3P;Q3P&gt;O9OzO;PIOOP;O{R}P2P4L3O^PFUtQYLtMeN]P2NtT#Q&gt;OiOzP&amp;XLQ|PhOzOxO|OzO/P&lt;QBPAO@OzO7PNONP&lt;O{RqP5P3L7O]PNViR/L/MsNVP-O$T#Q&lt;OhOzP(XSR,PlOzOvO{OzO+P9QPPEOMOzO3PQOLP=O{RnP7P3L6O]PRWBRUK&lt;MvNXP'O8T$Q-OmOzP*XYR8PoOzOtO{OzO'P2Q]PGO_OzO/PTOKP&gt;O{RgP7P1L7O^PWWpS*JTMyNdO~OKT$Q$OsOzP-X_RCPrOzOsOzOzO%P)QgPIOoOzO,PUOJP&gt;O{RbP8P.L8O_PaX5SXIyMyNmOwO]T$PnOwOzP/XdRMPsOzOsOzOzO$OzQjPJOzOzO)PUOIP?O{R[P;P-L9O^PiXJS~IOMxNsOoOmT$PTO|OzP2XgRVPsOzOsOzOzO$OzQjPJOzOzO(PUOIP?O{RVP&gt;P+L9O_PnXVT&lt;I&gt;MuO'OfOwT$P6P'OzP6XiR[PsOzOsOzOzO$OzQjPJOzOzO'PUOIP@O{ROPBP'L9O]PvXXTCI;MrO:O^O~T%OwP1OzP:XjRaPsOzOsOzOzO$OzQjPJOzOzO&amp;PUOHP@O{RJPEP%L=O]P}XRTDI;MhOXOSP'T%OzP5OzP?XkRbPsOzOsOzOzO$OzQjPJOzOzO&amp;PUOHP@O{RCPMO{L&gt;OVQ'XXTNIJMbOsOKP,T$P.P5OzP&lt;XlRdPsOzOsOzOzO$OzQkPJOzOzO%PUOHP@O{R9PVOuLCOSQ+XbTcIdM[P#OEP0T$P0P8OzP7XlRePsOzOsOzOzO$OzQkPJOzOzO$PUOHPAO{R'PcOnLOOKQ2XqTuJ%M]P)OBP0T$P*P;OzP0XmRgPsOzOsOzOzO$OzQkPKOzOzO$PUOGPAO{QrPlOhLSONQ+X|U'JCMXO}OAP,T$P4P?OzP)XmRhPsOzOsOzOzO$OzQkPKOzOzO#PUOGPAO{QpPsO]LOONQ,Y*U&lt;JcMEOwOEP'T$P:PDOzP&amp;XnRiPsOzOsOzOzO$OzQlPKOzOzO#PUOGPAO{QbP|OZLVOIQ,Y&gt;UIJ}M8OeOBP#T%P,PNOzO{XnRjPrOzOsOzOzO$OzQlPLOzOzN~PVOGPBO{QXPuOVLYOQQ.YEUWK)LyOQODO{T%O~PWOzOuXoRlPrOzOsOzOzO$OzQlPLOzOzN~PVOGPBO{QKP{OWLbOLQ.YUUWK7LaO'O?O|T%OlP^OzOqXoRmPrOzOrOzOzO$OzQmPLOzOyN}PVOFPBO{Q?PvO[LkOQQ1YWUOK3L?NPO8P$T$OaPcOzOoXoRnPrOzOrOzOzO$OzQmPMOzOyN}PVOFPBO{Q2PrObLrORQ0Y^UJK9K}MuO,P-T$OaPaOzOpXoRoPrOzOrOzOzO$OzQnPMOzOyN|PVOFPCO{Q#PtOkL~OOQ/Y_U&lt;KCKbM5NvP4T$OWPXOzOsXoRpPrOzOrOzOzO$OzQnPMOzOyN|PVOFPCO{PtPuOuM*OMQ,Y[U+KLKGL_NaP7T$OYPOOzOwXpRqPrOzOrOzOzO$OzQoPNOzOyN{PVOFPCO{PdPqP%M7OSQ'YaT~KYK8L&gt;NIP9T$O[PFOzOyXpRrPrOzOrOzOzO$OzQoPNOzOyN{PWOFPCO{PVPjP2MBOWQ#YaTrKeK+L/N5P8T$OVP&gt;OzO{XpRrPrOzOrOzOzO$OzQoPOOzOyN{PWOFPCO{PCPhP@MUORP{YhT_KsK(L%MyP7T$OYP;OzP#XpRsPrOzOrOzOzO$OzQpPOOzOyNzPWOEPCO{P1P^POMmOTPwYpTVK}K%K}M^P:T$OsP5OzP,XpRtPrOzOrOzOzO$OzQpPOOzOyNzPWOEPDO{OxPSP[N*OXPwZ(TfL&gt;K,L&amp;M@P9T$P*P'OzP8XpRtPrOzOrOzOzO$OzQqPPOzOyNzPWOEPDO{OePIPhNCO[PzZ&gt;TrLWK?L*L{P/T$P*OrOzPDXqRuPrOzOrOzOzO$OzQqPPOzOyNyPWOEPDO{ORPAPoNWOYQ$ZVTzLrK]L)LZO}T%P&amp;O^OzPMXqRvPrOzOrOzOzO$OzQqPPOzOyNyPWOEPDO{OCP&lt;PwNmOXQ'ZsTzM#L-L.L7OnT%O}OLOzPRXqRvPrOzOrOzOzO$OzQqPPOzOyNyPWOEPDO{O3P5P|N~ONQ)[7TwM(LfLCKwOaT$OyOBOzPUXqRwPrOzOrOzOzO$OzQrPQOzOyNyPWOEPDO{O(P,Q#O/OUQ+[TTsM#MBLiKbOUT$OwO:OzPVXqRwPrOzOrOzOzO$OzQrPQOzOyNyPWOEPDO{NvP#Q&amp;O&gt;OSQ.[yToLrN+M&gt;KOOMT$O|O5OzPUXrRwPrOzOrOzOzO$OzQrPQOzOyNxPWOEPDO{NnOvQ(OIO^Q1]ATnLhNpM~KFODT$O~O3OzPQXrRxPrOzOrOzOzO$OzQrPQOzOyNxPWOEPDO{NcOqQ&amp;OSOcQ9]kTkLWOYNZKCO=T$P$O2OzPMXrRxPrOzOrOzOzO$OzQrPQOzOyNxPWOEPDO{N[OlQ#OWOfQ&lt;^5TiLLP?O2KDO9T$P*O2OzPHXsRxPrOzOrOzOzO$OzQrPQOzOyNxPWOEPDO{NUOkPzO]OjQ&gt;^cTeLEQ#OZKGO5T$P+O4OzPBXsRxPrOzOrOzOzO$OzQrPQOzOyNxPWOEPDO{NPOhPtOeOlQB_1TaL=Q]P&amp;KMO3T$P+O9OzP&lt;XtRyPrOzOrOzOzO$OzQrPQOzOyNxPWOEPDO{NQOfPkOhOlQH_UT[L7R0PEKYO2T$P'O:OzP6XuRyPrOzOrOzOzO$OzQrPQOzOyNxPWOEPDO{NOOiPcOiOgQF_}TQL-RcPVKdO1T$O}O8OzP1XuRyPrOzOrOzOzO$OzQrPQOzOyNxPWOEPDO{NMOlPYOjOeQEaCTFK}S5PfKoO6T$OsO9OzP-XvRyPrOzOrOzOzO$O}QrPQOqOyNyPVOFPCO{NQOrPROaOaQ=aST4KjS^PqK|O&gt;T$OhO&gt;OzP(XzRxPrOzOrOzOzO$P&amp;QoPOOcOyNzPUOGPAO{NVOvPJOYO[Q:aWS}KZT&amp;PzL0O&gt;T#OdOGOzO~Y'RvPrOzOsOyOzO$P*QjPMOXOzN|PSOIP?O{NYO{PCOcOQQ?a]SfKNTDQ&amp;LAO=SzOaOTOzOyY6RsPsOzOsOxOzO$P.QdPIOSOzN~PQOKP=O{NaP#P;ORO[Q0aRSMKDTTQ+LROFSrOZOeOzOtYJRoPsOzOtOvOzO$P/Q[PFOTOzO%PNOMP:O{NhP'P6OMO[Q)a?S3K;T]Q2LgOOSgOTOtOzOpYcRiPsOzOtOuOzO$P0QSPBOXOzO(PLOPP7O{NlP+P.OLOZQ'a'RxK5T_Q9M#O_SXOOP$OzOkY}RdPtOzOuOtOzO$P.QLP&gt;OaOzO+PJORP4O{NsP*P(OGO_P|_WRdK0TUQAM8OrSHOKP-OzOjZ:R]PtOzOvOrOzO#P+QFP:OiOzO.PHOUP1OzN|P,O|OAO^Pw_$RMK2TDQEMNP$S6OIP4OzOiZTRVPtOzOvOqOzO#P&amp;QAP8OqOzO2PGOXP.OzO%P/OvOBO]Ps^KR6K;T4QFMcP0R~OJP7OzOlZmRQPtOzOvOqOzO#O}Q&gt;P6OwOzO5PGO[P,OzO-P0OpO:OaPi]qQzKJSzQBMnP&lt;RhOMP8OzOo[%RLPtOzOvOqOzO#OzQ=P6OzOzO9PGO^P*OzO1P2OkO5OcPd]:QaKaSeQ&gt;MvPHRNORP7OzOr[5RIPtOzOvOqOzO#OzQ=P6OzOzO&lt;PGObP(OzO6P2OeO3OhPZ[bQHK}SNQ:M|PaR5OWP2OzOv[?RGPtOzOvOqOzO#OzQ=P6OzOzO@PFOeP&amp;OzO8P3OcO5OgPS[)Q+LNS&gt;Q2M|Q;QvORP,OzOw[=RFPsOzOwOqOzO$OzQ;P5OzOzOEPDOiP#OzO?P2OaO0OkPEZ8P]M8S*Q-MzR7QXOGP+OzOyZyRFPqOzOxOqOzO'OzQ3P1OzOzOKPBOmO}OzOEP-O[O9OgPKY2P5N:RrQ1M{S*Q:OBP&amp;OzO{Z.RFPnOzOzOqOzO*OzQ*P-OzOzOPP?OqO|OzOHP)O[O/OvP0X)OrOARgQ3MwSPPyODP#OzO{Y#RFPkOzO|OqOzO-OzP}P)OzOzOUP&gt;OtOzOzOOP)OZO5OjP0VwO_PDRXQ3MwSIPZONO~OzO|WiRFPiOzO}OqOzO/OzPxP'OzOzOWP&gt;OvOzOzORP+OYO'OqOxU{OWQ4RQQ/MuRpP&lt;ObOzOzO}VYRFPiOzO}OqOzO/OzPwP'OzOzOXP&gt;OwOzOzOUP*OZO$OpOgU&lt;O[Q^RNQ0MqQ~OzOrOyOzO|UdRFPiOzO}OqOzO/OzPwP'OzOzOXP&gt;OyOzOzOXP'OZN|OqO^TpObQoRIQ1MpQEOSO{OwOzO{U,RFPiOzO}OqOzO/OzPwP'OzOzOXP&gt;OzOzOzOXP%O[NzOpOSTOOgQvRJQ1MmQ4N~P$OxOzOyT_RFPiOzO}OqOzO/OzPwP'OzOzOXP&gt;O{OzOzOYP#O^NtOtOGT,OnQ~RGQ1MlQ0NAP'OwOzOwT:RFPiOzO}OqOzO/OzPwP'OzOzOXP&gt;O}OzOzO[O}O^NpOtOFShOrR*RHQ1MlQ(MXP)OuOzOuSsRFPiOzO}OqOzO/OzPwP'OzOzOXP&gt;O}OzOzO^O{OaNiOwOCSGOuR/RGQ1MmPwLiP+OwOzOuSRRFPiOzO}OqOzO/OzPwP'OzOzOXP&gt;O~OzOzO]O{OfNfOsO@S2OsR0RJQ,MjPjKtP*OxOzOtS8RFPiOzO}OqOzO/OzPwP'OzOzOXP&gt;O~OzOzO]OzOjNaOxOCRzOrR3RHQ&amp;MgP^J{P(O{P,OsR}RFPiOzO}OqOzO/OzPwP'OzOzOWP&gt;O~OzOzObOvOmNYP#OGRhOsR8RBP|MdPQJ$P#O~PSOsRlRFPiOzO}OqOzO/OzPwP'OzOzOSP&gt;O{OzOzOZOvOpN_P$OERdOnR?REPqM^PKI*O{P&amp;Q6OuR^RFPiOzO~OpOzO.OzPyP(OzOzOHPAOwOzOzOTOqOsNgP&amp;OIRaOrRJRFPfMSPMH1O|P,R+OzRSREPkOzP#OkOzO-OzP~P-OzOzO9PCOrOzOzOMOpOvNnP*OIRXOuRYRGPWMCPOG;O{P/S-P#RKRCPmOzP%OfOzO*OzQ(P2OzOzO'PFOmOzOzO?OmOyN~P.OJRZOxRlRQPRM3POFKOzP/T9P'RCR?PoOzP&amp;O_OzO(OzQ/P8OzOyNsPIOiOzOzO6OjO|O0P2OMRWOxR}RWPML|PNEdOyP0UKP+R=R;PqOzP(OYOzO&amp;OzQ4P=OzOyNePJOfOzOzO)OfP$O?P3OLRYOxS1RbPKLfPIE&amp;OtP1VaP,R7R7PqOzP(OWOzO%OzQ7P?OzOyN]PJOeOzOzO$OcP%OGP3ONRWOwSERdPHLQPDDOOmP/WrP.R2R3PqOzP(OWOzO%OzQ7P?OzOyN]PJOeOzOzN|O^P(OMP7OORXOvSVRePHL=P?D*OgP/X~P0R/R/PqO{P)OWOzO%O{Q7P?OzOyNhPLOgOzOzN|OZP+OUP6OORWOrShRcPEL'P@CoObP0Z%P5R,R+PqP*P-OUOzO%P*Q7PAOzOzN{POOjOzOzN{OYP,O^P5OQRTOnT$RdPCKlPCCgO[P5ZuP8R)R'PrP?P6OQOzO%P?Q7PEOzOzO:PSOmOzOzO#OUP,OcP;ORRPOkT&lt;R[PBKRPCCgOVP9[VP&lt;R&amp;R#PrP]PBOMOzO&amp;P^Q7PIOzOzO[PXOqOzOzO(ORP,OeP9OVRLOiTYRUP&gt;K6PCCgORP=]#PAR#QzPrQ&amp;PQOGOrO&amp;Q'Q8POOrOzP(P_OvOzOzO0OQP-OgP;OXREOgTvRKP9JsPDCgOQP@]1PEQ}QuPrQOPdO@ONO&amp;QPQ8PVOLOzPRPgOzOzOzO7ONP.OkP=OYR?OdU6RDP3JOPCCgOPPB]1PHQ{QqPrQ|PuO9NpO'Q~Q8P^NmO{Q%PmP#OzOzO&gt;OLP/OlP&gt;O]R;ObUQR=P-J+PBCgONPD]1PJQxQlPsRKQ+O1N%O'RNQ8PgM|O{QTPsP(OzOzOGOLP2OrP&gt;O_R4O_UoR4P$IbP@CgOLPD]1PLQwQgPsRxQ=O*M4O(R{Q9PnM.O{R*PyP,OzOzOOOKP4OsP@ObR1O^V/R-OyI;P@CgOKPB]1PLQuQcPsSCQMO$LMO(SGQ9PtLGO{RXP~P0OzOzOXOKP6OtP&gt;ObR+O^VKR(OsHuP?CgOLPA]1PKQtQ_PsSgQ[NzKxO(SkQ9PzKsO{S+Q&amp;P4OzOzOaOJP8OxPBOeR(O^VhR%OpHSP:CgOLP&gt;]1PIQrQ[PsT&amp;QiNuKYO)T+Q9Q#KUO{STQ)P7OzOzOiOLP:O|P&gt;OhR(O[W$R#OkH5P6CgOOP&lt;]1PFQrQXPtT9QpNrKKO)T=Q9Q&amp;KIO|S{Q*P9OzOzOnOMP:P&amp;PBOjR)OWW:R#OjGyP1CgORP8]1PEQqQWPtT@QsNqKGO)TEQ:Q'KEO|T7Q*P;OzOzOpOMP;P.PAOkR0OVWMR)OlGbP0CgOSP7]1PDQqQWPtTCQsNqKFO)THQ9Q'KDO|T@Q*P=OyOzOrOPP&lt;P8PAOlR2OSWdR-OnGHP2CgOVP:]1PBQqQWPtTNQtNqKBO)TSQ9Q'KAO|TQQ+P@OyOzOwOQP&lt;P&lt;P@OlR1OTWxR,OoG1P1CgOUP;]1PCQqQWPtTaQvNpKAO)TgQ9Q'KAO|TjQ+PBOxOzO{OUP=PDP&gt;OiR2OPX0R/OmFsP1CgOTP:]1PGQrQWPtTyQyNoKAO)U#Q9Q'KAO|U+Q,PDOwOzO|OWP&lt;PLPCOjR4OOXFR5OmFXP5CgOUP:]1PGQrQWPuU:Q{NoKAO)UAQ8Q'KAO|ULQ-PFOvOzP%OYP;PTPCOoR2ONX_R7OnFAP0CgORP;]1PEQrQWPuU^R#NnKAO)UgQ7Q&amp;KAO|UuQ.PHOuOzP'OZP;P]PDOmR&lt;ONXsR9OnF'P-CgORP;]1PBQsQWPuV)R'NlKAO*V2Q7Q&amp;KAO}VCQ/PJOtOzP-O[P9PhPEOqR;OOY-R:OrEpP2CgOWP:]1P?QtQWPvVTR+NkKAO*V_Q6Q&amp;KAO}VrQ1PLOsOzP2O]P7PpPFOsR:OSYDR9OvEZP0CgOXP:]1P?QuQWPvW'R/NjKAO*W2Q5Q&amp;KAO}WFQ2PNOrOzP4O^P6PyPGOsR&lt;OUYXR;OzEEP/CgO[P:]1P&gt;QuQWPwWWR4NhKAO*WeQ4Q&amp;KAO~WyQ3PPOpOzP7OaP4Q&amp;PGOwR9OXYnR;O|E2P+CgOZP8]1P=QvQWPwX/R9NgKAO+X&lt;Q3Q&amp;KAO~XPQ5PROoOzP9O^P1Q3PMOyRBO^Z$R;P$D{P&amp;CgOYP9]1P&lt;QwQWPxXcR&gt;NeKAO+XrQ3Q%KAO~Y)Q6PSOnOzP;O[P/Q:PMOyRJOdZ2R7P)DgP$CgO[P9]1P;QxQWPyY;RCNdKAO+YKQ2Q%KAO~Y]Q8PUOmO{PAO[P-Q@PLO}RMOmZAR1P(DQO|CgO]P8]1P:QyQWPyYpRHNbKAO+Z&amp;Q1Q%KAP#Z5Q9PVOkO{PBOVP*QGPPO}RXOzZNR+P0D?OzCgO^P8]1P8QzQWPzZFRMNaKAO,ZZQ0Q%KAP#ZhQ;PXOjO{PFOUP'QMPQP$RYP,Z_R%P.D-O|CgOcP6]1P7Q|QWPzZzRRN_KAO,[2Q/Q$KAP#[:Q&lt;PYOiO{PKOVP#QQPNP&amp;RVP6ZoR$P0C{O}CgOfP6]1P5Q}QWP{[MRVN]KAO,[dQ.Q$KAP$[YQ=PZOhO{PJOXO|QYPNP'RVP=Z}R&amp;P5CnO~CfOjP6]1P4Q~QWP{[{R[N[KAO,]6Q-Q$KAP$[xQ&gt;P[OgO{POOZOyQaPHP(RMPH[.R%P7CaO}CfOlP4]1P4R#QWP|]IRaNZKAO-]cQ-Q$KAP$]7Q?P]OfO{PQO]OvQiPFP,RJPO[:R,P=CUP#CfOsP3]1P1R%QWP|]pReNYKAO-^-Q,Q$KAP$]OQ@P^OeO{PRObOsQoPGP,R&gt;PQ[DR3PDCMP%CfOzP4]1P-R&amp;QWP}^5RhNXKAO-^OQ+Q$KAP$]gQAP^OeO{PUOeOpQsPBP,R0PU[MR3PICDP'CfP#P4]1P)R'QWP}^QRkNWKAO-^mQ+Q#KAP%]yQBP_OdO{PVOdOmQwPDP*R$PU[SR3PTC&gt;P$CfP%P4]1P%R)QWP}^iRmNVKAO-_(Q*Q#KAP%^,QBP_OdO{PZOeOgQuPBP+QwPZ[YR-PZC&lt;OzCfP%P2]1O}R*QWP}^xRnNVKAO-_8Q*Q#KAP%^8QBP_OdO{PZOcOcQvPFP'QqP][ZR)PhC9O{CfP-P0]2OxR,QWP~_%RoNUKAO-_@Q*Q#KAP%^@QBP_OdO{P[O_O]QsPDP)QfP^[ZQ|PrC9O~CgP4P/]2OsR-QWP~_&amp;RoNUKAO._BQ*Q#KAP%^HQBP_OdO{P^O^OWQsP&gt;P+QZPU[VQrP|C=P(CgP=P.]2OqR.QWP~_(RoNUKAO._DQ*Q#KAP%^OQBP_OdO{P_O[OQQsP;P'QMPE[QQhQ*CAP/CgPCP)]2OrR0QWP}_,RoNUKAO._IQ*Q#KAP%^VQBP_OdO{PaOZOLQpP5P#Q@P0[LQbQ1CGP4CgPFO~]2OtR1QXP}_2RoNUKAO._OQ*Q#KAP%^^QBP^OdO{PdOXODQlP)O}Q0Ov[IQWQ1COP8CgPHOx]2OwR2QYP}_9RoNUKAO._VQ*Q#KAP%^eQBP^OdO{PdOSO?QiP'OwQ*OW[@QLQ2CTP9CgPEOv]2OuR4QZP}_ARoNUKAO.__Q*Q#KAP%^kQBP^OdO{PdOLO8QiO}OsQ$O?[&lt;Q=Q2C]PBCgPHOs]2OrR5Q]P}_HRoNUKAO._hQ*Q#KAP%^oQBP]OdO{PeOBO.QeOzOoPxN{[:Q&amp;Q/CiPJCgPLOo]2OsR7Q_P}_PRoNUKAO/_pQ*Q#KAP%^sQBP]OdO{PcO9O'QgOrOoPoNX[6PmQ*CqPLCgPJOm]2OtR9QcP}_WRoNUKAO/_wQ*Q#KAP%^wQBP[OdO{PdO-N{QeOrOoPbN?[7PJPwCxPLCgPEOj]2OtR;QeP}_^RoNUKAO/_~Q*Q#KAP%^yQBPZOdO{PfNvNqQaOxOrP[N/[:O~PlD&amp;PHCgP&gt;Oh]1OsR&gt;QhP}_cRoNUKAO/a&amp;Q*Q#KAP%^zQBPYOdO{PfNgNjQ]OvOsPWMz[=OZP^D0P?CgP&lt;Ob]1OoRAQlP}_fRoNUKAO/a)Q*Q#KAP%^zQBPVOeO{PdNTNeQYOxOsPVMl[6OAPZDAOxC|PEOA]$OaREQpP}_gRnNUKAO/a*Q*Q#KAP%^xQ=PNOgO{P^NFNdQWOxOqPUMiZoO0PVDkO*D^PZNM[VOPRUR$P{_jRcNVKAO0a*Q'Q$KAP$^uQ4PCOjOzPLN9NbQXOwOsP]MmYuO&gt;P_EhN,EdP}MJZrOJS+RRPw_oRLNXKAO2a,P}Q&amp;KAP#^pQ'P6OnOzP8N0NcQTOlOxP^M~XLOrPxG/MDG#QCLbYzOFS~SHPq_wR0NZKAO5a-PuQ(KAO~^jPtP'OrOzOwN)NcQXOaO}PhNDVfPcQ0HrM&amp;HKQeL8XvOEU5TYPka%QiN^KAO8a/PlQ+KAO|^dPcOsOwOzOZM~NhQ[ORP)PhN|TjQ[Q.JcM)IyQyL)WhOPVZU}Pca/QANbKAO;a2PbQ.KAO{^]POOcO{OzO&lt;N#NkQ[OAP2PhO_RmRgPqLVM=KIQxL1VQOjX/WMPZa:PvNeKAO?a4PVQ1KAOz^UP&gt;OSP$OzNyMzNoQTO&lt;P3PkPSPuSvPTNJM^LnQbLDU6O~YcY#PSaDPMNiKAOBa7PKQ5KAOx^NP/OEP'OzN]M~NvQFO/P(PiQCO-T{O{P+N$N'Q;LaStP)[5ZMPLaNP*NkKAOEa9PBQ7KAOw^HO}O:P+O{NDN#N}Q&gt;N{P(PeR4MZUqO;QPN?O'PiM*RSP(]W[nPFaVOgNnKAOHa;P:Q:KAOv^BOsO3P-O{N0N$O$Q&lt;NrP-PfRpLMVXNXRWNWOdPCMbQ6O}^g]zPBa]OONpKAOJa&lt;P4Q&lt;KAOv^&gt;OmO/P/O{M{N+O,Q:NbP(PoS9KeW(M~S6NzOzP,NSOzOz_X^lP?abOBNqKAOKa=P0Q=KAOv^:OlO-P/O{MvN-O1Q5NUP)PtSEKDW2MfSQO@OzO{OEOzOza)_:P?acO?NqKAOKa=P0Q=KAOv^7OlO,P0O{MxN0O7Q.NLP(Q#S&lt;K&lt;W,MWSOOXOzOyOqOzOza7_HP?acO?NqKAOKa=P0Q=KAOv^3OlO*P1O{MwN6O&lt;Q&amp;NDP%Q3S2K;W'MOSOOaOzO|OxOzP$a;_LP?abO?NqKAOLa=P0Q=KAOv^0OlO)P2O{MvN;O@Q&amp;N&lt;P'QBS+K9W$MHSQO^OzP$OvOzP*a@_PP&gt;abO?NqKAOLa=P/Q=KAOv^-OlO'P2O{MqNAOHQ(N2P#QYS&amp;K2V|MBSROYOzP'OuOzP0aE_VP&gt;abO?NrKAOLa&lt;P/Q&gt;KAOv^)OlO&amp;P3O{MrNEOKQ$N*P'QmR}K1VuMDSYOYOzP)OvOzP0aJ_[P&gt;abO?NrKAOLa&lt;P/Q&gt;KAOv^&amp;OlO%P4O{MoNIOPQ#N'P'R'RzK/VqMBS^OXOzP+OxOzP4aO_bP&gt;abO?NrKAOMa&lt;P/Q&gt;KAOv^#OkO$P4O{MoNNOUP}M|P(R=RwK,VgMFSfOXOzP,OzOzP8aS_fP=abO&gt;NsKAOMa;P.Q&gt;KAOv]|OkO#P5O{MnNUOVP|MtP*RQRrK/V]MFSrOWOzP)O{OzP4aX_jP=aaO&gt;NsKAONa;P.Q?KAOv]yOkN}P5O{MmNWO[PwMrP(RjRnK)VTMISuOTOzP%O}OzP1a]_nP&lt;aaO&gt;NsKAONa:P-Q?KAOv]vOkN}P6O{MoN^O[PxMlP+R}RfK&amp;VHMHS}OROzO~P#OzP4aa_rP&lt;aaO=NtKAOOa:P-Q@KAOv]sOjN|P6O|MlNdObPxMfP)S=R[JyV=MKT&amp;OPOzO}P$OzP8ae_uP;aaO=NtKAOOa9P,Q@KAOv]pOjN{P7O|MlNjOdPxMgP*SSRRJsV0MOT.OROzO}P%OzP?ah_xP;a_O=NuKAOPa9P,Q@KAOv]mOjNzP7O|MhNtOiP{MfP,SsRFJjU~MTT8OPOzO~P%OzPGak_{P:a_O&lt;NuKAOPa8P+QAKAOv]kOjNyP8O|MjO$OkP|MdP5T/R7JeUjM^TFOQOzP#P$OzPHam_~P:a_O&lt;NuKAOQa8P+QAKAOv]hOiNyP8O|MdO2OqQ'MpP+TQR*JZU[MbTNOSOzP&amp;P$OzPNapa$P:a^O&lt;NvKAORa7P*QBKAOv]fOiNxP8O|MdOBOqPzN-O}TnQxJZUGMmTbOUOzP*P$OzPQara'P9a^O;NvKAORa6P*QBKAOv]dOiNxP8O|MfOTOsP|NIO~U,QjJ[U0MvTqOZOzP-P$OzPNata)P9a^O;NwKAOSa6P)QCKAOv]bOhNwP9O|MbOkOvP}NaO|UJQZJ^TyMyT{ObOzP.P%OzPHava*P8a^O;NwKAOSa6P)QCKAOv]aOhNwP9O|MdO}OxP|N}OzU^QNJcTcM}U&amp;OfOzP0P%OzP?awa,P8a^O:NwKAOTa5P)QCKAOv]^OhNwP9O|MeP5O{P{O3OuUtQCJiTNM{U'OhOzP1P%OzP8axa-P8a]O:NxKAOTa5P(QDKAOv]]OhNvP9O|MfPFO{P{OBOvV*Q:JpT=M{U)OhOzP.P%OzP2aya.P7a]O:NxKAOTa4P(QDKAOv][OhNvP9O|MePVP#Q#OEOrV&gt;Q0JsT0MwU$OhOzP+P%OzP1aza/P7a]O:NxKAOUa4P(QDKAOv][OhNvP9O|MfPaP$P~OOOqVMQ,JvT#M}U#OkOzP*P'OzP2a{a0P7a]O:NxKAOUa4P(QDKAOv]ZOhNvP9O|MdPkP%Q%OPOoV[Q(JzSrN#T}OfOzP+P#OzP+a{a0P7a]O:NxKAOUa4P(QDKAOv]]OgO#P8O|M_PtP'Q%OKOmVnP~J~ShN&amp;TwOvOzPOP(OzOza|a0P7a]O:NxKAOUa4P'QDKAOw]lO|O&gt;P4O{MoPwP$PvOIOsVYPXKqSINcT5QLOzQ:P{OzP&amp;aa_tP@a]OVNwKAOMa=PFQCKAOx^0PZOkP-OzNLPvP$PeOMOxUJO_N^RQP&lt;QOT&amp;OzQ,RTOzQ._1^MPXa^PKNsKAO7aXQCQ?KAOy^[QKP&gt;P%OzOGPnP#PVOXP$S4O&gt;S6Q-QoLoUFOzOqShOzRnZzZOP{aaQWNnKANwa}RYQ:KAO{_.R8PeO|OzPHPfP#PPOeP)PcP=X%OxR#GOUFOzNBT8OzT/VwViQ=abR_NjKAN[bASjQ5KAO{_PRgPxOzOzQ0PaP'PXOgP'O)R%[ROPQ'C&lt;TdOzMkS2OzScSASJQPacSBNfKANJbVTRQ2KAO|_hRoQ$O{OzQMPaP&amp;PcOhP*NSS*^-ObP6AAQzOzNXQ6OzQnQ&gt;QTQSafSLNfKANGb^T_Q2KAO|_yRvQ*O}OzQ[PcP#PfOeP-NOS;^KOqOz@tP/OzOQO~OzPXPtQ0QSavSUNgKANIbxTlQ3KAO|a-S&amp;Q/P#OzQfPdO|PnO]P0NUS8^VO~Om@_OfOzO_O[OzPKQ&amp;Q9QRb4SfNhKANKcFU#Q4KAO}a;S4Q3P&amp;OyQrPgOwPqOXP7NLS&gt;^kP-OO@GOjOzO^OYOzPNQ4Q?QQbSSwNjKANMcyU:Q6KAO~aFSBQ6P(OyQyPhOuPuOTP&lt;NNS?^yP6O1@.OoOzOfO]OzPGQ=Q?QQbrT+NlKANPdLUOQ8KAO~aMSLQ7P)OyQ|PiOoPxOVP?NJS&lt;_+P:Nr?zOvOzOpO[OzP;QFQ&gt;QPc-T8NmKANRdrUbQ9KAO~aPSPQ7P)OyR$PhOkPxOTPCNCS8_3P5NP?nO}OzOyOVOzP/QOQ&gt;QPc7T&gt;NmKANSe&amp;UjQ9KAO~aOSPQ7P)OyR#PgOgPwOWPHN;S._9P6N4?kP(OzP#OSOzP#QWQ&gt;QPc6T=NmKANSe$UiQ9KAO~aMSNQ6P(OyQ~PcObPyO_PHN3S#_=P2Mv?nP,OzP'OQOzOvQ_Q@QOc1T&lt;NmKANSdyUfQ9KAO~aHSLQ5P(OyQ|P]O^PwO_PIN+Rr_?P-M]?tP.OzP*OPOzOnQgQCQOc(T:NlKANTdnUaQ8KAO~aCSIQ4P'OyQ|PVOYPvOePKN#Rg_@O}MF@&amp;P2OzP,OOOzOeQmQGQNbxT7NlKANUd_UYQ8KAO~a&lt;SEQ3P'OyQwPQOVPvOjPIMwRS_&gt;OvM4@6P2OzP/OOOzO[QrQNQMbjT3NkKANVdLUQQ7KAO~a4S@Q1P&amp;OyQtPIOSPuOkPMMtRF_:OhM&amp;@JP2OzP2OQOzOSQwQVQKbXT.NjKANXd7UHQ6KAP#a*S;Q/P%OyQpPCOQPsOsPJMqR2_3O_L{@fP6OzP5OROzOLQ}QaQJbFT)NiKANYc|U&gt;Q5KAP#_|S5Q-P#OzQnP&lt;OOPmOyPLMkQ{_+OXLzA*P6OzP6OUOzOFR%QkQHb3T$NhKAN[ccU3Q3KAP#_pS/Q+O~OzQgP2ONPmP(PNMnQe^}OTM'ALP/OzP:OXOzOBR*QwQGa{SzNfKAN]cGU(Q2KAP#_dS)Q(O}OzQ^P)OLPmP-PUMyQR^mOOM7AqP+OzP&lt;O]OzO@R0R'QEafSuNeKAN_c,TxQ1KAP#_TS#Q%O{OzQYO|OKPgP5PTN$QA^[OJMGB:P.OzP=O]OzO?R5R3QCaNSoNdKANbbmTmQ0KAP#_GRyQ#OzOzQROtOKPbP&gt;PWN)Q-^IOHMWB^P0OzP&gt;ObOzO?R:RAQBa9SiNbKANdbPTaQ.KAP#_8RsP|OxOzQKOnOJP]PBP^N)Pu^8ODMnC&amp;P/OzP?OgOzO@R@RNQ@a%SdNaKANfb6TTQ-KAP#_)RmPyOvOzQGOjOHPVPFPfN'Pd^&amp;O?M~CLP-OzPBOhOzO?RFR]Q&gt;_mS]N_KANgayTIQ,KAP#^vRhPvOtOzQ@OkOJPQPCPfN#PL]iO@N2CnP,OzPEOnOzO@RMRlQ=_YSWN^KANiaaT?Q+KAP#^fRcPrOsOzQ6OnOLPPPAPkMxP4]MODNJD5P+OzPJOuOzOARTRzQ;_HSSN]KANjaJT6Q*KAP#^TR^PoOqO{Q-OsOOPMP;PpMpOy]-OJNeDWP*OzPMO|OzO@R]S,Q:_:SON[KANla8T-Q)KAP#^DRYPlOoO{Q#O}OQPJP6PtMbO_[iOOO#D}P+OzPOP'OzO?RgS9Q9_.SKNZKANma(T'Q(KAP#^4RWPiOlO{PtP,OSPGP0P|MSOC[EOVO&gt;EHP%OzPPP/OzO&gt;RpSFQ9_%SINZKANn_xS~Q'KAP#^$RUPfOjO{PpP;OSP=P/Q#M@O2[&amp;OTOSEuOyOzPQP6OzO&gt;R{SRQ8^{SGNYKANn_qSzQ'KAP#]oRTPbOhO{PePLOUP9P,P{M3NzZ^OUOgF@OsOzPQP8OzO=S*S^Q8^xSGNYKANn_nSyQ'KAP#]]RRP]OdO{PSP^OTP:P+PzM+NfZ=OUOvFkOhOzPSP&lt;OzO7S9SiQ7^rSENXKANo_gStQ&amp;KAP#]GRKPXO^O{PPPlOQP+P4PuL}N[YyO&gt;O|G;OIOzPXPBOzO.SPSsQ6^_S?NVKANp_PSeQ$KAP#]0R@PROWO{PKPpOMOvPBPrM,N[YUNuO}GiO&amp;OzP[PDOzO(SxS}Q4^AS7NSKANs_/SMP}KAP#[sR3PMOPO{P&gt;PuOMOnPOPgMENZY,NQOvH3NkOzPZPDOzO&amp;TMT*Q1]yS-NOKANv^cS0PyKAP#[WR#PGOJO{P;PuOJO[PfPaM_N_XbMzOdHWN[OzPTPFOzO'U+T3Q-]OR}NJKANz^4RmPtKAP#[&lt;QpPBOCO{P6PtOIONPxPXN'NbX8M&gt;O&gt;HrNROzPKPCOzO)UhT=Q*]'RqNFKAN}]bRKPoKAP#[#QaP&lt;O&gt;O{P,PvOKODQ0PPNSNZWiLdNeI#NROzP@P?OzO.VGTFQ'[ZRfNAKAO%]4R,PkKAP$ZfQRP7O:O{P(P{OMO9Q&lt;PKN{NSW&gt;L(M}I+NYP/P7P?OzO2W#TOQ$[8RZN=KAO([jQmPgKAP$ZNQIP3O7O{O|Q$OPO3QKPHOMNIVsKKM:I.NfP^P2P&gt;OzO9WPTXP~ZzRRN:KAO*[JQVPdKAP$Z:QCP/O7O{OuQ-OWO1QMPCOzN&gt;VMJyLZI*NsQIP1P?OzOCWsTcP}ZkRNN8KAO+[9QJPbKAP$Z)QBP+O:O{OjQ6O]O5QPPDPUN0V0JUL0I#O#RGP3P&gt;OzOJX(TlP}ZgRMN8KAO+[5QHPbKAP$YuQBP'OCOzOgQAOeO4QIPAQ4N&amp;UnJ5KjHxO.SQP&lt;P9OzOHX%TvP}ZcRMN&lt;KAO,[1QIPfKAP$YfQCP#OPOzO]QQOkO7Q:P@R(MuUPJ%KUHvO:TcPGP5OzOEWfU$P}ZXRNNCKAO,['QJPmKAP$YUQCO{ObOzORQhOtO;PyP&lt;S*MgU.I}KXHxOKUsPRP,OzOFW6U.P|ZKRNNMKAO-ZvQLPvKAP$YFQDOwOtOzOIR#O}O?POP:T5MUTdJ+KjI%OaV}P]O~OzOJVSU9P|Z=RONXKAO-ZgQNQ&amp;KAP$Y9QEOtP*OzODR7P,O&lt;O~P4U?MJT9J:L4I4OxW{PeOzOzOOUhUCP|Z-RPNfKAO.ZUQPQ2KAP%Y,QFOpP&lt;OzO=RGP7O8OIP2VKMESiJNLiIJP2XgPhOzOzOWTwUNP|YyRPNrKAO/ZEQSQ&gt;KAP%X|QGOnPLOzO2RSPDO9NzP/WSMCS7JjMOIdPAY:PeO{OzOdT*UXP|YjRQN~KAO0Z5QUQJKAP%XqQHOkPYO{O.RVPRO/NKP0XLMIRcK#NCI~PGYKPWO|OzOmS?UcP{Y[RRO,KAO1Z(QWQTKAP%XhQIOjPdO{O#RNP^O/N1P4Y&gt;MTR/K;O&gt;JAPCYKPFOzOzOtR_UkP{YQRRO4KAO1YyQXQ]KAP%X_QIOiPhO{O$R=PiO#N$P=YoMfQ[KFP3J_P5YKP3OsOzOyR2UqP{YKRRO9KAO1YsQYQcKAP%XWQIOhPiO{O$R%PrNtM}PBZ0MoQ0KRPyJwP#YKP&amp;OlOzO|QuUvP{YIRRO:KAO2YqQYQdKAP%XQQIOhPiO{O$QcPyNjM~PJZ@MvP]K^QYK-OqYKP&amp;OeOzO~QoUyP{YHRRO:KAO2YpQYQdKAP%XLQIOgPjO{O+QIQ$NZN$PPZEMvP1KgR%K2OnYKP*ObOzP#QpU{P{YERRO:KAO2YmQYQdKAP%XGQIOgPjO{O$Q+Q,N[N-PUZXM{O]KuREK3OpYKP,OcOzP$QrU}P{YARRO:KAO2YjQYQdKAP%XCQIOgPkO{O)PnQ.NSN2P[Z]N%O1KtRVK/OuYKP)O_OzP&amp;QrV#P{Y&lt;RRO:KAO2YeQYQdKAP%X?QIOfPkO{O*PYQ0NQN3PcZaN(NkK{RZK&amp;OtYKP&amp;OXOzP&amp;QsV$P{Y7RRO;KAO2Y^QZQeKAP%X;QIOfPlO{O+PJQ0NPN3PgZeN-NUL'RVJwOrYKP$OVOzP'QtV%P{Y1RRO;KAO2YWQZQeKAP%X7QIOfPlO{O)P&gt;Q/NUN)PpZkN2NHL4RPJkOtYKO~OVOzP(QuV&amp;P{Y+RRO&lt;KAO2YQQZQeKAP%X4QIOePlO{O(P1Q*NVN(PuZmN&lt;NAL?RIJdOrYKP#OWOzP)QwV'P{Y$RQO&lt;KAO2YKQZQfKAP%X0QIOePlO{O*P)Q&amp;NUM|P}ZqNBN;LGRAJXOoYKP'OYOzP*QxV(P{XzRQO&lt;KAO2YEQZQfKAP%X-QIOePmO{O(OzP}NVMzQ#ZzNNN7LRR=JQOoYKP)O]OzP)Q{V*P{XuRQO=KAO2Y?QZQgKAP%X)QIOePmO{O+OrPtNUMuQ-Z}NYN5LVR5JMOpYKP+O_OzP)Q}V+P{XpRQO=KAO2Y;QZQgKAP%X&amp;QIOePmO{O*OhPmNSMsQ1[(NgN.L]R2JIOoYKP-OaOzP(R$V-P{XmRQO=KAO2Y7Q[QgKAP%W~QIOePmO{O)O^PfNXMgQ9[0NrN'LdR/JFOoYKP,OdOzP'R'V/P{XjRQO=KAO2Y5Q[QgKAP%WzQIOfPkO{O(OUPYN^M]QC[6O#M~LeR*JGOdYKP)O]OzP$R*V1P{XiRQO=KAO2Y4Q[QgKAP%WuQJOiPeO{O)OIPMN]MbQN[6O2M|LfR$JIO?YKP(OKOzP$R6V5P{XhRTO;KAO2Y2QZQeKAP%WqQLOnPYO{O.O9PBNcM]Qe[&amp;O&lt;N%LbQvJFNfYIP6O;OzP$RdV=P{XfR[O6KAO2Y/QWQ_KAP%WlQNOrPPOzO0O)P:NZMkQhZmO&gt;N.LdQiJ=NBYHPJO6OzO~S_VJP{XdRgO/KAO2Y*QTQWKAP%WhQPOuPKOzO8NsP+NYMsQyZPOGN@L_QWJ&gt;NQYIPOOGOzO|TjVXP{XbRoO)KAO2Y'QRQQKAP%WeQQOvPIOzO?NhOvNRMzQ~Z;OQNOLWQLJFO-YGPBOfOzOzU[VdP{XaRrO'KAO2Y&amp;QQQOKAP%WcQQOwPHOzO;NgOpNXMoR$Z;OTNTLWQFJIOaY@P-OxOzOtU}VgP{X_RqO'KAO3Y%QQQOKAP%W_QPOwPHOzO6NgOiNYMjR$ZBOYNTLWQ=JOOwY2O~O|OzOoV%VfPzX]RpO'KAO3Y#QPQOKAP%W]QOOxPGOzO9NhO_NWMhR'Z&gt;OaNYLPQ-JXOzX|O~O}OzOnV%VdPyXYRnO'KAO4X|QPQOKAP%WZQNOxPGOzO9NlOVNVMgR)Z&gt;OfNdLPP{JdO|XdP$O~OzOmV(VaPxXVRlO&amp;KAO4XyQOQNKAP%WWQMOxPFOzO9NvORNWMdR#Z=OeNoLQPiJjO~XFP%P#OzOnV+V[PwXRRjO&amp;KAO5XuQNQNKAP%WVQLOyPFOzO:O$OMNUMlQ|Z&lt;OfN}LUPXJrP%X'P&amp;P%OzOnV.VWPuXMRgO%KAO6XqQMQMKAP%WTQKOyPFOzO&lt;O2OJNQMzQtZ6OdO1LUPFJxP(W^P%P&amp;OzOeV/VRPtXIReO%KAO7XmQLQMKAP$WRQJOyPEOzO:ODOLNON1QhZ4OXO&gt;LWP$JxP*W5P$P&amp;OzOYV1VMPsXERbO%KAO8XiQLQLKAP$WQQIOyPEOzO:OWOMNPNMQYZ/OOOQLWOUJ{P.VfO~O~OzO[V2VGPrXBR_O$KAO8XfQKQLKAP$WPQHOzPEOzO9OoOPNMNpQEZ%OBOfL^O1JzP1V7O|P#OzOcV3VBPqX?R^O$KAO9XdQKQLKAP$WPQHOzPDOzO9P)OUNPO&gt;Q1YwO3OuLbNqJyP2UbOzP'OzO_V4V&lt;PpX&gt;R]O$KAO9XcQJQLKAP$WPQHO{PDOzO8PEOYNWOhP}YlNzP1LdNCJxP:U-OvP'OzOXV4V6PpX&gt;R]O$KAO9XbQJQLKAP$WPQHO{PDOzO=P]OaNVP:PdYNNgPGL^MuJuPATROtP#OzOaV4V0PpX&gt;R]O$KAO9XbQJQLKAP$WPQGO|PDOzO:PwOiNbPbPQY:NPP_LhMXJpP?SvOtO}OzOkV3V+PpX=R[O$KAO9XbQJQLKAP$WPQGO|PCOzO=Q2OoNgQ#P=Y#N:PtLnM@JmP=S&lt;OrO|OzOtV2V$PpX=RZO$KAO9XbQJQKKAP$WPQFO}PCOzO;QHOyNpQ&lt;P,XkM}Q)L|M5JeP&lt;R[OqO|OzP&amp;V0UzPpX&lt;RYO#KAO9XbQJQKKAP$WPQFO}PCOzO:QZP$NzQKOyXUMjQ&lt;M1M?JbP&gt;Q|OrO~OzP0V.UsPoX;RWO#KAO9XbQIQKKAP#WPQEO~PBOzO&lt;QoP.O#QUOiX&lt;MSQLM@MJJWPAQ&gt;OsO~OzP5V+UkPoX;RUO#KAO9XbQIQKKAP#WPQDO~PBOzO;Q~P7O+QaO_X$M@Q[MTM]JOPAP[OsO~OzP9V(UdPnX:RSO#KAO9XbQIQKKAP#WPQCP#PBOzO=R-P?O1Q_OOWgM3QkMgMvJIPEOzOsO}OzP:V$UZPnX9RQO#KAO9XaQIQKKAP#WPQBP#PBOzO:R9PGO:QhOFWLM%QzN#N*JAPHOzOsO{OzP8U{URPmX7ROO#KAO9XaQHQJKAP#WPQAP$PAOzO?REPPO&gt;QhO9W,LrR,N1N3J4PFOzOrOyOzP:UvUIPlX6RLN~KAO9XaQHQJKAO~WPQ@P%PAOzO?ROPXOEQnO/VnLfR;NJNBJ)PIOzOrOvOzP&lt;UqU@PlX5RJN~KAO9XaQGQJKAO~WPQ?P%PAOzO?RYP_OIQxO'VML[RLNdNRI~PLOzOqOuOzP;UjU7PkX4RGN~KAO9X_QGQJKAO~WPQ&gt;P&amp;PAOzO@RdPiOSR'NyV.LNRWN~NdIvPOOzOoOsOzP:UdU.PkX3REN~KAO9X_QGQJKAO~WPQ=P'P@OzODRmPoOVR,NrUfLERgO&lt;NsIqPSOzOqOqOzP:U[U$PjX2RBN~KAO9X_QFQIKAO}WPQ&lt;P(P@OzOIRvPuO[R/NjU=L&gt;RtOUO%IlPTOzOqOnOzP7USTvPiX1R@N}KAO8X_QFQIKAO}WPQ;P(P@OzOGR{PzOdR2NeTyL9S%OxO6IlPVOzOqOoOzP4UKTkPiX/R&gt;N}KAO8X^QFQIKAO}WPQ;P)P@OzONS'Q&amp;OdR4NZTLL6S1P2OCIiP[OzOqOoOzP2UCTaPhX.R;N}KAO8X^QEQIKAO}WPQ:P*P@OzOPS,Q+OgR1NUT#L4S&lt;POOQIkP_OzOqOmOzP0U:TTPhX-R9N}KAO8X^QEQIKAO}WPQ9P+P?OzOPS.Q/OhR0NNSVL6SGPmOcImP]OzOqOpOzP.U0TIPgX,R7N}KAO8X^QEQHKAO|WPQ8P+P?OzOTS-Q3OiR-NKS0L&lt;SQQ(OvIqP_OzOpOqOzP+U&amp;T=PgX,R6N|KAO8X^QDQHKAO|WPQ8P,P?OzOXS+Q5OfR#NGRcLCS]Q&gt;P+IxP_OzOpOrOzP(TxT1PfX+R4N|KAO8X^QDQHKAO|WPQ7P-P?OzO]S$Q7O_QsN@R=LPSiQQPBI~P]OzOnOtOzP&amp;TmT%PfX*R3N|KAO8X]QDQHKAO|WPQ7P.P?OzO[RsQ6O[QfNAQ|LaSvQhPcJ-P]OzOlOtOzP$TbSuPfX*R2N|KAO8X]QDQHKAO|WPQ6P/P?OzOcRfQ6ONQPN?QYLtT(QvP|J5PXOzOjOuOzO}TTShPfX*R1N|KAO8X]QDQHKAO|WPQ6P/P?OzOgRWQ5OIQ6NAQ&lt;M+T9R(Q8J&gt;PNOzOlO~OzOyTHSYPfX*R1N|KAO8X]QDQHKAO|WPQ6P/P?OzOgR@Q1OGP|NGQ5M=TBR'QTJFPCOzOmP)OzOwT?SPPfX*R1N|KAO8X]QDQHKA" },
 }
 return P
 </ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="R13"><Properties><string name="Name">Stance</string><ProtectedString name="Source">-- Stance: what the body does while the aura rises and burns. Laid over Roblox's own animation by turning the joints (MoveKit/Acting), R15 and R6, nothing to upload.
--- gather = a real recording (bends down, scoops), burst = thrown open; the calm stances are calculated and never stand still.
+<Item class="ModuleScript" referent="R13"><Properties><string name="Name">Scene</string><ProtectedString name="Source">-- Scene: the transformation as a film, only on the screen of the player who transforms. Everybody else sees his body and the fire as always.
+-- Camera, bars, light and black picture are a pure function of the time since the key press, so they fit poses, fire and sound on every computer.
+--   settings.scene = true      every transformation      "first" = each level only once per visit      false = never (the usual camera, only shaking)
+-- The player always gets his camera back exactly where it was: at the end, when he skips (key, button), takes damage, jumps, moves or falls.
+local Lighting = game:GetService("Lighting")
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local Workspace = game:GetService("Workspace")
 local Parts = require(script.Parent.Parts)
+local Judge = require(script.Parent.Judge)
+local Num, Lens = Parts.Num, Parts.Lens
+local V3, CF, A, R = Vector3.new, CFrame.new, CFrame.Angles, math.rad
+local part, soft = Num.part, Num.soft
+local Scene = { settings = { scene = true, flashes = true } :: any, key = "G", changed = nil :: any } -- changed(on) is called when it starts and ends
+local STEP = "AuraScene"
+
+-- One shot = { from, to, start, finish, ease }. start / finish = { angle, far, high, look, fov, roll, blur }: angle in degrees seen from his front (+ = towards his right hand),
+-- far = studs away, high = height of the camera over the floor, look = height it looks at, or { part, up }: it follows that part. All studs are for a body of normal size.
+-- Rules: every cut changes size AND angle; the biggest moment has the smallest man; faces close while he thinks, far away when it breaks loose.
+local SHOTS = {
+	{
+		{ 0, 0.98, { 28, 9, 1.5, 3.6, 46, -3 }, { 20, 7.4, 1.7, 3.8, 42, -4 }, "even" },
+		{ 0.98, 1.9, { 47, 5.4, 3.5, { "Head", -0.35 }, 42, 4, 0.35 }, { 34, 4.6, 3.6, { "Head", -0.3 }, 38, 7, 0.4 }, "even" },
+		{ 1.9, 2.36, { 6, 3.3, 3.9, { "Head", 0.02 }, 34, -8, 0.4 }, { 3, 2.5, 4, { "Head", 0.04 }, 30, -11, 0.45 }, "into" },
+		{ 2.4, 3.5, { 34, 10.5, 0.7, 5, 74, 6 }, { 24, 12, 0.9, 5.4, 70, 2 }, "out" },
+		back = { 3.5, 4.3 },
+	},
+	{
+		{ 0, 1.12, { 158, 9.5, 1.1, 4, 56, 3 }, { 146, 7.6, 1.5, 4.4, 52, 4 }, "even" },
+		{ 1.12, 2.1, { 22, 7.6, 0.9, 3.6, 54, 5 }, { 6, 6.2, 2.1, 4.4, 50, 7 }, "even" },
+		{ 2.1, 2.62, { -14, 3.4, 4.3, { "Head", 0.05 }, 33, -7, 0.4 }, { -10, 2.8, 4.3, { "Head", 0.05 }, 30, -9, 0.45 }, "even" },
+		{ 2.62, 3.16, { -38, 8, 1.1, { "Head", -0.5 }, 48, 6 }, { -27, 5.6, 1.5, { "Head", -0.35 }, 42, 10 }, "into" },
+		{ 3.2, 4.4, { 30, 10.5, 0.7, 5.6, 80, -7 }, { 12, 13, 1, 6, 74, -2 }, "out" },
+		back = { 4.4, 5.3 },
+	},
+	{
+		{ 0, 0.9, { 16, 25, 2.4, 6, 44, 0 }, { 13, 22, 2.2, 5.6, 42, 0 }, "even" },
+		{ 0.9, 2.05, { 12, 4.3, 3.6, { "Head", -0.05 }, 34, 5, 0.4 }, { -5, 3.4, 3.5, { "Head", -0.08 }, 32, 8, 0.5 }, "even" },
+		{ 2.05, 2.72, { -36, 6.6, 1.2, 3.4, 48, -6 }, { -26, 5.8, 1, 3.7, 50, -5 }, "even" },
+		{ 2.72, 4.62, { 62, 5.4, 0.7, 2.4, 66, 7 }, { 4, 11.5, 0.8, 7.4, 62, -3 }, "even" },
+		{ 4.62, 5.84, { -58, 11, 3.6, { "UpperTorso", 0.3 }, 48, -5 }, { -40, 6.6, 4.2, { "UpperTorso", 0.5 }, 40, -10 }, "into" },
+		{ 6, 7.22, { 28, 14, 0.8, 8, 80, 7 }, { 13, 22, 1.6, 10, 74, 0 }, "out" },
+		{ 7.22, 8.5, { 17, 7.6, 3.9, { "Head", -0.3 }, 60, -6 }, { 10, 5.4, 4.7, { "Head", -0.35 }, 56, -9 }, "even" },
+		back = { 8.5, 9.5 },
+	},
+}
+-- when what happens to the picture. night = the day goes (and comes back), dark = the world steps back, black = no picture (from, to)
+local AIR = {
+	{ dark = { { 0, 0 }, { 0.7, 0.55 }, { 2.2, 0.8 }, { 2.4, 0 } }, black = { 2.36, 2.4 }, burst = 2.4 },
+	{ dark = { { 0, 0 }, { 0.6, 0.5 }, { 2.4, 0.7 }, { 3.1, 1 }, { 3.2, 0 } }, black = { 3.14, 3.2 }, burst = 3.2 },
+	{ dark = { { 0, 0 }, { 0.8, 0.7 }, { 2.6, 0.5 }, { 4.7, 0.6 }, { 5.7, 1 }, { 6, 0 }, { 7.3, 0.35 }, { 8.6, 0.2 }, { 9.2, 0 } }, black = { 5.84, 6 }, burst = 6, night = true },
+}
+Scene.shots, Scene.air = SHOTS, AIR
+local EASE = {
+	even = function(u: number): number return u * 0.6 + soft(u) * 0.4 end,
+	into = function(u: number): number return u ^ 2.2 end,
+	out = function(u: number): number return 1 - (1 - u) ^ 3.2 end,
+}
+
+local now: any = nil -- the scene that runs
+local seen: { [number]: boolean } = {}
+local screen: any = nil
+
+local function fetch(): any -- bars, black and white picture, the button: made once, used again
+	if screen and screen.gui.Parent then
+		return screen
+	end
+	local gui = Instance.new("ScreenGui")
+	gui.Name, gui.ResetOnSpawn, gui.IgnoreGuiInset, gui.DisplayOrder, gui.Enabled = "AuraScene", false, true, 900, false
+	local function sheet(name: string, color: Color3, z: number): Frame
+		local f = Instance.new("Frame")
+		f.Name, f.BackgroundColor3, f.BorderSizePixel, f.BackgroundTransparency, f.ZIndex, f.Size = name, color, 0, 1, z, UDim2.fromScale(1, 1)
+		f.Parent = gui
+		return f
+	end
+	local s: any = { gui = gui, black = sheet("Black", Color3.new(), 1), white = sheet("White", Color3.fromRGB(226, 236, 255), 2), top = sheet("Top", Color3.new(), 3), low = sheet("Low", Color3.new(), 3) }
+	s.top.BackgroundTransparency, s.low.BackgroundTransparency, s.low.AnchorPoint, s.low.Position = 0, 0, Vector2.new(0, 1), UDim2.fromScale(0, 1)
+	local b = Instance.new("TextButton")
+	b.Name, b.BackgroundTransparency, b.TextColor3, b.TextTransparency, b.Font, b.TextSize, b.ZIndex = "Skip", 1, Color3.fromRGB(190, 200, 235), 0.35, Enum.Font.GothamBold, 14, 4
+	b.AnchorPoint, b.Position, b.Size, b.Text = Vector2.new(1, 0.5), UDim2.new(1, -18, 0.5, 0), UDim2.fromOffset(120, 44), "SKIP"
+	b.Parent = s.low
+	b.Activated:Connect(function()
+		Scene.stop()
+	end)
+	s.skip = b
+	local me = Players.LocalPlayer
+	gui.Parent = me and me:WaitForChild("PlayerGui")
+	screen = s
+	return s
+end
+local function effect(class: string, name: string): any
+	local e = Lighting:FindFirstChild(name)
+	if not e then
+		e = Instance.new(class)
+		e.Name = name
+		e.Parent = Lighting
+	end
+	return e
+end
+local function controls(on: boolean) -- he cannot run out of the picture; without Roblox's own controls nothing happens here
+	pcall(function()
+		local me = Players.LocalPlayer
+		local c = require(me.PlayerScripts.PlayerModule):GetControls()
+		if on then
+			c:Enable()
+		else
+			c:Disable()
+		end
+	end)
+end
+Scene.controls = controls
+
+-- ---- the camera
+local function free(s: any, from: Vector3, to: Vector3): number -- how much of the way from him to the camera is free, 0..1
+	local hit = Workspace:Raycast(from, to - from, s.rays)
+	return if hit then math.max(0, (hit.Position - from).Magnitude - 0.4) / math.max(0.1, (to - from).Magnitude) else 1
+end
+local function eye(s: any, key: any, side: number): Vector3
+	local a = R(key[1] * side)
+	return (s.home * CF(math.sin(a) * key[2] * s.u, key[3] * s.u, -math.cos(a) * key[2] * s.u)).Position
+end
+local function look(s: any, key: any): Vector3
+	local l = key[4]
+	if type(l) == "number" then
+		return (s.home * CF(0, l * s.u, 0)).Position
+	end
+	local p = s.model:FindFirstChild(l[1]) or s.model:FindFirstChild("Right Arm")
+	return if p then p.Position + V3(0, l[2] * s.u, 0) else (s.home * CF(0, 4 * s.u, 0)).Position
+end
+-- Picture of shot i at time t: camera, angle, blur, distance to what is sharp
+local function view(s: any, i: number, t: number): (CFrame, number, number, number)
+	local q = s.shots[i]
+	local side = s.side[i]
+	if not side then -- the first picture of a shot: which side is free? The mirrored place is as good
+		local good, best = 1, -1
+		for _, x in { 1, -1 } do
+			local f = math.min(free(s, look(s, q[3]), eye(s, q[3], x)), free(s, look(s, q[4]), eye(s, q[4], x)))
+			if f &gt; best + 0.15 then
+				good, best = x, f
+			end
+		end
+		side = good
+		s.side[i] = side
+	end
+	local k = EASE[q[5]](part(t, q[1], q[2]))
+	local a, b = q[3], q[4]
+	local key = {}
+	for n = 1, 7 do
+		if n ~= 4 then
+			key[n] = Num.mix(a[n] or 0, b[n] or 0, k)
+		end
+	end
+	local to = look(s, a):Lerp(look(s, b), k)
+	local from = eye(s, key, side)
+	local w = t * 1.7 + i * 5 -- a hand holds this camera
+	from += V3(math.sin(w), math.sin(w * 1.31 + 1) * 0.8, math.sin(w * 0.83 + 2)) * 0.012 * key[2] ^ 0.5 * s.u
+	from = to + (from - to) * free(s, to, from)
+	local floor = Workspace:Raycast(from + V3(0, 3 * s.u, 0), V3(0, -9 * s.u, 0), s.rays)
+	if floor and from.Y &lt; floor.Position.Y + 0.35 * s.u then
+		from = V3(from.X, floor.Position.Y + 0.35 * s.u, from.Z)
+	end
+	local far = (to - from).Magnitude
+	return CFrame.lookAt(from, to) * A(0, 0, R(key[6] * side)), key[5], key[7], far
+end
+-- What one sees t seconds after the key press. Returns false when it is over.
+local function step()
+	local s = now
+	if not s then
+		return
+	end
+	local cam = Workspace.CurrentCamera
+	local t = Workspace:GetServerTimeNow() - s.at
+	local moved = (s.root.Position - s.stood).Magnitude
+	if not s.model.Parent or not s.root.Parent or s.hum.Health &lt;= 0 or not cam then
+		Scene.stop(true)
+		return
+	end
+	if not s.leave and (s.hum.Health &lt; s.health - 0.01 or moved &gt; 3.5 * s.u or Judge.level(s.model) ~= s.level) then
+		Scene.stop()
+	end
+	s.health = s.hum.Health
+	local last = s.shots.back
+	local home = CF(s.root.Position) * s.saved -- where his own camera hangs
+	local back = if s.leave then soft(part(t, s.leave, s.leave + 0.35)) else soft(part(t, last[1], last[2]))
+	if back &gt;= 1 then
+		Scene.stop(true)
+		return
+	end
+	local i = 1
+	while s.shots[i + 1] and t &gt;= s.shots[i + 1][1] do
+		i += 1
+	end
+	local cf, fov, blur, far = view(s, i, math.min(t, if s.leave then s.leave else 99))
+	s.shot = if back &gt; 0 then #s.shots + 1 else i
+	if back &gt; 0 then -- flies back round him, never through him
+		local mid = s.root.Position + V3(0, 1.5 * s.u, 0)
+		local a, b = cf.Position - mid, home.Position - mid
+		local ya, yb = math.atan2(a.X, a.Z), math.atan2(b.X, b.Z)
+		local yaw = ya + ((yb - ya + math.pi) % (2 * math.pi) - math.pi) * back
+		local rise = Num.mix(math.asin(a.Unit.Y), math.asin(b.Unit.Y), back)
+		local far2 = Num.mix(a.Magnitude, b.Magnitude, back)
+		local at = mid + V3(math.sin(yaw) * math.cos(rise), math.sin(rise), math.cos(yaw) * math.cos(rise)) * far2
+		at = mid + (at - mid) * free(s, mid, at)
+		cf = CFrame.lookAt(at, at + cf.LookVector:Lerp((mid - at).Unit, math.min(1, back * 4))):Lerp(CF(at) * home.Rotation, back * back)
+		fov, blur = Num.mix(fov, s.fov, back), blur * (1 - back)
+	end
+	cam.CameraType = Enum.CameraType.Scriptable
+	cam.CFrame, cam.FieldOfView = cf, fov
+	cam.Focus = CF(look(s, s.shots[i][3]))
+	-- the air
+	local air = AIR[s.level]
+	local dark = Num.keys(t, air.dark) * (1 - back)
+	local since = t - air.burst
+	local hit = Scene.settings.flashes and since &gt;= 0 and since &lt; 0.1 and not s.leave -- three pictures: he black, everything else white
+	local c = s.color
+	c.Enabled = true
+	c.Brightness, c.Contrast, c.Saturation, c.TintColor = -0.07 * dark + (if hit then 0.35 else 0), 0.24 * dark + 0.12 * (1 - back) + (if hit then 0.4 else 0), -0.32 * dark + (if hit then -0.7 else 0.1 * (1 - back)), Color3.new(1, 1, 1):Lerp(Color3.fromRGB(196, 206, 255), 0.7 * dark)
+	s.shade.Enabled = hit
+	local d = s.depth
+	d.Enabled = blur &gt; 0.02
+	d.FarIntensity, d.NearIntensity, d.FocusDistance, d.InFocusRadius = blur, 0, far, 1.4 * s.u
+	-- bars, black, white
+	local g = s.screen
+	local bar = 0.105 * soft(part(t, 0, 0.3)) * (1 - back)
+	g.top.Size, g.low.Size = UDim2.fromScale(1, bar), UDim2.fromScale(1, bar)
+	g.skip.Visible = bar &gt; 0.09 and not s.leave
+	g.black.BackgroundTransparency = if t &gt;= air.black[1] and t &lt; air.black[2] and not s.leave then 0 else 1
+	g.white.BackgroundTransparency = if Scene.settings.flashes and since &gt;= 0.1 and not s.leave then 0.7 + 0.3 * part(since, 0.1, 0.24) else 1
+end
+Scene.step = step
+
+-- Starts the film for his transformation into `level`, at = server time of the key press. Returns whether it runs (not in the air, on a seat, too late, twice ...).
+function Scene.start(w: any, level: number, at: number): boolean
+	local want = Scene.settings.scene
+	local cam = Workspace.CurrentCamera
+	Scene.stop(true)
+	if not want or want == "first" and seen[level] or not SHOTS[level] or not cam or Workspace:GetServerTimeNow() - at &gt; 1 then
+		return false
+	end
+	local root, hum = w.root, w.hum
+	local rays = RaycastParams.new()
+	rays.FilterType = Enum.RaycastFilterType.Exclude
+	rays.FilterDescendantsInstances = { w.model, w.home }
+	local floor = Workspace:Raycast(root.Position, V3(0, -w.legs - 1.2 * w.u, 0), rays)
+	if hum.Health &lt;= 0 or hum.Sit or root.Anchored or not floor or cam.CameraType == Enum.CameraType.Scriptable then -- another film is running already
+		return false
+	end
+	seen[level] = true
+	local ahead = Num.flat(root.CFrame.LookVector)
+	local foot = V3(root.Position.X, floor.Position.Y, root.Position.Z)
+	now = {
+		model = w.model, root = root, hum = hum, u = w.u, at = at, level = level, shots = SHOTS[level], side = {}, rays = rays, stood = root.Position, home = CFrame.lookAt(foot, foot + ahead), health = hum.Health,
+		saved = CF(-root.Position) * cam.CFrame, fov = cam.FieldOfView, kind = cam.CameraType, screen = fetch(), color = effect("ColorCorrectionEffect", "AuraSceneColor"), depth = effect("DepthOfFieldEffect", "AuraSceneDepth"),
+	}
+	local h = Instance.new("Highlight")
+	h.FillColor, h.FillTransparency, h.OutlineTransparency, h.DepthMode, h.Enabled = Color3.fromRGB(4, 4, 12), 0, 1, Enum.HighlightDepthMode.Occluded, false
+	h.Adornee = w.model
+	h.Parent = w.folder
+	now.shade = h
+	now.screen.skip.Text = if Scene.key then "SKIP  [" .. Scene.key .. "]" else "SKIP"
+	now.screen.gui.Enabled = true
+	Scene.controls(false)
+	if AIR[level].night then
+		local long = SHOTS[level].back[1]
+		Lens.add({ { t = 0.1, life = long, hour = 0 } }, at)
+	end
+	RunService:BindToRenderStep(STEP, Enum.RenderPriority.Camera.Value, step)
+	if Scene.changed then
+		Scene.changed(true)
+	end
+	return true
+end
+-- Ends it: softly (0.35 s back to his own camera) or at once
+function Scene.stop(hard: boolean?)
+	local s = now
+	if not s then
+		return
+	end
+	if not hard then
+		if not s.leave then
+			s.leave = Workspace:GetServerTimeNow() - s.at
+			Scene.controls(true)
+		end
+		return
+	end
+	now = nil
+	RunService:UnbindFromRenderStep(STEP)
+	local cam = Workspace.CurrentCamera
+	if cam then
+		cam.CameraType, cam.FieldOfView = s.kind, s.fov
+		if s.root.Parent then
+			cam.CFrame = CF(s.root.Position) * s.saved -- Roblox's camera looks on from there
+		end
+	end
+	s.color.Enabled, s.depth.Enabled, s.screen.gui.Enabled = false, false, false
+	s.shade:Destroy()
+	if not s.leave then
+		Scene.controls(true)
+	end
+	if Scene.changed then
+		Scene.changed(false)
+	end
+end
+function Scene.on(): any -- the running scene or nil
+	return now
+end
+return Scene
+</ProtectedString></Properties></Item>
+<Item class="ModuleScript" referent="R14"><Properties><string name="Name">Stance</string><ProtectedString name="Source">-- Stance: what the body does while the aura rises and burns. Laid over Roblox's own animation by turning the joints (MoveKit/Acting), R15 and R6, nothing to upload.
+-- The transformations are baked (tools/poses.py); the calm stances are calculated and never stand still.
+local Parts = require(script.Parent.Parts)
+local Look = require(script.Parent.Look)
 local Poses = require(script.Parent.Poses) :: any
 local Acting, Num = Parts.Acting, Parts.Num
 for name, p in Poses do
@@ -710,30 +1102,44 @@ local Stance = {}
 local sin = math.sin
 local FIST, OPEN = { "fist", "fist" }, { "open", "open" }
 
--- He pulls the power out of the floor and tears it open. t = seconds since the change, rise = when it bursts, still = 1 stands .. 0 runs
-function Stance.rise(t: number, rise: number, still: number): any
-	local pose
-	if t &lt; rise then
-		pose = Acting.at("aura_gather", 1.45 * Num.part(t, 0, rise) ^ 0.85)
-		pose.weight = Num.soft(Num.part(t, 0, 0.16))
-		local shake = math.rad(0.4 + 1.6 * Num.part(t, 0, rise)) -- the whole body fights against it
-		pose.waist *= CFrame.Angles(shake * sin(t * 61), shake * 0.6 * sin(t * 47), shake * 0.6 * sin(t * 53))
-		pose.mood, pose.grab = "effort", FIST
-	else
-		local k = t - rise
-		pose = Acting.at("aura_burst", 0.02 + k)
-		pose.weight = 1 - Num.soft(Num.part(k, 0.75, 1.5))
-		pose.mood, pose.grab = "shout", OPEN
-		pose.pos = Vector3.new(pose.pos.X, math.min(pose.pos.Y, 0), pose.pos.Z) -- the recording jumps, he stays on the floor
+-- The three transformations (Poses.luau: up1 up2 up3). He never shows effort: slow, chin low, eyes up, still before he strikes. hands / mood = what changes when.
+local FACE = {
+	{ { 0, "calm" }, { 0.4, "cold" }, { 1.3, "lofty" }, { 1.95, "menace" }, { 3.4, "cold" } },
+	{ { 0, "cold" }, { 0.6, "lofty" }, { 2, "menace" }, { 3.2, "shout" }, { 3.6, "menace" }, { 4.8, "cold" } },
+	{ { 0, "cold" }, { 0.6, "shut" }, { 1.15, "menace" }, { 3.4, "lofty" }, { 4.7, "menace" }, { 6, "shout" }, { 6.6, "menace" }, { 9, "cold" } },
+}
+local HAND = {
+	{ { 0, { "loose", "loose" } }, { 1, { "open", "loose" } }, { 1.98, FIST } },
+	{ { 0, OPEN }, { 2.4, FIST }, { 3.22, OPEN }, { 3.7, FIST } },
+	{ { 0, OPEN }, { 4.8, FIST }, { 6, OPEN }, { 8.32, { "fist", "open" } }, { 9.1, OPEN } },
+}
+local function now(list: { any }, t: number): any
+	local out = list[1][2]
+	for _, q in list do
+		if t &gt;= q[1] then
+			out = q[2]
+		end
 	end
-	pose.weight *= still
+	return out
+end
+-- t = seconds since the change, still = 1 stands .. 0 runs, own = seconds he has been seen (somebody who comes late glides into the pose)
+function Stance.rise(t: number, level: number, still: number, seen: number): any
+	local l = Look.level(level)
+	local pose = Acting.at("aura_up" .. level, t)
+	pose.weight = Num.soft(Num.part(math.min(t, seen), 0, 0.3)) * (1 - Num.soft(Num.part(t, l.over - 0.9, l.over))) * still
+	local a, b = l.pull[1], l.rise
+	if t &gt; a and t &lt; b then -- the body fights against what it holds
+		local shake = math.rad(1.7 * Num.part(t, a, b))
+		pose.waist *= CFrame.Angles(shake * sin(t * 61), shake * 0.6 * sin(t * 47), shake * 0.6 * sin(t * 53))
+	end
+	pose.mood, pose.grab = now(FACE[level], t), now(HAND[level], t)
 	return pose
 end
--- Level 2, standing: broad, fists beside the body, breathing. k = 0..1
+-- Level 1 and 2, standing: broad, fists beside the body, breathing. k = 0..1
 function Stance.proud(t: number, k: number): any
 	local b = sin(t * 2.1)
-	return { mood = "focus", grab = FIST, weight = 0.8 * k, lean = 3 + 1.2 * b, turn = 7 + 1.5 * sin(t * 0.7), nod = -4 - b, y = -0.06,
-		ra = { -10 + 2 * b, 21 + 2.2 * b, 30 + 3 * sin(t * 2.1 - 0.5) }, la = { -4 + 2 * sin(t * 2.1 - 0.3), 24 + 2.2 * sin(t * 2.1 - 0.2), 36 + 3 * sin(t * 2.1 - 0.8) }, rl = { -7, 9, 7 }, ll = { 9, 8, 13 } }
+	return { mood = "cold", grab = FIST, weight = 0.85 * k, lean = 4 + 1.4 * b, turn = 11 + 1.5 * sin(t * 0.7), nod = -13 - b, y = -0.09,
+		ra = { -14 + 2 * b, 25 + 2.2 * b, 34 + 3 * sin(t * 2.1 - 0.5) }, la = { -6 + 2 * sin(t * 2.1 - 0.3), 29 + 2.2 * sin(t * 2.1 - 0.2), 40 + 3 * sin(t * 2.1 - 0.8) }, rl = { -9, 11, 8 }, ll = { 12, 10, 17 } }
 end
 -- Level 3: he hangs in the air. All limbs swing on one slow wave, each a little later than the one before; right and left never the same.
 -- go = 0 stands .. 1 full speed (leans into it, legs trail behind), bank = tilt into a curve in degrees, u = size of the body
@@ -743,8 +1149,8 @@ function Stance.hover(t: number, k: number, high: number, go: number, bank: numb
 		return big * sin(w - late * 2 * math.pi)
 	end
 	local mix = Num.mix
-	return { mood = "focus", grab = OPEN, weight = k, tip = 0,
-		lean = mix(-5 + wave(0.05, 2.5), 34 + wave(0.05, 2), go), turn = mix(6 + wave(0.1, 4), bank * 0.5, go), nod = mix(6 + wave(0.13, 3), 4, go), y = (high + wave(0, 0.16)) * u,
+	return { mood = "cold", grab = OPEN, weight = k, tip = 0,
+		lean = mix(-5 + wave(0.05, 2.5), 34 + wave(0.05, 2), go), turn = mix(6 + wave(0.1, 4), bank * 0.5, go), nod = mix(-9 + wave(0.13, 2.5), 2, go), y = (high + wave(0, 0.16)) * u,
 		ra = { mix(14 + wave(0.16, 6), -40 + wave(0.1, 5), go), mix(40 + wave(0.2, 7), 26 + wave(0.1, 4), go), mix(30 + wave(0.26, 7), 22, go) },
 		la = { mix(6 + wave(0.2, 7), -34 + wave(0.16, 5), go), mix(46 + wave(0.24, 6), 31 + wave(0.14, 4), go), mix(24 + wave(0.3, 8), 30, go) },
 		rl = { mix(-6 + wave(0.24, 4), -20 + wave(0.2, 6), go), 6, mix(24 + wave(0.3, 7), 34 + wave(0.3, 8), go) },
@@ -755,37 +1161,38 @@ function Stance.play(model: Model, pose: any)
 end
 return Stance
 </ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="R14"><Properties><string name="Name">Tones</string><ProtectedString name="Source">-- Made by tools/sounds.py. One file holds every sound of the aura: { starts at second, length, volume, loop? }. Put the id of the uploaded AuraKit.ogg into `id`; empty = silent.
+<Item class="ModuleScript" referent="R15"><Properties><string name="Name">Tones</string><ProtectedString name="Source">-- Made by tools/sounds.py. One file holds every sound of the aura: { starts at second, length, volume, loop? }. Put the id of the uploaded AuraKit.ogg into `id`; empty = silent.
 -- Recordings: BigSoundBank.com by Joseph Sardin, CC0.
 local list: { [string]: { any } } = {
-	charge1 = { 0.100, 0.640, 0.398 },
-	charge2 = { 0.990, 1.040, 0.562 },
-	charge3 = { 2.280, 1.440, 0.709 },
-	burst1 = { 3.970, 1.700, 0.949 },
-	burst2 = { 5.920, 2.500, 1.334 },
-	burst3 = { 8.670, 3.900, 1.683 },
-	core1 = { 12.820, 5.333, 0.159, true },
-	core2 = { 18.403, 6.316, 0.200, true },
-	core3 = { 24.969, 7.273, 0.224, true },
-	air = { 32.492, 4.000, 0.282, true },
-	void = { 36.742, 6.500, 0.178, true },
-	flare1 = { 43.492, 1.100, 0.355 },
-	zap1 = { 44.842, 0.450, 0.314 },
-	flare2 = { 45.542, 1.100, 0.355 },
-	zap2 = { 46.892, 0.600, 0.301 },
-	flare3 = { 47.742, 1.100, 0.355 },
-	zap3 = { 49.092, 0.400, 0.310 },
-	flare4 = { 49.742, 1.100, 0.355 },
-	zap4 = { 51.092, 0.700, 0.268 },
-	go = { 52.042, 1.300, 0.447 },
-	jump = { 53.592, 1.100, 0.503 },
-	land1 = { 54.942, 1.000, 0.447 },
-	land2 = { 56.192, 2.000, 1.128 },
-	off = { 58.442, 1.800, 0.355 },
+	charge1 = { 0.100, 2.290, 0.447 },
+	charge2 = { 2.640, 3.090, 0.632 },
+	charge3 = { 5.980, 5.890, 0.803 },
+	fist = { 12.120, 1.500, 1.014 },
+	burst1 = { 13.870, 1.700, 0.949 },
+	burst2 = { 15.820, 2.900, 1.333 },
+	burst3 = { 18.970, 4.300, 1.684 },
+	core1 = { 23.520, 5.333, 0.159, true },
+	core2 = { 29.103, 6.316, 0.200, true },
+	core3 = { 35.669, 7.273, 0.224, true },
+	air = { 43.192, 4.000, 0.282, true },
+	void = { 47.442, 6.500, 0.178, true },
+	flare1 = { 54.192, 1.100, 0.355 },
+	zap1 = { 55.542, 0.450, 0.314 },
+	flare2 = { 56.242, 1.100, 0.355 },
+	zap2 = { 57.592, 0.600, 0.301 },
+	flare3 = { 58.442, 1.100, 0.355 },
+	zap3 = { 59.792, 0.400, 0.310 },
+	flare4 = { 60.442, 1.100, 0.355 },
+	zap4 = { 61.792, 0.700, 0.268 },
+	go = { 62.742, 1.300, 0.447 },
+	jump = { 64.292, 1.100, 0.503 },
+	land1 = { 65.642, 1.000, 0.447 },
+	land2 = { 66.892, 2.000, 1.128 },
+	off = { 69.142, 1.800, 0.355 },
 }
 return { id = "", list = list }
 </ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="R15"><Properties><string name="Name">Wear</string><ProtectedString name="Source">-- Wear: one burning body on this screen. draw() runs once per picture, act() after the animations. The state comes from Judge (one attribute), the rows from Look.
+<Item class="ModuleScript" referent="R16"><Properties><string name="Name">Wear</string><ProtectedString name="Source">-- Wear: one burning body on this screen. draw() runs once per picture, act() after the animations. The state comes from Judge (one attribute), the rows from Look.
 local Lighting = game:GetService("Lighting")
 local Players = game:GetService("Players")
 local Workspace = game:GetService("Workspace")
@@ -795,13 +1202,14 @@ local Look = require(script.Parent.Look)
 local Moment = require(script.Parent.Moment)
 local Stance = require(script.Parent.Stance)
 local Ear = require(script.Parent.Ear)
+local Scene = require(script.Parent.Scene)
 local Easel, Pen, Num, Ground, Aura, Doll, Lens = Parts.Easel, Parts.Pen, Parts.Num, Parts.Ground, Parts.Aura, Parts.Doll, Parts.Lens
 local V3, CF, A, C, R = Vector3.new, CFrame.new, CFrame.Angles, Color3.fromRGB, math.rad
 local WHITE = Color3.new(1, 1, 1)
 local part, soft = Num.part, Num.soft
 local Wear = {}
 Wear.__index = Wear
-Wear.settings = { shake = true, sound = 1, stance = true, day = nil :: number? } -- day: 0 night, 1 day, nil = the clock of the game decides
+Wear.settings = { shake = true, sound = 1, stance = true, scene = true, day = nil :: number? } -- day: 0 night, 1 day, nil = the clock of the game decides. scene: see Scene.luau
 
 local function random(): number
 	return math.random() - 0.5
@@ -852,6 +1260,7 @@ function Wear.read(w: any, first: boolean?)
 		return
 	end
 	local L, r = to, w.rise
+	w.surge, w.fist = 0, false
 	Ear.hush(w.gather) -- he changed his mind while he gathered
 	w.gather = nil
 	local function note(t: number, name: string, loud: number)
@@ -859,18 +1268,32 @@ function Wear.read(w: any, first: boolean?)
 	end
 	if to &gt; from then
 		note(0, "charge" .. L, 1)
+		if Look.level(L).fist then
+			note(Look.level(L).fist, "fist", 1)
+		end
+		local cinema = w:own() and Scene.start(w, L, at)
 		note(r, "burst" .. L, 1)
 		if Wear.settings.shake then
 			local mid = w.root.Position
 			local wishes: { any } = {}
 			if w:own() then
-				table.insert(wishes, { t = 0.3, life = r - 0.45, wide = -5 - 1.5 * L })
-				table.insert(wishes, { t = r + 0.3, life = 0.15, wide = 4 + 2 * L })
-				for i = 1, math.floor(r / 0.16) do
-					table.insert(wishes, { t = i * 0.16, life = 0.16, shake = 0.05 + 0.13 * i * 0.16 / r })
+				if not cinema then
+					table.insert(wishes, { t = 0.3, life = r - 0.45, wide = -5 - 1.5 * L })
+					table.insert(wishes, { t = r + 0.3, life = 0.15, wide = 4 + 2 * L })
+				end
+				local a, b = Look.level(L).pull[1], r - 0.12 -- the ground trembles more and more, then it is still for a breath
+				for i = 1, math.floor((b - a) / 0.16) do
+					table.insert(wishes, { t = a + i * 0.16, life = 0.16, shake = 0.04 + (0.12 + 0.03 * L) * i * 0.16 / (b - a) })
+				end
+				for _, s in Look.level(L).surge do
+					table.insert(wishes, { t = s, life = 0.2, shake = 0.22 + 0.06 * L })
+				end
+				if Look.level(L).fist then
+					table.insert(wishes, { t = Look.level(L).fist, life = 0.2, shake = 0.5 })
 				end
 			end
-			table.insert(wishes, { t = r, life = 0.3 + 0.06 * L, shake = 0.3 + 0.3 * L, at = mid, reach = 16 + 14 * L })
+			table.insert(wishes, { t = r, life = 0.4 + 0.08 * L, shake = 0.5 + 0.42 * L, at = mid, reach = 20 + 18 * L })
+			table.insert(wishes, { t = r + 0.22, life = 0.4 + 0.1 * L, shake = 0.2 + 0.2 * L, at = mid, reach = 20 + 18 * L })
 			Lens.add(wishes, at)
 		end
 	elseif to == 0 then
@@ -961,6 +1384,21 @@ local function shoot(w: any, name: string, at: Vector3, n: number, up: Vector3?)
 	end
 end
 
+-- How free a point is from the way camera -&gt; body: 0 = right in front of him or of the lens, 1 = beside it
+function Wear.clear(w: any, pos: Vector3, near: number, wide: number): number
+	local cam = Workspace.CurrentCamera
+	if not cam then
+		return 1
+	end
+	local from = cam.CFrame.Position
+	local way = w:mid() - from
+	local far = way.Magnitude
+	local k = (pos - from):Dot(way.Unit)
+	if k &gt; far - 1.2 * w.u or k &lt; 0 then
+		return 1
+	end
+	return part((pos - from - way.Unit * k).Magnitude, near, wide) * part(k, 1.5 * w.u, 4 * w.u)
+end
 -- ---- pieces of the floor that hang in the air round him while he stands, and drop when he leaves
 local function stones(w: any, dt: number, t: number, wish: boolean, floor: any, n: number, shake: number)
 	local s = w.stones
@@ -978,12 +1416,12 @@ local function stones(w: any, dt: number, t: number, wish: boolean, floor: any, 
 	local alive = false
 	for i, p in s.list do
 		local a, b, c = Num.hash(i, s.seed), Num.hash(i, s.seed + 3), Num.hash(i, s.seed + 5)
-		local size = (0.16 + 0.3 * c * c) * w.u
+		local size = (0.16 + 0.34 * c * c) * (0.7 + 0.3 * w.level) * w.u
 		if wish then
 			p.wait -= dt
 			if p.wait &lt; 0 then
 				p.v = 0
-				p.y += ((0.5 + 3 * b) * w.u - p.y) * (1 - math.exp(-dt * (1.4 + a)))
+				p.y += ((0.5 + (2.4 + 0.9 * w.level) * b) * w.u - p.y) * (1 - math.exp(-dt * (1.4 + a)))
 			end
 		else
 			p.v += 70 * dt
@@ -992,12 +1430,13 @@ local function stones(w: any, dt: number, t: number, wish: boolean, floor: any, 
 		if p.y &gt; -0.45 then
 			alive = true
 			local way = Num.ring(i, #s.list, s.seed, 0.7) + s.turn * (0.1 + 0.12 * a)
-			local far = (2.3 + 1.9 * c) * w.u
+			local far = (2.3 + 2.6 * c) * w.u
 			local pos = s.spot.p + Num.dir(way) * far + V3(0, p.y + (if wish then 0.16 * math.sin(t * (1.1 + a) + i) else 0), 0)
+			local free = w:clear(pos, 1 * w.u, 2 * w.u) -- one that would cover him or the whole picture fades
 			if shake &gt; 0 then
 				pos += V3(math.sin(t * 71 + i), math.sin(t * 63 + i * 2), math.sin(t * 57 + i * 3)) * 0.05 * shake
 			end
-			w.easel:shape("rock" .. (1 + i % 3), CF(pos) * A(a * 6 + t * (0.3 + 0.5 * b), c * 6 + t * 0.35, b * 6), size, s.spot.color:Lerp(if a &gt; 0.5 then WHITE else Color3.new(), 0.22 * b), s.spot.mat, 0)
+			w.easel:shape("rock" .. (1 + i % 3), CF(pos) * A(a * 6 + t * (0.3 + 0.5 * b), c * 6 + t * 0.35, b * 6), size, s.spot.color:Lerp(if a &gt; 0.5 then WHITE else Color3.new(), 0.22 * b), s.spot.mat, 1 - free)
 		end
 	end
 	if not alive and not wish then
@@ -1084,30 +1523,40 @@ local function crawl(w: any, now: number, view: Vector3, n: number)
 end
 -- Lightning that jumps from him into the floor: a thick bolt that strikes twice, a flash on the stones, sparks. Every strike that is seen is heard.
 local function strike(w: any, now: number, floor: any, view: Vector3, loud: number)
-	if not floor.hit or #w.hits &gt; 5 then
+	if not floor.hit or #w.hits &gt; 6 then
 		return
 	end
-	local a = math.random() * 6.283
 	local side = Vector3.yAxis:Cross(view)
-	local d = (side * math.cos(a) + view * math.sin(a) * 0.9).Unit
-	local far = (3 + 4.5 * math.random()) * w.u * (0.8 + 0.12 * w.level)
-	local spot = Ground.under(floor.p + d * far + V3(0, 2, 0), 1)
+	local d, goal
+	for _ = 1, 4 do -- never across his face or right in front of the lens
+		local a = math.random() * 6.283
+		local s = math.sin(a) * 0.9
+		d = (side * math.cos(a) + view * (if w:own() and Scene.on() then -math.abs(s) else s)).Unit
+		goal = floor.p + d * (3 + 5.5 * math.random()) * w.u * (0.8 + 0.18 * w.level)
+		if w:clear(goal + V3(0, 1.5 * w.u, 0), 1.5 * w.u, 3 * w.u) &gt; 0.95 then
+			break
+		end
+	end
+	local spot = Ground.under(goal + V3(0, 2, 0), 1)
 	if not spot.hit or math.abs(spot.p.Y - floor.p.Y) &gt; 4 * w.u then
 		return
 	end
-	table.insert(w.hits, { t = now, from = d * 0.7 * w.u + V3(0, (random() * 2 + 0.6) * w.u, 0), to = spot, seed = math.random(1, 9999), wide = (0.13 + 0.035 * w.level) * w.u })
+	table.insert(w.hits, { t = now, from = d * 0.7 * w.u + V3(0, (random() * 2 + 0.6) * w.u, 0), to = spot, seed = math.random(1, 9999), wide = (0.17 + 0.05 * w.level) * w.u })
 	shoot(w, "kick", spot.p + spot.n * 0.15, 9 + 3 * w.level)
 	if loud &gt; 0 and now - w.heard &gt; 0.3 then
 		w.heard = now
 		Ear.play(w.home, "zap", spot.p, loud * Wear.settings.sound)
 	end
 end
-local function strikes(w: any, now: number, mid: Vector3)
+local function strikes(w: any, now: number, mid: Vector3, close: number)
 	for i = #w.hits, 1, -1 do
 		local h = w.hits[i]
 		local t = now - h.t
-		if t &gt; 0.42 then
+		if t &gt; 0.46 then
 			table.remove(w.hits, i)
+			continue
+		end
+		if close &lt; 0.25 then -- a face fills the picture: no bolt across it
 			continue
 		end
 		local pen = Pen.new(w.easel, "h" .. h.seed % 6, h.seed)
@@ -1115,7 +1564,7 @@ local function strikes(w: any, now: number, mid: Vector3)
 		local color = if h.seed % 3 == 0 then Look.color.violet else Look.color.blue
 		pen:bolt(0, 0.14, mid + h.from, h.to.p, h.wide, color, { wild = 0.1, step = 1, forks = 3, z = 0.6 })
 		pen:bolt(0.17, 0.17, mid + h.from, h.to.p, h.wide * 0.7, color, { wild = 0.13, step = 1, forks = 2, z = 0.6 })
-		w.easel:flat("glow_soft", Ground.frame(h.to, Vector3.zAxis, 0.08), (2.6 + 5 * t) * w.u, Look.color.blue, 0.35 + 0.65 * math.min(1, t / 0.42), { glow = 1, bright = 1.6, z = 0.15 })
+		w.easel:flat("glow_soft", Ground.frame(h.to, Vector3.zAxis, 0.08), (3.4 + 7 * t) * w.u, Look.color.blue, 0.35 + 0.65 * math.min(1, t / 0.42), { glow = 1, bright = 1.6, z = 0.15 })
 	end
 end
 -- Every few seconds the fire flares up: 0..1, up in a tenth of a second, down in half a second. The beat comes from the clock and his own number, so it needs no message.
@@ -1138,11 +1587,12 @@ function Wear.draw(w: any, now: number, dt: number): boolean -- false = nothing 
 	elseif to &gt; from then
 		if t &lt; rise then
 			level = if from &gt; 0 then from else to
-			local x = part(t, 0, rise)
-			k = Num.mix(if from &gt; 0 then 1 else 0.12, if from &gt; 0 then 1.25 else 0.62, soft(x))
-			k *= 1 - 0.8 * soft(part(t, rise - 0.15, rise - 0.03)) -- one short breath in before it breaks loose
+			k = Num.keys(t, Look.level(to).fire) -- goes down to almost nothing right before it breaks loose
+			if from == 0 then
+				k *= soft(part(t, 0.3, 1.2))
+			end
 		else
-			k = 1 + 0.8 * math.exp(-(t - rise) * 3.2)
+			k = 1 + 1.4 * math.exp(-(t - rise) * 2)
 		end
 	end
 	if to == 0 then
@@ -1199,10 +1649,29 @@ function Wear.draw(w: any, now: number, dt: number): boolean -- false = nothing 
 		local n = w.notes[i]
 		if n.t &lt;= now then
 			table.remove(w.notes, i)
-			if now - n.t &lt; 0.4 then
-				local made = Ear.play(w.home, n.name, mid, n.loud * Wear.settings.sound, 1)
+			local gather = n.t &lt; w.at + w.rise and rising -- he who comes in the middle of it hears the rest of it
+			if now - n.t &lt; 0.4 or gather then
+				local made = Ear.play(w.home, n.name, mid, n.loud * Wear.settings.sound, 1, if now - n.t &lt; 0.1 then 0 else now - n.t)
 				if n.t &lt; w.at + w.rise then
 					w.gather = made
+				end
+			end
+		end
+	end
+	-- while he gathers, it flares up on the way: at the moments of Look.surge
+	if rising then
+		local surge = Look.level(to).surge
+		local s = surge[w.surge + 1]
+		if s and t &gt;= s then
+			w.surge += 1
+			if t - s &lt; 0.3 and tier &gt;= 2 then
+				shoot(w, "jet", foot + V3(0, 1.2 * u, 0) - view * (if w:own() and Scene.on() ~= nil then 4.6 else 1.8) * u, 2 + to)
+				shoot(w, "kick", mid, 16 + 6 * to)
+				if grounded then
+					shoot(w, "ring", floor.p + floor.n * 0.1, 2, floor.n)
+				end
+				for _ = 1, to - 1 do
+					strike(w, now, floor, view, 0)
 				end
 			end
 		end
@@ -1232,6 +1701,14 @@ function Wear.draw(w: any, now: number, dt: number): boolean -- false = nothing 
 		w.air, w.fall = 0, 0
 	end
 
+	local crush = Look.level(to).fist
+	if to &gt; from and crush and not w.late and t &gt;= crush and not w.fist and w.still &gt; 0.5 then
+		w.fist = true
+		local hand = model:FindFirstChild("RightHand") or model:FindFirstChild("Right Arm")
+		if hand and t - crush &lt; 0.3 and tier &gt;= 2 then
+			Moment.fist(w.home, w.at + crush, hand, u)
+		end
+	end
 	-- how much he moves, felt at once (w.go follows slowly, for the body): 1 = stands
 	local calm = 1 - math.clamp(math.max(w.go, V3(v.X, 0, v.Z).Magnitude / (9 * u), if w.air &gt; 0.05 then 1 else 0), 0, 1)
 	-- he flares up
@@ -1246,16 +1723,22 @@ function Wear.draw(w: any, now: number, dt: number): boolean -- false = nothing 
 			if since &gt;= 0 and since &lt; 0.1 and tier &gt;= 2 then
 				w.flares = (w.flares or 0) + 1
 				-- what he sheds while he runs or jumps flies towards the camera behind him and hides him: then only bolts and sparks
-				for i = 1, math.floor((2 + level) * calm + 0.3) do
+				for i = 1, math.floor((3 + 2 * level) * calm + 0.3) do
 					local s = if i % 2 == 0 then 1 else -1
 					local lean = 0.35 + 0.75 * math.random()
 					local out = view:Cross(Vector3.yAxis) * s
 					shoot(w, "tongue", mid + out * 0.9 * u + V3(0, (random() * 2.4 - 0.4) * u, 0) - view * 0.7 * u, 1, (out * lean + Vector3.yAxis).Unit)
 				end
-				shoot(w, "kick", mid, 8 + 5 * level)
+				if calm &gt; 0.6 then -- a column of fire shoots up, a wave runs over the floor
+					shoot(w, "jet", foot + V3(0, 1.4 * u, 0) - view * 0.9 * u, 1 + level)
+					if grounded then
+						shoot(w, "blaze", floor.p + floor.n * 0.1, 1, floor.n)
+					end
+				end
+				shoot(w, "kick", mid, 12 + 8 * level)
 				Ear.play(w.home, "flare", mid, (0.5 + 0.16 * level) * Wear.settings.sound)
 				if tier == 3 and level &gt;= 2 then
-					for _ = 1, level - 1 do
+					for _ = 1, level do
 						strike(w, now, floor, view, 0)
 					end
 				end
@@ -1266,15 +1749,16 @@ function Wear.draw(w: any, now: number, dt: number): boolean -- false = nothing 
 		w.beat = -1
 	end
 	-- lightning into the floor: on its own beat, faster and faster while he gathers
-	if tier == 3 and up &lt; 7 * u and k &gt; 0.35 and l.strike &gt; 0 and not rising and (w.late or t &gt; rise + 0.7) or rising and to &gt;= 2 and t &gt; 0.35 * rise and tier == 3 then
+	if tier == 3 and (up &lt; 7 * u and k &gt; 0.35 and l.strike &gt; 0 and not rising and (w.late or t &gt; rise + 0.7) or rising and grounded and t &gt; Look.level(to).storm and t &lt; rise - 0.12) then
 		if now &gt; w.hit then
-			local x = if rising then part(t, 0, rise) else 0
-			w.hit = now + (if rising then Num.mix(0.4, 0.09, x) else l.strike * (0.5 + math.random()))
+			local x = if rising then part(t, Look.level(to).storm, rise) else 0
+			w.hit = now + (if rising then Num.mix(0.5, 0.1, x) else l.strike * (0.5 + math.random()))
 			strike(w, now, floor, view, if rising then 0 else 0.5 + 0.12 * level)
 		end
 	end
+	local film = w:own() and Scene.on() ~= nil and rising
 	-- the fire: small ones on every limb, the big ones round the body
-	local own = if w:own() then 0.55 + 0.45 * calm else 1 -- his own view stays free while he runs
+	local own = if w:own() then (0.55 + 0.45 * calm) * (if w.air &gt; 0.05 then 0.5 else 1) else 1 -- his own view stays free while he runs and jumps
 	-- rising it hangs below him, falling it goes along: otherwise a pillar of fire stands in the air above him
 	local tail = if w.air &gt; 0.05 then 0.62 + 0.26 * math.clamp(-v.Y / 40, -1, 1) else 1
 	for name, s in w.limbs do
@@ -1284,18 +1768,23 @@ function Wear.draw(w: any, now: number, dt: number): boolean -- false = nothing 
 			w.built = nil -- a new arm or leg (the avatar has just been changed): it gets its fire in the next picture
 			continue
 		end
-		local rate = if tier &gt;= 2 and not (first and (name == "Head" or string.find(name, "Torso"))) then 6 * k * Easel.detail * (if tier == 3 then 1 else 0.6) * (1 + 0.8 * flare * calm) else 0
+		local rate = if tier &gt;= 2 and not (first and (name == "Head" or string.find(name, "Torso"))) then 6 * math.min(k, 1.2) * Easel.detail * (if film then 0.6 elseif w.air &gt; 0.05 and w:own() then 0.5 else 1) * (if tier == 3 then 1 else 0.6) * (1 + 0.8 * flare * calm) else 0
 		flow(s, rate, tail)
 		if rate &gt; 0 then
 			place(s, b.CFrame * V3(b.Size.X * 0.9 * random(), b.Size.Y * 0.85 * random(), b.Size.Z * 0.5 * random()) + V3(0, s.lift * u, 0))
 		end
 	end
 	local side = Vector3.yAxis:Cross(view)
+	local lens = if cam then mid - cam.CFrame.Position else -view
+	local away = if film and lens.Magnitude &gt; 1 then lens.Unit * 3.4 * u else V3() -- seen from below, a flame in front of his feet would cover his chest: in the film the big fire stands further back
 	for name, s in w.rows do
 		local row = Look.rows[name]
 		local rate = row.rate[level] * k * Easel.detail * own * (1 + (if row.wild then row.wild * flare * (if name == "embers" then 1 else calm) else 0))
 		if name == "smoke" then
 			rate *= 1 - 0.6 * w.go -- he would run into his own smoke
+		end
+		if film and name == "heart" then
+			rate *= 0.4 -- in the film he stands dark in front of his fire, not inside it
 		end
 		if row.calm then
 			rate *= calm
@@ -1310,29 +1799,30 @@ function Wear.draw(w: any, now: number, dt: number): boolean -- false = nothing 
 			if row.when == "floor" then
 				place(s, floor.p + V3(q.X, q.Y, q.Z), floor.n)
 			else
-				place(s, mid + side * q.X + V3(0, q.Y - 0.4 * u, 0) + view * q.Z)
+				place(s, mid + side * q.X + V3(0, q.Y - 0.4 * u, 0) + view * q.Z + (if row.back then away else V3()))
 			end
 		end
 	end
 
-	-- drawn light
+	-- drawn light. In a close picture the big lights step back, otherwise the face drowns in white; in the film the light comes from behind: he is the dark shape in front of it
+	local close = if cam then part((cam.CFrame.Position - mid).Magnitude, 2.5 * u, 9 * u) else 1
 	local pulse = 0.93 + 0.07 * math.sin(now * 23) * math.sin(now * 7.1)
 	local glow = l.glow * math.min(k, 1.15) * (1 + 0.45 * flare)
 	if not first then
 		local eye = if cam then cam.CFrame.Position - mid else view
 		local face = CFrame.lookAt(mid - view * 2.4 * u, mid - view * 2.4 * u + (if eye.Magnitude &gt; 0.1 then eye.Unit else view)) * A(R(90), 0, 0)
-		e:flat("glow_soft", face, 13 * u * pulse, Look.color.deep, 1 - 0.2 * glow, { glow = 1, z = -4 })
-		e:flat("glow_soft", face, 6.6 * u * pulse, C(120, 180, 255), 1 - 0.13 * glow, { glow = 1, z = -3 })
+		e:flat("glow_soft", face, 13 * u * pulse, Look.color.deep, 1 - 0.2 * glow * (0.4 + 0.6 * close), { glow = 1, z = -4 })
+		e:flat("glow_soft", face, 6.6 * u * pulse, C(120, 180, 255), 1 - 0.13 * glow * close, { glow = 1, z = -3 })
 	end
 	if floor.hit and tier &gt;= 2 then
 		p:floorlight(floor, (6.4 + level * 0.5) * u, C(88, 110, 255), l.floor * math.min(k, 1.3) * math.clamp(1 - up / (9 * u), 0, 1))
 	end
 	if tier == 3 then
-		e:lamp(mid + V3(0, 1.4 * u, 0) + view * 6.5 * u, C(170, 192, 255), 0.55 * glow * pulse, 18 * u)
-		e:lamp(mid - view * 3 * u, C(110, 120, 255), 1.5 * glow * pulse, 24 * u)
+		e:lamp(mid + V3(0, 1.4 * u, 0) + view * 6.5 * u, C(170, 192, 255), 0.55 * math.min(glow, 1) * pulse * (0.35 + 0.65 * close) * (if film then 0.35 else 1), 18 * u)
+		e:lamp(mid - view * 3 * u, C(110, 120, 255), (if film then 0.55 else 1.35) * math.min(glow, 0.85) * pulse, 24 * u)
 		local head = model:FindFirstChild("Head")
 		local doll = Doll.get(model)
-		local burn = l.eyes * math.min(k, 1) * (if rising and from == 0 then soft(part(t, rise * 0.4, rise)) else 1)
+		local burn = l.eyes * math.min(k, 1) * (if rising then Num.keys(t, Look.level(to).eye) * (if from == 0 then part(t, 0.9, 1.3) else 1) else 1 + 0.6 * math.exp(-math.max(0, t - rise) * 1.5))
 		if head and not first then
 			Aura.eyes(p, head, burn, view, nil, if doll then nil else V3(head.Size.X * 0.17, head.Size.Y * 0.1, -head.Size.Z / 2 - 0.05))
 		end
@@ -1343,27 +1833,46 @@ function Wear.draw(w: any, now: number, dt: number): boolean -- false = nothing 
 			end
 			Doll.wind(model, if k &gt; 0.1 then V3(20 * math.sin(now * 5), 70 + 20 * math.sin(now * 9), 0) - flat * 5 else nil)
 		end
-		Aura.crackle(p, mid, 3 * u, math.min(k, 1.3) * (if rising then 0.6 + 1.1 * t / rise else 1 + 0.6 * flare), view, { n = l.bolts, wide = u * (1.1 + 0.5 * flare) })
-		strikes(w, now, mid)
+		Aura.crackle(p, mid, 3 * u, math.min(k, 1.3) * (0.15 + 0.85 * close) * (if rising then 1.2 else 1 + 0.8 * flare), view, { n = l.bolts, wide = u * (1.2 + 0.7 * flare) })
+		strikes(w, now, mid, close)
 		if level &gt;= 2 then
-			crawl(w, now, view, if level &gt;= 3 then 2 else 1)
+			if close &gt; 0.3 then
+				crawl(w, now, view, if level &gt;= 3 then 2 else 1)
+			end
 			ribbons(w, now, soft(part(speed, 8, 15)) * math.min(k, 1))
 		end
 		if grounded and speed &gt; 6 and w.high &lt; 0.3 and k &gt; 0.4 then
 			steps(w, floor, now)
 		end
-		if l.stones or rising then
-			stones(w, dt, now, grounded and w.calm &gt; (if rising then 0.2 else 0.9) and k &gt; 0.12 and (not w.done or t &gt; rise + 1.6 or w.late), floor, l.stones or 5, if rising then part(t, 0, rise) else 0)
+		local heavy = Look.level(to)
+		if l.stones or rising and heavy.lift then
+			stones(w, dt, now, grounded and w.calm &gt; (if rising then 0.2 else 0.9) and (if rising then t &gt; heavy.lift or l.stones ~= nil else k &gt; 0.12 and (t &gt; rise + 1.6 or w.late)), floor, if rising then heavy.stones or 5 else l.stones or 5, if rising then part(t, heavy.pull[1], rise) else 0)
+		end
+		if rising and heavy.palm then -- the first flame of all burns in his hand
+			local a, b = heavy.palm[1], heavy.palm[2]
+			local hand = model:FindFirstChild("RightHand") or model:FindFirstChild("Right Arm")
+			if hand and t &gt; a and t &lt; b then
+				local beat = math.floor(now * 15)
+				local on = hand.CFrame * V3(0, -hand.Size.Y * 0.5, 0) + V3(0, 0.55 * u, 0)
+				if beat ~= w.lit then
+					w.lit = beat
+					shoot(w, if t &lt; a + 0.18 then "kick" else "palm", on, if t &lt; a + 0.18 then 5 else 1)
+				end
+				local live = part(t, a, a + 0.15) * (0.85 + 0.15 * math.sin(now * 37))
+				e:lamp(on + view * 0.8 * u, Look.color.hot, 0.8 * live, 9 * u)
+				e:flat("glow_soft", CFrame.lookAt(on, on + view) * A(R(90), 0, 0), 2.4 * u * live, Look.color.blue, 1 - 0.3 * live, { glow = 1, z = -0.6 })
+			end
 		end
 	elseif w.stones then
 		stones(w, dt, now, false, floor, 0, 0)
 	end
 	if rising then -- light and dust are pulled in from all sides
-		local x = part(t, 0, rise)
-		p:stream("pull", (34 + 20 * to) * soft(x * 3) * (1 - soft(part(t, rise - 0.3, rise - 0.12))), CF(mid - V3(0, 0.6 * u, 0)), V3(1, 0.8, 1) * (9 + 1.5 * to) * u, function()
+		local pull = Look.level(to).pull
+		local x = part(t, pull[1], pull[2])
+		p:stream("pull", (44 + 26 * to) * soft(x * 3) * (1 - soft(part(t, rise - 0.3, rise - 0.12))), CF(mid - V3(0, 0.6 * u, 0)), V3(1, 0.8, 1) * (9 + 1.5 * to) * u, function()
 			return { Texture = "spark_streak", Color = Pen.cs({ 0, Look.color.violet }, { 0.5, Look.color.hot }, { 1, WHITE }), Size = Pen.ns({ 0, 0 }, { 0.3, 0.5 * u, 0.2 }, { 1, 0.12 }), Transparency = Pen.ns({ 0, 1 }, { 0.3, 0.1 }, { 1, 0.1 }), Lifetime = NumberRange.new(0.32, 0.42), Speed = NumberRange.new(9 * u, 13 * u), Shape = Enum.ParticleEmitterShape.Sphere, ShapeInOut = Enum.ParticleEmitterShapeInOut.Inward, ShapeStyle = Enum.ParticleEmitterShapeStyle.Surface, SpreadAngle = Vector2.zero, Orientation = Enum.ParticleOrientation.VelocityParallel, Squash = Pen.ns({ 0, 1.6 }, { 1, 2 }), Drag = -0.8, LightEmission = 1, Brightness = 2.2 }
 		end)
-		e:flat("glow_soft", CFrame.lookAt(mid, mid + view) * A(R(90), 0, 0), (3 + 5 * x - 6 * soft(part(t, rise - 0.15, rise))) * u, Look.color.hot, 1 - 0.3 * x * x, { glow = 1, z = -1 })
+		e:flat("glow_soft", CFrame.lookAt(mid, mid + view) * A(R(90), 0, 0), (3 + 5 * x) * (1 - soft(part(t, rise - 0.16, rise - 0.04))) * u, Look.color.hot, 1 - 0.3 * x * x * close, { glow = 1, z = -1 })
 	end
 	-- what one hears of it all the time: loud when it breaks loose, then it steps back; running, falling and flaring bring it up again
 	local want: { [string]: { number } } = {}
@@ -1400,17 +1909,20 @@ function Wear.act(w: any, now: number)
 	local t = now - w.at
 	if w.high &gt; 0.02 then
 		Stance.play(w.model, Stance.hover(now, math.min(1, w.high * 1.4), (w.high * 1.7), w.go, w.bank, w.u))
-	elseif w.to == 2 and (w.late or t &gt; w.rise + 1) and w.calm &gt; 0.7 then
-		Stance.play(w.model, Stance.proud(now, soft(part(w.calm, 0.7, 1.3))))
+	elseif (w.to == 1 or w.to == 2) and (w.late or t &gt; w.rise + 1) and w.calm &gt; 0.7 then
+		Stance.play(w.model, Stance.proud(now, soft(part(w.calm, 0.7, 1.3)) * (if w.to == 1 then 0.75 else 1)))
 	end
-	if w.to &gt; w.from and not w.late and t &lt; w.rise + 1.5 and w.air &lt; 0.2 then
-		local pose = Stance.rise(t, w.rise, w.still)
+	if w.to &gt; w.from and not w.late and t &lt; Look.level(w.to).over and w.air &lt; 0.2 then
+		local pose = Stance.rise(t, w.to, w.still, now - w.born)
 		if pose.weight &gt; 0.01 then
 			Stance.play(w.model, pose)
 		end
 	end
 end
 function Wear.close(w: any)
+	if w:own() then
+		Scene.stop(true)
+	end
 	for _, s in w.seats do
 		s.m.Enabled = false
 		local a = s.a
@@ -1429,9 +1941,9 @@ end
 return Wear
 </ProtectedString></Properties></Item>
 </Item>
-<Item class="ModuleScript" referent="R31"><Properties><string name="Name">MoveKit</string><ProtectedString name="Source">-- Only the pieces AuraKit needs. If your game has the whole MoveKit already, use that one and leave this folder out.
+<Item class="ModuleScript" referent="R32"><Properties><string name="Name">MoveKit</string><ProtectedString name="Source">-- Only the pieces AuraKit needs. If your game has the whole MoveKit already, use that one and leave this folder out.
 return {}
-</ProtectedString></Properties><Item class="ModuleScript" referent="R17"><Properties><string name="Name">Easel</string><ProtectedString name="Source">-- Easel: what one running move shows. Every frame the pieces SAY what is visible now; the easel takes finished parts, beams and lamps from its store,
+</ProtectedString></Properties><Item class="ModuleScript" referent="R18"><Properties><string name="Name">Easel</string><ProtectedString name="Source">-- Easel: what one running move shows. Every frame the pieces SAY what is visible now; the easel takes finished parts, beams and lamps from its store,
 -- moves all of them in one call and puts away what nobody asked for. So nothing is created in a fight after the first use and nothing is left behind.
 -- Particles are the exception: burst() fires once when the clock passes its moment, stream() while it is asked for.
 local Players = game:GetService("Players")
@@ -1869,7 +2381,7 @@ function Easel.longest(e: Easel): number -- how long the last particles may stil
 end
 return Easel
 </ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="R18"><Properties><string name="Name">Pen</string><ProtectedString name="Source">-- Pen: the strokes that many pieces share (flash, ring, cracks, stones that land, plates of the floor, earth, smoke, fire, sparks, lightning ...).
+<Item class="ModuleScript" referent="R19"><Properties><string name="Name">Pen</string><ProtectedString name="Source">-- Pen: the strokes that many pieces share (flash, ring, cracks, stones that land, plates of the floor, earth, smoke, fire, sparks, lightning ...).
 -- A pen belongs to one cue of one move. `at` = seconds after the cue began, positions in the world, sizes in studs as you see them.
 local Ground = require(script.Parent.Ground)
 local Num = require(script.Parent.Num)
@@ -2253,7 +2765,7 @@ function Pen.blow(p: Pen, name: string, at: number, spot: any, size: number, row
 end
 return Pen
 </ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="R19"><Properties><string name="Name">Num</string><ProtectedString name="Source">-- Num: small maths that everything shares. All of it is a pure function, so every screen gets the same picture from (time, seed).
+<Item class="ModuleScript" referent="R20"><Properties><string name="Name">Num</string><ProtectedString name="Source">-- Num: small maths that everything shares. All of it is a pure function, so every screen gets the same picture from (time, seed).
 local Num = {}
 local clamp = math.clamp
 
@@ -2318,7 +2830,7 @@ function Num.curve(a: Vector3, b: Vector3, c: Vector3, k: number): Vector3
 end
 return Num
 </ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="R20"><Properties><string name="Name">Ground</string><ProtectedString name="Source">-- Ground: where is the floor, what is it made of, how far does it go. Never a person, never our own parts.
+<Item class="ModuleScript" referent="R21"><Properties><string name="Name">Ground</string><ProtectedString name="Source">-- Ground: where is the floor, what is it made of, how far does it go. Never a person, never our own parts.
 local Workspace = game:GetService("Workspace")
 local Players = game:GetService("Players")
 local CollectionService = game:GetService("CollectionService")
@@ -2393,7 +2905,7 @@ function Ground.frame(g: Spot, along: Vector3, lift: number?): CFrame
 end
 return Ground
 </ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="R21"><Properties><string name="Name">Pictures</string><ProtectedString name="Source">-- Pictures: names of our own drawn and calculated pictures. The ids stand in PictureIds.luau (written by tools/build_place.py), more may come with Pictures.use(table).
+<Item class="ModuleScript" referent="R22"><Properties><string name="Name">Pictures</string><ProtectedString name="Source">-- Pictures: names of our own drawn and calculated pictures. The ids stand in PictureIds.luau (written by tools/build_place.py), more may come with Pictures.use(table).
 local ContentProvider = game:GetService("ContentProvider")
 local RunService = game:GetService("RunService")
 local Workspace = game:GetService("Workspace")
@@ -2467,7 +2979,7 @@ function Pictures.get(name: string): string
 end
 return Pictures
 </ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="R22"><Properties><string name="Name">PictureIds</string><ProtectedString name="Source">-- Every picture the kit uses, with its Roblox id. "" = not uploaded yet, a simpler one stands in. Written by tools/build_place.py, ids typed here are kept.
+<Item class="ModuleScript" referent="R23"><Properties><string name="Name">PictureIds</string><ProtectedString name="Source">-- Every picture the kit uses, with its Roblox id. "" = not uploaded yet, a simpler one stands in. Written by tools/build_place.py, ids typed here are kept.
 return {
 	band_blade = "rbxassetid://102575226410917",
 	band_bolt = "rbxassetid://117633715920303",
@@ -2515,7 +3027,7 @@ return {
 	whirl = "rbxassetid://90092879673097",
 }
 </ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="R23"><Properties><string name="Name">Shapes</string><ProtectedString name="Source">-- Shapes: our own meshes. An uploaded id is used first; without one the shape is built from its data (EditableMesh, works in Studio at once).
+<Item class="ModuleScript" referent="R24"><Properties><string name="Name">Shapes</string><ProtectedString name="Source">-- Shapes: our own meshes. An uploaded id is used first; without one the shape is built from its data (EditableMesh, works in Studio at once).
 -- The ids below belong to the user's account (uploaded privately 28.12.2026). In somebody else's game Roblox does not hand them out: then every shape is built from its data.
 local AssetService = game:GetService("AssetService")
 local Shapes = {}
@@ -2891,7 +3403,7 @@ function Shapes.names(): { string }
 end
 return Shapes
 </ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="R24"><Properties><string name="Name">Skins</string><ProtectedString name="Source">-- Skins: which surface a thing wears. Every surface is a MaterialVariant called "MK_&lt;name&gt;" (made from surfaces/ by tools/build_place.py, sits in
+<Item class="ModuleScript" referent="R25"><Properties><string name="Name">Skins</string><ProtectedString name="Source">-- Skins: which surface a thing wears. Every surface is a MaterialVariant called "MK_&lt;name&gt;" (made from surfaces/ by tools/build_place.py, sits in
 -- MaterialService). Without uploaded pictures Roblox shows the plain material below it, so nothing breaks.
 local MaterialService = game:GetService("MaterialService")
 local M = Enum.Material
@@ -2930,7 +3442,7 @@ function Skins.pick(kind: string, mat: Enum.Material, color: Color3): (Enum.Mate
 end
 return Skins
 </ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="R25"><Properties><string name="Name">Stuff</string><ProtectedString name="Source">-- Stuff: what things are made of. One row = colour, dark, light, material, how clear, what breaks off, dust. A piece asks for a row by name and
+<Item class="ModuleScript" referent="R26"><Properties><string name="Name">Stuff</string><ProtectedString name="Source">-- Stuff: what things are made of. One row = colour, dark, light, material, how clear, what breaks off, dust. A piece asks for a row by name and
 -- never needs to know what it is. Any move may give its own colour; then the row's dark and light follow it.
 local C = Color3.fromRGB
 local M = Enum.Material
@@ -2993,7 +3505,7 @@ function Stuff.names(): { string }
 end
 return Stuff
 </ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="R26"><Properties><string name="Name">Aura</string><ProtectedString name="Source">-- Aura: energy that looks real. Flames, bursts and smoke come from a fluid simulation (vfx-kit/tools/sim_textures.py), nothing has an outline.
+<Item class="ModuleScript" referent="R27"><Properties><string name="Name">Aura</string><ProtectedString name="Source">-- Aura: energy that looks real. Flames, bursts and smoke come from a fluid simulation (vfx-kit/tools/sim_textures.py), nothing has an outline.
 -- Built like the good ones: the same few emitters on EVERY limb, a big fire behind the body, dark smoke behind that, lightning, light on the floor.
 -- One family of colours: dark violet smoke, blue flames, white core. All functions draw one picture and take the pen of the beat.
 local Num = require(script.Parent.Num)
@@ -3201,7 +3713,7 @@ function Aura.galaxy(p: any, cf: CFrame, size: number, spin: number, k: number)
 end
 return Aura
 </ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="R27"><Properties><string name="Name">Acting</string><ProtectedString name="Source">-- Acting: what the caster's (and a victim's) body does, laid over the running animation by turning the joints. Works for R15 and R6. Nothing to upload.
+<Item class="ModuleScript" referent="R28"><Properties><string name="Name">Acting</string><ProtectedString name="Source">-- Acting: what the caster's (and a victim's) body does, laid over the running animation by turning the joints. Works for R15 and R6. Nothing to upload.
 -- Whole-body poses (throw push point raise slam kick duck getup = real people, the others set by hand) are baked in Recorded.luau by tools/acting.py;
 -- the feet stay where they stand: the legs are solved for every body size. Loose poses (held, hang, fling) are angles in degrees:
 -- fwd = arm or leg to the front, out = away from the body, bend = elbow or knee, lean = body forward, turn = to the left, y = height of the hips.
@@ -3448,7 +3960,7 @@ function Acting.apply(model: Instance, q: any)
 end
 return Acting
 </ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="R28"><Properties><string name="Name">Recorded</string><ProtectedString name="Source">-- Made by tools/acting.py, do not edit. Body language, 30 pictures a second. Real recordings: throw, push, point, raise, slam, kick, duck, getup.
+<Item class="ModuleScript" referent="R29"><Properties><string name="Name">Recorded</string><ProtectedString name="Source">-- Made by tools/acting.py, do not edit. Body language, 30 pictures a second. Real recordings: throw, push, point, raise, slam, kick, duck, getup.
 -- The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217.
 local R: { [string]: any } = {
 	draw = { go = 0.5, stop = 1.3, count = 40, free = false, hands = { "fist", "fist" }, mood = { { 0, "focus" }, { 0.48, "effort" }, { 0.8, "focus" } }, data = "OyO3P-OPQ*O}OJPdP$PQN&lt;OnQ?P%O&amp;PhO}O?O&amp;OzPiO4OzP1R/R1P8P*P'P$OUO]PLP@P*N_OwO&amp;P?OKQ7O~O@PvP'PYN#OiQ^P+NaPyO~O=NEOzQONYOzPIRWR[P&lt;P5OwP4O&gt;OQPwQ%POMoOsNaPXO&gt;QZP$O%QHP1PoM?OWRPP@MeQLP$O8MgOzR?MzOzPhSjSpPBP;OgPLO:OAQ1Q~Q(McOpN&lt;PuO0R$P(NdQ{P@Q%LaOASCPbLfQ~P'O5N(OzR=N(OzPrU%U.PIP;OSPgOFO0Q0S(QbN-OmMzQ2O$RCP+NJRHPOQ2L5O-T%Q)KuRIP)O2NTOzQzNFOzPqV-V8POP4OCP~OZN}PtT$R8NpOjMaQCNwR]P.N5RlPaQ;KsNvTRQJK6RjP+O1NyOzQSNeOzPjW%W1PSP)O8Q2OoNrPHTbR[OUOjMJQHNoRrP1N$S-PoQAK]NfTrQiJ_S$P,O0O&lt;OzQ-O'OzP^WlWvPTOzO5Q7OzNoOzTtRgOzOjM9QHNiS&amp;P4MrSCP|QEKMNWU&amp;R#J7S1P-O0OZOzPdOHOzPQXFXMPTOzO5Q7OzNoOzTtRgOzOjM,QHNdS3P6MhSTQ*QHKCNLU(R/IwS5P-O0O{OzPAOjOzPFXoXpPSOzO5Q8OzNpP%TvRiOfOiL}QMN_S&gt;P7M^SeQ4QJK;NCTyR3I_S4P,O4P5OzP)O}OzP?Y-Y'PPOzO2Q=OzNrP.U(RuOTOhLsQRN[SGP9MUSqQ=QLK5N;TdR1IJS0P+O:P:OzOvP%OzP6YAY5PKOzO/QDOzNtP-U;S(ObOhLlQVNYSLP:MOS|QCQMK1N5TLR,I9S+P)OAO{OzOhO{OzOxYRY@PGOzO-QIOzNvP#UGS3OvOhLjQVNbS$P5MJT;QJQMK5N8T=R(I/S#P(OFN8OzOCP&amp;OzNTY_YHPGOzO-QIOzNvOzUHS4OzOmLtQ&gt;N|QOP'MZT$Q-QMKtNaU0R*J1REP*O)K[OzM1P~OzLKY?YAP_PWO_P_NNNoQ*T.RAMaOyM.PgO9OROxN5R'PEQANNO[X+Q&lt;M_PUP%MyMEOzJPQ^OzL%W%XaQ7P4PqN}OeN^PEQ=PLOWO{M@PgOCMyOsNeOROtQ(R%P&lt;ZsN;QvN&lt;OWLWR(OzJPQ[OzMMS5WIQ;PSQ5NjNON_PKPyP7NSP+MHQ(OELuOpNsMIOWPtT/PR[2JdU=LSN}KfQyOzJPQJOzO1PrVAQFQ#T3MQNVNxPpNuNvNZP/MLQ2OGLSOoNwL+OGPlTvPXZ@H5WaKNNRK&gt;PbOzJyP|OzOuP8U_QJOzU8M)OzO$OzN1NJOzP/MOQ2OHLOOoNyKkOEPhU&amp;PXYoG?XWK1NEK5P#OzNRP5OzP#P3UCQJOzU8M(OzO$OzN0NIOzP/MRQ1OJLMOoN|KjOFPfU'PVYeG8XeK5NGK6OsOzOaOhOzO~P8UCQIOzU8M&amp;OzO$OzN/NFOzP/MTQ1OKLIOpO#KgOGPcU*PUYZG:XmK:NIK8OrOzO]OcOzP#P&gt;UGQIOzU7M$OzO$OzN-NBOzP/MVQ0OLLEOpO%KaOGPaU.PTYLG9X{K=NKK:OpOzOWOfOzP#PFUJQHOzU6L~OzO$OzN+N=OzP/MWQ.OMLBOpO'KZOHP_U1PTY&lt;G:Y.KANMK;OmOzO^OgOzO~PPUMQGOzU5L{OzO$OzN)N8OzP/MYQ-OML@OpO(KVOHP]U3PSY+G@Y=KENOK=OjOzOgOgOzO}P[UPQGOzU4LxOzO%OzN(N3OzP/M[Q-ONL&gt;OpO*KSOIP[U4PRXuGJYJKJNQK?OiOzOnOfOzO}PiUTQFOzU3LvOzO%OzN&amp;N/OzP.M^Q,OPL=OpO,KQOJPYU5PQXcGVYWKPNTKBOhOzOtOfOzO}PvUWQFOzU3LuOzO%OzN%N-OzP.MaQ,OQL&lt;OqO.KPOKPWU6POXMGgYeKWNWKEOiOzOyOfOzO}Q&amp;UZQFOzU3LuOzO%OzN%N-OzP.MdQ,ORL=OqO0KNOMPUU7PNX9GyYqK_N[KHOiOzP&amp;OgOzO|Q1U]QFOzU3LuOzO%OzN%N-OzP.MiQ,OTLBOrO3KNOOPSU6PKX%H2YzKhNaKLOgOzP@OlOzO{Q;U^QFP/U0LwOJO%P&amp;N&amp;N.O_P.MpQ&amp;OWLMOrO7KRORPQU1PHWkHTY|KtNgKTO_OzPtOuOzOxQCUZQ@PVTqM+NHO(P:N1N8O)P,M{PwOYLaOsO;KaOUPNU'PDWQI0YoL*NpKcOWOzQQP%OzOuQKUPQ6PxT&gt;MJMnO.PJNDNJNfP*N,PiO]LxOuO@KvOZPLTrP@W2IzYPLCN|KvOQOzR*P0OzOrQSU&gt;Q)Q/SWMtMaO6PTN]NdN]P(N&lt;PXOaM9OvOEL6OaPJTXP;VhJtX}LcO.L2OPOzRTP8OzOoQZU$PvQ4RmNDMvO&gt;PVNyO#NjP&amp;NNPIOeMZOwOKLYOgPFT8P5V5KtX;M+O=LOOUOzRvP=OzOlQcT^PhQ)R&amp;NpNGOFPQO8O&lt;O(P$NdP=OhN$OxOQM'OlPBSiP0URLsWDMSOLLrObOzS2P&gt;OzOiQjT7PZPlQEO9O$OMPDOOOROHP#NzP4OlNLOyOWMSOqP=S2P*TeMmV&lt;N%OZM;OvOzSAP&lt;OzOeQqShPRPGPwOSOVORP3OaOdOfO~O5P0OpNwOyOaN)OtP7RJP%SiNZU'NUOhMdP5OzSFP7OzObQxS7POOzPhO^OzOTOzOgOjOzO~OLP0OtOBOzOhNbOxP/QXO}RdO;SbO-OqN2PWOzS1P1OzO]Q~RaPOOzPhO^OzOTOzOgOjOzO~OaP0OvOXOzOoO:OyP)PtO{Q]ObRAO^OxNZPeOzR5P1OzO[R(R+POOzPhO^OzOTOzOgOjOzO~OgP0OvOYOzOrOROzP'P]O{Q$OpQUO{OzNsPcOzQLP3OzO_R-Q_POOzPhO^OzOTOzOgOjOz" },
@@ -3470,7 +3982,7 @@ local R: { [string]: any } = {
 }
 return R
 </ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="R29"><Properties><string name="Name">Doll</string><ProtectedString name="Source">-- Doll: dresses any R15 figure in our own clothes: head with a face that shows feelings, hair, jacket, hands with fingers, boots, a scarf that flies.
+<Item class="ModuleScript" referent="R30"><Properties><string name="Name">Doll</string><ProtectedString name="Source">-- Doll: dresses any R15 figure in our own clothes: head with a face that shows feelings, hair, jacket, hands with fingers, boots, a scarf that flies.
 -- Only on this screen (shapes built in Studio are not copied to other screens), so every client dresses the figures it sees. For test worlds, films, NPCs.
 -- Doll.dress(model, "keeper")   Doll.mood(model, "shock", 1)   Doll.hands(model, "fist", "open")
 local RunService = game:GetService("RunService")
@@ -3524,6 +4036,7 @@ end
 local MOODS = {
 	calm = { 0, 0, 1, 1, 0, 0, 0.1 }, focus = { -0.05, 0.3, 0.78, 0.8, 0, 0, -0.1 }, effort = { -0.07, 0.42, 0.66, 1.15, 0.45, 1, -0.2 }, shout = { -0.05, 0.44, 0.92, 1.05, 1.15, 0.6, 0 },
 	shock = { 0.1, -0.22, 1.22, 0.62, 0.95, 0, -0.1 }, pain = { -0.02, -0.3, 0.12, 1.1, 0.8, 1, -0.3 }, shut = { -0.06, 0.24, 0.08, 0.9, 0.2, 1, -0.2 }, smile = { 0.035, -0.12, 0.86, 1.15, 0.3, 1, 0.5 }, tired = { 0.02, -0.18, 0.5, 0.8, 0.25, 0, -0.2 },
+	cold = { -0.085, 0.3, 0.52, 0.82, 0, 0, -0.22 }, lofty = { -0.06, 0.34, 0.42, 0.85, 0, 0, 0.12 }, menace = { -0.1, 0.52, 0.66, 0.95, 0, 0, -0.3 }, -- the villain: heavy lids, brows down, mouth shut
 }
 -- where the flat face sits: height of the eyes, half their distance, size (wide, tall), front of the head
 local EX, EY, EW, EH, FRONT = 0.235, -0.02, 0.235, 0.36, -0.615
@@ -3917,7 +4430,7 @@ function Doll.start()
 end
 return Doll
 </ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="R30"><Properties><string name="Name">Lens</string><ProtectedString name="Source">-- Lens: camera and air. Pieces only list what they wish ({ t, shake, back, up, side, wide, dark, slow ... }); this sums the wishes for the current moment.
+<Item class="ModuleScript" referent="R31"><Properties><string name="Name">Lens</string><ProtectedString name="Source">-- Lens: camera and air. Pieces only list what they wish ({ t, shake, back, up, side, wide, dark, slow ... }); this sums the wishes for the current moment.
 -- It is laid over Roblox's own camera after it has moved and taken off again before the next frame, so nothing ever adds up.
 local RunService = game:GetService("RunService")
 local Lighting = game:GetService("Lighting")
@@ -4058,21 +4571,21 @@ end
 return Lens
 </ProtectedString></Properties></Item>
 </Item>
-<Item class="Folder" referent="R36"><Properties><string name="Name">MoveKit_Shapes</string></Properties><Item class="ModuleScript" referent="R32"><Properties><string name="Name">rock1</string><ProtectedString name="Source">-- made by tools/shapes.py, do not edit
+<Item class="Folder" referent="R37"><Properties><string name="Name">MoveKit_Shapes</string></Properties><Item class="ModuleScript" referent="R33"><Properties><string name="Name">rock1</string><ProtectedString name="Source">-- made by tools/shapes.py, do not edit
 return { v = 212, f = 420, lo = { -0.9066, -0.8250, -0.7933 }, hi = { 1.1956, 0.7199, 0.8304 }, d = "AACHjbGThBQSjIACXYCwxIUKIMOaAZSZ6GuOMeZ9vApQgAZhmM/KnKEAQ44gcZDP3X1DCGB8/pucsvmgSgy4bu+/oK37yVcJO3kH4ocbHa+MC2dy//+cGEumkgMCidStkToWvMEHtqEvYpVC64ASHOBZ0NWerwXB5hKvZVT+tbtMqWUYAGOSmJ6w+ZlwF+dp532esPaaORUwepb941VaqScOoK9IUZA04oITG0ihWam5ZxeQ8B1aYidQnr7Q1eUfSrbAcLJfIJdAF4S8YT+NNvd78iiHRLe8nbL1rbMfg1BA+bO0Q78GGRyLntyrUyzBmxqNnS+9uWQgqVMVlKqmf7NiFpPHH3jUvCOMNPesGSvFzwlItGIdpsAaOMi5Looj4ZHqEspvgFqgt9i9SRqHjVRLouKvk/ArFrVPm75oIaQqKDe95IG0YxqlpyaXRAH4uK9CxQMuKlNOP5fH1dlLMtxje/8F/H+4PSgrkoX43FlTvNAmeatKJZzotr32IxvcnBiOJtiumjF4PfKUoqzxpRM0wD4oY6Oq8sS4MMRGd3ikqf2mqChHlnYmnOe1tbc0QLpjBrIEnM4qMuI1JvTHslOwVDlXRe8utsaq8vgp7WRwP6DissJvPFJ5/vkIBX+0pDaH9RIXwG3wvUk7oiv4v8GSCb6uNj8yguG6lvqoyDk5az8byM+ZuWM6d6Tk8+hNYq50LyWmFtW2YCewly9psiq8xGsgqKYt29ziDOUXhsJQSB4gpV+znPXFTUI7NtYz1rGm/907Hdu/Y8NoKclpSBAjV3PFkAyuHUR3r73x5ENoptY8W+yyNM9tKtjVQBIoaJ3Hj/zGpVQHIfeu4oUF56NYZTgM9QHofZSmO6KrHQHH5ZLKO1bSuOHr4lZZnsZCfMTmutJyIsmXQGLM0JbOajDK9U/c5cNb7XYs56lp1BiOeeWEC722U6gmUvICplmVrUziQyYs+c6L+oNYDVfH+wkAf6QCWq7RKpz6eSbbhVEX3ZJ+8Hki0FFQwx2KPs6kuPhXVlx+nRIGy424kTvXi5MO0ciYxKlH9vwFFvVzzKyPUp9ZfyT+vpO+1FQ1qgAAAPiBvB5mBc3Js+d1LPalWlryezvueh/boWkgE0Bg7oMR7L1oZB/KyPyFHtXUaVkuRfQbrVyGGWiwX2QeCM+Loj9bQ4P88xITfKXLWhnUAwsBH4WuEl+h3o9383scxlti//+xGex105lobK8TK0MLpKn/EXYlNwnzIbFdhYWCMXp87w8TfZsUc6+q+AEl+oeqNm2ovC7p+ExmmwZk3TEZN//Ckf/KZgVfE/cLF3ybMnFv2DKc6nke20l5muS7ffN3Kd/0c03utVMCeCrnBn7WEiKa+YUd3/h0ORo5uROIJu2me/P/HB0iZ72caG+zN2Mx/cOR9ZaAJjtd9CiqVIoJcZx5dhMGz4urB3lFw3gKCx+FqrWAacNV6AZNZbxpgdoKkGHaiRf5u4DEEXNC982M+o2EA0tT9jH/dYgweiKfHeoGD36x54AvzO/R+3kn8uqIy9xKnA95JNy+iasbr5wokjLPMZQTizLtBhl8sTeAIM8gDCQfiqX9gYb/ASc8b++ci4l570ZaGHgi1VuPswzXdQSEGuAlgRwsYcoikTPU5ZZjuUbnIlBc3XeK7gWOSOqQyeTLhWMq8DoDxZDrtYYCSWYpBsCSwGmdRz2N1C2kTLyziK3dThVRKaefIJaaxLXRMG8n/2OK5+mkeyF2I+NgjKr7ujwydA2nRKC2AsteDYsw4iGZLxUHiBmOMtJCh5yFUhAp5ou2O5hOmNAdUwygrMGtj3yZ6xzmeawVnQfC8SdgHbKjs5sm5dpHaEPip36D3uv4GUs7rKRVpQAARkz8j8bGzpe7KO+xKZMyz8SVJmeHHCzhjai3kf3VL6Q6bR/iXaLRSEYsJNmNrveiVNYQdT1sG8c5mxAntToSzo3H5ZhaY3vxJfF5mNGop9ahWFJb3rzRq5kUOHAbkTfYOqsNI7mTFZA3wcmzsy9wqyqUM75xrsVSDtU8ulem0KprtgTMNG8h8ei0LQVPTCGI5bs2qxjH6401bx6uZL2bIMiFJZI0zq+qvJG+NEUJlqzSvT+QluoZ+nzSorCIpXfpJTtq5BS1B7mOV147wsWmvthyxt09yWG3sctUeC3RQsJZyGmw+6dbN1ggqrPKw3IJJEg9srGn+75gGgpzK5MxxT7IbDhisCyiSMRIwPONeURQGKC76q/nL+I4ItuLtU7JKF2cxD29WboZ0uKMWNxK22DanswRl8jkSi1d0zK+tLQcrjluHsD0vKfIvW1OZPrPJchmuXB4WloDtxe1EVuOO0gCl7fAxTA8tUc+CZG6EN40NGWOI5EzsrvUEnxqWU8lpK7t1TgWc1ZNoOGXHeEtcd66Rcxd3grHsJbXWFk3uKeD1JGX3NRKXyjtDOCMIYBhSJnslB7asTyno0e7ULgrz79aME9CDZTDid3yVJWsTMpXxFrUIphTbFw3vKeG5QCND8RsIjrF5NOvpVmkRmkQoXLszir6aFe6w45B37M8UV1KB5moWO10PYOLQK9KnrjuNYG8sm8eNrGO4AmT7odlSuqMXerwhzKjXFf4qGXykS+UcE6e7ZdE4hFUnmJHCJejjukaarloXy24pVXxxlNHl1HLUplJ7fp6K4pgOcOGQe3OgbeQV1fgkCXt94HCkFdX4ZBP94dTq3FaJq+cxO3/c6WDYUXUg1nt5no3imA5w4ag7R+B2JBZVd+QhPqVZBWSfvUNbgD3jHjlp3ATOZSL+upyMZt0MfKG///SOrh5bL0HkOT+R1GbgXUyAIEFAAkAAAAEAAAAAgABAAUABgAAAAQABQAJAAUAAQAEAAIAAwAKAAIAAAAHAAEABgAEAAMADgAEAA4ABQAJAAEAFwADAAoAHgACAAoAAwAAAAkACgAKABAAHgAGAAsABwAHAAsADAAHAAwACAANAAUADgAFAA0ABgAPAAgADAADAB0ADgAHAAgADwAeAB0AAwAHABcAAQAPABcABwAJABgACgAYAAkAFwARAAoAGAAZAAoAEQAKABkAEAAZABMAEAAUABAAEwALABYADAAjAA8ADAAPACQAFwAQACoAHgAUACoAEAAZABEAHwAbABwAFAAVAA0AJwANABUABgAGABUACwAdAC4AEgAjAAwAFgAdAB4ALgAkAA8AIwAXADUAGAAlACoAFAATABkAIAAcACUAFAAgABsAFAATACAAFAAWAAsAIQASACgAHQApAB0AKAApAA4AHQAOACcADQAOACkAJwAuACIAEgAuAB4AKgA1ABcAJAAYADYAEQA2ABgANQAfABEANgAfACAAGQAcACsAJQAaACsAHAAaACYAKwAaABwAGwALADIAIQASACIAKAA3ACsAJgAmABoAMAAwADcAJgAxAAsAFQAyAAsAMQAsACEAMgAWACEALAAqADMALgAqACUATgA6ADAAGgA6ABoAGwAVACcAMQAjABYALAAiAC4ALQAzACoATgAkACMALwA0ACQALwAlAEEATgAkADQANQBBACUAKwAgADoAGwA9ADAAOgAnAD4AMQA7ACkAKAAtADkAIgAuADMALQAfAEQAIABEAB8ANgBEADYAQwBEADoAIAAoACIAOAAoADgAOwApADsAJwAnADsAPgAiADkAOAAtADMASABJAC8AIwBYADQALwA8ADUANAArAFEAQQBDADYANQA3AFEAKwAwAFkANwAwAE8AWQBHACwAMgA5AEwAOABHACMALABDADUAPAA9ADoARQBPADAAPQA+AD8AMQAyADEAPwBHADIAPwAtAEgAOQBJACMAQABIADMAUABOAFAAMwA8ADQAWABCAEMAPAA3AFkAUQBEAEsAOgBFAE8APQA4AEYAOwBAACMARwBOAE0AUABBAFEATgBEAEMASgBEAEoASwBLAEUAOgA7AD8APgBiAC8ASQBiAFgALwBRAE0ATgBCADwAWABSAEoAQwBFAFMATwBTAFsATwA4AFQARgA5AFwATABIAGEAOQBQAGEASABQAE0AVwBRAGsATQBCAFIAQwBaAEUASwBaAFMARQBPAFsAWQBMAFQAOABcAFQATABGAD8AOwA/AFUARwA5AGEAXABAAEcAVgBKAFoASwBGAGcAPwBnAFUAPwBWAEkAQABQAGkAYQBXAGkAUABxAGAAQgBZAF8AUQBgAFIAQgBbAGwAWQBVAFYARwBdAEkAVgBNAGsAVwBeAEIAWABxAEIAXgBfAGsAUQBSAGMASgBTAFoAZQBTAGUAWwBfAFkAbABKAGMAWgBaAGMAZABbAHYAbABkAGUAWgB8AFQAXABnAHoAVQBVAHoAVgBwAEkAXQBXAH0AaQBiAF4AWABSAGAAcgBjAFIAcgB2AFsAiwBlAGgAWwBGAGYAZwBhAGkAXAB6AF0AVgBwAGIASQBrAF8AhgBtAGAAcQBtAHIAYABzAGQAYwBoAIsAWwBvAHwAXABUAHwAbgBuAEYAVABpAG8AXABqAHAAXQBXAH4AfQB2AF8AbACAAHYAiwBoAGUAdwBmAHoAZwBpAH0AbwBrAI4AVwBwAJMAYgCTAF4AYgBrAIYAjgB1AG0AcQBjAHIAcwB4AGUAZAB3AIsAaAB4AIMAZQCDAHcAZQBuAHkARgBGAHkAZgBmAHQAegB0AI0AegBdAHoAagBeAHUAcQCCAGQAcwCCAHgAZAB5AIUAZgCFAHQAZgB+AJIAfQB6AH8AagBfAIcAhgB2AIcAXwCIAG0AdQB7AG0AiAByAG0AgQBzAHIAjwCDAIsAdwCEAG4AfACEAHkAbgBvAH0AfACFAI0AdAB/AHAAagBXAI4AfgB2AIkAhwB2AIAAiQBtAHsAgQCBAI8AcgB4AJQAgwB9AIwAfACYAHAAfwBwAJgAkwCOAJAAfgCBAJkAjwCJAIAAigCAAIsAigBzAI8AggB4AJEAlACCAJEAeACDAIoAiwCKAIMAlACMAIQAfAB9AJIAjACEAIUAeQB+AJAAkgCTAHUAXgCdAIcAiQCBAHsAmQCRAIIAmwCCAI8AmwCWAI0AhQCNAJcAegCOAK8AkACGAK8AjgCdAIkAowCfAHsAiACVAJYAhQB6AJcAfwCQAKgAkgCGAJ0ArwCHAJ0AhgCTAIgAdQB7AJ8AmQCJAIoAowCaAIwAkgCVAIUAhACaAJIApACWAJcAjQCTAJgAiACeAJ8AiACgAKMAigCsAJsAjwCPAJkArACUAKAAigCRAJsArQCMAJoAhACaAJUAhACWAJUAnACSAKgApACVAKUAnACQALAAqACYAKkAoQCYAKEAiACtAJQAkQCaAKUAlQCXAKYAfwB/AKYAmACvALAAkACdAKcArwCIAKEAngCjAKcAnQCUAK0AoACkAKUAmgChAKIAngCZAJ8AqwCuAK0AmwCpAJgApgCnALkArwC1AKcAowCfAJ4AqwC1AKMAoACZALYArACZAKsAtgCtALsAoACbAKwAvQCkALMApQCoALMApAChAKkAogCiAKoAngCqAKsAngCgALsAtQC9AK4AmwCwALMAqACWAJwAsQCxAJcAlgCxAKYAlwC1ALIApwCyALkApwCuALsArQClALEAnAC/ALMAsACvAL8AsACpAKYAuAC5AL8ArwC6ALQAqQCpALQAogCyAMUAuQC2AKsAqgC9AKwAtgCzALcApQCxALgApgC6AKkAuAC0AKoAogC1ALsAsgCuAMIAuwCuAL0AwgClALcAsQC/ALcAswC2ALwAvQC2AKoAvAC/AL4AtwC5AMUAvwDFALIAxgC7AMYAsgC8AKoAtADGALsAwgC9AMMAwgC9AMEAwwC8AMEAvQC+AMQAtwC3AMQAsQCxAMAAuADAALoAuAC6AMcAtADBALwAtADEAMAAsQDFAL4AvwDAAMcAugDHAM8AtADPAMEAtADKAMgAxgDKAMkAyADCAMoAxgDDAMoAwgDOAMoAwwDEANIAwADFAMQAvgDFAMsAxADGAMsAxQDMAMsAxgDLAMwAzwDQAMEAzwDMAMYAyADNAMwAyADPAMwAzQDPAM0A0QDNAMgAyQDOAM0AyQDRAM0AzgDKAM4AyQDRAM4AwwDRAMMA0ADQAMMAwQDSAMcAwADLANMA0gDEAMsA0gDHANIA0wDTAM8AxwDPANMAywDRANAAzwA=" }
 </ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="R33"><Properties><string name="Name">rock2</string><ProtectedString name="Source">-- made by tools/shapes.py, do not edit
+<Item class="ModuleScript" referent="R34"><Properties><string name="Name">rock2</string><ProtectedString name="Source">-- made by tools/shapes.py, do not edit
 return { v = 212, f = 420, lo = { -0.8733, -0.6149, -0.7674 }, hi = { 1.0482, 1.2364, 0.6755 }, d = "AADsR1aemrfrpeQMYD34ip6w87A8B6JgIZSKGdm8fQSuUGjAoNNFmJsYDzV3fKmk+LD+EXlJZcbEtlR/PQwAb3jMngxQowcPZX+fnppJ7a76IhpFzMzdw2pwUh3APqGvwZchfswXtWf/d5AExcGkDzV32IaYM8vMFBvZV2hjivfTuAUgxH8FX4ok4sCCJZMXZkyatAaqryXqNOVFhvbfp30fISnZY5W8BbRCMYdZBtnc8XmTnCMGbfdBlhC8pXcjI4VDVa5Iv8dnKhAksjClzbexnickLdCLu5sjsvoq+mHwMrsnna7THxRPrV6M6NGvESDDe5Xa6Op7pZoxZ5k6XaxSz8xgEUaIq7aVRP6PRh2OkLvVtUBQck89wB70gbqeKK+zLo5/A0nbPZfOpi95cBDW5vR8p6My7aHD38wwanqLN0YMFUmwnvafNzN0Mk8asN+jwmIsyzPfuLufLXjcPfY2AdPFzmV+nTkQpV+To1byg+UsO50RqKtb53ZPQzS0AMOzZQZtvER3skVork3Fs0w/Fx70Jcq3qK8SSvwLhW7MlCm3z063FL+PzJcysMw7kjmbDsQHkMgMU/4bmq69ni2rvjKvTHgjsimktT9RYI/0Ru1AlNM7Tslr2uPm83y3V0MAAGpH5YQDomxNJVPx3Nr0eZBoRXycgE7iRZritU2ktT7hvjtbhWNKngKpOPGQxpl+WI4pOdrMuly03FFZpLTn1gJ4ob9YB8ldkaZZAH6PS02+NKWoXAl131X+v07KsGMIdEJfyR2Qx8mVKcXvVeRiXyPsRJe9IVVZP3ni5fB7nAtoEnxj6PTxfsLGXTMRAozkhxy0qFhfGv8XB7Wan6xrBR7f4dPBZdHuVPDDonLcacKlYVLcBZMzG4zUozduZQh/j+2CAMKHYNwvAAD7+YGlF1sqgfs08UGUwRpqxr289NgWdtDuY3DTXoTRacqJjHa8D4JgIIjny8Ru1TQWBTT3jKkAb4tWBBgKRJWuaHftd1s1/kOUtvWAU4UJ7wDuftf2ZvC7Hm4FTZufLGaUz8GtrV4WdBx51AlqovGCBdDue7Y/Puju/X7KNmaFPCkICjOMt4ly2k7f5fjxfrkdbn5iAuv09n7IEmnRCgB//4H/xCOAoyDRRTOdw7u9fEeZVPTv+37IMIDA5Wvou1ZArFSQo4S+PfdGluDTbTugalERQ5bRXII9zCd7BkiXfKOJMQShwPqC8eTHgcAMBM/IlircPn8aTX0cGi+Np4KG2a7YYwFGlq2hg7XM2/f9DX7QZHIb33iUxWnYgR+KIfF3zKpbFqtCgMoTKuDruGbONX4btg7y+/B+ynmRRASj0viCEdiTkXoKwuHbwmjJxpCZEc1wIYjm4LaY9FC06fr2fuRfliGf7Vb5QJPZzn+v7FagvWHSmcGJ0z6oEzLlj56rnV2YmOkG+3+8QpNu4lSM/U6coPuNR/6YrMdt4pLJnso+m+L/+3/S95Lcx9p7/UaWe4engAnd3juiPccvoocQmZwXhPbZdKCgIs7n//R+zZacjVx6KAc3jrSglZCoc/QY8HzJPpWlHSpXJpnB3gqYhHxI7/n5f91vnWXeiPL4FH3PxKk4HOPhTd9gtrmf8S4ePymfudjAoBJH9BYX8oShQ6VHbqHp+vl/7HKwIZTm8fMFfr2Dtdq7mO3w+37bbKyd8tChCFOgtI23AxLTx0udHcgQr8I05Ogi8Xq9qbteZVXvIO966ZO5kmt2LhAui66Gn6d8VDsHMIrMVr4fm95LCEWW5f2pwblOZwBElaq/pfnZVYn+UZ6SUcb//0W1BX7wmMCgnP1b6N5hSp+cq6ISaIQtjeTh/rYsJPxlPJ7K6SrLGVXyLEDambTuu48/rdtb3VG027O1SxjoGOZ60a+xvutx9OgJfM36vq4YupwnjN3aE7UsTnIhM9uSq5vJcstGfA5ImKF/xPQV87k6mS/Io8HpOUlMP6m969bNg3/6QRsyj78twHx7x+4d6HnbWb+5itREGSyLzuW8Da+HZQJNm8Rm0/TMbfoR8n3KxcamOYDIWNpTrCbRrW7C1F/iT+Juy0x+791X5VjYYMlnoqnwNuNvqZ7Puv1srjhYt8B/zoou2oA5ncnPI81WVRPIW+RUwDHPDrV19xzieKllxfrspJoKUp+9aMkj/nf4FGlEnJ7O+Wj0OR8ujq/61wzheP8U4XrI29dtHhqjQZfjwpThRTQYhjSfwLoo1PAa3qxUpR27ec5XLryxT+FfoILc4LtAbyxNpbST1gupQOJO2Fyt7NtRypZ+QECno63V3eIZlDVJp8eE2Wzp//9AUEuqReL1axq4S+Ji2E3d/tbYrHUy+tRz3HjnncB4KATpvdXi8DCoYkjdyVDYSuj29nMy7sb74nsqfp9jthyheOCjU4q0VOJbtbbeIYXmzE/bXOHw4HmicF1ANaDHMelKngHOXvxWwE/lX7TykXYo6Kwm4iXMjph3J+rAZ+OdtFLad/0rtwjglcJn62v3RL3U117mYd11LwzkufCfObqRV6QFnaPeH16lNjbkkK/e5LGTg1dGOKa46eZssCu0eB4bupbkqsaQt3kjEdMf63uBI01dM7qlnO2Ai9xrdiLhm+j7VVB/b1e1ybfm35NN6Fw8pMDcQ++1aMhBRCmdsEb0G2HwSFPBuLxY8i6Kv5R8GwangPQhePatZv1M0+7s9JbFg3Qq4Z2S7ySG0Ldw8jrJXvA8oiOweiMKvf//e0c5hm2//I+E/SBapppj60y1YO8kbwJjdifolnP01nIUenQs5pkH+J9qC6JyBji7FPmpWmhZZsjNuIT+S2HMgXoe66QCAAAAAwAFAAMAAAACAAMAGgAaAAMABgACAAEAAAACAAoAAQAFAAYAAwACAAsACgAHAAsAAgACABoABwAMAAEACgAaAAYAGwAEAAkAAQAEAAEAFwAJAAAAAQAJAAUAAAABAAwAFwAFAB4ABgAeABgABgALAA0ACgAYABsABgAaACUABwAVAAQAEAAVAAkABAAEABcAEAARAAUACAAeAAUAEQAKAA0ADAANABIADAAZAA0ACwAOAA8AFAAQAA8ADgAXAA8AEAAiAAkAFQAiAAgACQAIAAUACQAWAA8AFwASABcADAATABIADQATAA0AGQAkABkACwAHACQACwAkAAcAJQAWABQADwAWABcAEgASABMAFgAWABMAHQAYAB8AGwAOABQAIAAgABAADgAWACEAFAAtACEAFgAlABoAJgAmABoAGwAmABsAHwAoACAAFAAcABAAIAAcABUAEAAoABQAIQAjAAgAIgAxAAgAIwAhAC0AKwAxABEACAAfABgAHgAdABMAMgAyABMAGQAcACwAFQAvAB4AEQAZACQAJwAnACQANwApACAAMAAgADQAMAAoADQAIAApABwAIAAoACEAKwAiABUALAARADEALwAtABYAOwBFADsAFgAuAEUAFgAuABYAHQAyAC4AHQAnADIAGQAlADgAJAAlACYAOAAqABwAKQAsABwAKgA6ADUAIgA1ACMAIgArAC0AOwAvAB8AHgA2ADMAHwAfADMAJgA/ADQAKABEAD8AKAArAEQAKAAsADoAIgA8ACMANQA8ADEAIwA3AEEAJwA4ADcAJAA4ACYAOQA5ACYAMwA/AEIANAArADsAUQA2AB8ALwAnAEEAMgBOADgAOQBCAEgANAA0AEgAMAAwAFQAKQApAD4AKgA9AC8AMQA2AC8APQBGADMANgBHAEEANwA4AE4ANwAsACoAPgBSADwANQBEACsAUQAyAFkALgA9AEYANgAyAEEAWQAwAEgAVABUAD4AKQA+AE8ALAA6ACwATwA1ADoAQABRAEkARAA7AEoAUQBTADEAPABTAD0AMQBZAEEATQBUAEMAPgBAAFIANQBKADsASwBFAEsAOwBFAC4AWQBjAEYAPQBOADkAYQA5ADMAVwBgAEcANwBgADcATgBVAEgAQgBDAE8APgBPAFwAOgBEAEkAPwBQAFIAQABSAFMAPABWAGMAPQBBAFoATQBBAEcAWgBiADoAXABiAEAAOgA/AFUAQgBJAFUAPwBKAF0AUQBTAEwAPQBWAD0ATABZAE0AWgBGAFcAMwBgAFoARwA5AFcAYQBiAFAAQABZAEsARQBZAFoAXgBOAGkAYABpAE4AYQBUAE8AQwBRAGoASQBqAFEAXQBKAEsAWABfAEYAYwBsAFoAYABGAF8AVwBPAFsAXABmAFQASABJAGoAVQBiAGcAUABTAFIAewB2AFMAewB2AEwAUwB0AFYATABtAGkAYQBmAE8AVABIAFUAdQBmAEgAdQBVAHkAdQBQAGcAUgBKAHMAXQBYAEsAaABrAEwAdgBLAFkAaABoAFkAXgB0AGMAVgBeAFoAbwB3AFcAXwBcAFsAZABlAFwAZABlAGIAXABPAGYAcQBuAGcAYgBdAHoAagBdAHMAegB7AFIAZwBYAHMASgB0AEwAawBpAGwAYABhAFcAiABPAHEAWwByAGIAZQBuAGIAcgBYAIMAcwBeAG8AhQB3AF8AYwBsAG8AWgCIAFcAdwBtAGEAiAB/AGQAWwBkAHAAZQB5AFUAagBeAIUAaACGAIUAbwB0AHcAYwBsAIYAbwB+AGwAaQBpAG0AfgBwAGQAfwBwAHIAZQBmAIkAcQB1AIoAZgCAAG4AcgB6AHkAagBbAHEAfwB4AHIAcABmAIoAiQBuAI0AZwB9AHcAdACGAGwAfgCHAH4AbQBxAI8AfwCAAHIAeAB1AHkAkwCKAHUAkwBzAIIAegCCAHMAgwBYAJYAgwB8AGsAdgB9AGsAfAB9AHQAawCOAHcAfQB3AI4AiACJAI8AcQB6AJAAeQCNAG4AgACCAJAAegCBAHsAZwB7AHwAdgBYAIQAlgBoAIUAlwBwAH8AeACMAIAAeAB5AJAAiwCTAHkAiwCAAIwAjQCNAIEAZwCWAIIAgwBYAGgAhABoAJcAhAB8AKAAfQCFAIYAkQCkAI4AfQCGAH4AoQCiAG0AiACiAIcAbQCeAI8AiQCZAIwAeACMAIEAjQCQAIIAiwCVAHsAgQCUAIIAlgCVAHwAewCRAJcAhQCGAKEAkQB+AIcAnQB/AI8AkgCeAIkAigCoAJkAeACoAHgAfwCaAIEAjACcAHwAlQCcAKAAfACYAKQAfQChAKwAkQCdAKEAfgCiAIgAjgClAKcAjwCnAJIAjwClAI8AngCoAH8AkgCfAIwAmQCfAJoAjACCAKMAiwCCAJQAowCVAIEAmgCVAJoAmwCpAIQAlwCYAH0AoACrAJcAkQCiAI4ApACoAJIApwCeAIoAkwCTAMUAngCVAJsAqgCqAJwAlQCrAKkAlwCiAJ0AhwC0AJ8AmQCLAL4AkwCsAKEAsQCiAKQAsgC8AKIAsgCdALEAoQCxAJ0AogCxAKIAvACeAKYApQCZAKgAtACTAL4AxQCjAL4AiwCbAJoAqgCEAKkAtgCqAKAAnACRAKwAqwCtAKQAsgCxALwAsAClAKYAswCnAKUAswCzAKgApwCfALQArgCjAMYAvgCuAJoAnwCjAJQAxgCaAK4AtQC1AKoAmgCWAL8AlACEAL8AlgCEALYAvwC7AKAAqgC7AJgAoAC7AKQAmAC7ALwApACsALEArwCvALAAvAC8ALIApACvALEAsACkALIArQDEAJ4AxQCmAJ4AxACoALMAtAC3AKoAtQCqALcAugC6ALsAqgC2ALkAuAC2AKkAuQCpAKsAuQDBALsAugDBALwAuwCsALkAqwC5AKwArwC5AK8AwQDBAK8AvAC9ALMApgDOALQAswC0AM4ArgCUAMIAxgDLALUArgDCAJQAvwDLALcAtQC/ALYAwwC2ALgAygC3AMAAugDAAMEAugC4AMEAwAC4ALkAwQC9AM4AswDFAL4AxwCuAM4A0QDGAMcAvgDGAMIAzwCuAMkAywDCAMMAzwDDAMIAvwDDALYAygDMALcAywDMAMAAtwDKALgAzAC4AMAAzACmAMQAvQDHANIAxQDHAMYAzwCuANEAyQDQAMgA0QDQAMMAyADDANAAzwDLAMkAyADDAMoAyADLAMgAzADMAMgAygC9AMQAzQDEAMUA0gDSAMcAzwDPANAA0gDTANIA0ADTANAA0QDRAMgAyQC9AM0AzgDNAMQA0wDEANIA0wDTANEAzgDTAM4AzQA=" }
 </ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="R34"><Properties><string name="Name">rock3</string><ProtectedString name="Source">-- made by tools/shapes.py, do not edit
+<Item class="ModuleScript" referent="R35"><Properties><string name="Name">rock3</string><ProtectedString name="Source">-- made by tools/shapes.py, do not edit
 return { v = 211, f = 418, lo = { -1.2334, -1.0064, -0.5887 }, hi = { 1.0818, 0.6786, 0.7977 }, d = "AACY6oDbhQLfgc0Aw/Jj65gnPZoTDWLRd965uE6kGARs4xPlybNVr3oKdvnb3eB7+qjGF766jNi1sEGjJApM3hbHkuPHmVwRQfAh7BMNfb/LJRqpEdDNs1i74xnhw9GqnNe9uwYXyurqqqU5vK4zJKTsQeoGHHzGgiCyr6LAoa3xyQc5fOhF7ewnd9bALtOb+MmxwE2zGyKW/Z7A+n8BvYAwdMyI5ejbd8LWLCj9tq3leufURzT2iuHJseJftgUw8aZAkJ7VvMXcP2qlw9Hu1HbFiC+F6gZ3pCWx1LUwuvXVyQN2L8H7NvuIuaSVw+DTIjyolK9+m9bAt3g/bG/LxLmwRK3WOin+YJjsfO3YKkj1Ytu+uKc3kzM4gvF2d9Fv18uxP4r9/I7cduDSYlU4VoSbnLXnjxo69dEacKfkqb4cSseBJGqb1MCRplNq+KxU4nXaxWJN5mjDiJ2625qyU0dPmLevtkGH/013mfhYme24iwxRGnt/zPrfe8atUqfTFfDu2Xe4qUX26mnv9WxC0ARL//+0g/R+9r4wSazFCefuzHOqQVwB8sAt6XrnyE9DL/JpxQl3K88VU9huIV2R1dWM/Vy4WWtHltjHjyFbNqjgM5nqubS1TISpMtbs1Xa7ikkd6rVDnRa0yH5jf+vq8gNxOrfcZMr1Abv3fRPd61HG6z/3/jtxsyFgKDfzsLirPZVWW+KMmEKd6rOqh2DFRORwmbnosPxh1XvTzPnaeb3LVy3Ohjme57OoN1+Z6xsTsxOdwsxdxuQR9vnwfrtPXWr5YmIDfeqzVmOMO6+Km7XxpVRoI0v0O7S0vKWYaQeUf9b11ne4SGyEyO0JrQGgxYpRTPkBpg55I9KMcXgkDafTn0WoyXUBPjG38dN2p69rcGd7KcTnk8MfdjFH+Lrx13eo/GchsbDl7c1zpaVkGvE6FPJ42LipdOMp9le4r77kWHzYvDfy89F1v/V0res9CRNgr71rdMr11E8FfOS0K2zy7yTd+3wb1xZl3PznfQV+8cCbdTL7QaD/fBzu7HWVHyJ+mrX42BRtQ1MUMNjLlKsQbnaMix7H35TosGsysjULweSVyUR9xJZc2PPNc8RkeV/lQPkNLXa77Xz/FK1nt7O78UR+nxM+nwqoW7v4dtfxU9QNexvdcHiA/oKB9X741OSBBwv9jAOjVrvvfkJM6S8AvpSvFYeXbBrN8uB6zXV4/clPAfQAgspvhRjdwPj4CX7CmYMAAE18zI7py3yE7h+5pwyqXb0rgT9tZSD43YbRZ3thszoE6taK1/F91ewkJAJ74srqgBH28bIIex7aDIfMAb15RZYF1TCOKXSUIBLKjr2JhzPwiNUadCzZUI7j/VFwA33su6SOxg9eYjmgw+QMk/Ai0ItbqhW+jYdO6eQPC1uo0UeCNvXlSfZ53K4gjTgmba8ooEiviZQcLw65FKFSrdqa2FOMxebVdcjmjtCXtBEEzovFgptTnBDg8dl4tPWTmfC0Mfd417RAk44bXFQqqa3qj5aTJFxMLq2s3N6aKnf21vPcedTOjwy0AAAN8YLSU475vZTz/dN3vSukFN8z/v00dLM/nUT2wJwZdC7I4psHLv+UW6cJrxaq6D5to1GeAKXboEBBtsEquGCtoZ1X6cwWCk6d202HKOTM8g5wO79QmiftDsMSexi/OKLoNzJoX6wDzFiffjW1R0Owt9M9imxCGjgFyI6/y6GyhT0fH9KOpB2qIurb2Pd6IrtmqTqJqeDi23bIFp8yszQHIQCFwiyn2qkt6/DUdqwOmb3/wn7/fwa8Va5mTuU7N7eo3Uq49uscHyBGm+qZrKtLBo1ksfmiyal5dVYtINOOsJWlJc1aEycQiNOMrznM8/sA533GSaiy7e6nEnofuVCgRPd6Qv963qdcuc9Xf69bqxq8ya5IXoPMKL1lsD2wTq6zDw3vg68RtexVwj5hsuboR7bjW0N+Y7D5xbvCpaMu8DfJZbTqvdv2ensSexvGE7llXrVXbL4A/by5KXHT2Re8acV4tmGQSCIhw5Wi/78HjBjnOsxkw6jBjMuzISQmjLfsp5T70F0CfeqjVLGl/C57HXkZzZfDy30aSGm78dNGuixoEzZR1qjPd8JJbN29Y74u1EHIWPZUUht8+aKcwu9tEY9ZqOzRur1Oa7tkZ7fz8prDcX/VMUvGrLlGxVy1KPk02m69U8b519L/PwVuzHK2ad3//wE7cLuqwnTvsysFbsHAIb2Q61bR/HolzMXOrowdVGO05986ys11Va1nvB3TscxWkV4tR6nEkhXEde5il/9+Ebn80W6Iq3VpufLcZ8xYlA7Cces1uW7PvKuwwXLjL6vayozeRPVQQUq+xtA/4zjmUjFUxx7Ije/jv/Z+Crsr18vz6EwBfeik69bOiBOTcMUNwZnVD8dpz27cNcD40kn1EHn/fhKtxNhfriGRdewujnnPRexbKRxAlsJm2aXqOtRUKla9J9ytmD+CeuAOprLbaaWJIk2qzHjv5MS0riBS66GFec27rR0XIPGGk3fZxs0jJwgchJv52vTGPrNtwxWkJt/B8PGO938Fnr/e/fBAwCxtMKpk4a2oW25yyw+le+R18Lu1cBs2rrvkcNpaj3HNHJur5ty2OkVdrO7C7PDrx5VSbcYe1bbs1cSkKlTYqpzS5ArFOXdr0jKtIeKz61QvEUeYuGrnffOnnEZpDZNf7BrzW4FjPzCVZfR786lkWVEoou/47NrSLyj5iNH28hLuSjIHR5fJUvig4ylXa98716j/b9+kNXLK7b+5/U3yYDkTcsu8//+n8VVAYE8bqAEAAAADAAAABgACAAMAAAACAAEABAAAAAYAAAAKAAEAAwAHAAQACgAAAAQAAQAHAAIACQAFAAYACQACAAoACQAGAAkADAAFAA8ACgAEAAsADwAEAAQABwALAAUADAAIABAAAgAFABAAAwACAAcAAwALAAsAAwAQAAoAFQAJAA8AEQAKAAwACQASAAgADAAOAB8ACQAVAAwAEgAOAAkAEwAXAAkAFwASAAgAEAAFAB8AEwAJAA0ACwAQABwAFQAKAB0ACgARAAsAFgAPAA0AFgALAB0AHAAKAA8AFgARABMAGAAXAAgADgAUABEAGgAdABcAGQASACkACAAUACkAEAAIAA0AEAApABUAMAAfABYADQArACsAQAAWABEAFgBAABQADgASACEAFQAcACgAHAAdAEAAGgARABsAGQAiABcAIgAZACUAEgAZABgAIgAXABQAEgAlABgAEwAkACEAMAAVACcAKwANABoAQAAdACIAHgAbABgAIAAiABgAJAAgACQAEwAfAC8AKQAUADgAJAAfACYADQApACUAGQAbAC8AFAAlADgALgAkADAAOAAfADMADQAmADMAJwANACgAIQAcAEAAKAAdAB4AIwAbACMAJQAbACAALAAiACIANgAeACIALAA2ACAANQAsACQANQAgADcALwAlADoAMwAmACoAOQAwACoAMAAhADsAIQAoAB4ANAAjADUALQAsAC4ANQAkADAAOQA4AEAAKwAyACcAMgArAEwAOwAoAB4ANgA8AB4APAA0ACwALQA2AC8ANwA+AEUALwA+AC8ARQApACkARQAmADoAMQAzADIAJwAzACgAQABMADIATQBAADYALQA9ADQAQgAjACMAQgBEAEQAJQAjADUAUAAtADgAUQAuAD8AUQA4ADgAOQA/ADkAKgBGADsAKgAhADIAMwBLAC0AQwA9AEQANwAlAFAAQwAtADUALgBQAFAALgBRADoAJgBFAFMAMQA6ADEASwAzADsASgAqAEAAVwBMAE4APAA2ADwATgA0ADQATgBBAEIANABBAE8APQBDAFIARQA+AEgAUwA6ADkAWwA/AE0AVwBAAE4ANgBHAD0ARwA2AFAAXwBDAEUASAA6AFEAPwBbAFsAOQBJAEYASQA5AGEASQBGAGEARgAqAEsAYgAyAEwASgA7AFoAPgA3AEUAUgBIAGEAKgBKAFMAVgBLAEsAMQBTAFYAYgBLAE0AMgBiAEcAVABOAFkAgABHAE8AWQA9AD0AWQBHAEMAWQBPAFkAQwBfAGAAUABRAFEAWwBgAGoAYQBKAE4AWABVAE4AVQBBAFoAUgA+AEkAaQBbAFYAUwBlAFcASgBMAFcAZgBKAE4AVABdAFgATgBdAFgAXgBVAEEAVQBeAIAAVABHAEIAQQBeAEQAQgBeAGwARABeAG4AUABgAGAAWwB0AFwAUwBIAFwAfABTAHwAZQBTAGYAagBKAGIAhgBNAFcATQCGAGMAWABdAGcAYwBUAF0AVABjAGcAVABxAGQAgABZAG0ANwBEAF8AZABZAG0AWgA3AHMAUgBaAG4AXwBQAEgAUgBvAHQAbgBgAHQAWwBpAHUAXABIAGkASQBhAIYAZgBXAFgAYwBoAFgAaABeAHIAcQBUAGwAXgBrAFQAgAByAHoARABsAHoAbQBEAF8AbgBkAG8AUgBzAHwAXAB2AHAAaQBhAGoAcABhAHcAhgBiAH0AdwBiAH0AYgBWAFYAZQB9AGMAZwBoAGgAawBeAHMAWgBtAG8AdQBIAGUAfAB9AI4AcABqAGYAjgBqAHEAaABnAGgAeABrAHgAbABrAH8AcgCAAGQAigCAAIEAZABuAHQAaQCEAIwAXAB1AGkAewCEAIwAdgBcAHAAewBpAH4AcQByAGgAcQB+AGQAgQCKAHQAhABuAIUAdQBvAHwAggB9AH4AcgB/AHgAaAB+AHgAeQBsAHkAegBsAIoAhwCAAIMAbwBzAG4AhACBAIwAdQCFAIQAewCLAHYAggB8AI0AdwB9AJsAjgBmAJsAZgCGAH4AiQB4AIAAhwB/AIQAkQCBAHcAnACGAG0AegCQAHMAbQCQAJEAigCBAIMAhQBvAIQAiwCRAIgAewBwAI4AiABwAJwAmwCGAH4AfwCHAIkAeQB4AIMAcwCQAHsAiACLAJIAfgCHAHkAjwB6AH4AlgCJAI8AkAB6AIoAngCHAJcAgwCQAJEAmACKAIsAmgCRALIAjQB9ALIAfQCCAJUAnAB3AI0AlQB3AJYAfgCSAJMAeQCJAI8AeQCTAJMAiQCWAIcAngCSAIoAowCeAJgAowCKAJkAhQCDAJQAhQCZAJQAjACFAKYAdgCMAIgAmgCLAKgAggB2AI0ArACVALIAggCoAI4ApwCIAJ4AlgCSAJYAogCTAJ8AkACPAJ8AlwCQAJkAgwCXAKYAqAB2ALIArACNAKAApwCOAJsAoACOAKEAjwCTAI8AoQCqAKoAnwCPAJYAnQCiAJMAogChAJkAlwCfAKQAjACUALgAmgCIAIgApwC4AKAAmwCcAKAAnACVAKMAlgCeAJYAowCdAK4AmQCfAJgAqwCjAL0AmACRAJEAmgC9AKQApgCMAKUApgCkAKUAsACmALEApgCwAKEAogCpAKkAogCdAKoArgCfAKsAnQCjAKsAmAC9AK4AlACZAK4ArwCUALEAqACmALIAwACsALYAoACVAK0AoQCpAKEArQCqAKoArQC0AKkAnQCrALsAqwC9AK8AtQCUALUApACUALAApQCkALgAvgCaALMAuACnALkAsgCoAKwAtgCVALQArgCqAJoAvgC9ALUAsACkALEAuQCoAKAAswCnAK0AugC0AK8ArgC0AKsAvACpALUArwC/ALUAsQCwAMoAwACyALkAwQCyALYAswCgALYArADAAMIArQCpALoArQDCALwAqwC7ALoAtwC0ALQAtwCvAL8ArwC3AL0AvgC8ALkAsQC1ALgAyQC+AMkAuACzAKkAvADCAMIAtwC6ALwAuwC9AL8AtwDEAMQAtwDIAMMAtQC/AMMAuQC1AMEAuQDDAMsAswC2AMAAywC2AMEAygCyAMIAvADFAMIAyAC3AL4AyQDHAL8AxADDAMoAwQDDAMUAvADHAMUAxgDCAMIAxgDIALwAvgDHAMgAywDEAMoAxADLAMQAygDDAM4AyQCzANEAzgCzAMwA0QCzAMsAzACzAMoAywDAAM8AyADGAMsAyADPAMkAzgDHAMUAxwDGAMcAzgDNAMwAywDPANAAxwDNAMcA0ADGANAAzwDGANIAzADPANEAzADSAM4A0ADNANAA0gDPANEA0ADOANIA0ADRAA==" }
 </ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="R35"><Properties><string name="Name">slab</string><ProtectedString name="Source">-- made by tools/shapes.py, do not edit
+<Item class="ModuleScript" referent="R36"><Properties><string name="Name">slab</string><ProtectedString name="Source">-- made by tools/shapes.py, do not edit
 return { v = 102, f = 34, lo = { -0.9999, -0.6200, -0.8294 }, hi = { 0.8202, 0.0000, 0.8665 }, d = "7h///3NIm8XOxH8zAIJRVJvFzrEAAP//YI2bxc7EtJoAAL+E443Snn8zAIJRVOON0rF+g5lqpzLjjdKtfoOZaqcy0tCUre4f//9zSNLQlMTmvP//AADS0JTEfzMAglFU0c+Vse4f//9zSNHPlcR+g5lqpzLRz5WtAAD//2CNl8ktxPojmmVKo5fJLa0ADf//WK6XyS3EAAD//2CNnrrZxH8zAIJRVJ662bFRGXqdvImeutm1URl6nbyJm7XxtfojmmVKo5u18a0AAP//YI2btfHEfzMAglFUqKnisfojmmVKo6ip4q1RGXqdvImoqeK1cmKMMUuM2YrlpH8zAIJRVNmK5bG0mgAAv4TZiuWetJoAAL+E24f3nvojmmVKo9uH961yYowxS4zbh/ekcmKMMUuM1ovopPojmmVKo9aL6K1/MwCCUVTWi+ixO+u9e/6qIJM5sPnLa5PMzSCTObS0mgAAv4QgkzmeO+u9e/6qcNjUsOa8//8AAHDY1MT/////Sbhw2NTEO+u9e/6qQrhRsN/Z//8z5UK4UcT5y2uTzM1CuFG0tJoAAL+EHJM8nvnLa5PMzRyTPLQclwSKkeIckzyyHJcEipHi7pE7svojmmVKo+6RO620mgAAv4TukTueaZn/////1L9kxPojmmVKo9S/ZK0clwSKkeLUv2SyHJcEipHiJrpjst/Z//8z5Sa6Y8Rpmf////8mumPE+ctrk8zNKLhhtN/Z//8z5Si4YcQclwSKkeIouGGytJoAAL+EDI/Hnn6DmWqnMgyPx602tKSZKxwMj8e1NrSkmSsc7LiZtX6DmWqnMuy4ma3mvP//AADsuJnENrSkmSscRZvctTvrvXv+qkWb3LC0mgAAv4RFm9ye5rz//wAAZsTRxDvrvXv+qmbE0bA2tKSZKxxmxNG1MSz//8/AyNJoxPojmmVKo8jSaK1pmf/////I0mjEMSz//8/Ax9NoxAAN//9YrsfTaMT6I5plSqPH02itZ/T//2DKXMQ/xDvrvXv+qlzEP7D/////SbhcxD/E39n//zPlSr5PxDvrvXv+qkq+T7Bn9P//YMpKvk/E/////0m4AH8A/+a8//8AAAB/AP9n9P//YMoAfwD/Z/T//2DKAH8A/+4f//9zSAB/AP8AAP//YI0AfwD/AAD//2CNAH8A/wAN//9YrgB/AP9n9P//YMoAfwD/5rz//wAAAH8A/+4f//9zSAB/AP9n9P//YMoAfwD/Z/T//2DKAH8A/zEs///PwAB/AP9pmf////8AfwD/aZn/////AH8A/9/Z//8z5QB/AP9n9P//YMoAfwD/AA3//1iuAH8A/zEs///PwAB/AP9n9P//YMoAfwD/AAABAAIAAwAEAAUABgAHAAgACQAKAAsADAANAA4ADwAQABEAEgATABQAFQAWABcAGAAZABoAGwAcAB0AHgAfACAAIQAiACMAJAAlACYAJwAoACkAKgArACwALQAuAC8AMAAxADIAMwA0ADUANgA3ADgAOQA6ADsAPAA9AD4APwBAAEEAQgBDAEQARQBGAEcASABJAEoASwBMAE0ATgBPAFAAUQBSAFMAVABVAFYAVwBYAFkAWgBbAFwAXQBeAF8AYABhAGIAYwBkAGUA" }
 </ProtectedString></Properties></Item>
 </Item>
 </Item>
-<Item class="ServerScriptService" referent="R38"><Properties><string name="Name">ServerScriptService</string></Properties><Item class="Script" referent="R1"><Properties><string name="Name">AuraServer</string><ProtectedString name="Source">-- The server half. A player's computer may only WISH for a level; here it is decided. For monsters and bosses: Judge.set(body, 1..3) from any server script.
+<Item class="ServerScriptService" referent="R39"><Properties><string name="Name">ServerScriptService</string></Properties><Item class="Script" referent="R1"><Properties><string name="Name">AuraServer</string><ProtectedString name="Source">-- The server half. A player's computer may only WISH for a level; here it is decided. For monsters and bosses: Judge.set(body, 1..3) from any server script.
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Aura = require(ReplicatedStorage:WaitForChild("AuraKit") :: ModuleScript) :: any
 local wish = ReplicatedStorage:FindFirstChild("AuraKit_Wish") or Instance.new("RemoteEvent")
@@ -4494,30 +5007,30 @@ return Square
 </ProtectedString></Properties></Item>
 </Item>
 </Item>
-<Item class="MaterialService" referent="R59"><Properties><string name="Name">MaterialService</string></Properties><Item class="MaterialVariant" referent="R39"><Properties><string name="Name">MK_stone</string><token name="BaseMaterial">800</token><float name="StudsPerTile">7</float><Content name="ColorMap"><url>rbxassetid://105969934435568</url></Content><Content name="NormalMap"><url>rbxassetid://84983724152487</url></Content><Content name="RoughnessMap"><url>rbxassetid://99493970256117</url></Content></Properties></Item>
-<Item class="MaterialVariant" referent="R40"><Properties><string name="Name">MK_earth</string><token name="BaseMaterial">1360</token><float name="StudsPerTile">6</float><Content name="ColorMap"><url>rbxassetid://98702598490916</url></Content><Content name="NormalMap"><url>rbxassetid://125549658237275</url></Content><Content name="RoughnessMap"><url>rbxassetid://97806920849990</url></Content></Properties></Item>
-<Item class="MaterialVariant" referent="R41"><Properties><string name="Name">MK_lava</string><token name="BaseMaterial">788</token><float name="StudsPerTile">7</float><Content name="ColorMap"><url>rbxassetid://70911918812081</url></Content><Content name="NormalMap"><url>rbxassetid://93655539711767</url></Content><Content name="RoughnessMap"><url>rbxassetid://134539208906597</url></Content></Properties></Item>
-<Item class="MaterialVariant" referent="R42"><Properties><string name="Name">MK_ice</string><token name="BaseMaterial">1536</token><float name="StudsPerTile">8</float><Content name="ColorMap"><url>rbxassetid://129732024014248</url></Content><Content name="NormalMap"><url>rbxassetid://119435894737293</url></Content><Content name="RoughnessMap"><url>rbxassetid://81721557753662</url></Content></Properties></Item>
-<Item class="MaterialVariant" referent="R43"><Properties><string name="Name">MK_iron</string><token name="BaseMaterial">1088</token><float name="StudsPerTile">6</float><Content name="ColorMap"><url>rbxassetid://93995846073631</url></Content><Content name="NormalMap"><url>rbxassetid://84165930579754</url></Content><Content name="RoughnessMap"><url>rbxassetid://88770841598678</url></Content><Content name="MetalnessMap"><url>rbxassetid://132660696104372</url></Content></Properties></Item>
-<Item class="MaterialVariant" referent="R44"><Properties><string name="Name">MK_gold</string><token name="BaseMaterial">1088</token><float name="StudsPerTile">6</float><Content name="ColorMap"><url>rbxassetid://75059787106201</url></Content><Content name="NormalMap"><url>rbxassetid://111851546020231</url></Content><Content name="RoughnessMap"><url>rbxassetid://71268270321719</url></Content><Content name="MetalnessMap"><url>rbxassetid://104949695906759</url></Content></Properties></Item>
-<Item class="MaterialVariant" referent="R45"><Properties><string name="Name">MK_wood</string><token name="BaseMaterial">512</token><float name="StudsPerTile">5</float><Content name="ColorMap"><url>rbxassetid://103001788910989</url></Content><Content name="NormalMap"><url>rbxassetid://135189080490098</url></Content><Content name="RoughnessMap"><url>rbxassetid://114322423040699</url></Content></Properties></Item>
-<Item class="MaterialVariant" referent="R46"><Properties><string name="Name">MK_planks</string><token name="BaseMaterial">528</token><float name="StudsPerTile">8</float><Content name="ColorMap"><url>rbxassetid://132197786779017</url></Content><Content name="NormalMap"><url>rbxassetid://80284562150915</url></Content><Content name="RoughnessMap"><url>rbxassetid://106845713594051</url></Content></Properties></Item>
-<Item class="MaterialVariant" referent="R47"><Properties><string name="Name">MK_scales</string><token name="BaseMaterial">272</token><float name="StudsPerTile">4</float><Content name="ColorMap"><url>rbxassetid://87347688726305</url></Content><Content name="NormalMap"><url>rbxassetid://126363592522783</url></Content><Content name="RoughnessMap"><url>rbxassetid://126813956086493</url></Content></Properties></Item>
-<Item class="MaterialVariant" referent="R48"><Properties><string name="Name">MK_hide</string><token name="BaseMaterial">272</token><float name="StudsPerTile">5</float><Content name="ColorMap"><url>rbxassetid://101354934169975</url></Content><Content name="NormalMap"><url>rbxassetid://116873578451515</url></Content><Content name="RoughnessMap"><url>rbxassetid://71717472378636</url></Content></Properties></Item>
-<Item class="MaterialVariant" referent="R49"><Properties><string name="Name">MK_bone</string><token name="BaseMaterial">272</token><float name="StudsPerTile">5</float><Content name="ColorMap"><url>rbxassetid://71883439130094</url></Content><Content name="NormalMap"><url>rbxassetid://80588684062992</url></Content><Content name="RoughnessMap"><url>rbxassetid://133688579622140</url></Content></Properties></Item>
-<Item class="MaterialVariant" referent="R50"><Properties><string name="Name">MK_cloth</string><token name="BaseMaterial">1312</token><float name="StudsPerTile">1.7</float><Content name="ColorMap"><url>rbxassetid://103460862018215</url></Content><Content name="NormalMap"><url>rbxassetid://135462533493182</url></Content><Content name="RoughnessMap"><url>rbxassetid://107391735156064</url></Content></Properties></Item>
-<Item class="MaterialVariant" referent="R51"><Properties><string name="Name">MK_jersey</string><token name="BaseMaterial">1312</token><float name="StudsPerTile">1.5</float><Content name="ColorMap"><url>rbxassetid://84127444495936</url></Content><Content name="NormalMap"><url>rbxassetid://72282316861465</url></Content><Content name="RoughnessMap"><url>rbxassetid://129933848299932</url></Content></Properties></Item>
-<Item class="MaterialVariant" referent="R52"><Properties><string name="Name">MK_leather</string><token name="BaseMaterial">2309</token><float name="StudsPerTile">1.9</float><Content name="ColorMap"><url>rbxassetid://121480544413169</url></Content><Content name="NormalMap"><url>rbxassetid://127615102817164</url></Content><Content name="RoughnessMap"><url>rbxassetid://75383630356294</url></Content></Properties></Item>
-<Item class="MaterialVariant" referent="R53"><Properties><string name="Name">MK_flesh</string><token name="BaseMaterial">2311</token><float name="StudsPerTile">5</float><Content name="ColorMap"><url>rbxassetid://91490557412929</url></Content><Content name="NormalMap"><url>rbxassetid://133578681665127</url></Content><Content name="RoughnessMap"><url>rbxassetid://89508660303988</url></Content></Properties></Item>
-<Item class="MaterialVariant" referent="R54"><Properties><string name="Name">MK_cobble</string><token name="BaseMaterial">880</token><float name="StudsPerTile">9</float><Content name="ColorMap"><url>rbxassetid://128508699444012</url></Content><Content name="NormalMap"><url>rbxassetid://77893032279841</url></Content><Content name="RoughnessMap"><url>rbxassetid://78561749541045</url></Content></Properties></Item>
-<Item class="MaterialVariant" referent="R55"><Properties><string name="Name">MK_brick</string><token name="BaseMaterial">848</token><float name="StudsPerTile">8</float><Content name="ColorMap"><url>rbxassetid://118003735310564</url></Content><Content name="NormalMap"><url>rbxassetid://83304571455984</url></Content><Content name="RoughnessMap"><url>rbxassetid://88754167285005</url></Content></Properties></Item>
-<Item class="MaterialVariant" referent="R56"><Properties><string name="Name">MK_rooftile</string><token name="BaseMaterial">2306</token><float name="StudsPerTile">7</float><Content name="ColorMap"><url>rbxassetid://121053949744314</url></Content><Content name="NormalMap"><url>rbxassetid://91726591022699</url></Content><Content name="RoughnessMap"><url>rbxassetid://97420140097655</url></Content></Properties></Item>
-<Item class="MaterialVariant" referent="R57"><Properties><string name="Name">MK_plaster</string><token name="BaseMaterial">2310</token><float name="StudsPerTile">9</float><Content name="ColorMap"><url>rbxassetid://97151895125337</url></Content><Content name="NormalMap"><url>rbxassetid://78586563529246</url></Content><Content name="RoughnessMap"><url>rbxassetid://114397630786071</url></Content></Properties></Item>
-<Item class="MaterialVariant" referent="R58"><Properties><string name="Name">MK_leaf</string><token name="BaseMaterial">1280</token><float name="StudsPerTile">5</float><Content name="ColorMap"><url>rbxassetid://94876012793422</url></Content><Content name="NormalMap"><url>rbxassetid://83105163604464</url></Content><Content name="RoughnessMap"><url>rbxassetid://109211550377859</url></Content></Properties></Item>
+<Item class="MaterialService" referent="R60"><Properties><string name="Name">MaterialService</string></Properties><Item class="MaterialVariant" referent="R40"><Properties><string name="Name">MK_stone</string><token name="BaseMaterial">800</token><float name="StudsPerTile">7</float><Content name="ColorMap"><url>rbxassetid://105969934435568</url></Content><Content name="NormalMap"><url>rbxassetid://84983724152487</url></Content><Content name="RoughnessMap"><url>rbxassetid://99493970256117</url></Content></Properties></Item>
+<Item class="MaterialVariant" referent="R41"><Properties><string name="Name">MK_earth</string><token name="BaseMaterial">1360</token><float name="StudsPerTile">6</float><Content name="ColorMap"><url>rbxassetid://98702598490916</url></Content><Content name="NormalMap"><url>rbxassetid://125549658237275</url></Content><Content name="RoughnessMap"><url>rbxassetid://97806920849990</url></Content></Properties></Item>
+<Item class="MaterialVariant" referent="R42"><Properties><string name="Name">MK_lava</string><token name="BaseMaterial">788</token><float name="StudsPerTile">7</float><Content name="ColorMap"><url>rbxassetid://70911918812081</url></Content><Content name="NormalMap"><url>rbxassetid://93655539711767</url></Content><Content name="RoughnessMap"><url>rbxassetid://134539208906597</url></Content></Properties></Item>
+<Item class="MaterialVariant" referent="R43"><Properties><string name="Name">MK_ice</string><token name="BaseMaterial">1536</token><float name="StudsPerTile">8</float><Content name="ColorMap"><url>rbxassetid://129732024014248</url></Content><Content name="NormalMap"><url>rbxassetid://119435894737293</url></Content><Content name="RoughnessMap"><url>rbxassetid://81721557753662</url></Content></Properties></Item>
+<Item class="MaterialVariant" referent="R44"><Properties><string name="Name">MK_iron</string><token name="BaseMaterial">1088</token><float name="StudsPerTile">6</float><Content name="ColorMap"><url>rbxassetid://93995846073631</url></Content><Content name="NormalMap"><url>rbxassetid://84165930579754</url></Content><Content name="RoughnessMap"><url>rbxassetid://88770841598678</url></Content><Content name="MetalnessMap"><url>rbxassetid://132660696104372</url></Content></Properties></Item>
+<Item class="MaterialVariant" referent="R45"><Properties><string name="Name">MK_gold</string><token name="BaseMaterial">1088</token><float name="StudsPerTile">6</float><Content name="ColorMap"><url>rbxassetid://75059787106201</url></Content><Content name="NormalMap"><url>rbxassetid://111851546020231</url></Content><Content name="RoughnessMap"><url>rbxassetid://71268270321719</url></Content><Content name="MetalnessMap"><url>rbxassetid://104949695906759</url></Content></Properties></Item>
+<Item class="MaterialVariant" referent="R46"><Properties><string name="Name">MK_wood</string><token name="BaseMaterial">512</token><float name="StudsPerTile">5</float><Content name="ColorMap"><url>rbxassetid://103001788910989</url></Content><Content name="NormalMap"><url>rbxassetid://135189080490098</url></Content><Content name="RoughnessMap"><url>rbxassetid://114322423040699</url></Content></Properties></Item>
+<Item class="MaterialVariant" referent="R47"><Properties><string name="Name">MK_planks</string><token name="BaseMaterial">528</token><float name="StudsPerTile">8</float><Content name="ColorMap"><url>rbxassetid://132197786779017</url></Content><Content name="NormalMap"><url>rbxassetid://80284562150915</url></Content><Content name="RoughnessMap"><url>rbxassetid://106845713594051</url></Content></Properties></Item>
+<Item class="MaterialVariant" referent="R48"><Properties><string name="Name">MK_scales</string><token name="BaseMaterial">272</token><float name="StudsPerTile">4</float><Content name="ColorMap"><url>rbxassetid://87347688726305</url></Content><Content name="NormalMap"><url>rbxassetid://126363592522783</url></Content><Content name="RoughnessMap"><url>rbxassetid://126813956086493</url></Content></Properties></Item>
+<Item class="MaterialVariant" referent="R49"><Properties><string name="Name">MK_hide</string><token name="BaseMaterial">272</token><float name="StudsPerTile">5</float><Content name="ColorMap"><url>rbxassetid://101354934169975</url></Content><Content name="NormalMap"><url>rbxassetid://116873578451515</url></Content><Content name="RoughnessMap"><url>rbxassetid://71717472378636</url></Content></Properties></Item>
+<Item class="MaterialVariant" referent="R50"><Properties><string name="Name">MK_bone</string><token name="BaseMaterial">272</token><float name="StudsPerTile">5</float><Content name="ColorMap"><url>rbxassetid://71883439130094</url></Content><Content name="NormalMap"><url>rbxassetid://80588684062992</url></Content><Content name="RoughnessMap"><url>rbxassetid://133688579622140</url></Content></Properties></Item>
+<Item class="MaterialVariant" referent="R51"><Properties><string name="Name">MK_cloth</string><token name="BaseMaterial">1312</token><float name="StudsPerTile">1.7</float><Content name="ColorMap"><url>rbxassetid://103460862018215</url></Content><Content name="NormalMap"><url>rbxassetid://135462533493182</url></Content><Content name="RoughnessMap"><url>rbxassetid://107391735156064</url></Content></Properties></Item>
+<Item class="MaterialVariant" referent="R52"><Properties><string name="Name">MK_jersey</string><token name="BaseMaterial">1312</token><float name="StudsPerTile">1.5</float><Content name="ColorMap"><url>rbxassetid://84127444495936</url></Content><Content name="NormalMap"><url>rbxassetid://72282316861465</url></Content><Content name="RoughnessMap"><url>rbxassetid://129933848299932</url></Content></Properties></Item>
+<Item class="MaterialVariant" referent="R53"><Properties><string name="Name">MK_leather</string><token name="BaseMaterial">2309</token><float name="StudsPerTile">1.9</float><Content name="ColorMap"><url>rbxassetid://121480544413169</url></Content><Content name="NormalMap"><url>rbxassetid://127615102817164</url></Content><Content name="RoughnessMap"><url>rbxassetid://75383630356294</url></Content></Properties></Item>
+<Item class="MaterialVariant" referent="R54"><Properties><string name="Name">MK_flesh</string><token name="BaseMaterial">2311</token><float name="StudsPerTile">5</float><Content name="ColorMap"><url>rbxassetid://91490557412929</url></Content><Content name="NormalMap"><url>rbxassetid://133578681665127</url></Content><Content name="RoughnessMap"><url>rbxassetid://89508660303988</url></Content></Properties></Item>
+<Item class="MaterialVariant" referent="R55"><Properties><string name="Name">MK_cobble</string><token name="BaseMaterial">880</token><float name="StudsPerTile">9</float><Content name="ColorMap"><url>rbxassetid://128508699444012</url></Content><Content name="NormalMap"><url>rbxassetid://77893032279841</url></Content><Content name="RoughnessMap"><url>rbxassetid://78561749541045</url></Content></Properties></Item>
+<Item class="MaterialVariant" referent="R56"><Properties><string name="Name">MK_brick</string><token name="BaseMaterial">848</token><float name="StudsPerTile">8</float><Content name="ColorMap"><url>rbxassetid://118003735310564</url></Content><Content name="NormalMap"><url>rbxassetid://83304571455984</url></Content><Content name="RoughnessMap"><url>rbxassetid://88754167285005</url></Content></Properties></Item>
+<Item class="MaterialVariant" referent="R57"><Properties><string name="Name">MK_rooftile</string><token name="BaseMaterial">2306</token><float name="StudsPerTile">7</float><Content name="ColorMap"><url>rbxassetid://121053949744314</url></Content><Content name="NormalMap"><url>rbxassetid://91726591022699</url></Content><Content name="RoughnessMap"><url>rbxassetid://97420140097655</url></Content></Properties></Item>
+<Item class="MaterialVariant" referent="R58"><Properties><string name="Name">MK_plaster</string><token name="BaseMaterial">2310</token><float name="StudsPerTile">9</float><Content name="ColorMap"><url>rbxassetid://97151895125337</url></Content><Content name="NormalMap"><url>rbxassetid://78586563529246</url></Content><Content name="RoughnessMap"><url>rbxassetid://114397630786071</url></Content></Properties></Item>
+<Item class="MaterialVariant" referent="R59"><Properties><string name="Name">MK_leaf</string><token name="BaseMaterial">1280</token><float name="StudsPerTile">5</float><Content name="ColorMap"><url>rbxassetid://94876012793422</url></Content><Content name="NormalMap"><url>rbxassetid://83105163604464</url></Content><Content name="RoughnessMap"><url>rbxassetid://109211550377859</url></Content></Properties></Item>
 </Item>
-<Item class="Lighting" referent="R60"><Properties><string name="Name">Lighting</string><token name="Technology">5</token><token name="LightingStyle">0</token><bool name="PrioritizeLightingQuality">true</bool><bool name="GlobalShadows">true</bool><float name="EnvironmentDiffuseScale">1</float><float name="EnvironmentSpecularScale">1</float><float name="ShadowSoftness">0.25</float><BinaryString name="AttributesSerialize">AQAAACYAAABSQlhfTGlnaHRpbmdUZWNobm9sb2d5VW5pZmllZE1pZ3JhdGlvbgMB</BinaryString></Properties></Item>
-<Item class="StarterPlayer" referent="R62"><Properties><string name="Name">StarterPlayer</string></Properties><Item class="StarterPlayerScripts" referent="R61"><Properties><string name="Name">StarterPlayerScripts</string></Properties><Item class="LocalScript" referent="R2"><Properties><string name="Name">AuraClient</string><ProtectedString name="Source">-- The screen half: draws every aura and gives the own one a key (G) and a round button.
--- Tap = next level, at the highest one = off. Hold = off at once.
+<Item class="Lighting" referent="R61"><Properties><string name="Name">Lighting</string><token name="Technology">5</token><token name="LightingStyle">0</token><bool name="PrioritizeLightingQuality">true</bool><bool name="GlobalShadows">true</bool><float name="EnvironmentDiffuseScale">1</float><float name="EnvironmentSpecularScale">1</float><float name="ShadowSoftness">0.25</float><BinaryString name="AttributesSerialize">AQAAACYAAABSQlhfTGlnaHRpbmdUZWNobm9sb2d5VW5pZmllZE1pZ3JhdGlvbgMB</BinaryString></Properties></Item>
+<Item class="StarterPlayer" referent="R63"><Properties><string name="Name">StarterPlayer</string></Properties><Item class="StarterPlayerScripts" referent="R62"><Properties><string name="Name">StarterPlayerScripts</string></Properties><Item class="LocalScript" referent="R2"><Properties><string name="Name">AuraClient</string><ProtectedString name="Source">-- The screen half: draws every aura and gives the own one a key (G) and a round button.
+-- Tap = next level, at the highest one = off. Hold = off at once. While the transformation is shown as a film, the key, the jump and SKIP end the film.
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local TweenService = game:GetService("TweenService")
@@ -4579,14 +5092,19 @@ local function show()
 	TweenService:Create(edge, TweenInfo.new(0.25), { Transparency = if n &gt; 0 then 0 else 0.45, Thickness = 2 + n * 0.6 }):Play()
 end
 local down: number? = nil
+local only = false
 local function press()
+	only = Aura.Scene.on() ~= nil -- while the film runs a tap only ends it
+	Aura.Scene.stop()
 	down = os.clock()
 	TweenService:Create(button, TweenInfo.new(0.1), { BackgroundTransparency = 0 }):Play()
 end
 local function free()
 	if down then
 		down = nil
-		wish:FireServer((level() + 1) % (Aura.Judge.most + 1))
+		if not only then
+			wish:FireServer((level() + 1) % (Aura.Judge.most + 1))
+		end
 	end
 	TweenService:Create(button, TweenInfo.new(0.2), { BackgroundTransparency = 0.25 }):Play()
 end
@@ -4613,6 +5131,12 @@ UserInputService.InputEnded:Connect(function(input)
 		free()
 	end
 end)
+UserInputService.JumpRequest:Connect(function()
+	Aura.Scene.stop()
+end)
+Aura.Scene.changed = function(on: boolean)
+	gui.Enabled = not on
+end
 RunService.Heartbeat:Connect(function()
 	if down and os.clock() - down &gt; HOLD then
 		down = nil

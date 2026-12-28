@@ -1,4 +1,10 @@
-# AKTUELL (2026-12-28, Cloud-Sitzung, nachts): Aura Stufe 3, die Galaxie steckt jetzt im Feuer
+# AKTUELL (2026-12-28, Cloud-Sitzung, spät): Aura Version 4, jede Verwandlung ist jetzt eine Cutscene
+- Wunsch: „eine cutszene und richtig krass“, Bewegungen „viel ernster … wie so ein supervillain“, Feuer, Blitze, Ausbruch, Aufflammen größer, alle Stufen.
+- Neu: `Scene.luau` (Kamera, schwarze Balken, Licht, SKIP-Knopf), neue Bewegungen (`tools/poses.py`, `VILLAIN`), Blitze vom Himmel, Feuersäule, Aufflammen beim Sammeln, neue Töne dazu. Die Szene sieht nur der Spieler selbst. Taste, Sprung, Knopf, Treffer oder Tod beenden sie sofort.
+- **Achtung Laptop-Sitzung:** im Kampf steht man sonst mehrere Sekunden still. Dafür gibt es `Judge.skip` und `settings.scene` (README). `AuraKit.ogg` ist neu (71 s): nur diese Fassung hochladen, die alte passt nicht mehr. Es fehlen weiter fünf Bilder und die Ton-Datei, **noch kein Ja**.
+- Geprüft: 80 Regeln und vier Abläufe in der Nachahmung. Nicht: Studio, Handy, zwei Spieler. Kein Ja für den Einbau in ein Spiel.
+
+# (2026-12-28, davor, Cloud-Sitzung, nachts): Aura Stufe 3, die Galaxie steckt jetzt im Feuer
 - Wunsch: keine Galaxie-Scheibe über dem Spieler, sondern „zusammen vermischen mit der aura“. Die Scheibe ist weg. Neu: Sternen-Feuer (`sim_starfire_8x8`), Sternenstaub (`sim_stardust_8x8`), zwei Spiralarme um den Körper (`Look.luau`: Zeilen `dust`, `arm1`, `arm2`, `stars`). Stufe 1 und 2 und alle Töne sind gleich geblieben.
 - **Achtung Laptop-Sitzung:** bis die zwei neuen Bilder oben sind, brennt Stufe 3 in Studio absichtlich mit dem normalen blauen Feuer. Es fehlen jetzt fünf Bilder und die Ton-Datei (`roblox/aura-kit/UPLOAD.md`), **noch kein Ja**.
 - Geprüft: 59 Regeln in der Nachahmung, auch mit der Bildgröße von Roblox (1024). Nicht: Studio, Handy, zwei Spieler. Kein Ja für den Einbau in ein Spiel.

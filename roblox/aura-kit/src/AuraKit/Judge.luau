@@ -4,9 +4,13 @@
 local CollectionService = game:GetService("CollectionService")
 local Players = game:GetService("Players")
 local Workspace = game:GetService("Workspace")
+-- Judge.skip = function(player, level) return if level == 3 then 4 else 0 end      starts that many seconds into the transformation (in a fight nobody wants to wait)
 local Judge = { TAG = "Aura", most = 3, wait = 0.6 }
 function Judge.allowed(player: any, level: number): boolean
 	return true
+end
+function Judge.skip(player: any, level: number): number
+	return 0
 end
 -- "before level time": before = level that burned until then, time = server time of the change
 function Judge.read(body: Instance): (number, number, number)
@@ -21,7 +25,7 @@ function Judge.level(body: Instance): number
 	local _, now = Judge.read(body)
 	return now
 end
-function Judge.set(body: Instance, level: number): boolean
+function Judge.set(body: Instance, level: number, skip: number?): boolean
 	local hum = body:FindFirstChildOfClass("Humanoid")
 	local goal = math.clamp(math.floor(level), 0, Judge.most)
 	if goal > 0 and hum and hum.Health <= 0 then
@@ -31,7 +35,7 @@ function Judge.set(body: Instance, level: number): boolean
 	if now == goal then
 		return false
 	end
-	body:SetAttribute("Aura", string.format("%d %d %.3f", now, goal, Workspace:GetServerTimeNow()))
+	body:SetAttribute("Aura", string.format("%d %d %.3f", now, goal, Workspace:GetServerTimeNow() - math.max(0, skip or 0)))
 	if not CollectionService:HasTag(body, Judge.TAG) then
 		CollectionService:AddTag(body, Judge.TAG)
 	end
@@ -52,7 +56,7 @@ function Judge.wish(player: any, level: any): boolean
 	if not body or level > 0 and not Judge.allowed(player, level) then
 		return false
 	end
-	if not Judge.set(body, level) then
+	if not Judge.set(body, level, if level > Judge.level(body) then Judge.skip(player, level) else 0) then
 		return false
 	end
 	last[player] = now

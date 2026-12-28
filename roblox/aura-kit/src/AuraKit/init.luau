@@ -1,6 +1,6 @@
 -- AuraKit: an aura one can wear in the game. Three levels, for players, monsters, statues, on R15 and R6, big and small.
 --   server:  require(ReplicatedStorage.AuraKit).Judge.set(body, 2)        client: require(ReplicatedStorage.AuraKit).start({ shapes = ReplicatedStorage.MoveKit_Shapes })
---   AuraKit.settings.shake / sound / stance / day / flashes / most        see README.md
+--   AuraKit.settings.shake / sound / stance / scene / day / flashes / most        see README.md
 local CollectionService = game:GetService("CollectionService")
 local RunService = game:GetService("RunService")
 local UserInputService = game:GetService("UserInputService")
@@ -14,12 +14,14 @@ local Look = require(script.Look)
 local Moment = require(script.Moment)
 local Wear = require(script.Wear)
 local Ear = require(script.Ear)
+local Scene = require(script.Scene)
 local Tones = require(script.Tones) :: any
 local Judge, Easel = AuraKit.Judge, Parts.Easel
-AuraKit.Look, AuraKit.Wear, AuraKit.Moment, AuraKit.Parts, AuraKit.Ear, AuraKit.Tones = Look, Wear, Moment, Parts, Ear, Tones
+AuraKit.Look, AuraKit.Wear, AuraKit.Moment, AuraKit.Parts, AuraKit.Ear, AuraKit.Tones, AuraKit.Scene = Look, Wear, Moment, Parts, Ear, Tones, Scene
 AuraKit.settings = Wear.settings :: any
 AuraKit.settings.most = 4 -- so many people burn in full detail, the nearest ones; phones 2
 AuraKit.settings.flashes = true
+Scene.settings = AuraKit.settings
 local near = { 70, 140, 280 } -- studs: everything / no small things / only the big fire / nothing
 
 local home: Folder? = nil

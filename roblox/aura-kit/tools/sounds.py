@@ -28,34 +28,39 @@ def lick(t, g, k=1., i=0, p=0.): return [H('0952', [2.74, 2.94, 3.4, 8.14][i % 4
 def air(t, g, k=1., i=0, p=0.): f, a, d, v = [('0572', 7.42, .7, .62), ('0573', 9.3, .6, .6), ('2035', 1.4, 1.2, .95), ('1800', .06, .6, .5)][i % 4]; return [L(f, a, d, t - .05, g, S([[0, v * k * .8], [.18, v * k * 1.25], [.8, v * k * .7]]), LP(3000), W(1.6), pan=[[0, p], [.7, -p]], fade=[.07, .3])]
 def dive(t, f0, f1, d, g): return [L_ for L_ in [{'name': 'dive', 'at': t, 'gain': g, 'src': {'gen': 'tone', 'f': [[0, f0], [d * .12, f0 * .62], [d * .4, (f0 * .3 + f1 * .7)], [d, f1]], 'dur': d, 'partials': [[1, 1], [2, .3], [3, .12]]}, 'chain': [DI(7, .5), ENV((0, 0), (d * .25, -3), (d, -40))], 'fade': [.003, d * .45]}]]
 
-# ---- the gathering: deep and slow, then higher, denser, brighter, then nothing
+# ---- the gathering, a story in sound that follows the poses second by second: almost nothing at first, single events, then everything is pulled in, then silence
+SURGE = [[float(v) for v in x.split(',')] for x in re.findall(r'surge = \{ ([\d., ]+) \}', open(ROOT + '/src/AuraKit/Look.luau').read())]
+def drop(t, g, k=1.): return dive(t, 88 * k, 34, .9, g) + [H('2340', 0, 1.2, t, g - 4, S(.42 * k), DI(7, .5), LP(700), fade=[.01, .7])]  # something heavy settles, soft at the edge
+def swell(t, d, g, k=1.): return [L('0152', 22, d * 1.7, t - .12, g, S([[0, .6 * k], [d * .35, 1.5 * k], [d, .7 * k]]), DI(6, .4), SW((0, 260), (d * .3, 2500), (d, 300)), ENV((0, -30), (d * .3, 0), (d * .6, -9), (d, -38)), W(1.8), fade=[.04, .3])]  # the fire rears up
+def pull(t, d, n): return [  # everything flies towards him: rises, gets denser and brighter, and breaks off
+         L('0722', 6, d, t, -13, TAME(), S([[0, .3], [d, .7 + .05 * n]]), SW((0, 300), (d * .6, 1100), (d, 3200)), ENV((0, -30), (d * .5, -10), (d * .92, 0), (d, -1)), fade=[.05, .012]),
+         L('0152', 6, d * 2, t, -6, S([[0, .8], [d, 1.7]]), SW((0, 350), (d, 3200)), ENV((0, -26), (d * .5, -9), (d * .95, 0), (d, -1)), W(1.8), pan=[[0, -.6], [d * .4, .6], [d * .75, -.4], [d, 0]], fade=[.04, .012]),
+         L('0671', 12.2, 1.5, t, -10, ST(4), GR(d, int(70 * d) + 20, .14, (.7, 1.6), [[0, .05], [d, 1]], n), SW((0, 600), (d, 3800)), ENV((0, -22), (d * .9, 0), (d, -1)), W(1.7), fade=[.04, .012]),
+         L('1484', .1, d * .75, t + d, -10, S(.72), REV, LP(2600), ends=True, fade=[d * .4, .01]),
+         {'name': 'climb', 'at': t, 'gain': -14 + n, 'src': {'gen': 'tone', 'f': [[0, 46], [d, 100 - 6 * n]], 'dur': d, 'partials': [[1, 1], [2, .35]]}, 'chain': [DI(6, .4), ENV((0, -20), (d * .9, 0), (d, -2))], 'fade': [.05, .012]}] + volt(t, d, -15, 1.05, [[0, .1], [d * .85, 1]], int(16 + 14 * d), n)
 def charge(n):
-    r = RISE[n - 1]; e = T + r - GAP; d = r - GAP; big = n / 3
-    up = lambda lo: ENV((0, -34 + lo), (d * .45, -13), (d * .9, 0), (d, -1))
-    x = [L('0722', 6, d, T, -14, TAME(), S([[0, .26], [d, .62 + .06 * n]]), SW((0, 240), (d * .6, 900), (d, 3000)), up(0), fade=[.05, .012]),
-         L('0152', 6, d * 2, T, -7, S([[0, .8], [d, 1.5]]), SW((0, 300), (d, 3000)), up(2), W(1.8), pan=[[0, -.6], [d * .4, .6], [d * .75, -.4], [d, 0]], fade=[.04, .012]),
-         L('0671', 12.2, 1.5, T, -11, ST(4), GR(d, int(60 * d) + 20, .14, (.7, 1.5), [[0, .05], [d, 1]], n), SW((0, 500), (d, 3600)), up(4), W(1.7), fade=[.04, .012]),
-         L('1484', .1, d * .75, e, -12, S(.72), REV, LP(2600), ends=True, fade=[d * .5, .01]),
-         L('0296', .5, d + .3, T, -12, S([[0, .8], [d, 1.35]]), DI(6, .5), SW((0, 200), (d, 1200)), up(6), fade=[.05, .012]),
-         {'name': 'climb', 'at': T, 'gain': -16 + n, 'src': {'gen': 'tone', 'f': [[0, 48], [d, 92 - 6 * n]], 'dur': d, 'partials': [[1, 1], [2, .35]]}, 'chain': [DI(6, .4), ENV((0, -18), (d * .9, 0), (d, -2))], 'fade': [.05, .012]}]
-    x += volt(T + d * .15, d * .85, -17, 1.05, [[0, .1], [d * .85, 1]], int(14 + 16 * n), n)
-    x += choir(T, d, -9, [D3, A3], [(0, -34), (d * .5, -12), (d * .92, 0), (d, -3)], q=40)
-    if n >= 2: x += choir(T, d, -6, [D3, A3, D4, A4], [(0, -40), (d * .5, -14), (d * .92, 0), (d, -3)]) + groan(T, d, -17, .5)
-    if n >= 3: x += rubble(T + .2, d - .2, -17, .6, 40) + low(T, d * 1.3, -14) + [L('2436', 5, d * .7, T, -14, S([[0, .5], [d, 1.05]]), DI(6, .5), LP(1800), up(4), fade=[.05, .012])] + [L('1485', .1, d * .62, e, -12, S(.6), REV, LP(1800), ends=True, fade=[d * .6, .012])]
+    d = RISE[n - 1] - GAP
+    x = choir(T, d, -13 + n, [73.4, A2, D3], [(0, -30), (d * .25, -10), (d * .8, -4), (d, -8)], q=60) + [L('0296', .5, min(8, d + .3), T, -13, S([[0, .7], [d, .95]]), DI(6, .5), SW((0, 160), (d, 500)), ENV((0, -26), (d * .3, -6), (d, 0)), fade=[.2, .012])]
+    for i, s in enumerate(SURGE[n - 1]): k = 1.05 - .06 * i - .07 * n; x += swell(T + s, .75, -5 + i * .5, k) + air(T + s - .05, -8, k, i + n, .4 * (-1) ** i) + lick(T + s + .03, -13, k * 1.05, i, .6 * (-1) ** i) + choir(T + s - .1, .9, -10, ([D3, A3], [D3, D4], [A3, E4], [D4, A4])[(i + n) % 4], [(0, -26), (.2, 0), (.9, -34)], q=30) + drop(T + s, -15, 1.1)
+    if n == 1: x += swell(T + 1.2, .7, -8, 1.25) + lick(T + 1.21, -10, 1.15, 1) + drop(T + 2.02, -5, 1.25) + stone(T + 2.02, -13, .7) + volt(T + 1.3, .7, -20, 1.2, [[0, .3], [.7, .8]], 12, 2) + pull(T + 1.55, d - 1.55, 1)
+    if n == 2: x += rubble(T + .7, 1.6, -15, .6, 40) + groan(T + .5, 1.9, -23, .45) + drop(T + 2.05, -3, 1.) + lick(T + 2.09, -12, .9, 3) + pull(T + 2.2, d - 2.2, 2) + rubble(T + 2.4, d - 2.4, -15, .7, 34)
+    if n == 3: x += lick(T + 1.24, -5, .8, 0) + ship(T + 1.24, .9, -11, [[0, 2.2], [.9, 1.]], fade=[.004, .5]) + drop(T + 1.25, -6, .9) + rubble(T + 2.6, 2.1, -13, .55, 60) + stone(T + 2.6, -10, .55) + low(T + 2.5, 2.4, -13) + groan(T + 2.7, 2., -23, .42) + choir(T + 2.6, 2.3, -7, [D3, A3, D4, E4], [(0, -26), (1.4, 0), (2.3, -20)]) + pull(T + 4.5, d - 4.5, 3) + rubble(T + 4.7, d - 4.7, -14, .7, 40) + drop(T + 4.72, -7, .8)
     return x
-for n, lv in ((1, -8), (2, -5), (3, -3)): add(f'charge{n}', charge(n), lv, long=RISE[n - 1] - GAP)
+for n, lv in ((1, -7), (2, -4), (3, -2)): add(f'charge{n}', charge(n), lv, long=RISE[n - 1] - GAP)
 
 # ---- the blast: crack, punch, weight, body, wall of air, electricity, tail. Each level has its own body, not only more volume.
 def crack(t, g, k=.6): return [H('1808', 0, .3, t, g, S(k), DI(10, .4), LP(4200), fade=[.001, .2], room=.3), H('1997', 0, .25, t, g - 3, S(k * .8), DI(6, .4), LP(3600), fade=[.001, .15])]
 def punch(t, g, k=.5): return [H('2340', 0, 1.6, t, g, S(k), DI(9, .5), LP(1700), fade=[.002, .7])]
 def body(t, g, f='3180', a=4.1, d=2.2, mid=500, long=1.3): return [L(f, a, d, t, g, DI(16, .5), BAND(mid, 3.6), ENV((0, 0), (.18, -3), (long * .5, -11), (long, -36)), fade=[.003, .5], hall=.12)]
 def wall(t, d, g): return [L('0152', 22, d * 1.4, t, g, S(1.15), DI(9, .5), SW((0, 4000), (d * .35, 1500), (d, 260)), ENV((0, -5), (.05, 0), (d * .5, -9), (d, -40)), W(1.9), fade=[.008, d * .4])]
+def sky(t, g, k=1., p=0.): return [H('1808', 0, .3, t, g, S(.66 * k), DI(9, .4), LP(4000), pan=p, fade=[.001, .2], room=.4)] + body(t + .01, g - 4, '3115', 1.5, 2.2, 420, 1.3) + lick(t, g - 5, .85 * k, 2, p) + dive(t, 110 * k, 38, .7, g - 3)  # a bolt out of the sky
+add('fist', crack(T, -5, .62) + punch(T, -2, .62) + dive(T, 125, 40, .9, -4) + stone(T, -10, .7) + lick(T + .02, -8, .9, 0, .4) + lick(T + .1, -12, 1.1, 1, -.5) + body(T, -11, '3184', 14.22, 1.2, 560, .8) + volt(T + .05, .7, -16, 1.1, [[0, 1], [.7, .05]], 18) + ship(T, 1.1, -15, [[0, 1.7], [1.1, .6]], fade=[.004, .8]), 0, long=1.5, phone=28)
 add('burst1', crack(T, -2, .72) + punch(T, -1, .72) + dive(T, 135, 48, .8, -6) + body(T, -10, '3184', 14.22, 1.4, 620, .8) + wall(T + .01, .8, -9) + air(T + .03, -8, 1.1) + lick(T + .05, -11, 1.05, 0, .5) + lick(T + .16, -15, 1.2, 1, -.6) + ship(T, 1.2, -15, [[0, 1.8], [1.2, .7]], fade=[.004, .8]), -1, long=1.7, phone=30)
 add('burst2', crack(T, -1, .58) + punch(T, 0, .56) + dive(T, 120, 38, 1.4, -4) + body(T, -8) + body(T + .1, -14, '3115', 1.5, 2.4, 420, 1.6) + wall(T + .01, 1.1, -10) + air(T + .02, -9, .8, 1) + air(T + .13, -9, .7, 2) + rubble(T + .12, 1.1, -17, .7, 34) + stone(T + .01, -12, .55)
-    + lick(T + .07, -13, .95, 1, -.6) + lick(T + .2, -16, 1.05, 2, .7) + lick(T + .42, -20, 1.2, 3, -.3) + ship(T, 2, -11, [[0, 1.6], [2, .5]], fade=[.004, 1.3]) + choir(T + .15, 1.9, -19, [D3, A3, D4], [(0, -20), (.3, 0), (1.9, -40)]), 2, long=2.5, phone=26)
+    + lick(T + .07, -13, .95, 1, -.6) + lick(T + .2, -16, 1.05, 2, .7) + lick(T + .42, -20, 1.2, 3, -.3) + ship(T, 2, -11, [[0, 1.6], [2, .5]], fade=[.004, 1.3]) + choir(T + .15, 1.9, -19, [D3, A3, D4], [(0, -20), (.3, 0), (1.9, -40)]) + sky(T + .31, -11, 1.1, .6) + sky(T + .54, -14, .95, -.6) + swell(T + .1, 1.6, -9, .8), 2, long=2.9, phone=26)
 add('burst3', crack(T, -1, .5) + crack(T + .055, -8, .42) + punch(T, 0, .46) + dive(T, 105, 30, 2.4, -2) + body(T, -7) + body(T + .06, -12, '3183', 7.5, 3, 300, 2.2) + body(T + .5, -19, '3182', 4.2, 3, 260, 2.4) + wall(T + .01, 1.6, -9) + air(T + .02, -9, .6, 3) + air(T + .16, -9, .55, 1) + rubble(T + .1, 1.8, -15, .6, 60)
     + stone(T + .01, -10, .48) + stone(T + .85, -22, .6, .5) + lick(T + .06, -12, .85, 0, .6) + lick(T + .19, -14, .95, 3, -.7) + lick(T + .36, -17, 1.1, 1, .3) + lick(T + .7, -21, 1.2, 2, -.5) + ship(T, 3.2, -9, [[0, 1.5], [.8, .55], [3.2, .42]], fade=[.004, 2])
-    + choir(T + .5, 3, -14, [D3, A3, D4, E4, A4], [(0, -34), (1.1, 0), (1.7, -4), (3, -40)]) + sing(T + .4, 2.6, -17, .38, .56), 4, long=3.9, phone=24)
+    + choir(T + .5, 3, -14, [D3, A3, D4, E4, A4], [(0, -34), (1.1, 0), (1.7, -4), (3, -40)]) + sing(T + .4, 2.6, -17, .38, .56) + sky(T + .31, -8, 1.05, .6) + sky(T + .54, -11, .85, -.7) + sky(T + .77, -12, 1.1, .3) + sky(T + 1., -15, .9, -.4) + swell(T + .1, 2.2, -7, .7), 4, long=4.3, phone=24)
 
 # ---- while it burns: the energy throbs and breathes. A flat hum or hiss is a machine or rain to the ear; this opens and closes `hz` times a second, every fourth
 # time stronger, and swells `slow` times over the loop. All cycles fit into the loop, every level has its own length, so that nothing repeats together.

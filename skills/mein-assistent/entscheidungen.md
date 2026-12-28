@@ -5,6 +5,8 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-28 – Aura-Verwandlung als Cutscene, Bewegungen wie ein Superschurke** · „eine cutszene und richtig krass … die transformationsbewegungen ändern … viel ernster … wie so ein supervillain, Feuer, Blitze, Ausbruch, Aufflammen“ · Nutzer · Regel: Verwandlungen ernst, langsam, kalter Blick, keine niedlichen Gesichter; Effekte groß · (offen: neuer Film geschickt, OK steht aus)
+
 **2026-12-28 – Galaxie gehört in die Aura hinein, nicht als Scheibe über den Spieler** · „nicht über dem spieler … sondern das es sich so zusammen vermischen tut mit der aura weil es sieht komisch aus“ · Nutzer · Regel: ein Thema (Galaxie, Eis, Blätter) kommt in das Material vom Effekt, nie als eigenes Bild daneben · (offen: neuer Film geschickt, OK steht aus)
 
 **2026-12-28 – Aura: eigene Töne statt Feuer-Geräusch, alle Stufen stärker und wilder** · „dieses feuer ton da passt einfach nicht zu sfx … wir haben ja extra ein skill erstellt für sfx“, „Stärker und wilder“, „Ausbruch mit mehr Wucht“ · Nutzer · Regel: Töne für etwas Neues immer mit `sfx-designer` selbst bauen, nicht fertige aus einem anderen Kit nehmen · (offen: Film geschickt, OK steht aus)
