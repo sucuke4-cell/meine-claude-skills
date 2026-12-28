@@ -390,22 +390,24 @@ function Aura.body(p: any, model: any, k: number, view: Vector3, o: any?)
 end
 
 -- Burning eyes: a small light on each eye, a long thin ray to the side, a trail that stays when the head moves. head = the head part
-function Aura.eyes(p: any, head: any, k: number, view: Vector3, color: Color3?)
+-- spot = where the right eye sits in the head (X mirrored for the left one), nil = our own figures
+function Aura.eyes(p: any, head: any, k: number, view: Vector3, color: Color3?, spot: Vector3?)
 	if not head or k &lt;= 0.02 or head.CFrame.LookVector:Dot(view) &lt; 0.15 then return end
 	local e, c = p.e, color or Aura.color.blue
+	local eye, u = spot or V3(0.235, -0.02, -0.72), if spot then math.max(0.3, spot.X / 0.235) else 1
 	local live = k * (0.85 + 0.15 * math.sin(p.t * 47) * math.sin(p.t * 19))
 	for s = -1, 1, 2 do
-		local at = head.CFrame * V3(0.235 * s, -0.02, -0.72)
+		local at = head.CFrame * V3(eye.X * s, eye.Y, eye.Z)
 		local look = CFrame.lookAt(at, at + view) * A(R(90), 0, 0)
-		e:flat("glow_soft", look, 0.7, c, 1 - 0.3 * live, { glow = 1, bright = 1.2, z = 0.2 })
+		e:flat("glow_soft", look, 0.7 * u, c, 1 - 0.3 * live, { glow = 1, bright = 1.2, z = 0.2 })
 		local side = head.CFrame.RightVector * s
-		e:band("band_blade", { at - side * 0.06, at + side * (1.1 + 0.5 * live) + V3(0, 0.2, 0) }, 0.62, c, 1 - 0.75 * live, { glow = 1, bright = 1.2, z = 0.25 })
+		e:band("band_blade", { at - side * 0.06 * u, at + (side * (1.1 + 0.5 * live) + V3(0, 0.2, 0)) * u }, 0.62 * u, c, 1 - 0.75 * live, { glow = 1, bright = 1.2, z = 0.25 })
 	end
 end
 
 -- Lightning that jumps round him: every tenth of a second somewhere else, three sizes.
 function Aura.crackle(p: any, mid: Vector3, r: number, k: number, view: Vector3, o: any?)
-	local n = o and o.n or 4
+	local n, thick = o and o.n or 4, o and o.wide or 1
 	for i = 1, n do
 		local rate = 7 + 3 * Num.hash(i, 3)
 		local x = p.t * rate + i * 0.37
@@ -416,7 +418,7 @@ function Aura.crackle(p: any, mid: Vector3, r: number, k: number, view: Vector3,
 			local d0 = (side * math.cos(a) + V3(0, math.sin(a), 0) + view * (b - 0.6)).Unit
 			local a1 = a + (0.5 + 0.9 * b) * (if b &gt; 0.5 then 1 else -1)
 			local d1 = (side * math.cos(a1) + V3(0, math.sin(a1) * 1.1, 0) + view * (0.5 - b)).Unit
-			local big = ({ 0.2, 0.12, 0.08 })[1 + i % 3]
+			local big = ({ 0.2, 0.12, 0.08 })[1 + i % 3] * thick
 			local q = Pen.new(p.e, p.key .. "z" .. i, i * 31 + beat)
 			q.t = u / rate
 			q:bolt(0, 1 / rate, mid + d0 * r * (0.55 + 0.3 * b), mid + d1 * r * (0.9 + 0.5 * b), big, if i % 3 == 0 then Aura.color.violet else Aura.color.blue, { wild = 0.12, step = 0.7, forks = 2 })
@@ -426,24 +428,29 @@ end
 
 -- The moment the power breaks loose. size = studs, view as above. Everything once, at `at` of the pen's clock.
 function Aura.burst(p: any, at: number, mid: Vector3, size: number, view: Vector3, o: any?)
-	local back = if o and o.back then o.back else 2.4
 	local spot = Ground.under(mid, 1)
+	Aura.ball(p, at, mid, size, view, o)
+	if spot.hit then Aura.wave(p, "w", at, spot, size * 1.7) end
+end
+-- The same without the floor. o.back = how far behind him (2.4), o.core = false: without the white light in the first moment
+function Aura.ball(p: any, at: number, mid: Vector3, size: number, view: Vector3, o: any?)
+	local back = if o and o.back then o.back else 2.4
 	for i, l in { { 1, 0, 0.95, 0.0 }, { 0.72, 70, 0.8, 0.05 }, { 0.8, 200, 1.15, 0.1 } } do -- the ball that tears open
 		p:burst("ball" .. i, at + l[4], 1, CF(mid - view * back * (0.6 + i * 0.5)), nil, function()
 			return { Texture = "sim_burst_8x8", Color = cs({ 0, C(206, 228, 255) }, { 0.3, C(160, 196, 255) }, { 1, C(176, 160, 255) }), Size = ns({ 0, size * 0.75 * l[1] }, { 0.25, size * 1.25 * l[1] }, { 1, size * 1.55 * l[1] }), Transparency = ns({ 0, 0 }, { 0.6, 0.1 }, { 1, 1 }), Lifetime = NR(l[3]), Speed = NR(0.5), Rotation = NR(l[2]), RotSpeed = NR(-14, 14), LightEmission = 0.3, Brightness = 1.05, ZOffset = -back }
 		end)
 	end
-	p:burst("core", at, 1, CF(mid - view * back), nil, function()
-		return { Texture = "glow_soft", Color = ColorSequence.new(C(196, 222, 255)), Size = ns({ 0, size * 1.1 }, { 1, size * 2 }), Transparency = ns({ 0, 0.35 }, { 0.3, 0.8 }, { 1, 1 }), Lifetime = NR(0.3), Speed = NR(0), LightEmission = 1, Brightness = 1.2, ZOffset = -back - 1 }
-	end)
+	if not o or o.core ~= false then p:burst("core", at, 1, CF(mid - view * back), nil, function()
+		return { Texture = "glow_soft", Color = ColorSequence.new(C(196, 222, 255)), Size = ns({ 0, size * 1.1 }, { 1, size * 2 }), Transparency = ns({ 0, 0.5 }, { 0.3, 0.84 }, { 1, 1 }), Lifetime = NR(0.3), Speed = NR(0), LightEmission = 1, Brightness = 1.2, ZOffset = -back - 1 }
+	end) end
 	p:burst("shards", at, 90, CF(mid), V3(2, 2, 2), function() -- long needles of light in all directions
 		return { Texture = "spark_streak", Color = cs({ 0, WHITE }, { 0.35, Aura.color.hot }, { 1, Aura.color.violet }), Size = ns({ 0, size * 0.09, size * 0.04 }, { 0.5, size * 0.06, size * 0.02 }, { 1, 0 }), Transparency = ns({ 0, 0 }, { 0.7, 0.1 }, { 1, 1 }), Lifetime = NR(0.35, 1.1), Speed = NR(size * 1.2, size * 5), Shape = Enum.ParticleEmitterShape.Sphere, SpreadAngle = Vector2.new(0, 0), Drag = 3.4, Orientation = Enum.ParticleOrientation.VelocityParallel, Squash = ns({ 0, 2.4 }, { 1, 0.6 }), LightEmission = 1, Brightness = 3 }
 	end)
-	if spot.hit then Aura.wave(p, "w", at, spot, size * 1.7) end
 	p:lamp(at, mid - V3(0, 8, 0) + view * 3, C(170, 196, 255), 0.9, 50, 0.6)
 end
--- Pressure wave over the floor: a bright torn front, a ring of light, dust that rolls out behind it.
-function Aura.wave(p: any, name: string, at: number, spot: any, r: number)
+-- Pressure wave over the floor: a bright torn front, a ring of light, dust that rolls out behind it. o.few = a small one with less dust
+function Aura.wave(p: any, name: string, at: number, spot: any, r: number, o: any?)
+	local n = if o and o.few then 11 else 20
 	local flat = Ground.frame(spot, Vector3.zAxis, 0.35)
 	for i, l in { { 1, 0.75, 0 }, { 0.7, 0.95, 0.07 } } do
 		p:burst(name .. "ring" .. i, at + l[3], 1, flat * A(0, i * 2, 0), nil, function()
@@ -453,8 +460,8 @@ function Aura.wave(p: any, name: string, at: number, spot: any, r: number)
 	p:burst(name .. "thin", at, 1, flat, nil, function()
 		return { Texture = "ring_wave", Color = cs({ 0, WHITE }, { 1, Aura.color.blue }), Size = ns({ 0, 1 }, { 0.5, r * 2.2 }, { 1, r * 2.9 }), Transparency = ns({ 0, 0.1 }, { 0.5, 0.45 }, { 1, 1 }), Lifetime = NR(0.5), Speed = NR(0.01), EmissionDirection = Enum.NormalId.Top, Orientation = Enum.ParticleOrientation.VelocityPerpendicular, LightEmission = 1, Brightness = 1.8 }
 	end)
-	for i = 1, 20 do
-		local d = Num.dir(Num.ring(i, 20, p.seed + 3, 0.7))
+	for i = 1, n do
+		local d = Num.dir(Num.ring(i, n, p.seed + 3, 0.7))
 		local h = Num.hash(i, p.seed)
 		p:burst(name .. "roll" .. i, at + 0.04 * h, 1, CFrame.lookAt(spot.p + d * r * 0.16 + V3(0, r * 0.05, 0), spot.p + d * r * 3 + V3(0, r * 0.16, 0)), nil, function()
 			local s = r * (0.1 + 0.07 * h)
@@ -510,7 +517,7 @@ function Aura.galaxy(p: any, cf: CFrame, size: number, spin: number, k: number)
 	if k &lt;= 0.02 then return end
 	local e = p.e
 	local s = size * (0.4 + 0.6 * k)
-	for _, l in { { "sim_galaxy", 1, 0, WHITE, 0, 1.5 }, { "sim_galaxy", 1.04, 0.05, C(120, 150, 255), 0.62, 1.3 }, { "glow_soft", 1.5, 0, C(64, 60, 255), 0.88, 1 }, { "glow_soft", 0.3, 0, C(255, 226, 190), 0.65, 1.2 } } do
+	for _, l in { { "sim_galaxy", 1, 0, WHITE, 0, 1.5 }, { "sim_galaxy", 1.04, 0.05, C(120, 150, 255), 0.62, 1.3 }, { "glow_soft", 1.5, 0, C(64, 60, 255), 0.93, 1 }, { "glow_soft", 0.3, 0, C(255, 226, 190), 0.65, 1.2 } } do
 		e:flat(l[1], cf * CF(0, l[3] * size, 0) * A(0, spin - 2 * (1 - k), 0), s * l[2], l[4], 1 - (1 - l[5]) * k, { glow = 1, bright = l[6], z = -2 })
 	end
 end
@@ -966,6 +973,7 @@ return Doll
 <Item class="ModuleScript" referent="R39"><Properties><string name="Name">Easel</string><ProtectedString name="Source">-- Easel: what one running move shows. Every frame the pieces SAY what is visible now; the easel takes finished parts, beams and lamps from its store,
 -- moves all of them in one call and puts away what nobody asked for. So nothing is created in a fight after the first use and nothing is left behind.
 -- Particles are the exception: burst() fires once when the clock passes its moment, stream() while it is asked for.
+local Players = game:GetService("Players")
 local Workspace = game:GetService("Workspace")
 local Shapes = require(script.Parent.Shapes)
 local Pictures = require(script.Parent.Pictures)
@@ -1153,7 +1161,18 @@ local function beam(e: Easel): any
 end
 -- Roblox throws a picture off the graphics card when nobody has drawn it for a while, and the next beam with it is a white plate for one frame
 -- (measured in Studio, also for loaded pictures). So a picture that was away for a second is drawn nearly clear for its first two frames. Pictures.warm keeps them all on the card, this is the second net.
-Easel.frame = 0 -- counted by the Stage
+Easel.frame = 0 -- counted by look(), once per picture, no matter how many kits draw (MoveKit, AuraKit)
+local looked = -1
+function Easel.look(veil: boolean) -- veil: big things between the camera and the own player become see-through
+	local now = os.clock()
+	if now - looked &gt; 0.003 or now &lt; looked then
+		looked = now
+		Easel.frame += 1
+	end
+	local me = Players.LocalPlayer
+	local head, cam = me and me.Character and me.Character:FindFirstChild("Head"), Workspace.CurrentCamera
+	Easel.eye = if veil and head and cam and (cam.CFrame.Position - head.Position).Magnitude &lt; 60 then { cam.CFrame.Position, head.Position } else nil
+end
 local seen: { [string]: { last: number, since: number } } = {}
 local function ready(pic: string): boolean
 	local f = Easel.frame
@@ -1265,36 +1284,46 @@ function Easel.lamp(e: Easel, pos: Vector3, color: Color3, bright: number, range
 	s.light.Enabled, s.light.Color, s.light.Brightness, s.light.Range = true, color, 2 * (1 - math.exp(-bright / 3)), math.min(range, 60)
 end
 
+-- Gives an emitter its look. Names of our pictures become ids, films get their grid, dust takes the light of the place (LightInfluence).
+function Easel.dress(m: any, props: any)
+	-- Dust, smoke and foam take the light of the place (grey at night, golden beside a fire); whatever burns or shines keeps its own
+	local soft = (props.LightEmission or 0) &lt;= 0.12 and (string.find(props.Texture, "smoke") or string.find(props.Texture, "billow"))
+	m.LightInfluence = 0
+	if soft and props.Color and (props.Brightness or 1) &lt; 1.3 then
+		local hot = 0
+		for _, q in props.Color.Keypoints do
+			hot = math.max(hot, math.max(q.Value.R, q.Value.G, q.Value.B) - math.min(q.Value.R, q.Value.G, q.Value.B))
+		end
+		m.LightInfluence = if hot &lt; 0.5 then 0.6 else 0
+	end
+	for k, v in props do
+		if k == "Texture" then
+			m.Texture = Pictures.get(v)
+			if string.find(v, "_4x4") and Pictures.own(v) then
+				m.FlipbookLayout = Enum.ParticleFlipbookLayout.Grid4x4
+				m.FlipbookMode = Enum.ParticleFlipbookMode.OneShot
+			elseif string.find(v, "_8x8") and Pictures.own(v) then -- the simulated ones (Aura)
+				m.FlipbookLayout = Enum.ParticleFlipbookLayout.Grid8x8
+				m.FlipbookMode = props.FlipbookMode or Enum.ParticleFlipbookMode.OneShot
+			end
+		elseif k ~= "FlipbookMode" then
+			m[k] = v
+		end
+	end
+end
+function Easel.emitter(props: any): any -- a new emitter that is still off
+	local m = Instance.new("ParticleEmitter")
+	m.Enabled, m.Rate = false, 0
+	Easel.dress(m, props)
+	return m
+end
 local function dust(e: Easel, key: string, props: any): any
 	local d = e.dust[key]
 	if not d then
-		local box, m = Instance.new("Part"), Instance.new("ParticleEmitter")
+		local box = Instance.new("Part")
 		invisible(box)
 		box.Transparency, box.Name = 1, "Dust"
-		m.Enabled, m.Rate, m.LightInfluence = false, 0, 0
-		-- Dust, smoke and foam take the light of the place (grey at night, golden beside a fire); whatever burns or shines keeps its own
-		local soft = (props.LightEmission or 0) &lt;= 0.12 and (string.find(props.Texture, "smoke") or string.find(props.Texture, "billow"))
-		if soft and props.Color and (props.Brightness or 1) &lt; 1.3 then
-			local hot = 0
-			for _, q in props.Color.Keypoints do
-				hot = math.max(hot, math.max(q.Value.R, q.Value.G, q.Value.B) - math.min(q.Value.R, q.Value.G, q.Value.B))
-			end
-			m.LightInfluence = if hot &lt; 0.5 then 0.6 else 0
-		end
-		for k, v in props do
-			if k == "Texture" then
-				m.Texture = Pictures.get(v)
-				if string.find(v, "_4x4") and Pictures.own(v) then
-					m.FlipbookLayout = Enum.ParticleFlipbookLayout.Grid4x4
-					m.FlipbookMode = Enum.ParticleFlipbookMode.OneShot
-				elseif string.find(v, "_8x8") and Pictures.own(v) then -- the simulated ones (Aura)
-					m.FlipbookLayout = Enum.ParticleFlipbookLayout.Grid8x8
-					m.FlipbookMode = props.FlipbookMode or Enum.ParticleFlipbookMode.OneShot
-				end
-			else
-				(m :: any)[k] = v
-			end
-		end
+		local m = Easel.emitter(props)
 		m.Parent = box
 		box.Parent = e.parent
 		d = { box = box, emitter = m, live = false, props = props }
@@ -2805,14 +2834,14 @@ function Pen.mist(p: Pen, name: string, rate: number, cf: CFrame, box: Vector3, 
 		return { Texture = "flip_smoke_4x4", Color = ColorSequence.new(color), Size = ns({ 0, size * 0.3 }, { 0.4, size * 0.5 }, { 1, size * 0.65 }), Transparency = ns({ 0, 1 }, { 0.2, s }, { 0.7, s + 0.15 }, { 1, 1 }), Lifetime = NumberRange.new(0.8, 1.5), Speed = NumberRange.new(0.5, speed or 3), SpreadAngle = Vector2.new(180, 30), Rotation = NumberRange.new(0, 360), RotSpeed = NumberRange.new(-20, 20), Squash = ns({ 0, -0.35 }, { 1, -0.35 }) }
 	end)
 end
--- Lightning from a to b: a coloured band round a slightly paler core, jumps to a new way 24 times a second, with side bolts.
+-- Lightning from a to b: a coloured band round a slightly paler core, jumps to a new way 24 times a second, with side bolts. o.z = that much nearer to the camera (a bolt that runs over a body)
 function Pen.bolt(p: Pen, at: number, life: number, a: Vector3, b: Vector3, wide: number, color: Color3, o: any?)
 	local t = p.t - at
 	if t &lt; 0 or t &gt; life then
 		return
 	end
 	local beat = math.floor(t * 24)
-	local fade = Num.into(t / life, 3)
+	local fade, z = Num.into(t / life, 3), o and o.z or 0
 	local flick = 0.7 + 0.3 * Num.hash(beat, p.seed + 2)
 	local long = (b - a).Magnitude
 	local n = math.clamp(math.floor(long / (o and o.step or 5)), 4, 14)
@@ -2826,7 +2855,7 @@ function Pen.bolt(p: Pen, at: number, life: number, a: Vector3, b: Vector3, wide
 		pts[i + 1] = a + x * long * k + (s1 * (Num.hash(i + beat * 13, p.seed) - 0.5) + s2 * (Num.hash(i + beat * 17, p.seed + 1) - 0.5)) * 2 * loose
 	end
 	if Easel.detail &gt; 0.6 then
-		p.e:band("glow_soft", { pts[1], pts[2 + n // 3], pts[1 + n - n // 3], pts[n + 1] }, wide * 5, color, 0.62 + 0.38 * fade, { glow = 1, bright = 1.2 })
+		p.e:band("glow_soft", { pts[1], pts[2 + n // 3], pts[1 + n - n // 3], pts[n + 1] }, wide * 5, color, 0.62 + 0.38 * fade, { glow = 1, bright = 1.2, z = z })
 	end
 	-- both ends run out to a point, a band cut off square looks like a stick
 	local tip = o and o.ends or 0.16
@@ -2835,10 +2864,10 @@ function Pen.bolt(p: Pen, at: number, life: number, a: Vector3, b: Vector3, wide
 	end
 	p.e:band("band_bolt", pts, function(k: number)
 		return wide * 3.2 * slim(k)
-	end, color, 0.1 + 0.9 * fade, { glow = 1, bright = 2.4 * flick })
+	end, color, 0.1 + 0.9 * fade, { glow = 1, bright = 2.4 * flick, z = z })
 	p.e:band("spark_streak", pts, function(k: number)
 		return wide * 0.9 * slim(k)
-	end, color:Lerp(WHITE, 0.72), fade, { glow = 1, bright = 3 * flick })
+	end, color:Lerp(WHITE, 0.72), fade, { glow = 1, bright = 3 * flick, z = z })
 	for f = 1, if Easel.detail &gt; 0.6 then o and o.forks or 3 else 1 do
 		local i = 2 + math.floor(Num.hash(f, beat + p.seed) * (n - 2))
 		local from = pts[i]
@@ -2849,7 +2878,7 @@ function Pen.bolt(p: Pen, at: number, life: number, a: Vector3, b: Vector3, wide
 			return wide * 1.7 * (1 - 0.95 * k)
 		end, color, function(k: number)
 			return 0.25 + 0.75 * math.max(k * 0.8, fade)
-		end, { glow = 1, bright = 2 })
+		end, { glow = 1, bright = 2, z = z })
 	end
 end
 -- Soft shadow of something in the air: tells everybody where it will come down.
@@ -2946,10 +2975,17 @@ return {
 	ring_thin = "rbxassetid://103591573946565",
 	ring_wave = "rbxassetid://122348708047442",
 	sim_burst_8x8 = "rbxassetid://124633915759359",
+	sim_crack = "", -- upload vfx-kit/textures/sim_crack.png
 	sim_flame_8x8 = "rbxassetid://106226340527449",
 	sim_galaxy = "rbxassetid://117253344522373",
+	sim_gaps = "", -- upload vfx-kit/textures/sim_gaps.png
 	sim_ring_8x8 = "rbxassetid://130563195450403",
+	sim_slash1 = "", -- upload vfx-kit/textures/sim_slash1.png
+	sim_slash2 = "", -- upload vfx-kit/textures/sim_slash2.png
+	sim_slash3 = "", -- upload vfx-kit/textures/sim_slash3.png
+	sim_slash4 = "", -- upload vfx-kit/textures/sim_slash4.png
 	sim_smoke_8x8 = "rbxassetid://135386775979776",
+	sim_wisp_8x8 = "", -- upload vfx-kit/textures/sim_wisp_8x8.png
 	spark_streak = "rbxassetid://119797909105449",
 	star_field = "rbxassetid://104392579741925",
 	star_impact = "rbxassetid://87562882143960",
@@ -2976,7 +3012,7 @@ local STAND_IN = {
 	flip_smoke_4x4 = "glow_soft", flip_billow_4x4 = "glow_soft", flip_blast_4x4 = "glow_soft", flip_fireball_4x4 = "glow_soft", flip_flame_4x4 = "glow_soft",
 	sim_flame_8x8 = "glow_soft", sim_burst_8x8 = "glow_soft", sim_smoke_8x8 = "glow_soft", sim_wisp_8x8 = "energy_noise", sim_ring_8x8 = "ring_thin", sim_galaxy = "vortex", sim_blade = "glow_soft", sim_slash1 = "slash_crescent", sim_slash2 = "slash_crescent", sim_slash3 = "slash_crescent", sim_slash4 = "slash_crescent",
 	band_bolt = "spark_streak", band_blade = "glow_soft", band_soft = "glow_soft", band_core = "spark_streak", band_fire = "energy_noise", band_water = "energy_noise", foam_lace = "ring_thin", puddle = "glow_soft", whirl = "ring_thin",
-	disc_solid = "glow_soft", ring_wave = "ring_thin", dust_ring = "ring_thin", star_impact = "glint_star4", rays_burst = "ring_runes", nebula = "glow_soft", vortex = "ring_thin", frost_floor = "glow_soft", crack_floor = "",
+	disc_solid = "glow_soft", ring_wave = "ring_thin", dust_ring = "ring_thin", star_impact = "glint_star4", rays_burst = "ring_runes", nebula = "glow_soft", vortex = "ring_thin", frost_floor = "glow_soft", crack_floor = "", sim_crack = "", sim_gaps = "",
 }
 -- Fetches all pictures at the start and then keeps drawing each one, tiny and nearly clear, in front of the camera. Fetching alone is not enough (measured in Studio):
 -- the graphics card gets a picture only when it is drawn, and until then a beam is a plain plate. Drawing them for the first eight seconds only was not safe either: once,
@@ -3863,10 +3899,7 @@ Stage.finish = finish
 
 -- Big things between the camera and the own player turn clear (see Easel.veil).
 local function look()
-	local me = Players.LocalPlayer and Players.LocalPlayer.Character
-	local head, cam = me and me:FindFirstChild("Head") :: BasePart?, Workspace.CurrentCamera
-	Easel.frame += 1
-	Easel.eye = if Stage.veil and head and cam and (cam.CFrame.Position - head.Position).Magnitude &lt; 60 then { cam.CFrame.Position, head.Position } else nil
+	Easel.look(Stage.veil)
 end
 local function draw()
 	local now = Workspace:GetServerTimeNow()

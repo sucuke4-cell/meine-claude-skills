@@ -5,6 +5,8 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-28 – Aura Star Tide: Aussehen gut, als echter Roblox-Code gebaut** · „kannst du es dan in roblox code bauen und dir richtig mühe geben bei dieser aura“ · Nutzer · Kit `roblox/aura-kit/`, drei Stufen, für Spieler, Monster und Statuen. Kein Ja für: Bilder hochladen, Einbau in ein Spiel, großer Star-Tide-Film · (offen: ja)
+
 **2026-12-28 – Figuren: eigene klassische Roblox-Blockfiguren, nicht aus einem fremden Skill** · „bleib einfach bei roblox charaktere“, „das du selber ein charakter machst und nicht ein von dem skill … halt wie immer“ · Nutzer · Eckiger Körper, runder Blockkopf, flaches Gesicht, keine Nase, keine Finger, dazu echte Haare, Stofffalten, Naht, Schal. Gebaut als `Doll`-Looks `storm`, `rainy`, `night` (`move-kit/tools/shapes_hero.py`). Die knetartige Doll-Figur nicht mehr für neue Filme nehmen · (offen: Bilder gezeigt, OK steht aus)
 
 **2026-12-28 – Echte VFX statt Cartoon-Umrisse** · „ich will nicht die vfx effekte mit diese cartoon animationen sondern mit richtige vfx“ · Nutzer · Feuer, Rauch, Druckwelle und Schwertspur kommen aus einer Luft-Simulation (`vfx-kit/tools/sim_textures.py`), dazu `MoveKit/Aura.luau`. Keine Neon-Formen mit dunklem Rand (`Tide.luau`) mehr als Haupt-Effekt · (offen: Bilder gezeigt, OK steht aus)

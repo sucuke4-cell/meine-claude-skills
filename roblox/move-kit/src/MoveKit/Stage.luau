@@ -96,10 +96,7 @@ Stage.finish = finish
 
 -- Big things between the camera and the own player turn clear (see Easel.veil).
 local function look()
-	local me = Players.LocalPlayer and Players.LocalPlayer.Character
-	local head, cam = me and me:FindFirstChild("Head") :: BasePart?, Workspace.CurrentCamera
-	Easel.frame += 1
-	Easel.eye = if Stage.veil and head and cam and (cam.CFrame.Position - head.Position).Magnitude < 60 then { cam.CFrame.Position, head.Position } else nil
+	Easel.look(Stage.veil)
 end
 local function draw()
 	local now = Workspace:GetServerTimeNow()

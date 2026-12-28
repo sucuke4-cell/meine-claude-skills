@@ -4,7 +4,7 @@
 | Kind | Level | Next step |
 |---|---|---|
 | Copy a file 1:1 | 4 | test one in Studio |
-| Aura on the body | 4 | darker body for light characters |
+| Aura on the body | 4 | AuraKit (three levels, moves with the body) in Studio and on a phone; a second colour family |
 | Ground rings | 4 | cracks and floating stones as meshes |
 | Portal | 4 | another world visible inside (picture of a place) |
 | Big blow (`blow`) | 4 | see it in Studio; water, wood and metal versions; lamp and camera kick as Luau |
@@ -31,6 +31,7 @@
 8. `storm`: 133 layers is a lot for phones, use `--mobile`.
 
 ## Rounds
+- **2026-12-28, aura as a real game kit (`roblox/aura-kit/`, user: "in roblox code bauen und dir richtig mühe geben"):** what brought most, in this order. (1) FIRE ON EVERY LIMB plus a big one behind him; one big column alone looks like a torch he stands in front of. (2) The highest level went white when its fire got bigger: more size needs LESS LightEmission (0.8 -> 0.55) and more dark smoke, not more brightness. (3) Smoke: many small, half clear, stretched puffs; few big ones read as black discs, because the first pictures of a simulated puff are round. (4) `VelocityInheritance` makes the movement: 0.92 to 0.96 on the ground; in a jump about 0.35 while rising (comet tail) and 0.85 while falling, otherwise a pillar of fire stands in the air above him. (5) Broken floor: gaps from distances between random points (Voronoi), first a dark layer that stays, then a light layer that cools from white over blue to nothing in half the time. A crack picture with a filled middle looks like a blue splat. (6) A bolt that runs over a body needs ZOffset about 1, otherwise half of it is inside the arm. (7) Look at it by day, on a normal avatar with a bald head, on R6 and on a giant: errors hide behind the nice hero. (8) Put every picture name into the upload list by a check, three were missing.
 - **2026-12-28, real energy instead of cartoon shapes (user: "nicht die vfx effekte mit diese cartoon animationen sondern mit richtige vfx"):** neon meshes with a dark rim read as cartoon, however good the shape is. What reads as real:
   1. **Simulate the picture.** `roblox/vfx-kit/tools/sim_textures.py` (own small fluid simulation, about 20 s per sheet): flame loop, burst, smoke, wisp, ring as 8 x 8 flipbooks, `sim_slash1-4` (one blow that tears into threads), `sim_blade`, `sim_galaxy`.
   2. **Never add light without dark.** First version was a white sheet: ten limb flames + big fire + two lamps + glow all added up. Cure: limb flames 50 % clear, fire behind the body 42 %, dark smoke (LightEmission 0) behind it, lamp 6 studs away instead of 3 (a near lamp burns a white hole into the fist).

@@ -1,4 +1,11 @@
-# AKTUELL (2026-12-28, Laptop-Sitzung, mittags): MoveKit ist privat hochgeladen, in keinem Spiel
+# AKTUELL (2026-12-28, Cloud-Sitzung): AuraKit, tragbare Aura in drei Stufen (Version 1.34.0)
+- Ort: `roblox/aura-kit/` (README lesen). Fertige Dateien: `out/AuraKit_TestWorld.rbxlx` (öffnen, Play, Taste G) und `out/AuraKit.rbxmx`.
+- Geprüft in der Nachahmung mit `tools/check.sh`: Typen, Übersetzen, 50 Regeln, drei Abläufe. **Nicht in Studio, nicht am Handy, nicht mit zwei echten Spielern.**
+- **Laptop-Sitzung, nächster Schritt:** Testwelt öffnen und Play. Feuer, Rauch, Formen und Ton sind schon hochgeladen, drei neue Bilder fehlen (nur vorläufig mit `GetTemporaryId` ansehen). Worauf achten: `roblox/aura-kit/UPLOAD.md`, Punkt 3.
+- **Kein Ja:** Hochladen der drei Bilder (`sim_wisp_8x8`, `sim_crack`, `sim_gaps`), Einbau in Rain Catcher, großer Star-Tide-Film mit neuer Figur.
+- Im MoveKit geändert: `Aura.luau`, `Easel.luau`, `Pen.luau` (Blitz mit `z`), `Stage.luau`, `Pictures.luau`; `build_place.py` nimmt jetzt auch die Bilder vom AuraKit in die Liste.
+
+# AKTUELL, zweite Sitzung (2026-12-28, Laptop, mittags): MoveKit ist privat hochgeladen, in keinem Spiel
 - **92 Dateien** (28 Effekt-Bilder, 62 Oberflächen, 201 Formen in einer Datei, Ton), privat und kostenlos. Alle Nummern sind eingetragen, `out/` ist neu gebaut, `tools/check.sh` ohne Fehler, alle 39 Attacken in Studio mit den echten Dateien gespielt.
 - **Formen ändern:** `tools/shapes.py` ruft am Ende `tools/shapes_glb.py` auf (nur numpy, schreibt alle 201 Formen, schon gegengedreht, weil Roblox beim Hochladen um 180 Grad dreht). **Eine geänderte Form zeigt in Studio weiter die alte Fassung, bis sie neu hochgeladen ist.** Zum Ansehen ihre Zeile in `Shapes.IDS` vorübergehend löschen.
 - `Shapes.luau`: kommt eine Nummer nicht, wird die Form aus den Daten gebaut. `Kit.warm` lädt alle Formen gleichzeitig.

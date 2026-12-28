@@ -104,7 +104,17 @@ def slash(out, n=512, seed=14):                              # what a blade leav
 def blade(out, n=512, seed=6):                               # burning edge of a weapon, lying: left = handle, right = point. White core, blue threads that tear off
     a = Air(n, seed); y, x = np.mgrid[0:n, 0:n] / (n - 1); f = np.stack([map_coordinates(a.noise(q), [a.y, (a.x * .16) % n], order=1, mode='wrap') for q in (24, 9, 4)]); d = (y - .5 - .010 * f[0] * x) * 2; end = np.clip(x / .05, 0, 1) * np.clip((1 - x) / .32, 0, 1) ** .62
     core = np.exp(-(d / (.062 * end + 1e-3)) ** 2) * 1.2; fire = np.exp(-abs(d) / (.15 * end + 1e-3)) * np.clip(.62 + .42 * f[1] + .3 * f[2], 0, 1.5) * .8; Image.fromarray(np.clip(light(np.clip((core + fire) * end, 0, 1)) * np.concatenate([np.ones((n, n, 3)), frame_edge(n, .03)], -1), 0, 255).astype(np.uint8)).resize((n, n // 2), Image.LANCZOS).save(out.replace('_8x8', ''))
-ALL = dict(slash=slash, blade=blade, galaxy=galaxy, flame=flame, burst=burst, smoke=puff, wisp=wisp, ring=ring)
+def crack(out, n=1024, seed=9):                             # broken floor with light in the gaps, seen from above: small pieces in the middle, long gaps outside, nothing is filled. Two pictures: the light, and the gaps alone (tint it dark)
+    from scipy.spatial import cKDTree
+    a = Air(n, seed); c = n / 2; R = a.r; X, Y = (a.x - c) / c, (a.y - c) / c; wx, wy = a.noise(60) * .02 + a.noise(20) * .006 + a.noise(7) * .0016, a.noise(70) * .02 + a.noise(22) * .006 + a.noise(8) * .0016
+    rad = R.uniform(0, 1, 230) ** 1.15 * 1.25; an = R.uniform(0, 2 * np.pi, 230); P = np.stack([rad * np.cos(an), rad * np.sin(an)], -1); q = np.stack([X + wx, Y + wy], -1).reshape(-1, 2); d, i = cKDTree(P).query(q, k=2)
+    A_, B = P[i[:, 0]], P[i[:, 1]]; way = B - A_; m = np.linalg.norm(way, axis=1); gap = ((d[:, 1] ** 2 - d[:, 0] ** 2) / (2 * m)).reshape(n, n); r = np.hypot(X, Y)  # distance to the edge between two pieces
+    out_ = q / (np.linalg.norm(q, axis=1, keepdims=True) + 1e-6); along = 1 - np.abs((way / m[:, None] * out_).sum(1)).reshape(n, n)  # 1 = the gap runs outwards, 0 = round the middle
+    lot = R.uniform(0, 1, (230, 230)); lot = ((lot + lot.T) / 2)[i[:, 0], i[:, 1]].reshape(n, n); end = np.clip((1.0 - r) / .55, 0, 1) ** .8; stay = np.clip((along * .75 + lot * .7 + end * .75 - 1.12) / .16, 0, 1) * np.clip((.97 - r) / .1, 0, 1)
+    wide = (.0018 + .0056 * end ** 1.6 * (.5 + lot)) * stay + 1e-5; line = np.exp(-(gap / wide) ** 2) * stay; halo = gaussian_filter(line, 7) * 1.5 + gaussian_filter(line, 26) * 1.6; heat = np.clip(line * (.55 + .5 * end) + halo * .42 * end ** .5, 0, 1)
+    Image.fromarray(np.clip(light(heat), 0, 255).astype(np.uint8)).save(out.replace('_8x8', '')); dark = np.exp(-(gap / (wide * 1.7)) ** 2) * stay
+    Image.fromarray((np.dstack([np.ones((n, n, 3)), np.clip(dark, 0, 1)]) * 255).astype(np.uint8)).save(out.replace('crack_8x8', 'gaps'))
+ALL = dict(crack=crack, slash=slash, blade=blade, galaxy=galaxy, flame=flame, burst=burst, smoke=puff, wisp=wisp, ring=ring)
 def one(a): ALL[a[0]](f'{a[1]}/sim_{a[0]}_8x8.png'); return a[0]
 if __name__ == '__main__':
     os.environ['OMP_NUM_THREADS'] = '1'; names = sys.argv[2:] or list(ALL)

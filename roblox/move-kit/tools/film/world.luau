@@ -20,6 +20,7 @@ end
 W.signal = signal
 local colorMeta = { __eq = function(a, b) return a.R == b.R and a.G == b.G and a.B == b.B end }
 local function color(r, g, b)
+	r, g, b = r or 0, g or 0, b or 0
 	return setmetatable({ __t = "Color3", R = r, G = g, B = b, Lerp = function(a, c, t) return color(a.R + (c.R - a.R) * t, a.G + (c.G - a.G) * t, a.B + (c.B - a.B) * t) end, ToHSV = function() return 0, 0, 1 end }, colorMeta)
 end
 M.Color3.new = color

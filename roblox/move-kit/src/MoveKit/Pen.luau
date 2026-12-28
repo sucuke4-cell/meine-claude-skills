@@ -269,14 +269,14 @@ function Pen.mist(p: Pen, name: string, rate: number, cf: CFrame, box: Vector3, 
 		return { Texture = "flip_smoke_4x4", Color = ColorSequence.new(color), Size = ns({ 0, size * 0.3 }, { 0.4, size * 0.5 }, { 1, size * 0.65 }), Transparency = ns({ 0, 1 }, { 0.2, s }, { 0.7, s + 0.15 }, { 1, 1 }), Lifetime = NumberRange.new(0.8, 1.5), Speed = NumberRange.new(0.5, speed or 3), SpreadAngle = Vector2.new(180, 30), Rotation = NumberRange.new(0, 360), RotSpeed = NumberRange.new(-20, 20), Squash = ns({ 0, -0.35 }, { 1, -0.35 }) }
 	end)
 end
--- Lightning from a to b: a coloured band round a slightly paler core, jumps to a new way 24 times a second, with side bolts.
+-- Lightning from a to b: a coloured band round a slightly paler core, jumps to a new way 24 times a second, with side bolts. o.z = that much nearer to the camera (a bolt that runs over a body)
 function Pen.bolt(p: Pen, at: number, life: number, a: Vector3, b: Vector3, wide: number, color: Color3, o: any?)
 	local t = p.t - at
 	if t < 0 or t > life then
 		return
 	end
 	local beat = math.floor(t * 24)
-	local fade = Num.into(t / life, 3)
+	local fade, z = Num.into(t / life, 3), o and o.z or 0
 	local flick = 0.7 + 0.3 * Num.hash(beat, p.seed + 2)
 	local long = (b - a).Magnitude
 	local n = math.clamp(math.floor(long / (o and o.step or 5)), 4, 14)
@@ -290,7 +290,7 @@ function Pen.bolt(p: Pen, at: number, life: number, a: Vector3, b: Vector3, wide
 		pts[i + 1] = a + x * long * k + (s1 * (Num.hash(i + beat * 13, p.seed) - 0.5) + s2 * (Num.hash(i + beat * 17, p.seed + 1) - 0.5)) * 2 * loose
 	end
 	if Easel.detail > 0.6 then
-		p.e:band("glow_soft", { pts[1], pts[2 + n // 3], pts[1 + n - n // 3], pts[n + 1] }, wide * 5, color, 0.62 + 0.38 * fade, { glow = 1, bright = 1.2 })
+		p.e:band("glow_soft", { pts[1], pts[2 + n // 3], pts[1 + n - n // 3], pts[n + 1] }, wide * 5, color, 0.62 + 0.38 * fade, { glow = 1, bright = 1.2, z = z })
 	end
 	-- both ends run out to a point, a band cut off square looks like a stick
 	local tip = o and o.ends or 0.16
@@ -299,10 +299,10 @@ function Pen.bolt(p: Pen, at: number, life: number, a: Vector3, b: Vector3, wide
 	end
 	p.e:band("band_bolt", pts, function(k: number)
 		return wide * 3.2 * slim(k)
-	end, color, 0.1 + 0.9 * fade, { glow = 1, bright = 2.4 * flick })
+	end, color, 0.1 + 0.9 * fade, { glow = 1, bright = 2.4 * flick, z = z })
 	p.e:band("spark_streak", pts, function(k: number)
 		return wide * 0.9 * slim(k)
-	end, color:Lerp(WHITE, 0.72), fade, { glow = 1, bright = 3 * flick })
+	end, color:Lerp(WHITE, 0.72), fade, { glow = 1, bright = 3 * flick, z = z })
 	for f = 1, if Easel.detail > 0.6 then o and o.forks or 3 else 1 do
 		local i = 2 + math.floor(Num.hash(f, beat + p.seed) * (n - 2))
 		local from = pts[i]
@@ -313,7 +313,7 @@ function Pen.bolt(p: Pen, at: number, life: number, a: Vector3, b: Vector3, wide
 			return wide * 1.7 * (1 - 0.95 * k)
 		end, color, function(k: number)
 			return 0.25 + 0.75 * math.max(k * 0.8, fade)
-		end, { glow = 1, bright = 2 })
+		end, { glow = 1, bright = 2, z = z })
 	end
 end
 -- Soft shadow of something in the air: tells everybody where it will come down.
