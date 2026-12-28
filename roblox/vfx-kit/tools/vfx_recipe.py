@@ -182,4 +182,4 @@ for b in R['blocks']:
     globals()[k](b, c, dk, b.get('size', SIZE[k]), b.get('power', 1), b.get('amount', 1), b.get('speed', 1))
 json.dump(dict(roots=[ROOT], inst=I), open(sys.argv[2], 'w')); E = [v['props'] for v in I.values() if v['cls'] == 'ParticleEmitter']; miss = sorted({n for n, i in IDS.items() if i.startswith('vfxkit') and any(p['Texture'] == i for p in E)}); print(R.get('name'), len(E), 'layers;', 'not uploaded yet: ' + ', '.join(miss) if miss else 'all pictures uploaded')
 if '--tex' in sys.argv:
-    t = sys.argv[sys.argv.index('--tex') + 1]; os.makedirs(t, exist_ok=True); [shutil.copy(f'{KIT}/textures/{n}.png', f'{t}/' + i.split('/')[-1]) for n, i in IDS.items()]
+    t = sys.argv[sys.argv.index('--tex') + 1]; os.makedirs(t, exist_ok=True); [shutil.copy(f'{KIT}/textures/{n}.png', f'{t}/' + i.split('/')[-1]) for n, i in IDS.items() if os.path.exists(f'{KIT}/textures/{n}.png')]
