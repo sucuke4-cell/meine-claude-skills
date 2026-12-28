@@ -5,7 +5,9 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
-**2026-12-28 – Baron Blackrain: Ja zum Bau seiner Dach-Arena** · Frage war „nur als Dateien, erst Bilder zeigen, nichts hochladen“, Antwort „Ja, Arena bauen“ · Nutzer · Gilt nur für das Bauen. Hochladen und Einbauen brauchen je ein eigenes Ja · (offen: ja, OK zu den Bildern)
+**2026-12-28 – Dach-Arena „Lantern Rooftops“: Bilder OK, Ja zum privaten Hochladen** · Antwort „Ja, privat hochladen“ · Nutzer · Gilt nur für die acht Dateien in `baron_arena/EINBAU.md`. Einbauen und Veröffentlichen brauchen je ein eigenes Ja. Macht die Laptop-Sitzung · (offen: ja)
+
+**2026-12-28 – Baron Blackrain: Ja zum Bau seiner Dach-Arena** · Frage war „nur als Dateien, erst Bilder zeigen, nichts hochladen“, Antwort „Ja, Arena bauen“ · Nutzer · Gilt nur für das Bauen. Hochladen und Einbauen brauchen je ein eigenes Ja · (offen: nein, OK am 2026-12-28)
 
 **2026-12-28 – Baron Blackrain: Ja zum privaten Hochladen** · Film der zweiten Runde gesehen, Antwort „Ja, privat hochladen“ · Nutzer · Gilt nur für die elf Dateien in `baron/EINBAU.md`. Einbauen und Veröffentlichen brauchen je ein eigenes Ja. Macht die Laptop-Sitzung · (offen: ja)
 
