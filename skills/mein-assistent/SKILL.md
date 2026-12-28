@@ -95,6 +95,7 @@ Warum: Die erste Galaxie-Aura wurde nur mit den neuen Baukästen gemacht. Die Fi
 | R6-Bewegung für ein Video in Blender, Posen-Regeln, Kampf mit zwei Figuren | `r6-full-kit` (PRIVAT im Vault unter Tools/; nicht für Rain Catcher; Anime-Sets nie veröffentlichen) |
 | Drache, NPC, Burg, Requisiten-Set, ganze Karte in Blender; fertiges Modell oder Animation mit Skript prüfen; Karte ruckelt | `roblox-hq-skills` (PRIVAT im Vault unter Tools/) |
 | Zweite Meinung zu einer Bewegung aus einem Video, rutschende Füße oder Arme im Körper | `roblox-cinematic-video-animator` (PRIVAT im Vault unter Tools/); zuerst `advanced-motion-reconstruction` |
+| Kurze Szene aus einem Video in Blender nachbauen, gleiche Kamera und Pose wie im Video, Nachbau neben dem Original zeigen und messen | `recreate-shot-blender` (PRIVAT im Vault unter Tools/; ohne Lizenz, nie öffentlich). Lange Bewegungen: zuerst `advanced-motion-reconstruction` |
 | Roblox-Menü soll cool auf- und zugehen, Kaufen als großer Moment | `himo-cool-ui` (PRIVAT im Vault unter Tools/; nur Ideen und Regeln, bauen mit `fwjelaa-ui-builder`) |
 | Ganze Szene, Haus, Tempel, Auto, Drache oder Effekt-Film nach EINEM Bild 1:1 in Blender (mit fertigen Beispiel-Skripten) | `jelly-recreations` (PRIVAT im Vault unter Tools/) zusammen mit `bild-zu-3d` (Abschnitt 3c, Kamera zuerst) |
 | Figur modellieren: Körper, Gesicht, Haare, Kleidung, Rüstung, Skelett (R6, R15, Tiere) | `character-pack` (PRIVAT im Vault, liegt in `Tools/jelly-recreations/Techniques/Character Modeling/`) |

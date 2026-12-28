@@ -1,4 +1,10 @@
-# AKTUELL (2026-12-28, Cloud-Sitzung, spät): Aura Version 4, jede Verwandlung ist jetzt eine Cutscene
+# AKTUELL (2026-12-28, Cloud-Sitzung, nachts): neuer privater Skill `recreate-shot-blender`
+- Ort: Vault `Tools/recreate-shot-blender/` (SKILL.md lesen). Baut eine Szene aus einem Video in Blender nach. Paket des Nutzers, gemischt mit unseren Werkzeugen. **Keine Lizenz, nie ins öffentliche Repo.**
+- Geprüft: Selbsttest, eigener Test-Schlag (36 Bilder aus 6 Schlüsselbildern, deren Punkte berechnet und absichtlich ungenau waren; ein Bild echt von Hand abgelesen: im Schnitt 3,8 Grad daneben, schlechtestes Teil 14,7). Nicht: echtes fremdes Video, Studio, Blender auf dem Laptop.
+- **Laptop-Sitzung, wenn es passt:** `scripts/selftest.py` und ein Bild mit `shot.py render` probieren (findet Blender selbst), eine `.rbxmx` aus `to_roblox.py` in einer Testwelt ansehen.
+- Aura (unten): Die Laptop-Sitzung hat die fünf Bilder am 28.12.2026 schon hochgeladen und in Studio angesehen. Offen ist nur noch die Ton-Datei, sie wartet auf die Ordner-Freigabe.
+
+# (2026-12-28, davor, Cloud-Sitzung, spät): Aura Version 4, jede Verwandlung ist jetzt eine Cutscene
 - Wunsch: „eine cutszene und richtig krass“, Bewegungen „viel ernster … wie so ein supervillain“, Feuer, Blitze, Ausbruch, Aufflammen größer, alle Stufen.
 - Neu: `Scene.luau` (Kamera, schwarze Balken, Licht, SKIP-Knopf), neue Bewegungen (`tools/poses.py`, `VILLAIN`), Blitze vom Himmel, Feuersäule, Aufflammen beim Sammeln, neue Töne dazu. Die Szene sieht nur der Spieler selbst. Taste, Sprung, Knopf, Treffer oder Tod beenden sie sofort.
 - **Achtung Laptop-Sitzung:** im Kampf steht man sonst mehrere Sekunden still. Dafür gibt es `Judge.skip` und `settings.scene` (README). `AuraKit.ogg` ist neu (71 s): nur diese Fassung hochladen, die alte passt nicht mehr.
