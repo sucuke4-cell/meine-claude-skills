@@ -1,6 +1,7 @@
 # AKTUELL (2026-12-28, Cloud-Sitzung, nachts): neuer privater Skill `recreate-shot-blender`
 - Ort: Vault `Tools/recreate-shot-blender/` (SKILL.md lesen). Baut eine Szene aus einem Video in Blender nach. Paket des Nutzers, gemischt mit unseren Werkzeugen. **Keine Lizenz, nie ins öffentliche Repo.**
-- Geprüft: Selbsttest, eigener Test-Schlag (36 Bilder aus 6 Schlüsselbildern, deren Punkte berechnet und absichtlich ungenau waren; ein Bild echt von Hand abgelesen: im Schnitt 3,8 Grad daneben, schlechtestes Teil 14,7). Nicht: echtes fremdes Video, Studio, Blender auf dem Laptop.
+- Geprüft: Selbsttest, eigener Test-Schlag (36 Bilder aus 6 Schlüsselbildern, deren Punkte berechnet und absichtlich ungenau waren; ein Bild echt von Hand abgelesen: im Schnitt 3,8 Grad daneben, schlechtestes Teil 14,7). Nicht: Studio, Blender auf dem Laptop.
+- **Neu, erstes echtes Video** (vom Nutzer, bunte Test-Puppe, 432 verschiedene Bilder): komplett nachgebaut, Film ging in den Chat. Werkzeug dafür: `scripts/dummy/`, Ablauf in SKILL.md, Abschnitt "Marked dummy". Gut sichtbare Teile 3,4 Grad daneben (an bekannter Bewegung gemessen), verdeckte Teile sind geraten. Das Video ist nur zum Üben: nicht auf GitHub, nicht ins Spiel. Offen: Video mit normaler Figur ohne Farben.
 - **Laptop-Sitzung, wenn es passt:** `scripts/selftest.py` und ein Bild mit `shot.py render` probieren (findet Blender selbst), eine `.rbxmx` aus `to_roblox.py` in einer Testwelt ansehen.
 - Aura (unten): Die Laptop-Sitzung hat die fünf Bilder am 28.12.2026 schon hochgeladen und in Studio angesehen. Offen ist nur noch die Ton-Datei, sie wartet auf die Ordner-Freigabe.
 
