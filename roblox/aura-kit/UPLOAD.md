@@ -1,4 +1,6 @@
-# Upload list: yes given on 2026-12-28, not uploaded yet
+# Upload list: five pictures uploaded on 2026-12-28 (private, free), the sound file is still missing
+
+**State:** the five numbers are in `../move-kit/src/MoveKit/PictureIds.luau`, seen in Studio the same day. `AuraKit.ogg`: the yes is there, but Studio needs the folder `Documents/rc-upload` released first (the user decides). Open after the first look: while he hovers in level 3 the fire at his feet ends in a hard bright line on the floor; real phone; two players.
 
 **The user's yes, in the cloud session:** question "Soll ich die fünf Bilder und die Ton-Datei der Aura privat und kostenlos zu Roblox hochladen lassen?", answer "Ja, privat hochladen". It covers exactly the five pictures and the one sound file below, private and free. Not covered: publishing, building the aura into Rain Catcher or any other game, Robux (stop and ask), other files.
 
