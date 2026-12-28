@@ -738,7 +738,7 @@ local list: { [string]: { any } } = {
 	charge1 = { 0.100, 0.640, 0.398 },
 	charge2 = { 0.990, 1.040, 0.562 },
 	charge3 = { 2.280, 1.440, 0.709 },
-	burst1 = { 3.970, 1.700, 0.951 },
+	burst1 = { 3.970, 1.700, 0.949 },
 	burst2 = { 5.920, 2.500, 1.334 },
 	burst3 = { 8.670, 3.900, 1.683 },
 	core1 = { 12.820, 5.333, 0.159, true },
@@ -756,7 +756,7 @@ local list: { [string]: { any } } = {
 	zap4 = { 51.092, 0.700, 0.268 },
 	go = { 52.042, 1.300, 0.447 },
 	jump = { 53.592, 1.100, 0.503 },
-	land1 = { 54.942, 1.000, 0.501 },
+	land1 = { 54.942, 1.000, 0.447 },
 	land2 = { 56.192, 2.000, 1.128 },
 	off = { 58.442, 1.800, 0.355 },
 }
@@ -1207,6 +1207,8 @@ function Wear.draw(w: any, now: number, dt: number): boolean -- false = nothing 
 		w.air, w.fall = 0, 0
 	end
 
+	-- how much he moves, felt at once (w.go follows slowly, for the body): 1 = stands
+	local calm = 1 - math.clamp(math.max(w.go, V3(v.X, 0, v.Z).Magnitude / (9 * u), if w.air &gt; 0.05 then 1 else 0), 0, 1)
 	-- he flares up
 	local flare = 0
 	if k &gt; 0.7 and not rising and to &gt; 0 and (w.late or t &gt; rise + 0.9) then
@@ -1218,7 +1220,8 @@ function Wear.draw(w: any, now: number, dt: number): boolean -- false = nothing 
 		if beat ~= w.beat and (w.beat &gt;= 0 or since &lt; 0.1 or since &gt; 0.8) then
 			if since &gt;= 0 and since &lt; 0.1 and tier &gt;= 2 then
 				w.flares = (w.flares or 0) + 1
-				for i = 1, 2 + level do
+				-- what he sheds while he runs or jumps flies towards the camera behind him and hides him: then only bolts and sparks
+				for i = 1, math.floor((2 + level) * calm + 0.3) do
 					local s = if i % 2 == 0 then 1 else -1
 					local lean = 0.35 + 0.75 * math.random()
 					local out = view:Cross(Vector3.yAxis) * s
@@ -1246,7 +1249,7 @@ function Wear.draw(w: any, now: number, dt: number): boolean -- false = nothing 
 		end
 	end
 	-- the fire: small ones on every limb, the big ones round the body
-	local own = if w:own() then 1 - 0.3 * w.go else 1 -- his own view stays free while he runs
+	local own = if w:own() then 0.55 + 0.45 * calm else 1 -- his own view stays free while he runs
 	-- rising it hangs below him, falling it goes along: otherwise a pillar of fire stands in the air above him
 	local tail = if w.air &gt; 0.05 then 0.62 + 0.26 * math.clamp(-v.Y / 40, -1, 1) else 1
 	for name, s in w.limbs do
@@ -1256,7 +1259,7 @@ function Wear.draw(w: any, now: number, dt: number): boolean -- false = nothing 
 			w.built = nil -- a new arm or leg (the avatar has just been changed): it gets its fire in the next picture
 			continue
 		end
-		local rate = if tier &gt;= 2 and not (first and (name == "Head" or string.find(name, "Torso"))) then 6 * k * Easel.detail * (if tier == 3 then 1 else 0.6) * (1 + 0.8 * flare) else 0
+		local rate = if tier &gt;= 2 and not (first and (name == "Head" or string.find(name, "Torso"))) then 6 * k * Easel.detail * (if tier == 3 then 1 else 0.6) * (1 + 0.8 * flare * calm) else 0
 		flow(s, rate, tail)
 		if rate &gt; 0 then
 			place(s, b.CFrame * V3(b.Size.X * 0.9 * random(), b.Size.Y * 0.85 * random(), b.Size.Z * 0.5 * random()) + V3(0, s.lift * u, 0))
@@ -1265,7 +1268,7 @@ function Wear.draw(w: any, now: number, dt: number): boolean -- false = nothing 
 	local side = Vector3.yAxis:Cross(view)
 	for name, s in w.rows do
 		local row = Look.rows[name]
-		local rate = row.rate[level] * k * Easel.detail * own * (1 + (if row.wild then row.wild * flare else 0))
+		local rate = row.rate[level] * k * Easel.detail * own * (1 + (if row.wild then row.wild * flare * (if name == "embers" then 1 else calm) else 0))
 		if name == "smoke" then
 			rate *= 1 - 0.6 * w.go -- he would run into his own smoke
 		end
@@ -4498,7 +4501,7 @@ local UserInputService = game:GetService("UserInputService")
 local Players = game:GetService("Players")
 local Aura = require(ReplicatedStorage:WaitForChild("AuraKit") :: ModuleScript) :: any
 local wish = ReplicatedStorage:WaitForChild("AuraKit_Wish") :: RemoteEvent
-Aura.start({ shapes = ReplicatedStorage:WaitForChild("MoveKit_Shapes") }) -- sounds = "rbxassetid://..." once MoveKit.ogg is uploaded
+Aura.start({ shapes = ReplicatedStorage:WaitForChild("MoveKit_Shapes") }) -- sounds = "rbxassetid://..." once AuraKit.ogg is uploaded (silent until then)
 
 local KEY, HOLD = Enum.KeyCode.G, 0.45
 local me = Players.LocalPlayer

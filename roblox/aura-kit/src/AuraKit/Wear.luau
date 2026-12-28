@@ -443,6 +443,8 @@ function Wear.draw(w: any, now: number, dt: number): boolean -- false = nothing 
 		w.air, w.fall = 0, 0
 	end
 
+	-- how much he moves, felt at once (w.go follows slowly, for the body): 1 = stands
+	local calm = 1 - math.clamp(math.max(w.go, V3(v.X, 0, v.Z).Magnitude / (9 * u), if w.air > 0.05 then 1 else 0), 0, 1)
 	-- he flares up
 	local flare = 0
 	if k > 0.7 and not rising and to > 0 and (w.late or t > rise + 0.9) then
@@ -454,7 +456,8 @@ function Wear.draw(w: any, now: number, dt: number): boolean -- false = nothing 
 		if beat ~= w.beat and (w.beat >= 0 or since < 0.1 or since > 0.8) then
 			if since >= 0 and since < 0.1 and tier >= 2 then
 				w.flares = (w.flares or 0) + 1
-				for i = 1, 2 + level do
+				-- what he sheds while he runs or jumps flies towards the camera behind him and hides him: then only bolts and sparks
+				for i = 1, math.floor((2 + level) * calm + 0.3) do
 					local s = if i % 2 == 0 then 1 else -1
 					local lean = 0.35 + 0.75 * math.random()
 					local out = view:Cross(Vector3.yAxis) * s
@@ -482,7 +485,7 @@ function Wear.draw(w: any, now: number, dt: number): boolean -- false = nothing 
 		end
 	end
 	-- the fire: small ones on every limb, the big ones round the body
-	local own = if w:own() then 1 - 0.3 * w.go else 1 -- his own view stays free while he runs
+	local own = if w:own() then 0.55 + 0.45 * calm else 1 -- his own view stays free while he runs
 	-- rising it hangs below him, falling it goes along: otherwise a pillar of fire stands in the air above him
 	local tail = if w.air > 0.05 then 0.62 + 0.26 * math.clamp(-v.Y / 40, -1, 1) else 1
 	for name, s in w.limbs do
@@ -492,7 +495,7 @@ function Wear.draw(w: any, now: number, dt: number): boolean -- false = nothing 
 			w.built = nil -- a new arm or leg (the avatar has just been changed): it gets its fire in the next picture
 			continue
 		end
-		local rate = if tier >= 2 and not (first and (name == "Head" or string.find(name, "Torso"))) then 6 * k * Easel.detail * (if tier == 3 then 1 else 0.6) * (1 + 0.8 * flare) else 0
+		local rate = if tier >= 2 and not (first and (name == "Head" or string.find(name, "Torso"))) then 6 * k * Easel.detail * (if tier == 3 then 1 else 0.6) * (1 + 0.8 * flare * calm) else 0
 		flow(s, rate, tail)
 		if rate > 0 then
 			place(s, b.CFrame * V3(b.Size.X * 0.9 * random(), b.Size.Y * 0.85 * random(), b.Size.Z * 0.5 * random()) + V3(0, s.lift * u, 0))
@@ -501,7 +504,7 @@ function Wear.draw(w: any, now: number, dt: number): boolean -- false = nothing 
 	local side = Vector3.yAxis:Cross(view)
 	for name, s in w.rows do
 		local row = Look.rows[name]
-		local rate = row.rate[level] * k * Easel.detail * own * (1 + (if row.wild then row.wild * flare else 0))
+		local rate = row.rate[level] * k * Easel.detail * own * (1 + (if row.wild then row.wild * flare * (if name == "embers" then 1 else calm) else 0))
 		if name == "smoke" then
 			rate *= 1 - 0.6 * w.go -- he would run into his own smoke
 		end

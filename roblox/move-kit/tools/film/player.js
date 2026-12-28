@@ -81,7 +81,7 @@ normal = normalize(normal + (viewMatrix * vec4(rip.x, 0., rip.y, 0.)).xyz * .35)
 #endif`)
 .replace('#include <opaque_fragment>', `
 #ifdef WET
-if (mOn > .5) { vec4 q = mMat * vec4(vWp, 1.); vec3 nw = (vec4(normal, 0.) * viewMatrix).xyz; vec2 uv = q.xy / q.w + nw.xz * (.035 + .05 * roughnessFactor); float f = .04 + .96 * pow(1. - clamp(dot(normal, normalize(vViewPosition)), 0., 1.), 4.); vec3 r = textureLod(mTex, uv, roughnessFactor * 7.).rgb; outgoingLight += r * mix(.12 + .5 * f, .3 + .7 * f, pud) * (1. - roughnessFactor * .75); }
+if (mOn > .5) { vec4 q = mMat * vec4(vWp, 1.); vec3 nw = (vec4(normal, 0.) * viewMatrix).xyz; vec2 uv = q.xy / q.w + nw.xz * (.035 + .05 * roughnessFactor); float f = .04 + .96 * pow(1. - clamp(dot(normal, normalize(vViewPosition)), 0., 1.), 4.); vec3 r = textureLod(mTex, uv, roughnessFactor * 7.).rgb; outgoingLight += r * mix(.12 + .5 * f, .3 + .7 * f, pud) * (1. - roughnessFactor * .75); outgoingLight *= min(1., 2.4 / max(1e-3, max(outgoingLight.r, max(outgoingLight.g, outgoingLight.b)))); /* one dot of a wet stone that shines far too bright becomes a white square in the glow */ }
 #endif
 #ifdef CLEAR
 { vec3 V = normalize(vViewPosition); float f = .05 + .95 * pow(1. - abs(dot(normal, V)), 3.2); vec2 uv = gl_FragCoord.xy / res + normal.xy * .05 * (1. - .5 * f); vec3 behind = textureLod(grab, uv, 1. + roughnessFactor * 4.).rgb; vec3 tint = mix(vec3(1.), diffuseColor.rgb * 1.6, .55); outgoingLight = mix(outgoingLight, behind * tint, clear * (1. - f)) + diffuseColor.rgb * f * .35; }
