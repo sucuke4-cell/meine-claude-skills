@@ -36,6 +36,8 @@ return {
 	sim_slash3 = "", -- upload vfx-kit/textures/sim_slash3.png
 	sim_slash4 = "", -- upload vfx-kit/textures/sim_slash4.png
 	sim_smoke_8x8 = "rbxassetid://135386775979776",
+	sim_stardust_8x8 = "", -- upload vfx-kit/textures/sim_stardust_8x8.png
+	sim_starfire_8x8 = "", -- upload vfx-kit/textures/sim_starfire_8x8.png
 	sim_wisp_8x8 = "", -- upload vfx-kit/textures/sim_wisp_8x8.png
 	spark_streak = "rbxassetid://119797909105449",
 	star_field = "rbxassetid://104392579741925",

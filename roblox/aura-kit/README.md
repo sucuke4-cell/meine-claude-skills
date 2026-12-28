@@ -2,13 +2,13 @@
 
 Blue and violet star fire in three levels, for players, monsters and statues, on bodies with 15 or 6 parts, big and small. Everything is ours: code, pictures (computed air, `../vfx-kit/tools/sim_textures.py`), sounds (BigSoundBank, CC0). One body movement is a cleaned recording: *the data used in this project was obtained from mocap.cs.cmu.edu, the database was created with funding from NSF EIA-0196217.*
 
-**Honest state (2026-12-28):** checked in an imitation of Roblox (`tools/check.sh`: types, compile, 55 rules, three plays). **Not yet in Roblox Studio, not on a phone, not with two real players.** Fire, smoke, burst, ring, galaxy, bolts and shapes are uploaded (private, with the MoveKit). Not uploaded: the aura's **own sound file** (until then it is **silent in Studio**) and three pictures: thin threads of light, light in the cracks, dark cracks (until then the threads look plainer and the cracks are missing). Uploads are private: only games of this account get them.
+**Honest state (2026-12-28):** checked in an imitation of Roblox (`tools/check.sh`: types, compile, 59 rules, three plays). **Not yet in Roblox Studio, not on a phone, not with two real players.** Fire, smoke, burst, ring, bolts and shapes are uploaded (private, with the MoveKit). Not uploaded: the aura's **own sound file** (until then it is **silent in Studio**) and five pictures: the galaxy fire and the star dust of level 3 (until then level 3 burns with the usual blue fire, that is built in on purpose), thin threads of light, light in the cracks, dark cracks (until then the threads look plainer and the cracks are missing). Uploads are private: only games of this account get them.
 
 | Level | What one sees |
 |---|---|
 | 1 | fire on arms, legs, shoulders and behind him, eyes glow, first bolts, flares up every 2 seconds |
 | 2 | big fire behind him, lightning strikes from him into the floor, dark smoke, ribbons of light on the hands, stones circle, prints of fire while running, proud stand |
-| 3 | twice as many strikes, he hangs in the air and glides, galaxy turns behind him, stars rise, the floor breaks open when it starts |
+| 3 | twice as many strikes, he hangs in the air and glides, **the fire itself is a galaxy**: flames of blue gas with pink clouds and stars in them, two spiral arms wind up round him, the floor breaks open when it starts |
 
 It answers the body: gathering and burst when it starts (pillar of fire, lightning in all directions, bigger every level), every few seconds the fire **flares up** with tongues of flame, sparks and its own sound, flames bend while running, comet tail in a jump, ring of dust on landing, last sparks when it goes out.
 

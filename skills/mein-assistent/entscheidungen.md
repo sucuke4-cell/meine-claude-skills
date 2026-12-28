@@ -5,6 +5,8 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2026-12-28 – Galaxie gehört in die Aura hinein, nicht als Scheibe über den Spieler** · „nicht über dem spieler … sondern das es sich so zusammen vermischen tut mit der aura weil es sieht komisch aus“ · Nutzer · Regel: ein Thema (Galaxie, Eis, Blätter) kommt in das Material vom Effekt, nie als eigenes Bild daneben · (offen: neuer Film geschickt, OK steht aus)
+
 **2026-12-28 – Aura: eigene Töne statt Feuer-Geräusch, alle Stufen stärker und wilder** · „dieses feuer ton da passt einfach nicht zu sfx … wir haben ja extra ein skill erstellt für sfx“, „Stärker und wilder“, „Ausbruch mit mehr Wucht“ · Nutzer · Regel: Töne für etwas Neues immer mit `sfx-designer` selbst bauen, nicht fertige aus einem anderen Kit nehmen · (offen: Film geschickt, OK steht aus)
 
 **2026-12-28 – Aura Star Tide: Aussehen gut, als echter Roblox-Code gebaut** · „kannst du es dan in roblox code bauen und dir richtig mühe geben bei dieser aura“ · Nutzer · Kit `roblox/aura-kit/`, drei Stufen, für Spieler, Monster und Statuen. Kein Ja für: Bilder hochladen, Einbau in ein Spiel, großer Star-Tide-Film · (offen: ja)
