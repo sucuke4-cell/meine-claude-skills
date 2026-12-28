@@ -1188,7 +1188,7 @@ local list: { [string]: { any } } = {
 	land2 = { 66.892, 2.000, 1.128 },
 	off = { 69.142, 1.800, 0.355 },
 }
-return { id = "", list = list }
+return { id = "rbxassetid://120404090908262", list = list }
 </ProtectedString></Properties></Item>
 <Item class="ModuleScript" referent="R73"><Properties><string name="Name">Wear</string><ProtectedString name="Source">-- Wear: one burning body on this screen. draw() runs once per picture, act() after the animations. The state comes from Judge (one attribute), the rows from Look.
 local Lighting = game:GetService("Lighting")
