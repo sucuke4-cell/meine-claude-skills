@@ -104,4 +104,18 @@ Hands flat but wrist folded 120 degrees when the arm presses on the floor · han
 - **Look at him from behind, from above and from the side, and at the half second of every explosion.** A light mesh that is only scaled up becomes a yellow egg: use a few big soft glowing particles for the flash. A cloud made of a mesh looks like a stone: soft particles round it.
 - **Cut scene cameras and changed movements:** whoever changes a pose must look at the cameras of that second again. A close-up from above drove straight through the hat after he had learned to bow. Safe: lower than his chin, in front and to the side, about one body height away, light and face in one picture. One look at every 1.4 s of the finished film finds it.
 
+### Third round, after real videos and measured tables (28.12.2026)
+- **Tentacles, hair, tongue, sails: blend the direction of every piece, never its place.** Two poses blended by place cut the corner: the arm folds up for one picture. Going piece by piece from the root with blended directions took one boss from 4,105 folded pictures in a fight to 441.
+- **A floor rule needs an off switch.** "Never under the floor" held a boss waist-deep in a portal he should dive through. Give the rule a weight over time. After every such change compare the height of the hips before and after for every attack: it finds this in seconds.
+- **A strike or bite gets faster until it touches.** Braking before the contact (a soft curve at both ends) takes the force away. The slow part belongs in front of the strike and behind it.
+- **Toes stay flat until the push-off, knees come out in a crouch, a foot that stands really stands.** Clips start where he already stands, else he slides into the first pose.
+- **Fingers need about 0.1 s from open to closed.** Faster reads as a flicker.
+- **Several bosses must not share one walk.** Same recording, different body: stiff legs and swaying trunk for heavy armour, sinking into every step for a giant.
+- **Gallop:** real dogs keep each paw down for only 22 to 24 % of the stride, then fly gathered. Too long on the floor looks like crawling at speed. Shorten the contact and lengthen the stride together, else the legs swing less.
+- **Toad:** the jaw opens in two steps, a little before the tongue leaves and wide while it comes back. In a hop the hind legs push, the arms hang for a moment, then catch him.
+- **Dancer:** eyes and head stay with the audience, then snap round in the last quarter of the turn. A curtsy goes head, chest, knees, and back in the other order.
+- **Belly laugh:** about 2 bounces a second, chest and belly first, head after.
+- **Look at every scene of the before/after film yourself.** All numbers were green while the diving boss was wrong. Show fine movement with a calm camera and no effects, big attacks in the arena.
+- **The Luau program does not start** (Windows Smart App Control): leave the protection on. Run the same checks inside Roblox Studio in Edit and read the result from Studio's own log file (vault: `pruefen/werkzeug/lauf_in_studio.luau`).
+
 Example with all tools: private vault `Games/RainCatcher/design/bosse_v3/roblox/` (`nacharbeit.py`, `skelett.py`, `luau/ClipLife.luau`, `luau/BossBody.luau`, `pruefen/`, `baron/streng.py` = the strict checks), notes in `Rain Catcher/42 Skelett und Bewegung`.
