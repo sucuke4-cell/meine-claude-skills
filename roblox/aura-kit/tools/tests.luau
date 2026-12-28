@@ -65,7 +65,7 @@ return function(X)
 	do local P = X.mk.Pictures local own = P.own J.set(me.Character, 0) run(3)
 		P.own = function(name) return true end J.set(me.Character, 3) run(5) local q = Kit.worn[me.Character] local plates = 0
 		for _, o in M.workspace:FindFirstChild("MoveKit_Live"):GetDescendants() do if o.ClassName == "Beam" and o.Texture == P.get("sim_galaxy") and o.Enabled then plates += 1 end end
-		hold("level 3: stars and gas in the flames", q.rows.dust.live and q.rows.stars.live and q.rows.back.m.Texture == P.get("sim_starfire_8x8")) hold("no galaxy plate above him", plates == 0, plates)
+		hold("level 3: stars and gas in the flames", q.rows.dust.live and q.rows.stars.live and q.rows.back.m.Texture == P.get("sim_starfire_8x8")) hold("the tongues change with the level too", q.shots.tongue.m.Texture == P.get("sim_starfire_8x8")) hold("no galaxy plate above him", plates == 0, plates)
 		P.own = function(name) return not string.find(name, "sim_star") and own(name) end J.set(me.Character, 0) run(3) J.set(me.Character, 3) run(5) q = Kit.worn[me.Character]
 		hold("pictures not uploaded yet: the usual fire, no white fog", not q.rows.dust.live and not q.rows.arm1.live and q.rows.back.m.Texture == P.get("sim_flame_8x8")) P.own = own end
 	J.set(me.Character, 0) run(4) X.Pl.PlayerRemoving.fire(you) hold("leaving is no problem", true)

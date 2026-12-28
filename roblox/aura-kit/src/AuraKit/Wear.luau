@@ -156,7 +156,9 @@ function Wear.build(w: any, level: number)
 		end
 	end
 	for name, make in Look.shots do
-		if not w.shots[name] then
+		if w.shots[name] then
+			Easel.dress(w.shots[name].m, make(u, l, day))
+		else
 			w.shots[name] = seat(w, w.root, make(u, l, day))
 		end
 	end

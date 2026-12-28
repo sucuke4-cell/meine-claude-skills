@@ -45,9 +45,9 @@ end
 Look.rows = {
 	back = { tier = 1, wild = 1.3, rate = { 9, 8.5, 8.5 }, at = function(r) return V3(2.3 * r(), -0.35 + 0.8 * r(), -0.5) end, make = function(u, l, day) return Look.fire(l.tall * u, 0.72, day, { see = 0.3, add = l.add, z = -1.7, pic = flame(l), last = l.galaxy and VEIL, bright = 1.12, tilt = 9, fps = 34 }) end },
 	-- the pale heart of the fire: close to the body, so that he stands in front of light and his outline is clear
-	heart = { tier = 1, rate = { 7, 7, 5 }, at = function(r) return V3(1.7 * r(), 0.3 + 1.2 * r(), -0.4) end, make = function(u, l, day) return Look.fire((2.2 + l.tall * 0.27) * u, 0.5, day, { see = 0.32, add = l.add, z = -1, bright = 1.2, tilt = 12, wide = 13, fps = 38, color = C(222, 236, 255), last = Look.color.blue, up = 11 }) end },
-	right = { tier = 2, wild = 2, rate = { 3.5, 6, 5 }, at = function(r) return V3(1.8 + 0.7 * r(), -1.4 + 0.7 * r(), -0.3) end, make = function(u, l, day) return Look.fire(l.tall * 0.66 * u, 0.6, day, { see = 0.45, add = l.add, z = -1.3, pic = flame(l), last = l.galaxy and VEIL, bright = if l.galaxy then 0.8 else 1, tilt = 16 }) end },
-	left = { tier = 2, wild = 2, rate = { 3.5, 6, 5 }, at = function(r) return V3(-1.8 + 0.7 * r(), -1.4 + 0.7 * r(), -0.3) end, make = function(u, l, day) return Look.fire(l.tall * 0.66 * u, 0.6, day, { see = 0.45, add = l.add, z = -1.3, pic = flame(l), last = l.galaxy and VEIL, bright = if l.galaxy then 0.8 else 1, tilt = 16 }) end },
+	heart = { tier = 1, rate = { 7, 7, 5 }, at = function(r) return V3(1.7 * r(), 0.3 + 1.2 * r(), -0.4) end, make = function(u, l, day) return Look.fire((2.2 + l.tall * 0.27) * u, 0.5, day, { see = 0.32, add = l.add, pic = flame(l), z = -1, bright = if l.galaxy then 0.95 else 1.2, tilt = 12, wide = 13, fps = 38, color = C(222, 236, 255), last = Look.color.blue, up = 11 }) end },
+	right = { tier = 2, wild = 2, rate = { 3.5, 6, 5 }, at = function(r) return V3(1.8 + 0.7 * r(), -1.4 + 0.7 * r(), -0.3) end, make = function(u, l, day) return Look.fire(l.tall * 0.66 * u, 0.6, day, { see = 0.45, add = l.add, z = -1.3, pic = flame(l), last = l.galaxy and VEIL, bright = if l.galaxy then 0.72 else 1, tilt = 16 }) end },
+	left = { tier = 2, wild = 2, rate = { 3.5, 6, 5 }, at = function(r) return V3(-1.8 + 0.7 * r(), -1.4 + 0.7 * r(), -0.3) end, make = function(u, l, day) return Look.fire(l.tall * 0.66 * u, 0.6, day, { see = 0.45, add = l.add, z = -1.3, pic = flame(l), last = l.galaxy and VEIL, bright = if l.galaxy then 0.72 else 1, tilt = 16 }) end },
 	-- dark smoke behind the light: without it nothing can shine
 	smoke = { tier = 2, rate = { 4, 10, 13 }, at = function(r) return V3(4.6 * r(), 0.2 + 3 * r(), -1.6) end, make = function(u, l, day)
 		local k = l.tall / 8 * u
@@ -95,7 +95,7 @@ Look.shots = {
 	print = function(u, l, day) return Look.fire(1.7 * u, 0.62, day, { see = 0.25, bright = 1.1, wide = 4, up = 1.5, keep = 0 }) end, -- a foot leaves a flame behind
 	-- a long flame that licks outwards when it flares up; its top points where it flies
 	tongue = function(u, l, day)
-		local f = Look.fire(l.tall * 0.95 * u, 0.62, day, { see = 0.08, add = l.add, bright = 1.5, pic = flame(l), last = l.galaxy and VEIL, wide = 7, z = -0.4, fps = 40, up = 5, drag = 2.4 })
+		local f = Look.fire(l.tall * 0.95 * u, 0.62, day, { see = if l.galaxy then 0.3 else 0.08, add = l.add, bright = if l.galaxy then 0.85 else 1.5, pic = flame(l), last = l.galaxy and VEIL, wide = 7, z = -0.4, fps = 40, up = 5, drag = 2.4 })
 		f.Speed, f.Orientation, f.RotSpeed, f.Rotation = NR(l.tall * 0.35 * u, l.tall * 0.8 * u), Enum.ParticleOrientation.VelocityParallel, NR(0), NR(0)
 		return f
 	end,

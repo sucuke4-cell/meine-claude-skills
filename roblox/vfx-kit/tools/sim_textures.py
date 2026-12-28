@@ -134,7 +134,7 @@ def starfire(out, n=288, seed=31):                           # the flame again, 
             if S is None and t > 30: S = Stars(a, 210, a.T + .001)
             if S: S.move(); q = map_coordinates(a.T, S.p.T[::-1], order=1, mode='constant'); S.age += .006 + .02 * (q < .05); old = (S.age > 1) | (q < .015); S.age[old] = 0; S.new(old, a.T * np.clip((a.y / n - .3) * 2, .15, 1) + 1e-6)
         if i >= pre:
-            foot = np.clip((n * .885 - a.y) / (n * .07), 0, 1) ** 1.3; F.append(cosmos(np.clip(gaussian_filter(a.T, .7) * 1.04, 0, 1) ** 1.12 * foot, hue, S.draw(i)))
+            foot = np.clip((n * .885 - a.y) / (n * .07), 0, 1) ** 1.3; F.append(cosmos(np.clip(gaussian_filter(a.T, .7) * 1.04, 0, 1) ** 1.12 * foot * (1 - .5 * np.exp(-((a.y - n * .86) / (n * .11)) ** 2)), hue, S.draw(i)))
     for j in range(over): k = j / over; F[j] = F[j] * k + F[N + j] * (1 - k)
     sheet(F[:N], out, crop=(.17, .27, .66))
 def stardust(out, n=512, seed=36):                           # a piece of a spiral arm: threads of gas full of stars that wind up, spread and go out. Computed directly, not with the air
