@@ -1,4 +1,10 @@
-# AKTUELL (2026-12-29, Cloud-Sitzung): Pakete privat eingebaut und gemischt
+# AKTUELL (2026-12-29, Cloud-Sitzung): große Würfel-Aura als Übung nachgebaut, neue Pakete geprüft
+- Aura aus einem Bildschirm-Video des Nutzers Bild für Bild nachgebaut: eigene Bilder, eigener Code, eigene Töne (138 Schichten). Film, Vergleichsfilm und ruhige Fassung sind im Chat, **wartet auf sein Urteil**. Quelle privat: Vault `Assets/VFX Vorlagen/Cube Aura (Übung)`. Noch kein Roblox-Code, nicht in Studio.
+- Neu im Skill: `vfx-meister/references/gross-aura.md` (so baut man große Auras mit Auftritt, Schleife, Ende und Ton).
+- Geprüft, **nicht eingebaut** (wartet auf ein Ja): „100+ Combat VFX Pack“ (gut zum Lernen, viele zu hell) und fünf Ton-Pakete (gemischt, viele aus fremden Spielen). Zahlen: Vault `38 Offene Aufgaben`.
+- **Danach:** Aura-Mischung nah am Original (er hat „ja mach“ gesagt), 31 Auras und mehr, Liste im Vault.
+
+# (2026-12-29, davor, Cloud-Sitzung): Pakete privat eingebaut und gemischt
 - „Alles privat einbauen“ ist erledigt. Vault: `Tools/folk-sfx-lite/`, `Tools/motion-checks/`, `Assets/VFX Vorlagen/Snapline/Ruhig/` (Orb Domain lag schon seit 24.12. dort, neu ist die Fassung ohne harte Blitze, auf Handys leichter).
 - Öffentlich, eigener Code: `vfx-meister/scripts/flash_check.py` (Blitz-Zähler), `sfx-designer/scripts/takes.py` (wann trifft ein Ton, wie laut).
 - Lehren: Blitze bei 60 Bildern/s messen; beim Prüfen von Füßen den Punkt nehmen, der den Boden berührt. **Vor dem Einbau immer erst im Vault suchen, ob das Paket schon da ist.**

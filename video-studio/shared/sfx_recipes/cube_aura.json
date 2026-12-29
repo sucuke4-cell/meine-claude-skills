@@ -1,0 +1,5688 @@
+{
+"title": "cube aura: a giant tunnel folds into one cube, bursts, floats, falls apart",
+"length": 27.2,
+"lufs": -15,
+"names": {
+"0722": "vacuum cleaner",
+"3326": "zipper",
+"1485": "big gong",
+"2314": "cymbal",
+"0296": "didgeridoo",
+"0152": "wind",
+"2340": "bass drum",
+"1808": "explosion",
+"3113": "thunder",
+"2208": "ice cracking",
+"2205": "ice cracking",
+"0387": "mirror shattered"
+},
+"fade_out": 0.5,
+"beats": [
+{
+"name": "tunnel appears",
+"t": 0.65,
+"jump": 5,
+"duck": 3
+},
+{
+"name": "drawn cube",
+"t": 2.885,
+"jump": 8,
+"duck": 12,
+"breath": 0.075
+},
+{
+"name": "burst",
+"t": 3.0,
+"jump": 1,
+"duck": 12
+},
+{
+"name": "frame",
+"t": 3.53,
+"jump": 1,
+"duck": 4
+},
+{
+"name": "last ring",
+"t": 25.34,
+"jump": 4,
+"duck": 5
+}
+],
+"layers": [
+{
+"name": "stutter0",
+"sound": "GLITCH",
+"role": "the picture jumps",
+"at": 0.35,
+"gain": -14,
+"src": {
+"file": "3326",
+"start": 0.2,
+"dur": 0.26
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.55
+},
+{
+"op": "distort",
+"drive": 16
+},
+{
+"op": "trem",
+"f": 112,
+"depth": 0.7
+},
+{
+"op": "band",
+"f": 700,
+"oct": 2.4
+},
+{
+"op": "lp",
+"f": 3000
+}
+],
+"fade": [
+0.002,
+0.03
+],
+"pan": -0.35,
+"room": 0.12
+},
+{
+"name": "crunch0",
+"sound": "GLITCH",
+"role": "hard edge of the jump",
+"at": 0.35,
+"gain": -13,
+"src": {
+"file": "2208",
+"start": 0.24,
+"dur": 0.12
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.42
+},
+{
+"op": "distort",
+"drive": 10,
+"mix": 0.6
+},
+{
+"op": "lp",
+"f": 2700
+}
+],
+"hit": true,
+"fade": [
+0.001,
+0.06
+],
+"pan": 0.3,
+"room": 0.2
+},
+{
+"name": "thud0",
+"sound": "GLITCH",
+"role": "weight of a white flash",
+"at": 0.35,
+"gain": -12,
+"src": {
+"file": "2340",
+"start": 0,
+"dur": 0.5
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.9
+},
+{
+"op": "lp",
+"f": 520
+},
+{
+"op": "distort",
+"drive": 6,
+"mix": 0.5
+}
+],
+"hit": true,
+"fade": [
+0.002,
+0.2
+],
+"room": 0.15
+},
+{
+"name": "stutter3",
+"sound": "GLITCH",
+"role": "the picture jumps",
+"at": 0.5,
+"gain": -15,
+"src": {
+"file": "3326",
+"start": 0.2,
+"dur": 0.26
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.55
+},
+{
+"op": "distort",
+"drive": 16
+},
+{
+"op": "trem",
+"f": 156,
+"depth": 0.7
+},
+{
+"op": "band",
+"f": 700,
+"oct": 2.4
+},
+{
+"op": "lp",
+"f": 3000
+}
+],
+"fade": [
+0.002,
+0.03
+],
+"pan": 0.45,
+"room": 0.12
+},
+{
+"name": "crunch3",
+"sound": "GLITCH",
+"role": "hard edge of the jump",
+"at": 0.5,
+"gain": -17,
+"src": {
+"file": "2205",
+"start": 0.95,
+"dur": 0.12
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.42
+},
+{
+"op": "distort",
+"drive": 10,
+"mix": 0.6
+},
+{
+"op": "lp",
+"f": 2700
+}
+],
+"hit": true,
+"fade": [
+0.001,
+0.06
+],
+"pan": 0.3,
+"room": 0.2
+},
+{
+"name": "thud3",
+"sound": "GLITCH",
+"role": "weight of a white flash",
+"at": 0.5,
+"gain": -13,
+"src": {
+"file": "2340",
+"start": 0,
+"dur": 0.5
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.9
+},
+{
+"op": "lp",
+"f": 520
+},
+{
+"op": "distort",
+"drive": 6,
+"mix": 0.5
+}
+],
+"hit": true,
+"fade": [
+0.002,
+0.2
+],
+"room": 0.15
+},
+{
+"name": "stutter6",
+"sound": "GLITCH",
+"role": "the picture jumps",
+"at": 0.65,
+"gain": -13,
+"src": {
+"file": "3326",
+"start": 0.2,
+"dur": 0.26
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.55
+},
+{
+"op": "distort",
+"drive": 16
+},
+{
+"op": "trem",
+"f": 94,
+"depth": 0.7
+},
+{
+"op": "band",
+"f": 700,
+"oct": 2.4
+},
+{
+"op": "lp",
+"f": 3000
+}
+],
+"fade": [
+0.002,
+0.03
+],
+"pan": -0.1,
+"room": 0.12
+},
+{
+"name": "crunch6",
+"sound": "GLITCH",
+"role": "hard edge of the jump",
+"at": 0.65,
+"gain": -12,
+"src": {
+"file": "2208",
+"start": 0.45,
+"dur": 0.12
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.42
+},
+{
+"op": "distort",
+"drive": 10,
+"mix": 0.6
+},
+{
+"op": "lp",
+"f": 2700
+}
+],
+"hit": true,
+"fade": [
+0.001,
+0.06
+],
+"pan": 0.3,
+"room": 0.2
+},
+{
+"name": "thud6",
+"sound": "GLITCH",
+"role": "weight of a white flash",
+"at": 0.65,
+"gain": -11,
+"src": {
+"file": "2340",
+"start": 0,
+"dur": 0.5
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.9
+},
+{
+"op": "lp",
+"f": 520
+},
+{
+"op": "distort",
+"drive": 6,
+"mix": 0.5
+}
+],
+"hit": true,
+"fade": [
+0.002,
+0.2
+],
+"room": 0.15
+},
+{
+"name": "stutter9",
+"sound": "GLITCH",
+"role": "the picture jumps",
+"at": 0.817,
+"gain": -15,
+"src": {
+"file": "3326",
+"start": 0.2,
+"dur": 0.26
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.55
+},
+{
+"op": "distort",
+"drive": 16
+},
+{
+"op": "trem",
+"f": 138,
+"depth": 0.7
+},
+{
+"op": "band",
+"f": 700,
+"oct": 2.4
+},
+{
+"op": "lp",
+"f": 3000
+}
+],
+"fade": [
+0.002,
+0.03
+],
+"pan": 0.3,
+"room": 0.12
+},
+{
+"name": "crunch9",
+"sound": "GLITCH",
+"role": "hard edge of the jump",
+"at": 0.817,
+"gain": -14,
+"src": {
+"file": "2205",
+"start": 0.64,
+"dur": 0.12
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.42
+},
+{
+"op": "distort",
+"drive": 10,
+"mix": 0.6
+},
+{
+"op": "lp",
+"f": 2700
+}
+],
+"hit": true,
+"fade": [
+0.001,
+0.06
+],
+"pan": 0.3,
+"room": 0.2
+},
+{
+"name": "thud9",
+"sound": "GLITCH",
+"role": "weight of a white flash",
+"at": 0.817,
+"gain": -13,
+"src": {
+"file": "2340",
+"start": 0,
+"dur": 0.5
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.9
+},
+{
+"op": "lp",
+"f": 520
+},
+{
+"op": "distort",
+"drive": 6,
+"mix": 0.5
+}
+],
+"hit": true,
+"fade": [
+0.002,
+0.2
+],
+"room": 0.15
+},
+{
+"name": "crunch12",
+"sound": "GLITCH",
+"role": "hard edge of the jump",
+"at": 0.933,
+"gain": -20,
+"src": {
+"file": "2208",
+"start": 0.24,
+"dur": 0.12
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.42
+},
+{
+"op": "distort",
+"drive": 10,
+"mix": 0.6
+},
+{
+"op": "lp",
+"f": 2700
+}
+],
+"hit": true,
+"fade": [
+0.001,
+0.06
+],
+"pan": 0.3,
+"room": 0.2
+},
+{
+"name": "crunch13",
+"sound": "GLITCH",
+"role": "hard edge of the jump",
+"at": 1.033,
+"gain": -21,
+"src": {
+"file": "2205",
+"start": 0.64,
+"dur": 0.12
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.5
+},
+{
+"op": "distort",
+"drive": 10,
+"mix": 0.6
+},
+{
+"op": "lp",
+"f": 2700
+}
+],
+"hit": true,
+"fade": [
+0.001,
+0.06
+],
+"pan": -0.4,
+"room": 0.2
+},
+{
+"name": "stutter14",
+"sound": "GLITCH",
+"role": "the picture jumps",
+"at": 1.283,
+"gain": -14,
+"src": {
+"file": "3326",
+"start": 0.2,
+"dur": 0.26
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.48
+},
+{
+"op": "distort",
+"drive": 16
+},
+{
+"op": "trem",
+"f": 94,
+"depth": 0.7
+},
+{
+"op": "band",
+"f": 560,
+"oct": 2.4
+},
+{
+"op": "lp",
+"f": 3000
+}
+],
+"fade": [
+0.002,
+0.03
+],
+"pan": -0.1,
+"room": 0.12
+},
+{
+"name": "crunch14",
+"sound": "GLITCH",
+"role": "hard edge of the jump",
+"at": 1.283,
+"gain": -16,
+"src": {
+"file": "2208",
+"start": 0.45,
+"dur": 0.12
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.36
+},
+{
+"op": "distort",
+"drive": 10,
+"mix": 0.6
+},
+{
+"op": "lp",
+"f": 2700
+}
+],
+"hit": true,
+"fade": [
+0.001,
+0.06
+],
+"pan": 0.2,
+"room": 0.2
+},
+{
+"name": "thud14",
+"sound": "GLITCH",
+"role": "weight of a white flash",
+"at": 1.283,
+"gain": -12,
+"src": {
+"file": "2340",
+"start": 0,
+"dur": 0.5
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.9
+},
+{
+"op": "lp",
+"f": 520
+},
+{
+"op": "distort",
+"drive": 6,
+"mix": 0.5
+}
+],
+"hit": true,
+"fade": [
+0.002,
+0.2
+],
+"room": 0.15
+},
+{
+"name": "stutter17",
+"sound": "GLITCH",
+"role": "the picture jumps",
+"at": 1.367,
+"gain": -18,
+"src": {
+"file": "3326",
+"start": 0.2,
+"dur": 0.26
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.48
+},
+{
+"op": "distort",
+"drive": 16
+},
+{
+"op": "trem",
+"f": 138,
+"depth": 0.7
+},
+{
+"op": "band",
+"f": 560,
+"oct": 2.4
+},
+{
+"op": "lp",
+"f": 3000
+}
+],
+"fade": [
+0.002,
+0.03
+],
+"pan": 0.3,
+"room": 0.12
+},
+{
+"name": "crunch17",
+"sound": "GLITCH",
+"role": "hard edge of the jump",
+"at": 1.367,
+"gain": -17,
+"src": {
+"file": "2205",
+"start": 0.64,
+"dur": 0.12
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.36
+},
+{
+"op": "distort",
+"drive": 10,
+"mix": 0.6
+},
+{
+"op": "lp",
+"f": 2700
+}
+],
+"hit": true,
+"fade": [
+0.001,
+0.06
+],
+"pan": 0.2,
+"room": 0.2
+},
+{
+"name": "thud17",
+"sound": "GLITCH",
+"role": "weight of a white flash",
+"at": 1.367,
+"gain": -16,
+"src": {
+"file": "2340",
+"start": 0,
+"dur": 0.5
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.9
+},
+{
+"op": "lp",
+"f": 520
+},
+{
+"op": "distort",
+"drive": 6,
+"mix": 0.5
+}
+],
+"hit": true,
+"fade": [
+0.002,
+0.2
+],
+"room": 0.15
+},
+{
+"name": "stutter20",
+"sound": "GLITCH",
+"role": "the picture jumps",
+"at": 1.65,
+"gain": -10,
+"src": {
+"file": "3326",
+"start": 0.2,
+"dur": 0.26
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.48
+},
+{
+"op": "distort",
+"drive": 16
+},
+{
+"op": "trem",
+"f": 112,
+"depth": 0.7
+},
+{
+"op": "band",
+"f": 560,
+"oct": 2.4
+},
+{
+"op": "lp",
+"f": 3000
+}
+],
+"fade": [
+0.002,
+0.03
+],
+"pan": -0.35,
+"room": 0.12
+},
+{
+"name": "crunch20",
+"sound": "GLITCH",
+"role": "hard edge of the jump",
+"at": 1.65,
+"gain": -9,
+"src": {
+"file": "2208",
+"start": 0.24,
+"dur": 0.12
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.36
+},
+{
+"op": "distort",
+"drive": 10,
+"mix": 0.6
+},
+{
+"op": "lp",
+"f": 2700
+}
+],
+"hit": true,
+"fade": [
+0.001,
+0.06
+],
+"pan": 0.2,
+"room": 0.2
+},
+{
+"name": "thud20",
+"sound": "GLITCH",
+"role": "weight of a white flash",
+"at": 1.65,
+"gain": -8,
+"src": {
+"file": "2340",
+"start": 0,
+"dur": 0.5
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.9
+},
+{
+"op": "lp",
+"f": 520
+},
+{
+"op": "distort",
+"drive": 6,
+"mix": 0.5
+}
+],
+"hit": true,
+"fade": [
+0.002,
+0.2
+],
+"room": 0.15
+},
+{
+"name": "stutter23",
+"sound": "GLITCH",
+"role": "the picture jumps",
+"at": 1.75,
+"gain": -15,
+"src": {
+"file": "3326",
+"start": 0.2,
+"dur": 0.26
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.48
+},
+{
+"op": "distort",
+"drive": 16
+},
+{
+"op": "trem",
+"f": 156,
+"depth": 0.7
+},
+{
+"op": "band",
+"f": 560,
+"oct": 2.4
+},
+{
+"op": "lp",
+"f": 3000
+}
+],
+"fade": [
+0.002,
+0.03
+],
+"pan": 0.45,
+"room": 0.12
+},
+{
+"name": "crunch23",
+"sound": "GLITCH",
+"role": "hard edge of the jump",
+"at": 1.75,
+"gain": -14,
+"src": {
+"file": "2205",
+"start": 0.95,
+"dur": 0.12
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.36
+},
+{
+"op": "distort",
+"drive": 10,
+"mix": 0.6
+},
+{
+"op": "lp",
+"f": 2700
+}
+],
+"hit": true,
+"fade": [
+0.001,
+0.06
+],
+"pan": 0.2,
+"room": 0.2
+},
+{
+"name": "thud23",
+"sound": "GLITCH",
+"role": "weight of a white flash",
+"at": 1.75,
+"gain": -13,
+"src": {
+"file": "2340",
+"start": 0,
+"dur": 0.5
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.9
+},
+{
+"op": "lp",
+"f": 520
+},
+{
+"op": "distort",
+"drive": 6,
+"mix": 0.5
+}
+],
+"hit": true,
+"fade": [
+0.002,
+0.2
+],
+"room": 0.15
+},
+{
+"name": "stutter26",
+"sound": "GLITCH",
+"role": "the picture jumps",
+"at": 1.9,
+"gain": -12,
+"src": {
+"file": "3326",
+"start": 0.2,
+"dur": 0.26
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.48
+},
+{
+"op": "distort",
+"drive": 16
+},
+{
+"op": "trem",
+"f": 94,
+"depth": 0.7
+},
+{
+"op": "band",
+"f": 560,
+"oct": 2.4
+},
+{
+"op": "lp",
+"f": 3000
+}
+],
+"fade": [
+0.002,
+0.03
+],
+"pan": -0.1,
+"room": 0.12
+},
+{
+"name": "crunch26",
+"sound": "GLITCH",
+"role": "hard edge of the jump",
+"at": 1.9,
+"gain": -11,
+"src": {
+"file": "2208",
+"start": 0.45,
+"dur": 0.12
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.36
+},
+{
+"op": "distort",
+"drive": 10,
+"mix": 0.6
+},
+{
+"op": "lp",
+"f": 2700
+}
+],
+"hit": true,
+"fade": [
+0.001,
+0.06
+],
+"pan": 0.2,
+"room": 0.2
+},
+{
+"name": "thud26",
+"sound": "GLITCH",
+"role": "weight of a white flash",
+"at": 1.9,
+"gain": -10,
+"src": {
+"file": "2340",
+"start": 0,
+"dur": 0.5
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.9
+},
+{
+"op": "lp",
+"f": 520
+},
+{
+"op": "distort",
+"drive": 6,
+"mix": 0.5
+}
+],
+"hit": true,
+"fade": [
+0.002,
+0.2
+],
+"room": 0.15
+},
+{
+"name": "crunch29",
+"sound": "GLITCH",
+"role": "hard edge of the jump",
+"at": 1.983,
+"gain": -20,
+"src": {
+"file": "2205",
+"start": 0.64,
+"dur": 0.12
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.36
+},
+{
+"op": "distort",
+"drive": 10,
+"mix": 0.6
+},
+{
+"op": "lp",
+"f": 2700
+}
+],
+"hit": true,
+"fade": [
+0.001,
+0.06
+],
+"pan": 0.2,
+"room": 0.2
+},
+{
+"name": "crunch30",
+"sound": "GLITCH",
+"role": "hard edge of the jump",
+"at": 2.133,
+"gain": -14,
+"src": {
+"file": "2208",
+"start": 0.45,
+"dur": 0.12
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.42
+},
+{
+"op": "distort",
+"drive": 10,
+"mix": 0.6
+},
+{
+"op": "lp",
+"f": 2700
+}
+],
+"hit": true,
+"fade": [
+0.001,
+0.06
+],
+"pan": 0.3,
+"room": 0.2
+},
+{
+"name": "thud30",
+"sound": "GLITCH",
+"role": "weight of a white flash",
+"at": 2.133,
+"gain": -10,
+"src": {
+"file": "2340",
+"start": 0,
+"dur": 0.5
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.9
+},
+{
+"op": "lp",
+"f": 520
+},
+{
+"op": "distort",
+"drive": 6,
+"mix": 0.5
+}
+],
+"hit": true,
+"fade": [
+0.002,
+0.2
+],
+"room": 0.15
+},
+{
+"name": "stutter32",
+"sound": "GLITCH",
+"role": "the picture jumps",
+"at": 2.25,
+"gain": -16,
+"src": {
+"file": "3326",
+"start": 0.2,
+"dur": 0.26
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.48
+},
+{
+"op": "distort",
+"drive": 16
+},
+{
+"op": "trem",
+"f": 112,
+"depth": 0.7
+},
+{
+"op": "band",
+"f": 560,
+"oct": 2.4
+},
+{
+"op": "lp",
+"f": 3000
+}
+],
+"fade": [
+0.002,
+0.03
+],
+"pan": -0.35,
+"room": 0.12
+},
+{
+"name": "crunch32",
+"sound": "GLITCH",
+"role": "hard edge of the jump",
+"at": 2.25,
+"gain": -15,
+"src": {
+"file": "2208",
+"start": 0.24,
+"dur": 0.12
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.36
+},
+{
+"op": "distort",
+"drive": 10,
+"mix": 0.6
+},
+{
+"op": "lp",
+"f": 2700
+}
+],
+"hit": true,
+"fade": [
+0.001,
+0.06
+],
+"pan": 0.2,
+"room": 0.2
+},
+{
+"name": "thud32",
+"sound": "GLITCH",
+"role": "weight of a white flash",
+"at": 2.25,
+"gain": -14,
+"src": {
+"file": "2340",
+"start": 0,
+"dur": 0.5
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.9
+},
+{
+"op": "lp",
+"f": 520
+},
+{
+"op": "distort",
+"drive": 6,
+"mix": 0.5
+}
+],
+"hit": true,
+"fade": [
+0.002,
+0.2
+],
+"room": 0.15
+},
+{
+"name": "stutter35",
+"sound": "GLITCH",
+"role": "the picture jumps",
+"at": 2.47,
+"gain": -19,
+"src": {
+"file": "3326",
+"start": 0.2,
+"dur": 0.26
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.48
+},
+{
+"op": "distort",
+"drive": 16
+},
+{
+"op": "trem",
+"f": 156,
+"depth": 0.7
+},
+{
+"op": "band",
+"f": 560,
+"oct": 2.4
+},
+{
+"op": "lp",
+"f": 3000
+}
+],
+"fade": [
+0.002,
+0.03
+],
+"pan": 0.45,
+"room": 0.12
+},
+{
+"name": "crunch35",
+"sound": "GLITCH",
+"role": "hard edge of the jump",
+"at": 2.47,
+"gain": -21,
+"src": {
+"file": "2205",
+"start": 0.95,
+"dur": 0.12
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.36
+},
+{
+"op": "distort",
+"drive": 10,
+"mix": 0.6
+},
+{
+"op": "lp",
+"f": 2700
+}
+],
+"hit": true,
+"fade": [
+0.001,
+0.06
+],
+"pan": 0.2,
+"room": 0.2
+},
+{
+"name": "stutter37",
+"sound": "GLITCH",
+"role": "the picture jumps",
+"at": 2.58,
+"gain": -18,
+"src": {
+"file": "3326",
+"start": 0.2,
+"dur": 0.26
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.7
+},
+{
+"op": "distort",
+"drive": 16
+},
+{
+"op": "trem",
+"f": 138,
+"depth": 0.7
+},
+{
+"op": "band",
+"f": 980,
+"oct": 2.4
+},
+{
+"op": "lp",
+"f": 3000
+}
+],
+"fade": [
+0.002,
+0.03
+],
+"pan": 0.3,
+"room": 0.12
+},
+{
+"name": "crunch37",
+"sound": "GLITCH",
+"role": "hard edge of the jump",
+"at": 2.58,
+"gain": -20,
+"src": {
+"file": "2205",
+"start": 0.64,
+"dur": 0.12
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.5
+},
+{
+"op": "distort",
+"drive": 10,
+"mix": 0.6
+},
+{
+"op": "lp",
+"f": 2700
+}
+],
+"hit": true,
+"fade": [
+0.001,
+0.06
+],
+"pan": -0.4,
+"room": 0.2
+},
+{
+"name": "open drum",
+"sound": "ARRIVAL",
+"role": "the tunnel is suddenly there",
+"at": 0.65,
+"gain": -9,
+"src": {
+"file": "2340",
+"start": 0,
+"dur": 1.8
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.5
+},
+{
+"op": "distort",
+"drive": 6,
+"mix": 0.5
+},
+{
+"op": "lp",
+"f": 1300
+}
+],
+"hit": true,
+"room": 0.4,
+"fade": [
+0.003,
+0.6
+]
+},
+{
+"name": "tunnel low",
+"sound": "ARRIVAL",
+"role": "the giant tunnel hums",
+"at": 0.68,
+"gain": -17,
+"src": {
+"file": "0722",
+"start": 11,
+"dur": 6
+},
+"chain": [
+{
+"op": "tame"
+},
+{
+"op": "speed",
+"x": [
+[
+0,
+0.22
+],
+[
+2.2,
+0.62
+]
+]
+},
+{
+"op": "sweep",
+"f": [
+[
+0,
+260
+],
+[
+1.2,
+700
+],
+[
+2.2,
+2100
+]
+]
+},
+{
+"op": "env",
+"points": [
+[
+0,
+-60
+],
+[
+0.25,
+-10
+],
+[
+1.2,
+-6
+],
+[
+2.05,
+0
+],
+[
+2.13,
+-60
+]
+]
+}
+],
+"duck": true,
+"hall": 0.15
+},
+{
+"name": "tunnel sing",
+"sound": "ARRIVAL",
+"role": "dark chord, climbs while the cube shrinks",
+"at": 0.68,
+"gain": -22,
+"src": {
+"file": "0722",
+"start": 4,
+"dur": 5
+},
+"chain": [
+{
+"op": "tame"
+},
+{
+"op": "resonate",
+"notes": [
+73.4,
+110,
+164.8,
+220,
+329.6,
+440
+],
+"q": 80
+},
+{
+"op": "speed",
+"x": [
+[
+0,
+0.8
+],
+[
+1,
+0.85
+],
+[
+2.2,
+1.5
+]
+]
+},
+{
+"op": "trem",
+"f": [
+[
+0,
+3
+],
+[
+2.2,
+16
+]
+],
+"depth": 0.55
+},
+{
+"op": "env",
+"points": [
+[
+0,
+-60
+],
+[
+0.3,
+-8
+],
+[
+1.2,
+-5
+],
+[
+2.05,
+0
+],
+[
+2.13,
+-60
+]
+]
+}
+],
+"duck": true,
+"hall": 0.35
+},
+{
+"name": "air in",
+"sound": "ARRIVAL",
+"role": "air is pulled in",
+"at": 1.2,
+"gain": -20,
+"src": {
+"file": "0152",
+"start": 21,
+"dur": 4
+},
+"chain": [
+{
+"op": "speed",
+"x": [
+[
+0,
+0.8
+],
+[
+1.6,
+1.7
+]
+]
+},
+{
+"op": "sweep",
+"f": [
+[
+0,
+500
+],
+[
+1.6,
+4200
+]
+]
+},
+{
+"op": "env",
+"points": [
+[
+0,
+-60
+],
+[
+0.4,
+-13
+],
+[
+1.5,
+0
+],
+[
+1.6,
+-60
+]
+]
+},
+{
+"op": "width",
+"x": 1.5
+}
+],
+"duck": true,
+"pan": [
+[
+0,
+-0.6
+],
+[
+0.8,
+0.6
+],
+[
+1.6,
+0
+]
+]
+},
+{
+"name": "zip in",
+"sound": "ARRIVAL",
+"role": "space is folded together",
+"at": 1.55,
+"gain": -20,
+"src": {
+"file": "3326",
+"start": 0.18,
+"dur": 0.3
+},
+"chain": [
+{
+"op": "stretch",
+"x": 5
+},
+{
+"op": "speed",
+"x": [
+[
+0,
+0.5
+],
+[
+1.25,
+1.25
+]
+]
+},
+{
+"op": "lp",
+"f": 3000
+}
+],
+"duck": true,
+"fade": [
+0.4,
+0.03
+],
+"hall": 0.2
+},
+{
+"name": "ground ring in",
+"sound": "ARRIVAL",
+"role": "square ring on the ground",
+"at": 1.635,
+"gain": -14,
+"src": {
+"file": "1485",
+"start": 0.08,
+"dur": 1.4
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.62
+},
+{
+"op": "lp",
+"f": 1700
+}
+],
+"hit": true,
+"fade": [
+0.004,
+0.7
+],
+"room": 0.4
+},
+{
+"name": "gong back",
+"sound": "ARRIVAL",
+"role": "pulls the ear to the hit",
+"at": 2.825,
+"gain": -14,
+"src": {
+"file": "1485",
+"start": 0.09,
+"dur": 1.6
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.85
+},
+{
+"op": "reverse"
+},
+{
+"op": "lp",
+"f": 2800
+}
+],
+"ends": true,
+"fade": [
+0.8,
+0.01
+]
+},
+{
+"name": "cymbal back",
+"sound": "ARRIVAL",
+"role": "bright edge of the pull",
+"at": 2.835,
+"gain": -22,
+"src": {
+"file": "2314",
+"start": 0,
+"dur": 1
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.8
+},
+{
+"op": "reverse"
+},
+{
+"op": "lp",
+"f": 4600
+}
+],
+"ends": true,
+"fade": [
+0.6,
+0.01
+]
+},
+{
+"name": "ink crack",
+"sound": "BURST",
+"role": "the drawn cube slams into the picture",
+"at": 2.885,
+"gain": -5,
+"src": {
+"file": "1808",
+"start": 0,
+"dur": 0.25
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.62
+},
+{
+"op": "distort",
+"drive": 8,
+"mix": 0.6
+},
+{
+"op": "lp",
+"f": 3400
+}
+],
+"hit": true,
+"fade": [
+0.001,
+0.08
+],
+"room": 0.25
+},
+{
+"name": "ink wood",
+"sound": "BURST",
+"role": "dry body of the drawn hit",
+"at": 2.885,
+"gain": -5,
+"src": {
+"file": "2340",
+"start": 0,
+"dur": 0.5
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.8
+},
+{
+"op": "distort",
+"drive": 8,
+"mix": 0.6
+},
+{
+"op": "lp",
+"f": 1700
+}
+],
+"hit": true,
+"fade": [
+0.002,
+0.12
+],
+"room": 0.1
+},
+{
+"name": "burst crack",
+"sound": "BURST",
+"role": "first millisecond",
+"at": 3.0,
+"gain": -6,
+"src": {
+"file": "1808",
+"start": 0,
+"dur": 0.3
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.4
+},
+{
+"op": "lp",
+"f": 3300
+}
+],
+"hit": true,
+"fade": [
+0.001,
+0.25
+],
+"room": 0.5
+},
+{
+"name": "burst drum",
+"sound": "BURST",
+"role": "the punch",
+"at": 3.0,
+"gain": -1,
+"src": {
+"file": "2340",
+"start": 0,
+"dur": 2.6
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.46
+},
+{
+"op": "distort",
+"drive": 7,
+"mix": 0.5
+},
+{
+"op": "lp",
+"f": 1600
+}
+],
+"hit": true,
+"fade": [
+0.002,
+0.9
+],
+"room": 0.25
+},
+{
+"name": "burst sub",
+"sound": "BURST",
+"role": "you feel it",
+"at": 3.0,
+"gain": -7,
+"src": {
+"gen": "tone",
+"f": [
+[
+0,
+95
+],
+[
+0.3,
+48
+],
+[
+1.3,
+33
+]
+],
+"dur": 1.3
+},
+"chain": [
+{
+"op": "distort",
+"drive": 5,
+"mix": 0.45
+},
+{
+"op": "lp",
+"f": 900
+}
+],
+"fade": [
+0.004,
+0.9
+]
+},
+{
+"name": "burst thunder",
+"sound": "BURST",
+"role": "body and long tail",
+"at": 3.01,
+"gain": -10,
+"src": {
+"file": "3113",
+"start": 3.95,
+"dur": 1.05
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.5
+},
+{
+"op": "lp",
+"f": 1000
+}
+],
+"hall": 0.45,
+"fade": [
+0.01,
+1.0
+]
+},
+{
+"name": "burst glass",
+"sound": "BURST",
+"role": "the cube breaks open",
+"at": 3.02,
+"gain": -14,
+"src": {
+"file": "0387",
+"start": 0.05,
+"dur": 0.95
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.55
+},
+{
+"op": "lp",
+"f": 3600
+},
+{
+"op": "distort",
+"drive": 4,
+"mix": 0.3
+}
+],
+"hit": true,
+"room": 0.5,
+"hall": 0.2,
+"fade": [
+0.002,
+0.7
+]
+},
+{
+"name": "ring out",
+"sound": "BURST",
+"role": "square rings run outward",
+"at": 3.02,
+"gain": -15,
+"src": {
+"file": "0152",
+"start": 22,
+"dur": 2
+},
+"chain": [
+{
+"op": "speed",
+"x": [
+[
+0,
+1.9
+],
+[
+0.9,
+0.6
+]
+]
+},
+{
+"op": "sweep",
+"f": [
+[
+0,
+5000
+],
+[
+0.9,
+350
+]
+]
+},
+{
+"op": "env",
+"points": [
+[
+0,
+-14
+],
+[
+0.06,
+0
+],
+[
+0.9,
+-40
+],
+[
+1,
+-60
+]
+]
+},
+{
+"op": "width",
+"x": 1.7
+}
+],
+"fade": [
+0.01,
+0.3
+]
+},
+{
+"name": "glass cubes",
+"sound": "BURST",
+"role": "small glass cubes fly out and sink",
+"at": 3.1,
+"gain": -20,
+"src": {
+"file": "2205",
+"start": 0.22,
+"dur": 1.2
+},
+"chain": [
+{
+"op": "grains",
+"dur": 2.9,
+"n": 70,
+"size": 0.07,
+"speed": [
+0.45,
+0.9
+],
+"density": [
+[
+0,
+1
+],
+[
+0.6,
+0.6
+],
+[
+2.9,
+0.04
+]
+]
+},
+{
+"op": "lp",
+"f": 3600
+}
+],
+"room": 0.4,
+"hall": 0.35,
+"fade": [
+0.01,
+0.8
+]
+},
+{
+"name": "frame ring",
+"sound": "BURST",
+"role": "the tall frame of light opens",
+"at": 3.53,
+"gain": -12,
+"src": {
+"file": "1485",
+"start": 0.08,
+"dur": 2
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.95
+},
+{
+"op": "lp",
+"f": 3000
+},
+{
+"op": "distort",
+"drive": 3,
+"mix": 0.2
+}
+],
+"hit": true,
+"hall": 0.45,
+"fade": [
+0.003,
+1.2
+]
+},
+{
+"name": "frame low",
+"sound": "BURST",
+"role": "second push on the ground",
+"at": 3.53,
+"gain": -5,
+"src": {
+"file": "2340",
+"start": 0,
+"dur": 1.4
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.55
+},
+{
+"op": "distort",
+"drive": 5,
+"mix": 0.5
+},
+{
+"op": "lp",
+"f": 1100
+}
+],
+"hit": true,
+"room": 0.3,
+"fade": [
+0.002,
+0.6
+]
+},
+{
+"name": "frame air",
+"sound": "BURST",
+"role": "light curtains slide apart",
+"at": 3.535,
+"gain": -19,
+"src": {
+"file": "0152",
+"start": 10,
+"dur": 2
+},
+"chain": [
+{
+"op": "speed",
+"x": [
+[
+0,
+1.5
+],
+[
+1,
+0.7
+]
+]
+},
+{
+"op": "sweep",
+"f": [
+[
+0,
+3800
+],
+[
+1,
+500
+]
+]
+},
+{
+"op": "env",
+"points": [
+[
+0,
+-60
+],
+[
+0.06,
+0
+],
+[
+1,
+-60
+]
+]
+},
+{
+"op": "width",
+"x": 1.8
+}
+]
+},
+{
+"name": "stutter59",
+"sound": "GLITCH",
+"role": "the picture jumps",
+"at": 3.15,
+"gain": -16,
+"src": {
+"file": "3326",
+"start": 0.2,
+"dur": 0.26
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.48
+},
+{
+"op": "distort",
+"drive": 16
+},
+{
+"op": "trem",
+"f": 156,
+"depth": 0.7
+},
+{
+"op": "band",
+"f": 560,
+"oct": 2.4
+},
+{
+"op": "lp",
+"f": 3000
+}
+],
+"fade": [
+0.002,
+0.03
+],
+"pan": 0.45,
+"room": 0.12
+},
+{
+"name": "crunch59",
+"sound": "GLITCH",
+"role": "hard edge of the jump",
+"at": 3.15,
+"gain": -15,
+"src": {
+"file": "2205",
+"start": 0.95,
+"dur": 0.12
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.36
+},
+{
+"op": "distort",
+"drive": 10,
+"mix": 0.6
+},
+{
+"op": "lp",
+"f": 2700
+}
+],
+"hit": true,
+"fade": [
+0.001,
+0.06
+],
+"pan": 0.2,
+"room": 0.2
+},
+{
+"name": "thud59",
+"sound": "GLITCH",
+"role": "weight of a white flash",
+"at": 3.15,
+"gain": -14,
+"src": {
+"file": "2340",
+"start": 0,
+"dur": 0.5
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.9
+},
+{
+"op": "lp",
+"f": 520
+},
+{
+"op": "distort",
+"drive": 6,
+"mix": 0.5
+}
+],
+"hit": true,
+"fade": [
+0.002,
+0.2
+],
+"room": 0.15
+},
+{
+"name": "crunch62",
+"sound": "GLITCH",
+"role": "hard edge of the jump",
+"at": 3.25,
+"gain": -20,
+"src": {
+"file": "2208",
+"start": 0.45,
+"dur": 0.12
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.36
+},
+{
+"op": "distort",
+"drive": 10,
+"mix": 0.6
+},
+{
+"op": "lp",
+"f": 2700
+}
+],
+"hit": true,
+"fade": [
+0.001,
+0.06
+],
+"pan": 0.2,
+"room": 0.2
+},
+{
+"name": "stutter63",
+"sound": "GLITCH",
+"role": "the picture jumps",
+"at": 3.333,
+"gain": -13,
+"src": {
+"file": "3326",
+"start": 0.2,
+"dur": 0.26
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.55
+},
+{
+"op": "distort",
+"drive": 16
+},
+{
+"op": "trem",
+"f": 156,
+"depth": 0.7
+},
+{
+"op": "band",
+"f": 700,
+"oct": 2.4
+},
+{
+"op": "lp",
+"f": 3000
+}
+],
+"fade": [
+0.002,
+0.03
+],
+"pan": 0.45,
+"room": 0.12
+},
+{
+"name": "crunch63",
+"sound": "GLITCH",
+"role": "hard edge of the jump",
+"at": 3.333,
+"gain": -15,
+"src": {
+"file": "2205",
+"start": 0.95,
+"dur": 0.12
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.42
+},
+{
+"op": "distort",
+"drive": 10,
+"mix": 0.6
+},
+{
+"op": "lp",
+"f": 2700
+}
+],
+"hit": true,
+"fade": [
+0.001,
+0.06
+],
+"pan": 0.3,
+"room": 0.2
+},
+{
+"name": "thud63",
+"sound": "GLITCH",
+"role": "weight of a white flash",
+"at": 3.333,
+"gain": -11,
+"src": {
+"file": "2340",
+"start": 0,
+"dur": 0.5
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.9
+},
+{
+"op": "lp",
+"f": 520
+},
+{
+"op": "distort",
+"drive": 6,
+"mix": 0.5
+}
+],
+"hit": true,
+"fade": [
+0.002,
+0.2
+],
+"room": 0.15
+},
+{
+"name": "crunch66",
+"sound": "GLITCH",
+"role": "hard edge of the jump",
+"at": 3.467,
+"gain": -23,
+"src": {
+"file": "2208",
+"start": 0.45,
+"dur": 0.12
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.42
+},
+{
+"op": "distort",
+"drive": 10,
+"mix": 0.6
+},
+{
+"op": "lp",
+"f": 2700
+}
+],
+"hit": true,
+"fade": [
+0.001,
+0.06
+],
+"pan": 0.3,
+"room": 0.2
+},
+{
+"name": "crunch67",
+"sound": "GLITCH",
+"role": "hard edge of the jump",
+"at": 3.583,
+"gain": -22,
+"src": {
+"file": "2205",
+"start": 0.95,
+"dur": 0.12
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.5
+},
+{
+"op": "distort",
+"drive": 10,
+"mix": 0.6
+},
+{
+"op": "lp",
+"f": 2700
+}
+],
+"hit": true,
+"fade": [
+0.001,
+0.06
+],
+"pan": -0.4,
+"room": 0.2
+},
+{
+"name": "stutter68",
+"sound": "GLITCH",
+"role": "the picture jumps",
+"at": 3.667,
+"gain": -17,
+"src": {
+"file": "3326",
+"start": 0.2,
+"dur": 0.26
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.48
+},
+{
+"op": "distort",
+"drive": 16
+},
+{
+"op": "trem",
+"f": 112,
+"depth": 0.7
+},
+{
+"op": "band",
+"f": 560,
+"oct": 2.4
+},
+{
+"op": "lp",
+"f": 3000
+}
+],
+"fade": [
+0.002,
+0.03
+],
+"pan": -0.35,
+"room": 0.12
+},
+{
+"name": "crunch68",
+"sound": "GLITCH",
+"role": "hard edge of the jump",
+"at": 3.667,
+"gain": -16,
+"src": {
+"file": "2208",
+"start": 0.24,
+"dur": 0.12
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.36
+},
+{
+"op": "distort",
+"drive": 10,
+"mix": 0.6
+},
+{
+"op": "lp",
+"f": 2700
+}
+],
+"hit": true,
+"fade": [
+0.001,
+0.06
+],
+"pan": 0.2,
+"room": 0.2
+},
+{
+"name": "thud68",
+"sound": "GLITCH",
+"role": "weight of a white flash",
+"at": 3.667,
+"gain": -15,
+"src": {
+"file": "2340",
+"start": 0,
+"dur": 0.5
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.9
+},
+{
+"op": "lp",
+"f": 520
+},
+{
+"op": "distort",
+"drive": 6,
+"mix": 0.5
+}
+],
+"hit": true,
+"fade": [
+0.002,
+0.2
+],
+"room": 0.15
+},
+{
+"name": "crunch71",
+"sound": "GLITCH",
+"role": "hard edge of the jump",
+"at": 3.733,
+"gain": -22,
+"src": {
+"file": "2205",
+"start": 0.95,
+"dur": 0.12
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.36
+},
+{
+"op": "distort",
+"drive": 10,
+"mix": 0.6
+},
+{
+"op": "lp",
+"f": 2700
+}
+],
+"hit": true,
+"fade": [
+0.001,
+0.06
+],
+"pan": 0.2,
+"room": 0.2
+},
+{
+"name": "stutter72",
+"sound": "GLITCH",
+"role": "the picture jumps",
+"at": 3.8,
+"gain": -17,
+"src": {
+"file": "3326",
+"start": 0.2,
+"dur": 0.26
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.55
+},
+{
+"op": "distort",
+"drive": 16
+},
+{
+"op": "trem",
+"f": 112,
+"depth": 0.7
+},
+{
+"op": "band",
+"f": 700,
+"oct": 2.4
+},
+{
+"op": "lp",
+"f": 3000
+}
+],
+"fade": [
+0.002,
+0.03
+],
+"pan": -0.35,
+"room": 0.12
+},
+{
+"name": "crunch72",
+"sound": "GLITCH",
+"role": "hard edge of the jump",
+"at": 3.8,
+"gain": -16,
+"src": {
+"file": "2208",
+"start": 0.24,
+"dur": 0.12
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.42
+},
+{
+"op": "distort",
+"drive": 10,
+"mix": 0.6
+},
+{
+"op": "lp",
+"f": 2700
+}
+],
+"hit": true,
+"fade": [
+0.001,
+0.06
+],
+"pan": 0.3,
+"room": 0.2
+},
+{
+"name": "thud72",
+"sound": "GLITCH",
+"role": "weight of a white flash",
+"at": 3.8,
+"gain": -15,
+"src": {
+"file": "2340",
+"start": 0,
+"dur": 0.5
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.9
+},
+{
+"op": "lp",
+"f": 520
+},
+{
+"op": "distort",
+"drive": 6,
+"mix": 0.5
+}
+],
+"hit": true,
+"fade": [
+0.002,
+0.2
+],
+"room": 0.15
+},
+{
+"name": "stutter75",
+"sound": "GLITCH",
+"role": "the picture jumps",
+"at": 4.067,
+"gain": -19,
+"src": {
+"file": "3326",
+"start": 0.2,
+"dur": 0.26
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.55
+},
+{
+"op": "distort",
+"drive": 16
+},
+{
+"op": "trem",
+"f": 156,
+"depth": 0.7
+},
+{
+"op": "band",
+"f": 700,
+"oct": 2.4
+},
+{
+"op": "lp",
+"f": 3000
+}
+],
+"fade": [
+0.002,
+0.03
+],
+"pan": 0.45,
+"room": 0.12
+},
+{
+"name": "crunch75",
+"sound": "GLITCH",
+"role": "hard edge of the jump",
+"at": 4.067,
+"gain": -18,
+"src": {
+"file": "2205",
+"start": 0.95,
+"dur": 0.12
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.42
+},
+{
+"op": "distort",
+"drive": 10,
+"mix": 0.6
+},
+{
+"op": "lp",
+"f": 2700
+}
+],
+"hit": true,
+"fade": [
+0.001,
+0.06
+],
+"pan": 0.3,
+"room": 0.2
+},
+{
+"name": "cube hum",
+"sound": "LOOP",
+"role": "the cube turns, deep and soft",
+"at": 3.6,
+"gain": -19,
+"src": {
+"file": "0296",
+"start": 1.0,
+"dur": 6
+},
+"chain": [
+{
+"op": "tame"
+},
+{
+"op": "loop",
+"dur": 21.95,
+"join": 0.9
+},
+{
+"op": "speed",
+"x": 1.0
+},
+{
+"op": "lp",
+"f": 520
+},
+{
+"op": "trem",
+"f": 0.465,
+"depth": 0.45
+},
+{
+"op": "env",
+"points": [
+[
+0,
+-60
+],
+[
+1.2,
+-2
+],
+[
+20.95,
+0
+],
+[
+21.83,
+1.5
+],
+[
+21.95,
+-60
+]
+]
+}
+],
+"duck": true,
+"hall": 0.1
+},
+{
+"name": "cube choir",
+"sound": "LOOP",
+"role": "light sings very quietly",
+"at": 3.6,
+"gain": -23,
+"src": {
+"file": "0722",
+"start": 4,
+"dur": 7
+},
+"chain": [
+{
+"op": "tame"
+},
+{
+"op": "loop",
+"dur": 21.95,
+"join": 0.9
+},
+{
+"op": "resonate",
+"notes": [
+110,
+164.8,
+220,
+329.6,
+493.9
+],
+"q": 90
+},
+{
+"op": "lp",
+"f": 1500
+},
+{
+"op": "trem",
+"f": 0.23,
+"depth": 0.4
+},
+{
+"op": "env",
+"points": [
+[
+0,
+-60
+],
+[
+1.2,
+-2
+],
+[
+20.95,
+0
+],
+[
+21.83,
+1.5
+],
+[
+21.95,
+-60
+]
+]
+}
+],
+"duck": true,
+"hall": 0.4
+},
+{
+"name": "light water",
+"sound": "LOOP",
+"role": "the water of light flows",
+"at": 3.6,
+"gain": -24,
+"src": {
+"file": "0152",
+"start": 14,
+"dur": 8
+},
+"chain": [
+{
+"op": "tame"
+},
+{
+"op": "loop",
+"dur": 21.95,
+"join": 0.9
+},
+{
+"op": "speed",
+"x": 0.62
+},
+{
+"op": "sweep",
+"f": [
+[
+0,
+900
+],
+[
+10.975,
+1300
+],
+[
+21.95,
+900
+]
+]
+},
+{
+"op": "hp",
+"f": 260
+},
+{
+"op": "trem",
+"f": 0.465,
+"depth": 0.6
+},
+{
+"op": "width",
+"x": 1.6
+},
+{
+"op": "env",
+"points": [
+[
+0,
+-60
+],
+[
+1.2,
+-2
+],
+[
+20.95,
+0
+],
+[
+21.83,
+1.5
+],
+[
+21.95,
+-60
+]
+]
+}
+],
+"duck": true,
+"hall": 0.15
+},
+{
+"name": "floor pulse",
+"sound": "LOOP",
+"role": "every wave that runs over the floor",
+"at": 4.05,
+"gain": -17,
+"src": {
+"file": "0152",
+"start": 22,
+"dur": 1.6
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.5
+},
+{
+"op": "sweep",
+"f": [
+[
+0,
+300
+],
+[
+0.5,
+900
+],
+[
+1.8,
+200
+]
+]
+},
+{
+"op": "env",
+"points": [
+[
+0,
+-60
+],
+[
+0.45,
+0
+],
+[
+1.8,
+-60
+]
+]
+}
+],
+"rep": {
+"times": [
+4.05,
+6.2,
+8.35,
+10.5,
+12.65,
+14.8,
+16.95,
+19.1,
+21.25,
+23.4
+],
+"bend": 0.03,
+"pan": 0.15,
+"level": 1
+},
+"fade": [
+0.03,
+0.6
+],
+"room": 0.3,
+"duck": true
+},
+{
+"name": "loop glass",
+"sound": "LOOP",
+"role": "glass cubes turn in the light",
+"at": 5.0,
+"gain": -22,
+"src": {
+"file": "2205",
+"start": 0.22,
+"dur": 1.2
+},
+"chain": [
+{
+"op": "grains",
+"dur": 20,
+"n": 70,
+"size": 0.09,
+"speed": [
+0.32,
+0.55
+]
+},
+{
+"op": "lp",
+"f": 2600
+}
+],
+"hall": 0.6,
+"fade": [
+1,
+2
+],
+"duck": true
+},
+{
+"name": "flicker0",
+"sound": "GLITCH",
+"role": "one flicker of the picture",
+"at": 4.733,
+"gain": -15,
+"src": {
+"file": "3326",
+"start": 0.2,
+"dur": 0.28
+},
+"chain": [
+{
+"op": "stretch",
+"x": 1.5699999999999998
+},
+{
+"op": "distort",
+"drive": 12
+},
+{
+"op": "trem",
+"f": [
+[
+0,
+150
+],
+[
+0.314,
+70
+]
+],
+"depth": 0.6
+},
+{
+"op": "band",
+"f": 760,
+"oct": 2.6
+},
+{
+"op": "lp",
+"f": 2800
+},
+{
+"op": "env",
+"points": [
+[
+0,
+-30
+],
+[
+0.02,
+0
+],
+[
+0.05399999999999963,
+-9
+],
+[
+0.08399999999999963,
+-1
+],
+[
+0.15400000000000016,
+-9
+],
+[
+0.18400000000000016,
+-1
+],
+[
+0.314,
+-60
+]
+]
+}
+],
+"fade": [
+0.004,
+0.04
+],
+"pan": -0.3,
+"room": 0.2
+},
+{
+"name": "shiver0",
+"sound": "GLITCH",
+"role": "glass edge of the flicker",
+"at": 4.733,
+"gain": -21,
+"src": {
+"file": "2205",
+"start": 0.22,
+"dur": 1.1
+},
+"chain": [
+{
+"op": "grains",
+"dur": 0.41400000000000003,
+"n": 27,
+"size": 0.05,
+"speed": [
+0.4,
+0.8
+]
+},
+{
+"op": "lp",
+"f": 3000
+}
+],
+"fade": [
+0.01,
+0.08
+],
+"hall": 0.25
+},
+{
+"name": "push0",
+"sound": "GLITCH",
+"role": "soft weight of the white floor",
+"at": 4.733,
+"gain": -15,
+"src": {
+"file": "2340",
+"start": 0,
+"dur": 0.7
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.7
+},
+{
+"op": "lp",
+"f": 380
+},
+{
+"op": "distort",
+"drive": 4,
+"mix": 0.4
+}
+],
+"fade": [
+0.02,
+0.25
+],
+"room": 0.2
+},
+{
+"name": "flicker3",
+"sound": "GLITCH",
+"role": "one flicker of the picture",
+"at": 5.467,
+"gain": -15,
+"src": {
+"file": "3326",
+"start": 0.2,
+"dur": 0.28
+},
+"chain": [
+{
+"op": "stretch",
+"x": 1.2
+},
+{
+"op": "distort",
+"drive": 12
+},
+{
+"op": "trem",
+"f": [
+[
+0,
+150
+],
+[
+0.16,
+70
+]
+],
+"depth": 0.6
+},
+{
+"op": "band",
+"f": 760,
+"oct": 2.6
+},
+{
+"op": "lp",
+"f": 2800
+},
+{
+"op": "env",
+"points": [
+[
+0,
+-30
+],
+[
+0.02,
+0
+],
+[
+0.16,
+-60
+]
+]
+}
+],
+"fade": [
+0.004,
+0.04
+],
+"pan": -0.3,
+"room": 0.2
+},
+{
+"name": "shiver3",
+"sound": "GLITCH",
+"role": "glass edge of the flicker",
+"at": 5.467,
+"gain": -21,
+"src": {
+"file": "2205",
+"start": 0.22,
+"dur": 1.1
+},
+"chain": [
+{
+"op": "grains",
+"dur": 0.26,
+"n": 22,
+"size": 0.05,
+"speed": [
+0.4,
+0.8
+]
+},
+{
+"op": "lp",
+"f": 3000
+}
+],
+"fade": [
+0.01,
+0.08
+],
+"hall": 0.25
+},
+{
+"name": "push3",
+"sound": "GLITCH",
+"role": "soft weight of the white floor",
+"at": 5.467,
+"gain": -15,
+"src": {
+"file": "2340",
+"start": 0,
+"dur": 0.7
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.7
+},
+{
+"op": "lp",
+"f": 380
+},
+{
+"op": "distort",
+"drive": 4,
+"mix": 0.4
+}
+],
+"fade": [
+0.02,
+0.25
+],
+"room": 0.2
+},
+{
+"name": "flicker4",
+"sound": "GLITCH",
+"role": "one flicker of the picture",
+"at": 6.867,
+"gain": -15,
+"src": {
+"file": "3326",
+"start": 0.2,
+"dur": 0.28
+},
+"chain": [
+{
+"op": "stretch",
+"x": 2.0650000000000097
+},
+{
+"op": "distort",
+"drive": 12
+},
+{
+"op": "trem",
+"f": [
+[
+0,
+150
+],
+[
+0.413000000000002,
+70
+]
+],
+"depth": 0.6
+},
+{
+"op": "band",
+"f": 980,
+"oct": 2.6
+},
+{
+"op": "lp",
+"f": 2800
+},
+{
+"op": "env",
+"points": [
+[
+0,
+-30
+],
+[
+0.02,
+0
+],
+[
+0.08599999999999966,
+-9
+],
+[
+0.11599999999999966,
+-1
+],
+[
+0.15299999999999983,
+-9
+],
+[
+0.18299999999999983,
+-1
+],
+[
+0.2530000000000012,
+-9
+],
+[
+0.28300000000000125,
+-1
+],
+[
+0.413000000000002,
+-60
+]
+]
+}
+],
+"fade": [
+0.004,
+0.04
+],
+"pan": 0.3,
+"room": 0.2
+},
+{
+"name": "shiver4",
+"sound": "GLITCH",
+"role": "glass edge of the flicker",
+"at": 6.867,
+"gain": -21,
+"src": {
+"file": "2205",
+"start": 0.22,
+"dur": 1.1
+},
+"chain": [
+{
+"op": "grains",
+"dur": 0.513000000000002,
+"n": 30,
+"size": 0.05,
+"speed": [
+0.4,
+0.8
+]
+},
+{
+"op": "lp",
+"f": 3000
+}
+],
+"fade": [
+0.01,
+0.08
+],
+"hall": 0.25
+},
+{
+"name": "push4",
+"sound": "GLITCH",
+"role": "soft weight of the white floor",
+"at": 6.867,
+"gain": -15,
+"src": {
+"file": "2340",
+"start": 0,
+"dur": 0.7
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.7
+},
+{
+"op": "lp",
+"f": 380
+},
+{
+"op": "distort",
+"drive": 4,
+"mix": 0.4
+}
+],
+"fade": [
+0.02,
+0.25
+],
+"room": 0.2
+},
+{
+"name": "flicker8",
+"sound": "GLITCH",
+"role": "one flicker of the picture",
+"at": 8.367,
+"gain": -15,
+"src": {
+"file": "3326",
+"start": 0.2,
+"dur": 0.28
+},
+"chain": [
+{
+"op": "stretch",
+"x": 1.5650000000000026
+},
+{
+"op": "distort",
+"drive": 12
+},
+{
+"op": "trem",
+"f": [
+[
+0,
+150
+],
+[
+0.31300000000000056,
+70
+]
+],
+"depth": 0.6
+},
+{
+"op": "band",
+"f": 620,
+"oct": 2.6
+},
+{
+"op": "lp",
+"f": 2800
+},
+{
+"op": "env",
+"points": [
+[
+0,
+-30
+],
+[
+0.02,
+0
+],
+[
+0.053000000000000186,
+-9
+],
+[
+0.08300000000000018,
+-1
+],
+[
+0.31300000000000056,
+-60
+]
+]
+}
+],
+"fade": [
+0.004,
+0.04
+],
+"pan": 0,
+"room": 0.2
+},
+{
+"name": "shiver8",
+"sound": "GLITCH",
+"role": "glass edge of the flicker",
+"at": 8.367,
+"gain": -21,
+"src": {
+"file": "2205",
+"start": 0.22,
+"dur": 1.1
+},
+"chain": [
+{
+"op": "grains",
+"dur": 0.4130000000000006,
+"n": 27,
+"size": 0.05,
+"speed": [
+0.4,
+0.8
+]
+},
+{
+"op": "lp",
+"f": 3000
+}
+],
+"fade": [
+0.01,
+0.08
+],
+"hall": 0.25
+},
+{
+"name": "push8",
+"sound": "GLITCH",
+"role": "soft weight of the white floor",
+"at": 8.367,
+"gain": -15,
+"src": {
+"file": "2340",
+"start": 0,
+"dur": 0.7
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.7
+},
+{
+"op": "lp",
+"f": 380
+},
+{
+"op": "distort",
+"drive": 4,
+"mix": 0.4
+}
+],
+"fade": [
+0.02,
+0.25
+],
+"room": 0.2
+},
+{
+"name": "flicker10",
+"sound": "GLITCH",
+"role": "one flicker of the picture",
+"at": 9.917,
+"gain": -19,
+"src": {
+"file": "3326",
+"start": 0.2,
+"dur": 0.28
+},
+"chain": [
+{
+"op": "stretch",
+"x": 1.65
+},
+{
+"op": "distort",
+"drive": 12
+},
+{
+"op": "trem",
+"f": [
+[
+0,
+150
+],
+[
+0.33,
+70
+]
+],
+"depth": 0.6
+},
+{
+"op": "band",
+"f": 980,
+"oct": 2.6
+},
+{
+"op": "lp",
+"f": 2800
+},
+{
+"op": "env",
+"points": [
+[
+0,
+-30
+],
+[
+0.02,
+0
+],
+[
+0.08599999999999966,
+-9
+],
+[
+0.11599999999999966,
+-1
+],
+[
+0.1699999999999993,
+-9
+],
+[
+0.1999999999999993,
+-1
+],
+[
+0.33,
+-60
+]
+]
+}
+],
+"fade": [
+0.004,
+0.04
+],
+"pan": 0.3,
+"room": 0.2
+},
+{
+"name": "shiver10",
+"sound": "GLITCH",
+"role": "glass edge of the flicker",
+"at": 9.917,
+"gain": -25,
+"src": {
+"file": "2205",
+"start": 0.22,
+"dur": 1.1
+},
+"chain": [
+{
+"op": "grains",
+"dur": 0.43000000000000005,
+"n": 27,
+"size": 0.05,
+"speed": [
+0.4,
+0.8
+]
+},
+{
+"op": "lp",
+"f": 3000
+}
+],
+"fade": [
+0.01,
+0.08
+],
+"hall": 0.25
+},
+{
+"name": "flicker13",
+"sound": "GLITCH",
+"role": "one flicker of the picture",
+"at": 11.533,
+"gain": -15,
+"src": {
+"file": "3326",
+"start": 0.2,
+"dur": 0.28
+},
+"chain": [
+{
+"op": "stretch",
+"x": 4.900000000000001
+},
+{
+"op": "distort",
+"drive": 12
+},
+{
+"op": "trem",
+"f": [
+[
+0,
+150
+],
+[
+0.9800000000000003,
+70
+]
+],
+"depth": 0.6
+},
+{
+"op": "band",
+"f": 980,
+"oct": 2.6
+},
+{
+"op": "lp",
+"f": 2800
+},
+{
+"op": "env",
+"points": [
+[
+0,
+-30
+],
+[
+0.02,
+0
+],
+[
+0.06999999999999965,
+-9
+],
+[
+0.09999999999999964,
+-1
+],
+[
+0.13699999999999982,
+-9
+],
+[
+0.16699999999999982,
+-1
+],
+[
+0.28700000000000014,
+-9
+],
+[
+0.31700000000000017,
+-1
+],
+[
+0.5200000000000007,
+-9
+],
+[
+0.5500000000000007,
+-1
+],
+[
+0.8199999999999996,
+-9
+],
+[
+0.8499999999999996,
+-1
+],
+[
+0.9800000000000003,
+-60
+]
+]
+}
+],
+"fade": [
+0.004,
+0.04
+],
+"pan": 0.3,
+"room": 0.2
+},
+{
+"name": "shiver13",
+"sound": "GLITCH",
+"role": "glass edge of the flicker",
+"at": 11.533,
+"gain": -21,
+"src": {
+"file": "2205",
+"start": 0.22,
+"dur": 1.1
+},
+"chain": [
+{
+"op": "grains",
+"dur": 1.0800000000000003,
+"n": 47,
+"size": 0.05,
+"speed": [
+0.4,
+0.8
+]
+},
+{
+"op": "lp",
+"f": 3000
+}
+],
+"fade": [
+0.01,
+0.08
+],
+"hall": 0.25
+},
+{
+"name": "push13",
+"sound": "GLITCH",
+"role": "soft weight of the white floor",
+"at": 11.533,
+"gain": -15,
+"src": {
+"file": "2340",
+"start": 0,
+"dur": 0.7
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.7
+},
+{
+"op": "lp",
+"f": 380
+},
+{
+"op": "distort",
+"drive": 4,
+"mix": 0.4
+}
+],
+"fade": [
+0.02,
+0.25
+],
+"room": 0.2
+},
+{
+"name": "flicker19",
+"sound": "GLITCH",
+"role": "one flicker of the picture",
+"at": 13.8,
+"gain": -19,
+"src": {
+"file": "3326",
+"start": 0.2,
+"dur": 0.28
+},
+"chain": [
+{
+"op": "stretch",
+"x": 1.3999999999999964
+},
+{
+"op": "distort",
+"drive": 12
+},
+{
+"op": "trem",
+"f": [
+[
+0,
+150
+],
+[
+0.2799999999999993,
+70
+]
+],
+"depth": 0.6
+},
+{
+"op": "band",
+"f": 980,
+"oct": 2.6
+},
+{
+"op": "lp",
+"f": 2800
+},
+{
+"op": "env",
+"points": [
+[
+0,
+-30
+],
+[
+0.02,
+0
+],
+[
+0.08700000000000088,
+-9
+],
+[
+0.11700000000000088,
+-1
+],
+[
+0.2799999999999993,
+-60
+]
+]
+}
+],
+"fade": [
+0.004,
+0.04
+],
+"pan": 0.3,
+"room": 0.2
+},
+{
+"name": "shiver19",
+"sound": "GLITCH",
+"role": "glass edge of the flicker",
+"at": 13.8,
+"gain": -25,
+"src": {
+"file": "2205",
+"start": 0.22,
+"dur": 1.1
+},
+"chain": [
+{
+"op": "grains",
+"dur": 0.37999999999999934,
+"n": 26,
+"size": 0.05,
+"speed": [
+0.4,
+0.8
+]
+},
+{
+"op": "lp",
+"f": 3000
+}
+],
+"fade": [
+0.01,
+0.08
+],
+"hall": 0.25
+},
+{
+"name": "flicker21",
+"sound": "GLITCH",
+"role": "one flicker of the picture",
+"at": 15.25,
+"gain": -19,
+"src": {
+"file": "3326",
+"start": 0.2,
+"dur": 0.28
+},
+"chain": [
+{
+"op": "stretch",
+"x": 1.9000000000000035
+},
+{
+"op": "distort",
+"drive": 12
+},
+{
+"op": "trem",
+"f": [
+[
+0,
+150
+],
+[
+0.3800000000000007,
+70
+]
+],
+"depth": 0.6
+},
+{
+"op": "band",
+"f": 760,
+"oct": 2.6
+},
+{
+"op": "lp",
+"f": 2800
+},
+{
+"op": "env",
+"points": [
+[
+0,
+-30
+],
+[
+0.02,
+0
+],
+[
+0.1370000000000016,
+-9
+],
+[
+0.1670000000000016,
+-1
+],
+[
+0.22,
+-9
+],
+[
+0.25,
+-1
+],
+[
+0.3800000000000007,
+-60
+]
+]
+}
+],
+"fade": [
+0.004,
+0.04
+],
+"pan": -0.3,
+"room": 0.2
+},
+{
+"name": "shiver21",
+"sound": "GLITCH",
+"role": "glass edge of the flicker",
+"at": 15.25,
+"gain": -25,
+"src": {
+"file": "2205",
+"start": 0.22,
+"dur": 1.1
+},
+"chain": [
+{
+"op": "grains",
+"dur": 0.48000000000000076,
+"n": 29,
+"size": 0.05,
+"speed": [
+0.4,
+0.8
+]
+},
+{
+"op": "lp",
+"f": 3000
+}
+],
+"fade": [
+0.01,
+0.08
+],
+"hall": 0.25
+},
+{
+"name": "flicker24",
+"sound": "GLITCH",
+"role": "one flicker of the picture",
+"at": 16.6,
+"gain": -19,
+"src": {
+"file": "3326",
+"start": 0.2,
+"dur": 0.28
+},
+"chain": [
+{
+"op": "stretch",
+"x": 1.2
+},
+{
+"op": "distort",
+"drive": 12
+},
+{
+"op": "trem",
+"f": [
+[
+0,
+150
+],
+[
+0.16,
+70
+]
+],
+"depth": 0.6
+},
+{
+"op": "band",
+"f": 760,
+"oct": 2.6
+},
+{
+"op": "lp",
+"f": 2800
+},
+{
+"op": "env",
+"points": [
+[
+0,
+-30
+],
+[
+0.02,
+0
+],
+[
+0.16,
+-60
+]
+]
+}
+],
+"fade": [
+0.004,
+0.04
+],
+"pan": -0.3,
+"room": 0.2
+},
+{
+"name": "shiver24",
+"sound": "GLITCH",
+"role": "glass edge of the flicker",
+"at": 16.6,
+"gain": -25,
+"src": {
+"file": "2205",
+"start": 0.22,
+"dur": 1.1
+},
+"chain": [
+{
+"op": "grains",
+"dur": 0.26,
+"n": 22,
+"size": 0.05,
+"speed": [
+0.4,
+0.8
+]
+},
+{
+"op": "lp",
+"f": 3000
+}
+],
+"fade": [
+0.01,
+0.08
+],
+"hall": 0.25
+},
+{
+"name": "flicker25",
+"sound": "GLITCH",
+"role": "one flicker of the picture",
+"at": 18.4,
+"gain": -15,
+"src": {
+"file": "3326",
+"start": 0.2,
+"dur": 0.28
+},
+"chain": [
+{
+"op": "stretch",
+"x": 4.814999999999995
+},
+{
+"op": "distort",
+"drive": 12
+},
+{
+"op": "trem",
+"f": [
+[
+0,
+150
+],
+[
+0.9629999999999991,
+70
+]
+],
+"depth": 0.6
+},
+{
+"op": "band",
+"f": 980,
+"oct": 2.6
+},
+{
+"op": "lp",
+"f": 2800
+},
+{
+"op": "env",
+"points": [
+[
+0,
+-30
+],
+[
+0.02,
+0
+],
+[
+0.06999999999999787,
+-9
+],
+[
+0.09999999999999787,
+-1
+],
+[
+0.11999999999999858,
+-9
+],
+[
+0.14999999999999858,
+-1
+],
+[
+0.22,
+-9
+],
+[
+0.25,
+-1
+],
+[
+0.5370000000000001,
+-9
+],
+[
+0.5670000000000002,
+-1
+],
+[
+0.5870000000000009,
+-9
+],
+[
+0.6170000000000009,
+-1
+],
+[
+0.6869999999999987,
+-9
+],
+[
+0.7169999999999987,
+-1
+],
+[
+0.7700000000000007,
+-9
+],
+[
+0.8000000000000007,
+-1
+],
+[
+0.9629999999999991,
+-60
+]
+]
+}
+],
+"fade": [
+0.004,
+0.04
+],
+"pan": 0.3,
+"room": 0.2
+},
+{
+"name": "shiver25",
+"sound": "GLITCH",
+"role": "glass edge of the flicker",
+"at": 18.4,
+"gain": -21,
+"src": {
+"file": "2205",
+"start": 0.22,
+"dur": 1.1
+},
+"chain": [
+{
+"op": "grains",
+"dur": 1.062999999999999,
+"n": 46,
+"size": 0.05,
+"speed": [
+0.4,
+0.8
+]
+},
+{
+"op": "lp",
+"f": 3000
+}
+],
+"fade": [
+0.01,
+0.08
+],
+"hall": 0.25
+},
+{
+"name": "push25",
+"sound": "GLITCH",
+"role": "soft weight of the white floor",
+"at": 18.4,
+"gain": -15,
+"src": {
+"file": "2340",
+"start": 0,
+"dur": 0.7
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.7
+},
+{
+"op": "lp",
+"f": 380
+},
+{
+"op": "distort",
+"drive": 4,
+"mix": 0.4
+}
+],
+"fade": [
+0.02,
+0.25
+],
+"room": 0.2
+},
+{
+"name": "flicker33",
+"sound": "GLITCH",
+"role": "one flicker of the picture",
+"at": 20.583,
+"gain": -15,
+"src": {
+"file": "3326",
+"start": 0.2,
+"dur": 0.28
+},
+"chain": [
+{
+"op": "stretch",
+"x": 2.404999999999999
+},
+{
+"op": "distort",
+"drive": 12
+},
+{
+"op": "trem",
+"f": [
+[
+0,
+150
+],
+[
+0.4809999999999998,
+70
+]
+],
+"depth": 0.6
+},
+{
+"op": "band",
+"f": 760,
+"oct": 2.6
+},
+{
+"op": "lp",
+"f": 2800
+},
+{
+"op": "env",
+"points": [
+[
+0,
+-30
+],
+[
+0.02,
+0
+],
+[
+0.08700000000000088,
+-9
+],
+[
+0.11700000000000088,
+-1
+],
+[
+0.2039999999999982,
+-9
+],
+[
+0.2339999999999982,
+-1
+],
+[
+0.3039999999999996,
+-9
+],
+[
+0.33399999999999963,
+-1
+],
+[
+0.4809999999999998,
+-60
+]
+]
+}
+],
+"fade": [
+0.004,
+0.04
+],
+"pan": -0.3,
+"room": 0.2
+},
+{
+"name": "shiver33",
+"sound": "GLITCH",
+"role": "glass edge of the flicker",
+"at": 20.583,
+"gain": -21,
+"src": {
+"file": "2205",
+"start": 0.22,
+"dur": 1.1
+},
+"chain": [
+{
+"op": "grains",
+"dur": 0.5809999999999998,
+"n": 32,
+"size": 0.05,
+"speed": [
+0.4,
+0.8
+]
+},
+{
+"op": "lp",
+"f": 3000
+}
+],
+"fade": [
+0.01,
+0.08
+],
+"hall": 0.25
+},
+{
+"name": "push33",
+"sound": "GLITCH",
+"role": "soft weight of the white floor",
+"at": 20.583,
+"gain": -15,
+"src": {
+"file": "2340",
+"start": 0,
+"dur": 0.7
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.7
+},
+{
+"op": "lp",
+"f": 380
+},
+{
+"op": "distort",
+"drive": 4,
+"mix": 0.4
+}
+],
+"fade": [
+0.02,
+0.25
+],
+"room": 0.2
+},
+{
+"name": "flicker37",
+"sound": "GLITCH",
+"role": "one flicker of the picture",
+"at": 22.117,
+"gain": -15,
+"src": {
+"file": "3326",
+"start": 0.2,
+"dur": 0.28
+},
+"chain": [
+{
+"op": "stretch",
+"x": 2.3149999999999955
+},
+{
+"op": "distort",
+"drive": 12
+},
+{
+"op": "trem",
+"f": [
+[
+0,
+150
+],
+[
+0.46299999999999913,
+70
+]
+],
+"depth": 0.6
+},
+{
+"op": "band",
+"f": 980,
+"oct": 2.6
+},
+{
+"op": "lp",
+"f": 2800
+},
+{
+"op": "env",
+"points": [
+[
+0,
+-30
+],
+[
+0.02,
+0
+],
+[
+0.10299999999999912,
+-9
+],
+[
+0.13299999999999912,
+-1
+],
+[
+0.18600000000000108,
+-9
+],
+[
+0.21600000000000108,
+-1
+],
+[
+0.2859999999999989,
+-9
+],
+[
+0.31599999999999895,
+-1
+],
+[
+0.46299999999999913,
+-60
+]
+]
+}
+],
+"fade": [
+0.004,
+0.04
+],
+"pan": 0.3,
+"room": 0.2
+},
+{
+"name": "shiver37",
+"sound": "GLITCH",
+"role": "glass edge of the flicker",
+"at": 22.117,
+"gain": -21,
+"src": {
+"file": "2205",
+"start": 0.22,
+"dur": 1.1
+},
+"chain": [
+{
+"op": "grains",
+"dur": 0.5629999999999992,
+"n": 31,
+"size": 0.05,
+"speed": [
+0.4,
+0.8
+]
+},
+{
+"op": "lp",
+"f": 3000
+}
+],
+"fade": [
+0.01,
+0.08
+],
+"hall": 0.25
+},
+{
+"name": "push37",
+"sound": "GLITCH",
+"role": "soft weight of the white floor",
+"at": 22.117,
+"gain": -15,
+"src": {
+"file": "2340",
+"start": 0,
+"dur": 0.7
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.7
+},
+{
+"op": "lp",
+"f": 380
+},
+{
+"op": "distort",
+"drive": 4,
+"mix": 0.4
+}
+],
+"fade": [
+0.02,
+0.25
+],
+"room": 0.2
+},
+{
+"name": "flicker41",
+"sound": "GLITCH",
+"role": "one flicker of the picture",
+"at": 24.867,
+"gain": -15,
+"src": {
+"file": "3326",
+"start": 0.2,
+"dur": 0.28
+},
+"chain": [
+{
+"op": "stretch",
+"x": 3.7349999999999897
+},
+{
+"op": "distort",
+"drive": 12
+},
+{
+"op": "trem",
+"f": [
+[
+0,
+150
+],
+[
+0.746999999999998,
+70
+]
+],
+"depth": 0.6
+},
+{
+"op": "band",
+"f": 620,
+"oct": 2.6
+},
+{
+"op": "lp",
+"f": 2800
+},
+{
+"op": "env",
+"points": [
+[
+0,
+-30
+],
+[
+0.02,
+0
+],
+[
+0.02000000000000071,
+-9
+],
+[
+0.05000000000000071,
+-1
+],
+[
+0.08599999999999966,
+-9
+],
+[
+0.11599999999999966,
+-1
+],
+[
+0.15299999999999983,
+-9
+],
+[
+0.18299999999999983,
+-1
+],
+[
+0.2700000000000007,
+-9
+],
+[
+0.3000000000000007,
+-1
+],
+[
+0.3700000000000021,
+-9
+],
+[
+0.40000000000000213,
+-1
+],
+[
+0.47,
+-9
+],
+[
+0.5,
+-1
+],
+[
+0.6029999999999991,
+-9
+],
+[
+0.6329999999999991,
+-1
+],
+[
+0.746999999999998,
+-60
+]
+]
+}
+],
+"fade": [
+0.004,
+0.04
+],
+"pan": 0,
+"room": 0.2
+},
+{
+"name": "shiver41",
+"sound": "GLITCH",
+"role": "glass edge of the flicker",
+"at": 24.867,
+"gain": -21,
+"src": {
+"file": "2205",
+"start": 0.22,
+"dur": 1.1
+},
+"chain": [
+{
+"op": "grains",
+"dur": 0.846999999999998,
+"n": 40,
+"size": 0.05,
+"speed": [
+0.4,
+0.8
+]
+},
+{
+"op": "lp",
+"f": 3000
+}
+],
+"fade": [
+0.01,
+0.08
+],
+"hall": 0.25
+},
+{
+"name": "push41",
+"sound": "GLITCH",
+"role": "soft weight of the white floor",
+"at": 24.867,
+"gain": -15,
+"src": {
+"file": "2340",
+"start": 0,
+"dur": 0.7
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.7
+},
+{
+"op": "lp",
+"f": 380
+},
+{
+"op": "distort",
+"drive": 4,
+"mix": 0.4
+}
+],
+"fade": [
+0.02,
+0.25
+],
+"room": 0.2
+},
+{
+"name": "last ring",
+"sound": "COLLAPSE",
+"role": "white square ring on the ground",
+"at": 25.34,
+"gain": -13,
+"src": {
+"file": "1485",
+"start": 0.08,
+"dur": 1.6
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.72
+},
+{
+"op": "lp",
+"f": 2200
+}
+],
+"hit": true,
+"room": 0.4,
+"fade": [
+0.004,
+0.9
+]
+},
+{
+"name": "power down",
+"sound": "COLLAPSE",
+"role": "the light runs dry",
+"at": 25.55,
+"gain": -14,
+"src": {
+"file": "0722",
+"start": 9,
+"dur": 4
+},
+"chain": [
+{
+"op": "tame"
+},
+{
+"op": "speed",
+"x": [
+[
+0,
+0.75
+],
+[
+1.0,
+0.14
+]
+]
+},
+{
+"op": "sweep",
+"f": [
+[
+0,
+2200
+],
+[
+1.0,
+160
+]
+]
+},
+{
+"op": "env",
+"points": [
+[
+0,
+-60
+],
+[
+0.04,
+0
+],
+[
+0.6,
+-6
+],
+[
+1.0,
+-60
+]
+]
+}
+],
+"hall": 0.3
+},
+{
+"name": "sing down",
+"sound": "COLLAPSE",
+"role": "the chord sinks",
+"at": 25.55,
+"gain": -18,
+"src": {
+"file": "0722",
+"start": 4,
+"dur": 5
+},
+"chain": [
+{
+"op": "tame"
+},
+{
+"op": "resonate",
+"notes": [
+110,
+164.8,
+220,
+329.6
+],
+"q": 80
+},
+{
+"op": "speed",
+"x": [
+[
+0,
+1.15
+],
+[
+1.0,
+0.42
+]
+]
+},
+{
+"op": "env",
+"points": [
+[
+0,
+-60
+],
+[
+0.05,
+0
+],
+[
+1.0,
+-60
+]
+]
+}
+],
+"hall": 0.5
+},
+{
+"name": "fall apart",
+"sound": "COLLAPSE",
+"role": "cubes fly off the shrinking cube",
+"at": 25.65,
+"gain": -16,
+"src": {
+"file": "2205",
+"start": 0.22,
+"dur": 1.2
+},
+"chain": [
+{
+"op": "grains",
+"dur": 1.05,
+"n": 46,
+"size": 0.06,
+"speed": [
+0.5,
+1
+],
+"density": [
+[
+0,
+0.4
+],
+[
+0.6,
+1
+],
+[
+1.05,
+0.2
+]
+]
+},
+{
+"op": "lp",
+"f": 3600
+}
+],
+"room": 0.4,
+"hall": 0.3
+},
+{
+"name": "last pull",
+"sound": "COLLAPSE",
+"role": "the rest is pulled into one point",
+"at": 26.46,
+"gain": -17,
+"src": {
+"file": "1485",
+"start": 0.09,
+"dur": 0.8
+},
+"chain": [
+{
+"op": "speed",
+"x": 1.1
+},
+{
+"op": "reverse"
+},
+{
+"op": "lp",
+"f": 2600
+}
+],
+"ends": true,
+"fade": [
+0.35,
+0.01
+]
+},
+{
+"name": "stutter122",
+"sound": "GLITCH",
+"role": "the picture jumps",
+"at": 26.05,
+"gain": -17,
+"src": {
+"file": "3326",
+"start": 0.2,
+"dur": 0.26
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.48
+},
+{
+"op": "distort",
+"drive": 16
+},
+{
+"op": "trem",
+"f": 94,
+"depth": 0.7
+},
+{
+"op": "band",
+"f": 560,
+"oct": 2.4
+},
+{
+"op": "lp",
+"f": 3000
+}
+],
+"fade": [
+0.002,
+0.03
+],
+"pan": -0.1,
+"room": 0.12
+},
+{
+"name": "crunch122",
+"sound": "GLITCH",
+"role": "hard edge of the jump",
+"at": 26.05,
+"gain": -19,
+"src": {
+"file": "2208",
+"start": 0.45,
+"dur": 0.12
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.36
+},
+{
+"op": "distort",
+"drive": 10,
+"mix": 0.6
+},
+{
+"op": "lp",
+"f": 2700
+}
+],
+"hit": true,
+"fade": [
+0.001,
+0.06
+],
+"pan": 0.2,
+"room": 0.2
+},
+{
+"name": "stutter124",
+"sound": "GLITCH",
+"role": "the picture jumps",
+"at": 26.13,
+"gain": -12,
+"src": {
+"file": "3326",
+"start": 0.2,
+"dur": 0.26
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.7
+},
+{
+"op": "distort",
+"drive": 16
+},
+{
+"op": "trem",
+"f": 112,
+"depth": 0.7
+},
+{
+"op": "band",
+"f": 980,
+"oct": 2.4
+},
+{
+"op": "lp",
+"f": 3000
+}
+],
+"fade": [
+0.002,
+0.03
+],
+"pan": -0.35,
+"room": 0.12
+},
+{
+"name": "crunch124",
+"sound": "GLITCH",
+"role": "hard edge of the jump",
+"at": 26.13,
+"gain": -11,
+"src": {
+"file": "2208",
+"start": 0.24,
+"dur": 0.12
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.5
+},
+{
+"op": "distort",
+"drive": 10,
+"mix": 0.6
+},
+{
+"op": "lp",
+"f": 2700
+}
+],
+"hit": true,
+"fade": [
+0.001,
+0.06
+],
+"pan": -0.4,
+"room": 0.2
+},
+{
+"name": "thud124",
+"sound": "GLITCH",
+"role": "weight of a white flash",
+"at": 26.13,
+"gain": -10,
+"src": {
+"file": "2340",
+"start": 0,
+"dur": 0.5
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.9
+},
+{
+"op": "lp",
+"f": 520
+},
+{
+"op": "distort",
+"drive": 6,
+"mix": 0.5
+}
+],
+"hit": true,
+"fade": [
+0.002,
+0.2
+],
+"room": 0.15
+},
+{
+"name": "star",
+"sound": "COLLAPSE",
+"role": "one last star, soft",
+"at": 26.53,
+"gain": -14,
+"src": {
+"file": "1485",
+"start": 0.075,
+"dur": 2
+},
+"chain": [
+{
+"op": "speed",
+"x": 1.75
+},
+{
+"op": "lp",
+"f": 3200
+},
+{
+"op": "env",
+"points": [
+[
+0,
+-60
+],
+[
+0.03,
+0
+],
+[
+1,
+-30
+]
+]
+}
+],
+"hall": 0.7,
+"fade": [
+0.02,
+0.5
+]
+},
+{
+"name": "star low",
+"sound": "COLLAPSE",
+"role": "soft floor under the star",
+"at": 26.53,
+"gain": -14,
+"src": {
+"file": "2340",
+"start": 0,
+"dur": 1
+},
+"chain": [
+{
+"op": "speed",
+"x": 0.62
+},
+{
+"op": "lp",
+"f": 500
+},
+{
+"op": "distort",
+"drive": 4,
+"mix": 0.4
+}
+],
+"hit": true,
+"fade": [
+0.01,
+0.4
+],
+"room": 0.4
+}
+]
+}
