@@ -1,8 +1,13 @@
-# AKTUELL (2026-12-28, Cloud-Sitzung, spät nachts): `vfx-builder` in `vfx-meister` gemischt, danach Video-Nachbau neu
+# AKTUELL (2026-12-29, Cloud-Sitzung): Video-Nachbau neu, jetzt fast deckungsgleich
+- Der Nutzer fand die erste Fassung „nicht 1 zu 1“. Zweite Runde: Vault `Tools/recreate-shot-blender/scripts/exact/README.md` (Ablauf und Lehren). Film ging in den Chat, wartet auf sein Urteil.
+- Gleich gemessen, alt gegen neu: im Schnitt 10,7 -> 2,8 von 255 daneben, deutlich falsche Stellen 5,6 % -> 0,4 % der Figur. Ein großer Teil davon war Farbe: die Bilder waren mit der falschen Farbtabelle ausgelesen.
+- Lehre für jeden Nachbau: zuerst Farben (bt709), Kamera und Kanten prüfen, dann die Haltung. Nach jedem Render die schlechtesten Bilder ansehen (einmal war der Kopf in 108 Bildern rosa, ohne Fehlermeldung).
+- Das Video und seine Bewegung bleiben Übung: nicht auf GitHub, nicht ins Spiel. Nicht geprüft: Studio, Laptop, Video mit normaler Figur.
+
+# (2026-12-28, davor, Cloud-Sitzung, spät nachts): `vfx-builder` in `vfx-meister` gemischt
 - Lesen: `skills/vfx-meister/references/aura-rezepte.md`. Neu: Baustein `rim` (sechs Arten, fünf Stufen, `"phone": true`), Atem-Angriffe (`roblox/vfx-kit/src/VfxKit/Breath.luau`), `studio=1` in der Vorschau, `aura_check.py`, `picture_check.py`. Original nur privat: Vault `Tools/vfx-builder/`.
 - **Laptop-Sitzung, erst nach einem Ja:** fünf Bilder hochladen (`flip_puff_4x4`, `flip_arcs_4x4`, `flip_stardust_4x4`, `flip_mist_4x4`, `soft_band`), Nummern in `VfxKit/Textures.luau` eintragen, Auren und Atem in Studio ansehen. Bis dahin sind sie dort fast leer.
 - Geprüft: Nachahmung und Vorschau. Nicht: Studio, Handy. Kein Ja für den Einbau in ein Spiel.
-- **Offen:** der Nachbau des Übungs-Videos in Blender ist dem Nutzer „nicht 1 zu 1“ genug und wird neu gemacht.
 
 # (2026-12-28, davor, Cloud-Sitzung, nachts): neuer privater Skill `recreate-shot-blender`
 - Ort: Vault `Tools/recreate-shot-blender/` (SKILL.md lesen). Baut eine Szene aus einem Video in Blender nach. Paket des Nutzers, gemischt mit unseren Werkzeugen. **Keine Lizenz, nie ins öffentliche Repo.**
