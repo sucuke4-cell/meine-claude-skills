@@ -151,6 +151,24 @@ Textures.ids = {
 	gear = "",
 	time_shell = "",
 	frozen_hit = "", -- a blow that stands still
+	mirror_shard = "", -- piece of mirror with polished edges, for beams with four free corners (Marvels.luau, all in colour)
+	mirror_sheen = "", -- streaks of light over a whole mirror
+	silver_lip = "", -- upper edge of liquid silver
+	raven_wing = "", -- shoulder at the top, front edge left
+	raven_top = "", -- body from above, beak at the top
+	raven_side = "", -- body from the side, beak left
+	raven_fly = "", -- two beats of the wings, 4 x 4
+	raven_feather = "",
+	wave_face = "", -- wall of water, crest at the top
+	wave_streak = "", -- water pulled up the wall, closes upwards
+	wave_lip = "", -- the falling edge with foam fingers
+	foam_sheet = "", -- net of foam on the floor
+	foam_burst = "", -- white water thrown up, 4 x 4
+	shade_smoke = "", -- black smoke with a violet edge, 4 x 4
+	shade_pool = "", -- shadow with arms on the floor
+	shade_rag = "", -- strip of a torn cloak
+	water_sheet = "", -- thin water on a floor
+	shade_arms = "", -- arms come out of the floor, 4 x 4
 }
 
 local warned: { [string]: boolean } = {}

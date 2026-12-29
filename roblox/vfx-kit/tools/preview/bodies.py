@@ -185,17 +185,18 @@ def check(name, T, who):  # numbers for every figure: sliding of planted feet, p
 
 
 BONES = [('hip', 'chest'), ('chest', 'head'), ('rua', 'rfa'), ('rfa', 'rh'), ('lua', 'lfa'), ('lfa', 'lh'), ('hip', 'rth'), ('rth', 'rsk'), ('rsk', 'rft'), ('hip', 'lth'), ('lth', 'lsk'), ('lsk', 'lft'), ('chest', 'rua'), ('chest', 'lua')]
-def main(folder, out, sheet=None, *names):
-    lua = []; W = []
-    for name in names or SCENES:
-        T, who, _, ex = SCENES[name](folder); check(name, T, who); r = lambda a: np.round(a, 4).tolist(); js = {'t0': -PRE, 'fps': FPS, 'n': len(T), 'who': {}}
+WIND = {'grow': lambda t, x: V(-1, .3, 0), 'forge': lambda t, x: V(-9 * np.exp(-max(0, t - .3) * 3) * (t > .3) - 1, 2 * (.3 < t < .8), .5), 'sound': lambda t, x: V(-1.5, 0, .5) + sum(V(-16, 3, 0) * np.exp(-(t - c) * 9) * (t > c) for c in CLAPS), 'still': lambda t, x: V(-2, 0, .5)}
+HEAD = ('ArtMoves', 'bodies.py', 'Wonders.luau', 'grow, forge, halt = recordings of real people, sound = set by hand.')
+def main(folder, out, sheet=None, *names, scenes=None, winds=None, head=HEAD):
+    lua = []; W = []; scenes = scenes or SCENES; winds = winds or WIND
+    for name in names or scenes:
+        T, who, _, ex = scenes[name](folder); check(name, T, who); r = lambda a: np.round(a, 4).tolist(); js = {'t0': -PRE, 'fps': FPS, 'n': len(T), 'who': {}}
         for n, P in who.items(): js['who'][n] = {k: r(np.concatenate([p, Q.from_matrix(R).as_quat()], 1)) for k, (p, R) in P.items()}
-        wind = {'grow': lambda t, x: V(-1, .3, 0), 'forge': lambda t, x: V(-9 * np.exp(-max(0, t - .3) * 3) * (t > .3) - 1, 2 * (.3 < t < .8), .5), 'sound': lambda t, x: V(-1.5, 0, .5) + sum(V(-16, 3, 0) * np.exp(-(t - c) * 9) * (t > c) for c in CLAPS), 'still': lambda t, x: V(-2, 0, .5)}[name]
-        js['scarf'] = [r(x) for x in scarf(who['hero'], wind)]; os.makedirs(out, exist_ok=True); json.dump(js, open(f'{out}/{name}.body.json', 'w'), separators=(',', ':'))
+        js['scarf'] = [r(x) for x in scarf(who['hero'], winds[name])]; os.makedirs(out, exist_ok=True); json.dump(js, open(f'{out}/{name}.body.json', 'w'), separators=(',', ':'))
         o = dict(go=ex['go'], hands=ex['hands'], gaze=.5); c = ex['cut']; tt = np.arange(c[0], c[1], 1 / FPS); q = at(ex['q'], tt - ex['t0']); M = A.finish(ex['name'], o, tt - tt[0], q)[::2]; stop = (len(M) - 1) / 30; lua.append((ex['name'], ex['go'], stop, M, ex['hands']))
         if sheet:
             from PIL import Image, ImageDraw
-            K = 16; im = Image.new('RGB', (K * 122, 330), 'white'); d = ImageDraw.Draw(im)
+            K = 18; im = Image.new('RGB', (K * 122, 165 * sum('chest' in v for v in who.values())), 'white'); d = ImageDraw.Draw(im)
             for row, (n, P) in enumerate((k, v) for k, v in who.items() if 'chest' in v):
                 for k, i in enumerate(np.linspace(int(.25 * FPS), len(T) - 1, K).round().astype(int)):
                     hx = P['hip'][0][i, 0]; s = lambda v: (k * 122 + 61 + (v[0] - hx) * 17 + v[2] * 5, row * 165 + 150 - v[1] * 17 + v[2] * 4); d.line([(k * 122 + 4, row * 165 + 150), (k * 122 + 118, row * 165 + 150)], fill='#ccc'); d.text((k * 122 + 3, row * 165 + 2), f'{T[i]:.2f}', fill='black')
@@ -206,9 +207,9 @@ def main(folder, out, sheet=None, *names):
             W.append(im)
     if sheet: o = Image.new('RGB', (W[0].width, sum(w.height for w in W))); [o.paste(w, (0, sum(x.height for x in W[:i]))) for i, w in enumerate(W)]; o.save(sheet)
     if len(lua) == 4:
-        L = ['--!strict', '-- Made by tools/preview/bodies.py, do not edit. The four attacks of Wonders.luau as body movement (30 pictures a second, form of MoveKit\'s Recorded.luau).', '-- Use: for name, pose in ArtMoves do Acting.poses[name] = pose end  (MoveKit). grow, forge, halt = recordings of real people, sound = set by hand.', '-- The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217.', 'return {']
+        L = ['--!strict', f'-- Made by tools/preview/{head[1]}, do not edit. The four attacks of {head[2]} as body movement (30 pictures a second, form of MoveKit\'s Recorded.luau).', f'-- Use: for name, pose in {head[0]} do Acting.poses[name] = pose end  (MoveKit). {head[3]}', '-- The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217.', 'return {']
         for n, go, stop, M, h in lua: L.append(f'\t{n} = {{ go = {go:g}, stop = {stop:.3g}, count = {len(M)}, free = false, hands = {{ "{h[0]}", "{h[1]}" }}, mood = {{ {{ 0, "focus" }}, {{ {go:g}, "effort" }}, {{ {go + .5:g}, "focus" }} }}, data = "{A.pack(M)}" }},')
-        open(os.path.join(KIT, 'src', 'VfxKit', 'ArtMoves.luau'), 'w').write('\n'.join(L + ['}', '']))
+        open(os.path.join(KIT, 'src', 'VfxKit', head[0] + '.luau'), 'w').write('\n'.join(L + ['}', '']))
 
 
 if __name__ == '__main__': main(*sys.argv[1:])

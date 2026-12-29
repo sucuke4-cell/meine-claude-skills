@@ -1,0 +1,69 @@
+"""Four effects with acted figures, times fit VfxKit/Marvels.luau (0 s = start of the effect).
+mirror = silver pulled out of the floor (wet glass rim), a dull knock on a pane, cracks that creep, the knock played backwards, then the pane bursts | swarm = wings that beat unevenly and rough calls, three passes from side to side, landing
+tide = the water is drawn away first (almost silence), a rising roar, a breath of nothing under the lip, crash of trapped air, foam that fizzes out | shade = something heavy climbs out of a hole, a breath behind your back, the grip, a long lift, the slam"""
+from .base import *
+from .kinds import P, swish, brush, wet
+from .arts import puff, turning, vowel
+from .wonders import creak, plate, gloop, TAU
+def fizz(sec, n, seed, lo=2600, hi=7200, late=1.): g = G(seed); return grains(sec, np.sort(g.random(n)) ** late * (sec - .03), lambda q: svf(white(.012, int(q.integers(1e6))), q.uniform(lo, hi), 3, 'bp') * ad(.012, .0006, q.uniform(.004, .01)), seed)      # bubbles of foam that open one by one
+def wings(sec, rates, seed, f=1050, e=None):      # many wings: every bird has its own beat, a stroke is a short soft thud with a hiss of feathers behind it
+    g = G(seed); L = []
+    for i, r in enumerate(rates):
+        t = g.uniform(0, 1 / r)
+        while t < sec - .1:
+            k = g.uniform(.75, 1.3); L += [[t, -3 * g.random(), st(sat(svf(pink(.10, int(g.integers(1e6))), cv([[0, f * .7 * k], [.025, f * 1.7 * k], [.10, f * .5]], .10), .9, 'bp') * ad(.10, .010, .07), 6), 8, .4), g.uniform(-.8, .8)], [t - .02 if t > .02 else 0, -2 - 3 * g.random(), mat('wing_flap', int(g.integers(4)), 2. * k, sec=.3), g.uniform(-.8, .8)], [t + .012, -13, nb([[0, 4200 * k], [.06, 2600]], .04, 1.2, 4, int(g.integers(1e6)), .006), g.uniform(-.8, .8)]]; t += 1 / r * g.uniform(.86, 1.16)
+    y = put(L, sec); return y * cv(e or [[0, 1], [sec, 1]], sec)[:, None]
+def caw(v, f=1., d=.37):      # a raven's call, picked out of 72 random throats by the listening model (it names it "Crow, Caw"): pulses near 560 a second, beaten 56 times a second, bands at 1.2 and 2.6 kHz, falls by a third at the end
+    n = N(d); p = cv([[0, 477 * f], [d * .12, 561 * f], [d * .65, 544 * f], [d, 358 * f]], d) * (1 + .082 * flt(white(d, v + 7), 70, 'lp') / .03 * .3); ph = np.cumsum(p) / R; pu = np.exp(-6 * (ph % 1)); x = .614 * (ph % 1 * 2 - 1) * .5 + .614 * (pu - pu.mean()) + .386 * white(d, v + 3) * (.3 + 1.4 * np.exp(-3 * (ph % 1)))
+    x = x * (1 - .74 * (.5 + .5 * np.sin(TAU * np.cumsum(56 * (1 + .1 * flt(white(d, v + 9), 20, 'lp') / .01 * .2)) / R))); m = cv([[0, .8], [d * .2, 1], [d * .7, .98], [d, .75]], d)
+    y = svf(x, 1185 * m, 2.7, 'bp') + .7 * svf(x, 2648 * m, 2.5, 'bp') + .066 * svf(x, 1122 * f * m, 2, 'bp') + .12 * svf(x, 4200 * m, 2, 'bp'); return st(sat(y / (np.abs(y).max() + 1e-9) * cv([[0, 0], [.018, .8], [d * .3, 1], [d * .75, .8], [d, 0]], d), 6), 8, .4)
+def roar(sec, seed, f, e, q=.7): x = svf(brown(sec, seed) * 2.2 + pink(sec, seed + 1) + .5 * white(sec, seed + 2), cv(f, sec), q); return st(sat(x / (np.abs(x).max() + 1e-9) * cv(e, sec) * np.clip(.85 + flt(white(sec, seed + 5), 9, 'lp') / .012 * .13, .5, 1.3), 11), 17, .9)      # water in one piece: low rumble, its hiss opens with the filter
+
+@S('marvel_mirror', 4.2, 'heavy', 1.64, 5, 2, 'silver rises out of the floor and rings like a wet glass, a blow stops dead on a pane, cracks creep, the blow runs backwards, the pane bursts, the silver man falls to splinters', 'marvels')
+def f(v):
+    w = va(v, .05); g = G(v + 21); H, B, E = 1.0, 1.64, 2.52
+    rub = lambda sec, f, seed: st(sat(sum(np.sin(TAU * np.cumsum(f * h * (1 + .004 * np.sin(TAU * 5.3 * np.arange(N(sec)) / R + h)) * np.ones(N(sec))) / R) * a for h, a in ((1, 1), (2.32, .4), (4.25, .18))) * (1 + .35 * np.sin(TAU * 23 * np.arange(N(sec)) / R)), 4), 12, .8)
+    y = put([[0, -6, gloop(.22, 150 * w, 420, 3)], [.05, -5, air(.45, .34, [[0, 400], [.34, 2600 * w], [.45, 1500]], 1.1, 5 + v)], [.04, -13, rub(.95, 1046 * w, 3) * cv([[0, 0], [.35, 1], [.95, 0]], .95)[:, None]], [.12, -19, rub(.9, 1568 * w, 4) * cv([[0, 0], [.35, 1], [.9, 0]], .9)[:, None]], [.1, -9, bubbles(.45, 12, 5 + v, 700, 2400)]] + [[.40 + .05 * i, -13 - i, gloop(.09, 420 + 90 * i, 1500, 5 + i), (-.5, .4, -.1, .6)[i]] for i in range(4)]
+      + [[H, 1, body(150 * w, 62, .03, .17, 13, .5)], [H, 0, tick(v, 2100, 4)], [H, -2, mat('impact_stone', v, 1.6, cut=.008, sec=.4)], [H + .003, -1, mat('glass_break', v + 2, 2.2, cut=.01, sec=.22)], [H, -7, st(modal(.8, np.array([610, 1385, 2210, 3480]) * w, [.55, .3, .2, .1], [1, .6, .4, .25]) * ad(.8, .0005, .6), 8, .5)]]
+      + [[H + d, -3 - 1.1 * i, crack(v + i, 3100 + 260 * (i % 4), 26, 11), (-.5, .4, -.2, .6, 0, -.6)[i % 6]] for i, d in enumerate((.004, .04, .09, .15, .24, .33, .43, .52))] + [[H + .06, -11, grains(.55, np.sort(g.random(26)) ** 1.2 * .5, lambda q: svf(white(.008, int(q.integers(1e6))), q.uniform(3400, 7800), 5, 'bp') * ad(.008, .0004, .006), 7 + v)]]
+      + [[1.18, -9, body(150 * w, 62, .03, .2, 11, .5)[::-1]], [1.16, -8, st(svf(white(.32, 8), cv([[0, 3600], [.3, 700]], .32), 1.5, 'bp') * cv([[0, 0], [.05, .3], [.29, 1], [.32, 0]], .32), 9, .7)], [1.46, -5, creak(.17, [[0, 40], [.17, 130]], 51 + v, 2.4, 2., [[0, .3], [.15, 1], [.17, 0]])]]
+      + [[B, 1, tick(v + 1, 3200, 5)], [B, -8, blast(.6, 8200, 2900, 780, 180, .3, 11, 9 + v, w)], [B, -7, body(155 * w, 52, .03, .16, 12, .5)], [B, 5, mat('glass_break', v, 2.4, cut=.01, sec=1.3)], [B + .05, 4, mat('glass_break', v + 1, 2.2, cut=.01, sec=1.2)], [B + .01, -8, mat('punch_heavy', v, 1.5, cut=.008, sec=.5)]]
+      + [[B + .22 + .75 * q ** .8, -13 - 8 * q, st(modal(.35, np.array([1, 1.51, 2.27, 3.3]) * g.uniform(1500, 4200), [.24, .14, .08, .05], [1, .6, .4, .2]) * ad(.35, .0005, .28), 8, .4), g.uniform(-.8, .8)] for q in np.sort(g.random(24))] + [[2.55, -6, mat('body_fall', v, 1.6, sec=.5), .5]]
+      + [[2.28 + .05 * i, -11, crack(v + 9 + i, 4200, 14, 9), 0] for i in range(4)] + [[E, -4, mat('glass_break', v + 2, 2., cut=.01, sec=.9)], [E, -7, chime(P(12, 15, 19, 24), .8, 2., .8, .02)], [E + .04, -13, twinkle(1.2, 26, 14, 26, 5 + v, .1, 1.6)]], 4.2)
+    return hole(out(y, 4.2, 1.2, .13, 8400, 130), 1.605, 1.636)
+
+@S('marvel_swarm', 4.6, 'heavy', 2.72, 6, 2, 'the figure bursts into ravens, uneven wings and rough calls circle, three passes tear by from side to side, all wings dive, landing, one bird sits down', 'marvels', ['late'])
+def f(v):
+    w = va(v, .05); g = G(v + 31); H = (1.22, 1.62, 2.02); D = 2.72
+    y = put([[.12, -6, air(.5, .42, [[0, 300], [.42, 1500 * w], [.5, 700]], .9, 3 + v)], [.24, -4, puff(v, 1300, .5)], [.42, -3, puff(v + 1, 1000, .6)], [.62, -2, puff(v + 2, 820, .7)], [.60, -5, body(140 * w, 58, .03, .2, 12, .5)], [.22, -5, wings(2.5, (5.4, 6.1, 6.8, 7.3, 5.8, 6.4, 7.7, 5.1, 6.6, 7.0), 5 + v, 1050 * w, [[0, .1], [.4, 1], [1., .75], [2.1, .8], [2.5, 1]])]]
+      + [[t, a, caw(v + i, f, d), p] for i, (t, a, f, d, p) in enumerate(((.52, 0, 1., .37, -.4), (.80, -5, .88, .34, .5), (1.00, -3, 1.08, .33, .1), (1.40, -4, .97, .34, .6), (1.80, -3, 1.05, .33, -.6), (2.22, -1, .94, .38, 0), (3.08, -8, 1.02, .36, .7), (3.42, -11, .9, .38, -.7), (3.98, 0, 1., .37, .12)))], 4.6)
+    z = [[0, 0, y]]
+    for i, h in enumerate(H): p = (.7, -.7, .7)[i]; z += [[h - .2, -3 + i, air(.42, .20, [[0, 700], [.2, 3300 * w], [.42, 600]], .9, 11 * i + v), -p], [h - .02, -4 + i, air(.3, .05, [[0, 2800], [.3, 700]], 1., 17 * i + v), p], [h, -1 + i, tick(v + i, 2900, 4)], [h, -1 + i, mat('punch_heavy', v + i, 1.7, cut=.008, sec=.35)], [h + .004, -4 + i, brush(.24, 3 * i + v, 2300)], [h, -4 + i, body((180, 168, 150)[i] * w, 70, .02, .1, 12, .4)]]
+    z += [[2.34, -2, air(.38, .36, [[0, 500], [.36, 3800 * w], [.38, 3000]], 1., 21 + v)], [2.40, -3, wings(.32, (13, 15, 12, 16, 14), 9 + v, 1300)], [D, 1, tick(v, 2600, 4)], [D, 1, body(145 * w, 38, .055, .42, 15, .8)], [D, 1, mat('stone_break', v, 1.6, cut=.01, sec=1.)], [D, -1, blast(.9, 6800, 2100, 600, 150, .55, 13, 9 + v, w)], [D + .01, -1, puff(v, 1500, .9)], [D + .05, -3, wings(1.3, (6.2, 7.1, 7.9, 6.7, 8.4, 5.6, 7.4), 25 + v, 1000, [[0, 1], [.4, .8], [1.3, 0]])], [D + .1, -7, debris(.7, 26, 7 + v, 500, 2600)], [3.5, -5, mat('body_fall', v, 1.7, sec=.5), .6], [3.58, -8, wings(.32, (6.5,), 27 + v, 900)], [3.80, -11, brush(.12, 29 + v, 3000), .15]]
+    return hole(out(put(z, 4.6), 4.6, 1.2, .13, 7600, 120), 2.685, 2.714)
+
+@S('marvel_tide', 4.6, 'heavy', 1.42, 6, 2, 'the water is drawn back over the floor, a wall of water rises and roars, one breath of silence under the lip, crash with trapped air, second splash, foam that fizzes and drains', 'marvels', ['late'])
+def f(v):
+    w = va(v, .05); g = G(v + 41); C = 1.42
+    y = put([[0, -10, st(sat(svf(white(.75, 3 + v), cv([[0, 3800], [.7, 900]], .75), .8, 'bp') * cv([[0, 0], [.1, .8], [.5, 1], [.75, 0]], .75), 5), 14, .9)], [.02, -12, fizz(.7, 90, 5 + v)], [.1, -9, bubbles(.6, 14, 7 + v, 300, 1100)],
+             [.30, -1, roar(1.14, 5 + v, [[0, 180], [.5, 620 * w], [.85, 1700 * w], [1.14, 900]], [[0, 0], [.35, .4], [.8, 1], [1.02, .9], [1.14, .25]])], [.36, -7, bed('water_flow', 1.05, 2., v=v) * cv([[0, 0], [.5, 1], [1.05, .4]], 1.05)[:, None]], [.5, -8, body(46, 92 * w, .5, .8, 9, .3)], [.98, -5, air(.42, .30, [[0, 1500], [.3, 4200 * w], [.42, 2600]], .8, 9 + v)], [1.24, -4, mat('impact_water', v, 1.7, cut=.008, sec=.4)], [1.24, -5, mat('punch_heavy', v, 1.3, cut=.008, sec=.35)],
+             [C, 1, tick(v, 1900, 4)], [C, -2, body(120 * w, 34, .08, .5, 14, .8)], [C, -5, blast(1.5, 7600, 2400, 760, 190, 1., 12, 7 + v, w)], [C, 5, mat('water_burst', v, 2.2, cut=.012, sec=1.6)], [C + .01, 1, mat('impact_water', v + 3, 1.9, cut=.008, sec=.7), -.4], [C + .08, 1, mat('water_burst', v + 1, 1.8, cut=.012, sec=1.5), .4], [C + .02, 0, wet(1.4, 5 + v, 1900 * w, .006)], [C + .03, -4, st(sat(svf(brown(.7, 9), np.full(N(.7), 96.), 2.5) * ad(.7, .01, .55), 9), 13, .5)]]
+      + [[C + .05 + .035 * i, -5 - .5 * i, gloop(.13, (210, 160, 260, 190, 300, 230)[i] * w, 620 + 80 * i, 3 + i), (-.5, .4, -.1, .6, -.6, .2)[i]] for i in range(6)]
+      + [[1.64, -2, mat('impact_water', v + 1, 1.9, cut=.008, sec=.6), .3], [1.64, -3, wet(.9, 15 + v, 1900, .01)], [1.86, -5, mat('impact_water', v + 2, 1.9, cut=.008, sec=.5), .5], [2.45, -4, mat('impact_water', v, 1.7, cut=.008, sec=.5), .5], [2.46, -7, mat('body_fall', v, 1.5, sec=.4), .5]]
+      + [[1.6, -4, st(sat(svf(white(2.6, 19 + v), cv([[0, 4600], [.8, 3000], [2.6, 2100]], 2.6), .6, 'bp') * cv([[0, 0], [.2, 1], [1., .5], [2.6, 0]], 2.6), 5), 19, .95)], [1.9, -6, fizz(2.5, 420, 21 + v, late=1.35) * cv([[0, 1], [1.4, .6], [2.5, .1]], 2.5)[:, None]], [2.6, -9, bed('water_flow', 1.8, 1.8, v=v) * cv([[0, 0], [.4, 1], [1.8, 0]], 1.8)[:, None]]]
+      + [[2.3 + .15 * i + .1 * g.random(), -13 - g.random() * 4, gloop(.05, g.uniform(500, 900), g.uniform(1300, 2300), 30 + i), g.uniform(-.7, .7)] for i in range(12)], 4.6)
+    return hole(out(y, 4.6, 1.2, .11, 7600, 120), 1.375, 1.414)
+
+@S('marvel_shade', 4.5, 'heavy', 2.63, 7, 2, 'a hole opens, something heavy climbs out with a rumble and a long breath, eyes ring, arms scratch over stone, the grip, a slow lift, the slam that breaks the floor, it sinks and hisses away', 'marvels', ['late'])
+def f(v):
+    w = va(v, .05); g = G(v + 51); H, L = 1.45, 2.63
+    breath = lambda sec, f, seed, e: st(sat(sum(svf(pink(sec, seed) * (.6 + .4 * np.clip(1 + flt(white(sec, seed + 4), 40, 'lp') / .03 * .5, 0, 2)), cv([[0, a * .8 * f], [sec * .5, a * 1.15 * f], [sec, a * .7 * f]], sec), 3, 'bp') * k for a, k in ((420, 1), (1100, .8), (2500, .4))) * cv(e, sec) * 5, 6), 15, .7)
+    y = put([[0, -2, body(92 * w, 34, .12, .5, 13, .4)], [0, -7, turning(.8, 5 + v, [[0, 300], [.8, 1300]], [[0, 1.5], [.8, 5]], .7) * cv([[0, 0], [.6, 1], [.8, 0]], .8)[:, None]], [.10, -1, roll(1.0, 5 + v, 520, 12, .8, .2)], [.14, -4, mat('stone_break', v, 1.1, cut=.01, sec=1.)], [.2, -6, debris(.8, 34, 7 + v, 260, 1500)], [.18, -7, breath(.85, .72, 9 + v, [[0, 0], [.55, 1], [.85, 0]])], [.2, -9, creak(.75, [[0, 9], [.5, 24], [.75, 12]], 7 + v, .62 * w, .8)],
+             [.66, -6, chime([note(3), note(3) * 1.06, note(10)], 1., 2., 1.2)], [.66, -5, air(.35, .05, [[0, 5200], [.35, 1500]], 1.4, 11 + v)], [.70, -8, vowel(1.0, [(note(-21), 1), (note(-20), .8), (note(-14), .5)], 5 + v, .3, .4)]]
+      + [[.92 + .055 * i, -7 - .4 * i, st(sat(svf(white(.12, 40 + i), cv([[0, 1500 + 200 * i], [.12, 3300]], .12), 3.5, 'bp') * cv([[0, 0], [.03, 1], [.12, 0]], .12), 9), 7, .4), (-.4, .5, .1, .7, -.1, .3)[i]] for i in range(6)]
+      + [[1.18, -2, air(.27, .25, [[0, 180], [.25, 900 * w], [.27, 700]], .8, 13 + v)], [H, 0, mat('punch_heavy', v, 1.4, cut=.008, sec=.5)], [H, 0, body(128 * w, 48, .035, .25, 14, .6)], [H, -3, brush(.3, 15 + v, 900)], [H + .05, -6, creak(.42, [[0, 34], [.4, 12]], 21 + v, .8, 1.)], [1.55, -5, air(.75, .5, [[0, 160], [.5, 620 * w], [.75, 260]], .8, 17 + v)], [1.7, -8, breath(.7, .62, 19 + v, [[0, 0], [.5, 1], [.7, 0]])],
+         [2.36, -1, air(.27, .26, [[0, 240], [.26, 2100 * w], [.27, 1600]], .8, 23 + v)],
+         [L, 1, tick(v, 2000, 5)], [L, 1, body(118 * w, 32, .10, .85, 16, 1.)], [L, 2, blast(1.5, 6800, 2200, 720, 150, .8, 15, 11 + v, w)], [L, 4, mat('stone_break', v + 1, 2.0, cut=.01, sec=1.3)], [L, -1, mat('impact_stone', v, 1.9, cut=.01, sec=.7)], [L + .05, -3, debris(1.2, 70, 27 + v, 420, 2800)], [L + .03, -4, roll(1.3, 9 + v, 380, 10, 1.1, .02)]]
+      + [[L + .35 + .06 * i + .05 * g.random(), -9 - .5 * i, mat('step_concrete', v + i, 1.4, cut=.01, sec=.25), g.uniform(-.7, .7)] for i in range(9)]
+      + [[3.1, -4, breath(1.2, .8, 29 + v, [[0, 0], [.3, 1], [1.2, 0]])], [3.15, -8, st(svf(pink(1.2, 31 + v), cv([[0, 2600], [1.2, 500]], 1.2), .9, 'bp') * cv([[0, 0], [.2, 1], [1.2, 0]], 1.2), 16, .9)], [3.9, -9, gloop(.3, 170, 70, 9)]], 4.5)
+    return hole(out(y, 4.5, 1.4, .14, 7200, 100), 2.592, 2.622)

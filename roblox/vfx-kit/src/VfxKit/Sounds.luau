@@ -30,6 +30,10 @@ Sounds.ids = {
 	wonder_forge = "",
 	wonder_sound = "",
 	wonder_still = "",
+	marvel_mirror = "", -- mirror, ravens, wave, shadow giant, see Marvels.luau (files: video-studio/shared/sfx_lib/marvels.py)
+	marvel_swarm = "",
+	marvel_tide = "",
+	marvel_shade = "",
 }
 
 -- Play a sound `at` seconds into the job. It hangs on `holder`, so it ends with the effect. reach = heard up to so many studs (default 120).

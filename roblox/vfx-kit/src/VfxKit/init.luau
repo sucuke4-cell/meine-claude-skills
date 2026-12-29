@@ -21,6 +21,7 @@ local Cuts = require(script.Cuts)
 local Bolts = require(script.Bolts)
 local Arts = require(script.Arts)
 local Wonders = require(script.Wonders)
+local Marvels = require(script.Marvels)
 local Anims = require(script.Anims)
 local Sounds = require(script.Sounds)
 local Swarm = require(script.Swarm)
@@ -35,6 +36,7 @@ export type Ctx = {
 	cf: CFrame?, -- where (defaults to the character's root)
 	character: Model?, -- who (auras, combat)
 	target: Vector3?, -- aim point (projectiles, specials)
+	targetCharacter: Model?, -- who is hit (Marvels: his limbs are read for the picture in the mirror)
 	points: { Vector3 }?, -- 2 to 4 places the current jumps to (BoltArc)
 	color: Color3?, -- main tint
 	accent: Color3?, -- second tint
@@ -65,6 +67,7 @@ local VfxKit = {
 	Bolts = Bolts,
 	Arts = Arts,
 	Wonders = Wonders,
+	Marvels = Marvels,
 	Anims = Anims,
 	Sounds = Sounds,
 	Swarm = Swarm,

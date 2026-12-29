@@ -124,6 +124,8 @@ local function fling(job: Job, at: number, part: BasePart, from: Vector3, speed:
 	end)
 end
 
+Wonders.tools = { seg = seg, smooth = smooth, shoot = shoot, plane = plane, fling = fling } -- also used by Marvels.luau
+
 type Frame = (number, number, number) -> Vector3 -- ahead, up, to the right (studs, counted from the feet of the user)
 
 ------------------------------------------------------------------------------------------------ plants

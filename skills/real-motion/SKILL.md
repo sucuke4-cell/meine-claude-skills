@@ -43,6 +43,11 @@ Made on 2026-12-25. The user circled an arm: the elbow stood at head height, the
 | three fast punches | `14_02` | hits at 20.99, 21.18, 21.39 |
 | jump kick | `90_05` | kick at 2.27 |
 | holds one hand out | `14_24` | all |
+| run up | `09_01` | all |
+| opens both arms, then drops | `05_06` | 0.6–1.13 |
+| slow lunge that pushes with both hands (tai chi) | `12_04` | 62–72 |
+| lands from a jump, rises | `02_04` | 1.13–2.5 |
+| one hard punch | `143_23` | 2.47–2.63 |
 
 A walk as an endless loop (`17_09`): cut one full pair of steps, turn it straight, take the forward way out of the hips and give it back as speed, mix the last .3 s into the start.
 

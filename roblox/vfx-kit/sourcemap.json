@@ -105,6 +105,20 @@
        ]
       },
       {
+       "name": "MarvelMoves",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/VfxKit/MarvelMoves.luau"
+       ]
+      },
+      {
+       "name": "Marvels",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/VfxKit/Marvels.luau"
+       ]
+      },
+      {
        "name": "Motion",
        "className": "ModuleScript",
        "filePaths": [
@@ -300,6 +314,13 @@
        ]
       },
       {
+       "name": "GlassDouble",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/Effects/GlassDouble.luau"
+       ]
+      },
+      {
        "name": "GravityWell",
        "className": "ModuleScript",
        "filePaths": [
@@ -328,6 +349,13 @@
        ]
       },
       {
+       "name": "RavenCloak",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/Effects/RavenCloak.luau"
+       ]
+      },
+      {
        "name": "Resonance",
        "className": "ModuleScript",
        "filePaths": [
@@ -339,6 +367,13 @@
        "className": "ModuleScript",
        "filePaths": [
         "src/Effects/SandWave.luau"
+       ]
+      },
+      {
+       "name": "ShadowGiant",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/Effects/ShadowGiant.luau"
        ]
       },
       {
@@ -402,6 +437,13 @@
        "className": "ModuleScript",
        "filePaths": [
         "src/Effects/SwordCombo.luau"
+       ]
+      },
+      {
+       "name": "TideBreaker",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/Effects/TideBreaker.luau"
        ]
       },
       {

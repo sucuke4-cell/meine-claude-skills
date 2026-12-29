@@ -20,6 +20,8 @@ server-validated replication.
 | `src/VfxKit/Arts.luau` | six more kinds: `SmokeVeil`, `GaleSpiral`, `ClothBind`, `SandWave`, `GravityWell`, `DawnLight`. `ctx.target` = feet of the target (default 9 studs ahead) |
 | `tools/art_textures.py` | draws their pictures; preview places: `tools/preview/directors/arts.js`. Not uploaded yet, not seen in Studio |
 | `src/VfxKit/Wonders.luau` | four hard kinds: `WildBloom` (plants), `MoltenHammer` (liquid metal), `Resonance` (sound), `StillSecond` (time). Made for a figure that moves: times and places come from the movement |
+| `src/VfxKit/Marvels.luau` | four effects where the body becomes the effect: `GlassDouble` (mirror), `RavenCloak` (swarm), `TideBreaker` (wave), `ShadowGiant`. Give `ctx.character` and `ctx.targetCharacter`, the giant and the double copy their joints. `Marvels.TIMES` = moments for damage. The user is hidden and shown again by the swarm |
+| `src/VfxKit/MarvelMoves.luau`, `tools/marvel_textures.py` | their movements (R6 and R15) and 18 pictures. Not uploaded yet, not seen in Studio; the reflection is a `ViewportFrame` and untested |
 | `src/VfxKit/ArtMoves.luau` | the movements for them, R6 and R15, playable with MoveKit (`Acting.poses[name] = pose`). Recordings of CMU, the credit line inside stays |
 | `tools/wonder_textures.py` | draws their 19 pictures. Not uploaded yet, not seen in Studio |
 | `tools/preview/bodies.py`, `figure.js` | two block figures acted out from recordings (joints, planted feet, scarf that swings) and drawn with hair, folds, faces with moods. Use in a director: `//USE figure.js`, `//DATA BD <scene>.body.json`. Example: `directors/wonders.js` |

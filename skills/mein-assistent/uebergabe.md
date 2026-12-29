@@ -1,7 +1,13 @@
-# AKTUELL (2026-12-29, Cloud-Sitzung): vier schwere Effekte mit echten Bewegungen
+# AKTUELL (2026-12-29, Cloud-Sitzung): Spiegel, Raben, große Welle, Schatten-Riese
+- Gebaut: `GlassDouble`, `RavenCloak`, `TideBreaker`, `ShadowGiant` (`roblox/vfx-kit/src/VfxKit/Marvels.luau`, Bilder `tools/marvel_textures.py`, Bewegungen `MarvelMoves.luau`), vier eigene Töne (`sfx_lib/marvels.py`). Film und Bild sind im Chat.
+- Die Vorschau (`tools/cine`) kann jetzt echte Spiegel und gebogene, freie Flächen.
+- **Wartet auf ihn:** sein Urteil. Danach, nur mit eigenem Ja und am Laptop: 18 Bilder und 4 Töne hochladen (leere Einträge in `Textures.luau` und `Sounds.luau`). In keinem Spiel.
+- Nicht geprüft: Studio, echtes Handy, Töne mit Ohren. Im Spiel zeigt der Spiegel ein `ViewportFrame` auf einem `SurfaceGui`, das ist noch nie gelaufen. Der Riese ist am schwersten: bis zu 182 Teile, am Handy bis zu 110.
+
+# (2026-12-29, davor, Cloud-Sitzung): vier schwere Effekte mit echten Bewegungen
 - Gebaut: Pflanzen, flüssiges Metall, Schall, Zeit (`roblox/vfx-kit/src/VfxKit/Wonders.luau`, Bilder `tools/wonder_textures.py`), vier eigene Töne (`sfx_lib/wonders.py`). Angreifer und Gegner bewegen sich nach echten Aufnahmen (`tools/preview/bodies.py`, `figure.js`, für Roblox `ArtMoves.luau`). Film und Bild sind im Chat.
 - Fehler gefunden: Flache Bilder am Boden standen spiegelverkehrt (Uhr mit Zahlen). In der Vorschau und im Code dieser Runde repariert.
-- **Wartet auf ihn:** sein Urteil. Danach, nur mit eigenem Ja und am Laptop: 19 Bilder und 4 Töne hochladen (leere Einträge in `Textures.luau` und `Sounds.luau`). In keinem Spiel.
+- **Abgenommen (29.12.2026).** Offen, nur mit eigenem Ja und am Laptop: 19 Bilder und 4 Töne hochladen (leere Einträge in `Textures.luau` und `Sounds.luau`). In keinem Spiel.
 - Nicht geprüft: Studio, echtes Handy, Töne mit Ohren, die Bewegungen auf einer echten Roblox-Figur.
 
 # (2026-12-29, davor, Cloud-Sitzung): sechs weitere Arten von Effekten
