@@ -58,7 +58,7 @@ def rev(x,sec=1.,pre=.012,lp=5000,hp=300,seed=3,mix=.25):    # stereo tail, high
     n=N(sec); t=np.arange(n)/R; o=[]
     for c in (0,1): g=G(seed+c).standard_normal(n); lo=flt(g,min(lp,1500),'lp'); hi=flt(g,min(lp,1500),'hp'); o.append(np.r_[np.zeros(N(pre)),flt(flt(lo*10**(-3*t/sec)+hi*10**(-3*t/(sec*.5)),lp,'lp'),hp,'hp')])
     x=x if x.ndim==2 else np.stack([x,x],1); y=np.stack([fftconvolve(x[:,c],o[c]/np.sqrt((o[c]**2).sum())) for c in (0,1)],1); z=np.zeros_like(y); z[:len(x)]=x; return z+y*mix
-def shim(x,sec=2,mix=.3): y=rev(x,sec,mix=1)[:,:]; up=np.stack([resample_poly(np.tile(y[:,c],2),1,2)[:len(y)] for c in (0,1)],1); return rev(x,sec,mix=mix)[:len(y)]+rev(up,sec,mix=1)[:len(y)]*mix*.5
+def shim(x,sec=2,mix=.3): y=rev(x,sec,mix=1)[:,:]; up=np.stack([np.r_[resample_poly(y[:,c],1,2),np.zeros(len(y))][:len(y)] for c in (0,1)],1); return rev(x,sec,mix=mix)[:len(y)]+rev(up,sec,mix=1)[:len(y)]*mix*.5
 def put(L,sec):                               # L: [at, gain dB, signal, pan]; every signal is set to peak 1 first, gain = balance of the layers
     o=np.zeros((N(sec),2))
     for at,g,x,*p in L:

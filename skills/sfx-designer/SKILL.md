@@ -63,21 +63,18 @@ Video with the picture (`mux`), or `sfx_reel.py` when the user should hear how i
 ## 8. Learn (every time, without being asked)
 Add a round to `references/lernbuch.md`: what was built, which source surprised, what failed and why, what the user said word for word, what is still weak. Good new layers become a line in the source table. "SFX üben" = take the weakest open point, build it, compare before and after.
 
-## Anime style (`video-studio/shared/sfx_anime.py`, 2026-12-29)
-For fights, magic, auras and everything that shall sound "wie im Anime": **read `references/anime-toene.md` first** (ten rules, what each sound looks like). 16 sounds are ready (slash, slash_big, clash, draw, punch, finisher, explosion, charge, aura, aura_loop, beam, lightning, flash_step, glint, gogogo, magic_circle). They mix our recordings with `sfx_synth.py`. The user has not judged them yet; the library below is the older, duller way.
+## Own library: 177 sounds, anime style (`video-studio/shared/sfx_library.py`, 2026-12-29)
+Look here first when a game or film needs a sound: fight, magic, weapons, movement, menu, places, music signs, monsters. 429 files, rebuilt after the user found the first library "ehrlich nicht gut". **Read `references/anime-toene.md` before writing a new one** (ten rules, what each sound looks like, faults and cures).
 ```bash
-cd video-studio/shared && python3 sfx_anime.py list && python3 sfx_anime.py build lib out slash beam      # wav + ogg + report.json
+cd video-studio/shared && python3 sfx_designer.py fetch lib $(python3 sfx_kit.py ids)      # the free recordings
+python3 sfx_library.py list magic && python3 sfx_library.py build lib out                   # all, about 95 s on 4 cores: wav + ogg + report.json + complaints
+python3 sfx_library.py build lib out slash_light heal weapons                               # names or groups
+python3 sfx_library.py luau out SoundKit.luau                                               # Roblox module
 ```
-
-## Own library: 170 sounds in one go (`video-studio/shared/sfx_kit.py`, 2026-12-29)
-Ready recipes for combat, magic, weapons, movement, menus, places, music signs, monsters (`sfx_kit/<group>.txt`, one sound = a few short lines). Look here first when a game needs a sound.
-```bash
-cd video-studio/shared && python3 sfx_designer.py fetch lib $(python3 sfx_kit.py ids) && python3 sfx_kit.py build lib out          # all, about 90 s
-python3 sfx_kit.py build lib out slash_light heal          # only these
-python3 sfx_kit.py report out && python3 sfx_kit.py luau out SoundKit.luau
-```
-In the game: `SoundKit.play("slash_light", part)`; takes come from a shuffled bag, a wind-up is started earlier or skipped (`fromHit`). Which sound belongs to which fight effect: `roblox/vfx-kit/tools/combat_sounds.py`.
-Order for new ones: write the recipe -> `build` (checks itself) -> `hear` -> `compare` -> only then a film. The audio files stay out of the repo.
+- Recipes: `sfx_lib/<group>.py`, parts: `sfx_lib/base.py` (`mat` = old text recipe from `sfx_kit/*.txt` as material, `bed` = the same for loops, `nb` moving noise, `air`, `blast`, `steel`, `chime`, `debris`, `growl`, `fire` ..), engine and synthesizer: `sfx_anime.py`, `sfx_synth.py`. New sound = one `@S(name, seconds, level, second of the hit, clip, takes)` function.
+- Levels from loud to soft: final, heavy, normal, light, quiet, ui, soft, bed. The build complains about: wrong loudness, peak, mono loss, audible seam, late start, weak hit, cut end, dull, lost on a phone speaker.
+- In the game: `SoundKit.play("slash_light", part)`; takes come from a shuffled bag, a wind-up is started earlier or skipped (`fromHit`). Which sound belongs to which fight effect: `roblox/vfx-kit/tools/combat_sounds.py`.
+- Order for new ones: recipe -> `build` until no complaint -> look at the spectrogram beside the old one -> listening model (`hear`) -> only then a film. The audio files stay out of the repo.
 **"Rework the sounds of this pack":** a pack with sounds from other games is only a list of ROLES (which moments need a sound, how long, how loud). Every sound is built new from free recordings; nothing of the pack goes into the result.
 
 ## Whole games (many sounds at once)

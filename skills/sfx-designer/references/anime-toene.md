@@ -37,4 +37,23 @@ We cut the top off everything to avoid hiss, gave every sound the same loudness,
 - **Magic circle:** quick upward chirps ever closer, climbing the scale, lock with a chord.
 
 ## Way of working
-`sfx_anime.py list`, `build <lib> <out> [names]`. Then: picture of old, new and reference side by side; share of values inside the range of the references (first round 105 > 149 of 169, 13 sounds); the listening model for wrong names (bell, boing, whip, gunshot). Then old against new to the user, **both equally loud**, because the louder one always wins. References of other sites are only measured: their licences forbid passing them on, so never into a repo or a game.
+`sfx_library.py list | build <lib> <out> [names or groups] | luau` (177 sounds, `sfx_lib/`). Then: picture of old, new and reference side by side; share of values inside the range of the references (first round 105 > 149 of 169, 13 sounds); the listening model for wrong names. Old against new to the user **both equally loud**, because the louder one always wins.
+
+## Faults found while rebuilding all 177, and the cure
+| heard or seen | cause | cure |
+|---|---|---|
+| every hit feels the same | same falling body in every recipe | body and sub 3 to 5 dB down, the material leads |
+| water = "music" | synthetic bubbles are small sine tones | bubbles 20 dB under the recording, recording near normal speed |
+| freeze, stab, critical hit = "clang, ding" | steel partials lead | 7 to 9 dB down, crack leads |
+| shield = "frog" | rising low recording + saw chord | take one of the two out |
+| bow = "cow" | slowly rising tone with vibrato | creak from single noise grains, no tone |
+| growl = "machine gun" | pulse 23 to 24 per second, too deep | 41 pulses per second, depth .2 |
+| spit = "whip" | noise that jumps in at 7 kHz | start at 3.4 kHz, 10 ms attack |
+| loop = "static" | white noise at 3.6 kHz leads | fire rumble leads, noise 10 dB down |
+| fire = "rain" | crackle without a flame | flame rumble leads, few dark pops (still not named "fire" by the model) |
+| sound starts again in the middle | shimmer tail was tiled | tail padded with silence |
+| layer stops like cut with scissors | recording ends inside the layer | .25 s fade on every material |
+
+**Two hits closer than .15 s:** search the steepest rise only within 60 ms around the expected second. A wider window finds the first hit and reports the second as "0.1 s early". This happened twice with the cube aura.
+
+References of other sites are only measured: their licences forbid passing them on, so never into a repo or a game.

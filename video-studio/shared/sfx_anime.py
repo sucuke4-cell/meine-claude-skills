@@ -11,8 +11,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import sfx_designer as D, sfx_kit as K
 from sfx_synth import *
 LIB = None; REC = {}
-LEVEL = dict(quiet=-19, light=-15.5, normal=-13, heavy=-11, final=-9)      # loudest .4 s; a last blow must be bigger than a jab
-def sound(sec, level, hit=0., clip=3, var=1, what=''): return lambda f: REC.setdefault(f.__name__, dict(name=f.__name__, sec=sec, level=level, hit=hit, clip=clip, var=var, what=what, f=f)) and f
+LEVEL = dict(bed=-25, soft=-21, quiet=-19, ui=-18, light=-15.5, normal=-13, heavy=-11, final=-9)      # loudest .4 s; a last blow must be bigger than a jab
+def sound(sec, level, hit=0., clip=3, var=1, what='', name=None, group='anime', flags=()): return lambda f: REC.setdefault(name or f.__name__, dict(name=name or f.__name__, sec=sec, level=level, hit=hit, clip=clip, var=var, what=what, group=group, flags=list(flags), f=f)) and f
 def real(line, v=0):                         # one recording, in the short text of sfx_kit: '1795@.1 d.4 sp1.2 lp6000'
     w = line.split(); l = K.one('anime', ['x'] + w, v, G(v + 7)); l['at'] = 0; l.pop('hit', None); x, _ = D.layer(l, LIB); return x
 def tick(seed=1, f=4200, ms=3): return flt(white(.02, seed), f, 'hp') * ad(.02, .0001, ms / 1000 * 3) + .5 * modal(.02, [f * 1.31, f * 1.9], [.012, .008], [1, .7], seed)     # tiny and metal-like, whatever is hit
@@ -59,7 +59,7 @@ def slash_big(v):
 @sound(1.8, 'heavy', 0, 2, 3, 'blade on blade: tick, bright clang, long tail')
 def clash(v):
     g = G(4 + v); w = 2 ** (g.uniform(-1, 1) * .12); f = np.sort(g.uniform(1500, 9500, 22)); m = modal(1.6, w * np.r_[2217, 3322, 4435, f], np.r_[1.7, 1.3, 1., np.interp(f, [1500, 9500], [.5, .12])], np.r_[1, .9, .7, g.uniform(.2, .6, 22)], v, .003)
-    m *= 1 + .35 * np.sin(T * 13 * np.arange(len(m)) / R)[::1]; sw = fm(w * cv([[0, 1900], [.05, 4400], [1, 4400]], 1.), 1.41, cv([[0, 3], [.2, .3], [1, .01]], 1.)) * ad(1., .001, .8)      # tone jumps up: "chiin"
+    m *= 1 + .35 * np.sin(T * 13 * np.arange(len(m)) / R); sw = fm(w * cv([[0, 1900], [.05, 4400], [1, 4400]], 1.), 1.41, cv([[0, 3], [.2, .3], [1, .01]], 1.)) * ad(1., .001, .8)      # tone jumps up: "chiin"
     spk = grains(.5, np.sort(g.random(30)) ** 2 * .45, lambda q: flt(white(.015, int(q.integers(1e6))), 5500, 'hp') * ad(.015, .0002, .01))
     y = put([[0, -1, tick(v, 3800, 4)], [0, -2, crack(v, 3000, 30)], [0, 0, st(sat(m, 6), 7, .5)], [0, -7, st(sw)], [0, -6, real('3589@.1|1.31|2.39 d.3 sp1.4 hp500 f.001/.2', v)], [0, -9, body(520, 160, .018, .12, 10, .2)], [.015, -15, spk]], 1.8)
     return pad(rev(y, 1.3, .015, 9000, 700, mix=.16), 1.8)
@@ -69,7 +69,7 @@ def draw(v):
     p = .3; sc = svf(white(p, 3), cv([[0, 2600], [p, 9500]], p), 1.4, 'bp') * cv([[0, .05], [.2, .45], [p - .01, 1], [p, .1]], p) * (.7 + .3 * np.abs(sine(cv([[0, 60], [p, 170]], p))))     # ridges of the sheath
     g = G(5); fr = np.sort(np.r_[4210, 5870, 7340, 9120, g.uniform(4800, 13500, 26)]); r = modal(1.3, fr, np.interp(fr, [4200, 13500], [.95, .3]) * g.uniform(.5, 1, len(fr)), g.uniform(.35, 1, len(fr)), 3, .006) * np.minimum(np.arange(N(1.3)) / N(.012), 1); hs = svf(white(.8, 9), cv([[0, 9500], [.8, 6200]], .8), 1.1, 'bp') * ad(.8, .008, .6)
     z = fm(cv([[0, 4300], [.05, 6900], [.9, 7050]], .9), 1.37, cv([[0, 3.2], [.2, 1.2], [.9, .1]], .9)) * ad(.9, .01, .55)
-    y = put([[0, 0, st(sc, 9, .5)], [0, -6, real('0129@.1 d.35 sp1.5 hp900 f.08/.03')], [0, -17, svf(brown(p, 4), 260, .9) * np.hanning(N(p))], [p, -5, tick(3, 5200, 3)], [p - .01, 0, st(r, 7, .5)], [p - .01, -2, st(hs, 9, .6)], [p - .01, -11, st(z)]], 1.6)
+    y = put([[0, -4, st(sc, 9, .5)], [0, -9, real('0129@.1 d.35 sp1.5 hp900 f.08/.03')], [0, -17, svf(brown(p, 4), 260, .9) * np.hanning(N(p))], [p, -1, tick(3, 5200, 4)], [p - .01, 0, st(r, 7, .5)], [p - .01, -2, st(hs, 9, .6)], [p - .01, -11, st(z)]], 1.6)
     return pad(rev(echo(y, .11, 2, .2, (2500, 11000)), 1.2, .02, 11000, 1200, mix=.18), 1.6)
 
 @sound(.9, 'normal', 0, 5, 4, 'hard fist: tick, crack, short falling body')
@@ -111,7 +111,7 @@ def aura_bed(s, seed=0):                     # quick inner pulse 10/s, slow brea
     fl = svf(pink(s, 2 + seed), 900 * turb * (1 + .6 * br), 1.1, 'bp') * turb; hi = comb(svf(white(s, 4 + seed), 5200 + 1800 * np.sin(T * 1.25 * t), 1.1, 'bp'), 1.6 + .9 * np.sin(T * .5 * t), .65)
     hum = svf(ssaw(110, s, 5, 14) + .7 * ssaw(164.8, s, 5, 14, 2), 1500 + 900 * br, 2.6); sg = fm(np.full(N(s), 880.) * (1 + .012 * np.sin(T * 5 * t)), 1.5, .9 + .5 * np.sin(T * 1.25 * t))
     return put([[0, 0, st(sat(fl * pu, 8) * br)], [0, -4, st(hi * pu * br, 11, .7)], [0, -7, st(sat(hum, 9) * pu, 7, .4)], [0, -17, st(sg * pu * br, 9, .6)], [0, -11, real(f'1341@.24 d1.2 sp.9 hp200 gr{s}/{int(s * 26)}/.12 f.02/.02')[:N(s)]]], s)
-@sound(3., 'quiet', 0, 3, 1, 'aura stays on (loop)')
+@sound(3., 'quiet', 0, 3, 1, 'aura stays on (loop)', flags=['loop'])
 def aura_loop(v): return loopable(aura_bed, 3., .4)
 @sound(4.4, 'normal', .1, 4, 1, 'aura: ignites, burns, flares up once, goes out')
 def aura(v):
@@ -149,12 +149,12 @@ def glint(v):
     y = put([[0, 0, st(z(2637, 2.0, 1.7, 1.2) * sh, 7, .4)], [.03, -5, st(z(3951, 1.5, 1.2, 1.) * sh, 11, .6)], [.03, -9, modal(1.2, [5274, 7902, 10548], [.8, .5, .3], [1, .8, .5])], [0, -14, tick(2, 7000, 2)], [0, -7, st(svf(white(.8, 4), 7200, .9, 'bp') * sh[:N(.8)] * ad(.8, .02, .7), 11, .6)]], 1.5)
     return pad(rev(echo(y, .13, 3, .25, (3200, 12000)), 1.6, .02, 11000, 1200, mix=.2), 1.5)
 
-@sound(3., 'normal', 0, 4, 1, 'menace: go go go go')
+@sound(3., 'normal', 0, 4, 1, 'menace: go go go go', flags=['loop'])
 def gogogo(v):
     def f(s):
         t = np.arange(N(s)) / R; p = t * 4 % 1; e = np.minimum(p / .05, 1) * np.exp(-p * 2.6); to = sat(np.sin(T * np.cumsum(66 + 75 * np.exp(-p / .1)) / R) * e, 18); gr = sat(svf(pink(s, 5), 420 + 700 * e, 1.6, 'bp') * (.12 + e) * np.clip(.6 + flt(white(s, 6), 42, 'lp') / .027 * .5, 0, 2), 14)
         grl = svf(ssaw(73.4, s, 5, 25), 260 + 900 * e, 3.5) * (.15 + e); return put([[0, -4, mbsat(to, (4, 18, 6), (-8, 3, 0))], [0, 0, st(gr, 9, .4)], [0, -3, st(sat(grl, 12))], [0, -14, real(f'3113@2.18 d3.6 sp1 hp120 f.05/.05')[:N(s)]]], s)
-    return loopable(f, 3., .4) if v is not None else 0
+    return loopable(f, 3., .4)
 
 @sound(2.6, 'normal', 1.55, 3, 1, 'magic circle: rings turn and lock, each tone higher, then it stands')
 def magic_circle(v):
@@ -171,17 +171,20 @@ def momentary(y):                            # loudest .4 s, the way players fee
     from scipy.signal import lfilter
     k = lfilter([1, -2, 1], [1, -1.99004745483398, .99007225036621], lfilter([1.53512485958697, -2.69169618940638, 1.19839281085285], [1, -1.69065929318241, .73248077421585], np.vstack([y, np.zeros((N(.4), 2))]), axis=0), axis=0); w = N(.4); c = np.cumsum(np.vstack([np.zeros((1, 2)), k ** 2]), 0); return -.691 + 10 * np.log10(((c[w:] - c[:-w]) / w).sum(1).max() + 1e-12)
 def make(a):
-    n, v, lib, out = a; global LIB; LIB = lib; r = REC[n]; loop = 'loop' in r['what'] or n == 'gogogo'; y = r['f'](v)[:N(r['sec'])]; y = pad(y, r['sec']); goal = LEVEL[r['level']]; c = r['clip']
+    n, v, lib, out = a; global LIB; LIB = lib; r = REC[n]; loop = 'loop' in r['flags']; y = r['f'](v)[:N(r['sec'])]; y = pad(y, r['sec']); goal = LEVEL[r['level']] + min(0, 7 * np.log10(r['sec'] / .4)); c = r['clip']      # a sound of .1 s cannot fill the .4 s window
     y = _m2(y) if loop else master(y, c)
+    for _ in range(8):                       # a phone adds left and right: what is opposite would vanish
+        if np.corrcoef(y[:, 0], y[:, 1])[0, 1] > .4: break
+        m = y.mean(1, keepdims=True); y = m + (y - m) * .75
     for _ in range(7):                       # up to the level of its class; what does not fit is clipped softly, never more than 7 dB
         m = momentary(y); need = goal - m
         if need < .3: y = y * db(need); break
         if _ > 5: break
         y = K.limit(y * db(min(need, 3)), .87) if loop else np.stack([over(y[:, k] * db(min(need, 2)), np.tanh) for k in (0, 1)], 1); y = y / max(1, np.abs(y).max() / .87)
-    q = np.abs(y).max(1); os.makedirs(out, exist_ok=True); o = f'{out}/{n}' + (f'_{v + 1}' if r['var'] > 1 else ''); raw = y.astype('<f4').tobytes()
+    q = np.abs(y).max(1); os.makedirs(out, exist_ok=True); o = f'{out}/' + (f"{r['group']}/" if r['group'] != 'anime' else '') + n + (f'_{v + 1}' if r['var'] > 1 else ''); os.makedirs(os.path.dirname(o), exist_ok=True); raw = y.astype('<f4').tobytes()
     for e, k in (('.wav', ['-c:a', 'pcm_s16le']), ('.ogg', ['-c:a', 'libvorbis', '-q:a', '6'])): subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(R), '-ac', '2', '-i', '-', *k, o + e], input=raw, check=True)
     F = np.abs(np.fft.rfft(y.mean(1))) ** 2; f = np.fft.rfftfreq(len(y), 1 / R); b = [round(100 * F[(f >= a) & (f < z)].sum() / F.sum()) for a, z in ((0, 120), (120, 500), (500, 2000), (2000, 6000), (6000, 24000))]
-    return dict(name=n, v=v + 1, file=o + '.wav', sec=round(len(y) / R, 2), momentary=round(float(momentary(y)), 1), peak=round(20 * np.log10(float(q.max())), 1), hit=r['hit'], bands=b, mono=round(float(np.corrcoef(y[:, 0], y[:, 1])[0, 1]), 2), seam=round(float(np.abs(y[0] - y[-1]).max()), 3), what=r['what'])
+    return dict(name=n, v=v + 1, file=o + '.wav', sec=round(len(y) / R, 2), momentary=round(float(momentary(y)), 1), peak=round(20 * np.log10(float(q.max())), 1), hit=r['hit'], bands=b, goal=round(goal, 1), group=r['group'], flags=r['flags'], level=r['level'], mono=round(float(np.corrcoef(y[:, 0], y[:, 1])[0, 1]), 2), seam=round(float(np.abs(y[0] - y[-1]).max()), 3), what=r['what'])
 def loopable(fn, s, x=.5): y = fn(s + x); h = N(x); w = np.sqrt(np.linspace(0, 1, h))[:, None]; n = N(s); o = y[:n].copy(); o[:h] = o[:h] * w + y[n:n + h] * w[::-1]; return o
 def _m2(y): n = len(y); z = np.vstack([y] * 3); z = z / np.abs(z).max() * db(3); z = np.stack([over(z[:, c], np.tanh) for c in (0, 1)], 1); z = sosfilt(butter(2, 28, 'hp', fs=R, output='sos'), z, axis=0)[n:2 * n]; return z / np.abs(z).max() * .84
 def main():
@@ -192,6 +195,6 @@ def main():
         J = [(n, v, a[0], a[1]) for n, r in REC.items() if not a[2:] or n in a[2:] for v in range(r['var'])]; assert J, 'no such sound'
         with Pool(os.cpu_count()) as P: L = P.map(make, J, chunksize=1)
         p = f'{a[1]}/report.json'; old = json.load(open(p)) if os.path.exists(p) else []; k = {(r['name'], r['v']) for r in L}; json.dump([r for r in old if (r['name'], r['v']) not in k] + L, open(p, 'w'), indent=0)
-        for r in L: print(f"{r['name']:13}{r['v']} {r['sec']:5} s  loud {r['momentary']:6}  peak {r['peak']:5}  <120/500/2k/6k/> {r['bands']}  mono {r['mono']}" + (f"  seam {r['seam']}" if r['what'].endswith('(loop)') or r['name'] == 'gogogo' else ''))
+        for r in L: print(f"{r['name']:13}{r['v']} {r['sec']:5} s  loud {r['momentary']:6}  peak {r['peak']:5}  <120/500/2k/6k/> {r['bands']}  mono {r['mono']}" + (f"  seam {r['seam']}" if 'loop' in r['flags'] else ''))
     else: print(__doc__)
 if __name__ == '__main__': main()

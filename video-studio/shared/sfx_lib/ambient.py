@@ -1,0 +1,16 @@
+"""Places. Real recordings, opened a little; the synthesizer only adds slow movement. Nothing sticks out, so it can run for an hour."""
+from .base import *
+def place(name, extra=lambda s: [], k=1.35, x=.7): sec = OLD[name]['sec']; S(name, sec, 'bed')(lambda v: loopable(lambda s: put([[0, 0, bed(name, s, k)]] + extra(s), s), sec, x))
+slow = lambda s, n, p=0: np.sin(T * n / s * np.arange(N(s)) / R + p)
+gust = lambda s, f, q, n, seed=3: st(svf(pink(s, seed), f * (1 + .35 * slow(s, n)), q, 'bp') * (.6 + .4 * slow(s, n)), 17, .7)
+place('wind_plain', lambda s: [[0, -9, gust(s, 900, 1.6, 3)]])
+place('wind_cold', lambda s: [[0, -8, gust(s, 1700, 4, 4)]])
+place('rain_soft', lambda s: [[0, -14, bubbles(s, int(s * 9), 4, 900, 3200)]])
+place('storm', lambda s: [[0, -10, gust(s, 700, 1.4, 4)]])
+place('waterfall', lambda s: [[0, -15, bubbles(s, int(s * 20), 4, 300, 1600)]])
+place('shore')
+place('cave', lambda s: [[0, -11, grains(s, np.sort(G(4).random(int(s * .7))) * (s - 1.), lambda q: (lambda f: sine(f * np.linspace(1, 1.25, N(.07))) * ad(.07, .002, .06))(q.uniform(700, 1900)), 5)]])
+place('campfire_calm')
+place('deep_space', lambda s: [[0, -7, st(svf(ssaw(55., s, 5, 9) + .7 * ssaw(82.4, s, 5, 9, 2), 260 + 120 * slow(s, 2), 1.6), 17, .7)], [0, -19, st(fm(np.full(N(s), 880.), 1.5, .5) * np.maximum(0, slow(s, 3, 1)) ** 3, 13, .7)]])
+place('dark_place', lambda s: [[0, -8, st(svf(ssaw(41.2, s, 5, 22) + .6 * ssaw(43.7, s, 5, 22, 2), 230 + 110 * slow(s, 3), 2.2), 17, .7)]])
+place('power_room', lambda s: [[0, -14, zapp(s, 5, 1800, 6500, 100, .8)]])

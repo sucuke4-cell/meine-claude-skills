@@ -2,7 +2,7 @@
 """combat_luau.py <out.luau> <folder with model json> [more folders] [--name CombatPack]: puts many effects (combat_set.py, combat_moves.py) into ONE Roblox module.
   local Pack = require(module); Pack.Pictures.star_many = "123456" (asset ids after the upload; layers without a picture are left out and named once)
   local fx = Pack.play("NovaPop", CFrame.new(hit), {Scale = 1, Quality = 1, Parent = workspace})   -- look direction = -Z; loops run until fx:Stop()
-options.SoundKit = require(the module of sfx_kit.py) plays the matching sounds too (combat_sounds.py says which).
+options.SoundKit = require(the module of sfx_library.py) plays the matching sounds too (combat_sounds.py says which).
 Quality .5 halves the counts and leaves the main shapes alone. No textures and no foreign ids inside."""
 import json, sys, os, glob
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

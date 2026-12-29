@@ -1,4 +1,10 @@
-# AKTUELL (2026-12-29, Cloud-Sitzung): Anime-Recherche, neue Töne als Hörprobe
+# AKTUELL (2026-12-29, Cloud-Sitzung): alle Töne im Anime-Stil neu gebaut
+- "ja bitte" zur Hörprobe: aus 170 wurden 177 neue Töne (429 Dateien). Code: `video-studio/shared/sfx_library.py` + `sfx_lib/`, Anleitung: `sfx-designer`, Abschnitt "Own library". Kampf-Film und Würfel-Aura haben den neuen Ton. `SoundKit.luau` im Vault ist neu.
+- Im Chat: Hör-Film mit Nummern, Kampf-Film, Würfel-Aura (normal und ruhig), Zip. Die Ton-Dateien liegen NICHT im Repo.
+- **Wartet auf ihn:** Nummern der Töne, die ihm nicht gefallen. Danach, nur mit Ja und am Laptop: hochladen (die 429 neuen, nicht die alten 378).
+- Nicht geprüft: mit Ohren, Studio, echtes Handy. Das Feuer erkennt das Prüf-Modell noch nicht als Feuer.
+
+# (2026-12-29, davor, Cloud-Sitzung): Anime-Recherche, neue Töne als Hörprobe
 - Der Nutzer fand die 170 Töne "ehrlich nicht gut". Sechs Agenten haben Anime-Effekte und Anime-Töne untersucht. Regeln: `vfx-meister/references/anime-effekte.md`, `sfx-designer/references/anime-toene.md`. Berichte privat: Vault `Wissen/Anime-Recherche/`.
 - Neu: `video-studio/shared/sfx_anime.py` (16 Rezepte) und `sfx_synth.py`. Hörprobe mit 15 Tönen, alt gegen neu, ist im Chat.
 - **Wartet auf ihn:** sein Urteil. Danach alle 170 umbauen, dann Kampf-Film und Würfel-Aura neu vertonen. Vorher keine Töne hochladen.

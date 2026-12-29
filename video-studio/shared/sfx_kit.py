@@ -226,6 +226,12 @@ end
 return SoundKit
 '''
 
+def luau(L, path):
+    G = {}
+    for r in L: G.setdefault(r['name'], []).append(r)
+    rows = [f'\t{n} = {{ group = "{q[0]["group"]}", volume = {.5 if "loop" in q[0]["flags"] else .6 if "ui" in q[0]["flags"] else .8}, bend = {0 if "loop" in q[0]["flags"] or q[0]["group"] == "music" else .02 if "ui" in q[0]["flags"] else .05}, looped = {str("loop" in q[0]["flags"]).lower()}, hit = {next((float(f[2:]) for f in q[0]["flags"] if re.fullmatch(r"at[0-9.]+", f)), 0):g}, files = {{ ' + ', '.join(f'"{os.path.basename(r["file"])[:-4]}"' for r in sorted(q, key=lambda r: r['v'])) + f' }} }}, -- {q[0]["what"]}' for n, q in sorted(G.items(), key=lambda x: (x[1][0]['group'], x[0]))]
+    open(path, 'w').write(LUA % ('SoundKit', '\n'.join(rows))); print(path, len(rows), 'sounds')
+
 def main():
     c, a = sys.argv[1], sys.argv[2:]
     if c == 'ids': print(' '.join(sorted({w[1].split('@')[0] for s in parse().values() for _, w in s['lines'] if not w[1].startswith('gen:')})))
@@ -239,10 +245,6 @@ def main():
     elif c == 'report':
         L = json.load(open(f'{a[0]}/report.json'))
         for g in sorted({r['group'] for r in L}): q = [r for r in L if r['group'] == g]; ok = [r for r in q if 'lufs' in r]; print(f"{g:10} {len({r['name'] for r in q}):3} sounds {len(q):3} files {sum(bool(r['fail']) for r in q)} complaints | median {np.median([r['sec'] for r in ok]):.2f} s, {np.median([r['lufs'] for r in ok]):.0f} LUFS, peak {np.max([r['peak'] for r in ok]):.1f} dB, phone {np.median([r['phone'] for r in ok]):.0f}%, {len({f for r in ok for f in r['recordings']})} recordings, {np.mean([r['layers'] for r in ok]):.1f} layers")
-    elif c == 'luau':
-        L = json.load(open(f'{a[0]}/report.json')); G = {}
-        for r in L: G.setdefault(r['name'], []).append(r)
-        rows = [f'\t{n} = {{ group = "{q[0]["group"]}", volume = {.5 if "loop" in q[0]["flags"] else .6 if "ui" in q[0]["flags"] else .8}, bend = {0 if "loop" in q[0]["flags"] or q[0]["group"] == "music" else .02 if "ui" in q[0]["flags"] else .05}, looped = {str("loop" in q[0]["flags"]).lower()}, hit = {next((float(f[2:]) for f in q[0]["flags"] if re.fullmatch(r"at[0-9.]+", f)), 0):g}, files = {{ ' + ', '.join(f'"{os.path.basename(r["file"])[:-4]}"' for r in sorted(q, key=lambda r: r['v'])) + f' }} }}, -- {q[0]["what"]}' for n, q in sorted(G.items(), key=lambda x: (x[1][0]['group'], x[0]))]
-        open(a[1], 'w').write(LUA % ('SoundKit', '\n'.join(rows))); print(a[1], len(rows), 'sounds')
+    elif c == 'luau': luau(json.load(open(f'{a[0]}/report.json')), a[1])
     else: print(__doc__)
 if __name__ == '__main__': main()

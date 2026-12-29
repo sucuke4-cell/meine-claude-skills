@@ -1,4 +1,4 @@
-"""Which sound of the SoundKit (video-studio/shared/sfx_kit) belongs to which fight effect: "sound!@delay*volume" (! = with its wind-up, otherwise the blow of the sound falls on the delay). combat_luau.py writes it into the module."""
+"""Which sound of the SoundKit (video-studio/shared/sfx_library) belongs to which fight effect: "sound!@delay*volume" (! = with its wind-up, otherwise the blow of the sound falls on the delay). combat_luau.py writes it into the module."""
 SOUND = {k: v.split() for k, v in (l.split(' ', 1) for l in '''DustWhirl smoke_burst*.6
 BurstSlam punch_heavy shockwave*.6
 SoftStep land_soft
