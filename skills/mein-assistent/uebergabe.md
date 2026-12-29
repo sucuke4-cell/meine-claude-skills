@@ -1,6 +1,6 @@
 # AKTUELL (2026-12-29, Cloud-Sitzung): Explosionen im eigenen Stil
 - Drei Explosionen (klein, Haus, riesig). Der Nutzer fand Aufbau und Ton gut, aber zu realistisch für unsere Spiele. Jetzt neu im eigenen Stil: `roblox/vfx-kit/src/VfxKit/BlastOwn.luau`, Bilder `tools/nova_textures.py`, sechs Farben. Realistisch nur noch mit `look = "real"`. Regeln: `vfx-meister/references/anime-explosionen.md`.
-- Der Film ist im Chat. **Wartet auf ihn:** sein Urteil zum neuen Look. Danach, nur mit Ja und am Laptop: Bilder und Töne hochladen, in Studio ansehen.
+- Der Film ist im Chat. **Der Look ist abgenommen ("Ja", 29.12.2026).** Offen, nur mit eigenem Ja und am Laptop: 16 Bilder und 6 Töne hochladen, in Studio und auf dem Handy ansehen. Noch in keinem Spiel.
 - Die 177 Töne fand er gut ("alles passt").
 - Nicht geprüft: Studio, echtes Handy.
 
