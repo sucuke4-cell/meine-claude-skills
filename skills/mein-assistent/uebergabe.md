@@ -1,4 +1,11 @@
-# AKTUELL (2026-12-29, Cloud-Sitzung): vier Pakete geprüft, Aura-Mischung wird später neu gemacht
+# AKTUELL (2026-12-29, Cloud-Sitzung): Pakete privat eingebaut und gemischt
+- „Alles privat einbauen“ ist erledigt. Vault: `Tools/folk-sfx-lite/`, `Tools/motion-checks/`, `Assets/VFX Vorlagen/Snapline/Ruhig/` (Orb Domain lag schon seit 24.12. dort, neu ist die Fassung ohne harte Blitze, auf Handys leichter).
+- Öffentlich, eigener Code: `vfx-meister/scripts/flash_check.py` (Blitz-Zähler), `sfx-designer/scripts/takes.py` (wann trifft ein Ton, wie laut).
+- Lehren: Blitze bei 60 Bildern/s messen; beim Prüfen von Füßen den Punkt nehmen, der den Boden berührt. **Vor dem Einbau immer erst im Vault suchen, ob das Paket schon da ist.**
+- Offen für den Laptop: die zwei ruhigen Dateien und `StudioProbe.luau` in Studio ansehen, echtes Handy. Der Orb bleibt auch leicht schwer (530 Teilchen gleichzeitig).
+- **Nächste große Aufgabe, wenn er es sagt:** Aura-Mischung nah am Original neu (Vault `38 Offene Aufgaben`).
+
+# (2026-12-29, davor, Cloud-Sitzung): vier Pakete geprüft, Aura-Mischung wird später neu gemacht
 - Geprüft, noch **nicht** eingebaut (wartet auf ein Ja): Orb Domain VFX (sehr gut), folk-sfx-lite (gut), roblox-animation-beast (mittel, nur die elf Prüfer lohnen sich). sqilh-voxel-model liegt schon gleich im Vault und ist jetzt getestet.
 - **Nächste große Aufgabe, wenn er es sagt:** die Mischung von `vfx-builder` in `vfx-meister` noch einmal. Sein Urteil: „es sieht einfach nicht gut aus“, zu weit weg vom Original, viele Teile ausgelassen. Genaue Liste: Vault `38 Offene Aufgaben`.
 - Lehre: „zu grell“ heißt nur heller Schein weg, nicht die Form ändern. Bei jeder Mischung zuerst alle Teile auflisten und abhaken, dann Bild für Bild neben das Original legen.

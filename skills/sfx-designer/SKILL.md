@@ -54,6 +54,12 @@ Soft for the ear, no animal voices, no knocking or tapping, nothing squeaky, not
 ## 7. Hand over
 Video with the picture (`mux`), or `sfx_reel.py` when the user should hear how it was made. For Roblox split it: way there, hit, tail as own files (the hit follows the animation), upload only after the user's OK. Text in videos English, talk German.
 
+**Layers played live in Roblox** (own numbers of a layered player, 2026-12-29): `python3 scripts/takes.py *.ogg` measures when each file lands and its loudest 50 ms (`--luau` prints lines for a table).
+- All layers of one hit land in the same moment: start each one `hit / speed` seconds earlier. When the game is late, skip the run-up and start at the hit.
+- One layer leads (0 dB), the others 3-12 dB lower, each with its own range of tones. Bigger = slower, not louder.
+- Things that repeat: 3 or more takes from a shuffled bag, small random speed (about 4 %), often = quiet, rare = loud.
+- Own footsteps: switch off Roblox's own (`RbxCharacterSounds`), otherwise two play. Phones do not play deep tones: something above 200 Hz must carry the hit.
+
 ## 8. Learn (every time, without being asked)
 Add a round to `references/lernbuch.md`: what was built, which source surprised, what failed and why, what the user said word for word, what is still weak. Good new layers become a line in the source table. "SFX üben" = take the weakest open point, build it, compare before and after.
 

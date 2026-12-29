@@ -66,6 +66,7 @@ Speed: render the sheets in two halves at the same time, small scale (.6) for th
 - **Feet:** on the floor in every pose, heel up means turning around the ball of the foot, not around the heel.
 - **Weapon:** full length in the frame, thickness fits the hand, head does not cover the shoulder or the face.
 - **Rings, rivets, bands:** each has a place and touches the body; three rings on one wrist is clutter.
+- **Flashes:** every film or effect with hits goes through `../vfx-meister/scripts/flash_check.py` at 60 pictures a second. FAIL = repair before sending. Exactly 3 = say it.
 - **Contact with the floor:** a soft dark spot under every foot, stick and heavy thing. Without it the figure floats. Paint the spot bright green for one test picture to see whether the floor hides it.
 - **Back side:** same care as the front.
 

@@ -119,6 +119,9 @@ Warum: Die erste Galaxie-Aura wurde nur mit den neuen Baukästen gemacht. Die Fi
 | Roblox-Welt, Area, Bossarena planen, gestalten, verbessern oder nur prüfen | `map-atelier` (privat im Vault, `Tools/map-atelier/`) zusammen mit `bild-zu-3d` für einzigartige Modelle |
 | Neuer Roblox-Boss aus einem Satz, Bild oder Video (3D-Entwurf, drehbare Galerie, 3-Sekunden-Film, Kampf-Idee) | `boss-atelier` (privat im Vault, `.claude/skills/boss-atelier/`); Entwürfe sind Standfiguren ohne Skelett, für das Spiel danach `roblox-creatures` / `blender-rigging` |
 | Ganze Karte, Arena, Dorf oder Höhle für ein NEUES Spiel (Abenteuer, Horror, Fantasy, Kampf; nicht für Simulatoren) | `handcrafted-map` (PRIVAT im Vault, `Tools/handcrafted-map/`, Lizenz verbietet Wiederhochladen; zuerst `unsere-notizen/ERFAHRUNG.md`) |
+| R6-Bewegungen prüfen ohne Studio: Ruck an der Schleife, rutschende Füße, falsches Tempo, Kamera/Spuren nach einem Move | `motion-checks` (PRIVAT im Vault unter Tools/), nach jedem neuen Bewegungs-Satz |
+| Eigene Töne in Roblox in Schichten abspielen, Platzhalter-Töne | `folk-sfx-lite` (PRIVAT im Vault unter Tools/); Töne bauen immer mit `sfx-designer` |
+| Effekt blitzt zu stark, Epilepsie-Gefahr prüfen | `vfx-meister` (`scripts/flash_check.py`); Orb Domain / Blue Black Hole nur aus `Snapline/Ruhig/` (PRIVAT im Vault) |
 | Ganze Roblox-Welt in Blender bauen | `roblox-map-builder` (NUR auf dem Laptop, Lizenz verbietet Hochladen; nur Methode, eigene Welten) oder fwjelaa `make-map` |
 | Bild → Roblox-Modell | fwjelaa `make-model` (im Vault unter fwjelaa/skills/make-model) |
 | Man sieht nicht, dass es Nacht ist / Hintergrund leer oder nur grün / kein Wald im Hintergrund | `mood-skies` (sky_kit.js: Mond, Sterne, Milchstraße, Wolken, Sternschnuppe, Baumwand, Horizont-Silhouetten) |

@@ -95,3 +95,5 @@ How the runs went, as a guide to the feedback to expect: a first run from sprint
 
 ## Learning from feedback
 Record every new lesson in the matching reference file with its source (a measured clip, a doc, or a rating), every new critique as a U rule in `house-style.md` with its gate, and every version in the drills log. A new proven move gets a `gen/` module and a selftest line.
+
+**Check before an upload:** with the private vault attached, `python3 Tools/motion-checks/auto_check.py moves.rbxmx --quiet` finds jumps at the loop, sliding feet and wrong walking speed without Studio.
