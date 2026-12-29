@@ -113,6 +113,25 @@ Textures.ids = {
 	bolt_drawn_heart_a = "", -- wide heart, for black lightning
 	bolt_drawn_heart_b = "",
 	drop_long = "", -- drop that flies
+	smoke_curl_a = "", -- drawn smoke that is eaten to curls, 4 x 4 (Arts.luau)
+	smoke_curl_b = "",
+	gale_body = "", -- whirl of wind from the side, 4 x 4, closed loop
+	gale_ring = "", -- strokes that run around
+	leaf = "",
+	cloth_body = "", -- one piece of cloth, upright
+	cloth_trim = "", -- its gold pattern
+	cloth_tail = "", -- the end, cut like a swallow tail
+	cloth_tail_trim = "",
+	cloth_scrap = "", -- torn piece
+	sand_wave_a = "", -- real grains: a wave rears up, bends, pours down, 4 x 4
+	sand_wave_b = "",
+	sand_patch = "", -- sand on the floor
+	lens_ring = "", -- light bent around a black hole
+	accretion = "", -- disc of light threads from above
+	pull_lines = "", -- strokes that fall into the middle, 4 x 4
+	seal_dawn = "", -- seal for the floor
+	shaft = "", -- one shaft of light, upright
+	feather = "",
 }
 
 local warned: { [string]: boolean } = {}

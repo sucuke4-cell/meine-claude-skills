@@ -1,7 +1,13 @@
-# AKTUELL (2026-12-29, Cloud-Sitzung): jede Art von Effekt, drei Hiebe und drei Blitze
+# AKTUELL (2026-12-29, Cloud-Sitzung): sechs weitere Arten von Effekten
+- Gebaut: Rauch, Wind, Stoff, Sand, Schwerkraft, heiliges Licht (`roblox/vfx-kit/src/VfxKit/Arts.luau`, Bilder `tools/art_textures.py`), sechs eigene Töne (`sfx_lib/arts.py`). Film und Bild sind im Chat.
+- Fehler gefunden: Bilder auf Strahlen (Beams) stehen in Roblox hochkant. Unsere Vorschau zeigte sie quer. Vorschau und `soft_band` sind repariert.
+- **Wartet auf ihn:** sein Urteil. Danach, nur mit eigenem Ja und am Laptop: die neuen Bilder und Töne beider Runden hochladen (Liste: leere Einträge in `Textures.luau` und `Sounds.luau`). In keinem Spiel.
+- Nicht geprüft: Studio, echtes Handy, Töne mit Ohren.
+
+# (2026-12-29, davor, Cloud-Sitzung): jede Art von Effekt, drei Hiebe und drei Blitze
 - Neue Regel vom Nutzer: kein festes Vorbild, immer die Art, die am besten passt. Tabelle: `vfx-meister/references/lernbuch.md`, "Every kind of effect".
 - Gebaut: Wasser-, Tinten- und Kristall-Hieb (`Cuts.luau`), Himmels-Blitz, Ketten-Strom und schwarze Dornen (`Bolts.luau`), sechs eigene Töne (`sfx_lib/kinds.py`). Film und Bild sind im Chat.
-- **Wartet auf ihn:** sein Urteil. Danach, nur mit eigenem Ja und am Laptop: 17 Bilder und 6 Töne hochladen, Nummern in `Textures.luau` und `Sounds.luau` eintragen. In keinem Spiel.
+- **Abgenommen ("Ja passt", 29.12.2026).** Offen, nur mit eigenem Ja und am Laptop: 17 Bilder und 6 Töne hochladen, Nummern in `Textures.luau` und `Sounds.luau` eintragen. In keinem Spiel.
 - Nicht geprüft: Studio, echtes Handy, Töne mit Ohren.
 
 # (2026-12-29, davor, Cloud-Sitzung): Explosionen im eigenen Stil

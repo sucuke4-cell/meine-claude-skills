@@ -1,1 +1,1 @@
-from . import combat, magic, weapons, beasts, music, move, ui, ambient, blasts, kinds
+from . import combat, magic, weapons, beasts, music, move, ui, ambient, blasts, kinds, arts

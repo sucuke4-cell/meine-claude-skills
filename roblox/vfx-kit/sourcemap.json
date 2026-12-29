@@ -28,6 +28,13 @@
        ]
       },
       {
+       "name": "Arts",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/VfxKit/Arts.luau"
+       ]
+      },
+      {
        "name": "Blast",
        "className": "ModuleScript",
        "filePaths": [
@@ -195,6 +202,13 @@
        ]
       },
       {
+       "name": "ClothBind",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/Effects/ClothBind.luau"
+       ]
+      },
+      {
        "name": "CosmicAura",
        "className": "ModuleScript",
        "filePaths": [
@@ -220,6 +234,13 @@
        "className": "ModuleScript",
        "filePaths": [
         "src/Effects/CutWater.luau"
+       ]
+      },
+      {
+       "name": "DawnLight",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/Effects/DawnLight.luau"
        ]
       },
       {
@@ -251,10 +272,24 @@
        ]
       },
       {
+       "name": "GaleSpiral",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/Effects/GaleSpiral.luau"
+       ]
+      },
+      {
        "name": "GiantBlast",
        "className": "ModuleScript",
        "filePaths": [
         "src/Effects/GiantBlast.luau"
+       ]
+      },
+      {
+       "name": "GravityWell",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/Effects/GravityWell.luau"
        ]
       },
       {
@@ -269,6 +304,20 @@
        "className": "ModuleScript",
        "filePaths": [
         "src/Effects/LastMinute.luau"
+       ]
+      },
+      {
+       "name": "SandWave",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/Effects/SandWave.luau"
+       ]
+      },
+      {
+       "name": "SmokeVeil",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/Effects/SmokeVeil.luau"
        ]
       },
       {

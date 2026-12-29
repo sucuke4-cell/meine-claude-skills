@@ -20,6 +20,12 @@ Sounds.ids = {
 	bolt_sky = "",
 	bolt_arc = "",
 	bolt_black = "",
+	art_smoke = "", -- six more kinds, see Arts.luau (files: video-studio/shared/sfx_lib/arts.py)
+	art_wind = "",
+	art_cloth = "",
+	art_sand = "",
+	art_gravity = "",
+	art_light = "",
 }
 
 -- Play a sound `at` seconds into the job. It hangs on `holder`, so it ends with the effect. reach = heard up to so many studs (default 120).

@@ -503,8 +503,8 @@ def flip_mist_4x4():      # cold breath: soft veils that sink and thin out, with
     frames("flip_mist_4x4", fr)
 
 
-def soft_band(w=256, h=128):      # light around a beam: the same everywhere along X, soft towards both edges, so short pieces join without a step
-    y = np.linspace(-1, 1, h)[:, None] * np.ones((1, w)); save("soft_band", (.75 * np.exp(-(y / .34) ** 2) + .45 * np.exp(-(y / .10) ** 2)) * smooth(1, .7, abs(y)))
+def soft_band(w=128, h=256):      # light around a beam: the same everywhere along Y, soft towards the left and right edge, so short pieces join without a step. Upright: Roblox lays the TOP edge of a beam picture at Attachment0
+    x = np.linspace(-1, 1, w)[None, :] * np.ones((h, 1)); save("soft_band", (.75 * np.exp(-(x / .34) ** 2) + .45 * np.exp(-(x / .10) ** 2)) * smooth(1, .7, abs(x)))
 
 
 SET4 = (soft_band, flip_puff_4x4, flip_arcs_4x4, flip_stardust_4x4, flip_mist_4x4)

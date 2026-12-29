@@ -31,6 +31,8 @@ local ids, count = {}, 0
 local function id(o) if not ids[o] then count += 1; ids[o] = count end return ids[o] end
 local function num(v, d) if v == nil then return d end if type(v) == "number" then return v end return d end
 local function wcf(o) local p = o.Parent if o.ClassName == "Attachment" then local at, own = rawget(o, "Position"), rawget(o, "CFrame") if own and at and own.Position.Magnitude > 0 and at.Magnitude == 0 then at = nil end return wcf(p) * (if at then M.CFrame.new(at) else o.CFrame) end return o.CFrame end
+-- does a flat card or beam lie on the floor? (then the preview lifts it a little; everything else is drawn with its real corners)
+local function lies(a, b, card) if card then return math.abs(a.r[5]) > .999 end return math.abs(a.p.Y - b.p.Y) < .001 and math.abs(a.r[5]) < .01 and math.abs(b.r[5]) < .01 end
 local function props(e) local o = {} for _, k in { "Texture", "Color", "Size", "Transparency", "Lifetime", "Speed", "SpreadAngle", "Drag", "Acceleration", "Rotation", "RotSpeed", "ZOffset", "LightEmission", "Brightness", "Orientation", "Squash", "EmissionDirection", "Shape", "FlipbookLayout", "FlipbookMode" } do local v = rawget(e, k) if v ~= nil then table.insert(o, '"' .. k .. '":' .. plainv(v)) end end return "{" .. table.concat(o, ",") .. "}" end
 local character, root = M.character()
 local rh = character:FindFirstChild("RightHand")
@@ -58,10 +60,11 @@ while h.job.alive and t < 12 do
 			local s = o.Size local c = rawget(o, "Color") or M.Color3.new(.64, .64, .65)
 			table.insert(parts, "[" .. id(o) .. ',"' .. (if o.ClassName == "Part" then (rawget(o, "Shape") and o.Shape.Name or "Block") else o.ClassName) .. '",' .. mat(o.CFrame) .. "," .. n(s.X) .. "," .. n(s.Y) .. "," .. n(s.Z) .. "," .. n(c.R) .. "," .. n(c.G) .. "," .. n(c.B) .. "," .. n(num(rawget(o, "Transparency"), 0)) .. "," .. (if o.Material and o.Material.Name == "Neon" then 1 else 0) .. "]")
 		elseif o.ClassName == "Beam" and o.Enabled ~= false and o.Attachment0 then
-			table.insert(beams, "[" .. id(o) .. "," .. plainv(o.Texture or "") .. ",[" .. mat(wcf(o.Attachment0)) .. "],[" .. mat(wcf(o.Attachment1)) .. "]," .. n(num(o.Width0, 1)) .. "," .. plainv(o.Color) .. "," .. plainv(o.Transparency) .. "," .. (if o.FaceCamera == false then 0 else 1) .. "," .. n(num(o.Width1, 1)) .. "," .. n(num(o.LightEmission, 0)) .. "," .. n(num(o.Brightness, 1)) .. "]")
+			table.insert(beams, "[" .. id(o) .. "," .. plainv(o.Texture or "") .. ",[" .. mat(wcf(o.Attachment0)) .. "],[" .. mat(wcf(o.Attachment1)) .. "]," .. n(num(o.Width0, 1)) .. "," .. plainv(o.Color) .. "," .. plainv(o.Transparency) .. "," .. (if o.FaceCamera == false then 0 else 1) .. "," .. n(num(o.Width1, 1)) .. "," .. n(num(o.LightEmission, 0)) .. "," .. n(num(o.Brightness, 1)) .. "," .. (if o.FaceCamera == false and not lies(wcf(o.Attachment0), wcf(o.Attachment1)) then 1 else 0) .. "]")
 		elseif o.ClassName == "Decal" and o.Face and o.Face.Name == "Top" and num(rawget(o, "Transparency"), 0) < 0.99 then -- flat card (Build.card): recorded like a flat beam without glow
 			local p = o.Parent local h, w = M.CFrame.new(0, 0, p.Size.Z / 2), p.Size.X
-			table.insert(beams, "[" .. id(o) .. "," .. plainv(o.Texture or "") .. ",[" .. mat(p.CFrame * M.CFrame.new(0, 0, -p.Size.Z / 2)) .. "],[" .. mat(p.CFrame * h) .. "]," .. n(w) .. "," .. plainv(o.Color3 or o.Color) .. "," .. plainv(num(o.Transparency, 0)) .. ",0," .. n(w) .. ",0,1]")
+			local up = lies(p.CFrame, p.CFrame, true) local tilt = if up then M.CFrame.new(0, 0, 0) else M.CFrame.fromMatrix(M.Vector3.new(0, 0, 0), M.Vector3.new(0, 0, 1), M.Vector3.new(-1, 0, 0), M.Vector3.new(0, 1, 0))
+			table.insert(beams, "[" .. id(o) .. "," .. plainv(o.Texture or "") .. ",[" .. mat(p.CFrame * M.CFrame.new(0, 0, -p.Size.Z / 2) * tilt) .. "],[" .. mat(p.CFrame * h * tilt) .. "]," .. n(w) .. "," .. plainv(o.Color3 or o.Color) .. "," .. plainv(num(o.Transparency, 0)) .. ",0," .. n(w) .. ",0,1," .. (if up then 0 else 1) .. "]")
 		elseif o.ClassName == "PointLight" then table.insert(beams, '["light",' .. mat(wcf(o.Parent)) .. "," .. plainv(o.Color) .. "," .. n(num(o.Brightness, 0)) .. "," .. n(num(o.Range, 8)) .. "]")
 		elseif o.ClassName == "ParticleEmitter" then
 			local e = o._emitted or 0
