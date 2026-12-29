@@ -6,28 +6,36 @@ local Textures = require(script.Parent.Textures)
 
 local Build = {}
 
--- NumberSequence from pairs: ns({0, 0}, {0.5, 1}, {1, 0}) or ns(1) for a constant.
+-- NumberSequence from pairs: ns({0, 0}, {0.5, 1}, {1, 0}) or ns(1) for a constant, or ns(1, 3, 0): plain numbers lie at equal distances.
 function Build.ns(...: any): NumberSequence
 	local args = { ... }
 	if #args == 1 and typeof(args[1]) == "number" then
 		return NumberSequence.new(args[1] :: number)
 	end
 	local keys = {}
-	for _, p in args do
-		table.insert(keys, NumberSequenceKeypoint.new(p[1], p[2], p[3] or 0))
+	for i, p in args do
+		if typeof(p) == "number" then
+			table.insert(keys, NumberSequenceKeypoint.new((i - 1) / (#args - 1), p :: number))
+		else
+			table.insert(keys, NumberSequenceKeypoint.new(p[1], p[2], p[3] or 0))
+		end
 	end
 	return NumberSequence.new(keys)
 end
 
--- ColorSequence from pairs: cs({0, Color3}, {1, Color3}) or cs(Color3).
+-- ColorSequence from pairs: cs({0, Color3}, {1, Color3}) or cs(Color3), or cs(a, b, c): colours at equal distances.
 function Build.cs(...: any): ColorSequence
 	local args = { ... }
 	if #args == 1 and typeof(args[1]) == "Color3" then
 		return ColorSequence.new(args[1] :: Color3)
 	end
 	local keys = {}
-	for _, p in args do
-		table.insert(keys, ColorSequenceKeypoint.new(p[1], p[2]))
+	for i, p in args do
+		if typeof(p) == "Color3" then
+			table.insert(keys, ColorSequenceKeypoint.new((i - 1) / (#args - 1), p :: Color3))
+		else
+			table.insert(keys, ColorSequenceKeypoint.new(p[1], p[2]))
+		end
 	end
 	return ColorSequence.new(keys)
 end

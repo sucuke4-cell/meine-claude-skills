@@ -37,6 +37,12 @@ Made on 2026-12-25. The user circled an arm: the elbow stood at head height, the
 | stands and breathes (loop) | `140_06` | cut 6 to 7 s where start and end look alike |
 | squats, sets something down | `69_70` | all |
 | washes or wrings something with both hands | `02_10` | all |
+| crouches with hands low, rises | `02_06` | start of the clip |
+| ducks away | `139_09` | the dive |
+| calm walk | `02_01` | all |
+| three fast punches | `14_02` | hits at 20.99, 21.18, 21.39 |
+| jump kick | `90_05` | kick at 2.27 |
+| holds one hand out | `14_24` | all |
 
 A walk as an endless loop (`17_09`): cut one full pair of steps, turn it straight, take the forward way out of the hips and give it back as speed, mix the last .3 s into the start.
 
@@ -86,6 +92,8 @@ Pass `natur` (the table) to the arm solver and leave `pole` out. Example: privat
 - Block bodies are short and thick: take about 70 % of the recorded bend of the back, else the chest goes through the hips. Without a waist (R6) the hips take most of it.
 - **Somebody who is hit:** fold round the blow (.1 to .3 s), open, tip onto the back while flying, arms wheel, legs run on air, land on the back, shake the head, get up like in the recording. Never one frozen flying pose.
 - **A blend must not pass through standing.** The next pose starts with weight 0, so keep drawing the old one under it for .14 s. The mistake is only one frame long: look at pictures .05 s apart round every landing.
+
+- **Two figures for an effect picture:** `roblox/vfx-kit/tools/preview/bodies.py` (joints, planted feet, reaches for the contact point, scarf that swings) and `figure.js` (draws them). A kick that did not read got a goal for the foot; the recording kept hips and arms.
 
 ## Credit (keep it with every copy)
 The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217. (CMU: free for research and commercial projects.) BVH conversion mirror: github.com/una-dinosauria/cmu-mocap.

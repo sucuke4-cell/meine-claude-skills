@@ -132,6 +132,25 @@ Textures.ids = {
 	seal_dawn = "", -- seal for the floor
 	shaft = "", -- one shaft of light, upright
 	feather = "",
+	vine_bark = "", -- round stem with thorns, upright, closes (Wonders.luau)
+	leaf_unfold = "", -- a leaf rolls out and dries, 4 x 4
+	bloom = "", -- a bud opens and lets its petals go, 4 x 4
+	petal = "",
+	metal_crown = "", -- crown of liquid metal rises, 4 x 4
+	metal_cool = "", -- the same crown gets a skin, 4 x 4
+	metal_still = "", -- and stands as steel
+	molten_pool = "", -- from above, 4 x 4
+	magma_crack = "", -- upright, closes
+	press_arc = "", -- front of a pressure wave, flies to the right
+	chladni_1 = "", -- sand on a sounding plate
+	chladni_2 = "",
+	chladni_3 = "",
+	tone_ring = "", -- ring whose line is a sound wave
+	clock_dial = "",
+	clock_hand = "", -- turns around the middle
+	gear = "",
+	time_shell = "",
+	frozen_hit = "", -- a blow that stands still
 }
 
 local warned: { [string]: boolean } = {}

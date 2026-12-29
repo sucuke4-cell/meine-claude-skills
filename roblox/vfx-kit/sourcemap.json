@@ -28,6 +28,13 @@
        ]
       },
       {
+       "name": "ArtMoves",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/VfxKit/ArtMoves.luau"
+       ]
+      },
+      {
        "name": "Arts",
        "className": "ModuleScript",
        "filePaths": [
@@ -151,6 +158,13 @@
        "className": "ModuleScript",
        "filePaths": [
         "src/VfxKit/Textures.luau"
+       ]
+      },
+      {
+       "name": "Wonders",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/VfxKit/Wonders.luau"
        ]
       }
      ]
@@ -307,6 +321,20 @@
        ]
       },
       {
+       "name": "MoltenHammer",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/Effects/MoltenHammer.luau"
+       ]
+      },
+      {
+       "name": "Resonance",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/Effects/Resonance.luau"
+       ]
+      },
+      {
        "name": "SandWave",
        "className": "ModuleScript",
        "filePaths": [
@@ -349,6 +377,13 @@
        ]
       },
       {
+       "name": "StillSecond",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/Effects/StillSecond.luau"
+       ]
+      },
+      {
        "name": "StormAura",
        "className": "ModuleScript",
        "filePaths": [
@@ -374,6 +409,13 @@
        "className": "ModuleScript",
        "filePaths": [
         "src/Effects/Transformation.luau"
+       ]
+      },
+      {
+       "name": "WildBloom",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/Effects/WildBloom.luau"
        ]
       }
      ]

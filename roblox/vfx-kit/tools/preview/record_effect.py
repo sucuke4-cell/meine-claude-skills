@@ -8,10 +8,13 @@ as a line  //HAND [[t,x,y,z],...]  which the mock then follows.
 FIG=figure.json (environment, from anim_figure.py) = play the packed animation too: the mock hand follows it, holds the prop of Anims.prop, and the
 scene draws the figure. PICS=1 = show our own pictures that are not uploaded yet (in the game they are empty until then).
 CTX="layers = 3, scale = 1.2, cf = M.CFrame.new(0, 0, 0)" (environment) = more fields for the effect.
+Lines  //USE file.js  and  //DATA NAME file.json  in the director bring in figure.js and the body data of bodies.py.
 CAM="x, y, z" (environment) overrides the camera, DAY=1 = daylight."""
 import json, math, os, re, subprocess, sys, tempfile
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 name, luau, out = sys.argv[1:4]; quality = int(sys.argv[4]) if len(sys.argv) > 4 else 2; director = open(sys.argv[5], encoding="utf-8").read() if len(sys.argv) > 5 else ""
+near = os.path.dirname(os.path.abspath(sys.argv[5])) if len(sys.argv) > 5 else ROOT  # lines in the director:  //USE file.js  puts a file in front (figure.js)  |  //DATA NAME file.json  a constant with the content of a file
+find = lambda f: next(p for p in (os.path.join(near, f), os.path.join(ROOT, "tools/preview", f), f) if os.path.exists(p)); extra = "".join(open(find(f), encoding="utf-8").read() + "\n" for f in re.findall(r"^//USE (\S+)", director, re.M)) + "".join(f"const {n} = " + open(find(f), encoding="utf-8").read() + ";\n" for n, f in re.findall(r"^//DATA (\w+) (\S+)", director, re.M))
 hand = re.search(r"//HAND (\[\[.*\]\])", director); hand = json.loads(hand.group(1)) if hand else [[0, 1.5, 3, -1]]
 cam = re.search(r"//CAMERA \[([^\]]+)\]", director); cam = os.environ.get("CAM") or (cam.group(1) if cam else "0, 10, 24")
 fig = json.load(open(os.environ["FIG"])) if os.environ.get("FIG") else None
@@ -60,7 +63,7 @@ while h.job.alive and t < 12 do
 			local s = o.Size local c = rawget(o, "Color") or M.Color3.new(.64, .64, .65)
 			table.insert(parts, "[" .. id(o) .. ',"' .. (if o.ClassName == "Part" then (rawget(o, "Shape") and o.Shape.Name or "Block") else o.ClassName) .. '",' .. mat(o.CFrame) .. "," .. n(s.X) .. "," .. n(s.Y) .. "," .. n(s.Z) .. "," .. n(c.R) .. "," .. n(c.G) .. "," .. n(c.B) .. "," .. n(num(rawget(o, "Transparency"), 0)) .. "," .. (if o.Material and o.Material.Name == "Neon" then 1 else 0) .. "]")
 		elseif o.ClassName == "Beam" and o.Enabled ~= false and o.Attachment0 then
-			table.insert(beams, "[" .. id(o) .. "," .. plainv(o.Texture or "") .. ",[" .. mat(wcf(o.Attachment0)) .. "],[" .. mat(wcf(o.Attachment1)) .. "]," .. n(num(o.Width0, 1)) .. "," .. plainv(o.Color) .. "," .. plainv(o.Transparency) .. "," .. (if o.FaceCamera == false then 0 else 1) .. "," .. n(num(o.Width1, 1)) .. "," .. n(num(o.LightEmission, 0)) .. "," .. n(num(o.Brightness, 1)) .. "," .. (if o.FaceCamera == false and not lies(wcf(o.Attachment0), wcf(o.Attachment1)) then 1 else 0) .. "]")
+			table.insert(beams, "[" .. id(o) .. "," .. plainv(o.Texture or "") .. ",[" .. mat(wcf(o.Attachment0)) .. "],[" .. mat(wcf(o.Attachment1)) .. "]," .. n(num(o.Width0, 1)) .. "," .. plainv(o.Color) .. "," .. plainv(o.Transparency) .. "," .. (if o.FaceCamera == false then 0 else 1) .. "," .. n(num(o.Width1, 1)) .. "," .. n(num(o.LightEmission, 0)) .. "," .. n(num(o.Brightness, 1)) .. "," .. (if o.FaceCamera == false and not lies(wcf(o.Attachment0), wcf(o.Attachment1)) then 1 else 0) .. "," .. n(num(o.CurveSize0, 0)) .. "," .. n(num(o.CurveSize1, 0)) .. "," .. num(o.Segments, 10) .. "]")
 		elseif o.ClassName == "Decal" and o.Face and o.Face.Name == "Top" and num(rawget(o, "Transparency"), 0) < 0.99 then -- flat card (Build.card): recorded like a flat beam without glow
 			local p = o.Parent local h, w = M.CFrame.new(0, 0, p.Size.Z / 2), p.Size.X
 			local up = lies(p.CFrame, p.CFrame, true) local tilt = if up then M.CFrame.new(0, 0, 0) else M.CFrame.fromMatrix(M.Vector3.new(0, 0, 0), M.Vector3.new(0, 0, 1), M.Vector3.new(-1, 0, 0), M.Vector3.new(0, 1, 0))
@@ -92,5 +95,5 @@ if not F: sys.exit(1)
 tx = open(os.path.join(ROOT, "src/VfxKit/Textures.luau"), encoding="utf-8").read(); names = {i: k for k, i in re.findall(r'(\w+) = "(rbxassetid://\d+)"', tx)}; names.update({'pic://' + k: k for k in re.findall(r'^\t(\w+) = ""', tx, re.M)})
 pre = (re.search(r"//PRE ([\d.]+)", director) or [0, "0"])[1]; day = "true" if os.environ.get("DAY") else "false"
 body = open(os.path.join(ROOT, "tools/preview/replay_scene.js"), encoding="utf-8").read()
-open(out, "w", encoding="utf-8").write("const FR=[" + ",\n".join(F) + "];\nconst EM=[" + ",\n".join(Em) + "];\nconst TEX=" + json.dumps(names) + ";\nconst PRE=" + pre + ";\nconst DAY=" + day + ";\nconst FIG=" + (json.dumps(fig, separators=(",", ":")) if fig else "null") + ",PROP=[" + ",".join(Pr) + "],CAMV=" + repr(round(math.atan2(*[float(cam.split(",")[i]) for i in (2, 0)]), 4)) + ";\nconst DIRECT=(K,t)=>{" + director + "\n};\n" + body)
+open(out, "w", encoding="utf-8").write("const FR=[" + ",\n".join(F) + "];\nconst EM=[" + ",\n".join(Em) + "];\nconst TEX=" + json.dumps(names) + ";\nconst PRE=" + pre + ";\nconst DAY=" + day + ";\nconst FIG=" + (json.dumps(fig, separators=(",", ":")) if fig else "null") + ",PROP=[" + ",".join(Pr) + "],CAMV=" + repr(round(math.atan2(*[float(cam.split(",")[i]) for i in (2, 0)]), 4)) + ";\n" + extra + "const DIRECT=(K,t)=>{" + director + "\n};\n" + body)
 print(f"{name}: {len(F)} frames, {len(Em)} particle bursts, at most {peak} parts at once -> {out}")

@@ -26,6 +26,10 @@ Sounds.ids = {
 	art_sand = "",
 	art_gravity = "",
 	art_light = "",
+	wonder_grow = "", -- plants, metal, sound, time, see Wonders.luau (files: video-studio/shared/sfx_lib/wonders.py)
+	wonder_forge = "",
+	wonder_sound = "",
+	wonder_still = "",
 }
 
 -- Play a sound `at` seconds into the job. It hangs on `holder`, so it ends with the effect. reach = heard up to so many studs (default 120).

@@ -1,7 +1,13 @@
-# AKTUELL (2026-12-29, Cloud-Sitzung): sechs weitere Arten von Effekten
+# AKTUELL (2026-12-29, Cloud-Sitzung): vier schwere Effekte mit echten Bewegungen
+- Gebaut: Pflanzen, flüssiges Metall, Schall, Zeit (`roblox/vfx-kit/src/VfxKit/Wonders.luau`, Bilder `tools/wonder_textures.py`), vier eigene Töne (`sfx_lib/wonders.py`). Angreifer und Gegner bewegen sich nach echten Aufnahmen (`tools/preview/bodies.py`, `figure.js`, für Roblox `ArtMoves.luau`). Film und Bild sind im Chat.
+- Fehler gefunden: Flache Bilder am Boden standen spiegelverkehrt (Uhr mit Zahlen). In der Vorschau und im Code dieser Runde repariert.
+- **Wartet auf ihn:** sein Urteil. Danach, nur mit eigenem Ja und am Laptop: 19 Bilder und 4 Töne hochladen (leere Einträge in `Textures.luau` und `Sounds.luau`). In keinem Spiel.
+- Nicht geprüft: Studio, echtes Handy, Töne mit Ohren, die Bewegungen auf einer echten Roblox-Figur.
+
+# (2026-12-29, davor, Cloud-Sitzung): sechs weitere Arten von Effekten
 - Gebaut: Rauch, Wind, Stoff, Sand, Schwerkraft, heiliges Licht (`roblox/vfx-kit/src/VfxKit/Arts.luau`, Bilder `tools/art_textures.py`), sechs eigene Töne (`sfx_lib/arts.py`). Film und Bild sind im Chat.
 - Fehler gefunden: Bilder auf Strahlen (Beams) stehen in Roblox hochkant. Unsere Vorschau zeigte sie quer. Vorschau und `soft_band` sind repariert.
-- **Wartet auf ihn:** sein Urteil. Danach, nur mit eigenem Ja und am Laptop: die neuen Bilder und Töne beider Runden hochladen (Liste: leere Einträge in `Textures.luau` und `Sounds.luau`). In keinem Spiel.
+- **Abgenommen (29.12.2026).** Offen, nur mit eigenem Ja und am Laptop: die neuen Bilder und Töne beider Runden hochladen (Liste: leere Einträge in `Textures.luau` und `Sounds.luau`). In keinem Spiel.
 - Nicht geprüft: Studio, echtes Handy, Töne mit Ohren.
 
 # (2026-12-29, davor, Cloud-Sitzung): jede Art von Effekt, drei Hiebe und drei Blitze
