@@ -92,6 +92,29 @@ function Screen.pulse(job: Job, start: number, dur: number, tint: Color3, bright
 	end)
 end
 
+-- Holds a grade between two moments: in within `fade` seconds, out within `fade` seconds. For "the world holds its breath" (Cuts ink: no colour until the click).
+function Screen.hold(job: Job, start: number, stop: number, fade: number, brightness: number, contrast: number, saturation: number)
+	Runner.at(job, start, function(j: Job)
+		local cc = Instance.new("ColorCorrectionEffect")
+		cc.Name = "VfxKit_Hold"
+		cc.Parent = Lighting
+		Runner.onCleanup(j, function()
+			cc:Destroy()
+		end)
+		Runner.every(j, function(jj: Job, _dt: number): boolean?
+			local w = math.clamp(math.min((jj.t - start) / fade, (stop + fade - jj.t) / fade), 0, 1)
+			cc.Brightness = brightness * w
+			cc.Contrast = contrast * w
+			cc.Saturation = saturation * w
+			if jj.t > stop + fade then
+				cc:Destroy()
+				return true
+			end
+			return false
+		end)
+	end)
+end
+
 -- Camera zoom shared by all effects: returns set(delta) in FOV degrees (negative = zoom in). The original FOV is
 -- remembered only while no other effect zooms, so overlapping effects can never leave the camera zoomed in.
 local zooms: { [Job]: number } = {}

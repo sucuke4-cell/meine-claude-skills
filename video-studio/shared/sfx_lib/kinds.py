@@ -1,28 +1,10 @@
-"""Cuts and lightning of different kinds, times fit VfxKit/Cuts.luau and Bolts.luau (0 s = start of the effect). Each kind has its own material, so each sounds different with closed eyes:
-water = swish that turns into a wave | ink = dry brush, paper, then almost silence | prism = ice grows, glass breaks | sky = one hard thunder | arc = current that crawls | black = low growl, tearing, reversed air"""
+"""Lightning of different kinds, times fit VfxKit/Bolts.luau (0 s = start of the effect; the cuts are in cuts.py). Each kind has its own material, so each sounds different with closed eyes:
+sky = one hard thunder | arc = current that crawls | black = low growl, tearing, reversed air"""
 from .base import *
 P = lambda *i: [note(j) for j in i]          # P(0)=440 A, 1=C, 2=D, 3=E, 4=G, 5=A ...
 def swish(v, s=1, f=5200, n=.22, at=.07, q=1.1): w = va(v); return air(n, at, [[0, f * .32 * w], [at * .8, f * 1.5 * w], [at, f * .75 * w], [n * .75, f * w], [n, f * .5]], q, 3 + v, wd=.4, d=7)      # pitch dips and comes back: a blade
 wet = lambda sec, seed, f=1900, a=.05: st(sat(svf(pink(sec, seed) * np.clip(1 + flt(white(sec, seed + 7), 34, 'lp') / .03 * .5, .15, 2.2), cv([[0, f * 1.9], [.12, f], [sec, f * .32]], sec), .8, 'bp') * ad(sec, a, sec * .9), 6), 13, .6)
 def brush(sec, seed, t0=2600): n = N(sec); br = np.clip(flt(white(sec, seed + 3), 170, 'lp') / .06 * .8 + .5, 0, 2.2); return st(sat(svf(white(sec, seed) * br, cv([[0, t0 * .7], [sec * .35, t0 * 1.7], [sec, t0]], sec), 1., 'bp') * cv([[0, .02], [sec * .22, 1], [sec * .6, .7], [sec, .002]], sec), 6), 8, .4)      # bristles that rattle over paper
-
-@S('cut_water', 1.5, 'normal', .16, 4, 2, 'blade that becomes a wave: swish, heavy water, splash on stone, drops', 'kinds')
-def f(v):
-    w = va(v); y = put([[0, -2, swish(v, 1, 4300)], [.03, 0, wet(1.2, 4 + v, 1900 * w, .09)], [.06, -4, bed('water_flow', 1.35, 2.2, v=v) * cv([[0, 0], [.12, 1.4], [.5, .8], [1.35, 0]], 1.35)[:, None]], [.02, -9, air(.8, .13, [[0, 900], [.13, 3400], [.8, 1200]], .8, 9 + v)], [.17, 0, mat('water_burst', v, 1.9, cut=.012, sec=1.1)], [.17, -3, nb([[0, 3600 * w], [.07, 1300], [.5, 520]], .42, .7, 9, 2 + v, .004)], [.17, -13, body(180 * w, 66, .04, .2, 11)], [.26, -10, bubbles(1.1, 34, 3 + v, 420, 1700) * fade(1.1, 9)], [.36, -15, grains(1., np.sort(G(v + 4).random(20)) ** 1.4 * .9, lambda q: chirp(q.uniform(900, 1500), q.uniform(2200, 3600), .03, .3), 6 + v) * fade(1., 12)]], 1.5)
-    return out(y, 1.5, .7, .1, 8000)
-
-@S('cut_ink', 1.6, 'normal', .1, 4, 2, 'brush stroke as a cut: thin blade, dry bristles over paper, wet slap, then room to breathe', 'kinds')
-def f(v):
-    w = va(v); y = put([[0, -1, swish(v, 1, 7600, .17, .05, 1.5)], [.03, 0, brush(.36, 5 + v, 2700 * w)], [.05, -2, brush(.62, 15 + v, 1700 * w)], [.13, -2, nb([[0, 2300 * w], [.05, 760], [.2, 420]], .2, .8, 12, 7 + v, .002)], [.13, -9, body(170 * w, 62, .04, .22, 12, .5)], [.125, -9, tick(v, 2600, 3)], [.2, -15, grains(.6, np.sort(G(v + 2).random(9)) * .5, lambda q: svf(white(.04, int(q.integers(1e6))), q.uniform(500, 1300), 3, 'bp') * ad(.04, .001, .03), 4 + v)],      # blots land
-      [.13, -9, st(modal(1.3, np.array([196., 294, 392.5, 589]), [1.2, 1., .8, .5], [1, .7, .5, .25]) * ad(1.3, .02, 1.2), 13, .5)]], 1.6)      # a far string, one tone, like a plucked koto under it
-    return out(y, 1.6, 1.4, .15, 5200, 260)
-
-@S('cut_prism', 1.8, 'normal', .62, 4, 2, 'crystals run along the cut, a held breath, all break one after the other', 'kinds')
-def f(v):
-    g = G(v + 11); w = va(v, .04); P5 = P(5, 8, 10, 12, 15, 17, 20)
-    y = put([[0, -4, swish(v, 1, 8200, .16, .04, 1.6)]] + [[.03 + .17 * i / 8, -7 + .4 * i, crack(v * 9 + i, 2600 + 330 * i, 18, 12), .5 * (-1) ** i] for i in range(9)] + [[.035 + .17 * i / 6, -10, st(modal(.7, f * w * np.array([1, 2.76, 5.4]), [.6, .3, .12], [1, .5, .3]), 7, .5), (i - 3) * .15] for i, f in enumerate(P5)]
-      + [[.24, -20, twinkle(.36, 10, 14, 20, 3 + v)]] + [[.62, 0, mat('glass_break', v, 2.6, 'weight', cut=.014, sec=1.)], [.62, -3, tick(v, 5200, 4)], [.62, -4, body(290 * w, 96, .025, .16, 13)], [.62, -4, steel(2200, 11000, 22, .5, 3 + v)], [.665, -4, mat('ice_break', v, 2.4, 'weight', cut=.014, sec=.9), -.25], [.70, -6, crack(v + 3, 3300, 28, 13), .3], [.74, -11, grains(.95, np.sort(g.random(34)) ** 1.6 * .8, lambda q: modal(.16, q.uniform(2600, 9800, 2), [.13, .08], [1, .6], int(q.integers(999))), 3 + v) * fade(.95, 16)]], 1.8)
-    return out(y, 1.8, 1.3, .14, 11500, 700)
 
 @S('bolt_sky', 3., 'heavy', .42, 5, 2, 'warning buzz, one hard strike, stones, thunder rolls away', 'kinds')
 def f(v):

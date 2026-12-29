@@ -84,6 +84,20 @@
        ]
       },
       {
+       "name": "CutMoves",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/VfxKit/CutMoves.luau"
+       ]
+      },
+      {
+       "name": "CutPaths",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/VfxKit/CutPaths.luau"
+       ]
+      },
+      {
        "name": "Cuts",
        "className": "ModuleScript",
        "filePaths": [

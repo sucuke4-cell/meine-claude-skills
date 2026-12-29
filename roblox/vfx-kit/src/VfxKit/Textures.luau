@@ -95,11 +95,7 @@ Textures.ids = {
 	ring_spikes = "", -- thin ring with light spikes
 	ring_wind = "", -- torn ring of wind
 	burst_shards = "", -- splinters flying out
-	-- eighth set, drawn 2026-12-29 by tools/cut_textures.py, NOT uploaded yet: cuts of different materials (Cuts.luau)
-	cut_water_body = "", -- running water, tones and flow lines
-	cut_water_foam = "", -- broken crest, bubbles, drops (same pictures)
-	cut_ink_body = "", -- dry brush stroke with bristles and splashes
-	cut_ink_edge = "", -- thin line of the blade (same pictures)
+	-- eighth set, drawn 2026-12-29 by tools/cut_textures.py, NOT uploaded yet: lightning (Bolts.luau) and small things
 	ink_splat = "", -- thrown blot for the floor
 	pixel = "", -- hard little square
 	ring_line = "", -- clean thin ring (aura_textures.py)
@@ -169,6 +165,22 @@ Textures.ids = {
 	shade_rag = "", -- strip of a torn cloak
 	water_sheet = "", -- thin water on a floor
 	shade_arms = "", -- arms come out of the floor, 4 x 4
+	-- twelfth set, drawn 2026-12-29 by tools/blade_textures.py, NOT uploaded yet: sword cuts (Cuts.luau)
+	river_band = "", -- water that follows a blade, closes along the way, crest at the right
+	river_torn = "", -- the same water a moment later: ropes and drops
+	river_line = "", -- threads of light on it
+	brush_a = "", -- stroke of a big wet brush, from the first touch to the dry bristles
+	brush_b = "", -- a second one, narrower
+	brush_half = "", -- the first stroke cut in two, torn side left
+	brush_drip = "", -- ink that hangs and runs down
+	ink_bloom = "", -- ink that spreads and thins out, 4 x 4
+	seal_red = "", -- stamp of the painter (own sign)
+	crystal_a = "", -- tall crystal, tip at the top
+	crystal_b = "", -- a second one
+	crystal_crack = "", -- light in its cracks
+	crystal_shard = "", -- 16 different splinters, 4 x 4, still
+	prism_net = "", -- net of coloured light on the floor
+	ray_soft = "", -- a ray that gets wide
 }
 
 local warned: { [string]: boolean } = {}

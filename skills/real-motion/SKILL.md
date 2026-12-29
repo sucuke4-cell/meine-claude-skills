@@ -29,6 +29,9 @@ Made on 2026-12-25. The user circled an arm: the elbow stood at head height, the
 |---|---|---|
 | wide two-handed swing | `124_07` | 1.6–3.4 |
 | chop from above, body bends into it | `79_01` | 2.0–4.8 |
+| sword in the right hand, three cuts | `02_09` | cuts at 2.07, 4.17, 6.4 |
+| gets up from the back | `140_03`, `140_08`, `140_04`, `139_18` | start at the moment the back lies still |
+| gets up from the front | `140_01`, `140_02`, `139_16` | same |
 | repeated chopping | `80_71` | all |
 | one-handed sword | `02_08` | all |
 | heavy person walks | `17_08`, `17_09` | 0–4 |

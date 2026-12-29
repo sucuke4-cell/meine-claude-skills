@@ -14,7 +14,7 @@ Sounds.ids = {
 	blast_small = "", -- explosions, see Blast.luau. The files belong to video-studio/shared/sfx_lib/blasts.py, 0 s = the flash
 	blast_fire = "",
 	blast_giant = "",
-	cut_water = "", -- cuts and lightning, see Cuts.luau and Bolts.luau (files: video-studio/shared/sfx_lib/kinds.py)
+	cut_water = "", -- cuts and lightning, see Cuts.luau and Bolts.luau (files: video-studio/shared/sfx_lib/cuts.py and kinds.py)
 	cut_ink = "",
 	cut_prism = "",
 	bolt_sky = "",

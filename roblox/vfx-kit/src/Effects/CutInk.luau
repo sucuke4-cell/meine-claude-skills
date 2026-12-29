@@ -1,5 +1,5 @@
 --!strict
--- CutInk: see VfxKit/Cuts.luau. ctx.cf = feet of the attacker, looking at the target, ctx.scale = size.
+-- CutInk: see VfxKit/Cuts.luau: three strokes that tear open at the click of the sheath. ctx.cf = feet of the attacker, looking at the target, ctx.scale = size, ctx.blade = the real sword (optional).
 local VfxKit = require(script.Parent.Parent.VfxKit)
 type Job = VfxKit.Job
 type Ctx = VfxKit.Ctx

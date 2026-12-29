@@ -15,7 +15,9 @@ server-validated replication.
 | `src/VfxKit/Blast.luau` | explosions in three sizes (`BlastSmall`, `FireBlast`, `GiantBlast`): flash, simulated fire with its own soot, following bursts, smoke, stones, pressure. `ctx.layers = 1..6` shows only the first layers. Sound ids and pictures not uploaded yet |
 | `src/VfxKit/BlastOwn.luau` | the same three explosions in our own glowing style. **Default.** `ctx.element` = fire, water, storm, void, ice, nature; `ctx.look = "real"` gives the photo-like version of `Blast.luau` instead |
 | `tools/blast3d.py` | fire simulation that makes the twin sheets `blast_body*` and `blast_heat*` and the smoke sheets |
-| `src/VfxKit/Cuts.luau` | three sword cuts of different kinds: `CutWater`, `CutInk`, `CutPrism`. `ctx.cf` = feet of the attacker, looking at the target |
+| `src/VfxKit/Cuts.luau` | three sword arts (second version, 2026-12-29): `CutWater` (one flow that follows the blade and carries the target away), `CutInk` (step, three strokes that hang, click, they tear open), `CutPrism` (crystals run to the target, white light in, seven colours out). `ctx.cf` = feet of the attacker looking at the target, `ctx.target` = feet of the target, `ctx.blade` = function that gives grip and tip of the real sword (optional). `Cuts.TIMES` = when to move people and do damage |
+| `src/VfxKit/CutPaths.luau`, `src/VfxKit/CutMoves.luau` | way of each sword 60 times a second, and the body movement; both written by `tools/preview/bodies3.py` (run it without scene names) |
+| `tools/blade_textures.py` | 15 pictures for the cuts; preview places: `tools/preview/directors/cuts.js`. Not uploaded yet, not seen in Studio |
 | `src/VfxKit/Bolts.luau` | three kinds of lightning: `BoltSky`, `BoltArc` (`ctx.points` = 2 to 4 places it jumps to), `BoltBlack` |
 | `src/VfxKit/Arts.luau` | six more kinds: `SmokeVeil`, `GaleSpiral`, `ClothBind`, `SandWave`, `GravityWell`, `DawnLight`. `ctx.target` = feet of the target (default 9 studs ahead) |
 | `tools/art_textures.py` | draws their pictures; preview places: `tools/preview/directors/arts.js`. Not uploaded yet, not seen in Studio |
@@ -25,7 +27,7 @@ server-validated replication.
 | `src/VfxKit/ArtMoves.luau` | the movements for them, R6 and R15, playable with MoveKit (`Acting.poses[name] = pose`). Recordings of CMU, the credit line inside stays |
 | `tools/wonder_textures.py` | draws their 19 pictures. Not uploaded yet, not seen in Studio |
 | `tools/preview/bodies.py`, `figure.js` | two block figures acted out from recordings (joints, planted feet, scarf that swings) and drawn with hair, folds, faces with moods. Use in a director: `//USE figure.js`, `//DATA BD <scene>.body.json`. Example: `directors/wonders.js` |
-| `tools/cut_textures.py` | draws the pictures for both; preview places: `tools/preview/directors/kinds.js`. Not uploaded yet, not seen in Studio |
+| `tools/cut_textures.py` | draws the pictures for the lightning and small things others use too; preview places: `tools/preview/directors/kinds.js`. Not uploaded yet, not seen in Studio |
 | `tools/nova_textures.py` | redraws the simulated sheets in clear tones (`nova_ink*`, `nova_body*`, `nova_core*`, `nova_cloud*`), white and grey, colour comes from the code |
 | `src/VfxKit/Quality.luau` | 0..3 level, `count()`, `allows()` |
 | `src/VfxKit/Textures.luau` | texture ids (paste after upload; "" = placeholder) |

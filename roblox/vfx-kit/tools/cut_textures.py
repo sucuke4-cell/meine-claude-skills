@@ -1,8 +1,5 @@
 #!/usr/bin/env python3
-"""cut_textures.py <out folder> [name ...]: pictures for cuts of different KINDS (VfxKit/Cuts.luau), each kind with its own material. 4 x 4 sheets, 1024 px, white and grey, tint in the code.
-The arc opens downward, the blade runs clockwise (left foot, over the top, right foot), 212 degrees. Pairs are the same pictures: same Size, Rotation, Lifetime.
-  cut_water_body / cut_water_foam  running water: tones from deep to light with flow lines | broken crest with hooks, bubbles, drops
-  cut_ink_body / cut_ink_edge      dry brush: bristles, frayed tail, splashes | the thin line of the blade
+"""cut_textures.py <out folder> [name ...]: pictures for lightning (Bolts.luau) and small things that Cuts.luau and others use too; white and grey, tint in the code. The cuts have their own: blade_textures.py
   bolt_drawn_body_a/_b, bolt_drawn_core_a/_b, bolt_drawn_heart_a/_b (wide core, for black lightning)   lightning drawn by hand, 2 x 2 (512 px each): four shapes | the last one tears. Foot in the middle of the lower edge
   pixel                            hard little square
   ink_splat                        blot for the floor
@@ -19,39 +16,6 @@ ease = lambda k, p=2.2: 1 - (1 - np.clip(k, 0, 1)) ** p
 def look(n, u, v): u, v = np.broadcast_arrays(np.asarray(u, float), np.asarray(v, float)); return map_coordinates(n, [v * n.shape[0] % n.shape[0], u * n.shape[1] % n.shape[1]], order=1, mode='grid-wrap')
 def sheet(nm, fr): B = book(fr, 4); save(nm, B[..., 1], B[..., 0])
 def cell(val, a): a = np.clip(a, 0, 1) * edge(N, .05); return np.dstack([down(val * a) / np.maximum(down(a), 1e-3), down(a)])
-def water():
-    big, fine, cells = fbm(512, 501, 5, 3), fbm(512, 502, 16, 4), fbm(512, 503, 26, 2); g = rng(504); body, foam = [], []
-    D = [(g.uniform(.12, 1.02), g.uniform(.02, .20), g.uniform(.010, .034), g.uniform(-.25, .35)) for _ in range(52)]
-    for i in range(16):
-        k = i / 15; h = ease((k + .07) / .38) * 1.04; q = ease((k - .36) / .66, 1.35) * 1.02; v = np.clip((S - q) / max(.02, h - q), 0, 1); on = (S > q) * (S < h)
-        prof = np.clip(np.where(v > .80, 1 - (v - .80) / .20, v / .80), 0, 1) ** np.where(v > .8, .5, 1.05); W = .50 * prof * (1 - .55 * st(.4, 1, k))
-        sh = R - .74                                          # height above the middle line; hooks lean forward: the noise is read further back the higher it lies
-        hook = np.clip(look(big, S * 1.7 - 1.1 * np.clip(sh, 0, 1) - .10 * k, .3 + .06 * k) * .5 + .45, 0, 1.4) ** 1.4 * .17 + look(fine, S * .9 - .7 * np.clip(sh, 0, 1) - .14 * k, .6) * .012
-        out = .665 + (.05 + hook) * prof ** .6; inn = out - .05 * prof - W * (1 + .22 * look(big, S * .8 - .12 * k, .8))
-        a = st(0, .012, out - R) * st(0, .014, R - inn) * on; tear = look(big, S * 1.3 - .05 * k, R * .55 + .1 * k) * .5 + look(fine, S * .8, R * .5) * .25; a = a * st(-.05, .05, tear + 1.25 - 2.4 * st(.50, 1.08, k + .20 * (1 - v)))
-        d = np.clip((R - inn) / np.maximum(out - inn, 1e-3), 0, 1); fl = look(fbm(512, 505, 7, 3), S * .55 - .13 * k, d * .9 + .03 * look(big, S, .1))     # flow lines run along the arc
-        val = .34 + .24 * st(.22, .30, d + .05 * fl) + .22 * st(.55, .62, d + .06 * fl); val = np.maximum(val, .92 * st(.10, .0, np.abs(fl - .35)) * st(.2, .45, d)); body.append(cell(val, a))
-        rim = st(.13, .035, (out - R) + .060 * (look(cells, S * 1.1 - .08 * k, R * .8) * .5 + .5) * 1.0) * (R < out) ; lead = st(.80, .97, v) * st(.1, .5, d) * st(-.2, .4, look(cells, S, R))
-        bub = st(.25, .9, look(cells, S * 1.0 - .1 * k, R * .9 + .02 * k)) * st(.55, .95, d) * .9; f = np.maximum(np.maximum(rim, lead), bub) * a
-        for s0, up, rr, dr in D:
-            b = np.clip((h - s0) / .16 + (k - .1) * .9, 0, 2)
-            if h > s0 and k < .93: an = T0 + SP * (s0 + .10 * dr * b); rd = .83 + up * (.4 + .5 * b) - .16 * np.clip(k - .3, 0, 1) ** 2; r2 = rr * (1 - np.clip(k - .25, 0, .7) * 1.2); f = np.maximum(f, st(r2, r2 * .55, np.hypot(X - rd * np.cos(an), Y - rd * np.sin(an))) if r2 > .003 else 0)
-        foam.append(cell(np.ones_like(f), f))
-    return body, foam
-def ink():
-    br, lo, sp = fbm(512, 511, 30, 3, .6), fbm(512, 512, 4, 3), fbm(512, 513, 20, 4, .6); g = rng(514); body, line = [], []
-    D = [(g.uniform(.35, 1.03), g.normal(.0, .13), abs(g.normal(.008, .012)) + .004, g.uniform(1, 3.4)) for _ in range(70)]
-    for i in range(16):
-        k = i / 15; h = ease((k + .06) / .28, 2.6) * 1.0; v = np.clip(S / max(.02, h), 0, 1); on = (S > 0) * (S < h + .02 * look(br, .1, R * .55)); c = .72 + .02 * look(lo, S * .7, .5)
-        W = (.05 + .20 * np.clip(S, 0, 1) ** .9) * st(1.02, .86, S) ** .5 * (1 + .12 * look(lo, S * .9, .2)) * st(0, .06, S); e = (R - c) / np.maximum(W, 1e-3)
-        bristle = look(br, S * .10, R * .62) * .72 + look(br, S * .35 + .3, R * .62 + .2) * .28; dry = 1.9 - 2.6 * st(.05, .95, 1 - S) - .9 * np.abs(e) ** 3 - 3.6 * st(.38, 1.0, k) * (.55 + .45 * (1 - S)) + .35 * look(lo, S * 1.4, R)
-        a = st(-.10, .22, bristle + dry) * st(1.04, .97, np.abs(e) + .05 * look(sp, S * 1.2, R)) * on
-        for s0, off, rr, el in D:
-            if h > s0: an = T0 + SP * (s0 + .05 * ease(k / .5)); rd = min(.74 + off * (1 + .3 * ease(k / .4)), .90 - rr); r2 = rr * (1 - st(.55, .98, k)); dx, dy = X - rd * np.cos(an), Y - rd * np.sin(an); tx, ty = -np.sin(an), np.cos(an); a = np.maximum(a, st(1.1, .8, np.hypot((dx * tx + dy * ty) / el, dx * np.cos(an) + dy * np.sin(an)) / max(r2, 1e-4)) if r2 > .002 else 0)
-        body.append(cell(.25 + .75 * st(.2, 1.6, bristle + dry), a))
-        lw = .016 * st(0, .3, S) * st(1.03, .8, S) * (1 - st(.30, .85, k)); line.append(cell(np.ones_like(a), st(1.2, .7, np.abs(R - c - W * .86) / np.maximum(lw, 1e-4)) * on * (lw > .001)))
-    return body, line
-for nm, i, f in (('cut_water_body', 0, water), ('cut_water_foam', 1, water), ('cut_ink_body', 0, ink), ('cut_ink_edge', 1, ink)): F[nm] = (lambda nm=nm, i=i, f=f: sheet(nm, f()[i]))
 @tex
 def ink_splat():   # one thrown blot with rays and crumbs, for the floor
     g = rng(521); a = st(.02, -.02, R - .30 - .05 * fbm(N, 522, 6, 3)); an = np.arctan2(Y, X)

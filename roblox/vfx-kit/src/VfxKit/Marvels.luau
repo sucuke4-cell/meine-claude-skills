@@ -183,6 +183,8 @@ local function ring(job: Job, p: Vector3, at: number, name: string, a: number, b
 	burst(job, Build.anchor(job.model, CFrame.new(p)), at, 1, name, { Name = "Ring", Lifetime = NumberRange.new(life), Speed = NumberRange.new(0.01), Orientation = FLAT, Color = Build.cs(color), LightEmission = emission, Size = Build.ns({ 0, a / 2 }, { 0.35, a / 2 + (b - a) * 0.36 }, { 1, b / 2 }), Transparency = Build.ns({ 0, clear }, { 0.4, clear + 0.1 }, { 1, 1 }) })
 end
 
+Marvels.tools = { strip = strip, streak = streak, burst = burst, star = star, ring = ring } -- also used by Cuts.luau
+
 ------------------------------------------------------------------------------------------------ mirror
 -- The picture in the glass. A ViewportFrame lies on the pane; its camera stands where the viewer stands and looks at right angles at the pane, so the
 -- pane is a plain cut-out of its picture. Behind the pane stand mirrored copies of the limbs. (Studio has to show how sharp and how fast this is.)

@@ -81,7 +81,7 @@ def scarf(P, wind, n=9, seg=.34, side=.28, drag=2.6):  # chain of points that ha
     p, r = P['chest']; T = len(p); out = []
     for s in (-1, 1):
         root = p + np.einsum('nij,j->ni', r, V(side * s, 1.55, .56)); back = r[:, :, 2]; x = np.stack([root[0] + back[0] * .25 * k * seg + V(0, -seg * k, 0) for k in range(n)]); v = 0 * x; fr = []
-        for i in range(T):
+        for i in [0] * 40 + list(range(T)):   # it has been hanging there for a while when the film starts
             for h in range(4):
                 dt = 1 / FPS / 4; w = wind(i / FPS - PRE, x) + V(.5 * np.sin(i * .11 + s), .2 * np.sin(i * .17 + s), .8 * np.sin(i * .13 + 2 * s)); v += (V(0, -30, 0) + drag * (w - v)) * dt; y = x + v * dt; y[0] = root[i]
                 for _ in range(8):
@@ -89,7 +89,7 @@ def scarf(P, wind, n=9, seg=.34, side=.28, drag=2.6):  # chain of points that ha
                     loc = (y - p[i]) @ r[i]; inn = (abs(loc[:, 0]) < 1.1) & (loc[:, 1] > -2) & (loc[:, 1] < 1.5) & (loc[:, 2] < .6) & (loc[:, 2] > -2.2); y += np.where(inn, .6 - loc[:, 2], 0)[:, None] * back[i]; y[:, 1] = np.maximum(y[:, 1], .07); y[0] = root[i]
                 v = (y - x) / dt; x = y
             fr.append(x.copy())
-        out.append(np.array(fr))
+        out.append(np.array(fr[40:]))
     return out
 
 
@@ -203,11 +203,12 @@ def main(folder, out, sheet=None, *names, scenes=None, winds=None, head=HEAD):
                     for a, b in BONES: d.line([s(P[a][0][i]), s(P[b][0][i])], fill='red' if b[0] == 'r' else 'blue' if b[0] == 'l' else 'black', width=4)
                     for h in ('rh', 'lh', 'rft', 'lft'): e = P[h][0][i] + P[h][1][i] @ (V(0, -.3, 0) if h[1] == 'h' else V(0, -.1, -.6)); d.line([s(P[h][0][i]), s(e)], fill='red' if h[0] == 'r' else 'blue', width=4)
                     e = P['head'][0][i] + P['head'][1][i] @ V(0, 1, 0); d.line([s(P['head'][0][i]), s(e)], fill='black', width=9)
+                    if 'sword' in who and n == 'hero': g = who['sword']['blade']; L_ = 3.2 * (who['sword']['out'][0][i, 0] if 'out' in who['sword'] else 1); tp = g[0][i] + g[1][i][:, 1] * L_; d.line([s(g[0][i] - g[1][i][:, 1] * .7), s(tp)], fill='#a60', width=4); d.line([s(tp), s(tp + g[1][i][:, 0] * .5)], fill='#0a0', width=2)
                     if 'haft' in who and n == 'hero': g = who['haft']; d.line([s(g['haft'][0][i] - g['haft'][1][i][:, 1] * 2), s(g['hhead'][0][i])], fill='#a60', width=3); e = g['hhead'][1][i][:, 0] * .8; d.line([s(g['hhead'][0][i] - e), s(g['hhead'][0][i] + e)], fill='#a60', width=9)
             W.append(im)
     if sheet: o = Image.new('RGB', (W[0].width, sum(w.height for w in W))); [o.paste(w, (0, sum(x.height for x in W[:i]))) for i, w in enumerate(W)]; o.save(sheet)
-    if len(lua) == 4:
-        L = ['--!strict', f'-- Made by tools/preview/{head[1]}, do not edit. The four attacks of {head[2]} as body movement (30 pictures a second, form of MoveKit\'s Recorded.luau).', f'-- Use: for name, pose in {head[0]} do Acting.poses[name] = pose end  (MoveKit). {head[3]}', '-- The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217.', 'return {']
+    if len(lua) == len(scenes):
+        L = ['--!strict', f'-- Made by tools/preview/{head[1]}, do not edit. The attacks of {head[2]} as body movement (30 pictures a second, form of MoveKit\'s Recorded.luau).', f'-- Use: for name, pose in {head[0]} do Acting.poses[name] = pose end  (MoveKit). {head[3]}', '-- The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217.', 'return {']
         for n, go, stop, M, h in lua: L.append(f'\t{n} = {{ go = {go:g}, stop = {stop:.3g}, count = {len(M)}, free = false, hands = {{ "{h[0]}", "{h[1]}" }}, mood = {{ {{ 0, "focus" }}, {{ {go:g}, "effort" }}, {{ {go + .5:g}, "focus" }} }}, data = "{A.pack(M)}" }},')
         open(os.path.join(KIT, 'src', 'VfxKit', head[0] + '.luau'), 'w').write('\n'.join(L + ['}', '']))
 
