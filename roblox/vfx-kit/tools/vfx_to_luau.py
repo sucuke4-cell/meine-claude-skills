@@ -6,7 +6,7 @@ Turns the effect of a model (json from rbxm_read.py, or one written by vfx_recip
 Layers on body parts follow the same limb (R6 and R15). A KeyframeSequence in the model is written to <out>_Anim.luau. Prove it with verify_luau.py."""
 import json, sys, re, colorsys, copy, math, collections
 A = sys.argv; opt = lambda k, d=None: A[A.index(k) + 1] if k in A else d
-D = json.load(open(A[1])); I = {int(k): v for k, v in D['inst'].items()}; only = opt('--only'); hue = opt('--hue'); sc = float(opt('--scale', 1)); mob = '--mobile' in A
+D = json.load(open(A[1])); I = {int(k): {**v, 'id': int(k), 'parent': int(v['parent'] or 0)} for k, v in D['inst'].items()}; only = opt('--only'); hue = opt('--hue'); sc = float(opt('--scale', 1)); mob = '--mobile' in A
 n = lambda x: ('%.5g' % x) if abs(x) < 1e6 else ('%d' % x)
 E = dict(Orientation=['FacingCamera', 'FacingCameraWorldUp', 'VelocityParallel', 'VelocityPerpendicular'], EmissionDirection=['Right', 'Top', 'Back', 'Left', 'Bottom', 'Front'], FlipbookLayout=['None', 'Grid2x2', 'Grid4x4', 'Grid8x8', 'Custom'], FlipbookMode=['Loop', 'OneShot', 'PingPong', 'Random'], Shape=['Box', 'Sphere', 'Cylinder', 'Disc'], ShapeStyle=['Volume', 'Surface'], ShapeInOut=['Outward', 'Inward', 'InAndOut'], TextureMode=['Stretch', 'Wrap', 'Static'])
 CLS = dict(Orientation='ParticleOrientation', EmissionDirection='NormalId', FlipbookLayout='ParticleFlipbookLayout', FlipbookMode='ParticleFlipbookMode', Shape='ParticleEmitterShape', ShapeStyle='ParticleEmitterShapeStyle', ShapeInOut='ParticleEmitterShapeInOut', TextureMode='TextureMode')
