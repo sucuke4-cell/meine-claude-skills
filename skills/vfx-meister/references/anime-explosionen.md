@@ -1,6 +1,15 @@
 # Explosions: how anime builds them, picture and sound on top of each other (2026-12-29)
 From five reports: 13 Fire Force explosions and 14 clips of other anime measured frame by frame, 110 explosion sounds measured, Roblox limits. Full reports with every link: private vault `Wissen/Anime-Recherche/Explosionen/`. 24 pictures a second, 1 f = 42 ms, %H = share of the picture height. **(M)** measured, **(P)** said by a professional, **(E)** our start value. Built from it: `roblox/vfx-kit/src/VfxKit/Blast.luau` (small, fire, giant), pictures `tools/blast3d.py`, sounds `video-studio/shared/sfx_lib/blasts.py`. Not tried in Studio, not on a phone.
 
+## Which look (user, 2026-12-29: "das mit unseren eigenen vfx ... realismus passt nicht ins game, nur bei bestimmten games")
+**Default = our own style** (`BlastOwn.luau`). The photo-like version (`ctx.look = "real"`) only when the game itself looks realistic. Everything below (clock, layers, sounds, silence, dust, dark twin) holds for both looks; only the drawing changes.
+- **Form from the simulation, look redrawn.** `nova_textures.py` takes the simulated sheets, irons out small detail (median, blur), pulls the rim into bent pointed tongues and cuts it into three clear tones. Drawn from nothing it looked like torn paper and plastic balls. The movement stays real, the look is ours.
+- **Three sheets of the same pictures:** ink (whole cloud, dark, normal blending) < body (where it burns, the colour) < core (hot heart, nearly white). Same Size, Rotation, Lifetime, emitted in the same step, only ZOffset differs. One set of white pictures gives every element.
+- **Colour must come early:** body is the main colour after 7 % of its life, core leaves white after 10 %, otherwise the big one is one white blob for 0.3 s.
+- **Tones need soft steps** (width about .17 to .19 for ink and smoke, .07 for the fire). Hard steps look like a flat comic.
+- **Around it:** spiky hit star with dark twin, ring of teeth, thin spiked shell ring, floor ring, glowing cracks that cool, slabs that tip up (every third one big, the others small, turned and uneven; a regular circle looks like a flower pot), stones made of two blocks turned inside each other.
+- **No glass dome** in front of the fire: it hid the fire completely.
+
 ## Eight rules
 1. **It starts big (M).** The first coloured drawing already has 30 to 67 % of the final size, the width is ready after 2 to 3 f, only the height creeps on. Growing evenly from a dot is the most common mistake.
 2. **The bright part is the clock (M).** Bright area inside the blast: 80 % > under 30 %. Close and small in 10 f, robot size in 22 f, castle size in 95 f. How fast it falls tells the viewer how big it is. Weak explosions stay at 91 % for 30 f.

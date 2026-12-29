@@ -1,6 +1,8 @@
 --!strict
--- Blast: real explosions in three sizes, built the way anime does it (measured 2026-12-29, skills/vfx-meister/references/anime-explosionen.md).
+-- Blast: explosions in three sizes, built the way anime does it (measured 2026-12-29, skills/vfx-meister/references/anime-explosionen.md).
 --   Blast.build(job, ctx, "small" | "fire" | "giant")
+-- TWO LOOKS with the same clock and the same sounds: ctx.look = "own" (default, BlastOwn.luau: our glowing style, any colour with ctx.element) for our games,
+-- ctx.look = "real" (this file: simulated fire and soot, photo-like) only for games that look realistic (user, 2026-12-29).
 -- Order in time: spiky flash (2 pictures) -> fire that starts big -> second burst from another place -> soot grows out of the fire -> smoke stays.
 -- Fire and soot are ONE simulated flipbook (tools/blast3d.py): `body` = everything, normal blending; `heat` = only what glows, additive, laid exactly on it
 -- (same place, Size, Rotation, Lifetime, Speed 0, emitted in the same frame). So the fire dies inside its own smoke instead of fading out.
@@ -11,6 +13,7 @@ local Runner = require(script.Parent.Runner)
 local Quality = require(script.Parent.Quality)
 local Screen = require(script.Parent.Screen)
 local Sounds = require(script.Parent.Sounds)
+local BlastOwn = require(script.Parent.BlastOwn)
 type Job = Runner.Job
 
 local Blast = {}
@@ -82,6 +85,10 @@ end
 
 function Blast.build(job: Job, ctx: any, kind: string)
 	local plan = PLAN[kind] or PLAN.fire
+	if ctx.look ~= "real" then
+		BlastOwn.build(job, ctx, kind, plan)
+		return
+	end
 	local k: number = ctx.scale or 1
 	local dust: Color3 = ctx.color or Color3.fromRGB(150, 128, 104)
 	local place: CFrame = ctx.cf or CFrame.identity

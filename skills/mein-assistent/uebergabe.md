@@ -1,4 +1,10 @@
-# AKTUELL (2026-12-29, Cloud-Sitzung): alle Töne im Anime-Stil neu gebaut
+# AKTUELL (2026-12-29, Cloud-Sitzung): Explosionen im eigenen Stil
+- Drei Explosionen (klein, Haus, riesig). Der Nutzer fand Aufbau und Ton gut, aber zu realistisch für unsere Spiele. Jetzt neu im eigenen Stil: `roblox/vfx-kit/src/VfxKit/BlastOwn.luau`, Bilder `tools/nova_textures.py`, sechs Farben. Realistisch nur noch mit `look = "real"`. Regeln: `vfx-meister/references/anime-explosionen.md`.
+- Der Film ist im Chat. **Wartet auf ihn:** sein Urteil zum neuen Look. Danach, nur mit Ja und am Laptop: Bilder und Töne hochladen, in Studio ansehen.
+- Die 177 Töne fand er gut ("alles passt").
+- Nicht geprüft: Studio, echtes Handy.
+
+# (2026-12-29, davor, Cloud-Sitzung): alle Töne im Anime-Stil neu gebaut
 - "ja bitte" zur Hörprobe: aus 170 wurden 177 neue Töne (429 Dateien). Code: `video-studio/shared/sfx_library.py` + `sfx_lib/`, Anleitung: `sfx-designer`, Abschnitt "Own library". Kampf-Film und Würfel-Aura haben den neuen Ton. `SoundKit.luau` im Vault ist neu.
 - Im Chat: Hör-Film mit Nummern, Kampf-Film, Würfel-Aura (normal und ruhig), Zip. Die Ton-Dateien liegen NICHT im Repo.
 - **Wartet auf ihn:** Nummern der Töne, die ihm nicht gefallen. Danach, nur mit Ja und am Laptop: hochladen (die 429 neuen, nicht die alten 378).

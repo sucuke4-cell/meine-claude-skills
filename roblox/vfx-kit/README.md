@@ -13,7 +13,9 @@ server-validated replication.
 | `src/VfxKit/Cutscene.luau`, `Swarm.luau`, `Actor.luau` | whole films: camera, bars, cover, light and empty space (all given back) · hundreds of pooled parts per frame · a freely posed copy of the player's figure |
 | `src/VfxKit/Screen.luau` | camera shake, colour pulse (always undone), `kick` = one hard push that flips every frame, weaker with distance |
 | `src/VfxKit/Blast.luau` | explosions in three sizes (`BlastSmall`, `FireBlast`, `GiantBlast`): flash, simulated fire with its own soot, following bursts, smoke, stones, pressure. `ctx.layers = 1..6` shows only the first layers. Sound ids and pictures not uploaded yet |
+| `src/VfxKit/BlastOwn.luau` | the same three explosions in our own glowing style. **Default.** `ctx.element` = fire, water, storm, void, ice, nature; `ctx.look = "real"` gives the photo-like version of `Blast.luau` instead |
 | `tools/blast3d.py` | fire simulation that makes the twin sheets `blast_body*` and `blast_heat*` and the smoke sheets |
+| `tools/nova_textures.py` | redraws the simulated sheets in clear tones (`nova_ink*`, `nova_body*`, `nova_core*`, `nova_cloud*`), white and grey, colour comes from the code |
 | `src/VfxKit/Quality.luau` | 0..3 level, `count()`, `allows()` |
 | `src/VfxKit/Textures.luau` | texture ids (paste after upload; "" = placeholder) |
 | `src/VfxKitNet.luau` | server `fire` (allow-list, rate limit, range) / client `listen` |

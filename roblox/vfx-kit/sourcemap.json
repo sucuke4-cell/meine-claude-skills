@@ -35,6 +35,13 @@
        ]
       },
       {
+       "name": "BlastOwn",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/VfxKit/BlastOwn.luau"
+       ]
+      },
+      {
        "name": "Breath",
        "className": "ModuleScript",
        "filePaths": [

@@ -78,6 +78,23 @@ Textures.ids = {
 	blast_heat3 = "",
 	blast_smoke1 = "", -- rolling smoke, pale: tint it (smoke, dust, sand, snow)
 	blast_smoke2 = "",
+	-- seventh set, drawn 2026-12-29 by tools/nova_textures.py, NOT uploaded yet: explosions in our own style, white and grey, tint them
+	nova_ink1 = "", -- the whole cloud (tint: dark)
+	nova_ink2 = "",
+	nova_ink3 = "",
+	nova_body1 = "", -- where it burns (tint: the colour)
+	nova_body2 = "",
+	nova_body3 = "",
+	nova_core1 = "", -- hot heart (nearly white, additive)
+	nova_core2 = "",
+	nova_core3 = "",
+	nova_cloud1 = "", -- smoke and dust in clear tones
+	nova_cloud2 = "",
+	flip_starburst_4x4 = "", -- spiky hit star that flies apart
+	flip_ringburst_4x4 = "", -- ring with teeth
+	ring_spikes = "", -- thin ring with light spikes
+	ring_wind = "", -- torn ring of wind
+	burst_shards = "", -- splinters flying out
 }
 
 local warned: { [string]: boolean } = {}
