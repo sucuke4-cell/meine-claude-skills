@@ -71,14 +71,14 @@ What the best sheets have in common: one colour family + white core + dark smoke
 | Trail round a core | figure eight in 3D (x = sin a, y = sin 2a, depth = cos a): back half under the core, front half over it; 1 wide ribbon + 4 hairs at different distance; head white, end violet (`K.orbit`). Roblox: two Beams or Trails, one behind and one in front |
 | Fog | noise that bends noise (`K.mist`): cloud behind, whirl as the disc. Dark gaps must stay, otherwise you do not see it turn. Two bright sides, never even all round. Roblox: bake to a flipbook |
 | Fire shapes | rolling cloud = round soft puffs, yellow in the folds, LightEmission near 0 (`flip_puff_fire`); explosion and ground flames = torn tongues that point along their flight (`flip_tongue_fire` with `stretch`; Roblox: Orientation VelocityParallel). Violet smoke BEHIND makes the orange stronger |
-| Lightning | straight pieces with corners (`kink` 4-8), 2-5 side branches, new shape 13x per second; one thick bolt + one thin one, violet glow, white core |
+| Lightning | straight pieces with corners (`kink` 4-8), 2-5 side branches, new shape every 2 to 6 frames (24 fps), uneven; one thick bolt + one thin one, violet glow, white core |
 | Silk | 3 layers behind, in and in front of the victim, holes in the picture, folds of 3 sizes; hair-thin light seams only on the hems; burns to loose golden loops |
 | Sea | mesh with 4 sine waves, flat near the hero; long painted light lines; thin bright mist on the horizon. Roblox: EditableMesh or bones, or 2 scrolling textures |
 | Flash | full white for 1-2 frames or none. Long half-white = grey |
 | Second colour | one warm part (gold cup under the hole, dust at the sides) makes a violet or blue hole look deep |
 | Light curves | rise x fall per part, each with its own times: arm first, light 0.1 s later, wave longer than the flash. Particles from a fixed seed, never new random numbers per frame |
 | Magic circle | real thin 3D bars, not a picture: each ring its own part, pops up one after the other (0.08 s apart), own speed and direction; side faces in a darker second colour; a twin in the sky |
-| Lightning | 3 sizes of zigzag noise on top of each other, new shape 12-18 times per s, white core + wide coloured glow; thick bolts only for the hit |
+| Lightning | 3 sizes of zigzag noise on top of each other, new shape every 2 to 6 frames (24 fps), uneven, white core + wide coloured glow; thick bolts only for the hit |
 | Fire wave | puffs born where the front is NOW, not all at one place; opaque fire (LightEmission near 0) keeps the drawing visible |
 | Object cut in two | swap for two halves with a glowing inside picture, wait 0.3 s, then slide slowly |
 | Big creature | show a part first (the eye), then the jump; the body is a tube on a path; something travels inside it (green light) so the eye follows |

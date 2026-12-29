@@ -1,4 +1,10 @@
-# AKTUELL (2026-12-29, Laptop-Sitzung): Rain Catcher Version 140, neuer Kampf-Look drin, Stern-Kräfte raus
+# AKTUELL (2026-12-29, Cloud-Sitzung): Anime-Recherche, neue Töne als Hörprobe
+- Der Nutzer fand die 170 Töne "ehrlich nicht gut". Sechs Agenten haben Anime-Effekte und Anime-Töne untersucht. Regeln: `vfx-meister/references/anime-effekte.md`, `sfx-designer/references/anime-toene.md`. Berichte privat: Vault `Wissen/Anime-Recherche/`.
+- Neu: `video-studio/shared/sfx_anime.py` (16 Rezepte) und `sfx_synth.py`. Hörprobe mit 15 Tönen, alt gegen neu, ist im Chat.
+- **Wartet auf ihn:** sein Urteil. Danach alle 170 umbauen, dann Kampf-Film und Würfel-Aura neu vertonen. Vorher keine Töne hochladen.
+- Nicht geprüft: mit Ohren, Studio, echtes Handy.
+
+# (2026-12-29, Laptop-Sitzung): Rain Catcher Version 140, neuer Kampf-Look drin, Stern-Kräfte raus
 - Gespeichert, nicht veröffentlicht. Alle Skripte in Studio gleich wie im Vault. Notiz: Vault `Rain Catcher/45 Kampf-Film und Verbesserungen.md`.
 - Neuer Skill `play-like-a-player`: vor jedem "fertig" benutzen. Neue echte Fehler dort in `references/found-bugs.md` eintragen.
 - **Wartet auf ihn:** Ja zur Idee "Den Boss nass machen" (Ersatz für die Kräfte, Bild `idee_soaked.jpg`). Noch nichts davon gebaut.

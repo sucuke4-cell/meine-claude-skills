@@ -28,7 +28,7 @@ Measured, final values (night, level secret, PC / phone particles alive): fire 2
 | Material | Arrives | Moves | Ends |
 |---|---|---|---|
 | Fire | swells out of a point | rolls upwards, tears | cools: yellow, orange, red, smoke |
-| Lightning | is there at once, does not travel | takes a new way 12 to 20 times a second, big bends with small teeth | off, thin afterglow |
+| Lightning | is there at once, does not travel | changes between 4 and 5 shapes, each held an uneven 2 to 6 frames of 1/24 s (see anime-effekte.md), big bends with small teeth | off, thin afterglow |
 | Ice | grows, then stops | cold air sinks and creeps over the floor | breaks or stays as frost |
 | Water | arcs with weight | falls, splashes, runs flat | drops, wet floor |
 | Shadow | pulls the light in | creeps inward and upward, slow | sucks itself together |

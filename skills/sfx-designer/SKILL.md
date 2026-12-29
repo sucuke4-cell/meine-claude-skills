@@ -63,6 +63,12 @@ Video with the picture (`mux`), or `sfx_reel.py` when the user should hear how i
 ## 8. Learn (every time, without being asked)
 Add a round to `references/lernbuch.md`: what was built, which source surprised, what failed and why, what the user said word for word, what is still weak. Good new layers become a line in the source table. "SFX üben" = take the weakest open point, build it, compare before and after.
 
+## Anime style (`video-studio/shared/sfx_anime.py`, 2026-12-29)
+For fights, magic, auras and everything that shall sound "wie im Anime": **read `references/anime-toene.md` first** (ten rules, what each sound looks like). 16 sounds are ready (slash, slash_big, clash, draw, punch, finisher, explosion, charge, aura, aura_loop, beam, lightning, flash_step, glint, gogogo, magic_circle). They mix our recordings with `sfx_synth.py`. The user has not judged them yet; the library below is the older, duller way.
+```bash
+cd video-studio/shared && python3 sfx_anime.py list && python3 sfx_anime.py build lib out slash beam      # wav + ogg + report.json
+```
+
 ## Own library: 170 sounds in one go (`video-studio/shared/sfx_kit.py`, 2026-12-29)
 Ready recipes for combat, magic, weapons, movement, menus, places, music signs, monsters (`sfx_kit/<group>.txt`, one sound = a few short lines). Look here first when a game needs a sound.
 ```bash
