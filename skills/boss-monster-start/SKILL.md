@@ -75,6 +75,26 @@ Why (read on 2026-12-27, [Roblox IP guidelines](https://create.roblox.com/docs/p
 - Decide small things yourself. Ask only when the answer changes the design.
 - Every part and every effect layer goes under the magnifier before sending.
 
+## 7a. Play it like a player (user rule, 2026-12-29)
+Model, movement, look and code can all be fine and the fight still feels bad. So every boss is played **from the gate to the win card** with the water, umbrella and hearts a real player has at that point, filmed, and measured. Nobody has to ask for it, and it comes before "finished". The same goes for mini-games, shops and every other system: use it whole, not only its parts.
+
+| Question | Measure | Bad when |
+|---|---|---|
+| Can I act? | share of the fight with an empty tank or a button that does nothing | over 20 % |
+| Is every button needed? | uses of block, dodge, power in one normal fight | one of them is 0 |
+| Do I see all he can do? | attacks seen in one fight against all he has; same order twice? | under 70 %, or a fixed order |
+| Can I read the picture? | his brightness against the background; his chest hidden by my own figure, names or bars | dark on dark, hidden over 10 % |
+| Can I read the numbers? | bar steady, own hearts where I look, hits with a clear answer (number, sound, flash) | bar flickers, hearts far away |
+| Do hits feel strong? | jet and power beside the effects of the boss, same picture | they look older or weaker than his |
+| Do I wait? | seconds without danger and without a chance; scenes on the second fight | over 25 %; scenes that cannot be skipped |
+| Does everything close and reset? | leave in the middle, lose, win, die in a scene, come back | a window, sound, light or camera stays |
+| Can I always see myself? | share of frames with a body part, prop or umbrella between camera and figure; camera distance per frame | hidden longer than 0.3 s, or the camera jumps nearer than 8 studs |
+| Is it fair? | hits taken by a player with 0.35 s reaction; what hit him, was it announced? | a hit without a sign |
+
+A lost test fight is not proof of a bad boss: first check whether the test player walks right (turned arenas, rafts, pads), then judge the game. For warnings measure every attack: time from the first sign to the hit against the time needed to get out.
+
+Watch the film at full size too, at least one frame per attack. Write down every weakness with a number, repair the rules and bugs, show pictures first for a new look, then play again and compare the numbers.
+
 ## 7. Afterwards
 - New lesson -> into the skill it belongs to (rule, number, how it is found), not into a new file. New source -> into its `references/`.
 - `advanced-motion-reconstruction` is changed in the vault, then `python scripts/public_copy.py <path of this repo>` makes the public copy.
