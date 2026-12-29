@@ -1,0 +1,48 @@
+# Places. All of them loop without a gap; quiet, nothing sticks out, so a player can hear them for an hour
+== wind_plain | 14 | 1 | loop | open field, daytime
+wind 0152@5 d15 g-7 sp.95 hp180 lp3200 f.05/.05 wd1.3
+grass 0908@20 d15 g-26 sp.95 lp3600 ta f.05/.05 wd1.2
+low 0573@8.2 d.6 g-26 lp450 gr14.8/90/.35 f.05/.05
+== wind_cold | 14 | 1 | loop | mountain, snow
+wind 0152@18 d14 g-7 sp1.1 hp250 lp4000 f.05/.05 wd1.3
+second 0152@4 d14 g-12 sp1.15 bp1100/1.6 f.05/.05 pn-.3
+cloth 1788@.18 d.6 g-24 lp900 gr14.8/60/.25 f.05/.05
+snow 0908@40 d15 g-27 sp.7 lp3000 ta f.05/.05
+== rain_soft | 12 | 1 | loop | light rain
+rain 1019@30 d13.5 g-9 sp.95 lp3600 ta f.05/.05 wd1.2
+drops 1289@20 d13.5 g-17 sp.9 lp3200 ta f.05/.05
+low 0265@45 d12 g-22 sp.8 lp500 f.05/.05
+== storm | 16 | 1 | loop | heavy rain, thunder far away
+rain 1019@45 d17.5 g-9 sp.9 lp3400 ta f.05/.05 wd1.2
+wind 0152@5 d17.5 g-10 sp.9 lp1300 f.05/.05
+thunder 2719@5 d10 g-14 sp.8 lp500 at3 f1/3 hl.2
+== waterfall | 8 | 1 | loop | falling water close by
+fall 0219@10 d9.5 g-8 sp.95 lp2800 f.05/.05 wd1.2
+low 0265@30 d8 g-14 sp.7 lp600 f.05/.05
+splash 0192@6 d9.5 g-19 sp.9 lp3000 ta f.05/.05
+== shore | 16 | 1 | loop | small waves on a beach
+waves 1445@20 d17.5 g-7 sp.95 lp3000 f.05/.05 wd1.2
+second 0265@40 d17 g-14 sp.9 lp2400 f.05/.05 pn.3
+wind 0152@5 d17 g-22 sp.8 lp900 f.05/.05
+== cave | 16 | 1 | loop | drops and deep air
+drops 2136@3 d17.5 g-14 sp.9 lp2600 ta f.05/.05 hl.3
+air 0152@10 d14 g-11 sp.5 lp380 f.05/.05
+bowl 1109@5 d12 g-23 sp.4 lp700 f.05/.05
+== campfire_calm | 10 | 1 | loop | small fire, warm
+fire 0031@14 d11.5 g-8 sp.95 lp4600 ta f.05/.05 wd1.2
+flames 1342@45 d11.5 g-14 sp.8 lp900 f.05/.05
+twigs 0987@10 d11.5 g-19 sp.9 lp4200 ta f.05/.05
+== deep_space | 16 | 1 | loop | nothing around you but a far tone
+bowl 1109@4 d9 g-11 st2 sp.5 lp800 f.05/.05 wd1.3
+air 0152@10 d12 g-14 sp.45 lp420 f.05/.05
+glass 1110@.3 d7 g-26 st3 sp.3 lp1500 at.0 f3/4 hl.4
+low 0296@.4 d3 g-17 st7 sp.8 lp220 f.05/.05
+== dark_place | 16 | 1 | loop | dungeon: heavy, uneasy, without a scream
+stone 0580@3 d16 g-14 sp.5 lp900 ta f.05/.05 hl.3
+low 0296@.4 d3 g-17 st7 sp.6 lp240 f.05/.05
+air 0152@8 d12 g-15 sp.5 lp800 f.05/.05
+metal 1484@1 d10 g-23 sp.35 lp700 at4 f3/4 hl.4
+== power_room | 8 | 1 | loop | big transformer, laboratory
+hum 0064@.6 d8 g-10 sp.8 lp900 f.05/.05
+second 2118@.2 d8.5 g-16 sp.7 lp700 f.05/.05
+air 0078@1 d7.5 g-15 sp.6 lp800 f.05/.05 wd1.3

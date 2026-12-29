@@ -180,12 +180,16 @@ from scipy.signal import resample_poly
 from transformers import ASTForAudioClassification as M, ASTFeatureExtractor as F
 P = [d for d in glob.glob('/root/.cache/earshot/hf/**/snapshots/*', recursive=True) if 'ast-fine' in d]; P = P[0] if P else 'MIT/ast-finetuned-audioset-10-10-0.4593'; fe, m = F.from_pretrained(P), M.from_pretrained(P).eval()
 BAD = 'knock tap typewriter animal bird dog cat whale cow insect frog snake rodent mosquito chicken doorbell ding-dong siren coin alarm vehicle car truck train aircraft engine squeak squeal whistle gunshot machine speech laughter grunt burp cough toilet drill sewing horse clip-clop'.split()   # what the user does not want to hear by accident
-for a in sys.argv[1:]:
+def cut(a):
     f, *t = a.split('@'); x, r = sf.read(f, always_2d=True); x = x.mean(1)
     if t: s, e = map(float, t[0].split('-')); x = x[int(s * r):int(e * r)]
-    with torch.no_grad(): p = torch.sigmoid(m(**fe(resample_poly(x, 16000, r), sampling_rate=16000, return_tensors='pt')).logits[0])
-    v, i = p.topk(12); T = [(m.config.id2label[int(k)], float(q)) for q, k in zip(v, i)]; bad = [f'{n} {q:.2f}' for n, q in T if q >= .06 and any(b in n.lower().replace(',', ' ').split() or ('-' in b and b in n.lower()) for b in BAD)]
-    print(a, '|', ', '.join(f'{n} {q:.2f}' for n, q in T[:6]), '| CHANGE: ' + ', '.join(bad) if bad else '| fine')
+    return resample_poly(x, 16000, r)
+A = sys.argv[1:]; K = 4   # four at a time and one line out per sound: a list of 100 shows where it is
+for i in range(0, len(A), K):
+    with torch.inference_mode(): P = torch.sigmoid(m(**fe([cut(a) for a in A[i:i + K]], sampling_rate=16000, return_tensors='pt')).logits)
+    for a, p in zip(A[i:i + K], P):
+        v, k = p.topk(12); T = [(m.config.id2label[int(n)], float(q)) for q, n in zip(v, k)]; bad = [f'{n} {q:.2f}' for n, q in T if q >= .06 and any(b in n.lower().replace(',', ' ').split() or ('-' in b and b in n.lower()) for b in BAD)]
+        print(a, '|', ', '.join(f'{n} {q:.2f}' for n, q in T[:6]), '| CHANGE: ' + ', '.join(bad) if bad else '| fine', flush=True)
 '''
 def main():
     c, a = sys.argv[1], sys.argv[2:]
@@ -202,7 +206,7 @@ def main():
         for n, g, t in r: print('ok  ' if g else 'FAIL', n, '|', t)
         bad = sum(not g for _, g, _ in r); print(f'{len(info)} layers, {len(ids)} recordings, {len(r) - bad}/{len(r)} checks'); sys.exit(bad > 0)
     elif c == 'hear':
-        q = subprocess.run([os.path.expanduser('~/earshot-venv/bin/python'), '-W', 'ignore', '-c', HEAR, *a], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True); print(q.stdout, end='')
+        q = subprocess.run([os.path.expanduser('~/earshot-venv/bin/python'), '-W', 'ignore', '-c', HEAR, *a], stderr=subprocess.PIPE, text=True)
         if q.returncode: sys.exit('hear did NOT listen: ' + (q.stderr.strip().splitlines() or ['?'])[-1] + '\nonce per machine: ~/earshot-venv/bin/python -m pip install transformers torch scipy soundfile --extra-index-url https://download.pytorch.org/whl/cpu')
     elif c == 'compare':  # which sounds of a set are too much alike: 1.00 = the same, above .97 give one of them its own material
         def print_(p):

@@ -1,0 +1,63 @@
+# Short musical signs from real instruments (thumb piano, bowls, gongs, drums). F major for good, F minor for danger
+== win | 2.8 | 1 | | round won
+tom 2333@.03 d.3 g-8 sp1.4 lp1200 at.012 H x4/.12
+one 2286@.1 d.4 g-14 to523 at.012 H f.001/.3
+two 2287@.1 d.4 g-14 to698 at.12 H f.001/.3
+three 2288@.1 d.4 g-14 to880 at.24 H f.001/.3
+four 2289@.1 d.4 g-14 to1046 at.36 H f.001/.3
+top 2289@.1 d2 g-14 to1397 at.5 H f.001/1.4 hl.25
+mid 2288@.1 d2 g-13 to1046 at.51 H f.001/1.4
+fifth 2288@.1 d2 g-14 to880 at.52 H f.001/1.4
+base 2285@.1 d2 g-11 to349 at.5 H f.001/1.4
+bowl 2553@.0 d2.2 g-13 to349 lp2000 at.5 H f.002/1.5
+drum 2338@.02 d.7 g-6 sp1 lp600 at.5 H f.002/.5
+cymbal 2317@.01 d2 g-19 sp.8 lp5000 at.5 H f.002/1.4
+== lose | 2.6 | 1 | | round lost, not mean
+drum 2340@.04 d1 g-7 sp.9 lp300 at.012 H f.002/.7
+chord 2285@.1 d1.8 g-8 to349 at.012 H f.001/1.3
+third 2286@.1 d1.8 g-10 to415 at.05 H f.001/1.3
+fifth 2286@.1 d1.8 g-12 to523 at.09 H f.001/1.3
+wood 2333@.03 d.6 g-9 sp.8 lp900 at.35 H f.002/.4
+drum 2338@.02 d.8 g-7 sp.8 lp400 at.7 H f.002/.5
+low 2285@.1 d1.8 g-10 to262 at.7 H f.001/1.3 hl.3
+last 2286@.1 d1.8 g-14 to349 at.74 H f.001/1.3
+air 0152@22 d2.2 g-16 sp.8>.5 hp200 lp2000 at.1 f.2/1.2
+== boss_intro | 4.2 | 1 | at1.6 | the boss shows itself
+rise 0296@.2 d1.7 g-20 sp.6>1.1 dr6 lp600 tr21/.5 at1.58 E f.6/.01 dk
+air 0152@20 d1.7 g-10 sp.5>1.5 sw250>2600 at1.58 E f.6/.01 dk
+heart 2338@.02 d.5 g-10 sp.8 lp240 at.1 x3/.5/.95
+gong 1485@.05 d3 g-8 sp.55 lp2200 at1.6 H f.002/2 hl.35
+drum 2340@.04 d1.8 g-4 sp.65 lp300 at1.6 H f.002/1.2
+boom 1808@.0 d.3 g-6 sp.4 dr6 lp1200 at1.6 H f.001/.3
+second 1484@.08 d2.5 g-15 sp.41 lp1500 at1.62 H f.004/1.8
+metal 1776@.04 d1 g-19 sp.5 lp1600 at1.62 H f.004/.8 hl.3
+== round_start | 1.6 | 1 | | fight begins
+tom 2333@.03 d.4 g-8 sp1.1 lp1400 at.012 x3/.16
+drum 2338@.02 d.9 g-6 sp.9 lp700 at.5 H f.002/.6
+gong 1484@.08 d1.2 g-12 sp.62 lp2600 at.5 H f.002/.9 hl.2
+top 2289@.1 d1 g-14 to1046 at.5 H f.001/.7
+== danger_near | 3 | 1 | late | something is close
+heart 2340@.03 d.6 g-6 sp.8 lp150 at.1 f.02/.35 x4/.62/.88
+bowl 1109@4 d3 g-13 sp.68 lp1000 en0:-20,2.5:0,2.95:-40 at.0 f.3/.1
+low 0296@.3 d3 g-13 sp.63 dr5 lp500 en0:-16,2.5:0,2.95:-40 at.0 f.3/.1
+glass 1110@.3 d2.8 g-26 sp.252 lp2000 en0:-24,2.4:0,2.8:-40 at.0 f.3/.1
+== discovery | 2.4 | 1 | | secret place found
+bowl 2553@.0 d2.4 g-9 to392 lp2000 at.012 H f.004/1.7
+wide 1109@4.5 d2.4 g-15 sp1.28 lp2200 at.0 f.3/1.4 hl.2
+harp 2286@.1 d.9 g-20 to587 at.1 H f.001/.6
+harp 2287@.1 d.9 g-20 to784 at.17 H f.001/.6
+harp 2288@.1 d.9 g-20 to880 at.24 H f.001/.6
+harp 2289@.1 d1.6 g-20 to1175 at.31 H f.001/1.2 hl.35
+chimes 2090@.5 d1.6 g-16 sp.35 lp4600 at.3 f.1/1 hl.2
+== night_falls | 3.4 | 1 | | evening begins, day changes
+bowl 2553@.0 d3 g-10 to349 lp1600 at.02 H f.004/2.2 hl.3
+note 2286@.1 d1.4 g-14 to523 at.5 H f.001/1
+note 2285@.1 d1.8 g-13 to415 lp1600 at1.0 H f.001/1.3 hl.3
+air 0152@8 d3 g-18 sp.6 lp900 at.0 f.3/1.6
+== day_begins | 3 | 1 | | morning
+bowl 2553@.0 d2.8 g-8 to349 lp2400 at.012 H f.03/1.9
+wide 1109@4.5 d2.8 g-13 sp1.14 lp2000 at.0 f.4/1.6 hl.2
+harp 2286@.1 d1.2 g-16 to523 at.5 H f.001/.8
+harp 2287@.1 d1.2 g-16 to698 at.58 H f.001/.8
+harp 2288@.1 d1.8 g-16 to880 at.66 H f.001/1.3 hl.3
+air 0152@22 d2.8 g-14 sp.8 lp2000 at.0 f.5/1.5

@@ -1,4 +1,12 @@
-# AKTUELL (2026-12-29, Cloud-Sitzung): große Würfel-Aura als Übung nachgebaut, neue Pakete geprüft
+# AKTUELL (2026-12-29, Cloud-Sitzung): Auras, Kampf-Effekte und Töne sind jetzt unsere eigenen
+- **Auras:** 106 Teile neu und nah am Original, eigene Bilder, PC- und Handy-Fassung. Es fehlen noch: eigener Drache mit Blitz-Atem, drei Szenen-Teile ohne Teilchen. Privat: Vault `Assets/VFX Vorlagen/Auren/`.
+- **Kampf:** 96 Effekte und 19 Angriffe, eigene Bilder, höchstens etwa 80 Teilchen, jeder mit Ton. Regeln: `vfx-meister/references/kampf-effekte.md`. Fertiges Modul privat: Vault `Assets/VFX Vorlagen/Kampf/`.
+- **Töne:** 170 eigene Spiel-Töne (378 Dateien) aus freien CC0-Aufnahmen: `sfx-designer`, Abschnitt "Own library". Die fremden Ton-Pakete waren nur die Liste der Aufgaben. Die Ton-Dateien selbst liegen NICHT im Repo (Zip ging in den Chat, `sfx_kit.py build` baut sie neu).
+- Der Nutzer hat die Würfel-Aura gelobt ("hast du gut gemacht").
+- **Wartet auf ihn:** Urteil zu Blättern, Film und Hörprobe. Danach, nur mit Ja und am Laptop: Bilder und Töne privat hochladen, Nummern in `Pictures.luau`, `CombatPack.luau`, `SoundKit.luau` eintragen, in Studio ansehen.
+- Nicht geprüft: Studio, echtes Handy, Töne mit Ohren.
+
+# (2026-12-29, davor, Cloud-Sitzung): große Würfel-Aura als Übung nachgebaut, neue Pakete geprüft
 - Aura aus einem Bildschirm-Video des Nutzers Bild für Bild nachgebaut: eigene Bilder, eigener Code, eigene Töne (138 Schichten). Film, Vergleichsfilm und ruhige Fassung sind im Chat, **wartet auf sein Urteil**. Quelle privat: Vault `Assets/VFX Vorlagen/Cube Aura (Übung)`. Noch kein Roblox-Code, nicht in Studio.
 - Neu im Skill: `vfx-meister/references/gross-aura.md` (so baut man große Auras mit Auftritt, Schleife, Ende und Ton).
 - Geprüft, **nicht eingebaut** (wartet auf ein Ja): „100+ Combat VFX Pack“ (gut zum Lernen, viele zu hell) und fünf Ton-Pakete (gemischt, viele aus fremden Spielen). Zahlen: Vault `38 Offene Aufgaben`.

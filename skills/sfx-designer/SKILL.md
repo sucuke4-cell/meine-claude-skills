@@ -63,6 +63,17 @@ Video with the picture (`mux`), or `sfx_reel.py` when the user should hear how i
 ## 8. Learn (every time, without being asked)
 Add a round to `references/lernbuch.md`: what was built, which source surprised, what failed and why, what the user said word for word, what is still weak. Good new layers become a line in the source table. "SFX üben" = take the weakest open point, build it, compare before and after.
 
+## Own library: 170 sounds in one go (`video-studio/shared/sfx_kit.py`, 2026-12-29)
+Ready recipes for combat, magic, weapons, movement, menus, places, music signs, monsters (`sfx_kit/<group>.txt`, one sound = a few short lines). Look here first when a game needs a sound.
+```bash
+cd video-studio/shared && python3 sfx_designer.py fetch lib $(python3 sfx_kit.py ids) && python3 sfx_kit.py build lib out          # all, about 90 s
+python3 sfx_kit.py build lib out slash_light heal          # only these
+python3 sfx_kit.py report out && python3 sfx_kit.py luau out SoundKit.luau
+```
+In the game: `SoundKit.play("slash_light", part)`; takes come from a shuffled bag, a wind-up is started earlier or skipped (`fromHit`). Which sound belongs to which fight effect: `roblox/vfx-kit/tools/combat_sounds.py`.
+Order for new ones: write the recipe -> `build` (checks itself) -> `hear` -> `compare` -> only then a film. The audio files stay out of the repo.
+**"Rework the sounds of this pack":** a pack with sounds from other games is only a list of ROLES (which moments need a sound, how long, how loud). Every sound is built new from free recordings; nothing of the pack goes into the result.
+
 ## Whole games (many sounds at once)
 1. Read the code first: list every call of a sound, every attack with its warning, steps, waves and length. 2. Give every creature its own material and never let two share the loudest layer. 3. One file per attack with a `lead` (second of the hit), so the game starts it at `warning - lead` and stops it on cancel. 4. Things that repeat several times a second become a loop. 5. After building: similarity of all pairs, then `hear` over all files and look for animal, knock, doorbell, coin, siren, car. 6. Put groups on sound sheets (Roblox `PlaybackRegion`) because uploads are limited. 7. Show it with the real pictures of the game.
 

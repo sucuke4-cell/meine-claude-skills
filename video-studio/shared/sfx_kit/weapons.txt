@@ -1,0 +1,98 @@
+# Fantasy and toy blasters, bow, launcher. Own invented weapons, no copy of a real gun or of another game
+== bow_draw | .8 | 2 | | string is pulled
+wood 0549@.12 d.4 g-11 sp.7 lp2600 at.02 f.02/.2
+rope 1818@.2 d.8 g-12 sp.8 lp2400 at.0 f.05/.2
+leather 1104@1.38|4.5 d.3 g-17 sp.65 lp2200 at.1 f.05/.2
+== bow_shot | .5 | 3 | | arrow leaves the bow
+string 0549@.67 d.25 g-10 sp1 lp4200 at.02 H f.012/.15
+air 1798@.05 d.4 g-6 sp1.5 lp4400 at.07 H f.03/.18
+wood 0206@7.05|8.2|7.6 d.3 g-14 sp1.8 lp2200 at.02 f.006/.2
+twang 2333@.03 d.2 g-16 sp2 lp1400 at.014 H f.001/.14
+== arrow_hit | .5 | 3 | | arrow sticks
+tip 2593@.2|.31|.45 d.2 g-9 sp.8 lp4400 at.014 H f.003/.12
+wood 0548@.12|1.6|.8 d.3 g-14 sp1.15 hp250 lp4000 at.012 H f.003/.2
+twang 0206@7.05|8.2|7.6 d.4 g-9 sp1.4 lp2600 tr28/.4 at.02 f.004/.3
+air 0572@.05|1.12|2.3 d.2 g-13 sp1.4 lp5000 at.01 E f.05/.005
+== blaster_shot | .45 | 4 | gun | small energy blaster
+snap 0550@.51|1.09|1.81|.02 d.12 g-10 sp.8 dr6 lp4600 at.01 H f.001/.08
+bolt 0952@2.93|2.74|3.39|.17 d.3 g-10 sp1.4>.6 dr6 lp3600 at.01 H f.001/.2
+push 1138@.02 d.2 g-8 sp1.4 lp1800 at.01 H f.001/.12
+glide gen:900>220 d.2 g-15 dr5 lp2600 at.01 f.002/.12
+air 1802@.05 d.25 g-14 sp1.4 lp3000 at.03 H f.01/.16
+== blaster_big | .9 | 2 | gun | charged shot
+crack 1997@.02 d.15 g-9 sp.7 dr8 lp3800 at.012 H f.001/.1
+bolt 0952@2.93|2.74 d.5 g-10 sp1>.4 dr8 lp2800 at.012 H f.001/.35
+boom 1808@.0 d.3 g-4 sp.7 dr8 lp2000 at.012 H f.001/.2
+glide gen:520>70 d.5 g-10 dr8 lp1600 at.012 f.002/.35
+air 0573@8.2|2.46 d.5 g-13 sp.8 lp1400 at.04 H f.02/.35 hl.2
+== blaster_empty | .2 | 2 | ui | nothing left inside
+click 1987@.33|.05 d.08 g-10 sp.7 lp3800 at.005 H f.001/.05
+body 0036@.31|1.04 d.1 g-14 sp.7 lp2400 at.008 H f.001/.06
+puff 0547@.03 d.1 g-17 sp.7 lp1800 at.012 H f.001/.07
+== reload | 1.1 | 2 | at.8 | cell out, cell in, ready
+out 1987@.33 d.2 g-12 sp.65 lp3600 at.05 H f.001/.12
+slide 2580@.12 d.25 g-21 sp.55 lp2800 at.12 f.02/.15
+in 0378@6.55|1.24 d.2 g-10 sp.85 lp2800 at.5 H f.001/.14
+lock 1988@.31 d.2 g-8 sp.7 lp3400 at.8 H f.001/.14
+ready 2288@.1 d.25 g-17 to880 at.82 H f.001/.18
+== shot_light | .6 | 3 | gun | quick shot of a hand weapon
+crack 0437@.04 d.2 g-7 sp1.05 dr5 lp4800 at.01 H f.001/.12
+punch 1138@.02 d.25 g-8 sp1 dr6 lp2200 at.01 H f.001/.16
+mech 1987@.33 d.08 g-20 sp.9 lp4200 at.06 H
+room 2853@.05 d.6 g-17 sp.9 lp1600 at.02 f.003/.4 hl.2
+== shot_heavy | 1.2 | 2 | gun | shotgun class, wide and deep
+crack 0532@1.29|2.46|3.52 d.4 g-6 sp.9 dr6 lp4200 at.012 H f.001/.25
+boom 1808@.0 d.3 g-5 sp.6 dr8 lp1800 at.012 H f.001/.25
+weight 2340@.04 d.6 g-8 sp.9 lp180 at.012 H f.002/.4
+tail 2853@.05 d1 g-15 sp.7 lp1400 at.03 f.004/.7 hl.25
+== shot_far | 1.6 | 2 | gun | long range, echo between hills
+crack 2853@.0 d.5 g-6 sp1 dr6 lp4200 at.012 H f.001/.3
+whip 2949@.2 d.3 g-14 sp.9 lp3400 at.012 H f.001/.2
+weight 2338@.02 d.6 g-9 sp.9 lp220 at.012 H f.002/.4
+echo 0437@.04 d.5 g-20 sp.7 lp1300 at.24 ec.23/3 f.01/.4 hl.4
+== shot_soft | .4 | 3 | gun | silenced
+puff 0648@.2 d.15 g-6 sp1.2 lp2400 at.01 H f.001/.1
+air 1602@.24 d.2 g-12 sp1.4 lp3200 at.012 H f.002/.14
+mech 1987@.33 d.1 g-15 sp.85 lp4000 at.04 H f.001/.06
+== rocket_fire | 1.6 | 1 | gun | launcher
+kick 1138@.02 d.3 g-7 sp.8 dr8 lp2800 at.012 H f.001/.2
+fire 1341@.24 d1.2 g-6 sp1 dr5 lp2800 at.03 H f.003/.8
+air 0152@22 d1.4 g-10 sp1.6>.6 sw4000>500 at.02 f.01/1 wd1.3
+weight 2340@.04 d.7 g-8 sp.8 lp180 at.012 H f.002/.5
+== rocket_loop | 3 | 1 | loop | rocket flies
+fire 1342@30 d4.4 g-8 sp1.2 dr5 lp2600 f.05/.05
+air 0152@22 d5 g-10 sp1.2 lp2400 f.05/.05 wd1.2
+low 1341@15 d4.4 g-11 sp1 lp500 f.05/.05
+== bolt_whizz | .5 | 3 | air | something flies past your ear
+air 1798@.05 d.45 g-7 sp1.6>.9 lp4600 at.12 H f.08/.22 pn-.7>.7
+second 1800@.1 d.5 g-9 sp1.5>.9 lp3600 at.13 H f.08/.22 pn-.6>.6
+fizz 0572@.0|1.05|2.22 d.35 g-12 sp1.2 lp5000 at.12 H f.08/.2 pn-.7>.7
+== impact_wood | .4 | 4 | | shot hits wood
+crack 1408@.24 d.1 g-10 sp.95 lp4000 at.01 H f.001/.07
+wood 1588@.01 d.16 g-7 sp.6 dr5 lp2800 at.01 H f.001/.12
+splinter 0596@2.33|3.86|5.51|6.94 d.12 g-15 sp1.05 lp4200 at.04 H f.002/.08
+board 1841@.55 d.2 g-12 sp1.2 lp1500 at.01 H f.001/.14
+== impact_metal | .6 | 4 | sharp | shot hits metal
+ping 3590@1.17|2.21|3.2|.12 d.45 g-11 sp.95 lp5000 at.01 H f.001/.34
+plate 0053@1.61|.24|3.77|1.61 d.25 g-8 sp1.1 dr5 lp2800 at.01 H f.001/.18
+snap 0550@.51|1.09|1.81|.02 d.08 g-14 sp.8 lp4400 at.01 H f.001/.05
+== impact_stone | .5 | 4 | | shot hits stone
+crack 1501@.16 d.12 g-9 sp1.5 dr6 lp3800 at.01 H f.001/.08
+stone 1022@4.62|6.2|8.25|1.69 d.3 g-8 sp1.1 lp3800 at.012 H f.001/.2
+crumbs 0510@.4|1.19|2|2.8 d.2 g-16 sp1.05 lp4000 at.08 f.01/.14
+== impact_sand | .5 | 4 | | shot hits earth or sand
+thud 1839@.84 d.2 g-7 sp1.1 lp1400 at.01 H f.001/.14
+sand 0085@.6|1.15|1.7|2.3 d.3 g-9 sp.9 lp3600 at.015 H f.003/.22
+earth 1305@.27|1.25|3.46|6.7 d.3 g-14 sp.95 lp3400 at.02 H f.004/.2
+== impact_glass | .6 | 3 | sharp | shot hits glass
+glass 0387@.04|.49|.04 d.4 g-8 sp1 lp5600 at.01 H f.001/.28
+fine 1121@.08 d.35 g-15 sp.8 lp6000 at.012 H f.001/.24
+bits 0771@3.85|.15|6.2 d.3 g-17 sp1.05 lp6000 at.08 f.01/.2
+== impact_water | .6 | 3 | | shot hits water
+splash 1529@.04 d.6 g-6 sp1.1 lp8000 at.02 H f.012/.35
+drops 1530@.2|.69|.97 d.4 g-9 sp1 lp8000 at.03 H f.01/.25
+plop 1384@1.56|2.99|4.42 d.25 g-12 sp.8 lp3000 at.02 H f.006/.15
+== shell_drop | .5 | 3 | ui sharp | empty cell falls to the ground
+metal 1355@.05 d.4 g-9 sp.4 lp3800 at.008 H f.001/.25
+second 0340@.05|.19|.05 d.2 g-16 sp.45 lp3600 at.16 H f.001/.14
+floor 1588@.01 d.06 g-14 sp.8 lp1800 at.008 H f.001/.04

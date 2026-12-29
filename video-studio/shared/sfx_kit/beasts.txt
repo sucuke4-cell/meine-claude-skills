@@ -1,0 +1,44 @@
+# Voices of invented monsters: stone, wind, old doors, didgeridoo, vacuum cleaner. No animal, no scream of a person
+== monster_idle | 1.6 | 3 | late | breath of something big
+breath 1603@.2 d1.3 g-9 sp.42 lp1100 at.0 f.2/.6
+throat 0296@.2 d1.4 g-10 sp.62>.5 dr6 lp700 tr17>14/.4 at.05 f.2/.6
+door 0616@12.3|3.6|5.2 d.8 g-16 sp.4 lp900 at.2 f.2/.4
+== monster_growl | 1.4 | 3 | | warning: do not come closer
+throat 0296@.15 d1.4 g-6 sp.8>.6 dr8 lp1100 tr17>10/.7 at.0 f.03/.6
+door 3211@1.05|.34|1.72 d.7 g-9 sp.35 dr6 lp1500 at.02 f.03/.4
+wind 0722@14 d1.3 g-14 sp.35 dr5 bp500/2 at.0 f.05/.6
+stone 1634@5.96 d1.2 g-17 sp.45 lp900 at.05 f.05/.6
+== monster_roar | 2.2 | 2 | | full power, screen shakes
+door 0616@12.3|3.6 d1.6 g-5 sp.38 dr10 lp3000 at.02 f.05/.8
+second 3211@1.05|.34 d1.6 g-9 sp.3 dr8 lp2000 at.0 f.08/.7
+throat 0296@.15 d2 g-13 sp1.1>.55 dr10 lp1200 at.0 f.04/.9
+stones 1634@5.96 d2 g-11 sp.5 dr5 lp1600 at.05 f.05/.9
+wind 0722@14 d2 g-15 sp.8>.4 dr8 bp900/2.5 at.0 f.04/.9
+gong 1485@.05 d2 g-17 sp.45 lp1200 at.05 f.02/1.2 hl.35
+air 0152@22 d2 g-10 sp1>.5 hp150 lp3600 at.0 f.05/.9 wd1.3
+== monster_hurt | .8 | 3 | | takes a hit
+throat 0296@.15 d.7 g-7 sp1.3>.7 dr8 lp1500 at.02 f.01/.4
+door 3205@1.77|.25|1.77 d.4 g-10 sp.6 dr6 lp2000 at.012 H f.003/.25
+punch 0105@.76 d.3 g-9 sp.7 dr6 lp1500 at.012 H f.002/.2
+stone 1022@4.62|6.2|8.25 d.3 g-17 sp.8 lp2200 at.03 H f.005/.2
+== monster_death | 3 | 1 | | falls apart
+throat 0296@.15 d2.4 g-14 sp1>.35 dr8 lp1200 tr20>13/.4 at.0 f.02/1.2
+door 0616@12.3 d1.8 g-6 sp.4 dr6 lp1500 at.05 f.05/1
+fall 2340@.04 d1 g-6 sp.6 lp240 at1.5 H f.002/.7
+stones 1022@16.5 d1.4 g-11 sp.7 lp2400 at1.52 H f.01/1
+dust 0044@1.93 d.6 g-19 sp.4 lp2000 at1.7 f.1/.6 hl.3
+== monster_bite | .5 | 3 | | jaws close
+crunch 1114@.56 d.3 g-7 sp.7 dr4 lp3000 at.06 H f.003/.2
+bone 0596@2.33|3.86|5.51 d.2 g-11 sp.6 lp2600 at.07 H f.003/.12
+air 1802@.05 d.12 g-13 sp1.2 lp2200 at.05 E f.03/.01
+throat 0296@.15 d.4 g-11 sp.9 dr6 lp900 tr22/.4 at.05 f.02/.25
+== monster_spit | .7 | 3 | | acid, water ball, slime
+throat 1244@1.0|1.54|1.9 d.25 g-11 sp.55 dr5 lp1800 at.02 f.01/.15
+wet 0495@1.44|2|8 d.3 g-9 sp.8 lp2800 at.1 H f.004/.2
+air 1798@.12 d.35 g-9 sp1.2 lp2400 at.12 H f.02/.2
+puff 0648@.2 d.2 g-11 sp.7 lp1400 at.1 H f.002/.14
+== swarm_loop | 5 | 1 | loop | many small things crawl, no buzzing
+legs 1024@6.0 d10 g-17 sp.7 lp2400 gr5.8/160/.16 ta f.05/.05 wd1.3
+shell 2593@.2 d1 g-8 sp.55 lp2200 gr5.8/120/.09 ta f.05/.05
+earth 1305@2 d10 g-13 sp.7 lp1800 gr5.8/90/.2 ta f.05/.05
+low 1022@10.05 d6 g-20 sp.8 lp600 ta f.05/.05

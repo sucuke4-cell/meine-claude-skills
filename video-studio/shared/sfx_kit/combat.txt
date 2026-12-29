@@ -1,0 +1,175 @@
+# Fight. Layers of one hit: crack (bright, 30 ms) / punch (middle) / weight (deep) / body (material) / tail (what is left in the air)
+== punch_light | .45 | 4 | | quick fist hit
+crack 2459@.06 d.12 g-13 sp1.05 lp5200 hp500 at.012 H
+punch 0806@1.08|2.14|3.18|4.38 d.25 g-6 sp1.05 dr5 lp3200 at.012 H f.002/.12
+weight 2340@.04 d.25 g-12 sp1.5 lp300 at.012 H f.002/.15
+cloth 0597@.27|1.15|2.04|2.94 d.1 g-17 sp.8 lp2600 at.014 H
+== punch_heavy | .8 | 3 | | strong fist hit, the figure flies
+crack 2465@.07 d.16 g-11 sp.85 dr4 lp4200 at.015 H
+punch 0105@.76 d.4 g-5 sp.82 dr8 lp2600 at.015 H f.002/.25
+weight 2338@.02 d.5 g-7 sp.8 lp220 at.015 H f.002/.3
+bone 0596@2.33|3.86|5.51 d.12 g-15 sp.7 lp3000 at.02 H
+air 1138@.01 d.6 g-16 sp.6 lp1200 at.03 H f.004/.4 hl.15
+== kick | .6 | 3 | | foot hits a body
+swing 1797@.1 d.2 g-17 sp1.5 lp2600 at.0
+punch 0806@3.18|4.38|5.54 d.3 g-6 sp.8 dr6 lp2400 at.06 H f.002/.2
+weight 2340@.04 d.4 g-8 sp1.1 lp240 at.06 H f.002/.25
+cloth 1104@.33|1.38|2.55 d.16 g-18 sp.8 lp3200 at.065 H
+== uppercut | .9 | 2 | at.16 | rising blow
+swing 1796@.12 d.4 g-14 sp.9>1.7 sw500>3000 at.15 E f.05/.01
+crack 0597@.27|2.94 d.12 g-10 sp.9 lp4300 at.16 H
+punch 0105@.76 d.35 g-6 sp.8 dr5 lp2400 at.16 H f.002/.2
+weight 2338@.02 d.5 g-7 sp1 lp240 at.16 H f.002/.3
+lift 1602@.2 d.4 g-20 sp1.3 sw800>3600 at.2 f.05/.3 hl.2
+== slap | .35 | 3 | | open hand
+skin 0597@.27|2.94|3.92 d.12 g-7 sp.86 lp4000 at.01 H f.001/.06
+palm 0806@1.08|2.14|3.18 d.15 g-13 sp1.3 lp2200 at.01 H
+room 0550@.51|1.09 d.2 g-24 sp.7 lp2600 at.012 H rm.4
+== body_fall | .8 | 3 | | figure drops to the ground
+torso 1839@.84 d.3 g-8 sp.8 lp1500 at.02 H f.003/.2
+weight 2340@.04 d.4 g-9 sp.9 lp200 at.02 H f.002/.3
+cloth 1104@3.45|4.5|5.8 d.3 g-11 sp.75 lp3000 at.03 H f.01/.2
+arm 1836@.39 d.2 g-13 sp1.05 lp2000 at.16 H f.002/.12
+dust 0510@.4|1.19 d.3 g-22 sp.7 lp2600 at.2 f.02/.2
+== slash_light | .55 | 4 | air | quick blade through the air
+air 1795@.1 d.5 g-6 sp1.1>1.5 lp6000 at.1 H f.07/.2
+edge 0128@.0 d.4 g-11 sp1.1 lp5200 at.1 H f.05/.18
+body 1801@.16 d.45 g-11 sp1 lp2200 at.11 H f.06/.2
+wide 0572@.05|1.12|2.3|3.45 d.3 g-10 sp1.2 lp5000 at.1 H f.06/.18
+ring 2574@.18 d.2 g-28 sp.9 lp6000 hp1500 at.11 H f.03/.16
+== slash_heavy | .8 | 3 | air | big blade, heavy swing
+air 1800@.12 d.55 g-6 sp.8>1.2 lp4600 at.09 H f.05/.25
+second 1796@.12 d.6 g-9 sp.9 lp3400 at.11 H f.06/.25
+wide 0573@1.32|2.46|3.55 d.45 g-9 sp.85 lp1800 at.11 H f.06/.22
+edge 0128@.0 d.4 g-14 sp.8 lp4200 at.11 H f.05/.2
+steel 0129@.1 d.6 g-26 sp.6 lp4000 at.19 H f.05/.4 hl.2
+== slash_hit | .6 | 3 | | the blade lands, no gore
+edge 0127@.05 d.2 g-10 sp1.05 lp4600 at.02 H f.002/.12
+cloth 0013@.82|.1|2.53 d.25 g-8 sp.8 lp4200 at.025 H f.003/.12
+punch 0806@4.38|1.08|2.14 d.25 g-9 sp.9 lp2000 at.02 H f.002/.15
+steel 2580@.3 d.35 g-26 sp.8 lp5000 at.03 H f.005/.25 hl.15
+== claw_rip | .7 | 3 | | three claws, one after the other
+rip 0018@.12|2.72|4.6 d.35 g-9 sp.75 dr5 lp3800 at.05 H f.01/.2
+claw 0671@1.14|5.73|7.27 d.1 g-10 sp.7 dr6 lp3600 at.03 H x3/.05/.9
+air 1800@.2 d.3 g-12 sp1.1 lp2600 at.05 H f.03/.2
+weight 0105@.77 d.25 g-13 sp.8 lp900 at.1 H f.002/.2
+== stab | .4 | 3 | | spear or dagger straight in
+air 1802@.05 d.12 g-13 sp1.7 lp4200 at.02 H
+tip 0548@.12|1.6 d.18 g-7 sp.85 lp3600 at.045 H f.002/.12
+punch 2463@.04 d.18 g-9 sp.8 dr5 lp2400 at.045 H
+steel 0327@.09 d.15 g-24 sp.9 lp5000 at.05 H f.005/.1
+== whip_crack | .8 | 3 | air | whip or fast tentacle
+crack 2949@.16 d.4 g-6 sp.92 lp4600 at.06 H f.03/.3
+second 2951@.2 d.25 g-13 sp.75 lp3000 at.065 H f.01/.15
+air 1799@.05 d.3 g-14 sp1.2 lp2200 at.05 H f.03/.2
+hall 2950@.15 d.6 g-23 sp.6 lp1800 at.08 H f.02/.4 hl.4
+== sword_draw | .8 | 1 | sharp | blade leaves the sheath
+slide 2580@.12 d.7 g-14 sp.45 lp2600 hp300 at.0 f.02/.25
+scrape 0327@.03 d.4 g-15 sp.7 lp5000 at.05 f.02/.15
+leather 1104@1.38 d.2 g-19 sp.7 lp2400 at.0
+ring 0129@.17 d.7 g-19 sp.6 lp4200 at.28 H f.01/.5 hl.15
+== blade_clash | .9 | 3 | sharp | two weapons meet
+crack 3589@.1|1.31|2.39 d.1 g-11 sp1.25 lp6000 hp600 at.012 H
+ring 0129@.17 d.8 g-12 sp.62 lp5500 at.014 H f.001/.5
+second 3590@1.17|2.21|3.2 d.5 g-10 sp.8 lp4600 at.018 H f.001/.35
+weight 2463@.04 d.2 g-9 sp.75 dr5 lp1800 at.012 H
+sparks 1278@.72|1.29|1.55 d.3 g-25 sp.9 lp6000 at.03 f.01/.2
+== parry | 1.1 | 2 | sharp | perfect block: bright and proud
+crack 2465@.07 d.1 g-10 sp1.1 lp5000 at.012 H
+ring 3589@.1|2.39 d.8 g-10 sp.85 lp5000 hp400 at.014 H f.001/.6
+bowl 2553@.0 d1.2 g-9 to948 lp5000 at.014 H f.002/.9 hl.2
+weight 2340@.04 d.4 g-8 sp1.3 lp300 at.012 H f.002/.25
+air 1602@.24 d.4 g-20 sp1 sw3500>700 at.03 f.01/.3 hl.2
+== block | .5 | 3 | | shield or arms take the blow
+wood 1588@.01 d.18 g-9 sp.55 dr5 lp2600 at.012 H f.001/.1
+metal 0053@.24|1.61|3.77 d.3 g-10 sp.8 lp2400 at.014 H f.002/.2
+weight 2338@.02 d.35 g-8 sp1.2 lp260 at.012 H f.002/.25
+grit 1022@1.69|4.62|6.2 d.15 g-20 sp.8 lp3000 at.03 f.01/.1
+== ground_slam | 1.5 | 2 | | a giant hits the ground
+crack 1501@.16 d.3 g-7 sp.7 dr8 lp3000 at.02 H f.001/.2
+boom 1808@.0 d.3 g-3 sp.42 dr6 lp1400 at.02 H f.001/.3
+weight 2340@.04 d1.2 g-5 sp.62 lp160 at.02 H f.002/.8
+stones 1022@16.5|1.69 d1 g-12 sp.75 lp3000 at.06 H f.01/.6
+dust 1634@5.96|6.88 d1 g-19 sp.7 lp2200 at.15 f.05/.7 hl.25
+== shockwave | 1.4 | 2 | | ring of air runs outward
+crack 1138@.02 d.2 g-9 sp.9 dr6 lp3400 at.02 H
+ring 0152@22 d1.2 g-10 sp.8>.4 sw3600>250 at.03 f.02/.9 wd1.3
+weight 2338@.02 d.9 g-6 sp.6 lp180 at.02 H f.002/.6
+sand 0044@1.93 d.9 g-22 sp.7 lp3000 at.05 f.05/.7
+air 0573@8.2 d.5 g-10 sp.6 lp900 at.1 f.05/.3 hl.3
+== stone_break | 1.1 | 3 | | rock shatters
+crack 1501@.16 d.2 g-8 sp1 dr8 lp3800 at.015 H f.001/.12
+stones 1022@16.5|1.69|10.05 d.7 g-7 sp.95 lp4200 at.02 H f.003/.4
+slab 0580@.25 d.3 g-9 sp.9 dr4 lp2400 at.02 H
+crumbs 0510@.4|1.19|.4 d.12 g-17 sp.9 lp3800 at.2 x5/.09/1.15
+weight 2340@.04 d.4 g-11 sp.9 lp200 at.015 H f.002/.3
+== wood_break | .9 | 3 | | crate or plank breaks
+snap 1408@.24 d.4 g-10 sp.5 lp3600 at.02 H f.004/.25
+plank 0538@4.14|34.4|3.78 d.6 g-7 sp.9 lp3200 at.02 H f.003/.35
+splinter 2593@.05|.05|.2 d1.1 g-8 sp.7 lp4600 at.03 f.01/.4
+second 0596@2.2|3.7|5.4 d.5 g-12 sp.8 lp4000 at.18 f.01/.3
+hollow 1841@.55 d.3 g-12 sp.9 lp1500 at.02 H f.004/.2
+== glass_break | 1.2 | 3 | sharp | pane or bottle breaks
+burst 0387@.04 d.8 g-6 sp.9 lp6000 at.015 H f.001/.4
+second 0148@.0 d.7 g-14 sp.8 lp6000 at.02 H f.001/.4
+shards 0771@.15|3.85|6.2 d.5 g-13 sp1 lp6500 at.1 f.01/.3 pn-.3
+fine 1591@.05 d.8 g-20 sp1.1 lp7000 at.2 f.01/.5 pn.4 hl.12
+weight 2463@.04 d.15 g-14 sp.8 lp1200 at.015 H
+== ice_break | 1.1 | 3 | sharp | ice block bursts
+crack 2205@1.2|.5|1.0 d.3 g-7 sp.75 dr4 lp5200 at.015 H f.001/.2
+second 2208@.2|.35|.55 d.4 g-11 sp.9 lp5600 at.03 H f.002/.25
+pieces 2123@.0 d.4 g-18 sp.6 lp6000 at.08 x4/.1/1.2
+stone 1022@4.62|6.2|1.69 d.4 g-13 sp1.1 lp3400 at.02 H f.002/.25
+weight 1138@.02 d.4 g-11 sp.7 lp600 at.015 H f.002/.25
+== metal_hit | .9 | 3 | | iron plate, robot, door
+crack 3590@1.17|2.21|3.2 d.1 g-14 sp.8 lp4200 at.012 H
+plate 1776@.04 d.7 g-7 sp.75 dr5 lp2600 at.012 H f.001/.45
+sheet 1771@.04 d.6 g-9 sp.85 lp2800 at.014 H f.001/.4
+weight 2338@.02 d.35 g-9 sp1 lp240 at.012 H f.002/.25
+== armor_hit | .5 | 3 | | armour takes a hit
+crack 3589@.1|1.31|3.59 d.08 g-15 sp.9 lp4400 at.012 H
+plate 0053@1.61|3.77|.24 d.25 g-7 sp1.1 dr4 lp3000 at.012 H f.001/.18
+chain 0360@.33|.23 d.2 g-22 sp.8 lp5000 at.03 f.004/.12
+punch 0806@2.14|1.08|4.38 d.2 g-9 sp1 lp1800 at.012 H
+== explosion_small | 1.1 | 3 | | grenade, bomb, burst
+crack 1137@.04 d.2 g-8 sp1 dr8 lp4200 at.012 H f.001/.12
+boom 1808@.0 d.3 g-5 sp.85 dr8 lp2600 at.012 H f.001/.2
+fire 1341@.24|.24|7.5 d.9 g-11 sp.9 lp2600 at.03 f.02/.6
+bits 1022@8.25|4.62|6.2 d.5 g-19 sp1 lp3000 at.2 f.02/.3
+weight 2340@.04 d.7 g-12 sp.8 lp170 at.012 H f.002/.5 hl.15
+== explosion_big | 2.6 | 2 | | big blast, ultimate
+crack 1138@.02 d.3 g-7 sp.8 dr10 lp3800 at.015 H f.001/.2
+boom 1807@.0 d.2 g-3 sp.3 dr8 lp1500 at.015 H f.001/.3
+second 1808@.0 d.3 g-7 sp.36 dr8 lp1200 at.12 H f.004/.4
+weight 2340@.04 d2 g-5 sp.5 lp140 at.015 H f.002/1.4
+fire 1342@.35|.1 d2 g-10 sp.7 dr4 lp2000 at.05 f.03/1.5
+roll 3113@2.18|3.25 d2 g-12 sp.8 lp700 at.2 f.1/1.4 hl.3
+bits 1022@16.5|10.05 d1.2 g-19 sp.85 lp2800 at.5 f.1/.8
+== explosion_far | 2.4 | 1 | | somewhere behind the hills
+boom 1023@.0 d3 g-5 sp.8 lp900 at.02 H f.003/1.6
+roll 3181@2.7 d2.2 g-9 sp.9 lp500 at.1 f.1/1.5 hl.4
+weight 2338@.02 d1.4 g-10 sp.55 lp130 at.02 H f.004/1
+air 0152@10 d2 g-24 sp.6 lp900 at.2 f.3/1.2
+== finisher | 2.2 | 2 | at.42 | last blow: breath, cut, giant hit
+pull 1801@.05 d.6 g-13 sp.6>1.4 rev sw300>2600 at.4 E f.2/.01 dk
+breath 1603@.2 d.6 g-18 sp.9 rev lp2600 at.4 E f.2/.01 dk
+cut 0127@.05 d.25 g-8 sp1 dr6 lp4600 at.42 H f.002/.15
+crack 2465@.07 d.2 g-9 sp.7 dr8 lp3800 at.42 H
+boom 1808@.0 d.3 g-3 sp.45 dr8 lp1500 at.42 H f.001/.3
+weight 2340@.04 d1.5 g-5 sp.6 lp150 at.42 H f.002/1
+gong 1485@.05 d1.8 g-19 sp.6 lp1800 at.44 H f.01/1.3 hl.3
+== hit_marker | .18 | 2 | ui | tiny yes: you did hit
+tick 1742@.21 d.05 g-10 sp.6 lp5000 at.006 H f.001/.03
+wood 1588@.01 d.08 g-10 sp1.1 lp3400 at.006 H f.001/.05
+note 2289@.1 d.14 g-15 to1568 at.008 H f.001/.1
+== hit_critical | .6 | 2 | | hit that counts double
+crack 2467@.05 d.12 g-9 sp1 dr6 lp4800 at.012 H
+punch 0105@.76 d.3 g-6 sp1 dr8 lp2600 at.012 H f.002/.2
+weight 2338@.02 d.4 g-8 sp1.1 lp240 at.012 H f.002/.3
+spark 1329@.02 d.4 g-20 sp.6 lp5000 at.014 H f.001/.3
+second 1997@.02 d.15 g-13 sp.7 lp3000 at.05 H
+== smoke_burst | 1.2 | 2 | | smoke bomb, vanish
+pop 0648@.2 d.2 g-9 sp.7 dr4 lp2200 at.012 H
+smoke 0044@1.0|1.93 d.7 g-12 sp.45 lp2600 at.02 f.01/.6
+air 1603@.55 d.9 g-10 sp.8>.5 sw2600>400 at.03 f.02/.7 wd1.3
+weight 2340@.04 d.4 g-11 sp1.1 lp220 at.012 H f.002/.3

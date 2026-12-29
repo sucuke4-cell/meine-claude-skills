@@ -2,8 +2,11 @@
 """combat_luau.py <out.luau> <folder with model json> [more folders] [--name CombatPack]: puts many effects (combat_set.py, combat_moves.py) into ONE Roblox module.
   local Pack = require(module); Pack.Pictures.star_many = "123456" (asset ids after the upload; layers without a picture are left out and named once)
   local fx = Pack.play("NovaPop", CFrame.new(hit), {Scale = 1, Quality = 1, Parent = workspace})   -- look direction = -Z; loops run until fx:Stop()
+options.SoundKit = require(the module of sfx_kit.py) plays the matching sounds too (combat_sounds.py says which).
 Quality .5 halves the counts and leaves the main shapes alone. No textures and no foreign ids inside."""
 import json, sys, os, glob
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from combat_sounds import row as sounds
 args = [a for a in sys.argv[1:]]; NAME = args.pop(args.index('--name') + 1) if '--name' in args else 'CombatPack'; args = [a for a in args if a != '--name']
 n = lambda x: '%.4g' % x
 def val(v):
@@ -69,7 +72,7 @@ local function picture(name: string): string?
 	if not warned[name] then warned[name] = true; warn("%s: picture missing: " .. name) end
 	return nil
 end
-export type Options = { Scale: number?, Quality: number?, Parent: Instance? }
+export type Options = { Scale: number?, Quality: number?, Parent: Instance?, SoundKit: any?, Volume: number? }
 export type Running = { Part: BasePart, Stop: (self: Running) -> () }
 function Pack.names(): { string }
 	local list = {}
@@ -143,11 +146,24 @@ function Pack.play(name: string, where: CFrame, options: Options?): Running?
 		last = math.max(last, (q.d or 0) + q.L[2])
 	end
 	root.Parent = o.Parent or workspace
+	local kit, playing, stopped = o.SoundKit, {} :: { any }, false
+	if kit and data.sounds then
+		last = math.max(last, 3) -- a sound needs longer than the picture
+		for _, s in data.sounds do
+			task.delay(s[2], function()
+				if stopped or not root.Parent then return end
+				local sound = kit.play(s[1], root, s[3] * (o.Volume or 1), s[4])
+				if sound and sound.Looped then table.insert(playing, sound) end
+			end)
+		end
+	end
 	for _, b in bursts do
 		if b.delay > 0 then task.delay(b.delay, function() if b.emitter.Parent then b.emitter:Emit(b.count) end end) else b.emitter:Emit(b.count) end
 	end
 	local running = { Part = root } :: any
 	function running.Stop()
+		stopped = true
+		if kit then for _, sound in playing do kit.stop(sound) end end
 		for _, l in loops do l.Enabled = false end
 		Debris:AddItem(root, last + 0.2)
 	end
@@ -159,6 +175,6 @@ return Pack
 if __name__ == '__main__':
     out, rows, pics = args[0], [], set()
     for d in args[1:]:
-        for f in sorted(glob.glob(d + '/*.json')): r, t = effect(json.load(open(f))['inst']); rows.append(f'\t{os.path.basename(f)[:-5]}={r},'); pics |= t
+        for f in sorted(glob.glob(d + '/*.json')): r, t = effect(json.load(open(f))['inst']); nm = os.path.basename(f)[:-5]; z = sounds(nm); rows.append(f'\t{nm}={r[:-1]}' + (',sounds={' + ','.join('{"%s",%s,%s,%s}' % (a, n(b), n(c), val(d)) for a, b, c, d in z) + '}' if z else '') + '},'); pics |= t
     s = RUN.replace('%s', '\x01').replace('%d', '\x02'); s = s.replace('\x01', NAME, 1).replace('\x02', str(len(rows)), 1).replace('\x01', '\n'.join(f'\t{p} = "",' for p in sorted(pics)), 1).replace('\x01', '\n'.join(rows), 1).replace('\x01', NAME)
     open(out, 'w').write(s); print(len(rows), 'effects,', len(pics), 'pictures,', len(s) // 1024, 'KB')
