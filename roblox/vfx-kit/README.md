@@ -11,7 +11,9 @@ server-validated replication.
 | `src/VfxKit/Motion.luau` | easing, bezier, `animate`, `grow`, `orbit`, `spin` |
 | `src/VfxKit/Sounds.luau` | `at(job, time, name, holder, volume)`, `volume` (0 = off); silent until an id is entered |
 | `src/VfxKit/Cutscene.luau`, `Swarm.luau`, `Actor.luau` | whole films: camera, bars, cover, light and empty space (all given back) · hundreds of pooled parts per frame · a freely posed copy of the player's figure |
-| `src/VfxKit/Screen.luau` | camera shake, colour pulse (always undone) |
+| `src/VfxKit/Screen.luau` | camera shake, colour pulse (always undone), `kick` = one hard push that flips every frame, weaker with distance |
+| `src/VfxKit/Blast.luau` | explosions in three sizes (`BlastSmall`, `FireBlast`, `GiantBlast`): flash, simulated fire with its own soot, following bursts, smoke, stones, pressure. `ctx.layers = 1..6` shows only the first layers. Sound ids and pictures not uploaded yet |
+| `tools/blast3d.py` | fire simulation that makes the twin sheets `blast_body*` and `blast_heat*` and the smoke sheets |
 | `src/VfxKit/Quality.luau` | 0..3 level, `count()`, `allows()` |
 | `src/VfxKit/Textures.luau` | texture ids (paste after upload; "" = placeholder) |
 | `src/VfxKitNet.luau` | server `fire` (allow-list, rate limit, range) / client `listen` |

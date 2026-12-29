@@ -28,6 +28,13 @@
        ]
       },
       {
+       "name": "Blast",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/VfxKit/Blast.luau"
+       ]
+      },
+      {
        "name": "Breath",
        "className": "ModuleScript",
        "filePaths": [
@@ -132,6 +139,13 @@
      "className": "Folder",
      "children": [
       {
+       "name": "BlastSmall",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/Effects/BlastSmall.luau"
+       ]
+      },
+      {
        "name": "BrainrotAura",
        "className": "ModuleScript",
        "filePaths": [
@@ -143,6 +157,13 @@
        "className": "ModuleScript",
        "filePaths": [
         "src/Effects/CosmicAura.luau"
+       ]
+      },
+      {
+       "name": "FireBlast",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/Effects/FireBlast.luau"
        ]
       },
       {
@@ -164,6 +185,13 @@
        "className": "ModuleScript",
        "filePaths": [
         "src/Effects/FrostSpecial.luau"
+       ]
+      },
+      {
+       "name": "GiantBlast",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/Effects/GiantBlast.luau"
        ]
       },
       {

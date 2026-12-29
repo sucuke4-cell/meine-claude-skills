@@ -7,6 +7,7 @@ director.js (optional) = the body of  (K, t, hero) => {...}  for camera, floor, 
 as a line  //HAND [[t,x,y,z],...]  which the mock then follows.
 FIG=figure.json (environment, from anim_figure.py) = play the packed animation too: the mock hand follows it, holds the prop of Anims.prop, and the
 scene draws the figure. PICS=1 = show our own pictures that are not uploaded yet (in the game they are empty until then).
+CTX="layers = 3, scale = 1.2, cf = M.CFrame.new(0, 0, 0)" (environment) = more fields for the effect.
 CAM="x, y, z" (environment) overrides the camera, DAY=1 = daylight."""
 import json, math, os, re, subprocess, sys, tempfile
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -43,7 +44,7 @@ local function hand(t) local a, b = HAND[1], HAND[#HAND] for i = 2, #HAND do if 
 	for p, o in offset do p.CFrame = rh.CFrame * o end end
 hand(0)
 local t, dt, peak, moved = 0, 1 / 60, 0, 0
-local h = kit.play(NAME, { character = character, seed = 42 })
+local h = kit.play(NAME, { character = character, seed = 42, ''' + os.environ.get("CTX", "") + r''' })
 assert(h, "build error")
 local accum = {}
 while h.job.alive and t < 12 do

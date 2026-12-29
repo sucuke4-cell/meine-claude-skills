@@ -6,10 +6,10 @@ description: "Builds the user's OWN sound effects for effects, abilities, films 
 # SFX Designer: many everyday recordings become one new sound
 
 User's wish (2026-12-24): "einfach sounds zusammen verbinden … und die so viel verändert dass wir eigene sfx bauen … als skill machen und daraus immer mehr lernen".
-Tools: `video-studio/shared/sfx_designer.py` (fetch, scan, render, hear, mux), `sfx_reel.py` (video "how it was made"). Eight worked recipes: `video-studio/shared/sfx_recipes/` (black_hole, glass_sky, star_burst, lamplighter = whole film, dash, landing, water_wave, level_up). Read `references/lernbuch.md` first, add a round after every job.
+Tools: `video-studio/shared/sfx_designer.py` (missing, scan, render, hear, mux), `sfx_reel.py` (video "how it was made"). Eight worked recipes: `video-studio/shared/sfx_recipes/` (black_hole, glass_sky, star_burst, lamplighter = whole film, dash, landing, water_wave, level_up). Read `references/lernbuch.md` first, add a round after every job.
 
 ## 0. Sources: what we may use
-- Allowed: BigSoundBank (CC0: `sfx_designer.py fetch lib <numbers>`, search `https://bigsoundbank.com/search?q=zipper`, links end in `-s<number>.html`), own recordings (phone microphone), own synthesis. Private Sonniss pack: only for the user's own videos and games, never the files or anything made from them in the public repo.
+- Allowed: BigSoundBank (CC0, search `https://bigsoundbank.com/search?q=zipper`, links end in `-s<number>.html`). **Never download its audio files with a program or an AI, not even one** (its robots.txt since 2026-12-24 and ai.txt say so). Pick the sounds, `sfx_designer.py missing lib <numbers>` prints the pages; the USER adds them to the favourites of a free account and downloads one zip, own recordings (phone microphone), own synthesis. Private Sonniss pack: only for the user's own videos and games, never the files or anything made from them in the public repo.
 - **Changing a sound a lot does not make somebody else's recording ours.** Never take sound from TikTok, films, games or other creators, however much it is bent. Free sources first, then the change makes it unique.
 - No paid services without asking. Audio files never go into the repo, only recipes.
 
@@ -66,7 +66,7 @@ Add a round to `references/lernbuch.md`: what was built, which source surprised,
 ## Own library: 177 sounds, anime style (`video-studio/shared/sfx_library.py`, 2026-12-29)
 Look here first when a game or film needs a sound: fight, magic, weapons, movement, menu, places, music signs, monsters. 429 files, rebuilt after the user found the first library "ehrlich nicht gut". **Read `references/anime-toene.md` before writing a new one** (ten rules, what each sound looks like, faults and cures).
 ```bash
-cd video-studio/shared && python3 sfx_designer.py fetch lib $(python3 sfx_kit.py ids)      # the free recordings
+cd video-studio/shared && python3 sfx_designer.py missing lib $(python3 sfx_kit.py ids)    # which recordings the user still has to download, with links
 python3 sfx_library.py list magic && python3 sfx_library.py build lib out                   # all, about 95 s on 4 cores: wav + ogg + report.json + complaints
 python3 sfx_library.py build lib out slash_light heal weapons                               # names or groups
 python3 sfx_library.py luau out SoundKit.luau                                               # Roblox module

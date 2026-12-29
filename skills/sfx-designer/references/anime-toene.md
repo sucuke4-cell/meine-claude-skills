@@ -27,7 +27,9 @@ We cut the top off everything to avoid hiss, gave every sound the same loudness,
 - **Big cut:** two bursts about 115 ms apart at 1.5 to 6 kHz. **Clash:** tick, 25 crooked partials, tone that jumps up ("chiin"), tail 1.5 s.
 - **Draw:** scrape that gets brighter for .3 s, then 30 crooked partials above 4 kHz + hiss. Five clean partials = bicycle bell.
 - **Punch:** tick, crack 45 ms, noise 1.5 to 5 kHz for .3 s, short body, gated room cut after .16 s.
-- **Explosion:** tick, blast that closes from 13 kHz to 900 Hz in .3 s, second bubble at .13 s, rough roll (14 per second) underneath. References swell about .1 s.
+- **Explosion, small:** quiet tick (-15 dB), dark blast from 1.1 kHz down, short body, licking flame. Loud for .3 s, then gone.
+- **Explosion, big:** six steps on the clock of the picture, see `vfx-meister/references/anime-explosionen.md`; recipes `sfx_lib/blasts.py`. Several bursts (a 4 to 5 dB dip of 90 ms before each), loud for 2 s and more, low-pass AFTER the hard clip, chest band 150 to 215 Hz for phones, one sub only. "Loud for under .1 s" does not hold here.
+- **Fire burst:** a dark roar that swells .1 s, almost nothing above 800 Hz. Not a shot.
 - **Charge:** buzzing chord, pulse 5 > 19/s, falling noise sweep on every pulse, silence, release.
 - **Aura:** ignition, then inner pulse 10/s with slow breath 1.25/s (heartbeat, "like a train", S), one flare, end. Only 5 to 10 % under 120 Hz.
 - **Beam:** tone falls from 5 kHz to 300 Hz in half a second, then broad noise with a comb; the tone must leave, else it is a synth note.

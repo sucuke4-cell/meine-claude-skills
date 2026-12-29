@@ -11,10 +11,13 @@ Sounds.ids = {
 	ice_slam_charge = "", -- cold wind rises, the umbrella swings down (ends at the hit)
 	ice_slam_hit = "", -- weight on the ground, ice grows
 	ice_slam_shatter = "", -- crystals break, snow and small pieces fall
+	blast_small = "", -- explosions, see Blast.luau. The files belong to video-studio/shared/sfx_lib/blasts.py, 0 s = the flash
+	blast_fire = "",
+	blast_giant = "",
 }
 
--- Play a sound `at` seconds into the job. It hangs on `holder`, so it ends with the effect.
-function Sounds.at(job: Runner.Job, at: number, name: string, holder: Instance, volume: number)
+-- Play a sound `at` seconds into the job. It hangs on `holder`, so it ends with the effect. reach = heard up to so many studs (default 120).
+function Sounds.at(job: Runner.Job, at: number, name: string, holder: Instance, volume: number, reach: number?)
 	local id = Sounds.ids[name]
 	if id == nil then
 		warn("[VfxKit] unknown sound name: " .. name)
@@ -30,9 +33,12 @@ function Sounds.at(job: Runner.Job, at: number, name: string, holder: Instance, 
 	sound.Volume = volume * Sounds.volume
 	sound.RollOffMode = Enum.RollOffMode.InverseTapered
 	sound.RollOffMinDistance = 15
-	sound.RollOffMaxDistance = 120
+	sound.RollOffMaxDistance = reach or 120
 	sound.Parent = holder
-	Runner.at(job, at, function()
+	-- far away the bang comes after the light: 1225 studs per second (1 stud = 0.28 m), never more than half a second
+	local cam = workspace.CurrentCamera
+	local far = if reach and cam and holder:IsA("BasePart") then (cam.CFrame.Position - holder.Position).Magnitude else 0
+	Runner.at(job, at + (if far > 55 then math.min(0.5, far / 1225) else 0), function()
 		sound:Play()
 	end)
 end

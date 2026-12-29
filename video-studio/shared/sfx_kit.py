@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """sfx_kit: a whole LIBRARY of own game sounds from short text recipes, on top of sfx_designer.py.
 
-  sfx_kit.py ids                                all recording numbers the kit needs (for: sfx_designer.py fetch lib ...)
+  sfx_kit.py ids                                all recording numbers the kit needs (for: sfx_designer.py missing lib ...)
   sfx_kit.py build <lib> <out> [name ...]       every sound (or only these) -> <out>/<group>/<name>_1.ogg + report.json
   sfx_kit.py report <out>                       what failed, loudness and length per group
   sfx_kit.py luau <out> <file.luau>             one Roblox module: SoundKit.play("slash_light", part)  (ids filled in after the upload)

@@ -32,6 +32,36 @@ function Screen.shake(job: Job, start: number, amp: number, dur: number)
 	end)
 end
 
+-- Blow of an explosion, as measured in anime: the whole picture jumps up and down, a new place 24 times a second, half as strong
+-- every 6 pictures, and weaker with distance (nothing from `reach` studs on). amp in degrees (1 = about 1.4 % of the picture height). Screen.strength = 0 switches it off (setting for players).
+Screen.strength = 1
+function Screen.kick(job: Job, start: number, amp: number, dur: number, from: Vector3, reach: number)
+	Runner.at(job, start, function(j: Job)
+		local cam = Workspace.CurrentCamera
+		local near = if cam then math.clamp(1 - (cam.CFrame.Position - from).Magnitude / reach, 0, 1) ^ 2 else 0
+		if near * amp * Screen.strength < 0.01 then
+			return
+		end
+		shakeId += 1
+		local name = "VfxKit_Kick_" .. shakeId
+		local t0 = os.clock()
+		RunService:BindToRenderStep(name, Enum.RenderPriority.Camera.Value + 1, function()
+			local now = Workspace.CurrentCamera
+			local t = os.clock() - t0
+			if not now or t >= dur then
+				RunService:UnbindFromRenderStep(name)
+				return
+			end
+			local picture = math.floor(t * 24)
+			local a = amp * near * Screen.strength * 0.5 ^ (picture / 6) * (1 - t / dur)
+			now.CFrame = now.CFrame * CFrame.Angles(math.rad(if picture % 2 == 0 then a else -a), math.rad(math.noise(picture * 1.7, 3) * a * 0.3), 0)
+		end)
+		Runner.onCleanup(j, function()
+			RunService:UnbindFromRenderStep(name)
+		end)
+	end)
+end
+
 -- Colour pulse: brightness/contrast/tint for `dur`, easing back to normal.
 function Screen.pulse(job: Job, start: number, dur: number, tint: Color3, brightness: number, contrast: number, saturation: number?)
 	Runner.at(job, start, function(j: Job)

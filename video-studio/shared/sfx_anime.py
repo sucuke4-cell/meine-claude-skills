@@ -3,7 +3,7 @@
 
   sfx_anime.py list
   sfx_anime.py build <lib> <out> [name ...]     -> <out>/<name>_1.wav + .ogg, report.json (seconds, loudness, where the hit is)
-<lib> = folder with the recordings (sfx_kit.py ids -> sfx_designer.py fetch). Rules: skills/sfx-designer/references/anime-toene.md
+<lib> = folder with the recordings (sfx_kit.py ids -> sfx_designer.py missing lists what the user has to download). Rules: skills/sfx-designer/references/anime-toene.md
 Order of a hit: way in -> hole -> tick (2-5 ms, 3-9 kHz) -> body (loud for under .1 s) -> quiet tail in key. Two or three jobs, not five layers at once.
 """
 import sys, os, json, subprocess, numpy as np

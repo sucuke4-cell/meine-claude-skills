@@ -960,3 +960,7 @@
 
 ## 2026-12-23 vfx-meister Runde 9 (die anderen 6 Szenen)
 - planet_cut, gold_circle, sea_dragon, storm_sword, fire_sword, cloth_fire überarbeitet; neue Bilder in `cine_textures.py` (puff, tongue, paint), `K.bolt` kann `kink`. Offen: Gischt wirkt noch etwas wie Eis, Drachenkopf einfach, kein Roblox-Code, kein Ton. fog1 Schritt 4 wartet weiter auf das OK.
+
+## 2026-12-29 Explosionen (vfx-meister, sfx-designer)
+- Neu: `skills/vfx-meister/references/anime-explosionen.md`, `roblox/vfx-kit/src/VfxKit/Blast.luau` mit `BlastSmall`, `FireBlast`, `GiantBlast`, Bilder aus `tools/blast3d.py`, Töne `video-studio/shared/sfx_lib/blasts.py`. Film zeigt die sechs Schichten einzeln, dann drei Größen (liegt nicht im Repo).
+- Offen: Urteil des Nutzers; danach 8 Bilder und 6 Töne hochladen (Laptop, Ja nötig), Studio und Handy: laufen `body` und `heat` genau übereinander? Alte `explosion_big` und `explosion_far` klingen zu kurz und zu hell, erst nach dem OK umbauen.

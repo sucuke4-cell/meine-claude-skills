@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """sfx_designer: builds own sound effects out of many bent, stretched and layered recordings. Every layer is data, the result is measured.
-  sfx_designer.py fetch lib 0722 1482 ...        recordings from BigSoundBank (CC0) into lib/<id>.ogg
+  sfx_designer.py missing lib 0722 1482 ...      which BigSoundBank recordings (CC0) are not in lib/<id>.ogg yet, with links for the USER to download (the site asks programs and AI not to fetch its audio files: bigsoundbank.com/ai.txt)
   sfx_designer.py scan lib                        length, loudest moment, brightness of every source (pick with numbers)
   sfx_designer.py render recipe.json out/         -> out/master.wav, out/layers.json, out/sources.md and the checks (exit 1 when one fails)
   sfx_designer.py compare a.wav b.wav ...      which sounds of a set are too much alike
@@ -193,9 +193,9 @@ for i in range(0, len(A), K):
 '''
 def main():
     c, a = sys.argv[1], sys.argv[2:]
-    if c == 'fetch':
-        os.makedirs(a[0], exist_ok=True)
-        for i in a[1:]: subprocess.run(['curl', '-sf', '-m', '60', '-o', f'{a[0]}/{i}.ogg', f'https://bigsoundbank.com/UPLOAD/ogg/{i}.ogg'], check=True)
+    if c in ('missing', 'fetch'):                # never downloads: robots.txt since 2026-12-24 closes /UPLOAD/ to every program, one file at a time included
+        L = [i for i in a[1:] if not os.path.exists(f'{a[0]}/{i}.ogg')]; print(len(a) - 1 - len(L), 'there,', len(L), 'missing')
+        if L: print('The user downloads them: free account at https://bigsoundbank.com/account/ , heart on each page below, then "Download favorites" (one zip, OGG). Save each as <number>.ogg in', a[0]); [print(f'https://bigsoundbank.com/s{i}.html') for i in L]; sys.exit(1)
     elif c == 'scan':
         for p in sorted(glob.glob(f'{a[0]}/*.ogg')):
             x = load(p); e = rms(x); on = np.where(e > e.max() * .1)[0]; F = np.abs(np.fft.rfft(x[:R * 20].mean(1))) ** 2; f = np.fft.rfftfreq(min(len(x), R * 20), 1 / R); print(f'{os.path.basename(p)[:-4]}  {len(x) / R:5.1f} s  sounds {on[0] / R:.2f}-{on[-1] / R:.1f}  loudest {e.argmax() / R:.2f}  brightness {(F * f).sum() / F.sum():5.0f} Hz  jumpy {20 * np.log10(e.max() / (np.median(e) + 1e-6)):.0f} dB')

@@ -69,6 +69,15 @@ Textures.ids = {
 	flip_arcs_4x4 = "", -- nest of thin lightning, a new path in every picture
 	flip_stardust_4x4 = "", -- cloud with twinkling stars (loop)
 	flip_mist_4x4 = "", -- cold breath with ice needles
+	-- sixth set, simulated 2026-12-29 by tools/blast3d.py, NOT uploaded yet (4 x 4, coloured on purpose: leave the emitter white)
+	blast_body1 = "", -- fire that turns to soot, normal blending
+	blast_body2 = "",
+	blast_body3 = "",
+	blast_heat1 = "", -- only the glow of the same pictures, additive, exactly on top
+	blast_heat2 = "",
+	blast_heat3 = "",
+	blast_smoke1 = "", -- rolling smoke, pale: tint it (smoke, dust, sand, snow)
+	blast_smoke2 = "",
 }
 
 local warned: { [string]: boolean } = {}
