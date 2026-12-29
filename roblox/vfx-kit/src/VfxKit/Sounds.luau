@@ -14,6 +14,12 @@ Sounds.ids = {
 	blast_small = "", -- explosions, see Blast.luau. The files belong to video-studio/shared/sfx_lib/blasts.py, 0 s = the flash
 	blast_fire = "",
 	blast_giant = "",
+	cut_water = "", -- cuts and lightning, see Cuts.luau and Bolts.luau (files: video-studio/shared/sfx_lib/kinds.py)
+	cut_ink = "",
+	cut_prism = "",
+	bolt_sky = "",
+	bolt_arc = "",
+	bolt_black = "",
 }
 
 -- Play a sound `at` seconds into the job. It hangs on `holder`, so it ends with the effect. reach = heard up to so many studs (default 120).

@@ -1,4 +1,10 @@
-# AKTUELL (2026-12-29, Cloud-Sitzung): Explosionen im eigenen Stil
+# AKTUELL (2026-12-29, Cloud-Sitzung): jede Art von Effekt, drei Hiebe und drei Blitze
+- Neue Regel vom Nutzer: kein festes Vorbild, immer die Art, die am besten passt. Tabelle: `vfx-meister/references/lernbuch.md`, "Every kind of effect".
+- Gebaut: Wasser-, Tinten- und Kristall-Hieb (`Cuts.luau`), Himmels-Blitz, Ketten-Strom und schwarze Dornen (`Bolts.luau`), sechs eigene Töne (`sfx_lib/kinds.py`). Film und Bild sind im Chat.
+- **Wartet auf ihn:** sein Urteil. Danach, nur mit eigenem Ja und am Laptop: 17 Bilder und 6 Töne hochladen, Nummern in `Textures.luau` und `Sounds.luau` eintragen. In keinem Spiel.
+- Nicht geprüft: Studio, echtes Handy, Töne mit Ohren.
+
+# (2026-12-29, davor, Cloud-Sitzung): Explosionen im eigenen Stil
 - Drei Explosionen (klein, Haus, riesig). Der Nutzer fand Aufbau und Ton gut, aber zu realistisch für unsere Spiele. Jetzt neu im eigenen Stil: `roblox/vfx-kit/src/VfxKit/BlastOwn.luau`, Bilder `tools/nova_textures.py`, sechs Farben. Realistisch nur noch mit `look = "real"`. Regeln: `vfx-meister/references/anime-explosionen.md`.
 - Der Film ist im Chat. **Der Look ist abgenommen ("Ja", 29.12.2026).** Offen, nur mit eigenem Ja und am Laptop: 16 Bilder und 6 Töne hochladen, in Studio und auf dem Handy ansehen. Noch in keinem Spiel.
 - Die 177 Töne fand er gut ("alles passt").

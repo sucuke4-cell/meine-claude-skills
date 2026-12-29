@@ -17,6 +17,8 @@ local Char = require(script.Char)
 local Lightning = require(script.Lightning)
 local Breath = require(script.Breath)
 local Blast = require(script.Blast)
+local Cuts = require(script.Cuts)
+local Bolts = require(script.Bolts)
 local Anims = require(script.Anims)
 local Sounds = require(script.Sounds)
 local Swarm = require(script.Swarm)
@@ -31,6 +33,7 @@ export type Ctx = {
 	cf: CFrame?, -- where (defaults to the character's root)
 	character: Model?, -- who (auras, combat)
 	target: Vector3?, -- aim point (projectiles, specials)
+	points: { Vector3 }?, -- 2 to 4 places the current jumps to (BoltArc)
 	color: Color3?, -- main tint
 	accent: Color3?, -- second tint
 	scale: number?, -- size multiplier
@@ -56,6 +59,8 @@ local VfxKit = {
 	Lightning = Lightning,
 	Breath = Breath,
 	Blast = Blast,
+	Cuts = Cuts,
+	Bolts = Bolts,
 	Anims = Anims,
 	Sounds = Sounds,
 	Swarm = Swarm,

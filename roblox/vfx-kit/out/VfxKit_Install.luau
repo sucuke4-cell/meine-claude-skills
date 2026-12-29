@@ -32,6 +32,8 @@ local Char = require(script.Char)
 local Lightning = require(script.Lightning)
 local Breath = require(script.Breath)
 local Blast = require(script.Blast)
+local Cuts = require(script.Cuts)
+local Bolts = require(script.Bolts)
 local Anims = require(script.Anims)
 local Sounds = require(script.Sounds)
 local Swarm = require(script.Swarm)
@@ -46,6 +48,7 @@ export type Ctx = {
 	cf: CFrame?, -- where (defaults to the character's root)
 	character: Model?, -- who (auras, combat)
 	target: Vector3?, -- aim point (projectiles, specials)
+	points: { Vector3 }?, -- 2 to 4 places the current jumps to (BoltArc)
 	color: Color3?, -- main tint
 	accent: Color3?, -- second tint
 	scale: number?, -- size multiplier
@@ -71,6 +74,8 @@ local VfxKit = {
 	Lightning = Lightning,
 	Breath = Breath,
 	Blast = Blast,
+	Cuts = Cuts,
+	Bolts = Bolts,
 	Anims = Anims,
 	Sounds = Sounds,
 	Swarm = Swarm,
@@ -1001,6 +1006,232 @@ end
 
 return BlastOwn
 ]])
+put(kit, "Bolts", "ModuleScript", [[
+--!strict
+-- Bolts: lightning of different KINDS.
+--   sky  = drawn by hand: thick angular splinters with a deep warm rim, golden, one strike from above; four shapes, then it tears into pieces
+--   arc  = real current: thin crawling strands that jump from point to point, sag, spit sparks (ctx.points = 2 to 4 places)
+--   black = out of the floor: thorns of black lightning with a red rim, dark on light, reads in full daylight
+-- Never more than 3 bright jumps per second: shapes change, but the light does not go off and on.
+local Build = require(script.Parent.Build)
+local Motion = require(script.Parent.Motion)
+local Runner = require(script.Parent.Runner)
+local Quality = require(script.Parent.Quality)
+local Sounds = require(script.Parent.Sounds)
+local Lightning = require(script.Parent.Lightning)
+type Job = Runner.Job
+
+local rgb = Color3.fromRGB
+local ALONG = Enum.ParticleOrientation.VelocityParallel
+
+local Bolts = {}
+Bolts.LIFE = { sky = 2.4, arc = 2, black = 2.2 }
+Bolts.HIT = { sky = 0.42, arc = 0.1, black = 0.42 } -- seconds until it hurts
+
+function Bolts.build(job: Job, ctx: any, kind: string)
+	local k: number = ctx.scale or 1
+	local cf: CFrame = ctx.cf or CFrame.identity
+	local at = cf.Position
+	local phone = not Quality.allows(2)
+	local rng = Random.new(ctx.seed or 5)
+	local base = Build.part(job.model, CFrame.new(at + Vector3.new(0, 0.3 * k, 0)), Vector3.one * 0.4 * k, { Transparency = 1 })
+	local function shoot(e: ParticleEmitter, when: number, n: number)
+		Runner.at(job, when, function()
+			e:Emit(n)
+		end)
+	end
+	local function sparks(holder: Part, tint: Color3, hot: Color3, size: number, speed: number, spread: number): ParticleEmitter
+		return Build.emitter(holder, { Name = "Sparks", TextureName = "drop_long", Orientation = ALONG, Rotation = NumberRange.new(-90), Speed = NumberRange.new(speed * 0.35 * k, speed * k), SpreadAngle = Vector2.new(spread, spread), Drag = 1.6, Acceleration = Vector3.new(0, -62 * k, 0),
+			Lifetime = NumberRange.new(0.3, 0.75), Size = Build.ns({ 0, size * k, size * 0.5 * k }, { 1, 0 }), Color = Build.cs({ 0, hot }, { 0.5, tint }, { 1, tint }), LightEmission = 0.8, Brightness = 1.5, Transparency = Build.ns(0), ZOffset = 0.5 })
+	end
+
+	if kind == "sky" then
+		local gold, amber, ink, white = rgb(255, 206, 44), rgb(255, 146, 20), rgb(30, 16, 44), rgb(255, 252, 232)
+		local T = Bolts.HIT.sky
+		-- warning: a ring closes on the place, small sparks jump up
+		local ring = Build.glowCard(job.model, CFrame.new(at + Vector3.new(0, 0.1, 0)), "ring_line", gold, 0.1)
+		Motion.animate(job, 0, T, Motion.inCubic, function(x: number)
+			ring((13 - 9 * x) * k, if x >= 1 then 1 else 0.55 - 0.45 * x)
+		end)
+		shoot(sparks(base, amber, white, 0.22, 17, 26), 0.12, 6)
+		shoot(sparks(base, amber, white, 0.28, 24, 20), 0.28, 8)
+		-- the strike: a tall card that always faces the camera, foot on the place
+		local tall = 40 * k
+		local card = Build.part(job.model, CFrame.new(at + Vector3.new(0, tall / 2 - 0.4 * k, 0)), Vector3.one * 0.1, { Transparency = 1 })
+		local function bolt(name: string, when: number, life: number, tint: Color3, z: number, glow: number, bright: number)
+			shoot(Build.emitter(card, { Name = name, TextureName = name, Orientation = Enum.ParticleOrientation.FacingCameraWorldUp, Speed = NumberRange.new(0), Lifetime = NumberRange.new(life), Size = Build.ns(tall / 2), Color = Build.cs(tint), Transparency = Build.ns(0),
+				LightEmission = glow, Brightness = bright, ZOffset = z, FlipbookLayout = Enum.ParticleFlipbookLayout.Grid2x2, FlipbookMode = Enum.ParticleFlipbookMode.OneShot }), when, 1)
+		end
+		bolt("bolt_drawn_body_a", T, 0.32, gold, 1, 0, 1.25)
+		bolt("bolt_drawn_core_a", T, 0.32, white, 1.4, 0.6, 1.6)
+		bolt("bolt_drawn_body_b", T + 0.32, 0.4, amber, 1, 0, 1.15)
+		bolt("bolt_drawn_core_b", T + 0.32, 0.3, white, 1.4, 0.4, 1.3)
+		-- the place that is hit
+		local glow = Build.glowCard(job.model, CFrame.new(at + Vector3.new(0, 0.12, 0)), "ring_spikes", gold, 0.3)
+		local wave = Build.glowCard(job.model, CFrame.new(at + Vector3.new(0, 0.16, 0)), "ring_wave", amber, 0.2)
+		Motion.animate(job, T, 0.5, Motion.outCubic, function(x: number)
+			glow((5 + 13 * x) * k, if x >= 1 then 1 else x ^ 2)
+			wave((3 + 23 * x) * k, if x >= 1 then 1 else 0.1 + 0.9 * x ^ 1.6)
+		end)
+		local star = Build.emitter(base, { Name = "Star", TextureName = "star_uneven", Speed = NumberRange.new(0), Lifetime = NumberRange.new(0.3), Rotation = NumberRange.new(20), Size = Build.ns({ 0, 7.5 * k }, { 0.25, 6 * k }, { 1, 0.5 * k }), Color = Build.cs(white), Transparency = Build.ns(0), LightEmission = 0.5, Brightness = 1.4, ZOffset = 1.8 })
+		shoot(star, T, 1)
+		shoot(sparks(base, gold, white, 0.5, 58, 62), T, Quality.count(26, 10))
+		-- black cracks with a glowing heart that cools down
+		local burnt = Build.card(job.model, CFrame.new(at + Vector3.new(0, 0.05, 0)), Vector2.one * 13 * k, "crack_web", ink, 1)
+		local heat = Build.glowCard(job.model, CFrame.new(at + Vector3.new(0, 0.08, 0)), "crack_web", amber, 0.05)
+		Motion.animate(job, T, 0.12, Motion.outCubic, function(x: number)
+			Build.cardSet(burnt, Vector2.one * (5 + 8 * x) * k, nil, 0.05)
+		end)
+		Motion.animate(job, T, job.life - T - 0.35, Motion.linear, function(x: number)
+			heat(12.6 * k, if x >= 1 then 1 else 0.1 + 0.9 * x ^ 0.6)
+		end)
+		Motion.animate(job, job.life - 0.5, 0.45, Motion.linear, function(x: number)
+			Build.cardSet(burnt, nil, nil, 0.05 + 0.95 * x)
+		end)
+		-- stones break out of the floor, solid, low-poly
+		for i = 1, (if phone then 6 else 12) do
+			local a = i * 2.4 + rng:NextNumber(-0.3, 0.3)
+			local out = Vector3.new(math.cos(a), 0, math.sin(a))
+			local v = (out * rng:NextNumber(7, 18) + Vector3.yAxis * rng:NextNumber(16, 34)) * k
+			local g, s = 78 * k, rng:NextNumber(0.55, 1.7) * k
+			local from = at + out * rng:NextNumber(0.6, 1.8) * k + Vector3.new(0, s * 0.4, 0)
+			local land = 2 * v.Y / g
+			local stone: Color3 = rgb(84, 82, 104):Lerp(rgb(132, 126, 146), rng:NextNumber())
+			local rock = Build.part(job.model, CFrame.new(from), Vector3.new(s, s * 0.75, s * 0.85), { Shape = Enum.PartType.Wedge, Material = Enum.Material.SmoothPlastic, Color = stone, Transparency = 1 })
+			local axis = Vector3.new(rng:NextNumber(-1, 1), 0.2, rng:NextNumber(-1, 1)).Unit
+			local spin, full = rng:NextNumber(5, 13), job.life - T - 0.05
+			Motion.animate(job, T, full, Motion.linear, function(x: number)
+				local t = math.min(x * full, land)
+				rock.CFrame = CFrame.new(from + v * t - Vector3.new(0, 0.5 * g * t * t, 0)) * CFrame.fromAxisAngle(axis, spin * t)
+				rock.Transparency = if x >= 1 then 1 else math.clamp((x - 0.8) / 0.2, 0, 1)
+			end)
+		end
+		local light = Build.light(base, gold, 0, 34 * k)
+		Motion.animate(job, T, 0.9, Motion.linear, function(x: number)
+			light.Brightness = if x >= 1 then 0 else 4 * (1 - x) ^ 1.5
+		end)
+	elseif kind == "arc" then
+		local blue, violet, hot = rgb(70, 150, 255), rgb(150, 96, 255), rgb(232, 246, 255)
+		local points: { Vector3 } = ctx.points or { at + Vector3.new(0, 3, 0), at + cf.LookVector * 9 + Vector3.new(0, 4, 0) }
+		local spans = math.min(3, #points - 1)
+		local STOP = 1.45
+		for s = 1, spans do
+			local a, b = points[s], points[s + 1]
+			local start = 0.1 + 0.13 * (s - 1)
+			local len = (b - a).Magnitude
+			local strands = if phone then 2 else 4
+			for i = 1, strands do
+				local main = i == 1
+				local bolt = Lightning.new(job.model, (if phone then 9 elseif main then 16 else 12), if i % 2 == 1 then blue else violet, (if main then 0.5 else 0.2) * k, nil, hot, true)
+				local nextShape, sag = 0, rng:NextNumber(-0.16, 0.16)
+				-- every strand burns in its own spells: the main one nearly always, thin ones jump on and off
+				Runner.every(job, function(j: Job): boolean?
+					local t = j.t - start - (if main then 0 else 0.05 * i)
+					if t < 0 then
+						return false
+					end
+					if j.t > STOP + 0.06 * i then
+						Lightning.show(bolt, false)
+						return true
+					end
+					if j.t >= nextShape then
+						nextShape = j.t + rng:NextNumber(0.045, 0.12)
+						local on = main or rng:NextNumber() > 0.38
+						Lightning.show(bolt, on)
+						if on then
+							local reach = math.min(1, t / 0.07 + 0.35) -- the first picture has not arrived yet
+							local slip = if main then 0 else 0.7 * k
+							local p = a + Vector3.new(rng:NextNumber(-slip, slip), rng:NextNumber(-slip, slip), rng:NextNumber(-slip, slip))
+							local q = a:Lerp(b, reach) + Vector3.new(rng:NextNumber(-slip, slip), rng:NextNumber(-slip, slip), rng:NextNumber(-slip, slip))
+							Lightning.strike(bolt, p, q + Vector3.new(0, sag * len * 0.1, 0), (0.05 + 0.035 * i) * len, 0.018 * len, rng, at.Y + 0.1)
+						end
+					end
+					return false
+				end)
+			end
+		end
+		for s = 1, spans + 1 do
+			local holder = Build.part(job.model, CFrame.new(points[s]), Vector3.one * 0.5 * k, { Transparency = 1 })
+			local start = 0.1 + 0.13 * math.max(0, s - 1)
+			local halo = Build.emitter(holder, { Name = "Halo", TextureName = "disc_glow", Speed = NumberRange.new(0), Lifetime = NumberRange.new(0.14, 0.2), Rate = 16, Size = Build.ns({ 0, 0.5 * k }, { 0.4, 0.8 * k, 0.25 * k }, { 1, 0.3 * k }), Color = Build.cs(blue), Transparency = Build.ns({ 0, 0.45 }, { 0.6, 0.55 }, { 1, 1 }), LightEmission = 0.8, ZOffset = 0.8 })
+			-- small discharges that crawl over the thing that was hit
+			local crawl = Build.emitter(holder, { Name = "Crawl", TextureName = "flip_arcs_4x4", Speed = NumberRange.new(0.1), Lifetime = NumberRange.new(0.08, 0.16), Rate = if phone then 9 else 16, Rotation = NumberRange.new(0, 360), Size = Build.ns({ 0, 1.9 * k, 0.6 * k }, { 1, 1.9 * k, 0.6 * k }), Color = Build.cs({ 0, hot }, { 1, violet }), Transparency = Build.ns(0), LightEmission = 0.8, Brightness = 1.6, ZOffset = 1,
+				FlipbookLayout = Enum.ParticleFlipbookLayout.Grid4x4, FlipbookMode = Enum.ParticleFlipbookMode.Random, FlipbookFramerate = NumberRange.new(1), FlipbookStartRandom = true })
+			local spit = sparks(holder, blue, hot, 0.2, 26, 80)
+			Runner.at(job, start, function()
+				halo.Enabled, crawl.Enabled = true, true
+				spit:Emit(if phone then 6 else 14)
+			end)
+			shoot(spit, start + 0.4 + 0.11 * s, if phone then 3 else 7)
+			shoot(spit, start + 0.85 - 0.06 * s, if phone then 3 else 7)
+			Runner.at(job, STOP, function()
+				halo.Enabled, crawl.Enabled = false, false
+			end)
+			local light = Build.light(holder, blue, 0, 13 * k)
+			Motion.animate(job, start, STOP - start + 0.25, Motion.linear, function(x: number)
+				light.Brightness = if x >= 1 then 0 else math.min(1, x * 12) * (1.5 + 0.35 * math.sin(x * 47 + s)) * math.min(1, (1 - x) * 6)
+			end)
+		end
+	else
+		-- black: the floor glows and tears, then thorns of black lightning with a red rim shoot UP out of the cracks. Dark on light: reads in full daylight
+		local red, blood, black, pale = rgb(255, 34, 58), rgb(150, 8, 40), rgb(12, 6, 16), rgb(255, 214, 206)
+		local T = Bolts.HIT.black
+		local heat = Build.glowCard(job.model, CFrame.new(at + Vector3.new(0, 0.08, 0)), "crack_web", red, 0.05)
+		local burnt = Build.card(job.model, CFrame.new(at + Vector3.new(0, 0.05, 0)), Vector2.one * 9 * k, "crack_web", black, 1)
+		Motion.animate(job, 0.04, T, Motion.outCubic, function(x: number)
+			heat((3 + 15 * x) * k, 0.55 - 0.5 * x)
+			Build.cardSet(burnt, Vector2.one * (3 + 15.6 * x) * k, nil, 0.75 - 0.75 * x)
+		end)
+		Motion.animate(job, T + 0.3, 0.9, Motion.linear, function(x: number)
+			heat(18 * k, 0.05 + 0.95 * x)
+		end)
+		Motion.animate(job, job.life - 0.5, 0.45, Motion.linear, function(x: number)
+			Build.cardSet(burnt, nil, nil, x)
+		end)
+		-- crumbs lift off before the hit: something pushes from below
+		local area = Build.part(job.model, CFrame.new(at + Vector3.new(0, 0.3 * k, 0)), Vector3.new(11, 0.2, 11) * k, { Transparency = 1 })
+		shoot(Build.emitter(area, { Name = "Lift", TextureName = "pixel", Rotation = NumberRange.new(0, 90), RotSpeed = NumberRange.new(-200, 200), Speed = NumberRange.new(2 * k, 9 * k), Drag = 1, Lifetime = NumberRange.new(0.5, 1), Size = Build.ns({ 0, 0 }, { 0.2, 0.17 * k, 0.1 * k }, { 1, 0 }), Color = Build.cs(black), LightEmission = 0, Transparency = Build.ns(0) }), 0.1, Quality.count(16, 7))
+		-- the thorns: the drawn bolts turned upside down, thick foot in the floor, thin tip in the air
+		local spots = { { 0, 0, 25, 3 }, { 4.6, 1, 18, 15 }, { -4, 0.8, 16, -12 }, { 8.2, -1.6, 12, 30 }, { 2.2, 3, 8, -20 }, { -2.2, -3.4, 11, -28 } }
+		for i = 1, (if phone then 4 else 6) do
+			local s = spots[i]
+			local tall = s[3] * k
+			local when = T + 0.028 * (i - 1)
+			local foot = Build.part(job.model, CFrame.new(at + Vector3.new(s[1] * k, tall / 2 - 0.8 * k, s[2] * k)), Vector3.one * 0.1, { Transparency = 1 })
+			local function thorn(name: string, start: number, life: number, tint: Color3, z: number, bright: number)
+				shoot(Build.emitter(foot, { Name = name, TextureName = name, Orientation = Enum.ParticleOrientation.FacingCameraWorldUp, Rotation = NumberRange.new(180 + s[4]), Speed = NumberRange.new(0), Lifetime = NumberRange.new(life), Size = Build.ns({ 0, tall * 0.4 }, { 0.12, tall * 0.5 }, { 1, tall * 0.5 }), Color = Build.cs(tint), Transparency = Build.ns(0),
+					LightEmission = 0, Brightness = bright, ZOffset = z, FlipbookLayout = Enum.ParticleFlipbookLayout.Grid2x2, FlipbookMode = Enum.ParticleFlipbookMode.OneShot }), start, 1)
+			end
+			local hold = 0.3 + 0.02 * i
+			thorn("bolt_drawn_body_a", when, hold, red, 1, 1.3)
+			thorn("bolt_drawn_heart_a", when, hold, black, 1.4, 1)
+			thorn("bolt_drawn_body_b", when + hold, 0.34, blood, 1, 1.2)
+			thorn("bolt_drawn_heart_b", when + hold, 0.34, black, 1.4, 1)
+		end
+		-- the hit: black star, red heart, one ring, splinters
+		shoot(Build.emitter(base, { Name = "Star", TextureName = "star_uneven", Speed = NumberRange.new(0), Lifetime = NumberRange.new(0.22), Rotation = NumberRange.new(10), Size = Build.ns({ 0, 7 * k }, { 0.3, 5.6 * k }, { 1, 0.6 * k }), Color = Build.cs(black), Transparency = Build.ns(0), LightEmission = 0, ZOffset = 1.8 }), T, 1)
+		shoot(Build.emitter(base, { Name = "Heart", TextureName = "star_uneven", Speed = NumberRange.new(0), Lifetime = NumberRange.new(0.18), Rotation = NumberRange.new(28), Size = Build.ns({ 0, 4 * k }, { 1, 0.4 * k }), Color = Build.cs({ 0, pale }, { 1, red }), Transparency = Build.ns(0), LightEmission = 0.3, Brightness = 1.4, ZOffset = 2 }), T, 1)
+		local wave = Build.glowCard(job.model, CFrame.new(at + Vector3.new(0, 0.16, 0)), "ring_spikes", red, 0.2)
+		Motion.animate(job, T, 0.5, Motion.outCubic, function(x: number)
+			wave((5 + 22 * x) * k, if x >= 1 then 1 else 0.05 + 0.95 * x ^ 1.6)
+		end)
+		for i, tint in { black, red } do
+			shoot(Build.emitter(base, { Name = "Splinters", TextureName = "drop_long", Orientation = ALONG, Rotation = NumberRange.new(-90), EmissionDirection = Enum.NormalId.Top, Speed = NumberRange.new(18 * k, 62 * k), SpreadAngle = Vector2.new(70, 70), Drag = 3, Acceleration = Vector3.new(0, -30 * k, 0),
+				Lifetime = NumberRange.new(0.35, 0.85), Size = Build.ns({ 0, 0.55 * k, 0.25 * k }, { 1, 0 }), Color = Build.cs(tint), LightEmission = 0, Brightness = 1.3, Transparency = Build.ns(0), ZOffset = 1.5 }), T, Quality.count(if i == 1 then 18 else 10, 6))
+		end
+		-- ash rises for a while
+		shoot(Build.emitter(area, { Name = "Ash", TextureName = "pixel", Rotation = NumberRange.new(0, 90), RotSpeed = NumberRange.new(-120, 120), Speed = NumberRange.new(3 * k, 12 * k), Drag = 1.5, Lifetime = NumberRange.new(0.6, 1.3), Size = Build.ns({ 0, 0.16 * k, 0.08 * k }, { 1, 0 }), Color = Build.cs({ 0, red }, { 0.4, blood }, { 1, black }), LightEmission = 0, Brightness = 1.3, Transparency = Build.ns(0) }), T + 0.1, Quality.count(22, 9))
+		local light = Build.light(base, red, 0, 24 * k)
+		Motion.animate(job, 0.05, T + 0.9, Motion.linear, function(x: number)
+			local t = x * (T + 0.9)
+			light.Brightness = if x >= 1 then 0 elseif t < T then 0.8 * t / T else 2 * (1 - (t - T) / 0.9)
+		end)
+	end
+	Sounds.at(job, 0, "bolt_" .. kind, base, 1, 160 * k)
+end
+
+return Bolts
+]])
 put(kit, "Breath", "ModuleScript", [[
 --!strict
 -- Breath: a breath attack out of a mouth or a hand, in three materials that MOVE differently (our own, 2026-12-28).
@@ -1631,6 +1862,220 @@ function Char.hitStop(job: Job, start: number, character: Model?, dur: number)
 end
 
 return Char
+]])
+put(kit, "Cuts", "ModuleScript", [[
+--!strict
+-- Cuts: sword cuts of different KINDS, each with its own material and its own way to end. Not one look in three colours.
+--   water = a running wave: heavy body, foam crest, drops that fall, splash on the floor
+--   ink   = a brush stroke: the thin line of the blade first, then the stroke, dry bristles, blots. No glow at all, reads by day
+--   prism = solid crystals that grow out of the cut one after the other, stand, and break
+-- ctx.cf = feet of the attacker, LookVector = towards the target. The cut runs from behind the head, over the top, down to the floor in front.
+local Build = require(script.Parent.Build)
+local Motion = require(script.Parent.Motion)
+local Runner = require(script.Parent.Runner)
+local Quality = require(script.Parent.Quality)
+local Sounds = require(script.Parent.Sounds)
+local Textures = require(script.Parent.Textures)
+type Job = Runner.Job
+
+local rgb = Color3.fromRGB
+local GRID, ONCE = Enum.ParticleFlipbookLayout.Grid4x4, Enum.ParticleFlipbookMode.OneShot
+local ACROSS, ALONG = Enum.ParticleOrientation.VelocityPerpendicular, Enum.ParticleOrientation.VelocityParallel
+local FROM, TO = math.rad(126), math.rad(-78) -- angle of the blade: 90 = straight up, 0 = forward
+
+local Cuts = {}
+Cuts.LIFE = { water = 1.5, ink = 1.7, prism = 1.7 }
+
+function Cuts.build(job: Job, ctx: any, kind: string)
+	local k: number = ctx.scale or 1
+	local cf: CFrame = ctx.cf or CFrame.identity
+	local phone = not Quality.allows(2)
+	local rng = Random.new(ctx.seed or 5)
+	local fwd = Vector3.new(cf.LookVector.X, 0, cf.LookVector.Z).Unit
+	local side = fwd:Cross(Vector3.yAxis)
+	local mid = cf.Position + (fwd * 0.9 + Vector3.new(0, 3.1, 0)) * k
+	local end_ = cf.Position + (fwd * 3.6 + Vector3.new(0, 0.12, 0)) * k -- where the blade meets the floor
+
+	-- a holder whose top looks along the axis of the cut; lean tips the plane, so two layers never lie in one another
+	local function plane(lean: number, out: number): Part
+		local n = (side + Vector3.yAxis * lean).Unit
+		local x = n:Cross(fwd).Unit
+		return Build.part(job.model, CFrame.fromMatrix(mid + side * out * k, x, n), Vector3.one * 0.1, { Transparency = 1 })
+	end
+	local function sheet(holder: Part, name: string, size: number, life: number, tint: ColorSequence, more: { [string]: any }): ParticleEmitter
+		local e = Build.emitter(holder, { Name = name, TextureName = name, Orientation = ACROSS, Speed = NumberRange.new(0.02), Lifetime = NumberRange.new(life), Rotation = NumberRange.new(66), Size = Build.ns(size * k), Color = tint,
+			LightEmission = 0, Transparency = Build.ns(0), FlipbookLayout = GRID, FlipbookMode = ONCE })
+		for key, v in more do
+			(e :: any)[key] = v
+		end
+		return e
+	end
+	local function shoot(e: ParticleEmitter, at: number, n: number)
+		Runner.at(job, at, function()
+			e:Emit(n)
+		end)
+	end
+	local function arc(a: number, r: number): Vector3
+		return mid + (fwd * math.cos(a) + Vector3.yAxis * math.sin(a)) * r * k
+	end
+
+	if kind == "water" then
+		local deep, sea, light, foam = rgb(18, 74, 138), rgb(34, 150, 214), rgb(120, 222, 246), rgb(244, 253, 255)
+		-- three waves on top of each other: a dark one behind, the big one, a small bright one in front that runs a little later
+		shoot(sheet(plane(0.12, -0.7), "cut_water_body", 7.9, 0.86, Build.cs({ 0, deep }, { 1, deep }), {}), 0, 1)
+		local main = plane(0.05, 0)
+		shoot(sheet(main, "cut_water_body", 7.3, 0.82, Build.cs({ 0, light }, { 0.35, sea:Lerp(light, 0.5) }, { 1, sea }), { ZOffset = 1.2 }), 0, 1)
+		shoot(sheet(main, "cut_water_foam", 7.3, 0.82, Build.cs(foam), { ZOffset = 1.3, LightEmission = 0.25 }), 0, 1)
+		if not phone then
+			local front = plane(-0.14, 0.8)
+			shoot(sheet(front, "cut_water_body", 5.1, 0.74, Build.cs({ 0, rgb(176, 240, 252) }, { 1, rgb(110, 214, 244) }), { ZOffset = 1.5, Rotation = NumberRange.new(52) }), 0.05, 1)
+			shoot(sheet(front, "cut_water_foam", 5.1, 0.74, Build.cs(foam), { ZOffset = 1.6, Rotation = NumberRange.new(52), LightEmission = 0.25 }), 0.05, 1)
+		end
+		-- drops leave the crest in the direction of the blade
+		for i = 1, (if phone then 4 else 7) do
+			local x = i / (if phone then 4 else 7)
+			local a = FROM + (TO - FROM) * x
+			local along = fwd * math.sin(a) - Vector3.yAxis * math.cos(a)
+			local out = fwd * math.cos(a) + Vector3.yAxis * math.sin(a)
+			local p = arc(a, 5.4)
+			local holder = Build.part(job.model, CFrame.lookAt(p, p + along * 1.4 + out), Vector3.one * 0.6 * k, { Transparency = 1 })
+			shoot(Build.emitter(holder, { Name = "Drops", TextureName = "drop_long", EmissionDirection = Enum.NormalId.Front, Orientation = ALONG, Rotation = NumberRange.new(-90), Speed = NumberRange.new(9 * k, 24 * k), SpreadAngle = Vector2.new(26, 26), Acceleration = Vector3.new(0, -58 * k, 0), Drag = 0.6,
+				Lifetime = NumberRange.new(0.4, 0.8), Size = Build.ns({ 0, 0.6 * k, 0.2 * k }, { 0.7, 0.42 * k, 0.12 * k }, { 1, 0 }), Color = Build.cs({ 0, foam }, { 1, light }), LightEmission = 0.3, Transparency = Build.ns(0.05), ZOffset = 0.7 }), 0.02 + 0.17 * x ^ 1.5, 5)
+		end
+		-- the wave lands: crown, ring, wet spot
+		local low = Build.part(job.model, CFrame.new(end_), Vector3.new(2, 0.1, 2) * k, { Transparency = 1 })
+		shoot(Build.emitter(low, { Name = "Splash", TextureName = "drop_long", Orientation = ALONG, Rotation = NumberRange.new(-90), Speed = NumberRange.new(12 * k, 27 * k), SpreadAngle = Vector2.new(48, 48), Acceleration = Vector3.new(0, -70 * k, 0), Lifetime = NumberRange.new(0.35, 0.7),
+			Size = Build.ns({ 0, 0.75 * k, 0.25 * k }, { 1, 0.1 * k }), Color = Build.cs({ 0, foam }, { 1, light }), LightEmission = 0.3, Transparency = Build.ns(0.05), ZOffset = 0.4 }), 0.18, Quality.count(22, 9))
+		local ring = Build.glowCard(job.model, CFrame.new(end_), "ring_wave", light, 0.1)
+		local wind = Build.glowCard(job.model, CFrame.new(end_ + Vector3.new(0, 0.05, 0)) * CFrame.Angles(0, 1, 0), "ring_wind", foam, 0.12)
+		Motion.animate(job, 0.18, 0.6, Motion.outCubic, function(x: number)
+			ring((2 + 12 * x) * k, if x >= 1 then 1 else 0.1 + 0.9 * x ^ 2)
+			wind((1.5 + 8 * x) * k, if x >= 1 then 1 else 0.05 + 0.95 * x ^ 1.6)
+		end)
+	elseif kind == "ink" then
+		local ink, blood = rgb(18, 15, 22), rgb(224, 26, 44)
+		-- first only the line of the blade, two pictures later the stroke. Turned so far back that its torn end stops just above the floor: a stroke that runs into the floor is cut off in a straight line
+		local line = plane(0.03, 0.1)
+		shoot(sheet(line, "cut_ink_edge", 7.6, 0.95, Build.cs(blood), { Rotation = NumberRange.new(22), ZOffset = 1.4, LightEmission = 0.2 }), 0, 1)
+		shoot(sheet(plane(0.03, 0), "cut_ink_body", 7.6, 1.05, Build.cs(ink), { Rotation = NumberRange.new(22), ZOffset = 1.2 }), 0.04, 1)
+		if not phone then
+			shoot(sheet(plane(0.16, -0.9), "cut_ink_body", 6.3, 0.9, Build.cs(ink:Lerp(rgb(120, 116, 128), 0.45)), { Rotation = NumberRange.new(34) }), 0.08, 1) -- a paler, half dry stroke behind
+		end
+		-- thrown ink: long drops that go straight with the blade, then hang and fall
+		for i = 1, (if phone then 2 else 4) do
+			local a = TO + math.rad(18 + 22 * i)
+			local along = fwd * math.sin(a) - Vector3.yAxis * math.cos(a)
+			local p = arc(a, 5.2)
+			local holder = Build.part(job.model, CFrame.lookAt(p, p + along * 1.2 + fwd * 0.8), Vector3.one * 0.5 * k, { Transparency = 1 })
+			shoot(Build.emitter(holder, { Name = "Thrown", TextureName = "drop_long", EmissionDirection = Enum.NormalId.Front, Orientation = ALONG, Rotation = NumberRange.new(-90), Speed = NumberRange.new(10 * k, 34 * k), SpreadAngle = Vector2.new(16, 16), Drag = 3.4, Acceleration = Vector3.new(0, -26 * k, 0),
+				Lifetime = NumberRange.new(0.35, 0.8), Size = Build.ns({ 0, 0.6 * k, 0.3 * k }, { 0.5, 0.34 * k, 0.12 * k }, { 1, 0 }), Color = Build.cs(ink), LightEmission = 0, Transparency = Build.ns(0), ZOffset = 0.5 }), 0.16 - 0.025 * i, 5)
+		end
+		-- blots stay on the floor and dry
+		for i = 1, 3 do
+			local at = end_ + (fwd * ({ 0, 2.6, -1.6 })[i] + side * ({ 0, 1.3, 1.9 })[i] + Vector3.new(0, 0.02 * i, 0)) * k
+			local size = ({ 7.4, 2.8, 2 })[i] * k
+			local blot = Build.card(job.model, CFrame.new(at) * CFrame.Angles(0, rng:NextNumber(0, 6), 0), Vector2.one * size, "ink_splat", ink, 1)
+			Motion.animate(job, 0.07 + 0.05 * i, 0.1, Motion.outCubic, function(x: number)
+				Build.cardSet(blot, Vector2.one * size * (0.55 + 0.45 * x), nil, 0)
+			end)
+			Motion.animate(job, job.life - 0.6, 0.5, Motion.linear, function(x: number)
+				Build.cardSet(blot, nil, nil, x)
+			end)
+		end
+	else
+		local a0, a1, a2 = rgb(255, 236, 250), rgb(255, 104, 196), rgb(96, 84, 255)
+		local n = if phone then 9 else 15
+		-- the cut itself: a hair-thin line of light that is there at once
+		local points: { Attachment } = {}
+		local holder = Build.anchor(job.model, CFrame.identity)
+		local PTS = if phone then 14 else 24
+		for i = 0, PTS do
+			local p = Build.attachment(holder)
+			p.Position = arc(FROM + (TO - FROM) * i / PTS, 4.7)
+			points[i + 1] = p
+		end
+		for i = 1, PTS do
+			local w0 = 0.75 * math.max(0, math.sin(math.pi * (i - 1) / PTS)) ^ 0.7 * k
+			local w1 = 0.75 * math.max(0, math.sin(math.pi * i / PTS)) ^ 0.7 * k
+			for _, layer in { { tint = a1, w = 2.6, tex = "soft_band", z = 0.1 }, { tint = a0, w = 0.5, tex = "", z = 0.2 } } do
+				local b = Build.beam(holder, points[i], points[i + 1], { Color = Build.cs(layer.tint), Width0 = w0 * layer.w, Width1 = w1 * layer.w, Segments = 1, LightEmission = 1, Brightness = 1.6, ZOffset = layer.z, Enabled = false, Transparency = Build.ns(0) })
+				if layer.tex ~= "" then
+					b.Texture = Textures.get(layer.tex)
+				end
+				Runner.at(job, 0.075 * i / PTS, function()
+					b.Enabled = true
+				end)
+				Motion.animate(job, 0.1 + 0.08 * i / PTS, 0.26, Motion.linear, function(x: number)
+					b.Width0 = w0 * layer.w * (1 - x)
+					b.Width1 = w1 * layer.w * (1 - x)
+					b.Enabled = x < 1
+				end)
+			end
+		end
+		-- crystals: big in the middle of the cut, thin at both ends, leaning with the blade
+		local broke = 0.62
+		for i = 1, n do
+			local x = (i - 0.5) / n
+			local a = FROM + (TO - FROM) * x
+			local out = (fwd * math.cos(a) + Vector3.yAxis * math.sin(a))
+			local along = (fwd * math.sin(a) - Vector3.yAxis * math.cos(a))
+			local up = (out + along * 0.55 + side * rng:NextNumber(-0.42, 0.42)).Unit
+			local bell = math.sin(math.pi * math.min(1, x * 0.95 + 0.08)) ^ 0.8
+			local tall = (0.9 + 3.6 * bell) * rng:NextNumber(0.7, 1.15) * (if i % 2 == 0 then 0.62 else 1) * k
+			local thick = tall * rng:NextNumber(0.24, 0.34)
+			local tone = a1:Lerp(a2, math.clamp(x + rng:NextNumber(-0.2, 0.2), 0, 1))
+			local set = Build.spike(job.model, CFrame.fromMatrix(arc(a, 4.1), up:Cross(side).Unit, up), tone:Lerp(rgb(255, 250, 255), 0.92), tone:Lerp(rgb(96, 34, 176), 0.35))
+			local foot = if i % 2 == 1 and not phone then Build.spike(job.model, CFrame.fromMatrix(arc(a, 4.1), up:Cross(side).Unit, -up), tone:Lerp(a0, 0.7), tone:Lerp(rgb(96, 34, 176), 0.5)) else nil -- short point on the inner side: a crystal, not a cone with a flat end
+			local start = 0.03 + 0.17 * x
+			Motion.animate(job, start, 0.16, Motion.outBack, function(q: number)
+				set(thick * math.min(1, q * 1.2), tall * q, 0.06)
+				if foot then
+					foot(thick * math.min(1, q * 1.2), tall * 0.2 * q, 0.06)
+				end
+			end)
+			local gone = broke + 0.09 * x
+			Motion.animate(job, gone, 0.1, Motion.linear, function(q: number)
+				local fade = if q >= 1 then 1 else 0.06 + 0.8 * q
+				set(thick * (1 - 0.6 * q), tall * (1 - 0.25 * q), fade)
+				if foot then
+					foot(thick * (1 - 0.6 * q), tall * 0.2, fade)
+				end
+			end)
+			-- the pieces: solid splinters that spin, fall and lie for a moment
+			for _ = 1, (if phone or i % 2 == 0 then 1 else 2) do
+				local from = arc(a, 4.1) + up * tall * rng:NextNumber(0.3, 0.8)
+				local v = (out * rng:NextNumber(4, 13) + along * rng:NextNumber(2, 10) + side * rng:NextNumber(-7, 7)) * k
+				local g = 62 * k
+				local land = (v.Y + math.sqrt(v.Y * v.Y + 2 * g * math.max(0.02, from.Y - cf.Position.Y - 0.12 * k))) / g
+				local s = thick * rng:NextNumber(0.35, 0.7)
+				local pale: Color3 = tone:Lerp(a0, rng:NextNumber(0.2, 0.8))
+				local piece = Build.part(job.model, CFrame.new(from), Vector3.new(s * 0.5, s * 1.7, s * 0.7), { Shape = Enum.PartType.Wedge, Material = Enum.Material.SmoothPlastic, Color = pale, Transparency = 1 })
+				local axis = Vector3.new(rng:NextNumber(-1, 1), rng:NextNumber(-1, 1), rng:NextNumber(-1, 1) + 0.01).Unit
+				local spin = rng:NextNumber(6, 15)
+				local full = job.life - gone - 0.06
+				Motion.animate(job, gone, full, Motion.linear, function(q: number)
+					local t = math.min(q * full, land)
+					piece.CFrame = CFrame.new(from + v * t - Vector3.new(0, 0.5 * g * t * t, 0)) * CFrame.fromAxisAngle(axis, spin * t)
+					piece.Transparency = if q >= 1 then 1 else 0.05 + 0.95 * math.clamp((q - 0.75) / 0.25, 0, 1)
+				end)
+			end
+			if i % 3 == 2 then
+				local tip = Build.part(job.model, CFrame.new(arc(a, 4.1) + up * tall), Vector3.one * 0.1, { Transparency = 1 })
+				local glint = Build.emitter(tip, { Name = "Glint", TextureName = "glint_star4", Speed = NumberRange.new(0), Lifetime = NumberRange.new(0.24), LightEmission = 1, Brightness = 2, ZOffset = 1, Size = Build.ns({ 0, 0 }, { 0.35, 1.5 * k }, { 1, 0 }), Color = Build.cs(a0), Transparency = Build.ns(0) })
+				shoot(glint, start + 0.13, 1)
+				shoot(glint, gone, 1)
+			end
+		end
+		local light = Build.light(plane(0, 0), a1, 0, 18 * k)
+		Motion.animate(job, 0, job.life - 0.1, Motion.linear, function(x: number)
+			local t = x * (job.life - 0.1)
+			light.Brightness = if t < broke then 0.75 * math.min(1, t / 0.08) else 0.75 * math.max(0, 1 - (t - broke) / 0.6)
+		end)
+	end
+	Sounds.at(job, 0, "cut_" .. kind, plane(0, 0), 1, 110 * k)
+end
+
+return Cuts
 ]])
 put(kit, "Cutscene", "ModuleScript", [[
 --!strict
@@ -2706,6 +3151,12 @@ Sounds.ids = {
 	blast_small = "", -- explosions, see Blast.luau. The files belong to video-studio/shared/sfx_lib/blasts.py, 0 s = the flash
 	blast_fire = "",
 	blast_giant = "",
+	cut_water = "", -- cuts and lightning, see Cuts.luau and Bolts.luau (files: video-studio/shared/sfx_lib/kinds.py)
+	cut_ink = "",
+	cut_prism = "",
+	bolt_sky = "",
+	bolt_arc = "",
+	bolt_black = "",
 }
 
 -- Play a sound `at` seconds into the job. It hangs on `holder`, so it ends with the effect. reach = heard up to so many studs (default 120).
@@ -3166,6 +3617,24 @@ Textures.ids = {
 	ring_spikes = "", -- thin ring with light spikes
 	ring_wind = "", -- torn ring of wind
 	burst_shards = "", -- splinters flying out
+	-- eighth set, drawn 2026-12-29 by tools/cut_textures.py, NOT uploaded yet: cuts of different materials (Cuts.luau)
+	cut_water_body = "", -- running water, tones and flow lines
+	cut_water_foam = "", -- broken crest, bubbles, drops (same pictures)
+	cut_ink_body = "", -- dry brush stroke with bristles and splashes
+	cut_ink_edge = "", -- thin line of the blade (same pictures)
+	ink_splat = "", -- thrown blot for the floor
+	pixel = "", -- hard little square
+	ring_line = "", -- clean thin ring (aura_textures.py)
+	disc_glow = "", -- small disc with a halo
+	star_uneven = "", -- impact star with uneven spikes (combat_textures.py)
+	crack_web = "", -- net of cracks
+	bolt_drawn_body_a = "", -- drawn lightning, 2 x 2: four shapes with a deep warm rim (Bolts.luau)
+	bolt_drawn_core_a = "", -- white heart of the same shapes
+	bolt_drawn_body_b = "", -- the last shape tears into pieces
+	bolt_drawn_core_b = "",
+	bolt_drawn_heart_a = "", -- wide heart, for black lightning
+	bolt_drawn_heart_b = "",
+	drop_long = "", -- drop that flies
 }
 
 local warned: { [string]: boolean } = {}
@@ -3287,6 +3756,51 @@ return {
 	life = VfxKit.Blast.LIFE.small,
 	build = function(job: Job, ctx: Ctx)
 		VfxKit.Blast.build(job, ctx, "small")
+	end,
+}
+]])
+put(fx, "BoltArc", "ModuleScript", [[
+--!strict
+-- BoltArc: see VfxKit/Bolts.luau. ctx.points = 2 to 4 places the current jumps to, ctx.scale = size.
+local VfxKit = require(script.Parent.Parent.VfxKit)
+type Job = VfxKit.Job
+type Ctx = VfxKit.Ctx
+
+return {
+	kind = "burst",
+	life = VfxKit.Bolts.LIFE.arc,
+	build = function(job: Job, ctx: Ctx)
+		VfxKit.Bolts.build(job, ctx, "arc")
+	end,
+}
+]])
+put(fx, "BoltBlack", "ModuleScript", [[
+--!strict
+-- BoltBlack: see VfxKit/Bolts.luau. ctx.cf = middle, on the floor, ctx.scale = size.
+local VfxKit = require(script.Parent.Parent.VfxKit)
+type Job = VfxKit.Job
+type Ctx = VfxKit.Ctx
+
+return {
+	kind = "burst",
+	life = VfxKit.Bolts.LIFE.black,
+	build = function(job: Job, ctx: Ctx)
+		VfxKit.Bolts.build(job, ctx, "black")
+	end,
+}
+]])
+put(fx, "BoltSky", "ModuleScript", [[
+--!strict
+-- BoltSky: see VfxKit/Bolts.luau. ctx.cf = the place that is hit, ctx.scale = size.
+local VfxKit = require(script.Parent.Parent.VfxKit)
+type Job = VfxKit.Job
+type Ctx = VfxKit.Ctx
+
+return {
+	kind = "burst",
+	life = VfxKit.Bolts.LIFE.sky,
+	build = function(job: Job, ctx: Ctx)
+		VfxKit.Bolts.build(job, ctx, "sky")
 	end,
 }
 ]])
@@ -3569,6 +4083,51 @@ return {
 	kind = "aura",
 	fadeOut = 0.8,
 	build = build,
+}
+]])
+put(fx, "CutInk", "ModuleScript", [[
+--!strict
+-- CutInk: see VfxKit/Cuts.luau. ctx.cf = feet of the attacker, looking at the target, ctx.scale = size.
+local VfxKit = require(script.Parent.Parent.VfxKit)
+type Job = VfxKit.Job
+type Ctx = VfxKit.Ctx
+
+return {
+	kind = "burst",
+	life = VfxKit.Cuts.LIFE.ink,
+	build = function(job: Job, ctx: Ctx)
+		VfxKit.Cuts.build(job, ctx, "ink")
+	end,
+}
+]])
+put(fx, "CutPrism", "ModuleScript", [[
+--!strict
+-- CutPrism: see VfxKit/Cuts.luau. ctx.cf = feet of the attacker, looking at the target, ctx.scale = size.
+local VfxKit = require(script.Parent.Parent.VfxKit)
+type Job = VfxKit.Job
+type Ctx = VfxKit.Ctx
+
+return {
+	kind = "burst",
+	life = VfxKit.Cuts.LIFE.prism,
+	build = function(job: Job, ctx: Ctx)
+		VfxKit.Cuts.build(job, ctx, "prism")
+	end,
+}
+]])
+put(fx, "CutWater", "ModuleScript", [[
+--!strict
+-- CutWater: see VfxKit/Cuts.luau. ctx.cf = feet of the attacker, looking at the target, ctx.scale = size.
+local VfxKit = require(script.Parent.Parent.VfxKit)
+type Job = VfxKit.Job
+type Ctx = VfxKit.Ctx
+
+return {
+	kind = "burst",
+	life = VfxKit.Cuts.LIFE.water,
+	build = function(job: Job, ctx: Ctx)
+		VfxKit.Cuts.build(job, ctx, "water")
+	end,
 }
 ]])
 put(fx, "FireBlast", "ModuleScript", [[

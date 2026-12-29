@@ -42,6 +42,13 @@
        ]
       },
       {
+       "name": "Bolts",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/VfxKit/Bolts.luau"
+       ]
+      },
+      {
        "name": "Breath",
        "className": "ModuleScript",
        "filePaths": [
@@ -60,6 +67,13 @@
        "className": "ModuleScript",
        "filePaths": [
         "src/VfxKit/Char.luau"
+       ]
+      },
+      {
+       "name": "Cuts",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/VfxKit/Cuts.luau"
        ]
       },
       {
@@ -153,6 +167,27 @@
        ]
       },
       {
+       "name": "BoltArc",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/Effects/BoltArc.luau"
+       ]
+      },
+      {
+       "name": "BoltBlack",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/Effects/BoltBlack.luau"
+       ]
+      },
+      {
+       "name": "BoltSky",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/Effects/BoltSky.luau"
+       ]
+      },
+      {
        "name": "BrainrotAura",
        "className": "ModuleScript",
        "filePaths": [
@@ -164,6 +199,27 @@
        "className": "ModuleScript",
        "filePaths": [
         "src/Effects/CosmicAura.luau"
+       ]
+      },
+      {
+       "name": "CutInk",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/Effects/CutInk.luau"
+       ]
+      },
+      {
+       "name": "CutPrism",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/Effects/CutPrism.luau"
+       ]
+      },
+      {
+       "name": "CutWater",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/Effects/CutWater.luau"
        ]
       },
       {

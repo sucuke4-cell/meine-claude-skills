@@ -78,3 +78,19 @@
 - **2026-12-23, round 2 (own effects, 4 examples):** first try had square edges, fat lightning, white portal. Reason: only 13 pictures, strip pictures used as square particles, brightness 5-15 on big layers. Fixed: 11 own pictures drawn (swirls, torn rings, smoke, flame, bolt, web, rays, dust), blocks rewritten, big layers brightness 0.6-3, only tiny dots 9-30. Lesson: **pictures decide more than numbers**.
 - **2026-12-23, round 1 (9 files from the user):** read, played, rebuilt, every number checked. Rules in pro-effects.md. User: "ich habe vor es mehr und mehr zu verbessern bis du es richtig gut kannst".
 - **2026-12-28, VelocityParallel seen in Studio:** our preview laid the TOP of a picture along the flight, Roblox lays the LEFT side. Fixed: `Easel.dress` in the MoveKit (default Rotation -90), its film player, AuraKit, the bosses and gates of Rain Catcher. **Still to do:** the older VFX kit (`FrostSpecial`, `StormAura`, `SwordCombo`, `StarTideAura`) needs `Rotation = NumberRange.new(-90)` at every VelocityParallel streak. Lesson: test a direction with eight emitters in a ring, one screenshot tells it.
+
+## Every kind of effect (user, 2026-12-29)
+User: "Also als Vorbild kannst du jedes vfx effekt nehmen und dich nicht nur an den halten weil ich will im Endeffekt das du jede art von vfx kannst und du dich nicht immer an einer sache halten tust also benutze immer den vfx so das wir das beste daraus machen und du es immer verbessern kannst". Not a fixed model, always the kind that fits best, better every round. Film of the six examples sent, verdict still open.
+
+| Kind | What carries it | How it ends | Light | Example |
+|---|---|---|---|---|
+| painted water | three wave layers, foam apart from the body | thins out from the start of the swing, drops fall | none, reads by day | `CutWater` |
+| ink | one black stroke, thin red line first | dries into bristles, blots stay | none, best on a pale place | `CutInk` |
+| solid crystal | real parts growing along a line | stands, then breaks into wedges | small, only in the cut | `CutPrism` |
+| drawn bolt | three layers: body, core, heart; new picture every few frames | breaks into pointed splinters, cools from yellow to orange | strong, 1 hit | `BoltSky` |
+| current | thin arcs that jump between points, new shape all the time | tears off one link after the other | blue, flickers softly | `BoltArc` |
+| dark energy | black body, coloured rim, daylight | crumbles upwards | floor only | `BoltBlack` |
+| glowing shapes | dark twin, body, white core | tears open | strong | `BlastOwn` |
+Still to learn: smoke as a shape, wind, cloth and ribbon, sand, gravity (things bend), holy light without glare, digital (first try was weak and thrown out).
+
+Lessons: (1) A card that runs into the floor is cut off in a straight line; turn it so that its torn end stops just above. (2) Roblox draws every particle picture as a square: a slim drop needs a slim drawing inside a square picture. (3) A line made of beams needs a width per end, not per piece, otherwise it has steps. (4) Dark places need a dark effect to be brighter than we think; crystals on night sky were nearly invisible at first. (5) A black outline around a bolt looks like a comic; a deep warm rim does not.

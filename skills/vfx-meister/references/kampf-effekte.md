@@ -24,4 +24,4 @@ Goal: at most 80 pieces at once for a hit. `Quality` in the module takes away sp
 ## Check before sending
 Sheet original above, ours below, same moments · 24 pictures a second through `scripts/flash_check.py` (at most 3 flashes a second) · by day and by night · `tools/smoke/pack_smoke.py` · sound sheet `hear`. Not possible in the cloud: Studio, a real phone, ears.
 
-**Look (user, 2026-12-29):** effects for our games are drawn in our own style: clear glowing shapes, white core, one strong colour, dark twin behind, solid low-poly stone. Photo-like fire and smoke only in games that look realistic. Model: `BlastOwn.luau`.
+**Look (user, 2026-12-29):** effects for our games are drawn in our own hand. Photo-like fire and smoke only in games that look realistic. **No fixed model:** see "Every kind of effect" in `lernbuch.md`. `BlastOwn.luau` is one kind (glowing shapes), not the template for all.

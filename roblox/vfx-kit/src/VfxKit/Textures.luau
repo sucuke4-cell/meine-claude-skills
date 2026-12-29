@@ -95,6 +95,24 @@ Textures.ids = {
 	ring_spikes = "", -- thin ring with light spikes
 	ring_wind = "", -- torn ring of wind
 	burst_shards = "", -- splinters flying out
+	-- eighth set, drawn 2026-12-29 by tools/cut_textures.py, NOT uploaded yet: cuts of different materials (Cuts.luau)
+	cut_water_body = "", -- running water, tones and flow lines
+	cut_water_foam = "", -- broken crest, bubbles, drops (same pictures)
+	cut_ink_body = "", -- dry brush stroke with bristles and splashes
+	cut_ink_edge = "", -- thin line of the blade (same pictures)
+	ink_splat = "", -- thrown blot for the floor
+	pixel = "", -- hard little square
+	ring_line = "", -- clean thin ring (aura_textures.py)
+	disc_glow = "", -- small disc with a halo
+	star_uneven = "", -- impact star with uneven spikes (combat_textures.py)
+	crack_web = "", -- net of cracks
+	bolt_drawn_body_a = "", -- drawn lightning, 2 x 2: four shapes with a deep warm rim (Bolts.luau)
+	bolt_drawn_core_a = "", -- white heart of the same shapes
+	bolt_drawn_body_b = "", -- the last shape tears into pieces
+	bolt_drawn_core_b = "",
+	bolt_drawn_heart_a = "", -- wide heart, for black lightning
+	bolt_drawn_heart_b = "",
+	drop_long = "", -- drop that flies
 }
 
 local warned: { [string]: boolean } = {}

@@ -71,6 +71,7 @@ python3 sfx_library.py list magic && python3 sfx_library.py build lib out       
 python3 sfx_library.py build lib out slash_light heal weapons                               # names or groups
 python3 sfx_library.py luau out SoundKit.luau                                               # Roblox module
 ```
+- Group `kinds` (2026-12-29, 6 sounds x 2): cuts of water, ink, crystal and lightning from the sky, as current, from the ground. Each is built from its own material, not one whoosh in six colours. User has not judged them yet.
 - Recipes: `sfx_lib/<group>.py`, parts: `sfx_lib/base.py` (`mat` = old text recipe from `sfx_kit/*.txt` as material, `bed` = the same for loops, `nb` moving noise, `air`, `blast`, `steel`, `chime`, `debris`, `growl`, `fire` ..), engine and synthesizer: `sfx_anime.py`, `sfx_synth.py`. New sound = one `@S(name, seconds, level, second of the hit, clip, takes)` function.
 - Levels from loud to soft: final, heavy, normal, light, quiet, ui, soft, bed. The build complains about: wrong loudness, peak, mono loss, audible seam, late start, weak hit, cut end, dull, lost on a phone speaker.
 - In the game: `SoundKit.play("slash_light", part)`; takes come from a shuffled bag, a wind-up is started earlier or skipped (`fromHit`). Which sound belongs to which fight effect: `roblox/vfx-kit/tools/combat_sounds.py`.

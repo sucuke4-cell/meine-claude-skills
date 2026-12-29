@@ -15,6 +15,9 @@ server-validated replication.
 | `src/VfxKit/Blast.luau` | explosions in three sizes (`BlastSmall`, `FireBlast`, `GiantBlast`): flash, simulated fire with its own soot, following bursts, smoke, stones, pressure. `ctx.layers = 1..6` shows only the first layers. Sound ids and pictures not uploaded yet |
 | `src/VfxKit/BlastOwn.luau` | the same three explosions in our own glowing style. **Default.** `ctx.element` = fire, water, storm, void, ice, nature; `ctx.look = "real"` gives the photo-like version of `Blast.luau` instead |
 | `tools/blast3d.py` | fire simulation that makes the twin sheets `blast_body*` and `blast_heat*` and the smoke sheets |
+| `src/VfxKit/Cuts.luau` | three sword cuts of different kinds: `CutWater`, `CutInk`, `CutPrism`. `ctx.cf` = feet of the attacker, looking at the target |
+| `src/VfxKit/Bolts.luau` | three kinds of lightning: `BoltSky`, `BoltArc` (`ctx.points` = 2 to 4 places it jumps to), `BoltBlack` |
+| `tools/cut_textures.py` | draws the pictures for both; preview places: `tools/preview/directors/kinds.js`. Not uploaded yet, not seen in Studio |
 | `tools/nova_textures.py` | redraws the simulated sheets in clear tones (`nova_ink*`, `nova_body*`, `nova_core*`, `nova_cloud*`), white and grey, colour comes from the code |
 | `src/VfxKit/Quality.luau` | 0..3 level, `count()`, `allows()` |
 | `src/VfxKit/Textures.luau` | texture ids (paste after upload; "" = placeholder) |
