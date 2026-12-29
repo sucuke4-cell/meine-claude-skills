@@ -64,3 +64,11 @@ Facts retold, no code copied. **We have not measured any of this ourselves.** "A
 
 ## Do not copy
 Black/white/red full-screen flips every 1/24 s: dangerous for people with epilepsy (the common web rule is at most 3 flashes per second, saturated red is worst). At most one soft flash per hit, and an off switch.
+
+**Calm version that keeps the look (measured 2026-12-29 on two big finished effects):**
+- Count first: `scripts/flash_check.py film.mp4` (own, after WCAG 2.2: more than 3 flashes a second over a quarter of a 10 degree field = FAIL). Film at **60 pictures a second**, 24 hides fast flicker. It is an own reading of the rule, not a certified test.
+- Do not freeze a dark two-tone picture instead of the flips: grey, flat, and still a flash. **One drawing per hit in the effect's own colour (opacity .4 to .55) lights up, grows by 40 % and burns out in six steps over the real picture.**
+- Camera roll and zoom that jump with the impact frames must go together with them. Keep only the punch outwards after the hit.
+- Night falls over 0.2 s, never within one picture.
+- Still too much? Switch off layer after layer over the bad half second and measure. In our case ONE floor spiral that jumped to full size in 0.4 s made a quarter of the flicker: opacity x .35 on that layer, nothing else touched.
+- **Lighter for phones:** halve the number of sparks, never drop a whole spark layer (the black hole lost its stars). Drop only layers that change no spot of a small picture visibly. That saves particles, hardly any overdraw: 13 -> 12 times painted over, that weight sits in the big planes and nebula walls.
