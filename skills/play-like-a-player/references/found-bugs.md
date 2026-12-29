@@ -13,6 +13,7 @@ One row per bug: what the player saw, how it was found, the cause, the repair, h
 | I was hit and there was no way out | every hit written down with its reason | area larger than the way a player can walk in the time | longer sign, smaller area or a safe ring | time of the sign against the time of the way, for every attack |
 | I dodged and was still hit | hits with "seen", "where", "walking" | the server sees the player about 0.3 s late | server looks at the place he had, windows 0.35 s | add the delay to every window |
 | I wait and watch | share of time without danger and chance | long walks of the boss, scenes that cannot be skipped | shorter ways, skip after the first time | measure waiting |
+| A new reward never comes | whole fights counted: how often is the bar full? 0 times in the short ones | only the rule was tested, not how often it happens in one fight | ordinary hits count a little too: 1 to 2 times in every fight | after every new reward: count it in whole fights of every boss |
 
 ## Camera and picture
 | Seen | Found by | Cause | Repair | Avoid |
@@ -30,6 +31,8 @@ One row per bug: what the player saw, how it was found, the cause, the repair, h
 | Black boss before a black sky | grey picture | light only from above | rim light, outline, light behind him | look at a grey picture |
 | He is only a white spot | film in full size | ten hits a second, each one flashes | hits gathered, brightness capped | test with the fastest weapon |
 | His outline flickers | film frame by frame | switched on and off by a limit | switch on and off with a gap between the limits | two limits instead of one |
+| After my death the camera stands far away, for good | die in every place where the game holds the camera, then ask: whose figure does it look at? | the camera was held by a scene (Scriptable) when the new figure came; Roblox then keeps the old figure as CameraSubject | on CharacterAdded: CameraSubject = the new Humanoid | rule for the random player: the camera looks at my own living figure |
+| A gate post fills the picture when I zoom out | film with the camera at 40 studs | the list of things that turn to glass had a size limit | limit raised, the bigger the thing the clearer | test the nearest and the farthest zoom |
 
 ## Display
 | Seen | Found by | Cause | Repair | Avoid |
@@ -39,6 +42,8 @@ One row per bug: what the player saw, how it was found, the cause, the repair, h
 | Damage numbers peek out behind the name of the attack | film in full size | both wanted the same place in the middle | the numbers ask the display for room and go beside it | list all things that may appear in the middle and let them all appear at once |
 | The hint names something I do not see anywhere | reading every text as a stranger | a name from the code | words for what is on the screen | every word in a hint must be visible |
 | A window or the fight buttons stay open | leave in the middle, lose, die | closing was only written for winning | one place that closes all, asks "am I still in the fight?" every frame | test every way out |
+| The big word is gone, the small line under it still stands there | picture one second later | two texts with their own times | same time for both | things that belong together share one number |
+| The game does not look like the picture that was approved | picture and film side by side | colours and places written from memory | numbers taken from the picture | lay the approved picture beside the first film |
 
 ## Code
 | Seen | Found by | Cause | Repair | Avoid |
@@ -63,3 +68,7 @@ One row per bug: what the player saw, how it was found, the cause, the repair, h
 | He stands at the feet, camera looks broken | distance to the boss | aim was the middle of the arena, not the boss | aim is the drawn chest | keep the distance people keep |
 | He falls out of the world beside an arena | the random player, one seed of three | my own test jump put him 40 studs outward, behind the invisible wall | walked and jumped from the entrance in seven directions: a player always stays inside, so only the test jump was changed | a find of the random player is repeated by real walking before the game is changed |
 | He uses the best equipment and is too fast | speed against a normal player | test account owns everything | wears what a player has there | list: what does a player own at this point |
+| Blocking never counts | attempts against catches: 9 to 0 | he let go when the sign vanished, the hit came a second later | holds until 1.3 s after the sign | count attempts and successes, zero is a warning |
+| A real bug stayed hidden for weeks | reading the list of differences that are "normal" | "camera subject" stood on the ignore list, because it changes after every death | taken off the list, a rule asks for the right value instead | never ignore a line, ask what it must be |
+| The camera freezes after every tool call | log with times: my code ends with Custom, 0.04 s later it is Scriptable | the Studio tool keeps the camera at the start of a call and puts it back at the end | long checks run inside the game (task.spawn), waiting is done on the server | before calling it a bug: does it also happen when no tool is running? |
+| Tests of other things turn red after one number was changed | which test, at which second? | simulated time shifted and a random event fell into another test | number back; the test should set its own weather | tests set everything they depend on |

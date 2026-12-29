@@ -73,7 +73,7 @@ Play as five people: the careful one, the one who only attacks, the one who pres
 ## 5. Four tests that find what nobody plans
 The first three are in `scripts/`, own code, for a running play session in Studio. Delete the test modules before saving the place.
 
-1. **Nothing left over** (`nothing_left.luau`): picture of the state before, picture after, list of differences: camera, view angle, speed, light, open windows, running sounds, effects, see-through parts, attributes, number of pieces. Run it after **win, lose, die, walk away, leave in the middle of a scene, start twice**. The only good answer is "nothing left over".
+1. **Nothing left over** (`nothing_left.luau`): picture of the state before, picture after, list of differences: camera, view angle, speed, light, open windows, running sounds, effects, see-through parts, attributes, number of pieces. Run it after **win, lose, die, die in the middle of a scene, walk away, leave in the middle of a scene, start twice**. Never put a line on an ignore list: write down which value it must have (a camera that stayed with the dead figure hid there for weeks). The only good answer is "nothing left over".
 2. **The random player** (`random_player.luau`): does anything in any order and checks rules after every action (money is a real number, camera back to normal outside, a scene ends, nobody is stuck). The same seed makes the same choices, so a break can be played again. At least three seeds, two minutes each, then one long run.
 3. **Junk messages** (`RandomPlayer.junk()`): send every remote nothing, NaN, endless, negative, huge text, tables, wrong objects. Good: no error in the server console, money unchanged. `typeof` says "number" for NaN, so check `x == x` too.
 
