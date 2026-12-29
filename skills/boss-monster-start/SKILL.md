@@ -76,12 +76,12 @@ Why (read on 2026-12-27, [Roblox IP guidelines](https://create.roblox.com/docs/p
 - Every part and every effect layer goes under the magnifier before sending.
 
 ## 7a. Play it like a player (user rule, 2026-12-29)
-Model, movement, look and code can all be fine and the fight still feels bad. So every boss is played **from the gate to the win card** with the water, umbrella and hearts a real player has at that point, filmed, and measured. Nobody has to ask for it, and it comes before "finished". The same goes for mini-games, shops and every other system: use it whole, not only its parts.
+Model, movement, look and code can all be fine and the fight still feels bad. So every boss is played **from the gate to the win card** with the water, umbrella and hearts a real player has at that point, filmed, and measured. Nobody has to ask for it, and it comes before "finished". The same goes for mini-games, shops and every other system: use it whole, not only its parts. **The full way (order of work, all bugs we really had, three ready test scripts, phone rules) is in `play-like-a-player`; read it together with this table.**
 
 | Question | Measure | Bad when |
 |---|---|---|
 | Can I act? | share of the fight with an empty tank or a button that does nothing | over 20 % |
-| Is every button needed? | uses of block, dodge, power in one normal fight | one of them is 0 |
+| Is every button needed? | uses of block, dodge, jump in one normal fight | one of them is 0 |
 | Do I see all he can do? | attacks seen in one fight against all he has; same order twice? | under 70 %, or a fixed order |
 | Can I read the picture? | his brightness against the background; his chest hidden by my own figure, names or bars | dark on dark, hidden over 10 % |
 | Can I read the numbers? | bar steady, own hearts where I look, hits with a clear answer (number, sound, flash) | bar flickers, hearts far away |

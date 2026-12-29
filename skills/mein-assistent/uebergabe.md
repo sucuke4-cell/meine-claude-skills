@@ -1,4 +1,10 @@
-# AKTUELL (2026-12-29, Cloud-Sitzung): Auras, Kampf-Effekte und Töne sind jetzt unsere eigenen
+# AKTUELL (2026-12-29, Laptop-Sitzung): Rain Catcher Version 140, neuer Kampf-Look drin, Stern-Kräfte raus
+- Gespeichert, nicht veröffentlicht. Alle Skripte in Studio gleich wie im Vault. Notiz: Vault `Rain Catcher/45 Kampf-Film und Verbesserungen.md`.
+- Neuer Skill `play-like-a-player`: vor jedem "fertig" benutzen. Neue echte Fehler dort in `references/found-bugs.md` eintragen.
+- **Wartet auf ihn:** Ja zur Idee "Den Boss nass machen" (Ersatz für die Kräfte, Bild `idee_soaked.jpg`). Noch nichts davon gebaut.
+- Nicht geprüft: echtes Handy, echter Controller, zwei Spieler, "Reduce motion" im Spiel.
+
+# (2026-12-29, Cloud-Sitzung): Auras, Kampf-Effekte und Töne sind jetzt unsere eigenen
 - **Auras:** 106 Teile neu und nah am Original, eigene Bilder, PC- und Handy-Fassung. Es fehlen noch: eigener Drache mit Blitz-Atem, drei Szenen-Teile ohne Teilchen. Privat: Vault `Assets/VFX Vorlagen/Auren/`.
 - **Kampf:** 96 Effekte und 19 Angriffe, eigene Bilder, höchstens etwa 80 Teilchen, jeder mit Ton. Regeln: `vfx-meister/references/kampf-effekte.md`. Fertiges Modul privat: Vault `Assets/VFX Vorlagen/Kampf/`.
 - **Töne:** 170 eigene Spiel-Töne (378 Dateien) aus freien CC0-Aufnahmen: `sfx-designer`, Abschnitt "Own library". Die fremden Ton-Pakete waren nur die Liste der Aufgaben. Die Ton-Dateien selbst liegen NICHT im Repo (Zip ging in den Chat, `sfx_kit.py build` baut sie neu).

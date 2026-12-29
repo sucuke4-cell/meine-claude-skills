@@ -1,0 +1,65 @@
+# Bugs we really had
+
+One row per bug: what the player saw, how it was found, the cause, the repair, how to avoid it. Newest lessons are added at the end of their block. Numbers are from our own fights.
+
+## The fight itself
+| Seen | Found by | Cause | Repair | Avoid |
+|---|---|---|---|---|
+| I press shoot and nothing comes | share of the fight with an empty tank: 27 to 49 % | refill planned for short fights | refill faster, dodging gives water: 4 to 16 % | measure "can I act" for every fight |
+| The umbrella block is never needed | uses of each button in one fight: 0 | the only blockable attack came at place 5, the fight was over before | special attack among the first three | table skills against attacks |
+| After two fights I know him by heart | list of attacks, twice the same | fixed order | shuffled bag, never the same twice in a row | compare the order of two fights |
+| He dies before he gets angry | the rage scene never appeared in the film | health and damage changed at different times | health checked against real damage, both halves have a length | test: both halves are seen |
+| One boss falls in 24 s, the others need 60 | all fights side by side in one list | his toughness was never adjusted to the new water | toughness 1.7 to 2.5: 39 s with the strongest umbrella | always look at the whole family, not at one |
+| I was hit and there was no way out | every hit written down with its reason | area larger than the way a player can walk in the time | longer sign, smaller area or a safe ring | time of the sign against the time of the way, for every attack |
+| I dodged and was still hit | hits with "seen", "where", "walking" | the server sees the player about 0.3 s late | server looks at the place he had, windows 0.35 s | add the delay to every window |
+| I wait and watch | share of time without danger and chance | long walks of the boss, scenes that cannot be skipped | shorter ways, skip after the first time | measure waiting |
+
+## Camera and picture
+| Seen | Found by | Cause | Repair | Avoid |
+|---|---|---|---|---|
+| Suddenly I am inside the boss, a coat or a pillar | camera distance per frame, share of hidden frames | Roblox moves the camera near when something is between | own fight camera: farther, higher, body turns to glass | count the frames, do not trust the eye |
+| The picture trembles | two camera scripts in the list of frame steps | both write the camera, one after the other | one owner, the other one asks `active()` | list all frame steps and who writes what |
+| On the phone the boss is out of the picture (58 %) | same fight without a tester who turns the camera | both thumbs are busy | the picture follows softly, a finger wins: 0 % | the tester does nothing a player cannot do |
+| The picture snaps when I walk out of a fight | largest turn in one frame: 17 degrees | the offset was taken away by a share per frame | at most 126 degrees a second, never by share alone | measure the way back too, not only the way in |
+| After losing, the camera looks into a house | angle between camera and figure, frame by frame | my camera put its last picture back over the new one | `reset()` whenever somebody is put somewhere else | every jump of the player starts the camera anew |
+| The camera nods when I jump | reading: "is he under me?" was asked against my own height | jump = he seems to have dived | compare with the floor | never measure against something that moves |
+| The picture jumps when I look down | reading: "first person" was guessed from the flat distance | steep view looks like first person | real distance | ask for the thing itself, not for a sign of it |
+| Roof and two lamps hang in the air | film in full size | the post turned to glass, its lamps did not | parts with the same name close together fade together | things of several pieces fade as one |
+| A coloured blot lies over half of the sky | film in full size, while looking for something else | a lantern right at the camera was glass, but a glowing one still shows at 14 % | the nearer to the camera, the clearer (98 %) | test see-through with the brightest thing, right before the lens |
+| My own umbrella hides the boss | share "hidden by my figure" | effect drawn at full strength right before the camera | softer near the camera | measure what covers him, own things too |
+| Black boss before a black sky | grey picture | light only from above | rim light, outline, light behind him | look at a grey picture |
+| He is only a white spot | film in full size | ten hits a second, each one flashes | hits gathered, brightness capped | test with the fastest weapon |
+| His outline flickers | film frame by frame | switched on and off by a limit | switch on and off with a gap between the limits | two limits instead of one |
+
+## Display
+| Seen | Found by | Cause | Repair | Avoid |
+|---|---|---|---|---|
+| I cannot find my hearts | asking: where do I look in this second? | they sat in the bar of the boss | below, beside the water | own things near the own figure |
+| Health numbers cannot be read | film on the phone view | a badge (DOWNPOUR) lay on top, the bar flashed at every hit | badge below, steady bar | every state of a window at the same time: all badges on |
+| Damage numbers peek out behind the name of the attack | film in full size | both wanted the same place in the middle | the numbers ask the display for room and go beside it | list all things that may appear in the middle and let them all appear at once |
+| The hint names something I do not see anywhere | reading every text as a stranger | a name from the code | words for what is on the screen | every word in a hint must be visible |
+| A window or the fight buttons stay open | leave in the middle, lose, die | closing was only written for winning | one place that closes all, asks "am I still in the fight?" every frame | test every way out |
+
+## Code
+| Seen | Found by | Cause | Repair | Avoid |
+|---|---|---|---|---|
+| I walk slowly for ever | speed after the fight | umbrella and boots both write the speed | one script owns the speed, others set a wish | one owner per thing |
+| The water flies past the wolf | film with the new model | his marker for "aim here" stayed at the old place, the new model has another one | aim uses the drawn chest | new model: compare drawn place and aim place as numbers |
+| On the phone the water picks another target than the one in the middle | reading the order of one frame | the aim was asked before my camera made the picture | first picture, then aim | what the player sees decides |
+| A giant damage number although nobody hit | reading: what else changes his health? | a friend left, health is fitted to the number of players | when the maximum changes, count anew | every value has more than one reason to change |
+| A window stays open although I am in another world | the random player | "too far away" was only asked while the boss still waited, and one jump skipped the zone | too far = always close | test with jumps (travel, death), not only with walking |
+| A short stutter every two seconds in one fight | reading: loop in a loop over 177 pieces | everything compared with everything | groups by name, only when pieces changed | count: pieces times pieces |
+| The boss becomes solid in front of me | reading: who else writes this number? | his blinking eyes set it back | write it every frame while needed | one owner, or write it every frame |
+| Another move broke after a power was removed | the move test | it read a value of the power | own value | search all readers first |
+| A test was red for days and nobody knew | running all tests, not only the new one | only the neighbouring test was run | base list of known notes, everything else is an error | all tests after every change |
+| A test fails sometimes | the same test three times | it waited a fixed time | wait for the event with a limit | never a plain wait in a test |
+| Studio has other code than the files | size and hash of every script compared | pasted by hand | one transfer, then compare all | compare before saving |
+| The test account had other money | the number before and after | play was stopped before the account was put back | put back first, look at the number, then stop | fixed order, every time |
+
+## Test player
+| Seen | Found by | Cause | Repair | Avoid |
+|---|---|---|---|---|
+| He runs to and fro through the boss | drawn way in the film | only the end of the way was judged | the whole way counts | judge ways, not points |
+| He stands at the feet, camera looks broken | distance to the boss | aim was the middle of the arena, not the boss | aim is the drawn chest | keep the distance people keep |
+| He falls out of the world beside an arena | the random player, one seed of three | my own test jump put him 40 studs outward, behind the invisible wall | walked and jumped from the entrance in seven directions: a player always stays inside, so only the test jump was changed | a find of the random player is repeated by real walking before the game is changed |
+| He uses the best equipment and is too fast | speed against a normal player | test account owns everything | wears what a player has there | list: what does a player own at this point |
