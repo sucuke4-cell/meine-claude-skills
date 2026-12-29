@@ -14,6 +14,9 @@ One row per bug: what the player saw, how it was found, the cause, the repair, h
 | I dodged and was still hit | hits with "seen", "where", "walking" | the server sees the player about 0.3 s late | server looks at the place he had, windows 0.35 s | add the delay to every window |
 | I wait and watch | share of time without danger and chance | long walks of the boss, scenes that cannot be skipped | shorter ways, skip after the first time | measure waiting |
 | A new reward never comes | whole fights counted: how often is the bar full? 0 times in the short ones | only the rule was tested, not how often it happens in one fight | ordinary hits count a little too: 1 to 2 times in every fight | after every new reward: count it in whole fights of every boss |
+| On the harder levels his arms come after his blow | time of the drawn blow against the time of the real one, per level: 1.16 s apart | the recorded movement ran at the pace of level one | movement runs at the pace of the level | check every level, not only the first |
+| One attack pays five times | list of all rewards with times | paid per catch, a long rain is caught again and again | once per attack | a reward needs an owner: one attack, one pay |
+| Going out and in again fills the tank | the random player | entering gives a full tank | the old value is kept for a while | try every reset: leave, die, travel |
 
 ## Camera and picture
 | Seen | Found by | Cause | Repair | Avoid |
@@ -33,6 +36,11 @@ One row per bug: what the player saw, how it was found, the cause, the repair, h
 | His outline flickers | film frame by frame | switched on and off by a limit | switch on and off with a gap between the limits | two limits instead of one |
 | After my death the camera stands far away, for good | die in every place where the game holds the camera, then ask: whose figure does it look at? | the camera was held by a scene (Scriptable) when the new figure came; Roblox then keeps the old figure as CameraSubject | on CharacterAdded: CameraSubject = the new Humanoid | rule for the random player: the camera looks at my own living figure |
 | A gate post fills the picture when I zoom out | film with the camera at 40 studs | the list of things that turn to glass had a size limit | limit raised, the bigger the thing the clearer | test the nearest and the farthest zoom |
+| Standing close, a big effect makes everything white | flash check on the phone film: 4 a second | the effect is born between boss and lens | nearer than some studs it turns to glass, less light | film every effect from far and from very close |
+| A thrown anchor fills half of the picture | film, one frame in five | the list "may stand before me" was meant for something else and too broad | near the lens every big loose piece turns to glass | exceptions as narrow as possible |
+| After the win I look out of the inside of the boss | film of the end, not only of the fight | he falls asleep where the camera stands | the camera keeps away from the sleeper | always film 5 s longer |
+| Falling drops look like flat plates | one frame, zoomed | the picture follows the speed, from above it lies flat | picture always upright to the camera | look at particles from three heights |
+| The effect at his chest is not to be seen | effect alone, then with him | it is inside the body | use the point where the water really lands | never place an effect at the middle of a body |
 
 ## Display
 | Seen | Found by | Cause | Repair | Avoid |
@@ -44,6 +52,10 @@ One row per bug: what the player saw, how it was found, the cause, the repair, h
 | A window or the fight buttons stay open | leave in the middle, lose, die | closing was only written for winning | one place that closes all, asks "am I still in the fight?" every frame | test every way out |
 | The big word is gone, the small line under it still stands there | picture one second later | two texts with their own times | same time for both | things that belong together share one number |
 | The game does not look like the picture that was approved | picture and film side by side | colours and places written from memory | numbers taken from the picture | lay the approved picture beside the first film |
+| The new line in the shop is hidden by the umbrella | clicking EVERY item in the real game | model and stars lie over the text; the window test has no model | own layer above the model | the window test replaces no look at the real window |
+| The longest line is cut off | width measured with the real font | size was chosen for a short line | size for the longest line | measure all lines, not one |
+| A pale thing before a pale wall | the same round of clicks | one background for all things | darker glow behind pale things | look at the palest and the darkest item |
+| A sign lies on the walking stick | phone view | place was chosen on the big screen | other side on phones | draw both thumbs into the picture |
 
 ## Code
 | Seen | Found by | Cause | Repair | Avoid |
@@ -60,6 +72,9 @@ One row per bug: what the player saw, how it was found, the cause, the repair, h
 | A test fails sometimes | the same test three times | it waited a fixed time | wait for the event with a limit | never a plain wait in a test |
 | Studio has other code than the files | size and hash of every script compared | pasted by hand | one transfer, then compare all | compare before saving |
 | The test account had other money | the number before and after | play was stopped before the account was put back | put back first, look at the number, then stop | fixed order, every time |
+| 187 errors in one fight | error counter per fight | a new thing got a name that already existed in the model | own clear name | search a name before you use it |
+| Rings are blocks | zoom on the effect | searching by name found a bone, not the mesh | search by name AND kind | after loading, check the kind |
+| A new effect works with nine bosses of ten | all bosses played | the oldest one is built differently | reads both ways | always test the oldest thing |
 
 ## Test player
 | Seen | Found by | Cause | Repair | Avoid |
@@ -72,3 +87,5 @@ One row per bug: what the player saw, how it was found, the cause, the repair, h
 | A real bug stayed hidden for weeks | reading the list of differences that are "normal" | "camera subject" stood on the ignore list, because it changes after every death | taken off the list, a rule asks for the right value instead | never ignore a line, ask what it must be |
 | The camera freezes after every tool call | log with times: my code ends with Custom, 0.04 s later it is Scriptable | the Studio tool keeps the camera at the start of a call and puts it back at the end | long checks run inside the game (task.spawn), waiting is done on the server | before calling it a bug: does it also happen when no tool is running? |
 | Tests of other things turn red after one number was changed | which test, at which second? | simulated time shifted and a random event fell into another test | number back; the test should set its own weather | tests set everything they depend on |
+| A number hangs in the corner for the whole film | asked: who draws it? | my own stand-in for a friend used a second copy of the module, nobody cleaned up after it | none in the game; the film was cut | a find can come from your own test: prove it before you repair |
+| The test says "worn", but he wears the old one | read the attribute after equipping | the test account does not own this umbrella | reported as not tested | check that the setup really took place |
