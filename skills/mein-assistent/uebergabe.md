@@ -1,7 +1,13 @@
-# AKTUELL (2026-12-29, Cloud-Sitzung): drei Schwert-Hiebe ganz neu
+# AKTUELL (2026-12-30, Cloud-Sitzung): drei Blitze ganz neu, seine eigenen Ton-Aufnahmen eingebaut
+- Neu: `BoltSky` (Speer wird zum Blitzableiter), `BoltArc` (er leiht sich das Licht der Straßenlampen), `BoltBlack` (schwarze Blitze stehen als Dornen still, dann schließt sich die Faust). Code `roblox/vfx-kit/src/VfxKit/Bolts.luau`, Bewegungen `BoltMoves.luau`, 21 Bilder (`tools/bolt_textures.py`), drei Töne (`sfx_lib/bolts.py`). Film (mit Vorher) und Bild sind im Chat.
+- Seine drei Ton-Videos (selbst aufgenommen, dürfen benutzt und verändert werden): 8 Knaller, 6 Knackser, 1 Nachhall, 1 Peitsche, geschnitten mit `video-studio/shared/own_cut.py`, benutzt über `sfx_lib/own.py`. **Die Aufnahmen liegen nicht auf GitHub**, er hat sie als `my_sounds.zip` im Chat. Für neue Töne damit: Zip entpacken, `SFX_OWN` auf den Ordner setzen. Ohne die Dateien nimmt der Code gebaute Töne.
+- **Als Nächstes:** die sechs aus `Arts.luau` mit gespielten Figuren (Rauch, Wind, Stoff, Sand, Schwerkraft, heiliges Licht).
+- **Wartet auf ihn:** sein Urteil zu den drei Blitzen. Danach, nur mit eigenem Ja und am Laptop: Bilder und Töne hochladen. In keinem Spiel.
+- Nicht geprüft: Studio, echtes Handy, Töne mit Ohren. Im Spiel fehlt noch die Stelle, die Bewegung, Effekt und Schaden zusammen startet (Zeiten stehen in `Bolts.TIMES`).
+
+# Davor (2026-12-29, Cloud-Sitzung): drei Schwert-Hiebe ganz neu
 - Auftrag: "verbesser alles was du verbessern kannst". Die ersten sechs Arten waren am schwächsten. Neu: `CutWater`, `CutInk`, `CutPrism` (`roblox/vfx-kit/src/VfxKit/Cuts.luau`), 15 neue Bilder (`tools/blade_textures.py`), drei neue Töne (`sfx_lib/cuts.py`), Bewegungen `CutMoves.luau`, Schwert-Wege `CutPaths.luau`. Film (mit Vorher) und Bild sind im Chat.
-- **Als Nächstes:** die drei Blitze (`Bolts.luau`) genauso, danach die sechs aus `Arts.luau` mit gespielten Figuren.
-- **Wartet auf ihn:** sein Urteil zu den drei Hieben. Danach, nur mit eigenem Ja und am Laptop: Bilder und Töne hochladen. In keinem Spiel.
+- **Abgenommen (30.12.2026).** Offen, nur mit eigenem Ja und am Laptop: Bilder und Töne hochladen. In keinem Spiel.
 - Nicht geprüft: Studio, echtes Handy, Töne mit Ohren. Im Spiel fehlt noch die Stelle, die Bewegung, Effekt und Schaden zusammen startet (Zeiten stehen in `Cuts.TIMES`).
 
 # Davor (2026-12-29, Cloud-Sitzung): Spiegel, Raben, große Welle, Schatten-Riese

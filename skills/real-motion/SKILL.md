@@ -42,6 +42,7 @@ Made on 2026-12-25. The user circled an arm: the elbow stood at head height, the
 | washes or wrings something with both hands | `02_10` | all |
 | crouches with hands low, rises | `02_06` | start of the clip |
 | ducks away | `139_09` | the dive |
+| throws overhand (spear, ball) | `124_01` | release at 3.72 s, wind-up from 3.2 s |
 | calm walk | `02_01` | all |
 | three fast punches | `14_02` | hits at 20.99, 21.18, 21.39 |
 | jump kick | `90_05` | kick at 2.27 |
