@@ -1,5 +1,5 @@
-"""Six more kinds of effects, times fit VfxKit/Arts.luau (0 s = start of the effect). One material each, no shared boom:
-smoke = dull puff without treble, wood falls | wind = air that turns around the ear, leaves | cloth = flapping, one hard pull, a tear | sand = millions of grains, heavy but soft | gravity = everything is sucked out, silence, then weight | light = bells and voices, no hit at all"""
+"""Three more kinds of effects (smoke, wind and cloth live in veils.py now, their helpers puff, flaps and turning stay here), times fit VfxKit/Arts.luau (0 s = start of the effect). One material each, no shared boom:
+sand = millions of grains, heavy but soft | gravity = everything is sucked out, silence, then weight | light = bells and voices, no hit at all"""
 from .base import *
 from .kinds import P, swish, brush
 def puff(v, f=900, n=.5, g=1): w = va(v); return st(sat(svf(pink(n, 3 + v) * ad(n, .004, n * .8), cv([[0, f * 2.2 * w], [.06, f * w], [n, f * .3]], n), .7), 9 * g), 15, .5)      # cotton: the top is missing on purpose
@@ -8,29 +8,6 @@ def turning(sec, seed, f, rate, dep=.55, q=1.2): t = np.arange(N(sec)) / R; ph =
 TAU_ = 2 * np.pi
 def vowel(sec, notes, seed=1, a=.35, r=1.2):      # soft voices far away: saws through two slow vowels, many small mistunings
     y = sum(ssaw(np.full(N(sec), f), n=5, cents=16) * g for f, g in notes); y = svf(y, cv([[0, 420], [sec * .4, 900], [sec, 520]], sec), 1.6) + .5 * svf(y, cv([[0, 900], [sec * .5, 1500], [sec, 1000]], sec), 5, 'bp'); return st(y * cv([[0, 0], [a, 1], [sec - r, .8], [sec, 0]], sec), 17, .7)
-
-@S('art_smoke', 1.9, 'normal', 0., 4, 2, 'dull puff, low trail that runs to the right, second puff, a piece of wood falls down', 'arts')
-def f(v):
-    w = va(v); y = put([[0, 0, puff(v, 1250, .6)], [0, -1, mat('smoke_burst', v, 1.5, cut=.004, sec=1.1)], [0, -3, body(150 * w, 58, .035, .2, 12, .4)], [0, -9, tick(v, 1500, 2)], [.02, -8, puff(v + 3, 520, .9)]]
-      + [[.15 + .024 * i, -11 + .3 * i, puff(v * 11 + i, 1500 - 60 * i, .16), -.4 + .1 * i] for i in range(9)] + [[.38, -2, puff(v + 5, 1050, .6), .4], [.38, -6, body(130 * w, 54, .035, .17, 12, .4), .3]]
-      + [[.485, -3, st(modal(.34, np.array([210., 392, 655, 1040, 1480]) * w, [.17, .12, .08, .05, .03], [1, .8, .55, .35, .2]), 9, .4), -.35], [.485, -9, mat('impact_wood', v, 1.6, sec=.4), -.35], [.725, -8, st(modal(.3, np.array([225., 418, 690, 1110]) * w, [.14, .1, .06, .04], [1, .7, .5, .3]), 9, .4), -.35], [.78, -20, brush(.5, 4 + v, 900), -.3]], 1.9)
-    return out(y, 1.9, .7, .1, 6200, 220)
-
-@S('art_wind', 3.2, 'normal', .5, 4, 2, 'wind that turns around you and gets faster, leaves in it, then it opens and only the leaves rustle down', 'arts', ['late'])
-def f(v):
-    w = va(v, .06); e = cv([[0, 0], [.15, .4], [.6, .85], [1.9, 1], [2.1, .8], [2.8, .1], [3.2, 0]], 3.2)[:, None]; g = cv([[0, 1.3], [1.9, 3.1], [3.2, 1.2]], 3.2); ph = TAU_ * np.cumsum(g) / R
-    real = lambda name, k, dep, o: (lambda x: np.stack([x * np.sqrt((1 - dep * np.cos(ph + o)) / 2), x * np.sqrt((1 + dep * np.cos(ph + o)) / 2)], 1) * (1 + .35 * np.sin(ph + o))[:, None])(bed(name, 3.2, k, v=v).mean(1)[:N(3.2)])      # a real recording that walks around the head
-    y = put([[0, 0, real('wind_cold', 2.4, .6, 0) * e * 2.2], [0, -2, real('wind_plain', 2., .5, 2.1) * e * 2], [0, -6, turning(3.2, 3 + v, [[0, 260], [.6, 520 * w], [2., 760 * w], [3.2, 260]], [[0, 1.3], [1.9, 3.1], [3.2, 1.2]], .6, 3.4) * e], [0, -14, turning(3.2, 13 + v, [[0, 700], [.6, 1300 * w], [2., 1900 * w], [3.2, 700]], [[0, 2.2], [1.9, 4.8], [3.2, 2]], .8, 5) * e],
-      [1.2, -23, grains(1.9, np.sort(G(v + 5).random(60)) * 1.8, lambda q: svf(white(.07, int(q.integers(1e6))), q.uniform(2000, 4200), 1.4, 'bp') * ad(.07, .012, .05), 5 + v)], [1.98, -7, air(.9, .16, [[0, 500], [.16, 1500 * w], [.9, 320]], .9, 7 + v, d=2)]], 3.2)
-    return out(y, 3.2, .9, .1, 7000, 120)
-
-@S('art_cloth', 2.1, 'normal', .58, 4, 2, 'a long cloth flies and flaps, is pulled tight in one jerk, holds, tears', 'arts')
-def f(v):
-    g = G(v + 21); w = va(v)
-    y = put([[0, -5, swish(v, 1, 2600, .3, .08, .9)], [0, -6, air(.56, .3, [[0, 500], [.3, 1500 * w], [.56, 900]], .9, 5 + v)], [.02, -5, flaps(.55, .02 + np.cumsum(np.linspace(.058, .036, 12)) - .05, 3 + v, 1050 * w)], [.05, -10, brush(.5, 7 + v, 1500)],
-      [.58, 0, mat('whip_crack', v, 1.8, cut=.012, sec=.6)], [.58, 0, nb([[0, 2700 * w], [.03, 900], [.16, 380]], .13, .9, 12, 9 + v, .001)], [.58, -3, body(210 * w, 82, .03, .14, 13, .5)], [.58, -4, tick(v, 2100, 4)], [.63, -18, st(sat(svf(ssaw(cv([[0, 74], [.45, 88]], .45), n=3, cents=20), 420, 2) * cv([[0, 0], [.08, 1], [.42, .8], [.45, 0]], .45), 9), 11, .4)],
-      [1.1, -2, grains(.34, np.sort(g.random(75)) ** .9 * .3, lambda q: svf(white(.016, int(q.integers(1e6))), q.uniform(1500, 5200), 1.6, 'bp') * ad(.016, .0006, .012), 11 + v) * cv([[0, .4], [.1, 1], [.34, .3]], .34)[:, None]], [1.1, -3, nb([[0, 1500], [.12, 3300 * w], [.3, 1300]], .28, 1.1, 11, 15 + v, .02)], [1.1, -6, mat('claw_rip', v, 1.6, sec=.7)], [1.16, -9, swish(v + 4, 1, 2100, .4, .2, .9), -.3], [1.3, -14, flaps(.7, np.sort(g.random(12)) * .6, 17 + v, 1500)]], 2.1)
-    return out(y, 2.1, .6, .09, 7800, 200)
 
 @S('art_sand', 2.6, 'heavy', .36, 5, 2, 'the ground shivers, three waves of sand rear up, each one heavier, then it pours and trickles', 'arts', ['late'])
 def f(v):

@@ -196,6 +196,20 @@
        ]
       },
       {
+       "name": "VeilMoves",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/VfxKit/VeilMoves.luau"
+       ]
+      },
+      {
+       "name": "Veils",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/VfxKit/Veils.luau"
+       ]
+      },
+      {
        "name": "Wonders",
        "className": "ModuleScript",
        "filePaths": [
