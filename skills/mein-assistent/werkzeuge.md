@@ -209,6 +209,7 @@ Look here before writing a new helper: it probably exists. New helper = into the
 
 ## skills/vfx-meister/scripts
 - `clip_timing.py`: How is a drawn effect timed? Learns from a clip the user sends (only numbers, no picture is kept).
+- `film_compare.py`: Reference film against ours in numbers: python3 film_compare.py <reference> <ours> [out.jpg] [pictures=8] [--crop=w:h:x:y of the reference]
 - `flash_check.py`: Counts dangerous flashes in a video or in a folder of numbered pictures, after the rule of WCAG 2.2 "three flashes or below threshold".
 - `frame_spikes.py`: Finds single pictures in a film that jump away from the picture before AND after (a part flickers, a limb flips for one frame). flash_check.py only counts bright flashes.
 
@@ -250,6 +251,7 @@ Look here before writing a new helper: it probably exists. New helper = into the
 - `dragon_moves.js`: dragon_moves.js — lively motion for westernDragon (+ wyvern) (skill: dragon-motion, 2026-11-30)
 - `fight_kit.js`: fight_kit.js — fight choreography for the R6-style block avatars (skill: fight-choreo, 2026-12-18).
 - `film_gate.py`: film_gate.py <video.mp4> — "does it feel like a slideshow?" gate for a finished short (skill: storytime-comedy, 2026-12-01).
+- `film_hits.py`: Is every hit really heard in the finished film? python3 film_hits.py <film or mix> <sounds.json> / <film> 1.12,2.38,4.0
 - `film_silence.py`: Holes in the sound of a film: python3 film_silence.py <film or sound> [more ...] [--db=-55]
 - `film_sound.py`: Puts a sound file under a film at a wished loudness; the peak is measured in the FINISHED file (AAC makes peaks higher) and stays at or below -1 dB.
 - `final_check.py`: final_check.py <episode> [--no-asr] — checks on the FINISHED mp4 (herk-edit-kit playbook, MIT, adapted):

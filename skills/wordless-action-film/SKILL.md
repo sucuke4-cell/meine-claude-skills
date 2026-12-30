@@ -117,7 +117,7 @@ before the biggest hit. `shared/action_sfx.py` builds the whole track from a lis
 
 - `shared/action_sfx.py` reads a folder of sounds. With `body_1.wav, body_2.wav, snap_1.wav, blast_1.wav ...` in it (real recordings, kept private, never in this repo) every hit gets a body, a crack and a deep layer on top; without them it still works with our own synthetic sounds.
 - Rules built in: whooshes are placed by their loudest moment, 35 ms before the contact; a new impact pushes the older tails down to 35 %; 60 ms hole before a big hit; bed steps back under hits; rumble below 32 Hz is removed BEFORE the limiter (it made the whole mix flutter); small hits about 7 dB under the big one; -16 LUFS for fights (at -14 everything was equally loud), `"lufs": -21` in sounds.json for quiet scenes.
-- Measure every hit: level in the 60 ms after it against the moment before. Under +5 dB it is not heard.
+- Measure every hit: level in the 60 ms after it against the moment before. Under +5 dB it is not heard. Tool: `video-studio/shared/film_hits.py <film> <sounds.json>`.
 
 ## Check
 - `node film_rt/crop_check.mjs <episode>`: the automatic framing must not jump (under 2.5 widths per second).

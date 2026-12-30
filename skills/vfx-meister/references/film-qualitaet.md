@@ -37,7 +37,7 @@ Order: idea -> table of shots -> set -> hero -> each shot as ONE still -> light 
 - Side by side with the reference: is mine lighter? emptier? Then fix that first.
 
 - From behind with raised arms he looks headless: spread the arms, keep the head free.
-- Measure against the reference (crop its frame first): share of pixels below 0.15 and detail per picture. The reference is much darker (80-90 %), the first fall scene of ours only 6-14 %: halving the wall brought out rings and star figures at once.
+- Measure against the reference (crop its frame first): share of pixels below 0.15 and detail per picture (tool: `scripts/film_compare.py <reference> <ours> out.jpg`). The reference is much darker (80-90 %), the first fall scene of ours only 6-14 %: halving the wall brought out rings and star figures at once.
 - Phone: send about 1280 wide, below 40 MB.
 
 ## 5. Quality check before showing (all yes)

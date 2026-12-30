@@ -3,6 +3,8 @@ Eine Zeile je Lehre: was, und wo sie jetzt von selbst wirkt. Regel dazu: `SKILL.
 
 | Datum | Gelernt | Wirkt jetzt in |
 |---|---|---|
+| 30.12.2026 | Alle 19 alten Cloud-Sitzungen sind ganz gelesen. Kein Paket vom Nutzer fehlt ohne Grund. Zwei Regeln standen nur als Satz im Skill, ohne Werkzeug (Treffer hörbar? Bild so dunkel wie die Vorlage?): jetzt gibt es dafür Programme. | `film_hits.py`, `vfx-meister/scripts/film_compare.py` |
+| 30.12.2026 | Zwei Sitzungen luden gleichzeitig hoch, Windows schrieb die Werkzeug-Liste anders. Die Liste ist jetzt überall gleich; bei Konflikt beide Lehren behalten und die Liste neu machen. | `nichts_verloren.py` |
 | 30.12.2026 | Code-Tests sehen kein Bild. Boosts lagen am Handy weit auseinander und auf dem kleinen iPhone unter dem Daumen, alle Tests waren grün. | Neuer Skill `hud-lupe` mit `scripts/hud_check.luau`: sechs Geräte, vollster Bildschirm, sechs eingebaute Fehler als Beweis |
 | 30.12.2026 | Gefahren-Karte für alle neun Bosse: fragt das echte Spiel-Programm, wo man getroffen wird. Ein Werkzeug, das nur für einen Fall gebaut war, wird besser, wenn es die Regeln vom Spiel selbst fragt, statt sie nachzuzeichnen. | Vault `bosse_v3/roblox/pruefen/karte.py` |
 | 30.12.2026 | Löcher im Ton finden, Töne gleich laut im Handy-Video vergleichen, Stimme passend zur Vorlage suchen. | `film_silence.py`, `ab_listen.py`, `voice_match.py` |
