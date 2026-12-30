@@ -75,6 +75,7 @@ One row per bug: what the player saw, how it was found, the cause, the repair, h
 | 187 errors in one fight | error counter per fight | a new thing got a name that already existed in the model | own clear name | search a name before you use it |
 | Rings are blocks | zoom on the effect | searching by name found a bone, not the mesh | search by name AND kind | after loading, check the kind |
 | A new effect works with nine bosses of ten | all bosses played | the oldest one is built differently | reads both ways | always test the oldest thing |
+| A cheater hovers over the boss and still hurts him | a client script that holds the figure 28 studs up and shoots | hits on him were judged as if on the ground, his own shots were not | shots stop counting after 2.5 s in the air, except while the boss himself lifts players | check both directions: what he takes AND what he gives |
 
 ## Test player
 | Seen | Found by | Cause | Repair | Avoid |
