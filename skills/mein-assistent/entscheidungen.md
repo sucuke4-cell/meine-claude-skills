@@ -940,3 +940,5 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 - 30.12.2026: "Ja mach weiter und gib dir viel viel mühe mit vielen details [...] und mach auch was mit speed Blitz" (auf „Soll ich als Nächstes neue Effekt-Arten bauen und dir zuerst Ideen als Bilder zeigen?“): Ideen als Bilder gezeigt, Speed-Blitz als größte. Gebaut wird erst nach seinem OK zu den Bildern.
 - 30.12.2026: "Ja" (auf „Soll ich alle vier Ideen bauen, den Speed-Blitz zuerst?“): alle vier Ideen dürfen gebaut werden (Speed-Blitz, Fäden, Papier, Löschen). Kein Ja zum Hochladen oder Einbauen.
 - 30.12.2026: Fäden, Papier und Löschen gebaut (Ja vom selben Tag zu allen vier Ideen). Filme im Chat, noch kein OK dazu. Kein Ja zum Hochladen oder Einbauen.
+- 30.12.2026: "Es passt so" (auf den Clip Regen vorher und nachher): Regen-Lautstärke bleibt.
+- 30.12.2026: "will ich noch was du als Spieler selber nicht gemocht hättest [...] damit wir immer alles verbessern": Nach jeder Spielprobe gehört eine ehrliche Liste dazu, was als Spieler nicht gefallen hat. Vorschläge werden erst nach seinem Wort gebaut.
