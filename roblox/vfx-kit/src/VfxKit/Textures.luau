@@ -103,7 +103,7 @@ Textures.ids = {
 	star_uneven = "", -- impact star with uneven spikes (combat_textures.py)
 	crack_web = "", -- net of cracks
 	drop_long = "", -- drop that flies
-	smoke_curl_a = "", -- drawn smoke that is eaten to curls, 4 x 4 (Arts.luau)
+	smoke_curl_a = "", -- drawn smoke that is eaten to curls, 4 x 4 (first versions, code is in git before Forces.luau)
 	smoke_curl_b = "",
 	gale_body = "", -- whirl of wind from the side, 4 x 4, closed loop
 	gale_ring = "", -- strokes that run around
@@ -218,6 +218,21 @@ Textures.ids = {
 	silk_back = "", -- its golden lining
 	silk_end = "", -- the end with a fringe
 	silk_end_back = "",
+	-- fifteenth set, drawn 2026-12-30 by tools/force_textures.py, NOT uploaded yet: sand, gravity, holy light (Forces.luau), all in colour
+	dune_flow = "", -- running sand, closes on all sides
+	dune_veil = "", -- the same torn into strands, closes along its length
+	dune_pit = "", -- floor of the pit from above, turns inwards
+	dune_still = "", -- ripples on calm sand
+	dune_puff_a = "", -- 4 x 4: a ball of sand that falls apart into grains
+	dune_puff_b = "",
+	hole_core = "", -- black hole with truly bent light (every ray computed)
+	hole_swirl = "", -- 4 x 4, closes: the hot clumps in its disc
+	press_floor = "", -- floor broken in steps by weight
+	dawn_plume = "", -- long wing feather, tip at the bottom
+	dawn_covert = "", -- short cover feather
+	dawn_lance = "", -- spear of light, point at the bottom
+	dawn_gate = "", -- clouds open round a light, from below
+	dawn_rose = "", -- light of a church window on the floor
 }
 
 local warned: { [string]: boolean } = {}

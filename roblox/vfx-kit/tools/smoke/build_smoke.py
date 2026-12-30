@@ -243,5 +243,6 @@ for _, film in { { "LastMinute", { 0.1, 5, 9, 12, 13, 15, 17, 18, 19, 23, 26, 27
 end
 print_(all and "SMOKE TEST: ALL PASS" or "SMOKE TEST: FAILURES")
 ''')
-open(os.path.join(OUT, "smoke.luau"), "w", encoding="utf-8").write("\n".join(parts))
+tmp = os.path.join(OUT, f"smoke.{os.getpid()}.tmp")   # several recordings run at once: never let one read a half written file
+open(tmp, "w", encoding="utf-8").write("\n".join(parts)); os.replace(tmp, os.path.join(OUT, "smoke.luau"))
 print("written out/smoke.luau")

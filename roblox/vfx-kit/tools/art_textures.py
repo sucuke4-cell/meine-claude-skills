@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""art_textures.py <out folder> [name ...]: pictures for six more KINDS of effects (VfxKit/Arts.luau). White and grey, tint in the code. Sheets 4 x 4, 1024 px.
+"""art_textures.py <out folder> [name ...]: pictures for six more KINDS of effects (first versions; the effects live in Veils.luau and Forces.luau now). White and grey, tint in the code. Sheets 4 x 4, 1024 px.
   smoke_curl_a/_b      drawn smoke: every ball has its own light side; at the end each ball is eaten from the inside and only curls are left
   gale_body            whirl of wind seen from the side, strokes in front bright, behind dim; 16 pictures = one closed loop
   gale_ring            strokes that run around, for the floor | leaf
