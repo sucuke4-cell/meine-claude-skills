@@ -3,6 +3,7 @@ Eine Zeile je Lehre: was, und wo sie jetzt von selbst wirkt. Regel dazu: `SKILL.
 
 | Datum | Gelernt | Wirkt jetzt in |
 |---|---|---|
+| 30.12.2026 | Der Prüfer maß vom sicheren Rand statt vom echten Glas und meldete „OK“, obwohl links ein leerer Streifen war. Ein Prüfer darf nie dasselbe falsche Maß nehmen wie der Code. | `hud-lupe`: misst vom echten Rand, siebter eingebauter Testfehler |
 | 30.12.2026 | Ein genannter Platz („unten links“) wird genau so gebaut. Ich hatte die Boosts neben den Daumen gesetzt, weil ich es besser fand. Falsch. Kleiner machen oder fragen. | `hud-lupe` Schritt 1 und Prüfer: Ecke höchstens 4 % Abstand |
 | 30.12.2026 | Zurückgeholte Werkzeuge erst mit einem Fall testen, dessen Antwort feststeht. Dabei fielen vier Fehler auf: Der Blender-Leser zeigte bei gepackten Dateien still „nichts“, zwei Programme stürzten ab, eins passte nicht mehr zur neuen Blitz-Prüfung. | `blend_inspect.py`, `picture_match.py`, `luau_data.py`, `preview/strips.sh`, `preview/aura_styles.sh` |
 | 30.12.2026 | Hochladen gefahrlos testen: Kopie vom Repo mit einem eigenen Ziel-Ordner statt GitHub. So ist `deliver.sh` geprüft. | hier als Regel |

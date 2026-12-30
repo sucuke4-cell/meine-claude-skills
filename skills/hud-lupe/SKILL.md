@@ -11,7 +11,7 @@ Made on 2026-12-30. The user saw a phone picture with a present lying on the boo
 1. **Read the wish as a place.** "Bottom left" means the real corner, on every device, phones too. Never move it because it seems better: if something is in the way, make the thing smaller, or ask. (30.12.2026: I put the boosts beside the thumb stick instead and only mentioned it. The user had to say it a third time.)
 2. **Fullest screen.** `_G.hudFull()`: all boosts, friends, weather, present, longest numbers. Then the emptiest: a new player with one boost. A half-full test hides the faults.
 3. **Measure on six devices** with `scripts/hud_check.luau`: `iphone_7`, `samsung_galaxy_a06`, `iphone_17_pro`, `ipad_10th_generation`, `samsung_galaxy_tab_a9`, then PC (`StopSimulationAsync`). Switch only while play is stopped. About 35 s per device.
-4. **Proof.** `_G.hudProof()` once per change of the checker: six faults are built in, all six must be found.
+4. **Proof.** `_G.hudProof()` once per change of the checker: seven faults are built in, all seven must be found.
 5. **Look at every picture yourself**, at full size, corner by corner: top left, bottom left, bottom middle, right side. Ask: What would a stranger ask "what is that?" about? Is one group one group? Does anything touch?
 6. **Seen something the checker did not say? First teach the checker, then repair.** That is how the knob of the Auto button got into it.
 7. `_G.hudHome()` before play stops. Delete the test module before saving.
@@ -25,6 +25,7 @@ Made on 2026-12-30. The user saw a phone picture with a present lying on the boo
 | under a thumb: Roblox' real stick and jump button | more than 2 px (icons of the corner row: up to 60 % of their height at the stick's lower edge) |
 | group of icons in the wrong corner | more than 4 % of the width beside it, or more than 5 % of the height free under it |
 | group spread out | wider than 32 % of the screen, or a hole over 30 % of one icon |
+| empty strip on the left: coins, goal, status | more than 4 % of the width from the real edge |
 | words | under 9 points, or wider than their place |
 
 The limits are our own. They fit Rain Catcher and are a start for other games.
@@ -35,6 +36,8 @@ The file looks for a ScreenGui part called `RainHUD`, a group `Boosts` with chil
 ## Rules that came out of it
 - Phones: under Roblox' stick there is a free strip about 45 px high, left of the bottom bar. One low row of small icons with the number on the picture fits there; taps go through to the stick. Many at once: smaller icons, and the bar steps aside a little.
 - Place a group relative to a neighbour that is really there (the Auto button), not with a fixed number of pixels from the edge.
+- **Measure from the real glass, not from the safe area.** Phones with a camera hole keep about 62 px free on the left. The whole left side hung on that strip and the checker measured from the same wrong edge, so it said OK. The user had to circle it in red. The backdrop layer (`ScreenInsets.None`) knows the real edge. The user wants the edge; on a real phone the round corner or the camera may cover a little, so say that.
+- Compare the devices with each other: if one phone looks tidy and the next has an empty strip, that is a fault.
 - Icons of one group: gap at most a third of an icon. Boxes exactly as wide as the step.
 - Wait a moment before measuring: the game may put things back twice a second.
 
