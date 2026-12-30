@@ -2,7 +2,7 @@
 -- Paste into Studio while the game runs (Client), on every device of the list below. Good result: "HUD OK ...". Then LOOK at the picture as well.
 --   _G.hudFull()  -> fills the screen (every boost, friends, weather, present). Takes a backup first. The fullest screen shows the faults (30.12.2026)
 --   _G.hudCheck() -> the list of faults
---   _G.hudProof() -> builds seven faults in on purpose; the checker must find all seven
+--   _G.hudProof() -> builds eight faults in on purpose; the checker must find all eight
 --   _G.hudHome()  -> gives the test account back what it had. ALWAYS before play stops
 -- Devices: samsung_galaxy_a06 iphone_7 iphone_17_pro ipad_10th_generation samsung_galaxy_tab_a9 average_windows, then StopSimulationAsync()
 local player = game:GetService("Players").LocalPlayer
@@ -107,6 +107,10 @@ _G.hudCheck = function(): string
 		if f and f.Visible and f.AbsolutePosition.X - screen[1] > wide * 0.04 then
 			bad("%s leaves a strip of %d free on the left", name, f.AbsolutePosition.X - screen[1])
 		end
+	end
+	local buttons = hud:FindFirstChild("Launcher") -- and the buttons end at the edge on the right
+	if buttons and buttons.Visible and screen[3] - box(buttons)[3] > wide * 0.04 then
+		bad("Launcher leaves a strip of %d free on the right", screen[3] - box(buttons)[3])
 	end
 	-- 3 the boosts: one group, bottom left, same gaps, in line
 	if #boosts > 0 then
@@ -221,7 +225,10 @@ _G.hudProof = function(): string
 	local coins = hud.Coins.Position
 	try("strip on the left", "leaves a strip", function() hud.Coins.Position = coins + UDim2.fromScale(0.08, 0) end)
 	hud.Coins.Position = coins
-	return if #missed == 0 then "PROOF OK, all seven built-in faults found" else "PROOF FAILED, not found: " .. table.concat(missed, ", ")
+	local right = hud.Launcher.Position
+	try("strip on the right", "free on the right", function() hud.Launcher.Position = right - UDim2.fromScale(0.08, 0) end)
+	hud.Launcher.Position = right
+	return if #missed == 0 then "PROOF OK, all eight built-in faults found" else "PROOF FAILED, not found: " .. table.concat(missed, ", ")
 end
 
 _G.hudHome = function(): string
