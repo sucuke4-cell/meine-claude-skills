@@ -42,6 +42,7 @@ local Shapes = require(script.Shapes)
 local Toy = require(script.Toy)
 local Orchestra = require(script.Orchestra)
 local Stars = require(script.Stars)
+local Cards = require(script.Cards)
 local Paper = require(script.Paper)
 local Delete = require(script.Delete)
 local Wonders = require(script.Wonders)
@@ -99,6 +100,7 @@ local VfxKit = {
 	Toy = Toy,
 	Orchestra = Orchestra,
 	Stars = Stars,
+	Cards = Cards,
 	Paper = Paper,
 	Delete = Delete,
 	Wonders = Wonders,
@@ -2251,6 +2253,561 @@ function Build.light(parent: Instance, color: Color3, brightness: number, range:
 end
 
 return Build
+]])
+put(kit, "Cards", "ModuleScript", [[
+--!strict
+-- Cards: a deck that can do everything (movement: StageMoves.luau `cards`, pictures of the cards: tools/preview/cards_ideas.py).
+--   he shuffles, the deck flies round him. FLAME: a stream of fire. FROST: ice runs over the floor and holds the feet. BOLT: lightning. The target tears a lump of ice loose and throws it, SHIELD stops it.
+--   TWIN: the fifth card is he himself. Both run through the target crosswise. The last card stays face down: it nearly turns round, and goes back into the sleeve. Nobody knows.
+-- ctx.cf = feet of the user, LookVector = towards the target. ctx.target = feet of the target (default: Cards.REACH in front). ctx.character / ctx.targetCharacter = both people.
+-- What the game does itself: play both movements (his run at TIMES.cross ends 4.6 studs BEHIND the target: move the root there), hold the target, damage at the five TIMES.
+local Build = require(script.Parent.Build)
+local Lightning = require(script.Parent.Lightning)
+local Motion = require(script.Parent.Motion)
+local Runner = require(script.Parent.Runner)
+local Quality = require(script.Parent.Quality)
+local Screen = require(script.Parent.Screen)
+local Sounds = require(script.Parent.Sounds)
+local Wonders = require(script.Parent.Wonders)
+local Marvels = require(script.Parent.Marvels)
+local Shapes = require(script.Parent.Shapes)
+type Job = Runner.Job
+
+local rgb = Color3.fromRGB
+local v3 = Vector3.new
+local UP = Vector3.yAxis
+local WHITE = rgb(255, 255, 255)
+local GRID = Enum.ParticleFlipbookLayout.Grid4x4
+local ONCE = Enum.ParticleFlipbookMode.OneShot
+local seg, smooth, plane, fling = Wonders.tools.seg, Wonders.tools.smooth, Wonders.tools.plane, Wonders.tools.fling
+local burst, limbs, star, streak = Marvels.tools.burst, Marvels.tools.limbs, Marvels.tools.star, Marvels.tools.streak
+
+local Cards = {}
+Cards.LIFE = 6.3
+Cards.REACH = 10.4
+-- moments for the game: the fire reaches him, the ice holds him, the lightning, he throws, the shield stops it, two of them, both run through him, he sits, the last card
+Cards.TIMES = { flame = 1.14, frost = 1.76, bolt = 2.17, throw = 2.70, stop = 2.95, twin = 3.30, cross = 4.00, sit = 4.42, last = 4.90 }
+local GOLD, RED, VIOLET, ICE, LEAF = rgb(255, 206, 96), rgb(226, 44, 66), rgb(188, 96, 255), rgb(120, 212, 255), rgb(70, 240, 176)
+
+type Card = { set: (Vector3, Vector3, Vector3, number) -> (), hide: () -> () }
+-- one card: a thin gold block with a picture on both sides. set(place, where its face looks, its top, width)
+local function card(job: Job, face: string, tint: Color3): Card
+	local block = Shapes.plain("Block", tint, false)
+	block.Parent = job.model
+	local front, back = plane(job, face, 0, 0), plane(job, "card_back", 0, 0)
+	local shown = true
+	return {
+		set = function(p: Vector3, normal: Vector3, top: Vector3, w: number)
+			shown = true
+			local right = top:Cross(normal).Unit
+			local up = normal:Cross(right).Unit
+			block.CFrame = CFrame.fromMatrix(p, right, up, normal)
+			block.Size = v3(w * 0.95, w * 1.38, w * 0.035)
+			block.Transparency = 0
+			local gap = normal * (w * 0.0175 + 0.03)
+			front(CFrame.fromMatrix(p + gap, right, normal, -up), w, w * 1.4375, WHITE, 0)
+			back(CFrame.fromMatrix(p - gap, -right, -normal, -up), w, w * 1.4375, WHITE, 0)
+		end,
+		hide = function()
+			if shown then
+				shown = false
+				block.Transparency = 1
+				front(CFrame.identity, 0, 0, WHITE, 1)
+				back(CFrame.identity, 0, 0, WHITE, 1)
+			end
+		end,
+	}
+end
+
+function Cards.build(job: Job, ctx: any)
+	local k: number = ctx.scale or 1
+	local rng = Random.new(ctx.seed or 5)
+	local phone = not Quality.allows(2)
+	local base: CFrame = ctx.cf or CFrame.identity
+	local here = base.Position
+	local dir = v3(base.LookVector.X, 0, base.LookVector.Z)
+	dir = if dir.Magnitude > 0.05 then dir.Unit else -Vector3.zAxis
+	local there: Vector3 = ctx.target or here + dir * Cards.REACH * k
+	local flat = v3(there.X - here.X, 0, there.Z - here.Z)
+	if flat.Magnitude > 0.1 then
+		dir = flat.Unit
+	end
+	local side = dir:Cross(UP)
+	local floor = here.Y
+	there = v3(there.X, floor, there.Z)
+	local slip = (there - v3(here.X, floor, here.Z)).Magnitude - Cards.REACH * k
+	local camera = workspace.CurrentCamera
+	local s = if camera and side:Dot(camera.CFrame.Position - here - dir * 5 * k) < 0 then -1 else 1
+	local view = side * s -- to the viewer
+	local function at(x: number, y: number, z: number): Vector3 -- from the feet of the user: ahead, up, to the viewer
+		return v3(here.X, floor, here.Z) + dir * (x * k + slip * math.clamp(x / Cards.REACH, 0, 1)) + UP * (y * k) + view * (z * k)
+	end
+	local T = Cards.TIMES
+	local function n(count: number): number
+		return if phone then math.ceil(count * 0.5) else count
+	end
+	local function eye(p: Vector3): Vector3
+		local c = workspace.CurrentCamera
+		local d = if c then c.CFrame.Position - p else side
+		return if d.Magnitude > 0.1 then d.Unit else side
+	end
+	Sounds.at(job, 0, "wild_deck", Build.anchor(job.model, CFrame.new(at(5.2, 3, 0))), 1, 160)
+	local foot = CFrame.lookAt(there, there - dir)
+	local me, foe = limbs(ctx.character, CFrame.lookAt(here, here + dir), k), limbs(ctx.targetCharacter, foot, k)
+	local function find(list: any, names: { string }): any
+		for _, limb in list do
+			if table.find(names, limb.name) then
+				return limb
+			end
+		end
+		return list[1]
+	end
+	local function place(limb: any, down: number): () -> Vector3
+		return function(): Vector3
+			local h = limb.at()
+			return h.Position - h.UpVector * down * k
+		end
+	end
+	local right, left = place(find(me, { "RightHand", "Right Arm" }), 0.35), place(find(me, { "LeftHand", "Left Arm" }), 0.35)
+	local hip = place(find(me, { "LowerTorso", "Torso" }), 0)
+	local his, chest = place(find(foe, { "RightHand", "Right Arm" }), 0.4), place(find(foe, { "UpperTorso", "Torso" }), 0)
+
+	-- ---- the deck: from hand to hand, then round him, at the end back into the left hand
+	local SMALL = if phone then 9 else 20
+	local deck = {}
+	for i = 1, SMALL do
+		deck[i] = card(job, if i % 3 == 0 then "card_n" .. (i // 3) % 4 else "card_back", rgb(244, 226, 184))
+	end
+	local HOME, GONE = 4.50, 5.00
+	Runner.every(job, function(j: Job): boolean?
+		local t = j.t
+		local h, l, r = hip(), left(), right()
+		local fast = 1 + 2.5 * math.exp(-((t - 0.95) / 0.25) ^ 2) + 3 * math.exp(-((t - 4.0) / 0.2) ^ 2)
+		for i, q in deck do
+			local lag = (i - 1) / SMALL
+			local u = seg(t, 0.08 + 0.26 * lag, 0.36 + 0.26 * lag) -- the spring: out of the left hand in a high arc into the right one
+			local a = lag * math.pi * 2 - t * 2.1 - 0.4 * fast
+			local out = dir * math.cos(a) + view * math.sin(a) * 0.92
+			local ringAt = h + (out * 2.75 + UP * (0.75 + 1.25 * math.sin(a + 0.9))) * k
+			local p, normal, top, w
+			if t < 0.74 then
+				p = l:Lerp(r, smooth(u)) + (UP * 2.5 * math.sin(u * math.pi) + dir * 0.35 * math.sin(u * math.pi)) * k + UP * 0.02 * i * k
+				local flip = u * math.pi * 2
+				normal = (view * math.cos(flip) + UP * math.sin(flip)).Unit
+				top = (UP * math.cos(flip) - view * math.sin(flip)).Unit
+				w = 0.52
+			else
+				local o = Motion.outCubic(seg(t, 0.74 + 0.10 * lag, 1.06 + 0.10 * lag))
+				local back = smooth(seg(t, HOME + 0.30 * lag, HOME + 0.20 + 0.30 * lag))
+				p = r:Lerp(ringAt, o):Lerp(l, back) + UP * 0.8 * math.sin(back * math.pi) * k
+				normal = (out + UP * 0.25).Unit
+				top = (UP + dir:Cross(out) * 0.35 * math.sin(i * 2.4)).Unit
+				w = 0.56 * (1 - 0.8 * back)
+			end
+			if t >= GONE - 0.30 * (1 - lag) and t > HOME + 0.20 + 0.30 * lag then
+				q.hide()
+			else
+				q.set(p, normal, top, w * k)
+			end
+		end
+		return t > GONE + 0.1
+	end)
+	local path = streak(job, Build.anchor(job.model, CFrame.new(at(0, 3, 0))), "soft_band", 0.8, if phone then 8 else 14)
+	Runner.every(job, function(j: Job): boolean?
+		local t = j.t
+		local h = hip()
+		path(function(u: number): Vector3
+			local a = u * math.pi * 2 - t * 2.1
+			return h + (dir * math.cos(a) * 2.75 + view * math.sin(a) * 2.53 + UP * (0.75 + 1.25 * math.sin(a + 0.9))) * k
+		end, 0.30 * k, GOLD, 1 - 0.45 * smooth(seg(t, 0.95, 1.25)) * (1 - smooth(seg(t, HOME, HOME + 0.3))))
+		return t > HOME + 0.35
+	end)
+
+	-- ---- the big cards. Each one comes out of his hand, turns round in the air (now you can read it), works, and goes to its place behind him
+	type Big = { name: string, when: number, spot: Vector3, color: Color3, wide: number }
+	local BIG: { Big } = {
+		{ name = "card_flame", when = 0.92, spot = v3(3.9, 6.6, 0.4), color = rgb(255, 138, 48), wide = 2.3 },
+		{ name = "card_frost", when = 1.52, spot = v3(3.9, 3.5, 1.2), color = ICE, wide = 2.2 },
+		{ name = "card_bolt", when = 2.10, spot = v3(6.2, 7.9, 0.2), color = rgb(255, 230, 96), wide = 2.3 },
+		{ name = "card_shield", when = 2.80, spot = v3(1.9, 7.4, 0.6), color = LEAF, wide = 2.2 },
+		{ name = "card_twin", when = 3.32, spot = v3(4.4, 6.4, 0.4), color = VIOLET, wide = 2.5 },
+	}
+	for i, q in BIG do
+		local c = card(job, q.name, rgb(244, 218, 156))
+		local h = Build.anchor(job.model, CFrame.new(at(q.spot.X, q.spot.Y, q.spot.Z)))
+		local halo = Build.emitter(h, { Name = "Halo", TextureName = "glow_soft", Lifetime = NumberRange.new(0.12), Speed = NumberRange.new(0), LockedToPart = true, Color = Build.cs(q.color), LightEmission = 1, Size = Build.ns(q.wide * 1.25 * k), Transparency = Build.ns(0.45), ZOffset = -1.5 })
+		local seen = 0
+		local START = q.when - 0.28
+		Runner.every(job, function(j: Job): boolean?
+			local t = j.t
+			if t < START then
+				return false
+			end
+			local hold = if i == 5 then 0.40 else 0.36
+			local up = Motion.outCubic(seg(t, START, q.when - 0.02))
+			local away = smooth(seg(t, q.when + hold, q.when + hold + 0.26))
+			local spot = at(q.spot.X, q.spot.Y, q.spot.Z)
+			local a = math.rad(196 - 27 * i)
+			local seat = hip() + (dir * math.cos(a) * 3.0 + UP * (1.2 + 2.7 * math.sin(a)) - view * 0.5) * k
+			local home = smooth(seg(t, HOME + 0.04 * i, HOME + 0.24 + 0.04 * i))
+			local p = right():Lerp(spot, up):Lerp(seat, away):Lerp(left(), home) + UP * 0.08 * math.sin(t * 5 + i) * k
+			local e = eye(p)
+			local x = UP:Cross(e).Unit
+			local spin = (1 - up) * math.pi * 3
+			local lean = math.rad(({ -8, 7, 9, -6, 5 })[i]) + 0.05 * math.sin(t * 3 + i)
+			local top = (UP * math.cos(lean) + x * math.sin(lean)).Unit
+			local kick = 1 + 0.16 * math.exp(-math.max(0, t - q.when) * 14) * (if t > q.when then 1 else 0)
+			local w = q.wide * (0.25 + 0.75 * up) * (1 - 0.62 * away) * (1 - 0.8 * home) * kick
+			c.set(p, (e * math.cos(spin) + x * math.sin(spin)).Unit, top, w * k)
+			h.CFrame = CFrame.new(p)
+			if t > q.when - 0.06 and t < q.when + hold and t > seen then
+				seen = t + 0.05
+				halo:Emit(1)
+			end
+			if home >= 1 then
+				c.hide()
+			end
+			return home >= 1
+		end)
+		burst(job, h, q.when, n(14), "glint_star4", { Name = "Pop", Lifetime = NumberRange.new(0.3, 0.6), Speed = NumberRange.new(5 * k, 13 * k), SpreadAngle = Vector2.new(180, 180), Drag = 4, Color = Build.cs(q.color, WHITE), Size = Build.ns({ 0, 0.5 * k }, { 1, 0 }), Transparency = Build.ns(0), ZOffset = 1 })
+	end
+
+	-- ---- FLAME: a stream from the card to his chest
+	local aim = there + UP * 3.4 * k - dir * 0.4 * k
+	local mouth = at(4.7, 6.4, 0.5)
+	local function stream(u: number): Vector3
+		return mouth:Lerp(aim, u) + UP * 0.9 * math.sin(u * math.pi) * k
+	end
+	local STEPS = if phone then 7 else 13
+	for i = 0, STEPS do
+		local u = i / STEPS
+		local h = Build.anchor(job.model, CFrame.new(stream(u)))
+		for q = 0, if phone then 1 else 2 do
+			burst(job, h, 0.96 + 0.17 * u + 0.09 * q, 2, "flip_fireball_4x4", { Name = "Fire", Lifetime = NumberRange.new(0.38, 0.60), Speed = NumberRange.new(2 * k, 6 * k), SpreadAngle = Vector2.new(180, 180), Rotation = NumberRange.new(0, 360), RotSpeed = NumberRange.new(-120, 120), Color = Build.cs(rgb(255, 190, 84), rgb(255, 78, 24)), LightEmission = 0.55, FlipbookLayout = GRID, FlipbookMode = ONCE, Size = Build.ns((0.75 + 0.8 * u) * k, (1.2 + 1.3 * u) * k), Transparency = Build.ns({ 0, 0.05 }, { 0.7, 0.3 }, { 1, 1 }), ZOffset = 0.6 })
+		end
+	end
+	local tongues = { streak(job, Build.anchor(job.model, CFrame.new(mouth)), "soft_band", 1, 8), streak(job, Build.anchor(job.model, CFrame.new(mouth)), "soft_band", 1, 8) }
+	Runner.every(job, function(j: Job): boolean?
+		local t = j.t
+		if t < 0.94 then
+			return false
+		end
+		local head, tail = seg(t, 0.94, 1.12), seg(t, 1.24, 1.42)
+		for i, draw in tongues do
+			draw(function(u: number): Vector3
+				local w = tail + (head - tail) * (1 - math.clamp(u, 0, 1))
+				local a = w * 9 + i * math.pi - t * 26
+				return stream(w) + (UP * math.cos(a) + view * math.sin(a)) * 0.34 * w * k
+			end, 1.3 * k, if i == 1 then rgb(255, 176, 70) else rgb(255, 92, 36), if tail >= 1 then 1 else 0.25)
+		end
+		return tail >= 1
+	end)
+	local heart = Build.anchor(job.model, CFrame.new(aim))
+	star(job, aim + view * 0.4 * k, T.flame, 5 * k, rgb(255, 170, 70), 10)
+	burst(job, heart, T.flame, n(12), "flip_fireball_4x4", { Name = "Fire", Lifetime = NumberRange.new(0.35, 0.6), Speed = NumberRange.new(5 * k, 12 * k), SpreadAngle = Vector2.new(180, 180), Drag = 4, Rotation = NumberRange.new(0, 360), Color = Build.cs(rgb(255, 206, 110), rgb(240, 70, 30)), LightEmission = 0.7, FlipbookLayout = GRID, FlipbookMode = ONCE, Size = Build.ns(0.9 * k, 1.7 * k), Transparency = Build.ns({ 0, 0 }, { 0.6, 0.3 }, { 1, 1 }) })
+	burst(job, heart, T.flame, n(30), "spark_streak", { Name = "Ember", Lifetime = NumberRange.new(0.4, 0.9), Speed = NumberRange.new(9 * k, 24 * k), SpreadAngle = Vector2.new(180, 180), Drag = 2.5, Orientation = Enum.ParticleOrientation.VelocityParallel, Acceleration = Vector3.new(0, -14 * k, 0), Color = Build.cs(rgb(255, 210, 110), rgb(255, 90, 30)), Size = Build.ns(0.5 * k, 0.1 * k), Transparency = Build.ns(0, 1) })
+	burst(job, heart, T.flame + 0.22, n(7), "smoke_puff", { Name = "Smoke", Lifetime = NumberRange.new(0.6, 1.0), Speed = NumberRange.new(2 * k, 4 * k), EmissionDirection = Enum.NormalId.Top, SpreadAngle = Vector2.new(40, 40), Acceleration = -dir * 16 * k, Rotation = NumberRange.new(0, 360), Color = Build.cs(rgb(96, 84, 78)), LightEmission = 0, Size = Build.ns(0.6 * k, 1.7 * k), Transparency = Build.ns({ 0, 0.4 }, { 1, 1 }) })
+	Screen.kick(job, T.flame, 0.8, 0.22, there, 70)
+
+	-- ---- FROST: crystals run over the floor and close round his feet. They stay until he breaks out
+	local BREAK = 2.60
+	type Spike = { a: BasePart, b: BasePart, cf: CFrame, h: number, w: number, t0: number, crown: boolean }
+	local spikes: { Spike } = {}
+	local function spike(p: Vector3, tilt: CFrame, h: number, w: number, t0: number, crown: boolean)
+		local l = rng:NextNumber()
+		local a, b = Shapes.plain("Wedge", rgb(92, 176, 240):Lerp(rgb(206, 240, 255), l), true), Shapes.plain("Wedge", rgb(40, 120, 214):Lerp(rgb(110, 190, 246), l), true)
+		a.Parent, b.Parent = job.model, job.model
+		table.insert(spikes, { a = a, b = b, cf = CFrame.new(p) * tilt * CFrame.Angles(0, rng:NextNumber(-0.6, 0.6) + (if s > 0 then 0 else math.pi), 0), h = h * k, w = w * k, t0 = t0, crown = crown })
+	end
+	local face = CFrame.fromMatrix(Vector3.zero, view, UP, view:Cross(UP)) -- the broad side of a crystal looks at the viewer
+	for i = 1, if phone then 8 else 20 do
+		local u = i / (if phone then 8 else 20)
+		local p = at(4.4 + 5.0 * u, -0.05, 0.9 * (1 - u) + rng:NextNumber(-0.9, 0.9) * (0.4 + 0.6 * u))
+		spike(p, face * CFrame.Angles(rng:NextNumber(-0.35, 0.35), 0, rng:NextNumber(-0.3, 0.3)), (0.5 + 1.1 * u) * rng:NextNumber(0.6, 1.3), 0.34 + 0.24 * u, 1.54 + 0.20 * u, false)
+	end
+	for i = 1, if phone then 8 else 16 do
+		local a = i / (if phone then 8 else 16) * math.pi * 2 + rng:NextNumber(-0.12, 0.12)
+		local d = dir * math.cos(a) * 1.35 + view * math.sin(a) * 1.05
+		local lean = CFrame.fromAxisAngle(UP:Cross(d).Unit, 0.36)
+		local low = if math.sin(a) > 0.3 then 0.62 else 1
+		spike(there + dir * 0.3 * k + d * k - UP * 0.05 * k, lean * face, rng:NextNumber(1.5, 2.6) * low, rng:NextNumber(0.5, 0.72), 1.73 + rng:NextNumber(0, 0.06), true)
+	end
+	Runner.every(job, function(j: Job): boolean?
+		local t = j.t
+		if t < 1.5 then
+			return false
+		end
+		for _, q in spikes do
+			local u = seg(t, q.t0, q.t0 + 0.12)
+			local grow = if u <= 0 then 0 else 1 + 1.7 * (u - 1) ^ 3 + 0.7 * (u - 1) ^ 2
+			local melt = if q.crown then 0 else smooth(seg(t, BREAK + 0.05, BREAK + 0.45))
+			local gone = u <= 0 or melt >= 1 or (q.crown and t >= BREAK)
+			if not (q.crown and t >= BREAK) then
+				local h = math.max(0.05, q.h * grow * (1 - melt))
+				q.a.Size, q.b.Size = v3(q.w * 0.8, h, q.w * 0.5), v3(q.w * 0.8, h, q.w * 0.5)
+				q.a.CFrame, q.b.CFrame = q.cf * CFrame.new(0, h / 2, -q.w * 0.25), q.cf * CFrame.new(0, h / 2, q.w * 0.25) * CFrame.Angles(0, math.pi, 0)
+				q.a.Transparency, q.b.Transparency = if gone then 1 else 0.06, if gone then 1 else 0.06
+			end
+		end
+		return t > BREAK + 0.5
+	end)
+	Runner.at(job, BREAK, function()
+		for i, q in spikes do
+			if q.crown then
+				for m, part in { q.a, q.b } do
+					part.Size *= 0.72
+					if m == 1 or not phone then
+						local d = (q.cf.Position - there)
+						local away = v3(d.X, 0, d.Z).Unit
+						fling(job, BREAK, part, part.Position, (away * rng:NextNumber(5, 13) + UP * rng:NextNumber(9, 20)) * k, floor + 0.12 * k, v3(rng:NextNumber(-9, 9), rng:NextNumber(-5, 5), rng:NextNumber(-9, 9)), 0.8 + 0.02 * i)
+					else
+						part.Transparency = 1
+					end
+				end
+			end
+		end
+	end)
+	local sheet = plane(job, "frost_floor", 0.5, 0.2)
+	Runner.every(job, function(j: Job): boolean?
+		local t = j.t
+		local a = Motion.outCubic(seg(t, 1.70, 2.0))
+		sheet(CFrame.new(there + dir * 0.2 * k + UP * 0.06), 6.4 * a * k, 6.4 * a * k, rgb(224, 246, 255), if a > 0 then 0.1 + 0.9 * smooth(seg(t, 3.0, 3.6)) else 1)
+		return t > 3.6
+	end)
+	for i = 0, if phone then 3 else 6 do
+		local u = i / (if phone then 3 else 6)
+		burst(job, Build.anchor(job.model, CFrame.new(at(4.4 + 6 * u, 0.4, 0.8 - 0.5 * u))), 1.55 + 0.20 * u, n(4), "smoke_puff", { Name = "Cold", Lifetime = NumberRange.new(0.5, 0.9), Speed = NumberRange.new(2 * k, 5 * k), SpreadAngle = Vector2.new(80, 80), EmissionDirection = Enum.NormalId.Top, Drag = 3, Rotation = NumberRange.new(0, 360), Color = Build.cs(rgb(212, 242, 255)), LightEmission = 0.4, Size = Build.ns(0.5 * k, 1.5 * k), Transparency = Build.ns({ 0, 0.5 }, { 1, 1 }) })
+	end
+	burst(job, Build.anchor(job.model, CFrame.new(there + UP * 0.9 * k)), T.frost, n(20), "glint_star4", { Name = "Rime", Lifetime = NumberRange.new(0.4, 0.8), Speed = NumberRange.new(4 * k, 12 * k), SpreadAngle = Vector2.new(75, 75), EmissionDirection = Enum.NormalId.Top, Drag = 3, Color = Build.cs(rgb(232, 250, 255)), Size = Build.ns({ 0, 0.4 * k }, { 1, 0 }), Transparency = Build.ns(0) })
+	Screen.kick(job, T.frost, 0.5, 0.18, there, 70)
+
+	-- ---- BOLT: out of the card into the man, side branches into the ice
+	local wires = Build.anchor(job.model, CFrame.identity)
+	local bolts = {}
+	for i = 1, if phone then 2 else 5 do
+		bolts[i] = Lightning.new(wires, if i == 1 then 16 else 9, if i % 2 == 1 then rgb(255, 222, 70) else VIOLET, (if i == 1 then 0.34 else 0.16) * k, 0.05 * k, nil, true)
+		Lightning.show(bolts[i], false)
+	end
+	local drawn = -1
+	Runner.every(job, function(j: Job): boolean?
+		local t = j.t - T.bolt
+		if t < 0 then
+			return false
+		end
+		local pic = math.floor(t * 22)
+		local on = t < 0.36
+		if on and pic ~= drawn then
+			drawn = pic
+			local from, to = at(6.6, 7.0, 0.4), chest() + UP * 1.7 * k
+			local points = Lightning.strike(bolts[1], from, to, 0.95 * k, 0.22 * k, rng)
+			for i = 2, #bolts do
+				local a = points[rng:NextInteger(3, #points - 2)]
+				local d = (dir * rng:NextNumber(-0.8, 1) + UP * rng:NextNumber(-1, 0.6) + view * rng:NextNumber(-0.4, 0.5)).Unit
+				Lightning.strike(bolts[i], if i == 5 then to else a, if i == 5 then there + (dir * rng:NextNumber(-2, 2) + view * rng:NextNumber(0, 1)) * k else a + d * rng:NextNumber(1.4, 3) * k, 0.5 * k, 0.2 * k, rng, floor + 0.1)
+			end
+		end
+		for i, b in bolts do
+			Lightning.show(b, on and (i == 1 or (pic + i) % 3 ~= 0))
+		end
+		return not on
+	end)
+	star(job, there + UP * 5.2 * k + view * 0.4 * k, T.bolt, 6 * k, rgb(255, 236, 130), 30)
+	burst(job, Build.anchor(job.model, CFrame.new(there + UP * 3.2 * k)), T.bolt, n(24), "spark_streak", { Name = "Sparks", Lifetime = NumberRange.new(0.25, 0.6), Speed = NumberRange.new(12 * k, 30 * k), SpreadAngle = Vector2.new(180, 180), Drag = 4, Orientation = Enum.ParticleOrientation.VelocityParallel, Color = Build.cs(rgb(255, 244, 170), rgb(200, 120, 255)), Size = Build.ns(0.6 * k, 0.1 * k), Transparency = Build.ns(0, 1), ZOffset = 1 })
+	Screen.kick(job, T.bolt, 1.0, 0.25, there, 70)
+
+	-- ---- he throws a lump of ice, SHIELD: a wall of panes stands up out of nothing
+	local lump = Shapes.rig(job.model, "Lump")
+	for i = 1, 4 do
+		lump.add("Block", CFrame.new(rng:NextNumber(-0.25, 0.25), rng:NextNumber(-0.25, 0.25), rng:NextNumber(-0.25, 0.25)) * CFrame.Angles(i, i * 2, i * 3), v3(1.0, 0.8, 0.7), rgb(80 + 34 * i, 170 + 20 * i, 240), { Neon = true })
+	end
+	local wallAt = at(2.75, 3.4, 0.1)
+	local thrown = Vector3.zero
+	Runner.every(job, function(j: Job): boolean?
+		local t = j.t
+		if t < 2.50 then
+			return false
+		end
+		if t < T.throw - 0.02 then
+			thrown = his()
+			lump.set(CFrame.new(thrown) * CFrame.Angles(0.4, 1, 0.2), k * (0.4 + 0.6 * seg(t, 2.50, 2.60)))
+		elseif t < T.stop then
+			local u = seg(t, T.throw - 0.02, T.stop)
+			lump.set(CFrame.new(thrown:Lerp(wallAt + dir * 0.6 * k, u) + UP * 0.9 * math.sin(u * math.pi) * k) * CFrame.Angles(0, 0, u * 9), k)
+		else
+			lump.hide()
+		end
+		return t >= T.stop
+	end)
+	for i = 1, n(12) do
+		local p = Shapes.plain(if i % 2 == 0 then "Wedge" else "Block", rgb(110, 196, 250):Lerp(WHITE, rng:NextNumber(0, 0.6)), true)
+		p.Size = Vector3.one * rng:NextNumber(0.16, 0.5) * k
+		p.Parent = job.model
+		fling(job, T.stop, p, wallAt + dir * 0.4 * k, (dir * rng:NextNumber(3, 14) + UP * rng:NextNumber(2, 15) + view * rng:NextNumber(-5, 7)) * k, floor + 0.1 * k, v3(rng:NextNumber(-9, 9), rng:NextNumber(-9, 9), 5), 0.7 + 0.03 * i)
+	end
+	local panes: { { part: BasePart, cf: CFrame, far: number, size: Vector3, color: Color3 } } = {}
+	local middle = at(-0.6, 3.3, 0)
+	for row = -1, 1 do
+		for col = -2, 2 do
+			local yaw, tilt = col * 0.36, row * 0.34
+			local d = ((dir * math.cos(yaw) + view * math.sin(yaw)) * math.cos(tilt) + UP * math.sin(tilt)).Unit
+			local p = Shapes.plain("Block", LEAF, true)
+			p.Parent = job.model
+			table.insert(panes, { part = p, cf = CFrame.lookAt(middle + d * 3.5 * k, middle + d * 9 * k), color = LEAF:Lerp(if (row + col) % 2 == 0 then rgb(16, 150, 116) else rgb(170, 255, 220), 0.45), far = math.sqrt(row * row + col * col), size = v3(1.10, 1.04, 0.12) * k })
+		end
+	end
+	Runner.every(job, function(j: Job): boolean?
+		local t = j.t
+		if t < 2.74 then
+			return false
+		end
+		for _, q in panes do
+			local u = Motion.outBack(seg(t, 2.76 + 0.03 * q.far, 2.88 + 0.03 * q.far))
+			local hit = math.exp(-((t - T.stop - 0.045 * q.far) / 0.05) ^ 2)
+			local off = seg(t, 3.16 + 0.03 * q.far, 3.34 + 0.03 * q.far)
+			q.part.CFrame = q.cf * CFrame.new(0, 0, 0.35 * hit * k)
+			q.part.Size = q.size * math.max(0.02, u * (1 - off))
+			q.part.Transparency = if u <= 0 or off >= 1 then 1 else 0.52 - 0.40 * hit
+			q.part.Color = q.color:Lerp(WHITE, 0.6 * hit)
+		end
+		return t > 3.6
+	end)
+	star(job, wallAt + (dir * 0.5 + view * 0.6) * k, T.stop, 4.4 * k, rgb(190, 255, 226), 12)
+	burst(job, Build.anchor(job.model, CFrame.new(wallAt + dir * 0.5 * k)), T.stop, n(16), "glint_star4", { Name = "Chips", Lifetime = NumberRange.new(0.3, 0.6), Speed = NumberRange.new(6 * k, 16 * k), SpreadAngle = Vector2.new(180, 180), Drag = 4, Color = Build.cs(rgb(214, 255, 238)), Size = Build.ns({ 0, 0.45 * k }, { 1, 0 }), Transparency = Build.ns(0) })
+	Screen.kick(job, T.stop, 0.8, 0.22, wallAt, 70)
+
+	-- ---- TWIN: he himself out of violet light, behind the target. Whatever he does, the other one does too, from the other side
+	local twin = Shapes.twin(job, ctx.character, base, k)
+	local lastRoot = there
+	local function mirror(cf: CFrame): CFrame
+		local root = v3(hip().X, floor, hip().Z)
+		local o = (root - there):Dot(dir) / k
+		local where = there - dir * (if o < 0 then o * 0.36 else o * 0.90) * k - view * (root - there):Dot(view)
+		lastRoot = where
+		return CFrame.new(where) * CFrame.Angles(0, math.pi, 0) * CFrame.new(-root) * cf
+	end
+	Runner.every(job, function(j: Job): boolean?
+		local t = j.t
+		if t < 3.44 then
+			return false
+		end
+		local come, go = smooth(seg(t, 3.44, 3.62)), smooth(seg(t, 4.62, 4.86))
+		if go >= 1 then
+			twin.hide()
+		else
+			twin.set(mirror, 1, VIOLET, 0.62, 1 - come * (1 - go))
+		end
+		return go >= 1
+	end)
+	local from, behind = at(4.4, 6.4, 0.4), there + dir * 3.8 * k
+	for i = 1, if phone then 2 else 4 do
+		local draw = streak(job, Build.anchor(job.model, CFrame.new(from)), "soft_band", 0.9, 8)
+		Runner.every(job, function(j: Job): boolean?
+			local t = j.t
+			if t < 3.30 then
+				return false
+			end
+			local head, tail = smooth(seg(t, 3.30, 3.50)), smooth(seg(t, 3.42, 3.64))
+			draw(function(u: number): Vector3
+				local w = tail + (head - tail) * (1 - math.clamp(u, 0, 1))
+				local to = behind + UP * (0.6 + 1.1 * i) * k
+				return from:Lerp(to, w) + (UP * (1.8 - 0.5 * i) - view * 2.6) * math.sin(w * math.pi) * k
+			end, 0.7 * k, if i % 2 == 0 then rgb(255, 160, 240) else VIOLET, if tail >= 1 then 1 else 0.2)
+			return tail >= 1
+		end)
+	end
+	burst(job, Build.anchor(job.model, CFrame.new(behind + UP * 2.6 * k)), 3.50, n(20), "glint_star4", { Name = "Twin", Lifetime = NumberRange.new(0.4, 0.8), Speed = NumberRange.new(4 * k, 12 * k), SpreadAngle = Vector2.new(180, 180), Drag = 4, Color = Build.cs(rgb(236, 180, 255)), Size = Build.ns({ 0, 0.5 * k }, { 1, 0 }), Transparency = Build.ns(0) })
+
+	-- ---- both run: two bands that cross in him
+	local CROSS = T.cross
+	local lines = {
+		{ a = at(4.6, 6.6, 2.2), b = at(16.2, 0.9, 2.2), t = CROSS - 0.02, c = RED, w = GOLD },
+		{ a = at(16.0, 6.8, 2.0), b = at(4.8, 0.8, 2.0), t = CROSS + 0.03, c = VIOLET, w = rgb(255, 214, 255) },
+	}
+	for _, q in lines do
+		local wide = streak(job, Build.anchor(job.model, CFrame.new(q.a)), "soft_band", 0.7, 6)
+		local thin = streak(job, Build.anchor(job.model, CFrame.new(q.a)), "soft_band", 1, 6)
+		Runner.every(job, function(j: Job): boolean?
+			local t = j.t
+			if t < q.t then
+				return false
+			end
+			local head, tail = seg(t, q.t, q.t + 0.06), smooth(seg(t, q.t + 0.24, q.t + 0.52))
+			local function way(u: number): Vector3
+				local w = tail + (head - tail) * (1 - math.clamp(u, 0, 1))
+				return q.a:Lerp(q.b, w) + UP * 0.5 * math.sin(w * math.pi) * k
+			end
+			wide(way, 3.4 * (1 - 0.6 * tail) * k, q.c, if tail >= 1 then 1 else 0.05)
+			thin(way, 1.0 * (1 - 0.6 * tail) * k, q.w, if tail >= 1 then 1 else 0)
+			return tail >= 1
+		end)
+	end
+	local core = there + UP * 3.2 * k
+	star(job, core - view * 1.2 * k, CROSS + 0.02, 15 * k, GOLD, 18)
+	star(job, core - view * 1.6 * k, CROSS + 0.06, 11 * k, rgb(255, 120, 150), 52)
+	Marvels.tools.ring(job, there + UP * 0.12 * k, CROSS + 0.03, "ring_thin", 1.5 * k, 11 * k, 0.45, GOLD, 0.8, 0.1)
+	burst(job, Build.anchor(job.model, CFrame.new(core)), CROSS + 0.02, n(30), "spark_streak", { Name = "Sparks", Lifetime = NumberRange.new(0.3, 0.7), Speed = NumberRange.new(16 * k, 40 * k), SpreadAngle = Vector2.new(180, 180), Drag = 4, Orientation = Enum.ParticleOrientation.VelocityParallel, Color = Build.cs(rgb(255, 232, 160), rgb(255, 80, 110)), Size = Build.ns(0.8 * k, 0.15 * k), Transparency = Build.ns(0, 1), ZOffset = 1 })
+	burst(job, Build.anchor(job.model, CFrame.new(there + UP * 0.4 * k)), CROSS + 0.04, n(10), "smoke_puff", { Name = "Dust", Lifetime = NumberRange.new(0.6, 1.0), Speed = NumberRange.new(5 * k, 12 * k), SpreadAngle = Vector2.new(85, 85), EmissionDirection = Enum.NormalId.Top, Drag = 3, Acceleration = -dir * 12 * k, Rotation = NumberRange.new(0, 360), Color = Build.cs(rgb(236, 214, 184)), LightEmission = 0.1, Size = Build.ns(0.8 * k, 2 * k), Transparency = Build.ns({ 0, 0.4 }, { 1, 1 }), ZOffset = -1 })
+	-- cards rain and are carried away by the wind
+	for i, name in { "card_back", "card_n0", "card_n1", "card_n2", "card_n3" } do
+		burst(job, Build.anchor(job.model, CFrame.new(core)), CROSS + 0.04, if phone then 2 else 4, name, { Name = "Rain", Lifetime = NumberRange.new(1.0, 1.7), Speed = NumberRange.new(9 * k, 19 * k), SpreadAngle = Vector2.new(75, 75), EmissionDirection = Enum.NormalId.Top, Drag = 1.6, Acceleration = -dir * 6 * k - UP * 15 * k, Rotation = NumberRange.new(0, 360), RotSpeed = NumberRange.new(-420, 420), Color = Build.cs(WHITE), LightEmission = 0, Size = Build.ns(0.34 * k), Transparency = Build.ns({ 0, 0 }, { 0.85, 0 }, { 1, 1 }), ZOffset = 0.1 * i })
+	end
+	Screen.kick(job, CROSS, 1.7, 0.4, there, 80)
+	Screen.pulse(job, CROSS, 0.2, rgb(255, 236, 200), 0.05, 0.12, 0.1)
+	Runner.at(job, 4.62, function() -- the other one was only a card after all
+		local h = Build.anchor(job.model, CFrame.new(lastRoot + UP * 2.8 * k))
+		burst(job, h, 0, n(12), "card_back", { Name = "Rest", Lifetime = NumberRange.new(0.5, 0.9), Speed = NumberRange.new(4 * k, 10 * k), SpreadAngle = Vector2.new(180, 180), Drag = 2, Acceleration = -dir * 14 * k, Rotation = NumberRange.new(0, 360), RotSpeed = NumberRange.new(-400, 400), Color = Build.cs(rgb(226, 170, 255)), LightEmission = 0.2, Size = Build.ns(0.32 * k, 0.1 * k), Transparency = Build.ns({ 0, 0 }, { 0.8, 0.2 }, { 1, 1 }) })
+		burst(job, h, 0, n(16), "glint_star4", { Name = "Rest", Lifetime = NumberRange.new(0.4, 0.8), Speed = NumberRange.new(3 * k, 9 * k), SpreadAngle = Vector2.new(180, 180), Drag = 3, Color = Build.cs(rgb(230, 170, 255)), Size = Build.ns({ 0, 0.45 * k }, { 1, 0 }), Transparency = Build.ns(0) })
+	end)
+
+	-- ---- the last card. It shows its back, starts to turn, thinks better of it
+	local last = card(job, "card_back", rgb(250, 214, 120))
+	local glowAt = Build.anchor(job.model, CFrame.new(at(15, 5, 1)))
+	local rays = Build.emitter(glowAt, { Name = "Rays", TextureName = "rays_burst", Lifetime = NumberRange.new(0.14), Speed = NumberRange.new(0), LockedToPart = true, Color = Build.cs(GOLD), LightEmission = 0.9, Size = Build.ns(2.2 * k), Transparency = Build.ns(0.15), ZOffset = -1.5 })
+	local nextRay = 0
+	Runner.every(job, function(j: Job): boolean?
+		local t = j.t
+		if t < T.last - 0.16 then
+			return false
+		end
+		local up, down = Motion.outCubic(seg(t, T.last - 0.16, T.last + 0.12)), smooth(seg(t, 5.74, 5.90))
+		local hand = right()
+		local p = hand + (UP * 1.35 + view * 0.35 + dir * 0.15) * up * (1 - down) * k
+		local e = eye(p)
+		local x = UP:Cross(e).Unit
+		local turn = math.rad(74) * smooth(seg(t, 5.22, 5.44)) * (1 - Motion.outBack(seg(t, 5.50, 5.64))) + 0.12 * math.sin(t * 4)
+		local w = 1.5 * (0.2 + 0.8 * up) * (1 - 0.85 * down) * k
+		if down >= 1 then
+			last.hide()
+		else
+			last.set(p, (e * math.cos(turn) + x * math.sin(turn)).Unit, (UP + x * 0.12 * math.sin(t * 2.6)).Unit, w)
+		end
+		glowAt.CFrame = CFrame.new(p)
+		if t > nextRay and up > 0.6 and down < 0.3 then
+			nextRay = t + 0.06
+			rays:Emit(1)
+		end
+		return down >= 1
+	end)
+	Runner.at(job, T.last, function()
+		burst(job, glowAt, 0, n(12), "glint_star4", { Name = "Gold", Lifetime = NumberRange.new(0.4, 0.8), Speed = NumberRange.new(3 * k, 8 * k), SpreadAngle = Vector2.new(180, 180), Drag = 3, Color = Build.cs(rgb(255, 236, 170)), Size = Build.ns({ 0, 0.4 * k }, { 1, 0 }), Transparency = Build.ns(0), ZOffset = 1 })
+	end)
+	Runner.at(job, 5.88, function()
+		burst(job, glowAt, 0, 1, "emoji_sparkle", { Name = "Wink", Lifetime = NumberRange.new(0.32), Speed = NumberRange.new(0), Color = Build.cs(GOLD), Size = Build.ns({ 0, 0.2 * k }, { 0.3, 0.9 * k }, { 1, 0 }), Transparency = Build.ns(0), ZOffset = 1.5 })
+	end)
+	local lamp = Build.light(Build.anchor(job.model, CFrame.new(there + (UP * 4 + view * 2) * k)), rgb(255, 176, 90), 0, 18 * k)
+	Runner.every(job, function(j: Job): boolean?
+		local t = j.t
+		local function flash(when: number, f: number): number
+			return if t > when then math.exp(-(t - when) * f) else 0
+		end
+		local a, b, c, d = flash(T.flame - 0.1, 5), flash(T.frost, 5), flash(T.bolt, 9), flash(CROSS, 6)
+		lamp.Color = if t < 1.6 then rgb(255, 150, 70) elseif t < 2.1 then ICE elseif t < 3.2 then rgb(255, 238, 150) else rgb(255, 170, 200)
+		lamp.Brightness = 2.0 * math.max(a, 0.7 * b, c, d)
+		return t > 4.8
+	end)
+end
+
+return Cards
 ]])
 put(kit, "Char", "ModuleScript", [[
 --!strict
@@ -8683,7 +9240,7 @@ function Shapes.twin(job: Job, character: Model?, feet: CFrame, k: number): Twin
 				c.Anchored, c.CanCollide, c.CanQuery, c.CanTouch, c.CastShadow, c.LocalTransparencyModifier = true, false, false, false, false, 0
 				c.Transparency = 1
 				c.Parent = model
-				table.insert(limbs, { part = c, size = real.Size, color = real.Color, mesh = mesh, meshScale = if mesh then mesh.Scale else nil, clear = real.Transparency, at = function(): CFrame
+				table.insert(limbs, { part = c, size = real.Size, color = (real :: any).Color or Color3.fromRGB(150, 140, 150), mesh = mesh, meshScale = if mesh then mesh.Scale else nil, clear = real.Transparency, at = function(): CFrame
 					return real.CFrame
 				end })
 			end
@@ -8781,6 +9338,7 @@ Sounds.ids = {
 	toy_box = "", -- toys, see Toy.luau (sfx_lib/toy.py)
 	last_note = "", -- orchestra, see Orchestra.luau (sfx_lib/orchestra.py)
 	great_bear = "", -- stars, see Stars.luau (sfx_lib/stars.py)
+	wild_deck = "", -- cards, see Cards.luau (sfx_lib/cards.py)
 	thread_dance = "", -- threads, see Puppet.luau (sfx_lib/puppet.py)
 	paper_dragon = "", -- paper, see Paper.luau (sfx_lib/paper.py)
 	delete_file = "", -- delete, see Delete.luau (sfx_lib/delete.py)
@@ -9479,6 +10037,9 @@ put(kit, "StageMoves", "ModuleScript", [[
 -- The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217.
 return {
 	toy = { go = 0.75, stop = 3.43, count = 104, free = false, hands = { "fist", "open" }, mood = { { 0, "focus" }, { 0.75, "effort" }, { 1.25, "focus" } }, data = "OzOZPbP,OXOzP(P&OzOFP4OzX#NRRHX#QDMNOxOzOkOsOzOmUEUEQ/OzOcP8OzNhOzR=PCOzOzOYPaP.ONOzP-OuOzO?PIOzX#NRRHX#QDMNOnOzO%OROzO0UEUEQ/OzO_P(OzNhOzR?P3OzOyOVP_P5O1O{P<OLO|O+Q-OxX#NRRHX#QDMNOgOzNSO@OzNgUEUEQ/OzOXOlOzNgOzRBOxOzOyORP^P=NnO|PLN}P%NsQoOsX#NRRHX#QDMNOhOzN_OFOzNpUEUEQ/OzOQOOOzNfOzRFO[OzOyONP]PCNRO}PYNVP*NcREOnX#NRRHX#QDMNOkOzNuOPOzO&UEUEQ.OzOJO2OzNfOzRJO>OzOxOKP[PHN=P#PfN8P/NVRnOiX#NRRHX#QDMNOmOzO*OXOzO5UEUEQ.OzODNsOzNeOzRMO$OzOxOHPZPLN-P#PoMzP4NMS/OeX#NRRHX#QDMNOoOzO:OaOzOBUEUEQ.OzO?N]OzNdOzRPNkOzOxOFPZPOM}P$PvMfP9NFSEOaX#NRRHX#QDMNOrOzOJOhOzOPUEUEQ.OzO<NPOzNdOzRRN_OzOxOEPZPQMuP%P{MUP<NASSO^X#NRRHX#QDMNOuOzO]OoOzOaUEUEQ.OzO;NOOzNdOzRRN]OzOxOEPZPQMsP%P~MKP>N>SZO]X#NRRHX#QDMNOxOzOpOvOzOqUEUEQ.OzO;NOOzNdOzRRN]OzOxOLPZPQMtP%Q#MHP>N<SZO]X#NRRHX#QDMNO{OzO~O|OzO}UEUEQ.P&O=NOObNdP$RQN]OfOxOaP[POMxP$P~MJP=N;SWO_X#NRRHX#QDMNO~OzP+P%OzP(UEUEQ-P7OLNUO9NeP2RDNbODOyOgP^PMM}P$P{MNP<N;SQObX#NRRHX#QDMNP%OzP2P)OzP.UEUEQ-P?OgN^O4NgP9R0NiO@OyOjP_PJN)P#PwMTP9N<SHOeX#NRRHX#QDMNP'OzP9P-OzP4UEUEQ,P<P%NiOINjP7QwNpOQOzOmPbPGN2P#PrM^P6N?S=OiX#NRRHX#QDMNP*OzP@P1OzP9UEUEQ,P/P:NpOhNkP,QfNuOkOzOaPbPCN=O~PkMjP3NCS/OlX#NRRHX#QDMNP,OzPFP5OzP>UEUEQ,OzPANsOzNlOzQ_NwOzOzOcPbP:NPO}PfMrP/NJRyOqX#NRRHX#QDMNP8OzPcPHOzPQUEUEQ,OzPANsOzNlOzQ_NwOzOyOjPiP#N~OzPTN&P&NiRJOyX#NRRHX#QDMNPgOzQmQ8OzQ@UEUEQ+P=P2O$N~NiP]R%O.N=OuOSP}OYOhOzP&N_OvO_Q>P$X#NRRHX#QDMNQ3OzR{R1OzR1UEUEQ)PTO_OPN]NaQ0S4OmMaOqO4Q9O3PTO}O8O]OvQ&ObOwX#NRRHX#QDMNQ5OzS;RROzREUEUEQ'PPO(P*O)NTQ(TUPZNIOmNsQKNpQ3P&NHPaP.R9N:O]X#NRRHX#QDMNPtOzRXR-OzQsUEUEQ%P3NZPOOfNMPGUUQ4OUOmN^QNNdQJP)MmQLPHRvMPOGX#NRRHX#QDMNPCOzQ1P}OzPnUEUEQ%OzNTPUOzNLOzUeQ=OzOmNYQNNeQHP)MYQgPRS)MBOCX#NRRHX#QDMNOyOzOxOxOzOxUEUEQ%OzNTPTOzNLOzUeQ<OzOmN]QNNjQ>P'M_QcPNR{MJOEX#NRRHX#QDMNOnOzOSOYOzO^UEUEQ%OzNXPNOzNKOzUbQ3OzOmNcQNNoQ4P&MjQVPIRhMXOIX#NRRHX#QDMNOlOzONOUOzOYUEUEQ&OzN[PGOzNKOzU]Q(OzOmNhQNNuQ(P%MtQJPCROMiOLX#NRRHX#QDMNOkOzOJOROzOVUEUEQ&OzN^PCOzNJOzUZQ#OzOmNgQNO#PrP#M~Q@P=R6M~ORX#NRRHX#QDMNOeOzO2OAOzODUEUEQ&OzN_PCOzNJO{UZP~OzOmNyQNO1PQO}N4Q,P5QsNJO^X#NRRHX#QDMNOUOzN^NzOzN|UEUEQ&OzNgP5OzNJP7UUPpO~OmO,QPOBP-O{NPPcP)QDO.OnX#NRRHX#QDMNOKOzN?NgOzNeUEUEQ'OzNtOwOzNJPgUKPTP:OmO<QPOROgOyNtP2O|PlOyOzX#NRRHX#QDMNOLOzNFNoOzNjUEUEQ(OzO%O^OzNIQBU@P5PhOmOEQOO^OPOyO6OaOxP>PZP$X#NRRHX#QDMNOYOzNvO6OzO1UEUEQ(OzO,OPOzNIQrU6OvQ6OmOEQNO_OLOyOIOBOvP(PyP&X#NRRHX#QDMNOtOzOeOlOzOiUEUEQ(OzO,OPOzNIR.U1OhQJOmOFQMOWOXOyOIO>OuP/PsP&X#NRRHX#QDMNP3OzPJPBOzP<UEUEQ'OzO*OSOzNIR-U2OiQJOlOAQLOJOnOzO:OMOuPQPQP$X#NRRHX#QDMNPEOzPsPfOzPXUEUEQ&OzO$O]OzNIR&U5OmQDOkO/QKO:P+O{N}OhOwQ,P#O{X#NRRHX#QDMNPNOzQ+PyOzPgUEUEQ#OzNvOlOzNIQrU:OuQ7OkNwQJO+PCO|N^P+O|QhOKOsX#NRRHX#QDMNPNOzQ-P}OzPhUEUEP}OzNmOyOzNJQYUCP&P}OkNdQLNyPYO~N?PJP(R@NzOjX#NRRHX#QDMNPGOzP|PsOzP^UEUEP{OzNfP(OzNKQ8UOP8P_OkNSQQNpPiP#N%PgP1RiNWObX#NRRHX#QDMNP:OzP^PXOzPIUEUEPzOzNcP,OzNMPkUaPNP<OkNKQWNmPgP#MqP~P9R~NGO]X#NRRHX#QDMNP,OzO~P-OzOxUEUEPzOzNcP,OzNNP5UtPlO}OlNKQ[NpP=O|MnQ&P:S'NfOdX#NRRHX#QDMNP8OzNROHOzNWUEUEPzOzNiO{OzNOP1UyPoO|OlNRQ^NtO]OxMuPGP)S$OnOxX#NRRHX#QDMNPFOzMZO*OzMeUEUEPzOzO#OHOzNOQ'UhPDPOOlNYQ[NvOAOvM~OLOnRwPuP-X#NRRHX#QDMNP4OzNeOPOzNiUEUEP{OzO-O2OzNNQqUWO{Q6OlNYQZNsOUOxN$O+OeRvQ%P0X#NRRHX#QDMNOvOzPWP9OzPRUEUEPzP%O*O8OeNNQyUUOwQ<OkNRQVNmP'O{MyOFOlS%PBP%X#NRRHX#QDMNOjOzQ_PfOzQRUEUEPzP.NyOSOSNNQnUXP#Q3OkNGQSNePYP#MmP$O|S1OBOoX#NRRHX#QDMNOgOzQxPsOzQiUEUEPyP/NhOzO]NOQTUaP4PyOkN<QQN_Q(P&M^PdP4S6NGOXX#NRRHX#QDMNOiOzQ]PhOzQOUEUEPxP'NYP;OqNOQ.UkPOPUOkN4QUN[Q:P(MRQ?PHS7MkOIX#NRRHX#QDMNOqOzPkPBOzPeUEUEPxOzNUPCOzNPPTUzPvP.OlN5Q[NcPiP$MMQhPTS7MnOJX#NRRHX#QDMNP.OzNOO:OzNZUEUEPxP$NVP?OiNQO~V,Q>OzOlNEQ_NpOiOyM^Q$P;S2O4OkX#NRRHX#QDMNP@OzLEN<OzLbUEUEPzP.NyOTO_NOPzUpPZPHOlNWQ[NvO@OvMzOSOpRyPoP-X#NRRHX#QDMNP-OzN,O,OzN:UEUEP{OzO-O2OzNNQwUVOyQ:OlNYQYNrOYOxN%O(OdRvQ#P/X#NRRHX#QDMNOvOzPkPBOzPcUEUEPzP(O(O<O^NNQxUVOxQ;OkNNQUNiP0O{MwOLOmS)P5P#X#NRRHX#QDMNOmOzQtPtOzQcUEUEPzP/NvOZOSNOQjUYP&Q/OkN@QRNaPdP$MgP0P$S6O0OjX#NRRHX#QDMNOlOzQ{PzOzQiUEUEPyP.NeP#ObNOQNUcP9PsOkN4QRNYQ.P'MUPpP9S<N:OSX#NRRHX#QDMNOnOzQQPhOzQCUEUEPxP$NWP<OtNOQ%UnPWPMOkN,QVNWQ6P(MHQJPMS>MfOEX#NRRHX#QDMNOvOzPMP6OzPHUEUEPxOzNUP@OzNPPGU~Q%P(OlN0Q[NcPQO~MFQgPTS>N$OMX#NRRHX#QDMNP4OzMjNsOzM{UEUEPxP)N[P4OYNQP+V)Q9O{OlNFQ_NrOOOwM_P_P1S2OeOvX#NRRHX#QDMNP;OzL2N-OzLRUEUEPzP,O&O?OgNOQ4UhPGP[OlNYQZNvO6OvM}O5OhRuQ5P3X#NRRHX#QDMNP(OzN[OAOzNhUEUEPzOzO0O+OzNOQzUROoQ=OlNVQXNoOXOxN$NyOaRxQ.P2X#NRRHX#QDMNOvOzQ2PVOzQ&UEUEPzP+O)O9OVNOQvUSOrQ:OkNHQTNeP3O|MrOKOlS/P4P#X#NRRHX#QDMNOqOzR'Q%OzQoUEUEPyP1NuOZOONOQhUWO~Q.OkN7QQNYPiP$M]P2P%S>O*OhX#NRRHX#QDMNOpOzR(Q)OzQoUEUEPxP/NcP$O^NOQLUaP7PrOkN'QQNQQ6P)MIPuP=SFN1ONX#NRRHX#QDMNOqOzQ[PrOzQIUEUEPxP%NTP?OsNPQ&UnPXPNOkMxQUNNQHP+M;QLPRSGMYO>X#NRRHX#QDMNOuOzPjPGOzPbUEUEPxOzNRPCOzNQPKU~Q)P*OlMvQZNPQBP*M5QdPZSGMMO:X#NRRHX#QDMNOwOzOlOoOzOoUEUEPxOzNRPBOzNQOzV/QMOzOlM}QZNVQ.P'M:Q[PUSBMaO@X#NRRHX#QDMNOsOzO1OGOzO>UEUEPyOzNZP5OzNPOzV(Q6OzOlN/QZNbPpP%MGQCPIS5N(OMX#NRRHX#QDMNOkOzNrO1OzO*UEUEPzOzNfP$OzNOOzUzPuOzOlN@QZNoPSO~MYQ%P;RzNSOZX#NRRHX#QDMNO]OzNjO$OzO(UEUEP{OzNjOyOzNNOzUvPjOzOlNUQVO.P2O{MqPeP/RPO+OjX#NRRHX#QDMNO+OzNHNFOzN~UEUEP}P/NnOwOFNNPGUfPeNkOqNwQ3OWOeOzNJP;O~QVOrOyX#NRRHX#QDMNNBOzMvMWOzNpUEUEQ2PKO;OeNsNJQ0T/P;MaOwO@PbP'O?OzODObOyP4PkO}X#NRRHX#QDMNN.OzM{MTOzNzUEUEQIPBOqOKOFNEPxR/OcNjOzOaPKP@O+O|P;O.P#N}QLOvX#NRRHX#QDMNNhOzNmNOOzOHUEUEQSOzP-O@OzNCOzQ5OIOzOzOaPKPEO,O|PdNrP(NGQaOrX#NRRHX#QDMNO]OzOqO[OzO~UEUEQSOzP-OAOzNCOzQ5OIOzOzOaPKPEO8O|PhNuP(N6QROtX#NRRHX#QDMNOvOzPEP$OzPDUEUEQSOzP*OHOzNCOzQ9OQOzOzOaPKPEOIO{PgO'P'N*Q6OvX#NRRHX#QDMNOpOzPVP#OzPWUEUEQSOzP#OXOzNCOzQ?ObOzOzOaPKPGO^O{PiO<P%MyPnOwX#NRRHX#QDMNOlOzPaO}OzPdUEUEQTOzOwOmOzNBOzQGOtOzOzOaPKPHOtOzPlOTO~MlPDOyX#NRRHX#QDMNOlOzPfO~OzPiUEUEQTOzOoP$OzNBOzQOP+OzOzOaPKPHP,OzPnOqO{MbOvOzX#NRRHX#QDMNOnOzPeP$OzPgUEUEQTOzOiP2OzNBOzQUP9OzOzOaPKPIP>OyPoP.OxMYOMO{X#NRRHX#QDMNOqOzP[P$OzP]UEUEQTOzOgP8OzNBOzQXP?OzOzOaPKPIPKOyPoPDOuMTO.O{X#NRRHX#QDMNOtOzPLP#OzPMUEUEQTOzOgP8OzNBOzQXP?OzOzObPKPIPUOxPoPTOtMQNtO{X#NRRHX#QDMNOvOzPAO~OzPAUEUEQTOzOgP8OzNBOzQXP?OzOzObPKPIPaOxPoPbOrMNNaO{X#NRRHX#QDMNOvOzP?O~OzP?UEUEQTOzOeP<OzNBOzQZPCOzOzObPKPIPkOxPoPnOqMLNMO{X#NRRHX#QDMNOvOzP@O~OzP@UEUEQSOzObPDOzNCOzQ^PJOzOzObPKPIPtOwPoPzOoMJN;O{X#NRRHX#QDMNOvOzP>O~OzP>UEUEQSOzO]PMOzNCOzQbPROzOzOaPKPIP}OwPoQ*OnMIN+O{X#NRRHX#QDMNOvOzP;O~OzP;UEUEQSOzOXPVOzNCOzQfP[OzOzOaPKPIQ(OwPoQ4OmMHMyOzX#NRRHX#QDMNOwOzP7O}OzP7UEUEQROzOUP_OzNDOzQjPeOzOzOaPKPIQ-OwPoQ=OlMGMnOzX#NRRHX#QDMNOxOzP1O|OzP1UEUEQROzOSPfOzNDOzQlPjOzOzOaPKPIQ1OwPoQDOkMGMfOzX#NRRHX#QDMNOxOzP+O|OzP+UEUEQROzORPgOzNDOzQmPlOzOzOaPKPHQ2OwPoQIOjMFMaOzX#NRRHX#QDMNOzOzP#O{OzP#UEUEQROzORPgOzNDOzQmPlOzOzOgPKPFQ2OwPpQJOkMHM_OzX#NRRHX#QDMNP'OzO{P'OzOwUEUEQRO}ORPgOrNDP#QmPlOiOzOmPOP@Q1OwPkQJOlMUM_OyX#NRRHX#QDMNP8OzO|P7OzOpUEUEQTP&OVPdOcNBP0QuPlOGOzOePVP7Q/OxP]QIOoMtM_OwX#NRRHX#QDMNPGOzO~PEOzOkUEUEQVP+O]P]OZN?P9R'PmO8OzOXPaP,Q-OyPJQGOsNBMaOvX#NRRHX#QDMNPOOzO~PMOzOgUEUEQZP-OfPUOZN;P=R9PnO9OyOMPjO|Q*OzP6QDOwNwMcOtX#NRRHX#QDMNPROzO}POOzOeUEUEQ^P,OnPNOcN7P;RKPoOGOyOAPrOrQ'O{O|QAO{OOMgOsX#NRRHX#QDMNPPOzOzPLOzOdUEUEQbP(OuPHOlN4P4RZPpO[OyO6PxOiQ#O{OhQ=P#P'MmOrX#NRRHX#QDMNPIOzOwPEOzOdUEUEQdP#OyPDOuN1P)RgPpOpOyO.PyObP|O|OVQ9P%POMtOqX#NRRHX#QDMNP=OzOsP8OzOfUEUEQeOzO{PCOzN1OzRjPqOzOyO)PyOaPxO|OJQ4P&PjM|OrX#NRRHX#QDMNP+OzOnP%OzOiUEUEQeOzO{PCOzN1OzRjPqOzOyO*PxOfPrO{OGQ0P%PlN(OsX#NRRHX#QDMNOhOzObO_OzOmUEUEQdOzOzPBOzN1P*RgPoOTOyO7PlOtPkOzOTQ*O~PLN3OvX#NRRHX#QDMNODOzOQO:OzOnUEUEQ_OzOuP@OzN6P@RHPbO)OzOLPYP(PaOzOqP}OyOoNBOyX#NRRHX#QDMNO7OzOFO+OzOiUEUEQYOzOmP<OzN=PAQ{PMO@OzOdPMP4PTOyP4PrOvO1NWO|X#NRRHX#QDMNOEOzOCO8OzO_UEUEQUOzOgP9OzNAP+Q]P?OmOzOaPKP7PEOyPKPeOuNeNrO|X#NRRHX#QDMNOnOzOAO^OzOJUEUEQTOzOgP9OzNBOzQXP>OzOzOiPNP0P+OzPPPSOwNdO<O{X#NRRHX#QDMNPHOzO)P.OzNwUEUEQUP*OkP2OVNAP(Q[P9O^OzO^P]O}OcOzP?P3OyO.O|OzX#NRRHX#QDMNPnOzNlPFOzNOUEUEQYP6P%OmODN<P2QoP$OM" },
+	music = { go = 1.17, stop = 3.43, count = 104, free = false, hands = { "fist", "open" }, mood = { { 0, "focus" }, { 1.17, "effort" }, { 1.67, "focus" } }, data = "OzO_PbP#PIOzP#PhOyOTNkOyX#NRRHX#QDMNOzOzOtOxOzOtUEUEQ/OzO_PJOzNiOzRBPSOzOzOaPbP#PEOzP$PcOyORNsOyX#NRRHX#QDMNOzOzOWOoOzOYUEUEQ/OzOcPBOzNiOzR>PKOzOzOaPbP%P9OzP(PQOyOLO1OzX#NRRHX#QDMNOyOzOCOhOzOGUEUEQ/OzOhP7OzNiOzR9P@OzOzOaPbP'P*OzP,P?OyODOOOzX#NRRHX#QDMNOyOzODOhOzOIUEUEQ/OzOnP(OzNiOzR3P2OzOzObPbP)OyOzP0P.OzO=OlOzX#NRRHX#QDMNOyOzOIOjOzOMUEUEQ/OzOtOuOzNiOzR-P$OzOzObPbP+OnOzP3OzOzO6P)OzX#NRRHX#QDMNOxOzOLOkOzOPUEUEQ/OzOzOgOzNiOzR'OrOzOzOcPbP-OcOzP7OlO{O0PAOzX#NRRHX#QDMNOxOzOOOkOzOSUEUEQ/OzP#OYOzNhOzQ~OfOzOzOcPbP/OVOzP:O]O{O*PVOyX#NRRHX#QDMNOxOzOROlOzOVUEUEQ/OzP'OQOzNhOzQzO]OzOzOcPbP1OMO{P>OPO|O$PlOyX#NRRHX#QDMNOwOzOVOmOzOYUEUEQ/OzP(ONOzNhOzQyOYOzOzObPbP2OEO{PAODO}N{P~OxX#NRRHX#QDMNOwOzOYOnOzO^UEUEQ/OzP(ONOzNhOzQyOYOzOzObPbP4O>O{PDO:O~NvQ1OxX#NRRHX#QDMNOvOzO^OnOzObUEUEQ/OzP(ONOzNhOzQyOYOzOzOaPbP6O7O{PGO1O~NqQ>OwX#NRRHX#QDMNOvOzObOoOzOeUEUEQ/OzP(OMOzNhOzQyOXOzOyOaPcP7O1O{PJO*P#NlQJOwX#NRRHX#QDMNOvOzOdOpOzOgUEUEQ0OzP*OJOzNfOzQzOTOzOyO_PdP9O,O{PMN~P$NgQUOvX#NRRHX#QDMNOvOzOeOpOzOiUEUEQ2OzP,OEOzNcOzQ{OOOzOxO^PeP;O'O|PPNxP%NcQaOuX#NRRHX#QDMNOvOzOgOqOzOjUEUEQ3OzP/O@OzN^OzQ|OIOzOwO]PgP<N~O|PSNrP&N^QjOtX#NRRHX#QDMNOvOzOhOqOzOkUEUEQ5OzP1O:OzNZOzQ}OBOzOwO]PhP>NzO|PVNlP'NYQsOtX#NRRHX#QDMNOuOzOiOqOzOlUEUEQ7OzP4O4OzNVOzQ~O<OzOvO[PiP?NuO|PYNfP(NUQ{OsX#NRRHX#QDMNOuOzOiOqOzOlUEUEQ8OzP6O/OzNSOzR#O7OzOvOZPjPANqO|P]NaP)NQR'OrX#NRRHX#QDMNOuOzOiOqOzOlUEUEQ9OzP8O,OzNQOzR#O3OzOvOZPjPBNlO}P_NZP*NNR.OqX#NRRHX#QDMNOuOzOiOqOzOlUEUEQ9OzP8O+OzNPOzR$O2OzOvOZPjPDNhO}PcNTP+NJR6OpX#NRRHX#QDMNOuOzOiOqOzOlUEUEQ9OzP8O+OzNPOzR$O2OzOvOYPjPFNcO}PfNOP,NGR>OoX#NRRHX#QDMNOtOzOgOpOzOkUEUEQ9OzP8O+OzNPOzR$O2OzOvOYPjPHN[O~PjNIP-NDRGOmX#NRRHX#QDMNOsOzOeOnOzOiUEUEQ9OzP9O*OzNQOzR#O0OzOvOYPjPJNUO~PnNBP/NARQOkX#NRRHX#QDMNOrOzOcOmOzOhUEUEQ9OzP;O&OzNQOzQ}O,OzOvOYPjPLNOO~PrN;P1N>R[OiX#NRRHX#QDMNOrOzOcOmOzOhUEUEQ8OzP=N|OzNQOzQ{O&OzOvOYPjPNNJP#PvN3P3N<RfOgX#NRRHX#QDMNOsOzOfOnOzOjUEUEQ8OzP?NwOzNROzQxN|OzOvOZPjPPNFP#PzN-P5N;RnOeX#NRRHX#QDMNOtOzOjOqOzOnUEUEQ8OzPANtOzNROzQwNxOzOvOZPjPQNDP#P}N(P6N;RsOcX#NRRHX#QDMNOwOzOqOuOzOsUEUEQ7OzPANsOzNROzQvNwOzOvOZPjPNNJP#Q%M|P7N=RtObX#NRRHX#QDMNP'OzP0P*OzP+UEUEQ7OzPANsOzNROzQvNwOzOuOmPnP>NmO|P{M}P2NOR[OhX#NRRHX#QDMNPROzQ8PnOzPvUEUEQ7P;P5N~O&NRPTR1O*NHOtO^PzO}OKOzPXNHP$O.QjOuX#NRRHX#QDMNP~OzRLQ_OzQnUEUEQ7PTOiOINXNOQ)S#O^MaOsOHQ.OXP6O{OzO9OwP3PBO{X#NRRHX#QDMNQ-OzS'R/OzR:UEUEQ6PVO3O|NsNMQ-T(PBN.OrO2Q;O9PvO~O6P8O~Q>NoOpX#NRRHX#QDMNPxOzRoR)OzR+UEUEQ6PANcPJONNKPbT|P{O1OrNqQAO&QAP%NVQ.P4R+MhO[X#NRRHX#QDMNPTOzQrQHOzQDUEUEQ5OzNOP]OzNJOzUCQ6OzOrNrQAN~QIP&N4QcPDRJM=OOX#NRRHX#QDMNP+OzPIP@OzP>UEUEQ5OzNOP]OzNJOzUCQ6OzOrNqQAO)Q;P%N1QjPDRHMAOQX#NRRHX#QDMNOiOzOEOOOzORUEUEQ6OzNQPXOzNIOzUAQ0OzOrNqQAO5Q&P#NAQUP;R2M^OZX#NRRHX#QDMNOVOzO$O0OzO<UEUEQ7OzNWPMOzNHOzU;PxOzOrNrQAOCPrO}NXQ;P1QkN#OdX#NRRHX#QDMNOJOzO,O,OzOIUEUEQ8OzN^PDOzNGOzU5PfOzOrNrQAORPnO|NtQ$P*Q?N8OjX#NRRHX#QDMNO>OzOTO4OzOtUEUEQ8OzN_PBOzNGOzU4PcOzOrOGQ<OfPzO{O1PyP%PmN2OnX#NRRHX#QDMNN~OzP2O2OzPVUEUEQ8P+NfPFOTNHPFT~PfNeOtOPQ)O{Q4OzOUQ.O}P2MlOsX#NRRHX#QDMNNhOzPVO*OzQ(UEUEQ8P6O%PZOGNLPkT*PsN<OuOYPqP0QJOxP$QLOvOQM@O|X#NRRHX#QDMNNuOzPXO3OzQ%UEUEQ8P.OAPrOfNQPOS-Q%O<OvOYPjP7QPOwPFQoOoO*M$P'X#NRRHX#QDMNONOzP5OWOzPGUEUEQ7OzOJPyOzNROzRmQ*OzOvO_PlP/Q/OyPQR&OnO$M.P'X#NRRHX#QDMNPJOzNyP-OzNkUEUEQ9P%OKPrOeNQP.RqQ$OHOvOTP{OwP=OzP>QYOwOHN0O{X#NRRHX#QDMNQEOzM?PJOzLsUEUEQHP2OSP6OJNCPLS:PMNkOwODQ5O^O;OyOpPMO|P5P+OzX#NRRHX#QDMNQpOzLXPJOzL&UEUEQ^P2OaO?OWN/PLSoOcO-OwO+QFOJNMOvO?O,OrP}R$P,X#NRRHX#QDMNQUOzM4P:OzLgUEUEQoP&OjN^OsM}P0T8O.OiOwNpQHODN4OtNyN&ObQGS$P:X#NRRHX#QDMNPWOzNrP&OzNcUEUEQqOzOkNUOzM{OzT=O'OzOwNqQHOJN@OuNrMhO^QJS.P:X#NRRHX#QDMNOZOzP:OlOzPDUEUEQqOzOjNYOzMzOzT?O*OzOwNqQHOUNUOwO$MyOfQ5RpP3X#NRRHX#QDMNO6OzPaOYOzPxUEUEQrOzOdNlOzMyOzTEO4OzOwNpQHObNjOxO:N:OnPoRLP,X#NRRHX#QDMNO7OzPVOTOzPpUEUEQsOzO[O#OzMxOzTKO@OzOwNpQHOiNqOyOONTOsPNR2P'X#NRRHX#QDMNOQOzP4O^OzPDUEUEQsOzOYO)OzMxOzTMOCOzOwNoQHOmNdOyOZNaOuP>R3P%X#NRRHX#QDMNOqOzOPOcOzOWUEUEQsOzOZO'OzMxOzTLOAOzOwNoQHOoNFOyObNOOvP8RVP%X#NRRHX#QDMNP&OzNrO]OzNwUEUEQrOzOeNpOzMzOzTDO,OzOwNpQHOqN(OyOfN)OuP3S/P%X#NRRHX#QDMNP+OzNfO]OzNiUEUEQoOzOoNVOzM|OzT9NnOzOwNqQHOqMuOyOiMXOuP0SWP%X#NRRHX#QDMNP'OzO8OkOzO:UEUEQnOzOtNJOzM}OzT4NbOzOwNzQHOlN4OxOlM8OsP2SZP&X#NRRHX#QDMNO}OzPrP?OzPiUEUEQnP$OsNLOhM}P$T5NdOhOwO7QHO]O-OyOaMVOnPLRfP(X#NRRHX#QDMNO|OzS2Q4OzRtUEUEQoP;O[N~O2M}P;TKOBO2OwO-QHOJP@O{OCNkOoQ,PaO~X#NRRHX#QDMNOxOzTJQkOzT$UEUEQoP@O5OtO<M|P@TsPIO<OwNpQHO:QCP$NzPFP$QgN>OlX#NRRHX#QDMNOqOzSzQ_OzSVUEUEQpP/NrP[OgM|P/U6Q@OgOwN^QHO4QnP&NZQkP=R'LvOXX#NRRHX#QDMNOqOzQuPlOzQeUEUEQpOzNkPmOzM{OzU>QSOzOwN[QHO:QiP%NQR=PER*LYOUX#NRRHX#QDMNOeOzOlOaOzOwUEUEQpOzNkPlOzM{OzU=QQOzOwNlQHOJQQP#NbR3P<QkLmO^X#NRRHX#QDMNOFOzNzN~OzO>UEUEQqOzNqPdOzMzOzU7Q=OzOwNqQHO^Q;O|O&QtP/Q2M1OhX#NRRHX#QDMNO7OzNnNoOzO9UEUEQsOzNyPWOzMyOzU/P}OzOwNqQHOmQ'O{OJQVP%PMMUOpX#NRRHX#QDMNOCOzN{O&OzO?UEUEQtOzO#POOzMxOzU)PhOzOwNpQHOrPuOzOgQ<O}O|MwOsX#NRRHX#QDMNOjOzO?OUOzOKUEUEQtOzO$PNOzMwOzU(PfOzOwOGQCOoPmO{OmQ,O}OuN/OtX#NRRHX#QDMNP0OzO^P%OzOXUEUEQoP.O)PKOMM|PITqPdNYOvOIQ-OhPgO{OdQ#O~P/N<OtX#NRRHX#QDMNP>OzOlP6OzO^UEUEQXP;OAP@O>N3PqStP]N/OvO@PrOcPaO{OVPxP#PNNGOtX#NRRHX#QDMNP=OzOiP3OzOZUEUEQBP1O[P5ObNHPSRrPVO6OvO9PjOaPSO{OJPrP$PjNWOtX#NRRHX#QDMNP0OzOTO|OzOOUEUEQ;OzOeP1OzNOOzRSPTOzOvO:PjOkP7OzOFPiO~PiNzOvX#NRRHX#QDMNOhOzNpOAOzO&UEUEQ;OzOgP.OzNOOzRQPPOzOvOEPjP$OgOzO]PEOzP1OhOzX#NRRHX#QDMNO:OzN$N[OzNOUEUEQ;OzOtOoOzNOOzRCP+OzOvOWPjP;O9O{P.OeO{O*PmOyX#NRRHX#QDMNO)OzMwNQOzNLUEUEQ:OzP*OJOzNOOzR2OVOzOvOZPjPHN|O}P[O'P'N1QZOuX#NRRHX#QDMNODOzNhO+OzO*UEUEQ:OzP2O:OzNPOzR*OAOzOvOZPjPIN}O}PrNdP,MjQrOtX#NRRHX#QDMNOrOzOtOqOzOxUEUEQ:OzP2O:OzNPOzR*OAOzOvOZPjPEO0O|PqNgP*MmQdOuX#NRRHX#QDMNP)OzPPP5OzPHUEUEQ:OzP.OAOzNOOzR-OIOzOvOZPjP@OCO{PiNyP'M}QDOwX#NRRHX#QDMNP,OzPfP=OzPYUEUEQ;OzP(ONOzNOOzR3OYOzOvOYPjP:OWO{P^O5P$N5PzOxX#NRRHX#QDMNP.OzPkPBOzP^UEUEQ;OzO}O^OzNOOzR:OmOzOvOYPjP4OkOzPROOO}NNPROyX#NRRHX#QDMNP3OzPfPEOzPVUEUEQ;OzOwOkOzNNOzR@O|OzOvOYPjP,OwOzPEOhO{NnP1OzX#NRRHX#QDMNP8OzPSPFOzPCUEUEQ<OzOuOqOzNNOzRCP'OzOvOZPjP$O{OzP8OxOzO1O{OzX#NRRHX#QDMNP?OzP7PDOzP'UEUEQ<OzOuOqOzNNOzRCP'OzOvORPmOtO{OzP)O|OzOVOxOzX#NRRHX#QDMNPQOzP)PPOzOnUEUEQ>P(OrOpOZNLP<RLP(N|OvOBPyOdOzOzOnO{OzP.OyOzX#NRRHX#QDMNPfOzP,PeOzOgUEUEQJP5OgOjO@N@PdR}P.N0OvO-Q.OPOzOzOLOzOzPoOzOzX#NRRHX#QDMNPnOzP0PnOzOgUEUEQ[P9OUObOGN1PnSfP6NCOwNrQ?OAOzOzO+OzOzQPOzOzX#NRRHX#QDMNPgOzP/PgOzOjUEUEQmP1OFOYOaM~PUTGP=O0OwN^QGO6OzOzNjOzOzR'OzOzX#NRRHX#QDMNPOOzP*POOzOnUEUEQuO~O=OUOwMvP(TjPAOrOwNSQHO3OzOzNUOzOzRBOzOzX#NRRHX#QDMNP0OzO~P0OzOuUEUEQuOzO=OUOzMvOzTkPAOzOwNQQHO4OyOzNQOzOzRGO{OzX#NRRHX#QDMNOwOzOuOuOzOwUEUEQuOzO=OUOzMvOzTkPAOzOwNSQHO6OvOzNTOyOzRBO~O{X#NRRHX#QDMNOrOzOoOnOzOsUEUEQuOzO>OSOzMvOzTjP>OzOwNUQHO9OrOzNXOvOyR:P)O{X#NRRHX#QDMNOrOzOjOkOzOpUEUEQuOzO?OROzMvOzTiP:OzOwNXQHO<OnOyN^OqOxR1P1O|X#NRRHX#QDMNOpOzOgOhOzOmUEUEQuOzOAOOOzMvOzTgP4OzOwN[QHO@OiOyNeOlOxR%P:O}X#NRRHX#QDMNOmOzOeOeOzOmUEUEQuOzOCOMOzMvOzTeP/OzOwNaQHODOdOyNmOfOwQtPDO~X#NRRHX#QDMNOkOzOeOcOzOmUEUEQuOzODOKOzMvOzTdP*OzOwNeQHOIO_OyNuO_OvQePNO~X#NRRHX#QDMNOjOzOfOcOzOoUEUEQuOzOFOIOzMvOzTbP%OzOwNiQHOMOZOyN}OXOvQSPVP#X#NRRHX#QDMNOiOzOhOcOzOrUEUEQuOzOGOHOzMvOzTbP#OzOwNnQHOROXOyO)OTOvQCP]P#X#NRRHX#QDMNOhOzOlOdOzOvUEUEQuOzOGOHOzMvOzTbO~OzOwNpQHOVOWOyO2OPOvQ3PbP#X#NRRHX#QDMNOhOzOrOfOzO{UEUEQuOzOGOHOzMvOzTbO~OzOwNqQHOZOYOyO:OOOvQ$PbO~X#NRRHX#QDMNOeOzO|OhOzP)UEUEQuOzOFOHOzMvOzTbP#OzOwNqQHOaOaOzOBOQOwPpPYO}X#NRRHX#QDMNOaOzP+OiOzP5UEUEQuOzOEOMOzMvOzTcP%OzOwNpQHOfOiOzOKOXOxP]PLO|X#NRRHX#QDMNO[OzP5OiOzP?UEUEQuOzOBOUOzMvOzTfP*OzOwNpQHOlOrOzOTOcOyPIP:O{X#NRRHX#QDMNOYOzP:OiOzPFUEUEQuOzO?OaOzMvOzTiP/OzOwNpQHOrO}OzOaOoOzP4P%OzX#NRRHX#QDMNOXOzP=OhOzPHUEUEQuOzO;OlOzMvOzTmP5OzOwNoQHOwP+OzOkO|OzO|OlOzX#NRRHX#QDMNOXOzP<OgOzPHUEUEQuOzO8OwOzMvOzTpP;OzOwNoQHO}P4OzOvP-OzOfOVOzX#NRRHX#QDMNOYOzP:OfOzPEUEUEQuOzO5P#OzMvOzTsP?Oz" },
+	stars = { go = 1.95, stop = 3.43, count = 104, free = false, hands = { "open", "open" }, mood = { { 0, "focus" }, { 1.95, "effort" }, { 2.45, "focus" } }, data = "OzOaPbOxOPOzOrOKOzOYPnO}X#NRRHX#QDMNOyOzOxOxOzOyUEUEQ0OzO~O]OzNhOzR$OiOzOzOaPcOyOOOzOsOJOzOTPpO}X#NRRHX#QDMNOsOzOqOqOzOuUEUEQ0OzP#O[OzNfOzR$OhOzOyOaPcO|OLOzOxOGOzOEPuO}X#NRRHX#QDMNOoOzOlOkOzOrUEUEQ1OzP$OXOzNeOzR%OeOzOyO_PdP#OIOzO~OBOzO3P|O}X#NRRHX#QDMNOoOzOlOkOzOrUEUEQ2OzP%OUOzNbOzR&ObOzOxO_PeP%OFOzP'O?O{O#Q&O}X#NRRHX#QDMNOpOzOmOmOzOrUEUEQ4OzP&OROzN_OzR'O^OzOxO^PfP(OCOzP,O;O{NqQ,O~X#NRRHX#QDMNOqOzOmOmOzOrUEUEQ5OzP(ONOzN[OzR(OYOzOwO]PgP*O@OzP0O7O|NcQ1O~X#NRRHX#QDMNOqOzOmOnOzOrUEUEQ6OzP*OKOzNXOzR)OVOzOwO]PhP,O=O{P5O4O|NSQ6O~X#NRRHX#QDMNOrOzOmOnOzOrUEUEQ7OzP+OGOzNUOzR*OROzOvO[PiP.O:O{P9O0O}NFQ<O~X#NRRHX#QDMNOrOzOnOoOzOrUEUEQ9OzP-ODOzNSOzR+OOOzOvO[PiP0O7O{P=O-O~N:QAP#X#NRRHX#QDMNOsOzOnOpOzOrUEUEQ:OzP.OBOzNQOzR,OMOzOvOZPjP2O4O{P@O)O~N/QFP#X#NRRHX#QDMNOsOzOnOpOzOrUEUEQ:OzP.O@OzNPOzR-OKOzOvOZPjP4O2O{PDO&P#N%QKP#X#NRRHX#QDMNOtOzOnOqOzOrUEUEQ:OzP/O?OzNOOzR-OJOzOvOZPjP6O/O{PGO#P#MwQOP#X#NRRHX#QDMNOtOzOoOqOzOrUEUEQ:OzP/O?OzNOOzR-OJOzOvOZPjP7O,O{PJN{P$MmQTP$X#NRRHX#QDMNOuOzOoOrOzOrUEUEQ:OzP/O?OzNOOzR-OJOzOvOYPjP8O)O{PMNxP%MeQYP$X#NRRHX#QDMNOuOzOoOsOzOrUEUEQ:OzP/O?OzNOOzR-OJOzOvOYPjP:O&O|PONuP%M[Q_P%X#NRRHX#QDMNOvOzOnOsOzOqUEUEQ:OzP/O?OzNOOzR-OJOzOvOYPjP;O#O|PQNqP&MSQeP%X#NRRHX#QDMNOvOzOmOsOzOpUEUEQ:OzP0O=OzNOOzR,OHOzOvOYPjP<N|O|PTNmP&MKQjP&X#NRRHX#QDMNOwOzOmOsOzOpUEUEQ:OzP1O:OzNOOzR+OEOzOvOYPjP=NxO|PVNiP'MCQpP&X#NRRHX#QDMNOwOzOnOtOzOpUEUEQ:OzP2O7OzNPOzR)OBOzOvOZPjP>NvO|PWNeP(M=QtP'X#NRRHX#QDMNOwOzOoOtOzOqUEUEQ:OzP4O4OzNPOzR(O?OzOvOZPjP?NsO|PYNaP(M7QyP'X#NRRHX#QDMNOwOzOqOuOzOsUEUEQ:OzP4O1OzNPOzR'O<OzOvOZPjP?NrO|P[N]P)M2Q|P(X#NRRHX#QDMNOwOzOsOvOzOuUEUEQ:OzP5O1OzNPOzR'O<OzOvOZPjP@NqO|P]NZP)M.Q}P(X#NRRHX#QDMNOwOzOwOwOzOxUEUEQ:OzP5O1OzNPOzR'O<OzOvOZPjPANrO|P^NYP*M,Q~P(X#NRRHX#QDMNOwOzO|OxOzO}UEUEQ:OzP5O1OzNPOzR'O<OzOvOZPjPANuO|P_NZP*M+Q{P'X#NRRHX#QDMNOvOzP'OyOzP(UEUEQ:OzP4O3OzNPOzR(O>OzOvOYPjPBNzO|PbN^P*M*QtP'X#NRRHX#QDMNOuOzP-OyOzP.UEUEQ:OzP2O8OzNPOzR*OCOzOvOYPjPCO$O|PcNeP)M(QkP&X#NRRHX#QDMNOuOzP2OzOzP3UEUEQ:OzP/O>OzNOOzR-OIOzOvOYPjPCO+O|PdNmP)M'Q^P%X#NRRHX#QDMNOtOzP5O{OzP6UEUEQ;OzP,OEOzNOOzR0OPOzOvOYPjPDO2O|PeNuP(M&QPP$X#NRRHX#QDMNOtOzP7O{OzP8UEUEQ;OzP)OLOzNOOzR2OWOzOvOYPjPDO:O|PfN~P'M%QBP#X#NRRHX#QDMNOuOzP8O|OzP9UEUEQ;OzP'OROzNOOzR5O^OzOvOYPjPDOAO{PgO,P&M%Q4O~X#NRRHX#QDMNOuOzP7O|OzP7UEUEQ;OzP%OUOzNNOzR6ObOzOvOYPjPDOHO{PgO5P%M%Q'O~X#NRRHX#QDMNOvOzP5O|OzP5UEUEQ;OzP%OUOzNNOzR6ObOzOvOZPjPDOMO{PgO=P$M&PwO}X#NRRHX#QDMNOwOzP1O|OzP1UEUEQ;OzP%OUOzNNOzR6ObOzOvOZPjPDORO{PgODP$M'PnO}X#NRRHX#QDMNOyOzP/O}OzP/UEUEQ;OzP%OVOzNNOzR7OcOzOvOZPjPDOWO{PgOJP#M)PdO|X#NRRHX#QDMNOzOzP/P#OzP.UEUEQ;OzP$OXOzNNOzR8OeOzOvOZPjPCO]O{PfOPO~M-PYO|X#NRRHX#QDMNO|OzP/P$OzP.UEUEQ;OzO~O^OzNNOzR:OjOzOvOZPjPBOcO{PdOVO}M2PPO|X#NRRHX#QDMNO}OzP/P%OzP-UEUEQ;OzO|OdOzNNOzR<OoOzOvOYPjP@OhOzPbO[O}M8PGO{X#NRRHX#QDMNO}OzP/P%OzP-UEUEQ;OzOyOjOzNNOzR>OuOzOvOYPjP?OlOzP_OcO|M>P>O{X#NRRHX#QDMNO}OzP/P%OzP,UEUEQ<OzOwOoOzNNOzRAOzOzOvOYPjP>OpOzP[OiO|MDP6O{X#NRRHX#QDMNO}OzP.P%OzP,UEUEQ<OzOuOsOzNNOzRBO~OzOvOYPjP=OuOzPYOnO{MJP-O{X#NRRHX#QDMNO}OzP.P%OzP+UEUEQ<OzOuOtOzNNOzRCP#OzOvOYPjP<OyOzPWOsO{MOP%OzX#NRRHX#QDMNO|OzP-P$OzP+UEUEQ<OzOuOuOzNNOzRCP#OzOvOZPjP<O}OzPVOxOzMSOzOzX#NRRHX#QDMNO{OzP,P#OzP+UEUEQ<OzOuOuOzNNOzRCP#OzOvOZPjP;P$OzPUO}OzMVOrOzX#NRRHX#QDMNO{OzP+O~OzP*UEUEQ<OzOtOvOzNNOzRCP%OzOvOZPjP:P'OzPTP%OyMYOlOzX#NRRHX#QDMNO{OzP*O~OzP)UEUEQ<OzOsOxOzNNOzRDP'OzOvOZPjP:P*OzPRP)OyM[OeOyX#NRRHX#QDMNO{OzP)O~OzP(UEUEQ<OzOrO|OzNNOzRFP+OzOvOYPjP9P-OzPQP-OyM_O^OyX#NRRHX#QDMNO{OzP)O~OzP(UEUEQ<OzOpP$OzNNOzRHP/OzOvOYPjP9P0OzPPP0OyMcOWOyX#NRRHX#QDMNO{OzP)O~OzP(UEUEQ;OzOnP(OzNNOzRJP3OzOvOYPjP8P4OzPOP4OxMeOQOyX#NRRHX#QDMNOzOzP*O~OzP)UEUEQ;OzOlP,OzNNOzRKP7OzOvOYPjP8P7OzPOP8OxMgOKOxX#NRRHX#QDMNOzOzP*O}OzP*UEUEQ;OzOkP.OzNNOzRLP9OzOvOYPjP8P;OyPNP<OxMhOCOxX#NRRHX#QDMNOyOzP+O}OzP+UEUEQ;OzOkP.OzNNOzRLP9OzOvOZPjP8P?OyPMPAOxMiO<OxX#NRRHX#QDMNOwOzP-O{OzP-UEUEQ;OzOkP.OzNNOzRLP9OzOvOZPjP=PEOyPMPFOwMeO2OxX#NRRHX#QDMNOeOzP,OjOzP5UEUEQ;OzOkP/OzNNOzRMP:OzOvOZPjPFPKOyPXPLOuMOO(OxX#NRRHX#QDMNOLOzP*OROzP=UEUEQ;OzOhP6OzNNOzROPAOzOvOYPjPOPROxPnPTOsM1NxOzX#NRRHX#QDMNOMOzP+OROzP>UEUEQ;OzOeP<OzNOOzRRPGOzOvOZPjPLPXOxQ%P]OrLzNmOzX#NRRHX#QDMNO|OzP4P%OzP2UEUEQ;OzOeP=OzNOOzRSPHOzOuOYPpP2PaOyPzPfOtM=N_OxX#NRRHX#QDMNQ+OzPMQ1OzOxUEUEQ;P0OXP;OINMPLRpPNNYOtO=Q%OePgO{P?PnOzN^NLOrX#NRRHX#QDMNQvOzPaQ}OzOgUEUEQ;P8O9P6OHNJPdSfPaNUOsNvQ5O?PlO}OFPvP(PWN@OjX#NRRHX#QDMNQgOzPWQoOzOeUEUEQ;P+NyP1OlNGP@TRPqOSOsN]Q8O1PmO~N_P|P/Q{N>OgX#NRRHX#QDMNPfOzP5PiOzOoUEUEQ;OzNtP0OzNFOzTcPtOzOsNXQ8O3PlO~NLP}P0R?N?OgX#NRRHX#QDMNOwOzOtOuOzOvUEUEQ;OzNtP0OzNFOzTcPsOzOsN]Q8O7PhO}NSP|P/R4NCOhX#NRRHX#QDMNOiOzOjOdOzOsUEUEQ;OzNvP.OzNFOzTaPoOzOsNcQ8O;PdO}N[PxP-R$NIOjX#NRRHX#QDMNOmOzOgOeOzOoUEUEQ;OzNwP,OzNFOzT^PhOzOsNhQ8O?P^O}NcPsP,QsNQOkX#NRRHX#QDMNOnOzOeOfOzOmUEUEQ;OzNyP*OzNFOzT]PbOzOsNmQ8OBPXO|NjPmP*QdNZOmX#NRRHX#QDMNOnOzOeOfOzOlUEUEQ;OzNzP(OzNFOzT[P^OzOsNrQ8OFPTO|NqPgP(QTNdOnX#NRRHX#QDMNOoOzOfOhOzOmUEUEQ;OzNzP(OzNFOzT[P^OzOsNwQ7OIPOO|NwPbP'QFNmOoX#NRRHX#QDMNOpOzOfOhOzOmUEUEQ;P$N{P(OgNFP-TXP]OKOsN}Q4OLPIO{N}PZP&Q6NvOpX#NRRHX#QDMNOoOzOcOfOzOjUEUEQ;P-O%P'OMNFPCTJPYNlOsO&Q0OPPCO{O(PTP$Q$O%OrX#NRRHX#QDMNOnOzO_OdOzOhUEUEQ;P5O/P$O>NGPVT2PSNGOtO-Q)OTP=O{O/PLP#PlO2OsX#NRRHX#QDMNOmOzO^OcOzOgUEUEQ;P:O;O}O:NIPcSpPKN<OtO4Q#OXP6O{O6PDO~PTO?OtX#NRRHX#QDMNOmOzO^OcOzOgUEUEQ<P<OIOyO?NJPgSMPCNHOuO:PxO]P0OzO>P<O|P>OKOvX#NRRHX#QDMNOnOzO_OeOzOhUEUEQ<P:OWOvOJNKPcS,P:NfOuO@PrOaP+OzOEP5O|P*OXOwX#NRRHX#QDMNOoOzObOfOzOiUEUEQ<P5OeOsOYNLPTRkP3O.OuOEPmOdP&OzOKP.O{OsOeOxX#NRRHX#QDMNOpOzOeOiOzOkUEUEQ<P-OnOqOjNMPBRRP-OQOvOJPjOgO~OzOPP'O{ObOnOyX#NRRHX#QDMNOrOzOiOmOzOnUEUEQ<P#OtOoOvNNP+REP)OpOvONPjOhO{OzOUO~OzOTOuOzX#NRRHX#QDMNOuOzOnOqOzOrUEUEQ<OzOuOoOzNNOzRCP)OzOvOPPjOiOzOzOXO{OzOLOyOzX#NRRHX#QDMNOxOzOuOwOzOvUEUEQ<OzOuOoOzNNOzRCP)OzOvOLPlOdOzOzOYOzOzOMOzOzX#NRRHX#QDMNP/OzO~P/OzOvUEUEQ=P'OsOoO]NMP;RKP)N}OvO9Q;OYOzOzONOzOzOjOzOzX#NRRHX#QDMNPDOzP'PDOzOrUEUEQ]P9OCOfOLN.PtT>P2NIOvNbQPOWOzOzO;OzOzP2OzOzX#NRRHX#QDMNP.OzO~P.OzOvUEUEQmOzO-ObOzM{OzU6P6OzOvNmQPO_OzOzO8OzOzP3OzOzX#NRRHX#QDMNO[OzOsO[OzP%UEUEQmOzO-ObOzM{P)U6P6O{OvO%QPOnOzOzOIOzOzOjOzOzX#NRRHX#QDMNO<OzOlO<OzP,UEUEQmOzO-OdOzM{POU6P4P,OvO,QPO~OzOzOgOzOzO/OzOzX#NRRHX#QDMNO2OzOjO2OzP.UEUEQmOzO-OgOzM{Q'U6P3POOvO2QPP0OzOzP)OzOzNQOzOzX#NRRHX#QDMNO:OzOkO:OzP-UEUEQmOzO-OhOzM{QXU6P1P}OvO6QPP8OzOzPCOzOzN&OzOzX#NRRHX#QDMNOPOzOqOPOzP'UEUEQmOzO-OhOzM{Q{U6P0Q>OvO9QPP<O{OzPPOzOzMmOzOzX#NRRHX#QDMNOfOzOxOgOzP%UEUEQmOzO-OiOzM{R&U6P0QDOvO;QOP?O}OzPWOzOzMcOwOzX#NRRHX#QDMNOlOzO}OnOzP'UEUEQmOzO,OkOzM{R'U6P1QDOvO<QOPBP$OzP]O}OzMZOrOzX#NRRHX#QDMNOmOzP%OpOzP+UEUEQmOzO*OpOzM{R(U7P3QFOvO<QOPDP(OzPcP$OyMSOlOzX#NRRHX#QDMNOnOzP)OqOzP.UEUEQmOzO)OtOzM{R*U9P6QGOvO<QOPFP,OzPgP)OyMMOcOzX#NRRHX#QDMNOoOzP+OsOzP/UEUEQmOzO'OxOzM{R,U:P9QHOvO<QOPHP1OyPkP/OxMIOXOzX#NRRHX#QDMNOpOzP-OuOzP0UEUEQmOzO'OyOzM{R-U;P;QIOvO<QPPIP7OyPnP4OwMEONOzX#NRRHX#QDMNOqOzP/OvOzP2UEUEQmOzO'OyOzM{R.U<P<QJOvO=QOPKP?OyPqP;OwMDOBO{X#NRRHX#QDMNOqOzP7OxOzP9UEUEQlOzO&O|OzM{R.U=P>QJOvO=QOPLPIOyPsPDOuMGO0O{X#NRRHX#QDMNOqOzP@OzOzPBUEUEQlOzN~P)OzM{R/U?PDQKOuO<QNPMPVOxPuPQOsMNNvO|X#NRRHX#QDMNOqOzPGO{OzPIUEUEQkOzNxP7OzM|R0UCPMQKOuO<QNPMPfOxPwPbOqMYN[O~X#NRRHX#QDMNOqOzPKO|OzPMUEUEQkOzNrPFOzM|R1UHPWQMOuO;QNPNPtOwPxPsOoMgN@P%X#NRRHX#QDMNOqOzPMO|OzPNUEUEQjOzNlPTOzM}R3UMPeQNOuO;QNPOQ&OwPzQ(OlMtN&P(X#NRRHX#QDMNOqOzPLO|OzPNUEUEQjOzNhP_OzM}R4URPoQOOuO<QOPPQ2OvP{Q9OjN#MiP,X#NRRHX#QDMNOpOzPIO{OzPKUEUEQjOzNgPcOzM}R5UUPxQOOvO<QOPQQ>OvP}QIOgN,MQP/X#NRRHX#QDMNOpOzPCOyOzPFUEUEQjOzNgPcOzM~R6UXP}QPOvO=QOPSQIOuQ#QVOeN0M>P3X#NRRHX#QDMNOnOzPBOwOzPEUEUEQjOzNfPdOzM~R6UXP~QPOvO=QOPUQUOtQ'QfObN0M,P6X#NRRHX#QDMNOlOzPCOtOzPHUEUEQiOzNcPmOzM~R7UZQ'QQOuO=QOPXQbOtQ+QuO]N/LvP9X#NRRHX#QDMNOlOzP@OtOzPEUEUEQhOzN]PyOzN#R:U_Q/QSOuO<QOPYQiOsQ/R&OYN/LgP=X#NRRHX#QDMNOnOzP:OuOzP>UEUEQgOzNYQ&OzN$R<UdQ7QT" },
+	cards = { go = 1.4, stop = 3.43, count = 104, free = false, hands = { "open", "open" }, mood = { { 0, "focus" }, { 1.4, "effort" }, { 1.9, "focus" } }, data = "OzObPbOyNDOzP#N$OzOsR{OzX#NRRHX#QDMNO|OzO{O|OzOzUEUEQ,OzPANpOzNlOzQaNyOzOzObPcOxNDOzO}N$OzOyR{OzX#NRRHX#QDMNP(OzO}P(OzOyUEUEQ,OzPANqOzNkOzQbNzOzOyOaPcOvNEOzOwN%OyP.RzOzX#NRRHX#QDMNP,OzP#P-OzOxUEUEQ-OzPANqOzNiOzQcNzOzOyOaPdOsNEOyOqN%OwP@RyOzX#NRRHX#QDMNP*OzP#P+OzOyUEUEQ.OzP@NqOzNgOzQfN{OzOyO_PeOpNFOyOlN&OvPORxOyX#NRRHX#QDMNP(OzO~P)OzOzUEUEQ0OzP@NrOzNdOzQhN|OzOxO^PfOoNFOyOhN'OuP]RvOyX#NRRHX#QDMNP&OzO~P'OzOzUEUEQ1OzP@NrOzNbOzQkN}OzOxO]PfOmNGOyOdN'OtPiRuOyX#NRRHX#QDMNP$OzO~P%OzO{UEUEQ2OzP?NsOzN^OzQnN~OzOwO]PgOlNHOyObN(OtPrRsOxX#NRRHX#QDMNP#OzO~P$OzO{UEUEQ4OzP?NtOzNZOzQpO#OzOwO[PhOkNHOyO^N)OsPzRrOxX#NRRHX#QDMNO~OzO~P#OzO|UEUEQ5OzP?NtOzNXOzQsO$OzOvOZPiOjNIOxO]N*OsQ%RpOxX#NRRHX#QDMNO}OzO}O~OzO|UEUEQ6OzP?NuOzNUOzQuO%OzOvOZPiOjNJOxOZN+OsQ*RoOwX#NRRHX#QDMNO|OzO}O}OzO|UEUEQ7OzP>NuOzNSOzQwO&OzOvOZPjOiNKOxOZN,OrQ.RnOwX#NRRHX#QDMNO{OzO}O|OzO|UEUEQ8OzP>NuOzNROzQyO&OzOvOYPjOiNLOxOYN-OrQ1RlOwX#NRRHX#QDMNOzOzO}O|OzO}UEUEQ8OzP>NuOzNROzQyO'OzOvOYPjOiNLOxOYN.OrQ3RkOwX#NRRHX#QDMNOzOzO}O{OzO}UEUEQ8OzP>NuOzNROzQyO'OzOvOZPjOiNMOxOXN/OrQ5RiOvX#NRRHX#QDMNOzOzO}O{OzO}UEUEQ8OzP>NuOzNROzQyO'OzOvOZPjOiNNOxOXN0OrQ6RhOvX#NRRHX#QDMNOyOzO}OzOzO}UEUEQ8OzP>NuOzNROzQyO'OzOvOZPjOjNOOxOXN1OsQ5RfOvX#NRRHX#QDMNOvOzO|OwOzO~UEUEQ8OzP>NvOzNROzQyO'OzOvOZPjOlNPOyOZN2OsQ1ReOvX#NRRHX#QDMNOpOzO{OqOzP#UEUEQ8OzP>NvOzNQOzQzO'OzOvOZPjOoNQOyO_N3OuQ'RdOuX#NRRHX#QDMNOkOzOzOlOzP$UEUEQ8OzP=NwOzNQOzQzO(OzOvOYPjOtNQOyOgN4OvPvRcOtX#NRRHX#QDMNOgOzOyOhOzP%UEUEQ8OzP=NyOzNQOzQ{O)OzOvOYPjOxNROzOoN5OxPeRbOrX#NRRHX#QDMNOeOzOyOfOzP&UEUEQ8OzP<N{OzNQOzQ{O*OzOvOYPjO}NTOzOwN6OzPPRaOqX#NRRHX#QDMNOdOzOyOeOzP'UEUEQ9OzP<N|OzNQOzQ|O,OzOvOYPjP&NUO{P$N7O|P<R^OpX#NRRHX#QDMNOdOzOzOfOzP'UEUEQ9OzP;N}OzNQOzQ|O,OzOvOYPjP*NVO{P-N9O~P)R[OoX#NRRHX#QDMNOfOzO{OhOzP(UEUEQ9OzP;N~OzNQOzQ|O-OzOvOYPjP.NXO{P5N;P$OtRXOnX#NRRHX#QDMNOiOzO|OkOzP(UEUEQ9OzP;N~OzNQOzQ|O-OzOvOZPjP0N[O|P<N<P%OeRUOnX#NRRHX#QDMNOmOzP$OoOzP)UEUEQ9OzP;N~OzNQOzQ|O-OzOvOZPjP2NbO|P@N?P&OVROOnX#NRRHX#QDMNOnOzP,OsOzP1UEUEQ9OzP:O#OzNQOzQ}O.OzOvOZPjP4NjO|PDNEP&OJRDOoX#NRRHX#QDMNOnOzP7OvOzP:UEUEQ9OzP8O)OzNQOzR#O4OzOvOZPjP6NsO|PGNOP&O>R4OpX#NRRHX#QDMNOnOzP>OxOzPAUEUEQ9OzP5O1OzNPOzR'O<OzOvOZPjP7N~O|PJN[P&O2Q}OqX#NRRHX#QDMNOnOzPAOyOzPDUEUEQ:OzP1O:OzNPOzR+OEOzOvOYPjP9O,O{PMNjP&O%QiOsX#NRRHX#QDMNOnOzP@OxOzPDUEUEQ:OzP-OBOzNOOzR.OMOzOvOYPjP:O5O{PPNwP%NvQTOtX#NRRHX#QDMNOnOzP=OwOzP@UEUEQ;OzP*OJOzNOOzR1OUOzOvOYPjP<O<O{PSO'P%NkQCOtX#NRRHX#QDMNOnOzP5OuOzP9UEUEQ;OzP)OMOzNOOzR3OXOzOvOYPjP?O@O{PWO0P$NbQ7OuX#NRRHX#QDMNOnOzP+OrOzP0UEUEQ;OzP(ONOzNOOzR3OYOzOvOYPjPBO9O|P[O;P$NXQ4OtX#NRRHX#QDMNOnOzOdOiOzOkUEUEQ;OzP(ONOzNOOzR3OYOzOuOdPsPHNpO}PcO7P%NPQWOqX#NRRHX#QDMNOqOzNZOQOzNgUEUEQ;P.OyO<OPNLPTRYOINIOsO_Q0PMN;P#PnNaP,NKROOhX#NRRHX#QDMNOuOzMxOGOzN)UEUEQ;P1OYNjOYNGPbSfN|NjOqNsQ@PPMxP%P{MoP8NLSBO]X#NRRHX#QDMNO{OzNYO^OzNaUEUEQ;O|OGNKOyNCP$TINcOvOqNyQ@P=NFO}Q(M1P;NXSNO]X#NRRHX#QDMNPTOzQFPrOzQ&UEUEQ;P%OENMOeNCP%TKNfOeOqO3Q@OkOdOzPWMjO~OAR,OvX#NRRHX#QDMNQHOzTnRnOzSnUEUEQ=P;N~O?O<NAP;TpOeO<OqNzQ@O=PwO~ONObOwPkO?OuX#NRRHX#QDMNQ7OzT~S3OzSxUEUEQ?P-NSP?OjN?P-U=PtOjOqNmQ@O0Q<P$NYQ<P5Q^M^OWX#NRRHX#QDMNP@OzQfQ/OzQBUEUEQ?OzNLPMOzN>OzUDQ(OzOqNlQ@O4Q5P#NKQYP;QgMMOSX#NRRHX#QDMNOoOzOdOfOzOkUEUEQ?OzNMPLOzN>OzUCQ&OzOqNlQ@O:Q-P#NVQLP6QXM]OXX#NRRHX#QDMNOgOzOROUOzOaUEUEQ@OzNOPHOzN>OzUAP|OzOqNmQ@O@Q(O~NcQCP3QKMiO^X#NRRHX#QDMNOgOzObO]OzOmUEUEQ@OzNRPCOzN>OzU?PuOzOqNmQ@OEP~O}NlQ>P0Q?MqObX#NRRHX#QDMNOhOzOcO_OzOmUEUEQ@OzNTP?OzN=OzU<PoOzOqNmQ@OIPxO}NuQ8P.Q3MzOeX#NRRHX#QDMNOkOzO]O_OzOgUEUEQ@OzNVP<OzN=OzU;PjOzOqNlQ@OMPpO|N~Q0P+Q(N+OhX#NRRHX#QDMNOpOzOXOcOzOaUEUEQ@OzNVP;OzN=OzU:PiOzOqNiQ@OOP_O|O(Q*P*P~N=OkX#NRRHX#QDMNO{OzOBOdOzOGUEUEQ@OzNVP;OzN=OzU:PiOzOqNwQ@OPP;O{O,PwP(P|NkOpX#NRRHX#QDMNP1OzNZOVOzN^UEUEQ@P-N^P*OPN>P-U3PWOPOqO&Q@OROcOyO/PJP#P|OgOxX#NRRHX#QDMNP?OzMwOHOzMzUEUEQ?P6NpO[OAN?P6T~P1OAOqO#Q@OTO&OxO2OdOxP}P~P&X#NRRHX#QDMNPEOzM[ODOzM_UEUEQ=P8O)O(OKNAP8TiO[OKOqNzQ@OUNKOwO5NtOqP}R5P-X#NRRHX#QDMNPCOzMkOHOzMnUEUEQ;P0O<NTOcNBP0TUO1OcOqNrQ@OVN%OvO7N-OjP}S-P1X#NRRHX#QDMNP:OzNAOUOzNCUEUEQ;O~OFN:OwNCO~TJNuOwOqNlQ@OUMuOuO:MQOeP~SYP2X#NRRHX#QDMNP,OzOBOpOzO@UEUEQ;OzOGN9OzNCOzTJNtOzOqNdQ@OIN=OuO;M8O^Q0SQP4X#NRRHX#QDMNP4OzQ<PfOzQ&UEUEQ:P(ODN>OYNBP)TMN|OVOnNGQAO/O4OvN}MhOWQdRNP7X#NRRHX#QDMNPKOzS@QyOzRhUEUEQ6P;O)NoO8N>P=TkOfO2OkM|QBNlP8O|NDN|OcRTPVP(X#NRRHX#QDMNPLOzSyRLOzS8UEUEQ1P9NbOROPN9P;U6PgOLOhMUQCNUPzP&MdPAP*S0NlOaX#NRRHX#QDMNP9OzRlQqOzR;UEUEQ.P#NKO{OvN5P$UMQDOuOhMCQCNPQ-P(M?Q4PHSBN#OGX#NRRHX#QDMNP%OzPgPOOzPXUEUEQ.OzNJO|OzN5OzUNQFOzOhMCQBNRQ'P'M:Q?PLSBM{OFX#NRRHX#QDMNOwOzOgOkOzOkUEUEQ/OzNJO{OzN4OzULQCOzOhMHQANUP|P&M@Q7PHS>N*OJX#NRRHX#QDMNOtOzO_OeOzOfUEUEQ3OzNLOxOzN1OzUGQ<OzOhMMQ?NXPvP&MEQ0PDS8N3OMX#NRRHX#QDMNOsOzOdOfOzOjUEUEQ7OzNOOuOzN-OzU@Q2OzOhMTQ>N]PpP%MKQ*PAS1N<OPX#NRRHX#QDMNOqOzOaOcOzOhUEUEQ<OzNQOqOzN(OzU8Q'OzOiM]Q<NcPhP$MRP~P=S'NGOTX#NRRHX#QDMNOnOzOYO]OzOeUEUEQ?OzNSOmOzN%OzU3P{OzOiMgQ<NhP_P#MZPvP9RvNTOYX#NRRHX#QDMNOlOzOUOXOzObUEUEQAOzNTOlOzN#OzU0PwOzOiMqQ<NoPTO~MePlP5RhNeO^X#NRRHX#QDMNOhOzOPOROzO_UEUEQAOzNTOlOzN#OzU0PwOzOiM}Q<N}PDO|MpPdP0RNNxOeX#NRRHX#QDMNOKOzO6O-OzORUEUEQBP&NUOkObN#O|U/PvOzOkN6Q?O<P,O{N1PPP(QuO?OoX#NRRHX#QDMNNyOzNfNKOzO?UEUEQIP7NdOcO9N#P3U*PgO}OoNSQCO_OjOzNhP3O|PqOvOyX#NRRHX#QDMNNTOzNFN$OzO2UEUEQUP?NzOSO4M}PUT}PLP/OsNuQGP'OJOzONOiOzOTPXO~X#NRRHX#QDMNNJOzNCM}OzO2UEUEQdP<O5ODOIM|Q#TrP.PLOvO7QIPEO1O|P6OAO~NBQ5O{X#NRRHX#QDMNNYOzNZN>OzO?UEUEQnP/OFO9OhM{QKTgOlPqOwO?QIPWN~O}PpN}P*MPQZOuX#NRRHX#QDMNO(OzO-NwOzOUUEUEQrOzOMO5OzMzQlT]ORQ2OwO@QGPSO)O}Q7NcP0M/QiOrX#NRRHX#QDMNO|OzP)O~OzP'UEUEQrOzOMO5OzMyQ|TXOGQ?OtOPQCP/OTOzQ,NeP)MSQEOxX#NRRHX#QDMNQEOzQpQjOzQ+UEUEQjP6O?OEO9MzQwTZOJQ:OoO9Q9OSP;O{P8OCOxO+P4O{X#NRRHX#QDMNR.OzS+S'OzQsUEUEQRP?NuOrO?N#QYTeOaP~OlNzQ5O*PoO~O$PDP%Q1NjOjX#NRRHX#QDMNQYOzRVR[OzQSUEUEQAP)NUP9OpN-P~TyP.PKOqNlQ?N{P|P$N6Q*P7R<N+OXX#NRRHX#QDMNPJOzPgPkOzPIUEUEQ@OzNSP<OzN<P(U:PpO{OqNkQ@O$PvP#N+Q4P9RGN(OXX#NRRHX#QDMNOmOzOcOcOzOkUEUEQ@OzNSP;OzN=OzU=PuOzOqNkQ@O*PnO~N7Q,P5R7N5O]X#NRRHX#QDMNOfOzOTOTOzOcUEUEQ@OzNUP8OzN=OzU;PoOzOqNlQ@O0PfO~NBP~P2R$NCObX#NRRHX#QDMNOgOzOVOVOzOeUEUEQAOzNXP3OzN=OzU8PgOzOqNlQ@O7P]O}NMPuP.QlNPOeX#NRRHX#QDMNOdOzOUOTOzOeUEUEQAOzN[P/OzN=OzU5P]OzOqNlQ@O>PTO|NZPkP+QUN_OiX#NRRHX#QDMNObOzOVOROzOfUEUEQAOzN^P+OzN<OzU3PUOzOqNlQ@ODPNO|NiPbP(Q>NmOlX#NRRHX#QDMNOaOzOZOTOzOkUEUEQAOzNaP(OzN<OzU1PPOzOqNlQ@OKPJO{NuPXP&Q*NwOnX#NRRHX#QDMNObOzOeOYOzOrUEUEQAOzNaP(OzN<OzU1POOzOqNkQ@OOPJO{O%PSP$PvN|OpX#NRRHX#QDMNOdOzOrOcOzO|UEUEQAOzNaP(OzN<OzU1POOzOrNlQ@OTPKO{O-PSP$PkN{OqX#NRRHX#QDMNOgOzO{OiOzP'UEUEQEP(NcP(O]N:OzU0POOzOsNlQBOWPNO{O5PUP#PcNvOqX#NRRHX#QDMNOhOzP#OkOzP+UEUEQPP0NkP+OON2OzU.PPOzOuNlQDO[PQO{O<PXP#PYNqOrX#NRRHX#QDMNOgOzP$OlOzP,UEUEQaP1NtP/OWN(OzU*PQOzOvNlQFOaPSO{OBP]P#PPNkOrX#NRRHX#QDMNOfOzP#OjOzP+UEUEQmP*N|P2OlM|OzU(PROzOwNlQGOfPUO{OJPaO~PFNgOsX#NRRHX#QDMNOdOzO{OfOzP)UEUEQsOzO$P3OzMxOzU'PROzOwNkQGOlPLOzOSPiO}P:NgOtX#NRRHX#QDMNOdOzO[OYOzOjUEUEQsOzO$P3OzMxOzU'PROzOwNzQGOuP#OzOaPgO|P*O2OxX#NRRHX#QDMNOmOzNDO8OzNVUEUEQrP.O+O|OKMyP.T{PAOKOwO,QGP$O5OzOrP2OzOpPJOzX#NRRHX#QDMNOvOzM)NxOzM@UEUEQoP:OCO?O:M|P:TcOhO:OwO-QGP/N>O|P+O.O}OUR0OwX#NRRHX#QDMNOwOzL^NsOzLwUEUEQkP8ObNROON$P8TEO&OOOwNzQGP9MVO~P@MyP*OCSTOlX#NRRHX#QDMNOqOzM4O'OzMIUEUEQhP)OvM{OpN'P)T0NSOpOwNlQGP@M7P$PRL}P5O7T>O_X#NRRHX#QDMNOjOzNROFOzNdUEUEQhOzOyMrOzN'OzT-NKOzOwNkQGPFM2P%PaLYP>O.TPOVX#NRRHX#QDMNOdOzO^O^OzOjUEUEQhOzOyMrOzN'OzT-NKOzOwNjQGPJM2P&PjLWPBO%TQOQX#NRRHX#QDMNOeOzOuOeOzP#UEUEQgOzOzMnOzN(OzT,NKOzOwNcQGPNM1P'PsLWPFNyTPOMX#NRRHX#QDMNOiOzOqOhOzOzUEUEQgOzO{MhOzN(OzT+NKOzOwN]QGPQM/P'PzLUPHNtTQOIX#NRRHX#QDMNOpOzOsOoOzOxUEUEQfOzO|MeOzN(OzT*NJOzOwNZQGPPM0P'P~LSPINrTROHX#NRRHX#QDMNO{OzO|O{OzO|UEUEQfOzO|MdOzN(OzT*NJOzOwN]QGPLM6P&P}LSPGNuTOOJX#NRRHX#QDMNP.OzP2P2OzP*UEUEQgOzOzMjOzN(OzT,NMOzOwNeQGPDM?P%PtLYPAO$TIOPX#NRRHX#QDMNP8OzPAP?OzP3UEUEQiOzOvMwOzN&OzT0NUOz" },
 }
 ]])
 put(kit, "Stars", "ModuleScript", [=[
@@ -10686,6 +11247,16 @@ Textures.ids = {
 	stars_claw = "", -- four rakes of a paw, fresh end on the right
 	stars_ripple = "", -- rings on water that carry light
 	stars_star = "", -- a star with fine rays
+	card_back = "", -- cards (tools/preview/cards_ideas.py): the back of every card
+	card_flame = "", -- with their names on them
+	card_frost = "", -- same
+	card_bolt = "", -- same
+	card_shield = "", -- same
+	card_twin = "", -- same
+	card_n0 = "", -- plain cards of the deck
+	card_n1 = "", -- same
+	card_n2 = "", -- same
+	card_n3 = "", -- same
 	thread_red = "", -- threads (tools/puppet_textures.py), closes along its length
 	thread_loop = "", -- five turns round an arm
 	thread_circle = "", -- a circle sewn into the floor
@@ -18512,6 +19083,20 @@ return {
 	life = VfxKit.Wonders.LIFE.grow,
 	build = function(job: Job, ctx: Ctx)
 		VfxKit.Wonders.build(job, ctx, "grow")
+	end,
+}
+]])
+put(fx, "WildDeck", "ModuleScript", [[
+--!strict
+-- WildDeck: four cards that can do things, a fifth that is he himself, and one that stays face down. Look and timing: VfxKit/Cards.luau
+local VfxKit = require(script.Parent.Parent.VfxKit)
+type Job = VfxKit.Job
+type Ctx = VfxKit.Ctx
+return {
+	kind = "burst",
+	life = VfxKit.Cards.LIFE,
+	build = function(job: Job, ctx: Ctx)
+		VfxKit.Cards.build(job, ctx)
 	end,
 }
 ]])

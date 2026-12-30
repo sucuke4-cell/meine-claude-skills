@@ -146,3 +146,13 @@ Times and sizes are set by eye and compared in still pictures; not seen in Studi
 - **Animal out of stars:** round forms melted together (SDF, marching cubes), then few large faces; the head keeps twice as many. Bear = thick neck, short snout, round ears on the side; a long snout and thin neck become a hyena. A raised paw behind the head reads as an ear: put it clearly above. The part that is still in the sky gets more see-through.
 - **The arm on the viewer's side covers the face** when it is lifted. Point with the other arm.
 - **Names:** two things with the same name in one frame overwrite each other without a word. `cine.js` now says "name used twice".
+
+## 2026-12-30: toy, music, stars, cards built (four films, waiting for the user's OK)
+- **Glass ball with a person inside:** the reflections sit on the ball in front, the person and the snow behind it; the double inside is solid, never see-through.
+- **Animal out of wedges:** `tools/bear_mesh.py` makes the form, then an own edge collapse (`few()`) keeps the big shapes. A ready simplifier left too many faces. Thick paws, round ears, short muzzle, or it reads as a crocodile. PC 338 faces, phone 124; the whole effect still peaks at 399 parts on a phone.
+- **Many small powers in one effect (cards):** the same announcement every time (card flips up big, name on it, small flick in the sound), then each time another material. Used cards stay in a fan behind him, so the eye can count.
+- **Two people cross the target:** give both a way beside him (1.45 studs), or they run through his body. Cut lines clearly longer than the people and shown 0.25 s, otherwise nobody sees them.
+- **A pose hides the trick:** in a side view the hands belong on the viewer's side (cards, wand), and he turns head and chest a little to the camera for the last joke.
+- **Coat tails hang through floors:** `figure.js` option `floor` lifts every piece above the ground. Found only in single frames, not in the overview sheet.
+- **Moving train:** the place stands still, poles, wires, wind lines and sand fly past. Loop length = distance of the poles.
+Times and sizes are set by eye in still pictures; not seen in Studio.

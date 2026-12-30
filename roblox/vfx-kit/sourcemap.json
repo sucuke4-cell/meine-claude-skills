@@ -84,6 +84,13 @@
        ]
       },
       {
+       "name": "Cards",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/VfxKit/Cards.luau"
+       ]
+      },
+      {
        "name": "Char",
        "className": "ModuleScript",
        "filePaths": [
@@ -647,6 +654,13 @@
        "className": "ModuleScript",
        "filePaths": [
         "src/Effects/WildBloom.luau"
+       ]
+      },
+      {
+       "name": "WildDeck",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/Effects/WildDeck.luau"
        ]
       }
      ]

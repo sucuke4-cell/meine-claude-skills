@@ -120,7 +120,7 @@ function Shapes.twin(job: Job, character: Model?, feet: CFrame, k: number): Twin
 				c.Anchored, c.CanCollide, c.CanQuery, c.CanTouch, c.CastShadow, c.LocalTransparencyModifier = true, false, false, false, false, 0
 				c.Transparency = 1
 				c.Parent = model
-				table.insert(limbs, { part = c, size = real.Size, color = real.Color, mesh = mesh, meshScale = if mesh then mesh.Scale else nil, clear = real.Transparency, at = function(): CFrame
+				table.insert(limbs, { part = c, size = real.Size, color = (real :: any).Color or Color3.fromRGB(150, 140, 150), mesh = mesh, meshScale = if mesh then mesh.Scale else nil, clear = real.Transparency, at = function(): CFrame
 					return real.CFrame
 				end })
 			end
