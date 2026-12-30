@@ -8,7 +8,8 @@
 local player = game:GetService("Players").LocalPlayer
 local hud = player.PlayerGui:FindFirstChild("RainHUD", true) :: any
 local R = game:GetService("ReplicatedStorage").RainCatcherRemotes
-local INSIDE = { Boosts = true, Bar = true } -- of these the single things count, not the frame around them
+local CORNER = { Coins = true, Gold = true, Goal = true, Status = true, Gift = true }
+local INSIDE = { Boosts = true, Bar = true, Corner = true } -- of these the single things count, not the frame around them
 local THINGS = { Auto = true, Worth = true, Glass = true }
 local MIN_TEXT = 9 -- height of a letter box in points; below it nobody reads it on a phone
 
@@ -54,7 +55,7 @@ _G.hudCheck = function(): string
 		if f:IsA("GuiObject") and f.Visible and f.AbsoluteSize.X > 4 and f.Name ~= "Toasts" then
 			if INSIDE[f.Name] then
 				for _, c in (if f.Name == "Bar" then f.Water else f):GetChildren() do
-					if c:IsA("GuiObject") and c.Visible and (c.Name:find("^Boost_") or THINGS[c.Name]) then
+					if c:IsA("GuiObject") and c.Visible and (c.Name:find("^Boost_") or THINGS[c.Name] or CORNER[c.Name]) then
 						table.insert(parts, c)
 						if c.Name:find("^Boost_") then
 							table.insert(boosts, c)
@@ -103,9 +104,14 @@ _G.hudCheck = function(): string
 		end
 	end
 	for _, name in { "Coins", "Goal", "Status" } do -- the left side begins at the edge of the glass
-		local f = hud:FindFirstChild(name)
+		local f = hud.Corner:FindFirstChild(name)
 		if f and f.Visible and f.AbsolutePosition.X - screen[1] > wide * 0.04 then
 			bad("%s leaves a strip of %d free on the left", name, f.AbsolutePosition.X - screen[1])
+		end
+	end
+	for _, f in hud.Corner:GetChildren() do -- the block in the corner stays small ("zu groß, bei jedem Gerät", 30.12.2026)
+		if f:IsA("GuiObject") and f.Visible and CORNER[f.Name] and f.AbsolutePosition.X + f.AbsoluteSize.X - screen[1] > wide * 0.25 then
+			bad("%s in the corner is too big", f.Name)
 		end
 	end
 	local buttons = hud:FindFirstChild("Launcher") -- and the buttons end at the edge on the right
@@ -184,7 +190,7 @@ _G.hudNumbers = function(device: string): string
 	local s = hud:FindFirstChildOfClass("UIScale").Scale
 	local out = { "DEVICE " .. device .. (" %d x %d"):format(glass[3] - glass[1], glass[4] - glass[2]) }
 	local tank = hud.Bar.Water:FindFirstChild("Glass") -- by its full path: the present has a "Glass" too
-	local list: { any } = { { "Coins", hud.Coins }, { "Goal", hud.Goal }, { "Status", hud.Status }, { "Gift", hud.Gift }, { "Buttons", hud.Launcher }, { "Boosts", hud.Boosts }, { "WaterBar", tank } }
+	local list: { any } = { { "Coins", hud.Corner.Coins }, { "Goal", hud.Corner.Goal }, { "Status", hud.Corner.Status }, { "Gift", hud.Corner.Gift }, { "Buttons", hud.Launcher }, { "Boosts", hud.Boosts }, { "WaterBar", tank } }
 	for _, e in list do
 		local o = e[2]
 		if o and shown(o) and o.AbsoluteSize.X > 4 then
@@ -247,15 +253,19 @@ _G.hudProof = function(): string
 		row.Position, one.Position, label.TextSize = place, at, size
 		task.wait() task.wait()
 	end
-	try("on the present", "lies on", function() local g, h = hud.Gift, hud row.Position = UDim2.fromOffset((g.AbsolutePosition.X - h.AbsolutePosition.X) / h.UIScale.Scale, (g.AbsolutePosition.Y - h.AbsolutePosition.Y) / h.UIScale.Scale + 90) end)
+	try("on the present", "lies on", function() local g, h = hud.Corner.Gift, hud row.Position = UDim2.fromOffset((g.AbsolutePosition.X - h.AbsolutePosition.X) / h.UIScale.Scale, (g.AbsolutePosition.Y - h.AbsolutePosition.Y) / h.UIScale.Scale + 90) end)
 	try("not at the bottom", "not at the bottom", function() row.Position = place - UDim2.fromScale(0, 0.35) end)
 	try("off the screen", "leaves the screen", function() row.Position = place - UDim2.fromScale(0.6, 0) end)
 	try("hole", "a hole", function() one.Position = at - UDim2.fromOffset(60, 0) end)
 	try("tiny word", "too small", function() label.TextSize = 6 end)
 	try("on the lever", "lies on", function() row.Position = place + UDim2.fromScale(0.13, 0) end)
-	local coins = hud.Coins.Position
-	try("strip on the left", "leaves a strip", function() hud.Coins.Position = coins + UDim2.fromScale(0.08, 0) end)
-	hud.Coins.Position = coins
+	local coins = hud.Corner.Coins.Position
+	try("strip on the left", "leaves a strip", function() hud.Corner.Coins.Position = coins + UDim2.fromOffset(300, 0) end)
+	hud.Corner.Coins.Position = coins
+	local block = hud.Corner.UIScale
+	local small = block.Scale
+	try("corner too big", "is too big", function() block.Scale = small * 3 end)
+	block.Scale = small
 	local right = hud.Launcher.Position
 	try("strip on the right", "free on the right", function() hud.Launcher.Position = right - UDim2.fromScale(0.08, 0) end)
 	hud.Launcher.Position = right
@@ -264,7 +274,7 @@ _G.hudProof = function(): string
 	hud.Bar.Position = bar
 	try("bar too high", "empty strip of", function() hud.Bar.Position = bar - UDim2.fromScale(0, 0.08) end)
 	hud.Bar.Position = bar
-	return if #missed == 0 then "PROOF OK, all ten built-in faults found" else "PROOF FAILED, not found: " .. table.concat(missed, ", ")
+	return if #missed == 0 then "PROOF OK, all eleven built-in faults found" else "PROOF FAILED, not found: " .. table.concat(missed, ", ")
 end
 
 _G.hudHome = function(): string

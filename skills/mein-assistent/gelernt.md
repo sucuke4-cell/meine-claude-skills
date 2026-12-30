@@ -39,3 +39,7 @@ Eine Zeile je Lehre: was, und wo sie jetzt von selbst wirkt. Regel dazu: `SKILL.
 | 30.12.2026 | Mantelzipfel hing durch das Zugdach. | Voreinstellung in `figure.js`: Zipfel bleiben über dem Boden (`floor`) |
 | 30.12.2026 | Große Figur aus Keilen am Handy: Flächen, die von der Kamera weg schauen, braucht niemand. Bär 399 -> 271 Teile, sieht gleich aus. | `VfxKit/Stars.luau`, Regel in `vfx-meister/references/roblox-messwerte.md` |
 | 30.12.2026 | Roblox-Doku: gleiche Meshes werden zusammen gezeichnet, halb durchsichtige Schichten kosten am meisten. | `vfx-meister/references/roblox-messwerte.md` |
+| 30.12.2026 | Ein Test mit `require` von außen bekommt eine eigene Kopie der Anzeige: Der Prüfer sagte „OK“, auf dem Bild war nichts zu sehen. Immer das Bild dazu ansehen. | Skill `hud-lupe` Schritt 2 |
+| 30.12.2026 | Zwei-Spieler-Test stand vier Minuten still, ohne Meldung. | `two_players_guard.ps1` beendet ihn jetzt nach 75 s und sagt „nothing was tested“ |
+| 30.12.2026 | Eine Reparatur (mehr Abstand am PC) machte die Zahlen zu klein. Nach jeder Änderung wieder messen. | `hud_check.luau` meldete es sofort |
+| 30.12.2026 | Spiel-Regeln müssen schlechtes Netz aushalten: Tempo-Schutz mit Spielraum, Schild-Wunsch merken, Rückkehr in den Kampf merken. Schummler nutzen dieselben Lücken (Schweben, Weggehen, Doppel-Tipp). | Server-Tests in `tools/smoke/harness.luau`; elf davon fallen beim alten Server durch |
