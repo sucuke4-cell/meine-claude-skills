@@ -3,6 +3,8 @@ Eine Zeile je Lehre: was, und wo sie jetzt von selbst wirkt. Regel dazu: `SKILL.
 
 | Datum | Gelernt | Wirkt jetzt in |
 |---|---|---|
+| 30.12.2026 | Gleiches Paket, zwei Namen (`lihfolk-vfx` = `fwjelaa-vfx`): sah verloren aus, war da. Vor „fehlt“ immer nach Inhalt suchen, nicht nach Namen. | `scripts/pack_compare.py`, Vault `Tools und Assets.md` |
+| 30.12.2026 | Modelle amtlich prüfen, bevor sie zu Roblox gehen. | `roblox/vfx-kit/tools/glb_validate.sh` |
 | 30.12.2026 | Aus den Aura- und Rain-Catcher-Sitzungen (27. bis 30.12.) zurückgeholt, umgebaut und getestet: Bewegungen aus Roblox-Dateien lesen, GLB ansehen, Ton-Ordner durchmessen, Ton unter Film, Schläge finden, Zeichen-Takt messen, Zeitlupe, Abschreib-Prüfung. | `kfseq.py`, `glb_look.py`, `sound_scan.py`, `film_sound.py`, `schlag.py`, `clip_timing.py`, `film_slow.py`, `copy_check.py` (Ort: `werkzeuge.md`) |
 | 30.12.2026 | Alte Sitzungen sind noch lesbar: Programme, die dort nur getippt und nie gespeichert wurden, kann man zurückholen. | `scripts/alte_sitzung.py`, Regel 0c |
 | 30.12.2026 | Aus der Boss-Sitzung (26.12.) zurückgeholt und zu echten Werkzeugen gemacht: Sicherheits-Prüfung für Pakete, Vergleich „was haben wir schon“, Suche nach Bildern, die für einen Moment springen. | `scripts/pack_scan.py`, `scripts/pack_compare.py`, `vfx-meister/scripts/frame_spikes.py` |

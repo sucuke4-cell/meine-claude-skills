@@ -94,6 +94,7 @@ Look here before writing a new helper: it probably exists. New helper = into the
 - `film/tiefe.js`: Extra passes for the best pictures: soft shadow in corners and folds (ao), thick smoke with its own shadow and light from inside (volume), lens blur.
 - `force_textures.py`: force_textures.py <out folder> [name ...]: pictures for Forces.luau (sand, gravity, holy light). Painted in colour: use them with Color = white (or a tint).
 - `glb_look.py`: What is inside a GLB? python3 glb_look.py a.glb [b.glb ...]
+- `glb_validate.sh`: glb_validate.sh a.glb [b.glb ...] : official Khronos glTF check (errors, warnings) before a model goes to Roblox. Fetches the npm package once into ~/.cache.
 - `kfseq.py`: R6 animations out of Roblox files, without Studio: reads every KeyframeSequence, solves the joints at 60 pictures a second, measures and draws.
 - `learn.sh`: learn.sh <file.rbxm> <work folder> <luau binary folder>: everything for one new effect file in one go (about 1 minute). Reads bytes only, runs nothing from the file.
 - `make_installer.py`: Bundle VfxKit into ONE Luau script for the Studio command bar (or the Studio MCP run-code tool).
