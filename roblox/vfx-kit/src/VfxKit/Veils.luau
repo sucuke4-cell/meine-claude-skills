@@ -59,16 +59,48 @@ local function place(l: Limb): () -> Vector3
 		return l.at().Position
 	end
 end
+-- A ball of smoke that sinks into the ground is cut off in a straight line. `setFloor` remembers the height of the floor for a job,
+-- `afloat` follows one ball through its life and gives back a higher start and a softer fall, so that its round edge always stays above the floor.
+local floors: { [any]: number } = setmetatable({}, { __mode = "k" }) :: any
+local function setFloor(job: Job, y: number)
+	floors[job] = y
+end
+local function afloat(job: Job, p: Vector3, speed: Vector3, size: number, life: number, props: { [string]: any }): Vector3
+	local y = floors[job]
+	if not y or p.Y < y - 0.5 * size or p.Y - y > 1.6 * size or speed.Y > 16 then
+		return p -- no floor known, or a ball high in the air
+	end
+	local pull: Vector3 = props.Acceleration
+	local start, fall = p.Y - y, pull.Y
+	for _ = 1, 10 do
+		local h, v, need, dt = start, speed.Y, 0, life / 12
+		for i = 0, 11 do
+			local q = i / 12
+			local reach = size * (0.42 + 0.22 * q) * math.min(0.92, 0.4 + 3 * q) -- half a picture is one Size, the ball fills 92 % of it
+			need = math.max(need, reach - h)
+			v = v * 0.5 ^ (props.Drag * dt) + fall * dt
+			h += v * dt
+		end
+		if need < 0.02 then
+			break
+		end
+		start += need * 0.55
+		fall += need * 0.8 / (life * life)
+	end
+	props.Acceleration = v3(pull.X, fall, pull.Z)
+	return v3(p.X, y + start, p.Z)
+end
 -- a ball of smoke with real depth. The light in the picture comes from the upper left, that is why it may only turn a little
 local function cloud(job: Job, p: Vector3, at: number, n: number, size: number, life: number, speed: Vector3, more: { [string]: any }?)
 	local quick = speed.Magnitude
-	local home = Build.anchor(job.model, if quick > 0.01 then CFrame.lookAt(p, p + speed) else CFrame.new(p))
 	local props: { [string]: any } = { Name = "Smoke", EmissionDirection = FRONT, Lifetime = NumberRange.new(life * 0.8, life * 1.15), Speed = NumberRange.new(quick * 0.7, quick * 1.2), SpreadAngle = Vector2.new(24, 24), Drag = 2.6, Acceleration = v3(0, 0.8, 0), Rotation = NumberRange.new(-24, 24), RotSpeed = NumberRange.new(-9, 9), Color = Build.cs(WHITE), LightEmission = 0, LightInfluence = 0, Size = Build.ns({ 0, size * 0.42 }, { 0.25, size * 0.52 }, { 1, size * 0.64 }), Transparency = Build.ns({ 0, 0.02 }, { 0.6, 0.05 }, { 1, 0.5 }), FlipbookLayout = GRID, FlipbookMode = ONCE }
 	if more then
 		for key, value in more do
 			props[key] = value
 		end
 	end
+	p = afloat(job, p, speed, size, life, props)
+	local home = Build.anchor(job.model, if quick > 0.01 then CFrame.lookAt(p, p + speed) else CFrame.new(p))
 	burst(job, home, at, n, if (math.floor(p.X * 7 + p.Z * 13 + at * 31) % 2) == 0 then "veil_puff_a" else "veil_puff_b", props)
 end
 -- strokes of air that fly along a direction and fade
@@ -848,8 +880,11 @@ function Veils.build(job: Job, ctx: any, kind: string)
 	local function at(x: number, y: number, z: number): Vector3
 		return here + (fwd * x + UP * y + side * z) * k
 	end
+	setFloor(job, there.Y)
 	KINDS[kind](job, { k = k, at = at, there = there, dir = fwd, side = side, phone = not Quality.allows(2), rng = Random.new(ctx.seed or 5), me = limbs(ctx.character, CFrame.lookAt(here, here + fwd), k), foe = limbs(ctx.targetCharacter, CFrame.lookAt(there, here), k), ctx = ctx })
 	Sounds.at(job, 0, "veil_" .. kind, Build.anchor(job.model, CFrame.new(at(reach * 0.6, 3, 0))), 1, 160 * k)
 end
+
+Veils.tools = { setFloor = setFloor, afloat = afloat, limb = limb, place = place, cloud = cloud, gusts = gusts, memory = memory } -- also used by Forces.luau
 
 return Veils

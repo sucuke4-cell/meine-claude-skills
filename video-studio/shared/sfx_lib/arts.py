@@ -1,4 +1,4 @@
-"""Three more kinds of effects (smoke, wind and cloth live in veils.py now, their helpers puff, flaps and turning stay here), times fit VfxKit/Arts.luau (0 s = start of the effect). One material each, no shared boom:
+"""Three more kinds of effects (smoke, wind and cloth live in veils.py now, their helpers puff, flaps and turning stay here), times fit VfxKit/Arts.luau, first versions (sand, gravity and light live in forces.py now) (0 s = start of the effect). One material each, no shared boom:
 sand = millions of grains, heavy but soft | gravity = everything is sucked out, silence, then weight | light = bells and voices, no hit at all"""
 from .base import *
 from .kinds import P, swish, brush

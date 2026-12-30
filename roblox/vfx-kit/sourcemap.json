@@ -35,13 +35,6 @@
        ]
       },
       {
-       "name": "Arts",
-       "className": "ModuleScript",
-       "filePaths": [
-        "src/VfxKit/Arts.luau"
-       ]
-      },
-      {
        "name": "Blast",
        "className": "ModuleScript",
        "filePaths": [
@@ -116,6 +109,20 @@
        "className": "ModuleScript",
        "filePaths": [
         "src/VfxKit/Cutscene.luau"
+       ]
+      },
+      {
+       "name": "ForceMoves",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/VfxKit/ForceMoves.luau"
+       ]
+      },
+      {
+       "name": "Forces",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/VfxKit/Forces.luau"
        ]
       },
       {

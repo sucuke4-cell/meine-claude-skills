@@ -1,13 +1,14 @@
 --!strict
--- SandWave: see VfxKit/Arts.luau. Three waves of sand run to ctx.target. ctx.cf = feet of the user, ctx.scale = size.
+-- SandWave: see VfxKit/Forces.luau. He runs on the spot, the ground swallows him (the last thing is his hand) and spits him out in a pillar.
+-- ctx.cf = feet of the user, ctx.target = feet of the target, ctx.character / ctx.targetCharacter = both people, ctx.scale = size.
 local VfxKit = require(script.Parent.Parent.VfxKit)
 type Job = VfxKit.Job
 type Ctx = VfxKit.Ctx
 
 return {
 	kind = "burst",
-	life = VfxKit.Arts.LIFE.sand,
+	life = VfxKit.Forces.LIFE.sand,
 	build = function(job: Job, ctx: Ctx)
-		VfxKit.Arts.build(job, ctx, "sand")
+		VfxKit.Forces.build(job, ctx, "sand")
 	end,
 }
