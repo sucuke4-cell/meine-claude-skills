@@ -169,7 +169,10 @@ Look here before writing a new helper: it probably exists. New helper = into the
 - `teile_check.py`: Finds modelling mistakes in a posed figure: python teile_check.py figure.dump [--gap .18]
 
 ## skills/mein-assistent/scripts
+- `alte_sitzung.py`: Brings back helper scripts from old sessions: reads pages of list_events (saved as files) and writes out every script that was typed there.
 - `nichts_verloren.py`: Nothing gets lost: finds tools that exist only in a work folder, and tools that a skill names but no repo holds.
+- `pack_compare.py`: What in a new pack do we not have yet? Compares by CONTENT with everything in our repos, so renamed and moved files count as "have".
+- `pack_scan.py`: Safety look at a pack somebody sends (skill, vault, Roblox files) BEFORE it is used or saved. Only reads, starts nothing.
 
 ## skills/real-motion/tools
 - `bvh.py`: Read a BVH motion file into world positions and rotations (numpy only).
@@ -198,6 +201,7 @@ Look here before writing a new helper: it probably exists. New helper = into the
 
 ## skills/vfx-meister/scripts
 - `flash_check.py`: Counts dangerous flashes in a video or in a folder of numbered pictures, after the rule of WCAG 2.2 "three flashes or below threshold".
+- `frame_spikes.py`: Finds single pictures in a film that jump away from the picture before AND after (a part flickers, a limb flips for one frame). flash_check.py only counts bright flashes.
 
 ## video-studio/shared
 - `acting_kit.js`: acting_kit.js — small acting beats that make block characters feel alive (skill: acting). All pure functions of t.

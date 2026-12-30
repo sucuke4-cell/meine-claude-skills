@@ -26,6 +26,8 @@ Warum: Die erste Galaxie-Aura wurde nur mit den neuen Baukästen gemacht. Die Fi
 3. **Jeder Fehler wird zu einem Prüfer oder einer Voreinstellung,** erst danach zu einem Satz Text. Was nur im Text steht, wird wieder vergessen. Den Prüfer mit einem absichtlich eingebauten Fehler testen.
 4. **Vor dem Ende jeder größeren Aufgabe:** eine Zeile in `gelernt.md` (was, wo eingebaut), Lehre in den passenden Skill, dann
    `python3 skills/mein-assistent/scripts/nichts_verloren.py --work <Arbeitsordner> . ../ai-roblox-games` (muss bei UNSAVED leer sein oder einen Grund haben) und `... nichts_verloren.py --list .`. Beide Repos hochladen.
+   **Was der Nutzer gibt (Zip, Skill, Aufnahme, Video, Bild, Link), ist zum Lernen für IMMER da, nicht für eine Sitzung** (Nutzer 30.12.2026). Noch in derselben Sitzung: `scripts/pack_scan.py <Ordner>` (Gefahren), `scripts/pack_compare.py <Ordner>` (was haben wir schon), dann das Neue privat in den Vault, die Lehre in den passenden Skill, eine Zeile in Vault `Tools und Assets.md`. Darf etwas nicht gespeichert werden (Lizenz, Töne aus fremden Spielen, mp4/wav): Grund und Ort des Originals dort aufschreiben und dem Nutzer sofort sagen „Zip behalten“.
+   **Etwas aus einer alten Sitzung fehlt?** Nicht aufgeben und nicht den Nutzer fragen: `scripts/alte_sitzung.py` holt Programme aus alten Gesprächen zurück (Anleitung im Kopf der Datei).
 5. **Letzte Nachricht:** ein kurzer Teil „Dazugelernt“, 2 bis 5 Punkte in einfachem Deutsch, und welcher Skill besser ist. Nur Echtes. Ist nichts Neues dabei, ehrlich sagen.
 6. Nie versprechen, dass Skills „fertig“ sind. Sagen, was als Nächstes schwach ist.
 

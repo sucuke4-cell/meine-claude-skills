@@ -3,6 +3,9 @@ Eine Zeile je Lehre: was, und wo sie jetzt von selbst wirkt. Regel dazu: `SKILL.
 
 | Datum | Gelernt | Wirkt jetzt in |
 |---|---|---|
+| 30.12.2026 | Alte Sitzungen sind noch lesbar: Programme, die dort nur getippt und nie gespeichert wurden, kann man zurückholen. | `scripts/alte_sitzung.py`, Regel 0c |
+| 30.12.2026 | Aus der Boss-Sitzung (26.12.) zurückgeholt und zu echten Werkzeugen gemacht: Sicherheits-Prüfung für Pakete, Vergleich „was haben wir schon“, Suche nach Bildern, die für einen Moment springen. | `scripts/pack_scan.py`, `scripts/pack_compare.py`, `vfx-meister/scripts/frame_spikes.py` |
+| 30.12.2026 | Fremde .blend-Dateien können Programme enthalten. | `roblox/blender/cloud_blender.py` öffnet sie jetzt mit ausgeschalteten Skripten |
 | 30.12.2026 | Am Handy lag das Geschenk auf den Boosts, mit nur einem Boost sah man es nicht. Immer den vollsten Bildschirm prüfen. | Prüfer `Games/RainCatcher/tools/studio/hud_overlap.luau` im Vault, `play-like-a-player/references/found-bugs.md` |
 | 30.12.2026 | Eine Freischaltung, die auf Münzen schaut, geht nach dem Kaufen wieder verloren. | Rain Catcher `Economy.menu` schaut auf Gekauftes, dazu ein Test in `Economy.spec.luau` |
 | 30.12.2026 | Die Film-Befehle (`film.sh`, `final.sh`) lagen nur im Arbeitsordner und wären weg gewesen. | `roblox/vfx-kit/tools/preview/effect_film.sh` (sheet, phone, final, lupe), Suche mit `scripts/nichts_verloren.py` |

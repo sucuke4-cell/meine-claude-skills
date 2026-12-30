@@ -10,6 +10,6 @@ while i < len(pre):
     if pre[i].endswith('.blend'): blend = pre[i]
     i += 1
 if '--factory-startup' in pre: bpy.ops.wm.read_factory_settings(use_empty=False)
-if blend: bpy.ops.wm.open_mainfile(filepath=os.path.abspath(blend))
+if blend: bpy.ops.wm.open_mainfile(filepath=os.path.abspath(blend), use_scripts=False)  # files from others: scripts inside stay off
 sys.argv = ['blender'] + a; sys.path.insert(0, os.path.dirname(os.path.abspath(script)))
 runpy.run_path(script, run_name='__main__')
