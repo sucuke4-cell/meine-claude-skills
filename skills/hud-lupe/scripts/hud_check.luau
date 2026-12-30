@@ -1,0 +1,219 @@
+-- Finds what a player sees at first sight: things on each other, off the screen, under a thumb, far apart, crooked, in the wrong corner, too small to read.
+-- Paste into Studio while the game runs (Client), on every device of the list below. Good result: "HUD OK ...". Then LOOK at the picture as well.
+--   _G.hudFull()  -> fills the screen (every boost, friends, weather, present). Takes a backup first. The fullest screen shows the faults (30.12.2026)
+--   _G.hudCheck() -> the list of faults
+--   _G.hudProof() -> builds six faults in on purpose; the checker must find all six
+--   _G.hudHome()  -> gives the test account back what it had. ALWAYS before play stops
+-- Devices: samsung_galaxy_a06 iphone_7 iphone_17_pro ipad_10th_generation samsung_galaxy_tab_a9 average_windows, then StopSimulationAsync()
+local player = game:GetService("Players").LocalPlayer
+local hud = player.PlayerGui:FindFirstChild("RainHUD", true) :: any
+local R = game:GetService("ReplicatedStorage").RainCatcherRemotes
+local INSIDE = { Boosts = true, Water = true } -- of these the single things count, not the frame around them
+local THINGS = { Auto = true, Worth = true, Glass = true }
+local MIN_TEXT = 9 -- height of a letter box in points; below it nobody reads it on a phone
+
+local function shown(o: any): boolean
+	while o and o ~= hud do
+		if o:IsA("GuiObject") and not o.Visible then
+			return false
+		end
+		o = o.Parent
+	end
+	return true
+end
+local function plain(o: any): { number }
+	local a, s = o.AbsolutePosition, o.AbsoluteSize
+	return { a.X, a.Y, a.X + s.X, a.Y + s.Y }
+end
+-- what one really sees: with the words and knobs that lean out of the frame (the lever of the Auto button lay on a number, 30.12.2026)
+local function box(o: any): { number }
+	local b = plain(o)
+	if o.Name ~= "Auto" and not o.Name:find("^Boost_") then
+		return b
+	end
+	for _, d in o:GetDescendants() do
+		if d.Name == "Knob" or (d:IsA("TextLabel") and d.Text ~= "") then
+			local p = plain(d)
+			if d:IsA("TextLabel") then -- the letters, not their wide place
+				local w, h = (p[3] - p[1] - math.min(d.TextBounds.X, p[3] - p[1])) / 2, (p[4] - p[2] - math.min(d.TextBounds.Y, p[4] - p[2])) / 2
+				p = { p[1] + w, p[2] + h, p[3] - w, p[4] - h }
+			end
+			b = { math.min(b[1], p[1]), math.min(b[2], p[2]), math.max(b[3], p[3]), math.max(b[4], p[4]) }
+		end
+	end
+	return b
+end
+local function both(a: { number }, b: { number }): (number, number)
+	return math.min(a[3], b[3]) - math.max(a[1], b[1]), math.min(a[4], b[4]) - math.max(a[2], b[2])
+end
+
+_G.hudCheck = function(): string
+	local out, parts, boosts = {}, {}, {}
+	local function bad(text: string, ...) table.insert(out, text:format(...)) end
+	for _, f in hud:GetChildren() do
+		if f:IsA("GuiObject") and f.Visible and f.AbsoluteSize.X > 4 and f.Name ~= "Toasts" then
+			if INSIDE[f.Name] then
+				for _, c in f:GetChildren() do
+					if c:IsA("GuiObject") and c.Visible and (c.Name:find("^Boost_") or THINGS[c.Name]) then
+						table.insert(parts, c)
+						if c.Name:find("^Boost_") then
+							table.insert(boosts, c)
+						end
+					end
+				end
+			else
+				table.insert(parts, f)
+			end
+		end
+	end
+	local screen = box(hud)
+	local wide, high = screen[3] - screen[1], screen[4] - screen[2]
+	-- 1 on each other, off the screen
+	for i, a in parts do
+		local A = box(a)
+		if A[1] < screen[1] - 2 or A[2] < screen[2] - 60 or A[3] > screen[3] + 2 or A[4] > screen[4] + 2 then
+			bad("%s leaves the screen", a.Name)
+		end
+		for j = i + 1, #parts do
+			local w, h = both(A, box(parts[j]))
+			if w > 2 and h > 2 then
+				bad("%s lies on %s (%d x %d)", a.Name, parts[j].Name, w, h)
+			end
+		end
+	end
+	-- 2 under a thumb: Roblox' own stick and jump button, where they really are
+	local touch = player.PlayerGui:FindFirstChild("TouchGui")
+	if touch and touch.Enabled then
+		for _, name in { "ThumbstickStart", "ThumbstickFrame", "JumpButton" } do
+			local t = touch:FindFirstChild(name, true) :: any
+			if t and t:IsA("GuiObject") and t.Visible and t.AbsoluteSize.X > 4 then
+				for _, a in parts do
+					local w, h = both(box(a), box(t))
+					if w > 2 and h > 2 then
+						bad("%s is under the thumb (%s, %d x %d)", a.Name, name, w, h)
+					end
+				end
+			end
+		end
+	end
+	-- 3 the boosts: one group, bottom left, same gaps, in line
+	if #boosts > 0 then
+		local group = box(boosts[1])
+		local rows: { [number]: { any } } = {}
+		for _, b in boosts do
+			local B = box(b)
+			group = { math.min(group[1], B[1]), math.min(group[2], B[2]), math.max(group[3], B[3]), math.max(group[4], B[4]) }
+			local y = math.round(B[2] / 3)
+			local key = if rows[y - 1] then y - 1 elseif rows[y + 1] then y + 1 else y
+			rows[key] = rows[key] or {}
+			table.insert(rows[key], B)
+		end
+		if (group[1] + group[3]) / 2 - screen[1] > wide * 0.42 then
+			bad("the boosts are not on the left (middle at %d %%)", ((group[1] + group[3]) / 2 - screen[1]) / wide * 100)
+		end
+		if screen[4] - group[4] > high * 0.24 then
+			bad("the boosts are not at the bottom (%d %% of the height is under them)", (screen[4] - group[4]) / high * 100)
+		end
+		if group[3] - group[1] > wide * 0.32 then
+			bad("the boosts are spread out (%d %% of the width)", (group[3] - group[1]) / wide * 100)
+		end
+		for _, row in rows do
+			table.sort(row, function(a, b) return a[1] < b[1] end)
+			for i = 2, #row do
+				local gap, size = row[i][1] - row[i - 1][3], row[i][3] - row[i][1]
+				if gap > size * 0.3 then
+					bad("a hole of %d between two boosts", gap)
+				end
+			end
+		end
+	end
+	-- 4 words: big enough, not wider than their place
+	for _, a in parts do
+		for _, l in a:GetDescendants() do
+			if l:IsA("TextLabel") and l.Text ~= "" and l.TextTransparency < 0.5 and shown(l) then
+				local scale = 1
+				local up = l :: any
+				while up and up ~= hud.Parent do
+					local u = up:FindFirstChildOfClass("UIScale")
+					scale *= if u then u.Scale else 1
+					up = up.Parent
+				end
+				if l.TextSize * scale < MIN_TEXT then
+					bad("%s: \"%s\" is too small (%.1f)", a.Name, l.Text, l.TextSize * scale)
+				end
+				if l.TextBounds.X > l.AbsoluteSize.X + 6 and not l.TextWrapped then
+					bad("%s: \"%s\" is wider than its place", a.Name, l.Text)
+				end
+			end
+		end
+	end
+	local head = ("%d x %d, %d parts, %d boosts"):format(wide, high, #parts, #boosts)
+	return if #out == 0 then "HUD OK " .. head else "HUD " .. #out .. " FAULTS " .. head .. "\n- " .. table.concat(out, "\n- ")
+end
+
+_G.hudFull = function(): string
+	for _ = 1, 120 do
+		if player:GetAttribute("Coins") and player.Character and not player:GetAttribute("LoadingScreen") then
+			break
+		end
+		task.wait(0.5)
+	end
+	task.wait(2)
+	R.Admin:FireServer("backup")
+	task.wait(2)
+	if (player:GetAttribute("AdminSince") or 0) == 0 then
+		return "no backup, nothing done"
+	end
+	for _, id in { "rain", "cocoa", "tea", "soup", "fizz" } do
+		R.Potion:FireServer(id)
+		task.wait(0.8)
+	end
+	R.Admin:FireServer("buddy", 2)
+	R.Admin:FireServer("rain", "golden")
+	player:SetAttribute("BoostUntil", math.floor(workspace:GetServerTimeNow()) + 260) -- only on this screen
+	player:SetAttribute("Team", 3)
+	task.wait(3)
+	return "full"
+end
+
+_G.hudProof = function(): string
+	local row = hud.Boosts
+	local one: any = nil -- the left one of a row with several
+	for _, c in row:GetChildren() do
+		if c:IsA("Frame") and c.Position.X.Offset == 0 and (not one or c.Position.Y.Offset > one.Position.Y.Offset) then
+			one = c
+		end
+	end
+	local label = one:FindFirstChildWhichIsA("TextLabel", true)
+	local place, at, size = row.Position, one.Position, label.TextSize
+	local missed = {}
+	local function try(name: string, word: string, change: () -> ())
+		local found = false
+		for _ = 1, 4 do -- the game puts the row back twice a second: try again if it was quicker
+			change()
+			task.wait()
+			found = found or _G.hudCheck():find(word, 1, true) ~= nil
+		end
+		if not found then
+			table.insert(missed, name)
+		end
+		row.Position, one.Position, label.TextSize = place, at, size
+		task.wait() task.wait()
+	end
+	try("on the present", "lies on", function() local g, h = hud.Gift, hud row.Position = UDim2.fromOffset((g.AbsolutePosition.X - h.AbsolutePosition.X) / h.UIScale.Scale, (g.AbsolutePosition.Y - h.AbsolutePosition.Y) / h.UIScale.Scale + 90) end)
+	try("not at the bottom", "not at the bottom", function() row.Position = place - UDim2.fromScale(0, 0.35) end)
+	try("off the screen", "leaves the screen", function() row.Position = place - UDim2.fromScale(0.6, 0) end)
+	try("hole", "a hole", function() one.Position = at - UDim2.fromOffset(60, 0) end)
+	try("tiny word", "too small", function() label.TextSize = 6 end)
+	try("on the lever", "lies on", function() row.Position = place + UDim2.fromOffset(0, 16) end)
+	return if #missed == 0 then "PROOF OK, all six built-in faults found" else "PROOF FAILED, not found: " .. table.concat(missed, ", ")
+end
+
+_G.hudHome = function(): string
+	player:SetAttribute("BoostUntil", 0)
+	player:SetAttribute("Team", 0)
+	R.Admin:FireServer("restore")
+	task.wait(4)
+	return ("coins %s, since %s (must be 0)"):format(tostring(player:GetAttribute("Coins")), tostring(player:GetAttribute("AdminSince")))
+end
+return "ready"

@@ -3,13 +3,14 @@ Eine Zeile je Lehre: was, und wo sie jetzt von selbst wirkt. Regel dazu: `SKILL.
 
 | Datum | Gelernt | Wirkt jetzt in |
 |---|---|---|
+| 30.12.2026 | Code-Tests sehen kein Bild. Boosts lagen am Handy weit auseinander und auf dem kleinen iPhone unter dem Daumen, alle Tests waren grün. | Neuer Skill `hud-lupe` mit `scripts/hud_check.luau`: sechs Geräte, vollster Bildschirm, sechs eingebaute Fehler als Beweis |
 | 30.12.2026 | Gleiches Paket, zwei Namen (`lihfolk-vfx` = `fwjelaa-vfx`): sah verloren aus, war da. Vor „fehlt“ immer nach Inhalt suchen, nicht nach Namen. | `scripts/pack_compare.py`, Vault `Tools und Assets.md` |
 | 30.12.2026 | Modelle amtlich prüfen, bevor sie zu Roblox gehen. | `roblox/vfx-kit/tools/glb_validate.sh` |
 | 30.12.2026 | Aus den Aura- und Rain-Catcher-Sitzungen (27. bis 30.12.) zurückgeholt, umgebaut und getestet: Bewegungen aus Roblox-Dateien lesen, GLB ansehen, Ton-Ordner durchmessen, Ton unter Film, Schläge finden, Zeichen-Takt messen, Zeitlupe, Abschreib-Prüfung. | `kfseq.py`, `glb_look.py`, `sound_scan.py`, `film_sound.py`, `schlag.py`, `clip_timing.py`, `film_slow.py`, `copy_check.py` (Ort: `werkzeuge.md`) |
 | 30.12.2026 | Alte Sitzungen sind noch lesbar: Programme, die dort nur getippt und nie gespeichert wurden, kann man zurückholen. | `scripts/alte_sitzung.py`, Regel 0c |
 | 30.12.2026 | Aus der Boss-Sitzung (26.12.) zurückgeholt und zu echten Werkzeugen gemacht: Sicherheits-Prüfung für Pakete, Vergleich „was haben wir schon“, Suche nach Bildern, die für einen Moment springen. | `scripts/pack_scan.py`, `scripts/pack_compare.py`, `vfx-meister/scripts/frame_spikes.py` |
 | 30.12.2026 | Fremde .blend-Dateien können Programme enthalten. | `roblox/blender/cloud_blender.py` öffnet sie jetzt mit ausgeschalteten Skripten |
-| 30.12.2026 | Am Handy lag das Geschenk auf den Boosts, mit nur einem Boost sah man es nicht. Immer den vollsten Bildschirm prüfen. | Prüfer `Games/RainCatcher/tools/studio/hud_overlap.luau` im Vault, `play-like-a-player/references/found-bugs.md` |
+| 30.12.2026 | Am Handy lag das Geschenk auf den Boosts, mit nur einem Boost sah man es nicht. Immer den vollsten Bildschirm prüfen. | Skill `hud-lupe`, `play-like-a-player/references/found-bugs.md` |
 | 30.12.2026 | Eine Freischaltung, die auf Münzen schaut, geht nach dem Kaufen wieder verloren. | Rain Catcher `Economy.menu` schaut auf Gekauftes, dazu ein Test in `Economy.spec.luau` |
 | 30.12.2026 | Die Film-Befehle (`film.sh`, `final.sh`) lagen nur im Arbeitsordner und wären weg gewesen. | `roblox/vfx-kit/tools/preview/effect_film.sh` (sheet, phone, final, lupe), Suche mit `scripts/nichts_verloren.py` |
 | 30.12.2026 | Jede neue Cloud-Sitzung holte die Luau-Programme, Aufnahmen und Bilder von Hand. | `roblox/vfx-kit/tools/setup_cloud.sh`, ein Befehl, etwa 45 s |
