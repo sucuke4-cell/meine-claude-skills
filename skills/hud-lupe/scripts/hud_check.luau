@@ -89,7 +89,8 @@ _G.hudCheck = function(): string
 			if t and t:IsA("GuiObject") and t.Visible and t.AbsoluteSize.X > 4 then
 				for _, a in parts do
 					local w, h = both(box(a), box(t))
-					if w > 2 and h > 2 then
+					local corner = a.Name:find("^Boost_") and name ~= "JumpButton" -- the user wants them in the corner under the stick: they may touch its lower edge
+					if w > 2 and h > (if corner then a.AbsoluteSize.Y * 0.6 else 2) then
 						bad("%s is under the thumb (%s, %d x %d)", a.Name, name, w, h)
 					end
 				end
@@ -108,10 +109,10 @@ _G.hudCheck = function(): string
 			rows[key] = rows[key] or {}
 			table.insert(rows[key], B)
 		end
-		if (group[1] + group[3]) / 2 - screen[1] > wide * 0.42 then
-			bad("the boosts are not on the left (middle at %d %%)", ((group[1] + group[3]) / 2 - screen[1]) / wide * 100)
+		if group[1] - screen[1] > wide * 0.04 then
+			bad("the boosts are not in the left corner (%d %% beside it)", (group[1] - screen[1]) / wide * 100)
 		end
-		if screen[4] - group[4] > high * 0.24 then
+		if screen[4] - group[4] > high * 0.05 then
 			bad("the boosts are not at the bottom (%d %% of the height is under them)", (screen[4] - group[4]) / high * 100)
 		end
 		if group[3] - group[1] > wide * 0.32 then
@@ -205,7 +206,7 @@ _G.hudProof = function(): string
 	try("off the screen", "leaves the screen", function() row.Position = place - UDim2.fromScale(0.6, 0) end)
 	try("hole", "a hole", function() one.Position = at - UDim2.fromOffset(60, 0) end)
 	try("tiny word", "too small", function() label.TextSize = 6 end)
-	try("on the lever", "lies on", function() row.Position = place + UDim2.fromOffset(0, 16) end)
+	try("on the lever", "lies on", function() row.Position = place + UDim2.fromScale(0.13, 0) end)
 	return if #missed == 0 then "PROOF OK, all six built-in faults found" else "PROOF FAILED, not found: " .. table.concat(missed, ", ")
 end
 

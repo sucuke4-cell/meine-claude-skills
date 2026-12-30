@@ -8,7 +8,7 @@ description: "Finds the mistakes on a game screen that a player sees at first si
 Made on 2026-12-30. The user saw a phone picture with a present lying on the boosts and the boosts spread over a third of the screen: "sowas darf nicht passieren". All code tests were green. They never look at the picture.
 
 ## Order (never skip a step)
-1. **Read the wish as a place.** "Bottom left" means the lowest free spot on the left, on every device. Write the place down before building. If a thumb is there, take the nearest free spot and say so.
+1. **Read the wish as a place.** "Bottom left" means the real corner, on every device, phones too. Never move it because it seems better: if something is in the way, make the thing smaller, or ask. (30.12.2026: I put the boosts beside the thumb stick instead and only mentioned it. The user had to say it a third time.)
 2. **Fullest screen.** `_G.hudFull()`: all boosts, friends, weather, present, longest numbers. Then the emptiest: a new player with one boost. A half-full test hides the faults.
 3. **Measure on six devices** with `scripts/hud_check.luau`: `iphone_7`, `samsung_galaxy_a06`, `iphone_17_pro`, `ipad_10th_generation`, `samsung_galaxy_tab_a9`, then PC (`StopSimulationAsync`). Switch only while play is stopped. About 35 s per device.
 4. **Proof.** `_G.hudProof()` once per change of the checker: six faults are built in, all six must be found.
@@ -22,8 +22,8 @@ Made on 2026-12-30. The user saw a phone picture with a present lying on the boo
 |---|---|
 | two things on each other, with words and knobs that lean out | more than 2 px |
 | off the screen | more than 2 px |
-| under a thumb: Roblox' real stick and jump button | more than 2 px |
-| group of icons in the wrong corner | middle right of 42 % of the width, or over 24 % of the height free under it |
+| under a thumb: Roblox' real stick and jump button | more than 2 px (icons of the corner row: up to 60 % of their height at the stick's lower edge) |
+| group of icons in the wrong corner | more than 4 % of the width beside it, or more than 5 % of the height free under it |
 | group spread out | wider than 32 % of the screen, or a hole over 30 % of one icon |
 | words | under 9 points, or wider than their place |
 
@@ -33,7 +33,7 @@ The limits are our own. They fit Rain Catcher and are a start for other games.
 The file looks for a ScreenGui part called `RainHUD`, a group `Boosts` with children `Boost_<id>`, and an admin remote with `backup` and `restore`. Change those names at the top and the filling in `hudFull`. The measuring stays.
 
 ## Rules that came out of it
-- Phones: the lower left corner belongs to the thumb. Small things stand **right of the stick on top of the bottom bar**, never over the stick in the middle of the left side.
+- Phones: under Roblox' stick there is a free strip about 45 px high, left of the bottom bar. One low row of small icons with the number on the picture fits there; taps go through to the stick. Many at once: smaller icons, and the bar steps aside a little.
 - Place a group relative to a neighbour that is really there (the Auto button), not with a fixed number of pixels from the edge.
 - Icons of one group: gap at most a third of an icon. Boxes exactly as wide as the step.
 - Wait a moment before measuring: the game may put things back twice a second.
