@@ -213,7 +213,7 @@ Look here before writing a new helper: it probably exists. New helper = into the
 - `teile_check.py`: Finds modelling mistakes in a posed figure: python teile_check.py figure.dump [--gap .18]
 
 ## skills\mein-assistent\scripts
-- `alte_sitzung.py`: Brings back helper scripts from old sessions: reads pages of list_events (saved as files) and writes out every script that was typed there.
+- `alte_sitzung.py`: Brings back helper scripts from old sessions: reads pages of list_events (saved as files) and writes out every script that was typed there, also the ones typed straight into the command line
 - `copy_check.py`: Is our own text really in our own words? Lists every run of N or more words that our file shares with somebody else's pack.
 - `nichts_verloren.py`: Nothing gets lost: finds tools that exist only in a work folder, and tools that a skill names but no repo holds.
 - `pack_compare.py`: What in a new pack do we not have yet? Compares by CONTENT with everything in our repos, so renamed and moved files count as "have".
@@ -263,6 +263,7 @@ Look here before writing a new helper: it probably exists. New helper = into the
 - `avatars_block.js`: ===== Detailed blocky avatars ("block style"): rounded-edge boxes with painted clothing on every face,
 - `avatars_round.js`: ===== Rounded, expressive avatar system (smooth, LEGO-ish, varied outfits) =====
 - `background_check.py`: background_check.py <video.mp4 / stills folder> — measures how EMPTY the backgrounds look (user feedback 2026-11-30: "the river story has no background again").
+- `best_take.py`: Which take of a spoken line is right? Listens to each one and compares it with the wanted text (finds swallowed, invented and wrong words).
 - `body_kit.js`: body_kit.js — people who feel alive (skill: body-motion, 2026-11-30). Pose layers for block avatars (add them to act(av, face, pose)).
 - `breakdown.py`: breakdown.py <video.mp4> <out_dir> [--thresh 5] [--debounce 12] — turn a REFERENCE video (a screen recording the user sends,
 - `bright_check.py`: Readability check against too-dark videos/stills (skill: creature-craft / glitch-guard).
@@ -280,6 +281,7 @@ Look here before writing a new helper: it probably exists. New helper = into the
 - `contrast_check.py`: contrast_check.py <episode> [mp4] — contrast per SCENE (same measure as qa.py: median 10–90 % luma spread, target ≥ 110).
 - `creature_kit.js`: creature_kit.js — animals and monsters with real anatomy instead of blocks (skill: creature-craft).
 - `cut_kit.js`: cut_kit.js — transitions + camera tricks that keep attention (skill: cuts-and-camera).
+- `deliver.sh`: deliver.sh <episode> <second of the cover picture> "<TOP<br>LINE>" "<BIG>" "<small>" [colour of BIG]
 - `detail_kit.js`: ===== Detail kit: the small things that make a frame look rich instead of basic =====
 - `dog_kit.js`: dog_kit.js — a lovable dog in the SAME rounded-block style as the avatars (dog1 "Biscuit", 2026-12-09).
 - `dragon_moves.js`: dragon_moves.js — lively motion for westernDragon (+ wyvern) (skill: dragon-motion, 2026-11-30)
@@ -326,11 +328,13 @@ Look here before writing a new helper: it probably exists. New helper = into the
 - `rain_kit.js`: rain_kit.js — REAL-looking rain for the sleep channel + stories (skill real-rain, 2026-12-03; user: "so echt wie möglich, soll an echten Regen erinnern").
 - `rain_synth.py`: rain_synth.py — physically based RAIN SOUND for sleep videos (skill real-rain, 2026-12-04).
 - `realism_kit.js`: realism_kit.js — believable worlds for the anime-realism look (2026-12-17, from the reference study 06-reference-anime-monster-story.md)
+- `ref_voice.py`: Reads the sound of a reference video for a silent lip-sync remake: how open the mouth is per picture, when syllables start, the words, the tempo.
 - `render.mjs`: Usage: node shared/render.mjs <episode dir> <fps> [onlyTimes,comma,separated]
 - `rig_kit.js`: rig_kit.js — jointed humanoid with 2-bone IK + beat-synced choreography (skill dance-rig, 2026-12-02, spin1 "spin bike dance" meme).
 - `roblox_kit.js`: roblox_kit.js — Roblox Studio layout + Blender models → three.js (decision 2026-12-18: Roblox + Blender, animation in three.js)
 - `room_kit.js`: room_kit.js — furnished interiors in one call (skill: interiors). Real multi-part furniture (object-craft rules), scaled for the
 - `scarecrow_kit.js`: ===== Scarecrow kit (crow1 / Wickerby, 2026-12-06) — creepy-but-clean scarecrows + cornfield for horror stories =====
+- `scene_probe.mjs`: Look into a scene while it runs (run in video-studio; scene_error, dbg and light_probe of old sessions in one):
 - `seo_pack.py`: seo_pack.py — YouTube upload pack for one video (skill: upload-launch).
 - `series.py`: series.py — plan and keep a multi-episode story series consistent (skill: series-engine).
 - `sfx_anime.py`: sfx_anime: anime style game sounds = our free recordings (material) + sfx_synth (tick, falling tone, resonant sweep, glass and steel).
@@ -384,7 +388,10 @@ Look here before writing a new helper: it probably exists. New helper = into the
 - `tools_cover\thumbnail_free.mjs`: mog1 2026-12-01: long bottom lines wrapped and were cut off → "bottomSize" (px) and "bottomTop" (px) options; keep the bottom line on ONE line.
 - `visemes.py`: Lip-sync data from the real voice audio (skill: lip-sync).
 - `vo_check.py`: vo_check.py <episode> — every voice line must be about as loud as the others (aboard_full lesson: whispered lines were
+- `voice_above_mix.py`: Can the voice be understood in the finished mix? python3 voice_above_mix.py <film or mix> <voice only.wav>   (both start at the same moment)
+- `voice_audition.py`: The user picks the voice of a new character by ear: one sentence in several voices. Run in video-studio after setup.sh.
 - `voice_check.py`: voice_check.py <episode> [--save-ref] [--speaker N] — does the NARRATOR sound like he always does? (skill: voice-emotion, 2026-12-01)
 - `voice_fx.py`: Emotion in the voice (skill: voice-emotion). Kokoro voices read every line the same way → shape each line per emotion.
+- `voice_refs.py`: The voice samples that german_voice.py copies: our narrator and the crew1 cast. They lie in voice_refs/*.flac (in git, own Kokoro voices, no real person) and setup.sh puts them into voices/.
 - `water_kit.js`: water_kit.js — living water for the user's three.js story videos (skill: living-water).
 - `world_kit.js`: ===== World-building kit v2: richer materials, layered foliage, detailed buildings,

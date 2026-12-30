@@ -57,3 +57,5 @@ removed. Copy the picture (framing, people, timing, black bars), leave the creat
 the text IS the joke.
 Also leave out the reference's black letterbox bars: the user wants the full 9:16 picture (bru1). Re-frame for portrait: tighter FOV
 (head + chest, shoulders may be cut at the sides) and fill the top with a raised back row of people instead of empty wall.
+
+**Silent lip-sync remake:** `video-studio/shared/ref_voice.py <video> voice.json en` reads mouth opening per picture, syllable starts, words and tempo out of the reference sound.
