@@ -105,3 +105,5 @@ Preview first. Never "tested in Studio" before the laptop did it. No credits or 
 
 ## Boss fights
 New boss, boss rework, rage mode or boss cutscene: read `references/boss-design.md` first, for the model and its pictures `references/boss-models.md`. **Boss as Roblox code** (light model, baked pictures, real movements in Luau, server and client, tests): `references/boss-roblox.md`.
+
+**The user sends a drawn clip:** `scripts/clip_timing.py clip.mp4` tells new drawings from holds (camera shift taken out), share of white and fire, and shake in % of the height. **Best moments in slow motion:** `roblox/vfx-kit/tools/preview/film_slow.py film.mp4 out.mp4 1.1-2.6`. **A note learned from a foreign pack goes public:** `skills/mein-assistent/scripts/copy_check.py <note> <pack>` must list nothing.

@@ -106,3 +106,5 @@ Pass `natur` (the table) to the arm solver and leave `pole` out. Example: privat
 
 ## Credit (keep it with every copy)
 The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217. (CMU: free for research and commercial projects.) BVH conversion mirror: github.com/una-dinosauria/cmu-mocap.
+
+**Find the strike in a recording:** `tools/schlag.py a.bvh` lists the fastest moments of hands and feet and says whether the limb is stretched; `tools/ruhig.py` finds the calm parts. **R6 moves inside a Roblox file, without Studio:** `roblox/vfx-kit/tools/kfseq.py file.rbxlx sheet.jpg` measures and draws every KeyframeSequence.

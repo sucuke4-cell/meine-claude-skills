@@ -93,12 +93,15 @@ Look here before writing a new helper: it probably exists. New helper = into the
 - `film/star_eye/sky.js`: Everything that is not the room: nebula, stars, the eye, the star vortex, the fall, the glass, the whale, the burst.
 - `film/tiefe.js`: Extra passes for the best pictures: soft shadow in corners and folds (ao), thick smoke with its own shadow and light from inside (volume), lens blur.
 - `force_textures.py`: force_textures.py <out folder> [name ...]: pictures for Forces.luau (sand, gravity, holy light). Painted in colour: use them with Color = white (or a tint).
+- `glb_look.py`: What is inside a GLB? python3 glb_look.py a.glb [b.glb ...]
+- `kfseq.py`: R6 animations out of Roblox files, without Studio: reads every KeyframeSequence, solves the joints at 60 pictures a second, measures and draws.
 - `learn.sh`: learn.sh <file.rbxm> <work folder> <luau binary folder>: everything for one new effect file in one go (about 1 minute). Reads bytes only, runs nothing from the file.
 - `make_installer.py`: Bundle VfxKit into ONE Luau script for the Studio command bar (or the Studio MCP run-code tool).
 - `make_sourcemap.py`: Write sourcemap.json for luau-lsp type checks (ReplicatedStorage.VfxKit, VfxKitNet, VfxEffects, VfxDemo).
 - `make_textures.py`: Make VfxKit's own VFX textures (white/greyscale on transparent; colour comes from code).
 - `marvel_textures.py`: marvel_textures.py <out folder> [name ...]: pictures for Marvels.luau (mirror, swarm, tide, shade). Painted in colour: use them with Color = white.
 - `move_check.py`: move_check.py <film.mp4 / folder of frames> [--fps 30] [--hit 0.9] [--day film2] [--empty picture] [--gentle] [--sheet out.jpg]
+- `move_check_selftest.py`: Does move_check.py still find what it should? Draws seven small films (one good, six with a planted fault or trap) and compares. Run it after every change to move_check.py: python3 move_chec
 - `nova_textures.py`: nova_textures.py <out folder> [name ...]: pictures for explosions in OUR OWN effect style (VfxKit/BlastOwn.luau): clear glowing shapes, white core, one strong colour, dark twin behind. Not p
 - `orchestra_textures.py`: orchestra_textures.py <out folder> [name ...]: pictures for Orchestra.luau. orch_violin (front, 1 : 2), orch_cymbal (struck side of turned bronze), orch_clef, orch_fan (sound that leaves a h
 - `pack_anims.js`: Pack make-anim exports (out/<Name>.json, one pose per joint and frame) into small Luau data modules.
@@ -127,6 +130,7 @@ Look here before writing a new helper: it probably exists. New helper = into the
 - `preview/figure.js`: Jointed block figures for the effect films (upper arm, forearm, hand, thigh, shank, foot), moved by the data of bodies.py. Own classic block people: block body, flat face, no nose, no finger
 - `preview/film_cutscene.py`: Preview of a cutscene that uses imported 3D models (kit.Props), drawn with the film renderer (tools/film): real shadows, metal, bloom.
 - `preview/film_replay.js`: Draws the frames recorded by film_cutscene.py. Rules of Roblox, not of the film: lights without inverse-square falloff, at most a few of them,
+- `preview/film_slow.py`: Shows an effect once at normal speed and then its best moments in slow motion, the sound slowed with it.
 - `preview/ideas.sh`: idea pictures: tools/preview/ideas.sh <shot> <folder with .body.json> <texture folder> <out.jpg> [w] [h] [more .js]   (shots: bodies_ideas.py) ; star_a needs bear_ideas.py <folder>/bear.json
 - `preview/ideas_sheet.py`: Captions for idea pictures. python3 ideas_sheet.py out.jpg cols w h file.jpg "TITLE/line" [...]
 - `preview/play.mjs`: node play.mjs <model.json from rbxm_read.py --json> <texture folder> <out folder> [query, e.g. "r=8&bg=200,205,215&only=Aura"] [t,t,t or 0-3@24]
@@ -170,6 +174,7 @@ Look here before writing a new helper: it probably exists. New helper = into the
 
 ## skills/mein-assistent/scripts
 - `alte_sitzung.py`: Brings back helper scripts from old sessions: reads pages of list_events (saved as files) and writes out every script that was typed there.
+- `copy_check.py`: Is our own text really in our own words? Lists every run of N or more words that our file shares with somebody else's pack.
 - `nichts_verloren.py`: Nothing gets lost: finds tools that exist only in a work folder, and tools that a skill names but no repo holds.
 - `pack_compare.py`: What in a new pack do we not have yet? Compares by CONTENT with everything in our repos, so renamed and moved files count as "have".
 - `pack_scan.py`: Safety look at a pack somebody sends (skill, vault, Roblox files) BEFORE it is used or saved. Only reads, starts nothing.
@@ -181,6 +186,7 @@ Look here before writing a new helper: it probably exists. New helper = into the
 - `natur.py`: Learn from real recordings where the elbow is for every place of the hand.
 - `retarget.py`: Put real recordings on a boss made with bau/kit.py + mensch.js. Model space: +Z front, +X = its left, 1 unit = 1 stud.
 - `ruhig.py`: ruhig.py <mocap> <seconds> <max yaw> clip...: calm windows: how far the hips turn, how far the hands travel, how high they are
+- `schlag.py`: Finds strikes and throws in recordings of people: python3 schlag.py a.bvh [b.bvh ...]   (the opposite of ruhig.py)
 - `sheet.py`: Stick figures of recordings, 14 moments per row (right = red, left = blue). python3 sheet.py out.png clip.bvh[:start:end] ... (seconds)
 - `waffe.py`: Find the path of a two-handed weapon that a real body can swing. All frames are solved together: both hands stay in places real people reach (natur.json), the shaft stays out of trunk, head 
 
@@ -200,6 +206,7 @@ Look here before writing a new helper: it probably exists. New helper = into the
 - `takes.py`: Measures finished sounds for a layered player: when does it land, how loud is it, how long does it ring.
 
 ## skills/vfx-meister/scripts
+- `clip_timing.py`: How is a drawn effect timed? Learns from a clip the user sends (only numbers, no picture is kept).
 - `flash_check.py`: Counts dangerous flashes in a video or in a folder of numbered pictures, after the rule of WCAG 2.2 "three flashes or below threshold".
 - `frame_spikes.py`: Finds single pictures in a film that jump away from the picture before AND after (a part flickers, a limb flips for one frame). flash_check.py only counts bright flashes.
 
@@ -238,6 +245,7 @@ Look here before writing a new helper: it probably exists. New helper = into the
 - `dragon_moves.js`: dragon_moves.js — lively motion for westernDragon (+ wyvern) (skill: dragon-motion, 2026-11-30)
 - `fight_kit.js`: fight_kit.js — fight choreography for the R6-style block avatars (skill: fight-choreo, 2026-12-18).
 - `film_gate.py`: film_gate.py <video.mp4> — "does it feel like a slideshow?" gate for a finished short (skill: storytime-comedy, 2026-12-01).
+- `film_sound.py`: Puts a sound file under a film at a wished loudness; the peak is measured in the FINISHED file (AAC makes peaks higher) and stays at or below -1 dB.
 - `final_check.py`: final_check.py <episode> [--no-asr] — checks on the FINISHED mp4 (herk-edit-kit playbook, MIT, adapted):
 - `foley.py`: Foley + extra music moods (skill: sound-world). Pure numpy, deterministic (seed), 48 kHz mono float arrays.
 - `forest_kit.js`: ===== Forest kit (big-worlds for nature): a dense, endless-looking forest in a few draw calls =====
@@ -297,6 +305,7 @@ Look here before writing a new helper: it probably exists. New helper = into the
 - `sleep_brand.py`: sleep_brand.py — YouTube profile picture + banner for "Cozy Nights Ambience" (skill sleep-channel, 2026-12-02).
 - `sleep_cover.py`: sleep_cover.py — thumbnails for the sleep channel "Cozy Nights Ambience" (skill sleep-loop-studio, 2026-12-02).
 - `snow_kit.js`: snow_kit.js — LIVING SNOWMEN (snow1 "Snowmen Come Alive at Night", 2026-12-03; skills creature-craft + dance-rig).
+- `sound_scan.py`: What is in a folder of sounds? One line per file, so that 800 sounds need no listening.
 - `story_check.py`: Story check BEFORE building the scene (skill: story-doctor).
 - `story_kit.js`: ===== Story kit: the shared skeleton of every story episode (from alive1, 2026-11-29) =====
 - `story_plan_check.py`: Checks episodes/<ep>/STORY.json BEFORE make_vo.py (skill: story-architect, horror-dread).

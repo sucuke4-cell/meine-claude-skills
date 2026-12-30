@@ -24,3 +24,11 @@ Preview films of whole moves: hero, camera cuts, sky, impact frames. `cine.js` =
 
 ## film
 Rich films with real light: `core.js` = renderer, `render.mjs` = sheet or film, `star_eye` = example (51 s: observatory, star eye, fall, star whale). Usage and lessons: `skills/vfx-meister/references/film-qualitaet.md`. Not Roblox code.
+
+## Recovered from old sessions (2026-12-30)
+| Tool | What for |
+|---|---|
+| `kfseq.py` | R6 animations out of .rbxlx (or .rbxm through `rbxm_read.py --json`): numbers and a drawn sheet |
+| `glb_look.py` | what is in a GLB: skins, bones per mesh, triangles, pictures, import traps |
+| `move_check_selftest.py` | seven small films with planted faults; run after every change to `move_check.py` |
+| `preview/film_slow.py` | a film, then its best moments in slow motion with sound |
