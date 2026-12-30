@@ -2,13 +2,13 @@
 -- Paste into Studio while the game runs (Client), on every device of the list below. Good result: "HUD OK ...". Then LOOK at the picture as well.
 --   _G.hudFull()  -> fills the screen (every boost, friends, weather, present). Takes a backup first. The fullest screen shows the faults (30.12.2026)
 --   _G.hudCheck() -> the list of faults
---   _G.hudProof() -> builds eight faults in on purpose; the checker must find all eight
+--   _G.hudProof() -> builds ten faults in on purpose; the checker must find all ten
 --   _G.hudHome()  -> gives the test account back what it had. ALWAYS before play stops
 -- Devices: samsung_galaxy_a06 iphone_7 iphone_17_pro ipad_10th_generation samsung_galaxy_tab_a9 average_windows, then StopSimulationAsync()
 local player = game:GetService("Players").LocalPlayer
 local hud = player.PlayerGui:FindFirstChild("RainHUD", true) :: any
 local R = game:GetService("ReplicatedStorage").RainCatcherRemotes
-local INSIDE = { Boosts = true, Water = true } -- of these the single things count, not the frame around them
+local INSIDE = { Boosts = true, Bar = true } -- of these the single things count, not the frame around them
 local THINGS = { Auto = true, Worth = true, Glass = true }
 local MIN_TEXT = 9 -- height of a letter box in points; below it nobody reads it on a phone
 
@@ -32,7 +32,7 @@ local function box(o: any): { number }
 		return b
 	end
 	for _, d in o:GetDescendants() do
-		if d.Name == "Knob" or (d:IsA("TextLabel") and d.Text ~= "") then
+		if shown(d) and (d.Name == "Knob" or (d:IsA("TextLabel") and d.Text ~= "")) then
 			local p = plain(d)
 			if d:IsA("TextLabel") then -- the letters, not their wide place
 				local w, h = (p[3] - p[1] - math.min(d.TextBounds.X, p[3] - p[1])) / 2, (p[4] - p[2] - math.min(d.TextBounds.Y, p[4] - p[2])) / 2
@@ -53,7 +53,7 @@ _G.hudCheck = function(): string
 	for _, f in hud:GetChildren() do
 		if f:IsA("GuiObject") and f.Visible and f.AbsoluteSize.X > 4 and f.Name ~= "Toasts" then
 			if INSIDE[f.Name] then
-				for _, c in f:GetChildren() do
+				for _, c in (if f.Name == "Bar" then f.Water else f):GetChildren() do
 					if c:IsA("GuiObject") and c.Visible and (c.Name:find("^Boost_") or THINGS[c.Name]) then
 						table.insert(parts, c)
 						if c.Name:find("^Boost_") then
@@ -112,6 +112,17 @@ _G.hudCheck = function(): string
 	if buttons and buttons.Visible and screen[3] - box(buttons)[3] > wide * 0.04 then
 		bad("Launcher leaves a strip of %d free on the right", screen[3] - box(buttons)[3])
 	end
+	local tank = hud.Bar.Water:FindFirstChild("Glass") -- the water bar (the present has a "Glass" too): in the middle, at the bottom, whatever else needs room (30.12.2026: I had pushed it 45 px to the right)
+	if tank and shown(tank) then
+		local T = box(tank)
+		local aside = (T[1] + T[3] - screen[1] - screen[3]) / 2
+		if math.abs(aside) > wide * 0.01 then
+			bad("the water bar is %d beside the middle", aside)
+		end
+		if screen[4] - T[4] > high * 0.07 then
+			bad("the water bar has an empty strip of %d under it", screen[4] - T[4])
+		end
+	end
 	-- 3 the boosts: one group, bottom left, same gaps, in line
 	if #boosts > 0 then
 		local group = box(boosts[1])
@@ -167,6 +178,23 @@ _G.hudCheck = function(): string
 	return if #out == 0 then "HUD OK " .. head else "HUD " .. #out .. " FAULTS " .. head .. "\n- " .. table.concat(out, "\n- ")
 end
 
+-- distances to the REAL edges in the units of the design: the same thing must have the same distance on every phone. Feed the lines of all devices to compare_devices.py
+_G.hudNumbers = function(device: string): string
+	local glass = plain(player.PlayerGui:FindFirstChild("FwjelaaUI_Backdrop") or hud)
+	local s = hud:FindFirstChildOfClass("UIScale").Scale
+	local out = { "DEVICE " .. device .. (" %d x %d"):format(glass[3] - glass[1], glass[4] - glass[2]) }
+	local tank = hud.Bar.Water:FindFirstChild("Glass") -- by its full path: the present has a "Glass" too
+	local list: { any } = { { "Coins", hud.Coins }, { "Goal", hud.Goal }, { "Status", hud.Status }, { "Gift", hud.Gift }, { "Buttons", hud.Launcher }, { "Boosts", hud.Boosts }, { "WaterBar", tank } }
+	for _, e in list do
+		local o = e[2]
+		if o and shown(o) and o.AbsoluteSize.X > 4 then
+			local b = plain(o)
+			table.insert(out, ("%s left %d right %d bottom %d middle %d"):format(e[1], (b[1] - glass[1]) / s, (glass[3] - b[3]) / s, (glass[4] - b[4]) / s, ((b[1] + b[3]) - (glass[1] + glass[3])) / 2 / s))
+		end
+	end
+	return table.concat(out, "\n")
+end
+
 _G.hudFull = function(): string
 	for _ = 1, 120 do
 		if player:GetAttribute("Coins") and player.Character and not player:GetAttribute("LoadingScreen") then
@@ -193,6 +221,9 @@ _G.hudFull = function(): string
 end
 
 _G.hudProof = function(): string
+	if _G.hudCheck():sub(1, 6) ~= "HUD OK" then -- a fault that is already there would count as "found" (30.12.2026)
+		return "PROOF NOT POSSIBLE: repair the faults of hudCheck first"
+	end
 	local row = hud.Boosts
 	local one: any = nil -- the left one of a row with several
 	for _, c in row:GetChildren() do
@@ -228,7 +259,12 @@ _G.hudProof = function(): string
 	local right = hud.Launcher.Position
 	try("strip on the right", "free on the right", function() hud.Launcher.Position = right - UDim2.fromScale(0.08, 0) end)
 	hud.Launcher.Position = right
-	return if #missed == 0 then "PROOF OK, all eight built-in faults found" else "PROOF FAILED, not found: " .. table.concat(missed, ", ")
+	local bar = hud.Bar.Position
+	try("bar beside the middle", "beside the middle", function() hud.Bar.Position = bar + UDim2.fromScale(0.05, 0) end)
+	hud.Bar.Position = bar
+	try("bar too high", "empty strip of", function() hud.Bar.Position = bar - UDim2.fromScale(0, 0.08) end)
+	hud.Bar.Position = bar
+	return if #missed == 0 then "PROOF OK, all ten built-in faults found" else "PROOF FAILED, not found: " .. table.concat(missed, ", ")
 end
 
 _G.hudHome = function(): string

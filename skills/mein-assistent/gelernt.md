@@ -3,6 +3,9 @@ Eine Zeile je Lehre: was, und wo sie jetzt von selbst wirkt. Regel dazu: `SKILL.
 
 | Datum | Gelernt | Wirkt jetzt in |
 |---|---|---|
+| 30.12.2026 | Ich habe nur die reparierte Stelle angesehen, und ich kannte die Ausrede für die schiefe Leiste. Ein frischer Prüfer ohne Vorwissen fand auf alten Bildern alle drei Fehler des Nutzers und dazu neue. | Skill `eigene-augen`, `augen.py` |
+| 30.12.2026 | Eine Reparatur an einer Ecke verschob etwas anderes. Alle Geräte nebeneinander vergleichen. | `hud-lupe/scripts/compare_devices.py` |
+| 30.12.2026 | Ein Prüfer-Beweis zählt nur, wenn vorher alles sauber ist, sonst findet er den echten Fehler statt des eingebauten. | `hud_check.luau`, `hudProof` |
 | 30.12.2026 | Der Test-Klick von Studio landet auf Handys mit Kamera-Loch 47 bis 62 Punkte daneben. Erst nachsehen, wo er landet, dann „Knopf kaputt“ sagen. | `hud-lupe`, Regeln |
 | 30.12.2026 | Der Prüfer maß vom sicheren Rand statt vom echten Glas und meldete „OK“, obwohl links ein leerer Streifen war. Ein Prüfer darf nie dasselbe falsche Maß nehmen wie der Code. | `hud-lupe`: misst vom echten Rand, siebter eingebauter Testfehler |
 | 30.12.2026 | Ein genannter Platz („unten links“) wird genau so gebaut. Ich hatte die Boosts neben den Daumen gesetzt, weil ich es besser fand. Falsch. Kleiner machen oder fragen. | `hud-lupe` Schritt 1 und Prüfer: Ecke höchstens 4 % Abstand |

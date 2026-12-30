@@ -958,3 +958,4 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 - 30.12.2026: Deutsche Stimme: „Nein das deutsche hört sich wirklich nicht nach Deutsch an aber egal das ist ne sache für wan anders“. Nicht verwenden, nicht jetzt daran arbeiten.
 - 30.12.2026: Bild mit roten Kreisen, "wie viele male soll ich es dir sen noch sagen": Auf Handys mit Kamera-Loch (Galaxy A06, iPhone 17 Pro) gehen Münzen, Ziel, Wetter und Boosts bis an den echten linken Rand, kein freier Streifen (Version 154).
 - 30.12.2026: "Ja mach": Auch die Menü-Knöpfe rechts gehen auf Handys mit Kamera-Loch bis an den echten Rand (Version 155).
+- 30.12.2026: "Mach bei iPhone 7 die Anzeige in der Mitte" und "du sollst endlich mal ein Skill herstellen, der Augen hat und selber sehen kann, was falsch ist": Die Wasser-Leiste steht auf jedem Gerät genau in der Mitte und ganz unten; bei Platzmangel kleiner, nie zur Seite. Neuer Skill `eigene-augen`, Pflicht vor jedem Bild.

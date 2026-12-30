@@ -178,6 +178,9 @@ Look here before writing a new helper: it probably exists. New helper = into the
 - `lupe.js`: Magnifier for three.js figures: close-ups of every part, a visibility test per part, and a dump of the posed model for teile_check.py.
 - `teile_check.py`: Finds modelling mistakes in a posed figure: python teile_check.py figure.dump [--gap .18]
 
+## skills/hud-lupe/scripts
+- `compare_devices.py`: Lays the devices side by side: the same thing must have the same distance to the edge on every phone.
+
 ## skills/mein-assistent/scripts
 - `alte_sitzung.py`: Brings back helper scripts from old sessions: reads pages of list_events (saved as files) and writes out every script that was typed there, also the ones typed straight into the command line
 - `blend_inspect.py`: What is inside a .blend file, WITHOUT opening it in Blender (so nothing in it can run): python3 blend_inspect.py <file.blend or folder> [--text] [--json]

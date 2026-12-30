@@ -3,6 +3,8 @@ name: play-like-a-player
 description: "Find mistakes and bugs BEFORE the user sees them: play the whole thing like a real player (boss fight, mini-game, shop, window, map, cut scene, menu), film it, measure it, repair the cause, play again. Contains the full list of real bugs we had with how each was found, repaired and avoided, rules with sources, a check that nothing is left over after a fight, a random player and a junk-message test. Use before anything in a Roblox game is called finished, after every bigger change, and for 'teste alles', 'schau nach Fehlern', 'Bugs', 'spiel es mal', 'stimmt was nicht', 'was kann man verbessern', 'fühlt sich nicht gut an'."
 ---
 
+> **Before showing a picture: skill `eigene-augen`** (guide lines + a fresh reviewer who does not know what was changed).
+
 # Play it like a player
 
 User rule (2026-12-29): "Weil du als richtiger Spieler gespielt hast, hast du selber alles erkannt." The user must never be the first one to see a mistake. Model, code and single tests were all green, and still one played fight showed eight weaknesses. **Parts that work are not a game that works.** So: whole way, real view, real tools, real numbers.

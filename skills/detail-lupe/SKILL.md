@@ -3,6 +3,8 @@ name: detail-lupe
 description: "Checks EVERY single part and EVERY single effect layer of the user's figures, bosses, props, maps, VFX and films under a magnifier BEFORE a picture or video is sent, fixes what is wrong and repeats until nothing is left. Renders each body part from 2 to 4 sides (face, beard, each hand, wrists, arms, weapon, cloth, feet), measures hidden or missing arms, hands that do not really hold the weapon, floating pieces, bent wrists, parts under the floor or cut off by the frame, looks at every particle layer alone, and says which other skill to use for which part. Use it for EVERY visual thing before sending, and when the user says 'achte auf Details', 'Kleinigkeiten', 'der hat keinen Arm', 'sieht komisch aus', 'die Hand ist komisch', 'schlechte Qualität', 'richtiges Meisterwerk', 'prüf jedes Teil' or circles something in a screenshot."
 ---
 
+> **Pictures for the user go through `eigene-augen` too** (guide lines + a fresh reviewer who does not know what was changed).
+
 # Detail-Lupe — nothing leaves without a look at every part
 
 Made on 2026-12-25 after the user circled an arm and a beard: "Ich hab dir mehrmals gesagt, dass du auf Details und Kleinigkeiten achten sollst." The faults were visible in pictures that had already been "checked". Looking at a whole picture is **not** a check. The eye goes to the good parts.
