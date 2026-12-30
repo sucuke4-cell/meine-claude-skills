@@ -4,6 +4,9 @@ Eine Zeile je Lehre: was, und wo sie jetzt von selbst wirkt. Regel dazu: `SKILL.
 | Datum | Gelernt | Wirkt jetzt in |
 |---|---|---|
 | 30.12.2026 | Code-Tests sehen kein Bild. Boosts lagen am Handy weit auseinander und auf dem kleinen iPhone unter dem Daumen, alle Tests waren grün. | Neuer Skill `hud-lupe` mit `scripts/hud_check.luau`: sechs Geräte, vollster Bildschirm, sechs eingebaute Fehler als Beweis |
+| 30.12.2026 | Gefahren-Karte für alle neun Bosse: fragt das echte Spiel-Programm, wo man getroffen wird. Ein Werkzeug, das nur für einen Fall gebaut war, wird besser, wenn es die Regeln vom Spiel selbst fragt, statt sie nachzuzeichnen. | Vault `bosse_v3/roblox/pruefen/karte.py` |
+| 30.12.2026 | Löcher im Ton finden, Töne gleich laut im Handy-Video vergleichen, Stimme passend zur Vorlage suchen. | `film_silence.py`, `ab_listen.py`, `voice_match.py` |
+| 30.12.2026 | Prüfer für alle 180 Skills. Er fand sofort einen Fehler: Beschreibung von vfx-meister war zu lang (1114 statt höchstens 1024 Zeichen). Vor jedem Hochladen eines Skills laufen lassen. | `mein-assistent/scripts/skill_check.py` |
 | 30.12.2026 | Die Stimm-Proben des deutschen Sprechers lagen in einem Ordner, den git ignoriert: Keine neue Sitzung hätte die Stimme bauen können. Neu gebaut, Test-Satz: jedes Wort erkannt. | `video-studio/voice_refs/`, `setup_german.sh`, `shared/voice_refs.py` |
 | 30.12.2026 | Was `.gitignore` ausschließt, muss ein Skript neu bauen können, sonst ist es verloren. | hier als Regel; vor dem Ende `git status --ignored` ansehen |
 | 30.12.2026 | Aus den Video-Sitzungen zurückgeholt und getestet: Lippen-Daten aus Vorlagen, beste Aufnahme finden, Stimme über Musik messen, Stimm-Auswahl, Szenen-Fehler und Lichter finden, Webseiten-Prüfung. Ausliefern (`deliver.sh`) ist noch nicht getestet. | `ref_voice.py`, `best_take.py`, `voice_above_mix.py`, `voice_audition.py`, `scene_probe.mjs`, `page_check.cjs` |

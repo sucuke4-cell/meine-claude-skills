@@ -179,3 +179,5 @@ earshot (MIT, github.com/Leonxlnx/earshot; designs learned from CC0/public-domai
 
 ## earshot gaps (2026-12-09)
 earshot has no school bell (gives a bicycle bell) and no dog panting (gives a bark). School bell → tubular bells from VSCO in make_audio; panting → a human run-pant pitched ×1.35. Listen to every earshot result (describe) before mixing.
+
+**Two checks before a film with sound is sent:** `video-studio/shared/film_silence.py <film>` finds holes in the sound; `film_sound.py` sets loudness and peak. **Let the user choose by ear:** `ab_listen.py out.mp4 "Hit=a.wav,b.wav"` makes a video for the phone, all sounds equally loud, answer "1B".

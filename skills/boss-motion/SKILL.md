@@ -123,3 +123,5 @@ Hands flat but wrist folded 120 degrees when the arm presses on the floor · han
 - **The Luau program does not start** (Windows Smart App Control): leave the protection on. Run the same checks inside Roblox Studio in Edit and read the result from Studio's own log file (vault: `pruefen/werkzeug/lauf_in_studio.luau`).
 
 Example with all tools: private vault `Games/RainCatcher/design/bosse_v3/roblox/` (`nacharbeit.py`, `skelett.py`, `luau/ClipLife.luau`, `luau/BossBody.luau`, `pruefen/`, `baron/streng.py` = the strict checks), notes in `Rain Catcher/42 Skelett und Bewegung`.
+
+**Is an attack fair?** The vault tool `Games/RainCatcher/design/bosse_v3/roblox/pruefen/karte.py` draws the danger of every attack from above (red = hits now, orange = warning, dark = safe) out of the real game code. Look at it for every new or changed attack.

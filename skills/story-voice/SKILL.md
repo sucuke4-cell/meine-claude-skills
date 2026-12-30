@@ -60,3 +60,5 @@ Humor must not kill the tension. Put it **after** a scare or a reveal (relief) a
 Related: `story-doctor`, `voice-emotion`, `story-idea-engine`, `human-speak`, `upload-launch`.
 
 **German voice in a new session:** `video-studio/setup_german.sh` (about two minutes, 3 GB, free) installs everything and makes a test line; the samples of our narrator and the crew1 cast lie in `video-studio/voice_refs/`. **Several takes:** `shared/best_take.py "text" de *.wav` finds swallowed or invented words. **New character:** `shared/voice_audition.py <folder> "sentence" girl` makes six voices, the user picks one.
+
+**A voice like in a reference video:** `video-studio/shared/voice_match.py <video> <folder> [man|woman]` sorts our free voices by height, liveliness, brightness and tempo and writes the best three. For the kind of voice, never to imitate a real person.

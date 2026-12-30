@@ -21,10 +21,11 @@ def line(p): # first sentence a tool says about itself
 if '--list' in a:
     a.remove('--list'); r = a[0]; out = ['# Every own tool (made by scripts/nichts_verloren.py --list, do not edit)', 'Look here before writing a new helper: it probably exists. New helper = into the repo in the same session, then make this list again.', '']; n = 0
     import glob
-    for d in sorted(glob.glob(r + '/roblox/*/tools') + [r + '/video-studio/shared'] + [f'{r}/skills/{s}/{x}' for s in ('mein-assistent', 'detail-lupe', 'real-motion', 'vfx-meister', 'sfx-designer', 'roblox-look', 'building-expert', 'play-like-a-player') for x in ('scripts', 'tools') if os.path.isdir(f'{r}/skills/{s}/{x}')]):
-        L = sorted(p for p in files(d, ('.py', '.sh', '.mjs', '.js')) if not re.search(r'/(scenes|directors|sfx_lib|vendor|lib)/', p))
-        if L: out += ['## ' + os.path.relpath(d, r)] + [f'- `{os.path.relpath(p, d)}`: {line(p)}' for p in L] + ['']; n += len(L)
-    open(r + '/skills/mein-assistent/werkzeuge.md', 'w', encoding='utf-8').write('\n'.join(out)); print(n, 'tools listed'); sys.exit()
+    for d in sorted(glob.glob(r + '/roblox/*/tools') + [r + '/video-studio/shared'] + [f'{r}/skills/{s}/{x}' for s in ('mein-assistent', 'detail-lupe', 'real-motion', 'vfx-meister', 'sfx-designer', 'roblox-look', 'building-expert', 'play-like-a-player', 'hud-lupe', 'webseite-online') for x in ('scripts', 'tools') if os.path.isdir(f'{r}/skills/{s}/{x}')]):
+        P = lambda p, d: os.path.relpath(p, d).replace(os.sep, '/')   # the same list on Windows and Linux
+        L = sorted((p for p in files(d, ('.py', '.sh', '.mjs', '.js')) if not re.search(r'/(scenes|directors|sfx_lib|vendor|lib)/', p.replace(os.sep, '/'))), key=lambda p: P(p, d))
+        if L: out += ['## ' + os.path.relpath(d, r).replace(os.sep, '/')] + [f'- `{P(p, d)}`: {line(p)}' for p in L] + ['']; n += len(L)
+    open(r + '/skills/mein-assistent/werkzeuge.md', 'w', encoding='utf-8', newline='\n').write('\n'.join(out)); print(n, 'tools listed'); sys.exit()
 have, sums = set(), set()
 for r in a:
     for p in files(r, CODE): have.add(os.path.basename(p)); sums.add(hashlib.md5(open(p, 'rb').read()).hexdigest())
