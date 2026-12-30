@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """own_cut.py <folder with the three videos> <out folder>: cuts the user's own phone recordings (2026-12-29, New Year bangers and snaps, free to use and to change) into clean pieces for sfx_lib/own.py.
-The recordings and the pieces are never committed (no audio in the repo). Without them the library still builds: own() then takes a recipe of the library instead.
+The recordings and the pieces never go into this public repo; the cleaned pieces lie in the private vault (Assets/Eigene Toene/bausteine, FLAC). Without them the library still builds: own() then takes a recipe of the library instead.
 Places with voices are left out on purpose. Every piece starts exactly at its hit, rumble of the phone is taken away, steady street noise is taken off, the blow at the start (flattened by the phone) is lifted again."""
 import sys, os, glob, subprocess, numpy as np, soundfile as sf
 from scipy.signal import butter, sosfiltfilt, stft, istft
@@ -24,4 +24,11 @@ def main(src, out):
         if quiet: y = clean(y, x[int(quiet * R):int((quiet + .45) * R)])
         y = sosfiltfilt(hp, y, axis=0)[2048:2048 + int(sec * R)]; k = np.arange(len(y)) / R; y *= (10 ** (lift / 20 * np.exp(-(k / .009) ** 2)) * np.clip(k / .0008, 0, 1) * np.clip((sec - k) / fade, 0, 1) ** 1.6)[:, None]; y *= .89 / np.abs(y).max(); sf.write(f'{out}/{n}.wav', y, R, subtype='PCM_24')
         d = 20 * np.log10(np.sqrt((y.reshape(-1, 2) ** 2).mean()) + 1e-9); q = 20 * np.log10(np.sqrt((y[-int(.05 * R) - int(.02 * R):-int(.02 * R)] ** 2).mean()) + 1e-9); print(f'{n}: from {i / R:.3f} s, {sec} s, rms {d:.1f} dB, end {q:.0f} dB, L/R {np.corrcoef(y.T)[0, 1]:.2f}')
-if __name__ == '__main__': main(*sys.argv[1:3])
+def find(p):       # own_cut.py find new.mp4: lists every single hit of a new video, so that good ones get a line in P (listen for voices first: a piece with a voice is never used)
+    x = load(p); m = np.abs(sosfiltfilt(butter(2, 300, 'hp', fs=R, output='sos'), x.mean(1))); k = 240; e = m[:len(m) // k * k].reshape(-1, k).max(1); e = 20 * np.log10(e / e.max() + 1e-6); last = -99
+    for i in range(8, len(e)):
+        t = i * k / R
+        if e[i] > -26 and e[i] - np.median(e[i - 8:i]) > 12 and t - last > .12:
+            end = next((j for j in range(i + 4, len(e)) if e[j:j + 10].max() < e[i:i + 4].max() - 26), len(e)); nxt = next((j for j in range(i + 24, end) if e[j] - np.median(e[j - 8:j]) > 12), None); clip = (np.abs(x[int(t * R):int((t + .05) * R)]) > .985).mean()
+            print(f"{t:7.2f} s  {e[i:i + 4].max():4.0f} dB  dies away in {(end - i) * k / R:4.2f} s" + (f"  next hit after {(nxt - i) * k / R:.2f} s" if nxt else '  alone') + ('  flattened by the phone' if clip > .01 else '')); last = t
+if __name__ == '__main__': find(sys.argv[2]) if sys.argv[1:2] == ['find'] else main(*sys.argv[1:3])

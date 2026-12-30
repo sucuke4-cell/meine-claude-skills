@@ -1,8 +1,9 @@
 # AKTUELL (2026-12-30, Cloud-Sitzung): drei Blitze ganz neu, seine eigenen Ton-Aufnahmen eingebaut
 - Neu: `BoltSky` (Speer wird zum Blitzableiter), `BoltArc` (er leiht sich das Licht der Straßenlampen), `BoltBlack` (schwarze Blitze stehen als Dornen still, dann schließt sich die Faust). Code `roblox/vfx-kit/src/VfxKit/Bolts.luau`, Bewegungen `BoltMoves.luau`, 21 Bilder (`tools/bolt_textures.py`), drei Töne (`sfx_lib/bolts.py`). Film (mit Vorher) und Bild sind im Chat.
-- Seine drei Ton-Videos (selbst aufgenommen, dürfen benutzt und verändert werden): 8 Knaller, 6 Knackser, 1 Nachhall, 1 Peitsche, geschnitten mit `video-studio/shared/own_cut.py`, benutzt über `sfx_lib/own.py`. **Die Aufnahmen liegen nicht auf GitHub**, er hat sie als `my_sounds.zip` im Chat. Für neue Töne damit: Zip entpacken, `SFX_OWN` auf den Ordner setzen. Ohne die Dateien nimmt der Code gebaute Töne.
+- Seine drei Ton-Videos (selbst aufgenommen, dürfen benutzt und verändert werden): 8 Knaller, 6 Knackser, 1 Nachhall, 1 Peitsche, geschnitten mit `video-studio/shared/own_cut.py`, benutzt über `sfx_lib/own.py`. Sie liegen im **privaten Vault** `Assets/Eigene Toene/` und werden von selbst gefunden, wenn der Vault neben diesem Repo liegt. Nie in dieses öffentliche Repo.
+- Danach (sein Auftrag „in den SFX-Skill rein, daraus lernen“): Gruppe `bangs` mit 16 fertigen Tönen, `place` (echte Straße für jeden Ton), `thunder`, Regeln in `sfx-designer/references/echte-aufnahmen.md`. Filter-Fehler in `sfx_synth.flt` repariert, die drei Blitz-Töne neu gebaut, Film neu im Chat. Hör-Video `your_sounds.mp4` im Chat.
 - **Als Nächstes:** die sechs aus `Arts.luau` mit gespielten Figuren (Rauch, Wind, Stoff, Sand, Schwerkraft, heiliges Licht).
-- **Wartet auf ihn:** sein Urteil zu den drei Blitzen. Danach, nur mit eigenem Ja und am Laptop: Bilder und Töne hochladen. In keinem Spiel.
+- **Wartet auf ihn:** sein Urteil zu den drei Blitzen und zu den 16 neuen Tönen. Danach, nur mit eigenem Ja und am Laptop: Bilder und Töne hochladen. In keinem Spiel.
 - Nicht geprüft: Studio, echtes Handy, Töne mit Ohren. Im Spiel fehlt noch die Stelle, die Bewegung, Effekt und Schaden zusammen startet (Zeiten stehen in `Bolts.TIMES`).
 
 # Davor (2026-12-29, Cloud-Sitzung): drei Schwert-Hiebe ganz neu
