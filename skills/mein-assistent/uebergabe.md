@@ -1,4 +1,8 @@
-# AKTUELL (2026-12-30, Cloud-Sitzung, noch später): Sand, Schwerkraft, heiliges Licht ganz neu
+# AKTUELL (2026-12-30, Cloud-Sitzung, neuste): vier neue Effekt-Ideen als Bilder, warten auf sein OK
+- Ideen: 1 Speed-Blitz (sein Wunsch, vier Bilder: Start, Lauf, fünf Treffer, Blitz kommt zu spät), 2 Fäden (Puppentheater), 3 Papier (Drache aus Seiten), 4 Löschen (Welt zerfällt in Würfel). Bilder sind im Chat. **Noch nichts gebaut:** kein Luau, keine Bewegung, kein Ton. Erst nach dem OK.
+- Zeichnen: `roblox/vfx-kit/tools/preview/ideas.sh <shot> ...`, Posen `bodies_ideas.py`, Figuren `volt`, `marion`, `folio`, `nil` in `figure.js`. Die fünf Bildchen für Papier und Fenster (`ui_*.png`, `paper_page.png`) lagen nur im Arbeitsordner und werden beim Bauen neu gemacht.
+
+# Davor (2026-12-30, Cloud-Sitzung, noch später): Sand, Schwerkraft, heiliges Licht ganz neu
 - Neu: `SandWave`, `GravityWell`, `DawnLight` in `roblox/vfx-kit/src/VfxKit/Forces.luau`, Bewegungen `ForceMoves.luau` (`tools/preview/bodies6.py`), 14 Bilder `tools/force_textures.py`, drei Töne `sfx_lib/forces.py`, Orte `tools/preview/directors/forces.js`. `Arts.luau` ist entfernt (steht im Git-Verlauf). Film (mit Vorher) und Bild sind im Chat, abgenommen ("Ja passt").
 - Damit sind alle sechs älteren Arten neu gebaut. Rauch, Wind, Stoff sind abgenommen ("Ja passt mach weiter so").
 - Offen, nur mit eigenem Ja und am Laptop: Bilder und Töne hochladen. In keinem Spiel. Nicht geprüft: Studio, echtes Handy, Töne mit Ohren.
