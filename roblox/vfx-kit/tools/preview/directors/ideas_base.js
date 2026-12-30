@@ -19,3 +19,5 @@ const tools = K => { const { V, THREE } = K, M4 = THREE.Matrix4, h = (K.cam3.nea
   h.ghost = (n, P, BD, t, look, c, a, o = {}) => figure({ ...K, solid: (k, s, q) => K.solid(k, s, { ...q, c: '#000000', spec: 0, e: c, eb: /ja|chs|hip|t1|s1|Hc|bel/.test(k) ? .30 : .52, a, rim: o.rim || '#ffffff', rb: .9, z: 4 }) }, n, P, BD, t, look, o);
   h.flat = (n, tex, x, z, s, c, a, spin = 0, y = .09, zz = 2) => K.card(n, tex, { p: [x, y, z], r: [-90, 0, spin], s, c, a, add: 1, z: zz });
   return h; };
+// a place that does not change is built once and only shown again after that (thousands of stones and windows): place(K, 'name', KK => ...draw it with KK...)
+const KEPT = globalThis.KEPT_ ||= {}, stays = (K, name, make) => { if (KEPT[name]) { for (const [f, a] of KEPT[name]) K[f](...a); return; } const L = [], KK = { ...K }; for (const f of ['solid', 'card', 'ribbon', 'env', 'post']) KK[f] = (...a) => { L.push([f, a]); return K[f](...a); }; make(KK); KEPT[name] = L; };

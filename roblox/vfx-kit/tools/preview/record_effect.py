@@ -10,6 +10,7 @@ scene draws the figure. PICS=1 = show our own pictures that are not uploaded yet
 CTX="layers = 3, scale = 1.2, cf = M.CFrame.new(0, 0, 0)" (environment) = more fields for the effect.
 BODY=name.body.json (from bodies.py, bodies2.py) = both people have real limbs (R15) that move in the recording; the effect gets them as ctx.character and
 ctx.targetCharacter. Models and parts with the attribute Film are not written down then: the director draws them in full dress.
+A line  //INSIDE file.js  puts a file inside the director (its names stay there: directors/ideas_base.js).
 Lines  //USE file.js  and  //DATA NAME file.json  in the director bring in figure.js and the body data of bodies.py.
 CAM="x, y, z" (environment) overrides the camera, CAMWAY="t, x, y, z; t, x, y, z" moves it (cloth and faces ask which side the camera sees), DAY=1 = daylight."""
 import json, math, os, re, subprocess, sys, tempfile
@@ -123,5 +124,5 @@ if not F: sys.exit(1)
 tx = open(os.path.join(ROOT, "src/VfxKit/Textures.luau"), encoding="utf-8").read(); names = {i: k for k, i in re.findall(r'(\w+) = "(rbxassetid://\d+)"', tx)}; names.update({'pic://' + k: k for k in re.findall(r'^\t(\w+) = ""', tx, re.M)})
 pre = (re.search(r"//PRE ([\d.]+)", director) or [0, "0"])[1]; day = "true" if os.environ.get("DAY") else "false"
 body = open(os.path.join(ROOT, "tools/preview/replay_scene.js"), encoding="utf-8").read()
-open(out, "w", encoding="utf-8").write("const FR=[" + ",\n".join(F) + "];\nconst EM=[" + ",\n".join(Em) + "];\nconst FOL=" + json.dumps(Fol, separators=(",", ":")) + ";\nconst TEX=" + json.dumps(names) + ";\nconst PRE=" + pre + ";\nconst DAY=" + day + ";\nconst FIG=" + (json.dumps(fig, separators=(",", ":")) if fig else "null") + ",PROP=[" + ",".join(Pr) + "],CAMV=" + repr(round(math.atan2(*[float(cam.split(",")[i]) for i in (2, 0)]), 4)) + ";\n" + extra + "const DIRECT=(K,t)=>{" + director + "\n};\n" + body)
+open(out, "w", encoding="utf-8").write("const FR=[" + ",\n".join(F) + "];\nconst EM=[" + ",\n".join(Em) + "];\nconst FOL=" + json.dumps(Fol, separators=(",", ":")) + ";\nconst TEX=" + json.dumps(names) + ";\nconst PRE=" + pre + ";\nconst DAY=" + day + ";\nconst FIG=" + (json.dumps(fig, separators=(",", ":")) if fig else "null") + ",PROP=[" + ",".join(Pr) + "],CAMV=" + repr(round(math.atan2(*[float(cam.split(",")[i]) for i in (2, 0)]), 4)) + ";\n" + extra + "const DIRECT=(K,t)=>{" + "".join(open(find(f), encoding="utf-8").read() + "\n" for f in re.findall(r"^//INSIDE (\S+)", director, re.M)) + director + "\n};\n" + body)
 print(f"{name}: {len(F)} frames, {len(Em)} particle bursts, at most {peak} parts at once -> {out}")

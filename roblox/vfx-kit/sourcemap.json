@@ -189,6 +189,20 @@
        ]
       },
       {
+       "name": "Speed",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/VfxKit/Speed.luau"
+       ]
+      },
+      {
+       "name": "SpeedMoves",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/VfxKit/SpeedMoves.luau"
+       ]
+      },
+      {
        "name": "Swarm",
        "className": "ModuleScript",
        "filePaths": [
@@ -423,6 +437,13 @@
        "className": "ModuleScript",
        "filePaths": [
         "src/Effects/SmokeVeil.luau"
+       ]
+      },
+      {
+       "name": "SpeedLightning",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/Effects/SpeedLightning.luau"
        ]
       },
       {

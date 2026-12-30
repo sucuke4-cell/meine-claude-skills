@@ -233,6 +233,17 @@ Textures.ids = {
 	dawn_lance = "", -- spear of light, point at the bottom
 	dawn_gate = "", -- clouds open round a light, from below
 	dawn_rose = "", -- light of a church window on the floor
+	volt_m1 = "", -- speed lightning (tools/speed_textures.py): pieces of a bolt that fit to each other, magenta
+	volt_m2 = "",
+	volt_m3 = "",
+	volt_v1 = "", -- violet
+	volt_v2 = "",
+	volt_c1 = "", -- ice blue
+	volt_web = "", -- hot branches on the ground
+	volt_scorch = "", -- the same place, burnt
+	volt_track = "", -- track of a glowing sole
+	volt_hit = "", -- splinters of light of a blow
+	volt_skin = "", -- 4 x 4: arcs that crawl over a body
 }
 
 local warned: { [string]: boolean } = {}

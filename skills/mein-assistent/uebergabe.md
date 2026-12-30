@@ -1,4 +1,9 @@
-# AKTUELL (2026-12-30, Cloud-Sitzung, neuste): vier neue Effekt-Ideen als Bilder, warten auf sein OK
+# AKTUELL (2026-12-30, Cloud-Sitzung): er hat „Ja“ zu allen vier Ideen gesagt, Speed-Blitz ist gebaut
+- Neu: `SpeedLightning` in `roblox/vfx-kit/src/VfxKit/Speed.luau`, Bewegung `SpeedMoves.luau` (`tools/preview/bodies7.py`), 11 Bilder `tools/speed_textures.py`, Ton `speed_run` (`sfx_lib/speed.py`), Ort `tools/preview/directors/speed.js`. Film `speed_lightning.mp4` und Bild sind im Chat, **wartet auf sein OK**.
+- Als Nächstes ohne neue Frage bauen: Fäden, Papier, Löschen.
+- Nicht geprüft: Studio, echtes Handy, Ton mit Ohren. Bilder und Ton sind nicht hochgeladen. In keinem Spiel.
+
+# Davor (2026-12-30, Cloud-Sitzung): vier neue Effekt-Ideen als Bilder (OK bekommen)
 - Ideen: 1 Speed-Blitz (sein Wunsch, vier Bilder: Start, Lauf, fünf Treffer, Blitz kommt zu spät), 2 Fäden (Puppentheater), 3 Papier (Drache aus Seiten), 4 Löschen (Welt zerfällt in Würfel). Bilder sind im Chat. **Noch nichts gebaut:** kein Luau, keine Bewegung, kein Ton. Erst nach dem OK.
 - Zeichnen: `roblox/vfx-kit/tools/preview/ideas.sh <shot> ...`, Posen `bodies_ideas.py`, Figuren `volt`, `marion`, `folio`, `nil` in `figure.js`. Die fünf Bildchen für Papier und Fenster (`ui_*.png`, `paper_page.png`) lagen nur im Arbeitsordner und werden beim Bauen neu gemacht.
 
