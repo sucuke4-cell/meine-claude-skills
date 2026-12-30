@@ -256,6 +256,15 @@ Textures.ids = {
 	paper_scrap = "", -- 4 x 4
 	paper_star = "", -- a hit as folded paper
 	paper_floor = "", -- creases
+	del_ask = "", -- delete (tools/delete_textures.py): the window, four pictures 1024 x 640
+	del_run = "",
+	del_hang = "",
+	del_undo = "",
+	del_cursor = "",
+	del_code = "", -- white: invented signs
+	del_bits = "", -- 4 x 4, white: squares break into squares
+	del_ring = "", -- white: a hollow square
+	del_ghost = "", -- white: a square with a bright edge
 }
 
 local warned: { [string]: boolean } = {}

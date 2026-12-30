@@ -24,6 +24,7 @@ local Forces = require(script.Forces)
 local Speed = require(script.Speed)
 local Puppet = require(script.Puppet)
 local Paper = require(script.Paper)
+local Delete = require(script.Delete)
 local Wonders = require(script.Wonders)
 local Marvels = require(script.Marvels)
 local Anims = require(script.Anims)
@@ -45,6 +46,8 @@ export type Ctx = {
 	color: Color3?, -- main tint
 	accent: Color3?, -- second tint
 	scale: number?, -- size multiplier
+	paint: ((name: string, x: number, y: number, z: number) -> Color3)?, -- colour of a small piece of a limb, x y z = -0.5 to 0.5 (Delete; default: the colour of the part)
+	ground: any?, -- Color3 or function(place) -> Color3: the floor under the target (Delete)
 	seed: number?, -- same seed = same random layout on every client
 	onAura: ((handle: any) -> ())?, -- called when a sequence hands over to a looping aura (Transformation)
 }
@@ -74,6 +77,7 @@ local VfxKit = {
 	Speed = Speed,
 	Puppet = Puppet,
 	Paper = Paper,
+	Delete = Delete,
 	Wonders = Wonders,
 	Marvels = Marvels,
 	Anims = Anims,

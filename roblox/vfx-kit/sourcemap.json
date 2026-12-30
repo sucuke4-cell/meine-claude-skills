@@ -112,6 +112,20 @@
        ]
       },
       {
+       "name": "Delete",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/VfxKit/Delete.luau"
+       ]
+      },
+      {
+       "name": "DeleteMoves",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/VfxKit/DeleteMoves.luau"
+       ]
+      },
+      {
        "name": "ForceMoves",
        "className": "ModuleScript",
        "filePaths": [
@@ -353,6 +367,13 @@
        "className": "ModuleScript",
        "filePaths": [
         "src/Effects/DawnLight.luau"
+       ]
+      },
+      {
+       "name": "DeleteFile",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/Effects/DeleteFile.luau"
        ]
       },
       {
