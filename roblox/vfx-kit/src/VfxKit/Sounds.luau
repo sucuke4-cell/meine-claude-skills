@@ -29,6 +29,7 @@ Sounds.ids = {
 	speed_run = "", -- speed lightning, see Speed.luau (file: video-studio/shared/sfx_lib/speed.py)
 	toy_box = "", -- toys, see Toy.luau (sfx_lib/toy.py)
 	last_note = "", -- orchestra, see Orchestra.luau (sfx_lib/orchestra.py)
+	great_bear = "", -- stars, see Stars.luau (sfx_lib/stars.py)
 	thread_dance = "", -- threads, see Puppet.luau (sfx_lib/puppet.py)
 	paper_dragon = "", -- paper, see Paper.luau (sfx_lib/paper.py)
 	delete_file = "", -- delete, see Delete.luau (sfx_lib/delete.py)

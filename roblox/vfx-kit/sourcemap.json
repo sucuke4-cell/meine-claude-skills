@@ -35,6 +35,13 @@
        ]
       },
       {
+       "name": "BearData",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/VfxKit/BearData.luau"
+       ]
+      },
+      {
        "name": "Blast",
        "className": "ModuleScript",
        "filePaths": [
@@ -266,6 +273,13 @@
        ]
       },
       {
+       "name": "Stars",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/VfxKit/Stars.luau"
+       ]
+      },
+      {
        "name": "Swarm",
        "className": "ModuleScript",
        "filePaths": [
@@ -458,6 +472,13 @@
        "className": "ModuleScript",
        "filePaths": [
         "src/Effects/GravityWell.luau"
+       ]
+      },
+      {
+       "name": "GreatBear",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/Effects/GreatBear.luau"
        ]
       },
       {

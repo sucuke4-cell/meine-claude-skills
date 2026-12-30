@@ -41,6 +41,7 @@ local Puppet = require(script.Puppet)
 local Shapes = require(script.Shapes)
 local Toy = require(script.Toy)
 local Orchestra = require(script.Orchestra)
+local Stars = require(script.Stars)
 local Paper = require(script.Paper)
 local Delete = require(script.Delete)
 local Wonders = require(script.Wonders)
@@ -97,6 +98,7 @@ local VfxKit = {
 	Shapes = Shapes,
 	Toy = Toy,
 	Orchestra = Orchestra,
+	Stars = Stars,
 	Paper = Paper,
 	Delete = Delete,
 	Wonders = Wonders,
@@ -589,6 +591,55 @@ return {
 	halt = { go = 0.55, stop = 1.23, count = 38, free = false, hands = { "open", "open" }, mood = { { 0, "focus" }, { 0.55, "effort" }, { 1.05, "focus" } }, data = "P=O[OQOCFTO_P0O,O]P*SGP5O?MVPIP+OgObOyOzO{O{OzOyT3S7OdP)P=G9ORP4P-OYI-ODP=OZOQOIFWO[P-O-ObO}SXP6O?MRPJP,O_OcOzOzO|OyOzO{T4S5OdP)P=G;OQP4P-OYI-OEP=OYOQOJFWOZP-O0ObOwSdP:O?MPPIP,OYObO{OzO}OtOzP$T4S8OdP*P=G9OMP5P,OYI-OEP>OYOROMFYO]P+O6O^OlS~PBO>MHPJP,OLO]O|OzP#OkOzP'T4S<OdP,P=G9ODP5P,OYI+OFP>OYOROQF^O]P&OAO^OdT6PIO>M<PHP0O8OQO}OzP%OUOzP6T5SKOeP-P=G<O4P5P,OXI*OGP>OYOROSFeOZP%OKO_OXTIPJO:M4PFP4O+O@P'OzP)ODOzP@T6SfOgP1P?GFNzP5P,OXI+OGP?OYOSOWFfOZO}OaObONTWPIO1M1PFP>NpO%P.OzP*O2OzPLT8T)OjP5PBG]N[P5P,OXI+OFP@OXOTO[FvOVOyOlOfOHT[POO+M+PFPWNYNZP.OzP+O'OzPoT7THOnP9PIH5N:P6P,OXI-OFPAOYOVOaG5OUOtOqOhOETXPPO#M#PFQ+NTN-P6OzP+O(OzQ1T4TZOtP=PQHuN-P6P+OXI2OFPCO[OXOdGVOROsOsOkOBTRPPN{LuPGQmNZMQP4OzP+O&OzQYT'T]OzP<PZHvNMP7P+OXI6OGPGO^O[OeG{OQOqOoOgO@TIPTO#LoPLRpO)M%P(OzP.NwOzQvSuTNP'P8PfHUO%P7P+OXI:OHPLObObOeHAOSOtOmOhO>TCPNN}LrPKT0O]L@OtOzP2N]OzR@SnT.P3P0PnHIOPP8P+OXI=OKPROfOjObHNO[OsOoOYOBTCPPO0M#PSUZP;KOOJOzP/N{OzQ}SpSdP9P*PrHdO_P8P*OXI=OKPYOfOqOaHHO[OuOrOVOCTJPNO?M8PWVWP:JDO:OzP*OiOzQ#T%S$P9P(PrHROaP8P+OYI=OGP_OiOxOZH?OdOuOqOKODTSPOOJMPP[W*P,IWO7OzP)P&OzP[TAR=P9P)PsHVOWP9P,OZI@O@PdOjO}OVH=OeOvOjOAODTZPSORMiPfW@P7I+OCOzP(P#OzPOTcQxP9P(PsHWO]P9P,O[IFO?PgOlP&ORH?OhOwOdO9OCT^PUOYMsPjWDPBHnOUOzO}OxOzP5TwQoP:P(PtH]O[P8P,O]IGO@PiOmP(OPHEOiOyOXO3OATaPWO]MxPmW<PBH]OcOzO|OuOzP0U*QrP:P(PtHaOYP8P-O]IHO?PkOnP+ONHHOjOyOUO0OATbPWO_MxPnW:PJHVOkOzOzOpOzP$U4QzP:P(PtHcOZP9P-O^IIO>PmOnP-OLHLOiOzORO.OATaPWObMvPnW-PBHKOpOzOyOlOzP#U:R-P:P(PuHcOYP9P-O^IJO=PnOoP.OIHOOiO~OQO,O@T_PVObMrPnW&PGHKOsOzOyOiOzP%U?R?P:P(PuHdOYP9P-O^IJO<PoOpP0OHHROjO~OQO+O@T]PUOaMoPnW(PWHROvOzO{OhOzP0UCRSP:P(PuHfO]P9P-O^IKO;PpOpP1OIHTOhP#OQO-O?T]PTO_MnPnW0PwHcOyOzO{OgOzP/UFRiP:P(PuHfO]P9P.O^ILO<PqOpP2OHHVOhP#OQO-O?T[PSO^MnPnW8Q9HtO{OzO{OdOzP4UGR~P:P(PuHfO^P9P.O_IMO>PqOpP3OGHZOgP$OQO,OATXPSO_MkPoWBQYI.O|OzO{OaOzP5UES:P:P(PuHgO_P9P.O_IPOAPrOpP4OGH[OgP$OSO*O?TWPTOaMkPrWHQyICO~OzO{O[OzP/UCSUP;P(PuHgOaP9P.O_ISO@PsOpP5OGH^OeP&ORO+O>TVPTOaMlPtWBR-IMO~OzO{OWOzOzU@SwP;P)PuHhObP:P.O_IVO?PtOqP6OFHcOdP$ORO)O@TTPVOeMjPvW2R*INP#OzO{OSOzOrU=T?P;P)PuHiOeP:P.OaI]O@PtOpP7OGHdOcP$OQO+O?TSPUOdMlPxVyR'IJP$OzO{OPOzOtU9TjP;P)PvHjOdP;P.ObIaOAPuOqP8OGHiObP%OQO,O@TQPSOcMjPyVhR'IMP'OzOzONOzOzU4U:P:P(PvHlOdP;P.ObIeOCPvOqP9OGHmObP%OOO,O@TOPROcMjPzVXR/IUP*OzOzOOOzO~U.UgP:P(PvHoOfP<P.ObIjOAPvOrP;OFHqOaP'OMO,O?TMPQOcMiP|VOR;IdP+OzOyOPOzP'U&V3P:P)PvHoOgP<P/OcIrOCPwOrP<OEHvOaP'OKO+O?TKPQOdMeP}VIRGIsP)OzOwOPOzP&TzVZP;P)PwHvOjP=P/OcIwOBPxOrP<OFHxO^P'OLO.O@TIPPOeMbP~VARQI~P(OzOwOQOzP$TtW&P;P)PwH{OmP>P/OdI|O@PxOrP=OFHzO^P&ONO.O?TFPNOdMYQ#V8RWJ+P(OzOvOSOzP%ToWLP<P*PwH~OnP>P/OdJ&O>PyOrP>OFH|O]P'ONO/O?TDPMOdMUQ#V0RaJ3P(OzOwOSOzP%TiWqP<P*PwI$OnP?P/OeJ)O<PzOsP?OEI$O]P&OLO-O?TBPMOeMPQ$V(RiJ=P'OzOwOTOzP&TcX9P<P*PwI%OpP?P/OeJ5O7P{OsP@ODI'O]P'OMO,O<T?PKOdMJQ&U|RoJFP'OzOvOXOzP&T]XZP<P*PwI$OoP@P/OeJ9O5" },
 }
 ]=])
+put(kit, "BearData", "ModuleScript", [[
+--!strict
+-- made by tools/bear_mesh.py, do not edit: corners in hundredths of a stud, faces (3 corners each), bright edges (2 corners each). x = ahead, y up, z = its right side
+local BONES: { [string]: { [string]: { v: { number }, f: { number }, e: { number } } } } = {
+	torso = {
+		pc = { v = { -556, 458, 0, -465, 249, -26, -384, 519, -107, -431, 356, -151, -452, 346, 140, -417, 541, 49, -351, 308, 159, -318, 208, 73, -312, 263, -132, -181, 510, 197, -285, 204, -13, -238, 624, 166, -307, 688, 65, -305, 650, -117, -197, 559, -194, -102, 463, -188, -221, 758, 16, -32, 376, 112, -128, 691, -143, -92, 440, 181, -151, 901, -46, -147, 884, 65, -87, 619, 179, -32, 378, -120, -10, 338, -5, -18, 784, -168, -49, 579, -172, 29, 707, 197, 58, 482, -88, 63, 493, 90, 73, 672, -182, 205, 891, 102, 217, 932, -50, 108, 934, 28, 234, 838, -108, 169, 565, -54, 152, 586, 97, 216, 772, 111, 288, 790, 2 }, f = { 1, 2, 5, 1, 4, 2, 6, 3, 1, 4, 1, 3, 5, 6, 1, 2, 8, 5, 4, 9, 2, 7, 5, 8, 10, 5, 7, 2, 9, 11, 12, 6, 5, 2, 11, 8, 3, 6, 14, 6, 13, 14, 12, 5, 10, 3, 15, 4, 6, 12, 13, 4, 16, 9, 15, 16, 4, 3, 14, 15, 14, 13, 17, 7, 8, 18, 18, 10, 7, 11, 18, 8, 15, 14, 19, 13, 12, 17, 19, 14, 17, 20, 10, 18, 22, 21, 17, 12, 23, 17, 17, 21, 19, 16, 24, 9, 12, 10, 23, 19, 21, 26, 23, 22, 17, 11, 9, 25, 15, 27, 16, 19, 27, 15, 11, 25, 18, 9, 24, 25, 10, 20, 23, 28, 22, 23, 19, 26, 27, 29, 24, 16, 20, 18, 30, 27, 29, 16, 30, 23, 20, 31, 27, 26, 32, 22, 28, 34, 21, 22, 33, 26, 21, 34, 33, 21, 25, 24, 29, 30, 18, 25, 29, 30, 25, 31, 29, 27, 23, 30, 28, 26, 35, 31, 34, 22, 32, 29, 31, 36, 28, 30, 37, 29, 36, 30, 30, 36, 37, 28, 37, 38, 28, 38, 32, 35, 36, 31, 33, 35, 26, 36, 39, 37, 35, 39, 36, 32, 33, 34, 37, 39, 38, 32, 38, 39, 39, 35, 33, 39, 33, 32 }, e = { 18, 20, 10, 20, 10, 18, 1, 5, 1, 6, 17, 23, 11, 25, 33, 35, 17, 19, 6, 13, 23, 28, 1, 2, 29, 36, 13, 17, 31, 35, 21, 33, 1, 4, 36, 39, 30, 37, 21, 22, 1, 3, 3, 14, 8, 18, 32, 33 } },
+		phone = { v = { -534, 441, 6, -379, 179, 14, -326, 606, -119, -384, 289, -161, -415, 324, 167, -123, 604, 208, -235, 756, 27, -109, 589, -202, 16, 371, 74, -178, 920, 12, 59, 442, -92, 63, 732, -197, 218, 868, 117, 203, 948, -29, 291, 835, -61 }, f = { 1, 2, 5, 1, 4, 2, 4, 1, 3, 6, 1, 5, 1, 7, 3, 3, 8, 4, 1, 6, 7, 5, 2, 9, 9, 6, 5, 8, 3, 7, 7, 10, 8, 8, 11, 4, 8, 10, 12, 6, 10, 7, 2, 4, 9, 4, 11, 9, 13, 10, 6, 14, 12, 10, 12, 11, 8, 14, 10, 13, 6, 9, 13, 15, 11, 12, 14, 15, 12, 11, 15, 9, 9, 15, 13, 15, 14, 13 }, e = { 2, 9, 10, 14, 5, 6, 2, 4, 1, 7, 7, 10, 2, 5, 6, 13 } },
+	},
+	head = {
+		pc = { v = { 95, 756, -43, 87, 814, 34, 118, 708, 12, 121, 730, 81, 115, 857, -89, 102, 886, -17, 155, 769, -131, 139, 830, 125, 146, 923, 82, 165, 685, -62, 163, 859, -134, 169, 940, -81, 172, 964, 32, 212, 665, 28, 187, 802, 149, 215, 715, 118, 230, 716, -115, 214, 892, 142, 238, 977, -73, 230, 671, -19, 224, 814, -154, 249, 907, -141, 270, 811, 147, 274, 947, 117, 298, 995, 24, 325, 827, -130, 340, 894, 128, 391, 747, 0, 443, 802, 51, 345, 911, -123, 368, 969, -42, 457, 795, -37, 370, 949, 76, 437, 876, -28, 475, 821, 16, 459, 775, 27, 474, 832, -23 }, f = { 3, 2, 1, 4, 2, 3, 1, 6, 5, 6, 1, 2, 7, 1, 5, 4, 8, 2, 2, 8, 9, 2, 9, 6, 1, 10, 3, 7, 10, 1, 11, 7, 5, 12, 5, 6, 9, 13, 6, 12, 6, 13, 14, 3, 10, 14, 4, 3, 4, 15, 8, 11, 5, 12, 14, 16, 4, 7, 17, 10, 16, 15, 4, 18, 9, 8, 12, 13, 19, 10, 20, 14, 11, 21, 7, 15, 18, 8, 11, 12, 22, 17, 20, 10, 21, 17, 7, 11, 22, 21, 15, 16, 23, 23, 18, 15, 18, 24, 9, 19, 22, 12, 24, 13, 9, 25, 19, 13, 21, 26, 17, 24, 25, 13, 27, 18, 23, 24, 18, 27, 20, 17, 28, 29, 16, 14, 21, 30, 26, 22, 30, 21, 19, 30, 22, 25, 31, 19, 20, 28, 14, 14, 28, 29, 26, 32, 17, 16, 29, 23, 29, 27, 23, 27, 33, 24, 30, 19, 31, 33, 25, 24, 17, 32, 28, 25, 33, 31, 30, 32, 26, 30, 34, 32, 35, 33, 27, 34, 30, 31, 29, 28, 36, 35, 27, 29, 33, 35, 34, 34, 31, 33, 28, 32, 36, 34, 37, 32, 29, 36, 35, 37, 34, 35, 32, 35, 36, 32, 37, 35 }, e = { 34, 37, 28, 36, 32, 37, 35, 37, 33, 35, 29, 36, 14, 16, 35, 36, 17, 32, 3, 4, 22, 30, 31, 34, 30, 31, 32, 36, 9, 13, 16, 29, 12, 19, 18, 24, 28, 29, 10, 17, 4, 16, 25, 31, 23, 27 } },
+		phone = { v = { 90, 723, 27, 84, 854, 11, 138, 816, -135, 154, 819, 143, 150, 950, 57, 196, 692, -106, 208, 970, -82, 218, 658, 9, 215, 715, 118, 249, 932, 133, 267, 820, -153, 316, 917, -139, 328, 864, 140, 341, 996, -10, 495, 797, 3, 370, 949, 76 }, f = { 1, 2, 3, 1, 4, 2, 2, 4, 5, 3, 6, 1, 7, 3, 2, 7, 2, 5, 8, 1, 6, 8, 9, 1, 9, 4, 1, 10, 5, 4, 3, 7, 12, 11, 6, 3, 3, 12, 11, 4, 9, 13, 13, 10, 4, 14, 7, 5, 10, 14, 5, 8, 6, 15, 15, 9, 8, 11, 15, 6, 9, 15, 13, 13, 16, 10, 12, 7, 14, 16, 14, 10, 12, 15, 11, 15, 16, 13, 15, 12, 14, 15, 14, 16 }, e = { 8, 15, 12, 15, 6, 8, 15, 16, 3, 6, 1, 2, 14, 16, 13, 15, 2, 5 } },
+	},
+	jaw = {
+		pc = { v = { 245, 740, -19, 278, 693, 13, 274, 769, 56, 286, 792, -43, 279, 810, 5, 294, 735, -58, 423, 720, -35, 428, 712, 31, 441, 759, 0 }, f = { 1, 2, 3, 4, 1, 5, 5, 1, 3, 2, 1, 6, 6, 1, 4, 8, 3, 2, 2, 6, 7, 7, 6, 4, 7, 4, 9, 8, 9, 3, 5, 9, 4, 5, 3, 9, 7, 8, 2, 9, 8, 7 }, e = { 6, 7, 2, 8, 8, 9, 3, 8 } },
+		phone = { v = { 253, 738, -45, 278, 693, 13, 274, 769, 56, 283, 813, -21, 461, 728, 4 }, f = { 1, 2, 3, 4, 1, 3, 5, 3, 2, 2, 1, 5, 5, 1, 4, 4, 3, 5 }, e = { 4, 5, 2, 5, 3, 5 } },
+	},
+	arm = {
+		pc = { v = { -76, 714, 140, -28, 607, 72, 1, 716, 245, 168, 515, 250, -3, 758, 28, 39, 847, 154, 110, 629, 26, 167, 790, 53, 127, 777, 220, 235, 460, 160, 293, 559, 151, 305, 531, 251 }, f = { 4, 1, 2, 4, 3, 1, 1, 5, 2, 1, 3, 6, 5, 1, 6, 5, 7, 2, 9, 6, 3, 8, 5, 6, 5, 8, 7, 7, 10, 2, 10, 4, 2, 9, 3, 4, 6, 9, 8, 11, 7, 8, 12, 9, 4, 11, 8, 9, 10, 12, 4, 7, 11, 10, 11, 9, 12, 12, 10, 11 }, e = { 9, 12, 8, 11, 3, 4, 2, 10, 1, 2, 10, 12 } },
+		phone = { v = { -50, 738, 210, -17, 652, 14, 236, 451, 222, 67, 849, 195, 167, 790, 53, 321, 511, 212 }, f = { 3, 1, 2, 2, 1, 4, 5, 2, 4, 4, 1, 3, 6, 2, 5, 6, 4, 3, 6, 5, 4, 2, 6, 3 }, e = { 5, 6, 2, 3, 3, 6 } },
+	},
+	paw = {
+		pc = { v = { 167, 479, 154, 146, 518, 239, 186, 584, 111, 229, 640, 196, 210, 555, 283, 306, 438, 124, 385, 366, 209, 381, 426, 272, 347, 511, 104, 387, 554, 164, 473, 517, 235, 410, 352, 130, 467, 415, 66, 515, 470, 273, 519, 494, 111, 497, 369, 247, 550, 391, 168 }, f = { 3, 1, 2, 2, 4, 3, 5, 4, 2, 1, 7, 2, 2, 7, 8, 2, 8, 5, 3, 6, 1, 7, 1, 6, 3, 9, 6, 3, 4, 10, 8, 11, 5, 9, 3, 10, 4, 5, 11, 12, 7, 6, 4, 11, 10, 9, 13, 6, 13, 12, 6, 14, 11, 8, 9, 15, 13, 10, 15, 9, 12, 16, 7, 16, 8, 7, 11, 15, 10, 17, 12, 13, 8, 16, 14, 16, 12, 17, 14, 16, 17, 15, 17, 13, 15, 11, 14, 17, 15, 14 }, e = { 3, 4, 3, 9, 2, 5, 1, 2, 4, 11, 11, 14, 1, 3, 16, 17, 5, 8, 4, 5 } },
+		phone = { v = { 166, 531, 113, 170, 545, 283, 230, 636, 198, 450, 396, 77, 442, 363, 256, 514, 486, 252, 550, 446, 109 }, f = { 2, 3, 1, 1, 5, 2, 5, 1, 4, 5, 6, 2, 4, 1, 3, 3, 2, 6, 3, 7, 4, 6, 7, 3, 5, 4, 7, 6, 5, 7 }, e = { 1, 4, 2, 5, 4, 7 } },
+	},
+	leg = {
+		pc = { v = { -461, 314, 101, -425, 452, 171, -397, 446, 16, -355, 400, 258, -206, 91, 115, -183, 114, 242, -282, 410, -37, -238, 514, 101, -254, 481, 202, -92, 163, 73, -85, 195, 214 }, f = { 3, 1, 2, 4, 2, 1, 1, 5, 6, 7, 5, 1, 6, 4, 1, 3, 7, 1, 3, 2, 8, 4, 9, 2, 9, 8, 2, 10, 5, 7, 8, 7, 3, 11, 4, 6, 9, 4, 11, 7, 8, 10, 11, 8, 9, 10, 8, 11, 10, 6, 5, 6, 10, 11 }, e = { 7, 10, 1, 5, 4, 6, 6, 11, 10, 11, 3, 7 } },
+		phone = { v = { -457, 389, 176, -329, 448, -39, -206, 74, 166, -231, 519, 150, -64, 168, 162 }, f = { 2, 3, 1, 2, 1, 4, 5, 3, 2, 5, 1, 3, 4, 1, 5, 2, 4, 5 }, e = { 1, 3, 4, 5, 3, 5 } },
+	},
+	foot = {
+		pc = { v = { -302, 30, 65, -319, -11, 170, -365, 95, 158, -297, 50, 236, -222, 286, 126, -175, 226, 55, -222, 262, 205, -160, 180, 240, -95, 21, 114, -107, 22, 193, -127, 264, 196, -105, 120, 127, -79, 229, 142 }, f = { 3, 1, 2, 2, 4, 3, 1, 3, 5, 5, 6, 1, 7, 3, 4, 5, 3, 7, 8, 7, 4, 9, 2, 1, 4, 2, 10, 8, 4, 10, 6, 9, 1, 7, 8, 11, 5, 7, 11, 9, 10, 2, 13, 6, 5, 13, 5, 11, 6, 12, 9, 12, 8, 10, 8, 12, 13, 6, 13, 12, 11, 8, 13, 9, 12, 10 }, e = { 12, 13, 9, 10, 1, 6, 11, 13, 8, 10, 1, 9, 3, 5 } },
+		phone = { v = { -357, 40, 103, -324, 1, 216, -236, 294, 164, -175, 226, 55, -116, 253, 209, -91, 8, 142 }, f = { 3, 4, 1, 3, 1, 2, 5, 3, 2, 6, 2, 1, 5, 2, 6, 4, 6, 1, 5, 4, 3, 4, 5, 6 }, e = { 5, 6, 2, 6, 1, 2 } },
+	},
+}
+return {
+	bones = BONES,
+	joints = {
+		hip = Vector3.new(-3.3, 3.9, 0),
+		neck = Vector3.new(1.2, 8, 0),
+		head = Vector3.new(2.7, 8.5, 0),
+		jaw = Vector3.new(2.9, 7.95, 0),
+		sh = Vector3.new(0.7, 7, 1.3),
+		el = Vector3.new(2.3, 5.4, 1.9),
+		pa = Vector3.new(4.2, 4.5, 1.8),
+		hi = Vector3.new(-3.1, 3.7, 1.15),
+		kn = Vector3.new(-1.8, 1.95, 1.5),
+		an = Vector3.new(-2.7, 0.75, 1.5),
+	},
+}
+]])
 put(kit, "Blast", "ModuleScript", [[
 --!strict
 -- Blast: explosions in three sizes, built the way anime does it (measured 2026-12-29, skills/vfx-meister/references/anime-explosionen.md).
@@ -6323,6 +6374,9 @@ function Orchestra.build(job: Job, ctx: any)
 		local place = MID + (dir * math.sin(a) * far * 1.12 - side * s * math.cos(a) * far) + UP * seat.up * k
 		local to = MID + UP * place.Y - UP * MID.Y
 		local seatAt = CFrame.lookAt(place, to + dir * math.sin(a) * 2 * k)
+		if seat.kind == "harp" then -- a harp is read from its side
+			seatAt *= CFrame.Angles(0, math.rad(62) * s, 0)
+		end
 		local when = T.beats[seat.beat]
 		local start = when - 0.34
 		local rig = Shapes.rig(job.model, "Musician")
@@ -6857,7 +6911,7 @@ function Orchestra.build(job: Job, ctx: any)
 		return t > CUT + 0.3
 	end)
 	local back = HEART - near * 1.6 * k
-	star(job, back, CLASH, 17 * k, rgb(255, 232, 178), 12)
+	star(job, back, CLASH, 12.5 * k, rgb(255, 232, 178), 12)
 	star(job, back, CLASH + 0.05, 8 * k, WHITE, 40)
 	for i, q in { { 8, AMBER, 0.42 }, { 12, ROSE, 0.55 }, { 17, VIOLET, 0.7 } } do
 		burst(job, Build.anchor(job.model, CFrame.new(back)), CLASH + 0.05 * (i - 1), 1, "orch_hall", { Name = "Hall", Lifetime = NumberRange.new(q[3] :: number), Speed = NumberRange.new(0), Rotation = NumberRange.new(20 * i), RotSpeed = NumberRange.new(30), Color = Build.cs((q[2] :: Color3):Lerp(IVORY, 0.35)), Size = Build.ns({ 0, 1.5 * k }, { 0.35, 0.75 * (q[1] :: number) * k }, { 1, (q[1] :: number) * k }), Transparency = Build.ns({ 0, 0.05 }, { 0.5, 0.35 }, { 1, 1 }), ZOffset = -2 })
@@ -6926,7 +6980,6 @@ function Orchestra.build(job: Job, ctx: any)
 	Runner.at(job, TING, function()
 		local p = crown.at().Position + UP * 1.9 * k + near * 0.9 * k
 		local h = Build.anchor(job.model, CFrame.new(p))
-		burst(job, h, 0, 1, "ring_thin", { Name = "Ting", Lifetime = NumberRange.new(0.4), Speed = NumberRange.new(0), Color = Build.cs(IVORY), Size = Build.ns(0.4 * k, 1.8 * k), Transparency = Build.ns(0, 1), ZOffset = 1 })
 		burst(job, h, 0, 1, "glint_star4", { Name = "Ting", Lifetime = NumberRange.new(0.3), Speed = NumberRange.new(0), Color = Build.cs(WHITE), Size = Build.ns({ 0, 0 }, { 0.3, 1.3 * k }, { 1, 0 }), Transparency = Build.ns(0), ZOffset = 2 })
 		burst(job, h, 0, 1, "toy_note_a", { Name = "Small", Lifetime = NumberRange.new(0.8), Speed = NumberRange.new(2.4 * k), SpreadAngle = Vector2.new(8, 8), RotSpeed = NumberRange.new(20), Color = Build.cs(AMBER), LightEmission = 0, Brightness = 1.3, Size = Build.ns({ 0, 0.1 * k }, { 0.2, 0.42 * k }, { 0.7, 0.42 * k }, { 1, 0 }), Transparency = Build.ns(0), ZOffset = 2 })
 	end)
@@ -8727,6 +8780,7 @@ Sounds.ids = {
 	speed_run = "", -- speed lightning, see Speed.luau (file: video-studio/shared/sfx_lib/speed.py)
 	toy_box = "", -- toys, see Toy.luau (sfx_lib/toy.py)
 	last_note = "", -- orchestra, see Orchestra.luau (sfx_lib/orchestra.py)
+	great_bear = "", -- stars, see Stars.luau (sfx_lib/stars.py)
 	thread_dance = "", -- threads, see Puppet.luau (sfx_lib/puppet.py)
 	paper_dragon = "", -- paper, see Paper.luau (sfx_lib/paper.py)
 	delete_file = "", -- delete, see Delete.luau (sfx_lib/delete.py)
@@ -9427,6 +9481,616 @@ return {
 	toy = { go = 0.75, stop = 3.43, count = 104, free = false, hands = { "fist", "open" }, mood = { { 0, "focus" }, { 0.75, "effort" }, { 1.25, "focus" } }, data = "OzOZPbP,OXOzP(P&OzOFP4OzX#NRRHX#QDMNOxOzOkOsOzOmUEUEQ/OzOcP8OzNhOzR=PCOzOzOYPaP.ONOzP-OuOzO?PIOzX#NRRHX#QDMNOnOzO%OROzO0UEUEQ/OzO_P(OzNhOzR?P3OzOyOVP_P5O1O{P<OLO|O+Q-OxX#NRRHX#QDMNOgOzNSO@OzNgUEUEQ/OzOXOlOzNgOzRBOxOzOyORP^P=NnO|PLN}P%NsQoOsX#NRRHX#QDMNOhOzN_OFOzNpUEUEQ/OzOQOOOzNfOzRFO[OzOyONP]PCNRO}PYNVP*NcREOnX#NRRHX#QDMNOkOzNuOPOzO&UEUEQ.OzOJO2OzNfOzRJO>OzOxOKP[PHN=P#PfN8P/NVRnOiX#NRRHX#QDMNOmOzO*OXOzO5UEUEQ.OzODNsOzNeOzRMO$OzOxOHPZPLN-P#PoMzP4NMS/OeX#NRRHX#QDMNOoOzO:OaOzOBUEUEQ.OzO?N]OzNdOzRPNkOzOxOFPZPOM}P$PvMfP9NFSEOaX#NRRHX#QDMNOrOzOJOhOzOPUEUEQ.OzO<NPOzNdOzRRN_OzOxOEPZPQMuP%P{MUP<NASSO^X#NRRHX#QDMNOuOzO]OoOzOaUEUEQ.OzO;NOOzNdOzRRN]OzOxOEPZPQMsP%P~MKP>N>SZO]X#NRRHX#QDMNOxOzOpOvOzOqUEUEQ.OzO;NOOzNdOzRRN]OzOxOLPZPQMtP%Q#MHP>N<SZO]X#NRRHX#QDMNO{OzO~O|OzO}UEUEQ.P&O=NOObNdP$RQN]OfOxOaP[POMxP$P~MJP=N;SWO_X#NRRHX#QDMNO~OzP+P%OzP(UEUEQ-P7OLNUO9NeP2RDNbODOyOgP^PMM}P$P{MNP<N;SQObX#NRRHX#QDMNP%OzP2P)OzP.UEUEQ-P?OgN^O4NgP9R0NiO@OyOjP_PJN)P#PwMTP9N<SHOeX#NRRHX#QDMNP'OzP9P-OzP4UEUEQ,P<P%NiOINjP7QwNpOQOzOmPbPGN2P#PrM^P6N?S=OiX#NRRHX#QDMNP*OzP@P1OzP9UEUEQ,P/P:NpOhNkP,QfNuOkOzOaPbPCN=O~PkMjP3NCS/OlX#NRRHX#QDMNP,OzPFP5OzP>UEUEQ,OzPANsOzNlOzQ_NwOzOzOcPbP:NPO}PfMrP/NJRyOqX#NRRHX#QDMNP8OzPcPHOzPQUEUEQ,OzPANsOzNlOzQ_NwOzOyOjPiP#N~OzPTN&P&NiRJOyX#NRRHX#QDMNPgOzQmQ8OzQ@UEUEQ+P=P2O$N~NiP]R%O.N=OuOSP}OYOhOzP&N_OvO_Q>P$X#NRRHX#QDMNQ3OzR{R1OzR1UEUEQ)PTO_OPN]NaQ0S4OmMaOqO4Q9O3PTO}O8O]OvQ&ObOwX#NRRHX#QDMNQ5OzS;RROzREUEUEQ'PPO(P*O)NTQ(TUPZNIOmNsQKNpQ3P&NHPaP.R9N:O]X#NRRHX#QDMNPtOzRXR-OzQsUEUEQ%P3NZPOOfNMPGUUQ4OUOmN^QNNdQJP)MmQLPHRvMPOGX#NRRHX#QDMNPCOzQ1P}OzPnUEUEQ%OzNTPUOzNLOzUeQ=OzOmNYQNNeQHP)MYQgPRS)MBOCX#NRRHX#QDMNOyOzOxOxOzOxUEUEQ%OzNTPTOzNLOzUeQ<OzOmN]QNNjQ>P'M_QcPNR{MJOEX#NRRHX#QDMNOnOzOSOYOzO^UEUEQ%OzNXPNOzNKOzUbQ3OzOmNcQNNoQ4P&MjQVPIRhMXOIX#NRRHX#QDMNOlOzONOUOzOYUEUEQ&OzN[PGOzNKOzU]Q(OzOmNhQNNuQ(P%MtQJPCROMiOLX#NRRHX#QDMNOkOzOJOROzOVUEUEQ&OzN^PCOzNJOzUZQ#OzOmNgQNO#PrP#M~Q@P=R6M~ORX#NRRHX#QDMNOeOzO2OAOzODUEUEQ&OzN_PCOzNJO{UZP~OzOmNyQNO1PQO}N4Q,P5QsNJO^X#NRRHX#QDMNOUOzN^NzOzN|UEUEQ&OzNgP5OzNJP7UUPpO~OmO,QPOBP-O{NPPcP)QDO.OnX#NRRHX#QDMNOKOzN?NgOzNeUEUEQ'OzNtOwOzNJPgUKPTP:OmO<QPOROgOyNtP2O|PlOyOzX#NRRHX#QDMNOLOzNFNoOzNjUEUEQ(OzO%O^OzNIQBU@P5PhOmOEQOO^OPOyO6OaOxP>PZP$X#NRRHX#QDMNOYOzNvO6OzO1UEUEQ(OzO,OPOzNIQrU6OvQ6OmOEQNO_OLOyOIOBOvP(PyP&X#NRRHX#QDMNOtOzOeOlOzOiUEUEQ(OzO,OPOzNIR.U1OhQJOmOFQMOWOXOyOIO>OuP/PsP&X#NRRHX#QDMNP3OzPJPBOzP<UEUEQ'OzO*OSOzNIR-U2OiQJOlOAQLOJOnOzO:OMOuPQPQP$X#NRRHX#QDMNPEOzPsPfOzPXUEUEQ&OzO$O]OzNIR&U5OmQDOkO/QKO:P+O{N}OhOwQ,P#O{X#NRRHX#QDMNPNOzQ+PyOzPgUEUEQ#OzNvOlOzNIQrU:OuQ7OkNwQJO+PCO|N^P+O|QhOKOsX#NRRHX#QDMNPNOzQ-P}OzPhUEUEP}OzNmOyOzNJQYUCP&P}OkNdQLNyPYO~N?PJP(R@NzOjX#NRRHX#QDMNPGOzP|PsOzP^UEUEP{OzNfP(OzNKQ8UOP8P_OkNSQQNpPiP#N%PgP1RiNWObX#NRRHX#QDMNP:OzP^PXOzPIUEUEPzOzNcP,OzNMPkUaPNP<OkNKQWNmPgP#MqP~P9R~NGO]X#NRRHX#QDMNP,OzO~P-OzOxUEUEPzOzNcP,OzNNP5UtPlO}OlNKQ[NpP=O|MnQ&P:S'NfOdX#NRRHX#QDMNP8OzNROHOzNWUEUEPzOzNiO{OzNOP1UyPoO|OlNRQ^NtO]OxMuPGP)S$OnOxX#NRRHX#QDMNPFOzMZO*OzMeUEUEPzOzO#OHOzNOQ'UhPDPOOlNYQ[NvOAOvM~OLOnRwPuP-X#NRRHX#QDMNP4OzNeOPOzNiUEUEP{OzO-O2OzNNQqUWO{Q6OlNYQZNsOUOxN$O+OeRvQ%P0X#NRRHX#QDMNOvOzPWP9OzPRUEUEPzP%O*O8OeNNQyUUOwQ<OkNRQVNmP'O{MyOFOlS%PBP%X#NRRHX#QDMNOjOzQ_PfOzQRUEUEPzP.NyOSOSNNQnUXP#Q3OkNGQSNePYP#MmP$O|S1OBOoX#NRRHX#QDMNOgOzQxPsOzQiUEUEPyP/NhOzO]NOQTUaP4PyOkN<QQN_Q(P&M^PdP4S6NGOXX#NRRHX#QDMNOiOzQ]PhOzQOUEUEPxP'NYP;OqNOQ.UkPOPUOkN4QUN[Q:P(MRQ?PHS7MkOIX#NRRHX#QDMNOqOzPkPBOzPeUEUEPxOzNUPCOzNPPTUzPvP.OlN5Q[NcPiP$MMQhPTS7MnOJX#NRRHX#QDMNP.OzNOO:OzNZUEUEPxP$NVP?OiNQO~V,Q>OzOlNEQ_NpOiOyM^Q$P;S2O4OkX#NRRHX#QDMNP@OzLEN<OzLbUEUEPzP.NyOTO_NOPzUpPZPHOlNWQ[NvO@OvMzOSOpRyPoP-X#NRRHX#QDMNP-OzN,O,OzN:UEUEP{OzO-O2OzNNQwUVOyQ:OlNYQYNrOYOxN%O(OdRvQ#P/X#NRRHX#QDMNOvOzPkPBOzPcUEUEPzP(O(O<O^NNQxUVOxQ;OkNNQUNiP0O{MwOLOmS)P5P#X#NRRHX#QDMNOmOzQtPtOzQcUEUEPzP/NvOZOSNOQjUYP&Q/OkN@QRNaPdP$MgP0P$S6O0OjX#NRRHX#QDMNOlOzQ{PzOzQiUEUEPyP.NeP#ObNOQNUcP9PsOkN4QRNYQ.P'MUPpP9S<N:OSX#NRRHX#QDMNOnOzQQPhOzQCUEUEPxP$NWP<OtNOQ%UnPWPMOkN,QVNWQ6P(MHQJPMS>MfOEX#NRRHX#QDMNOvOzPMP6OzPHUEUEPxOzNUP@OzNPPGU~Q%P(OlN0Q[NcPQO~MFQgPTS>N$OMX#NRRHX#QDMNP4OzMjNsOzM{UEUEPxP)N[P4OYNQP+V)Q9O{OlNFQ_NrOOOwM_P_P1S2OeOvX#NRRHX#QDMNP;OzL2N-OzLRUEUEPzP,O&O?OgNOQ4UhPGP[OlNYQZNvO6OvM}O5OhRuQ5P3X#NRRHX#QDMNP(OzN[OAOzNhUEUEPzOzO0O+OzNOQzUROoQ=OlNVQXNoOXOxN$NyOaRxQ.P2X#NRRHX#QDMNOvOzQ2PVOzQ&UEUEPzP+O)O9OVNOQvUSOrQ:OkNHQTNeP3O|MrOKOlS/P4P#X#NRRHX#QDMNOqOzR'Q%OzQoUEUEPyP1NuOZOONOQhUWO~Q.OkN7QQNYPiP$M]P2P%S>O*OhX#NRRHX#QDMNOpOzR(Q)OzQoUEUEPxP/NcP$O^NOQLUaP7PrOkN'QQNQQ6P)MIPuP=SFN1ONX#NRRHX#QDMNOqOzQ[PrOzQIUEUEPxP%NTP?OsNPQ&UnPXPNOkMxQUNNQHP+M;QLPRSGMYO>X#NRRHX#QDMNOuOzPjPGOzPbUEUEPxOzNRPCOzNQPKU~Q)P*OlMvQZNPQBP*M5QdPZSGMMO:X#NRRHX#QDMNOwOzOlOoOzOoUEUEPxOzNRPBOzNQOzV/QMOzOlM}QZNVQ.P'M:Q[PUSBMaO@X#NRRHX#QDMNOsOzO1OGOzO>UEUEPyOzNZP5OzNPOzV(Q6OzOlN/QZNbPpP%MGQCPIS5N(OMX#NRRHX#QDMNOkOzNrO1OzO*UEUEPzOzNfP$OzNOOzUzPuOzOlN@QZNoPSO~MYQ%P;RzNSOZX#NRRHX#QDMNO]OzNjO$OzO(UEUEP{OzNjOyOzNNOzUvPjOzOlNUQVO.P2O{MqPeP/RPO+OjX#NRRHX#QDMNO+OzNHNFOzN~UEUEP}P/NnOwOFNNPGUfPeNkOqNwQ3OWOeOzNJP;O~QVOrOyX#NRRHX#QDMNNBOzMvMWOzNpUEUEQ2PKO;OeNsNJQ0T/P;MaOwO@PbP'O?OzODObOyP4PkO}X#NRRHX#QDMNN.OzM{MTOzNzUEUEQIPBOqOKOFNEPxR/OcNjOzOaPKP@O+O|P;O.P#N}QLOvX#NRRHX#QDMNNhOzNmNOOzOHUEUEQSOzP-O@OzNCOzQ5OIOzOzOaPKPEO,O|PdNrP(NGQaOrX#NRRHX#QDMNO]OzOqO[OzO~UEUEQSOzP-OAOzNCOzQ5OIOzOzOaPKPEO8O|PhNuP(N6QROtX#NRRHX#QDMNOvOzPEP$OzPDUEUEQSOzP*OHOzNCOzQ9OQOzOzOaPKPEOIO{PgO'P'N*Q6OvX#NRRHX#QDMNOpOzPVP#OzPWUEUEQSOzP#OXOzNCOzQ?ObOzOzOaPKPGO^O{PiO<P%MyPnOwX#NRRHX#QDMNOlOzPaO}OzPdUEUEQTOzOwOmOzNBOzQGOtOzOzOaPKPHOtOzPlOTO~MlPDOyX#NRRHX#QDMNOlOzPfO~OzPiUEUEQTOzOoP$OzNBOzQOP+OzOzOaPKPHP,OzPnOqO{MbOvOzX#NRRHX#QDMNOnOzPeP$OzPgUEUEQTOzOiP2OzNBOzQUP9OzOzOaPKPIP>OyPoP.OxMYOMO{X#NRRHX#QDMNOqOzP[P$OzP]UEUEQTOzOgP8OzNBOzQXP?OzOzOaPKPIPKOyPoPDOuMTO.O{X#NRRHX#QDMNOtOzPLP#OzPMUEUEQTOzOgP8OzNBOzQXP?OzOzObPKPIPUOxPoPTOtMQNtO{X#NRRHX#QDMNOvOzPAO~OzPAUEUEQTOzOgP8OzNBOzQXP?OzOzObPKPIPaOxPoPbOrMNNaO{X#NRRHX#QDMNOvOzP?O~OzP?UEUEQTOzOeP<OzNBOzQZPCOzOzObPKPIPkOxPoPnOqMLNMO{X#NRRHX#QDMNOvOzP@O~OzP@UEUEQSOzObPDOzNCOzQ^PJOzOzObPKPIPtOwPoPzOoMJN;O{X#NRRHX#QDMNOvOzP>O~OzP>UEUEQSOzO]PMOzNCOzQbPROzOzOaPKPIP}OwPoQ*OnMIN+O{X#NRRHX#QDMNOvOzP;O~OzP;UEUEQSOzOXPVOzNCOzQfP[OzOzOaPKPIQ(OwPoQ4OmMHMyOzX#NRRHX#QDMNOwOzP7O}OzP7UEUEQROzOUP_OzNDOzQjPeOzOzOaPKPIQ-OwPoQ=OlMGMnOzX#NRRHX#QDMNOxOzP1O|OzP1UEUEQROzOSPfOzNDOzQlPjOzOzOaPKPIQ1OwPoQDOkMGMfOzX#NRRHX#QDMNOxOzP+O|OzP+UEUEQROzORPgOzNDOzQmPlOzOzOaPKPHQ2OwPoQIOjMFMaOzX#NRRHX#QDMNOzOzP#O{OzP#UEUEQROzORPgOzNDOzQmPlOzOzOgPKPFQ2OwPpQJOkMHM_OzX#NRRHX#QDMNP'OzO{P'OzOwUEUEQRO}ORPgOrNDP#QmPlOiOzOmPOP@Q1OwPkQJOlMUM_OyX#NRRHX#QDMNP8OzO|P7OzOpUEUEQTP&OVPdOcNBP0QuPlOGOzOePVP7Q/OxP]QIOoMtM_OwX#NRRHX#QDMNPGOzO~PEOzOkUEUEQVP+O]P]OZN?P9R'PmO8OzOXPaP,Q-OyPJQGOsNBMaOvX#NRRHX#QDMNPOOzO~PMOzOgUEUEQZP-OfPUOZN;P=R9PnO9OyOMPjO|Q*OzP6QDOwNwMcOtX#NRRHX#QDMNPROzO}POOzOeUEUEQ^P,OnPNOcN7P;RKPoOGOyOAPrOrQ'O{O|QAO{OOMgOsX#NRRHX#QDMNPPOzOzPLOzOdUEUEQbP(OuPHOlN4P4RZPpO[OyO6PxOiQ#O{OhQ=P#P'MmOrX#NRRHX#QDMNPIOzOwPEOzOdUEUEQdP#OyPDOuN1P)RgPpOpOyO.PyObP|O|OVQ9P%POMtOqX#NRRHX#QDMNP=OzOsP8OzOfUEUEQeOzO{PCOzN1OzRjPqOzOyO)PyOaPxO|OJQ4P&PjM|OrX#NRRHX#QDMNP+OzOnP%OzOiUEUEQeOzO{PCOzN1OzRjPqOzOyO*PxOfPrO{OGQ0P%PlN(OsX#NRRHX#QDMNOhOzObO_OzOmUEUEQdOzOzPBOzN1P*RgPoOTOyO7PlOtPkOzOTQ*O~PLN3OvX#NRRHX#QDMNODOzOQO:OzOnUEUEQ_OzOuP@OzN6P@RHPbO)OzOLPYP(PaOzOqP}OyOoNBOyX#NRRHX#QDMNO7OzOFO+OzOiUEUEQYOzOmP<OzN=PAQ{PMO@OzOdPMP4PTOyP4PrOvO1NWO|X#NRRHX#QDMNOEOzOCO8OzO_UEUEQUOzOgP9OzNAP+Q]P?OmOzOaPKP7PEOyPKPeOuNeNrO|X#NRRHX#QDMNOnOzOAO^OzOJUEUEQTOzOgP9OzNBOzQXP>OzOzOiPNP0P+OzPPPSOwNdO<O{X#NRRHX#QDMNPHOzO)P.OzNwUEUEQUP*OkP2OVNAP(Q[P9O^OzO^P]O}OcOzP?P3OyO.O|OzX#NRRHX#QDMNPnOzNlPFOzNOUEUEQYP6P%OmODN<P2QoP$OM" },
 }
 ]])
+put(kit, "Stars", "ModuleScript", [=[
+--!strict
+-- Stars: she joins the seven stars of the dipper with her finger and pulls the Great Bear down (movement: StageMoves.luau `stars`, pictures: tools/stars_textures.py, bear: tools/bear_mesh.py).
+--   seven stars light up one after the other, a line runs from star to star. She pulls: out of the figure faces of night grow into a bear, it drops to the ground, rears up, and does what she does:
+--   she lifts her hand, it lifts its paw, she strikes, it strikes. Then it falls apart into stars and climbs back. One star was forgotten and lands on the head of the target.
+-- ctx.cf = feet of the user, LookVector = towards the target. ctx.target = feet of the target (default: Stars.REACH in front). ctx.character / ctx.targetCharacter = both people.
+-- What the game does itself: play both movements, hold the target, damage at TIMES.blow (and a little at TIMES.stand, the ground shakes).
+-- The bear is made of plain wedges, so it needs no upload. A phone gets a bear with half as many faces that is moved every second picture.
+local Build = require(script.Parent.Build)
+local Motion = require(script.Parent.Motion)
+local Runner = require(script.Parent.Runner)
+local Quality = require(script.Parent.Quality)
+local Screen = require(script.Parent.Screen)
+local Sounds = require(script.Parent.Sounds)
+local Wonders = require(script.Parent.Wonders)
+local Marvels = require(script.Parent.Marvels)
+local Shapes = require(script.Parent.Shapes)
+local BearData = require(script.Parent.BearData)
+type Job = Runner.Job
+
+local rgb = Color3.fromRGB
+local v3 = Vector3.new
+local UP = Vector3.yAxis
+local WHITE = rgb(255, 255, 255)
+local GRID = Enum.ParticleFlipbookLayout.Grid4x4
+local ONCE = Enum.ParticleFlipbookMode.OneShot
+local seg, smooth, plane = Wonders.tools.seg, Wonders.tools.smooth, Wonders.tools.plane
+local burst, limbs, star, streak = Marvels.tools.burst, Marvels.tools.limbs, Marvels.tools.star, Marvels.tools.streak
+
+local Stars = {}
+Stars.LIFE = 6.0
+Stars.REACH = 10.4
+-- moments for the game: the seven stars, she pulls, the bear stands on the ground, it rears up, the blow, it goes back, the last star lands on the head
+Stars.TIMES = { stars = { 0.34, 0.50, 0.66, 0.82, 0.98, 1.14, 1.30 }, pull = 1.50, stand = 2.14, roar = 2.36, blow = 3.20, leave = 4.20, bonk = 5.20 }
+-- the dipper in the air: ahead, up, to the right (seen from the user, tail first). The same table stands in tools/preview/bodies11.py
+local SKY = { v3(1.6, 7.6, 1.6), v3(3.0, 8.5, 1.9), v3(4.2, 8.3, 2.2), v3(5.4, 7.9, 2.4), v3(5.9, 6.4, 2.5), v3(8.0, 6.3, 2.6), v3(8.2, 8.0, 2.6) }
+-- where the same stars sit on the bear: three on its tail of light, four on its flank
+local SEATS = { v3(-8.6, 9.2, 0.2), v3(-7.6, 7.4, 0.2), v3(-6.2, 5.9, 0.2), v3(-4.5, 5.2, 1.5), v3(-3.2, 3.4, 1.85), v3(-0.6, 4.6, 2.15), v3(-0.9, 7.5, 1.35) }
+local LINKS = { { 1, 2 }, { 2, 3 }, { 3, 4 }, { 4, 5 }, { 5, 6 }, { 6, 7 }, { 7, 4 } }
+local ICE, SKYBLUE, GOLD = rgb(214, 236, 255), rgb(108, 184, 255), rgb(255, 214, 128)
+
+-- time, hip ahead, hip up, body (degrees over the ground), head up, jaw open, head to the viewer, then both paws: the one that strikes and the other one (ahead, up, out)
+local POSES = {
+	{ 1.40, -3.3, 3.9, 44, 0, 4, 10, 3.4, 4.0, 2.1, 3.2, 3.4, 2.1 },
+	{ 1.92, -3.3, 3.9, 50, 8, 10, 10, 3.6, 6.2, 2.4, 3.4, 5.6, 2.4 },
+	{ 2.12, -3.2, 3.7, 40, -4, 6, 10, 3.6, 3.6, 2.4, 3.4, 3.0, 2.4 },
+	{ 2.22, -2.6, 2.9, 24, -12, 4, 10, 3.3, 0.8, 2.3, 3.0, 0.8, 2.3 },
+	{ 2.46, -3.0, 4.3, 70, -8, 40, 16, 1.6, 7.6, 4.4, 1.8, 8.6, 4.0 },
+	{ 2.84, -3.1, 4.4, 76, -16, 44, 20, 1.2, 7.4, 4.5, 1.6, 8.9, 4.0 },
+	{ 3.04, -3.5, 4.3, 82, -18, 24, 8, 0.2, 11.0, 3.0, 2.8, 7.4, 3.6 },
+	{ 3.11, -3.0, 4.0, 62, -8, 24, 4, 3.6, 9.4, 3.2, 3.2, 5.0, 2.8 },
+	{ 3.20, -1.3, 3.2, 14, -16, 28, 6, 0, 0, 0, 2.6, 0.8, 2.4 },
+	{ 3.42, -1.4, 3.2, 15, -14, 14, 6, 3.5, 0.9, 2.2, 2.6, 0.8, 2.4 },
+	{ 3.80, -2.2, 3.6, 30, 0, 4, 30, 3.5, 0.9, 2.2, 2.7, 0.8, 2.4 },
+	{ 4.20, -2.6, 3.8, 40, 20, 8, 20, 3.4, 1.8, 2.2, 3.0, 1.2, 2.4 },
+	{ 5.20, -2.8, 4.0, 60, 40, 14, 10, 3.2, 6.0, 2.2, 3.2, 5.6, 2.4 },
+}
+local function posed(t: number): { number }
+	local i = 1
+	while i < #POSES - 1 and t >= POSES[i + 1][1] do
+		i += 1
+	end
+	local a, b = POSES[i], POSES[i + 1]
+	local u = math.clamp((t - a[1]) / (b[1] - a[1]), 0, 1)
+	u = if b[1] == 3.20 then u * u else u * u * (3 - 2 * u)
+	local out = {}
+	for n = 1, #a do
+		out[n] = a[n] + (b[n] - a[n]) * u
+	end
+	return out
+end
+
+local function frame(p: Vector3, along: Vector3): CFrame -- X runs along, Z stays as near as it can to the side
+	local x = along.Unit
+	local ref = if math.abs(x.Z) > 0.95 then UP else Vector3.zAxis
+	local z = (ref - x * ref:Dot(x)).Unit
+	return CFrame.fromMatrix(p, x, z:Cross(x), z)
+end
+local function fit(a: Vector3, b: Vector3, A: Vector3, B: Vector3): CFrame -- moves a bone from its place in the model to a new place
+	return frame(A, B - A) * frame(a, b - a):Inverse()
+end
+local function joint(from: Vector3, to: Vector3, l1: number, l2: number, pole: Vector3): (Vector3, Vector3) -- middle and end of a limb with two bones
+	local way = to - from
+	local long = math.clamp(way.Magnitude, math.abs(l1 - l2) + 0.1, l1 + l2 - 0.02)
+	local x = way.Unit
+	local q = (l1 * l1 - l2 * l2 + long * long) / (2 * long)
+	local up = (pole - x * pole:Dot(x)).Unit
+	return from + x * q + up * math.sqrt(math.max(0, l1 * l1 - q * q)), from + x * long
+end
+
+type Face = { part: BasePart, size: Vector3, at: CFrame, bone: string, t0: number, out: Vector3, from: number, done: boolean }
+
+function Stars.build(job: Job, ctx: any)
+	local k: number = ctx.scale or 1
+	local rng = Random.new(ctx.seed or 5)
+	local phone = not Quality.allows(2)
+	local base: CFrame = ctx.cf or CFrame.identity
+	local here = base.Position
+	local dir = v3(base.LookVector.X, 0, base.LookVector.Z)
+	dir = if dir.Magnitude > 0.05 then dir.Unit else -Vector3.zAxis
+	local there: Vector3 = ctx.target or here + dir * Stars.REACH * k
+	local flat = v3(there.X - here.X, 0, there.Z - here.Z)
+	if flat.Magnitude > 0.1 then
+		dir = flat.Unit
+	end
+	local side = dir:Cross(UP)
+	local floor = here.Y
+	there = v3(there.X, floor, there.Z)
+	local slip = (there - v3(here.X, floor, here.Z)).Magnitude - Stars.REACH * k
+	local camera = workspace.CurrentCamera
+	local s = if camera and side:Dot(camera.CFrame.Position - here - dir * 5 * k) < 0 then -1 else 1
+	local function at(x: number, y: number, z: number): Vector3 -- from the feet of the user: ahead, up, to the viewer
+		return v3(here.X, floor, here.Z) + dir * (x * k + slip * math.clamp(x / 6, 0, 1)) + UP * (y * k) + side * (z * s * k)
+	end
+	local T = Stars.TIMES
+	local PULL, STAND, ROAR, BLOW, LEAVE, BONK = T.pull, T.stand, T.roar, T.blow, T.leave, T.bonk
+	local function n(count: number): number
+		return if phone then math.ceil(count * 0.5) else count
+	end
+	local function eye(p: Vector3): Vector3
+		local c = workspace.CurrentCamera
+		local d = if c then c.CFrame.Position - p else side
+		return if d.Magnitude > 0.1 then d.Unit else side
+	end
+	Sounds.at(job, 0, "great_bear", Build.anchor(job.model, CFrame.new(at(5.2, 3, 0))), 1, 160)
+	local foot = CFrame.lookAt(there, there - dir)
+	local me, foe = limbs(ctx.character, CFrame.lookAt(here, here + dir), k), limbs(ctx.targetCharacter, foot, k)
+	local function find(list: any, names: { string }): any
+		for _, limb in list do
+			if table.find(names, limb.name) then
+				return limb
+			end
+		end
+		return list[1]
+	end
+	local hand, crown = find(me, { "RightHand", "Right Arm" }), find(foe, { "Head" })
+	local function finger(): Vector3
+		local h = hand.at()
+		return h.Position - h.UpVector * 0.55 * k
+	end
+
+	-- ---- where the bear stands: behind the two, seen from the viewer, turned to the target
+	local home = at(4.7, 0, -3.3)
+	local GOAL = at(11.5, 0.8, 0.1)
+	local look = (v3(GOAL.X, 0, GOAL.Z) - v3(home.X, 0, home.Z)).Unit:Lerp(dir, 0.45).Unit
+	local DEN = CFrame.fromMatrix(home, look, UP, look:Cross(UP))
+	local J = BearData.joints
+	local flip = v3(1, 1, -1)
+	local goal = DEN:PointToObjectSpace(GOAL) / k
+	local function lift(t: number): number -- it takes shape in the air and drops
+		local up = 3.4 * (1 - seg(t, 1.90, STAND) ^ 2)
+		return if t < LEAVE then up else 2.5 * smooth(seg(t, LEAVE + 0.1, 5.2))
+	end
+	local bones: { [string]: CFrame } = {}
+	local pawAt = Vector3.zero
+	local function pose(t: number)
+		local p = posed(t)
+		local h = lift(t)
+		local breath = 0.06 * math.sin(t * 4)
+		local hip = v3(p[2], p[3] + h + breath, 0)
+		local torso = CFrame.new(hip) * CFrame.Angles(0, 0, math.rad(p[4] - 42.3)) * CFrame.new(-J.hip)
+		bones.torso = torso
+		local roar = if t > ROAR and t < 3.0 then 0.03 * math.sin(t * 46) else 0
+		local neck = torso * J.neck
+		bones.head = CFrame.new(neck) * CFrame.Angles(0, math.rad(-p[7]) * s, 0) * CFrame.Angles(0, 0, math.rad(p[5]) + 0.3 * math.rad(p[4] - 42.3) + roar) * CFrame.new(-J.neck)
+		bones.jaw = bones.head * CFrame.new(J.jaw) * CFrame.Angles(0, 0, -math.rad(p[6]) - roar) * CFrame.new(-J.jaw)
+		for _, q in { 1, -1 } do
+			local name = if q == 1 then "R" else "L"
+			local m = if q == 1 then Vector3.one else flip
+			local strikes = q == s
+			local target = if strikes then v3(p[8], p[9], p[10] * q) else v3(p[11], p[12], p[13] * q)
+			if strikes and t > 3.04 and t < 3.8 then -- the blow: one round swing over the head down to the target
+				local u = seg(t, 3.04, BLOW) ^ 1.7
+				local from, over, down = v3(0.2, 11.0, 3.0 * q), v3(goal.X - 0.5, 12.6, goal.Z), v3(goal.X - 0.7, goal.Y, goal.Z)
+				local swing = from:Lerp(over, u):Lerp(over:Lerp(down, u), u)
+				target = swing:Lerp(target, smooth(seg(t, 3.46, 3.8)))
+			end
+			target += UP * h * (if t < BLOW then 1 else 0.6)
+			local from = torso * (J.sh * m)
+			local elbow, paw = joint(from, target, (J.el - J.sh).Magnitude, (J.pa - J.el).Magnitude, v3(-0.35, -0.55, 0.8 * q))
+			bones["arm" .. name], bones["paw" .. name] = fit(J.sh * m, J.el * m, from, elbow), fit(J.el * m, J.pa * m, elbow, paw)
+			if strikes then
+				pawAt = (DEN * CFrame.new((paw + (paw - elbow).Unit * 0.8) * k)).Position
+			end
+			local root = torso * (J.hi * m)
+			local tuck = if t < STAND then 0.8 * seg(h, 0, 2) else 0.5 * seg(h, 0, 2)
+			local ground = v3(J.an.X + (if q == s then 0.7 else -0.9), J.an.Y + h + tuck, J.an.Z * q)
+			local knee, ankle = joint(root, ground, (J.kn - J.hi).Magnitude, (J.an - J.kn).Magnitude, v3(1, 0.1, 0.25 * q))
+			bones["leg" .. name] = fit(J.hi * m, J.kn * m, root, knee)
+			bones["foot" .. name] = CFrame.new(ankle) * CFrame.Angles(0, 0, -0.5 * tuck) * CFrame.new(-(J.an * m))
+		end
+	end
+
+	-- ---- its faces. Every triangle becomes two wedges, the light on them is painted: night above, a cold glow below
+	local bear = Instance.new("Model")
+	bear.Name = "GreatBear"
+	bear.Parent = job.model
+	local faces: { Face } = {}
+	local parts: { BasePart } = {}
+	local frames: { CFrame } = {}
+	local function put(kind: string, bone: string, cf: CFrame, size: Vector3, color: Color3, neon: boolean, near: number)
+		local p = Shapes.plain(kind, color, neon)
+		p.Size = Vector3.one * 0.05
+		p.Parent = bear
+		local wait = 1.52 + 0.26 * near + rng:NextNumber(0, 0.10)
+		table.insert(faces, { part = p, size = size, at = cf, bone = bone, t0 = wait, out = v3(rng:NextNumber(-1, 1), rng:NextNumber(-0.4, 1), rng:NextNumber(-1, 1)), from = rng:NextInteger(1, 7), done = false })
+		table.insert(parts, p)
+		table.insert(frames, p.CFrame)
+	end
+	local function near(p: Vector3): number -- 0 = tail, 1 = nose: that is how it grows
+		return math.clamp((p.X + 5) / 10, 0, 1)
+	end
+	local function form(name: string, bone: string, m: Vector3)
+		local d = BearData.bones[name][if phone then "phone" else "pc"]
+		local function corner(i: number): Vector3
+			return v3(d.v[i * 3 - 2], d.v[i * 3 - 1], d.v[i * 3]) / 100 * m
+		end
+		for i = 1, #d.f, 3 do
+			local a, b, c = corner(d.f[i]), corner(d.f[i + 1]), corner(d.f[i + 2])
+			local out = (b - a):Cross(c - a)
+			out = if out.Magnitude > 1e-6 then out.Unit * m.Z else UP
+			local mid = (a + b + c) / 3
+			local ab, ac, bc = b - a, c - a, c - b
+			local x, y, z = ab:Dot(ab), ac:Dot(ac), bc:Dot(bc)
+			if x > y and x > z then
+				c, a = a, c
+			elseif y > z and y > x then
+				a, b = b, a
+			end
+			ab, ac, bc = b - a, c - a, c - b
+			local right = ac:Cross(ab)
+			if right.Magnitude > 1e-6 then
+				right = right.Unit
+				local up = bc:Cross(right).Unit
+				local back = bc.Unit
+				local high = math.abs(ab:Dot(up))
+				local l = math.clamp(0.40 + 0.42 * out.Y + 0.14 * out.Z * s + 0.24 * out.X + rng:NextNumber(-0.08, 0.08), 0, 1)
+				local color = rgb(6, 10, 40):Lerp(rgb(34, 88, 190), l * l * 1.25):Lerp(rgb(130, 200, 250), math.max(0, l - 0.62) * 1.7):Lerp(rgb(92, 44, 150), 0.34 * (1 - near(mid)))
+				put("Wedge", bone, CFrame.fromMatrix((a + b) / 2, right, up, back), v3(0.10, high, math.abs(ab:Dot(back))), color, true, near(mid))
+				put("Wedge", bone, CFrame.fromMatrix((a + c) / 2, -right, up, -back), v3(0.10, high, math.abs(ac:Dot(back))), color, true, near(mid))
+			end
+		end
+		if not phone then
+			for i = 1, #d.e, 2 do
+				local a, b = corner(d.e[i]), corner(d.e[i + 1])
+				put("Block", bone, frame((a + b) / 2, b - a), v3((b - a).Magnitude, 0.065, 0.065), rgb(150, 212, 255), true, near(a))
+			end
+		end
+	end
+	local function sprinkle(name: string, bone: string, m: Vector3, count: number) -- small stars that sit on the corners and in the faces
+		local d = BearData.bones[name].pc
+		for _ = 1, if phone then math.ceil(count * 0.3) else count do
+			local i = rng:NextInteger(0, #d.f // 3 - 1) * 3
+			local u, w = rng:NextNumber(0, 0.6), rng:NextNumber(0, 0.4)
+			local p = Vector3.zero
+			for j, q in { u, w, 1 - u - w } do
+				local c = d.f[i + j]
+				p += v3(d.v[c * 3 - 2], d.v[c * 3 - 1], d.v[c * 3]) / 100 * q
+			end
+			local size = 0.07 + 0.12 * rng:NextNumber() ^ 3
+			put("Ball", bone, CFrame.new(p * m), Vector3.one * size * 1.4, if rng:NextNumber() > 0.8 then rgb(255, 226, 160) else rgb(224, 240, 255), true, near(p))
+		end
+	end
+	sprinkle("torso", "torso", Vector3.one, 44)
+	sprinkle("head", "head", Vector3.one, 12)
+	form("torso", "torso", Vector3.one)
+	form("head", "head", Vector3.one)
+	form("jaw", "jaw", Vector3.one)
+	local H = J.head
+	for _, q in { 1, -1 } do
+		local name = if q == 1 then "R" else "L"
+		local m = if q == 1 then Vector3.one else flip
+		for _, q2 in { { "arm", 9 }, { "paw", 6 }, { "leg", 6 }, { "foot", 4 } } do
+			sprinkle(q2[1] :: string, q2[1] .. name, m, q2[2] :: number)
+		end
+		form("arm", "arm" .. name, m)
+		form("paw", "paw" .. name, m)
+		form("leg", "leg" .. name, m)
+		form("foot", "foot" .. name, m)
+		-- round ears, eyes of gold, teeth, claws of light
+		put("Ball", "head", CFrame.new(H + v3(-0.30, 1.12, 0.98 * q)), v3(0.94, 0.94, 0.94), rgb(30, 74, 172), true, 0.8)
+		put("Ball", "head", CFrame.new(H + v3(-0.10, 1.14, 1.06 * q)), v3(0.66, 0.66, 0.66), rgb(112, 178, 246), true, 0.8)
+		put("Block", "head", CFrame.new(H + v3(1.02, 0.42, 0.86 * q)) * CFrame.Angles(0, -0.75 * q, -0.25), v3(0.26, 0.30, 0.56), rgb(255, 224, 140), true, 0.9)
+		put("Block", "head", CFrame.new(H + v3(1.02, 0.66, 0.86 * q)) * CFrame.Angles(0.35 * q, -0.75 * q, -0.25), v3(0.40, 0.20, 0.80), rgb(12, 24, 78), true, 0.9)
+		for i = 0, if phone then 0 else 2 do
+			local big = if i == 0 then 1 else 0.6
+			put("Wedge", "head", CFrame.new(H + v3(1.80 - 0.34 * i, -0.86, (0.26 + 0.08 * i) * q)) * CFrame.Angles(math.pi, 0, 0), v3(0.13, 0.42 * big, 0.17), WHITE, true, 1)
+			put("Wedge", "jaw", CFrame.new(J.jaw + v3(1.24 - 0.32 * i, -0.18, (0.22 + 0.07 * i) * q)), v3(0.13, 0.36 * big, 0.17), WHITE, true, 1)
+		end
+		for i = 1, 4 do
+			put("Cylinder", "paw" .. name, CFrame.new(J.pa * m + v3(1.30, -0.42, (i - 2.5) * 0.44)) * CFrame.Angles(0, 0, -0.55), v3(0.85, 0.20, 0.20), ICE, true, 1)
+		end
+	end
+	put("Ball", "head", CFrame.new(H + v3(1.98, -0.20, 0)), v3(0.46, 0.42, 0.56), rgb(8, 14, 48), true, 1)
+
+	-- ---- the seven stars
+	local dipper = {}
+	for i = 1, 7 do
+		local ball = Shapes.plain("Ball", WHITE, true)
+		ball.Parent = job.model
+		local h = Build.anchor(job.model, CFrame.new(at(SKY[i].X, SKY[i].Y, -SKY[i].Z)))
+		local shine = Build.emitter(h, { Name = "Star", TextureName = "stars_star", Lifetime = NumberRange.new(0.10), Speed = NumberRange.new(0), LockedToPart = true, Rotation = NumberRange.new(-4, 4), Color = Build.cs(ICE), LightEmission = 1, Size = Build.ns(1.9 * k), Transparency = Build.ns(0.05), ZOffset = 2 })
+		dipper[i] = { ball = ball, home = h, shine = shine }
+	end
+	local wires = {}
+	for i = 1, #LINKS do
+		local core = Shapes.plain("Block", ICE, true)
+		core.Parent = job.model
+		local a, b = Build.attachment(dipper[LINKS[i][1]].home), Build.attachment(dipper[LINKS[i][2]].home)
+		wires[i] = { core = core, a = a, b = b, soft = Build.beam(dipper[LINKS[i][1]].home, a, b, { TextureName = "soft_band", TextureMode = Enum.TextureMode.Stretch, TextureLength = 1, TextureSpeed = 0, FaceCamera = true, Segments = 1, Width0 = 0.5 * k, Width1 = 0.5 * k, Color = Build.cs(SKYBLUE), Transparency = Build.ns(0.15), LightEmission = 1, Enabled = false }) }
+	end
+	local LEAD = T.stars
+	local function starAt(i: number, t: number): Vector3
+		local air = at(SKY[i].X, SKY[i].Y, -SKY[i].Z)
+		local u = smooth(seg(t, PULL, PULL + 0.42))
+		if u <= 0 then
+			return air
+		end
+		local q = SEATS[i]
+		local on = (DEN * CFrame.new((if i > 3 then bones.torso * v3(q.X, q.Y, q.Z * s) else (CFrame.new(bones.torso * J.hip) * CFrame.Angles(0, 0, 0.05 * i * math.sin(t * 3 - i)) * CFrame.new(-J.hip)) * (q + v3(0, 0.25 * math.sin(t * 2.6 + i), 0))) * k)).Position
+		local p = air:Lerp(on, u)
+		local w = seg(t, LEAVE + 0.35, 5.5)
+		return p + UP * 26 * w * w * k
+	end
+	local reins = { streak(job, Build.anchor(job.model, CFrame.new(at(1, 6, 0))), "soft_band", 1, 5), streak(job, Build.anchor(job.model, CFrame.new(at(1, 6, 0))), "soft_band", 1, 5) }
+	local nextShine, odd = 0, false
+	Runner.every(job, function(j: Job): boolean?
+		local t = j.t
+		-- the bear
+		local shape = t > PULL and t < 5.3
+		if shape then
+			pose(t)
+			odd = not odd
+			if not (phone and odd) then
+				local turned: { [string]: CFrame } = {}
+				for name, cf in bones do
+					turned[name] = DEN * (CFrame.new(cf.Position * k) * cf.Rotation)
+				end
+				local quake = if t > BLOW and t < BLOW + 0.12 then 0 else 1
+				for i, q in faces do
+					local cf = turned[q.bone] * (CFrame.new(q.at.Position * k) * q.at.Rotation)
+					if t < q.t0 + 0.30 then
+						local u = Motion.outCubic(seg(t, q.t0, q.t0 + 0.28))
+						if u > 0 then
+							local start = starAt(q.from, t)
+							cf = CFrame.new((start + q.out * 1.6 * math.sin(u * math.pi) * k):Lerp(cf.Position, u)) * cf.Rotation * CFrame.Angles((1 - u) * 5, (1 - u) * 4, 0)
+							q.part.Size, q.part.Transparency = q.size * k * math.max(0.05, u), 0
+						end
+					elseif not q.done then
+						q.done = true
+						q.part.Size, q.part.Transparency = q.size * k, 0
+					elseif t > LEAVE then -- from the nose to the tail it becomes night again
+						local w = seg(t, LEAVE + (1.8 - q.t0) * 1.2, LEAVE + 0.46 + (1.8 - q.t0) * 1.2)
+						if w > 0 then
+							cf = CFrame.new(q.out * 2.4 * w * k + UP * 6 * w * w * k) * cf * CFrame.Angles(w * 3, w * 2, 0)
+							q.part.Size = q.size * k * math.max(0.05, 1 - w)
+							q.part.Transparency = if w >= 1 then 1 else 0
+						end
+					end
+					frames[i] = cf
+				end
+				if quake > 0 or not phone then
+					workspace:BulkMoveTo(parts, frames, Enum.BulkMoveMode.FireCFrameChanged)
+				end
+			end
+		elseif t >= 5.3 then
+			for _, q in faces do
+				q.part.Transparency = 1
+			end
+		end
+		-- stars and lines
+		local gone = seg(t, 4.9, 5.4)
+		for i, q in dipper do
+			local on = seg(t, LEAD[i], LEAD[i] + 0.10)
+			local pop = 1 + 1.6 * math.exp(-math.max(0, t - LEAD[i]) * 9)
+			local p = starAt(i, t)
+			q.home.CFrame = CFrame.new(p)
+			q.ball.CFrame = CFrame.new(p)
+			q.ball.Size = Vector3.one * math.max(0.05, 0.34 * on * pop * (1 - gone)) * k
+			q.ball.Transparency = if on > 0 and gone < 1 then 0 else 1
+		end
+		if t >= nextShine then
+			nextShine = t + 0.05
+			for i, q in dipper do
+				if t > LEAD[i] and gone < 0.8 then
+					q.shine:Emit(1)
+				end
+			end
+		end
+		for i, w in wires do
+			local a, b = LINKS[i][1], LINKS[i][2]
+			local begin = if i == 7 then 1.32 else LEAD[i]
+			local u = seg(t, begin, begin + 0.14)
+			local p0 = starAt(a, t)
+			local p1 = p0:Lerp(starAt(b, t), u)
+			local on = u > 0 and gone < 0.6
+			w.soft.Enabled = on
+			w.core.Transparency = if on then 0 else 1
+			if on and (p1 - p0).Magnitude > 0.05 then
+				w.core.CFrame = frame((p0 + p1) / 2, p1 - p0)
+				w.core.Size = v3((p1 - p0).Magnitude, 0.06 * k, 0.06 * k)
+				w.a.WorldPosition, w.b.WorldPosition = p0, p1
+			end
+		end
+		-- a thread of light from her finger: to the star she is touching, later to the tail of the bear like a rein
+		local tip = finger()
+		local now = 0
+		for i, when in LEAD do
+			if t > when - 0.10 then
+				now = i
+			end
+		end
+		local show = now > 0 and t < LEAVE + 0.1
+		local target = if now == 0 then tip elseif t < PULL then starAt(now, t) else starAt(1, t)
+		if t >= PULL and t < PULL + 0.2 then
+			target = starAt(7, t):Lerp(starAt(1, t), seg(t, PULL, PULL + 0.2))
+		end
+		local slack = if t < PULL then 0.1 else 0.9
+		local function way(u: number): Vector3
+			return tip:Lerp(target, u) - UP * math.sin(u * math.pi) * slack * k + side * 0.10 * math.sin(u * 14 - t * 16) * k
+		end
+		reins[1](way, 0.45 * k, GOLD, if show then 0.35 else 1)
+		reins[2](way, 0.15 * k, WHITE, if show then 0.05 else 1)
+		return t > 5.7
+	end)
+	for i, when in LEAD do
+		local h = dipper[i].home
+		burst(job, h, when, n(8), "glint_star4", { Name = "Ping", Lifetime = NumberRange.new(0.25, 0.5), Speed = NumberRange.new(3 * k, 9 * k), SpreadAngle = Vector2.new(180, 180), Drag = 4, Color = Build.cs(if i % 2 == 0 then ICE else GOLD), Size = Build.ns({ 0, 0.4 * k }, { 1, 0 }), Transparency = Build.ns(0), ZOffset = 1 })
+		burst(job, h, when, 1, "ring_thin", { Name = "Ping", Lifetime = NumberRange.new(0.30), Speed = NumberRange.new(0), Color = Build.cs(SKYBLUE), Size = Build.ns(0.4 * k, 1.8 * k), Transparency = Build.ns(0.1, 1), ZOffset = 1 })
+		local p = at(SKY[i].X, 0.12, -SKY[i].Z)
+		burst(job, Build.anchor(job.model, CFrame.new(p)), when + 0.02, 1, "stars_ripple", { Name = "Ripple", Lifetime = NumberRange.new(0.8), Speed = NumberRange.new(0.01), Orientation = Enum.ParticleOrientation.VelocityPerpendicular, EmissionDirection = Enum.NormalId.Top, Color = Build.cs(SKYBLUE), Size = Build.ns(0.4 * k, 2.2 * k), Transparency = Build.ns(0.2, 1) })
+	end
+
+	-- ---- she pulls: stars fall into the figure
+	local flash = Build.anchor(job.model, CFrame.new(at(5.4, 7.4, -2.4)))
+	burst(job, flash, PULL, n(26), "glint_star4", { Name = "Loose", Lifetime = NumberRange.new(0.4, 0.9), Speed = NumberRange.new(5 * k, 18 * k), SpreadAngle = Vector2.new(180, 180), Drag = 4, Color = Build.cs(ICE), Size = Build.ns({ 0, 0.5 * k }, { 1, 0 }), Transparency = Build.ns(0) })
+	for i = 1, if phone then 6 else 13 do
+		local start = PULL + 0.03 * i
+		local h = Build.anchor(job.model, CFrame.new(at(3, 12, -3)))
+		local draw = streak(job, h, "soft_band", 1, 3)
+		local to = at(rng:NextNumber(1, 8), rng:NextNumber(4, 9), -3.2)
+		local from = to + (UP * 11 - dir * 7 + side * rng:NextNumber(-2, 2)) * k
+		Runner.every(job, function(j: Job): boolean?
+			local t = j.t
+			if t < start then
+				return false
+			end
+			local u = seg(t, start, start + 0.26)
+			local tail = smooth(seg(t, start + 0.12, start + 0.36))
+			draw(function(q: number): Vector3
+				return from:Lerp(to, u + (tail - u) * math.clamp(q, 0, 1))
+			end, 0.42 * k, if i % 3 == 0 then GOLD else ICE, if tail >= 1 then 1 else 0.05)
+			return tail >= 1
+		end)
+	end
+	local chart = plane(job, "stars_chart", 1, 0.2)
+	local chart2 = plane(job, "stars_chart", 1, 0.2)
+	Runner.every(job, function(j: Job): boolean?
+		local t = j.t
+		local a = Motion.outCubic(seg(t, 1.36, 1.9))
+		local c = 1 - 0.80 * seg(t, 1.36, 1.6) * (1 - smooth(seg(t, LEAVE + 0.2, 5.1)))
+		local p = at(5.4, 0.10, -1.6)
+		chart(CFrame.new(p) * CFrame.Angles(0, t * 0.35, 0), 17 * a * k, 17 * a * k, SKYBLUE, c)
+		chart2(CFrame.new(p + UP * 0.02) * CFrame.Angles(0, -t * 0.5, 0), 9 * a * k, 9 * a * k, GOLD, 1 - (1 - c) * 0.6)
+		return t > 5.2
+	end)
+
+	-- ---- water or dust: a crown of spray that is thrown up. heavy = how much
+	local function crownOf(p: Vector3, when: number, r: number, heavy: number)
+		local count = if phone then 9 else 20
+		for i = 1, count do
+			local a = i / count * math.pi * 2 + rng:NextNumber(-0.1, 0.1)
+			local d = dir * math.cos(a) + side * math.sin(a)
+			local h = (3.2 + rng:NextNumber(0, 2.6)) * heavy
+			burst(job, Build.anchor(job.model, CFrame.new(p + d * r * k + UP * h * 0.42 * k)), when + 0.012 * (i % 4), 1, "foam_burst", { Name = "Spray", Lifetime = NumberRange.new(0.6, 0.85), Speed = NumberRange.new(0.01), Orientation = Enum.ParticleOrientation.FacingCameraWorldUp, Acceleration = Vector3.new(d.X * 7 * k, 1 * k, d.Z * 7 * k), Color = Build.cs(ICE, SKYBLUE), LightEmission = 0.35, LightInfluence = 0.2, Size = Build.ns(h * 0.55 * k, h * 0.7 * k), Transparency = Build.ns({ 0, 0 }, { 0.7, 0.25 }, { 1, 1 }), FlipbookLayout = GRID, FlipbookMode = ONCE, ZOffset = 0.4 })
+		end
+		local h = Build.anchor(job.model, CFrame.new(p + UP * 0.4 * k))
+		burst(job, h, when, n(34 * heavy), "glint_star4", { Name = "Drops", Lifetime = NumberRange.new(0.6, 1.2), Speed = NumberRange.new(10 * k, 26 * heavy * k), SpreadAngle = Vector2.new(62, 62), EmissionDirection = Enum.NormalId.Top, Drag = 1, Acceleration = Vector3.new(0, -34 * k, 0), Color = Build.cs(ICE), Size = Build.ns({ 0, 0.26 * k }, { 1, 0.08 * k }), Transparency = Build.ns({ 0, 0 }, { 0.8, 0.1 }, { 1, 1 }) })
+		for i = 0, 2 do
+			burst(job, Build.anchor(job.model, CFrame.new(p + UP * (0.12 + 0.02 * i))), when + 0.10 * i, 1, "stars_ripple", { Name = "Ripple", Lifetime = NumberRange.new(0.9), Speed = NumberRange.new(0.01), Orientation = Enum.ParticleOrientation.VelocityPerpendicular, EmissionDirection = Enum.NormalId.Top, Rotation = NumberRange.new(0, 360), Color = Build.cs(if i == 1 then ICE else SKYBLUE), Size = Build.ns({ 0, r * 0.7 * k }, { 0.4, r * (1.7 + 0.4 * i) * k }, { 1, r * (2.4 + 0.6 * i) * k }), Transparency = Build.ns({ 0, 0.05 }, { 0.5, 0.35 }, { 1, 1 }) })
+		end
+	end
+	crownOf(at(2.6, 0, -3.2), STAND, 2.6, 0.85)
+	Screen.kick(job, STAND, 1.0, 0.3, home, 80)
+	Screen.shake(job, ROAR + 0.05, 0.13, 0.45)
+	for i = 0, 2 do -- the breath of the bear: rings and small stars out of its mouth
+		Runner.at(job, ROAR + 0.10 + 0.11 * i, function()
+			local mouth = DEN * (CFrame.new(bones.head.Position * k) * bones.head.Rotation) * CFrame.new((H + v3(2.0, -0.8, 0)) * k)
+			local h = Build.anchor(job.model, CFrame.lookAt(mouth.Position, mouth.Position + mouth.RightVector))
+			burst(job, h, 0, 1, "ring_thin", { Name = "Breath", Lifetime = NumberRange.new(0.4), Speed = NumberRange.new(13 * k), EmissionDirection = Enum.NormalId.Front, Color = Build.cs(ICE), Size = Build.ns(0.5 * k, 2.6 * k), Transparency = Build.ns(0.15, 1) })
+			burst(job, h, 0, n(12), "glint_star4", { Name = "Breath", Lifetime = NumberRange.new(0.4, 0.7), Speed = NumberRange.new(10 * k, 24 * k), EmissionDirection = Enum.NormalId.Front, SpreadAngle = Vector2.new(24, 24), Drag = 2.4, Color = Build.cs(if i == 1 then GOLD else ICE), Size = Build.ns({ 0, 0.36 * k }, { 1, 0 }), Transparency = Build.ns(0) })
+		end)
+	end
+
+	-- ---- the blow: four rakes of light behind the claws, then the spray
+	local trails = {}
+	for i = 1, if phone then 2 else 4 do
+		trails[i] = streak(job, Build.anchor(job.model, CFrame.new(GOAL)), "soft_band", 1, 6)
+	end
+	local path: { { t: number, p: Vector3 } } = {}
+	Runner.every(job, function(j: Job): boolean?
+		local t = j.t
+		if t < 3.02 then
+			return false
+		end
+		if t < BLOW + 0.02 then
+			table.insert(path, 1, { t = t, p = pawAt })
+		end
+		local fade = smooth(seg(t, BLOW + 0.04, BLOW + 0.30))
+		for i, draw in trails do
+			local off = (i - (#trails + 1) / 2) * 0.55 * k
+			draw(function(u: number): Vector3
+				local x = 1 + math.clamp(u, 0, 1) * (#path - 1)
+				local a = math.clamp(math.floor(x), 1, math.max(1, #path - 1))
+				local p = path[a].p:Lerp(path[math.min(#path, a + 1)].p, x - a)
+				return p + side * off + dir * off * 0.4
+			end, 0.62 * k, if i % 2 == 0 then ICE else SKYBLUE, if #path > 2 then 0.05 + 0.95 * fade else 1)
+		end
+		return fade >= 1
+	end)
+	local rake = plane(job, "stars_claw", 1, 1.4)
+	Runner.every(job, function(j: Job): boolean?
+		local t = j.t
+		if t < BLOW - 0.03 then
+			return false
+		end
+		local u = Motion.outCubic(seg(t, BLOW - 0.03, BLOW + 0.07))
+		local p = GOAL + UP * 1.9 * k - dir * 0.5 * k
+		local e = eye(p)
+		local x = UP:Cross(e).Unit
+		local lying = CFrame.fromMatrix(p + e * 1.2 * k, x, e, x:Cross(e)) * CFrame.Angles(0, math.rad(-52) * s, 0)
+		rake(lying * CFrame.new((u - 1) * 2 * k, 0, 0), 7.4 * k * (0.5 + 0.5 * u), 4.8 * k, WHITE, smooth(seg(t, BLOW + 0.10, BLOW + 0.36)))
+		return t > BLOW + 0.4
+	end)
+	local low = v3(GOAL.X, floor, GOAL.Z)
+	star(job, GOAL - eye(GOAL) * 1.6 * k + UP * 0.6 * k, BLOW, 9 * k, ICE, 24)
+	crownOf(low, BLOW + 0.01, 2.7, 1.45)
+	burst(job, Build.anchor(job.model, CFrame.new(GOAL)), BLOW, n(34), "spark_streak", { Name = "Sparks", Lifetime = NumberRange.new(0.3, 0.7), Speed = NumberRange.new(14 * k, 40 * k), SpreadAngle = Vector2.new(180, 180), Drag = 4, Orientation = Enum.ParticleOrientation.VelocityParallel, Color = Build.cs(ICE, SKYBLUE), Size = Build.ns(0.9 * k, 0.2 * k), Transparency = Build.ns(0, 1), ZOffset = 1 })
+	burst(job, Build.anchor(job.model, CFrame.new(low + UP * 0.6 * k)), BLOW + 0.04, n(16), "smoke_puff", { Name = "Mist", Lifetime = NumberRange.new(0.8, 1.4), Speed = NumberRange.new(4 * k, 13 * k), SpreadAngle = Vector2.new(80, 80), EmissionDirection = Enum.NormalId.Top, Drag = 3, Rotation = NumberRange.new(0, 360), RotSpeed = NumberRange.new(-30, 30), Color = Build.cs(rgb(168, 208, 246)), LightEmission = 0.3, Size = Build.ns(1 * k, 2.8 * k), Transparency = Build.ns({ 0, 0.55 }, { 1, 1 }), ZOffset = -1 })
+	Screen.kick(job, BLOW, 1.7, 0.45, GOAL, 80)
+	Screen.pulse(job, BLOW, 0.25, rgb(206, 230, 255), 0.05, 0.12, 0.1)
+	local lamp = Build.light(Build.anchor(job.model, CFrame.new(at(6, 6, 0))), rgb(150, 200, 255), 0, 26 * k)
+	Runner.every(job, function(j: Job): boolean?
+		local t = j.t
+		lamp.Brightness = 0.9 * smooth(seg(t, PULL, STAND)) * (1 - smooth(seg(t, LEAVE, 5.1))) + (if t > BLOW then 2 * math.exp(-(t - BLOW) * 5) else 0)
+		return t > 5.2
+	end)
+
+	-- ---- it goes home
+	for i = 1, if phone then 5 else 10 do
+		burst(job, Build.anchor(job.model, CFrame.new(at(rng:NextNumber(1, 9), rng:NextNumber(2, 8), -3.2))), LEAVE + 0.06 * i, n(7), "glint_star4", { Name = "Climb", Lifetime = NumberRange.new(0.8, 1.4), Speed = NumberRange.new(3 * k, 9 * k), EmissionDirection = Enum.NormalId.Top, SpreadAngle = Vector2.new(30, 30), Acceleration = Vector3.new(0, 9 * k, 0), Color = Build.cs(if i % 3 == 0 then GOLD else ICE), Size = Build.ns({ 0, 0 }, { 0.2, 0.42 * k }, { 1, 0 }), Transparency = Build.ns(0) })
+	end
+	-- one star was forgotten
+	local little = Shapes.rig(job.model, "LittleStar")
+	for i = 1, 5 do
+		local a = i / 5 * math.pi * 2 + math.pi / 2
+		local tip = v3(math.cos(a), math.sin(a), 0) * 0.92
+		local left, right = v3(math.cos(a + 0.63), math.sin(a + 0.63), 0) * 0.32, v3(math.cos(a - 0.63), math.sin(a - 0.63), 0) * 0.32
+		for _, q in { left, right } do
+			local along = tip - q
+			little.add("Block", CFrame.fromMatrix((tip + q) / 2 * 0.86, along.Unit, Vector3.zAxis:Cross(along.Unit), Vector3.zAxis), v3(along.Magnitude * 0.96, 0.17, 0.24), rgb(255, 176, 40), { Neon = true })
+		end
+	end
+	little.add("Cylinder", Shapes.turn(0, 90, 0), v3(0.30, 0.60, 0.60), rgb(255, 216, 110), { Neon = true })
+	local tail = Build.emitter(Build.anchor(job.model, CFrame.new(at(10, 12, 0))), { Name = "Tail", TextureName = "glint_star4", Lifetime = NumberRange.new(0.3, 0.6), Speed = NumberRange.new(0.5 * k, 2 * k), SpreadAngle = Vector2.new(180, 180), Color = Build.cs(GOLD), Size = Build.ns({ 0, 0.34 * k }, { 1, 0 }), Transparency = Build.ns(0) })
+	local hitAt, fell, nextTail = Vector3.zero, dir, 0
+	Runner.every(job, function(j: Job): boolean?
+		local t = j.t
+		if t < BONK - 0.42 then
+			return false
+		end
+		local top = crown.at().Position + UP * 0.95 * k
+		local p, roll
+		if t < BONK then
+			local u = seg(t, BONK - 0.42, BONK)
+			p, roll = top + UP * 11 * (1 - u * u) * k - dir * 2.4 * (1 - u) * k, u * 9
+			hitAt = top
+		else -- up again, to the side, once more on the floor
+			local w = t - BONK
+			local y = 6.4 * w - 17 * w * w
+			local ground = floor + 0.62 * k - hitAt.Y
+			local w1 = 0.62
+			if w > w1 then
+				y = math.max(ground / k, ground / k + 3 * (w - w1) - 17 * (w - w1) ^ 2)
+			else
+				y = math.max(ground / k, y)
+			end
+			p, roll = hitAt - fell * math.min(w, 0.8) * 2.3 * k + UP * y * k + side * s * 0.9 * math.min(w, 0.8) * k, 9 + 7 * math.min(w, 0.8)
+		end
+		local e = eye(p)
+		little.set(CFrame.lookAt(p, p - e) * CFrame.Angles(0, 0, roll), k * (1 - smooth(seg(t, 5.85, 5.98))))
+		;(tail.Parent :: BasePart).CFrame = CFrame.new(p)
+		if t > nextTail and t < 5.7 then
+			nextTail = t + 0.03
+			tail:Emit(1)
+		end
+		if t > 5.98 then
+			little.hide()
+		end
+		return t > 5.98
+	end)
+	Runner.at(job, BONK, function()
+		local h = Build.anchor(job.model, CFrame.new(crown.at().Position + UP * 0.8 * k))
+		burst(job, h, 0, 5, "emoji_sparkle", { Name = "Bonk", Lifetime = NumberRange.new(0.35, 0.6), Speed = NumberRange.new(5 * k, 9 * k), SpreadAngle = Vector2.new(70, 70), Drag = 4, Color = Build.cs(GOLD), Size = Build.ns({ 0, 0.2 * k }, { 0.2, 0.5 * k }, { 1, 0 }), Transparency = Build.ns(0), ZOffset = 1 })
+		burst(job, h, 0, 1, "ring_thin", { Name = "Bonk", Lifetime = NumberRange.new(0.25), Speed = NumberRange.new(0), Color = Build.cs(GOLD), Size = Build.ns(0.3 * k, 1.5 * k), Transparency = Build.ns(0, 1), ZOffset = 1 })
+	end)
+end
+
+return Stars
+]=])
 put(kit, "Swarm", "ModuleScript", [[
 --!strict
 -- Swarm: draw hundreds of small parts every frame without creating or destroying any (one pool, one BulkMoveTo).
@@ -10018,6 +10682,10 @@ Textures.ids = {
 	orch_clef = "", -- treble clef in gold
 	orch_fan = "", -- sound that leaves a horn, runs to the right
 	orch_hall = "", -- rings that shiver
+	stars_chart = "", -- stars (tools/stars_textures.py): sky map on the floor
+	stars_claw = "", -- four rakes of a paw, fresh end on the right
+	stars_ripple = "", -- rings on water that carry light
+	stars_star = "", -- a star with fine rays
 	thread_red = "", -- threads (tools/puppet_textures.py), closes along its length
 	thread_loop = "", -- five turns round an arm
 	thread_circle = "", -- a circle sewn into the floor
@@ -13267,6 +13935,20 @@ return {
 	life = VfxKit.Forces.LIFE.gravity,
 	build = function(job: Job, ctx: Ctx)
 		VfxKit.Forces.build(job, ctx, "gravity")
+	end,
+}
+]])
+put(fx, "GreatBear", "ModuleScript", [[
+--!strict
+-- GreatBear: seven stars are joined with a finger, the Great Bear climbs down, strikes once and goes back to the sky. Look and timing: VfxKit/Stars.luau
+local VfxKit = require(script.Parent.Parent.VfxKit)
+type Job = VfxKit.Job
+type Ctx = VfxKit.Ctx
+return {
+	kind = "burst",
+	life = VfxKit.Stars.LIFE,
+	build = function(job: Job, ctx: Ctx)
+		VfxKit.Stars.build(job, ctx)
 	end,
 }
 ]])
