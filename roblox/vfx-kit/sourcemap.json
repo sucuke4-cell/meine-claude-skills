@@ -154,6 +154,20 @@
        ]
       },
       {
+       "name": "Paper",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/VfxKit/Paper.luau"
+       ]
+      },
+      {
+       "name": "PaperMoves",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/VfxKit/PaperMoves.luau"
+       ]
+      },
+      {
        "name": "Props",
        "className": "ModuleScript",
        "filePaths": [
@@ -416,6 +430,13 @@
        "className": "ModuleScript",
        "filePaths": [
         "src/Effects/MoltenHammer.luau"
+       ]
+      },
+      {
+       "name": "PaperDragon",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/Effects/PaperDragon.luau"
        ]
       },
       {

@@ -250,6 +250,12 @@ Textures.ids = {
 	thread_needle = "",
 	thread_bits = "", -- 4 x 4: ends of thread
 	thread_snip = "", -- the cut
+	paper_page = "", -- paper (tools/paper_textures.py)
+	paper_tumble = "", -- 4 x 4: a page turns round, loop
+	paper_crane = "", -- 4 x 4: a crane beats its wings, loop
+	paper_scrap = "", -- 4 x 4
+	paper_star = "", -- a hit as folded paper
+	paper_floor = "", -- creases
 }
 
 local warned: { [string]: boolean } = {}

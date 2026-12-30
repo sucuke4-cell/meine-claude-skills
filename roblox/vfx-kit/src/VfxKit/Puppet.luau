@@ -293,7 +293,7 @@ function Puppet.build(job: Job, ctx: any)
 			if i >= 5 then
 				local fist = joint[if i == 5 then 1 else 6]():Lerp(find(foe, "Head").at().Position, 0.4)
 				burst(job, Build.anchor(job.model, CFrame.new(fist)), 0, 1, "volt_hit", { Name = "Hit", Lifetime = NumberRange.new(0.2), Speed = NumberRange.new(0), Rotation = NumberRange.new(70 * i), Color = Build.cs(rgb(255, 226, 190)), LightEmission = 0.8, Size = Build.ns(1.0 * k, 1.9 * k), Transparency = Build.ns({ 0, 0 }, { 1, 1 }), ZOffset = 1.6 })
-				burst(job, Build.anchor(job.model, CFrame.lookAt(fist, fist + UP)), 0, if phone then 3 else 9, "spark_streak", sparks(k, 20, 80, 0.14, 0.4))
+				burst(job, Build.anchor(job.model, CFrame.lookAt(fist, fist + UP, dir)), 0, if phone then 3 else 9, "spark_streak", sparks(k, 20, 80, 0.14, 0.4))
 			end
 		end)
 		Screen.kick(job, at, if i >= 5 then 0.5 else 0.18, 0.14, there, 50 * k)
@@ -350,7 +350,7 @@ function Puppet.build(job: Job, ctx: any)
 		for i = 1, 10 do
 			local q = (if i % 2 == 0 then finger[i]():Lerp(hang[i](), 0.45) else hang[i]():Lerp(joint[i](), 0.35))
 			burst(job, Build.anchor(job.model, CFrame.lookAt(q, q + UP + side * rng:NextNumber(-1, 1))), 0, if phone then 2 else 6, "thread_bits", bits(k, 9, 90, 1.5))
-			burst(job, Build.anchor(job.model, CFrame.lookAt(q, q + UP)), 0, if phone then 1 else 4, "spark_streak", sparks(k, 18, 100, 0.12, 0.35))
+			burst(job, Build.anchor(job.model, CFrame.lookAt(q, q + UP, dir)), 0, if phone then 1 else 4, "spark_streak", sparks(k, 18, 100, 0.12, 0.35))
 		end
 		-- the cross belongs to nobody any more
 		for i, one in bars do
