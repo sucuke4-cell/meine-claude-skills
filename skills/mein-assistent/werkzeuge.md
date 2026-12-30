@@ -1,0 +1,308 @@
+# Every own tool (made by scripts/nichts_verloren.py --list, do not edit)
+Look here before writing a new helper: it probably exists. New helper = into the repo in the same session, then make this list again.
+
+## roblox/aura-kit/tools
+- `aura.py`: Shows the aura without Studio: the real server, client and drawing code runs in an imitation of Roblox. Studio stays the judge.
+- `build.py`: Writes the files one opens or drags into Roblox Studio (nothing is uploaded):
+- `check.sh`: Everything that can be checked without Roblox Studio, about half a minute:   tools/check.sh <folder with luau, luau-lsp, luau-compile, globalTypes.d.luau>
+- `ear.py`: Mixes what the aura played (written down by driver.luau), heard from the camera: N = once, H = the loops, one line per picture and loop. Volumes are the ones of the game
+- `poses.py`: Bakes the body language of the aura (30 pictures a second, the form of MoveKit/Recorded.luau).
+- `sounds.py`: The aura's own sounds: energy, not a camp fire. Built from many real recordings (BigSoundBank, CC0), all in ONE file, so that one upload is enough.
+
+## roblox/cutscene-studio/tools
+- `check.sh`: Everything that can be checked without Roblox Studio: tools/check.sh <folder with luau, luau-lsp, luau-compile, globalTypes.d.luau>
+- `place.py`: Writes out/<Scene>.rbxlx (a whole place: open it in Studio, press Play) and out/CutsceneStudio.rbxmx (the kit alone). Nothing leaves this computer. Called by studio.py place <Scene>.
+- `studio.py`: The work bench of CutsceneStudio. Everything runs here without Roblox Studio; Studio stays the judge.
+- `takes.py`: Bakes the acting of cutscenes from recordings of real people into src/CutsceneStudio/Takes.luau (30 pictures a second, same form as MoveKit's Recorded.luau).
+
+## roblox/move-kit/tools
+- `acting.py`: Bakes the body language of the kit into src/MoveKit/Recorded.luau (30 pictures a second, two letters per number).
+- `build_place.py`: Writes the files one opens or drags into Roblox Studio (no upload, nothing leaves this computer):
+- `check.sh`: Checks everything that can be checked without Roblox Studio, in parallel, about half a minute:
+- `cut.py`: Cuts a film out of moves: every shot has its own moving camera, the sounds of the kit lie under it, heard from that camera.
+- `docs.py`: Writes docs/pieces.md from the pieces themselves (say, set, marks), docs/moves.md from Moves.luau. --check: only says whether they are fresh.
+- `facing.py`: Is a shape inside out? Looks at every shape from 24 sides: the first surface a ray meets must face the eye (Roblox draws one side only).
+- `film.py`: Plays moves of MoveKit in an imitation of Roblox (server half and screen half together) and writes down every frame, so that a film shows what our code does.
+- `film/player.js`: Plays what the Luau code did (tools/film.py writes it down) in two looks:
+- `film/render.mjs`: node render.mjs scene.json <textures> <out folder / out.jpg> "0-3@30" / "t,t,t" / plan.json ([{t, v: [camera x,y,z, looks at x,y,z, fov, blur, roll]}], see tools/cut.py)  [extra url options,
+- `gallery.py`: One picture per move with its name and its sentence, ten on a page: python tools/gallery.py <films from tools/film.py all> <work folder>   -> docs/moves_1..4.jpg
+- `pictures.py`: Own pictures for MoveKit, calculated (white with alpha; the code gives the colour).   python tools/pictures.py  -> pictures/*.png
+- `put_ids.py`: Writes Roblox numbers to the right place after an upload, then builds the two Studio files again.
+- `shapes.py`: Our own 3D shapes for MoveKit, calculated from formulas (signed distance fields), nothing modelled by others.
+- `shapes_glb.py`: Writes out/shapes.glb (upload) from src/Shapes/*.luau, the same data the game shows. Needs only numpy, takes 1 s.
+- `shapes_hero.py`: Shapes of the block hero: a classic Roblox figure (block body, no fingers, no nose, flat face), only finer: soft edges, cloth that folds at the joints,
+- `shapes_tide.py`: Shapes of the Star Tide: waves of night sky. Every wave is a dark body plus a glowing edge (the same shape a little thicker, turned inside out, so that only
+- `sound_words.py`: Words of sound: every material as a small group of layers made from real recordings (BigSoundBank.com, CC0; the number is the number there).
+- `sounds.py`: All sounds of the kit, built from real recordings (BigSoundBank, CC0) and laid side by side into ONE file, so that one upload is enough.
+- `sourcemap.py`: Tells luau-lsp where the files live in the game: python tools/sourcemap.py <out.json>
+- `surfaces.py`: Our own seamless surfaces, calculated from formulas: colour (light grey, the part's Color tints it), relief (normal map), roughness, metalness.
+- `track.py`: Soundtrack of a film: puts the sounds the kit played (written down by tools/film.py) under the picture, heard from the camera.
+
+## roblox/scene-kit/tools
+- `run.py`: Runs a SceneKit scene without Roblox Studio (our stand-in for Roblox + the luau program).
+- `storyboard.py`: Pictures of a scene without Studio: python tools/run.py dump <luau> scene.luau /tmp/s.json 1,3,5 ; python tools/storyboard.py /tmp/s.json out.jpg [columns]
+
+## roblox/vfx-kit/tools
+- `art_textures.py`: art_textures.py <out folder> [name ...]: pictures for six more KINDS of effects (first versions; the effects live in Veils.luau and Forces.luau now). White and grey, tint in the code. Sheets
+- `aura_check.py`: aura_check.py <model.json> <texture folder> [sheet.jpg] [--at 0,2.9,0 --r 4.4]: is an aura too bright, does it hide the figure, is it too heavy for a phone?
+- `aura_shapes.py`: aura_shapes.py <out folder>: our own small 3D shapes for auras and slashes (bolt, crystal, feather, halo, leaf, shard, snowflake, star, crescent).
+- `aura_textures.py`: aura_textures.py <out folder> [name ...]: our own pictures for auras, hits and slashes (62, drawn from numbers, seed 1229).
+- `bear_mesh.py`: bear_mesh.py <out BearData.luau> [picture.png]: the Great Bear as few large faces, one closed form for every bone (they overlap at the joints). x = where it looks, y up, z = its right. Built
+- `blade_textures.py`: blade_textures.py <out folder> [name ...]: pictures for Cuts.luau (water, ink, prism). The way of a beam runs from top (attachment 0) to bottom, the outer side is at the right. Painted in co
+- `blast3d.py`: Real explosions: fuel burns in a small box of air (3D), heat pushes and rises, soot stays. Filmed into 4 x 4 sheets for ParticleEmitters, own code and pictures.
+- `blast_textures.py`: blast_textures.py <out folder> [blast/billow/rock/cracks/ring/all] [--n 96] [--seed 3]
+- `bolt_textures.py`: bolt_textures.py <out folder> [name ...]: pictures for Bolts.luau (sky, arc, black), painted in colour (use Color = white) unless it says grey. The way of a beam runs from top (attachment 0)
+- `check.sh`: Type-check + compile every VfxKit file against the Roblox API types. Usage: tools/check.sh <dir with luau-lsp, luau-compile, luau, globalTypes.d.luau>
+- `check_props.py`: Check the property tables passed to Build.emitter/beam/trail/part against the real Roblox class definitions.
+- `cine/cine.js`: Cinematic scene player for Roblox VFX previews. A scene module exports { dur, w, h, draw(K, t) }; draw() is called for every moment t and
+- `cine/cine_textures.py`: Pictures for cinematic scenes (streak bands, cracks, planet, billowing fire, sea, moon, scales). python3 cine_textures.py <out folder> [name ...]
+- `cine/render.mjs`: node render.mjs <scene.js> <texture folder> <out.mp4 / out.jpg> [t,t,t / 0-3@30] [w] [h] (CELL=1600 before it: large pictures in the sheet)   -> film, or one contact sheet (3 per row) of the
+- `combat_luau.py`: combat_luau.py <out.luau> <folder with model json> [more folders] [--name CombatPack]: puts many effects (combat_set.py, combat_moves.py) into ONE Roblox module.
+- `combat_moves.py`: combat_moves.py <out folder> <oid.json> [name ...]: 19 own combat moves as model json (preview/play.mjs, vfx_to_luau.py).
+- `combat_set.py`: combat_set.py <out folder> <oid.json> [name ...]: 96 own fight effects as model json, hand built from the parts in combat_moves.py.
+- `combat_sounds.py`: Which sound of the SoundKit (video-studio/shared/sfx_library) belongs to which fight effect: "sound!@delay*volume" (! = with its wind-up, otherwise the blow of the sound falls on the delay).
+- `combat_textures.py`: combat_textures.py <out folder> [name ...]: our own pictures for fights (slashes, impacts, shock rings, cartoon smoke, flames, rocks), drawn from numbers, seed 1229.
+- `concepts.py`: VFX concept sheets for the 5 demos: avatar render + our textures composited (additive light, dark ink).
+- `cut_textures.py`: cut_textures.py <out folder> [name ...]: small pictures that Cuts.luau, Bolts.luau and others use; white and grey, tint in the code. Cuts and lightning have their own: blade_textures.py, bol
+- `delete_textures.py`: delete_textures.py <out folder> [name ...]: pictures for Delete.luau. Own invented window, no real system is copied. In colour (Color = white) unless it says white.
+- `fetch_textures.py`: fetch_textures.py <texture folder> <model.json> [more.json]: gets the pictures a model uses, for preview/play.mjs only (they belong to their makers; never commit them).
+- `film/boss/boss.sh`: Checks for a long film made with render.mjs. FILM=<folder with render.mjs and <name>.js>  WORK=<scratch folder>
+- `film/boss/jumps.py`: jumps.py bones.json cam-cuts(comma) : where the body jumps although the camera does not cut
+- `film/boss/near.js`: THINGS(t) in the scene gives [[name, place, smallest allowed distance], ..]: hero, head, belly, hand tips, props */
+- `film/boss/pop.py`: Does something appear or vanish from one frame to the next? python3 pop.py <folder with finished frames> [fps 30] [cut,cut,.. in seconds] [sheet.jpg]
+- `film/boss/titles.py`: Titles + sound: python3 titles.py <frames folder> <sound.wav> <out.mp4> <titles.json> [fps]   titles: [[from, to, small text, big text, boss name 0/1, colour], ..]
+- `film/core.js`: Film renderer for VFX films with many fine details: real light and shadow, mirror floor, HDR glow, tens of thousands of points, engraved
+- `film/export_glb.mjs`: node export_glb.mjs star_eye/export_kit.js <out.glb> : runs an export module in the film page and saves the GLB + <out>.json (name -> middle, size, triangles)
+- `film/lantern_bubble/film.js`: The Lamplighter" (Lantern Bubble) - own idea, 29 s. In a town without light a lamplighter blows his flame into bubbles; each one keeps a lit window.
+- `film/lantern_bubble/hero.js`: The lamplighter: same body as star_eye/hero.js, other clothes (teal coat, brass buttons, mustard scarf, flat cap).
+- `film/lantern_bubble/sfx_moves.js`: Four short moves to practise own sound effects on (each 2.4 s): dash, heavy landing, water wave, level up. Used by sfx_recipes/{dash,landing,water_wave,level_up}.json
+- `film/lantern_bubble/stills.js`: Lantern Bubble" - own idea. A lamplighter in a town without light blows bubbles from his lantern; each one keeps a lit window. When the last one bursts, the town goes on.
+- `film/lantern_bubble/town.js`: A small town that climbs a hill in rings around a wet square: crooked houses, tiled roofs, hundreds of windows that can be switched on by a wave of light.
+- `film/paper_tide/hall.js`: The paper archive at night: two walls of shelves, a barrel roof, a round window with the moon, hanging lamps, a desk.
+- `film/paper_tide/hero.js`: The night clerk of the paper archive: same body as star_eye/hero.js, other clothes (slate coat, bone buttons, cream scarf, no cap).
+- `film/paper_tide/paper.js`: Paper: one material (fibres, faint handwriting, light and dark folds, light that shines through), a sheet that folds itself into a manta ray, a crane, loose sheets.
+- `film/paper_tide/stills.js`: Paper Tide" - own idea. The night clerk of a paper archive: one blank-looking sheet folds itself into a giant ray, all paper follows it like a tide, and only a small red crane flies against 
+- `film/render.mjs`: node render.mjs <film.js> <out.mp4 / out.jpg> <0-49@30 / t,t,t> [scale 1] [jobs 4] : film (lossless-ish, silent) or a sheet of moments. Pages run in parallel.
+- `film/star_eye/export_film.js`: Second GLB of the film: everything that is not the room and the boy (those are in export_kit.js). Stars are tiny glowing pyramids, light lines are thin
+- `film/star_eye/export_kit.js`: Film module that builds nothing to look at: it writes the observatory, the boy and the loose things of a film as one GLB for Roblox.
+- `film/star_eye/export_lib.js`: Shared by the export modules: turns three.js geometry into meshes that Roblox takes (rules: see export_kit.js), and saves them as one GLB.
+- `film/star_eye/figures.js`: Own star figures (polylines, about -1..1): fox, heron, ship, key, snail, hand
+- `film/star_eye/film.js`: The Star That Looked Back" - own idea, 51 s. A boy finds a black gap in the sky, looks at it through the telescope - and the gap opens its eye.
+- `film/star_eye/hero.js`: Classic block figure (R6: torso, head, 2 arms, 2 legs) with fine clothes, hair in strands, a scarf that follows the wind, and 6 faces.
+- `film/star_eye/set.js`: The observatory: dome with an open slit, brass telescope, desk with star charts, shelves, globe, model planets, papers.
+- `film/star_eye/sky.js`: Everything that is not the room: nebula, stars, the eye, the star vortex, the fall, the glass, the whale, the burst.
+- `film/tiefe.js`: Extra passes for the best pictures: soft shadow in corners and folds (ao), thick smoke with its own shadow and light from inside (volume), lens blur.
+- `force_textures.py`: force_textures.py <out folder> [name ...]: pictures for Forces.luau (sand, gravity, holy light). Painted in colour: use them with Color = white (or a tint).
+- `learn.sh`: learn.sh <file.rbxm> <work folder> <luau binary folder>: everything for one new effect file in one go (about 1 minute). Reads bytes only, runs nothing from the file.
+- `make_installer.py`: Bundle VfxKit into ONE Luau script for the Studio command bar (or the Studio MCP run-code tool).
+- `make_sourcemap.py`: Write sourcemap.json for luau-lsp type checks (ReplicatedStorage.VfxKit, VfxKitNet, VfxEffects, VfxDemo).
+- `make_textures.py`: Make VfxKit's own VFX textures (white/greyscale on transparent; colour comes from code).
+- `marvel_textures.py`: marvel_textures.py <out folder> [name ...]: pictures for Marvels.luau (mirror, swarm, tide, shade). Painted in colour: use them with Color = white.
+- `move_check.py`: move_check.py <film.mp4 / folder of frames> [--fps 30] [--hit 0.9] [--day film2] [--empty picture] [--gentle] [--sheet out.jpg]
+- `nova_textures.py`: nova_textures.py <out folder> [name ...]: pictures for explosions in OUR OWN effect style (VfxKit/BlastOwn.luau): clear glowing shapes, white core, one strong colour, dark twin behind. Not p
+- `orchestra_textures.py`: orchestra_textures.py <out folder> [name ...]: pictures for Orchestra.luau. orch_violin (front, 1 : 2), orch_cymbal (struck side of turned bronze), orch_clef, orch_fan (sound that leaves a h
+- `pack_anims.js`: Pack make-anim exports (out/<Name>.json, one pose per joint and frame) into small Luau data modules.
+- `paper_textures.py`: paper_textures.py <out folder> [name ...]: pictures for Paper.luau. In colour: use them with Color = white and LightEmission 0.
+- `picture_check.py`: picture_check.py <picture.png ...> [--out sheet.jpg] [--tint ff8a1e]: is a particle picture fit for a crowd? Written 2026-12-28.
+- `poses.py`: Render a generic blocky avatar in 4 poses on a transparent background (for VFX concept sheets).
+- `preview/anim_figure.py`: Packed animation (src/VfxAnims/<Name>.luau = exactly what ships) -> part positions per frame for films and the recorder.
+- `preview/anim_json.py`: Solve a character animation (anims/VFX_*.py) without Blender, run the kit's checks and write what the packer and films need.
+- `preview/bear_ideas.py`: the bear of stars for the idea picture: python3 bear_ideas.py <out.json>. Round forms melted together, surface found with marching cubes, then made few and large faces.
+- `preview/bodies.py`: Moves of the figures in the effect films, from recordings of real people (CMU motion capture database, mocap.cs.cmu.edu, NSF EIA-0196217).
+- `preview/bodies10.py`: Moves of the figures for Delete.luau, made like bodies6.py (same tools, same credit: CMU motion capture database, mocap.cs.cmu.edu, NSF EIA-0196217; the hero is set by hand).
+- `preview/bodies11.py`: Moves for the four stage effects (Toy.luau, Orchestra.luau, Stars.luau, Cards.luau), same tools and credit as bodies10.py: CMU motion capture database, mocap.cs.cmu.edu, NSF EIA-0196217; mos
+- `preview/bodies2.py`: Moves of the figures for Marvels.luau (mirror, swarm, tide, shade), made like bodies.py (same tools, same credit: CMU motion capture database, mocap.cs.cmu.edu, NSF EIA-0196217).
+- `preview/bodies3.py`: Moves of the figures for Cuts.luau (water, ink, prism), made like bodies.py (same tools, same credit: CMU motion capture database, mocap.cs.cmu.edu, NSF EIA-0196217).
+- `preview/bodies4.py`: Moves of the figures for Bolts.luau (sky, arc, black), made like bodies.py (same tools, same credit: CMU motion capture database, mocap.cs.cmu.edu, NSF EIA-0196217).
+- `preview/bodies5.py`: Moves of the figures for Veils.luau (smoke, wind, cloth), made like bodies.py (same tools, same credit: CMU motion capture database, mocap.cs.cmu.edu, NSF EIA-0196217).
+- `preview/bodies6.py`: Moves of the figures for Forces.luau (sand, gravity, holy light), made like bodies5.py (same tools, same credit: CMU motion capture database, mocap.cs.cmu.edu, NSF EIA-0196217).
+- `preview/bodies7.py`: Moves of the figures for Speed.luau (speed lightning), made like bodies6.py (same tools, same credit: CMU motion capture database, mocap.cs.cmu.edu, NSF EIA-0196217).
+- `preview/bodies8.py`: Moves of the figures for Puppet.luau (threads), made like bodies6.py (same tools, same credit: CMU motion capture database, mocap.cs.cmu.edu, NSF EIA-0196217; the dance is set by hand).
+- `preview/bodies9.py`: Moves of the figures for Paper.luau, made like bodies6.py (same tools, same credit: CMU motion capture database, mocap.cs.cmu.edu, NSF EIA-0196217; the hero is set by hand).
+- `preview/bodies_check.py`: Finds what looks wrong in the moves of two figures before anything is filmed (1 s per file).
+- `preview/bodies_ideas.py`: Still poses for idea pictures (directors/ideas.js): nothing moves yet, every figure stands in one strong moment and drifts with `go` (studs a second) so that clothes and hair know the direct
+- `preview/cards_ideas.py`: own playing cards for the idea picture: python3 cards_ideas.py <texture folder>. Every picture is drawn here, 512 x 736
+- `preview/cutscene_scene.js`: Body of a recorded cutscene (see record_cutscene.py): FR[i] = [t, parts, glow pictures, light, camera + screen, mood]; the player's time is the frame number
+- `preview/effect_film.sh`: One command per step from a finished effect to a finished film. First: export W=<work folder> (made by tools/setup_cloud.sh).
+- `preview/figure.js`: Jointed block figures for the effect films (upper arm, forearm, hand, thigh, shank, foot), moved by the data of bodies.py. Own classic block people: block body, flat face, no nose, no finger
+- `preview/film_cutscene.py`: Preview of a cutscene that uses imported 3D models (kit.Props), drawn with the film renderer (tools/film): real shadows, metal, bloom.
+- `preview/film_replay.js`: Draws the frames recorded by film_cutscene.py. Rules of Roblox, not of the film: lights without inverse-square falloff, at most a few of them,
+- `preview/ideas.sh`: idea pictures: tools/preview/ideas.sh <shot> <folder with .body.json> <texture folder> <out.jpg> [w] [h] [more .js]   (shots: bodies_ideas.py) ; star_a needs bear_ideas.py <folder>/bear.json
+- `preview/ideas_sheet.py`: Captions for idea pictures. python3 ideas_sheet.py out.jpg cols w h file.jpg "TITLE/line" [...]
+- `preview/play.mjs`: node play.mjs <model.json from rbxm_read.py --json> <texture folder> <out folder> [query, e.g. "r=8&bg=200,205,215&only=Aura"] [t,t,t or 0-3@24]
+- `preview/player.js`: Plays the ParticleEmitters and Beams of a Roblox model (json from rbxm_read.py) without Studio. window.frame(t) draws the moment t.
+- `preview/record_cutscene.py`: Film a cutscene (an effect that uses kit.Cutscene + kit.Swarm) exactly as its Luau code draws it: parts, glow pictures, figure, light, camera, cover, bars.
+- `preview/record_effect.py`: Record a real VfxKit effect as a cine scene, so the film shows what the Luau code does (no Studio needed).
+- `preview/replay_scene.js`: Body of a recorded effect (see record_effect.py): FR = frames, EM = particle bursts, TEX = asset id -> texture name, DIRECT = camera, light, figure
+- `puppet_textures.py`: puppet_textures.py <out folder> [name ...]: pictures for Puppet.luau (threads). In colour: use them with Color = white.
+- `rbxm_read.py`: rbxm_read.py <file.rbxm> [--json out.json] [--tree] : reads a Roblox binary model (no Studio needed): every instance, every property,
+- `setup_cloud.sh`: Gets everything a fresh cloud session needs to build effects. Usage: bash tools/setup_cloud.sh <work folder>   (about 30 s, safe to run again)
+- `sim_textures.py`: Real smoke, fire and energy: a small fluid simulation (air that moves, heat that rises, whirls) filmed into 8 x 8 flipbooks for ParticleEmitters.
+- `smoke/build_smoke.py`: Build out/smoke.luau: VfxKit + all effects + the mock Roblox, then run every effect through its full timeline.
+- `smoke/pack_smoke.py`: python3 tools/smoke/pack_smoke.py CombatPack.luau SoundKit.luau out.luau && luau out.luau : plays every effect of the pack in the mock Roblox, with sound.
+- `speed_textures.py`: speed_textures.py <out folder> [name ...]: pictures for Speed.luau (speed lightning). Painted in colour: use them with Color = white.
+- `stars_textures.py`: stars_textures.py <out folder> [name ...]: pictures for Stars.luau. stars_chart (sky map on the floor), stars_claw (four rakes of a paw), stars_ripple (rings on water that carry light), star
+- `toy_textures.py`: toy_textures.py <out folder> [name ...]: pictures for Toy.luau. toy_note_a, toy_note_b, toy_twist, toy_shine, toy_pine, toy_flakes, toy_confetti, toy_star_floor
+- `veil_textures.py`: veil_textures.py <out folder> [name ...]: pictures for Veils.luau (smoke, wind, cloth). Painted in colour: use them with Color = white (or a tint).
+- `verify_luau.py`: verify_luau.py <model.json> <module.luau> <luau binary>: runs the generated module in a mock Roblox and compares every
+- `vfx_digest.py`: vfx_digest.py <model.json without .json>: one line per different layer of a model read by rbxm_read.py (texture, life, rate, size/opacity curves, colour, blend, burst attributes). For studyi
+- `vfx_recipe.py`: vfx_recipe.py <recipe.json> <model.json> [--tex folder]: our OWN effect from building blocks + our own uploaded textures (no rights problem).
+- `vfx_score.py`: vfx_score.py <model.json> [more.json]: how close an effect is to the measured strong ones (references/pro-effects.md). 10 points; every miss says what to change.
+- `vfx_to_luau.py`: vfx_to_luau.py <model.json> <out.luau> [--name Aura] [--only regex] [--hue "#ff3030"] [--scale 1.5] [--mobile] [--json out.json]
+- `vfxmith/rbxdump.py`: Read Roblox .rbxm / .rbxl (binary) and .rbxmx / .rbxlx (XML) files WITHOUT Studio.
+- `vfxmith/rbxpatch.py`: Neutralise scripts inside a BINARY .rbxm/.rbxl without touching anything else (lossless: every other chunk is copied
+- `vfxmith/refcompare.py`: refcompare.py: reference vs your effect, frame by frame, for the replicate mode (skills/vfx-replicate).
+- `vfxmith/vfx_catalog.py`: Catalogue a folder of open-source Roblox VFX (.rbxm/.rbxl/.rbxmx) without Studio.
+- `wonder_textures.py`: wonder_textures.py <out folder> [name ...]: pictures for Wonders.luau (plants, molten metal, sound, time). Painted in colour: use them with Color = white.
+
+## skills/building-expert/scripts
+- `build_shrine.py`: Procedural reconstruction of the shrine from the reference image (meters, +Y = back, front faces -Y).
+- `cam2.py`: sol = np.load(__import__('os').path.join(__import__('os').path.dirname(__file__), 'sol.npy'))
+- `cmp.py`: ref = cv2.imread('ref.png'); r = cv2.imread(sys.argv[1]); out = sys.argv[2]
+- `gridref.py`: im = cv2.imread(sys.argv[1]); x0,y0,x1,y1 = map(int, sys.argv[2:6]); s = int(sys.argv[6]); out = sys.argv[7]
+- `render_cmp.py`: Set camera to the solved reference view and viewport-render (solid + wireframe + grid) to OUT at RES.
+- `solve.py`: CY, H = 315.0, 3.0
+- `zoomcmp.py`: ref = cv2.imread('ref.png'); r = cv2.imread(sys.argv[1]); r = cv2.resize(r, (ref.shape[1], ref.shape[0]))
+
+## skills/detail-lupe/tools
+- `lupe.js`: Magnifier for three.js figures: close-ups of every part, a visibility test per part, and a dump of the posed model for teile_check.py.
+- `teile_check.py`: Finds modelling mistakes in a posed figure: python teile_check.py figure.dump [--gap .18]
+
+## skills/mein-assistent/scripts
+- `nichts_verloren.py`: Nothing gets lost: finds tools that exist only in a work folder, and tools that a skill names but no repo holds.
+
+## skills/real-motion/tools
+- `bvh.py`: Read a BVH motion file into world positions and rotations (numpy only).
+- `koerper_check.py`: Is every single frame of a movement possible for a real body? Measures against real people (natur.json) and joint limits.
+- `laden.sh`: bash laden.sh folder 124_07 79_01 ...   loads recordings of the CMU motion capture database (free to use, credit in SKILL.md)
+- `natur.py`: Learn from real recordings where the elbow is for every place of the hand.
+- `retarget.py`: Put real recordings on a boss made with bau/kit.py + mensch.js. Model space: +Z front, +X = its left, 1 unit = 1 stud.
+- `ruhig.py`: ruhig.py <mocap> <seconds> <max yaw> clip...: calm windows: how far the hips turn, how far the hands travel, how high they are
+- `sheet.py`: Stick figures of recordings, 14 moments per row (right = red, left = blue). python3 sheet.py out.png clip.bvh[:start:end] ... (seconds)
+- `waffe.py`: Find the path of a two-handed weapon that a real body can swing. All frames are solved together: both hands stay in places real people reach (natur.json), the shaft stays out of trunk, head 
+
+## skills/roblox-look/scripts
+- `adjust_preset.py`: Make a trial look from a preset: natural-language recipes, direct edits, or a mix of two looks.
+- `contact_sheet.py`: Lay out screenshots as a labeled grid so looks can be picked side by side.
+- `look_schema.py`: The preset format shared by validate_presets.py, preset_to_luau.py and make_sky.py.
+- `look_stats.py`: Measure a screenshot's look, and compare it with a reference you want to match.
+- `make_sky.py`: Paint a Roblox sky from a look preset, with no image model needed.
+- `pano_to_skybox.py`: Convert a 360 sky panorama (equirectangular, 2:1) into Roblox's six Sky faces.
+- `preset_to_luau.py`: Compile look presets (JSON) into the LookPresets ModuleScript that Studio scripts read.
+- `preview_presets.py`: Draw a catalog of look presets: each preset's painted sky plus swatches of its key colors.
+- `save_preset.py`: Save an approved trial look as a permanent preset. Run only after the user says yes.
+- `validate_presets.py`: Check look presets before using or sharing them.
+
+## skills/sfx-designer/scripts
+- `takes.py`: Measures finished sounds for a layered player: when does it land, how loud is it, how long does it ring.
+
+## skills/vfx-meister/scripts
+- `flash_check.py`: Counts dangerous flashes in a video or in a folder of numbered pictures, after the rule of WCAG 2.2 "three flashes or below threshold".
+
+## video-studio/shared
+- `acting_kit.js`: acting_kit.js — small acting beats that make block characters feel alive (skill: acting). All pure functions of t.
+- `action_check.py`: action_check.py <video.mp4> - measures an action film without words (skill wordless-action-film): cuts, longest shot, impact frames,
+- `action_sfx.py`: Sound for a fight without words. action_sfx.py frames_dir fps events.json sfx_dir out.mp4 [--at second]
+- `alive_kit.js`: ===== Alive kit: give any object (piano, toaster, clock, mailbox...) cartoon eyes that wake up, blink, look around and feel =====
+- `ambience.py`: ambience.py — loop-safe ambience beds for sleep videos (skill sleep-loop-studio, 2026-12-02). Free, offline, no licence questions.
+- `analytics_log.py`: Learn from the REAL numbers (skill: performance-loop).
+- `anime_face.js`: ===== Anime face decals for the block avatars (2026-12-17, user reference: viral anime-Roblox story) =====
+- `armor_kit.js`: armor_kit.js — power-fantasy look for block avatars (2026-12-17). OWN designs inspired by the "dark hunter" genre look, not a copy of any character.
+- `avatars_anime.js`: ===== Anime-realism block avatars (2026-12-17, user reference: viral anime-Roblox story) =====
+- `avatars_block.js`: ===== Detailed blocky avatars ("block style"): rounded-edge boxes with painted clothing on every face,
+- `avatars_round.js`: ===== Rounded, expressive avatar system (smooth, LEGO-ish, varied outfits) =====
+- `background_check.py`: background_check.py <video.mp4 / stills folder> — measures how EMPTY the backgrounds look (user feedback 2026-11-30: "the river story has no background again").
+- `body_kit.js`: body_kit.js — people who feel alive (skill: body-motion, 2026-11-30). Pose layers for block avatars (add them to act(av, face, pose)).
+- `breakdown.py`: breakdown.py <video.mp4> <out_dir> [--thresh 5] [--debounce 12] — turn a REFERENCE video (a screen recording the user sends,
+- `bright_check.py`: Readability check against too-dark videos/stills (skill: creature-craft / glitch-guard).
+- `camera_kit.js`: ===== Camera kit: named shot types with a clear emotional purpose (learned from a course preview) =====
+- `caption_align.py`: caption_align.py <episode> — put every one-word caption EXACTLY on the spoken word (skill: story-video-studio / short-form, 2026-12-01).
+- `cast_kit.js`: cast_kit.js — the character bible for series (skill: character-bible).
+- `cast_new.py`: Save a character from an episode into the series bible (skill: character-bible).
+- `chad_kit.js`: chad_kit.js — an ORIGINAL sculpted bodybuilder ("chad") for black-and-white hype edits (chad1, 2026-12-04).
+- `character_voice_check.py`: character_voice_check.py — does every character keep ONE voice across all lines? (skill: voice-emotion)
+- `city_kit.js`: ===== City kit: BIG worlds so the background is never empty =====
+- `clean_ambience.py`: clean_ambience.py — get a usable rain / fire bed out of a recording that has MUSIC in it (skill sleep-loop-studio, 2026-12-02).
+- `code_guard.py`: code_guard.py <episode> — catches my own editing mistakes in scene.js before a render (skill: auto-frame / model-check, 2026-11-30).
+- `comeback_kit.js`: comeback_kit.js — reasons to come back, follow and share (skill: comeback-engine, 2026-11-30)
+- `contact_sheet.py`: contact_sheet.py <episode> <out.jpg> <t1,t2,...> [--hud] [--norender] — renders stills at those seconds (no captions unless --hud)
+- `contrast_check.py`: contrast_check.py <episode> [mp4] — contrast per SCENE (same measure as qa.py: median 10–90 % luma spread, target ≥ 110).
+- `creature_kit.js`: creature_kit.js — animals and monsters with real anatomy instead of blocks (skill: creature-craft).
+- `cut_kit.js`: cut_kit.js — transitions + camera tricks that keep attention (skill: cuts-and-camera).
+- `detail_kit.js`: ===== Detail kit: the small things that make a frame look rich instead of basic =====
+- `dog_kit.js`: dog_kit.js — a lovable dog in the SAME rounded-block style as the avatars (dog1 "Biscuit", 2026-12-09).
+- `dragon_moves.js`: dragon_moves.js — lively motion for westernDragon (+ wyvern) (skill: dragon-motion, 2026-11-30)
+- `fight_kit.js`: fight_kit.js — fight choreography for the R6-style block avatars (skill: fight-choreo, 2026-12-18).
+- `film_gate.py`: film_gate.py <video.mp4> — "does it feel like a slideshow?" gate for a finished short (skill: storytime-comedy, 2026-12-01).
+- `final_check.py`: final_check.py <episode> [--no-asr] — checks on the FINISHED mp4 (herk-edit-kit playbook, MIT, adapted):
+- `foley.py`: Foley + extra music moods (skill: sound-world). Pure numpy, deterministic (seed), 48 kHz mono float arrays.
+- `forest_kit.js`: ===== Forest kit (big-worlds for nature): a dense, endless-looking forest in a few draw calls =====
+- `frame_kit.js`: frame_kit.js — automatic framing for 9:16 shots (skill: auto-frame, 2026-11-30)
+- `fx_kit.js`: fx_kit.js — effects for the magic / danger beats (skill: vfx). Every effect: Group with userData.update(t), deterministic, noBlock.
+- `german_voice.py`: german_voice.py — our narrator (and other cast voices) speaking REAL German, fast. 2026-12-02.
+- `glitch_check.mjs`: Glitch guard — run BEFORE the full render:  node shared/glitch_check.mjs episodes/<name> [t1,t2,...]
+- `gloss_kit.js`: gloss_kit.js — the glossy "Frutiger Aero" look (meme3, 2026-11-30): clearcoat surfaces, glass, iridescent bubbles, and a
+- `hand_kit.js`: hand_kit.js — props that really sit in the characters' hands (skill: hand-props).
+- `hare_kit.js`: hare_kit.js — European brown hare (Feldhase) for the story videos (creature-craft, 2026-12-02, hare1 "Patrick" meme).
+- `hook_check.py`: hook_check.py <episode> [mp4] — scores the first 3 seconds, where 40 % of viewers swiped away (YouTube 2026-11-29: 59 % watched / 41 % swiped).
+- `hud_kit.js`: ===== HUD kit: game-style 2D overlays on top of the 3D canvas (learned from studying viral "In This Town" shorts) =====
+- `impact_fx.js`: impact_fx.js — hit / text / light effects for the user's story Shorts (skill: impact-fx, 2026-12-01).
+- `info_card.js`: info_card.js — animated map / diagram / fact cards over the 3D scene (skill: series-engine).
+- `interior_kit.js`: ===== Interior + town-prop kit: rooms with sunlit windows, school furniture, home furniture,
+- `japan_kit.js`: japan_kit.js — a Japanese village / old-town kit for the user's three.js story videos (skill: object-craft).
+- `kite_kit.js`: ===== Kite / festival kit: kites with tails, glowing friendship strings (tube pool), bunting,
+- `lens_kit.js`: lens_kit.js — cinematic camera look for the story videos (skill: cinematic-lens, 2026-11-30)
+- `life_kit.js`: ===== Life kit: ambient life so places never look dead =====
+- `light_kit.js`: ===== Light kit (pace-and-polish skill): cinematic light instead of flat light =====
+- `loop_kit.js`: loop_kit.js — seamless loops for sleep / ambience videos (skill sleep-loop-studio, 2026-12-02).
+- `mixdown.py`: mixdown.py — the last step of every make_audio.py (skills: sound-world, voice-emotion).
+- `model_check.mjs`: model_check.mjs — automatic 4-angle check of a new model BEFORE it goes into a story (skill: auto-frame / model-check, 2026-11-30)
+- `motion_kit.js`: ===== Motion kit: natural, fluid movement for characters AND objects =====
+- `motion_presets.js`: motion_presets.js — physical springs, friction slide-out, timing combinators and ~10 entrance/exit families
+- `move_kit.js`: move_kit.js — a LIBRARY of ready character moves for the block avatars (skill: move-library).
+- `music.py`: Procedural cinematic underscore (no samples, no hiss).
+- `orchestra.py`: Real-instrument scores for our videos (skill: orchestra-score).
+- `own_cut.py`: own_cut.py <folder with the three videos> <out folder>: cuts the user's own phone recordings (2026-12-29, New Year bangers and snaps, free to use and to change) into clean pieces for sfx_lib
+- `own_reel.py`: own_reel.py <folder with the pieces> <folder with the finished wavs> <out.mp4>: vertical listening video: the user's own recordings first, then "same hit, dry / in your street", then every f
+- `pace_check.py`: PACE CHECK (pace-and-polish skill): measures a finished story video against the numbers of 58 viral story Shorts.
+- `penguin_kit.js`: penguin_kit.js — cartoon penguins with real anatomy for the story videos (creature-craft rules: round masses, not blocks).
+- `pet_kit.js`: pet_kit.js — TALKING PETS for "In This Town, pets can talk" stories (creature-craft + lip-sync, pets1 2026-12-03).
+- `pick.mjs`: Debug helper: which mesh is under a screen point? usage: node shared/pick.mjs <ep> <t> x,y ... (0..1 screen coords). Needs window.__THREE in scene.js.
+- `pigeon_kit.js`: pigeon_kit.js — chubby front-facing city pigeon with HUMAN LIPS for "talking animal" memes (creature-craft, 2026-12-02, pigeon1 "Mommy" meme).
+- `prop_kit.js`: prop_kit.js — REAL objects instead of single blocks (skill: object-craft).
+- `qa.py`: Automatic QA for a finished short (idea from claude-animated-shorts' short_qa.py, MIT; rewritten with ffmpeg filters only).
+- `rain_kit.js`: rain_kit.js — REAL-looking rain for the sleep channel + stories (skill real-rain, 2026-12-03; user: "so echt wie möglich, soll an echten Regen erinnern").
+- `rain_synth.py`: rain_synth.py — physically based RAIN SOUND for sleep videos (skill real-rain, 2026-12-04).
+- `realism_kit.js`: realism_kit.js — believable worlds for the anime-realism look (2026-12-17, from the reference study 06-reference-anime-monster-story.md)
+- `render.mjs`: Usage: node shared/render.mjs <episode dir> <fps> [onlyTimes,comma,separated]
+- `rig_kit.js`: rig_kit.js — jointed humanoid with 2-bone IK + beat-synced choreography (skill dance-rig, 2026-12-02, spin1 "spin bike dance" meme).
+- `roblox_kit.js`: roblox_kit.js — Roblox Studio layout + Blender models → three.js (decision 2026-12-18: Roblox + Blender, animation in three.js)
+- `room_kit.js`: room_kit.js — furnished interiors in one call (skill: interiors). Real multi-part furniture (object-craft rules), scaled for the
+- `scarecrow_kit.js`: ===== Scarecrow kit (crow1 / Wickerby, 2026-12-06) — creepy-but-clean scarecrows + cornfield for horror stories =====
+- `seo_pack.py`: seo_pack.py — YouTube upload pack for one video (skill: upload-launch).
+- `series.py`: series.py — plan and keep a multi-episode story series consistent (skill: series-engine).
+- `sfx_anime.py`: sfx_anime: anime style game sounds = our free recordings (material) + sfx_synth (tick, falling tone, resonant sweep, glass and steel).
+- `sfx_designer.py`: sfx_designer: builds own sound effects out of many bent, stretched and layered recordings. Every layer is data, the result is measured.
+- `sfx_kit.py`: sfx_kit: a whole LIBRARY of own game sounds from short text recipes, on top of sfx_designer.py.
+- `sfx_library.py`: sfx_library: the whole library of own game sounds, anime style (recordings + synthesizer). Same names as sfx_kit, so SoundKit.luau and the fight module keep working.
+- `sfx_reel.py`: sfx_reel: vertical "how it was made" video: first the everyday recordings one by one, then the finished sound with the picture and all its layers.
+- `sfx_synth.py`: sfx_synth: the synthesizer parts our recordings lack (tones that fall, detuned saws, FM, struck metal, moving resonant filter, comb, frequency shift, drive in three bands, stereo tail). Mono
+- `skill_gate.py`: skill_gate.py <episode> — refuses to render a scene that doesn't use the skills (user feedback 2026-11-30:
+- `sky_kit.js`: sky_kit.js — skies that TELL the time of day at a glance (skill: mood-skies).
+- `sleep_assemble.sh`: sleep_assemble.sh — turn one seamless loop clip + one audio bed into a 1.5–3 h sleep video (skill sleep-loop-studio, 2026-12-02).
+- `sleep_brand.py`: sleep_brand.py — YouTube profile picture + banner for "Cozy Nights Ambience" (skill sleep-channel, 2026-12-02).
+- `sleep_cover.py`: sleep_cover.py — thumbnails for the sleep channel "Cozy Nights Ambience" (skill sleep-loop-studio, 2026-12-02).
+- `snow_kit.js`: snow_kit.js — LIVING SNOWMEN (snow1 "Snowmen Come Alive at Night", 2026-12-03; skills creature-craft + dance-rig).
+- `story_check.py`: Story check BEFORE building the scene (skill: story-doctor).
+- `story_kit.js`: ===== Story kit: the shared skeleton of every story episode (from alive1, 2026-11-29) =====
+- `story_plan_check.py`: Checks episodes/<ep>/STORY.json BEFORE make_vo.py (skill: story-architect, horror-dread).
+- `style_kit.js`: ===== Style kit: switchable visual styles for story videos (from a "20 animation styles" study) =====
+- `thumbnail.mjs`: Thumbnail maker: node shared/thumbnail.mjs <clean still.jpg> <out.jpg> "TOP LINE<br>TOP LINE 2" "BIG WORDS" "small line" [bigColor]
+- `tools_cover/cover_shot.mjs`: usage: node cover_shot.mjs '[[t,[cx,cy,cz],[lx,ly,lz],fov,"out.jpg"],…]' <episode>   (window.COVER layout + custom camera, no HUD)
+- `tools_cover/thumbnail_free.mjs`: mog1 2026-12-01: long bottom lines wrapped and were cut off → "bottomSize" (px) and "bottomTop" (px) options; keep the bottom line on ONE line.
+- `visemes.py`: Lip-sync data from the real voice audio (skill: lip-sync).
+- `vo_check.py`: vo_check.py <episode> — every voice line must be about as loud as the others (aboard_full lesson: whispered lines were
+- `voice_check.py`: voice_check.py <episode> [--save-ref] [--speaker N] — does the NARRATOR sound like he always does? (skill: voice-emotion, 2026-12-01)
+- `voice_fx.py`: Emotion in the voice (skill: voice-emotion). Kokoro voices read every line the same way → shape each line per emotion.
+- `water_kit.js`: water_kit.js — living water for the user's three.js story videos (skill: living-water).
+- `world_kit.js`: ===== World-building kit v2: richer materials, layered foliage, detailed buildings,

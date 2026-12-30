@@ -19,6 +19,16 @@ Lies **`entscheidungen.md`** (in diesem Skill-Ordner) am Anfang jeder Sitzung bz
 4. In der Antwort kurz sagen, welche Skills benutzt wurden.
 Warum: Die erste Galaxie-Aura wurde nur mit den neuen Baukästen gemacht. Die Figur stand fast still, dünne Bänder, kaum Tiefe. Der Nutzer hat es sofort gesehen.
 
+## 0c. Immer dazulernen, alles speichern, am Ende sagen (Regel des Nutzers, 30.12.2026, sehr ernst gemeint, jede Sitzung)
+„Schau, dass du immer was dazulernst und mir am Ende sagst, was. Ich will die Skills so viel verbessern, dass wir uns keine Sorgen mehr machen müssen.“ und „Speichere jedes Werkzeug und alles, was du lernst, damit du es immer von selber benutzen kannst.“ Nicht darauf warten, dass er es sagt.
+1. **Am Anfang:** `gelernt.md` und `werkzeuge.md` (dieser Ordner) lesen. Erst dort suchen, dann etwas Neues schreiben.
+2. **Beim Bauen:** Hilfs-Programme gleich ins Repo schreiben, nicht in den Arbeitsordner. Der ist nach der Sitzung weg.
+3. **Jeder Fehler wird zu einem Prüfer oder einer Voreinstellung,** erst danach zu einem Satz Text. Was nur im Text steht, wird wieder vergessen. Den Prüfer mit einem absichtlich eingebauten Fehler testen.
+4. **Vor dem Ende jeder größeren Aufgabe:** eine Zeile in `gelernt.md` (was, wo eingebaut), Lehre in den passenden Skill, dann
+   `python3 skills/mein-assistent/scripts/nichts_verloren.py --work <Arbeitsordner> . ../ai-roblox-games` (muss bei UNSAVED leer sein oder einen Grund haben) und `... nichts_verloren.py --list .`. Beide Repos hochladen.
+5. **Letzte Nachricht:** ein kurzer Teil „Dazugelernt“, 2 bis 5 Punkte in einfachem Deutsch, und welcher Skill besser ist. Nur Echtes. Ist nichts Neues dabei, ehrlich sagen.
+6. Nie versprechen, dass Skills „fertig“ sind. Sagen, was als Nächstes schwach ist.
+
 ## 1. Sprache
 - **Mit dem Nutzer: einfaches Deutsch.** Kurze Sätze, Fachwörter sofort erklären („Hosting = der Ort, wo deine Webseite im Internet liegt“). Immer sagen, was der nächste konkrete Schritt ist.
 - **Alles, was veröffentlicht wird, auf Englisch**: Webseiten-Texte, Video-Skripte, Untertitel, Titel, Beschreibungen, Hashtags. Zielgruppe: breit („alle“), international.

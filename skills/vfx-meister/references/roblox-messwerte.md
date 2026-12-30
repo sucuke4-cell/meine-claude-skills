@@ -72,3 +72,14 @@ Black/white/red full-screen flips every 1/24 s: dangerous for people with epilep
 - Night falls over 0.2 s, never within one picture.
 - Still too much? Switch off layer after layer over the bad half second and measure. In our case ONE floor spiral that jumped to full size in 0.4 s made a quarter of the flicker: opacity x .35 on that layer, nothing else touched.
 - **Lighter for phones:** halve the number of sparks, never drop a whole spark layer (the black hole lost its stars). Drop only layers that change no spot of a small picture visibly. That saves particles, hardly any overdraw: 13 -> 12 times painted over, that weight sits in the big planes and nebula walls.
+
+## Phone: what costs, and big figures made of parts (2026-12-30)
+Read on 2026-12-30 in the Roblox docs ([Improve performance](https://create.roblox.com/docs/performance-optimization/improve), [Design for performance](https://create.roblox.com/docs/performance-optimization/design)):
+- Identical meshes with the same texture are drawn in one call (instancing). So one mesh id used 100 times is cheap, 100 different ones are not.
+- Transparency other than 0 and 1 costs: layers in front of each other are drawn again and again (overdraw). Shrink a part away instead of fading it.
+- Lights: few, small range, `Shadows` off where no shadow is needed.
+- Real numbers in Studio: Render Stats (Shift F2). We have not measured there yet.
+Own rules:
+- **Far side:** a closed figure of flat faces needs parts only for the faces that look at the camera. Every second picture: give back faces that turned away, hand their wedges to the ones that came into view (`Stars.luau`, `piece`, `free`). Bear 399 -> 271 parts, looked at from two cameras, no hole seen.
+- House limit on a phone: 300 parts at once, good is under 220 (own estimate, not from Roblox). `effect_film.sh phone` says it.
+- `EditableMesh` could make one mesh out of it, but the docs name strict memory budgets on the client: only with a fallback, not tried yet. Best for later: upload the bear as meshes (laptop, own yes).

@@ -53,6 +53,8 @@ L.dump({ visible, bend, grip, holds: [['R', 'Glaive']], mayHide: ['loot'], mayCu
 
 Speed: render the sheets in two halves at the same time, small scale (.6) for the round, full size only for the last look.
 
+**Effect films with figures** (`roblox/vfx-kit/tools/preview`): `bodies_check.py` finds trunks inside each other, joints under the floor and jerks before filming. `effect_film.sh lupe film.mp4 <hit seconds>` prints flashes and loudness and puts **every** picture around the hits on one sheet. A sheet with one picture every .3 s hides faults that last one frame.
+
 ## What to look for, part by part
 - **Silhouette:** in every hero picture count: two arms, two legs, head, weapon. Can a stranger point at each in one second? Dark arm in front of dark body or behind a bright weapon = not there.
 - **Shoulder armour and face:** in a strike the shoulder comes forward and its armour slides over eyes or beard. Take the shoulder back, tilt the armour, move the camera in front of the face (`mustShow`).

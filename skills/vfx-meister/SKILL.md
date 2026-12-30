@@ -15,7 +15,8 @@ Luau tools (`luau`, `luau-compile`, `luau-lsp`) come from the luau-lang/luau and
 
 More numbers: 1188 data sheets (every layer with colour, size, timing) and 75 numbered pictures in the private vault `Tools/vfxmith-datenblaetter/` (`suche.py "ice slam"`, `suche.py --zeig <id>`, note `VFX Bilder.md`). Same rule: learn, never copy.
 
-**After writing a Luau effect:** film the code itself with `$T/preview/record_effect.py <Name> <luau> rec.js 2 $T/preview/directors/ice_slam.js`, then `$T/cine/render.mjs`; look at evening, day (`DAY=1`) and phone (quality 1) before showing it.
+**Fresh cloud session:** `bash $T/setup_cloud.sh <work>` (checker, types, recordings, all pictures). **With figures, in this order:** `python3 $T/preview/bodies_check.py <moves>.body.json` -> `bash $T/preview/effect_film.sh sheet ...` -> `phone ...` (counts the parts) -> `final ...` -> open the `_lupe.jpg` it makes (every picture around the hits). Do not write these helpers again.
+**After writing a Luau effect without figures:** film the code itself with `$T/preview/record_effect.py <Name> <luau> rec.js 2 $T/preview/directors/ice_slam.js`, then `$T/cine/render.mjs`; look at evening, day (`DAY=1`) and phone (quality 1) before showing it.
 
 **Before writing any emitter, beam or screen effect as Luau:** read `references/roblox-messwerte.md` (Size is half the side, RotSpeed runs backwards, what bloom does, no stutter). Not checked by us yet.
 

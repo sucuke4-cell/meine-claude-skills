@@ -87,7 +87,7 @@ local function joint(from: Vector3, to: Vector3, l1: number, l2: number, pole: V
 	return from + x * q + up * math.sqrt(math.max(0, l1 * l1 - q * q)), from + x * long
 end
 
-type Face = { part: BasePart, size: Vector3, at: CFrame, bone: string, t0: number, out: Vector3, from: number, done: boolean }
+type Face = { part: BasePart?, slot: number, out2: Vector3?, color: Color3, size: Vector3, at: CFrame, bone: string, t0: number, out: Vector3, from: number, done: boolean }
 
 function Stars.build(job: Job, ctx: any)
 	local k: number = ctx.scale or 1
@@ -197,14 +197,21 @@ function Stars.build(job: Job, ctx: any)
 	local faces: { Face } = {}
 	local parts: { BasePart } = {}
 	local frames: { CFrame } = {}
-	local function put(kind: string, bone: string, cf: CFrame, size: Vector3, color: Color3, neon: boolean, near: number)
+	local free: { number } = {}
+	local function piece(kind: string, color: Color3, neon: boolean): number
 		local p = Shapes.plain(kind, color, neon)
 		p.Size = Vector3.one * 0.05
 		p.Parent = bear
-		local wait = 1.52 + 0.26 * near + rng:NextNumber(0, 0.10)
-		table.insert(faces, { part = p, size = size, at = cf, bone = bone, t0 = wait, out = v3(rng:NextNumber(-1, 1), rng:NextNumber(-0.4, 1), rng:NextNumber(-1, 1)), from = rng:NextInteger(1, 7), done = false })
 		table.insert(parts, p)
 		table.insert(frames, p.CFrame)
+		return #parts
+	end
+	-- facing: the way a face looks. On a phone a face only gets a real wedge while it looks at the camera, nobody sees the far side
+	local function put(kind: string, bone: string, cf: CFrame, size: Vector3, color: Color3, neon: boolean, near: number, facing: Vector3?)
+		local lazy = if phone then facing else nil
+		local slot = if lazy then 0 else piece(kind, color, neon)
+		local wait = 1.52 + 0.26 * near + rng:NextNumber(0, 0.10)
+		table.insert(faces, { part = if slot > 0 then parts[slot] else nil, slot = slot, out2 = lazy, color = color, size = size, at = cf, bone = bone, t0 = wait, out = v3(rng:NextNumber(-1, 1), rng:NextNumber(-0.4, 1), rng:NextNumber(-1, 1)), from = rng:NextInteger(1, 7), done = false })
 	end
 	local function near(p: Vector3): number -- 0 = tail, 1 = nose: that is how it grows
 		return math.clamp((p.X + 5) / 10, 0, 1)
@@ -235,8 +242,8 @@ function Stars.build(job: Job, ctx: any)
 				local high = math.abs(ab:Dot(up))
 				local l = math.clamp(0.40 + 0.42 * out.Y + 0.14 * out.Z * s + 0.24 * out.X + rng:NextNumber(-0.08, 0.08), 0, 1)
 				local color = rgb(6, 10, 40):Lerp(rgb(34, 88, 190), l * l * 1.25):Lerp(rgb(130, 200, 250), math.max(0, l - 0.62) * 1.7):Lerp(rgb(92, 44, 150), 0.34 * (1 - near(mid)))
-				put("Wedge", bone, CFrame.fromMatrix((a + b) / 2, right, up, back), v3(0.10, high, math.abs(ab:Dot(back))), color, true, near(mid))
-				put("Wedge", bone, CFrame.fromMatrix((a + c) / 2, -right, up, -back), v3(0.10, high, math.abs(ac:Dot(back))), color, true, near(mid))
+				put("Wedge", bone, CFrame.fromMatrix((a + b) / 2, right, up, back), v3(0.10, high, math.abs(ab:Dot(back))), color, true, near(mid), out)
+				put("Wedge", bone, CFrame.fromMatrix((a + c) / 2, -right, up, -back), v3(0.10, high, math.abs(ac:Dot(back))), color, true, near(mid), out)
 			end
 		end
 		if not phone then
@@ -336,35 +343,60 @@ function Stars.build(job: Job, ctx: any)
 					turned[name] = DEN * (CFrame.new(cf.Position * k) * cf.Rotation)
 				end
 				local quake = if t > BLOW and t < BLOW + 0.12 then 0 else 1
-				for i, q in faces do
+				local lens = workspace.CurrentCamera
+				local from = if lens then lens.CFrame.Position else here
+				if phone then -- give back what turned away, before others ask for it
+					for _, q in faces do
+						local out2 = q.out2
+						if out2 and q.part then
+							local b = turned[q.bone]
+							if b:VectorToWorldSpace(out2):Dot(from - b * (q.at.Position * k)) <= 0 then
+								q.part.Transparency = 1
+								table.insert(free, q.slot)
+								q.part, q.slot = nil, 0
+							end
+						end
+					end
+				end
+				for _, q in faces do
 					local cf = turned[q.bone] * (CFrame.new(q.at.Position * k) * q.at.Rotation)
+					if not q.part then
+						local out2 = q.out2
+						if not out2 or t < q.t0 or turned[q.bone]:VectorToWorldSpace(out2):Dot(from - cf.Position) <= 0 then
+							continue
+						end
+						q.slot = table.remove(free) or piece("Wedge", q.color, true)
+						parts[q.slot].Color = q.color
+						q.part, q.done = parts[q.slot], false
+					end
+					local part = parts[q.slot]
 					if t < q.t0 + 0.30 then
 						local u = Motion.outCubic(seg(t, q.t0, q.t0 + 0.28))
 						if u > 0 then
 							local start = starAt(q.from, t)
 							cf = CFrame.new((start + q.out * 1.6 * math.sin(u * math.pi) * k):Lerp(cf.Position, u)) * cf.Rotation * CFrame.Angles((1 - u) * 5, (1 - u) * 4, 0)
-							q.part.Size, q.part.Transparency = q.size * k * math.max(0.05, u), 0
+							part.Size, part.Transparency = q.size * k * math.max(0.05, u), 0
 						end
 					elseif not q.done then
 						q.done = true
-						q.part.Size, q.part.Transparency = q.size * k, 0
+						part.Size, part.Transparency = q.size * k, 0
 					elseif t > LEAVE then -- from the nose to the tail it becomes night again
 						local w = seg(t, LEAVE + (1.8 - q.t0) * 1.2, LEAVE + 0.46 + (1.8 - q.t0) * 1.2)
 						if w > 0 then
 							cf = CFrame.new(q.out * 2.4 * w * k + UP * 6 * w * w * k) * cf * CFrame.Angles(w * 3, w * 2, 0)
-							q.part.Size = q.size * k * math.max(0.05, 1 - w)
-							q.part.Transparency = if w >= 1 then 1 else 0
+							part.Size = q.size * k * math.max(0.05, 1 - w)
+							part.Transparency = if w >= 1 then 1 else 0
 						end
 					end
-					frames[i] = cf
+					frames[q.slot] = cf
 				end
 				if quake > 0 or not phone then
 					workspace:BulkMoveTo(parts, frames, Enum.BulkMoveMode.FireCFrameChanged)
 				end
 			end
 		elseif t >= 5.3 then
-			for _, q in faces do
-				q.part.Transparency = 1
+			for _, part in parts do
+				part.Transparency = 1
 			end
 		end
 		-- stars and lines
