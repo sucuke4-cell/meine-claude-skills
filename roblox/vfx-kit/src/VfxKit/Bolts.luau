@@ -339,7 +339,7 @@ local function arc(job: Job, s: Stage)
 		local t = j.t
 		local p = palm(t)
 		core.CFrame, shell.CFrame = CFrame.new(p), CFrame.new(p)
-		lampHand.Brightness = if t < TAKEN then 2 * seg(t, 0.3, TAKEN) elseif t < HIT then 1.8 + 1.0 * seg(t, 0.8, 1.2) + 0.4 * math.sin(t * 41) elseif t < THROWN then 2.6 + 0.8 * math.sin(t * 57) else 2.6 * (1 - seg(t, THROWN, THROWN + 0.4))
+		lampHand.Brightness = if t < TAKEN then 2 * seg(t, 0.3, TAKEN) elseif t < HIT then 1.8 + 1.0 * seg(t, 0.8, 1.2) + 0.1 * math.sin(t * 41) elseif t < THROWN then 2.6 + 0.6 * (1 - seg(t, HIT, HIT + 0.3)) + 0.12 * math.sin(t * 57) else 2.6 * (1 - seg(t, THROWN, THROWN + 0.4))
 		return t > THROWN + 0.45
 	end)
 	local BORN, GONE = TAKEN - 0.10, HIT + 0.02
