@@ -27,6 +27,7 @@ Sounds.ids = {
 	force_gravity = "",
 	force_light = "",
 	speed_run = "", -- speed lightning, see Speed.luau (file: video-studio/shared/sfx_lib/speed.py)
+	thread_dance = "", -- threads, see Puppet.luau (sfx_lib/puppet.py)
 	wonder_grow = "", -- plants, metal, sound, time, see Wonders.luau (files: video-studio/shared/sfx_lib/wonders.py)
 	wonder_forge = "",
 	wonder_sound = "",

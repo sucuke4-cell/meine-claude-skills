@@ -244,6 +244,12 @@ Textures.ids = {
 	volt_track = "", -- track of a glowing sole
 	volt_hit = "", -- splinters of light of a blow
 	volt_skin = "", -- 4 x 4: arcs that crawl over a body
+	thread_red = "", -- threads (tools/puppet_textures.py), closes along its length
+	thread_loop = "", -- five turns round an arm
+	thread_circle = "", -- a circle sewn into the floor
+	thread_needle = "",
+	thread_bits = "", -- 4 x 4: ends of thread
+	thread_snip = "", -- the cut
 }
 
 local warned: { [string]: boolean } = {}

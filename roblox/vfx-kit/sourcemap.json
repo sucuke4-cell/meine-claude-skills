@@ -161,6 +161,20 @@
        ]
       },
       {
+       "name": "Puppet",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/VfxKit/Puppet.luau"
+       ]
+      },
+      {
+       "name": "PuppetMoves",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/VfxKit/PuppetMoves.luau"
+       ]
+      },
+      {
        "name": "Quality",
        "className": "ModuleScript",
        "filePaths": [
@@ -402,6 +416,13 @@
        "className": "ModuleScript",
        "filePaths": [
         "src/Effects/MoltenHammer.luau"
+       ]
+      },
+      {
+       "name": "PuppetThreads",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/Effects/PuppetThreads.luau"
        ]
       },
       {
