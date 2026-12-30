@@ -3,6 +3,9 @@ Eine Zeile je Lehre: was, und wo sie jetzt von selbst wirkt. Regel dazu: `SKILL.
 
 | Datum | Gelernt | Wirkt jetzt in |
 |---|---|---|
+| 30.12.2026 | Zurückgeholte Werkzeuge erst mit einem Fall testen, dessen Antwort feststeht. Dabei fielen vier Fehler auf: Der Blender-Leser zeigte bei gepackten Dateien still „nichts“, zwei Programme stürzten ab, eins passte nicht mehr zur neuen Blitz-Prüfung. | `blend_inspect.py`, `picture_match.py`, `luau_data.py`, `preview/strips.sh`, `preview/aura_styles.sh` |
+| 30.12.2026 | Hochladen gefahrlos testen: Kopie vom Repo mit einem eigenen Ziel-Ordner statt GitHub. So ist `deliver.sh` geprüft. | hier als Regel |
+| 30.12.2026 | Deutsche Stimme: Das Prüf-Programm erkannte jedes Wort, für den Nutzer klingt sie trotzdem nicht deutsch. Wort-Erkennung sagt nichts über Akzent. Später neu machen, nicht jetzt. | `story-voice/SKILL.md` |
 | 30.12.2026 | Alle 19 alten Cloud-Sitzungen sind ganz gelesen. Kein Paket vom Nutzer fehlt ohne Grund. Zwei Regeln standen nur als Satz im Skill, ohne Werkzeug (Treffer hörbar? Bild so dunkel wie die Vorlage?): jetzt gibt es dafür Programme. | `film_hits.py`, `vfx-meister/scripts/film_compare.py` |
 | 30.12.2026 | Zwei Sitzungen luden gleichzeitig hoch, Windows schrieb die Werkzeug-Liste anders. Die Liste ist jetzt überall gleich; bei Konflikt beide Lehren behalten und die Liste neu machen. | `nichts_verloren.py` |
 | 30.12.2026 | Code-Tests sehen kein Bild. Boosts lagen am Handy weit auseinander und auf dem kleinen iPhone unter dem Daumen, alle Tests waren grün. | Neuer Skill `hud-lupe` mit `scripts/hud_check.luau`: sechs Geräte, vollster Bildschirm, sechs eingebaute Fehler als Beweis |

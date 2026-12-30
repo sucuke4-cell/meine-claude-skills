@@ -97,6 +97,7 @@ Look here before writing a new helper: it probably exists. New helper = into the
 - `glb_validate.sh`: glb_validate.sh a.glb [b.glb ...] : official Khronos glTF check (errors, warnings) before a model goes to Roblox. Fetches the npm package once into ~/.cache.
 - `kfseq.py`: R6 animations out of Roblox files, without Studio: reads every KeyframeSequence, solves the joints at 60 pictures a second, measures and draws.
 - `learn.sh`: learn.sh <file.rbxm> <work folder> <luau binary folder>: everything for one new effect file in one go (about 1 minute). Reads bytes only, runs nothing from the file.
+- `luau_data.py`: Runs ModuleScripts that hold only data and shows what the game would get: python3 luau_data.py <folder with luau> <file.lua> [more ...]
 - `make_installer.py`: Bundle VfxKit into ONE Luau script for the Studio command bar (or the Studio MCP run-code tool).
 - `make_sourcemap.py`: Write sourcemap.json for luau-lsp type checks (ReplicatedStorage.VfxKit, VfxKitNet, VfxEffects, VfxDemo).
 - `make_textures.py`: Make VfxKit's own VFX textures (white/greyscale on transparent; colour comes from code).
@@ -108,9 +109,11 @@ Look here before writing a new helper: it probably exists. New helper = into the
 - `pack_anims.js`: Pack make-anim exports (out/<Name>.json, one pose per joint and frame) into small Luau data modules.
 - `paper_textures.py`: paper_textures.py <out folder> [name ...]: pictures for Paper.luau. In colour: use them with Color = white and LightEmission 0.
 - `picture_check.py`: picture_check.py <picture.png ...> [--out sheet.jpg] [--tint ff8a1e]: is a particle picture fit for a crowd? Written 2026-12-28.
+- `picture_match.py`: Which of OUR pictures comes closest to a foreign one? python3 picture_match.py <picture or folder> [--own textures folder] [--sheet out.jpg] [--best 3]
 - `poses.py`: Render a generic blocky avatar in 4 poses on a transparent background (for VFX concept sheets).
 - `preview/anim_figure.py`: Packed animation (src/VfxAnims/<Name>.luau = exactly what ships) -> part positions per frame for films and the recorder.
 - `preview/anim_json.py`: Solve a character animation (anims/VFX_*.py) without Blender, run the kit's checks and write what the packer and films need.
+- `preview/aura_styles.sh`: All six aura styles side by side in one picture: aura_styles.sh <level: rare/epic/legendary/mythic/secret> <out.jpg> [phone]     (W = work folder of tools/setup_cloud.sh, for the pictures; a
 - `preview/bear_ideas.py`: the bear of stars for the idea picture: python3 bear_ideas.py <out.json>. Round forms melted together, surface found with marching cubes, then made few and large faces.
 - `preview/bodies.py`: Moves of the figures in the effect films, from recordings of real people (CMU motion capture database, mocap.cs.cmu.edu, NSF EIA-0196217).
 - `preview/bodies10.py`: Moves of the figures for Delete.luau, made like bodies6.py (same tools, same credit: CMU motion capture database, mocap.cs.cmu.edu, NSF EIA-0196217; the hero is set by hand).
@@ -139,6 +142,7 @@ Look here before writing a new helper: it probably exists. New helper = into the
 - `preview/record_cutscene.py`: Film a cutscene (an effect that uses kit.Cutscene + kit.Swarm) exactly as its Luau code draws it: parts, glow pictures, figure, light, camera, cover, bars.
 - `preview/record_effect.py`: Record a real VfxKit effect as a cine scene, so the film shows what the Luau code does (no Studio needed).
 - `preview/replay_scene.js`: Body of a recorded effect (see record_effect.py): FR = frames, EM = particle bursts, TEX = asset id -> texture name, DIRECT = camera, light, figure
+- `preview/strips.sh`: Film strips of several effect models under each other: strips.sh <out.jpg> <textures folder> <second,second,..> <model.json> [more ...]
 - `puppet_textures.py`: puppet_textures.py <out folder> [name ...]: pictures for Puppet.luau (threads). In colour: use them with Color = white.
 - `rbxm_read.py`: rbxm_read.py <file.rbxm> [--json out.json] [--tree] : reads a Roblox binary model (no Studio needed): every instance, every property,
 - `setup_cloud.sh`: Gets everything a fresh cloud session needs to build effects. Usage: bash tools/setup_cloud.sh <work folder>   (about 30 s, safe to run again)
@@ -175,6 +179,7 @@ Look here before writing a new helper: it probably exists. New helper = into the
 
 ## skills/mein-assistent/scripts
 - `alte_sitzung.py`: Brings back helper scripts from old sessions: reads pages of list_events (saved as files) and writes out every script that was typed there, also the ones typed straight into the command line
+- `blend_inspect.py`: What is inside a .blend file, WITHOUT opening it in Blender (so nothing in it can run): python3 blend_inspect.py <file.blend or folder> [--text]
 - `copy_check.py`: Is our own text really in our own words? Lists every run of N or more words that our file shares with somebody else's pack.
 - `nichts_verloren.py`: Nothing gets lost: finds tools that exist only in a work folder, and tools that a skill names but no repo holds.
 - `pack_compare.py`: What in a new pack do we not have yet? Compares by CONTENT with everything in our repos, so renamed and moved files count as "have".
