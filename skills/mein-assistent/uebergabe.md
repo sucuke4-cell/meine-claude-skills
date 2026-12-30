@@ -1,5 +1,5 @@
 # AKTUELL (2026-12-30, Cloud-Sitzung, neuste): alle vier Ideen sind gebaut (Speed-Blitz, Fäden, Papier, Löschen)
-- Neu: `PuppetThreads`, `PaperDragon`, `DeleteFile` in `roblox/vfx-kit` (Module `Puppet`, `Paper`, `Delete`), Bewegungen `bodies8.py` bis `bodies10.py`, Bilder `puppet_/paper_/delete_textures.py`, Töne `sfx_lib/puppet.py`, `paper.py`, `delete.py`, Orte `directors/puppet.js`, `paper.js`, `delete.js`. Vier Filme sind im Chat, **warten auf sein OK**.
+- Neu: `PuppetThreads`, `PaperDragon`, `DeleteFile` in `roblox/vfx-kit` (Module `Puppet`, `Paper`, `Delete`), Bewegungen `bodies8.py` bis `bodies10.py`, Bilder `puppet_/paper_/delete_textures.py`, Töne `sfx_lib/puppet.py`, `paper.py`, `delete.py`, Orte `directors/puppet.js`, `paper.js`, `delete.js`. Vier Filme sind im Chat, **abgenommen ("Ja", 30.12.2026)**.
 - Geprüft: `tools/check.sh` grün, Blitz-Prüfung der drei Filme grün, Handy-Stufe als Bild angesehen. Nicht geprüft: Studio, echtes Handy, Ton mit Ohren. Bilder und Töne nicht hochgeladen, in keinem Spiel.
 - Löschen: Bäume, Haus und Himmel zerfallen nur im Film. Im Spiel zerfallen Gegner und Boden unter ihm, die echte Karte bleibt heil.
 
