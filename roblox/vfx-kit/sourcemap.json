@@ -168,6 +168,13 @@
        ]
       },
       {
+       "name": "Orchestra",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/VfxKit/Orchestra.luau"
+       ]
+      },
+      {
        "name": "Paper",
        "className": "ModuleScript",
        "filePaths": [
@@ -224,6 +231,13 @@
        ]
       },
       {
+       "name": "Shapes",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/VfxKit/Shapes.luau"
+       ]
+      },
+      {
        "name": "Sounds",
        "className": "ModuleScript",
        "filePaths": [
@@ -245,6 +259,13 @@
        ]
       },
       {
+       "name": "StageMoves",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/VfxKit/StageMoves.luau"
+       ]
+      },
+      {
        "name": "Swarm",
        "className": "ModuleScript",
        "filePaths": [
@@ -256,6 +277,13 @@
        "className": "ModuleScript",
        "filePaths": [
         "src/VfxKit/Textures.luau"
+       ]
+      },
+      {
+       "name": "Toy",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/VfxKit/Toy.luau"
        ]
       },
       {
@@ -447,6 +475,13 @@
        ]
       },
       {
+       "name": "LastNote",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/Effects/LastNote.luau"
+       ]
+      },
+      {
        "name": "MoltenHammer",
        "className": "ModuleScript",
        "filePaths": [
@@ -570,6 +605,13 @@
        "className": "ModuleScript",
        "filePaths": [
         "src/Effects/TideBreaker.luau"
+       ]
+      },
+      {
+       "name": "ToyGlobe",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/Effects/ToyGlobe.luau"
        ]
       },
       {
