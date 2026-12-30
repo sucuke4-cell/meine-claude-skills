@@ -621,4 +621,6 @@ function Cuts.build(job: Job, ctx: any, kind: string)
 	Sounds.at(job, 0, "cut_" .. kind, Build.anchor(job.model, CFrame.new(at(4, 3, 0))), 1, 130 * k)
 end
 
+Cuts.tools = { streakCard = streakCard } -- also used by Bolts.luau
+
 return Cuts

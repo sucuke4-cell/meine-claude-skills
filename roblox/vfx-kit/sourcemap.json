@@ -56,6 +56,13 @@
        ]
       },
       {
+       "name": "BoltMoves",
+       "className": "ModuleScript",
+       "filePaths": [
+        "src/VfxKit/BoltMoves.luau"
+       ]
+      },
+      {
        "name": "Bolts",
        "className": "ModuleScript",
        "filePaths": [

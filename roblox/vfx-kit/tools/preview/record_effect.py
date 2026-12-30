@@ -42,7 +42,7 @@ local function num(v, d) if v == nil then return d end if type(v) == "number" th
 local function wcf(o) local p = o.Parent if o.ClassName == "Attachment" then local at, own = rawget(o, "Position"), rawget(o, "CFrame") if own and at and own.Position.Magnitude > 0 and at.Magnitude == 0 then at = nil end return wcf(p) * (if at then M.CFrame.new(at) else o.CFrame) end return o.CFrame end
 -- does a flat card or beam lie on the floor? (then the preview lifts it a little; everything else is drawn with its real corners)
 local function lies(a, b, card) if card then return math.abs(a.r[5]) > .999 end return math.abs(a.p.Y - b.p.Y) < .001 and math.abs(a.r[5]) < .01 and math.abs(b.r[5]) < .01 end
-local function props(e) local o = {} for _, k in { "Texture", "Color", "Size", "Transparency", "Lifetime", "Speed", "SpreadAngle", "Drag", "Acceleration", "Rotation", "RotSpeed", "ZOffset", "LightEmission", "Brightness", "Orientation", "Squash", "EmissionDirection", "Shape", "FlipbookLayout", "FlipbookMode" } do local v = rawget(e, k) if v ~= nil then table.insert(o, '"' .. k .. '":' .. plainv(v)) end end return "{" .. table.concat(o, ",") .. "}" end
+local function props(e) local o = {} for _, k in { "Texture", "Color", "Size", "Transparency", "Lifetime", "Speed", "SpreadAngle", "Drag", "Acceleration", "Rotation", "RotSpeed", "ZOffset", "LightEmission", "Brightness", "Orientation", "Squash", "EmissionDirection", "Shape", "FlipbookLayout", "FlipbookMode", "FlipbookFramerate", "FlipbookStartRandom", "LockedToPart" } do local v = rawget(e, k) if v ~= nil then table.insert(o, '"' .. k .. '":' .. plainv(v)) end end return "{" .. table.concat(o, ",") .. "}" end
 local character, root = M.character()
 local rh = character:FindFirstChild("RightHand")
 rh.CFrame = M.CFrame.new(0, 0, 0)
@@ -65,7 +65,7 @@ hand(0)
 local t, dt, peak, moved = 0, 1 / 60, 0, 0
 local h = kit.play(NAME, { character = if PEOPLE then actors.hero.model else character, targetCharacter = if PEOPLE then actors.foe.model else nil, seed = 42, ''' + os.environ.get("CTX", "") + r''' })
 assert(h, "build error")
-local accum = {}
+local accum, follow = {}, {}
 while h.job.alive and t < 12 do
 	t += dt
 	act(t)
@@ -89,6 +89,7 @@ while h.job.alive and t < 12 do
 		elseif o.ClassName == "ParticleEmitter" then
 			local e = o._emitted or 0
 			if o.Enabled then accum[o] = (accum[o] or 0) + num(o.Rate, 0) * dt; local k = math.floor(accum[o]); accum[o] -= k; e += k end
+			if o.LockedToPart and (e > 0 or follow[o]) then if e > 0 then follow[o] = t + 6 end if t < follow[o] then local p = wcf(o.Parent).Position print_("L [" .. id(o) .. "," .. n(t) .. "," .. n(p.X) .. "," .. n(p.Y) .. "," .. n(p.Z) .. "]") end end
 			if e > 0 then local host = o.Parent rawset(o, "_emitted", 0) print_("E [" .. id(o) .. "," .. n(t) .. "," .. e .. ",[" .. mat(wcf(host)) .. "]," .. plainv(if host.ClassName == "Attachment" then M.Vector3.new(0, 0, 0) else host.Size) .. "," .. props(o) .. "]") end
 		end
 	end
@@ -100,10 +101,11 @@ print_("I " .. peak)
 lua = lua.replace("local MOCK_SRC", "local print_ = print\nlocal MOCK_SRC", 1)
 with tempfile.NamedTemporaryFile("w", suffix=".luau", delete=False, encoding="utf-8") as f: f.write(lua)
 r = subprocess.run([luau, f.name], capture_output=True, text=True); os.unlink(f.name)
-F, Em, Pr, warn, peak = [], [], [], [], "?"
+F, Em, Pr, warn, peak, Fol = [], [], [], [], "?", {}
 for l in r.stdout.splitlines():
     if l.startswith("F "): F.append(l[2:])
     elif l.startswith("E "): Em.append(l[2:])
+    elif l.startswith("L "): q = json.loads(l[2:]); Fol.setdefault(q[0], []).append(q[1:])
     elif l.startswith("P "): Pr.append(l[2:])
     elif l.startswith("I "): peak = l[2:]
     else: warn.append(l)
@@ -112,5 +114,5 @@ if not F: sys.exit(1)
 tx = open(os.path.join(ROOT, "src/VfxKit/Textures.luau"), encoding="utf-8").read(); names = {i: k for k, i in re.findall(r'(\w+) = "(rbxassetid://\d+)"', tx)}; names.update({'pic://' + k: k for k in re.findall(r'^\t(\w+) = ""', tx, re.M)})
 pre = (re.search(r"//PRE ([\d.]+)", director) or [0, "0"])[1]; day = "true" if os.environ.get("DAY") else "false"
 body = open(os.path.join(ROOT, "tools/preview/replay_scene.js"), encoding="utf-8").read()
-open(out, "w", encoding="utf-8").write("const FR=[" + ",\n".join(F) + "];\nconst EM=[" + ",\n".join(Em) + "];\nconst TEX=" + json.dumps(names) + ";\nconst PRE=" + pre + ";\nconst DAY=" + day + ";\nconst FIG=" + (json.dumps(fig, separators=(",", ":")) if fig else "null") + ",PROP=[" + ",".join(Pr) + "],CAMV=" + repr(round(math.atan2(*[float(cam.split(",")[i]) for i in (2, 0)]), 4)) + ";\n" + extra + "const DIRECT=(K,t)=>{" + director + "\n};\n" + body)
+open(out, "w", encoding="utf-8").write("const FR=[" + ",\n".join(F) + "];\nconst EM=[" + ",\n".join(Em) + "];\nconst FOL=" + json.dumps(Fol, separators=(",", ":")) + ";\nconst TEX=" + json.dumps(names) + ";\nconst PRE=" + pre + ";\nconst DAY=" + day + ";\nconst FIG=" + (json.dumps(fig, separators=(",", ":")) if fig else "null") + ",PROP=[" + ",".join(Pr) + "],CAMV=" + repr(round(math.atan2(*[float(cam.split(",")[i]) for i in (2, 0)]), 4)) + ";\n" + extra + "const DIRECT=(K,t)=>{" + director + "\n};\n" + body)
 print(f"{name}: {len(F)} frames, {len(Em)} particle bursts, at most {peak} parts at once -> {out}")

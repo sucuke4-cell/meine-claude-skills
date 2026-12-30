@@ -35,7 +35,7 @@ def _comb(x,d,fb,damp):
     return y
 def comb(x,ms,fb=.8,damp=.2): return _comb(x,(np.full(len(x),float(ms)) if np.isscalar(ms) else ms)/1000*R,fb,damp)*(1-abs(fb))
 def fshift(x,hz): return np.real(hilbert(x)*np.exp(1j*T*np.cumsum(np.full(len(x),float(hz)) if np.isscalar(hz) else hz)/R))   # adds Hz to every partial (not x factor): harmonic -> alien
-def flt(x,f,k,o=2): return sosfilt(butter(o,f,k,fs=R,output='sos'),x)
+def flt(x,f,k,o=2): return sosfilt(butter(o,f,k,fs=R,output='sos'),x,axis=0)
 def over(x,fn): return resample_poly(fn(resample_poly(x,4,1)),1,4)[:len(x)]      # 4x oversampled non-linearity
 def nz(x): return x/(np.abs(x).max()+1e-9)
 def sat(x,d,k='tanh',bias=0): return over(nz(x)*db(d),{'tanh':lambda v:np.tanh(v+bias)-np.tanh(bias),'hard':lambda v:np.clip(v,-1,1),'fold':lambda v:np.sin(np.pi/2*v)}[k])

@@ -18,7 +18,9 @@ server-validated replication.
 | `src/VfxKit/Cuts.luau` | three sword arts (second version, 2026-12-29): `CutWater` (one flow that follows the blade and carries the target away), `CutInk` (step, three strokes that hang, click, they tear open), `CutPrism` (crystals run to the target, white light in, seven colours out). `ctx.cf` = feet of the attacker looking at the target, `ctx.target` = feet of the target, `ctx.blade` = function that gives grip and tip of the real sword (optional). `Cuts.TIMES` = when to move people and do damage |
 | `src/VfxKit/CutPaths.luau`, `src/VfxKit/CutMoves.luau` | way of each sword 60 times a second, and the body movement; both written by `tools/preview/bodies3.py` (run it without scene names) |
 | `tools/blade_textures.py` | 15 pictures for the cuts; preview places: `tools/preview/directors/cuts.js`. Not uploaded yet, not seen in Studio |
-| `src/VfxKit/Bolts.luau` | three kinds of lightning: `BoltSky`, `BoltArc` (`ctx.points` = 2 to 4 places it jumps to), `BoltBlack` |
+| `src/VfxKit/Bolts.luau` | three kinds of lightning (second version, 2026-12-30): `BoltSky` (a thrown spear becomes the lightning rod: feeler in steps, strike, two weaker strokes, beads, burnt fern), `BoltArc` (takes the light of the street lamps, presses it into a ball, lets it out through the palm), `BoltBlack` (black lightning runs over the ground and stands up as thorns, the fist breaks them). Optional: `ctx.rod` = upper end of the spear, `ctx.points` = the lamps in order, `ctx.hand` = function for the palm. `Bolts.TIMES` = when to move people and do damage |
+| `src/VfxKit/BoltMoves.luau` | their body movements, written by `tools/preview/bodies4.py` (run it without scene names) |
+| `tools/bolt_textures.py` | 21 pictures for the lightning; preview places: `tools/preview/directors/bolts.js`. Not uploaded yet, not seen in Studio |
 | `src/VfxKit/Arts.luau` | six more kinds: `SmokeVeil`, `GaleSpiral`, `ClothBind`, `SandWave`, `GravityWell`, `DawnLight`. `ctx.target` = feet of the target (default 9 studs ahead) |
 | `tools/art_textures.py` | draws their pictures; preview places: `tools/preview/directors/arts.js`. Not uploaded yet, not seen in Studio |
 | `src/VfxKit/Wonders.luau` | four hard kinds: `WildBloom` (plants), `MoltenHammer` (liquid metal), `Resonance` (sound), `StillSecond` (time). Made for a figure that moves: times and places come from the movement |
@@ -27,7 +29,7 @@ server-validated replication.
 | `src/VfxKit/ArtMoves.luau` | the movements for them, R6 and R15, playable with MoveKit (`Acting.poses[name] = pose`). Recordings of CMU, the credit line inside stays |
 | `tools/wonder_textures.py` | draws their 19 pictures. Not uploaded yet, not seen in Studio |
 | `tools/preview/bodies.py`, `figure.js` | two block figures acted out from recordings (joints, planted feet, scarf that swings) and drawn with hair, folds, faces with moods. Use in a director: `//USE figure.js`, `//DATA BD <scene>.body.json`. Example: `directors/wonders.js` |
-| `tools/cut_textures.py` | draws the pictures for the lightning and small things others use too; preview places: `tools/preview/directors/kinds.js`. Not uploaded yet, not seen in Studio |
+| `tools/cut_textures.py` | draws small pictures others use too (`pixel`, `drop_long`, `ink_splat`). Not uploaded yet, not seen in Studio |
 | `tools/nova_textures.py` | redraws the simulated sheets in clear tones (`nova_ink*`, `nova_body*`, `nova_core*`, `nova_cloud*`), white and grey, colour comes from the code |
 | `src/VfxKit/Quality.luau` | 0..3 level, `count()`, `allows()` |
 | `src/VfxKit/Textures.luau` | texture ids (paste after upload; "" = placeholder) |

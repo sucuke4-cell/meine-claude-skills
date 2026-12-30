@@ -1,5 +1,5 @@
 --!strict
--- BoltArc: see VfxKit/Bolts.luau. ctx.points = 2 to 4 places the current jumps to, ctx.scale = size.
+-- BoltArc: see VfxKit/Bolts.luau (kind arc). ctx.cf = feet of the user, looking at the target, ctx.target = feet of the target (optional), ctx.scale = size.
 local VfxKit = require(script.Parent.Parent.VfxKit)
 type Job = VfxKit.Job
 type Ctx = VfxKit.Ctx

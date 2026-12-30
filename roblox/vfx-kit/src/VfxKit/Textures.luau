@@ -95,19 +95,13 @@ Textures.ids = {
 	ring_spikes = "", -- thin ring with light spikes
 	ring_wind = "", -- torn ring of wind
 	burst_shards = "", -- splinters flying out
-	-- eighth set, drawn 2026-12-29 by tools/cut_textures.py, NOT uploaded yet: lightning (Bolts.luau) and small things
+	-- eighth set, drawn 2026-12-29 by tools/cut_textures.py, NOT uploaded yet: small things
 	ink_splat = "", -- thrown blot for the floor
 	pixel = "", -- hard little square
 	ring_line = "", -- clean thin ring (aura_textures.py)
 	disc_glow = "", -- small disc with a halo
 	star_uneven = "", -- impact star with uneven spikes (combat_textures.py)
 	crack_web = "", -- net of cracks
-	bolt_drawn_body_a = "", -- drawn lightning, 2 x 2: four shapes with a deep warm rim (Bolts.luau)
-	bolt_drawn_core_a = "", -- white heart of the same shapes
-	bolt_drawn_body_b = "", -- the last shape tears into pieces
-	bolt_drawn_core_b = "",
-	bolt_drawn_heart_a = "", -- wide heart, for black lightning
-	bolt_drawn_heart_b = "",
 	drop_long = "", -- drop that flies
 	smoke_curl_a = "", -- drawn smoke that is eaten to curls, 4 x 4 (Arts.luau)
 	smoke_curl_b = "",
@@ -181,6 +175,28 @@ Textures.ids = {
 	crystal_shard = "", -- 16 different splinters, 4 x 4, still
 	prism_net = "", -- net of coloured light on the floor
 	ray_soft = "", -- a ray that gets wide
+	-- thirteenth set, drawn 2026-12-29 by tools/bolt_textures.py, NOT uploaded yet: lightning (Bolts.luau), in colour unless it says grey
+	sky_leader_lo = "", -- one flash in its true order, lowest 16 x 16 studs: the feeler with all its branches
+	sky_leader_up = "", -- 32 x 32 studs above it
+	sky_main_lo = "", -- the strike on the same way
+	sky_main_up = "",
+	sky_again_lo = "", -- a weaker strike after it
+	sky_beads_lo = "", -- the channel falls into beads
+	fern_scorch = "", -- grey: burnt fern (Lichtenberg figure) for the floor
+	arc_a = "", -- four shapes of one current between two points
+	arc_b = "",
+	arc_c = "",
+	arc_d = "",
+	plasma_4x4 = "", -- ball of current, a loop
+	thorn_a = "", -- black lightning that stands like a thorn, tip at the top
+	thorn_b = "",
+	thorn_c = "",
+	thorn_vein_a = "", -- grey: light in its cracks and on its rim
+	thorn_vein_b = "",
+	thorn_vein_c = "",
+	thorn_bits = "", -- 16 different splinters, 4 x 4, still
+	rift_floor = "", -- the same black lightning flat on the floor
+	rift_vein = "", -- grey: its light
 }
 
 local warned: { [string]: boolean } = {}
