@@ -944,3 +944,4 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 - 30.12.2026: "will ich noch was du als Spieler selber nicht gemocht hättest [...] damit wir immer alles verbessern": Nach jeder Spielprobe gehört eine ehrliche Liste dazu, was als Spieler nicht gefallen hat. Vorschläge werden erst nach seinem Wort gebaut.
 - 30.12.2026: "Ja" (auf „Passen die vier Effekte so?“): Speed-Blitz, Fäden, Papier-Drache, Löschen sind abgenommen. Kein Ja zum Hochladen oder Einbauen.
 - 30.12.2026: Vier neue Ideen gewünscht (Spielzeug, Musik, Sterne, Karten), "Noch nichts bauen, erst auf mein OK warten". Bilder sind im Chat, noch kein OK. Zug, Theater, Bergsee, Spielzeugladen und die vier Figuren sind meine eigene Wahl.
+- 30.12.2026: "Ja, alles einbauen" (auf den Plan mit Zahlen: Schirme schneller voll, Tippen 1 + 5 %, große Tropfen zum Hinlaufen, höchstens 6 Tipps pro Sekunde): alle drei eingebaut und getestet. Boss-Schaden und Belohnungen bleiben gleich.
