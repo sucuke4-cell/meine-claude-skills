@@ -123,3 +123,5 @@ build.sh: `skill_gate.py` before anything renders (exit 5 when skills are missin
 
 ## Lesson scare1 (2026-12-06): false "not understood" after long silences
 final_check matches words in a ±0.4 s window, but faster-whisper's word timestamps drift up to ~1 s early after long silences (horror pauses), so the first word of a line "goes missing". Before changing the voice, cut each flagged line ±0.6 s out of audio/final.wav and transcribe it alone; if it is heard there, the line is fine. Real failures seen: whispered single words ("Eight." → "Thanks").
+
+**Find the cause:** `node shared/scene_probe.mjs <episode> <seconds>` prints the full error with file and line; `--lights` names the light or group that makes the picture bright or dark; `--js "..."` asks the running scene anything.

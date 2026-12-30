@@ -6,7 +6,7 @@ v2 pipeline (v1 = Chatterbox Multilingual TTS took ~1 hour per line on this CPU 
   2. Chatterbox VC (MIT, offline) converts the timbre to a reference voice: voices/narrator_ref.wav (our narrator, 14 s from mog1)
      or voices/refs/<name>.wav for the cast. Non-autoregressive → seconds per line.
 Run in its own venv:  /home/user/venv_cb/bin/python shared/german_voice.py out.wav "Text" [ref.wav] [piper_model]
-Setup (once, ~3 GB):  python3 -m venv /home/user/venv_cb && /home/user/venv_cb/bin/pip install torch==2.6.0 torchaudio==2.6.0
+Setup (once, ~3 GB): ./setup_german.sh does all of it, the voice samples come from voice_refs/*.flac. By hand:  python3 -m venv /home/user/venv_cb && /home/user/venv_cb/bin/pip install torch==2.6.0 torchaudio==2.6.0
   --index-url https://download.pytorch.org/whl/cpu && /home/user/venv_cb/bin/pip install chatterbox-tts==0.1.7 piper-tts
 Piper models: https://huggingface.co/rhasspy/piper-voices/resolve/main/de/de_DE/thorsten/high/de_DE-thorsten-high.onnx (+ .onnx.json)"""
 import sys, os, numpy as np, soundfile as sf, torch, torchaudio

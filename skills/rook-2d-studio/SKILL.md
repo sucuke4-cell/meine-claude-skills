@@ -133,3 +133,5 @@ The user on ep.3: "Go much more into detail on HOW you really do things – e.g.
 
 ## Mandatory skill pass (user feedback 2026-11-30)
 The user noticed that skills were skipped (empty backgrounds, lifeless scenes). Before writing scenes.js, go through: painted background per scene, ≥ 2 kinds of life (dust, rain, cat, mouse, walker, flicker, catEyes, steam…), Rook's expression + blinks/look, ≥ 2 shots per scene, lighting mood. `rook_gate.py` enforces it and `render.cjs full` refuses to render without it. Never use SKIP_GATE=1 for a new episode.
+
+**Can the voice be understood?** `python3 video-studio/shared/voice_above_mix.py mix.wav narration.wav` lists every half second in which the voice is less than 6 dB above music and effects.

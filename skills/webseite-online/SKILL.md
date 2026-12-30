@@ -35,3 +35,5 @@ Ohne Cookie-Banner und kostenlos: **Cloudflare Web Analytics** (bei Cloudflare P
 - Alle Links funktionieren
 - Impressum + Datenschutz verlinkt (wenn geschäftlich)
 - Link in TikTok-Bio und YouTube-Kanalbeschreibung eingetragen
+
+**Before it goes online:** `node scripts/page_check.cjs seite.html <folder>` (laptop and phone: errors, missing files, sideways scrolling and its cause, too small buttons, pictures). Exit 1 = repair first, then look at both pictures.
