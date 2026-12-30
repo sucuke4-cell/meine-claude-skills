@@ -108,4 +108,10 @@ New boss, boss rework, rage mode or boss cutscene: read `references/boss-design.
 
 **The user sends a drawn clip:** `scripts/clip_timing.py clip.mp4` tells new drawings from holds (camera shift taken out), share of white and fire, and shake in % of the height. **Best moments in slow motion:** `roblox/vfx-kit/tools/preview/film_slow.py film.mp4 out.mp4 1.1-2.6`. **A note learned from a foreign pack goes public:** `skills/mein-assistent/scripts/copy_check.py <note> <pack>` must list nothing.
 
-**Small helpers (2026-12-30, tested):** `$T/picture_match.py <foreign picture>` finds our closest picture for a rebuild (in the test 20 of 24 turned pictures were among the best three; under 0.75 draw an own one). `$T/preview/strips.sh out.jpg <textures> .1,.3,.6 a.json b.json` = film strips under each other (original, ours, phone). `$T/preview/aura_styles.sh legendary out.jpg [phone]` = all six aura styles in one picture. `$T/luau_data.py <luau> file.lua` shows what a data module gives back.
+**Small helpers (2026-12-30, each tested on cases with a known answer).** `$T` = `roblox/vfx-kit/tools`, `python3` in front:
+- `$T/picture_match.py <foreign picture>`: our closest picture for a rebuild (59 of 60 turned, mirrored, moved ones found in first place).
+- `$T/preview/strips.py out.jpg <textures> auto:6 a.json b.json`: effects under each other with start, end, brightest moment, coverage, burnt-out white (original beside ours, normal beside phone).
+- `$T/preview/aura_styles.py out.jpg all [--phone]`: all six styles in all five levels, says what is too much alike, burnt out or no bigger than the level below.
+- `$T/preview/layer_film.py recipe.json out.mp4`: lesson film, one layer more per loop, bars measured in the picture; names layers that are hardly seen (they can go, good for the phone).
+- `scripts/blast_lobes.py film.mp4 every:5 --sheet s.jpg`: bumps on the edge of a blast (180 of 180 drawn ones right). Rays and rings count too, mask them out.
+- `$T/luau_data.py <luau> file.lua` / `--compare old new`: what a data module gives back, every changed value, nan, holes in lists.

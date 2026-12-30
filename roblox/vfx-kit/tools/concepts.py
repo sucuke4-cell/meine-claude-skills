@@ -1,11 +1,11 @@
 """VFX concept sheets for the 5 demos: avatar render + our textures composited (additive light, dark ink).
 Concept art only (2D), to agree on the look before building the Luau effects."""
-import math, random
+import math, os, random
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
-D = "/tmp/claude-0/s/298310644529/scratchpad/vfxprev"
-T = "/home/user/meine-claude-skills/roblox/vfx-kit/textures"
+D = os.environ.get("W", ".") + "/vfxprev"   # poses.py writes the figures there first
+T = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "textures")
 W = H = 600
 FONT = ImageFont.truetype("/home/user/ai-roblox-games/Tools/roblox-art-pipeline/art/ui/fonts/LuckiestGuy.ttf", 26)
 SMALL = ImageFont.truetype("/home/user/ai-roblox-games/Tools/roblox-art-pipeline/art/ui/fonts/Nunito.ttf", 18)

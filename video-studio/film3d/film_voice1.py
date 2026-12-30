@@ -7,7 +7,7 @@ from mathutils import Vector
 from bpy_extras.object_utils import world_to_camera_view as w2c
 from film_tools import *
 import cast_voice1 as K, set_voice1 as H
-EP = H_ + '/../episodes/voice1/'; TL = json.load(open(EP + 'timeline.json')); MO = json.load(open(EP + 'mouth.json')); VO = TL['vo']; FR = '/home/user/v1work/frames/'
+EP = H_ + '/../episodes/voice1/'; TL = json.load(open(EP + 'timeline.json')); MO = json.load(open(EP + 'mouth.json')); VO = TL['vo']; FR = (os.environ.get('FILM3D_WORK', '/home/user/v1work') + '/frames/')
 vs = lambda k: VO[k]['start']; ve = lambda k: vs(k) + VO[k]['dur']; sc = lambda i: TL['scenes'][i]['start']; se = lambda i: TL['scenes'][i]['end']
 def E(a, b, t): x = min(1, max(0, (t - a) / (b - a + 1e-9))); return x * x * (3 - 2 * x)
 def over(a, b, t, k=.10): x = min(1, max(0, (t - a) / (b - a))); return E(a, b, t) + k * math.sin(math.pi * x) * x       # small follow-through
@@ -307,7 +307,7 @@ def g4():        # hand on the lock, smiling
 # ---- the phone call
 def screen(name, on=1.):
     from PIL import Image, ImageDraw, ImageFont
-    p = f'/home/user/v1work/{name}.png'; im = Image.new('RGB', (540, 1120), (16, 26, 44)); d = ImageDraw.Draw(im); F = lambda s: ImageFont.truetype('/home/user/v1work/lilita.ttf', s)
+    p = os.environ.get('FILM3D_WORK', '/home/user/v1work') + f'/{name}.png'; im = Image.new('RGB', (540, 1120), (16, 26, 44)); d = ImageDraw.Draw(im); F = lambda s: ImageFont.truetype((os.environ.get('FILM3D_WORK', '/home/user/v1work') + '/lilita.ttf'), s)
     for y in range(1120): d.line((0, y, 540, y), fill=(18 + y // 60, 30 + y // 40, 58 + y // 22))
     d.text((270, 120), '9:01', font=F(64), anchor='mm', fill=(200, 215, 240)); d.ellipse((150, 250, 390, 490), fill=(176, 52, 60)); d.text((270, 372), 'M', font=F(150), anchor='mm', fill=(255, 240, 230)); d.text((270, 590), 'Mom', font=F(120), anchor='mm', fill=(255, 255, 255)); d.text((270, 690), 'calling...', font=F(54), anchor='mm', fill=(170, 190, 220)); d.ellipse((70, 880, 210, 1020), fill=(208, 60, 58)); d.ellipse((330, 880, 470, 1020), fill=(66, 178, 96)); im.save(p); return p
 def phone_obj(st=3.):
@@ -427,8 +427,8 @@ if __name__ == '__main__':
     n = sys.argv[1]; SC = float(sys.argv[2] or .6667); spp = int(sys.argv[3] or 12); ev = int(sys.argv[4] or 2); test = [float(x) for x in sys.argv[5].split(',')] if len(sys.argv) > 5 else None
     fn, a, b, kw = SHOTS[n]; S, chars, anim = fn(); n[0] in CLK and hasattr(S, 'clock') and clock_to(S, *CLK[n[0]]); W, Ht = int(1080 * SC), int(1920 * SC); cam = bpy.context.scene.camera; s = bpy.context.scene; R = s.render; settings(W, Ht, spp, kw.get('exposure', 0))
     if test:
-        os.makedirs('/home/user/v1work/test', exist_ok=True)
-        for u in test: anim(a + u); [print(C.name, [tuple(round(x, 3) for x in e.location) for e in C.eyes]) for C in chars]; bpy.context.view_layer.update(); d = shoot(f'/home/user/v1work/test/{n}_{u:.2f}.png'); print('TEST', n, u, round(d, 1), flush=True)
+        os.makedirs((os.environ.get('FILM3D_WORK', '/home/user/v1work') + '/test'), exist_ok=True)
+        for u in test: anim(a + u); [print(C.name, [tuple(round(x, 3) for x in e.location) for e in C.eyes]) for C in chars]; bpy.context.view_layer.update(); d = shoot(os.environ.get('FILM3D_WORK', '/home/user/v1work') + f'/test/{n}_{u:.2f}.png'); print('TEST', n, u, round(d, 1), flush=True)
         sys.exit()
     D = FR + n + '/'; os.makedirs(D, exist_ok=True)
     if kw.get('still'):

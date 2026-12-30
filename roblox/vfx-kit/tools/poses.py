@@ -1,10 +1,10 @@
 """Render a generic blocky avatar in 4 poses on a transparent background (for VFX concept sheets)."""
 import sys, os, math
-sys.path.insert(0, "/home/user/meine-claude-skills/video-studio/roblox/blender")
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../video-studio/roblox/blender"))
 import bpy, bmesh
 from mathutils import Vector, Matrix, Euler
 import shard_kit as K
-OUT = "/tmp/claude-0/s/298310644529/scratchpad/vfxprev"
+OUT = os.environ.get("W", ".") + "/vfxprev"; os.makedirs(OUT, exist_ok=True)   # W = work folder, same as in setup_cloud.sh. Run with a Python that has bpy
 
 def limb(name, size, pivot, rot, offset, mat):
     """Box hanging from a pivot (shoulder/hip), rotated (deg) around it."""

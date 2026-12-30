@@ -3,7 +3,7 @@ import sys, os, json, subprocess, math; sys.path.insert(0, os.path.dirname(os.pa
 import numpy as np, cv2, ast, re
 from PIL import Image, ImageDraw, ImageFont
 from scipy.ndimage import gaussian_filter as G
-HERE = os.path.dirname(os.path.abspath(__file__)); EP = HERE + '/../episodes/voice1/'; FR = '/home/user/v1work/frames/'; W, H = 720, 1280; TL = json.load(open(EP + 'timeline.json')); VO = TL['vo']; WD = json.load(open(EP + 'words.json'))
+HERE = os.path.dirname(os.path.abspath(__file__)); EP = HERE + '/../episodes/voice1/'; FR = (os.environ.get('FILM3D_WORK', '/home/user/v1work') + '/frames/'); W, H = 720, 1280; TL = json.load(open(EP + 'timeline.json')); VO = TL['vo']; WD = json.load(open(EP + 'words.json'))
 def rgb(p): return cv2.cvtColor(cv2.imread(p, cv2.IMREAD_COLOR), cv2.COLOR_BGR2RGB).astype(np.float32) / 255
 class Shot:
     def __init__(s, n):
@@ -72,7 +72,7 @@ def region(P, soft=14):
     m = np.zeros((H, W), np.float32); cv2.fillPoly(m, [np.int32([(x * W, y * H) for x, y in P])], 1.); return cv2.GaussianBlur(m, (0, 0), soft)[..., None]
 import post
 YX = np.mgrid[0:H, 0:W]
-FONT = ImageFont.truetype('/home/user/v1work/lilita.ttf', 62); COL = dict(N=(255, 236, 170), M=(255, 255, 255), E=(190, 232, 255), X=(255, 84, 72))
+FONT = ImageFont.truetype((os.environ.get('FILM3D_WORK', '/home/user/v1work') + '/lilita.ttf'), 62); COL = dict(N=(255, 236, 170), M=(255, 255, 255), E=(190, 232, 255), X=(255, 84, 72))
 FORCE = {'open': 'X'}        # the very first line is the voice at the door as well
 def caps():
     o = []

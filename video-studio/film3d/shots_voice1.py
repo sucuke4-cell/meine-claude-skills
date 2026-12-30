@@ -1,8 +1,9 @@
+import os
 import sys, math, time; sys.path.insert(0, __file__.rsplit('/', 1)[0])
 from film_tools import *; from mathutils import Vector
 import cast_voice1 as K, set_voice1 as H, post, bpy
 from char_kit import lin
-O = '/home/user/v1work/out/'; which = sys.argv[1]; SC = float(sys.argv[2]) if len(sys.argv) > 2 else .5; Q = float(sys.argv[3]) if len(sys.argv) > 3 else .4; SPP = int(sys.argv[4]) if len(sys.argv) > 4 else 24
+O = (os.environ.get('FILM3D_WORK', '/home/user/v1work') + '/out/'); which = sys.argv[1]; SC = float(sys.argv[2]) if len(sys.argv) > 2 else .5; Q = float(sys.argv[3]) if len(sys.argv) > 3 else .4; SPP = int(sys.argv[4]) if len(sys.argv) > 4 else 24
 def go(name, **kw):
     e = kw.pop('exposure', 0.); look = kw.pop('look', 'AgX - Medium High Contrast'); render(O + name + '_raw.png', int(1080 * SC), int(1920 * SC), SPP, look, e); post.finish(O + name + '_raw.png', O + name + '.jpg', **kw)
 def inside(lamp=48, moon=1., fill=9):
