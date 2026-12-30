@@ -4,6 +4,7 @@
 --   TWIN: the fifth card is he himself. Both run through the target crosswise. The last card stays face down: it nearly turns round, and goes back into the sleeve. Nobody knows.
 -- ctx.cf = feet of the user, LookVector = towards the target. ctx.target = feet of the target (default: Cards.REACH in front). ctx.character / ctx.targetCharacter = both people.
 -- What the game does itself: play both movements (his run at TIMES.cross ends 4.6 studs BEHIND the target: move the root there), hold the target, damage at the five TIMES.
+-- The way of the user is not in StageMoves: at TIMES.cross the game moves him PAST the target, 1.85 studs to the side of the camera, never through him.
 local Build = require(script.Parent.Build)
 local Lightning = require(script.Parent.Lightning)
 local Motion = require(script.Parent.Motion)
