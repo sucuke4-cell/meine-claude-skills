@@ -1,12 +1,9 @@
 --!strict
--- Arts: six more KINDS of effects. Each one has its own material, its own rhythm and its own way to end.
---   smoke   = a drawn cloud that swallows a figure, runs on as a trail and opens at another place; the balls are eaten to curls. No glow, reads by day
---   wind    = air has no picture of its own: strokes, leaves and dust show it. The whirl wanders, then opens and lets everything go
---   cloth   = one long piece of cloth out of the sleeve: wave, wrapping, pull tight, tear. Every piece is lit by its own direction
+-- Arts: three more KINDS of effects. Each one has its own material, its own rhythm and its own way to end.
 --   sand    = real grains: three waves rear up one after the other, bend over, let go at the tip and pour down
 --   gravity = stones rise and circle, everything falls in, nothing at all for a moment, then it comes back
 --   light   = seal, shafts from above one after the other, feathers. Stays under white, so its edges can be read
--- ctx.cf = feet of the user, LookVector = towards the target. ctx.target = feet of the target (default: 9 studs in front).
+-- ctx.cf = feet of the user, LookVector = towards the target. ctx.target = feet of the target (default: 9 studs in front). (smoke, wind and cloth moved to Veils.luau.)
 local Build = require(script.Parent.Build)
 local Motion = require(script.Parent.Motion)
 local Runner = require(script.Parent.Runner)
@@ -18,10 +15,10 @@ local rgb = Color3.fromRGB
 local v3 = Vector3.new
 local UP = Vector3.yAxis
 local GRID, ONCE = Enum.ParticleFlipbookLayout.Grid4x4, Enum.ParticleFlipbookMode.OneShot
-local ACROSS, UPRIGHT = Enum.ParticleOrientation.VelocityPerpendicular, Enum.ParticleOrientation.FacingCameraWorldUp
+local ACROSS = Enum.ParticleOrientation.VelocityPerpendicular
 
 local Arts = {}
-Arts.LIFE = { smoke = 1.9, wind = 3, cloth = 2, sand = 2.3, gravity = 2.9, light = 3.4 }
+Arts.LIFE = { sand = 2.3, gravity = 2.9, light = 3.4 }
 
 local function seg(t: number, a: number, b: number): number
 	return math.clamp((t - a) / (b - a), 0, 1)
@@ -56,300 +53,6 @@ local function shoot(job: Job, e: ParticleEmitter, at: number, n: number)
 	Runner.at(job, at, function()
 		e:Emit(n)
 	end)
-end
-
-local function smoke(job: Job, k: number, here: Vector3, there: Vector3, phone: boolean, rng: Random)
-	local pale, shade = rgb(247, 243, 250), rgb(168, 158, 192)
-	local way = there - here
-	local dir = way.Unit
-	local function puff(at: number, p: Vector3, size: number, life: number, tint: Color3, z: number, speed: Vector3?, name: string?)
-		local v = speed or v3(0, 0.6, 0)
-		local holder = Build.part(job.model, CFrame.lookAt(p, p + v), Vector3.one * 0.1, { Transparency = 1 })
-		shoot(job, Build.emitter(holder, { Name = "Smoke", TextureName = name or (if rng:NextNumber() < 0.5 then "smoke_curl_a" else "smoke_curl_b"), EmissionDirection = Enum.NormalId.Front, Speed = NumberRange.new(v.Magnitude), Drag = 3, Lifetime = NumberRange.new(life), Rotation = NumberRange.new(rng:NextNumber(-24, 24)),
-			Size = Build.ns({ 0, size * 1.9 * k }, { 0.1, size * 1.35 * k }, { 0.24, size * k }, { 1, size * k }), Color = Build.cs({ 0, tint }, { 0.7, tint }, { 1, tint:Lerp(shade, 0.5) }), LightEmission = 0, Transparency = Build.ns({ 0, 0 }, { 0.66, 0 }, { 0.9, 1 }, { 1, 1 }) --[[gone before only thin curls are left]], FlipbookLayout = GRID, FlipbookMode = ONCE, ZOffset = z }), at, 1)
-	end
-	-- one cloud: dark ball behind, big ball, smaller ones that roll out along the floor
-	local function cloud(at: number, p: Vector3, size: number, life: number)
-		puff(at, p + v3(0.5, 2.9, 0) * k, size * 1.16, life * 0.94, shade, 0)
-		puff(at, p + v3(0, 2.5, 0) * k, size * 1.06, life, pale, 2.6, nil, "smoke_curl_a")
-		local n = if phone then 3 else 7
-		for i = 1, n do
-			local a = i / n * 2 * math.pi + rng:NextNumber(-0.3, 0.3)
-			local out = v3(math.cos(a), 0, math.sin(a))
-			puff(at + 0.03 + 0.012 * i, p + (out * 0.9 + v3(0, 0.75 + 0.3 * rng:NextNumber(), 0)) * k, size * rng:NextNumber(0.32, 0.5), life * rng:NextNumber(0.62, 0.85), pale:Lerp(shade, rng:NextNumber(0, 0.35)), 2.8 + out.Z, out * 7 * k)
-		end
-	end
-	cloud(0, here, 3.3, 1.05)
-	-- the trail: every ball a little later and smaller, low above the floor
-	local n = if phone then 5 else 9
-	for i = 1, n do
-		local x = i / (n + 1)
-		local p = here + way * x + v3(0, (1.5 + 0.9 * math.sin(x * math.pi) + rng:NextNumber(-0.3, 0.3)) * k, 0)
-		puff(0.15 + 0.19 * x, p, 1.45 - 0.55 * x, 0.72, pale:Lerp(shade, 0.12), 0.6, dir * 9 * k + UP * k)
-	end
-	cloud(0.38, there, 3.35, 1)
-	-- soft shadow under both clouds: without it they hang in the air
-	for i, p in { here, there } do
-		local t0 = if i == 1 then 0 else 0.38
-		local dark = Build.card(job.model, CFrame.new(p + v3(0, 0.07 * k, 0)), Vector2.one, "glow_soft", rgb(38, 30, 52), 1)
-		Motion.animate(job, t0, 1, Motion.linear, function(x: number)
-			Build.cardSet(dark, Vector2.one * (5 + 7 * Motion.outCubic(math.min(1, x * 3))) * k, nil, 1 - 0.5 * math.min(1, x * 8) * (1 - smooth(seg(x, 0.45, 1))))
-		end)
-	end
-	-- what is left behind: a piece of wood that drops out of the cloud, bounces once and lies there
-	local wood, cut = rgb(122, 84, 54), rgb(226, 190, 138)
-	local log = Build.part(job.model, CFrame.new(here + v3(0, 3, 0) * k), v3(2.7, 1.05, 1.05) * k, { Shape = Enum.PartType.Cylinder, Material = Enum.Material.Wood, Color = wood, Transparency = 1 })
-	local ends = { Build.part(job.model, log.CFrame, v3(0.06, 0.86, 0.86) * k, { Shape = Enum.PartType.Cylinder, Material = Enum.Material.Wood, Color = cut, Transparency = 1 }), Build.part(job.model, log.CFrame, v3(0.06, 0.86, 0.86) * k, { Shape = Enum.PartType.Cylinder, Material = Enum.Material.Wood, Color = cut, Transparency = 1 }) }
-	Runner.every(job, function(j: Job): boolean?
-		local t = j.t - 0.1
-		if t < 0 then
-			return false
-		end
-		local fall = math.sqrt(2 * 2.5 / 34)
-		local y = 0.53
-		if t < fall then
-			y = 3.03 - 17 * t * t
-		elseif t < fall + 0.24 then
-			local b = (t - fall) / 0.24
-			y = 0.53 + 0.62 * 4 * b * (1 - b)
-		end
-		local roll = math.min(t, 0.75)
-		local at = CFrame.new(here + (v3(0, y, 0) + dir * 0.5 * roll) * k) * CFrame.Angles(0, 0.5 + 0.5 * smooth(seg(t, 0, 0.6)), 1.25 * (1 - smooth(seg(t, 0, fall + 0.02))) + 0.16 * math.sin(math.pi * seg(t, fall, fall + 0.24)))
-		local gone = seg(j.t, j.life - 0.22, j.life - 0.02)
-		log.CFrame, log.Transparency = at, gone
-		for i, e in ends do
-			e.CFrame, e.Transparency = at * CFrame.new((if i == 1 then 1.35 else -1.35) * k, 0, 0), gone
-		end
-		return false
-	end)
-	Runner.at(job, 0.5, function()
-		puff(0, here + v3(0.6, 0.45, 0.3) * k, 0.85, 0.6, pale, 2, v3(3, 0.4, 0) * k)
-		puff(0, here + v3(-0.8, 0.4, 0.3) * k, 0.7, 0.6, pale, 2, v3(-3, 0.4, 0) * k)
-	end)
-end
-
-local function wind(job: Job, k: number, here: Vector3, there: Vector3, phone: boolean, rng: Random)
-	local air, dust = rgb(238, 250, 244), rgb(214, 196, 160)
-	local start = here + (there - here).Unit * 2.4 * k
-	local OPEN = 2.0 -- here the whirl lets go
-	local function middle(t: number): Vector3
-		local x = smooth(seg(t, 0.12, OPEN))
-		return start:Lerp(there, x) + v3(0, 0, 0.9 * math.sin(x * 5.2)) * k
-	end
-	local function grown(t: number): number -- half height of the picture
-		return (1.1 + 3.1 * Motion.outCubic(seg(t, 0, 0.75)) + 0.9 * seg(t, 0.75, OPEN) + 1.1 * seg(t, OPEN, OPEN + 0.45)) * k
-	end
-	-- the picture is a closed loop, so one after the other makes one long whirl. The inner layer turns fast, the outer slowly: same speed would look like one stiff picture
-	local function layer(beat: number, size: number, tr: number, tint: Color3, z: number)
-		local t = 0
-		while t < OPEN + 0.4 do
-			local t0, t1 = t, t + beat
-			local s0, s1 = grown(t0) * size, grown(t1) * size
-			local p0, p1 = middle(t0) + UP * 0.9 * s0, middle(t1) + UP * 0.9 * s1
-			local holder = Build.part(job.model, CFrame.lookAt(p0, if (p1 - p0).Magnitude > 0.01 then p1 else p0 + UP), Vector3.one * 0.1, { Transparency = 1 })
-			local function fade(at: number): number
-				return 1 - (1 - tr) * smooth(seg(at, 0, 0.22)) * (1 - seg(at, OPEN - 0.05, OPEN + 0.42))
-			end
-			shoot(job, Build.emitter(holder, { Name = "Whirl", TextureName = "gale_body", Orientation = UPRIGHT, EmissionDirection = Enum.NormalId.Front, Speed = NumberRange.new(math.max(0.01, (p1 - p0).Magnitude / beat)), Lifetime = NumberRange.new(beat), Size = Build.ns({ 0, s0 }, { 1, s1 }),
-				Color = Build.cs(tint), LightEmission = 0.15, Transparency = Build.ns({ 0, fade(t0) }, { 0.5, fade((t0 + t1) / 2) }, { 1, fade(t1) }), FlipbookLayout = GRID, FlipbookMode = ONCE, ZOffset = z }), t0, 1)
-			t = t1
-		end
-	end
-	layer(0.4, 1, 0.12, air, 0.5)
-	if not phone then
-		layer(0.66, 1.22, 0.66, dust, -0.5)
-	end
-	-- rings on the floor and in the body give the depth that a flat picture does not have
-	local rings = {}
-	for i = 1, if phone then 1 else 3 do
-		rings[i] = disc(job, "gale_ring", 0.1, 0.1 * i)
-	end
-	Runner.every(job, function(j: Job): boolean?
-		local t = j.t
-		local s, vis = grown(t), smooth(seg(t, 0, 0.3)) * (1 - seg(t, OPEN, OPEN + 0.5))
-		for i, set in rings do
-			local h = ({ 0.035, 0.55, 1.15 })[i]
-			local wide = ({ 1.55, 0.95, 1.75 })[i] * (1 + 0.5 * seg(t, OPEN, OPEN + 0.5))
-			set(CFrame.new(middle(t) + UP * (0.06 * k + (h - 0.035) * s)) * CFrame.Angles(if i == 1 then 0 else 0.10, 0, if i == 1 then 0 else 0.13 * (-1) ^ i) * CFrame.Angles(0, t * ({ 7, 11, 8 })[i], 0), wide * s, if i == 1 then dust else air, 1 - vis * ({ 0.6, 0.42, 0.42 })[i])
-		end
-		return false
-	end)
-	-- dust at the foot
-	for i = 1, if phone then 5 else 11 do
-		local t0 = 0.05 + i * (OPEN - 0.1) / (if phone then 5 else 11)
-		local a = rng:NextNumber(0, 6.28)
-		local out = v3(math.cos(a), 0.25, math.sin(a))
-		local holder = Build.part(job.model, CFrame.lookAt(middle(t0) + v3(0, 0.45, 0) * k, middle(t0) + v3(0, 0.45, 0) * k + out), Vector3.one * 0.1, { Transparency = 1 })
-		shoot(job, Build.emitter(holder, { Name = "Dust", TextureName = "flip_mist_4x4", EmissionDirection = Enum.NormalId.Front, Speed = NumberRange.new(7 * k), Drag = 3, Lifetime = NumberRange.new(0.85), RotSpeed = NumberRange.new(70), Size = Build.ns({ 0, 1 * k }, { 1, 2.3 * k }),
-			Color = Build.cs(dust), LightEmission = 0, Transparency = Build.ns({ 0, 0.2 }, { 1, 0.5 }), FlipbookLayout = GRID, FlipbookMode = ONCE, ZOffset = 0.2 }), t0, 1)
-	end
-	-- leaves: they are what makes the wind visible. Lifted at the floor, carried up in the whirl, thrown out at the top, then they rock down
-	local COLOURS = { rgb(226, 92, 44), rgb(240, 150, 48), rgb(250, 200, 74), rgb(190, 58, 44), rgb(150, 164, 70) }
-	for i = 1, if phone then 12 else 26 do
-		local size = rng:NextNumber(0.7, 1.1) * k
-		local card = Build.card(job.model, CFrame.new(start), Vector2.new(size * 0.8, size), "leaf", COLOURS[i % #COLOURS + 1], 1)
-		local born, up = rng:NextNumber(0, 1.1), rng:NextNumber(0.75, 1.25)
-		local a0, turn = rng:NextNumber(0, 6.28), rng:NextNumber(6.5, 9.5)
-		local tip, tilt, wide = rng:NextNumber(0, 6.28), rng:NextNumber(4, 9), rng:NextNumber(0.85, 1.25)
-		local rest = start + (there - start) * rng:NextNumber(-0.1, 0.95) + v3(rng:NextNumber(-1.6, 1.6), 0, rng:NextNumber(-1.8, 1.8)) * k
-		local free: Vector3? = nil
-		local speed, before = Vector3.zero, rest
-		local land = -1
-		Runner.every(job, function(j: Job, dt: number): boolean?
-			local t = j.t
-			local p: Vector3
-			local spin = CFrame.Angles(t * tilt + tip, a0 + t * 3, math.sin(t * 5 + tip) * 0.8)
-			local on = math.min(1, t / 0.15)
-			if t < born then -- lies on the floor and starts to tremble
-				p = rest + UP * 0.07 * k
-				spin = CFrame.Angles(0, a0, 0.35 * seg(t, born - 0.25, born) * math.sin(t * 50))
-			elseif not free then
-				local x = seg(t, born, born + 1.15 * up)
-				local s = grown(t)
-				local h = smooth(x) * 1.62
-				local r = (0.11 + 0.62 * (h / 1.75) ^ 1.55) * s * wide * 1.08
-				local a = a0 + turn * (t - born) * (1.25 - 0.35 * x)
-				local q = middle(t) + v3(math.cos(a) * r, 0.12 * k + h * s, math.sin(a) * r)
-				p = rest:Lerp(q, smooth(math.min(1, (t - born) / 0.3)))
-				if x >= 1 or t > OPEN then
-					free = p
-					speed = (p - before) / math.max(dt, 0.004) * 0.55 + UP * 3 * k
-				end
-			else
-				speed += (v3(0, -17 * k, 0) - speed * 2.1) * dt + v3(math.cos(t * 6 + tip), 0, math.sin(t * 5 + a0)) * 16 * k * dt
-				p = (free :: Vector3) + speed * dt
-				if p.Y <= here.Y + 0.08 * k then
-					p = v3(p.X, here.Y + 0.08 * k, p.Z)
-					speed *= v3(0.86, 0, 0.86)
-					if land < 0 then
-						land = t
-					end
-					spin = CFrame.Angles(0, a0 + tip, 0)
-				end
-				free = p
-			end
-			before = p
-			Build.cardMove(card, CFrame.new(p) * spin)
-			Build.cardSet(card, nil, nil, math.max(1 - on, seg(t, j.life - 0.35, j.life - 0.02)))
-			return false
-		end)
-	end
-end
-
-local function cloth(job: Job, k: number, here: Vector3, there: Vector3, phone: boolean, rng: Random)
-	local red, dark, gold = rgb(206, 34, 52), rgb(92, 10, 34), rgb(246, 200, 112)
-	local fwd = (there - here).Unit
-	local side = fwd:Cross(UP)
-	local hand = here + (fwd * 1.75 + side * 0.55 + v3(0, 3.35, 0)) * k
-	local N = if phone then 26 else 44
-	local TURNS, LOW, HIGH = 2.6, 1.3, 3.75
-	local DEEP, WIDE, MEAN = 1.2, 2.42, 1.87 -- half axes of the wrapping: the arms of a block figure hang outside, 2 studs from the middle
-	local line = (there - hand).Magnitude * 0.93
-	local whole = line + TURNS * 2 * math.pi * MEAN * k -- length that has to come out of the sleeve
-	local piece = whole / N
-	local TIGHT, RIP = 0.58, 1.12
-	local light = v3(-0.35, 0.72, 0.6).Unit
-	local holder = Build.anchor(job.model, CFrame.identity)
-	local joints: { Attachment } = {}
-	local pieces: { { body: Beam, trim: Beam } } = {}
-	for i = 0, N do
-		joints[i + 1] = Build.attachment(holder)
-	end
-	for i = 1, N do
-		local function make(name: string, z: number): Beam
-			return Build.beam(holder, joints[i], joints[i + 1], { TextureName = name, TextureMode = Enum.TextureMode.Stretch, TextureLength = 1, TextureSpeed = 0, FaceCamera = false, Segments = 1, LightEmission = 0, ZOffset = z, Transparency = Build.ns(0), Enabled = false })
-		end
-		pieces[i] = { body = make(if i == N then "cloth_tail" else "cloth_body", 0), trim = make(if i == N then "cloth_tail_trim" else "cloth_trim", 0.03) }
-	end
-	-- where the cloth is at the distance d from the hand, and which way its width points
-	local function at(d: number, t: number): (Vector3, Vector3)
-		local calm = 1 - smooth(seg(t, TIGHT - 0.14, TIGHT))
-		local back = seg(t, RIP, RIP + 0.1)
-		local r = (1.12 - 0.12 * smooth(seg(t, TIGHT - 0.12, TIGHT)) + 0.07 * math.exp(-10 * math.max(0, t - TIGHT)) * math.sin(40 * (t - TIGHT)) * (if t > TIGHT then 1 else 0)) * k
-		local a0 = math.atan2(side:Dot(hand - there), fwd:Dot(hand - there))
-		local function round(q: number): Vector3
-			local a = a0 + 0.9 + q
-			return there + (fwd * math.cos(a) * DEEP + side * math.sin(a) * WIDE) * r + UP * (LOW + (HIGH - LOW) * math.min(1, q / (TURNS * 6.283)) + 0.16 * math.sin(q * 0.5 + 1)) * k
-		end
-		if d < line then
-			local x = d / line
-			local env = math.sin(math.pi * math.min(1, x * 1.02)) ^ 0.75
-			local wave = (0.95 * calm + 0.8 * back) * env
-			local mid = hand:Lerp(round(0), x) - UP * 4 * x * (1 - x) * (0.12 + 0.25 * calm) * k
-			local ph = d / k * 1.05 - t * 19
-			local p = mid + (UP * math.sin(ph) * 0.62 + side * math.cos(ph * 0.8 + 0.6) * 0.75) * wave * k
-			local roll = (0.35 + 0.95 * math.sin(d / k * 0.62 - t * 11)) * (0.25 + 0.75 * calm) * env
-			return p, (UP * math.cos(roll) + side * math.sin(roll)).Unit
-		end
-		local q = (d - line) / (MEAN * k)
-		local a = a0 + 0.9 + q
-		local flutter = 0.45 * calm * math.sin(q * 3 - t * 16)
-		return round(q) + (fwd * math.cos(a) + side * math.sin(a)) * (0.5 * calm * math.max(0, math.sin(q * 2.2 - t * 15))) * k, (UP + (fwd * math.cos(a) + side * math.sin(a)) * flutter + (side * math.cos(a) - fwd * math.sin(a)) * 0.12).Unit
-	end
-	Runner.every(job, function(j: Job): boolean?
-		local t = j.t
-		local out = whole * (1 - (1 - seg(t, 0, TIGHT - 0.1)) ^ 1.9)
-		local first = 1
-		if t > RIP then -- the wrapped part is torn, the rest whips back into the sleeve
-			out = line * (1 - Motion.inCubic(seg(t, RIP + 0.02, RIP + 0.42)))
-		end
-		local ps, ws = {}, {}
-		for i = 0, N do
-			local d = math.max(0, out - (N - i) * piece)
-			local p, w = at(d, t)
-			ps[i + 1], ws[i + 1] = p, w
-			if d <= 0 then
-				first = i + 1
-			end
-		end
-		local shade = {}
-		for i = 0, N do
-			local a, b = ps[math.max(1, i)], ps[math.min(N + 1, i + 2)]
-			local d = b - a
-			local dir = if d.Magnitude > 0.001 then d.Unit else fwd
-			local w = ws[i + 1]
-			w = (w - dir * w:Dot(dir)).Unit -- the width stands square on the way, otherwise the cloth gets thin in the bends
-			joints[i + 1].CFrame = CFrame.fromMatrix(ps[i + 1], dir, w)
-			local n = dir:Cross(w)
-			if out > line and out - (N - i) * piece > line and n:Dot(v3(ps[i + 1].X - there.X, 0, ps[i + 1].Z - there.Z)) < 0 then
-				n = -n -- wrapped: only the outer side can be seen
-			end
-			shade[i + 1] = math.clamp(0.52 + 0.6 * n:Dot(light), 0.08, 1)
-		end
-		for i = 1, N do
-			local on = i >= first and out > 0.2 and (ps[i + 1] - ps[i]).Magnitude > 0.01
-			for q, b in { pieces[i].body, pieces[i].trim } do
-				b.Enabled = on
-				if on then
-					local function wide(x: number): number
-						return (0.55 + 0.6 * smooth(math.clamp((out - (N - x) * piece) / (2.2 * k), 0, 1))) * k
-					end
-					b.Width0, b.Width1 = wide(i - 1), wide(i)
-					local lo: Color3, hi: Color3 = if q == 1 then dark else rgb(150, 92, 52), if q == 1 then red:Lerp(rgb(255, 120, 104), 0.25) else gold
-					b.Color = Build.cs({ 0, lo:Lerp(hi, smooth(shade[i])) }, { 1, lo:Lerp(hi, smooth(shade[i + 1])) })
-				end
-			end
-		end
-		return false
-	end)
-	-- pull tight: dust leaves the cloth, one thin ring at the height of the chest
-	local ring = disc(job, "gale_ring", 0.1, 0.2)
-	Motion.animate(job, TIGHT, 0.3, Motion.outCubic, function(x: number)
-		ring(CFrame.new(there + UP * 2.8 * k) * CFrame.Angles(0.12, x * 1.5, 0.1), (2.6 + 5 * x) * k, rgb(255, 236, 220), if x >= 1 then 1 else 0.35 + 0.65 * x)
-	end)
-	-- the tear: scraps of cloth with loose threads, they brake quickly and rock down. Thin gold threads between them
-	for i = 1, if phone then 5 else 9 do
-		local q = i / (if phone then 5 else 9) * TURNS * 6.283
-		local a = q
-		local out = fwd * math.cos(a) + side * math.sin(a)
-		local p = there + (fwd * math.cos(a) * DEEP + side * math.sin(a) * WIDE) * k + UP * (LOW + (HIGH - LOW) * q / (TURNS * 6.283)) * k
-		local h = Build.part(job.model, CFrame.lookAt(p, p + out + UP * 0.35), Vector3.one * 0.5 * k, { Transparency = 1 })
-		shoot(job, Build.emitter(h, { Name = "Scraps", TextureName = "cloth_scrap", EmissionDirection = Enum.NormalId.Front, Speed = NumberRange.new(10 * k, 24 * k), SpreadAngle = Vector2.new(40, 40), Drag = 4.2, Acceleration = Vector3.new(0, -9 * k, 0), Rotation = NumberRange.new(0, 360), RotSpeed = NumberRange.new(-260, 260), Lifetime = NumberRange.new(0.55, 0.86),
-			Size = Build.ns({ 0, 0.72 * k, 0.24 * k }, { 0.85, 0.66 * k, 0.2 * k }, { 1, 0.1 * k }), Color = Build.cs(red:Lerp(rgb(255, 120, 104), 0.3)), LightEmission = 0, Transparency = Build.ns(0), ZOffset = 0.5 }), RIP, 2)
-		shoot(job, Build.emitter(h, { Name = "Threads", TextureName = "drop_long", EmissionDirection = Enum.NormalId.Front, Orientation = Enum.ParticleOrientation.VelocityParallel, Rotation = NumberRange.new(-90), Speed = NumberRange.new(14 * k, 30 * k), SpreadAngle = Vector2.new(50, 50), Drag = 5, Acceleration = Vector3.new(0, -14 * k, 0), Lifetime = NumberRange.new(0.3, 0.6),
-			Size = Build.ns({ 0, 0.3 * k }, { 1, 0.05 * k }), Color = Build.cs(gold), LightEmission = 0.2, Transparency = Build.ns(0.05), ZOffset = 0.6 }), RIP, 2)
-		shoot(job, Build.emitter(h, { Name = "GoldScraps", TextureName = "cloth_scrap", EmissionDirection = Enum.NormalId.Front, Speed = NumberRange.new(8 * k, 18 * k), SpreadAngle = Vector2.new(50, 50), Drag = 4, Acceleration = Vector3.new(0, -9 * k, 0), Rotation = NumberRange.new(0, 360), RotSpeed = NumberRange.new(-300, 300), Lifetime = NumberRange.new(0.5, 0.8), Size = Build.ns({ 0, 0.4 * k }, { 1, 0.1 * k }), Color = Build.cs(gold), LightEmission = 0, Transparency = Build.ns(0), ZOffset = 0.7 }), RIP, 1)
-	end
 end
 
 local function sand(job: Job, k: number, here: Vector3, there: Vector3, phone: boolean, rng: Random)
@@ -595,7 +298,7 @@ local function light(job: Job, k: number, _here: Vector3, there: Vector3, phone:
 	end
 end
 
-local KINDS: { [string]: (Job, number, Vector3, Vector3, boolean, Random) -> () } = { smoke = smoke, wind = wind, cloth = cloth, sand = sand, gravity = gravity, light = light }
+local KINDS: { [string]: (Job, number, Vector3, Vector3, boolean, Random) -> () } = { sand = sand, gravity = gravity, light = light }
 
 function Arts.build(job: Job, ctx: any, kind: string)
 	local k: number = ctx.scale or 1
@@ -608,7 +311,7 @@ function Arts.build(job: Job, ctx: any, kind: string)
 		there = here + (if flat.Magnitude > 0.1 then flat.Unit else fwd) * 3 * k
 	end
 	KINDS[kind](job, k, here, v3(there.X, here.Y, there.Z), not Quality.allows(2), Random.new(ctx.seed or 5))
-	Sounds.at(job, 0, "art_" .. kind, Build.anchor(job.model, CFrame.new((if kind == "smoke" or kind == "cloth" then here else there) + UP * 2 * k)), 1, 160 * k)
+	Sounds.at(job, 0, "art_" .. kind, Build.anchor(job.model, CFrame.new(there + UP * 2 * k)), 1, 160 * k)
 end
 
 return Arts

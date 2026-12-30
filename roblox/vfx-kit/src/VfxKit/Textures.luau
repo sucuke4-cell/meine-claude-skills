@@ -197,6 +197,27 @@ Textures.ids = {
 	thorn_bits = "", -- 16 different splinters, 4 x 4, still
 	rift_floor = "", -- the same black lightning flat on the floor
 	rift_vein = "", -- grey: its light
+	-- fourteenth set, drawn 2026-12-30 by tools/veil_textures.py, NOT uploaded yet: smoke, air, silk (Veils.luau), all in colour
+	veil_puff_a = "", -- 4 x 4: a ball of smoke with depth, ends as threads (light from the upper left: turn it only a little)
+	veil_puff_b = "",
+	veil_limb_a = "", -- a piece of smoke with round ends, for the men of smoke
+	veil_limb_b = "",
+	veil_trunk = "",
+	veil_head = "",
+	veil_curl = "", -- 4 x 4: a push to the right goes through smoke, both sides roll up
+	veil_curl_l = "", -- the same to the left
+	veil_floor = "", -- fog on the floor from above
+	veil_eyes = "",
+	veil_thread = "", -- one last thread
+	gust_wall = "", -- strokes of air, closes along its length: wall of a whirl
+	gust_line = "", -- one stroke of air (long and narrow, for beams)
+	gust_band = "", -- the same without ends, closes along its length
+	gust_dash = "", -- the same in a square, for particles
+	gust_skirt = "", -- dust at the foot of a whirl from above
+	silk_face = "", -- red silk with woven gold, closes along its length
+	silk_back = "", -- its golden lining
+	silk_end = "", -- the end with a fringe
+	silk_end_back = "",
 }
 
 local warned: { [string]: boolean } = {}

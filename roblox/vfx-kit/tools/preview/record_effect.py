@@ -11,7 +11,7 @@ CTX="layers = 3, scale = 1.2, cf = M.CFrame.new(0, 0, 0)" (environment) = more f
 BODY=name.body.json (from bodies.py, bodies2.py) = both people have real limbs (R15) that move in the recording; the effect gets them as ctx.character and
 ctx.targetCharacter. Models and parts with the attribute Film are not written down then: the director draws them in full dress.
 Lines  //USE file.js  and  //DATA NAME file.json  in the director bring in figure.js and the body data of bodies.py.
-CAM="x, y, z" (environment) overrides the camera, DAY=1 = daylight."""
+CAM="x, y, z" (environment) overrides the camera, CAMWAY="t, x, y, z; t, x, y, z" moves it (cloth and faces ask which side the camera sees), DAY=1 = daylight."""
 import json, math, os, re, subprocess, sys, tempfile
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 name, luau, out = sys.argv[1:4]; quality = int(sys.argv[4]) if len(sys.argv) > 4 else 2; director = open(sys.argv[5], encoding="utf-8").read() if len(sys.argv) > 5 else ""
@@ -27,7 +27,7 @@ if bodyd:  # joint + turn of every block -> middle of the block (sizes as in fig
     people = "{ t0 = %g, fps = %g, " % (bodyd["t0"], bodyd["fps"]) + ", ".join(f'{w} = {{ ' + ", ".join('%s = { %s, { %s } }' % (BL[k][0], ", ".join(map(str, BL[k][1:])), ", ".join("{" + ",".join(f"{x:.4g}" for x in f) + "}" for f in fr)) for k, fr in bodyd["who"][w].items()) + " }" for w in ("hero", "foe")) + " }"
 subprocess.run([sys.executable, os.path.join(ROOT, "tools/smoke/build_smoke.py")], check=True, stdout=subprocess.DEVNULL)
 src = open(os.path.join(ROOT, "out/smoke.luau"), encoding="utf-8").read(); head = src[:src.index("local function run(name, kind)")]
-lua = head + "\nlocal HAND = {" + ",".join("{" + ",".join(map(str, h)) + "}" for h in hand) + "}\n" + f'local NAME, Q = "{name}", {quality}\nlocal PICS = {"true" if os.environ.get("PICS") else "false"}\nM.workspace.CurrentCamera.CFrame = M.CFrame.new({cam})\n' + "local PEOPLE: any = " + people + r'''
+lua = head + "\nlocal HAND = {" + ",".join("{" + ",".join(map(str, h)) + "}" for h in hand) + "}\n" + f'local NAME, Q = "{name}", {quality}\nlocal PICS = {"true" if os.environ.get("PICS") else "false"}\nM.workspace.CurrentCamera.CFrame = M.CFrame.new({cam})\n' + "local WAY: any = {" + ",".join("{" + q + "}" for q in os.environ.get("CAMWAY", "").split(";") if q.strip()) + "}\nlocal PEOPLE: any = " + people + r'''
 kit.setQuality(Q)
 if PICS then for name, i in kit.Textures.ids do if i == "" then kit.Textures.ids[name] = "pic://" .. name end end end
 local function n(x) return string.format("%.3f", x) end
@@ -70,6 +70,15 @@ while h.job.alive and t < 12 do
 	t += dt
 	act(t)
 	hand(t) -- like Roblox: the animation moves the hand first, then the effect runs
+	for i, q in WAY do
+		local z = WAY[i + 1]
+		if t >= q[1] or i == 1 then
+			local u = if z then math.clamp((t - q[1]) / (z[1] - q[1]), 0, 1) else 0
+			u = u * u * (3 - 2 * u)
+			local e = z or q
+			M.workspace.CurrentCamera.CFrame = M.CFrame.new(q[2] + (e[2] - q[2]) * u, q[3] + (e[3] - q[3]) * u, q[4] + (e[4] - q[4]) * u)
+		end
+	end
 	M.step(dt)
 	local parts, beams, live = {}, {}, 0
 	for _, o in h.job.model:GetDescendants() do

@@ -34,6 +34,7 @@ local Breath = require(script.Breath)
 local Blast = require(script.Blast)
 local Cuts = require(script.Cuts)
 local Bolts = require(script.Bolts)
+local Veils = require(script.Veils)
 local Arts = require(script.Arts)
 local Wonders = require(script.Wonders)
 local Marvels = require(script.Marvels)
@@ -80,6 +81,7 @@ local VfxKit = {
 	Blast = Blast,
 	Cuts = Cuts,
 	Bolts = Bolts,
+	Veils = Veils,
 	Arts = Arts,
 	Wonders = Wonders,
 	Marvels = Marvels,
@@ -571,16 +573,13 @@ return {
 	halt = { go = 0.55, stop = 1.23, count = 38, free = false, hands = { "open", "open" }, mood = { { 0, "focus" }, { 0.55, "effort" }, { 1.05, "focus" } }, data = "P=O[OQOCFTO_P0O,O]P*SGP5O?MVPIP+OgObOyOzO{O{OzOyT3S7OdP)P=G9ORP4P-OYI-ODP=OZOQOIFWO[P-O-ObO}SXP6O?MRPJP,O_OcOzOzO|OyOzO{T4S5OdP)P=G;OQP4P-OYI-OEP=OYOQOJFWOZP-O0ObOwSdP:O?MPPIP,OYObO{OzO}OtOzP$T4S8OdP*P=G9OMP5P,OYI-OEP>OYOROMFYO]P+O6O^OlS~PBO>MHPJP,OLO]O|OzP#OkOzP'T4S<OdP,P=G9ODP5P,OYI+OFP>OYOROQF^O]P&OAO^OdT6PIO>M<PHP0O8OQO}OzP%OUOzP6T5SKOeP-P=G<O4P5P,OXI*OGP>OYOROSFeOZP%OKO_OXTIPJO:M4PFP4O+O@P'OzP)ODOzP@T6SfOgP1P?GFNzP5P,OXI+OGP?OYOSOWFfOZO}OaObONTWPIO1M1PFP>NpO%P.OzP*O2OzPLT8T)OjP5PBG]N[P5P,OXI+OFP@OXOTO[FvOVOyOlOfOHT[POO+M+PFPWNYNZP.OzP+O'OzPoT7THOnP9PIH5N:P6P,OXI-OFPAOYOVOaG5OUOtOqOhOETXPPO#M#PFQ+NTN-P6OzP+O(OzQ1T4TZOtP=PQHuN-P6P+OXI2OFPCO[OXOdGVOROsOsOkOBTRPPN{LuPGQmNZMQP4OzP+O&OzQYT'T]OzP<PZHvNMP7P+OXI6OGPGO^O[OeG{OQOqOoOgO@TIPTO#LoPLRpO)M%P(OzP.NwOzQvSuTNP'P8PfHUO%P7P+OXI:OHPLObObOeHAOSOtOmOhO>TCPNN}LrPKT0O]L@OtOzP2N]OzR@SnT.P3P0PnHIOPP8P+OXI=OKPROfOjObHNO[OsOoOYOBTCPPO0M#PSUZP;KOOJOzP/N{OzQ}SpSdP9P*PrHdO_P8P*OXI=OKPYOfOqOaHHO[OuOrOVOCTJPNO?M8PWVWP:JDO:OzP*OiOzQ#T%S$P9P(PrHROaP8P+OYI=OGP_OiOxOZH?OdOuOqOKODTSPOOJMPP[W*P,IWO7OzP)P&OzP[TAR=P9P)PsHVOWP9P,OZI@O@PdOjO}OVH=OeOvOjOAODTZPSORMiPfW@P7I+OCOzP(P#OzPOTcQxP9P(PsHWO]P9P,O[IFO?PgOlP&ORH?OhOwOdO9OCT^PUOYMsPjWDPBHnOUOzO}OxOzP5TwQoP:P(PtH]O[P8P,O]IGO@PiOmP(OPHEOiOyOXO3OATaPWO]MxPmW<PBH]OcOzO|OuOzP0U*QrP:P(PtHaOYP8P-O]IHO?PkOnP+ONHHOjOyOUO0OATbPWO_MxPnW:PJHVOkOzOzOpOzP$U4QzP:P(PtHcOZP9P-O^IIO>PmOnP-OLHLOiOzORO.OATaPWObMvPnW-PBHKOpOzOyOlOzP#U:R-P:P(PuHcOYP9P-O^IJO=PnOoP.OIHOOiO~OQO,O@T_PVObMrPnW&PGHKOsOzOyOiOzP%U?R?P:P(PuHdOYP9P-O^IJO<PoOpP0OHHROjO~OQO+O@T]PUOaMoPnW(PWHROvOzO{OhOzP0UCRSP:P(PuHfO]P9P-O^IKO;PpOpP1OIHTOhP#OQO-O?T]PTO_MnPnW0PwHcOyOzO{OgOzP/UFRiP:P(PuHfO]P9P.O^ILO<PqOpP2OHHVOhP#OQO-O?T[PSO^MnPnW8Q9HtO{OzO{OdOzP4UGR~P:P(PuHfO^P9P.O_IMO>PqOpP3OGHZOgP$OQO,OATXPSO_MkPoWBQYI.O|OzO{OaOzP5UES:P:P(PuHgO_P9P.O_IPOAPrOpP4OGH[OgP$OSO*O?TWPTOaMkPrWHQyICO~OzO{O[OzP/UCSUP;P(PuHgOaP9P.O_ISO@PsOpP5OGH^OeP&ORO+O>TVPTOaMlPtWBR-IMO~OzO{OWOzOzU@SwP;P)PuHhObP:P.O_IVO?PtOqP6OFHcOdP$ORO)O@TTPVOeMjPvW2R*INP#OzO{OSOzOrU=T?P;P)PuHiOeP:P.OaI]O@PtOpP7OGHdOcP$OQO+O?TSPUOdMlPxVyR'IJP$OzO{OPOzOtU9TjP;P)PvHjOdP;P.ObIaOAPuOqP8OGHiObP%OQO,O@TQPSOcMjPyVhR'IMP'OzOzONOzOzU4U:P:P(PvHlOdP;P.ObIeOCPvOqP9OGHmObP%OOO,O@TOPROcMjPzVXR/IUP*OzOzOOOzO~U.UgP:P(PvHoOfP<P.ObIjOAPvOrP;OFHqOaP'OMO,O?TMPQOcMiP|VOR;IdP+OzOyOPOzP'U&V3P:P)PvHoOgP<P/OcIrOCPwOrP<OEHvOaP'OKO+O?TKPQOdMeP}VIRGIsP)OzOwOPOzP&TzVZP;P)PwHvOjP=P/OcIwOBPxOrP<OFHxO^P'OLO.O@TIPPOeMbP~VARQI~P(OzOwOQOzP$TtW&P;P)PwH{OmP>P/OdI|O@PxOrP=OFHzO^P&ONO.O?TFPNOdMYQ#V8RWJ+P(OzOvOSOzP%ToWLP<P*PwH~OnP>P/OdJ&O>PyOrP>OFH|O]P'ONO/O?TDPMOdMUQ#V0RaJ3P(OzOwOSOzP%TiWqP<P*PwI$OnP?P/OeJ)O<PzOsP?OEI$O]P&OLO-O?TBPMOeMPQ$V(RiJ=P'OzOwOTOzP&TcX9P<P*PwI%OpP?P/OeJ5O7P{OsP@ODI'O]P'OMO,O<T?PKOdMJQ&U|RoJFP'OzOvOXOzP&T]XZP<P*PwI$OoP@P/OeJ9O5" },
 }
 ]=])
-put(kit, "Arts", "ModuleScript", [=[
+put(kit, "Arts", "ModuleScript", [[
 --!strict
--- Arts: six more KINDS of effects. Each one has its own material, its own rhythm and its own way to end.
---   smoke   = a drawn cloud that swallows a figure, runs on as a trail and opens at another place; the balls are eaten to curls. No glow, reads by day
---   wind    = air has no picture of its own: strokes, leaves and dust show it. The whirl wanders, then opens and lets everything go
---   cloth   = one long piece of cloth out of the sleeve: wave, wrapping, pull tight, tear. Every piece is lit by its own direction
+-- Arts: three more KINDS of effects. Each one has its own material, its own rhythm and its own way to end.
 --   sand    = real grains: three waves rear up one after the other, bend over, let go at the tip and pour down
 --   gravity = stones rise and circle, everything falls in, nothing at all for a moment, then it comes back
 --   light   = seal, shafts from above one after the other, feathers. Stays under white, so its edges can be read
--- ctx.cf = feet of the user, LookVector = towards the target. ctx.target = feet of the target (default: 9 studs in front).
+-- ctx.cf = feet of the user, LookVector = towards the target. ctx.target = feet of the target (default: 9 studs in front). (smoke, wind and cloth moved to Veils.luau.)
 local Build = require(script.Parent.Build)
 local Motion = require(script.Parent.Motion)
 local Runner = require(script.Parent.Runner)
@@ -592,10 +591,10 @@ local rgb = Color3.fromRGB
 local v3 = Vector3.new
 local UP = Vector3.yAxis
 local GRID, ONCE = Enum.ParticleFlipbookLayout.Grid4x4, Enum.ParticleFlipbookMode.OneShot
-local ACROSS, UPRIGHT = Enum.ParticleOrientation.VelocityPerpendicular, Enum.ParticleOrientation.FacingCameraWorldUp
+local ACROSS = Enum.ParticleOrientation.VelocityPerpendicular
 
 local Arts = {}
-Arts.LIFE = { smoke = 1.9, wind = 3, cloth = 2, sand = 2.3, gravity = 2.9, light = 3.4 }
+Arts.LIFE = { sand = 2.3, gravity = 2.9, light = 3.4 }
 
 local function seg(t: number, a: number, b: number): number
 	return math.clamp((t - a) / (b - a), 0, 1)
@@ -630,300 +629,6 @@ local function shoot(job: Job, e: ParticleEmitter, at: number, n: number)
 	Runner.at(job, at, function()
 		e:Emit(n)
 	end)
-end
-
-local function smoke(job: Job, k: number, here: Vector3, there: Vector3, phone: boolean, rng: Random)
-	local pale, shade = rgb(247, 243, 250), rgb(168, 158, 192)
-	local way = there - here
-	local dir = way.Unit
-	local function puff(at: number, p: Vector3, size: number, life: number, tint: Color3, z: number, speed: Vector3?, name: string?)
-		local v = speed or v3(0, 0.6, 0)
-		local holder = Build.part(job.model, CFrame.lookAt(p, p + v), Vector3.one * 0.1, { Transparency = 1 })
-		shoot(job, Build.emitter(holder, { Name = "Smoke", TextureName = name or (if rng:NextNumber() < 0.5 then "smoke_curl_a" else "smoke_curl_b"), EmissionDirection = Enum.NormalId.Front, Speed = NumberRange.new(v.Magnitude), Drag = 3, Lifetime = NumberRange.new(life), Rotation = NumberRange.new(rng:NextNumber(-24, 24)),
-			Size = Build.ns({ 0, size * 1.9 * k }, { 0.1, size * 1.35 * k }, { 0.24, size * k }, { 1, size * k }), Color = Build.cs({ 0, tint }, { 0.7, tint }, { 1, tint:Lerp(shade, 0.5) }), LightEmission = 0, Transparency = Build.ns({ 0, 0 }, { 0.66, 0 }, { 0.9, 1 }, { 1, 1 }) --[[gone before only thin curls are left]], FlipbookLayout = GRID, FlipbookMode = ONCE, ZOffset = z }), at, 1)
-	end
-	-- one cloud: dark ball behind, big ball, smaller ones that roll out along the floor
-	local function cloud(at: number, p: Vector3, size: number, life: number)
-		puff(at, p + v3(0.5, 2.9, 0) * k, size * 1.16, life * 0.94, shade, 0)
-		puff(at, p + v3(0, 2.5, 0) * k, size * 1.06, life, pale, 2.6, nil, "smoke_curl_a")
-		local n = if phone then 3 else 7
-		for i = 1, n do
-			local a = i / n * 2 * math.pi + rng:NextNumber(-0.3, 0.3)
-			local out = v3(math.cos(a), 0, math.sin(a))
-			puff(at + 0.03 + 0.012 * i, p + (out * 0.9 + v3(0, 0.75 + 0.3 * rng:NextNumber(), 0)) * k, size * rng:NextNumber(0.32, 0.5), life * rng:NextNumber(0.62, 0.85), pale:Lerp(shade, rng:NextNumber(0, 0.35)), 2.8 + out.Z, out * 7 * k)
-		end
-	end
-	cloud(0, here, 3.3, 1.05)
-	-- the trail: every ball a little later and smaller, low above the floor
-	local n = if phone then 5 else 9
-	for i = 1, n do
-		local x = i / (n + 1)
-		local p = here + way * x + v3(0, (1.5 + 0.9 * math.sin(x * math.pi) + rng:NextNumber(-0.3, 0.3)) * k, 0)
-		puff(0.15 + 0.19 * x, p, 1.45 - 0.55 * x, 0.72, pale:Lerp(shade, 0.12), 0.6, dir * 9 * k + UP * k)
-	end
-	cloud(0.38, there, 3.35, 1)
-	-- soft shadow under both clouds: without it they hang in the air
-	for i, p in { here, there } do
-		local t0 = if i == 1 then 0 else 0.38
-		local dark = Build.card(job.model, CFrame.new(p + v3(0, 0.07 * k, 0)), Vector2.one, "glow_soft", rgb(38, 30, 52), 1)
-		Motion.animate(job, t0, 1, Motion.linear, function(x: number)
-			Build.cardSet(dark, Vector2.one * (5 + 7 * Motion.outCubic(math.min(1, x * 3))) * k, nil, 1 - 0.5 * math.min(1, x * 8) * (1 - smooth(seg(x, 0.45, 1))))
-		end)
-	end
-	-- what is left behind: a piece of wood that drops out of the cloud, bounces once and lies there
-	local wood, cut = rgb(122, 84, 54), rgb(226, 190, 138)
-	local log = Build.part(job.model, CFrame.new(here + v3(0, 3, 0) * k), v3(2.7, 1.05, 1.05) * k, { Shape = Enum.PartType.Cylinder, Material = Enum.Material.Wood, Color = wood, Transparency = 1 })
-	local ends = { Build.part(job.model, log.CFrame, v3(0.06, 0.86, 0.86) * k, { Shape = Enum.PartType.Cylinder, Material = Enum.Material.Wood, Color = cut, Transparency = 1 }), Build.part(job.model, log.CFrame, v3(0.06, 0.86, 0.86) * k, { Shape = Enum.PartType.Cylinder, Material = Enum.Material.Wood, Color = cut, Transparency = 1 }) }
-	Runner.every(job, function(j: Job): boolean?
-		local t = j.t - 0.1
-		if t < 0 then
-			return false
-		end
-		local fall = math.sqrt(2 * 2.5 / 34)
-		local y = 0.53
-		if t < fall then
-			y = 3.03 - 17 * t * t
-		elseif t < fall + 0.24 then
-			local b = (t - fall) / 0.24
-			y = 0.53 + 0.62 * 4 * b * (1 - b)
-		end
-		local roll = math.min(t, 0.75)
-		local at = CFrame.new(here + (v3(0, y, 0) + dir * 0.5 * roll) * k) * CFrame.Angles(0, 0.5 + 0.5 * smooth(seg(t, 0, 0.6)), 1.25 * (1 - smooth(seg(t, 0, fall + 0.02))) + 0.16 * math.sin(math.pi * seg(t, fall, fall + 0.24)))
-		local gone = seg(j.t, j.life - 0.22, j.life - 0.02)
-		log.CFrame, log.Transparency = at, gone
-		for i, e in ends do
-			e.CFrame, e.Transparency = at * CFrame.new((if i == 1 then 1.35 else -1.35) * k, 0, 0), gone
-		end
-		return false
-	end)
-	Runner.at(job, 0.5, function()
-		puff(0, here + v3(0.6, 0.45, 0.3) * k, 0.85, 0.6, pale, 2, v3(3, 0.4, 0) * k)
-		puff(0, here + v3(-0.8, 0.4, 0.3) * k, 0.7, 0.6, pale, 2, v3(-3, 0.4, 0) * k)
-	end)
-end
-
-local function wind(job: Job, k: number, here: Vector3, there: Vector3, phone: boolean, rng: Random)
-	local air, dust = rgb(238, 250, 244), rgb(214, 196, 160)
-	local start = here + (there - here).Unit * 2.4 * k
-	local OPEN = 2.0 -- here the whirl lets go
-	local function middle(t: number): Vector3
-		local x = smooth(seg(t, 0.12, OPEN))
-		return start:Lerp(there, x) + v3(0, 0, 0.9 * math.sin(x * 5.2)) * k
-	end
-	local function grown(t: number): number -- half height of the picture
-		return (1.1 + 3.1 * Motion.outCubic(seg(t, 0, 0.75)) + 0.9 * seg(t, 0.75, OPEN) + 1.1 * seg(t, OPEN, OPEN + 0.45)) * k
-	end
-	-- the picture is a closed loop, so one after the other makes one long whirl. The inner layer turns fast, the outer slowly: same speed would look like one stiff picture
-	local function layer(beat: number, size: number, tr: number, tint: Color3, z: number)
-		local t = 0
-		while t < OPEN + 0.4 do
-			local t0, t1 = t, t + beat
-			local s0, s1 = grown(t0) * size, grown(t1) * size
-			local p0, p1 = middle(t0) + UP * 0.9 * s0, middle(t1) + UP * 0.9 * s1
-			local holder = Build.part(job.model, CFrame.lookAt(p0, if (p1 - p0).Magnitude > 0.01 then p1 else p0 + UP), Vector3.one * 0.1, { Transparency = 1 })
-			local function fade(at: number): number
-				return 1 - (1 - tr) * smooth(seg(at, 0, 0.22)) * (1 - seg(at, OPEN - 0.05, OPEN + 0.42))
-			end
-			shoot(job, Build.emitter(holder, { Name = "Whirl", TextureName = "gale_body", Orientation = UPRIGHT, EmissionDirection = Enum.NormalId.Front, Speed = NumberRange.new(math.max(0.01, (p1 - p0).Magnitude / beat)), Lifetime = NumberRange.new(beat), Size = Build.ns({ 0, s0 }, { 1, s1 }),
-				Color = Build.cs(tint), LightEmission = 0.15, Transparency = Build.ns({ 0, fade(t0) }, { 0.5, fade((t0 + t1) / 2) }, { 1, fade(t1) }), FlipbookLayout = GRID, FlipbookMode = ONCE, ZOffset = z }), t0, 1)
-			t = t1
-		end
-	end
-	layer(0.4, 1, 0.12, air, 0.5)
-	if not phone then
-		layer(0.66, 1.22, 0.66, dust, -0.5)
-	end
-	-- rings on the floor and in the body give the depth that a flat picture does not have
-	local rings = {}
-	for i = 1, if phone then 1 else 3 do
-		rings[i] = disc(job, "gale_ring", 0.1, 0.1 * i)
-	end
-	Runner.every(job, function(j: Job): boolean?
-		local t = j.t
-		local s, vis = grown(t), smooth(seg(t, 0, 0.3)) * (1 - seg(t, OPEN, OPEN + 0.5))
-		for i, set in rings do
-			local h = ({ 0.035, 0.55, 1.15 })[i]
-			local wide = ({ 1.55, 0.95, 1.75 })[i] * (1 + 0.5 * seg(t, OPEN, OPEN + 0.5))
-			set(CFrame.new(middle(t) + UP * (0.06 * k + (h - 0.035) * s)) * CFrame.Angles(if i == 1 then 0 else 0.10, 0, if i == 1 then 0 else 0.13 * (-1) ^ i) * CFrame.Angles(0, t * ({ 7, 11, 8 })[i], 0), wide * s, if i == 1 then dust else air, 1 - vis * ({ 0.6, 0.42, 0.42 })[i])
-		end
-		return false
-	end)
-	-- dust at the foot
-	for i = 1, if phone then 5 else 11 do
-		local t0 = 0.05 + i * (OPEN - 0.1) / (if phone then 5 else 11)
-		local a = rng:NextNumber(0, 6.28)
-		local out = v3(math.cos(a), 0.25, math.sin(a))
-		local holder = Build.part(job.model, CFrame.lookAt(middle(t0) + v3(0, 0.45, 0) * k, middle(t0) + v3(0, 0.45, 0) * k + out), Vector3.one * 0.1, { Transparency = 1 })
-		shoot(job, Build.emitter(holder, { Name = "Dust", TextureName = "flip_mist_4x4", EmissionDirection = Enum.NormalId.Front, Speed = NumberRange.new(7 * k), Drag = 3, Lifetime = NumberRange.new(0.85), RotSpeed = NumberRange.new(70), Size = Build.ns({ 0, 1 * k }, { 1, 2.3 * k }),
-			Color = Build.cs(dust), LightEmission = 0, Transparency = Build.ns({ 0, 0.2 }, { 1, 0.5 }), FlipbookLayout = GRID, FlipbookMode = ONCE, ZOffset = 0.2 }), t0, 1)
-	end
-	-- leaves: they are what makes the wind visible. Lifted at the floor, carried up in the whirl, thrown out at the top, then they rock down
-	local COLOURS = { rgb(226, 92, 44), rgb(240, 150, 48), rgb(250, 200, 74), rgb(190, 58, 44), rgb(150, 164, 70) }
-	for i = 1, if phone then 12 else 26 do
-		local size = rng:NextNumber(0.7, 1.1) * k
-		local card = Build.card(job.model, CFrame.new(start), Vector2.new(size * 0.8, size), "leaf", COLOURS[i % #COLOURS + 1], 1)
-		local born, up = rng:NextNumber(0, 1.1), rng:NextNumber(0.75, 1.25)
-		local a0, turn = rng:NextNumber(0, 6.28), rng:NextNumber(6.5, 9.5)
-		local tip, tilt, wide = rng:NextNumber(0, 6.28), rng:NextNumber(4, 9), rng:NextNumber(0.85, 1.25)
-		local rest = start + (there - start) * rng:NextNumber(-0.1, 0.95) + v3(rng:NextNumber(-1.6, 1.6), 0, rng:NextNumber(-1.8, 1.8)) * k
-		local free: Vector3? = nil
-		local speed, before = Vector3.zero, rest
-		local land = -1
-		Runner.every(job, function(j: Job, dt: number): boolean?
-			local t = j.t
-			local p: Vector3
-			local spin = CFrame.Angles(t * tilt + tip, a0 + t * 3, math.sin(t * 5 + tip) * 0.8)
-			local on = math.min(1, t / 0.15)
-			if t < born then -- lies on the floor and starts to tremble
-				p = rest + UP * 0.07 * k
-				spin = CFrame.Angles(0, a0, 0.35 * seg(t, born - 0.25, born) * math.sin(t * 50))
-			elseif not free then
-				local x = seg(t, born, born + 1.15 * up)
-				local s = grown(t)
-				local h = smooth(x) * 1.62
-				local r = (0.11 + 0.62 * (h / 1.75) ^ 1.55) * s * wide * 1.08
-				local a = a0 + turn * (t - born) * (1.25 - 0.35 * x)
-				local q = middle(t) + v3(math.cos(a) * r, 0.12 * k + h * s, math.sin(a) * r)
-				p = rest:Lerp(q, smooth(math.min(1, (t - born) / 0.3)))
-				if x >= 1 or t > OPEN then
-					free = p
-					speed = (p - before) / math.max(dt, 0.004) * 0.55 + UP * 3 * k
-				end
-			else
-				speed += (v3(0, -17 * k, 0) - speed * 2.1) * dt + v3(math.cos(t * 6 + tip), 0, math.sin(t * 5 + a0)) * 16 * k * dt
-				p = (free :: Vector3) + speed * dt
-				if p.Y <= here.Y + 0.08 * k then
-					p = v3(p.X, here.Y + 0.08 * k, p.Z)
-					speed *= v3(0.86, 0, 0.86)
-					if land < 0 then
-						land = t
-					end
-					spin = CFrame.Angles(0, a0 + tip, 0)
-				end
-				free = p
-			end
-			before = p
-			Build.cardMove(card, CFrame.new(p) * spin)
-			Build.cardSet(card, nil, nil, math.max(1 - on, seg(t, j.life - 0.35, j.life - 0.02)))
-			return false
-		end)
-	end
-end
-
-local function cloth(job: Job, k: number, here: Vector3, there: Vector3, phone: boolean, rng: Random)
-	local red, dark, gold = rgb(206, 34, 52), rgb(92, 10, 34), rgb(246, 200, 112)
-	local fwd = (there - here).Unit
-	local side = fwd:Cross(UP)
-	local hand = here + (fwd * 1.75 + side * 0.55 + v3(0, 3.35, 0)) * k
-	local N = if phone then 26 else 44
-	local TURNS, LOW, HIGH = 2.6, 1.3, 3.75
-	local DEEP, WIDE, MEAN = 1.2, 2.42, 1.87 -- half axes of the wrapping: the arms of a block figure hang outside, 2 studs from the middle
-	local line = (there - hand).Magnitude * 0.93
-	local whole = line + TURNS * 2 * math.pi * MEAN * k -- length that has to come out of the sleeve
-	local piece = whole / N
-	local TIGHT, RIP = 0.58, 1.12
-	local light = v3(-0.35, 0.72, 0.6).Unit
-	local holder = Build.anchor(job.model, CFrame.identity)
-	local joints: { Attachment } = {}
-	local pieces: { { body: Beam, trim: Beam } } = {}
-	for i = 0, N do
-		joints[i + 1] = Build.attachment(holder)
-	end
-	for i = 1, N do
-		local function make(name: string, z: number): Beam
-			return Build.beam(holder, joints[i], joints[i + 1], { TextureName = name, TextureMode = Enum.TextureMode.Stretch, TextureLength = 1, TextureSpeed = 0, FaceCamera = false, Segments = 1, LightEmission = 0, ZOffset = z, Transparency = Build.ns(0), Enabled = false })
-		end
-		pieces[i] = { body = make(if i == N then "cloth_tail" else "cloth_body", 0), trim = make(if i == N then "cloth_tail_trim" else "cloth_trim", 0.03) }
-	end
-	-- where the cloth is at the distance d from the hand, and which way its width points
-	local function at(d: number, t: number): (Vector3, Vector3)
-		local calm = 1 - smooth(seg(t, TIGHT - 0.14, TIGHT))
-		local back = seg(t, RIP, RIP + 0.1)
-		local r = (1.12 - 0.12 * smooth(seg(t, TIGHT - 0.12, TIGHT)) + 0.07 * math.exp(-10 * math.max(0, t - TIGHT)) * math.sin(40 * (t - TIGHT)) * (if t > TIGHT then 1 else 0)) * k
-		local a0 = math.atan2(side:Dot(hand - there), fwd:Dot(hand - there))
-		local function round(q: number): Vector3
-			local a = a0 + 0.9 + q
-			return there + (fwd * math.cos(a) * DEEP + side * math.sin(a) * WIDE) * r + UP * (LOW + (HIGH - LOW) * math.min(1, q / (TURNS * 6.283)) + 0.16 * math.sin(q * 0.5 + 1)) * k
-		end
-		if d < line then
-			local x = d / line
-			local env = math.sin(math.pi * math.min(1, x * 1.02)) ^ 0.75
-			local wave = (0.95 * calm + 0.8 * back) * env
-			local mid = hand:Lerp(round(0), x) - UP * 4 * x * (1 - x) * (0.12 + 0.25 * calm) * k
-			local ph = d / k * 1.05 - t * 19
-			local p = mid + (UP * math.sin(ph) * 0.62 + side * math.cos(ph * 0.8 + 0.6) * 0.75) * wave * k
-			local roll = (0.35 + 0.95 * math.sin(d / k * 0.62 - t * 11)) * (0.25 + 0.75 * calm) * env
-			return p, (UP * math.cos(roll) + side * math.sin(roll)).Unit
-		end
-		local q = (d - line) / (MEAN * k)
-		local a = a0 + 0.9 + q
-		local flutter = 0.45 * calm * math.sin(q * 3 - t * 16)
-		return round(q) + (fwd * math.cos(a) + side * math.sin(a)) * (0.5 * calm * math.max(0, math.sin(q * 2.2 - t * 15))) * k, (UP + (fwd * math.cos(a) + side * math.sin(a)) * flutter + (side * math.cos(a) - fwd * math.sin(a)) * 0.12).Unit
-	end
-	Runner.every(job, function(j: Job): boolean?
-		local t = j.t
-		local out = whole * (1 - (1 - seg(t, 0, TIGHT - 0.1)) ^ 1.9)
-		local first = 1
-		if t > RIP then -- the wrapped part is torn, the rest whips back into the sleeve
-			out = line * (1 - Motion.inCubic(seg(t, RIP + 0.02, RIP + 0.42)))
-		end
-		local ps, ws = {}, {}
-		for i = 0, N do
-			local d = math.max(0, out - (N - i) * piece)
-			local p, w = at(d, t)
-			ps[i + 1], ws[i + 1] = p, w
-			if d <= 0 then
-				first = i + 1
-			end
-		end
-		local shade = {}
-		for i = 0, N do
-			local a, b = ps[math.max(1, i)], ps[math.min(N + 1, i + 2)]
-			local d = b - a
-			local dir = if d.Magnitude > 0.001 then d.Unit else fwd
-			local w = ws[i + 1]
-			w = (w - dir * w:Dot(dir)).Unit -- the width stands square on the way, otherwise the cloth gets thin in the bends
-			joints[i + 1].CFrame = CFrame.fromMatrix(ps[i + 1], dir, w)
-			local n = dir:Cross(w)
-			if out > line and out - (N - i) * piece > line and n:Dot(v3(ps[i + 1].X - there.X, 0, ps[i + 1].Z - there.Z)) < 0 then
-				n = -n -- wrapped: only the outer side can be seen
-			end
-			shade[i + 1] = math.clamp(0.52 + 0.6 * n:Dot(light), 0.08, 1)
-		end
-		for i = 1, N do
-			local on = i >= first and out > 0.2 and (ps[i + 1] - ps[i]).Magnitude > 0.01
-			for q, b in { pieces[i].body, pieces[i].trim } do
-				b.Enabled = on
-				if on then
-					local function wide(x: number): number
-						return (0.55 + 0.6 * smooth(math.clamp((out - (N - x) * piece) / (2.2 * k), 0, 1))) * k
-					end
-					b.Width0, b.Width1 = wide(i - 1), wide(i)
-					local lo: Color3, hi: Color3 = if q == 1 then dark else rgb(150, 92, 52), if q == 1 then red:Lerp(rgb(255, 120, 104), 0.25) else gold
-					b.Color = Build.cs({ 0, lo:Lerp(hi, smooth(shade[i])) }, { 1, lo:Lerp(hi, smooth(shade[i + 1])) })
-				end
-			end
-		end
-		return false
-	end)
-	-- pull tight: dust leaves the cloth, one thin ring at the height of the chest
-	local ring = disc(job, "gale_ring", 0.1, 0.2)
-	Motion.animate(job, TIGHT, 0.3, Motion.outCubic, function(x: number)
-		ring(CFrame.new(there + UP * 2.8 * k) * CFrame.Angles(0.12, x * 1.5, 0.1), (2.6 + 5 * x) * k, rgb(255, 236, 220), if x >= 1 then 1 else 0.35 + 0.65 * x)
-	end)
-	-- the tear: scraps of cloth with loose threads, they brake quickly and rock down. Thin gold threads between them
-	for i = 1, if phone then 5 else 9 do
-		local q = i / (if phone then 5 else 9) * TURNS * 6.283
-		local a = q
-		local out = fwd * math.cos(a) + side * math.sin(a)
-		local p = there + (fwd * math.cos(a) * DEEP + side * math.sin(a) * WIDE) * k + UP * (LOW + (HIGH - LOW) * q / (TURNS * 6.283)) * k
-		local h = Build.part(job.model, CFrame.lookAt(p, p + out + UP * 0.35), Vector3.one * 0.5 * k, { Transparency = 1 })
-		shoot(job, Build.emitter(h, { Name = "Scraps", TextureName = "cloth_scrap", EmissionDirection = Enum.NormalId.Front, Speed = NumberRange.new(10 * k, 24 * k), SpreadAngle = Vector2.new(40, 40), Drag = 4.2, Acceleration = Vector3.new(0, -9 * k, 0), Rotation = NumberRange.new(0, 360), RotSpeed = NumberRange.new(-260, 260), Lifetime = NumberRange.new(0.55, 0.86),
-			Size = Build.ns({ 0, 0.72 * k, 0.24 * k }, { 0.85, 0.66 * k, 0.2 * k }, { 1, 0.1 * k }), Color = Build.cs(red:Lerp(rgb(255, 120, 104), 0.3)), LightEmission = 0, Transparency = Build.ns(0), ZOffset = 0.5 }), RIP, 2)
-		shoot(job, Build.emitter(h, { Name = "Threads", TextureName = "drop_long", EmissionDirection = Enum.NormalId.Front, Orientation = Enum.ParticleOrientation.VelocityParallel, Rotation = NumberRange.new(-90), Speed = NumberRange.new(14 * k, 30 * k), SpreadAngle = Vector2.new(50, 50), Drag = 5, Acceleration = Vector3.new(0, -14 * k, 0), Lifetime = NumberRange.new(0.3, 0.6),
-			Size = Build.ns({ 0, 0.3 * k }, { 1, 0.05 * k }), Color = Build.cs(gold), LightEmission = 0.2, Transparency = Build.ns(0.05), ZOffset = 0.6 }), RIP, 2)
-		shoot(job, Build.emitter(h, { Name = "GoldScraps", TextureName = "cloth_scrap", EmissionDirection = Enum.NormalId.Front, Speed = NumberRange.new(8 * k, 18 * k), SpreadAngle = Vector2.new(50, 50), Drag = 4, Acceleration = Vector3.new(0, -9 * k, 0), Rotation = NumberRange.new(0, 360), RotSpeed = NumberRange.new(-300, 300), Lifetime = NumberRange.new(0.5, 0.8), Size = Build.ns({ 0, 0.4 * k }, { 1, 0.1 * k }), Color = Build.cs(gold), LightEmission = 0, Transparency = Build.ns(0), ZOffset = 0.7 }), RIP, 1)
-	end
 end
 
 local function sand(job: Job, k: number, here: Vector3, there: Vector3, phone: boolean, rng: Random)
@@ -1169,7 +874,7 @@ local function light(job: Job, k: number, _here: Vector3, there: Vector3, phone:
 	end
 end
 
-local KINDS: { [string]: (Job, number, Vector3, Vector3, boolean, Random) -> () } = { smoke = smoke, wind = wind, cloth = cloth, sand = sand, gravity = gravity, light = light }
+local KINDS: { [string]: (Job, number, Vector3, Vector3, boolean, Random) -> () } = { sand = sand, gravity = gravity, light = light }
 
 function Arts.build(job: Job, ctx: any, kind: string)
 	local k: number = ctx.scale or 1
@@ -1182,11 +887,11 @@ function Arts.build(job: Job, ctx: any, kind: string)
 		there = here + (if flat.Magnitude > 0.1 then flat.Unit else fwd) * 3 * k
 	end
 	KINDS[kind](job, k, here, v3(there.X, here.Y, there.Z), not Quality.allows(2), Random.new(ctx.seed or 5))
-	Sounds.at(job, 0, "art_" .. kind, Build.anchor(job.model, CFrame.new((if kind == "smoke" or kind == "cloth" then here else there) + UP * 2 * k)), 1, 160 * k)
+	Sounds.at(job, 0, "art_" .. kind, Build.anchor(job.model, CFrame.new(there + UP * 2 * k)), 1, 160 * k)
 end
 
 return Arts
-]=])
+]])
 put(kit, "Blast", "ModuleScript", [[
 --!strict
 -- Blast: explosions in three sizes, built the way anime does it (measured 2026-12-29, skills/vfx-meister/references/anime-explosionen.md).
@@ -4102,7 +3807,7 @@ local function ring(job: Job, p: Vector3, at: number, name: string, a: number, b
 	burst(job, Build.anchor(job.model, CFrame.new(p)), at, 1, name, { Name = "Ring", Lifetime = NumberRange.new(life), Speed = NumberRange.new(0.01), Orientation = FLAT, Color = Build.cs(color), LightEmission = emission, Size = Build.ns({ 0, a / 2 }, { 0.35, a / 2 + (b - a) * 0.36 }, { 1, b / 2 }), Transparency = Build.ns({ 0, clear }, { 0.4, clear + 0.1 }, { 1, 1 }) })
 end
 
-Marvels.tools = { strip = strip, streak = streak, burst = burst, star = star, ring = ring } -- also used by Cuts.luau
+Marvels.tools = { strip = strip, streak = streak, burst = burst, star = star, ring = ring, limbs = limbs, through = through } -- also used by Cuts.luau, Bolts.luau and Veils.luau
 
 ------------------------------------------------------------------------------------------------ mirror
 -- The picture in the glass. A ViewportFrame lies on the pane; its camera stands where the viewer stands and looks at right angles at the pane, so the
@@ -6010,10 +5715,10 @@ Sounds.ids = {
 	bolt_sky = "",
 	bolt_arc = "",
 	bolt_black = "",
-	art_smoke = "", -- six more kinds, see Arts.luau (files: video-studio/shared/sfx_lib/arts.py)
-	art_wind = "",
-	art_cloth = "",
-	art_sand = "",
+	veil_smoke = "", -- smoke, wind, cloth: see Veils.luau (files: video-studio/shared/sfx_lib/veils.py)
+	veil_wind = "",
+	veil_cloth = "",
+	art_sand = "", -- three more kinds, see Arts.luau (files: video-studio/shared/sfx_lib/arts.py)
 	art_gravity = "",
 	art_light = "",
 	wonder_grow = "", -- plants, metal, sound, time, see Wonders.luau (files: video-studio/shared/sfx_lib/wonders.py)
@@ -6586,6 +6291,27 @@ Textures.ids = {
 	thorn_bits = "", -- 16 different splinters, 4 x 4, still
 	rift_floor = "", -- the same black lightning flat on the floor
 	rift_vein = "", -- grey: its light
+	-- fourteenth set, drawn 2026-12-30 by tools/veil_textures.py, NOT uploaded yet: smoke, air, silk (Veils.luau), all in colour
+	veil_puff_a = "", -- 4 x 4: a ball of smoke with depth, ends as threads (light from the upper left: turn it only a little)
+	veil_puff_b = "",
+	veil_limb_a = "", -- a piece of smoke with round ends, for the men of smoke
+	veil_limb_b = "",
+	veil_trunk = "",
+	veil_head = "",
+	veil_curl = "", -- 4 x 4: a push to the right goes through smoke, both sides roll up
+	veil_curl_l = "", -- the same to the left
+	veil_floor = "", -- fog on the floor from above
+	veil_eyes = "",
+	veil_thread = "", -- one last thread
+	gust_wall = "", -- strokes of air, closes along its length: wall of a whirl
+	gust_line = "", -- one stroke of air (long and narrow, for beams)
+	gust_band = "", -- the same without ends, closes along its length
+	gust_dash = "", -- the same in a square, for particles
+	gust_skirt = "", -- dust at the foot of a whirl from above
+	silk_face = "", -- red silk with woven gold, closes along its length
+	silk_back = "", -- its golden lining
+	silk_end = "", -- the end with a fringe
+	silk_end_back = "",
 }
 
 local warned: { [string]: boolean } = {}
@@ -6612,6 +6338,874 @@ end
 
 return Textures
 ]])
+put(kit, "VeilMoves", "ModuleScript", [[
+--!strict
+-- Made by tools/preview/bodies5.py, do not edit. The attacks of Veils.luau as body movement (30 pictures a second, form of MoveKit's Recorded.luau).
+-- Use: for name, pose in VeilMoves do Acting.poses[name] = pose end  (MoveKit). wind = a real tai chi player, cloth = a real dancer (pirouette), the men who run and hit are recordings; the rest is set by hand.
+-- The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217.
+return {
+	smoke = { go = 0.82, stop = 3.63, count = 110, free = false, hands = { "open", "open" }, mood = { { 0, "focus" }, { 0.82, "effort" }, { 1.32, "focus" } }, data = "OzOcP?OxPDOzOxPIOzOqO-OyR9OqP]QxP&O<O;OzP$O;OzOuSwT7PPOzOZP/OzOFP)QAP:OYOzOcPDOxPDOzOwPJOzOrO,OyR]OqPQR?P%OGL8OzP;L7OzOdTVTuPTOzO]P0OzOBP2QLP<OHOzObPJOwPFOzOvPLOzOtO)OySpOuP0SNO}OkJPOzPHJPOzO[VSVwPZOzOaP1OzO<P6Q[P>OIOzO_PPOvPHOzOtPOOzOuO%OyU2P$OiTkOsP4JROzP@JPOzOeXiY4PaOzOcP2OzO7P3QmP@OWOzO^PVOvPIOzOsPQO{OvN~OyV<P2OKUsOePQKROzP5KPOzOmZa[0PfOzOeP3OzO2P+QyPBOkOzO]PXOvPJOzOsPSO{OwN|OxW1P?O5VdOVPiLTOzP+LTOzOr]5]dPhOzOfP4OzO0O{R#PCOyOzO]PXOvPJOzOrPTO{OxNzOxWjPKO'W;OLPvMcOzP$MgOzOv^@^rPhOzOfP4OzO0OzR#PCOzOzO]PXOvPJOzOrPTO{OxNzOxX,PRN{WUOHP{NxOzO|N}OzOw^}_QPhOzOfP4OzO0OzR#PCOzOzO]PXOvPJOzOrPTO{OwNzOxX8PUNwWaOGPzOZOzOzO^OzOx_4_gPhOzOfP4OzO0OzR#PCOzOzO]PXOvPJOzOrPTO{OuNzOxX?PWNtWgOGPyOgOzOzOeOzOx_9_lPhOzOfP4OzO0OzR#PCOzOzO]PXOvPJOzOsPTO{OsNzOxXDPZNqWnOGPyOfOzOzObOzOx_?_rPhOzOfP4OzO0OzR#PCOzOzO^PXOwPJOzOsPTOzOqNzOxXHP]NnWuOFPyOgOzOzOcOzOx_F_yPhOzOfP4OzO0OzR#PBOzOzO^PXOwPJOzOtPTOzOnNzOxXLP_NlW{OFPyOiOzOzOgOzOy_La#PhOzOfP4OzO0OzR#PBOzOzO_PXOxPJOzOuPTOzOkNzOxXPPaNjX#OEPyOiOzO{OjOzOy_Qa(PhOzOfP5OzO0OzR#PBOzOzO_PXOyPJOzOvPTOzOhNzOxXUPcNhX&OEPyOgOzO|OmOzOy_Ua,PhOzOfP5OzO0OzR#PBOzOzOaPXOzPJOzOxPTOzOeNzOxX^PdNhX(OEPyOcOzO}OpOzOy_Wa.PhOzOfP5OzO0OzR#PBOzOzObPXO|PLOzOxPSOzObNzOyXkPeNhX*OEPyOKOzP'OpOzOy_Ya0PhOzOfP5OzO0OzR#PBOzOzOfPVP%PSOzO|PSOyO[NsOyYJPdNtX%OIPsMbOzPPP&OzOr_Va/PjOzOaP8OzO.OzQ~PDOzOzOhPQP.P_OyP-P^OxOVN_O|[sPHOLWfO[PTKfOzPWPvOzOi_$_xPnOzOQPCOzO*OzQ}PLOzOzOhPLP5PjOyP>PnOvOTNHP%adOTP5W+OzOyL-OzOLR%OzOg]X_CPsOzOEPMOzO%OzQ|PROzOzOgPKP2PgOyPPQ$OtOVN;P)e)NAPQV5P:O5ONOzO.S<OzOSZX^NPsOzOBPOOzO%OzQ|PTOzOzOjPVOjP@OzPKQ*OyOvNWP#esMmPVTsPJNMUFOzQ)UFOzMtXS]HPsOzODP<OzO#PVR@PNN>OxNzQ+O.O^OyOSPNP$PkOfOxb<NAPrR)P;M^UFOzPrUFOzKjVJZgPsOzOIOHOzN{PqShP8NLOwN&QJNeO7OuN7OROpQXP{P6Z0O.Q$NBO[LsUFOzOoUFOzM*T+X3PsOzOMNqOzNxO~TaP)OwOwM_QJN_O1OtMWO'O^QnQFPKV'ORP}L#O&LOUFOzP(TROzOER9UxPsOzOMNqOzNxOzTaP)OzOwMaQJNdO5OuMVO%O^QjQEPKUHOVP|K_NzLLOfOzO~O}OzO{QbU3PsOzOMNqOzNxOzTaP)OzOwMfQJNeO7OuM^O*OaQgQ@PHUkOSP}KsO#LOO1OzOzOEOzO}QiU:PsOzOMNqOzNxOzTaP)OzOwMgQJNeO6OuMaO+ObQgQ?PGUzORP}K|O%LPOlOzOyOnOzO{QqUEPsOzOMNqOzNxOzTaP)OzOwMfQJNeO6OuM_O+ObQgQ?PGUyORP}K{O%LPP$OzOzO~OzOzQrUFPsOzOMNqOzNxOzTaP)OzOwMfQJNeO6OuM_O+ObQgQ?PHUwORP}KzO%LPO}OzOzO|OzOzQqUEPsOzOMNqOzNxOzTaP)OzOwMfQJNfO7OuM^O*OaQgQ?PHUvORP}KzO%LPOwOzO{OxOzOzQqUEPsOzOMNqOzNxOzTaP)OzOwMjQINmO?OvM^O(ObQbQ;PEUvOSP}K~O&LQONOzP-O;OzO~QrUEPsOzONNsOzNxP1T[P*O@OwM}Q=O$OSOxMoO0OgQMQ$P:UmOTP{LSO5L]MvOzPKLsOzP<R4U]PsOzORO-OzNzPWT5P/NDOxNCQ*O=OpOzN8OHOpQ)PSP*UVOWPxMuOTL}KuOzPnJPOzPxSUVcPsOzOYOPOzN|PhSSP8NFOyNmPsOVP.OzNkOkOxPXOxOzU9O[PrOjOwMOJrOzP}JPOzQSUtXNPsOzObOtOzO#PWRrP@O(OzO5PhOkPCOzO>P2O{P2ODOuTwOaPmQbP1N%K.OzPkJPOzQNXSZRPtOzOgP.OzO$P1RJPFOjOzOLPfOrPKOzObPMO{OwO#OvT_OcPiS0P:NKLVOzP?KCOzPhZs]?PtOzOgP0OzO$OzRFPFOzOzORPfOrPKOzOmPVO{OsNwOwTTOdPgSmP<N]N_OzO|NMOzP(]<^GPtOzOgP0OzO$OzRFPFOzOzOQPfOqPJOzOkPUO{OuNyOwTTOdPgSoP<N]O}OzOwP-OzOt]X^]PtOzOgP0OzO$OzRFPFOzOzOPPfOpPJOzOiPTO{OwNzOwTUOdPgShP<N[P0OzOyP5OzOw]O^UPtOzOgP0OzO$OzRFPFOzOzOPPfOoPJOzOgPTO|OyN{OvTUOdPgSfP<NZP%OzO{P%OzOy]I^QPtOzOgP0OzO$OzRFPFOzOzOPPfOnPJOzOfPTO|O{NzOvTUOdPgSgP<NZO~OzO{O}OzOz]I^QPtOzOgP0OzO$OzRFPFOzOzOPPfOmPJOzOdPTO|O}NzOvTUOdPgSgP<NZO~OzO{O~OzOy]J^RPtOzOgP0OzO$OzRFPFOzOzOPPfOlPJOzObPTO|P$NzOvTUOdPgSgP<NZP#OzO{P#OzOy]J^RPtOzOgP0OzO$OzRFPFOzOzOPPfOkPJOzO_PTO|P&NzOuTUOdPgSgP<NZP#OzOzP#OzOy]J^RPtOzOgP0OzO$OzRFPFOzOzOPPfOjPJOzO]PTO|P(NzOuTUOdPgSgP<NZO~OzOzO~OzOy]J^RPtOzOgP0OzO$OzRFPFOzOzOPPfOiPJO{OZPTO|P*NzOuTUOdPgSgP<NZO}OzOzO}OzOy]J^RPtOzOgP0OzO$OzRFPFOzOzOPPfOiPJO{OYPTO|P,NzOuTUOdPgSgP<NZO|OzOzO|OzOz]J^RPtOzOgP0OzO$OzRFPFOzOzOPPfOiPJO{OXPTO}P,NzOuTUOdPgSgP<NZO{OzOzO{OzOz]J^RPtOzOgP0OzO$OzRFPFOzOzOPPgOiPIO{OXPTO}P,N{OuTUOdPgSgP<NZO{OzOxOzOzOx]J^RPtOzOgP0OzO$OzRFPFOzOzOOPhOiPGOzOXPSO|P,N}OuTSOdPhSeP<NZO{OzOuOzOzOt]K^RPtOzOhP.OzO$OzRJPEOzOzOMPkOjPDOzOYPQO|P*O&OuTOOdPiSaP<NYO{OzOrOxOzOp]N^VPsOzOiP+OzO%OzRPPDOzOzOKPnOjPAOzOZPMO|P'O-OvTHOdPjSYP;NWOzOzOpOwOzOm]S^[PsOzOkP(OzO%OzRXPBOzOzOHPrOkP=OzOZPIO|P$O4OvTAOdPmSQP;NUOyOzOpOuOzOl][^dPsOzOmP$OzO%OzRbP@OzOzOEPtOkP:OzO[PDO|O}O<OwT8OcPoSIP;NROxOzOqOuOzOm]e^mPsOzOnO|OzO%OzRiP>OzOzOCPwOlP7OzO^P@O{OzOBOwT1OcPsSAP;NNOwOzOrOtOzOn]m^uPsOzOoOzOzO%OzRnP<OzOzOAPwOmP5OzO_P<O{OvOGOwT*ObPwS:P;NJOvOzOuOtOzOq]t^|PsOzOoOyOzO%OzRoP<OzOzO@PwOmP4OzOaP9O{OtOKOwT&ObP{S6P<NFOuOzOyOtOzOv]z_%PsOzOoOyOzO%OzRoP<OzOzO@PwOnP6OzObP8O{OrOJOxT$O_Q$S4P=NAOuOzP$OvOzO}]|_(PsOzOoOzOzO%OzRpP<OzOzOBPwOpP;OzOdP:O{OtOCOwT$O]Q-S4P?N7P&OzP.P%OzP)]y_&PsOzOmP#OzO%OzRrPAOzOzODPwOqPCOzOgPAO{O{O6OxT$OXQ=S4PBN&P=OzP6P7OzP/]f^wPsOzOjP-OzO%OzRuPHOzOzOGPwOsPMOzOjPJO{P*O$OxT#ORQRS3PGMlPNOzP;PGOzP4]D^cPrOzOeP7OzO&OzRyPQOzOzOKPwOtPWOzOmPVO{P5NmOyT#OKQlS3PLMRPSOzP;PROzP8[x^FPrOzObPAOzO&OzR}PXOzOzONPwOuPcOzOpPeO{P@NVOzS~OER)S2PQM<POOzP9PYOzP:[M^(PrOzO_PFOzO&OzS#P]OzOzOPPwOvPlOzOrPqO{PHNDO{S}O>RAS2PUM+PBOzP6P[OzP9[+]dPrOzO_PFOzO&OzS#P]OzOzOOPwOuPtOzOsP|O{PLN3O|S}O9RVS2PVM#P0OzP5PYOzP7Zr]CPrO|O_PFOuO&P&S$P^ObOzOIP|OqP|O{OpQ*O|PON$O{SzO4RiS9PXM$P$OzP<PNOzP:Zm](PqP'OZPGOaO&PIS7PeN[OyO;Q+OkQ)O{OiQ4O~PUMqOyStO1R|SNPZM*O}OzPDP?OzPAZv[jPpP-ORPIOUO&PeS^PrN,OyO(Q9OdQ2O|O]Q>P$P^MaOuShO.S3StPaM4O|OzPLP5OzPD[-[NPoP/OGPKOVO&PqT4Q&N0OxNoQGOYQ:O}ONQIP(PjMPOoSXO-SFTEPfM@O{OzPSP/OzPE[F[3PmP.O=PNO_O'PkTiQ7NYOxNXQSOPQBO~O>QSP,PuMBOiSFO-SXTyPkMMO{OzPWP-OzPC[dZsPlP)O4PPOlO'PSU8QEO7OxNEQZOHQIP#O-Q^P1Q%M6OaS3O.SiUPPoMZOzOzPXP/OzP?]'ZTPkO~O.PQOwO'P1URQNOiOxN8Q[O@QPP$NyQgP6Q2M,OXR{O1SuV&PrMhO|OzPVP5OzP:]FZ6PkOzO-PQOzO'OzUVQOOzOxN2Q[O9QUP%NkQoP:Q=M#ORRgO5S{VNPtMsP$OzPQPBOzP4]dYqPkOzO-PQOzO'OzUVQOOzOwN4QUO1QZP&N]QtP?QKLyOLROO:S~VpPvMzP3OzPRPUOzP-]|YLPhPONsPTNKO(P.U^QOO|OvN<QDO)Q_P'NNQyPDQZLuOFR5OAS~W1PwN%PCOzPVPnOzP*^4X{PaPvN(P[MtO-PeUvQPP8OuNGQ1N~QcP(N>Q}PIQjLqO@QrOJT#WNPxN,PIOzPWP|OzP)^GXAPVPpM,PfNUO3QQV9QQPvOuNRQ&NxQgP)N0R$PMQvLnO:QNOST#WjPyN1PDOzPTPvOzP*^YWaPOP?LHPlOXO9R<VWQRQUOvNYQ)NvQkP)N&R(PPQ}LjO6Q,O]T$W}PyN5P6OzPMP]OzP,^lW,PNOzL>PmOzO=RnVnQSQnOvNZQ/NvQpP)N$R-PRQ~LdO4PgOgT$X(PzN7P*OzPIP:OzP0^}VjPNO~LNPmOzO>RvVnQSQpOwNXQSNvQvP*N$R3PSQ|LZO2PCOpT$X(PzN7P)OzPMO~OzP3_2VdPPPFN1PoP'O>ReV;QTQkOyNUR#NvQ|P*N%R;PUQzLQO1O{OzT%X'PzN7P+OzPMO{OzP3_DVfPSQ$PoPrPMOAR;TzQWQSO{NPR2NvR$P*N%RBPWQyLJO/OWP'T$X'PzN7P*OzPEO|OzP-_UVgPUQ^SOPuQ%ODQRRiQ]PwO~NLQaNwR%P+N%RGPXQxLFO.O<P.T$X'PzN7P#OzP4O{OzP$_fVgPWR'U2PwQDOIPLO]QeP+O~NGQCNxR%P*N%RHPXQwLFO.O-P2T$X'PzN7OuOzP#OyOzO{_rVgPWR(U;PwQFOIPSN_QiNOOzN@R&NzR%P*N(RHPWQtLEO0O&P4T#X&PzN5OnOzOxP(OzO}_zVaPWQuTYPvQ9O>Q0Q;QlMaOuN9R_N}R%P*N,RHPUQpLDO2N|P5S{W~P|N2OlOzOuP:OzP$a%VPPWQRS2PtPxO0Q#TLQpNVOqN/RTO#R$P)N1RIPTQkLDO3NxP6SuWxP~N,OoOzOtPEOzP%a+V9PWPzPvPqPHO'P4VIQsOkOqN#QMN~Q_P(N6RaPYQjLIO5NvP6SmWoQ%N%P-OzNmPROzN~a/V%PVP/MePmO|O'OzVQQsOzOoMkQ4NxP6O|N3RHPVQ~MZOJOyOzSLVcP|MhP4OzJPS)OzK/_tU{PYP1M0P$OJNxP9V=Q6O9OiMLQ1NpNLOpN%PAP(R9PuP2TSO8R9R1PELzQCOzJPU*OzJP[kVIPbP.MUN;OfN_P4UlOeO]OgM6Q0NmMcOkMtM|OER-S<PkZFO;PlLVO,L5S4OzM7SfOzM7UPWEPdOzM_MmOzNXOzU_O@OzOgM/Q0NlM]OjMoM6O/R(SiPy]uOWP<J4NEL$RcOzOuP[OzOGPzX(PdOzMaMkOzNXOzU_O>OzOgM.Q1NkMaOjMlM8O/R*SfPy]rOUP>J2NEL&PLOzOwOjOzP(P-X/PbOzMbMdOzNYOzU_O9OzOgM-Q1NjM^OjMkM;O/R,SePy]VOQPCJGNLL(OnOzOoP%OzP$PIX#PaOzMcM]OzNYOzU_O4OzOgM,Q1NjM]OjMjM8O.R,ShPz]ROPPDJINML(OvOzOuP/OzOyPTWtPaOzMdMZOzNZOzU_O3OzOgM,Q1NjM]OjMjM7O.R,SiP{]UOPPDJFNLL(O{OzOzP$OzOyPQWoPaOzMdM[OzNZOzU_O3OzOgM-Q1NkM^OjMjM7O.R+ShPz]UOPPDJENLL)OyOzO|OwOzO{POWnPbOzMcM]OzNYOzU_O4OzOgM.Q0NkM_OjMkM8O/R+SgPy]TOOPEJGNML)OvOzO|OtOzO{PPWnPcOzMaMaOzNYOzU^O5OzOgM/Q/NlMbOkMlM9O0R*SfPx]ROMPGJJNNL*OtOzO|OsOzO|PSWoPdOzM_MdOzNYOzU]O6OzOhM1Q.NmMcOkMnM;O1R(SdPw]OOLPIJMNPL,OsOzO}OqOzO|PVWoPeOzM]MhOzNYOzU[O8OzOhM4Q-NoMfOkMpM=O3R'SbPu]LOIPKJQNQL.OrOzO}OoOzO|PZWoPfOzMZMlOzNXOzUYO9OzOhM6Q,NpMhOlMsM?O4R%S^Ps]HOGPMJVNTL0OqOzO~OnOzO}PaWoPgOzMYMoOzNXOzUXO:OzOhM9Q+NrMkOlMvMBO6R#S[Pq]DOEPPJ[NVL2OpOzP#OmOzO}PfWoPgOzMWMqOzNXOzUXO;OzOhM<Q+NtMnOmMyMEO8Q}SWPo]?OCPRJcNYL5OoOzP$OlOzO~PmWoPhOzMWMrOzNXOzUXO;OzOhM@Q+NuMrOmM|MHO:Q{STPm]:OAPTJjN]L8OoOzP%OkOzO~PsWoPhOzMWMrOzNXOzUXO;OzOhMDQ+NxMvOnN#MLO=QxSPPj]4O?PVJqNaL;OnOzP(OiOzO~PzWoPhOzMWMrOzNXOzUXO;OzOiMIQ*N{M|OoN'MOO?QuSJPg]+O>PXJzNeL?OvOzP2OcOzP%Q&WnPhP,MZMtOLNXP6USO<O7OiMRQ(O#N+OpN-MVODQpS@Pb[oO>P[K/NkLFP,OzP@O]OzP*Q/WiPhP=MeM~N{N[PSUBOANOOkM_Q$O)N8OqN6MdOJQjS1PY[AO?P^KJNvLQP=OzPKO[OzP.Q<WYPhPLMuN2NZNaPmU'OHM}" },
+	wind = { go = 0.95, stop = 1.63, count = 50, free = false, hands = { "open", "open" }, mood = { { 0, "focus" }, { 0.95, "effort" }, { 1.45, "focus" } }, data = "P9N{PZPSE5OTO&NIOTP$T3PtS1UASiVnHbLCPjOzOzOcOzP>^3W8OSP0R*A/ODPCP2MnJ7P%P6N{PJPLE6O^O-NLONO}T2PrRzUBS]VzHhL>PaOzP.OfOzP@]mW=ORP/R)A-OAPEP2MnJQOkP3N|P;PEE5OeO0NVOHP#T.PpRlUFSXW2HpL<PVOzO~OhOzP<]GW<OQP.R(A)OIPEP2MlJbOYP0N~P*P@ECOtO0NOO@O~T/PkRbUDSLW>HrL0PYOzP3OjOzP?]+WAOOP-R(A5OMPEP2MjJXOSP-O#OuPEETOtO4NGOGO~T,PhRRUCSCWAH|L/PROzO}OmOzP?[hWMOMP,R)AGOQPDP3MhJVOKP)O%OgP>E]P(O3NQO=OxT)P]RAU@S7WEH}L%PaOzP7OiOzPE[GW]OKP*R(AXO[PEP3MgJMOJP&O&OVP<EwP3O/NDO5O}T&P]R;U8S5WOI.K~PpOzP.O^OzP@ZzWsOIP*R*B#OgPEP4MfJPOFP#O(OIP0EyP4O<NWO1O|S|PWR)U.S(WQI+KuPoOzP1OoOzP4ZJX)OGP(R*BNOxPDP5MdJ7OBO{O)O;P-F2P3O>NYO1P&SrPXQ~U$S)WWI7KzPhOzP;O}OzPZY{X9OEP(R(BzP3PDP4MdJYO@OyO*O1P,FKP:O>N_O-P'SiPVQoTsS'WXI<K{PaOzP>P#OzPJYTXOOFP(R(C}P(PEP4MdJ_O=OxO*O*P)FcPIO9NlO#P'S_PPQfTgS3WYIHKvPYOzP<P'OzP[Y3XhOGP(R(ESOaPFP4McJsO8OxO*O&P3F|PWO-O#N~P+SLPMQWT7RjW_IGKoPjOzP;P2OzPPX[XzOIP(R(EEP5PDP5MbJVO8OwO*N~P6G;PeO,O.NyP0S@PPQMT;RwWYIMKgPXOzPFP9OzPYX4Y.OIP(R'F*P9PEP6MbJGO5OsO'NzPBGXPTO1O@O1P6S)PSQCT#RpWXIMKdPaOzP>P>OzPQW_Y;OJP(R(FiP3PIP4MdK(O7OwO&N}P7GuQ(O'OTN_P$RwPCQ6ShRxW[IPKdPZOzP4PCOzPRW9YGOKP)R'GfO}PJP4MbK(O5OyO%N}PEHJQ1NzOKNZP#RjPDQ*SNRzW[IVKbPNOzP4P>OzPMVrYPOIP*R&G|OxPJP4MbJ|O3O~O$N}PGHnQ6NuORNUP%RTP@Q*S5R}WeI]K]PBOzP6PFOzPOVSYXOIP+R&H)OnPJP4MaJuO2O|N}NyPFI)PeO3O[N|P$RHP@P|S#RxWYIkKZP:OzP.P?OzPNV>YgOIP*R&H-OYPIP3MaJwO2P'N{NxPSIVP^O,OTO*P%R7P=PvRdRuWZIoK[P5OzP.P7OzPIV+YsOGP+R'H0OSPJP3MaK4O6P/NwNzPFIkPrO3OdNoO~R(P:PrRFRrWVIrK^P8OzP*P/OzP=UsY}OHP-R(HROEPKP3M_K;O3P5NtNyPHJ'PeO;OnO#OyQrP5PeR=RoWIIpKWP5OzP5P3OzP?UdZ;OHP-R(H)OJPLP3M_KBO9P=NrNxPIJ<PfO:OoN{OwQiP5P^R4RtWGIyKUP-OzP*P0OzP3UXZGOIP0R(H9OEPMP3M_KEO7PCNoNvP@JHPgOBOtNvOwQjP4PWR$RvWBIzKNP&OzOvP9OzO|USZMOJP1R)H@OCPMP2M^K8O8PINlNqP?J^PcO?OyNxO{QTP8PVQdRqWPIkKEOnOzP3PDOzP$U[ZAOHP2R)HFOFPNP2M]K@O;PHNiNhP;JyP;OLP.OAOxQ<P5PTQ3R^WRIZK5O_OzP0PUOzPFUdZDOGP3R*HUOFPNP2M^KLO>PJNgN_P1K2P<ORPBOCO~Q(P2PXPyRMW^IVK7OUOzPEPXOzP.UnZ9OFP6R+H[ONPOP3M]KWO=PJNdNVP*KFP9OYPQOHO|PuP,PbP}RCWaIIK,ONOzPRPVOzP;UwZ)OEP7R*HWORPOP3M]KQO:PFNaNMO~K]P8ObP[OIP$PiP-PhQ4R=WZIUJwODOzPmPTOzP8V&Z-OCP7R*HhOXPPP1M[KqOAPBN_NEOsKrP6OkP|ORP(PLO~PnQ:R(W]IFJ^O?OzP~PcOzP;V6Z-OCP8R+I+OkPOP2M[KZO;P@N^N?OjKzP?OpQAOTP)P7OtPvQ]QpWTIIJ>O-OzQ.PNOzP6VGZ9OBP:R,I>OvPOP2MZK]O;P<N]N7OdL,P=OuQZO^P,OuOlQ$R$QNWHIDItNzOzQQP7OzOmVdZPOAP>R,I;OlPOP1M[KaO8P8N_N-OcK}PEOuQjOZP+OnOcQ5S#Q2W(ILI8O+OzQ-ONOzO>W*[$OFPFR'I+O4POP1MZKhO7P5NeN%O]KCPSOuQgOLP&P'OcQ[T9PqVBI]H9O9OzPQNhOzNtW*[tOHPMQ{H(N?PPP2M]K}O2P-NjMvO^JQPeOoQUO:O|PROcQ|UBPfUhJ,GkOmOzOqNVOzO4W$]POGPQQlGSN5PMP3M]KEO2P$NmMgO^IXP]OkQSOCP)PrO^R<V@PhU<JYG]P%OzO]N7OzP(Vr^8OEPPQYFWNLPLP4M^K4O4O~NqM^O[HbP}O^QYO%P,Q7ObRGVrPeTuK#GeP)OzOLNPOzOjVj^sOGPPQDEYNzPLP6M_JzO;OwNsMTOYGoQ$OVQcNwP-QWOhRUWPPtTfK9GzP$OzOQNTOzObVb_BOKPOQ0C:NsPLP7M_JiOAOoNtMKOVG1PtOTQfO%P3QvOjRhWePoTNK]H)O{OzOJNiOzP&VY_zOSPTQ'B%NQPJP7MaJUOJOmNuMIOKFePyOWQeNzP6R1OhRuX%PqT9KrH2OsOzOiNxOzP1VZaHOfPTQ8CuR'PIP8MaJAOPOoNqMLOEFHPqO_QwO,P;R3OZS)X:P|T3KjH7OhOzP:O=OzP'VeanP2PFQTHCT{PHP9MbJ(O[OrNlMXOKFUPmOUQwO?PER+OLSHXbQ:TBKbHDOKOzPfO?OzPRVmb5P7P6QXIVUMPIP9MaJ,OROwNmMoOXFnPnO5R#OPPZQtO>S{Y7QxT^KdHkO1OzPgOXOzQ,W)bYPCP0Q^G{TePKP8MaJYOBP#NkN/OiG#PlNtR8OmPmQTO/TZYJR]U%KiICN~OzP/OjOzQDWNbrPOP+QfCERXPLP6MaJbO>P0NkNOO~G1PkNPQxOrPpQiO=U:YjSST}L2J2OHOzO@OsOzPyWwbuPZP*QkB0P|PNP4MaJwO7P>NmNqP4G4PgNOR7P'PcQGO2UWXqS]TvKjJiOkOzNeOpOzPHX&bzPbP*QoA~PKPOP3MaK-O8PJNmO2PIG4PPNMQ~P9PXQPO7V$XOT#TfKiK2OyOzNvOlOzP*X(byPdP+QpA{P1POP1McK*O3PSNqOMPNG2P;N[QnPCPMQXO:V@X6TBTXK[KTP#OzNrOtOzOrX&bqPdP,QrB'P(PJP1McJkO*P[NtOfPWG.P+NdQVPKPGQdO@V]WqTbTMKSKoP+OzNqOpOzOyX,bfPeP.QtB/O~PIP/MeJxO1PfNwOxPyG3O[NhQ>PyP7QjO?VqWMTzT>KJL,P3OzNqOsOzOvX0b[PgP/QwB=OuPHP.MfJYO:PnNxP.Q&G)OWNlQ-PzP0QxOFW1W-U/T1KLL<P;OzNkOyOzOmX+bTPhP0QwB<OsPHP-MgJVO@" },
+	cloth = { go = 0.61, stop = 1.93, count = 59, free = false, hands = { "fist", "open" }, mood = { { 0, "focus" }, { 0.61, "effort" }, { 1.11, "focus" } }, data = "OzOaPDP#QYOyP$QfOxOyL~O~P'OxSUQAP1MVP#OzO}OpOzP)UET%PYP$O6PfOhO=P2QtPtO?OzO_PHP$Q_OyP&QlOxOwLwO~OuO{S[QSP5MNP8OzP0OAOzP]UET%P[P*O0PrOZO;PDR+Q%NtOzO]POP%QnOyP(Q~OwOsL_P#OFP+SpR1PBM6PGOzP<N}OzQ(UET%P^P-O(Q%OXO9PNRGQ7NlOzOZPWP&Q~OyP+R7OvOoLDP$NmP:T(RvPRL|PHOzP>N}OzQ&UET%PbP-NzQ7O^O6PORgQLN|OzOWP_P&R1OyP,RJOuOlL.P%N9PIT7SZPeLlPGOzP=O&OzPyUET%PdP*NrQGOhO3PFS(QaO?OzOSPeP&R@OyP-R]OtOkKwP&MdPYTBT@PvLbPGOzP>O'OzPsUET%PfP%NlQSOsO1P5S=QoObOzOOPgP&RMOyP.RpOtOkKfP&M2PkTIU&Q+L[PHOzP?O&OzPnUET%PgOzNiQXOzO0O{SEQtOyOzOKPgP&RZOyP.S$OsOkKTP&L]P{TLUhQ<LZPJOzP?O$OzPjUET%PgOzNiQXOzO0OzSFQtOzOzOGPgP%RjOyP.S4OtOkKFP&L+Q.TLVNQLL]POOzPCO$OzPeUET%PgP#NhQXOiO0P$SFQuOgOyOAPhO~RxOyP,SDOuOpK7P$KQQ>THW=QYLiPWOzPLO-OzPXUGS}PfP<NTQ^O+O0P?SZQ}N~OyO:PiOxS*OzP$SVOyOyK)O|JpQOTAX:QdM%PUOzPSOEOzPEUTShPePGN3QhO#O0PLT&R1NuOxO1PkOqS7O|OuSjP$P)JxOvJ/QaT5Y<QfMFPOOzPVOcOzP0UoS>PcPBMkQqOAO/PFTNRCO;OxO(PlOiS@O~OhSzP,P7JoOnIPQnT(Z7QaMiPGOzPSO|OzO{V2RiPbP.MOQxOjO/P0TmROOiOxN{PlObSBP#OXT,P4PDJjOfI%QuSvZyQXN&P?OzPLP7OzOkVNR:PbOzMJQyOzO/OzTsRROzOxNqPlOWRwP$OKT@P>PSJrO^HsQrSg[7QTN2OuOzPDPpOzNYVcQwPbO~MJQvOnO/OzTsROOzOvNfPpOLQfP#O:SsPEPpKYOXJBQ?SPZCQVMxM}OzO1RAOzLIVYQxPdP2MYQ+OHO)OzTqQhOzOsNXPxO@P.O{O$R>P<Q?MfOdNmP2RxWdQQM-L&OzLiRYOzKLUkROPgP5MtOeOPNzOzTmPNOzOqNLP~O7NfOuNiP3O~Q_PoP(U#O<QwT#Q&K}JVOzKsQBOzLWT>SQPiP*N.NUOmNrOzTjOHOzOqNDQ$O3N'OrNWN@O^QdRtPEZPO.P|PYP1K#KsOzMyPlOzNGRcTWPiOzN3N<OzNpOzTiO2OzOqN@Q$O4M{OqNRMYOOQaSJPN^1O<PSNUOJJPOBOzOnPiOzOBQSU<PiOzN3N<OzNpOzTiO1OzOqN?Q$O5M|OqNTMUOOQ]SKPM^EOBPLMcO+JDPWOzP'PxOzO]Q*UGPiOzN2N:OzNpOzTiO/OzOqN=Q#O6MzOqNVMWOPQYSLPM^/OCPLM/NsJ?PAOzOuQ/OzOdPyU0PiOzN1N5OzNpOzTjO,OzOqN<Q#O8MwOrNXMSOQQTSQPM^*OEPKLWN]J9P*OzOqQ3OzOjPnTiPhOzN0N0OzNqOzTkO)OzOqN;Q#O9MtOrN[MOOQQNSVPM^.OHPIL,NIJ5O~OzOuQ(OzOqPbT@PhOzN/N-OzNqOzTkO&OzOqN:Q#O;MsOrN_MLOQQHSYPL^2OJPGKjN;J2OxOzOzPlOzOvPVSwPhOzN.N,OzNqOzTkO%OzOqN:Q#O>MtOrNdMJORQCSZPK^6OLPDKXN4J1OnOzP%PCOzOzPQSYPhOzN.N,OzNqOzTkO%OzOqN;Q#O@MwOsNhMJOTQ=SYPJ^=OPPAKaN7J3OXOzP1OLOzO~POSNPhOzN/N.OzNqOzTkO'OzOqN?Q#ODM}OsNmMMOWQ7SSPG^KOTP<L@NSJ>O9OzP?N.OzP+PTS]PjOzN0N7OzNqOzTjO,OzOrNEQ$OIN*OtNtMTOZQ/SJPC^dOZP6M]O-JXNwOzPJLvOzP=PcT+PlOzN2NCOzNpOzTiO4OzOrNKQ$ONN5OuN}MaOaQ%S<P>_$OcP0OJOkK'NbOzPQL(OzPVPyTjPnOzN4NQOzNoOzThO=OzOsNSQ$OTNAOvO+MmOePwS,P8_AOiP+QNPEK^NSOzPSKYOzPoQ:UVPqOzN6N_OzNoOzTgOEOzOsNYQ$OZNMOwO5M|OjPjRvP3_^OpP&SXPpL>NNOzPRKUOzPyQ]VFPrOzN8NiOzNnOzTfOKOzOsN^Q$OcNYOxOAN/OnP[RbP._vOuO~URQ*L|NPOzPMK~OzPrR(W0PsOzN8NlOzNnOzTfOMOzOsNbQ$OjNgOyOMN=OrPLRLP)a+OyO{W+Q0MTNYOzPELzOzP]RQWgPsOzN8NlOzNnOzTfOMOzOsNdQ%OrNtOyOZNKOvP;R7P%a0OzOzX+Q*M~NjOzPBN/OzPLR~X(PsOzN8NmOzNnO|TfONOzOsNbQ(O}O'OzOlNZOyP$QzO|_zOzOzXbP{NCNuOzPDNaOzPISTX.PsOzN7NuOzNoP3TpOUO}OtN^Q,P.O8O{P%NoO}OdQYOw_JOzOzY3PlNdNtOzPDNbOzPDT@X)PrOzN5O&OzNpPSU$OcP.OtNYQ3P:OHO{P=O)P#ODQ8Ou^dOzOzY^PXO'NrOzP@NeOzP:U@X#PrOzN2O5OzNqP}U7OrPJOtNTQ9PEOVO{PUO=P$O'PuOt]tOzOzZ(PGOBNuOzP7NuOzP/VGWyPrOzN1O@OzNsQGUKP$PnOuNOQ>PNOaO{PlOOP#NiPZOt].OzOzZBP9OVO#OzP.O4OzP'WJWtPrOzN0ODOzNtQhUZP/Q-OuNKQ@PTOfO{P{O[O~NUPKOu[TOzOzZQP0OdO0OzP%OSOzP#X?WpPrOzN0ODOzNtQwUcP5Q:OuNFQAPXOiO{Q)ObO~NHPCOu[7OzOzZTP.OgOBOzO}OdOzP$XwWoPqOzN0ODOzNuQzUeP6Q=OuN@QCP]OkO{Q1OeO~N<P>Ov[$OzOzZQP.OfONOzO|OXOzP#Y=WvPqOzN0ODOzNvR'UjP8QEOuN;QFPbOmO{Q8OhO}N2P:OvZpOzOzZLP/OeOSOzO|OMOzO~Y[X+PpOzN1ODOzNwR3UrP<QNOvN6QHPdOoO{Q>OkO}N)P6OvZbOzOzZFP.OeOZOzO{OMOzO|YwXCPoOzN1OEOzNyR?UyP@QVOvN2QJPdOoO{QBOmO}N$P4OwZVOzOzZ@P.OeOgOzOzOXOzO{Z/X]PoOzN1OEOzNzRGU~PBQ[OvN2QJPdOnO{QDOmO|N#P4OwZSOzOzZ:P.OeOvOzOzOnOzOyZ:XqPoOzN1OEOzNzRHV#PCQ]OvN4QJPaOlO{QBOlO}N'P7OvZUOzOzZ5P.OeP+OzOyP$OzOwZ9X|PoOzN1ODOzNzRFU}PAQ[OvN6QIP]OiO{Q=OjO}N0P<OvZ]OzOzZ.P.OeP;OzOxP-OzOuZ.Y(PpOzN2OCOzNyRBUzP?QYOvN:QHPXOfO{Q6OfO}N;PBOuZhOzOzZ'P.OePFOzOwP1OzOtYvY/PpOzN2OAOzNxR>UvP<QVOvN>QFPSObO{Q.ObO~NHPJOtZsOzOzY|P.OePKOzOvP3OzOsYZY7PqOzN2O?OzNxR8UrP8QROvNBQEPOO^O{Q&O[O~NUPQOt[$OzOzYuP.OePLOzOvP2OzOsY>Y=PqOzN3O>OzNwR3UmP5QNOvNEQDPLOZO{P{OWO~NcPXOt[/OzOzYoP.OePIOzOvP0OzOtX~YBPqOzN3O=OzNvR.UiP2QJOvNHQBPJOXO{PtOSP#NmP^Os[9OzOzYjP-OePAOzOwP*OzOvXdYGPqOzN3O=OzNvR*UfP/QGOuNJQBPIOWO{PpOPP#NsPbOs[@OzOzYgP-OeP4OzOyO~OzOxXOYJPqOzN3O=OzNvR(UdP.QEOuNIQBPKOXO{PoOOP#NsPbOs[BOzOzYfP-OeO|OzO{OoOzO|XEYKPqOzN3O=OzNvR(UdP.QEOuNFQCPOO[O{PsOQP#NjP]Os[>OzOzYlP-OeO_OzO~OaOzP$XGYHPqOzN3O?OzNvR-UhP1QIOuN@QEPVObO{P|OTP#NXPTOs[1OzOzYzP.OeODOzP$O[OzP'X]Y;PpOzN2OBOzNwR6UoP7QPOvN9QHP^OhO{Q-OZP#NDPJOtZzOzOzZ3P.OeO7OzP%O^OzP)Y'Y#PoOzN1OFOzNyR@UwP=QW" },
+}
+]])
+put(kit, "Veils", "ModuleScript", [=[
+--!strict
+-- Veils: three soft things that fight, each with its own idea and its own way to end (movement: VeilMoves.luau, pictures: tools/veil_textures.py).
+--   smoke = he hits a man out of smoke, the real one stands behind him. The fist drills a tunnel into the cloud, two men rise out of the fog on the floor, one bursts
+--           under the punch, then the palm in the back blows everything away
+--   wind  = she never touches him: every punch is led past her, his own swing opens a whirl under his feet that carries him up, turns him and lets him go
+--   cloth = a long red silk with a golden lining. It unrolls like a whip (the fold runs out, the end comes last), winds round him, gets tight, and her pirouette
+--           spins him out of it like a top. All that time the rest of the silk flies in rings around her
+-- ctx.cf = feet of the user, LookVector = towards the target. ctx.target = feet of the target (default: Veils.REACH in front). ctx.character / ctx.targetCharacter = both
+-- people: the men of smoke copy the pose of the user, the silk follows the hands of the user and the body of the target. Without them a standing figure is used.
+-- What the game does itself: play the movement, move both people, hide the user in smoke from Veils.TIMES.smoke.vanish to .show, turn the target (cloth: turns), damage.
+local Build = require(script.Parent.Build)
+local Runner = require(script.Parent.Runner)
+local Quality = require(script.Parent.Quality)
+local Screen = require(script.Parent.Screen)
+local Sounds = require(script.Parent.Sounds)
+local Wonders = require(script.Parent.Wonders)
+local Marvels = require(script.Parent.Marvels)
+local Cuts = require(script.Parent.Cuts)
+type Job = Runner.Job
+
+local rgb = Color3.fromRGB
+local v3 = Vector3.new
+local UP = Vector3.yAxis
+local WHITE = rgb(255, 255, 255)
+local GRID, ONCE = Enum.ParticleFlipbookLayout.Grid4x4, Enum.ParticleFlipbookMode.OneShot
+local ALONG = Enum.ParticleOrientation.VelocityParallel
+local FRONT = Enum.NormalId.Front
+local TAU = math.pi * 2
+local seg, smooth, plane = Wonders.tools.seg, Wonders.tools.smooth, Wonders.tools.plane
+local strip, streak, burst, ring, limbs, through = Marvels.tools.strip, Marvels.tools.streak, Marvels.tools.burst, Marvels.tools.ring, Marvels.tools.limbs, Marvels.tools.through
+local streakCard = Cuts.tools.streakCard
+
+local Veils = {}
+Veils.LIFE = { smoke = 4.8, wind = 5.0, cloth = 5.1 }
+Veils.REACH = { smoke = 3, wind = 4.6, cloth = 7 }
+-- moments for the game. smoke: the user is gone, the target hits the man of smoke, the user is back (behind the target), the palm hits. wind: the three punches, he is lifted
+-- (3.6 studs), the whirl opens, he lies. cloth: the silk leaves the hand, holds him, she pulls, he is free (`turns` turns in between), he sits down
+Veils.TIMES = {
+	smoke = { vanish = 0.42, men = 1.0, fake = 1.72, show = 2.02, hit = 2.62 },
+	wind = { punches = { 0.50, 0.82, 1.16 }, lift = 1.42, open = 2.80, lands = 3.42 },
+	cloth = { cast = 0.16, tight = 0.92, pull = 2.02, free = 2.86, turns = 3.4, falls = 4.12 },
+}
+
+type Frame = (number, number, number) -> Vector3 -- ahead, up, to the right (studs, counted from the feet of the user)
+type Limb = { name: string, size: Vector3, at: () -> CFrame }
+type Stage = { k: number, at: Frame, there: Vector3, dir: Vector3, side: Vector3, phone: boolean, rng: Random, me: { Limb }, foe: { Limb }, ctx: any }
+
+------------------------------------------------------------------------------------------------ tools
+local function limb(list: { Limb }, name: string): Limb
+	for _, l in list do
+		if l.name == name then
+			return l
+		end
+	end
+	return list[1]
+end
+local function place(l: Limb): () -> Vector3
+	return function(): Vector3
+		return l.at().Position
+	end
+end
+-- a ball of smoke with real depth. The light in the picture comes from the upper left, that is why it may only turn a little
+local function cloud(job: Job, p: Vector3, at: number, n: number, size: number, life: number, speed: Vector3, more: { [string]: any }?)
+	local quick = speed.Magnitude
+	local home = Build.anchor(job.model, if quick > 0.01 then CFrame.lookAt(p, p + speed) else CFrame.new(p))
+	local props: { [string]: any } = { Name = "Smoke", EmissionDirection = FRONT, Lifetime = NumberRange.new(life * 0.8, life * 1.15), Speed = NumberRange.new(quick * 0.7, quick * 1.2), SpreadAngle = Vector2.new(24, 24), Drag = 2.6, Acceleration = v3(0, 0.8, 0), Rotation = NumberRange.new(-24, 24), RotSpeed = NumberRange.new(-9, 9), Color = Build.cs(WHITE), LightEmission = 0, LightInfluence = 0, Size = Build.ns({ 0, size * 0.42 }, { 0.25, size * 0.52 }, { 1, size * 0.64 }), Transparency = Build.ns({ 0, 0.02 }, { 0.6, 0.05 }, { 1, 0.5 }), FlipbookLayout = GRID, FlipbookMode = ONCE }
+	if more then
+		for key, value in more do
+			props[key] = value
+		end
+	end
+	burst(job, home, at, n, if (math.floor(p.X * 7 + p.Z * 13 + at * 31) % 2) == 0 then "veil_puff_a" else "veil_puff_b", props)
+end
+-- strokes of air that fly along a direction and fade
+local function gusts(job: Job, p: Vector3, at: number, n: number, way: Vector3, spread: number, long: number, life: number, clear: number)
+	local home = Build.anchor(job.model, CFrame.lookAt(p, p + way))
+	home.Size = v3(1, 0.7, 0.5) * long * 0.5 -- not all out of one point, that looks like a fan
+	burst(job, home, at, n, "gust_dash", { Name = "Gust", EmissionDirection = FRONT, Orientation = ALONG, Rotation = NumberRange.new(-90), Lifetime = NumberRange.new(life * 0.6, life), Speed = NumberRange.new(way.Magnitude * 0.6, way.Magnitude * 1.2), SpreadAngle = Vector2.new(spread, spread), Drag = 2.4, Size = Build.ns({ 0, long * 0.3 }, { 0.3, long }, { 1, long * 0.8 }), Color = Build.cs(WHITE), LightEmission = 0.1, Transparency = Build.ns({ 0, clear }, { 0.5, clear + 0.1 }, { 1, 1 }) })
+end
+-- remembers where a point was: past(0) = now, past(1) = `keep` seconds ago
+local function memory(job: Job, from: number, stop: number, keep: number, read: () -> Vector3): (number) -> Vector3
+	local log: { { t: number, p: Vector3 } } = {}
+	Runner.every(job, function(j: Job): boolean?
+		if j.t >= from then
+			table.insert(log, 1, { t = j.t, p = read() })
+			while #log > 2 and log[1].t - log[#log].t > keep * 1.3 do
+				table.remove(log)
+			end
+		end
+		return j.t > stop
+	end)
+	return function(u: number): Vector3
+		if #log == 0 then
+			return read()
+		end
+		local want = log[1].t - u * keep
+		for i = 2, #log do
+			if log[i].t <= want then
+				local a, b = log[i - 1], log[i]
+				return b.p:Lerp(a.p, if a.t > b.t then (want - b.t) / (a.t - b.t) else 0)
+			end
+		end
+		return log[#log].p
+	end
+end
+
+------------------------------------------------------------------------------------------------ smoke
+local function smoke(job: Job, s: Stage)
+	local k, at, dir, side, phone, rng = s.k, s.at, s.dir, s.side, s.phone, s.rng
+	local T = Veils.TIMES.smoke
+	local VANISH, MEN, FAKE, SHOW, HIT = T.vanish, T.men, T.fake, T.show, T.hit
+	local ember = rgb(255, 178, 96)
+	-- the ball: out of the hand, on the stones, a short warm crack of powder
+	local ball = Build.part(job.model, CFrame.new(at(0.6, 4, 1.2)), v3(0.42, 0.42, 0.42) * k, { Shape = Enum.PartType.Ball, Color = Color3.fromRGB(52, 44, 66), Material = Enum.Material.SmoothPlastic, Transparency = 1 })
+	Runner.every(job, function(j: Job): boolean?
+		local u = seg(j.t, VANISH - 0.16, VANISH - 0.08)
+		ball.Transparency = if j.t < VANISH - 0.18 or u >= 1 then 1 else 0
+		ball.CFrame = CFrame.new(at(1.0, 3.6 - 3.4 * u * u, 1.3 - 0.5 * u))
+		return u >= 1
+	end)
+	local spot = at(0.9, 0.3, 0.7)
+	burst(job, Build.anchor(job.model, CFrame.new(spot)), VANISH - 0.08, 1, "glow_soft", { Name = "Powder", Lifetime = NumberRange.new(0.14), Speed = NumberRange.new(0), Color = Build.cs(ember), LightEmission = 0.9, Size = Build.ns(1.5 * k, 0.7 * k), Transparency = Build.ns(0.1, 1), ZOffset = 1 })
+	burst(job, Build.anchor(job.model, CFrame.new(spot)), VANISH - 0.08, if phone then 7 else 16, "pixel", { Name = "Sparks", Orientation = ALONG, Lifetime = NumberRange.new(0.15, 0.4), Speed = NumberRange.new(8 * k, 22 * k), SpreadAngle = Vector2.new(75, 75), Drag = 2, Acceleration = v3(0, -40 * k, 0), Color = Build.cs({ 0, rgb(255, 240, 200) }, { 1, rgb(255, 130, 40) }), LightEmission = 0.8, Size = Build.ns(0.10 * k, 0.02 * k), Transparency = Build.ns(0) })
+	-- the cloud: balls lie half in each other, first low, then as high as his head. It is there before the fist arrives
+	local heap = { { 0, 1.0, 0.7, 4.0, 0 }, { -0.4, 2.7, 0.4, 4.3, 0.02 }, { -0.1, 4.2, 0.2, 3.7, 0.04 }, { -1.6, 1.3, 0.6, 3.6, 0.04 }, { 1.4, 0.9, 0.9, 3.0, 0.05 }, { -1.0, 3.6, -0.7, 3.8, 0.05 }, { 0.7, 2.2, -0.9, 3.6, 0.03 }, { -2.2, 2.6, -0.4, 3.2, 0.09 }, { -0.6, 5.3, -0.2, 2.6, 0.10 }, { -2.8, 0.9, 0.9, 3.0, 0.11 }, { 1.9, 0.7, -0.8, 2.8, 0.10 } }
+	for i, h in heap do
+		if not phone or i % 2 == 1 or i < 5 then
+			cloud(job, at(h[1], h[2], h[3]), VANISH - 0.08 + 0.6 * h[5], 1, h[4] * k, if i % 3 == 0 then 1.15 else 0.78, (dir * h[1] * 0.7 + UP * 0.5 + side * h[3]) * k + v3(0.02, 0, 0), { ZOffset = 1.3 + 0.1 * i, SpreadAngle = Vector2.new(4, 4), Size = Build.ns({ 0, h[4] * 0.62 * k }, { 0.25, h[4] * 0.54 * k }, { 1, h[4] * 0.64 * k }) })
+		end
+	end
+	-- on the floor it rolls away in a ring and stays: out of this fog the men will rise
+	for i = 0, if phone then 6 else 13 do
+		local a = i * 2.4 + 0.4
+		local out = dir * math.cos(a) + side * math.sin(a)
+		local size = rng:NextNumber(2.0, 3.0)
+		cloud(job, at(0, 0.62, 0.3) + out * 1.1 * k, VANISH + 0.02 + 0.012 * i, 1, size * k, rng:NextNumber(1.7, 2.3), out * rng:NextNumber(9, 17) * k, { Acceleration = v3(0, 0.12, 0), SpreadAngle = Vector2.new(5, 5), Size = Build.ns({ 0, size * 0.24 * k }, { 0.2, size * 0.48 * k }, { 1, size * 0.62 * k }) })
+	end
+	local fogs = { plane(job, "veil_floor", 0, 0), plane(job, "veil_floor", 0, 0.1) }
+	Runner.every(job, function(j: Job): boolean?
+		local t = j.t
+		if t < VANISH then
+			return false
+		end
+		local open, gone = 1 - (1 - seg(t, VANISH, 1.5)) ^ 2.4, smooth(seg(t, HIT, HIT + 0.42))
+		for i, fog in fogs do
+			local wide = ((13 + 3 * i) * open + 15 * gone) * k
+			fog(CFrame.new(at(1.2, 0.10 + 0.22 * i, 0.2)) * CFrame.Angles(0, (if i == 1 then 0.22 else -0.17) * t + i * 1.9, 0), wide, wide, WHITE, math.min(1, 0.22 + 0.10 * i + 0.8 * gone + 0.8 * (1 - seg(t, VANISH, VANISH + 0.25))))
+		end
+		return gone >= 1
+	end)
+	-- the fist goes through: a tunnel with two rolled edges, then his hands drag threads of smoke while he waves
+	local cam = workspace.CurrentCamera
+	local function curl(p: Vector3, way: Vector3, when: number, size: number, life: number)
+		Runner.at(job, when, function()
+			local right = if cam then cam.CFrame.RightVector else dir
+			burst(job, Build.anchor(job.model, CFrame.new(p)), 0, 1, if way:Dot(right) >= 0 then "veil_curl" else "veil_curl_l", { Name = "Curl", Lifetime = NumberRange.new(life), Speed = NumberRange.new(0), Color = Build.cs(WHITE), LightEmission = 0, Size = Build.ns(size * 0.5 * k, size * 0.62 * k), Transparency = Build.ns({ 0, 0 }, { 0.8, 0.15 }, { 1, 1 }), FlipbookLayout = GRID, FlipbookMode = ONCE, ZOffset = 1.6 })
+		end)
+	end
+	curl(at(-0.7, 3.4, 0.9), -dir, VANISH + 0.02, 5.4, 0.85)
+	curl(at(-1.6, 2.2, 1.2), -dir, VANISH + 0.12, 3.6, 0.8)
+	local right, left = place(limb(s.foe, "RightHand")), place(limb(s.foe, "LeftHand"))
+	for i = 0, if phone then 4 else 11 do
+		local when = VANISH + 0.05 + 0.065 * i
+		Runner.at(job, when, function()
+			for q, hand in { right, left } do
+				if (i + q) % 2 == 0 then
+					cloud(job, hand(), 0, 1, rng:NextNumber(1.0, 1.7) * k, 0.6, (UP * 1.5 + dir * rng:NextNumber(-3, 3)) * k, { ZOffset = 0.8, Transparency = Build.ns({ 0, 0.25 }, { 1, 0.9 }) })
+				end
+			end
+		end)
+	end
+	-- the men: the pose of the user, taken over live, as pieces of smoke (trunk, head, arms and legs a little further apart than in life: that keeps the outline readable).
+	-- They grow out of the fog and never stand quite still. The far arm and leg are darker, the eyes turn to the camera
+	local hip = limb(s.me, "LowerTorso")
+	type Bone = { a: Limb, b: Limb, wide: number, over: number, spread: number, draw: (Vector3, Vector3, number, Vector3, number, number, number, Color3) -> () }
+	type Man = { at: Vector3, face: Vector3, from: number, falls: number, blow: Vector3, bones: { Bone }, eyes: any, veil: any }
+	local BONES = { { "LowerTorso", "UpperTorso", 2.45, 0.25, 1 }, { "Head", "Head", 1.65, 0.6, 1 }, { "RightUpperArm", "RightUpperArm", 1.08, 0.4, 1.4 }, { "LeftUpperArm", "LeftUpperArm", 1.08, 0.4, 1.4 }, { "RightLowerArm", "RightHand", 1.02, 0.3, 1.45 }, { "LeftLowerArm", "LeftHand", 1.02, 0.3, 1.45 }, { "RightUpperLeg", "RightUpperLeg", 1.3, 0.4, 1.5 }, { "LeftUpperLeg", "LeftUpperLeg", 1.3, 0.4, 1.5 }, { "RightLowerLeg", "RightFoot", 1.25, 0.15, 1.7 }, { "LeftLowerLeg", "LeftFoot", 1.25, 0.15, 1.7 } }
+	local function bones(z: number): { Bone }
+		local out: { Bone } = {}
+		for i, b in BONES do
+			out[i] = { a = limb(s.me, b[1] :: string), b = limb(s.me, b[2] :: string), wide = b[3] :: number, over = b[4] :: number, spread = b[5] :: number, draw = streakCard(job, if i == 1 then "veil_trunk" elseif i == 2 then "veil_head" elseif i % 4 < 2 then "veil_limb_a" else "veil_limb_b", 0, z + (if i == 1 then 0 elseif i == 2 then 0.35 else 0.2)) }
+		end
+		return out
+	end
+	local ground = at(0, 0, 0).Y
+	local function stand(): CFrame -- the place under the hips of the user, looking at the target
+		local h = hip.at().Position
+		local p = v3(h.X, ground, h.Z)
+		return CFrame.lookAt(p, p + dir)
+	end
+	local dusk = rgb(148, 138, 186)
+	local function limbsOfSmoke(m: Man, t: number, base: CFrame, rise: number, apart: number, clear: number)
+		local own = stand()
+		local eye: Vector3 = if cam then cam.CFrame.Position else at(0, 3, 20)
+		local far = (base.Position - eye).Magnitude
+		for i, b in m.bones do
+			local lean = math.sin(i * 12.9898) * 43758.5453 % 1
+			local function push(p: Vector3): Vector3
+				local q = own:PointToObjectSpace(p)
+				q = v3(q.X * b.spread, q.Y * rise, q.Z * (0.75 + 0.25 * b.spread))
+				local h = q.Y / k
+				q += v3(math.sin(t * 4.2 + h * 1.3), 0, math.cos(t * 3.4 + h)) * 0.045 * h * k
+				return base:PointToWorldSpace(q) + m.blow * k * apart * (0.35 + 0.65 * lean) + (UP * math.sin(i * 1.7) * 2.2 + side * math.cos(i * 3.2) * 2.4) * k * apart
+			end
+			local up, low = b.a.at(), b.b.at()
+			local head, foot = up * v3(0, b.a.size.Y * 0.5 + b.over * k, 0), low * v3(0, -b.b.size.Y * 0.5 - b.over * k, 0)
+			if i == 1 then
+				head, foot = b.b.at() * v3(0, b.b.size.Y * 0.5 + 0.35 * k, 0), b.a.at() * v3(0, -b.a.size.Y * 0.5 - 0.35 * k, 0)
+			end
+			local p0: Vector3, p1: Vector3 = push(head), push(foot)
+			local near = math.clamp(0.5 + (far - ((p0 + p1) / 2 - eye).Magnitude) / (1.3 * k), 0, 1)
+			b.draw(p0, p1, b.wide * k * (1 + 1.3 * apart), Vector3.zero, 0, 1, clear, if i == 2 then WHITE else dusk:Lerp(WHITE, 0.25 + 0.75 * near))
+		end
+	end
+	local men: { Man } = {}
+	local function man(p: Vector3, face: Vector3, from: number, falls: number, blow: Vector3)
+		table.insert(men, { at = p, face = face.Unit, from = from, falls = falls, blow = blow, bones = bones(0.2), eyes = streakCard(job, "veil_eyes", 0.25, 1.4), veil = streakCard(job, "veil_thread", 0, 0.1) })
+		for i = 0, if phone then 1 else 4 do -- a column of balls carries him up
+			cloud(job, p + UP * (0.5 + 0.55 * i) * k + side * rng:NextNumber(-0.5, 0.5) * k, from - 0.08 + 0.055 * i, 1, (2.8 - 0.22 * i) * k, 0.62, UP * 5 * k, { Transparency = Build.ns({ 0, 0.1 }, { 0.5, 0.2 }, { 1, 1 }) })
+		end
+	end
+	man(at(4.9, 0, 0.32), -dir, MEN, FAKE, dir * 9 + UP * 2)
+	man(at(7.9, 0, -2.6), -dir + side * 0.45, MEN + 0.16, HIT + 0.10, dir * 13 + UP * 3)
+	Runner.every(job, function(j: Job): boolean?
+		local t = j.t
+		local done = true
+		for _, m in men do
+			local rise, apart = 1 - (1 - seg(t, m.from, m.from + 0.42)) ^ 3, seg(t, m.falls, m.falls + 0.36)
+			local on = t >= m.from and apart < 1
+			local base = CFrame.lookAt(m.at, m.at + m.face)
+			limbsOfSmoke(m, t, base, math.max(0.04, rise), 1 - (1 - apart) ^ 2, if on then math.clamp(0.02 + 0.9 * (1 - seg(t, m.from, m.from + 0.2)) + apart ^ 1.5, 0, 1) else 1)
+			local own = stand()
+			local skull = base * own:ToObjectSpace(limb(s.me, "Head").at())
+			local eye = if cam then (cam.CFrame.Position - skull.Position).Unit else side
+			local spot = skull.Position + skull.LookVector * 0.30 * k + eye * 0.75 * k + UP * 0.02 * k
+			local open = (if (t * 1.3) % 1 > 0.94 then 0.2 else 1) * math.clamp(0.5 + 1.2 * skull.LookVector:Dot(eye), 0.5, 1)
+			-- the picture lies along the beam, so the beam goes from top to bottom between the eyes
+			m.eyes(spot + UP * 0.30 * k * open, spot - UP * 0.30 * k * open, 1.15 * k, Vector3.zero, 0, 1, if on and rise > 0.6 then math.clamp(1 - seg(t, m.from + 0.24, m.from + 0.36) + seg(t, m.falls - 0.02, m.falls + 0.05), 0, 1) else 1, WHITE)
+			local neck = skull.Position - UP * 0.75 * k - skull.LookVector * 0.35 * k -- a long thread of smoke blows from his neck, like the scarf of the real one
+			m.veil(neck - (skull.LookVector * (2.9 + 0.3 * math.sin(t * 5)) - UP * (0.5 + 0.35 * math.sin(t * 6.3 + 1))) * k * rise, neck, 1.5 * k, UP * 0.12 * math.sin(t * 7) * k, 0, 1, if on then math.clamp(0.05 + 1 - rise + apart * 2, 0, 1) else 1, WHITE)
+			done = done and apart >= 1
+		end
+		return done
+	end)
+	-- the punch: his chest opens behind the fist, both sides roll up
+	local chest = at(4.9, 3.3, 0.45)
+	curl(chest + dir * 0.7 * k, dir, FAKE - 0.03, 6.4, 0.95)
+	curl(chest + dir * 0.2 * k + UP * 1.0 * k, dir, FAKE + 0.03, 3.8, 0.8)
+	for i = 0, if phone then 3 else 8 do
+		local a = i * 2.4
+		cloud(job, chest + (side * math.cos(a) + UP * math.sin(a)) * 0.6 * k, FAKE + 0.008 * i, 1, rng:NextNumber(1.5, 2.5) * k, rng:NextNumber(0.6, 1.0), (dir * rng:NextNumber(7, 14) + side * math.cos(a) * 5 + UP * math.sin(a) * 5) * k)
+	end
+	gusts(job, chest - dir * 0.5 * k, FAKE, if phone then 3 else 7, dir * 24 * k, 26, 2.6 * k, 0.28, 0.15)
+	-- the real one: smoke runs together behind the man and gets a body
+	local home = at(-3.7, 0, -0.5)
+	for i = 0, if phone then 5 else 11 do
+		local a = i * 2.4
+		local from = home + (dir * math.cos(a) * 3.0 + side * math.sin(a) * 1.8 + UP * (0.7 + 0.42 * i)) * k
+		cloud(job, from, SHOW - 0.36 + 0.02 * i, 1, rng:NextNumber(1.7, 2.6) * k, 0.62, (home + UP * 2.6 * k - from) * 2.2, { Drag = 0.5, Transparency = Build.ns({ 0, 0.55 }, { 0.3, 0.05 }, { 0.75, 0.1 }, { 1, 1 }) })
+	end
+	local born: Man = { at = home, face = dir, from = SHOW - 0.1, falls = 9, blow = -dir * 6, bones = bones(0.6), eyes = nil, veil = nil }
+	Runner.every(job, function(j: Job): boolean?
+		local t = j.t
+		if t < SHOW - 0.1 then
+			return false
+		end
+		local off = seg(t, SHOW + 0.14, SHOW + 0.42)
+		limbsOfSmoke(born, t, stand(), 1, 0.55 * off * off, math.clamp(0.02 + 0.9 * (1 - seg(t, SHOW - 0.1, SHOW)) + off, 0, 1))
+		return off >= 1
+	end)
+	-- the palm in the back: a push that empties the whole yard
+	local palm = at(2.2, 3.25, 0.3)
+	burst(job, Build.anchor(job.model, CFrame.new(palm)), HIT, 1, "glint_star4", { Name = "Hit", Lifetime = NumberRange.new(0.12), Speed = NumberRange.new(0), Rotation = NumberRange.new(12), Color = Build.cs(rgb(255, 236, 206)), LightEmission = 0.9, Size = Build.ns(3.0 * k, 1.2 * k), Transparency = Build.ns(0.05, 0.6), ZOffset = 2 })
+	curl(palm + dir * 2.6 * k, dir, HIT + 0.02, 7.4, 0.9)
+	local pressed = { plane(job, "ring_wind", 0.2, 1), plane(job, "ring_wind", 0.1, 0.8) }
+	Runner.every(job, function(j: Job): boolean?
+		local t = j.t
+		for i, r in pressed do
+			local u = seg(t, HIT + 0.03 * (i - 1), HIT + 0.34 + 0.05 * i)
+			local wide = (1.6 + 9.5 * (1 - (1 - u) ^ 3) * (0.72 + 0.28 * i)) * k
+			local mid = palm + dir * (0.8 + 3.2 * u * i) * k
+			r(CFrame.fromMatrix(mid, side, dir, side:Cross(dir)), wide, wide, WHITE, if t < HIT or u >= 1 then 1 else 0.05 + 0.95 * u ^ 1.6)
+		end
+		return t > HIT + 0.6
+	end)
+	for i = 0, if phone then 7 else 18 do
+		local a = i * 2.4
+		local out = (dir * (0.55 + 0.8 * math.abs(math.cos(a))) + side * math.sin(a) * 0.9 + UP * rng:NextNumber(0, 0.35)).Unit
+		cloud(job, palm + (side * math.sin(a) * 1.4 + UP * (math.cos(a * 1.7) * 1.3 - 0.9)) * k, HIT + 0.006 * (i % 5), 1, rng:NextNumber(1.8, 3.2) * k, rng:NextNumber(0.55, 0.95), out * rng:NextNumber(20, 44) * k, { Drag = 3.4 })
+	end
+	gusts(job, palm, HIT, if phone then 5 else 14, dir * 46 * k, 20, 4.6 * k, 0.30, 0.1)
+	gusts(job, at(1.5, 0.5, 0.3), HIT + 0.02, if phone then 2 else 5, dir * 34 * k, 34, 2.4 * k, 0.32, 0.5)
+	ring(job, at(1.8, 0.14, 0.3), HIT + 0.02, "ring_wind", 2 * k, 15 * k, 0.5, WHITE, 0, 0.45)
+	-- smoke hangs on the man who flies, dust where he comes down
+	local back = place(limb(s.foe, "UpperTorso"))
+	for i = 0, if phone then 5 else 12 do
+		Runner.at(job, HIT + 0.05 + 0.042 * i, function()
+			cloud(job, back() - dir * 0.7 * k, 0, 1, rng:NextNumber(1.2, 2.1) * k * (1 - 0.03 * i), 0.8, (dir * 5 + UP * rng:NextNumber(-1, 2)) * k, { Transparency = Build.ns({ 0, 0.1 }, { 1, 0.8 }) })
+		end)
+	end
+	for i = 0, if phone then 3 else 8 do
+		local a = i * 2.4
+		Runner.at(job, HIT + 0.56 + 0.02 * i, function()
+			local p = back()
+			cloud(job, v3(p.X, at(0, 0.4, 0).Y, p.Z), 0, 1, rng:NextNumber(1.1, 2.0) * k, 0.8, (dir * (3 + 5 * math.cos(a)) + side * math.sin(a) * 7) * k, { Color = Build.cs(rgb(232, 214, 200)), Transparency = Build.ns({ 0, 0.25 }, { 1, 0.9 }) })
+		end)
+	end
+	-- the last thread leaves the fingers
+	local fingers = place(limb(s.me, "RightHand"))
+	local thread = streakCard(job, "veil_thread", 0, 0.6)
+	Runner.every(job, function(j: Job): boolean?
+		local u = seg(j.t, 3.86, 4.75)
+		local p = fingers() + UP * 0.35 * k
+		thread(p, p + (UP * (0.3 + 2.9 * u) + dir * 0.25 * math.sin(j.t * 3)) * k, (0.35 + 0.55 * u) * k, dir * 0.05 * k, 0, 1, if u <= 0 then 1 else math.clamp(0.05 + (1 - seg(u, 0, 0.15)) + seg(u, 0.6, 1), 0, 1), WHITE)
+		return u >= 1
+	end)
+	Screen.kick(job, VANISH, 0.5, 0.25, spot, 50 * k)
+	Screen.kick(job, FAKE, 0.35, 0.2, chest, 50 * k)
+	Screen.kick(job, HIT, 1.2, 0.4, palm, 70 * k)
+end
+
+------------------------------------------------------------------------------------------------ wind
+local LEAF = { rgb(236, 96, 66), rgb(250, 176, 60), rgb(255, 214, 96), rgb(244, 128, 150), rgb(150, 190, 80), rgb(255, 236, 214) }
+local function wind(job: Job, s: Stage)
+	local k, at, there, dir, side, phone, rng = s.k, s.at, s.there, s.dir, s.side, s.phone, s.rng
+	local T = Veils.TIMES.wind
+	local LIFT, OPEN, LANDS = T.lift, T.open, T.lands
+	local fist, palmR, palmL = place(limb(s.foe, "RightHand")), place(limb(s.me, "RightHand")), place(limb(s.me, "LeftHand"))
+	local body = place(limb(s.foe, "LowerTorso"))
+	local BORN = LIFT - 0.22
+	-- 1. every punch is led past her: a stroke of air lies along his fist and bends away at her hand
+	local trails = memory(job, 0, 1.6, 0.20, fist)
+	local home = Build.anchor(job.model, CFrame.new(at(2, 3, 0)))
+	local tail = streak(job, home, "gust_band", 0.3, 3)
+	local WAYS = { -- where the air of each punch goes: over her head, under her arm, and the third one all the way round and back under his feet
+		{ { 0, 2.6, 3.9, 0.9 }, { 0.09, 0.9, 5.7, 1.2 }, { 0.20, -1.5, 5.6, 1.2 }, { 0.34, -2.9, 3.6, 1.0 }, { 0.52, -3.2, 1.6, 0.8 } },
+		{ { 0, 2.6, 3.8, 1.0 }, { 0.09, 1.1, 2.2, 1.5 }, { 0.20, -1.3, 1.5, 1.4 }, { 0.32, -3.0, 3.0, 1.1 }, { 0.44, -2.2, 5.6, 0.9 }, { 0.58, 0.2, 6.6, 0.8 } },
+		{ { 0, 2.6, 3.9, 1.0 }, { 0.09, 0.7, 5.8, 1.3 }, { 0.18, -1.9, 5.4, 1.4 }, { 0.27, -2.9, 2.6, 1.3 }, { 0.36, -0.9, 0.6, 1.4 }, { 0.46, 2.4, 0.4, 1.5 }, { 0.60, 5.2, 0.5, 0.6 } },
+	}
+	for i, h in T.punches do
+		for q = 1, if phone then 1 else 3 do
+			local way = through(at, WAYS[i])
+			local line = streak(job, home, "gust_band", 0.15, if phone then 5 else 8)
+			local last = WAYS[i][#WAYS[i]][1]
+			local off = ({ 0, 0.32, -0.26 })[q] * k
+			Runner.every(job, function(j: Job): boolean?
+				local t = j.t - h + 0.03 - 0.03 * (q - 1)
+				local u = seg(t, 0, last + 0.16)
+				line(function(x: number): Vector3
+					local w = math.clamp(t - x * (0.24 - 0.04 * q), 0, last)
+					return way(w) + (UP * off + side * off * 0.8) * (0.6 + w)
+				end, (({ 1.1, 0.6, 0.5 })[q] + 0.18 * i) * k, WHITE, if u <= 0 or u >= 1 then 1 else 0.02 + 0.98 * seg(u, 0.6, 1) ^ 1.3)
+				return u >= 1
+			end)
+		end
+	end
+	Runner.every(job, function(j: Job): boolean?
+		local near = 0
+		for _, h in T.punches do
+			near = math.max(near, 1 - math.abs(j.t - h - 0.02) / 0.15)
+		end
+		tail(trails, 0.9 * k, WHITE, 1 - 0.85 * smooth(math.max(0, near)))
+		return j.t > 1.7
+	end)
+	for i, h in T.punches do
+		local hand = if i == 2 then palmL else palmR
+		Runner.at(job, h, function()
+			local p = hand()
+			gusts(job, p, 0, if phone then 2 else 4, (side * (if i == 2 then 14 else -14) - dir * 9) * k, 20, 2.0 * k, 0.26, 0.1)
+			burst(job, Build.anchor(job.model, CFrame.new(p)), 0, 1, "ring_wind", { Name = "Touch", Lifetime = NumberRange.new(0.26), Speed = NumberRange.new(0), Rotation = NumberRange.new(90 * i), Color = Build.cs(WHITE), LightEmission = 0.3, Size = Build.ns(0.4 * k, (1.0 + 0.25 * i) * k), Transparency = Build.ns(0.1, 1), ZOffset = 1 })
+		end)
+		gusts(job, at(1, 0.4, 0), h + 0.03, if phone then 2 else 5, (dir * 15 + side * (if i == 2 then 8 else -8)) * k, 30, 2.4 * k, 0.45, 0.35)
+	end
+	-- 2. the whirl: a hollow funnel, three storeys of eight strips, two layers that lean against each other. The side towards the camera is clear, so the man stays visible
+	local function mid(t: number): Vector3
+		local b = body()
+		local flat = v3(b.X, there.Y, b.Z)
+		return there:Lerp(flat, 0.35 * seg(t, LIFT, LIFT + 0.4)) + (dir * math.sin(t * 2.3) + side * math.cos(t * 1.9)) * 0.22 * k + dir * 3.2 * seg(t, OPEN, OPEN + 0.5) * k
+	end
+	local function radius(h: number, t: number): number -- h 0..1
+		local open = 1 - (1 - seg(t, BORN, LIFT + 0.36)) ^ 2
+		local loose = seg(t, OPEN - 0.02, OPEN + 0.5)
+		return (0.95 + 2.45 * h ^ 1.35 + 0.20 * math.sin(h * 10 - t * 8) + 0.12 * math.sin(h * 23 + t * 11) * h) * (0.35 + 0.65 * open) * (1 + 1.6 * loose * (2 - loose)) * k
+	end
+	local TALL = 9.6 * k
+	local function bow(h: number, t: number): Vector3 -- its axis is never straight
+		return (dir * math.sin(t * 3.1 - h * 3.4) + side * 0.7 * math.cos(t * 2.6 - h * 2.8)) * 0.62 * h * k
+	end
+	local SECTORS, STOREYS = if phone then 6 else 8, if phone then 3 else 5
+	type Wall = { draw: any, i: number, j: number, layer: number }
+	local walls: { Wall } = {}
+	for layer = 1, if phone then 1 else 2 do
+		for i = 1, SECTORS do
+			for j = 1, STOREYS do
+				table.insert(walls, { draw = (strip(home, "gust_wall", 0.12, 0, { TextureSpeed = if layer == 1 then 0.9 else 1.6, Segments = 5 })), i = i, j = j, layer = layer })
+			end
+		end
+	end
+	local cam = workspace.CurrentCamera
+	Runner.every(job, function(j: Job): boolean?
+		local t = j.t
+		if t < BORN then
+			return false
+		end
+		local tall = 1 - (1 - seg(t, BORN, LIFT + 0.30)) ^ 2
+		local gone = seg(t, OPEN, OPEN + 0.42)
+		local m = mid(t)
+		local look = if cam then (cam.CFrame.Position - m) * v3(1, 0, 1) else side
+		look = look.Unit
+		for _, w in walls do
+			local h0, h1 = (w.j - 1) / STOREYS, w.j / STOREYS
+			local spin = -(if w.layer == 1 then 5.2 else 7.4) * t - 0.7 * h0 * w.layer
+			local a0, a1 = TAU * (w.i - 1) / SECTORS + spin, TAU * w.i / SECTORS + spin
+			local function p(a: number, h: number): Vector3
+				local r = radius(h, t) * (if w.layer == 1 then 1 else 0.70)
+				return m + bow(h, t) + dir * math.cos(a) * r + side * math.sin(a) * r + UP * h * TALL * tall
+			end
+			local e0, e1, f0, f1 = p(a0, h0), p(a1, h0), p(a0, h1), p(a1, h1)
+			local c0, c1 = (e0 + f0) / 2, (e1 + f1) / 2
+			local r = radius((h0 + h1) / 2, t)
+			local bend = 4 / 3 * math.tan((a1 - a0) / 4) * r
+			local x0, x1 = -dir * math.sin(a0) + side * math.cos(a0), -dir * math.sin(a1) + side * math.cos(a1)
+			local toward = ((c0 + c1) / 2 - m) * v3(1, 0, 1)
+			local front = (toward.Unit):Dot(look)
+			local clear = (if front > 0 then 0.04 + 0.24 * front else 0) + 0.12 * (w.layer - 1) + 0.32 * h0 ^ 1.4
+			local lit = math.clamp(0.5 + 0.5 * (toward.Unit):Dot((side * 0.6 - dir * 0.8).Unit), 0, 1) -- one side of the funnel lies in the light, the other in the shade
+			local tone = rgb(88, 128, 158):Lerp(WHITE, lit):Lerp(rgb(206, 176, 122), 0.85 * (1 - h0) ^ 2.2)
+			w.draw(c0, x0, (f0 - e0) * 1.12, c1, x1, (f1 - e1) * 1.12, bend, bend, tone, math.clamp(clear + gone * 1.2 + 0.7 * (1 - seg(t, BORN, BORN + 0.25)), 0, 1))
+		end
+		return gone >= 1
+	end)
+	-- the strokes on it come last: long lines that climb around the funnel
+	for i = 1, if phone then 4 else 9 do
+		local line = streak(job, home, "gust_band", 0.4, if phone then 5 else 7)
+		local from, speed, low = BORN + 0.05 + 0.14 * ((i * 5) % 9), 0.95 + 0.25 * (i % 3), 0.05 + 0.07 * (i % 5)
+		Runner.every(job, function(j: Job): boolean?
+			local t = j.t
+			if t < from then
+				line(function(): Vector3
+					return there
+				end, 0, WHITE, 1)
+				return false
+			end
+			local loose = seg(t, OPEN, OPEN + 0.45)
+			local cycle = ((t - from) * speed) % 1
+			local m = mid(t)
+			line(function(x: number): Vector3
+				local v = math.max(0, cycle - x * 0.42)
+				local h = low + (0.95 - low) * v
+				local a = -(i * 2.4 + 13 * v + 2.2 * (t - from))
+				local r = radius(h, t) * 1.06
+				return m + bow(h, t) + dir * math.cos(a) * r + side * math.sin(a) * r + UP * h * TALL
+			end, (0.62 + 0.16 * (i % 3)) * k, WHITE, math.clamp(0.02 + (1 - seg(cycle, 0, 0.12)) + seg(cycle, 0.78, 1) + loose, 0, 1))
+			return loose >= 1
+		end)
+	end
+	-- dust at its foot, and the grass strokes that run towards it before it stands
+	local skirts = { plane(job, "gust_skirt", 0, 0), plane(job, "gust_skirt", 0, 0.2) }
+	Runner.every(job, function(j: Job): boolean?
+		local t = j.t
+		local open, gone = 1 - (1 - seg(t, BORN - 0.1, LIFT + 0.4)) ^ 2, seg(t, OPEN, OPEN + 0.55)
+		for i, dust in skirts do
+			local wide = (4.2 + 1.8 * i) * (0.3 + 0.7 * open) * (1 + 1.2 * gone) * k
+			dust(CFrame.new(mid(t) + UP * (0.14 + 0.30 * (i - 1)) * k) * CFrame.Angles(0, (8 - 2.4 * i) * t, 0), wide, wide, WHITE, math.clamp(0.10 + 0.2 * (i - 1) + (1 - open) + gone, 0, 1))
+		end
+		return gone >= 1
+	end)
+	for i = 0, if phone then 5 else 13 do
+		local a = i * 2.4
+		local out = dir * math.cos(a) + side * math.sin(a)
+		gusts(job, there + out * 5.4 * k + UP * 0.35 * k, BORN - 0.06 + 0.02 * i, 1, (-out + (dir * -math.sin(a) + side * math.cos(a)) * -0.8) * 20 * k, 6, 2.6 * k, 0.36, 0.15)
+	end
+	for i = 0, if phone then 6 else 15 do
+		burst(job, Build.anchor(job.model, CFrame.new(there + UP * 0.5 * k)), LIFT - 0.05 + 0.085 * i, if phone then 1 else 3, "flip_puff_4x4", { Name = "Dust", Lifetime = NumberRange.new(0.5, 0.9), Speed = NumberRange.new(4 * k, 9 * k), SpreadAngle = Vector2.new(80, 80), Drag = 2, Acceleration = v3(0, 5 * k, 0), Rotation = NumberRange.new(0, 360), RotSpeed = NumberRange.new(-120, 120), Color = Build.cs(rgb(226, 208, 168)), LightEmission = 0, LightInfluence = 0.5, Size = Build.ns(0.4 * k, 1.5 * k), Transparency = Build.ns({ 0, 0.35 }, { 1, 1 }), FlipbookLayout = GRID, FlipbookMode = ONCE })
+	end
+	-- 3. leaves and petals: they are what makes air visible. Each lies on the meadow, is pushed by the punches, sucked in, carried up, thrown out ahead and rocks down
+	local cardOf: { any } = {}
+	local N = if phone then 20 else 72
+	for i = 1, N do
+		local a = i * 2.39996
+		local far = 2.0 + 6.0 * math.sqrt(i / N)
+		local start = there + (dir * math.cos(a) * far + side * math.sin(a) * far * 0.72) * k + UP * 0.12 * k
+		cardOf[i] = { draw = plane(job, if i % 3 == 0 then "petal" else "leaf", 0, 0.1), start = start, a = a, in_ = BORN + 0.02 * far + 0.4 * rng:NextNumber(), tone = LEAF[(i * 7) % #LEAF + 1], size = rng:NextNumber(0.5, 0.85) * k, up = rng:NextNumber(0.7, 1.5), r = rng:NextNumber(0.85, 1.5), v = rng:NextNumber(0.75, 1.25), phase = rng:NextNumber(0, TAU), fall = nil :: any }
+	end
+	Runner.every(job, function(j: Job): boolean?
+		local t = j.t
+		for i, l in cardOf do
+			local p: Vector3
+			local turn = CFrame.identity
+			if t < l.in_ then
+				local shake = 0
+				for _, h in T.punches do
+					shake += math.max(0, 1 - math.abs(t - h - 0.12) / 0.14)
+				end
+				p = l.start + (UP * 0.32 * shake + dir * 0.35 * shake) * k
+				turn = CFrame.Angles(0.5 * shake, l.phase + 0.3 * shake, 0.3 * shake)
+			elseif t < OPEN + 0.04 * (i % 5) then
+				local u = t - l.in_
+				local h = math.min(1.06, 0.02 + 0.52 * l.up * math.max(0, u - 0.12) ^ 1.15)
+				if h >= 1.05 then
+					h = 0.72 + 0.33 * math.abs(((u * 0.8 + l.phase) % 2) - 1)
+				end
+				local pull = 1 - (1 - seg(u, 0, 0.42)) ^ 2
+				local swirl = l.a - (2.2 * u + 5.6 * u * u / (0.6 + u)) * l.v
+				local m = mid(t)
+				local r = radius(h, t) * l.r
+				local o = (l.start - m) * v3(1, 0, 1)
+				local rr = o.Magnitude + (r - o.Magnitude) * pull
+				p = m + bow(h, t) + (dir * math.cos(swirl) + side * math.sin(swirl)) * rr + UP * (0.15 * k + h * TALL * 0.95)
+				turn = CFrame.Angles(t * 7 * l.v + l.phase, t * 5, l.phase + t * 3)
+				l.last, l.before = p, l.last
+				l.t0 = t
+			else
+				if not l.fall then -- let go: outwards, mostly ahead, then down in swings
+					local m = mid(t)
+					local o = ((l.last or l.start) - m) * v3(1, 0, 1)
+					o = if o.Magnitude > 0.1 then o.Unit else dir
+					l.fall = { p = l.last or l.start, v = (dir * rng:NextNumber(5, 17) + o * rng:NextNumber(4, 9) + side * rng:NextNumber(-3, 3) + UP * rng:NextNumber(1, 6)) * k }
+				end
+				local u = t - (l.t0 or OPEN)
+				local g = (1 - math.exp(-1.7 * u)) / 1.7
+				local swing = math.sin(u * 3.4 + l.phase)
+				p = l.fall.p + l.fall.v * g + (dir * swing * 0.55 + side * math.cos(u * 2.6 + l.phase) * 0.4 - UP * 2.3 * u * u / (0.45 + u) * (0.8 + 0.3 * l.v)) * k * seg(u, 0, 0.5)
+				turn = CFrame.Angles(0.9 * swing, l.phase + u * 0.8, 0.6 * math.cos(u * 3.4 + l.phase))
+				if p.Y < there.Y + 0.14 * k then
+					p = v3(p.X, there.Y + 0.14 * k, p.Z)
+					turn = CFrame.Angles(0, l.phase, 0)
+				end
+			end
+			l.draw(CFrame.new(p) * turn, l.size * 0.72, l.size, l.tone, seg(t, Veils.LIFE.wind - 0.6, Veils.LIFE.wind - 0.05))
+		end
+		return t > Veils.LIFE.wind
+	end)
+	-- one of them lies down in her open hand
+	local last = plane(job, "leaf", 0, 0.3)
+	Runner.every(job, function(j: Job): boolean?
+		local t = j.t
+		local u = seg(t, 3.05, 4.25)
+		local p = palmR() + UP * 0.34 * k
+		local high = 1 - u
+		local swing = math.sin(u * 11) * high
+		last(CFrame.new(p + (UP * 5.2 * high ^ 1.2 + dir * (1.5 * swing + 0.8 * high) + side * 0.7 * math.cos(u * 9) * high) * k) * CFrame.Angles(0.9 * swing, 0.8 + 2 * high, 0.8 * swing), 0.44 * k, 0.62 * k, LEAF[1], if t < 3.05 then 1 else math.max(1 - seg(t, 3.05, 3.2), seg(t, Veils.LIFE.wind - 0.4, Veils.LIFE.wind)))
+		return t > Veils.LIFE.wind
+	end)
+	-- 4. it opens: everything goes the same way as the man
+	local up = there + UP * 4.6 * k
+	gusts(job, up, OPEN, if phone then 6 else 16, (dir * 40 - UP * 6) * k, 16, 5.0 * k, 0.42, 0.05)
+	gusts(job, there + UP * 1.0 * k, OPEN + 0.05, if phone then 4 else 9, dir * 30 * k, 40, 3.4 * k, 0.5, 0.2)
+	ring(job, there + UP * 0.16 * k, OPEN + 0.03, "ring_wind", 3 * k, 15 * k, 0.5, WHITE, 0.1, 0.4)
+	Runner.at(job, OPEN + 0.1, function()
+		local wake = memory(job, 0, LANDS + 0.2, 0.32, body)
+		local w1, w2 = streak(job, home, "gust_band", 0.35, 4), streak(job, home, "gust_band", 0.35, 4)
+		Runner.every(job, function(j: Job): boolean?
+			local off = math.max(1 - seg(j.t, OPEN + 0.12, OPEN + 0.22), seg(j.t, LANDS - 0.05, LANDS + 0.22))
+			w1(function(x: number): Vector3
+				return wake(x) + UP * (0.8 + 0.3 * math.sin(x * 5)) * k
+			end, 0.9 * k, WHITE, 0.1 + 0.9 * off)
+			w2(function(x: number): Vector3
+				return wake(x) + (side * 0.8 - UP * 0.5 * math.cos(x * 4)) * k
+			end, 0.6 * k, WHITE, 0.2 + 0.8 * off)
+			return j.t > LANDS + 0.25
+		end)
+	end)
+	Runner.at(job, LANDS, function()
+		local p = body()
+		local floor = v3(p.X, there.Y + 0.3 * k, p.Z)
+		for i = 0, if phone then 4 else 11 do
+			local a = i * 2.4
+			cloud(job, floor, 0, 1, rng:NextNumber(1.0, 2.0) * k, 0.8, (dir * (4 + 6 * math.cos(a)) + side * math.sin(a) * 9 + UP) * k, { Color = Build.cs(rgb(238, 220, 178)), Transparency = Build.ns({ 0, 0.2 }, { 1, 0.9 }) })
+		end
+		ring(job, floor, 0, "ring_wind", 1 * k, 11 * k, 0.5, rgb(255, 246, 222), 0.1, 0.3)
+	end)
+	Screen.kick(job, LIFT, 0.5, 0.5, there, 60 * k)
+	Screen.kick(job, OPEN + 0.02, 0.8, 0.35, there, 60 * k)
+	Screen.kick(job, LANDS, 0.7, 0.3, there + dir * 6 * k, 60 * k)
+end
+
+------------------------------------------------------------------------------------------------ cloth
+local function cloth(job: Job, s: Stage)
+	local k, at, dir, side, phone, rng = s.k, s.at, s.dir, s.side, s.phone, s.rng
+	local T = Veils.TIMES.cloth
+	local CAST, TIGHT, PULL, FREE = T.cast, T.tight, T.pull, T.free
+	local gold = rgb(255, 208, 110)
+	local handR = place(limb(s.me, "RightHand"))
+	local hip, him = place(limb(s.me, "LowerTorso")), place(limb(s.foe, "UpperTorso"))
+	local floor = at(0, 0, 0).Y
+	-- the silk is a rope of points. `u` = studs from the hand (+ = towards the end that flies, - = the part that lies around her). Every point has a place where it wants
+	-- to be; it follows with a delay, and neighbours keep their distance. That gives the lag, the waves and the soft stops
+	local STEP = 1.16 * k -- one picture per piece
+	local FRONTS, BACKS = 25, 9 -- 25 pieces go out, 9 stay with her
+	if phone then
+		STEP, FRONTS, BACKS = 1.75 * k, 17, 6
+	end
+	local WIDE = 1.12 * k
+	local TOTAL = FRONTS * STEP -- length in front of the hand while he is held
+	local R = 1.22 * k -- around the man
+	local points: { Vector3 } = {}
+	local first = -BACKS
+	local count = FRONTS + BACKS + 1
+
+	-- how much silk is in front of the hand, how far the fold has run, how much is wound round him
+	local function front(t: number): number
+		return if t < PULL then TOTAL else TOTAL + (4.4 * k - TOTAL) * smooth(seg(t, PULL + 0.06, FREE + 0.12)) ^ 0.9
+	end
+	local function strain(t: number): number -- 0..1, she pulls and he strains back
+		return math.max(seg(t, TIGHT - 0.10, TIGHT) * (1 - 0.55 * smooth(seg(t, 1.12, 1.38))), smooth(seg(t, 1.42, 1.60))) * (1 - 0.35 * smooth(seg(t, 1.68, 1.86)))
+	end
+	-- rings around her: the silk flies like a halo, low in front of her, high behind her
+	local function halo(b: number, t: number): Vector3
+		local wild = smooth(seg(t, PULL - 0.1, PULL + 0.35)) * (1 - smooth(seg(t, FREE + 0.1, FREE + 0.9)))
+		local turn = 0.55 * t + 7.2 * smooth(seg(t, PULL, FREE + 0.25))
+		local r = (1.70 + 0.09 * b / k + 0.75 * wild) * k
+		local a = -b / (r * 1.05) + turn - 1.1
+		local h = hip()
+		local low = math.cos(a) * -dir + math.sin(a) * side
+		local toward = math.sin(a) -- + = on the right side of her
+		return v3(h.X, floor, h.Z) + low * r + UP * (3.25 - 0.95 * toward * (1 - 0.6 * wild) - 0.075 * b / k * (1 - 0.8 * wild) + 0.22 * math.sin(t * 2.6 - b * 0.55 / k)) * k
+	end
+	-- where a point u studs in front of the hand lies on the way hand -> man -> round and round him
+	local function path(u: number, t: number, hand: Vector3, m: Vector3, wound: number): (Vector3, boolean)
+		local to = v3(m.X, 0, m.Z) - v3(hand.X, 0, hand.Z)
+		local ahead = to.Unit
+		local cross = ahead:Cross(UP) -- to the right
+		local touch = v3(m.X, floor + 3.05 * k, m.Z) + cross * R
+		local long = (touch - hand).Magnitude
+		if u <= long then
+			local q = math.max(0, u / long)
+			local line = hand:Lerp(touch, q)
+			local loose = 1 - strain(t)
+			local swing = math.sin(q * math.pi)
+			line -= UP * swing * (0.10 + 0.95 * loose) * k
+			line += UP * math.sin(q * 9.5 - t * 15) * 0.26 * loose * swing * k + UP * math.sin(t * 90 + q * 6) * 0.035 * strain(t) * swing * k
+			return line, false
+		end
+		local a = (u - long) / R
+		local turns = math.max(1, wound / R)
+		local h = 3.05 + 0.95 * math.sin(math.clamp(a / turns, 0, 1) * 4.7) - 0.75 * math.clamp(a / turns, 0, 1)
+		local r = R * (1 + 0.006 * a)
+		return v3(m.X, floor + h * k, m.Z) + ahead * math.sin(a) * r + cross * math.cos(a) * r, true
+	end
+	local function goal(i: number, t: number): (Vector3, number) -- place, how firmly it is held there
+		local hand = handR()
+		local f = front(t)
+		local u = i * STEP -- counted from the end: the silk slides through the hand when he is spun out
+		local x = u - (TOTAL - f)
+		if x <= 0 then
+			local b = -x
+			local p = halo(b, t)
+			return hand:Lerp(p, smooth(math.min(1, b / (2.4 * k)))), if b < 0.6 * k then 40 else 11
+		end
+		local m = him()
+		if t < CAST then -- rests: the whole front part is still in the rings
+			local p = halo(x + 0.0, t) + UP * 0.35 * k
+			return hand:Lerp(p, smooth(math.min(1, x / (2.4 * k)))), 11
+		end
+		if t < TIGHT + 0.02 then -- the fold runs out, the part behind it is still on its way (a whip)
+			local run = TOTAL * (0.02 + 0.98 * smooth(seg(t, CAST, TIGHT)) ^ 0.82)
+			if x <= run then
+				local p, wound = path(x, t, hand, m, TOTAL)
+				return p, if wound then 60 else 34
+			end
+			local back = 2 * run - x
+			if back > 0 then
+				local p, wound = path(back, t, hand, m, TOTAL)
+				local lift = math.min(1, (x - run) / (1.6 * k))
+				if wound then
+					local o = (p - m) * v3(1, 0, 1)
+					return p + o.Unit * 0.85 * lift * k + UP * 0.9 * lift * k, 30
+				end
+				return p + UP * (1.15 * lift + 0.35 * math.sin(back * 1.1 / k + t * 9)) * k, 24
+			end
+			local p = halo(-back, t) + UP * 0.35 * k
+			return hand:Lerp(p, smooth(math.min(1, -back / (2.4 * k)))) + UP * 1.1 * k * (1 - math.min(1, -back / (3 * k))), 13
+		end
+		if t < FREE + 0.02 then
+			local p, wound = path(x, t, hand, m, math.max(R, f - 5 * k))
+			if wound and t > PULL then
+				local o = (p - m) * v3(1, 0, 1)
+				p += o.Unit * (0.10 + 0.25 * seg(t, PULL + 0.3, FREE)) * k
+			end
+			return p, if wound then 46 else 40
+		end
+		-- free: the end swings up in a wide bow and comes home to her
+		local u2 = seg(t, FREE, FREE + 1.1)
+		local bow = hand + (dir * (x * (0.95 - 1.15 * u2)) + UP * (x * (0.15 + 1.1 * u2 * (1 - u2) * 2) - 0.3 * x * u2) + side * 0.35 * x * u2) + UP * math.sin(x * 0.9 / k - t * 7) * 0.32 * k
+		return bow, 9
+	end
+
+	local home = Build.anchor(job.model, CFrame.new(at(3, 3, 0)))
+	type Piece = { face: any, back: any }
+	local pieces: { Piece } = {}
+	for n = 1, count - 1 do
+		local ending = n == count - 1
+		local props = { Segments = if phone then 4 else 6, LightInfluence = 0 }
+		pieces[n] = { face = (strip(home, if ending then "silk_end" else "silk_face", 0, 0.1, props)), back = (strip(home, if ending then "silk_end_back" else "silk_back", 0, 0.1, props)) }
+	end
+	local tailFace, tailBack = (strip(home, "silk_end", 0, 0.1, { Segments = 6, LightInfluence = 0 })), (strip(home, "silk_end_back", 0, 0.1, { Segments = 6, LightInfluence = 0 }))
+	local cam = workspace.CurrentCamera
+	local SUN = (UP * 0.8 - dir * 0.35 + side * 0.5).Unit
+	local clock = 0
+	Runner.every(job, function(j: Job): boolean?
+		local t = j.t
+		if #points == 0 then
+			for n = 1, count do
+				points[n] = handR() + UP * 0.01 * n -- it shoots out of the hand
+			end
+			clock = t
+		end
+		while clock < t do -- small steps, so it looks the same with 30 and with 144 pictures a second
+			local dt = math.min(1 / 90, t - clock)
+			clock += dt
+			if dt < 1e-5 then
+				break
+			end
+			for n = 1, count do
+				local g, firm = goal(first + n - 1, clock)
+				local p = points[n]:Lerp(g, 1 - math.exp(-firm * dt * 2.2))
+				points[n] = v3(p.X, math.max(p.Y, floor + WIDE * 0.6), p.Z) -- silk lies on the ground, not in it
+			end
+			for _ = 1, 2 do
+				for n = 1, count - 1 do
+					local d = points[n + 1] - points[n]
+					local l = d.Magnitude
+					if l > STEP * 1.08 then
+						local fix = d * (0.5 * (l - STEP * 1.08) / l)
+						points[n] += fix
+						points[n + 1] -= fix
+					end
+				end
+			end
+		end
+		local eye = if cam then cam.CFrame.Position else at(0, 4, 20)
+		local off = seg(t, Veils.LIFE.cloth - 0.45, Veils.LIFE.cloth)
+		local m = him()
+		local wides: { Vector3 }, ways: { Vector3 } = {}, {}
+		for n = 1, count do
+			local a, b = points[math.max(1, n - 1)], points[math.min(count, n + 1)]
+			local way = if (b - a).Magnitude > 1e-3 then (b - a) else dir
+			ways[n] = way * (if n == 1 or n == count then 1 else 0.5)
+			local x = way.Unit
+			local o = (points[n] - m) * v3(1, 0, 1)
+			local held = o.Magnitude < R * 1.35
+			local want = UP + (if held then Vector3.zero else (dir * math.sin(n * 0.55 + t * 2.4) + side * math.cos(n * 0.43 - t * 2.1)) * 0.55)
+			local w = want - x * want:Dot(x)
+			w = if w.Magnitude > 0.05 then w.Unit else x:Cross(side).Unit
+			wides[n] = w * WIDE * (if held then 0.94 else 1)
+		end
+		for n, piece in pieces do
+			local p0, p1 = points[n], points[n + 1]
+			local x = (p1 - p0)
+			local flat = x:Cross(wides[n] + wides[n + 1])
+			flat = if flat.Magnitude > 1e-4 then flat.Unit else side
+			local seen = (eye - (p0 + p1) / 2).Unit
+			local toEye = flat:Dot(seen)
+			local lit = flat * (if toEye >= 0 then 1 else -1) -- the side that the camera sees
+			local sun = math.max(0, lit:Dot(SUN))
+			local gleam = math.max(0, lit:Dot((SUN + seen).Unit)) ^ 14
+			local bright = 0.56 + 0.34 * sun + 0.22 * gleam
+			local tone = Color3.new(math.min(1, bright), math.min(1, bright * 0.99), math.min(1, bright * (0.98 - 0.05 * sun)))
+			local c = math.min(1, off)
+			local third0, third1 = ways[n].Magnitude / 3, ways[n + 1].Magnitude / 3
+			piece.face(p0, ways[n], wides[n], p1, ways[n + 1], wides[n + 1], third0, third1, tone, if toEye >= 0 then c else 1)
+			piece.back(p0, ways[n], wides[n], p1, ways[n + 1], wides[n + 1], third0, third1, tone, if toEye >= 0 then 1 else c)
+			if n == 1 then -- the other end, with its own fringe
+				local q = p0 - ways[1].Unit * STEP
+				tailFace(p0, -ways[1], wides[1], q, -ways[1] - UP * 0.4, wides[1], 0.3 * k, 0.3 * k, tone, if toEye >= 0 then c else 1)
+				tailBack(p0, -ways[1], wides[1], q, -ways[1] - UP * 0.4, wides[1], 0.3 * k, 0.3 * k, tone, if toEye >= 0 then 1 else c)
+			end
+		end
+		return off >= 1
+	end)
+
+	-- the end cracks like a whip when it arrives: a puff of dye out of the cloth and a few golden threads
+	local function shake(when: number, n: number, size: number, tone: Color3)
+		Runner.at(job, when, function()
+			local m = him()
+			for i = 1, if phone then math.ceil(n / 2) else n do
+				local a = i * 2.4
+				local out = dir * math.cos(a) + side * math.sin(a)
+				cloud(job, m + out * 1.2 * k + UP * rng:NextNumber(-0.9, 0.7) * k, 0, 1, rng:NextNumber(0.6, 1.1) * size * k, 0.55, out * 6 * k, { Color = Build.cs(tone), Transparency = Build.ns({ 0, 0.5 }, { 1, 0.97 }) })
+			end
+		end)
+	end
+	shake(TIGHT, 9, 1.1, rgb(255, 236, 228))
+	shake(1.60, 5, 0.9, rgb(255, 236, 228))
+	Runner.at(job, TIGHT, function()
+		local m = him()
+		local spot = Build.anchor(job.model, CFrame.new(m))
+		burst(job, spot, 0, if phone then 8 else 20, "pixel", { Name = "Threads", Orientation = ALONG, Lifetime = NumberRange.new(0.25, 0.6), Speed = NumberRange.new(7 * k, 20 * k), SpreadAngle = Vector2.new(180, 180), Drag = 3, Acceleration = v3(0, -16 * k, 0), Color = Build.cs(gold), LightEmission = 0.5, Size = Build.ns(0.09 * k, 0.03 * k), Transparency = Build.ns(0, 0.3) })
+		ring(job, m - UP * 0.4 * k, 0, "ring_wind", 2 * k, 9 * k, 0.34, rgb(255, 236, 220), 0.2, 0.2)
+	end)
+	gusts(job, at(1.4, 3.4, 1.4), CAST + 0.02, if phone then 2 else 4, (dir * 30 + UP * 2) * k, 7, 3.0 * k, 0.20, 0.4)
+	-- the pull: strokes along the line, then the air that turns with him
+	gusts(job, at(4.6, 3.3, 0), PULL + 0.04, if phone then 2 else 4, -dir * 22 * k, 24, 1.8 * k, 0.24, 0.45)
+	local lines = {}
+	for i = 1, if phone then 2 else 4 do
+		lines[i] = streak(job, home, "gust_band", 0.3, 5)
+	end
+	Runner.every(job, function(j: Job): boolean?
+		local t = j.t
+		local on = seg(t, PULL + 0.12, PULL + 0.3) * (1 - seg(t, FREE - 0.02, FREE + 0.25))
+		local m = him()
+		for i, l in lines do
+			l(function(x: number): Vector3
+				local a = (T.turns * TAU * smooth(seg(t, PULL, FREE + 0.1)) * 1.1 + i * 1.9 - x * 2.6)
+				local r = (1.75 + 0.35 * i % 1.1 + 0.4 * x) * k
+				return v3(m.X, floor + (0.5 + 1.15 * i) * k, m.Z) + dir * math.cos(a) * r + side * math.sin(a) * r
+			end, (0.55 + 0.08 * i) * k, WHITE, 1 - 0.92 * on)
+		end
+		return t > FREE + 0.4
+	end)
+	for i = 0, if phone then 5 else 12 do
+		Runner.at(job, PULL + 0.16 + 0.055 * i, function()
+			local m = him()
+			local a = i * 2.4
+			cloud(job, v3(m.X, floor + 0.3 * k, m.Z), 0, 1, rng:NextNumber(0.8, 1.3) * k, 0.6, (dir * math.cos(a) + side * math.sin(a)) * 7 * k, { Color = Build.cs(rgb(238, 222, 200)), Transparency = Build.ns({ 0, 0.4 }, { 1, 0.95 }) })
+		end)
+	end
+	-- he sits down in the dyer's powder
+	Runner.at(job, T.falls, function()
+		local p = him()
+		for i = 0, if phone then 6 else 17 do
+			local a = i * 2.4
+			local tone = ({ rgb(255, 206, 84), rgb(255, 228, 140), rgb(255, 186, 64) })[i % 3 + 1]
+			cloud(job, v3(p.X, floor + 0.5 * k, p.Z) + (dir * math.cos(a) + side * math.sin(a)) * 0.7 * k, 0.012 * (i % 6), 1, rng:NextNumber(1.3, 2.6) * k, rng:NextNumber(0.8, 1.2), (dir * math.cos(a) * 7 + side * math.sin(a) * 6 + UP * rng:NextNumber(3, 11)) * k, { Color = Build.cs(tone), Brightness = 1.25, LightEmission = 0.12, Drag = 3 })
+		end
+	end)
+	Screen.kick(job, TIGHT, 0.7, 0.3, at(6, 3, 0), 60 * k)
+	Screen.kick(job, PULL + 0.04, 0.6, 0.3, at(6, 3, 0), 60 * k)
+	Screen.kick(job, T.falls, 0.8, 0.35, at(9, 1, 0), 60 * k)
+end
+
+------------------------------------------------------------------------------------------------
+local KINDS: { [string]: (Job, Stage) -> () } = { smoke = smoke, wind = wind, cloth = cloth }
+function Veils.build(job: Job, ctx: any, kind: string)
+	local k: number = ctx.scale or 1
+	local cf: CFrame = ctx.cf or CFrame.identity
+	local fwd = v3(cf.LookVector.X, 0, cf.LookVector.Z).Unit
+	local here = cf.Position
+	local reach: number = Veils.REACH[kind]
+	local there: Vector3 = ctx.target or here + fwd * reach * k
+	local flat = v3(there.X - here.X, 0, there.Z - here.Z)
+	if flat.Magnitude > 0.1 then
+		fwd = flat.Unit
+	end
+	there = here + fwd * math.clamp(flat.Magnitude, reach * 0.8 * k, reach * 1.6 * k)
+	local side = fwd:Cross(UP)
+	local function at(x: number, y: number, z: number): Vector3
+		return here + (fwd * x + UP * y + side * z) * k
+	end
+	KINDS[kind](job, { k = k, at = at, there = there, dir = fwd, side = side, phone = not Quality.allows(2), rng = Random.new(ctx.seed or 5), me = limbs(ctx.character, CFrame.lookAt(here, here + fwd), k), foe = limbs(ctx.targetCharacter, CFrame.lookAt(there, here), k), ctx = ctx })
+	Sounds.at(job, 0, "veil_" .. kind, Build.anchor(job.model, CFrame.new(at(reach * 0.6, 3, 0))), 1, 160 * k)
+end
+
+return Veils
+]=])
 put(kit, "Wonders", "ModuleScript", [[
 --!strict
 -- Wonders: four hard KINDS of effects, each one made together with the movement of the figure (ArtMoves.luau, recorded from real people).
@@ -7665,16 +8259,16 @@ return {
 ]])
 put(fx, "ClothBind", "ModuleScript", [[
 --!strict
--- ClothBind: see VfxKit/Arts.luau. Cloth out of the sleeve wraps ctx.target. ctx.cf = feet of the user, ctx.scale = size.
+-- ClothBind: see VfxKit/Veils.luau. A long red silk binds ctx.target and spins him out like a top. ctx.character / ctx.targetCharacter = both people. ctx.cf = feet of the user, ctx.scale = size.
 local VfxKit = require(script.Parent.Parent.VfxKit)
 type Job = VfxKit.Job
 type Ctx = VfxKit.Ctx
 
 return {
 	kind = "burst",
-	life = VfxKit.Arts.LIFE.cloth,
+	life = VfxKit.Veils.LIFE.cloth,
 	build = function(job: Job, ctx: Ctx)
-		VfxKit.Arts.build(job, ctx, "cloth")
+		VfxKit.Veils.build(job, ctx, "cloth")
 	end,
 }
 ]])
@@ -8122,16 +8716,16 @@ return {
 ]])
 put(fx, "GaleSpiral", "ModuleScript", [[
 --!strict
--- GaleSpiral: see VfxKit/Arts.luau. A whirl walks from the user to ctx.target. ctx.cf = feet of the user, ctx.scale = size.
+-- GaleSpiral: see VfxKit/Veils.luau. Three punches led past her, then a whirl carries the man off. ctx.character / ctx.targetCharacter = both people. ctx.cf = feet of the user, ctx.scale = size.
 local VfxKit = require(script.Parent.Parent.VfxKit)
 type Job = VfxKit.Job
 type Ctx = VfxKit.Ctx
 
 return {
 	kind = "burst",
-	life = VfxKit.Arts.LIFE.wind,
+	life = VfxKit.Veils.LIFE.wind,
 	build = function(job: Job, ctx: Ctx)
-		VfxKit.Arts.build(job, ctx, "wind")
+		VfxKit.Veils.build(job, ctx, "wind")
 	end,
 }
 ]])
@@ -9619,16 +10213,16 @@ return {
 ]])
 put(fx, "SmokeVeil", "ModuleScript", [[
 --!strict
--- SmokeVeil: see VfxKit/Arts.luau. The user vanishes in smoke and steps out at ctx.target. ctx.cf = feet of the user, ctx.scale = size.
+-- SmokeVeil: see VfxKit/Veils.luau. He hits a man out of smoke, the real one stands behind him. ctx.character / ctx.targetCharacter = both people. ctx.cf = feet of the user, ctx.scale = size.
 local VfxKit = require(script.Parent.Parent.VfxKit)
 type Job = VfxKit.Job
 type Ctx = VfxKit.Ctx
 
 return {
 	kind = "burst",
-	life = VfxKit.Arts.LIFE.smoke,
+	life = VfxKit.Veils.LIFE.smoke,
 	build = function(job: Job, ctx: Ctx)
-		VfxKit.Arts.build(job, ctx, "smoke")
+		VfxKit.Veils.build(job, ctx, "smoke")
 	end,
 }
 ]])
