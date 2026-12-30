@@ -1,6 +1,7 @@
+import os
 import sys; sys.path.insert(0, __file__.rsplit('/', 1)[0])
 from film_tools import *; import cast_voice1 as K, time, bpy
-who = sys.argv[1]; q = float(sys.argv[2]) if len(sys.argv) > 2 else .5; O = '/home/user/v1work/out/'
+who = sys.argv[1]; q = float(sys.argv[2]) if len(sys.argv) > 2 else .5; O = (os.environ.get('FILM3D_WORK', '/home/user/v1work') + '/out/')
 reset(); t = time.time(); C = getattr(K, who)(q); print('build', round(time.time() - t, 1)); world((.30, .33, .40), .6)
 import numpy as np
 h = C.G([[0, -.05, 1.46]])[0]; H = float(C.G([[0, 0, 1.613]])[0][2]); print('height', H)

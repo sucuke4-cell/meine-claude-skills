@@ -109,11 +109,11 @@ Look here before writing a new helper: it probably exists. New helper = into the
 - `pack_anims.js`: Pack make-anim exports (out/<Name>.json, one pose per joint and frame) into small Luau data modules.
 - `paper_textures.py`: paper_textures.py <out folder> [name ...]: pictures for Paper.luau. In colour: use them with Color = white and LightEmission 0.
 - `picture_check.py`: picture_check.py <picture.png ...> [--out sheet.jpg] [--tint ff8a1e]: is a particle picture fit for a crowd? Written 2026-12-28.
-- `picture_match.py`: Which of OUR pictures comes closest to a foreign one? python3 picture_match.py <picture or folder> [--own textures folder] [--sheet out.jpg] [--best 3]
+- `picture_match.py`: Which of OUR pictures comes closest to a foreign one? python3 picture_match.py <picture or folder> [--own textures folder] [--sheet out.jpg] [--best 3] / --test [how many]
 - `poses.py`: Render a generic blocky avatar in 4 poses on a transparent background (for VFX concept sheets).
 - `preview/anim_figure.py`: Packed animation (src/VfxAnims/<Name>.luau = exactly what ships) -> part positions per frame for films and the recorder.
 - `preview/anim_json.py`: Solve a character animation (anims/VFX_*.py) without Blender, run the kit's checks and write what the packer and films need.
-- `preview/aura_styles.sh`: All six aura styles side by side in one picture: aura_styles.sh <level: rare/epic/legendary/mythic/secret> <out.jpg> [phone]     (W = work folder of tools/setup_cloud.sh, for the pictures; a
+- `preview/aura_styles.py`: All six aura styles side by side in one picture, with a verdict: python3 aura_styles.py <out.jpg> [rare/epic/legendary/mythic/secret/all] [--phone] [--tex folder with extra pictures] [--time
 - `preview/bear_ideas.py`: the bear of stars for the idea picture: python3 bear_ideas.py <out.json>. Round forms melted together, surface found with marching cubes, then made few and large faces.
 - `preview/bodies.py`: Moves of the figures in the effect films, from recordings of real people (CMU motion capture database, mocap.cs.cmu.edu, NSF EIA-0196217).
 - `preview/bodies10.py`: Moves of the figures for Delete.luau, made like bodies6.py (same tools, same credit: CMU motion capture database, mocap.cs.cmu.edu, NSF EIA-0196217; the hero is set by hand).
@@ -137,12 +137,13 @@ Look here before writing a new helper: it probably exists. New helper = into the
 - `preview/film_slow.py`: Shows an effect once at normal speed and then its best moments in slow motion, the sound slowed with it.
 - `preview/ideas.sh`: idea pictures: tools/preview/ideas.sh <shot> <folder with .body.json> <texture folder> <out.jpg> [w] [h] [more .js]   (shots: bodies_ideas.py) ; star_a needs bear_ideas.py <folder>/bear.json
 - `preview/ideas_sheet.py`: Captions for idea pictures. python3 ideas_sheet.py out.jpg cols w h file.jpg "TITLE/line" [...]
+- `preview/layer_film.py`: Lesson film: shows how an effect is built, one layer more in every loop, with bars that show when each layer lives.   python3 layer_film.py <recipe.json> <out.mp4> [--tex folder] [--seconds 
 - `preview/play.mjs`: node play.mjs <model.json from rbxm_read.py --json> <texture folder> <out folder> [query, e.g. "r=8&bg=200,205,215&only=Aura"] [t,t,t or 0-3@24]
 - `preview/player.js`: Plays the ParticleEmitters and Beams of a Roblox model (json from rbxm_read.py) without Studio. window.frame(t) draws the moment t.
 - `preview/record_cutscene.py`: Film a cutscene (an effect that uses kit.Cutscene + kit.Swarm) exactly as its Luau code draws it: parts, glow pictures, figure, light, camera, cover, bars.
 - `preview/record_effect.py`: Record a real VfxKit effect as a cine scene, so the film shows what the Luau code does (no Studio needed).
 - `preview/replay_scene.js`: Body of a recorded effect (see record_effect.py): FR = frames, EM = particle bursts, TEX = asset id -> texture name, DIRECT = camera, light, figure
-- `preview/strips.sh`: Film strips of several effect models under each other: strips.sh <out.jpg> <textures folder> <second,second,..> <model.json> [more ...]
+- `preview/strips.py`: Film strips of several effect models under each other, with numbers: python3 strips.py <out.jpg> <textures folder> <times> <model.json> [more ...]
 - `puppet_textures.py`: puppet_textures.py <out folder> [name ...]: pictures for Puppet.luau (threads). In colour: use them with Color = white.
 - `rbxm_read.py`: rbxm_read.py <file.rbxm> [--json out.json] [--tree] : reads a Roblox binary model (no Studio needed): every instance, every property,
 - `setup_cloud.sh`: Gets everything a fresh cloud session needs to build effects. Usage: bash tools/setup_cloud.sh <work folder>   (about 30 s, safe to run again)
@@ -179,12 +180,14 @@ Look here before writing a new helper: it probably exists. New helper = into the
 
 ## skills/mein-assistent/scripts
 - `alte_sitzung.py`: Brings back helper scripts from old sessions: reads pages of list_events (saved as files) and writes out every script that was typed there, also the ones typed straight into the command line
-- `blend_inspect.py`: What is inside a .blend file, WITHOUT opening it in Blender (so nothing in it can run): python3 blend_inspect.py <file.blend or folder> [--text]
+- `blend_inspect.py`: What is inside a .blend file, WITHOUT opening it in Blender (so nothing in it can run): python3 blend_inspect.py <file.blend or folder> [--text] [--json]
+- `blend_inspect_test.py`: Compares blend_inspect.py with Blender itself: <python with bpy> blend_inspect_test.py [folder with .blend files]   (python3 -m venv v && v/bin/pip install bpy zstandard; about 20 s for 25 f
 - `copy_check.py`: Is our own text really in our own words? Lists every run of N or more words that our file shares with somebody else's pack.
 - `nichts_verloren.py`: Nothing gets lost: finds tools that exist only in a work folder, and tools that a skill names but no repo holds.
 - `pack_compare.py`: What in a new pack do we not have yet? Compares by CONTENT with everything in our repos, so renamed and moved files count as "have".
 - `pack_scan.py`: Safety look at a pack somebody sends (skill, vault, Roblox files) BEFORE it is used or saved. Only reads, starts nothing.
 - `skill_check.py`: Will the app take every skill? python3 skill_check.py [skills folder]   Exit 1 = something to repair.
+- `tools_check.py`: Is every tool of a repo still healthy? python3 tools_check.py [repo] [--luau folder with luau-compile] [--all]      about 15 s, runs nothing, only reads
 
 ## skills/real-motion/tools
 - `bvh.py`: Read a BVH motion file into world positions and rotations (numpy only).
@@ -213,6 +216,7 @@ Look here before writing a new helper: it probably exists. New helper = into the
 - `takes.py`: Measures finished sounds for a layered player: when does it land, how loud is it, how long does it ring.
 
 ## skills/vfx-meister/scripts
+- `blast_lobes.py`: Counts the bumps on the edge of an explosion or cloud and how big they are: python3 blast_lobes.py <film, picture> [frame,frame,.. / every:5] [--mask warm/bright/dark/auto] [--area x0,y0,x1,
 - `clip_timing.py`: How is a drawn effect timed? Learns from a clip the user sends (only numbers, no picture is kept).
 - `film_compare.py`: Reference film against ours in numbers: python3 film_compare.py <reference> <ours> [out.jpg] [pictures=8] [--crop=w:h:x:y of the reference]
 - `flash_check.py`: Counts dangerous flashes in a video or in a folder of numbered pictures, after the rule of WCAG 2.2 "three flashes or below threshold".
