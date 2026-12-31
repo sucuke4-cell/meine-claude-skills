@@ -79,3 +79,4 @@ Eine Zeile je Lehre: was, und wo sie jetzt von selbst wirkt. Regel dazu: `SKILL.
 - 31.12.2026: Bauten ohne Kollision schiebt die Roblox-Kamera nicht weg: Ihr Dach verdeckt die Sicht. `SeeThrough.luau` macht sie nur auf dem eigenen Bildschirm durchsichtig (`LocalTransparencyModifier`).
 - 31.12.2026: Ruckeln nur mit derselben Kamera vergleichen. Zwei Blickrichtungen gaben 45 gegen 52, derselbe Blick 53 gegen 55.
 - 31.12.2026: Beim Klicken in Studio (`user_mouse_input`) wartet `wait_time_ms` nicht sicher ab. Zwischen zwei Klicks ein eigenes `task.wait` senden. `instance_path` findet Knöpfe auf jedem Gerät.
+- 31.12.2026: Neue Schilder auf dem Spielbild immer klein anfangen: eine kurze Zeile, etwa 32 Einheiten hoch. Weglassen, was daneben schon steht (Bild, Name, Zeit). Der Nutzer hat große Anzeigen mehrmals abgelehnt.
