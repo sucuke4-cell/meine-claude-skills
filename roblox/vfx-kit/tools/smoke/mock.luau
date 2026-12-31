@@ -179,6 +179,10 @@ Inst.__newindex = function(o, k, v)
 		rawset(o, "_parent", v)
 		return
 	end
+	if k == "Position" and rawget(o, "CFrame") and o:IsA("BasePart") then -- as in Roblox: it moves the part. (Kept beside the CFrame, a part that was once given a Position never moved again, 31.12.2026)
+		rawset(o, "CFrame", cf(v, rawget(o, "CFrame").r))
+		return
+	end
 	rawset(o, k, v)
 end
 function Inst:IsA(c) return self.ClassName == c or (c == "BasePart" and (self.ClassName == "Part" or self.ClassName == "MeshPart" or self.ClassName == "CornerWedgePart" or self.ClassName == "WedgePart")) or c == "Instance" end

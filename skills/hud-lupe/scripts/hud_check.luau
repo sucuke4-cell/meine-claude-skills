@@ -3,6 +3,7 @@
 --   _G.hudFull()  -> fills the screen (every boost, friends, weather, present). Takes a backup first. The fullest screen shows the faults (30.12.2026)
 --   _G.hudCheck() -> the list of faults
 --   _G.hudProof() -> builds ten faults in on purpose; the checker must find all ten
+--   _G.hudWindows() -> is every window in the middle?
 --   _G.hudHome()  -> gives the test account back what it had. ALWAYS before play stops
 -- Devices: samsung_galaxy_a06 iphone_7 iphone_17_pro ipad_10th_generation samsung_galaxy_tab_a9 average_windows, then StopSimulationAsync()
 local player = game:GetService("Players").LocalPlayer
@@ -82,7 +83,8 @@ _G.hudCheck = function(): string
 		end
 		for j = i + 1, #parts do
 			local w, h = both(A, box(parts[j]))
-			if w > 2 and h > 2 then
+			local own = (a.Name == "BoostHit" and parts[j].Name:find("^Boost_")) or (parts[j].Name == "BoostHit" and a.Name:find("^Boost_")) -- the touch area of the row lies on the row
+			if w > 2 and h > 2 and not own then
 				bad("%s lies on %s (%d x %d)", a.Name, parts[j].Name, w, h)
 			end
 		end
@@ -96,7 +98,7 @@ _G.hudCheck = function(): string
 				for _, a in parts do
 					local w, h = both(box(a), box(t))
 					local corner = a.Name:find("^Boost_") and name ~= "JumpButton" -- the user wants them in the corner under the stick: they may touch its lower edge
-					if w > 2 and h > (if corner then a.AbsoluteSize.Y * 0.6 else 2) then
+					if w > 2 and h > (if a.Name == "BoostHit" then 9 elseif corner then a.AbsoluteSize.Y * 0.6 else 2) then
 						bad("%s is under the thumb (%s, %d x %d)", a.Name, name, w, h)
 					end
 				end
@@ -233,7 +235,7 @@ _G.hudProof = function(): string
 	local row = hud.Boosts
 	local one: any = nil -- the left one of a row with several
 	for _, c in row:GetChildren() do
-		if c:IsA("Frame") and c.Position.X.Offset == 0 and (not one or c.Position.Y.Offset > one.Position.Y.Offset) then
+		if c.Name:find("^Boost_") and c.Visible and c.Position.X.Offset == 0 and (not one or c.Position.Y.Offset > one.Position.Y.Offset) then
 			one = c
 		end
 	end
@@ -275,6 +277,38 @@ _G.hudProof = function(): string
 	try("bar too high", "empty strip of", function() hud.Bar.Position = bar - UDim2.fromScale(0, 0.08) end)
 	hud.Bar.Position = bar
 	return if #missed == 0 then "PROOF OK, all eleven built-in faults found" else "PROOF FAILED, not found: " .. table.concat(missed, ", ")
+end
+
+-- every window in the middle? Needs the LocalScript tools/studio/window_remote.luau of Rain Catcher (RC_Do). left/right and top/bottom should be equal (5 points spare);
+-- windows with round buttons at the left side stand 13 further right on purpose. Five windows stood too far right and all too low on PC and tablets (31.12.2026)
+_G.hudWindows = function(names: { string }?): string
+	local go = game:GetService("ReplicatedStorage"):FindFirstChild("RC_Do") :: any
+	if not go then return "RC_Do is missing: put tools/studio/window_remote.luau into StarterPlayerScripts first" end
+	local gui, view = hud.Parent, workspace.CurrentCamera.ViewportSize
+	local inset, out, faults = game:GetService("GuiService"):GetGuiInset().Y, {}, 0
+	for _, n in names or { "Boosts", "Charms", "Daily", "Settings", "Wheel", "Shop", "Potions", "Album", "Goals", "Buddies", "Garden", "Diary" } do
+		go:Invoke("open", n)
+		task.wait(1.4)
+		local w = gui:FindFirstChild(n)
+		local tabs = false
+		if go:Invoke("now") ~= n or not w then table.insert(out, n .. " did not open") continue end
+		local l, t, r, b = math.huge, math.huge, -math.huge, -math.huge
+		for _, x in w:GetDescendants() do
+			tabs = tabs or x.Name:sub(1, 4) == "Tab_"
+			if x:IsA("GuiObject") and x.AbsoluteSize.X > 60 and x.AbsoluteSize.Y > 25 and (x.Name == "Wall" or x.Name == "Sign" or x.Name == "Picture") then
+				local p, s = x.AbsolutePosition, x.AbsoluteSize
+				l, t, r, b = math.min(l, p.X), math.min(t, p.Y + inset), math.max(r, p.X + s.X), math.max(b, p.Y + s.Y + inset)
+			end
+		end
+		if r < l then table.insert(out, n .. " has no picture to measure") continue end
+		local left, right, top, bottom = l, view.X - r, t, view.Y - b
+		local side = left - right
+		local wrong = (math.abs(side) > 5 and not (side > 0 and side < 60 and tabs)) or math.abs(top - bottom) > (if view.Y < 480 then 20 else 12) -- (phones: a little lower, below the buttons of Roblox)
+		faults += if wrong then 1 else 0
+		table.insert(out, ("%s%s left %d right %d top %d bottom %d"):format(if wrong then "FAULT " else "", n, left, right, top, bottom))
+	end
+	go:Invoke("close")
+	return (if faults == 0 then "WINDOWS OK" else "WINDOWS " .. faults .. " FAULTS") .. "\n" .. table.concat(out, "\n")
 end
 
 _G.hudHome = function(): string

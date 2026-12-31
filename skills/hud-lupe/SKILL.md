@@ -15,6 +15,7 @@ Made on 2026-12-30. The user saw a phone picture with a present lying on the boo
    **Compare the devices:** `_G.hudNumbers("name")` on each, all lines into one file, `python3 scripts/compare_devices.py file`. Its `--proof` holds the four faults the user really found.
 5. **Skill `eigene-augen`:** guide lines, enlarged regions and a fresh reviewer who knows nothing. And **look at every picture yourself**, at full size, corner by corner: top left, bottom left, bottom middle, right side. Ask: What would a stranger ask "what is that?" about? Is one group one group? Does anything touch?
 6. **Seen something the checker did not say? First teach the checker, then repair.** That is how the knob of the Auto button got into it.
+   **Windows too:** `_G.hudWindows()` opens twelve windows and measures if each stands in the middle (needs `window_remote.luau`; about 20 s). Five windows of Rain Catcher stood too far right until a fresh reviewer saw it (31.12.2026).
 7. `_G.hudHome()` before play stops. Delete the test module before saving.
 8. **Only finished pictures go to the user.** A picture from the middle of the work is named "before" or not shown.
 
