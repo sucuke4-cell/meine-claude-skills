@@ -84,3 +84,8 @@ Eine Zeile je Lehre: was, und wo sie jetzt von selbst wirkt. Regel dazu: `SKILL.
 - 31.12.2026: Ob man etwas versteht, prüft ein frischer Helfer als "10 Jahre alter neuer Spieler": erst sagen, was man tun soll, wie sicher (0-10), dann Fehler. Er hielt den Lotus-Schirm für eine Blume.
 - 31.12.2026: Sagt ein Text "gib es mir", muss der Knopf aus derselben Entfernung da sein: Reichweite der ProximityPrompt mit der Entfernung im Text vergleichen (die Prompt misst auch die Höhe).
 - 31.12.2026: Luau erlaubt 200 lokale Namen je Datei. In großen Dateien (RainUI) Neues in einen eigenen do-Block setzen.
+- 31.12.2026: Bevor etwas Neues die Durchsichtigkeit (LocalTransparencyModifier) setzt, mit grep suchen, wer sie schon setzt. Beim eigenen Schirm macht das Feel.client (`see`), dort nur die Bedingung ergänzen.
+- 31.12.2026: Reicht der Speicher nicht für zwei Studio-Spieler, zwei Spieler mit dem echten Server-Code in `tools/smoke/harness.luau` prüfen (`join(id)`). Den zweiten Bildschirm ersetzt das nicht: ehrlich sagen.
+- 31.12.2026: Einen leuchtenden Weg immer selbst zu Fuß bis zum Ziel ablaufen, nicht nur zählen, ob Punkte da sind. PathfindingService nimmt sonst Sprünge über Mauern: erst `AgentCanJump = false` fragen, Springen nur als Notlösung, und die Punkte mit einem Raycast auf den Boden legen.
+- 31.12.2026: Admin „restore“ nie am Wasserturm: Das Wasser aus dem gesicherten Stand wird dort sofort verkauft. Und auch bei kurzen Messläufen zuerst „backup“.
+- 31.12.2026: Ein An/Aus-Vergleich beim Ruckeln gilt nur, wenn vorher gemessen ist, dass „aus“ wirklich aus ist (Module aus execute_luau sind nicht immer dieselben wie im Spiel).
