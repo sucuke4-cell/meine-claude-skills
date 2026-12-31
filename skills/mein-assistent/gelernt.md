@@ -57,3 +57,9 @@ Eine Zeile je Lehre: was, und wo sie jetzt von selbst wirkt. Regel dazu: `SKILL.
 | 31.12.2026 | Teilchen mit dem Funkel-Bild sind am Tag unsichtbar, obwohl sie an sind. Immer im Bild prüfen, nicht nur `Enabled` lesen. Kleine Bilder mit dunklem Rand sieht man. | `Feel.client.luau` (Magic) |
 | 31.12.2026 | Ein Fenster über dem Lauf-Stick sperrt das Laufen. Der Knopf zum Schließen lässt jetzt den Platz des Sticks frei. | `Moments.luau` (stickArea) |
 | 31.12.2026 | `user_mouse_input` zählt ab der Unterkante der Roblox-Leiste, das Bild ab ganz oben (iPhone 7: 58 weniger). Erst umrechnen, dann „geht nicht“ sagen. | Merksatz |
+| 31.12.2026 | Flache Bildchen als Teilchen sehen billig aus. Schön wird es mit echten Tropfen-Modellen und je einem gebogenen `Beam`, drei Farben eng nebeneinander, zwei Gruppen gegenüber (so ist immer eine vorne). | `Waters.client.luau` (Magic Drops) |
+| 31.12.2026 | Bänder um eine Figur nie mit `Trail`: der bleibt in der Welt liegen und zerfällt beim Laufen. Besser ein gebogener `Beam`, beide Attachments jedes Bild auf die Bahn setzen, `CurveSize` = 4/3·tan(Winkel/4)·Radius. | `Waters.client.luau` (ribbon, fly) |
+| 31.12.2026 | Ein Ring auf Augenhöhe der Kamera sieht aus wie gerade Balken. Neigung aus der Kamerahöhe berechnen, nicht raten. | `Waters.client.luau` (tilt) |
+| 31.12.2026 | Ruckeln nie nur einmal gleich nach dem Start messen (49 langsame Bilder waren nur Laden). Abwechselnd ohne/mit, dreimal. | Merksatz |
+| 31.12.2026 | Teilchen, die in der Welt liegen bleiben, fliegen einem Läufer riesig in die Kamera: `LockedToPart = true`. Effekt immer auch beim Laufen und mit einem flachen Schirm ansehen. | `Waters.client.luau` |
+| 31.12.2026 | `RC_HudCheck` stellt Münzen zurück, aber nicht den Schirm in der Hand. Nach einem Schirm-Test selbst wieder anziehen (Remote `Equip`). | Merksatz |
