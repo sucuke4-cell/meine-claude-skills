@@ -66,3 +66,7 @@ Eine Zeile je Lehre: was, und wo sie jetzt von selbst wirkt. Regel dazu: `SKILL.
 | 31.12.2026 | Vor jedem Vorschlag prüfen: Passt er zum Prinzip im ganzen Spiel? Ist es eine Ausnahme für nur ein Ding (ein Schirm, eine Welt)? Dann nicht vorschlagen. | spiel-waechter, Punkt „Was ich ändern würde“ |
 | 31.12.2026 | `workspace` klein geschrieben gibt es in der Fenster-Prüfung (`ui_look`) nicht: in Fenstern immer `game:GetService("Workspace")`. | `PotionWindow.luau` |
 | 31.12.2026 | `app_batch` erst senden, wenn das Bild des Fensters in einer früheren Antwort da war, sonst wird es abgelehnt. | Merksatz |
+- 31.12.2026 (Zauber-Ente): `screen_capture` in Studio zeigt keine Schilder mit AlwaysOnTop (Sprechblasen, Knopf-Schilder). Dafür `app_screenshot` vom Studio-Fenster nehmen und den Ausschnitt mit `zoom`.
+- 31.12.2026: `user_mouse_input` rechnet wie `AbsolutePosition` (ohne die obere Leiste, in ViewportSize), nicht in Pixeln des Bildes. Erst die Lage des Knopfs auslesen, dann klicken.
+- 31.12.2026: Ein neues Skript im Spiel legt der Code-Import nicht selbst an ("MISSING"): erst ein leeres LocalScript mit dem Namen anlegen, dann `_G.RcAll()` noch einmal.
+- 31.12.2026: Bei jedem Tausch zuerst den Gegenwert rechnen. Zwei besondere Wasser sind mehr wert als ein Münz-Trank, deshalb gibt die Ente nur Kessel-Tränke.

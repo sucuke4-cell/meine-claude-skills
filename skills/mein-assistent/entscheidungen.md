@@ -970,3 +970,4 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 - 31.12.2026: Kein Ton, wenn ein Boost abläuft: "Nein, so lassen". Boosts laufen still ab, nicht wieder vorschlagen.
 - 31.12.2026: Jeder Trank muss sich auch herstellen lassen: Magic Drops nur am Glücksrad fand er unlogisch ("macht kein sinn wen man es auch nicht irgendwie herstellen kann"). Gebaut in Version 165. Tränke beim Spielen finden: gewünscht, Bild und Zahlen gezeigt.
 - 31.12.2026: Flaschen am Fallschirm zum Aufheben abgelehnt: "andere Idee und mach mehrere damit ich aussuchen kann". Bei neuen Systemen gleich mehrere Ideen mit Bild zeigen, nicht nur eine.
+- 31.12.2026: Tränke: Zauber-Ente (Idee B) gewählt und gebaut. Blumentopf (Idee C) für ein späteres Update merken: "wen wir mal ein updates machen ... können wir dad mit dem Blumen rein bringen deswegen behalte dad im Hinterkopf". Nicht vorher bauen.
