@@ -11,6 +11,8 @@ User rule (2026-12-29): "Weil du als richtiger Spieler gespielt hast, hast du se
 
 Works for every system, not only bosses. Boss work starts in `boss-monster-start`; flicker in three.js videos is `glitch-guard`; a bug you cannot explain goes through `debugging-and-error-recovery`.
 
+This skill is round 5 of **`spiel-waechter`**, which runs by itself after every change to a game (faults, cheating, lag, bad net, playing, own eyes, honest report).
+
 ## 1. The order of work
 1. **Say what the player should feel and be able to do** in three sentences. Without that nothing can be "wrong".
 2. **Failed already.** Before building, imagine it is live and players hate it. Write down ten reasons. Each reason becomes a check.

@@ -49,3 +49,8 @@ Eine Zeile je Lehre: was, und wo sie jetzt von selbst wirkt. Regel dazu: `SKILL.
 | 31.12.2026 | Die Test-Figur bewegte sich nie: Position setzen änderte ihr CFrame nicht. Darum konnte ein neuer Test nicht durchfallen. Jeder neue Test muss zuerst an der alten Version durchfallen. | `roblox/vfx-kit/tools/smoke/mock.luau` repariert |
 | 31.12.2026 | Fenster ohne runde Knöpfe benutzten den Platz für die Knöpfe mit und standen zu weit rechts. Den Prüfer für das HUD störte das nicht, er maß keine Fenster. | `hud_check.luau`: `_G.hudWindows()` misst zwölf Fenster |
 | 31.12.2026 | Ein Test mit Zufall verlangte zwei große Tropfen und fiel einmal grundlos durch. Bei Zufall nur prüfen, was immer gelten muss. | `tools/smoke/harness.luau` |
+| 31.12.2026 | Ein Bot, der ehrlich spielt, fand einen Fehler, den kein Leser sah: Die Sperre gegen Schummler war strenger als ein schneller Spieler. Grenzen immer am schnellsten ehrlichen Spieler messen. | `climb_bot.luau`, Skill `spiel-waechter` |
+| 31.12.2026 | Ein Test fiel zwei von fünf Mal durch. Nicht neu starten, bis er grün ist: mitschreiben, wer warum gezählt wurde. Grund war ein verlorener Kampf im Test. | `tools/smoke/harness.luau`, Skill `spiel-waechter` |
+| 31.12.2026 | Dreimal gestoppt, ohne den Spielstand zurückzuholen. Die Sicherung hat ihn gerettet. Immer erst `_G.hudHome()`, dann stoppen. | Skill `spiel-waechter` |
+| 31.12.2026 | Ruckeln prüft man mit Zahlen und einer Tabelle vom letzten Mal, nicht mit Gefühl. | `lag_check.luau`, `lag_numbers.md` |
+| 31.12.2026 | Hinter einer Karte, die nicht den ganzen Schirm füllt, schauen halbe Knöpfe heraus. Der HUD-Prüfer sieht das nicht, weil er ohne Karte misst. Bei jeder neuen Karte: was liegt dahinter? | `Moments.luau` (WinCard), frischer Prüfer |
