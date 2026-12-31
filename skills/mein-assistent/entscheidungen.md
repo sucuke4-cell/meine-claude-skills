@@ -972,3 +972,4 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 - 31.12.2026: Flaschen am Fallschirm zum Aufheben abgelehnt: "andere Idee und mach mehrere damit ich aussuchen kann". Bei neuen Systemen gleich mehrere Ideen mit Bild zeigen, nicht nur eine.
 - 31.12.2026: Tränke: Zauber-Ente (Idee B) gewählt und gebaut. Blumentopf (Idee C) für ein späteres Update merken: "wen wir mal ein updates machen ... können wir dad mit dem Blumen rein bringen deswegen behalte dad im Hinterkopf". Nicht vorher bauen.
 - 31.12.2026: Tränke brauchen ein eigenes Tutorial zum richtigen Zeitpunkt: Ente finden, benutzen, erklären, wo das Wasser herkommt. "gib dir mühe dad es auch sinn ergibt". Gebaut als Enten-Tour (Version 169). Neue Systeme immer im Spiel zeigen und mitmachen lassen, nicht nur einbauen.
+- 31.12.2026: Vorschläge zur Enten-Tour angenommen (Ente nah halten, Wirkung nach dem Trinken) und auch das Marktdach am Tränke-Haus. Gebaut in Version 170.

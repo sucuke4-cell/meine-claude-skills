@@ -76,3 +76,6 @@ Eine Zeile je Lehre: was, und wo sie jetzt von selbst wirkt. Regel dazu: `SKILL.
 - 31.12.2026: Genau sagen, wer gemeint ist: „wizard duck“ statt „duck“, wenn auch andere Enten schwimmen. Erledigte Schritte mit grünem Haken, nicht mit Stern.
 - 31.12.2026: `bundle_now.py` vergleicht mit dem letzten Commit „Rain Catcher Version N“. Mit HEAD fehlten Dateien, weil „vault backup“ von selbst speichert.
 - 31.12.2026: Wackelt ein Test, nie der ersten Erklärung glauben. Hier war es nicht die Grenze: die Test-Uhr steht bis zu 125 s, der Trank war noch voll.
+- 31.12.2026: Bauten ohne Kollision schiebt die Roblox-Kamera nicht weg: Ihr Dach verdeckt die Sicht. `SeeThrough.luau` macht sie nur auf dem eigenen Bildschirm durchsichtig (`LocalTransparencyModifier`).
+- 31.12.2026: Ruckeln nur mit derselben Kamera vergleichen. Zwei Blickrichtungen gaben 45 gegen 52, derselbe Blick 53 gegen 55.
+- 31.12.2026: Beim Klicken in Studio (`user_mouse_input`) wartet `wait_time_ms` nicht sicher ab. Zwischen zwei Klicks ein eigenes `task.wait` senden. `instance_path` findet Knöpfe auf jedem Gerät.
