@@ -974,3 +974,4 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 - 31.12.2026: Tränke brauchen ein eigenes Tutorial zum richtigen Zeitpunkt: Ente finden, benutzen, erklären, wo das Wasser herkommt. "gib dir mühe dad es auch sinn ergibt". Gebaut als Enten-Tour (Version 169). Neue Systeme immer im Spiel zeigen und mitmachen lassen, nicht nur einbauen.
 - 31.12.2026: Vorschläge zur Enten-Tour angenommen (Ente nah halten, Wirkung nach dem Trinken) und auch das Marktdach am Tränke-Haus. Gebaut in Version 170.
 - 31.12.2026: Schild nach dem Trinken (Bild und drei Zeilen) war zu groß: "viel viel kleiner". Jetzt eine kleine Zeile (Version 171). Ente zeigt beim Antippen ihre Wasser: ja.
+- 31.12.2026: "man versteht nicht richtig was die Ente will": Blase mit acht Flaschen und Tropfen war zu schwer. Jetzt drei Bilder als Weg (Version 172). Meldungen am Handy warten, bis die Ente fertig ist: ja.

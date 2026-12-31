@@ -80,3 +80,7 @@ Eine Zeile je Lehre: was, und wo sie jetzt von selbst wirkt. Regel dazu: `SKILL.
 - 31.12.2026: Ruckeln nur mit derselben Kamera vergleichen. Zwei Blickrichtungen gaben 45 gegen 52, derselbe Blick 53 gegen 55.
 - 31.12.2026: Beim Klicken in Studio (`user_mouse_input`) wartet `wait_time_ms` nicht sicher ab. Zwischen zwei Klicks ein eigenes `task.wait` senden. `instance_path` findet Knöpfe auf jedem Gerät.
 - 31.12.2026: Neue Schilder auf dem Spielbild immer klein anfangen: eine kurze Zeile, etwa 32 Einheiten hoch. Weglassen, was daneben schon steht (Bild, Name, Zeit). Der Nutzer hat große Anzeigen mehrmals abgelehnt.
+- 31.12.2026: Erklärungen im Spiel als Weg zeigen: was tun > was passiert > was bekomme ich, je ein Bild und zwei Wörter. Keine Tabellen, keine Rechnung mit Tropfen.
+- 31.12.2026: Ob man etwas versteht, prüft ein frischer Helfer als "10 Jahre alter neuer Spieler": erst sagen, was man tun soll, wie sicher (0-10), dann Fehler. Er hielt den Lotus-Schirm für eine Blume.
+- 31.12.2026: Sagt ein Text "gib es mir", muss der Knopf aus derselben Entfernung da sein: Reichweite der ProximityPrompt mit der Entfernung im Text vergleichen (die Prompt misst auch die Höhe).
+- 31.12.2026: Luau erlaubt 200 lokale Namen je Datei. In großen Dateien (RainUI) Neues in einen eigenen do-Block setzen.
