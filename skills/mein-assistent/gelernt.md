@@ -63,3 +63,4 @@ Eine Zeile je Lehre: was, und wo sie jetzt von selbst wirkt. Regel dazu: `SKILL.
 | 31.12.2026 | Ruckeln nie nur einmal gleich nach dem Start messen (49 langsame Bilder waren nur Laden). Abwechselnd ohne/mit, dreimal. | Merksatz |
 | 31.12.2026 | Teilchen, die in der Welt liegen bleiben, fliegen einem Läufer riesig in die Kamera: `LockedToPart = true`. Effekt immer auch beim Laufen und mit einem flachen Schirm ansehen. | `Waters.client.luau` |
 | 31.12.2026 | `RC_HudCheck` stellt Münzen zurück, aber nicht den Schirm in der Hand. Nach einem Schirm-Test selbst wieder anziehen (Remote `Equip`). | Merksatz |
+| 31.12.2026 | Vor jedem Vorschlag prüfen: Passt er zum Prinzip im ganzen Spiel? Ist es eine Ausnahme für nur ein Ding (ein Schirm, eine Welt)? Dann nicht vorschlagen. | spiel-waechter, Punkt „Was ich ändern würde“ |

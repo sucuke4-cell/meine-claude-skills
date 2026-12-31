@@ -69,7 +69,7 @@ Short, simple German, in this order. `python3 scripts/bericht.py message.txt` sa
 2. **Fehler:** found and repaired. None found: say what was looked at.
 3. **Cheaten:** what I tried, what worked, what is closed.
 4. **Ruckeln:** the numbers.
-5. **Was ich als Spieler ändern würde:** two to four real suggestions, best first. Only built after a yes.
+5. **Was ich als Spieler ändern würde:** two to four real suggestions, best first. Only built after a yes. Think each one through first: does it fit the principle of the thing in the WHOLE game? No exception for a single umbrella, world or item (user, 2026-12-31: a potion looks the same on every umbrella); otherwise drop it or change it for all.
 6. **Was nicht so gut ist:** honest, also about my own work.
 7. **Nicht getestet:** e.g. real phone, several real people.
 8. **Dazugelernt** and the skills used.
