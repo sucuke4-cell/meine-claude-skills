@@ -70,3 +70,9 @@ Eine Zeile je Lehre: was, und wo sie jetzt von selbst wirkt. Regel dazu: `SKILL.
 - 31.12.2026: `user_mouse_input` rechnet wie `AbsolutePosition` (ohne die obere Leiste, in ViewportSize), nicht in Pixeln des Bildes. Erst die Lage des Knopfs auslesen, dann klicken.
 - 31.12.2026: Ein neues Skript im Spiel legt der Code-Import nicht selbst an ("MISSING"): erst ein leeres LocalScript mit dem Namen anlegen, dann `_G.RcAll()` noch einmal.
 - 31.12.2026: Bei jedem Tausch zuerst den Gegenwert rechnen. Zwei besondere Wasser sind mehr wert als ein Münz-Trank, deshalb gibt die Ente nur Kessel-Tränke.
+- 31.12.2026 (Enten-Tour): Leuchtende Beams sieht man auf hellen Straßen nicht. Besser flache gelbe Steine mit dunklem Rand (`WayLight.luau`).
+- 31.12.2026: Immer nur ein Weg, ein Sprecher zugleich: Die Tour wartet, solange Ziel-Weg, Karte oder Wetter-Schild zu sehen ist. Was die Figur sagt, kommt nicht noch einmal als Meldung.
+- 31.12.2026: Eine Figur, die vorausfliegt, verschwindet hinter großen Schirmen. Seitlich neben den Weg setzen, und tiefer, solange sie spricht (sonst liegt ihre Sprechblase auf ihr).
+- 31.12.2026: Genau sagen, wer gemeint ist: „wizard duck“ statt „duck“, wenn auch andere Enten schwimmen. Erledigte Schritte mit grünem Haken, nicht mit Stern.
+- 31.12.2026: `bundle_now.py` vergleicht mit dem letzten Commit „Rain Catcher Version N“. Mit HEAD fehlten Dateien, weil „vault backup“ von selbst speichert.
+- 31.12.2026: Wackelt ein Test, nie der ersten Erklärung glauben. Hier war es nicht die Grenze: die Test-Uhr steht bis zu 125 s, der Trank war noch voll.
