@@ -54,3 +54,6 @@ Eine Zeile je Lehre: was, und wo sie jetzt von selbst wirkt. Regel dazu: `SKILL.
 | 31.12.2026 | Dreimal gestoppt, ohne den Spielstand zurückzuholen. Die Sicherung hat ihn gerettet. Immer erst `_G.hudHome()`, dann stoppen. | Skill `spiel-waechter` |
 | 31.12.2026 | Ruckeln prüft man mit Zahlen und einer Tabelle vom letzten Mal, nicht mit Gefühl. | `lag_check.luau`, `lag_numbers.md` |
 | 31.12.2026 | Hinter einer Karte, die nicht den ganzen Schirm füllt, schauen halbe Knöpfe heraus. Der HUD-Prüfer sieht das nicht, weil er ohne Karte misst. Bei jeder neuen Karte: was liegt dahinter? | `Moments.luau` (WinCard), frischer Prüfer |
+| 31.12.2026 | Teilchen mit dem Funkel-Bild sind am Tag unsichtbar, obwohl sie an sind. Immer im Bild prüfen, nicht nur `Enabled` lesen. Kleine Bilder mit dunklem Rand sieht man. | `Feel.client.luau` (Magic) |
+| 31.12.2026 | Ein Fenster über dem Lauf-Stick sperrt das Laufen. Der Knopf zum Schließen lässt jetzt den Platz des Sticks frei. | `Moments.luau` (stickArea) |
+| 31.12.2026 | `user_mouse_input` zählt ab der Unterkante der Roblox-Leiste, das Bild ab ganz oben (iPhone 7: 58 weniger). Erst umrechnen, dann „geht nicht“ sagen. | Merksatz |
