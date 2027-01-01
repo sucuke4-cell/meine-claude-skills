@@ -98,3 +98,8 @@ Eine Zeile je Lehre: was, und wo sie jetzt von selbst wirkt. Regel dazu: `SKILL.
 - 01.01.2027: Kostet ein Kampf viel, zuerst schauen, was DRAUSSEN weiterläuft. Im Zelt von Captain Gumball waren es die Fahrgeschäfte, nicht der Boss (2,9 auf 0,9 ms).
 - 01.01.2027: `execute_luau` stellt nach jedem Aufruf die Kamera-Art vom Anfang wieder her. Beginnt ein Aufruf in einer Boss-Szene, bleibt die Kamera stehen und Messungen sind falsch (22 Zeichenbefehle). Danach mit `task.delay(1, …)` auf Custom setzen und Entfernung Kamera zu Figur mitmessen.
 - 01.01.2027: `pruefen/regeln.sh` braucht mindestens 6 Durchläufe, sonst ist „beginnt immer gleich“ nur Zufall. `pruefen/bild_kosten.luau` misst die Kosten eines Boss-Bildes ohne Studio.
+- 01.01.2027: Eigene Effekte immer filmen, bevor sie fertig heißen: Die Streutropfen waren laut allen Zahlen da, im Film aber grau und kaum zu sehen.
+- 01.01.2027: Eine fremde Blase (Ente) lag in jedem Boss-Kampf, und keine Zahl sagte es. `gameplay_film.luau` meldet jetzt jedes fremde Schild im Kampf als FAULT.
+- 01.01.2027: Ein falscher Name im Boss-Code fällt erst im Kampf auf (Rime Warden, 128 Fehler). `check_fast.sh` prüft jetzt alle Boss-Ordner auf unbekannte Namen (Zeile „bossnames“). Nach einer Änderung an allen Bossen jeden einmal spielen.
+- 01.01.2027: Nach „restore“ ist die Sicherung weg, weitere Testkämpfe zahlen echt aus. `play_all.luau` sichert jetzt vor jeder Runde selbst.
+- 01.01.2027: Alte Spielstände lassen sich in Studio lesen (`ListVersionsAsync`, `GetVersionAsync`), Schreiben ist für das Werkzeug gesperrt.

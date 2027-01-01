@@ -977,3 +977,6 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 - 31.12.2026: "man versteht nicht richtig was die Ente will": Blase mit acht Flaschen und Tropfen war zu schwer. Jetzt drei Bilder als Weg (Version 172). Meldungen am Handy warten, bis die Ente fertig ist: ja.
 - 31.12.2026: Leuchtender Weg zum Verkaufen und durchsichtiger Schirm vor der Ente: ja (Version 176).
 - 01.01.2027: „Änder alles bei dem bösse und bei dem welten was nicht so gut ist“: die ganze Liste aus der Spielprobe ist das Ja. Gebaut in Version 178. Das Tor zum Carnival blieb stehen, es nimmt einen erst nach einer halben Sekunde im Licht mit.
+- 01.01.2027: Rote „!“ nur, wenn wirklich etwas wartet: ja (Version 180).
+- 01.01.2027: Seine Idee gegen Leerlauf in Boss-Kämpfen: „einfach die bösen schneller machst bei dem angriffen“. Gebaut bei Moor Shadow und Captain Gumball.
+- 01.01.2027: „zeig mir auch bei alles immer wieder bilder weil du zeigst mir zu wenig“: zu jeder Änderung Bild vorher und nachher, bei Bewegung ein Video.
