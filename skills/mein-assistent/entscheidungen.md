@@ -980,3 +980,5 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 - 01.01.2027: Rote „!“ nur, wenn wirklich etwas wartet: ja (Version 180).
 - 01.01.2027: Seine Idee gegen Leerlauf in Boss-Kämpfen: „einfach die bösen schneller machst bei dem angriffen“. Gebaut bei Moor Shadow und Captain Gumball.
 - 01.01.2027: „zeig mir auch bei alles immer wieder bilder weil du zeigst mir zu wenig“: zu jeder Änderung Bild vorher und nachher, bei Bewegung ein Video.
+- 01.01.2027: In einen Boss-Kampf kommt nur, was eine Attacke vom Boss ist. Die Streutropfen sind deshalb ganz weg („es hat nichts mit dem Bösen als Attacke zu tun“). Gegen Leerlauf: schneller angreifen oder eigene Attacken.
+- 01.01.2027: Alle Bosse ungefähr so schnell wie Moor Shadow (Version 181).

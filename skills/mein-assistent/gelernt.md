@@ -103,3 +103,8 @@ Eine Zeile je Lehre: was, und wo sie jetzt von selbst wirkt. Regel dazu: `SKILL.
 - 01.01.2027: Ein falscher Name im Boss-Code fällt erst im Kampf auf (Rime Warden, 128 Fehler). `check_fast.sh` prüft jetzt alle Boss-Ordner auf unbekannte Namen (Zeile „bossnames“). Nach einer Änderung an allen Bossen jeden einmal spielen.
 - 01.01.2027: Nach „restore“ ist die Sicherung weg, weitere Testkämpfe zahlen echt aus. `play_all.luau` sichert jetzt vor jeder Runde selbst.
 - 01.01.2027: Alte Spielstände lassen sich in Studio lesen (`ListVersionsAsync`, `GetVersionAsync`), Schreiben ist für das Werkzeug gesperrt.
+- 01.01.2027: Große flache Neon-Flächen am Himmel wirken von der Seite wie abgeschnittene Dreiecke. Nordlicht = viele Beams mit rundem Lichtschein (weich an allen Seiten), breit und schmal im Wechsel (`src/client/Aurora.client.luau` im Vault).
+- 01.01.2027: Mehrere Beams hintereinander mit FaceCamera geben an jeder Naht eine dunkle Kerbe, auch weich gemacht. Ein Beam je Strahl statt einer Kette.
+- 01.01.2027: `SetTextureOffset` geht verloren, wenn ein Beam aus- und wieder eingeschaltet wird.
+- 01.01.2027: Nach eigenen Bildern mit fester Kamera zuerst `CameraType = Custom`, sonst meldet der Zufallsspieler einen falschen Kamera-Fehler.
+- 01.01.2027: Boss-Tempo immer mit Siegquote messen: 1,3 auf Stufe 2 war zu schwer, 1,22 ist fair. `design/bosse_v3/roblox/pruefen/leerlauf.sh` zeigt Siege und Warten in unter einer Minute.
