@@ -983,3 +983,4 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 - 01.01.2027: In einen Boss-Kampf kommt nur, was eine Attacke vom Boss ist. Die Streutropfen sind deshalb ganz weg („es hat nichts mit dem Bösen als Attacke zu tun“). Gegen Leerlauf: schneller angreifen oder eigene Attacken.
 - 01.01.2027: Alle Bosse ungefähr so schnell wie Moor Shadow (Version 181).
 - 01.01.2027: Neun Bosse bekommen kurze eigene Angriffe, die zum Boss passen (Version 182). Waffen müssen immer fest in der Hand liegen. Der Augen-Skill soll schauen wie ein Mensch, der das Spiel spielt.
+- 02.01.2027: Die weißen Tanzpartner der Monsoon Queen bleiben („die vorherigen passt besser“). Blasen, Voltara-Sicht, festes Gulpmaw und kleines SOAKED!-Schild: ja (Version 183).
