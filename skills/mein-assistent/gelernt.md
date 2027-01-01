@@ -111,3 +111,8 @@ Eine Zeile je Lehre: was, und wo sie jetzt von selbst wirkt. Regel dazu: `SKILL.
 - 01.01.2027: Die Studio-Aufnahme (`video_capture`) kann die Kamera auf Scriptable stellen: sie steht dann still und verdeckt den Spieler. `tools/studio/play_all.luau` im Vault gibt sie jetzt im Kampf sofort frei. Nach dem ERSTEN Film ansehen, nicht erst nach zehn.
 - 01.01.2027: „So schnell wie X“ nur sagen, wenn beide gleich gezählt sind (Angriffe pro Minute, nicht nur Pausen). `pruefen/spieler.sh` zeigt jetzt „starts … attacks in a minute“.
 - 01.01.2027: Vorher/Nachher-Film fürs Handy: übereinander statt nebeneinander, gleiche Zufallszahl auf beiden Seiten, Zahl in die Titelzeile. Alten Code nur aus git in eine eigene json-Datei, nie in den Arbeitsordner, und danach Prüfsummen vergleichen.
+- 01.01.2027: Ob eine Waffe in der Hand liegt, wird gemessen (Abstand Griff zu Faust in jedem Bild, `pruefen/griff_alle.sh` im Vault) UND im Film vergrößert angesehen. Ganze Kampf-Bilder reichen nicht: dort fiel es dem Nutzer auf, mir nicht.
+- 01.01.2027: Sieht ein Boss glasig oder weiß aus, zuerst seine Lampen abschalten und vergleichen, nicht die Durchsichtigkeit ändern. Prüfer: `film_augen.py … pale`.
+- 01.01.2027: Gefahr auf dem Boden ist immer rot (`ClipRig.reds`, Teile mit „!“). Weiß bleibt für Wellen und gute Stellen.
+- 01.01.2027: Vorher/Jetzt-Film fürs Handy: `tools/studio/vorher_jetzt.py` im Vault (übereinander, Titel, Zeitlupe).
+- 01.01.2027: Verliert der Übungsspieler ungewöhnlich oft, erst seinen Weg ansehen: er zitterte auf einer Stelle und der Angriff war gar nicht unfair.

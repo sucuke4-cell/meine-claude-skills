@@ -1,6 +1,6 @@
 ---
 name: eigene-augen
-description: "Own eyes: finds what is wrong in a picture BEFORE the user sees it. Lays guide lines over every picture, enlarges every region, compares the variants with each other and lets a FRESH reviewer, who does not know the builder's opinion, hunt for faults; everything found is repaired and looked at again. Use before EVERY picture, screen, HUD, menu, map, model or film frame that goes to the user, and when the user says 'wie hast du das nicht gesehen', 'du sollst Augen haben', 'selber erkennen', 'es ist nicht in der Mitte', 'das stört', 'ich erwarte Qualität' or circles something in a picture."
+description: "Own eyes: finds what is wrong in a picture BEFORE the user sees it. Lays guide lines over every picture, enlarges every region, compares the variants with each other and lets a FRESH reviewer, who does not know the builder's opinion, hunt for faults; everything found is repaired and looked at again. For everything that MOVES it looks like a person who plays: every moment enlarged, one thing followed at a time (weapon in the hand, feet, hit, warning, light, own figure, words). Use before EVERY picture, screen, HUD, menu, map, model or film frame that goes to the user, for every fight, boss, attack and animation, and when the user says 'wie hast du das nicht gesehen', 'du sollst Augen haben', 'selber erkennen', 'es ist nicht in der Mitte', 'das stört', 'die Waffe rutscht aus der Hand', 'wie ein Mensch schauen', 'auf jedes kleine Detail achten', 'ich erwarte Qualität' or circles something in a picture."
 ---
 
 # Eigene Augen: the fault is found here, not by the user
@@ -10,6 +10,9 @@ Made on 2026-12-30. The user had to circle four plain faults in a row on picture
 **Why I missed them.** I looked for the thing I had just repaired and stopped when it was right. My checker measured with the same wrong idea as the code. And I knew why the bar stood to the right (I had moved it), so it looked "correct" to me. The user has no such reason, only eyes.
 
 **The one rule: nobody approves their own picture.** The builder looks, then somebody who does not know the reasons looks, and only then the user.
+
+## Does it move? Then first `references/mensch.md`
+Fights, attacks, animations, effects and films: read `references/mensch.md` and go through its seven steps and its whole list. Still pictures and one picture per second hide exactly what a player sees: a weapon that slides, a foot that slips, a thing that pops. Tool: `scripts/film_augen.py` (`shown`, `sheet`, `jumps`, `pale`, `blind`).
 
 ## Order (every step, every time)
 1. **Prepare.** `python3 scripts/augen.py out name=picture.jpg ...` makes for each picture `_lines` (red = exact middle, yellow = thirds, green = 3 % edge), `_parts` (six regions enlarged) and one `all.jpg` (everything under each other).
@@ -30,7 +33,7 @@ Made on 2026-12-30. The user had to circle four plain faults in a row on picture
 7. **Size:** is the same kind of thing equally big?
 8. **Difference:** put the variants under each other. What differs without a reason?
 
-For figures, effects and films add the lists of `detail-lupe`; for the feeling of a whole game `play-like-a-player`.
+For things that move: the list in `references/mensch.md`. For figures, effects and films add the lists of `detail-lupe`; for the feeling of a whole game `play-like-a-player`.
 
 ## Repairs may not break something else
 Every one of the four faults was the side effect of the repair before. After a repair ask: **what else moved?** Look at the whole picture on every device, not only at the repaired corner. A wish such as "bottom left" or "in the middle" stays valid for all later repairs: write the wishes of the user for this screen on a list and go through it each round.
@@ -39,3 +42,4 @@ Wishes for the Rain Catcher screen: boosts tight in the real corner at the botto
 
 ## Is the fresh reviewer any good? Test it
 Give a second agent the same words and pictures with faults the user really found, under neutral names. Done on 2026-12-30 with three old pictures: it found the bar beside the middle, the strip under it and the strips at the sides, plus new ones (boosts glued to the Auto button, present glued to the goal). Three rounds were needed until no A was left. If it does not find them, the words of the task are too weak: sharpen them before trusting its "nothing found".
+Done for films on 2027-01-01 with three old boss fights and `references/mensch.md`: told nothing, it named both slipping weapons (anchor, umbrella) as the worst fault, plus the bleached light. In the newest films it also reported hands that were right (a fist sliding along a staff that stands on the floor). So: each report is enlarged at 15 pictures a second before anything is repaired.
