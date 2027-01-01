@@ -20,3 +20,12 @@ Sent to everybody per second, one player in the rain: Mine 1.1 x, Water 3.9 x, W
 | Far players and those behind the camera moved at full rate on phones | asked for each loop: is there a phone branch, a distance? | every third picture with the summed time |
 | Things nobody sees kept moving (tank during a fight) | asked: what stays on while hidden? | the loop returns when hidden |
 | A bar written every picture though news come ten times a second | compare the rate of the news with the rate of the drawing | drawn when news can be there |
+## 2027-01-01, version 177 (nothing else running, iPhone 7 view, Studio)
+| Where | Pictures per second | Draw calls |
+|---|---|---|
+| town, looking at the square | 50 to 52, steady | 704 |
+| Frost Peak / Splash Carnival | 59 to 60 | not read / 257 |
+
+The town is slower because of the scenery: all of Storm Coast is in view behind it. Signs, lights, shadows, the duck tour: each switched off, no clear gain. Not repaired (a question of the look, for the user).
+Windows, both rounds: median 17 to 21 ms, longest 81 ms (Boosts), no leak (35,278 and 35,278 instances).
+Boss fights, PC view: median 22 to 27 ms; repeated without load Drencher p99 35.8, Monsoon Queen p99 33.6. With checks or screenshots running beside them p99 went to 60 to 72: never compare such numbers.

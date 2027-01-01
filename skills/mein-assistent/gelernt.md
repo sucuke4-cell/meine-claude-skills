@@ -89,3 +89,7 @@ Eine Zeile je Lehre: was, und wo sie jetzt von selbst wirkt. Regel dazu: `SKILL.
 - 31.12.2026: Einen leuchtenden Weg immer selbst zu Fuß bis zum Ziel ablaufen, nicht nur zählen, ob Punkte da sind. PathfindingService nimmt sonst Sprünge über Mauern: erst `AgentCanJump = false` fragen, Springen nur als Notlösung, und die Punkte mit einem Raycast auf den Boden legen.
 - 31.12.2026: Admin „restore“ nie am Wasserturm: Das Wasser aus dem gesicherten Stand wird dort sofort verkauft. Und auch bei kurzen Messläufen zuerst „backup“.
 - 31.12.2026: Ein An/Aus-Vergleich beim Ruckeln gilt nur, wenn vorher gemessen ist, dass „aus“ wirklich aus ist (Module aus execute_luau sind nicht immer dieselben wie im Spiel).
+- 01.01.2027: `screen_capture` zeigt ProximityPrompt-Knöpfe nicht an. Fehlt ein Knopf im Bild, mit `app_screenshot` vom Studio-Fenster gegenprüfen, bevor man einen Fehler meldet.
+- 01.01.2027: Ruckeln nie messen, während nebenbei Prüfungen laufen: Zacken von 60 bis 70 ms in drei Boss-Kämpfen waren überwiegend meine eigene Last. Ohne Last wiederholt: 34 bis 36 ms (Drencher, Monsoon Queen).
+- 01.01.2027: Bilder pro Sekunde in jeder Welt vergleichen und `Stats.SceneDrawcallCount` dazu lesen: das zeigt schnell, ob die Kulisse oder der Code bremst.
+- 01.01.2027: Steht eine Welt weiter draußen als die anderen, stimmt „Mitte + halbe Länge + Abstand“ nicht. Grenze immer aus beiden Nachbarn rechnen (`Economy.zoneAt`).
