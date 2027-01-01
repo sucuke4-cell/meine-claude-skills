@@ -108,3 +108,6 @@ Eine Zeile je Lehre: was, und wo sie jetzt von selbst wirkt. Regel dazu: `SKILL.
 - 01.01.2027: `SetTextureOffset` geht verloren, wenn ein Beam aus- und wieder eingeschaltet wird.
 - 01.01.2027: Nach eigenen Bildern mit fester Kamera zuerst `CameraType = Custom`, sonst meldet der Zufallsspieler einen falschen Kamera-Fehler.
 - 01.01.2027: Boss-Tempo immer mit Siegquote messen: 1,3 auf Stufe 2 war zu schwer, 1,22 ist fair. `design/bosse_v3/roblox/pruefen/leerlauf.sh` zeigt Siege und Warten in unter einer Minute.
+- 01.01.2027: Die Studio-Aufnahme (`video_capture`) kann die Kamera auf Scriptable stellen: sie steht dann still und verdeckt den Spieler. `tools/studio/play_all.luau` im Vault gibt sie jetzt im Kampf sofort frei. Nach dem ERSTEN Film ansehen, nicht erst nach zehn.
+- 01.01.2027: „So schnell wie X“ nur sagen, wenn beide gleich gezählt sind (Angriffe pro Minute, nicht nur Pausen). `pruefen/spieler.sh` zeigt jetzt „starts … attacks in a minute“.
+- 01.01.2027: Vorher/Nachher-Film fürs Handy: übereinander statt nebeneinander, gleiche Zufallszahl auf beiden Seiten, Zahl in die Titelzeile. Alten Code nur aus git in eine eigene json-Datei, nie in den Arbeitsordner, und danach Prüfsummen vergleichen.
