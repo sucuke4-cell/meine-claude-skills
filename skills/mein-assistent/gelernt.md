@@ -116,3 +116,5 @@ Eine Zeile je Lehre: was, und wo sie jetzt von selbst wirkt. Regel dazu: `SKILL.
 - 01.01.2027: Gefahr auf dem Boden ist immer rot (`ClipRig.reds`, Teile mit „!“). Weiß bleibt für Wellen und gute Stellen.
 - 01.01.2027: Vorher/Jetzt-Film fürs Handy: `tools/studio/vorher_jetzt.py` im Vault (übereinander, Titel, Zeitlupe).
 - 01.01.2027: Verliert der Übungsspieler ungewöhnlich oft, erst seinen Weg ansehen: er zitterte auf einer Stelle und der Angriff war gar nicht unfair.
+- 02.01.2027: Windows unterscheidet keine großen und kleinen Buchstaben in Dateinamen: `q0.png` und `Q0.png` sind EINE Datei, im VORHER-Feld stand das neue Bild. Vorher/Nachher-Bilder nur mit `tools/studio/vorher_blatt.py` im Vault bauen (bricht ab, wenn zwei Felder gleich sind) und das fertige Blatt ansehen.
+- 02.01.2027: Einen bestimmten Angriff filmen: in der Probe die Liste `order` im `…Fight`-Skript kurz machen (Zwischenordner, nie im Vault), danach die echten Skripte zurückholen und die Längen vergleichen.
