@@ -93,3 +93,8 @@ Eine Zeile je Lehre: was, und wo sie jetzt von selbst wirkt. Regel dazu: `SKILL.
 - 01.01.2027: Ruckeln nie messen, während nebenbei Prüfungen laufen: Zacken von 60 bis 70 ms in drei Boss-Kämpfen waren überwiegend meine eigene Last. Ohne Last wiederholt: 34 bis 36 ms (Drencher, Monsoon Queen).
 - 01.01.2027: Bilder pro Sekunde in jeder Welt vergleichen und `Stats.SceneDrawcallCount` dazu lesen: das zeigt schnell, ob die Kulisse oder der Code bremst.
 - 01.01.2027: Steht eine Welt weiter draußen als die anderen, stimmt „Mitte + halbe Länge + Abstand“ nicht. Grenze immer aus beiden Nachbarn rechnen (`Economy.zoneAt`).
+- 01.01.2027: Neue kleine Gefahren (Streutropfen) laufen durch alle alten Regeln: Zählen sie als Block, Titel oder Nässe? Haben alle Stellen, die nach der Nummer des Angriffs fragen, einen Wert? Beides war falsch (Server-Fehler und Schlupfloch).
+- 01.01.2027: „Nichts zum Ausweichen“ erst deuten, wenn die Zeit abgezogen ist, in der der Boss nass und offen ist (`gameplay_film.luau`: „and not soaked“).
+- 01.01.2027: Kostet ein Kampf viel, zuerst schauen, was DRAUSSEN weiterläuft. Im Zelt von Captain Gumball waren es die Fahrgeschäfte, nicht der Boss (2,9 auf 0,9 ms).
+- 01.01.2027: `execute_luau` stellt nach jedem Aufruf die Kamera-Art vom Anfang wieder her. Beginnt ein Aufruf in einer Boss-Szene, bleibt die Kamera stehen und Messungen sind falsch (22 Zeichenbefehle). Danach mit `task.delay(1, …)` auf Custom setzen und Entfernung Kamera zu Figur mitmessen.
+- 01.01.2027: `pruefen/regeln.sh` braucht mindestens 6 Durchläufe, sonst ist „beginnt immer gleich“ nur Zufall. `pruefen/bild_kosten.luau` misst die Kosten eines Boss-Bildes ohne Studio.
