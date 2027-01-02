@@ -3,6 +3,7 @@ Eine Zeile je Lehre: was, und wo sie jetzt von selbst wirkt. Regel dazu: `SKILL.
 
 | Datum | Gelernt | Wirkt jetzt in |
 |---|---|---|
+| 02.01.2027 | Neuer Treffer `hit` ist im Baukasten. Beim Einbauen Schichten zählen und mit dem genehmigten Entwurf vergleichen: Ein doppelt vergebener Name (`ph`) hatte am PC still vier Wolken gestrichen, im Bild kaum zu sehen. Handy: weniger, aber die großen Teile behalten, dann bleibt der Umriss. | `vfx_recipe.py` (`hit`) |
 | 02.01.2027 | „Nicht grell“ heißt nicht „weniger“. Der ruhige Treffer wurde abgelehnt: viel zu wenig VFX, viel zu einfach. Ein Treffer braucht mehrere Akte (einsaugen, Einschlag, Knall, zweiter größerer Knall, Nachbeben), etwa 30 verschiedene Bilder und eigene Formen je Element. Nie einen schlichten Entwurf zeigen. Immer auch bei Tag ansehen, dort sieht man Comic-Ränder. | `roblox/vfx-kit/ideas/hit/` |
 | 02.01.2027 | Treffer zu weiß: viele leuchtende Schichten übereinander werden immer weiß, auch wenn jede einzelne farbig ist. Nur der erste kurze Lichtpunkt darf leuchten, danach normale Materie (Rauch, Feuer, Eis). Wolken ganz hinter oder ganz vor die Figur, sonst schneiden sie Kopf und Schulter an. | `roblox/vfx-kit/ideas/hit/README.md` |
 | 02.01.2027 | Feuer- und Gletscher-Aura sind im Baukasten (5 Stufen, PC und Handy). Ein Messwert ist nicht das Ziel: Für „bei Tag 50 %“ bekam das Eis einen schwarzen Rand und sah wieder nach Cartoon aus. Lieber 35 % und echtes Eis; erst ansehen, dann der Zahl glauben. | `vfx_recipe.py` (`rim_fire`, `rim_ice`), `flame_textures.py`, `ice_textures.py` |

@@ -5,6 +5,8 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2027-01-02 – Neuer Treffer in mehreren Akten (Magie, Feuer, Eis)** · erster Entwurf „viel zu wenig vfx und viel zu einfach“, zweiter „Passt“ · Nutzer · Folge: Treffer immer reich bauen, trotzdem nicht weiß. Kein Ja für Hochladen oder für ein Spiel · (offen: nein)
+
 **2027-01-02 – Feuer-Aura aus der 3D-Berechnung, Eis-Aura „Gletscher“** · gezeichnetes Feuer „sieht viel zu sehr nach cartoon aus“, danach „feuer passt“ und „Eis 1 Gletscher“ · Nutzer · Folge: Feuer und Eis nie mehr zeichnen, keine dunklen Umrandungen, kein Kranz aus gleichen Zacken. Kein Ja für Hochladen oder für ein Spiel · (offen: nein)
 
 **2026-12-29 – Orb Domain, folk-sfx-lite und die Bewegungs-Prüfer privat einbauen** · „Alles privat einbauen“ · Nutzer · Folge: nur privat im Vault, Gelerntes mit eigenem Code in unseren Skills. Kein Ja für Hochladen oder für ein Spiel. Eigene Entscheidung: ruhige Fassung ist der Standard, die Blitze vom Original gibt es nur per Schalter · (offen: nein)

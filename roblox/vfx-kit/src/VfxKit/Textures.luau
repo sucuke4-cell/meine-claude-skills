@@ -300,6 +300,8 @@ Textures.ids = {
 	flip_coldair_b_4x4 = "",
 	glacier_a = "", -- cluster of clear ice blocks
 	glacier_b = "", -- a second one, leans the other way
+	splinter_a = "", -- a flying piece of the same ice, two points
+	splinter_b = "",
 }
 
 local warned: { [string]: boolean } = {}
