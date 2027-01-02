@@ -1,4 +1,13 @@
-"""Glacier ice: bvenv/bin/python ice4.py <out.png> <seed> <cluster|one> : deep blue where thick, white chipped edges, milky heart, cracks and bubbles, light from behind"""
+"""Clear glacier ice for auras, rendered in Blender (Cycles): deep blue where it is thick, white chipped edges, cracks, strings of bubbles, hoar frost at the foot, light from behind.
+  python3 tools/ice_textures.py <folder> <python with bpy>      -> glacier_a.png, glacier_b.png (512, clear background), about 60 s.   python with bpy: pip install bpy in an own venv, or blender's own
+One picture alone, run by that python: ice_textures.py <out.png> <seed> <cluster|one>   (one = a single splinter with two points)"""
+import sys, os, subprocess
+if len(sys.argv) == 3:
+    import numpy as np; from PIL import Image; D = sys.argv[1]; os.makedirs(D, exist_ok=True); jobs = [subprocess.Popen([sys.argv[2], os.path.abspath(__file__), os.path.abspath(f'{D}/glacier_{n}.png'), s, 'cluster'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL) for n, s in (('a', '1'), ('b', '2'))]
+    if any([j.wait() for j in jobs]): sys.exit('Blender failed: start one picture alone to see why')
+    for n in 'ab':   # the last pixels fade to nothing: Roblox repeats a picture at its edge, else thin dotted lines show
+        p = f'{D}/glacier_{n}.png'; a = np.array(Image.open(p).convert('RGBA')).astype(float); h, w = a.shape[:2]; y, x = np.arange(h)[:, None], np.arange(w)[None]; a[..., 3] *= np.clip((np.minimum(np.minimum(x, w - 1 - x), np.minimum(y, h - 1 - y)) - 2) / 5, 0, 1) * np.clip((h - 3 - y) / (.10 * h), 0, 1); a[a[..., 3] < 3] = 0; Image.fromarray(a.astype(np.uint8)).save(p, optimize=True); print(p)
+    sys.exit()
 import bpy, sys, math, random, mathutils as M
 out, seed, kind = sys.argv[1], int(sys.argv[2]), sys.argv[3]; r = random.Random(seed); bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene
 ice = bpy.data.materials.new('ice'); ice.use_nodes = True; T = ice.node_tree; L = T.links; b = T.nodes['Principled BSDF']; N = T.nodes.new

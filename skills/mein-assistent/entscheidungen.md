@@ -5,6 +5,8 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 
 ---
 
+**2027-01-02 – Feuer-Aura aus der 3D-Berechnung, Eis-Aura „Gletscher“** · gezeichnetes Feuer „sieht viel zu sehr nach cartoon aus“, danach „feuer passt“ und „Eis 1 Gletscher“ · Nutzer · Folge: Feuer und Eis nie mehr zeichnen, keine dunklen Umrandungen, kein Kranz aus gleichen Zacken. Kein Ja für Hochladen oder für ein Spiel · (offen: nein)
+
 **2026-12-29 – Orb Domain, folk-sfx-lite und die Bewegungs-Prüfer privat einbauen** · „Alles privat einbauen“ · Nutzer · Folge: nur privat im Vault, Gelerntes mit eigenem Code in unseren Skills. Kein Ja für Hochladen oder für ein Spiel. Eigene Entscheidung: ruhige Fassung ist der Standard, die Blitze vom Original gibt es nur per Schalter · (offen: nein)
 
 **2026-12-29 – Beim Mischen bleibt das Aussehen vom Original** · „du hast echt ein schlechten job gemacht auf die details zu achten damit es fast wie das original bleiben tut … da sind noch viel mehere skills drinnen gewesen“ · Nutzer · Regel: alle Teile eines Pakets auflisten und übernehmen, Form und Kraft behalten, nur Grelles und Handy-Gewicht ändern, jedes Teil neben dem Original zeigen (ergänzt den Eintrag vom 28.12. darunter) · (offen: Aura-Mischung neu machen, später)

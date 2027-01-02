@@ -54,10 +54,45 @@ def limbs(b, c, dk, s, pw, am, sp):
 LEVEL = dict(rare=1, epic=2, legendary=3, mythic=4, secret=5); QUIET = {1: (.42, .84), 2: (.6, .9), 3: (.8, .95), 4: (1, 1), 5: (1.1, 1.06)}   # rarity: (particles, size). A high level gets MORE LAYERS, not only more of the same
 def shift(h, d, sat=1, val=1):   # same colour, other hue: fire goes yellow in the core and red at the edge, never just lighter and darker
     hh, l, s = colorsys.rgb_to_hls(*rgb(h)); return '#' + ''.join('%02x' % round(255 * min(1, max(0, x))) for x in colorsys.hls_to_rgb((hh + d) % 1, min(1, l * val), min(1, s * sat)))
+def lie(v):   # a turn whose up axis points along v
+    l = math.sqrt(sum(q * q for q in v)); u = [q / l for q in v]; h = [0, 0, 1] if abs(u[2]) < .9 else [1, 0, 0]; x = [u[1] * h[2] - u[2] * h[1], u[2] * h[0] - u[0] * h[2], u[0] * h[1] - u[1] * h[0]]; l = math.sqrt(sum(q * q for q in x)); x = [q / l for q in x]; w = [x[1] * u[2] - x[2] * u[1], x[2] * u[0] - x[0] * u[2], x[0] * u[1] - x[1] * u[0]]
+    return [x[0], u[0], w[0], x[1], u[1], w[1], x[2], u[2], w[2]]
+def far(c, h): a = colorsys.rgb_to_hls(*rgb(c)); d = abs(a[0] - h) % 1; return min(d, 1 - d) > .09 or a[2] < .2   # another colour than the picture itself has
+def rim_fire(c, hot, deep, n, q, big, s, pw, am, sp, ph, wide):   # flames out of a 3D gas simulation: licks on the edges of the body, a redder mane behind, thin ones in front. Each level adds flames
+    g = big * s * (.60 + .09 * n) * wide / (.95 if n == 3 else big); tint = far(c, .07); k4 = min(1, .55 + .15 * n); AL = [[0, 1], [.16, .12], [.62, .2], [1, 1]]; grey = ('flip_coldair_a_4x4', 'flip_coldair_b_4x4')
+    def flame(nm, x, y, z0, h, lean, tx, rate, tr=0, zo=-2, col=('#ffffff', '#ffe2c4', '#ff9a66'), le=.55, life=(.62, .9), br=1.5):
+        h *= g; r = math.radians(lean); a = spot(x - math.sin(r) * h * .36, y + math.cos(r) * h * .36, z0); turned = 180 if tint else 0
+        if tint: tx = grey[tx != 'flip_lash_a_4x4']; col = (hot, c, deep)
+        layer(a, nm, tx, list(col), life, rate * q ** .5 * ph * am, [[0, h * .62], [.35, h * .74], [1, h * .84]], [[u, 1 - (1 - v) * (1 - tr)] for u, v in AL], br * pw, LightEmission=le, Squash=FLAT(.5), Rotation=[lean - 7 + turned, lean + 7 + turned], RotSpeed=[-9, 9], Speed=[.5 * sp, 1.5 * sp], ZOffset=zo)
+    A, B, L = 'flip_lash_a_4x4', 'flip_lash_b_4x4', 'flip_lick_4x4'
+    for m, (x, y, h, l, t) in enumerate(((0, 4.6, 4.3, 0, B), (-.9, 3.9, 3.7, 15, A), (.9, 3.9, 3.7, -15, B), (-1.75, 3.2, 3.1, 24, B), (1.75, 3.2, 3.1, -24, A))):
+        if n >= (2, 3, 3, 3, 3)[m]: flame('mane', x, y, .45, h, l, t, 5.5, .05, -2.4, ('#ffd9bd', '#ff9a66', '#e0481e'), .35, (.75, 1.1), 1.25)
+    for m, (x, y, h, l) in enumerate(((-.45, 4.5, 2.7, 4), (.45, 4.5, 2.7, -4), (-1.3, 3.8, 2.3, 7), (1.3, 3.8, 2.3, -7), (-1.95, 3.1, 1.9, 10), (1.95, 3.1, 1.9, -10), (-1.95, 2, 1.7, 9), (1.95, 2, 1.7, -9), (-1.05, .7, 1.9, 8), (1.05, .7, 1.9, -8))):
+        if m < (4, 8, 10, 10, 10)[n - 1]: low = y < 2.5; flame('lick', x, y, .3, h, l, (L, A, B)[int(abs(x * 7 + y * 3)) % 3], 6, 0, -1.9, **(dict(le=.12, br=1.3, col=('#ffc98f', '#ff9a5a', '#e8591e')) if low else {}))   # low flames stand in front of a pale floor by day: they cover, they do not add up to white
+    for x, y in ((-1.35, 4), (1.35, 4), (0, 5.05))[:3 if n >= 3 else 0]: flame('front', x, y, -.5, 1.25, 0, L, 2.2, .5, .1, le=.7, life=(.45, .7), br=1.1)
+    if n >= 4:
+        for x, y, h, l in ((-.45, 5, 4.6, 7), (.45, 5, 4.6, -7)): flame('crown', x, y, .6, h, l, A if x < 0 else B, 4, .15, -2.6, ('#ffc9a4', '#ff8048', '#c8321a'), .3, (.8, 1.2), 1.2)
+    if n >= 3: layer(spot(0, 6.6, .5), 'smoke', 'flip_smoke_4x4', ['#3a2a26', '#241c1c'], (1, 1.6), 3.2 * q * ph, [[0, 1.3], [1, 4]], SOFT(.26), .7 * pw, LightEmission=0, LockedToPart=False, Speed=[2.4 * sp, 3.6 * sp], SpreadAngle=[16, 16], RotSpeed=[-25, 25], ZOffset=-2.8)
+    if n >= 2: layer(part('RimZone', ROOT, [0, 3.8, .2], [3.8, 4.6, 1.4], 1), 'embers', 'spark_streak', [mix(c, '#ffe08a', .45), c, deep], (.6, 1.4), 7 * (n - 1) * ph * am, [[0, .06], [.15, .2], [.7, .14], [1, 0]], [[0, 0], [.8, 0], [1, 1]], 3 * pw, Orientation=2, Rotation=[0, 0], LockedToPart=False, Speed=[2 * sp, 5.5 * sp], SpreadAngle=[32, 32], Acceleration=[.8, 2, 0], Drag=.8, ZOffset=-.4)
+def rim_ice(c, hot, deep, n, q, big, s, pw, am, sp, ph, wide):   # glacier: few, big, unequal blocks out of the back, small ones on shoulder and arm, cold air that pours down. Never a ring of equal spikes
+    w = '#ffffff'; g = s * (.66 + .085 * n) * wide; cold = mix(c, w, .6); tint = mix(c, w, .35) if far(c, .56) else w; GROW = [[0, 0], [.05, .8], [.08, 1.04], [.11, 1], [.94, 1], [1, .98]]; AL = [[0, 0], [.92, 0], [1, 1]]; still = dict(Orientation=2, Rotation=[0, 0], Speed=[.002, .002], LightEmission=0)
+    G = ((1, -1.2, 3.3, -.50, 3.9, 'glacier_b', .7, -2.4), (1, 1.15, 3.2, .44, 3.3, 'glacier_a', .7, -2.4), (2, -1.66, 3.98, -.3, 1.25, 'glacier_b', -.1, .1), (2, 1.62, 3.98, .22, .95, 'glacier_a', -.15, .1), (3, -1.5, 2.2, -1.12, 2.1, 'glacier_a', .6, -2.2), (3, 1.5, 2.1, 1.2, 1.7, 'glacier_b', .6, -2.2), (4, -.75, 3.7, -.27, 3.5, 'glacier_a', .9, -2.7), (5, .95, 3.5, .33, 4.3, 'glacier_b', .95, -2.8))
+    for lv, x, y, t, h, tx, z0, zo in G:
+        if lv > n: continue
+        h *= g * (1.02 if n == 1 else .92 if n == 2 and lv == 1 else 1); d = [math.sin(t), math.cos(t), .12]; a = spot(x + d[0] * h * .42, y + d[1] * h * .42, z0, lie(d))
+        if h > 1.5: layer(a, 'deep ice', tx, [shift(c, .03, 1.1, .50)] * 2, (4, 4.4), .46, [[u, v * h * 1.035] for u, v in GROW], [[0, .35], [.92, .35], [1, 1]], 1, ZOffset=zo - .15, **still)   # dark behind light: without it ice is gone against a day sky
+        layer(a, 'ice', tx, [tint, tint], (4, 4.4), .46, [[u, v * h] for u, v in GROW], AL, 1.18 * pw, ZOffset=zo, **still)
+    for x, y, h, l in ((-1.6, 3.2, 2.6, -8), (1.6, 3.2, 2.6, 8), (-1.3, 4.3, 3, -14), (1.3, 4.3, 3, 14))[:0 if n == 1 else 2 if n < 4 else 4]:
+        h *= g; r = math.radians(l); a = spot(x + math.sin(r) * h * .3, max(y - h * .32, h * .68), -.2 if y < 4 else .5); layer(a, 'cold air', 'flip_coldair_' + 'ab'[x > 0] + '_4x4', [cold, c], (.9, 1.4), 2.6 * q ** .5 * ph * am, [[0, h * .6], [1, h * .85]], [[0, 1], [.25, .5], [.6, .6], [1, 1]], 1.15 * pw, LightEmission=.15, Squash=FLAT(.45), Rotation=[l - 8, l + 8], RotSpeed=[-8, 8], Speed=[.3 * sp, .8 * sp], EmissionDirection=4, ZOffset=-.6 if y < 4 else -2.9)
+    for x in (-.8, .8): layer(spot(x, 1.75, 0), 'low fog', 'flip_smoke_4x4', [mix(c, w, .7), c], (1.2, 1.9), 4.5 * q * ph * am, [[0, .8], [.4, 1.5], [1, 2.1]], SOFT(.30), 1.2 * pw, LightEmission=.15, LockedToPart=False, Speed=[.2, .6], SpreadAngle=[80, 80], Acceleration=[0, -.35 * sp, 0], Drag=.6, ZOffset=-.6, RotSpeed=[-25, 25])
+    if n >= 3: layer(spot(0, .25, 0), 'floor fog', 'flip_smoke_4x4', [mix(c, w, .5), c], (1.5, 2.3), 6 * q * ph * am, [[0, 2], [1, 7]], SOFT(.42), 1.2 * pw, LightEmission=.15, Orientation=3, LockedToPart=False, RotSpeed=[-20, 20], ZOffset=-1)
+    if n >= 2: layer(part('RimZone', ROOT, [0, 5, 0], [5.6, 2.5, 3], 1), 'snow', 'glow_soft', [w, mix(c, w, .5)], (1.6, 2.6), 9 * (n - 1) * ph * am, [[0, 0], [.15, .05, .025], [.8, .045, .02], [1, 0]], [[0, .25], [1, .4]], 1.5 * pw, LightEmission=.6, LockedToPart=False, Speed=[.1, .4], Acceleration=[.35, -1.1, 0], ZOffset=.1)
 def rim(b, c, dk, s, pw, am, sp):   # aura that hugs the body: many small pieces BEHIND every limb, so the figure stays free. "style": fire, shadow, storm, star, frost, holy; "level": rare .. secret
     st = b.get('style', 'fire'); n = LEVEL[b.get('level', R.get('level', 'mythic'))]; q, big = QUIET[n]; s *= big; w = '#ffffff'; sty = dict(fire=(.052, -.04), shadow=(.03, -.03), storm=(.03, -.035), star=(-.06, .05), frost=(-.05, .04), holy=(.015, -.03)); up, dn = sty.get(st) or sys.exit('rim: style is one of ' + ', '.join(sty))
     hot = b.get('hot', mix(shift(c, up), w, .22)); deep = b.get('deep', shift(c, dn, 1.1, .72)); f = dict(LockedToPart=True, Rotation=[0, 360]); HARD = [[0, .15], [.12, 0], [.75, .1], [1, 1]]; ph = .55 if R.get('phone') else 1; wide = 1.16 if R.get('phone') else 1
-    for name, i in LIMB.items():
+    made = st in ('fire', 'frost') and b.get('look') != 'puff'   # "look": "puff" = the round clouds used until 2027-01-02
+    if made: (rim_fire if st == 'fire' else rim_ice)(c, hot, deep, n, q, big, s / big, pw, am, sp, ph, wide)
+    for name, i in (LIMB if not made else {}).items():
         x, y, zz = I[i]['props']['size'] if name != 'Head' else (1.25, 1.25, 1.25); a = 2 * (x * y + y * zz + x * zz) / 10 * q * am * ph * .74; s1 = s * wide * 1.12   # as many pieces as the limb has skin
         body = lambda nm, tex, col, rate, life, size, em, br, z1, rise, **k: layer(i, nm, tex, col, life, rate * a, [[0, size[0] * s1], [.35, size[1] * s1], [1, size[2] * s1]], k.pop('tr', HARD), br * pw, LightEmission=em, ZOffset=z1, Speed=[.4 * sp, 1.1 * sp], Acceleration=[0, rise * sp, 0], RotSpeed=[-35, 35], **{**f, **k})
         if st == 'fire':
@@ -75,7 +110,7 @@ def rim(b, c, dk, s, pw, am, sp):   # aura that hugs the body: many small pieces
         if n >= 4 and st in ('fire', 'shadow') and name in ('Torso', 'Head', 'Left Arm', 'Right Arm'): body('tall flame', 'flip_puff_4x4', [c, c, deep], 15, (.6, .95), (.7, .72, .2), .3, 1.15, -2.5, 4.6)   # copies the BRIGHT flame, a tall dark one is a black blob
         if n >= 2 and st != 'storm': layer(i, 'motes', 'glow_soft', [mix(hot, w, .5), c], (.8, 1.5), 1.6 * a, [[0, 0], [.2, .085 * s1], [1, 0]], [[0, 0], [1, 0]], 3.4 * pw, ZOffset=.2, LockedToPart=False, Speed=[.4, 1.4], SpreadAngle=[70, 70], Acceleration=[0, (-1.2 if st == 'frost' else 2) * sp, 0], Drag=.8)
     z1 = part('RimZone', ROOT, [0, 2.6, 0], [4.4, 5, 2.6], 1); k = q * am * ph; g = dict(LockedToPart=True, Rotation=[0, 0])
-    if n >= 3:   # one accent that fits the element
+    if n >= 3 and not made:   # one accent that fits the element
         if st in ('fire', 'shadow'): layer(z1, 'embers', 'spark_streak', [mix(hot, w, .4), c], (.4, .8), 9 * k, [[0, .1], [.2, .3], [1, 0]], [[0, 0], [1, 0]], 3.2 * pw, Orientation=2, Rotation=[-90, -90], LockedToPart=False, Speed=[2.5 * sp, 6 * sp], SpreadAngle=[24, 24], Drag=1.2, Squash=[[0, .5], [1, .9]], ZOffset=-.5)
         elif st == 'frost': layer(z1, 'ice', 'shard', [mix(c, w, .7), c], (1, 1.8), 7 * k, [[0, 0], [.2, .17], [1, .08]], [[0, 0], [.8, .1], [1, 1]], 1.7 * pw, LightEmission=.4, Rotation=[0, 360], RotSpeed=[-140, 140], LockedToPart=False, Speed=[.2, .8], Acceleration=[0, -2.2, 0], ZOffset=-.4)
         else: layer(z1, 'glints', 'glint_star4', [mix(hot, w, .6), hot], (.35, .7), (6 if st != 'storm' else 3) * k, [[0, 0], [.4, .42 * s], [1, 0]], [[0, 0], [1, 0]], 3 * pw, ZOffset=.6, Speed=[.1, .5], **g)

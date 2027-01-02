@@ -15,7 +15,7 @@ local Enum=setmetatable({},{__index=function(_,c) return setmetatable({},{__inde
 local ALL={}; local Instance={new=function(c) local o={Class=c,CFrame=CFrame.identity}; o.Destroy=function() end; table.insert(ALL,o); return o end}
 local task={delay=function(_,f) f() end}; local warn=print; local bursts=0
 '''
-src = open(F).read(); nam = re.search(r'^return (\w+)', src, re.M)[1]; src = re.sub(r'^return \w+\s*$', '', src, flags=re.M)
+src = open(F).read(); nam = re.search(r'^return (\w+)', src, re.M)[1]; src = re.sub(r'^return \w+\s*$', '', src, flags=re.M); src = re.sub(r'^local PIC = require.*$', 'local PIC = setmetatable({}, { __index = function() return "" end })', src, flags=re.M)
 END = f'''
 local limbs={{}}; local root={{CFrame=CFrame.identity,Parent={{FindFirstChild=function(_,k) limbs[k]=limbs[k] or {{limb=k,CFrame=CFrame.identity}}; return limbs[k] end}}}}
 local fx={nam}.new(root); local id={{}}; for i,o in ipairs(fx.objects) do id[o]=i end

@@ -503,7 +503,7 @@
 # Übergabe an den nächsten Chat (Stand 2026-12-01, alle 3 Meme-Videos fertig)
 
 
-**Feuer und Frost (02.01.2027):** Feuer ist freigegeben („feuer passt“, Stil `fireM`), noch nicht eingebaut. Eis wartet auf die Wahl: `iceA` Gletscher oder `iceB` Eissturm. Danach beide zusammen einbauen. Alles dazu: `roblox/vfx-kit/ideas/fire_frost/README.md`. Danach: den zu grellen Treffer-Baustein `burst` abdunkeln.
+**Feuer und Gletscher (02.01.2027): FERTIG im Baukasten.** `rim` mit `style` fire und frost sieht jetzt so aus, `"look": "puff"` = altes Aussehen. Fertige Luau-Dateien im Vault (`rim_Flame_*`, `rim_Glacier_*`, PC und Handy). Offen, nur am Laptop und mit Ja: 7 neue Bilder hochladen, in Studio und auf echtem Handy ansehen. Nächster Vorschlag: den zu grellen Treffer-Baustein `burst` abdunkeln.
 ## Auftrag des Nutzers (2026-11-30)
 3 sehr lustige Videos aus aktuell viralen Memes: **Karate-Katze**, **Bizeps-Herz**, **Frutiger Aero**; human-speak erlaubt; Humor: viel. Nutzer war ein paar Stunden weg.
 

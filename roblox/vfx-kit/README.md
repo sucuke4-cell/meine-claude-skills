@@ -94,3 +94,5 @@ and the strike flash match the concept sheets. The first three animations play i
 published (ids in `Anims.ids`, user-owned: only for experiences of the same owner). Call `VfxKit.Anims.preload()` at start. Still open: R6,
 a real phone. After all fixes on the laptop: property check and smoke test pass, all 22 scripts compile in Studio.
 **Open: the luau-lsp type check** (blocked by Windows Smart App Control there; `check.sh` prints INCOMPLETE). Run it in the cloud.
+
+**Fire and glacier aura (2027-01-02):** `rim` in `tools/vfx_recipe.py`, pictures from `tools/flame_textures.py` and `tools/ice_textures.py`. Seven pictures are not uploaded yet; not seen in Studio or on a phone.

@@ -1,10 +1,11 @@
-"""Burning fire in 3D (own solver of blast3d.py): python3 flame3d.py <lick|lash|body> <out.png> [--n 96] [--seed 1]
-16 pictures of a flame that keeps burning, filmed the way a camera sees fire: it glows, you see through it, no outline."""
-import sys, os, time; sys.path.insert(0, os.path.abspath('../../tools'))
+"""Burning fire for auras, computed in 3D with the solver of blast3d.py (never drawn: drawn flames look like a cartoon):
+  python3 tools/flame_textures.py <folder>      -> flip_lash_a_4x4, flip_lash_b_4x4, flip_lick_4x4, flip_coldair_a_4x4, flip_coldair_b_4x4 (.png), about 50 s
+16 pictures of a flame that keeps burning. It glows, you see through it, rags tear off, colour from heat. cold air = the same gas in white, turned over."""
+import sys, os, time; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np, numba as nb, blast3d as B
 from scipy.ndimage import gaussian_filter as gf, zoom
 from PIL import Image
-f = np.float32; opt = lambda k, d: type(d)(sys.argv[sys.argv.index(k) + 1]) if k in sys.argv else d
+f = np.float32
 def source(s, kind):   # where gas comes out, 0..1
     n = s.n; x, y, z = (s.x / n - .5), s.y / n, (s.z / n - .5)
     if kind == 'lick': return np.clip((.11 - np.sqrt(x ** 2 + z ** 2)) * 30, 0, 1) * np.clip(1 - np.abs(y - .12) / .06, 0, 1)
@@ -39,4 +40,13 @@ def sheet(P, path, cell=256):
     for i, (c, a) in enumerate(P):
         q = [np.asarray(Image.fromarray(z.astype(f)).resize((cell, cell), Image.LANCZOS)) for z in (c[..., 0], c[..., 1], c[..., 2], a)]; al = np.clip(q[3], 0, 1); y = np.linspace(0, 1, cell)[:, None]; x = np.linspace(0, 1, cell)[None]; b = np.clip((.91 - y) / .20, 0, 1); e = np.clip(y / .10, 0, 1) * b * b * (3 - 2 * b) * np.clip(x / .05, 0, 1) * np.clip((1 - x) / .05, 0, 1); o[i // 4 * cell:(i // 4 + 1) * cell, i % 4 * cell:(i % 4 + 1) * cell] = np.dstack([np.stack(q[:3], -1) / np.maximum(al, .01)[..., None], al * e])
     Image.fromarray((np.clip(o, 0, 1) * 255 + .5).astype(np.uint8), 'RGBA').save(path, optimize=True)
-if __name__ == '__main__': nb.set_num_threads(4); sheet(run(sys.argv[1], opt('--n', 96), opt('--seed', 1)), sys.argv[2])
+def foot(a): y = np.arange(256) / 255; b = np.clip((.93 - y) / .30, 0, 1) ** .8; a[..., 3] = (a[..., 3] * np.tile(b, 4)[:, None]).astype(np.uint8); return a   # soft foot, else a hard orange edge shows at the legs
+def cold(a):
+    a = a.astype(float); o = np.zeros_like(a); s = np.arange(256) / 255; b = np.clip((.97 - s) / .45, 0, 1); b = (b * b * (3 - 2 * b))[:, None]
+    for i in range(16): y, x = i // 4 * 256, i % 4 * 256; c = a[y:y + 256, x:x + 256][::-1]; l = c[..., :3].max(2) / 255; o[y:y + 256, x:x + 256] = np.dstack([np.clip(.55 + .45 * l, 0, 1) * 255] * 3 + [c[..., 3] * np.clip(l * 1.1, 0, 1) ** 1.3 * b])
+    return o.astype(np.uint8)
+if __name__ == '__main__':
+    nb.set_num_threads(4); D = sys.argv[1]; os.makedirs(D, exist_ok=True); put = lambda a, n: Image.fromarray(a).save(f'{D}/{n}.png', optimize=True)
+    for kind, n, seed, name in (('lash', 72, 1, 'flip_lash_a_4x4'), ('lash', 72, 2, 'flip_lash_b_4x4'), ('lick', 64, 1, 'flip_lick_4x4')):
+        p = f'{D}/{name}.png'; sheet(run(kind, n, seed), p); a = foot(np.array(Image.open(p))); put(a, name)
+        if kind == 'lash': put(cold(a), name.replace('lash', 'coldair'))

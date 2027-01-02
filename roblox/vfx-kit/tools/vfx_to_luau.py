@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""vfx_to_luau.py <model.json> <out.luau> [--name Aura] [--only regex] [--hue "#ff3030"] [--scale 1.5] [--mobile] [--json out.json]
+"""vfx_to_luau.py <model.json> <out.luau> [--name Aura] [--only regex] [--hue "#ff3030"] [--scale 1.5] [--mobile] [--pictures] [--json out.json]
 Turns the effect of a model (json from rbxm_read.py, or one written by vfx_recipe.py) into ONE Luau module that rebuilds it 1:1:
   local fx = require(module).new(parentPart, offsetCFrame)   fx:Emit()  fx:SetEnabled(false)  fx:Destroy()
 --hue keeps every light/dark step and only turns the colour; --mobile halves rates and drops layers nobody sees. --json writes the changed model for preview/play.mjs.
+--pictures: a picture that is not uploaded yet is not left empty but taken by its name from a module Pictures (script.Parent.Parent.Pictures), so the id has to be written down only once.
 Layers on body parts follow the same limb (R6 and R15). A KeyframeSequence in the model is written to <out>_Anim.luau. Prove it with verify_luau.py."""
-import json, sys, re, colorsys, copy, math, collections
+import os, json, sys, re, colorsys, copy, math, collections
 A = sys.argv; opt = lambda k, d=None: A[A.index(k) + 1] if k in A else d
 D = json.load(open(A[1])); I = {int(k): {**v, 'id': int(k), 'parent': int(v['parent'] or 0)} for k, v in D['inst'].items()}; only = opt('--only'); hue = opt('--hue'); sc = float(opt('--scale', 1)); mob = '--mobile' in A
 n = lambda x: ('%.5g' % x) if abs(x) < 1e6 else ('%d' % x)
@@ -26,8 +27,12 @@ def change(p, beam=False):
     return p
 numseq = lambda s: f'N{{{",".join("{" + ",".join(n(x) for x in (k[:3] if len(k) > 2 and k[2] else k[:2])) + "}" for k in s)}}}' if len({(k[1], k[2] if len(k) > 2 else 0) for k in s}) > 1 or (len(s[0]) > 2 and s[0][2]) else f'N{{{{0,{n(s[0][1])}}},{{1,{n(s[0][1])}}}}}'
 colseq = lambda s: 'C{' + ','.join('{%s,%d,%d,%d}' % (n(k[0]), *[round(min(1, max(0, x)) * 255) for x in k[1:4]]) for k in (s if len({tuple(k[1:4]) for k in s}) > 1 else [[0, *s[0][1:4]], [1, *s[0][1:4]]])) + '}'
+NAMES = re.findall(r'^\t(\w+) = "(?:rbxassetid://\d+)?"', open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'src', 'VfxKit', 'Textures.luau')).read(), re.M) if '--pictures' in A else []; asked = set()
+def picture(p):
+    if not NAMES: return '""'
+    q = NAMES[int(p['Texture'].split('//')[1])]; asked.add(q); return f'PIC.{q}'
 def props(p, beam=False):
-    o = []; add = lambda k, v: o.append(f'{k}={v}'); add('Texture', '""' if str(p.get('Texture')).startswith('vfxkit://') else json.dumps('rbxassetid://' + (re.findall(r'\d+', str(p.get('Texture')) or '') or ['0'])[-1])); add('Color', colseq(p['Color'])); add('Transparency', numseq(p['Transparency']))
+    o = []; add = lambda k, v: o.append(f'{k}={v}'); add('Texture', picture(p) if str(p.get('Texture')).startswith('vfxkit://') else json.dumps('rbxassetid://' + (re.findall(r'\d+', str(p.get('Texture')) or '') or ['0'])[-1])); add('Color', colseq(p['Color'])); add('Transparency', numseq(p['Transparency']))
     if beam:
         for k in ('Width0', 'Width1', 'CurveSize0', 'CurveSize1', 'TextureLength', 'TextureSpeed', 'LightEmission', 'LightInfluence', 'Brightness', 'ZOffset', 'Segments'): add(k, n(p.get(k, 1 if k == 'Brightness' else 0)))
         add('TextureMode', 'Enum.TextureMode.' + E['TextureMode'][p.get('TextureMode', 0)]); add('FaceCamera', str(bool(p.get('FaceCamera'))).lower()); return ','.join(o)
@@ -93,9 +98,10 @@ nl = len(body); tabs = collections.Counter(b[b.index(',{') + 1:-1] for b in body
 body = '\n\t'.join(b[:b.index(',{') + 1] + (f'T[{tix[b[b.index(",{") + 1:-1]]}]' if b[b.index(',{') + 1:-1] in tix else b[b.index(',{') + 1:-1]) + ')' for b in body); body = '\n\t'.join(tabs) + '\0' + body; cnt = collections.Counter(re.findall(r'[NC]\{(?:\{[^{}]*\},?)+\}', body)); sh = [q for q, c in cnt.items() if c > 1 and len(q) > 14]
 ix = {q: f'S[{k + 1}]' for k, q in enumerate(sh)}; body = re.sub(r'[NC]\{(?:\{[^{}]*\},?)+\}', lambda m: ix.get(m[0], m[0]), body)
 tabs, body = body.split('\0'); tabs = tabs.replace('\n\t', ',\n\t')
+pic = 'local PIC = require(script.Parent.Parent.Pictures) :: { [string]: string } -- pictures: ' + ', '.join(sorted(asked)) + '\n' if asked else ''
 src = f'''--!nonstrict
 -- {nam}: written by vfx_to_luau.py ({nl} layers). Usage: local fx = require(script).new(rootPart); fx:Emit(); fx:SetEnabled(false); fx:Destroy()
-local {nam} = {{}}
+{pic}local {nam} = {{}}
 {nam}.__index = {nam}
 local R = NumberRange.new
 local function N(t) local k = {{}}; for i, v in ipairs(t) do k[i] = NumberSequenceKeypoint.new(v[1], v[2], v[3] or 0) end; return NumberSequence.new(k) end
@@ -140,7 +146,7 @@ function {nam}:Emit() for _, b in ipairs(self.bursts) do task.delay(b[3], functi
 function {nam}:Destroy() self.alive = false; for _, o in ipairs(self.objects) do o:Destroy() end end
 return {nam}
 '''
-open(A[2], 'w').write(src); any(str(p.get('Texture')).startswith('vfxkit://') for p in new.values()) and print('NOTE: pictures without an id are empty in the module; upload them, paste the ids into Textures.luau, run vfx_recipe.py and this again')
+open(A[2], 'w').write(src); any(str(p.get('Texture')).startswith('vfxkit://') for p in new.values()) and not NAMES and print('NOTE: pictures without an id are empty in the module; upload them, paste the ids into Textures.luau, run vfx_recipe.py and this again')
 print(nl, 'layers of', len(em), len(src) // 1024, 'KB; particles alive about', round(sum(p['Rate'] * p['Lifetime'][1] / (p.get('TimeScale') or 1) for p in new.values() if 'Rate' in p and p.get('Enabled') is not False)))
 if '--json' in A:
     J = {k: v for k, v in I.items() if v['cls'] not in ('ParticleEmitter', 'Beam') or k in new}

@@ -292,6 +292,14 @@ Textures.ids = {
 	del_bits = "", -- 4 x 4, white: squares break into squares
 	del_ring = "", -- white: a hollow square
 	del_ghost = "", -- white: a square with a bright edge
+	-- fire and ice auras, computed in 3D 2027-01-02 (tools/flame_textures.py, tools/ice_textures.py), coloured on purpose, NOT uploaded yet
+	flip_lash_a_4x4 = "", -- tall flame out of burning gas
+	flip_lash_b_4x4 = "", -- a second one
+	flip_lick_4x4 = "", -- small flame
+	flip_coldair_a_4x4 = "", -- the same gas in white, pours down (turned by 180 degrees: a flame in any colour)
+	flip_coldair_b_4x4 = "",
+	glacier_a = "", -- cluster of clear ice blocks
+	glacier_b = "", -- a second one, leans the other way
 }
 
 local warned: { [string]: boolean } = {}

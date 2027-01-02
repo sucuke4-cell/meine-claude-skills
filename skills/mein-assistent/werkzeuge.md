@@ -92,9 +92,11 @@ Look here before writing a new helper: it probably exists. New helper = into the
 - `film/star_eye/set.js`: The observatory: dome with an open slit, brass telescope, desk with star charts, shelves, globe, model planets, papers.
 - `film/star_eye/sky.js`: Everything that is not the room: nebula, stars, the eye, the star vortex, the fall, the glass, the whale, the burst.
 - `film/tiefe.js`: Extra passes for the best pictures: soft shadow in corners and folds (ao), thick smoke with its own shadow and light from inside (volume), lens blur.
+- `flame_textures.py`: Burning fire for auras, computed in 3D with the solver of blast3d.py (never drawn: drawn flames look like a cartoon):
 - `force_textures.py`: force_textures.py <out folder> [name ...]: pictures for Forces.luau (sand, gravity, holy light). Painted in colour: use them with Color = white (or a tint).
 - `glb_look.py`: What is inside a GLB? python3 glb_look.py a.glb [b.glb ...]
 - `glb_validate.sh`: glb_validate.sh a.glb [b.glb ...] : official Khronos glTF check (errors, warnings) before a model goes to Roblox. Fetches the npm package once into ~/.cache.
+- `ice_textures.py`: Clear glacier ice for auras, rendered in Blender (Cycles): deep blue where it is thick, white chipped edges, cracks, strings of bubbles, hoar frost at the foot, light from behind.
 - `kfseq.py`: R6 animations out of Roblox files, without Studio: reads every KeyframeSequence, solves the joints at 60 pictures a second, measures and draws.
 - `learn.sh`: learn.sh <file.rbxm> <work folder> <luau binary folder>: everything for one new effect file in one go (about 1 minute). Reads bytes only, runs nothing from the file.
 - `luau_data.py`: Runs ModuleScripts that hold only data and shows what the game would get: python3 luau_data.py <folder with luau> <file.lua> [more ...]
@@ -113,7 +115,7 @@ Look here before writing a new helper: it probably exists. New helper = into the
 - `poses.py`: Render a generic blocky avatar in 4 poses on a transparent background (for VFX concept sheets).
 - `preview/anim_figure.py`: Packed animation (src/VfxAnims/<Name>.luau = exactly what ships) -> part positions per frame for films and the recorder.
 - `preview/anim_json.py`: Solve a character animation (anims/VFX_*.py) without Blender, run the kit's checks and write what the packer and films need.
-- `preview/aura_styles.py`: All six aura styles side by side in one picture, with a verdict: python3 aura_styles.py <out.jpg> [rare/epic/legendary/mythic/secret/all] [--phone] [--tex folder with extra pictures] [--time
+- `preview/aura_styles.py`: All six aura styles side by side in one picture, with a verdict: python3 aura_styles.py <out.jpg> [rare/epic/legendary/mythic/secret/all] [--phone] [--bg 150,190,225 = day] [--tex folder wit
 - `preview/bear_ideas.py`: the bear of stars for the idea picture: python3 bear_ideas.py <out.json>. Round forms melted together, surface found with marching cubes, then made few and large faces.
 - `preview/bodies.py`: Moves of the figures in the effect films, from recordings of real people (CMU motion capture database, mocap.cs.cmu.edu, NSF EIA-0196217).
 - `preview/bodies10.py`: Moves of the figures for Delete.luau, made like bodies6.py (same tools, same credit: CMU motion capture database, mocap.cs.cmu.edu, NSF EIA-0196217; the hero is set by hand).
@@ -158,7 +160,7 @@ Look here before writing a new helper: it probably exists. New helper = into the
 - `vfx_digest.py`: vfx_digest.py <model.json without .json>: one line per different layer of a model read by rbxm_read.py (texture, life, rate, size/opacity curves, colour, blend, burst attributes). For studyi
 - `vfx_recipe.py`: vfx_recipe.py <recipe.json> <model.json> [--tex folder]: our OWN effect from building blocks + our own uploaded textures (no rights problem).
 - `vfx_score.py`: vfx_score.py <model.json> [more.json]: how close an effect is to the measured strong ones (references/pro-effects.md). 10 points; every miss says what to change.
-- `vfx_to_luau.py`: vfx_to_luau.py <model.json> <out.luau> [--name Aura] [--only regex] [--hue "#ff3030"] [--scale 1.5] [--mobile] [--json out.json]
+- `vfx_to_luau.py`: vfx_to_luau.py <model.json> <out.luau> [--name Aura] [--only regex] [--hue "#ff3030"] [--scale 1.5] [--mobile] [--pictures] [--json out.json]
 - `vfxmith/rbxdump.py`: Read Roblox .rbxm / .rbxl (binary) and .rbxmx / .rbxlx (XML) files WITHOUT Studio.
 - `vfxmith/rbxpatch.py`: Neutralise scripts inside a BINARY .rbxm/.rbxl without touching anything else (lossless: every other chunk is copied
 - `vfxmith/refcompare.py`: refcompare.py: reference vs your effect, frame by frame, for the replicate mode (skills/vfx-replicate).

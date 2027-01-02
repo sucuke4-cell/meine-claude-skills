@@ -3,6 +3,7 @@ Eine Zeile je Lehre: was, und wo sie jetzt von selbst wirkt. Regel dazu: `SKILL.
 
 | Datum | Gelernt | Wirkt jetzt in |
 |---|---|---|
+| 02.01.2027 | Feuer- und Gletscher-Aura sind im Baukasten (5 Stufen, PC und Handy). Ein Messwert ist nicht das Ziel: Für „bei Tag 50 %“ bekam das Eis einen schwarzen Rand und sah wieder nach Cartoon aus. Lieber 35 % und echtes Eis; erst ansehen, dann der Zahl glauben. | `vfx_recipe.py` (`rim_fire`, `rim_ice`), `flame_textures.py`, `ice_textures.py` |
 | 02.01.2027 | Feuer in 3D: „passt“. Eis noch nicht: viele gleiche Zacken im Kreis wirken wie ein Igel. Besser wenige große, ungleiche Blöcke, tiefblau wo dick, weiße Bruchkanten, Risse und Bläschen, Nebel unten. Erst ein Vorbild ansehen (eigene Sammlung), dann bauen. | `vfx-kit/ideas/fire_frost/README.md`, `ice4.py` |
 | 02.01.2027 | Feuer-Aura abgelehnt: „viel zu sehr Cartoon“. Gezeichnete Flammen mit harten Farbstufen wirken immer wie Comic. Echtes Feuer wird in 3D ausgerechnet (weich, durchsichtig, Farbe aus Hitze), echtes Eis in Blender gerendert (Licht bricht darin). | `vfx-kit/ideas/fire_frost/` (`flame3d.py`, `ice3d.py`) |
 | 02.01.2027 | Zwei Auren sahen gleich aus, weil beide dasselbe Wolkenbild benutzen. Eine andere Farbe ist keine andere Form: Jedes Element braucht ein eigenes Bild und eine eigene Richtung (Feuer hoch und spitz, Eis gerade nach außen, Kälte sinkt). | `vfx-kit/ideas/fire_frost/README.md` |
