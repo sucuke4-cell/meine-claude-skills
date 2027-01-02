@@ -135,3 +135,7 @@ Eine Zeile je Lehre: was, und wo sie jetzt von selbst wirkt. Regel dazu: `SKILL.
 - 02.01.2027: Erst messen, dann bauen: Der Mast stand nur 4 von 100 Mal hinter Voltara, öfter (7) außerhalb vom Bild. Ein kluges Platz-Aussuchen brachte nichts, nur der Abstand zählte (`pruefen/mastsicht.luau`).
 - 02.01.2027: Vorher/Jetzt nur vom selben Platz und im selben Moment. Verschiedene Spielerplätze beweisen nichts.
 - 02.01.2027: Fällt ein Boss um, schauen, was dort steht. Zahlen vom Fuß des Masts sagten „passt“, der Film zeigte den Kopf mitten im Mast.
+- 02.01.2027: „Liegt gerade davor“ ist etwas anderes als „ist noch durchsichtig“. Die Figur blieb bis zu 2 Sekunden blau, obwohl nichts mehr davor war. Immer den echten Zustand fragen, nicht den Rest eines Effekts.
+- 02.01.2027: Nach jeder Reparatur an der Sicht neu filmen: Mein erster Wert ließ sie zu oft blau, der zweite ließ sie 0,2 Sekunden ganz verschwinden. Nur ein frischer Prüfer mit 15 Bildern pro Sekunde fand die Lücke.
+- 02.01.2027: `bundle_now.py` nahm einen Ordner nicht mit (`einbau/code/Ziele`). Jetzt nimmt es alle. Nach dem Einspielen die Liste der geänderten Skripte lesen: Fehlt eins, ist es nicht im Spiel.
+- 02.01.2027: Helfer `_G.soakIt(boss, Sekunden)` in `tools/studio/play_all.luau`: stellt sich zum markierten Mast oder Spiegel, macht ihn nass und misst Tropfen, Figur und ms.
