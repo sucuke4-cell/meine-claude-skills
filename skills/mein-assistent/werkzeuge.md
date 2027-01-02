@@ -278,6 +278,7 @@ Look here before writing a new helper: it probably exists. New helper = into the
 - `gloss_kit.js`: gloss_kit.js — the glossy "Frutiger Aero" look (meme3, 2026-11-30): clearcoat surfaces, glass, iridescent bubbles, and a
 - `hand_kit.js`: hand_kit.js — props that really sit in the characters' hands (skill: hand-props).
 - `hare_kit.js`: hare_kit.js — European brown hare (Feldhase) for the story videos (creature-craft, 2026-12-02, hare1 "Patrick" meme).
+- `hits_film.py`: Film of the three hits with sound. hits_film.py <work>: <work>/fr_<magic/fire/ice><0-3>.npy = 24 BGR frames each at 30 fps (strips.shoot), <work>/out = sfx_library.py build. Writes <work>/tr
 - `hook_check.py`: hook_check.py <episode> [mp4] — scores the first 3 seconds, where 40 % of viewers swiped away (YouTube 2026-11-29: 59 % watched / 41 % swiped).
 - `hud_kit.js`: ===== HUD kit: game-style 2D overlays on top of the 3D canvas (learned from studying viral "In This Town" shorts) =====
 - `impact_fx.js`: impact_fx.js — hit / text / light effects for the user's story Shorts (skill: impact-fx, 2026-12-01).
