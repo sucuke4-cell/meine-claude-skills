@@ -1,13 +1,38 @@
 """draft of four new looks: proto.py <recipe> <model> --tex folder ; styles fireA fireB frostA frostB"""
 import sys,os
 K=os.path.abspath('../..'); src=open(K+'/tools/vfx_recipe.py').read().replace("HERE = os.path.dirname(os.path.abspath(__file__))",f"HERE = '{K}/tools'")
-NEW=['new_flip_tongue_a_4x4','new_flip_tongue_b_4x4','new_flip_feather_4x4','new_spikes_a','new_spikes_b']
+NEW=['new_flip_tongue_a_4x4','new_flip_tongue_b_4x4','new_flip_feather_4x4','new_spikes_a','new_spikes_b','new_flip_lash1_4x4','new_flip_lash2_4x4','new_flip_lick1_4x4','new_ice1','new_ice2','new_hoar1']
 src=src.replace("\nR = json.load(","\nIDS.update({n: f'vfxkit://{9001 + i}' for i, n in enumerate(%r)})\nR = json.load("%NEW,1)
 MY='''
 def out(x, y, zz, v):   # a spot on the body whose up axis points along v
     return spot(x, y, zz, lie(v))
+def fire_mix(c, dk, sp, pw, am, n, q, big, ph, wide):   # A and B together: many licks that close to a point, and a few big flames that whip out. All pictures come out of a 3D fire
+    w = '#ffffff'; top = n - 1; g = big * (.72 + .07 * n) * wide; t1, t2, t3 = ('new_flip_lash1_4x4', 'new_flip_lash2_4x4', 'new_flip_lick1_4x4'); warm = ['#ffffff', '#ffe2c4', '#ff9a66']; AL = [[0, 1], [.16, .12], [.62, .2], [1, 1]]
+    def flame(x, y, z0, h, lean, tx, rate, tr=0, zo=-2, col=warm, le=.55, life=(.62, .9), br=1.5):
+        r = math.radians(lean); d = [-math.sin(r), math.cos(r), 0]; a = spot(x + d[0] * h * .36, y + d[1] * h * .36, z0)
+        layer(a, 'flame', tx, col, life, rate * q ** .5 * ph * am, [[0, h * .62], [.35, h * .74], [1, h * .84]], [[u, 1 - (1 - v) * (1 - tr)] for u, v in AL], br * pw, LightEmission=le, Squash=[[0, .5], [1, .5]], Orientation=0, LockedToPart=True, Rotation=[lean - 7, lean + 7], RotSpeed=[-9, 9], Speed=[.5 * sp, 1.5 * sp], EmissionDirection=1, FlipbookStartRandom=False, ZOffset=zo)
+    for x, y, h, l in ((0, 4.6, 4.3, 0), (-.9, 3.9, 3.7, 15), (.9, 3.9, 3.7, -15), (-1.75, 3.2, 3.1, 24), (1.75, 3.2, 3.1, -24)): flame(x, y, .45, h * g, l, (t1, t2)[(x > 0) ^ (abs(x) > 1)], 5.5, .05, -2.4, ['#ffd9bd', '#ff9a66', '#e0481e'], .35, (.75, 1.1), 1.25)   # the mane, redder and behind
+    for x, y, h, l in ((-.45, 4.5, 2.7, 4), (.45, 4.5, 2.7, -4), (-1.3, 3.8, 2.3, 7), (1.3, 3.8, 2.3, -7), (-1.95, 3.1, 1.9, 10), (1.95, 3.1, 1.9, -10), (-1.95, 2.0, 1.7, 9), (1.95, 2.0, 1.7, -9), (-1.05, .7, 1.9, 8), (1.05, .7, 1.9, -8)): flame(x, y, .3, h * g, l, (t3, t1, t2)[int(abs(x * 7 + y * 3)) % 3], 6, 0, -1.9)   # the licks on the edges of the body
+    for x in (-1.5, 1.5, 0): flame(x * .9, 4.0 if x else 5.05, -.5, 1.25 * g, 0, t3, 2.2, .5, .1, warm, .7, (.45, .7), 1.1)   # thin flames IN FRONT on shoulders and hair: the fire sits on the body, not behind it
+    layer(spot(0, 3.4, .8), 'glow', 'glow_soft', [c, c], (.5, .9), 3 * ph, [[0, 6.5 * g], [1, 7.2 * g]], [[0, 1], [.4, .86], [1, 1]], 1.2 * pw, LightEmission=1, LockedToPart=True, ZOffset=-3.4)
+    layer(spot(0, 6.6, .5), 'smoke', 'flip_smoke_4x4', ['#3a2a26', '#241c1c'], (1, 1.6), 3.2 * q * ph, [[0, 1.3], [1, 4]], SOFT(.26), .7 * pw, LightEmission=0, LockedToPart=False, Speed=[2.4 * sp, 3.6 * sp], SpreadAngle=[16, 16], RotSpeed=[-25, 25], ZOffset=-2.8)
+    if n >= 2: layer(part('Zone', ROOT, [0, 3.8, .2], [3.8, 4.6, 1.4], 1), 'embers', 'spark_streak', ['#ffb04a', '#ff4a0c'], (.6, 1.4), 9 * top * ph, [[0, .06], [.15, .2], [.7, .14], [1, 0]], [[0, 0], [.8, 0], [1, 1]], 3 * pw, LightEmission=1, Orientation=2, Rotation=[0, 0], LockedToPart=False, Speed=[2 * sp, 5.5 * sp], SpreadAngle=[32, 32], Acceleration=[.8, 2, 0], Drag=.8, ZOffset=-.4)
+def frost_mix(c, dk, sp, pw, am, n, q, big, ph, wide):   # clear crystals with hoar frost grown over them, cold air falls
+    w = '#ffffff'; top = n - 1; g = big * (.72 + .07 * n) * wide; POP = [[0, 0], [.05, .72], [.10, 1.05], [.15, 1], [.92, 1], [1, .97]]; AL = [[0, 0], [.88, 0], [1, 1]]
+    G = ((-1.45, 3.95, -.42, 3.1), (1.5, 3.95, .55, 2.5), (-.35, 4.8, -.1, 2.2), (.62, 4.7, .34, 1.6), (-1.95, 3.0, -1.0, 1.9), (1.95, 3.1, 1.05, 2.2), (-1.95, 2.0, -1.5, 1.1), (1.95, 2.0, 1.45, 1.4), (-1.0, .7, -1.25, 1.2), (1.0, .55, 1.3, .8))
+    for k, (x, y, t, h) in enumerate(G):
+        h *= 1.12 * g; d = [math.sin(t), math.cos(t), .16]; a = spot(x + d[0] * h * .36, y + d[1] * h * .36, .28 + .04 * (k % 3), lie(d)); v = dict(Orientation=2, LockedToPart=True, Rotation=[0, 0], Speed=[.002, .002]); b = spot(x + d[0] * h * .30, y + d[1] * h * .30, .34, lie(d))
+        layer(a, 'crystal', ('new_ice1', 'new_ice2')[k % 2], [w, mix(c, w, .75)], (2.6, 3.4), .62, [[u, s * h] for u, s in POP], AL, 1.22 * pw, LightEmission=.06, ZOffset=-2.1, **v)
+        if k in (0, 1, 3, 4, 5, 7): layer(b, 'hoar', 'new_hoar1', [w, mix(c, w, .6)], (2.4, 3.2), .6, [[0, 0], [.12, h * .88], [.9, h * .96], [1, h * .96]], [[0, 0], [.8, .05], [1, 1]], 1.0 * pw, LightEmission=.08, ZOffset=-2.4, **{**v, 'Rotation': [6, 16] if x > 0 else [-16, -6]})
+        layer(a, 'deep', ('new_ice1', 'new_ice2')[k % 2], ['#0b2c63', '#0b2c63'], (2.6, 3.4), .62, [[u, s * h * 1.07] for u, s in POP], [[0, .25], [.88, .25], [1, 1]], 1, LightEmission=0, ZOffset=-2.6, **v)
+    for x, y in ((-1.5, 3.4), (1.5, 3.4), (-.6, 1.2), (.6, 1.2), (0, 4.6)): layer(spot(x, y, .3), 'cold falls', 'flip_smoke_4x4', [mix(c, w, .65), c], (1.1, 1.7), 5 * q * ph, [[0, .9], [.4, 1.8], [1, 3]], SOFT(.30), 1.3 * pw, LightEmission=.2, LockedToPart=False, Speed=[.2, .5], Acceleration=[0, -2.2 * sp, 0], Drag=.5, ZOffset=-1.5, RotSpeed=[-25, 25])
+    layer(spot(0, .3, 0), 'cold floor', 'flip_smoke_4x4', [mix(c, w, .4), c], (1.4, 2.2), 6 * q * ph, [[0, 1.6], [1, 6]], SOFT(.36), 1.2 * pw, LightEmission=.15, Orientation=3, LockedToPart=False, RotSpeed=[-20, 20], ZOffset=-1)
+    layer(spot(0, 3.4, .8), 'glow', 'glow_soft', [c, c], (.9, 1.4), 2.5 * ph, [[0, 6.2 * g], [1, 6.8 * g]], [[0, 1], [.5, .88], [1, 1]], 1 * pw, LightEmission=1, LockedToPart=True, ZOffset=-3.4)
+    if n >= 2: layer(part('Zone', ROOT, [0, 4, 0], [4.8, 3.4, 2.4], 1), 'ice dust', 'glow_soft', [w, c], (1.2, 2.2), 7 * top * ph, [[0, 0], [.2, .07], [1, 0]], [[0, .2], [1, .2]], 1.6 * pw, LightEmission=1, LockedToPart=False, Speed=[.1, .4], Acceleration=[.15, -1.2, 0], ZOffset=.1)
 def aura(b, c, dk, s, pw, am, sp):
     st = b['style']; n = LEVEL[b.get('level', 'legendary')]; q, big = QUIET[n]; w = '#ffffff'; ph = .55 if R.get('phone') else 1; wide = 1.16 if ph < 1 else 1; HARD = [[0, .25], [.1, 0], [.8, 0], [1, 1]]; top = n - 1
+    if st == 'fireM': return fire_mix(c, dk, sp, pw, am, n, q, big, ph, wide)
+    if st == 'frostM': return frost_mix(c, dk, sp, pw, am, n, q, big, ph, wide)
     if st[:4] == 'fire':
         hot, deep = mix(shift(c, .065), w, .25), shift(c, -.045, 1.1, .68); up = dict(Orientation=1, LockedToPart=True, RotSpeed=[0, 0], EmissionDirection=1)
         if st == 'fireA':   # many licks that stand on shoulders, arms, head and legs and all run to a point above the head
