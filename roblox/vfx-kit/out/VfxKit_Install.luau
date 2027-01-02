@@ -11319,6 +11319,12 @@ Textures.ids = {
 	flip_coldair_b_4x4 = "",
 	glacier_a = "", -- cluster of clear ice blocks
 	glacier_b = "", -- a second one, leans the other way
+	-- shadow auras, computed in 3D 2027-01-02 (tools/shadow_textures.py), white light on black, NOT uploaded yet
+	flip_ink_a_4x4 = "", -- rolling black ink, light shines through from behind
+	flip_ink_b_4x4 = "", -- the same, leans the other way
+	flip_ink_c_4x4 = "", -- goes straight up
+	flip_tendril_a_4x4 = "", -- one whipping tendril, closed loop: play as Loop
+	flip_tendril_b_4x4 = "", -- curls the other way
 	splinter_a = "", -- a flying piece of the same ice, two points
 	splinter_b = "",
 }

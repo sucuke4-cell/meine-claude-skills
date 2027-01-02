@@ -1,12 +1,12 @@
-"""Shadow for auras, computed in 3D (solver of tools/blast3d.py), lit from behind: thin smoke lets the light through and glows, thick smoke is black. White = light, black = no light, so the colour comes from the emitter.
-  python3 ink3d.py ink|wisp|arm <out.png> [--n 72] [--seed 1]     4 x 4 sheet, 256 a picture
-ink = heavy rolling ink with curls   wisp = thin rag that tears off   arm = one long tendril that whips, smoke peels off it (closed loop)"""
-import sys, os, time, argparse; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../tools'))
+"""Shadow for auras, computed in 3D (solver of blast3d.py), lit from behind: thin smoke lets the light through and glows, thick smoke is black. White = light, black = no light: the colour comes from the emitter.
+  python3 tools/shadow_textures.py <folder>      -> flip_ink_a_4x4, flip_ink_b_4x4 (leans the other way), flip_ink_c_4x4, flip_tendril_a_4x4, flip_tendril_b_4x4 (.png), about 70 s
+ink = heavy rolling ink with curls   arm = one long tendril that whips, smoke peels off it (closed loop of 16 pictures)"""
+import sys, os, time; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np, numba as nb, blast3d as B
 from scipy.ndimage import gaussian_filter as gf, zoom
 from PIL import Image
 f = np.float32
-SET = dict(ink=dict(rise=.17, whirl=.42, amp=1.5, keep=.990, loss=.0035, warm=120, every=3, dens=.16), wisp=dict(rise=.42, whirl=.36, amp=1.5, keep=.989, loss=.0035, warm=100, every=2, dens=.17), arm=dict(rise=.05, whirl=.28, amp=.95, keep=.83, loss=.022, warm=48, every=3, dens=.30))
+SET = dict(ink=dict(rise=.17, whirl=.42, amp=1.5, keep=.990, loss=.0035, warm=120, every=3, dens=.16), arm=dict(rise=.05, whirl=.28, amp=.95, keep=.83, loss=.022, warm=48, every=3, dens=.30))
 def curve(p, seed):   # the tendril at phase p (0..1, closed): points x, y, z and thickness, all in box units
     t = np.linspace(0, 1, 120); a = 2 * np.pi * p; k = (1, -1)[seed % 2]
     q = np.clip(t - .5, 0, 1) / .5; h = (1, -1)[seed % 2]; x = .40 + .16 * t * h + t ** 1.1 * .095 * np.sin(2 * np.pi * .95 * t - a + 1.7 * seed) + h * .15 * (1 - np.cos(q * 1.9 + .3 * np.sin(a) * q)) + (.16 if h < 0 else 0); y = .05 + .80 * t ** .92 - .11 * q ** 2.5; z = .5 + .07 * np.sin(2 * np.pi * .8 * t - a)
@@ -25,7 +25,7 @@ def picture(D, dens, kind):   # from behind comes light. What we see = light tha
     turn = lambda q: np.flip(np.swapaxes(q, 0, 1), 0); return turn(L), turn(A)
 def run(kind, n, seed, mirror=False):
     p = SET[kind]; s = B.Box(n, seed); k = n / 96; out = []; t0 = time.time(); x, y, z = s.x / n - .5, s.y / n, s.z / n - .5; tot = p['warm'] + 16 * p['every']
-    R, yb = dict(ink=(.17, .17), wisp=(.12, .14), arm=(0, 0))[kind]; base = np.clip((R - np.sqrt(x ** 2 + z ** 2 * 1.5 + ((y - yb) * 1.5) ** 2)) * 22, 0, 1) if kind != 'arm' else None
+    R, yb = dict(ink=(.17, .17), arm=(0, 0))[kind]; base = np.clip((R - np.sqrt(x ** 2 + z ** 2 * 1.5 + ((y - yb) * 1.5) ** 2)) * 22, 0, 1) if kind != 'arm' else None
     for i in range(tot):
         if i % 5 == 0: ns = [s.noise(n * .06) for _ in range(3)]; nz = s.noise(n * .075)
         if kind == 'arm':
@@ -43,5 +43,8 @@ def sheet(P, path, cell=256, foot=.16, side=.07):
     for i, (l, a) in enumerate(P):
         l, a = (np.asarray(Image.fromarray(q.astype(f)).resize((cell, cell), Image.LANCZOS)) for q in (l, a)); Y, X = i // 4 * cell, i % 4 * cell; o[Y:Y + cell, X:X + cell] = np.dstack([np.clip(l, 0, 1)] * 3 + [np.clip(a, 0, 1) * e])
     Image.fromarray((np.clip(o, 0, 1) * 255 + .5).astype(np.uint8), 'RGBA').save(path, optimize=True)
+def one(q):
+    name, kind, n, seed, mirror, D = q; nb.set_num_threads(1); P = run(kind, n, seed, mirror); ink = kind != 'arm'; sheet(P[8:] + P[:8] if mirror else P, f'{D}/{name}_4x4.png', foot=.16 if ink else .12, side=.17 if ink else .07)
 if __name__ == '__main__':
-    q = argparse.ArgumentParser(); q.add_argument('kind'); q.add_argument('out'); q.add_argument('--n', type=int, default=72); q.add_argument('--seed', type=int, default=1); q.add_argument('--mirror', action='store_true', help='leans the other way, light stays on its side; starts half a round later'); a = q.parse_args(); nb.set_num_threads(2); P = run(a.kind, a.n, a.seed, a.mirror); sheet(P[8:] + P[:8] if a.mirror else P, a.out, foot=.16 if a.kind != 'arm' else .12, side=.17 if a.kind != 'arm' else .07)
+    from multiprocessing import Pool; D = sys.argv[1]; os.makedirs(D, exist_ok=True)      # n = 72 for ink: a finer box turns it into a cauliflower; tendrils need 96 for clean edges
+    with Pool(4) as P: P.map(one, [(*q, D) for q in (('flip_tendril_a', 'arm', 96, 1, False), ('flip_tendril_b', 'arm', 96, 2, False), ('flip_ink_a', 'ink', 72, 1, False), ('flip_ink_b', 'ink', 72, 1, True), ('flip_ink_c', 'ink', 72, 2, False))], chunksize=1)

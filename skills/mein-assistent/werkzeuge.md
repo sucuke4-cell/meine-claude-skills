@@ -115,7 +115,8 @@ Look here before writing a new helper: it probably exists. New helper = into the
 - `poses.py`: Render a generic blocky avatar in 4 poses on a transparent background (for VFX concept sheets).
 - `preview/anim_figure.py`: Packed animation (src/VfxAnims/<Name>.luau = exactly what ships) -> part positions per frame for films and the recorder.
 - `preview/anim_json.py`: Solve a character animation (anims/VFX_*.py) without Blender, run the kit's checks and write what the packer and films need.
-- `preview/aura_styles.py`: All six aura styles side by side in one picture, with a verdict: python3 aura_styles.py <out.jpg> [rare/epic/legendary/mythic/secret/all] [--phone] [--bg 150,190,225 = day] [--tex folder wit
+- `preview/aura_sides.py`: Auras from the front, the side and from BEHIND (the player sees his own figure from behind): python3 aura_sides.py <out.jpg> style:level[:phone] ... [--bg 150,190,225 = day] [--time 4.3] [--
+- `preview/aura_styles.py`: All seven aura styles side by side in one picture, with a verdict: python3 aura_styles.py <out.jpg> [rare/epic/legendary/mythic/secret/all] [--phone] [--bg 150,190,225 = day] [--tex folder w
 - `preview/bear_ideas.py`: the bear of stars for the idea picture: python3 bear_ideas.py <out.json>. Round forms melted together, surface found with marching cubes, then made few and large faces.
 - `preview/bodies.py`: Moves of the figures in the effect films, from recordings of real people (CMU motion capture database, mocap.cs.cmu.edu, NSF EIA-0196217).
 - `preview/bodies10.py`: Moves of the figures for Delete.luau, made like bodies6.py (same tools, same credit: CMU motion capture database, mocap.cs.cmu.edu, NSF EIA-0196217; the hero is set by hand).
@@ -149,6 +150,7 @@ Look here before writing a new helper: it probably exists. New helper = into the
 - `puppet_textures.py`: puppet_textures.py <out folder> [name ...]: pictures for Puppet.luau (threads). In colour: use them with Color = white.
 - `rbxm_read.py`: rbxm_read.py <file.rbxm> [--json out.json] [--tree] : reads a Roblox binary model (no Studio needed): every instance, every property,
 - `setup_cloud.sh`: Gets everything a fresh cloud session needs to build effects. Usage: bash tools/setup_cloud.sh <work folder>   (about 30 s, safe to run again)
+- `shadow_textures.py`: Shadow for auras, computed in 3D (solver of blast3d.py), lit from behind: thin smoke lets the light through and glows, thick smoke is black. White = light, black = no light: the colour comes
 - `sim_textures.py`: Real smoke, fire and energy: a small fluid simulation (air that moves, heat that rises, whirls) filmed into 8 x 8 flipbooks for ParticleEmitters.
 - `smoke/build_smoke.py`: Build out/smoke.luau: VfxKit + all effects + the mock Roblox, then run every effect through its full timeline.
 - `smoke/pack_smoke.py`: python3 tools/smoke/pack_smoke.py CombatPack.luau SoundKit.luau out.luau && luau out.luau : plays every effect of the pack in the mock Roblox, with sound.
