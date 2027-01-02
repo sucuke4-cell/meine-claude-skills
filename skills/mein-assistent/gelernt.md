@@ -3,6 +3,7 @@ Eine Zeile je Lehre: was, und wo sie jetzt von selbst wirkt. Regel dazu: `SKILL.
 
 | Datum | Gelernt | Wirkt jetzt in |
 |---|---|---|
+| 02.01.2027 | Zwei Auren sahen gleich aus, weil beide dasselbe Wolkenbild benutzen. Eine andere Farbe ist keine andere Form: Jedes Element braucht ein eigenes Bild und eine eigene Richtung (Feuer hoch und spitz, Eis gerade nach außen, Kälte sinkt). | `vfx-kit/ideas/fire_frost/README.md` |
 | 30.12.2026 | Ich habe nur die reparierte Stelle angesehen, und ich kannte die Ausrede für die schiefe Leiste. Ein frischer Prüfer ohne Vorwissen fand auf alten Bildern alle drei Fehler des Nutzers und dazu neue. | Skill `eigene-augen`, `augen.py` |
 | 30.12.2026 | Eine Reparatur an einer Ecke verschob etwas anderes. Alle Geräte nebeneinander vergleichen. | `hud-lupe/scripts/compare_devices.py` |
 | 30.12.2026 | Ein Prüfer-Beweis zählt nur, wenn vorher alles sauber ist, sonst findet er den echten Fehler statt des eingebauten. | `hud_check.luau`, `hudProof` |

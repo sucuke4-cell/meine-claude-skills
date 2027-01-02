@@ -108,6 +108,8 @@ New boss, boss rework, rage mode or boss cutscene: read `references/boss-design.
 
 **The user sends a drawn clip:** `scripts/clip_timing.py clip.mp4` tells new drawings from holds (camera shift taken out), share of white and fire, and shake in % of the height. **Best moments in slow motion:** `roblox/vfx-kit/tools/preview/film_slow.py film.mp4 out.mp4 1.1-2.6`. **A note learned from a foreign pack goes public:** `skills/mein-assistent/scripts/copy_check.py <note> <pack>` must list nothing.
 
+**Own shape per element (2027-01-02):** another colour is not another shape. Each element gets its own picture and direction; drafts for fire and frost with the rules: `roblox/vfx-kit/ideas/fire_frost/README.md`.
+
 **Small helpers (2026-12-30, each tested on cases with a known answer).** `$T` = `roblox/vfx-kit/tools`, `python3` in front:
 - `$T/picture_match.py <foreign picture>`: our closest picture for a rebuild (59 of 60 turned, mirrored, moved ones found in first place).
 - `$T/preview/strips.py out.jpg <textures> auto:6 a.json b.json`: effects under each other with start, end, brightest moment, coverage, burnt-out white (original beside ours, normal beside phone).
