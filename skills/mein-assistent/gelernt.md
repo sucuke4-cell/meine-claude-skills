@@ -130,3 +130,7 @@ Eine Zeile je Lehre: was, und wo sie jetzt von selbst wirkt. Regel dazu: `SKILL.
 - 02.01.2027: Ein Messgerät muss beweisen, dass die Bewegung wirklich passiert ist. Die Probe der Spielfigur sagte „glatt“, obwohl der Schirm nie zuging; `glatt.py` maß beim Drencher null Bilder. Nichts gemessen zählt jetzt als Fehler.
 - 02.01.2027: Werden Bosse schneller gemacht, danach ganze Kämpfe auf Sprünge messen: Gulpmaws Hüpfer wurde mitten in der Luft abgeschnitten.
 - 02.01.2027: Bringt eine weiche Bremse messbar nichts (190 auf 187 Stellen), wieder herausnehmen.
+- 02.01.2027: Ein Ziel, das leuchtet, muss man auch treffen. Voltaras Mast war markiert, aber wer direkt daneben stand, schoss auf sie, weil das Zielen nur nach der Kamera ging. Nach jedem „hier hin!“-Zeichen es als Spieler wirklich tun und messen, ob das Wasser dort ankommt und ob Körper und Schirm auch dorthin zeigen.
+- 02.01.2027: Erst messen, dann bauen: Der Mast stand nur 4 von 100 Mal hinter Voltara, öfter (7) außerhalb vom Bild. Ein kluges Platz-Aussuchen brachte nichts, nur der Abstand zählte (`pruefen/mastsicht.luau`).
+- 02.01.2027: Vorher/Jetzt nur vom selben Platz und im selben Moment. Verschiedene Spielerplätze beweisen nichts.
+- 02.01.2027: Fällt ein Boss um, schauen, was dort steht. Zahlen vom Fuß des Masts sagten „passt“, der Film zeigte den Kopf mitten im Mast.
