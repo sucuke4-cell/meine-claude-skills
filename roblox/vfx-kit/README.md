@@ -95,6 +95,7 @@ published (ids in `Anims.ids`, user-owned: only for experiences of the same owne
 a real phone. After all fixes on the laptop: property check and smoke test pass, all 22 scripts compile in Studio.
 **Open: the luau-lsp type check** (blocked by Windows Smart App Control there; `check.sh` prints INCOMPLETE). Run it in the cloud.
 
+**Shadow ink and tendrils (2027-01-02):** styles `shadow` and `tendrils`, pictures from `tools/shadow_textures.py`, see `ideas/shadow/README.md`. Five pictures are not uploaded yet.
 **Fire and glacier aura (2027-01-02):** `rim` in `tools/vfx_recipe.py`, pictures from `tools/flame_textures.py` and `tools/ice_textures.py`. Seven pictures are not uploaded yet; not seen in Studio or on a phone.
 
 **Hit (2027-01-02):** block `hit` in `tools/vfx_recipe.py` (magic, fire, ice; 114 to 137 layers, phone 67 to 75). New pictures `splinter_a`, `splinter_b` from `tools/ice_textures.py`. Not seen in Studio or on a phone.

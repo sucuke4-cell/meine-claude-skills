@@ -3,7 +3,7 @@
 The model works with preview/play.mjs, vfx_score.py, vfx_to_luau.py and verify_luau.py. --tex copies our textures there for the preview.
 Recipe: {"name":"VioletStorm","color":"#8a4dff","dark":"#12002e","seed":1,"blocks":[{"block":"ground","size":16}, {"block":"limbs"}, ...]}
 Every block takes: color, power (brightness x), size (studs), amount (rate x), speed. Raw layer: {"block":"layer","at":[x,y,z],"tex":"shard", <any ParticleEmitter property>}.
-Blocks: rim (aura that hugs the body: "style" fire, shadow, storm, star, frost, holy, "level" rare epic legendary mythic secret; "phone": true at the top = lighter) ground limbs glow sparks embers smoke curtain flare storm suction portal lightning slashes hit (element: ice, fire or none; "phone": true = lighter; in acts, about 115 layers) burst (the old plain hit, turns white) blow (a whole hit as big as a house, earth and stones) combo pose (style: float, power, cast)"""
+Blocks: rim (aura that hugs the body: "style" fire, shadow (black ink), tendrils (out of the back), storm, star, frost, holy, "level" rare epic legendary mythic secret; "phone": true at the top = lighter) ground limbs glow sparks embers smoke curtain flare storm suction portal lightning slashes hit (element: ice, fire or none; "phone": true = lighter; in acts, about 115 layers) burst (the old plain hit, turns white) blow (a whole hit as big as a house, earth and stones) combo pose (style: float, power, cast)"""
 import json, sys, re, os, math, random, shutil, colorsys
 HERE = os.path.dirname(os.path.abspath(__file__)); KIT = os.path.dirname(HERE)
 KNOWN = re.findall(r'^\t(\w+) = "(?:rbxassetid://(\d+))?"', open(KIT + '/src/VfxKit/Textures.luau').read(), re.M); IDS = {n: 'rbxassetid://' + i if i else f'vfxkit://{k}' for k, (n, i) in enumerate(KNOWN)}   # vfxkit:// = drawn, not uploaded yet: preview only
@@ -61,9 +61,9 @@ def far(c, h): a = colorsys.rgb_to_hls(*rgb(c)); d = abs(a[0] - h) % 1; return m
 def rim_fire(c, hot, deep, n, q, big, s, pw, am, sp, ph, wide):   # flames out of a 3D gas simulation: licks on the edges of the body, a redder mane behind, thin ones in front. Each level adds flames
     g = big * s * (.60 + .09 * n) * wide / (.95 if n == 3 else big); tint = far(c, .07); k4 = min(1, .55 + .15 * n); AL = [[0, 1], [.16, .12], [.62, .2], [1, 1]]; grey = ('flip_coldair_a_4x4', 'flip_coldair_b_4x4')
     def flame(nm, x, y, z0, h, lean, tx, rate, tr=0, zo=-2, col=('#ffffff', '#ffe2c4', '#ff9a66'), le=.55, life=(.62, .9), br=1.5):
-        h *= g; r = math.radians(lean); a = spot(x - math.sin(r) * h * .36, y + math.cos(r) * h * .36, z0); turned = 180 if tint else 0
+        h *= g; r = math.radians(lean); a = spot(x - math.sin(r) * h * .36, y + math.cos(r) * h * .36, z0, lie([-math.sin(r), math.cos(r), 0])); turned = 180 if tint else 0
         if tint: tx = grey[tx != 'flip_lash_a_4x4']; col = (hot, c, deep)
-        layer(a, nm, tx, list(col), life, rate * q ** .5 * ph * am, [[0, h * .62], [.35, h * .74], [1, h * .84]], [[u, 1 - (1 - v) * (1 - tr)] for u, v in AL], br * pw, LightEmission=le, Squash=FLAT(.5), Rotation=[lean - 7 + turned, lean + 7 + turned], RotSpeed=[-9, 9], Speed=[.5 * sp, 1.5 * sp], ZOffset=zo)
+        layer(a, nm, tx, list(col), life, rate * q ** .5 * ph * am, [[0, h * .62], [.35, h * .74], [1, h * .84]], [[u, 1 - (1 - v) * (1 - tr)] for u, v in AL], br * pw, LightEmission=le, Squash=FLAT(.5), Orientation=2, Rotation=[turned - 7, turned + 7], RotSpeed=[-9, 9], Speed=[.5 * sp, 1.5 * sp], ZOffset=zo)
     A, B, L = 'flip_lash_a_4x4', 'flip_lash_b_4x4', 'flip_lick_4x4'
     for m, (x, y, h, l, t) in enumerate(((0, 4.6, 4.3, 0, B), (-.9, 3.9, 3.7, 15, A), (.9, 3.9, 3.7, -15, B), (-1.75, 3.2, 3.1, 24, B), (1.75, 3.2, 3.1, -24, A))):
         if n >= (2, 3, 3, 3, 3)[m]: flame('mane', x, y, .45, h, l, t, 5.5, .05, -2.4, ('#ffd9bd', '#ff9a66', '#e0481e'), .35, (.75, 1.1), 1.25)
@@ -87,10 +87,34 @@ def rim_ice(c, hot, deep, n, q, big, s, pw, am, sp, ph, wide):   # glacier: few,
     for x in (-.8, .8): layer(spot(x, 1.75, 0), 'low fog', 'flip_smoke_4x4', [mix(c, w, .7), c], (1.2, 1.9), 4.5 * q * ph * am, [[0, .8], [.4, 1.5], [1, 2.1]], SOFT(.30), 1.2 * pw, LightEmission=.15, LockedToPart=False, Speed=[.2, .6], SpreadAngle=[80, 80], Acceleration=[0, -.35 * sp, 0], Drag=.6, ZOffset=-.6, RotSpeed=[-25, 25])
     if n >= 3: layer(spot(0, .25, 0), 'floor fog', 'flip_smoke_4x4', [mix(c, w, .5), c], (1.5, 2.3), 6 * q * ph * am, [[0, 2], [1, 7]], SOFT(.42), 1.2 * pw, LightEmission=.15, Orientation=3, LockedToPart=False, RotSpeed=[-20, 20], ZOffset=-1)
     if n >= 2: layer(part('RimZone', ROOT, [0, 5, 0], [5.6, 2.5, 3], 1), 'snow', 'glow_soft', [w, mix(c, w, .5)], (1.6, 2.6), 9 * (n - 1) * ph * am, [[0, 0], [.15, .05, .025], [.8, .045, .02], [1, 0]], [[0, .25], [1, .4]], 1.5 * pw, LightEmission=.6, LockedToPart=False, Speed=[.1, .4], Acceleration=[.35, -1.1, 0], ZOffset=.1)
-def rim(b, c, dk, s, pw, am, sp):   # aura that hugs the body: many small pieces BEHIND every limb, so the figure stays free. "style": fire, shadow, storm, star, frost, holy; "level": rare .. secret
-    st = b.get('style', 'fire'); n = LEVEL[b.get('level', R.get('level', 'mythic'))]; q, big = QUIET[n]; s *= big; w = '#ffffff'; sty = dict(fire=(.052, -.04), shadow=(.03, -.03), storm=(.03, -.035), star=(-.06, .05), frost=(-.05, .04), holy=(.015, -.03)); up, dn = sty.get(st) or sys.exit('rim: style is one of ' + ', '.join(sty))
+def rim_shadow(c, dk, n, q, s, pw, am, sp, ph, wide, arms):   # black ink lit from behind, or tendrils out of the back. The dark is always wider than the glow. Every picture stands with its foot at the body (lie), so it is right from behind too
+    deep = shift(c, -.03, 1.1, .6); g = (.58 + .10 * n) * wide * s * (1 if arms else .78); AL = [[0, 1], [.2, .06], [.65, .12], [1, 1]]; A, B, C = 'flip_ink_a_4x4', 'flip_ink_b_4x4', 'flip_ink_c_4x4'
+    def ink(nm, x, y, z0, h, lean, tx, rate=2.2, zo=-2.2, life=(1.1, 1.6), col=None, br=1.5):   # lean = degrees to the left
+        h *= g; r = math.radians(lean); a = spot(x - math.sin(r) * h * .36, y + math.cos(r) * h * .36, z0, lie([-math.sin(r), math.cos(r), 0]))
+        layer(a, nm, tx, col or [c, mix(c, dk, .35), mix(c, dk, .8)], life, rate * q ** .4 * ph * am, [[0, h * .7], [.4, h * .86], [1, h]], AL, br * pw, LightEmission=0, Orientation=2, Rotation=[-9, 9], RotSpeed=[-7, 7], Speed=[.15 * sp, .6 * sp], ZOffset=zo)
+    black = lambda x, y, h, lean, tx: ink('dark', x, y, .5, h * 1.08, lean, tx, 2.6, -3, (1.3, 1.9), [dk, dk], 1)
+    def tendril(x, y, h, lean, tx, fps, zo=-2.5):   # closed loop: life = two rounds, one birth a round, so both copies show the same picture and the change is never seen. Rate is NOT scaled
+        h *= g; r = math.radians(lean); a = spot(x - math.sin(r) * h * .40, y + math.cos(r) * h * .40, .35, lie([-math.sin(r), math.cos(r), 0]))
+        for nm, col, k, br, z1 in (('tendril dark', [dk, dk], 1.05, 1, -.1), ('tendril', [c, mix(c, dk, .2)], 1, 1.05 * pw, 0)): layer(a, nm, tx, col, (32 / fps, 32 / fps), fps / 16, h * k, [[0, 1], [.3, 0], [.7, 0], [1, 1]], br, LightEmission=0, Orientation=2, Rotation=[0, 0], ZOffset=zo + z1, FlipbookMode=0, FlipbookFramerate=[fps, fps], burst=(1, 0), Enabled=True)   # burst: fx:Emit() shows them at once, the next birth comes exactly one round later
+    layer(spot(0, 4.5 if arms else 4, .45), 'light behind', 'flip_smoke_4x4', [c, deep], (1.6, 2.2), 3.2 * ph, [[0, 4.6 * g], [1, 6.8 * g]], [[0, 1], [.35, .55], [1, 1]], 1.15 * pw, LightEmission=.25, RotSpeed=[-12, 12], ZOffset=-3.8)   # only in front of light can black be seen at night
+    if arms:
+        black(-.9, 3.4, 4.2, 6, A); black(.9, 3.4, 4.2, -6, B); TA, TB = 'flip_tendril_a_4x4', 'flip_tendril_b_4x4'
+        for m, (lv, x, y, h, l, t) in enumerate(((1, -.9, 3.4, 5.6, 34, TB), (1, .9, 3.4, 5.1, -40, TA), (2, .3, 4.2, 5.2, -6, TA), (3, -1.1, 2.9, 5, 74, TB), (3, 1.1, 2.9, 5.4, -66, TA), (4, -.5, 4, 7, 16, TB), (4, .6, 4, 6.6, -22, TA), (5, -1, 2.9, 4.4, 84, TA), (5, 1, 2.9, 4.1, -84, TB))):
+            if lv <= n: tendril(x, y, h, l, t, (12, 10, 13, 11)[m % 4])
+        for x, y, h, l in ((-1.3, 3.5, 2.6, 16), (1.3, 3.5, 2.6, -16), (0, 4.5, 2.6, 0), (-1.9, 2.5, 2.2, 24), (1.9, 2.5, 2.2, -24), (-1, .9, 2, 20), (1, .9, 2, -20))[:(2, 3, 5, 7, 7)[n - 1]]: ink('ink', x, y, .3, h, l, B if x > 0 else A, 2, -1.9)
+    else:
+        for x, y, h, l, t in ((-.6, 4.2, 5.6, 2, A), (.6, 4.2, 5.6, -2, B), (-1.5, 2.9, 4.2, 14, A), (1.5, 2.9, 4.2, -14, B), (0, 4.6, 6.6, 0, C)): black(x, y, h, l, t)
+        for m, (x, y, h, l, t) in enumerate(((0, 4.5, 4.6, 0, C), (-1.4, 3.5, 3.5, 2, A), (1.4, 3.5, 3.5, -2, B), (-.7, 4.3, 4.3, 0, A), (.7, 4.3, 4.3, 0, B), (-.2, 5, 5.4, 0, C), (0, 3.6, 5, 0, C))[:(3, 3, 5, 7, 7)[n - 1]]): ink('ink', x, y, .45, h, l, t, zo=-2.4 - .01 * m)
+        for x, y, h, l in ((-1.95, 2.9, 2.2, 22), (1.95, 2.9, 2.2, -22), (-1.1, 1.2, 1.9, 20), (1.1, 1.2, 1.9, -20), (-2.05, 2.3, 1.7, 30), (2.05, 2.3, 1.7, -30), (-.6, 5, 2.4, 10), (.6, 5, 2.4, -10))[:(2, 4, 6, 8, 8)[n - 1]]: ink('ink edge', x, y, .25, h * 1.12, l, B if x > 0 else A, 2.2, -1.9, (.9, 1.3))   # these keep their size: they must still reach past the arm
+    layer(spot(0, .12, 0), 'floor ink', 'flip_smoke_4x4', [dk, dk], (1.8, 2.6), 5 * ph, [[0, 2 * g], [1, 7.4 * g]], SOFT(.85), 1, LightEmission=0, Orientation=3, RotSpeed=[-16, 16], ZOffset=-1.2)
+    if n >= 3: layer(spot(0, .16, 0), 'floor light', 'flip_coldair_a_4x4', [c, deep], (1.6, 2.2), 2.4 * ph, [[0, 3 * g], [1, 7 * g]], SOFT(.35), 1.1 * pw, LightEmission=.2, Orientation=3, RotSpeed=[-25, 25], ZOffset=-1.1)
+    if n >= 2:   # light is pulled IN: streaks run to the body
+        for x, y in ((-3.4, 4.6), (3.4, 4.6), (-3.4, 2.2), (3.4, 2.2), (0, 7.2))[:n]: layer(spot(x * g, y, .4, lie([-x, 3.2 - y, 0])), 'pulled light', 'spark_streak', [c, mix(c, '#ffffff', .6)], (.5, .8), 1.5 * n * ph * am, [[0, 0], [.4, .2], [1, .05]], [[0, .2], [1, .1]], 2.6 * pw, Orientation=2, Rotation=[0, 0], LockedToPart=False, Speed=[3, 4.5], SpreadAngle=[24, 24], ZOffset=-1.5)
+def rim(b, c, dk, s, pw, am, sp):   # aura that hugs the body: many small pieces BEHIND every limb, so the figure stays free. "style": fire, shadow, tendrils, storm, star, frost, holy; "level": rare .. secret
+    st = b.get('style', 'fire'); n = LEVEL[b.get('level', R.get('level', 'mythic'))]; q, big = QUIET[n]; s *= big; w = '#ffffff'; sty = dict(fire=(.052, -.04), shadow=(.03, -.03), tendrils=(.03, -.03), storm=(.03, -.035), star=(-.06, .05), frost=(-.05, .04), holy=(.015, -.03)); up, dn = sty.get(st) or sys.exit('rim: style is one of ' + ', '.join(sty))
     hot = b.get('hot', mix(shift(c, up), w, .22)); deep = b.get('deep', shift(c, dn, 1.1, .72)); f = dict(LockedToPart=True, Rotation=[0, 360]); HARD = [[0, .15], [.12, 0], [.75, .1], [1, 1]]; ph = .55 if R.get('phone') else 1; wide = 1.16 if R.get('phone') else 1
-    made = st in ('fire', 'frost') and b.get('look') != 'puff'   # "look": "puff" = the round clouds used until 2027-01-02
+    made = st == 'tendrils' or st in ('fire', 'frost', 'shadow') and b.get('look') != 'puff'   # "look": "puff" = the round clouds used until 2027-01-02
+    if made and st in ('shadow', 'tendrils'): return rim_shadow(c, dk, n, q, s / big, pw, am, sp, ph, wide, st == 'tendrils')
     if made: (rim_fire if st == 'fire' else rim_ice)(c, hot, deep, n, q, big, s / big, pw, am, sp, ph, wide)
     for name, i in (LIMB if not made else {}).items():
         x, y, zz = I[i]['props']['size'] if name != 'Head' else (1.25, 1.25, 1.25); a = 2 * (x * y + y * zz + x * zz) / 10 * q * am * ph * .74; s1 = s * wide * 1.12   # as many pieces as the limb has skin
