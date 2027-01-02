@@ -124,3 +124,8 @@ Eine Zeile je Lehre: was, und wo sie jetzt von selbst wirkt. Regel dazu: `SKILL.
 - 02.01.2027: Windows unterscheidet keine großen und kleinen Buchstaben in Dateinamen: `q0.png` und `Q0.png` sind EINE Datei, im VORHER-Feld stand das neue Bild. Vorher/Nachher-Bilder nur mit `tools/studio/vorher_blatt.py` im Vault bauen (bricht ab, wenn zwei Felder gleich sind) und das fertige Blatt ansehen.
 - 02.01.2027: Einen bestimmten Angriff filmen: in der Probe die Liste `order` im `…Fight`-Skript kurz machen (Zwischenordner, nie im Vault), danach die echten Skripte zurückholen und die Längen vergleichen.
 - 02.01.2027: Ein Boss aus mehreren Hüllen (Gulpmaw: Haut, Augen, Maul, Bauch) darf nicht halb durchsichtig werden: schon 30 % lassen die inneren Teile nach vorn springen. Besser fest lassen und die Spielfigur als Umriss zeigen (`firm` in `FightCamera`).
+- 02.01.2027: Nach einer Reparatur sofort fragen: Wo gibt es dasselbe noch? Voltaras Mast bekam ein Zeichen, Rime Wardens Spiegel („Soak the last mirror!“) hatte genau dasselbe Problem und fiel erst dem frischen Prüfer auf.
+- 02.01.2027: „Enabled = true“ heißt nicht „zu sehen“: Ein BillboardGui war an und im Film nicht da. Jedes neue Zeichen im Film suchen, sonst als Frame auf dem Bildschirm zeichnen.
+- 02.01.2027: Ein Messgerät muss beweisen, dass die Bewegung wirklich passiert ist. Die Probe der Spielfigur sagte „glatt“, obwohl der Schirm nie zuging; `glatt.py` maß beim Drencher null Bilder. Nichts gemessen zählt jetzt als Fehler.
+- 02.01.2027: Werden Bosse schneller gemacht, danach ganze Kämpfe auf Sprünge messen: Gulpmaws Hüpfer wurde mitten in der Luft abgeschnitten.
+- 02.01.2027: Bringt eine weiche Bremse messbar nichts (190 auf 187 Stellen), wieder herausnehmen.
