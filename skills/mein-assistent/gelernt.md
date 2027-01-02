@@ -139,3 +139,9 @@ Eine Zeile je Lehre: was, und wo sie jetzt von selbst wirkt. Regel dazu: `SKILL.
 - 02.01.2027: Nach jeder Reparatur an der Sicht neu filmen: Mein erster Wert ließ sie zu oft blau, der zweite ließ sie 0,2 Sekunden ganz verschwinden. Nur ein frischer Prüfer mit 15 Bildern pro Sekunde fand die Lücke.
 - 02.01.2027: `bundle_now.py` nahm einen Ordner nicht mit (`einbau/code/Ziele`). Jetzt nimmt es alle. Nach dem Einspielen die Liste der geänderten Skripte lesen: Fehlt eins, ist es nicht im Spiel.
 - 02.01.2027: Helfer `_G.soakIt(boss, Sekunden)` in `tools/studio/play_all.luau`: stellt sich zum markierten Mast oder Spiegel, macht ihn nass und misst Tropfen, Figur und ms.
+- 02.01.2027: Zwei Skripte am selben Objekt mit demselben Feldnamen (`self.soaked`: einmal Tabelle, einmal Zahl) hielten beim Baron Kamera und Anzeigen an. `check_fast.sh` sucht jetzt danach („NAME CLASH“).
+- 02.01.2027: Nach jeder Änderung an gemeinsamem Kampf-Code ALLE zehn Bosse spielen (`_G.runAll`), nicht nur die geänderten. Der Fehler beim Baron war nur so zu finden.
+- 02.01.2027: Ein flacher Ring sieht von der Seite wie ein Strich aus. Etwas zur Kamera neigen, je nach Blickhöhe.
+- 02.01.2027: Was durchsichtig wird, wenn es vor der Figur steht, braucht eine kurze Haltezeit (0,9 s). Sonst flackert es beim Vorbeilaufen.
+- 02.01.2027: „Steckt drin“ (messbar) und „liegt davor“ (Kamera) sind zwei Fehler. Die Messung war bei 0, zwei Prüfer sahen trotzdem nur den Umriss. Beides prüfen.
+- 02.01.2027: `netz.luau` endet ohne „ok“, wenn die Rechenzeit (4. Zahl) zu kurz ist. Das ist kein Fehler: Voltara braucht etwa 240 s, im Hintergrund laufen lassen.

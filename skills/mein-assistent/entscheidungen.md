@@ -991,3 +991,4 @@ Format: **Datum – Entscheidung** · Warum · Wer · Folge/Regel · (offen: ja/
 - 02.01.2027: BLOCK!-Schild weg bei offenem Schirm, richtiger Mast leuchtet: ja. Dazu alle Bosse und alle Bewegungen durchsehen und nur Schwaches verbessern (Version 184).
 - 02.01.2027: Schirm ohne Zucken beim Wechsel und Voltaras Masten besser gestellt: ja (Version 185).
 - 02.01.2027: Tropfen füllt sich beim Treffen und Figur bei Voltara gut sichtbar: ja (Version 186).
+- 02.01.2027: Mast und Spiegel mit echtem Leuchten: ja. „SOAKED!“ und tropfender Mast nach dem vollen Tropfen: nein, nicht mehr vorschlagen (Version 187).
