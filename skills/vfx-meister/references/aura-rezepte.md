@@ -14,6 +14,7 @@ node $T/preview/play.mjs my_model.json tex out "r=4.6&at=0,3.1,0&studio=1" 1.7
 Measured, final values (night, level secret, PC / phone particles alive): fire 254 / 143, shadow 263 / 148, storm 87 / 51, star 260 / 146, frost 274 / 154, holy 174 / 99. Burnt to white 0 to 2 %, figure covered 3 to 10 %. Six auras checked value by value as Luau. Not seen in Studio or on a phone yet.
 
 **Fire and frost are new since 2027-01-02** (user: "feuer passt", "Eis 1 Gletscher"): fire = flames out of a 3D gas simulation, frost = glacier blocks. `"look": "puff"` brings the round clouds back. Alive PC / phone at secret: fire 126 / 72, frost 149 / 99. Outlines of all six styles differ on every level. Frost by day 32 to 38 % in `aura_check.py` and clearly visible all the same: more only came with a dark outline, and that looks like a cartoon. Another colour than orange: the white gas pictures are used by themselves; ice in far colours gets a tint and turns darker.
+**Look at every aura from the front, the side and from behind** (`ideas/shadow/sides.py`): the player sees his own figure from behind. Leaning pictures need `Orientation=2` and `lie(direction)`, never only `Rotation`.
 Luau for these: `vfx_to_luau.py model.json rim_X.luau --name rim_X --pictures` (picture ids come from one module `Pictures`).
 
 ## Why it looks good

@@ -61,9 +61,9 @@ def far(c, h): a = colorsys.rgb_to_hls(*rgb(c)); d = abs(a[0] - h) % 1; return m
 def rim_fire(c, hot, deep, n, q, big, s, pw, am, sp, ph, wide):   # flames out of a 3D gas simulation: licks on the edges of the body, a redder mane behind, thin ones in front. Each level adds flames
     g = big * s * (.60 + .09 * n) * wide / (.95 if n == 3 else big); tint = far(c, .07); k4 = min(1, .55 + .15 * n); AL = [[0, 1], [.16, .12], [.62, .2], [1, 1]]; grey = ('flip_coldair_a_4x4', 'flip_coldair_b_4x4')
     def flame(nm, x, y, z0, h, lean, tx, rate, tr=0, zo=-2, col=('#ffffff', '#ffe2c4', '#ff9a66'), le=.55, life=(.62, .9), br=1.5):
-        h *= g; r = math.radians(lean); a = spot(x - math.sin(r) * h * .36, y + math.cos(r) * h * .36, z0); turned = 180 if tint else 0
+        h *= g; r = math.radians(lean); a = spot(x - math.sin(r) * h * .36, y + math.cos(r) * h * .36, z0, lie([-math.sin(r), math.cos(r), 0])); turned = 180 if tint else 0
         if tint: tx = grey[tx != 'flip_lash_a_4x4']; col = (hot, c, deep)
-        layer(a, nm, tx, list(col), life, rate * q ** .5 * ph * am, [[0, h * .62], [.35, h * .74], [1, h * .84]], [[u, 1 - (1 - v) * (1 - tr)] for u, v in AL], br * pw, LightEmission=le, Squash=FLAT(.5), Rotation=[lean - 7 + turned, lean + 7 + turned], RotSpeed=[-9, 9], Speed=[.5 * sp, 1.5 * sp], ZOffset=zo)
+        layer(a, nm, tx, list(col), life, rate * q ** .5 * ph * am, [[0, h * .62], [.35, h * .74], [1, h * .84]], [[u, 1 - (1 - v) * (1 - tr)] for u, v in AL], br * pw, LightEmission=le, Squash=FLAT(.5), Orientation=2, Rotation=[turned - 7, turned + 7], RotSpeed=[-9, 9], Speed=[.5 * sp, 1.5 * sp], ZOffset=zo)
     A, B, L = 'flip_lash_a_4x4', 'flip_lash_b_4x4', 'flip_lick_4x4'
     for m, (x, y, h, l, t) in enumerate(((0, 4.6, 4.3, 0, B), (-.9, 3.9, 3.7, 15, A), (.9, 3.9, 3.7, -15, B), (-1.75, 3.2, 3.1, 24, B), (1.75, 3.2, 3.1, -24, A))):
         if n >= (2, 3, 3, 3, 3)[m]: flame('mane', x, y, .45, h, l, t, 5.5, .05, -2.4, ('#ffd9bd', '#ff9a66', '#e0481e'), .35, (.75, 1.1), 1.25)
