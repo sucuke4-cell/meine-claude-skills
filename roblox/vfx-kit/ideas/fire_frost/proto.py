@@ -1,7 +1,7 @@
 """draft of four new looks: proto.py <recipe> <model> --tex folder ; styles fireA fireB frostA frostB"""
 import sys,os
 K=os.path.abspath('../..'); src=open(K+'/tools/vfx_recipe.py').read().replace("HERE = os.path.dirname(os.path.abspath(__file__))",f"HERE = '{K}/tools'")
-NEW=['new_flip_tongue_a_4x4','new_flip_tongue_b_4x4','new_flip_feather_4x4','new_spikes_a','new_spikes_b','new_flip_lash1_4x4','new_flip_lash2_4x4','new_flip_lick1_4x4','new_ice1','new_ice2','new_hoar1']
+NEW=['new_flip_tongue_a_4x4','new_flip_tongue_b_4x4','new_flip_feather_4x4','new_spikes_a','new_spikes_b','new_flip_lash1_4x4','new_flip_lash2_4x4','new_flip_lick1_4x4','new_ice1','new_ice2','new_hoar1','new_g1','new_g2','new_o1','new_o2','new_flip_fall1_4x4','new_flip_fall2_4x4']
 src=src.replace("\nR = json.load(","\nIDS.update({n: f'vfxkit://{9001 + i}' for i, n in enumerate(%r)})\nR = json.load("%NEW,1)
 MY='''
 def out(x, y, zz, v):   # a spot on the body whose up axis points along v
@@ -29,9 +29,28 @@ def frost_mix(c, dk, sp, pw, am, n, q, big, ph, wide):   # clear crystals with h
     layer(spot(0, .3, 0), 'cold floor', 'flip_smoke_4x4', [mix(c, w, .4), c], (1.4, 2.2), 6 * q * ph, [[0, 1.6], [1, 6]], SOFT(.36), 1.2 * pw, LightEmission=.15, Orientation=3, LockedToPart=False, RotSpeed=[-20, 20], ZOffset=-1)
     layer(spot(0, 3.4, .8), 'glow', 'glow_soft', [c, c], (.9, 1.4), 2.5 * ph, [[0, 6.2 * g], [1, 6.8 * g]], [[0, 1], [.5, .88], [1, 1]], 1 * pw, LightEmission=1, LockedToPart=True, ZOffset=-3.4)
     if n >= 2: layer(part('Zone', ROOT, [0, 4, 0], [4.8, 3.4, 2.4], 1), 'ice dust', 'glow_soft', [w, c], (1.2, 2.2), 7 * top * ph, [[0, 0], [.2, .07], [1, 0]], [[0, .2], [1, .2]], 1.6 * pw, LightEmission=1, LockedToPart=False, Speed=[.1, .4], Acceleration=[.15, -1.2, 0], ZOffset=.1)
+def ice_new(st, c, dk, sp, pw, am, n, q, big, ph, wide):
+    w = '#ffffff'; top = n - 1; g = big * (.72 + .07 * n) * wide; still = dict(Orientation=2, LockedToPart=True, Rotation=[0, 0], Speed=[.002, .002]); cold = mix(c, w, .6)
+    GROW = [[0, 0], [.05, .8], [.08, 1.04], [.11, 1], [.94, 1], [1, .98]]; AL = [[0, 0], [.92, 0], [1, 1]]
+    def fall(x, y, z0, h, lean, rate, tr=.45, zo=-1.2):   # cold air is heavy and pours down
+        r = math.radians(lean); a = spot(x + math.sin(r) * h * .3, max(y - h * .32, h * .68), z0); k = int(abs(x * 5 + y)) % 2
+        layer(a, 'cold air', ('new_flip_fall1_4x4', 'new_flip_fall2_4x4')[k], [cold, c], (.9, 1.4), rate * q ** .5 * ph, [[0, h * .6], [1, h * .85]], [[0, 1], [.25, tr], [.6, tr + .1], [1, 1]], (1.15 if st == 'iceA' else .8) * pw, LightEmission=.15, Squash=[[0, .45], [1, .45]], Orientation=0, LockedToPart=True, Rotation=[lean - 8, lean + 8], RotSpeed=[-8, 8], Speed=[.3 * sp, .8 * sp], EmissionDirection=4, ZOffset=zo)
+    if st == 'iceA':   # few, big, unequal: two glacier blocks grow out of the back over the shoulders, small ones sit ON the shoulder and the arm
+        for x, y, t, h, tx, z0, zo in ((-1.2, 3.3, -.50, 3.9, 'new_g2', .7, -2.4), (1.15, 3.2, .44, 3.3, 'new_g1', .7, -2.4), (-1.5, 2.2, -1.12, 2.1, 'new_g1', .6, -2.2), (1.5, 2.1, 1.2, 1.7, 'new_g2', .6, -2.2), (1.62, 3.98, .22, .95, 'new_g1', -.15, .1), (-1.66, 3.98, -.3, 1.25, 'new_g2', -.1, .1)):
+            h *= g; d = [math.sin(t), math.cos(t), .12]; a = spot(x + d[0] * h * .42, y + d[1] * h * .42, z0, lie(d))
+            layer(a, 'glacier', tx, [w, w], (4, 4.4), .46, [[u, s * h] for u, s in GROW], AL, 1.25 * pw, LightEmission=0, ZOffset=zo, **still)
+        for x, l in ((-1.6, -8), (1.6, 8)): fall(x, 3.2, -.2, 2.6 * g, l, 2.6, .5, -.6)
+    else:              # a cold wind: air pours down the body, broken ice hangs in it and slowly turns
+        for x, y, h, l, z0 in ((-1.7, 4.3, 4, -12, .4), (1.7, 4.3, 4, 12, .4), (-.6, 5.5, 4.2, -14, .5), (.6, 5.5, 4.2, 14, .5), (-1.1, 2.6, 3.2, -16, .4), (1.1, 2.6, 3.2, 16, .4)): fall(x, y, z0, h * g, l, 4, .3, -2.2)
+        for x, y, h, t, z0, k in ((-2.9, 4.5, 1.9, -.25, .5, 0), (2.8, 3.6, 2.2, .20, .5, 1), (-2.7, 2.1, 1.3, -.5, -.4, 1), (2.35, 5.3, 1.25, .45, .4, 0), (-1.75, 5.75, 1.0, -.15, .5, 1), (2.5, 1.5, .95, .6, -.5, 0)):
+            h *= g; d = [math.sin(t), math.cos(t), 0]; a = spot(x * g, y, z0, lie(d)); layer(a, 'splinter', ('new_o1', 'new_o2')[k], [w, w], (2.4, 3), .8, [[0, h * .2], [.12, h], [.9, h], [1, h * .9]], [[0, 1], [.12, 0], [.85, 0], [1, 1]], 1.25 * pw, LightEmission=0, ZOffset=.1 if z0 < 0 else -1.5, **{**still, 'Speed': [.10, .16]})
+    for x, y in ((-.8, 1.75), (.8, 1.75)): layer(spot(x, y, 0), 'low fog', 'flip_smoke_4x4', [mix(c, w, .7), c], (1.2, 1.9), 4.5 * q * ph, [[0, .8], [.4, 1.5], [1, 2.1]], SOFT(.30), 1.2 * pw, LightEmission=.15, LockedToPart=False, Speed=[.2, .6], SpreadAngle=[80, 80], Acceleration=[0, -.35 * sp, 0], Drag=.6, ZOffset=-.6, RotSpeed=[-25, 25])
+    layer(spot(0, .25, 0), 'floor fog', 'flip_smoke_4x4', [mix(c, w, .5), c], (1.5, 2.3), 6 * q * ph, [[0, 2], [1, 7]], SOFT(.42), 1.2 * pw, LightEmission=.15, Orientation=3, LockedToPart=False, RotSpeed=[-20, 20], ZOffset=-1)
+    if n >= 2: layer(part('Zone', ROOT, [0, 5, 0], [5.6, 2.5, 3], 1), 'snow', 'glow_soft', [w, mix(c, w, .5)], (1.6, 2.6), 10 * top * ph, [[0, 0], [.15, .05, .025], [.8, .045, .02], [1, 0]], [[0, .25], [1, .4]], 1.5 * pw, LightEmission=.6, LockedToPart=False, Speed=[.1, .4], Acceleration=[.35, -1.1, 0], ZOffset=.1)
 def aura(b, c, dk, s, pw, am, sp):
     st = b['style']; n = LEVEL[b.get('level', 'legendary')]; q, big = QUIET[n]; w = '#ffffff'; ph = .55 if R.get('phone') else 1; wide = 1.16 if ph < 1 else 1; HARD = [[0, .25], [.1, 0], [.8, 0], [1, 1]]; top = n - 1
     if st == 'fireM': return fire_mix(c, dk, sp, pw, am, n, q, big, ph, wide)
+    if st in ('iceA', 'iceB'): return ice_new(st, c, dk, sp, pw, am, n, q, big, ph, wide)
     if st == 'frostM': return frost_mix(c, dk, sp, pw, am, n, q, big, ph, wide)
     if st[:4] == 'fire':
         hot, deep = mix(shift(c, .065), w, .25), shift(c, -.045, 1.1, .68); up = dict(Orientation=1, LockedToPart=True, RotSpeed=[0, 0], EmissionDirection=1)

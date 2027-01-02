@@ -503,7 +503,7 @@
 # Übergabe an den nächsten Chat (Stand 2026-12-01, alle 3 Meme-Videos fertig)
 
 
-**Wartet auf OK des Nutzers (02.01.2027):** Feuer und Frost, Runde 2: A und B gemischt, Feuer in 3D gerechnet, Eis in Blender gerendert (Runde 1 war zu sehr Cartoon). Entwurf und offene Punkte: `roblox/vfx-kit/ideas/fire_frost/README.md`. Noch nichts eingebaut. Danach: den zu grellen Treffer-Baustein `burst` abdunkeln.
+**Feuer und Frost (02.01.2027):** Feuer ist freigegeben („feuer passt“, Stil `fireM`), noch nicht eingebaut. Eis wartet auf die Wahl: `iceA` Gletscher oder `iceB` Eissturm. Danach beide zusammen einbauen. Alles dazu: `roblox/vfx-kit/ideas/fire_frost/README.md`. Danach: den zu grellen Treffer-Baustein `burst` abdunkeln.
 ## Auftrag des Nutzers (2026-11-30)
 3 sehr lustige Videos aus aktuell viralen Memes: **Karate-Katze**, **Bizeps-Herz**, **Frutiger Aero**; human-speak erlaubt; Humor: viel. Nutzer war ein paar Stunden weg.
 

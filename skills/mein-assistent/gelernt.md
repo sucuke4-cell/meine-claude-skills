@@ -3,6 +3,7 @@ Eine Zeile je Lehre: was, und wo sie jetzt von selbst wirkt. Regel dazu: `SKILL.
 
 | Datum | Gelernt | Wirkt jetzt in |
 |---|---|---|
+| 02.01.2027 | Feuer in 3D: „passt“. Eis noch nicht: viele gleiche Zacken im Kreis wirken wie ein Igel. Besser wenige große, ungleiche Blöcke, tiefblau wo dick, weiße Bruchkanten, Risse und Bläschen, Nebel unten. Erst ein Vorbild ansehen (eigene Sammlung), dann bauen. | `vfx-kit/ideas/fire_frost/README.md`, `ice4.py` |
 | 02.01.2027 | Feuer-Aura abgelehnt: „viel zu sehr Cartoon“. Gezeichnete Flammen mit harten Farbstufen wirken immer wie Comic. Echtes Feuer wird in 3D ausgerechnet (weich, durchsichtig, Farbe aus Hitze), echtes Eis in Blender gerendert (Licht bricht darin). | `vfx-kit/ideas/fire_frost/` (`flame3d.py`, `ice3d.py`) |
 | 02.01.2027 | Zwei Auren sahen gleich aus, weil beide dasselbe Wolkenbild benutzen. Eine andere Farbe ist keine andere Form: Jedes Element braucht ein eigenes Bild und eine eigene Richtung (Feuer hoch und spitz, Eis gerade nach außen, Kälte sinkt). | `vfx-kit/ideas/fire_frost/README.md` |
 | 30.12.2026 | Ich habe nur die reparierte Stelle angesehen, und ich kannte die Ausrede für die schiefe Leiste. Ein frischer Prüfer ohne Vorwissen fand auf alten Bildern alle drei Fehler des Nutzers und dazu neue. | Skill `eigene-augen`, `augen.py` |
